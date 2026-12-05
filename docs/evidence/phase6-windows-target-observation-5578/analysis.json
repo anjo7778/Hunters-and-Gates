@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "kind": "windows_target_observation_actual_failure_and_handoff_analysis",
+  "status": "original_failure_preserved_no_behavior_correction_justified",
+  "source": {
+    "commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+    "tree": "27f7ccca1e77e7d4198544d48543b4c6ac2fce5d",
+    "parent": "333fb42b5c18312a88e1e7d1d9249a1efce7fe25",
+    "run_id": 47446692535,
+    "job_id": 145437841874,
+    "attempt": 1
+  },
+  "evidence": {
+    "original_log": {
+      "size_bytes": 607365,
+      "sha256": "8066f40d19c94f51416a423cf0512fff2394812725a6265094aa3bffc2917463",
+      "git_blob": "8f5070e0f7c6d64439e35fc17a980f063c603b52"
+    },
+    "literal": {
+      "size_bytes": 64151,
+      "sha256": "85265bcae922023ab2196a69fd56ef0098294f2e723c2a0fe892ad0ae17c1fc9",
+      "git_blob": "4216f3e67ebeed54b126107a1f6e69d62320dcc3"
+    },
+    "source_boundaries": {
+      "size_bytes": 30276,
+      "sha256": "7f39d03d93cfff54eb473be83501b137a80fbe7a4f362e73158913fcd739ecc3",
+      "git_blob": "1299aef06658b6b063f549879f5d9da230cb0823"
+    },
+    "interpretation_checks": {
+      "size_bytes": 5607,
+      "sha256": "ae56e22aa3f67de4516ba067a946927538a7efd52ee9dac180e8fc4295480f95",
+      "git_blob": "9d273c55b1d53e84316b9a66441b895a42e228b5"
+    },
+    "handoff_native_boundaries": {
+      "size_bytes": 74622,
+      "sha256": "c61a1abbaee726dc677cc9ebc4f11b88a4badc65e958a8dcf298907a6d03e3fa",
+      "git_blob": "52ba7a46f0e204afa579810ba255f622dd6b5754"
+    }
+  },
+  "observations": {
+    "native_npc": "failed",
+    "strict_npc": "failed",
+    "ordinary_workshop": "passed_separately",
+    "original_boss": {
+      "uuid": "9d688118-ecb8-423e-ac65-c20032b355bd",
+      "original_health": 5683.43994140625,
+      "actual_attributed_hits": 84,
+      "recorded_damage": 4774.089614868164,
+      "death_verified": true
+    },
+    "first_live_target": {
+      "uuid": "090b1d99-8c59-4beb-ab0e-457119c75046",
+      "registry_type": "slrdungeons:unnamed_thing",
+      "java_class": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity",
+      "body_tick": 2160,
+      "captured_call": 1,
+      "same_as_original_getTarget_return": true,
+      "actual_original_isAlive_return": true,
+      "same_as_original_boss": false,
+      "same_as_original_player": false,
+      "same_as_watched_body": false,
+      "held_helper_match_index": -1,
+      "held_helpers": 8,
+      "helper_reference_omissions": 0,
+      "target_tick": 1574
+    },
+    "last_retained_setter": {
+      "sequence": 5,
+      "body_tick": 2159,
+      "returned_normally": true,
+      "same_argument_as_actual_first_live_target": true,
+      "stack_scope": "TargetGoal.canContinueToUse -> HunterEntity$1.canContinueToUse is continuation/reassertion; initial target-selection origin is not retained."
+    },
+    "terminal_setter_counts": {
+      "total": 2800,
+      "null": 2,
+      "stack_requests": 3,
+      "uncaptured": 2795,
+      "omission_reason": "The recorder stops detailed setter captures after first live-target snapshot; three stack requests do not exhaust the32-request ceiling."
+    },
+    "collection": {
+      "native_tick_calls": 200,
+      "capture_limit": 256,
+      "uncaptured_calls": 0,
+      "observation_errors": 0,
+      "same_uuid_other_body_calls": 0,
+      "observed_collectCore_returns": 0,
+      "observed_collectCore_true_returns": 0,
+      "first_body_tick": 2160,
+      "last_body_tick": 6140,
+      "first_and_last_reached_original_target_alive_true": true,
+      "last_target_uuid": "ce519f89-5117-416f-a511-5c9af4b46c18",
+      "last_target_type": null,
+      "all_intermediate_target_predicates": "unrecorded; first/last detail is not a200-call predicate history"
+    },
+    "phase0": {
+      "bound": 4000,
+      "stage_tick": 2216,
+      "failed_at_home_game_time": 6216,
+      "missing_core_lot_returns": 3999,
+      "core_pickup_tick": 0,
+      "portal_query_reached": false
+    },
+    "actual_original_lair_retention": {
+      "selected_chunks": 6,
+      "all_fixture_ticket_count_at_callback": 6,
+      "prior_other_world_nine_chunk_fact_not_reused": true
+    }
+  },
+  "source_findings": [
+    {
+      "finding": "The verified original boss death immediately advances stage4 to stage5 and resets stageTick once at that original transition.",
+      "source": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "lines": [
+        596,
+        603
+      ]
+    },
+    {
+      "finding": "The NPC-specific boss/altar melee assistance runs only during stage4. Stage5 waits for production-owned core collection; the original one-time clear/placement occurs only in originalDrop==null.",
+      "source": "986d661a0b758f5a9c7f1a160f7838e8338827db",
+      "lines": [
+        [
+          576,
+          608
+        ],
+        [
+          665,
+          723
+        ]
+      ]
+    },
+    {
+      "finding": "The original fixture leaves non-finder helpers in its pre-existing no-AI entry control state. Their relocation or activation is not justified by this target trace.",
+      "source": "986d661a0b758f5a9c7f1a160f7838e8338827db",
+      "lines": [
+        246,
+        283
+      ]
+    },
+    {
+      "finding": "The existing progress incoming/native-hit/damage counters filter the original boss. Their unchanged post-death values do not mean the helper made no attack on other targets.",
+      "source": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "lines": [
+        436,
+        475
+      ]
+    },
+    {
+      "finding": "Pinned HunterCombatAIManager validates an existing alive target against society/hostility/visibility, may adopt another target, and gates action selection by native global-ready and10-tick decision cadence plus profile/skills/utility. No actual operands from those calls were retained in this run.",
+      "source": "97d6733bb69f61d2c75b58269259cf5f9f05c878",
+      "lines": [
+        140,
+        351
+      ]
+    },
+    {
+      "finding": "Pinned DungeonMobEntity.hurt can return before Monster.hurt at GodDominion.refuses or filtered nonpositive damage; a true Monster.hurt result marks wounded. Its pre-first-wound top-up and removal guard exist, but their operands for this target were not captured.",
+      "source": "c48795b91ae36dc307f2dc1285c16fb3746b7f61",
+      "lines": [
+        [
+          2708,
+          2741
+        ],
+        [
+          2758,
+          2853
+        ],
+        [
+          3845,
+          3879
+        ]
+      ]
+    },
+    {
+      "finding": "Pinned DivineAltars.onDeath/retire discards stored altar pieces and nearby entities carrying that boss's exact altar-owner tag. It does not establish retirement of an arbitrary other DungeonMobEntity when the boss dies.",
+      "source": "53e17ea9ede882195c786ab4b63d11bf99b2b91f",
+      "lines": [
+        [
+          1610,
+          1646
+        ],
+        [
+          3461,
+          3486
+        ],
+        [
+          5171,
+          5222
+        ],
+        [
+          5499,
+          5510
+        ]
+      ]
+    },
+    {
+      "finding": "DungeonMobEntity.definition() may initialize/cache its definition. Adding this getter and describing it as a pure held-field observation would be inaccurate.",
+      "source": "c48795b91ae36dc307f2dc1285c16fb3746b7f61",
+      "lines": [
+        1682,
+        1714
+      ]
+    }
+  ],
+  "decision": {
+    "correction_authored": false,
+    "reason": "The trace establishes a genuine original live-target refusal after real boss death, but does not establish why native engagement fails to become idle within the unchanged post-discovery bound. An idle-readiness handoff, helper activation or later timer start would change behavior without evidence that it repairs the actual cause.",
+    "one_missing_fact": "Whether the exact blocking live target receives accepted damage from the original helper during the existing phase0 window.",
+    "bounded_observer_proposal": {
+      "scope": "Existing exact armed raid-body/session and actual target receiver or actual attributed damage-event entity; retain object-identity association and target changes explicitly.",
+      "capture": "Extend the existing observer with first/latest actual hurt-call result and actual already-reached GodDominion.refuses result for DungeonMobEntity receivers associated with the armed original body; correlate existing LivingIncomingDamageEvent/LivingDamageEvent.Post supplied damage scalars. Retain first/latest live-target health scalars only from the already held original getter return if necessary.",
+      "calls": "Forward each original native call once with original arguments, result and exception; never re-evaluate GodDominion, line of sight, authority or target selection.",
+      "bounds": "Keep original first256 escrow-call scope; bounded first/latest records and per-target transition counter; no new per-tick output, no unbounded target list; explicit dropped/unobserved counters and terminal cleanup.",
+      "limitations": "No attack or event in retained scope is evidence only for that bounded observed scope. Canceled-before-event or another virtual override requires explicit unavailable classification rather than zero-damage inference. Exact implementation/ABI still needs review; this is a proposal, not an authored or executed observer."
+    },
+    "preserved_requirements": [
+      "Original live boss death and native attributed damage",
+      "Original actual drop identity and production collect ownership",
+      "Original4000-tick post-discovery bound and all other guards",
+      "No repeated clears/teleports, helper activation/immobilization, immunity, culling, reach/room or production priority change"
+    ]
+  },
+  "scope": "Saved immutable source/log analysis only. No original endpoint, JAR download, local JVM/native execution, source/ref mutation, rerun or qualification promotion."
+}

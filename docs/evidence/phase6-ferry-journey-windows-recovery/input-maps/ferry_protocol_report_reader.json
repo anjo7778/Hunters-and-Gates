@@ -1,0 +1,128 @@
+[
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1bce24917f4f8e9489590ebe959ce1601ad73722"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/inspect-original-ferry.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "025612d33a23cb1207ccc45da551cccbab915cc9"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/workflow.template.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/spec.pending.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/decode-original-ferry.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/producer-indexed-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7305f4fc58d1bb79523229612ca3df831a4f496b"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/producer-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7092e1ed0e510e0d040cb371eb8f35a53556047f"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/decoder-indexed-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c577f35f5d9a9776065038ebe16c8795c9918e95"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/check-decoder-sources.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "86939f11a7e46f3c352ee04bebfa024b35d0c332"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/decoder-source-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b78ab6082b4b5a8168b3c8fdd6f33e11bc1ee608"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/contract.pending.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "162de38dfe0c9048067b12397a89009407481ebe"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/native-producer-peer.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f4dd1c4077b3b60004f698d9478b4a2ed42a4d91"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/native-producer-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0e8247e47251f5e4e576b3933398e8987df08591"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/native-producer-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "568dd6065cad6c4e14843ab3b64084fab6893da6"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/client-decoder-peer.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "cf4c2e53f867a2c3876ab80674eb2eb4ecf42a13"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/client-decoder-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "88d79cb582d7b3c0b8c8424336aaf938e81e88c5"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/client-decoder-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a709cf1e71fbeebe1a8b4ac108cb6cc6f9c047a7"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/original-terminal-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3e2b960baf72d64c8b4b389ee5db9d21d04b1276"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/original-artifact-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8e3a254bbbd3a2d623908f7437332e2f4f8f0630"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/original-log-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "292b301a53f4434cec58c60ce7c9e855fd0914fe"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/author-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2043ee149c7e046f3780a06adbc8301a69cacc41"
+  }
+]

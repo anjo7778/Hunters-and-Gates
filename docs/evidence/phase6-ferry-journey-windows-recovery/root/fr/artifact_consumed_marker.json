@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "single_original_artifact_budget_committed_before_helper_launch",
+  "artifact_id": 15904020160,
+  "original_run": 47449385212,
+  "original_job": 145446965519,
+  "launch_intent": "e5795809b33474b783861551fd448fb34d1b6906",
+  "helper_commit": "74fde36f72388070949a17cf5de7d359de0655ab",
+  "helper_branch": "diagnostic/phase6-ferry-protocol-originals-20261205",
+  "maximum_download_requests": 1,
+  "budget_committed": true,
+  "actual_requests": "pending hosted receipt; no direct endpoint request by root",
+  "retry_permitted": false
+}

@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "kind": "phase6_recovery_checkpoint_observed_run_state",
+  "freeze_utc": "2026-12-05 01:13:57 UTC",
+  "windows_receiver": {
+    "registration": "3db7cae9d4fede651d601a5727c941f6b305e680",
+    "run_id": 47458361666,
+    "job_id": 145477451146,
+    "last_observed_jobs": {
+      "jobs": [
+        {
+          "id": 145477451146,
+          "name": "windows-workshop-qualification",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 47458361666,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Require Windows and the exact candidate source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Prepare hash-verified pinned native dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Compile exact combined production and fixture classes",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 7
+            },
+            {
+              "name": "Exercise real Windows file locks, failed saves and separate-JVM restart",
+              "status": "pending",
+              "conclusion": null,
+              "number": 8
+            },
+            {
+              "name": "Acquire the NPC-first Aegis in its own fresh Windows native world",
+              "status": "pending",
+              "conclusion": null,
+              "number": 9
+            },
+            {
+              "name": "Independently require the single Windows NPC acquisition and original custody receipts",
+              "status": "pending",
+              "conclusion": null,
+              "number": 10
+            },
+            {
+              "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+              "status": "pending",
+              "conclusion": null,
+              "number": 11
+            },
+            {
+              "name": "Execute every required native workshop case including ordinary scheduler ticks",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            },
+            {
+              "name": "Require complete exact-source Windows and native evidence without skips",
+              "status": "pending",
+              "conclusion": null,
+              "number": 13
+            },
+            {
+              "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+              "status": "pending",
+              "conclusion": null,
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+              "status": "pending",
+              "conclusion": null,
+              "number": 26
+            },
+            {
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "status": "pending",
+              "conclusion": null,
+              "number": 27
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "status": "pending",
+              "conclusion": null,
+              "number": 28
+            }
+          ]
+        }
+      ]
+    },
+    "original_log_requests": 0
+  },
+  "io_process_log_reader": {
+    "registration": "f40a1c87dc31b776ff923218ddb62e92f5115e69",
+    "run_id": 47459210328,
+    "job_id": 145480278244,
+    "last_observed_jobs": {
+      "jobs": [
+        {
+          "id": 145480278244,
+          "name": "inspect-original-materialization-log",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 47459210328,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    "original_log_requests": 0,
+    "zip_budget_committed": true,
+    "acquisition_outcome_pending": true
+  },
+  "ferry_original_report": {
+    "recovery": "d1cff6b3ce0875e10d8349c03e8aa41023f99d64",
+    "original_failed_source": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+    "recovered_whole_report": "c58fa852e3ba6a8fbd7f38257a61ff06aac4f57e",
+    "reader_success_is_not_native_acceptance": true
+  },
+  "scope": "Historical capture of last observed metadata, not a promise about later run states. No pending result is promoted to a pass."
+}

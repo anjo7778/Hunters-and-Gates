@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "kind": "independent_retained_io_process_log_producer_source_proof",
+  "status": "source_and_saved_binding_checks_pass",
+  "producer": {
+    "size_bytes": 22200,
+    "sha256": "b0ecd680bbc4d01251407b98cefae7586746ae407b26237a14c055df835f9991",
+    "git_blob": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+  },
+  "workflow": {
+    "size_bytes": 30330,
+    "sha256": "8c2647da3fc1dbe6d1416c908d5a7f58d795c62618a8b2835cf34110012a74dc",
+    "git_blob": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+  },
+  "spec": {
+    "size_bytes": 2175,
+    "sha256": "02cabcce619360c1bfdbf576c5abffb3186e5c7de80af6ab1d662a0dc298b12c",
+    "git_blob": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+  },
+  "baseline": {
+    "size_bytes": 27565,
+    "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+    "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+  },
+  "whole_producer_embedding_exact": true,
+  "workflow_spec_and_fixed_dictionary_exact": true,
+  "complete_unchanged_functions": [
+    {
+      "name": "require",
+      "size_bytes": 94,
+      "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+      "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+    },
+    {
+      "name": "unique",
+      "size_bytes": 167,
+      "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+      "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+    },
+    {
+      "name": "invalid_constant",
+      "size_bytes": 78,
+      "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+      "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+    },
+    {
+      "name": "decode",
+      "size_bytes": 103,
+      "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+      "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+    },
+    {
+      "name": "identity",
+      "size_bytes": 192,
+      "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+      "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+    },
+    {
+      "name": "write_json",
+      "size_bytes": 151,
+      "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+      "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+    },
+    {
+      "name": "read_bounded",
+      "size_bytes": 290,
+      "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+      "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+    },
+    {
+      "name": "api",
+      "size_bytes": 516,
+      "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+      "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+    },
+    {
+      "name": "git",
+      "size_bytes": 160,
+      "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+      "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+    },
+    {
+      "name": "source_proof",
+      "size_bytes": 636,
+      "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+      "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+    },
+    {
+      "name": "download_original",
+      "size_bytes": 2131,
+      "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+      "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+    },
+    {
+      "name": "inspect_zip",
+      "size_bytes": 1978,
+      "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+      "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+    },
+    {
+      "name": "check_originals",
+      "size_bytes": 304,
+      "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+      "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+    },
+    {
+      "name": "export_frames",
+      "size_bytes": 1155,
+      "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+      "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+    }
+  ],
+  "no_redirect_and_opener": {
+    "size_bytes": 204,
+    "sha256": "a877e49704423361efa5bed8854b79d31c98fc59e0bb62a74d1332990fc8bb78",
+    "git_blob": "613d8b6fadae53c91fe83c6352476fb6d031eb27"
+  },
+  "archive_bounds_unchanged": true,
+  "action_pins": [
+    "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+    "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+    "actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f"
+  ],
+  "source": {
+    "commit": "546d67750c45dfd7a026a24b5f53415f664241dd",
+    "tree": "8feed3122ac09ef566a34458511a23327f9847cf",
+    "ordered_parents": [
+      "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    ],
+    "actual_workflow_leaf": {
+      "path": ".github/workflows/phase6-pinned-io-source-inspection.yml",
+      "sha": "a596eb034f39539fa8ae9c26e6a443110c35714b",
+      "size": 38377
+    }
+  },
+  "saved_bindings": {
+    "receipt": {
+      "size_bytes": 17593,
+      "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+      "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    "metadata": {
+      "size_bytes": 1950,
+      "sha256": "73699bb017fc9df5a66764f2623739991eba6bbd9bef3fb0658912bbefbc5382",
+      "git_blob": "50037aa95fa73e89bab5a1faa888006f3c350140"
+    },
+    "terminal": {
+      "size_bytes": 16918,
+      "sha256": "4269c5d63a4114fc82dbc3872e54192055a76126b3a9f4fa82c656443e00333a",
+      "git_blob": "e1edc7a9afb8ba18d08e3004f040f130f7c33a3d"
+    },
+    "source_workflow": {
+      "size_bytes": 38377,
+      "sha256": "2495a07c97050e4a0f5f09068aed9af83bd35c803927652e2c8071e65fa1a97f",
+      "git_blob": "a596eb034f39539fa8ae9c26e6a443110c35714b"
+    }
+  },
+  "required_process_log_identity": {
+    "bytes": 3033,
+    "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+    "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0",
+    "retained_path": "dependency-source-materialization.log"
+  },
+  "one_fixed_zip_call": true,
+  "distinct_actions_log_request": false,
+  "receipt_raw_equality_before_selected_acceptance": true,
+  "original_state": {
+    "status": "inspection_error",
+    "return_code": 1,
+    "process_stopped": true,
+    "reader_stopped": true
+  },
+  "ready": false,
+  "original_requests": 0,
+  "python_or_native_execution": false,
+  "decoder_execution": false,
+  "ref_actions": false,
+  "scope": "Full producer/workflow read and exact inherited-routine/source/metadata comparisons. This checker does not execute the producer, acquire any original or infer the dependency failure cause. Paired decoder and concrete candidate tree remain separate."
+}

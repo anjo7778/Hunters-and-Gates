@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "kind": "independent_retained_io_process_log_reader_producer_review",
+  "reviewer": "phase6_ci_audit",
+  "status": "clear_static_producer_custody_scope",
+  "inputs": {
+    "producer": {
+      "size_bytes": 22200,
+      "sha256": "b0ecd680bbc4d01251407b98cefae7586746ae407b26237a14c055df835f9991",
+      "git_blob": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+    },
+    "workflow": {
+      "size_bytes": 30330,
+      "sha256": "8c2647da3fc1dbe6d1416c908d5a7f58d795c62618a8b2835cf34110012a74dc",
+      "git_blob": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+    },
+    "spec": {
+      "size_bytes": 2175,
+      "sha256": "02cabcce619360c1bfdbf576c5abffb3186e5c7de80af6ab1d662a0dc298b12c",
+      "git_blob": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+    },
+    "baseline_producer": "025612d33a23cb1207ccc45da551cccbab915cc9"
+  },
+  "proof": {
+    "size_bytes": 6589,
+    "sha256": "0f03e59155193920b4ac7a8d435d91b8bf10db9f5f6ccecf9c2453c27936c3f9",
+    "git_blob": "629239255b6bce77f49c412e45c1e3543678ef16"
+  },
+  "checker": {
+    "size_bytes": 5992,
+    "sha256": "07bb0c18a100226cdbd6089392277f5e968e681513f70104b6839548ee54a5d9",
+    "git_blob": "106eef00c247a088664067e13596d6512afa4e9c"
+  },
+  "fixed_source": {
+    "source_helper": "546d67750c45dfd7a026a24b5f53415f664241dd",
+    "source_tree": "8feed3122ac09ef566a34458511a23327f9847cf",
+    "source_helper_sole_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "source_role": "push_head",
+    "new_reader_sole_parent": "546d67750c45dfd7a026a24b5f53415f664241dd",
+    "branch": "diagnostic/phase6-io-materialization-log-inspection-20261205",
+    "path": ".github/workflows/phase6-io-materialization-log-inspection.yml"
+  },
+  "original": {
+    "run": 47454429227,
+    "job": 145464166538,
+    "attempt": 1,
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "artifact": {
+      "id": 15904527193,
+      "name": "phase6-pinned-io-source-47454429227",
+      "bytes": 5964,
+      "sha256": "59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad"
+    },
+    "receipt": {
+      "path": "inspection.json",
+      "bytes": 17593,
+      "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+      "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    "distinct_subprocess_log": {
+      "path": "dependency-source-materialization.log",
+      "bytes": 3033,
+      "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+      "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"
+    },
+    "prior_actions_log": {
+      "git_blob": "9eeb665d488ff8dda539011fcac3c4a81c322b65",
+      "bytes": 140697,
+      "sha256": "b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37",
+      "custody": "a0d53074c8de8c437a21e729404f48a1a1750872",
+      "scope": "Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member."
+    }
+  },
+  "findings": [
+    {
+      "topic": "Source and frozen embedding",
+      "result": "Read the complete producer and complete workflow. Exact workflow Python and spec embedding and FIXED dictionary match. Fourteen complete inherited routines plus the NoRedirect/opener block are byte-identical to025612; API/download/ZIP/posthash/framing code and action pins remain unchanged. The pending spec is ready=false."
+    },
+    {
+      "topic": "Fresh source binding",
+      "result": "Fresh immutable546d commit metadata confirms tree8feed and soleD285 parent. The actual workflow directory independently binds a596 at its exact canonical path/38,377bytes; the complete workflow blob was fetched and rehashed. The reader requires that clean exact source checkout before and after inspection and checks its own sole546d parent."
+    },
+    {
+      "topic": "Saved receipt chain",
+      "result": "Fresh immutable5165 receipt exactly matches all17,593bytes/SHA256/Git fields. Its sourceD285/helper546d/run47454429227/attempt1/job and failed/stopped materialization fields match the specification. It declares the distinct3,033-byte dependency-source-materialization.log with exact1e392a SHA256/878fd Git identity. The producer fetches this saved Git receipt before any ZIP acquisition, strictly decodes canonical base64 and checks full identity, then requires raw archive receipt equality before selected-log acceptance."
+    },
+    {
+      "topic": "Original artifact metadata",
+      "result": "Saved50037 metadata and terminale1ed independently match the failed source-only run/job, artifact15904527193/name/5,964bytes/SHA59795307 and helper branch/head. The producer rechecks actual run, job and artifact APIs before acquisition. This reviewer did not call the original ZIP or Actions-log endpoints."
+    },
+    {
+      "topic": "One acquisition and credentials",
+      "result": "Exactly one download_original call and one ZIP endpoint literal are present. Authorization stays on the fixed GitHub API origin; the expected HTTPS storage redirect gets a fresh request without token/cookies and cannot redirect again. Exact fixed length and SHA256 gate the archive. No retry, alternate original-log route, dependency pipeline or native execution is present."
+    },
+    {
+      "topic": "Archive and retained originals",
+      "result": "Unchanged128MiB ZIP/16MiB member/512MiB expansion/512member caps, original filename and normalization checks, duplicate/encryption/link/method guards remain. Every member is read through EOF for CRC and fully hashed. Exact required receipt and process-log member identities are mandatory. The archive, all regular members and exact source checkout are rechecked afterward; whole original.zip remains under the always-upload90day path, including later failure."
+    },
+    {
+      "topic": "Portable output and outcome",
+      "result": "Outputs are the derived inspection receipt, complete unchanged original source inspection receipt and complete unchanged raw process log. No gzip, PNG or selected text excerpt replaces those bytes. Existing4MiB aggregate framing/BEGIN-END identities remain. Original source materialization failure stays failure; successful custody does not infer cause or grant gameplay/source-recovery acceptance."
+    }
+  ],
+  "bounds": {
+    "zip_bytes": 134217728,
+    "member_bytes": 16777216,
+    "expanded_bytes": 536870912,
+    "members": 512,
+    "portable_bytes": 4194304,
+    "summary_bytes": 1048576,
+    "job_minutes": 15,
+    "retention_days": 90
+  },
+  "changes_requested": [],
+  "ready": false,
+  "limitations": [
+    "Static producer/source/metadata review only; paired decoder and concrete candidate tree are separate.",
+    "No archive or process-log bytes were acquired or interpreted by this reviewer. The declared log identity is verified against the exact saved receipt; actual archive equality remains an execution gate.",
+    "No Python, JVM, dependency/native run, parser factory, accepted/synthetic log test, original endpoint, ref or source mutation.",
+    "The full indexed adaptation is author-owned; this receipt claims whole frozen source read and exact fourteen-function/embedding preservation, not an unperformed indexed full reversal."
+  ],
+  "original_requests": 0,
+  "runtime_execution": false
+}

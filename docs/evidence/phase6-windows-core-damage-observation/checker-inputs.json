@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "kind": "reproducible_exact_source_checker_inputs",
+  "checker": {
+    "size_bytes": 3405,
+    "sha256": "651652a23de922a6da04bd6993272e3b1bd92f3847863f8999b88e2269036121",
+    "git_blob": "db8043946c86822adcb360ec087f18a2c940654f"
+  },
+  "git_hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "derivation": {
+    "size_bytes": 31567,
+    "sha256": "7c4837860e222f76d38700a9b9fe06934b82e5c1cb3f080f360b2c6fd07cf5da",
+    "git_blob": "8678cb7eeeac79389f63b62c4bff34f71a5c9e8b"
+  },
+  "patch": {
+    "size_bytes": 32974,
+    "sha256": "be041de7eeeb0e1b021cdc831aa6ba69630547f55c162d6664666fcecdf492e6",
+    "git_blob": "81c7cbe110bd3a6ec7bc6044d68de480259b5c4f"
+  },
+  "parent_commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "base_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "identity": {
+        "size_bytes": 21231,
+        "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588",
+        "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "identity": {
+        "size_bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "identity": {
+        "size_bytes": 1109,
+        "sha256": "82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23",
+        "git_blob": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "identity": {
+        "size_bytes": 1035,
+        "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+        "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      }
+    }
+  ],
+  "candidate_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "identity": {
+        "size_bytes": 21464,
+        "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+        "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "identity": {
+        "size_bytes": 75945,
+        "sha256": "8459e74661ace7b2f49b87e9b5bc25b9b81f47fb7246e6e0fbbdee9a166bebbb",
+        "git_blob": "5f9da3bad81599cdb22eedc02c4ca8f818082c45"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "identity": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "identity": {
+        "size_bytes": 1166,
+        "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+        "git_blob": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "identity": {
+        "size_bytes": 17252,
+        "sha256": "6a59da2c6ba2cb984e7cab2fd53ceab0f0fcd3569646a30830f524f1345cfab7",
+        "git_blob": "b0844d2888d8368dca805f6834d5566b3deb6648"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "identity": {
+        "size_bytes": 2653,
+        "sha256": "e62bcdd669d6a62d1ca80f11f0dc2d1755d482a332ad11fbe71b0a7ff8370bf1",
+        "git_blob": "855e0603988d1868ca9dc88269c931f3b04547ca"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "identity": {
+        "size_bytes": 2850,
+        "sha256": "c5ff13a7eee49cf91e38b0ca9f6d57e8aa90a5116fd901def6801871899274fb",
+        "git_blob": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "identity": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      }
+    }
+  ],
+  "invocation": "Evaluate the exact checker source to obtain check; fetch and hash the exact text inputs, parse derivation JSON, and call check({derivation, patch, base_files: path-to-exact-text, candidate_files: path-to-exact-text}, G). The four added paths have no base text. This checks byte reconstruction only.",
+  "scope": "No Java, Mixin, native behavior, original endpoint or ref operation."
+}

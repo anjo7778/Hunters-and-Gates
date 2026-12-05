@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "single_original_artifact_budget_committed_before_helper_launch",
+  "artifact_id": 15904527193,
+  "original_run": 47454429227,
+  "original_job": 145464166538,
+  "helper_commit": "90e726976d72392ed4451da12c4b8c9101cebb01",
+  "helper_branch": "diagnostic/phase6-io-materialization-log-inspection-20261205",
+  "launch_intent": "5a1d9fecd507b59e9e16bda0473a2fb62fde86dc",
+  "maximum_download_requests": 1,
+  "budget_committed": true,
+  "actual_requests": "pending hosted receipt; no direct endpoint request by root",
+  "retry_permitted": false
+}

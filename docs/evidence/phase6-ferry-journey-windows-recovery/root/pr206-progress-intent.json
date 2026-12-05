@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "phase6_progress_pr_body_update_intent",
+  "pr": 206,
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "previous_body": "810fe0a72b9c13bf28b3cded639d7da326bf5d67",
+  "new_body": "82fbda11f6536b3a41370587ac3cd30daf12111b",
+  "title_unchanged": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "preserved_suffix_anchor": "### What this source changes",
+  "preserved_suffix_bytes_exact": true,
+  "original_submission_characters": 6179,
+  "scope": "Report actual recovered journey/ferry evidence, observer startup failure and distinct corrected/read-only launches. No claim of combined qualification, merge, alpha2 publication or activation."
+}

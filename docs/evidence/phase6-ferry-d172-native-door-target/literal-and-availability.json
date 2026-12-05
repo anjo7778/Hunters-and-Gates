@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "saved_mtr_door_target_literal_and_availability_proof",
+  "saved_evidence_tree": {
+    "sha": "39fffc6e097eba4fcfe6546189f0a65e361852c2",
+    "truncated": false,
+    "leaf_count": 8569
+  },
+  "inputs": [
+    {
+      "name": "getter",
+      "size_bytes": 1108,
+      "sha256": "15305c7ea9d697711d78696d3e6fb19cccce4346ff4a272e120690ca725a747a",
+      "git_blob": "7d7da592af8117de8e490af5cd80b6efe30b5fc6"
+    },
+    {
+      "name": "startUp",
+      "size_bytes": 7637,
+      "sha256": "61ac6488223f7b8fd0a51b0e93bdbd8d6d2c02922f24a4c35b330e57e06a9a73",
+      "git_blob": "4529e8ac090e1f4fe6ef06049adfa8cd32d99867"
+    },
+    {
+      "name": "historical_pin_review",
+      "size_bytes": 7735,
+      "sha256": "4ddea08666d8c2c9f8e5a6039eb5907a9ef1bf489893c93d7ca808d776f7f323",
+      "git_blob": "e7ba7e053d07351755125209b54ebd926d6cdda2"
+    },
+    {
+      "name": "selected_protocol",
+      "size_bytes": 159786,
+      "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+      "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+    },
+    {
+      "name": "selected_targets",
+      "size_bytes": 82844,
+      "sha256": "c0ff21a72395694f38e9250d77fb05a27e86fd393c01113396386b56959eabee",
+      "git_blob": "304786efddb7337dda91cfd908def906a79a66bc"
+    },
+    {
+      "name": "member_binding",
+      "size_bytes": 443,
+      "sha256": "e7639b1dcfd7856a647bc185c8f460cf9fb32ddc0cc6f2d01442b693bebc5a59",
+      "git_blob": "af3f8e52b86d4be923f6426d07e13c77a9a1cfa3"
+    }
+  ],
+  "complete_getter_open_close_literal": "org/mtr/core/data/VehicleExtraData.getDoorMultiplier()I code_sha256=010f2e0daa2f7dcf09240b54bc072358742b4b9a53aa20eb09b1affb9d5df0ca bytes=13\n   0 aload_0                       \n   1 getfield         0173         org/mtr/core/data/VehicleExtraData.doorTarget:Z\n   4 ifeq             0007         target=11\n   7 iconst_1                      \n   8 goto             0004         target=12\n  11 iconst_m1                     \n  12 ireturn                       \norg/mtr/core/data/VehicleExtraData.openDoors()V code_sha256=9d84230477e90d72b8a17867932add5c4a439bc1984390b05fd476f8c87d663f bytes=6\n   0 aload_0                       \n   1 iconst_1                      \n   2 putfield         0173         org/mtr/core/data/VehicleExtraData.doorTarget:Z\n   5 return                        \norg/mtr/core/data/VehicleExtraData.closeDoors()V code_sha256=c92f928f75d39d494b019be6143fdd73ef5564c634f0cd6a5da69fc18489688b bytes=6\n   0 aload_0                       \n   1 iconst_0                      \n   2 putfield         0173         org/mtr/core/data/VehicleExtraData.doorTarget:Z\n   5 return                        \n",
+  "start_up_literal": "org/mtr/core/data/Vehicle.startUp(JJ)V code_sha256=a97b5c3f2c8637ac2114753e7878d99f7f4a778e56449685fc83bf2d572cee69 bytes=264\n   0 aload_0                       \n   1 getfield         004b         org/mtr/core/data/Vehicle.isClientside:Z\n   4 ifeq             000e         target=18\n   7 getstatic        014f         org/mtr/core/data/Vehicle.log:Lorg/mtr/libraries/org/apache/logging/log4j/Logger;\n  10 ldc_w            0151         Vehicle#startUp should only be called on the server side!\n  13 invokeinterface  01570200     org/mtr/libraries/org/apache/logging/log4j/Logger.warn:(Ljava/lang/String;)V\n  18 aload_0                       \n  19 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;\n  22 invokevirtual    015a         org/mtr/core/data/VehicleExtraData.closeDoors:()V\n  25 aload_0                       \n  26 aload_0                       \n  27 getfield         0116         org/mtr/core/data/Vehicle.data:Lorg/mtr/core/data/Data;\n  30 invokevirtual    015b         org/mtr/core/data/Data.getCurrentMillis:()J\n  33 putfield         012c         org/mtr/core/data/Vehicle.lastMovementMillis:J\n  36 aload_0                       \n  37 getfield         00be         org/mtr/core/data/Vehicle.doorCooldown:J\n  40 lconst_0                      \n  41 lcmp                          \n  42 ifne             00dd         target=263\n  45 aload_0                       \n  46 0x1f                          \n",
+  "native_pin": {
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "class_pins": [
+    {
+      "member": "org/mtr/core/data/Vehicle.class",
+      "bytes": 33172,
+      "sha256": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+      "git_blob": "75a40edf1d8919bbeb8ba90416f2f387036661a8",
+      "selected_bytecode": {
+        "path": "Vehicle.startUp.bytecode.txt",
+        "bytes": 7637,
+        "sha256": "61ac6488223f7b8fd0a51b0e93bdbd8d6d2c02922f24a4c35b330e57e06a9a73",
+        "git_blob": "4529e8ac090e1f4fe6ef06049adfa8cd32d99867"
+      }
+    },
+    {
+      "member": "org/mtr/core/data/VehicleExtraData.class",
+      "bytes": 24769,
+      "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+      "git_blob": "4ab16b3bf7270354a83d0c5dfc1b8feaa12f7546",
+      "selected_bytecode": {
+        "path": "VehicleExtraData.door-window.bytecode.txt",
+        "bytes": 1108,
+        "sha256": "15305c7ea9d697711d78696d3e6fb19cccce4346ff4a272e120690ca725a747a",
+        "git_blob": "7d7da592af8117de8e490af5cd80b6efe30b5fc6"
+      }
+    }
+  ],
+  "native_method_pins": [
+    {
+      "owner": "org/mtr/core/data/Vehicle",
+      "name": "startUp",
+      "descriptor": "(JJ)V",
+      "bytes": 264,
+      "sha256": "a97b5c3f2c8637ac2114753e7878d99f7f4a778e56449685fc83bf2d572cee69",
+      "git_blob": "fe4ed279e53b0735a637d92d0b13a38647db7a66"
+    },
+    {
+      "owner": "org/mtr/core/data/VehicleExtraData",
+      "name": "getDoorMultiplier",
+      "descriptor": "()I",
+      "bytes": 13,
+      "sha256": "010f2e0daa2f7dcf09240b54bc072358742b4b9a53aa20eb09b1affb9d5df0ca",
+      "git_blob": "d31bd11049b50e03e20ecb68adabfa2873d19f62"
+    },
+    {
+      "owner": "org/mtr/core/data/VehicleExtraData",
+      "name": "openDoors",
+      "descriptor": "()V",
+      "bytes": 6,
+      "sha256": "9d84230477e90d72b8a17867932add5c4a439bc1984390b05fd476f8c87d663f",
+      "git_blob": "4b24eb4d6ea69049f030bcb3d02d34ca0330c8b2"
+    },
+    {
+      "owner": "org/mtr/core/data/VehicleExtraData",
+      "name": "closeDoors",
+      "descriptor": "()V",
+      "bytes": 6,
+      "sha256": "c92f928f75d39d494b019be6143fdd73ef5564c634f0cd6a5da69fc18489688b",
+      "git_blob": "f40d6ad16880e075c32c15413264e66480b4ec61"
+    }
+  ],
+  "exact_failed_saved_class_lookups": [
+    {
+      "git_blob": "4ab16b3bf7270354a83d0c5dfc1b8feaa12f7546",
+      "requests_this_review": 1,
+      "api": "Git blob read only",
+      "is_error": true,
+      "exact_error": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+          "status": "404"
+        }
+      },
+      "no_retry": true
+    },
+    {
+      "git_blob": "75a40edf1d8919bbeb8ba90416f2f387036661a8",
+      "requests_this_review": 1,
+      "api": "Git blob read only",
+      "is_error": true,
+      "exact_error": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+          "status": "404"
+        }
+      },
+      "no_retry": true
+    }
+  ],
+  "lookups_did_not_retrieve_native_classes": true,
+  "original_or_jar_requests": 0,
+  "native_or_jvm_execution": false
+}

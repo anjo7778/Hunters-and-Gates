@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "root_complete_io_materialization_log_reader_and_ready_fill_review",
+  "producer": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0",
+  "template_workflow": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3",
+  "template_spec": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243",
+  "ready_workflow": "a9cebd6010da1a9d30f90f63e31581af48d41855",
+  "ready_spec": "37e4b352d008e4f4d2e2c6436b36b1bd965a23a1",
+  "fill": "Only ready:false→true in exact standalone specification and single workflow embedded copy.",
+  "complete_producer_embedding": true,
+  "original_artifact": 15904527193,
+  "original_archive_bytes": 5964,
+  "original_receipt": "5165dfd510d34b938633a1a782b7fc492aadf83c",
+  "expected_process_log": {
+    "bytes": 3033,
+    "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+    "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"
+  },
+  "findings": [
+    "Fixed failed source-helper run/job/attempt/source/parent/workflow and exact ZIP identity gated before a single no-retry download.",
+    "Saved complete inspection receipt fetched as immutable Git blob and decoded/rehashed before acquisition; original archive receipt bytes must later equal it entirely.",
+    "All original ZIP members receive bounded path/type/CRC/hash handling and postread unchanged checks. Complete original.zip retained90 days.",
+    "Only whole original receipt and distinct3033-byte process log exported raw. No source rerun, original Actions-log request, JVM, acceptance verifier, collector or native task.",
+    "Authorization stays on fixed GitHub API; fresh credential-free approved HTTPS storage request follows exactly one302. Signed URL/token are not printed on errors."
+  ],
+  "limits": {
+    "zip": 134217728,
+    "member": 16777216,
+    "expanded": 536870912,
+    "members": 512,
+    "portable": 4194304,
+    "retention_days": 90
+  },
+  "producer_peer_pending": true,
+  "decoder_peer_pending": true,
+  "actual_acquisition": false,
+  "actual_source_failure_cause": "unknown pending original process log",
+  "static_check_note": "Initial local string slicer expected unnamed upload step and rejected its boundary; adapted to actual named step without changing any source or running any runtime."
+}

@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "windows_native_attack_damage_observer_author_review",
+  "status": "source_frozen_static_checks_pass_pending_independent_peers_and_runtime",
+  "source_manifest": {
+    "size_bytes": 5309,
+    "sha256": "f23574c42d40848237ea3bb24f0f5f5dc049250016b9988ad5e7c663cadad96e",
+    "git_blob": "444d4935744cfcd1b8ab72885d6cf53974f523e9"
+  },
+  "source_map": {
+    "size_bytes": 1667,
+    "sha256": "d26ad89276218f2d3c6d3105303cd569041a608db757102b1285a57da64c8eca",
+    "git_blob": "a01a092679a4c79b6ef84b89479caf266dc3f02f"
+  },
+  "patch": {
+    "size_bytes": 32974,
+    "sha256": "be041de7eeeb0e1b021cdc831aa6ba69630547f55c162d6664666fcecdf492e6",
+    "git_blob": "81c7cbe110bd3a6ec7bc6044d68de480259b5c4f"
+  },
+  "indexed_derivation": {
+    "size_bytes": 31567,
+    "sha256": "7c4837860e222f76d38700a9b9fe06934b82e5c1cb3f080f360b2c6fd07cf5da",
+    "git_blob": "8678cb7eeeac79389f63b62c4bff34f71a5c9e8b"
+  },
+  "checker": {
+    "size_bytes": 3405,
+    "sha256": "651652a23de922a6da04bd6993272e3b1bd92f3847863f8999b88e2269036121",
+    "git_blob": "db8043946c86822adcb360ec087f18a2c940654f"
+  },
+  "preservation": {
+    "four_original_files_restore_exactly": true,
+    "eight_bridge_or_config_substitutions": true,
+    "four_new_files": true,
+    "eleven_full_patch_hunks_restore_exactly": true,
+    "npc_fixture_986d_unchanged": true,
+    "production_and_build_unchanged": true,
+    "original_watch_256_cap_and_first_live_4KiB_report_unchanged": true,
+    "original_collection_8KiB_report_unchanged": true,
+    "original_stage5_4000_bound_unchanged": true,
+    "original_one_time_clear_and_placement_unchanged": true,
+    "incoming_and_Post_original_listener_registration_filters_and_priority_unchanged": true
+  },
+  "native_bindings": {
+    "size_bytes": 7153,
+    "sha256": "4c501b9529fe3bb64898c11200b4f50f507ef3a54bafd80c505f813332049c41",
+    "git_blob": "f965f3b6e1455454c9f64b1233ad9accf64901c5"
+  },
+  "complete_native_methods": {
+    "size_bytes": 67724,
+    "sha256": "d8fc10ddd5db6a9b7579a5a023130665bb6a1300f759c3df94bb6eeaf84fa6bc",
+    "git_blob": "c6bcfa1c886ec22a2efcdef6d07b15e4b638eb55"
+  },
+  "cleanup_delta": {
+    "size_bytes": 1160,
+    "sha256": "8d8c8441d70cd82aad014d8bf4efddb4d68ec1190d2138a69db86d0b45e8802a",
+    "git_blob": "9f44c7fb3f5a40a08356841c97a741702045652a"
+  },
+  "parent_commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "motivation": {
+    "actual_original_log": "8f5070e0f7c6d64439e35fc17a980f063c603b52",
+    "actual_analysis": "e90e25fdc97b683c40625535736b7df4946e55c5",
+    "missing_fact": "Accepted damage by the original helper against the actual blocking target during unchanged phase0; original boss-only counters cannot answer this."
+  },
+  "semantics": {
+    "arm": "Only original Watch.arm, gated by genuine NPC property and new diagnostic opt-in; no new actor/source selection or service lookup.",
+    "target": "Caches only original target getter returns for the exact held body. Each cached identity has its original site/body tick. Native execute callback does not claim its private target argument was captured.",
+    "combat": "Original tickEntity called once with same body. Callback-only execute HEAD and all14 returns preserve native actions/return/exception. First4000 invocation contexts are an inspector cap, not a fixture tick/deadline change.",
+    "hurt": "Original DungeonMobEntity.hurt called once with the same DamageSource and float. Exact original static refuses and super Monster.hurt calls preserve receiver/source/amount, boolean and exceptional outcomes.",
+    "events": "The existing fixture listeners receive the same original event. Observer never cancels or changes it. Incoming canceled is sampled at that listener only. Post.newDamage is retained as the supplied accepted-damage amount, without replacing native method-return semantics.",
+    "linkage": "Post and incoming facts are attached to a hurt record only for identical receiver and DamageSource objects. Other original-body-attributed Post events are retained as separate unmatched summaries; not silently linked.",
+    "nested": "Nested unmatched/capped scopes install an empty mask before native execution; matched nested scopes save/restore their previous context. Unscoped top-level calls allocate no context.",
+    "finally": "Observer-owned cleanup failures are caught separately, preserving native exceptions. Observation errors do not become native failures.",
+    "retention": "First/latest completed action and hurt records among first256 of each, plus first/latest unmatched Post. Call indices may differ from completion order under nesting. No unbounded list or per-tick I/O.",
+    "counters": "native_hurt_calls includes later omissions; hurt return/true/throw counts describe captured calls only. Native execute counts remain counted within retained combat contexts. Event sums/counts describe first256 captured events; omitted events remain explicit.",
+    "cleanup": "Original finish emits one separate HG_NPC_CORE_DAMAGE or explicit UNAVAILABLE marker; original close disarms and drops held references/ThreadLocals. Original reports remain unchanged.",
+    "evidence_limits": "No observed execute/hurt call is not universal absence of all possible attack attempts. Action returns are not damage. Last cached target is not revalidated current state. Missing/capped/unmatched/error facts remain unknown."
+  },
+  "outcomes_the_trace_can_distinguish": [
+    "An actual native DungeonMobEntity.hurt invocation whose original GodDominion.refuses returns true.",
+    "An actual super Monster.hurt false return versus true return, independently of matched original Post damage.",
+    "Positive original Post.newDamage attributed to the exact body/receiver/source during continuing combat.",
+    "Native Society execute entry/return with no matched damage, versus no observed native execute entry inside a complete bounded combat context.",
+    "Damage on a different receiver or from a different DamageSource is explicitly unmatched rather than transferred to the blocking target."
+  ],
+  "deliberately_unchanged": [
+    "Actor selection/admission/custody",
+    "Target/authority/LOS queries and guards",
+    "Native AI/actions/movement/damage/health",
+    "Any invulnerability or removal policy",
+    "Original helper immobilization controls",
+    "Room/reach/bounds",
+    "Clocks/deadlines/poll cadence",
+    "Fixture input or rewards"
+  ],
+  "payload_control": {
+    "kind": "Static fully populated bounded ASCII JSON projection; not Java/Gson execution, native test or all-Unicode worst case. Actual serializer retains the8192-byte refusal fallback.",
+    "projection_bytes": 7919,
+    "projection_max_line": 151,
+    "actual_hard_refusal_bytes": 8192,
+    "actual_line_refusal_chars": 512,
+    "actual_Gson_execution": false
+  },
+  "checks_scope": "Exact V8 source reconstruction, method-site counts, source-pin binding and static payload sizing only; no Java/native/Mixin or behavioral-model test.",
+  "files_readback": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "identity": {
+        "size_bytes": 21464,
+        "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+        "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "identity": {
+        "size_bytes": 75945,
+        "sha256": "8459e74661ace7b2f49b87e9b5bc25b9b81f47fb7246e6e0fbbdee9a166bebbb",
+        "git_blob": "5f9da3bad81599cdb22eedc02c4ca8f818082c45"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "identity": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "identity": {
+        "size_bytes": 1166,
+        "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+        "git_blob": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "identity": {
+        "size_bytes": 17252,
+        "sha256": "6a59da2c6ba2cb984e7cab2fd53ceab0f0fcd3569646a30830f524f1345cfab7",
+        "git_blob": "b0844d2888d8368dca805f6834d5566b3deb6648"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "identity": {
+        "size_bytes": 2653,
+        "sha256": "e62bcdd669d6a62d1ca80f11f0dc2d1755d482a332ad11fbe71b0a7ff8370bf1",
+        "git_blob": "855e0603988d1868ca9dc88269c931f3b04547ca"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "identity": {
+        "size_bytes": 2850,
+        "sha256": "c5ff13a7eee49cf91e38b0ca9f6d57e8aa90a5116fd901def6801871899274fb",
+        "git_blob": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "identity": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      }
+    }
+  ]
+}

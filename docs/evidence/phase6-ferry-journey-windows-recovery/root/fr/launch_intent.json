@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_ferry_report_reader_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-protocol-originals-20261205",
+  "commit": "74fde36f72388070949a17cf5de7d359de0655ab",
+  "tree": "1f7c0bc66d687efe8c698377604ee4331a32c613",
+  "ordered_parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "filled_contract": "d4cae14bcdfb1954a90614e4e33964d8742abacf",
+  "full_plan": "32085e101f00d949148e823bd6390310da3a6c23",
+  "root_proof": "2839687c20aef93e95e44d482f36676347811ab8",
+  "producer_peer": "f4dd1c4077b3b60004f698d9478b4a2ed42a4d91",
+  "decoder_peer": "cf4c2e53f867a2c3876ab80674eb2eb4ecf42a13",
+  "concrete_tree_peer": "bbcb8907abc0c8dbd0ea1999492283d71a5e1e67",
+  "fresh_branch_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "action": "Atomic create new absent branch at exact verified candidate commit",
+  "original_zip": {
+    "id": 15904020160,
+    "budget": 1,
+    "owner": "/root through exact hosted fixed reader",
+    "consumption": "Reserved irreversibly before branch launch; no second request even if reader fails"
+  },
+  "helper_original_job_log": {
+    "owner": "/root",
+    "budget": 1,
+    "requests": 0
+  },
+  "runtime_or_acceptance": "No native rerun, gameplay or acceptance. Original failed job unchanged."
+}

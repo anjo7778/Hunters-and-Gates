@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "exact_windows_damage_receiver_native_observer_registration",
+  "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "tree": "2d489db6512298140b879d2de526a0352372420e",
+  "ordered_parents": [
+    "16af375c51062c35db8e1d863e33569da824efc5"
+  ],
+  "branch": "diagnostic/phase6-windows-core-damage-receiver-20261205",
+  "workflow": ".github/workflows/phase6-windows-core-damage-receiver.yml",
+  "run_id": 47458361666,
+  "job_id": 145477451146,
+  "job_name": "windows-workshop-qualification",
+  "attempt": 1,
+  "event": "push",
+  "state": "queued",
+  "launch_intent": "55a5db9156f9c50a2aa934a34b530f6649a78da7",
+  "launch_readback": "e75d98c9a08136abb47fd26efb8d6a3f5563f9b0",
+  "filled_contract": "8988d6e3d7dd4525014d73c02eb668805c6edf27",
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "scope": "One observed receiver signature correction; full unchanged Windows qualification job. Runtime result pending."
+}

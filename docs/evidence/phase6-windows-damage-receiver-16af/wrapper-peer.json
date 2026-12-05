@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "independent_full_windows_damage_receiver_wrapper_peer",
+  "reviewer": "merge_client_acceptance",
+  "decision": "CLEAR_METADATA_ONLY_WRAPPER_CHANGE",
+  "baseline": {
+    "size_bytes": 8941,
+    "sha256": "cbdd43893ec3b0f745a1cb6350164ad4034b425a82c57c0e6684fb15ea33b3ec",
+    "git_blob": "cfb61960927ffe2abf0fef040e6a79d7929685e1"
+  },
+  "candidate": {
+    "size_bytes": 8944,
+    "sha256": "85610c4a3d6d6a7fac2ec8884b9ba19073aae2219ceea0e075c9e8830d53c4bc",
+    "git_blob": "d26f6befd9c3ec1f8780bd029acc78f83961836c"
+  },
+  "derivation": {
+    "size_bytes": 1338,
+    "sha256": "d0bcd37fdc6ca7e5ed3e13681c9530590703457925a6c2ca018cc9c4a95f4404",
+    "git_blob": "be7cc9fa943754f512471690aca1058f7d4a05c0"
+  },
+  "proof": {
+    "size_bytes": 2636,
+    "sha256": "22f42e5863e302d5c5785268eca831c89d89f107796b09422f1b309f1d5a1d50",
+    "git_blob": "0ba7fa7661b7136720896fee8d0c46981c55928a"
+  },
+  "checker": {
+    "size_bytes": 4418,
+    "sha256": "1dedce6b3a610d115d6562741216d1b24c7f742d65a73b4bbd4887f06cd5cfb6",
+    "git_blob": "2d4bdc0f869b0d1fd1fcfc5198873638e6224533"
+  },
+  "intended_parent": "16af375c51062c35db8e1d863e33569da824efc5",
+  "path": ".github/workflows/phase6-windows-core-damage-receiver.yml",
+  "branch": "diagnostic/phase6-windows-core-damage-receiver-20261205",
+  "facts": [
+    "Exactly three indexed substitutions change display name, exact push branch and noncancelling concurrency group. Complete forward/reverse byte equality is independently proved.",
+    "The complete8658-byte jobs block is byte-identical to the prior reviewed/executed cfb619 wrapper. All13 declared steps,40-minute job, Java resource options, both runtime diagnostic flags, native commands, strict NPC custody verifier, bounded collector, workshop/native/unit checks and artifact retention remain unchanged.",
+    "Existing process success does not bypass either strict verifier. The original16af native NPC launch failed during Mixin application despite a successful process/build step; no acceptance criterion is weakened.",
+    "Only the separate one-parameter source correction is intended. Source semantics are separately covered by its author proof and native peer7a46d04f."
+  ],
+  "limitations": [
+    "No branch creation, runtime, native/Java execution or original endpoint occurred.",
+    "Complete new candidate tree and actual runtime application remain root-owned gates."
+  ]
+}

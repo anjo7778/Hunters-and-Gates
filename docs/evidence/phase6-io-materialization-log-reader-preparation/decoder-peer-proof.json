@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "independent_retained_process_decoder_static_proof",
+  "source": {
+    "size_bytes": 17992,
+    "sha256": "b0f4f18a578067e94c18a6b864971dbb9fe201cd9e595d13644327ec5b2fe955",
+    "git_blob": "cbf2ada6ee726c450eb66020968152fff3a6beab"
+  },
+  "baseline": {
+    "size_bytes": 21546,
+    "sha256": "cdb22a30a8cb18a49fcf934d958cafd695497aa0cf88be987033d66c10a3e7c2",
+    "git_blob": "25f87189bcedcedf9a296b382df525cc876de4d4"
+  },
+  "indexed_derivation": {
+    "size_bytes": 99156,
+    "sha256": "672c3cc30cea1f7d3642b24b5d7ca22408081cee21136f594354182afe88cfcd",
+    "git_blob": "44a85000b3594d6d20b3bdc979f746efd7cc2bec"
+  },
+  "indexed_spans": 19,
+  "whole_forward_reverse": true,
+  "inherited_declaration_blocks": [
+    {
+      "name": "need",
+      "size_bytes": 34,
+      "sha256": "aa4fee999b846863448df44d05976cf3e3fe6a24f362b37bb255381ea4a9ca84",
+      "git_blob": "9cc54c85ee0e0679c8a4cff9ff94091c939c715f"
+    },
+    {
+      "name": "obj",
+      "size_bytes": 73,
+      "sha256": "b42b551c76e17abd99d21f3d418583404594a4d14ea753de31888707120e467c",
+      "git_blob": "b7f788d322360fd53764bdf4a349d4932d49c8ad"
+    },
+    {
+      "name": "keys",
+      "size_bytes": 172,
+      "sha256": "be4358a19d7a7b81b6c42c370978e0be79b02b6cb9aab833768dc450fd05b995",
+      "git_blob": "231597d772a3b4400dc949f3894f02e3664b9ca7"
+    },
+    {
+      "name": "int",
+      "size_bytes": 75,
+      "sha256": "10f5216b2fcdc32691858ba462faf7adf7e5d6141935de41212a89c973b35314",
+      "git_blob": "788a2c61bfc2ce6fdd9f5303e3c19d9f89ac7efc"
+    },
+    {
+      "name": "same",
+      "size_bytes": 329,
+      "sha256": "04fd56923dbde4361bcf6fcccc5aae546333a124ba59cd80f85f9ecf62ee8cf4",
+      "git_blob": "e0a08e2a8d7c6a0d57bf0f4a428a1a737cb2de71"
+    },
+    {
+      "name": "checkId",
+      "size_bytes": 337,
+      "sha256": "33bd475ae2138ffec8710e0765a08922a34a841e815f53bfa32839a659f01ef3",
+      "git_blob": "898b7be17bffad2deeb4ee478183940b92d38eb5"
+    },
+    {
+      "name": "rawFrame",
+      "size_bytes": 297,
+      "sha256": "931d965aef925d2e0f95d47eb690eacf8064fcc5d19a1f628bb653f9522a1607",
+      "git_blob": "d2f55a366dc5cd3c7bb32a6c6ac2aed45c5396ea"
+    },
+    {
+      "name": "validateExpected",
+      "size_bytes": 474,
+      "sha256": "6637dbd6a5ddef08ce5df43a65ef5a1b6ddc3f21e5164a7a0b77fe962f8ce2ea",
+      "git_blob": "477273a47755a888abd2739a94445fd3307b8356"
+    }
+  ],
+  "complete_frame_control_prefix": {
+    "size_bytes": 3745,
+    "sha256": "d09dd9d8072e047dc7c9073fe31329d1caf26a7b6723a88dd2bb5f926515bbbc",
+    "git_blob": "c3978258097287d9da7d87d0b0fbfc3b99ff3562"
+  },
+  "member_inventory_loop": {
+    "size_bytes": 1157,
+    "sha256": "8734643925d3778f1b2bf35e91bd823ae9d249c9e67db99094b4d5350d76061a",
+    "git_blob": "fbbe939a494db673f0b7a1e8f23e91c7946c234a"
+  },
+  "whole_producer_embedding": true,
+  "fixed_spec_equal_in_decoder_workflow_and_producer": true,
+  "canonical_source_workflow": {
+    "size_bytes": 38377,
+    "sha256": "2495a07c97050e4a0f5f09068aed9af83bd35c803927652e2c8071e65fa1a97f",
+    "git_blob": "a596eb034f39539fa8ae9c26e6a443110c35714b"
+  },
+  "saved_original_receipt": {
+    "size_bytes": 17593,
+    "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+    "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+  },
+  "saved_metadata": {
+    "size_bytes": 1950,
+    "sha256": "73699bb017fc9df5a66764f2623739991eba6bbd9bef3fb0658912bbefbc5382",
+    "git_blob": "50037aa95fa73e89bab5a1faa888006f3c350140"
+  },
+  "strict_utility": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "required_complete_outputs": [
+    "inspection.json",
+    "original-source-inspection.json",
+    "dependency-source-materialization.log"
+  ],
+  "maximum_aggregate_payload_bytes": 1069202,
+  "portable_cap_bytes": 4194304,
+  "actual_failed_receipt_and_distinct_log_link": true,
+  "decoder_factory_or_parser_invoked": false,
+  "actual_or_synthetic_log_used": false,
+  "original_endpoint_requested": false,
+  "runtime_or_native_pipeline_executed": false
+}

@@ -1,0 +1,135 @@
+{
+  "status": "passed_exact_source_reconstruction_only",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "base": {
+        "size_bytes": 21231,
+        "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588",
+        "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+      },
+      "output": {
+        "size_bytes": 21464,
+        "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+        "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+      },
+      "hunks": 4,
+      "indexed_full_forward": true,
+      "indexed_full_reverse": true,
+      "unified_full_forward": true,
+      "unified_full_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "base": {
+        "size_bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      },
+      "output": {
+        "size_bytes": 75945,
+        "sha256": "8459e74661ace7b2f49b87e9b5bc25b9b81f47fb7246e6e0fbbdee9a166bebbb",
+        "git_blob": "5f9da3bad81599cdb22eedc02c4ca8f818082c45"
+      },
+      "hunks": 1,
+      "indexed_full_forward": true,
+      "indexed_full_reverse": true,
+      "unified_full_forward": true,
+      "unified_full_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "base": {
+        "size_bytes": 1109,
+        "sha256": "82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23",
+        "git_blob": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+      },
+      "output": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      },
+      "hunks": 1,
+      "indexed_full_forward": true,
+      "indexed_full_reverse": true,
+      "unified_full_forward": true,
+      "unified_full_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "base": {
+        "size_bytes": 1035,
+        "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+        "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      },
+      "output": {
+        "size_bytes": 1166,
+        "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+        "git_blob": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+      },
+      "hunks": 1,
+      "indexed_full_forward": true,
+      "indexed_full_reverse": true,
+      "unified_full_forward": true,
+      "unified_full_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "base": null,
+      "output": {
+        "size_bytes": 17252,
+        "sha256": "6a59da2c6ba2cb984e7cab2fd53ceab0f0fcd3569646a30830f524f1345cfab7",
+        "git_blob": "b0844d2888d8368dca805f6834d5566b3deb6648"
+      },
+      "hunks": 1,
+      "indexed_full_forward": true,
+      "indexed_full_reverse": true,
+      "unified_full_forward": true,
+      "unified_full_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "base": null,
+      "output": {
+        "size_bytes": 2653,
+        "sha256": "e62bcdd669d6a62d1ca80f11f0dc2d1755d482a332ad11fbe71b0a7ff8370bf1",
+        "git_blob": "855e0603988d1868ca9dc88269c931f3b04547ca"
+      },
+      "hunks": 1,
+      "indexed_full_forward": true,
+      "indexed_full_reverse": true,
+      "unified_full_forward": true,
+      "unified_full_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "base": null,
+      "output": {
+        "size_bytes": 2850,
+        "sha256": "c5ff13a7eee49cf91e38b0ca9f6d57e8aa90a5116fd901def6801871899274fb",
+        "git_blob": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+      },
+      "hunks": 1,
+      "indexed_full_forward": true,
+      "indexed_full_reverse": true,
+      "unified_full_forward": true,
+      "unified_full_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "base": null,
+      "output": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      },
+      "hunks": 1,
+      "indexed_full_forward": true,
+      "indexed_full_reverse": true,
+      "unified_full_forward": true,
+      "unified_full_reverse": true
+    }
+  ],
+  "hunks": 11,
+  "scope": "No Java, Mixin, native or behavioral-model execution."
+}

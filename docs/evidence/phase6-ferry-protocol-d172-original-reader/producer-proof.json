@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "fixed_d172_ferry_original_reader_author_proof",
+  "status": "passed_exact_source_binding_and_reversal_only",
+  "script": {
+    "size_bytes": 27565,
+    "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+    "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+  },
+  "workflow": {
+    "size_bytes": 35702,
+    "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+    "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+  },
+  "spec": {
+    "size_bytes": 1581,
+    "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+    "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+  },
+  "script_spans": 11,
+  "workflow_spans": 10,
+  "full_forward_reverse": true,
+  "spec_fields_reversed": 15,
+  "exact_script_spec_embedding": true,
+  "complete_unchanged_functions": [
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "api",
+    "validate_spec",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "capture_binding",
+    "export_frames"
+  ],
+  "canonical_source_closure": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "bytes": 125008,
+      "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+      "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "bytes": 1556,
+      "sha256": "7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154",
+      "git_blob": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-protocol-observation.yml",
+      "bytes": 2734,
+      "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+      "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "bytes": 42965,
+      "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+      "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "bytes": 8083,
+      "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+      "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+      "actual_source_tuple_matches": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "bytes": 2703,
+      "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+      "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "actual_source_tuple_matches": true
+    }
+  ],
+  "actual_metadata": {
+    "terminal": {
+      "size_bytes": 17628,
+      "sha256": "c511cc7dee80c21f502be057656562d1500dc5693405d5a15cfb069895a8e0c4",
+      "git_blob": "3e2b960baf72d64c8b4b389ee5db9d21d04b1276"
+    },
+    "artifact": {
+      "size_bytes": 1292,
+      "sha256": "96cc571420214b399c3d5073321c44a56b51a74e83a2798fdf037e58d9247248",
+      "git_blob": "8e3a254bbbd3a2d623908f7437332e2f4f8f0630"
+    },
+    "custody": {
+      "size_bytes": 782,
+      "sha256": "522e1485f6d14b11403bd3181b0c884fbc2f1ce305e9ca0ef953688ede1ed828",
+      "git_blob": "292b301a53f4434cec58c60ce7c9e855fd0914fe"
+    }
+  },
+  "actual_source": {
+    "commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+    "tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+    "sole_parent": "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  },
+  "separate_original_process_step7_success_and_strict_step8_failure": true,
+  "whole_original_report_lossless_gzip": true,
+  "whole_existing_observer_section_not_truncated": true,
+  "derived_data_explicitly_not_archive_original": true,
+  "ready": false,
+  "archive_limits": {
+    "zip": 134217728,
+    "member": 16777216,
+    "expanded": 536870912,
+    "members": 512
+  },
+  "portable_payload_limit": 4194304,
+  "original_requests": 0,
+  "scope": "Static V8 byte/source/metadata comparisons only. No accepted or synthetic log, Python/Gradle/JVM/native run, original endpoint, ref or archive acquisition."
+}

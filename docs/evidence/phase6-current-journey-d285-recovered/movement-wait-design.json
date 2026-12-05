@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "read_only_current_air_movement_chunk_wait_attribution_design",
+  "status": "DESIGN_ONLY_PENDING_RECOVERED_EXACT_NATIVE_SOURCES",
+  "original": {
+    "source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "report": "8c704eabf659c467dd6ead40dc7b85d672aeb5c2",
+    "watchdog": "40750aa970a28c0c690deeb83984e9af93166ca1",
+    "analysis": "29c99e8c98bbc588a8073615093dc540b64499fa"
+  },
+  "established_boundary": [
+    "The actual total watchdog expired at4500006/4500000ms on checkpoint7680m, whose own elapsed time was49041/240000ms. This does not identify a failed per-step deadline.",
+    "The sampled original server stack is handleMovePlayer→Entity.move/setPos/setPosRaw→Level.getChunk→ServerChunkCache.getChunk→managedBlock, executed from TickTask/runAllTasks during waitUntilNextTick. That instant is outside tickServer timing.",
+    "Existing ModernSlowTickObservation only publishes active tickServer tokens and requires that frame in its sampled stack. Enabling its existing flag alone would not attribute this observed wait.",
+    "A simultaneous worker executes noise-height work under VillageUtilityStructureInjector. No original requested chunk coordinates, required status, create flag, selected future or dependency token ties that worker to the waiting movement call."
+  ],
+  "first_source_read_questions": [
+    {
+      "source": "ServerGamePacketListenerImpl.java",
+      "question": "Identify the exact original same-thread handoff, listener player reference, packet movement branches, native move invocation and all normal/exceptional exits. Do not guess a wrapper descriptor or capture before an off-thread handoff."
+    },
+    {
+      "source": "Entity.java and Level.java",
+      "question": "Determine which original setPosRaw branch requested the chunk, the exact position-to-chunk calculation, and the original level/chunk operands. A raw packet coordinate is not assumed to be the resulting native target."
+    },
+    {
+      "source": "ServerChunkCache.java",
+      "question": "Identify the exact requested x/z, ChunkStatus, create/required flag and the already selected future/predicate/result call consumed by managedBlock. Distinguish a newly scheduled request from waiting on an existing request, using original native values."
+    },
+    {
+      "source": "MinecraftServer.java and exact producer dependencies",
+      "question": "Confirm waitUntilNextTick task draining and whether an existing scheduling/producer call exposes a stable future/request relationship. Coordinates or concurrent timing alone are insufficient to join a worker."
+    }
+  ],
+  "minimal_observation_if_sources_support_it": {
+    "gate": "Separate explicit test-only opt-in on the genuine modern journey fixture, restricted to its already-held exact ServerPlayer/listener, server thread and active AIR leg. Ordinary production and all other players remain outside scope.",
+    "actor_arm": "Use an existing server-side fixture boundary that already holds the authoritative player object. Do not rediscover it through a new player/world query. Bind session and original object reference; a replacement object must not inherit the context.",
+    "movement_context": "At the original server-thread movement handling boundary, retain only a scalar sequence, monotonic entry time, known leg/session and already-held actor context. Forward the original packet/method exactly once. Record normal return or exception in finally; restore nested contexts.",
+    "request_context": "Only while that exact movement context is active, capture the actual original chunk-request arguments at an existing call. Record request sequence, requested x/z, required status, original create flag, original level identity and entry/return timing. No extra getChunk/getHeight/getBlockState/holder query is allowed.",
+    "future_link": "If the recovered implementation exposes the actual future already returned to the waiter, retain a bounded identity token only for that original object and record already-executed completion/predicate/result values. Do not add a future join/get/poll/callback to manufacture a relationship. If no safe original-call binding exists, report future linkage unavailable.",
+    "active_wait_samples": "Adapt the existing bounded sampler architecture to a separate movement/request token category. Preserve its race checks before/after stack retrieval, explicit omissions and measured observer cost. Do not relabel these samples as active tickServer work.",
+    "retained_data": "Prefer O(1) counters and scalar active tokens; no per-packet JSON/log writes. Reuse the existing finite sampling pattern (four session slots,64 stack requests,first4/latest12 samples,64-frame/4096-character stack text bounds). Any final implementation must retain a separate hard serialized cap and explicit unavailability rather than increase an existing acceptance limit.",
+    "output": "Copy retained scalar/value snapshots into the existing15-second running report and terminal report only. Each snapshot needs its own monotonic capture time/current-active/completed flags. The watchdog continues using the last published report; do not claim its later timestamp makes cached values simultaneous.",
+    "cleanup": "Use the existing passed/failed/abandon boundary to disarm, clear held actor/future/thread references and stop only the observer daemon without joining. Native returns, exceptions, clocks, total/leg deadlines, controls, tickets, chunk requests, geometry and custody remain unchanged."
+  },
+  "attribution_rules": [
+    "The duration of a returned chunk call measures that original call; one sampled stack measures only that instant.",
+    "An active request captured at watchdog time remains incomplete until an actual native return is observed. Do not fabricate its completion or total lifetime.",
+    "Player packet→chunk wait can be proved by the scoped original call chain. Chunk wait→worker producer requires an additional observed same-request/future dependency chain; same coordinates, names or simultaneous stacks alone do not prove it.",
+    "Keep movement-packet timing separate from existing tickServer/transport metrics and whole-fixture phase budgets. Do not sum nested durations or transfer the older Presence.isDry cause.",
+    "No production fix or additional diagnostic implementation is approved by this design. The next concrete decision follows the exact recovered source and the existing acceptance constraints."
+  ],
+  "implementation": null,
+  "native_validation": null,
+  "ref_action": null
+}

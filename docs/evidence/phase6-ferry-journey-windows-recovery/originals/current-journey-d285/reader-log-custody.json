@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "single_original_current_journey_reader_log_custody",
+  "owner": "/root",
+  "run_id": 47449311193,
+  "job_id": 145446718519,
+  "commit": "c53a43a1faedceb896eb6db092303a2284d92d98",
+  "terminal_metadata": "fa3c552449c47e7cb9bf97702aa18f88dbe74ee3",
+  "intent": "26313526d57bf722a40005f65a82c9dac4049400",
+  "consumed_marker": "21c1de438dadbac0a810d4c0e9d222953679d203",
+  "original_endpoint_requests": 1,
+  "retry_forbidden": true,
+  "outcome": {
+    "state": "present",
+    "git_blob": "8f495be02686a4f29dc18c8c54537d2f8738b00f",
+    "bytes": 567204,
+    "sha256": "fb1ac39c74ce45716c4fbae4842c34fecd93e33a269b619bf83ea3889681f9fe",
+    "saved_before_analysis": true,
+    "complete_saved_readback_exact": true,
+    "chunk_reconstruction_proof": null
+  }
+}

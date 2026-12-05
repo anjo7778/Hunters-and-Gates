@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "narrow_observer_cleanup_exception_isolation",
+  "base": {
+    "size_bytes": 17190,
+    "sha256": "6ec9a9aa185f8575abab342c60fe608275b3b77be0a1b69f54989956883e8902",
+    "git_blob": "a7605a72be4d43d7448691cf08b17c2b70ac7767"
+  },
+  "output": {
+    "size_bytes": 17252,
+    "sha256": "6a59da2c6ba2cb984e7cab2fd53ceab0f0fcd3569646a30830f524f1345cfab7",
+    "git_blob": "b0844d2888d8368dca805f6834d5566b3deb6648"
+  },
+  "edits": [
+    {
+      "old": "finally{if(COMBAT.get()==call){if(call.prior==null)COMBAT.remove();else COMBAT.set(call.prior);}}",
+      "new": "finally{try{if(COMBAT.get()==call){if(call.prior==null)COMBAT.remove();else COMBAT.set(call.prior);}}catch(Throwable ignored){}}"
+    },
+    {
+      "old": "finally{if(HURT.get()==call){if(call.prior==null)HURT.remove();else HURT.set(call.prior);}}",
+      "new": "finally{try{if(HURT.get()==call){if(call.prior==null)HURT.remove();else HURT.set(call.prior);}}catch(Throwable ignored){}}"
+    }
+  ],
+  "scope": "Only two observer-owned ThreadLocal cleanup finally blocks gain catch(Throwable); original calls/returns/exceptions and all captures/caps remain unchanged."
+}

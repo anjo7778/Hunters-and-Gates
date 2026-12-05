@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "immutable_preparation_tree_elements",
+  "scope": "Source-only recovery preparation; no runtime or acquisition result.",
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f14464da4f70bde39bd27b2c2f48c9532f9cf66b"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/inspect_pinned_io_sources.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf1d7974910defa319d4d0390c1ddf09f350cb4c"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9acbd5442101df056cc3629d444b02cb95113d6e"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/pending-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d00c3a137352187378ee7e079d1c091010aded1"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/producer-static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f047ef88e573550e211f0d41c62f180f14696f09"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/decode_io_sources.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56609fff6b72ed70a388f75585a99b8aa9c52c73"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/decoder-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a03883a9acd57686d5ccb0e62dfd5828259949b3"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/decoder-static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7055f18018d8d47f9416fbf50465733cac895f8a"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/check_decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ffb519a57670a8e02dc898eef2bc33e5e90ce95"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd1f113936695db658e4615684a030734860df03"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/materialization-api-scope.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "782c3cebb8f7d7f6f579d49e65221871d110c301"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/independent-producer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abeab18c10abe7ef8c211b9161e564ba61858c60"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/independent-producer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00c9f3a5e303f5562912aeb6d253f8960e05bc64"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/saved-custody-search.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f"
+    }
+  ]
+}

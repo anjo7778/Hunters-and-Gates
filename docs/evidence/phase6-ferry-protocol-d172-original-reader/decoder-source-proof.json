@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "kind": "d172_ferry_protocol_decoder_static_source_proof",
+  "status": "passed_exact_source_checks_only",
+  "baseline": {
+    "size_bytes": 24334,
+    "sha256": "ccb4300d3fa0731b1d624d599910b2e6be11c0a7a2c22a2df26a677d8e1268a7",
+    "git_blob": "e358f5312531ae55e4c64d5bbf40e4b9d54e81b7"
+  },
+  "decoder": {
+    "size_bytes": 28854,
+    "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+    "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+  },
+  "producer": {
+    "size_bytes": 27565,
+    "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+    "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+  },
+  "workflow": {
+    "size_bytes": 35702,
+    "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+    "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+  },
+  "spec": {
+    "size_bytes": 1581,
+    "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+    "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+  },
+  "indexed_spans": 17,
+  "full_forward_exact": true,
+  "full_reverse_exact": true,
+  "unchanged_complete_named_functions": [
+    {
+      "name": "need",
+      "size_bytes": 35,
+      "sha256": "19b2c25b43609d2c240b8b18826705f632dee9427fb4ba94712a1aaa119b13b2",
+      "git_blob": "3fc407b6d09b5632290b7f75801db162c5bf19f0"
+    },
+    {
+      "name": "obj",
+      "size_bytes": 74,
+      "sha256": "41d23a8aaf75362d8d68ec853abd7feaabddf9d6c9f31ffbf6873576b91cf4ae",
+      "git_blob": "7b78ecf6d8a064acbe6032d388a7ea8bf8ac0929"
+    },
+    {
+      "name": "keys",
+      "size_bytes": 173,
+      "sha256": "6e2a9fa49d4634e5f9876478cefcb6a3a5bbec1f787cb5de34fe35f8ffaa637e",
+      "git_blob": "62960e88e48467dc30ecd8a39293c16f731b8ae9"
+    },
+    {
+      "name": "int",
+      "size_bytes": 76,
+      "sha256": "0e21a7ea25c5af8ee4a9c9230970e78334c16b41e0eed3eca37d36ef17062347",
+      "git_blob": "76451ef568f17bb73f0b7cd216c697c5059f6b35"
+    },
+    {
+      "name": "same",
+      "size_bytes": 330,
+      "sha256": "c3436cde9c60f3037f5de2132080be317a9f108c3d140b1ecf1295246bf7e411",
+      "git_blob": "66ee3e4a567301828a040f705bd1447a20efea28"
+    },
+    {
+      "name": "checkId",
+      "size_bytes": 420,
+      "sha256": "fb33cdc66b0fba2557a7d41e6ecb01166922bcfada8078f9e79b725c17ebcfd1",
+      "git_blob": "ca61103a5cf1d0b3a6bc844ae47e39885dd1644b"
+    },
+    {
+      "name": "rawFrame",
+      "size_bytes": 298,
+      "sha256": "c37463473c1eed3d925a024402cdff37fb59346cbb3bc3b61c6ad49f3c8ceda4",
+      "git_blob": "10fbef06f357c3679d3f331183668fad668814a6"
+    },
+    {
+      "name": "pngFacts",
+      "size_bytes": 325,
+      "sha256": "939380b72bb2124961a825b9017a3edda2f053857596bd9312bd888643539e69",
+      "git_blob": "2f66bfc2e50d998ab692516357ca8879024b3358"
+    },
+    {
+      "name": "validateExpected",
+      "size_bytes": 475,
+      "sha256": "e6e6a6ad3471bfaa3e59f27351e1801488451dce4740f19779ce18d99d20818c",
+      "git_blob": "5c70be967e2da27972cdfa8c63fa2b2fb7856c55"
+    },
+    {
+      "name": "reportBytesFromFrame",
+      "size_bytes": 380,
+      "sha256": "8df0b124668d445ce3158fff8cb2c8fc3d989ee65724332ca006a51a0b8c5c22",
+      "git_blob": "60a03ce23d6867b9e02430be34a93bee920bc808"
+    },
+    {
+      "name": "replayCaptureBinding",
+      "size_bytes": 2176,
+      "sha256": "21fdcab7036ebc4468171a0c30f41390d3df14ed0c65bd36abb8c9ec955c0f09",
+      "git_blob": "47bff309e5ef0c85072dcb82644454cd525140d4"
+    }
+  ],
+  "framing_control_flow": {
+    "size_bytes": 3154,
+    "sha256": "fef3d277cfd0b924b0c6191835a63df203f682abe44b20914cb5adacb24c3b8f",
+    "git_blob": "d5b27f231271e394220e6070a464ce9c70ff9532"
+  },
+  "limits_unchanged": true,
+  "fixed_spec_exact": true,
+  "canonical_count": 12,
+  "only_original_report_and_whole_derived_section": true,
+  "explicit_derived_bound_and_compressed_omissions": true,
+  "whole_value_replay_against_original_available_only": true,
+  "embedded_producer_exact": true,
+  "factory_invocations": 0,
+  "accepted_or_synthetic_log_parses": 0,
+  "original_requests": 0,
+  "native_execution": false,
+  "scope": "Static source comparisons only. Actual helper execution, decoding of its saved original log, gzip integrity and report content remain future evidence. No native or release acceptance."
+}

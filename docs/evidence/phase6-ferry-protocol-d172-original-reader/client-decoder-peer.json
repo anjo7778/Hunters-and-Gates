@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "independent_d172_ferry_whole_report_decoder_review",
+  "reviewer": "merge_client_acceptance",
+  "decision": "CLEAR_STATIC_PAIRED_DECODER_SCOPE",
+  "inputs": {
+    "decoder": {
+      "size_bytes": 28854,
+      "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+      "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+    },
+    "producer": {
+      "size_bytes": 27565,
+      "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+      "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+    },
+    "workflow": {
+      "size_bytes": 35702,
+      "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+      "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+    },
+    "spec": {
+      "size_bytes": 1581,
+      "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+      "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+    },
+    "baseline_decoder": {
+      "size_bytes": 24334,
+      "sha256": "ccb4300d3fa0731b1d624d599910b2e6be11c0a7a2c22a2df26a677d8e1268a7",
+      "git_blob": "e358f5312531ae55e4c64d5bbf40e4b9d54e81b7"
+    },
+    "derivation": {
+      "size_bytes": 21032,
+      "sha256": "0fb993393895d4f448e94d0b8159f589b318ac0b1aefeb0b2414df645f7d23f6",
+      "git_blob": "c577f35f5d9a9776065038ebe16c8795c9918e95"
+    }
+  },
+  "proof": {
+    "size_bytes": 6827,
+    "sha256": "550caebd8181d16871f70d70ed94fd16e4f6b7ec2b5d899cf342367e14582e56",
+    "git_blob": "88d79cb582d7b3c0b8c8424336aaf938e81e88c5"
+  },
+  "checker": {
+    "size_bytes": 5580,
+    "sha256": "eeb6d55d6575e2b3b46065633628eb0ddc99e3769958775eceee24aba8753c4a",
+    "git_blob": "a709cf1e71fbeebe1a8b4ac108cb6cc6f9c047a7"
+  },
+  "scope": "Independent full decoder source read, paired producer report/derived-section/framing contract, exact reconstruction/embedding, and saved original metadata/source identities. Native peer separately owns complete producer/ZIP custody review.",
+  "verified": [
+    "All17 indexed edits reproduce exact76a3 from e358 and reverse to the complete original baseline. Eleven complete inherited functions and the entire3781-byte parsing/control prefix before its result object remain byte-identical. The strict utility/gzip implementations and all existing limits are unchanged.",
+    "Complete embedded Python equals025612. The workflow and decoder fixed specs exactly equal21ac. All12 canonical Git identities agree with the producer; seven prior full identities are unchanged, and five changed/new source leaves were independently fetched and rehashed for exact byte count, SHA256 and Git identity.",
+    "The fixed original is the D172 push head, not a PR merge. Saved terminal3e2b and artifact8e3a independently match exact source/tree/event/branch/workflow/run/attempt/job/failure and artifact15904020160/173761B/SHA42d01c. The pending spec remains ready=false; decoder accepts only its exact filled ready=true form plus caller-supplied actual helper/log identities.",
+    "Only inspection.json, original-result.json.gz and derived-protocol-sections.json.gz are valid portable frame names. Conditional missing/individual-bound/compressed-bound rows and aggregate omission markers are accounted for in the exact producer order. Duplicates, unknown markers, missing END, truncation, mismatched identities and noncanonical base64 remain fail-closed.",
+    "An optional BOM is accepted only directly before an anchored Actions timestamp. It is never removed from a base64 payload. Complete saved-log and every framed payload byte count/SHA256/Git identity must match.",
+    "Both compressed exports retain distinct payload and uncompressed identities. Frame headers enforce the16MiB uncompressed ceiling before the ordinary parse path invokes unchanged gzip32; the returned byte identities are checked again. Derived-document and compressed-size refusal branches remain explicit rather than attempting oversized decompression.",
+    "The original result is authoritative raw archive data. The protocol export is a separately labelled derived JSON document bound to that exact original report identity. Its wrapper contains the entire native_rail_protocol_observation value, not a selected event or field projection.",
+    "When original and derived documents both parse strictly, replay checks exact section presence and the entire recursive value. Null, missing and parser-unavailable states remain distinct. Snapshot timestamps, closed/current flags, event drops, errors, caps and fallback fields are neither rewritten nor filtered.",
+    "Strict UTF-8/JSON refusal preserves verified original bytes and reports parsing unavailable. It does not introduce a permissive conversion, infer no native calls, or grant acceptance. An omitted derived document does not erase the complete original report if that report was transported.",
+    "ZIP CRC/member/posthash/source claims remain explicitly hosted receipts. This decoder does not possess or independently reacquire the full ZIP. It selects no PNG payload and its inherited PNG helpers are unreachable through the fixed selected-export list."
+  ],
+  "actual_step_scope": {
+    "native_process_step7": "success",
+    "strict_acceptance_step8": "failure",
+    "basis": "Independently fetched/rehashed saved terminal3e2b. The producer retains original_steps; the decoder does not add a separate step-status gate. Neither a successful process nor a successful reader is native acceptance."
+  },
+  "limits": {
+    "saved_log": 16777216,
+    "log_lines": 150000,
+    "header_chars": 16384,
+    "payload_aggregate": 4194304,
+    "receipt": 1048576,
+    "uncompressed_report_or_derived_document": 16777216,
+    "original_zip": 134217728,
+    "original_member": 16777216,
+    "original_expanded": 536870912,
+    "original_members": 512
+  },
+  "dependencies": {
+    "strict_utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "git_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "gzip_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f"
+  },
+  "remaining_boundaries": [
+    "No decoder factory, actual/synthetic hosted log, decompression, Java/native code or original endpoint was executed during this peer.",
+    "Helper commit/run/job/terminal status and original-log custody must be independently bound by root. Numeric helper job IDs are not encoded in original artifact frames.",
+    "The future actual report may contain omitted, stale, capped, absent or unparseable evidence; no content outcome is asserted before recovery.",
+    "Root remains owner of ready fill, full-tree review, single acquisition, retained ZIP custody and subsequent interpretation. No refs or canonical source were changed."
+  ],
+  "material_findings": []
+}

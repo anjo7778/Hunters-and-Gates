@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "current_journey_recovered_budget_and_progress_arithmetic",
+  "source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "watchdog": {
+    "reason": "total",
+    "step_sequence": 967,
+    "step_elapsed_ms": 49041,
+    "total_elapsed_ms": 4500006,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 4500000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries"
+  },
+  "global_budget_remaining_on_current_step_entry_ms": 49035,
+  "original_log_wall_phase_spans": [
+    {
+      "name": "international_train",
+      "first_line": 3761,
+      "last_line": 4930,
+      "first_time": "2026-12-04T22:08:15.0559805Z",
+      "last_time": "2026-12-04T22:15:14.9606935Z",
+      "wall_seconds": 419.904713,
+      "scope": "Original log wall timestamps; serial stage arming establishes preceding completion."
+    },
+    {
+      "name": "return_train",
+      "first_line": 4932,
+      "last_line": 6099,
+      "first_time": "2026-12-04T22:15:15.0572438Z",
+      "last_time": "2026-12-04T22:25:25.6561310Z",
+      "wall_seconds": 610.5988872,
+      "scope": "Original log wall timestamps; serial stage arming establishes preceding completion."
+    },
+    {
+      "name": "metro_transfer",
+      "first_line": 6101,
+      "last_line": 9346,
+      "first_time": "2026-12-04T22:25:25.7559623Z",
+      "last_time": "2026-12-04T22:52:00.0560006Z",
+      "wall_seconds": 1594.3000383,
+      "scope": "Original log wall timestamps; serial stage arming establishes preceding completion."
+    },
+    {
+      "name": "passenger_flight_to_timeout",
+      "first_line": 9348,
+      "first_time": "2026-12-04T22:52:00.2592915Z",
+      "last_time": "2026-12-04T23:06:48.925243961Z",
+      "wall_seconds": 888.665952461,
+      "scope": "Log stage arming to watchdog dump timestamp; includes preparation/boarding and incomplete in-flight movement."
+    }
+  ],
+  "flight_selection_to_boarded_view_seconds": 119.1966728,
+  "flight_boarded_view_to_watchdog_seconds": 769.469279661,
+  "monotonic_memory_bounds": {
+    "source": "elapsed_seconds is floor((sampleMemory.nanoTime-started)/1e9); comparisons are at those samples, not exact phase-entry times",
+    "first_flight_sample": {
+      "step": "explore only passenger_flight endpoint footprints",
+      "gc_millis": 20791,
+      "heap_used_bytes": 3362533600,
+      "heap_max_bytes": 8589934592,
+      "heap_committed_bytes": 7293894656,
+      "gc_collections": 565,
+      "elapsed_seconds": 3616
+    },
+    "first_moving_capture_sample": {
+      "step": "passenger_flight_leg1_moving screenshot captured",
+      "gc_millis": 21304,
+      "heap_used_bytes": 3732930560,
+      "heap_max_bytes": 8589934592,
+      "heap_committed_bytes": 7293894656,
+      "gc_collections": 577,
+      "elapsed_seconds": 3736
+    },
+    "last_sample": {
+      "step": "passenger_flight leg 1 native movement checkpoint 7680m",
+      "gc_millis": 37747,
+      "heap_used_bytes": 7348702976,
+      "heap_max_bytes": 8589934592,
+      "heap_committed_bytes": 8589934592,
+      "gc_collections": 917,
+      "elapsed_seconds": 4488
+    },
+    "global_remaining_upper_seconds_first_flight_sample": 884,
+    "global_remaining_upper_seconds_moving_sample": 764,
+    "global_remaining_upper_seconds_last_sample": 12
+  },
+  "air_observations": {
+    "count": 33,
+    "report_retained": 32,
+    "all32_equal_log": true,
+    "first_line": 9629,
+    "last_line": 9896,
+    "first_at": "2026-12-04T22:54:00.289597273Z",
+    "last_at": "2026-12-04T23:06:23.771340251Z",
+    "wall_seconds": 743.481742978,
+    "server_game_ticks": 2229,
+    "native_ms": 111450,
+    "game_ticks_per_wall_second": 2.9980561339297838,
+    "last_travelled_metres": 7648.543973767396,
+    "checkpoint_pending_metres": 7680,
+    "last_completed_checkpoint_metres": 7424,
+    "remaining_to_pending_from_last_accepted_distance_metres": 31.456026232604017,
+    "scope": "Raw diagnostic rows precede observePassenger acceptance; travelled_metres is the last accepted accumulated value. No projection of arrival time or remaining itinerary sufficiency."
+  },
+  "gc_recorded_time": {
+    "whole_jvm_cumulative_last_ms": 37747,
+    "moving_sample_to_last_delta_ms": 16443,
+    "moving_sample_to_last_elapsed_seconds": 752,
+    "scope": "GC MXBean collection-time sums, not total allocation/CPU cost, addon cost, or a no-memory-pressure proof."
+  },
+  "crosschecks": {
+    "complete_runtime_memory_native_wait_values_equal_raw_report": true,
+    "retained32_movement_values_equal_original33_log": true
+  }
+}

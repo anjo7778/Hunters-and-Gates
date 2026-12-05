@@ -1,0 +1,110 @@
+[
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "10767f62174fdbd0dbc54c9f49697e207ccfd7f9"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e9c2a9f02f5759fa10ce4aa3b0641176d1e799b2"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/original-literal-evidence.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "880b3e291decd069c5c88628affafb05ad95818d"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "34c63c8b8e51d41d185369f519ca26c8163ada5f"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/candidate/NativeSocietyCoreDamageObservationGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5a8edbf6afb883758439fd82180f24b4938ef502"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bf39458276b506780cb419ef6d68128b0709629e"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/indexed-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6afc62e9fa3f0dd7c30afb0a156b25263dd5fdf0"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/source-map.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2af5b3804d1d35b010f01274649edf3cbb523f18"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0ba7fa7661b7136720896fee8d0c46981c55928a"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/check-preservation.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2d4bdc0f869b0d1fd1fcfc5198873638e6224533"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/wrapper-peer.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a575f3364e06c6b13c2a9274090f8f36085a3ec3"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/native-source-peer.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7a46d04f912aaec04b56fa147cc553c6f8767b8f"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/native-source-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a8cdbf48ded109902dce4497031ebd1b3251b0e0"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/native-source-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1c99f69b5cf6f678e65fa1984d3aa244ad89916d"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/original-terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b99d2af48f02181cd6415c12d85779243b574b3f"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/original-log-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b669c80ce1e54a5f8f4da21e11d5183760ff94f9"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/candidate/phase6-windows-core-damage-receiver.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d26f6befd9c3ec1f8780bd029acc78f83961836c"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-damage-receiver-16af/wrapper-indexed-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "be7cc9fa943754f512471690aca1058f7d4a05c0"
+  }
+]

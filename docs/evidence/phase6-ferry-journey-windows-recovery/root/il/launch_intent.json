@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "fixed_retained_io_process_log_reader_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-io-materialization-log-inspection-20261205",
+  "commit": "90e726976d72392ed4451da12c4b8c9101cebb01",
+  "tree": "046b44ed3decc616b3c31542a25fdde9fd255806",
+  "ordered_parents": [
+    "546d67750c45dfd7a026a24b5f53415f664241dd"
+  ],
+  "filled_contract": "7a351fb83f9ca1c797a7a0e280ed522ac9ac7c27",
+  "full_plan": "a5bca6180cc56e37cfb4edf0915d66b1041473c8",
+  "root_tree_proof": "8f14bbf5da1c49d567625f68a474d476fb92c30b",
+  "tree_peer": "babc1a9601016a11c45cdb9e750adb55e779e8bb",
+  "producer_peer": "8235d870e6ac5af5da2807343a04707e47f559d2",
+  "decoder_peer": "753ea129e08e9e4b21e053b403a41efc801f16de",
+  "fresh_original_binding": "4ad3808e89347fcd47ff28e329094a2ef5400ccb",
+  "fresh_branch_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "action": "Atomic absent branch creation at exact reviewed candidate",
+  "original_zip": {
+    "id": 15904527193,
+    "budget": 1,
+    "owner": "/root through exact hosted reader",
+    "committed_before_launch": true,
+    "no_retry": true
+  },
+  "helper_original_log": {
+    "owner": "/root",
+    "budget": 1,
+    "requests": 0
+  },
+  "scope": "Recover the distinct3033-byte process log; no dependency/native rerun or original source Actions-log retry."
+}

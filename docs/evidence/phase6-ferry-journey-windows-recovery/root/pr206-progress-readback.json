@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "phase6_progress_pr_body_exact_readback",
+  "intent": "81e1f1cba392c2ceb883036b554ef6ac787e8cb8",
+  "pr": 206,
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "new_body": "82fbda11f6536b3a41370587ac3cd30daf12111b",
+  "body_readback_exact": true,
+  "preserved_suffix_exact": true,
+  "original_submission_characters": 6179
+}

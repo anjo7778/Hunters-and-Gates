@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "root_actual_d172_ferry_original_report_recovery",
+  "helper": {
+    "commit": "74fde36f72388070949a17cf5de7d359de0655ab",
+    "tree": "1f7c0bc66d687efe8c698377604ee4331a32c613",
+    "parents": [
+      "d17238bbd54c6a75834b05249d135f6175f77d0e"
+    ],
+    "run_id": 47457466365,
+    "job_id": 145474443221,
+    "attempt": 1,
+    "terminal": "5bf90627c8b10fbe6cd7c3194618bef7255808be"
+  },
+  "complete_helper_log": "18c5712b7fb270559ae9bd4262c96dad86c2bf19",
+  "log_custody": "b3d4d7e1cb63bbda9eba0b583557c60f66b04a8a",
+  "decoder": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b",
+  "decoder_peer": "cf4c2e53f867a2c3876ab80674eb2eb4ecf42a13",
+  "ready_spec": "519aefbe9796dfd9e302bf614deaca5d4353f80c",
+  "original_artifact_id": 15904020160,
+  "single_original_budget": 1,
+  "artifact_budget_marker": "f3ccd3999143275a6cf2dc73f5d788405f28cb0d",
+  "files": [
+    {
+      "name": "inspection.json",
+      "bytes": 15077,
+      "sha256": "54d0115e37fdbf8f08974bd402d6bb2c4cb94e19a0cf8a4cf883ee1dc00252c5",
+      "git_blob": "c916da9f6d8714e8d133d239650f371509c2b66c",
+      "encoding": "utf-8",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "name": "original-result.json.gz",
+      "bytes": 13160,
+      "sha256": "8f4a7c4977bf59d238475a207cbfad167f10028b0eb86b91ad8299505fb105ad",
+      "git_blob": "e728ad1c9bc444bee2832ea6f90cc816aab6419a",
+      "encoding": "base64",
+      "binary_create_returned_exact_git_sha": true,
+      "binary_direct_readback": false,
+      "lossless_base64_blob": "a7b951efe9e02105b504d1cc0ade54d52e82e9c4",
+      "lossless_copy_complete_readback_and_original_rehash": true
+    },
+    {
+      "name": "derived-protocol-sections.json.gz",
+      "bytes": 4140,
+      "sha256": "a8705f22796081f452a78af3411d5d0482282b6426df2d86a9f1ea275926fb77",
+      "git_blob": "1acd92f90de7d4778baf4f016e76caa4f00a3df7",
+      "encoding": "base64",
+      "binary_create_returned_exact_git_sha": true,
+      "binary_direct_readback": false,
+      "lossless_base64_blob": "2232ffdce0769d72301f2dcff864a9d4ef0c6aba",
+      "lossless_copy_complete_readback_and_original_rehash": true
+    },
+    {
+      "name": "original-result.json",
+      "bytes": 126075,
+      "sha256": "3924aa2782b0d52ba7301c5929baebd050b9d0a308489d67a6529b6de6cec94b",
+      "git_blob": "c58fa852e3ba6a8fbd7f38257a61ff06aac4f57e",
+      "encoding": "utf-8",
+      "complete_saved_readback_exact": true
+    },
+    {
+      "name": "derived-protocol-sections.json",
+      "bytes": 31952,
+      "sha256": "3f9f8291b01d23871c1d8d38903978962c2d3643ec73fccb71ab127e921285e8",
+      "git_blob": "f356594bdf104c43a01e6fc6e583ef86ae51b3a3",
+      "encoding": "utf-8",
+      "complete_saved_readback_exact": true
+    }
+  ],
+  "omissions": [],
+  "raw_report_parse": {
+    "state": "strict_utf8_json_parsed",
+    "gzip_original_bytes_verified": true,
+    "unrelated_numbers_rewritten": false
+  },
+  "gzip_original_bytes_verified": true,
+  "whole_derived_observer_equality": {
+    "derived_document_bytes_verified": true,
+    "raw_original_report_available": true,
+    "section_key": "native_rail_protocol_observation",
+    "section_present": true,
+    "whole_value_replayed_from_original": true,
+    "native_acceptance_granted": false,
+    "scope": "Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.",
+    "parse": {
+      "state": "strict_utf8_json_parsed",
+      "gzip_uncompressed_bytes_verified": true,
+      "raw_report_values_not_rewritten": true
+    }
+  },
+  "all_declared_exports_accounted_for": true,
+  "original_zip_bytes_independently_verified_by_parser": false,
+  "scope": "Whole original report and whole separately labeled derived section preserved. ZIP CRC/member/posthash claims are exact hosted receipts. No second original acquisition, native acceptance, verifier replay or later-leg completion."
+}

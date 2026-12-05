@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kind": "fixed_d172_ferry_protocol_decoder_indexed_derivation",
+  "base": {
+    "size_bytes": 24334,
+    "sha256": "ccb4300d3fa0731b1d624d599910b2e6be11c0a7a2c22a2df26a677d8e1268a7",
+    "git_blob": "e358f5312531ae55e4c64d5bbf40e4b9d54e81b7"
+  },
+  "final": {
+    "size_bytes": 28854,
+    "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+    "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+  },
+  "producer": {
+    "size_bytes": 27565,
+    "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+    "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+  },
+  "workflow": {
+    "size_bytes": 35702,
+    "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+    "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+  },
+  "spec": {
+    "size_bytes": 1581,
+    "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+    "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+  },
+  "offset_units": "JavaScript UTF-16 string offsets at forward application. Reverse each span at its recorded offset in reverse order; do not globally replace strings.",
+  "edits": [
+    {
+      "label": "purpose",
+      "offset_utf16": 3,
+      "old": "Pure V8 fixed push-source ferry return-boarding transport decoder.",
+      "new": "Pure V8 fixed D172 whole-report and whole-observer-section transport decoder."
+    },
+    {
+      "label": "factory",
+      "offset_utf16": 557,
+      "old": "function createFerryReturnFrameDecoder(U, decodeGzipBounded)",
+      "new": "function createFerryProtocolReportDecoder(U, decodeGzipBounded)"
+    },
+    {
+      "label": "fixed_source_spec",
+      "offset_utf16": 906,
+      "old": "const FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"a6b42e2a63462857a99d275f15708bdb5a57675f\",\"source_tree\":\"eafe1d4addeb8996501a2e5364d3bed31dedbbef\",\"event_head\":\"a6b42e2a63462857a99d275f15708bdb5a57675f\",\"source_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-ferry-passenger-view-20261204\",\"source_workflow\":\".github/workflows/phase6-ferry-passenger-view.yml\",\"run_id\":47437098919,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145404958148,\"job_name\":\"rendered-coastal-ferry\",\"job_conclusion\":\"failure\",\"artifact_id\":15897865907,\"artifact_name\":\"huntersgates-modern-coastal-ferry-a6b42e2a63462857a99d275f15708bdb5a57675f\",\"artifact_bytes\":1678414,\"artifact_sha256\":\"993007c03f660566f9f1d5411b0b4c453cef37df84013e4caf7ccda262beaff5\",\"expected_seed\":70,\"expected_country_size\":4096,\"helper_branch\":\"diagnostic/phase6-ferry-return-boarding-inspection-20261204\",\"helper_parent\":\"a6b42e2a63462857a99d275f15708bdb5a57675f\",\"original_full_job_log\":{\"git_blob\":\"072e4c8c471c37ea5c954ec8b523174a02a09b75\",\"bytes\":1004118,\"sha256\":\"598fb08c84290cca662fc9ccb1d03ccfca99db0365c846d03928b047c72a580c\",\"scope\":\"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"e9662ed3bb307c7f0380a2637d32a8c863b9c9a1\"}};",
+      "new": "const FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_tree\":\"70f98a7b50db6543219a99447c195f5e8e400b89\",\"event_head\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_parent\":\"a6b42e2a63462857a99d275f15708bdb5a57675f\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-ferry-protocol-observation-20261204\",\"source_workflow\":\".github/workflows/phase6-ferry-protocol-observation.yml\",\"run_id\":47449385212,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145446965519,\"job_name\":\"rendered-coastal-ferry\",\"job_conclusion\":\"failure\",\"artifact_id\":15904020160,\"artifact_name\":\"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\"artifact_bytes\":173761,\"artifact_sha256\":\"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\"expected_seed\":70,\"expected_country_size\":4096,\"helper_branch\":\"diagnostic/phase6-ferry-protocol-originals-20261205\",\"helper_parent\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"original_full_job_log\":{\"git_blob\":\"4311e2f0a5a76f7d7868fabd293374bafd5485e3\",\"bytes\":713487,\"sha256\":\"4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5\",\"scope\":\"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"292b301a53f4434cec58c60ce7c9e855fd0914fe\"}};"
+    },
+    {
+      "label": "twelve_canonical_sources",
+      "offset_utf16": 2363,
+      "old": "const CANONICAL={\".github/workflows/powers.yml\":{\"bytes\":12714,\"sha256\":\"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb\",\"git_blob\":\"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\"},\".github/workflows/modern-world.yml\":{\"bytes\":14277,\"sha256\":\"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f\",\"git_blob\":\"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\"},\"tools/verify_modern_ferry.py\":{\"bytes\":11589,\"sha256\":\"9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d\",\"git_blob\":\"a75ed2c14028cc387798c2728211822ee15dbff2\"},\"tools/verify_modern_smoke.py\":{\"bytes\":15951,\"sha256\":\"5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04\",\"git_blob\":\"ae496a0200738c546a8c8483b4f865632c81ba1b\"},\"tools/verify_client_smoke.py\":{\"bytes\":154563,\"sha256\":\"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3\",\"git_blob\":\"bed659d55236c1bc7afaf86a434a92ac7ca7a156\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java\":{\"bytes\":56655,\"sha256\":\"ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e\",\"git_blob\":\"5f88e379828f77953f1d3787cb11d54bd2a48624\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\":{\"bytes\":124638,\"sha256\":\"7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5\",\"git_blob\":\"b69168a474e6515d86a83573c27d42175ff4fd41\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java\":{\"bytes\":1556,\"sha256\":\"7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154\",\"git_blob\":\"146cb14e51966dfe467262ddb5ec0d3722a20c76\"},\".github/workflows/phase6-ferry-passenger-view.yml\":{\"bytes\":2634,\"sha256\":\"0cb0c1758c88e1c3a37e38659f64f312ceec0a3ef4dd4bcedfbb317b4c5d5dbb\",\"git_blob\":\"15b56c27214cbf29422b76db056f6e30f3aeb1d5\"}};",
+      "new": "const CANONICAL={\".github/workflows/powers.yml\":{\"bytes\":12714,\"sha256\":\"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb\",\"git_blob\":\"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\"},\".github/workflows/modern-world.yml\":{\"bytes\":14277,\"sha256\":\"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f\",\"git_blob\":\"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\"},\"tools/verify_modern_ferry.py\":{\"bytes\":11589,\"sha256\":\"9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d\",\"git_blob\":\"a75ed2c14028cc387798c2728211822ee15dbff2\"},\"tools/verify_modern_smoke.py\":{\"bytes\":15951,\"sha256\":\"5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04\",\"git_blob\":\"ae496a0200738c546a8c8483b4f865632c81ba1b\"},\"tools/verify_client_smoke.py\":{\"bytes\":154563,\"sha256\":\"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3\",\"git_blob\":\"bed659d55236c1bc7afaf86a434a92ac7ca7a156\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java\":{\"bytes\":56655,\"sha256\":\"ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e\",\"git_blob\":\"5f88e379828f77953f1d3787cb11d54bd2a48624\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\":{\"bytes\":125008,\"sha256\":\"88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314\",\"git_blob\":\"b8d399dc173ea37414ffce3f4c9c44796b6d6e2a\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java\":{\"bytes\":1556,\"sha256\":\"7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154\",\"git_blob\":\"146cb14e51966dfe467262ddb5ec0d3722a20c76\"},\".github/workflows/phase6-ferry-protocol-observation.yml\":{\"bytes\":2734,\"sha256\":\"c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9\",\"git_blob\":\"9b8a6f34bc890bb306acdef27892d7a396cfe91f\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java\":{\"bytes\":42965,\"sha256\":\"8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24\",\"git_blob\":\"fcf7087caa02dc143dee0aefa073ee182eb6638c\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java\":{\"bytes\":8083,\"sha256\":\"766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a\",\"git_blob\":\"7219aa1d81dd0ca139085d104e5e7080a14f20db\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java\":{\"bytes\":2703,\"sha256\":\"3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b\",\"git_blob\":\"69947259eb21e97670531d2ce70f5a6081900d31\"}};"
+    },
+    {
+      "label": "fixed_report_and_derived_order",
+      "offset_utf16": 4928,
+      "old": "const SELECTED=[\n [\n  \"result.json\",\n  \"original-result.json.gz\",\n  16777216,\n  \"original_report\",\n  null\n ],\n [\n  \"coastal_ferry_leg1_boarded.png\",\n  \"original-coastal_ferry_leg1_boarded.png\",\n  2097152,\n  \"outbound_capture\",\n  \"/screenshots/coastal_ferry_leg1_boarded\"\n ],\n [\n  \"coastal_ferry_leg1_moving.png\",\n  \"original-coastal_ferry_leg1_moving.png\",\n  2097152,\n  \"outbound_capture\",\n  \"/screenshots/coastal_ferry_leg1_moving\"\n ],\n [\n  \"coastal_ferry_leg1_arrival.png\",\n  \"original-coastal_ferry_leg1_arrival.png\",\n  2097152,\n  \"outbound_capture\",\n  \"/screenshots/coastal_ferry_leg1_arrival\"\n ],\n [\n  \"return_ferry_ticket.png\",\n  \"original-return_ferry_ticket.png\",\n  2097152,\n  \"return_ticket_capture\",\n  \"/screenshots/return_ferry_ticket\"\n ]\n];\nconst ORDER=[\"inspection.json\",...SELECTED.map(x=>x[1])];",
+      "new": "const SELECTED=[[\"result.json\",\"original-result.json.gz\",16777216,\"original_report\",null]];\nconst ORDER=[\"inspection.json\",...SELECTED.map(x=>x[1]),\"derived-protocol-sections.json.gz\"];"
+    },
+    {
+      "label": "error_prefix",
+      "offset_utf16": 5167,
+      "old": "function fail(code){throw new Error(\"FERRY_RETURN_FRAME_\"+code);}",
+      "new": "function fail(code){throw new Error(\"FERRY_PROTOCOL_REPORT_\"+code);}"
+    },
+    {
+      "label": "derived_gzip_header",
+      "offset_utf16": 7809,
+      "old": " const gz=h.name===\"original-result.json.gz\";",
+      "new": " const gz=h.name===\"original-result.json.gz\"||h.name===\"derived-protocol-sections.json.gz\";"
+    },
+    {
+      "label": "whole_derived_section_decoder",
+      "offset_utf16": 8722,
+      "old": "function replayCaptureBinding(row,frame,report){",
+      "new": "function derivedSectionBytesFromFrame(frame){\n need(frame?.header?.name===\"derived-protocol-sections.json.gz\"&&frame.header.payload_format===\"gzip\",\"DERIVED_GZIP_FRAME\");\n const raw=decodeGzipBounded(rawFrame(frame),frame.header.original);\n need(raw instanceof Uint8Array&&raw.length<=LIMITS.reportBytes&&same(U.identityBytes(raw),frame.header.original),\"DERIVED_GZIP_ORIGINAL_HASH\");\n return raw;\n}\nfunction replayWholeSection(row,frame,report,source){\n const out={derived_document_bytes_verified:false,raw_original_report_available:report!==null,\n  section_key:row.section_key,section_present:row.section_present,whole_value_replayed_from_original:false,native_acceptance_granted:false,\n  scope:\"Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.\"};\n if(!frame){out.parse={state:\"not_transported\"};return out;}\n const raw=derivedSectionBytesFromFrame(frame);out.derived_document_bytes_verified=true;\n let document;\n try{document=U.strictJson(U.decodeUtf8Strict(raw,LIMITS.reportBytes),LIMITS.reportBytes);}\n catch(error){out.parse={state:\"strict_parse_unavailable\",reason:String(error.message).slice(0,180),gzip_uncompressed_bytes_verified:true};return out;}\n need(obj(document),\"DERIVED_DOCUMENT_OBJECT\");\n keys(document,[\"schema\",\"kind\",\"source_commit\",\"original_report\",\"report_parse_available\",\"section_key\",\"section_present\",\"scope\"].concat(row.section_present===true?[\"section\"]:[]),\"DERIVED_DOCUMENT\");\n need(document.schema===1&&document.kind===\"derived_whole_ferry_protocol_report_section\"&&document.source_commit===source,\"DERIVED_DOCUMENT_SOURCE\");\n need(same(document.original_report,row.source_report)&&document.report_parse_available===row.report_parse_available&&document.section_key===row.section_key&&document.section_present===row.section_present&&typeof document.scope===\"string\",\"DERIVED_DOCUMENT_METADATA\");\n if(report!==null){\n  const present=Object.prototype.hasOwnProperty.call(report,row.section_key);\n  need(document.report_parse_available===true&&document.section_present===present,\"WHOLE_SECTION_PRESENCE_REPLAY\");\n  if(present)need(same(document.section,report[row.section_key]),\"WHOLE_SECTION_VALUE_REPLAY\");\n  out.whole_value_replayed_from_original=true;\n }\n out.parse={state:\"strict_utf8_json_parsed\",gzip_uncompressed_bytes_verified:true,raw_report_values_not_rewritten:true};\n return out;\n}\nfunction replayCaptureBinding(row,frame,report){"
+    },
+    {
+      "label": "receipt_kind",
+      "offset_utf16": 13438,
+      "old": "r.kind===\"original_failed_ferry_return_boarding_custody_only\"",
+      "new": "r.kind===\"original_failed_ferry_protocol_report_custody_only\""
+    },
+    {
+      "label": "derived_bound_omission_and_complete_export_accounting",
+      "offset_utf16": 18566,
+      "old": " need(same(expectedNames,observed),\"EXACT_EXPORT_ORDER_AND_ACCOUNTING\");",
+      "new": " const derived=r.derived_observer_export,reportMember=members.get(\"result.json\");\n const sourceReport=reportMember&&!reportMember.directory?{bytes:reportMember.bytes,sha256:reportMember.sha256,git_blob:reportMember.git_blob}:null;\n need(obj(derived)&&derived.output===\"derived-protocol-sections.json.gz\"&&derived.role===\"derived_whole_original_report_section\"&&derived.section_key===\"native_rail_protocol_observation\"&&derived.limit===LIMITS.reportBytes,\"DERIVED_FIXED_SCOPE\");\n need(same(derived.source_report,sourceReport)&&typeof derived.report_parse_available===\"boolean\"&&(derived.report_parse_available?typeof derived.section_present===\"boolean\":derived.section_present===null),\"DERIVED_REPORT_BINDING\");\n checkId(derived.original,Number.MAX_SAFE_INTEGER,\"DERIVED_DOCUMENT_ID\");\n if(derived.original.bytes>LIMITS.reportBytes){\n  need(derived.status===\"portable_omitted\"&&derived.reason===\"derived_export_bound\"&&!frames.has(derived.output)&&!omissions.has(derived.output),\"DERIVED_INDIVIDUAL_OMISSION\");\n }else{\n  checkId(derived.payload,LIMITS.reportBytes+65536,\"DERIVED_PAYLOAD_ID\");\n  need(derived.payload_format===\"gzip\"&&derived.retained_in_inspection_artifact===true,\"DERIVED_PAYLOAD_FORMAT\");\n  if(derived.payload.bytes>LIMITS.payloadTotal){\n   need(derived.status===\"portable_omitted\"&&derived.reason===\"compressed_export_bound\"&&derived.compressed_limit===LIMITS.payloadTotal&&!frames.has(derived.output)&&!omissions.has(derived.output),\"DERIVED_COMPRESSED_OMISSION\");\n  }else{\n   need(derived.status===\"retained_in_inspection_artifact\"&&derived.portable_completion_requires_end_marker===true,\"DERIVED_RETAINED\");\n   const f=frames.get(derived.output)||omissions.get(derived.output);\n   need(f&&same(f.header.payload,derived.payload)&&same(f.header.original,derived.original),\"DERIVED_FRAME_OR_OMISSION\");\n   expectedNames.push(derived.output);\n  }\n }\n need(same(expectedNames,observed),\"EXACT_EXPORT_ORDER_AND_ACCOUNTING\");"
+    },
+    {
+      "label": "derived_receipt_replay",
+      "offset_utf16": 22378,
+      "old": " return {expectedNames,captures,reportParse,reportOriginalVerified,expanded};",
+      "new": " const derivedReplay=replayWholeSection(derived,frames.get(derived.output),report,s.source_commit);\n return {expectedNames,captures,reportParse,reportOriginalVerified,derivedReplay,expanded};"
+    },
+    {
+      "label": "parsed_kind",
+      "offset_utf16": 26371,
+      "old": "kind:\"verified_original_failed_ferry_return_boarding_binary_transport\"",
+      "new": "kind:\"verified_original_failed_ferry_protocol_report_transport\""
+    },
+    {
+      "label": "derived_replay_result",
+      "offset_utf16": 27019,
+      "old": "  capture_binding_replay:facts.captures,raw_report_parse:facts.reportParse,gzip_original_bytes_verified:facts.reportOriginalVerified,all_declared_exports_accounted_for:true,",
+      "new": "  capture_binding_replay:facts.captures,raw_report_parse:facts.reportParse,gzip_original_bytes_verified:facts.reportOriginalVerified,derived_observer_section_replay:facts.derivedReplay,all_declared_exports_accounted_for:true,"
+    },
+    {
+      "label": "limitations",
+      "offset_utf16": 27311,
+      "old": "  limitations:[\"ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.\",\"Raw PNG base64/bytes/hash identities are authoritative; no UTF-8 decoding is applied to PNG data.\",\"A report binding or a displayed PNG does not make the original failed capture pass.\",\"Missing, individually oversized and aggregate-omitted outputs remain explicit.\",\"No native gameplay, verifier replay, pixel acceptance or release qualification is granted.\"]};",
+      "new": "  limitations:[\"ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.\",\"The complete original report bytes remain authoritative; the separately labeled derived observer document preserves the whole original value without field or event selection.\",\"Missing, stale, capped, parse-unavailable, individually oversized and aggregate-omitted evidence does not prove absent native calls.\",\"No PNG payload is selected or decoded. Original archive member identities remain in the custody receipt.\",\"No native gameplay, verifier replay, visual acceptance, later-leg completion or release qualification is granted.\"]};"
+    },
+    {
+      "label": "remove_unused_png_display_api",
+      "offset_utf16": 27967,
+      "old": "function pngDataUrl(parsed,name){\n need(obj(parsed)&&parsed.kind===\"verified_original_failed_ferry_return_boarding_binary_transport\",\"PARSED_RESULT_REQUIRED\");\n need(SELECTED.some(x=>x[1]===name&&x[3]!==\"original_report\"),\"FIXED_PNG_NAME\");\n const frame=parsed.frames.find(x=>x.header.name===name);need(frame,\"PNG_NOT_TRANSPORTED\");\n need(pngFacts(rawFrame(frame)).png_signature_matches,\"PNG_SIGNATURE_REQUIRED\");\n return {image_url:\"data:image/png;base64,\"+frame.payload_base64,original_identity:frame.header.original,\n  scope:\"Display of exact recovered original PNG bytes only; consult the separate capture-binding result and original failed status.\"};\n}\n",
+      "new": ""
+    },
+    {
+      "label": "original_report_api_kind",
+      "offset_utf16": 28024,
+      "old": "parsed.kind===\"verified_original_failed_ferry_return_boarding_binary_transport\"",
+      "new": "parsed.kind===\"verified_original_failed_ferry_protocol_report_transport\""
+    },
+    {
+      "label": "derived_bytes_api",
+      "offset_utf16": 28279,
+      "old": "return Object.freeze({parseHostedLog,frameBytes:rawFrame,pngDataUrl,originalReportBytes,limits:LIMITS,utility_blob:\"7852e040beff662ebf95dbcabb83d4003375c934\",gzip_wrapper_blob:\"f4d735e47f3e25dec637b6d16be7045d6c1aac3a\"});",
+      "new": "function derivedObserverBytes(parsed){\n need(obj(parsed)&&parsed.kind===\"verified_original_failed_ferry_protocol_report_transport\",\"PARSED_RESULT_REQUIRED\");\n const frame=parsed.frames.find(x=>x.header.name===\"derived-protocol-sections.json.gz\");need(frame,\"DERIVED_SECTION_NOT_TRANSPORTED\");\n return derivedSectionBytesFromFrame(frame);\n}\nreturn Object.freeze({parseHostedLog,frameBytes:rawFrame,originalReportBytes,derivedObserverBytes,limits:LIMITS,utility_blob:\"7852e040beff662ebf95dbcabb83d4003375c934\",gzip_wrapper_blob:\"f4d735e47f3e25dec637b6d16be7045d6c1aac3a\"});"
+    }
+  ],
+  "scope": "Exact source derivation only. No parser factory or accepted/synthetic log is executed."
+}

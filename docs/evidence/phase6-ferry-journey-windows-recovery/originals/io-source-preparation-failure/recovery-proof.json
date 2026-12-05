@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "actual_pinned_source_inspection_transport_recovery",
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "helper_commit": "546d67750c45dfd7a026a24b5f53415f664241dd",
+  "helper_run": 47454429227,
+  "helper_job": 145464166538,
+  "attempt": 1,
+  "original_log": {
+    "bytes": 140697,
+    "sha256": "b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37",
+    "git_blob": "9eeb665d488ff8dda539011fcac3c4a81c322b65"
+  },
+  "original_log_custody": "a0d53074c8de8c437a21e729404f48a1a1750872",
+  "decoder": "56609fff6b72ed70a388f75585a99b8aa9c52c73",
+  "decoder_peer": "fa6352754975189b59ae80bc37810ca3ed3e228e",
+  "all_emitted_frames_verified_and_saved": true,
+  "hosted_complete": false,
+  "complete_source_recovery_verified": false,
+  "files": [
+    {
+      "path": "inspection.json",
+      "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c",
+      "bytes": 17593,
+      "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1"
+    }
+  ],
+  "omissions": [],
+  "scope": "Exact saved payload bytes and receipt only; failure stays failure and no recovered source claim without complete output."
+}

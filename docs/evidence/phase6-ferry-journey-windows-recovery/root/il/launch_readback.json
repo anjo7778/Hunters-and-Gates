@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "fixed_retained_io_process_log_reader_atomic_launch_readback",
+  "launch_intent": "5a1d9fecd507b59e9e16bda0473a2fb62fde86dc",
+  "filled_contract": "7a351fb83f9ca1c797a7a0e280ed522ac9ac7c27",
+  "artifact_budget_marker": "a7fab520d97b567125b2c8a52e3e2bd3687dd951",
+  "commit": "90e726976d72392ed4451da12c4b8c9101cebb01",
+  "tree": "046b44ed3decc616b3c31542a25fdde9fd255806",
+  "ordered_parents": [
+    "546d67750c45dfd7a026a24b5f53415f664241dd"
+  ],
+  "branch": "diagnostic/phase6-io-materialization-log-inspection-20261205",
+  "create_response": {
+    "branch": "diagnostic/phase6-io-materialization-log-inspection-20261205"
+  },
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-io-materialization-log-inspection-20261205",
+    "node_id": "REF_kwDOWB8r6NoAR3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtaW8tbWF0ZXJpYWxpemF0aW9uLWxvZy1pbnNwZWN0aW9uLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-io-materialization-log-inspection-20261205",
+    "object": {
+      "sha": "90e726976d72392ed4451da12c4b8c9101cebb01",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/90e726976d72392ed4451da12c4b8c9101cebb01"
+    }
+  },
+  "atomic_create_readback_exact": true,
+  "actual_acquisition": "pending hosted receipt",
+  "native_acceptance": false
+}

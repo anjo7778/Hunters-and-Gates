@@ -1,0 +1,50 @@
+[
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5f9da3bad81599cdb22eedc02c4ca8f818082c45"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+  },
+  {
+    "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b0844d2888d8368dca805f6834d5566b3deb6648"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "855e0603988d1868ca9dc88269c931f3b04547ca"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+  },
+  {
+    "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b71948a5cb073397cf98d244e24152f8488b1780"
+  }
+]

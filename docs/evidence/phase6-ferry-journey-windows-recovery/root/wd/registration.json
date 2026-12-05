@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "exact_windows_damage_native_observer_registration",
+  "commit": "16af375c51062c35db8e1d863e33569da824efc5",
+  "tree": "b4c0b8bd5861bd703a76392d556f92ef9e1d30f7",
+  "ordered_parents": [
+    "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f"
+  ],
+  "branch": "diagnostic/phase6-windows-core-damage-observation-20261204",
+  "workflow": ".github/workflows/phase6-windows-core-damage-observation.yml",
+  "run_id": 47454816259,
+  "job_id": 145465493880,
+  "job_name": "windows-workshop-qualification",
+  "attempt": 1,
+  "event": "push",
+  "state": "queued",
+  "launch_intent": "f240371e496a96f12aebc9096125785f82d4ea35",
+  "launch_readback": "f4b9543e7e6a5797f5118baa75a224414948f8ff",
+  "filled_contract": "3a07cb736a1ae5a478dcfb449bdff9522ef21601",
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "native_acceptance": "pending",
+  "scope": "Full13-step Windows diagnostic job; all original strict checks and limits retained."
+}

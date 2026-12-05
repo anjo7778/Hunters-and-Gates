@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "independent_d172_decoder_static_reconstruction",
+  "base": {
+    "size_bytes": 24334,
+    "sha256": "ccb4300d3fa0731b1d624d599910b2e6be11c0a7a2c22a2df26a677d8e1268a7",
+    "git_blob": "e358f5312531ae55e4c64d5bbf40e4b9d54e81b7"
+  },
+  "decoder": {
+    "size_bytes": 28854,
+    "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+    "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+  },
+  "producer": {
+    "size_bytes": 27565,
+    "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+    "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+  },
+  "workflow": {
+    "size_bytes": 35702,
+    "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+    "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+  },
+  "spec": {
+    "size_bytes": 1581,
+    "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+    "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+  },
+  "indexed_spans": 17,
+  "full_forward": true,
+  "full_reverse": true,
+  "unchanged_named_helpers": [
+    {
+      "name": "need",
+      "size_bytes": 35,
+      "sha256": "19b2c25b43609d2c240b8b18826705f632dee9427fb4ba94712a1aaa119b13b2",
+      "git_blob": "3fc407b6d09b5632290b7f75801db162c5bf19f0"
+    },
+    {
+      "name": "obj",
+      "size_bytes": 74,
+      "sha256": "41d23a8aaf75362d8d68ec853abd7feaabddf9d6c9f31ffbf6873576b91cf4ae",
+      "git_blob": "7b78ecf6d8a064acbe6032d388a7ea8bf8ac0929"
+    },
+    {
+      "name": "keys",
+      "size_bytes": 173,
+      "sha256": "6e2a9fa49d4634e5f9876478cefcb6a3a5bbec1f787cb5de34fe35f8ffaa637e",
+      "git_blob": "62960e88e48467dc30ecd8a39293c16f731b8ae9"
+    },
+    {
+      "name": "int",
+      "size_bytes": 76,
+      "sha256": "0e21a7ea25c5af8ee4a9c9230970e78334c16b41e0eed3eca37d36ef17062347",
+      "git_blob": "76451ef568f17bb73f0b7cd216c697c5059f6b35"
+    },
+    {
+      "name": "same",
+      "size_bytes": 330,
+      "sha256": "c3436cde9c60f3037f5de2132080be317a9f108c3d140b1ecf1295246bf7e411",
+      "git_blob": "66ee3e4a567301828a040f705bd1447a20efea28"
+    },
+    {
+      "name": "checkId",
+      "size_bytes": 169,
+      "sha256": "d2bd49097a84c61bb8feb430e616f91096d0797ce1dd73e88313c40d1bc00286",
+      "git_blob": "9832c3cfa346ac152389099d856c613abebfc9b4"
+    },
+    {
+      "name": "rawFrame",
+      "size_bytes": 298,
+      "sha256": "c37463473c1eed3d925a024402cdff37fb59346cbb3bc3b61c6ad49f3c8ceda4",
+      "git_blob": "10fbef06f357c3679d3f331183668fad668814a6"
+    },
+    {
+      "name": "pngFacts",
+      "size_bytes": 325,
+      "sha256": "939380b72bb2124961a825b9017a3edda2f053857596bd9312bd888643539e69",
+      "git_blob": "2f66bfc2e50d998ab692516357ca8879024b3358"
+    },
+    {
+      "name": "validateExpected",
+      "size_bytes": 475,
+      "sha256": "e6e6a6ad3471bfaa3e59f27351e1801488451dce4740f19779ce18d99d20818c",
+      "git_blob": "5c70be967e2da27972cdfa8c63fa2b2fb7856c55"
+    },
+    {
+      "name": "reportBytesFromFrame",
+      "size_bytes": 380,
+      "sha256": "8df0b124668d445ce3158fff8cb2c8fc3d989ee65724332ca006a51a0b8c5c22",
+      "git_blob": "60a03ce23d6867b9e02430be34a93bee920bc808"
+    },
+    {
+      "name": "replayCaptureBinding",
+      "size_bytes": 2176,
+      "sha256": "21fdcab7036ebc4468171a0c30f41390d3df14ed0c65bd36abb8c9ec955c0f09",
+      "git_blob": "47bff309e5ef0c85072dcb82644454cd525140d4"
+    }
+  ],
+  "unchanged_complete_framing_control": {
+    "size_bytes": 3781,
+    "sha256": "15b321f03d4e0704d4d3ad055f2daab3f8b4c49c01d16b5d1718a2e2daba73ef",
+    "git_blob": "457e111bc84d6a3edfa9c39625a23988229ba6b4"
+  },
+  "limits_unchanged": true,
+  "complete_embedding": true,
+  "exact_spec": true,
+  "canonical_count": 12,
+  "unchanged_prior_canonical": 7,
+  "independently_rehashed_changed_canonical": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 125008,
+      "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+      "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-protocol-observation.yml",
+      "size_bytes": 2734,
+      "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+      "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "size_bytes": 42965,
+      "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+      "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "size_bytes": 8083,
+      "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+      "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "size_bytes": 2703,
+      "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+      "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+    }
+  ],
+  "original_metadata_bound": true,
+  "saved_native_step": {
+    "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+    "status": "completed",
+    "conclusion": "success",
+    "number": 7
+  },
+  "saved_strict_step": {
+    "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+    "status": "completed",
+    "conclusion": "failure",
+    "number": 8
+  },
+  "native_step_scope": "These actual saved metadata values are independently checked here; the transport decoder preserves original_steps but does not impose a new step-status gate.",
+  "factory_invocations": 0,
+  "accepted_or_synthetic_log_parses": 0,
+  "original_requests": 0,
+  "native_execution": false,
+  "checker": {
+    "size_bytes": 5580,
+    "sha256": "eeb6d55d6575e2b3b46065633628eb0ddc99e3769958775eceee24aba8753c4a",
+    "git_blob": "a709cf1e71fbeebe1a8b4ac108cb6cc6f9c047a7"
+  },
+  "indexed_derivation": {
+    "size_bytes": 21032,
+    "sha256": "0fb993393895d4f448e94d0b8159f589b318ac0b1aefeb0b2414df645f7d23f6",
+    "git_blob": "c577f35f5d9a9776065038ebe16c8795c9918e95"
+  },
+  "saved_terminal_metadata": {
+    "size_bytes": 17628,
+    "sha256": "c511cc7dee80c21f502be057656562d1500dc5693405d5a15cfb069895a8e0c4",
+    "git_blob": "3e2b960baf72d64c8b4b389ee5db9d21d04b1276"
+  },
+  "saved_artifact_metadata": {
+    "size_bytes": 1292,
+    "sha256": "96cc571420214b399c3d5073321c44a56b51a74e83a2798fdf037e58d9247248",
+    "git_blob": "8e3a254bbbd3a2d623908f7437332e2f4f8f0630"
+  }
+}

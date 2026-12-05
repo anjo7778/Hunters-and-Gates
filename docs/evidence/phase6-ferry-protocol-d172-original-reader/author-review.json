@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "d172_ferry_protocol_reader_final_author_review",
+  "status": "frozen_static_producer_and_paired_decoder_peers_clear",
+  "source": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "source_tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "producer": {
+    "size_bytes": 27565,
+    "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+    "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+  },
+  "workflow_template": {
+    "size_bytes": 35702,
+    "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+    "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+  },
+  "spec_template": {
+    "size_bytes": 1581,
+    "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+    "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+  },
+  "decoder": {
+    "size_bytes": 28854,
+    "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+    "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+  },
+  "contract": {
+    "size_bytes": 8419,
+    "sha256": "f0d81de0415ff16df7d3494fc0c425c846c7bbc2084e6c9f8568ee3e9b16d2e7",
+    "git_blob": "162de38dfe0c9048067b12397a89009407481ebe"
+  },
+  "source_proof": {
+    "size_bytes": 6282,
+    "sha256": "5a7217c1332d3d208984711e99416492db6993ce05ca538c9a537bef9c75a76e",
+    "git_blob": "7092e1ed0e510e0d040cb371eb8f35a53556047f"
+  },
+  "decoder_proof": {
+    "size_bytes": 4305,
+    "sha256": "7ef8d309b590f9333c262ab8e4f91ba64750ad1c676fa4c668fdf69604d3fd97",
+    "git_blob": "b78ab6082b4b5a8168b3c8fdd6f33e11bc1ee608"
+  },
+  "producer_peer": {
+    "size_bytes": 5686,
+    "sha256": "4b823bda8cb35e429d0a0c407c8a541398a59781d034ef68ed64178f0b8de864",
+    "git_blob": "f4dd1c4077b3b60004f698d9478b4a2ed42a4d91"
+  },
+  "decoder_peer": {
+    "size_bytes": 6801,
+    "sha256": "f00da1881b6c77c35d5bc0964071254c2758c45cc5adfd72e1689dcbf7e33a34",
+    "git_blob": "cf4c2e53f867a2c3876ab80674eb2eb4ecf42a13"
+  },
+  "full_original_report": true,
+  "whole_derived_observer_section": true,
+  "section_key": "native_rail_protocol_observation",
+  "frame_order": [
+    "inspection.json",
+    "original-result.json.gz",
+    "derived-protocol-sections.json.gz"
+  ],
+  "scope": [
+    "Exact whole source reversals and embedding pass; producer11/workflow10/spec15/decoder17 changes are separately preserved.",
+    "All16 inherited producer functions and11 inherited decoder named functions remain exact; strict byte/gzip utilities and transport bounds are unchanged.",
+    "The complete original result.json remains original archive data. The whole existing observer value is separately labeled derived and compared with the original when strict parsing permits.",
+    "Missing/null/stale/capped/parse-unavailable/oversized/aggregate-omitted data is explicit and cannot prove absent native calls or later-leg completion.",
+    "Saved original process7success and strict8failure are retained as distinct original facts. Custody success does not grant native acceptance.",
+    "The author spec/template/contract remain ready=false. Root owns ready-only fill, concrete-tree review, launches and single original acquisition."
+  ],
+  "source_changed_after_peer": false,
+  "actual_or_synthetic_log_parses": 0,
+  "original_acquisitions": 0,
+  "native_execution": false,
+  "refs_changed": false
+}

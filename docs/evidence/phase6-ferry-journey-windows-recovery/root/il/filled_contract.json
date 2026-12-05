@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "kind": "fixed_retained_dependency_process_log_reader_fill_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "helper": {
+    "sole_parent": "546d67750c45dfd7a026a24b5f53415f664241dd",
+    "branch": "diagnostic/phase6-io-materialization-log-inspection-20261205",
+    "workflow_path": ".github/workflows/phase6-io-materialization-log-inspection.yml",
+    "job_name": "inspect-original-materialization-log",
+    "expected_additions": 1,
+    "expected_replacements": 0,
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "runner": "ubuntu-latest",
+    "job_timeout_minutes": 15,
+    "artifact_retention_days": 90
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 22200,
+      "sha256": "b0ecd680bbc4d01251407b98cefae7586746ae407b26237a14c055df835f9991",
+      "git_blob": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+    },
+    "workflow": {
+      "size_bytes": 30330,
+      "sha256": "8c2647da3fc1dbe6d1416c908d5a7f58d795c62618a8b2835cf34110012a74dc",
+      "git_blob": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+    },
+    "spec": {
+      "size_bytes": 2175,
+      "sha256": "02cabcce619360c1bfdbf576c5abffb3186e5c7de80af6ab1d662a0dc298b12c",
+      "git_blob": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+    },
+    "decoder": {
+      "size_bytes": 17992,
+      "sha256": "b0f4f18a578067e94c18a6b864971dbb9fe201cd9e595d13644327ec5b2fe955",
+      "git_blob": "cbf2ada6ee726c450eb66020968152fff3a6beab"
+    },
+    "derivation": {
+      "size_bytes": 99156,
+      "sha256": "672c3cc30cea1f7d3642b24b5d7ca22408081cee21136f594354182afe88cfcd",
+      "git_blob": "44a85000b3594d6d20b3bdc979f746efd7cc2bec"
+    },
+    "checker": {
+      "size_bytes": 6777,
+      "sha256": "248883336b4c662f4400e5974140b21041302648ea6884a02f44f482c080ba2e",
+      "git_blob": "e57c38f1e406a3f5cbd7e913d774883cdcbd0c79"
+    },
+    "proof": {
+      "size_bytes": 9071,
+      "sha256": "6916e2faa5d8e75544ed83229d7559dd0f7e775c9fd2adb531e2fbf67f91ce32",
+      "git_blob": "4fb2c00747eb327bd91e2ea900eb4f73ab19636d"
+    },
+    "strict_decoder_utility": {
+      "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+      "bytes": 27400,
+      "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf"
+    }
+  },
+  "original": {
+    "source_commit": "546d67750c45dfd7a026a24b5f53415f664241dd",
+    "source_tree": "8feed3122ac09ef566a34458511a23327f9847cf",
+    "source_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tested_source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "run_id": 47454429227,
+    "job_id": 145464166538,
+    "run_attempt": 1,
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "artifact": {
+      "id": 15904527193,
+      "name": "phase6-pinned-io-source-47454429227",
+      "bytes": 5964,
+      "sha256": "59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad",
+      "request_state_at_preparation": "unconsumed",
+      "request_owner": "root"
+    },
+    "saved_inspection_receipt": {
+      "path": "inspection.json",
+      "bytes": 17593,
+      "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+      "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    "process_log_pin": {
+      "path": "dependency-source-materialization.log",
+      "bytes": 3033,
+      "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+      "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0",
+      "content_state_at_preparation": "not_recovered_git_identity_computed_by_original_producer_only"
+    },
+    "already_consumed_actions_log": {
+      "git_blob": "9eeb665d488ff8dda539011fcac3c4a81c322b65",
+      "bytes": 140697,
+      "sha256": "b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37",
+      "custody": "a0d53074c8de8c437a21e729404f48a1a1750872",
+      "scope": "Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member."
+    }
+  },
+  "fill": {
+    "allowed_spec_change": {
+      "field": "ready",
+      "from": false,
+      "to": true
+    },
+    "allowed_workflow_change": "Change only the matching embedded ready scalar from false to true; standalone producer and decoder remain exact.",
+    "requires_before_ref": [
+      "Fresh full helper tree/sole-parent proof against546d and exact one-workflow addition.",
+      "Exact ready-only reversal, complete embedded Python equality and source/spec binding.",
+      "Independent producer and decoder pairing reviews.",
+      "Fresh original run/job/artifact identity and unconsumed artifact request ledger binding; root alone owns launch and one original artifact acquisition."
+    ],
+    "requires_for_decoding": [
+      "Independently preserve and hash the complete actual helper Actions log once, including BOMs; pass its exact bytes/SHA256/Git identity.",
+      "Independently bind actual helper commit, job/run/attempt and sole546d parent; no future identities are supplied by this preparation.",
+      "Verify the exact pinned strict utility and decoder source before evaluating reviewed code.",
+      "Invoke parseHostedLog with originalSpec equal to the fixed spec plus ready:true and caller-supplied actual inspectionCommit/inspectionRun/inspectionJob/readerLog.",
+      "Treat all3 complete verified raw frames as required; preserve raw original3033bytes separately from optional strict UTF-8 interpretation."
+    ]
+  },
+  "transport": {
+    "raw_outputs": [
+      "inspection.json",
+      "original-source-inspection.json",
+      "dependency-source-materialization.log"
+    ],
+    "maximum_payload_bytes": 1069202,
+    "portable_payload_cap_bytes": 4194304,
+    "archive_caps": {
+      "zip": 134217728,
+      "member": 16777216,
+      "expanded": 536870912,
+      "members": 512
+    },
+    "original_receipt_raw_equality_required": true,
+    "original_zip_all_member_crc_and_hash_required": true,
+    "full_original_zip_retained": true,
+    "raw_process_log_no_truncation": true,
+    "no_gzip": true,
+    "process_log_text": "Strict UTF-8 if valid; otherwise explicit unavailable text, raw verified bytes retained, no charset guess."
+  },
+  "evidence": {
+    "original_metadata_binding": "50037aa95fa73e89bab5a1faa888006f3c350140",
+    "original_custody": "a0d53074c8de8c437a21e729404f48a1a1750872",
+    "original_decode_proof": "620dc8a10426a44f470d808118cd8f639c45161e",
+    "producer_peer": "8235d870e6ac5af5da2807343a04707e47f559d2",
+    "producer_peer_proof": "629239255b6bce77f49c412e45c1e3543678ef16",
+    "producer_peer_checker": "106eef00c247a088664067e13596d6512afa4e9c",
+    "decoder_peer": "753ea129e08e9e4b21e053b403a41efc801f16de",
+    "decoder_peer_proof": "5da72a1a0058138d5a28a46eb353c3caadbae8b8",
+    "decoder_peer_checker": "d66f30ed9a17c4fde0221b625ecc4fa3e23193ea"
+  },
+  "future": {
+    "helper_commit": "90e726976d72392ed4451da12c4b8c9101cebb01",
+    "helper_tree": "046b44ed3decc616b3c31542a25fdde9fd255806",
+    "helper_run": null,
+    "helper_job": null,
+    "original_artifact_request_receipt": null,
+    "helper_original_log": null,
+    "recovered_process_log": null
+  },
+  "scope": [
+    "Read-only recovery of a distinct retained artifact member. The source helper's original Actions-log request remains permanently consumed.",
+    "No dependency-materialization rerun, source compilation, JVM, GameTest, gameplay, acceptance/verifier replay, source behavior edit, ref or publication action.",
+    "The existing source pipeline failed with exit1 after21.903167949seconds, without timeout/overflow/reader error; the3033-byte log has not yet been read and no cause is inferred.",
+    "Custody/API/source/CRC facts in the portable receipt are hosted claims, while exact exported payload lengths/SHA256/Git hashes are independently rechecked by the decoder.",
+    "The ready=false package is not an executed helper, recovered process log, source-body recovery or qualification result.",
+    "Final preparation attaches the independent clear decoder review; source/spec/workflow/decoder bytes remain unchanged. ready=false and all future runtime fields remain null."
+  ],
+  "supersedes_preparation_contract": "653d12204ddd3a0630baddf28899c7799e207f3f",
+  "root_binding": {
+    "pending_contract": "d229e02a3cf1cb264c73f8cfb31166db01d2ea96",
+    "ready_spec": "37e4b352d008e4f4d2e2c6436b36b1bd965a23a1",
+    "ready_workflow": "a9cebd6010da1a9d30f90f63e31581af48d41855",
+    "root_review": "92a4de6e2624f865b4beb409d38046ea37ace9b7",
+    "full_plan": "a5bca6180cc56e37cfb4edf0915d66b1041473c8",
+    "root_tree_proof": "8f14bbf5da1c49d567625f68a474d476fb92c30b",
+    "independent_tree_peer": "babc1a9601016a11c45cdb9e750adb55e779e8bb",
+    "independent_tree_proof": "4204b1026b670df0646cab00a278ce9b5145aed7",
+    "independent_decoder_peer": "753ea129e08e9e4b21e053b403a41efc801f16de",
+    "independent_decoder_proof": "5da72a1a0058138d5a28a46eb353c3caadbae8b8",
+    "fresh_original_binding": "4ad3808e89347fcd47ff28e329094a2ef5400ccb",
+    "final_author_handoff": "fa1600e4a180e7f1c978df5f432810a7f692fa90",
+    "root_complete_decoder_read": true,
+    "actual_original_acquisition": "not yet observed"
+  }
+}

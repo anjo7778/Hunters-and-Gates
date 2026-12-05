@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "root_actual_windows_damage_receiver_whole_tree_proof",
+  "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "tree": "2d489db6512298140b879d2de526a0352372420e",
+  "ordered_parents": [
+    "16af375c51062c35db8e1d863e33569da824efc5"
+  ],
+  "parent_commit": "16af375c51062c35db8e1d863e33569da824efc5",
+  "parent_tree": "b4c0b8bd5861bd703a76392d556f92ef9e1d30f7",
+  "parent_ordered_parents": [
+    "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f"
+  ],
+  "plan": "3350a6a31d6502154faa5368f70025172a26f175",
+  "source_peer": "66ba3ae7c9328266ef8bc5147be64a7e0e508c24",
+  "native_abi_peer": "7a46d04f912aaec04b56fa147cc553c6f8767b8f",
+  "native_abi_proof": "a8cdbf48ded109902dce4497031ebd1b3251b0e0",
+  "wrapper_derivation": "be7cc9fa943754f512471690aca1058f7d4a05c0",
+  "counts": {
+    "base_leaves": 7512,
+    "candidate_leaves": 7513,
+    "preserved": 7511,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "unchanged_scopes": {
+    "main": 2654,
+    "clientTest": 124,
+    "docs": 3183,
+    "old_workflows": 22
+  },
+  "all_leaves_directories_root_actual_verified": true,
+  "remaining": "independent complete-tree and full-wrapper peer pending; no runtime outcome",
+  "no_ref_created": true
+}

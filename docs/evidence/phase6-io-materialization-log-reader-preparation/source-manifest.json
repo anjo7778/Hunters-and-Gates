@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "retained_dependency_log_reader_preparation_manifest",
+  "prepared_not_launched": true,
+  "ready": false,
+  "helper_parent": "546d67750c45dfd7a026a24b5f53415f664241dd",
+  "branch": "diagnostic/phase6-io-materialization-log-inspection-20261205",
+  "workflow_path": ".github/workflows/phase6-io-materialization-log-inspection.yml",
+  "files": {
+    "script": {
+      "size_bytes": 22200,
+      "sha256": "b0ecd680bbc4d01251407b98cefae7586746ae407b26237a14c055df835f9991",
+      "git_blob": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+    },
+    "workflow": {
+      "size_bytes": 30330,
+      "sha256": "8c2647da3fc1dbe6d1416c908d5a7f58d795c62618a8b2835cf34110012a74dc",
+      "git_blob": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+    },
+    "spec": {
+      "size_bytes": 2175,
+      "sha256": "02cabcce619360c1bfdbf576c5abffb3186e5c7de80af6ab1d662a0dc298b12c",
+      "git_blob": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+    },
+    "decoder": {
+      "size_bytes": 17992,
+      "sha256": "b0f4f18a578067e94c18a6b864971dbb9fe201cd9e595d13644327ec5b2fe955",
+      "git_blob": "cbf2ada6ee726c450eb66020968152fff3a6beab"
+    },
+    "derivation": {
+      "size_bytes": 99156,
+      "sha256": "672c3cc30cea1f7d3642b24b5d7ca22408081cee21136f594354182afe88cfcd",
+      "git_blob": "44a85000b3594d6d20b3bdc979f746efd7cc2bec"
+    },
+    "checker": {
+      "size_bytes": 6777,
+      "sha256": "248883336b4c662f4400e5974140b21041302648ea6884a02f44f482c080ba2e",
+      "git_blob": "e57c38f1e406a3f5cbd7e913d774883cdcbd0c79"
+    },
+    "proof": {
+      "size_bytes": 9071,
+      "sha256": "6916e2faa5d8e75544ed83229d7559dd0f7e775c9fd2adb531e2fbf67f91ce32",
+      "git_blob": "4fb2c00747eb327bd91e2ea900eb4f73ab19636d"
+    }
+  },
+  "original_bindings": {
+    "metadata": {
+      "size_bytes": 1950,
+      "sha256": "73699bb017fc9df5a66764f2623739991eba6bbd9bef3fb0658912bbefbc5382",
+      "git_blob": "50037aa95fa73e89bab5a1faa888006f3c350140"
+    },
+    "complete_saved_source_receipt": {
+      "size_bytes": 17593,
+      "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+      "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    "source_helper_workflow": {
+      "size_bytes": 38377,
+      "sha256": "2495a07c97050e4a0f5f09068aed9af83bd35c803927652e2c8071e65fa1a97f",
+      "git_blob": "a596eb034f39539fa8ae9c26e6a443110c35714b"
+    }
+  },
+  "upstream": {
+    "producer": "025612d33a23cb1207ccc45da551cccbab915cc9",
+    "workflow": "f98dbbbd8bad53afa662d61aca2faee344285e26",
+    "spec": "21ac10c2aea7734bc79a81026d740476651ddf3c",
+    "raw_decoder": "25f87189bcedcedf9a296b382df525cc876de4d4",
+    "strict_utility": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "limits": {
+    "zip": 134217728,
+    "member": 16777216,
+    "expanded": 536870912,
+    "members": 512,
+    "portable": 4194304,
+    "raw_payload_total_maximum": 1069202,
+    "reader_log_bytes": 16777216,
+    "reader_log_lines": 150000
+  },
+  "scope": "These are prepared source/proof blobs. No original artifact, process-log payload, dependency rerun, helper execution or native qualification is claimed."
+}

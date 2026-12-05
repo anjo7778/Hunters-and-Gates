@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "independent_saved_mtr_door_target_semantics_and_availability",
+  "reviewer": "merge_native_systems",
+  "status": "saved_primary_getter_resolved_other_getter_bodies_unavailable",
+  "scope": "Bounded saved-evidence search and interpretation only; no fresh native/JAR/original input and no production correction.",
+  "bindings": {
+    "native_jar": {
+      "bytes": 110673298,
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+    },
+    "saved_getter": {
+      "size_bytes": 1108,
+      "sha256": "15305c7ea9d697711d78696d3e6fb19cccce4346ff4a272e120690ca725a747a",
+      "git_blob": "7d7da592af8117de8e490af5cd80b6efe30b5fc6"
+    },
+    "historical_extraction_and_member_binding": {
+      "size_bytes": 7735,
+      "sha256": "4ddea08666d8c2c9f8e5a6039eb5907a9ef1bf489893c93d7ca808d776f7f323",
+      "git_blob": "e7ba7e053d07351755125209b54ebd926d6cdda2"
+    },
+    "saved_start_up": {
+      "size_bytes": 7637,
+      "sha256": "61ac6488223f7b8fd0a51b0e93bdbd8d6d2c02922f24a4c35b330e57e06a9a73",
+      "git_blob": "4529e8ac090e1f4fe6ef06049adfa8cd32d99867"
+    }
+  },
+  "method_findings": [
+    {
+      "method": "org/mtr/core/data/VehicleExtraData.getDoorMultiplier()I",
+      "code_bytes": 13,
+      "code_sha256": "010f2e0daa2f7dcf09240b54bc072358742b4b9a53aa20eb09b1affb9d5df0ca",
+      "literal_flow": [
+        "0 aload_0",
+        "1 getfield VehicleExtraData.doorTarget:Z",
+        "4 ifeq target11",
+        "7 iconst_1",
+        "8 goto target12",
+        "11 iconst_m1",
+        "12 ireturn"
+      ],
+      "meaning": "The return is +1 when the actual receiver's doorTarget boolean is true and -1 when false. This body has no model, side, moving-state or remaining-time query and has no zero return."
+    },
+    {
+      "method": "VehicleExtraData.openDoors()V / closeDoors()V",
+      "meaning": "openDoors writes doorTarget=true; closeDoors writes doorTarget=false. These are target-state writes, not evidence that all rendered geometry has already reached a matching position."
+    },
+    {
+      "method": "Vehicle.startUp(JJ)V",
+      "meaning": "The retained native body calls closeDoors at22 before its doorCooldown!=0 branch at42 to the return at263. A target-close can therefore precede completion of startup; this does not identify which native path set the actual D172 target false."
+    }
+  ],
+  "interpretation_for_captured_D172_value": {
+    "input_scope": "Root/CI independently reported the original D172 exact-call return -1; this receipt does not replace their raw report or repeat its parse.",
+    "supported": "Under the pinned getter body, the captured -1 corresponds to doorTarget=false at that actual call. It is not evidence of a side sign or a no-door-model sentinel.",
+    "not_supported": [
+      "No claim that abs(-1) is an eligible open state; that would erase the getter's actual open-target distinction.",
+      "No inference about getDoorsOpen, animation position, motion, model mesh, door side, exact transition time, countdown or why the target changed.",
+      "No production gate/clock/geometry change is proposed by this receipt."
+    ]
+  },
+  "availability": {
+    "tree": "39fffc6e097eba4fcfe6546189f0a65e361852c2",
+    "untruncated": true,
+    "leaves": 8569,
+    "saved_complete_selected_bodies": [
+      "getDoorMultiplier",
+      "openDoors",
+      "closeDoors",
+      "simulateStopped",
+      "startUp"
+    ],
+    "full_class_pins_not_available": [
+      {
+        "git_blob": "4ab16b3bf7270354a83d0c5dfc1b8feaa12f7546",
+        "result": "single Git lookup404; no raw class bytes obtained"
+      },
+      {
+        "git_blob": "75a40edf1d8919bbeb8ba90416f2f387036661a8",
+        "result": "single Git lookup404; no raw class bytes obtained"
+      }
+    ],
+    "getDoorsOpen_body": "not recovered from the saved selections or full-class lookups",
+    "isMoving_body": "not recovered from the saved selections or full-class lookups",
+    "boundary": "The searched repository tree and targeted native-binding/selected-bytecode files are finite saved evidence. This does not assert that no other unrelated archive anywhere contains these bodies."
+  },
+  "limitations": [
+    "The retained native extraction review binds the exact110,673,298-byte MTR4.1.0-beta.2 JAR SHA; its selected text is freshly rehashed here. Computed raw-class Git identities are not promoted to uploaded artifacts.",
+    "No new original endpoint, JAR/source dependency request, Java/javap/native run, source/ref or runtime mutation occurred.",
+    "Current D172 actor/packet/camera/geometry chronology remains the separate original-report analysis by root and CI."
+  ],
+  "literal_and_lookup_proof": {
+    "size_bytes": 7895,
+    "sha256": "877b3ac8012ee0354748afe26b78debb5e7763b407093b4eff4642d237d6897d",
+    "git_blob": "ddde16d1226a56ddd983c4dedfc14fc053ddcca0"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "actual_mixin_receiver_abi_correction",
+  "parent_commit": "16af375c51062c35db8e1d863e33569da824efc5",
+  "parent_tree": "b4c0b8bd5861bd703a76392d556f92ef9e1d30f7",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+  "base": {
+    "size_bytes": 2653,
+    "sha256": "e62bcdd669d6a62d1ca80f11f0dc2d1755d482a332ad11fbe71b0a7ff8370bf1",
+    "git_blob": "855e0603988d1868ca9dc88269c931f3b04547ca"
+  },
+  "output": {
+    "size_bytes": 2662,
+    "sha256": "d4c3941e65ea52c090dcb1101db5ed6a0f0f93f20da3863b135bec62e0359dfd",
+    "git_blob": "5a8edbf6afb883758439fd82180f24b4938ef502"
+  },
+  "edits": [
+    {
+      "offset_utf16": 2318,
+      "old": "huntersgates$observeBaseHurt(Monster receiver,DamageSource source,float amount,Operation<Boolean> original)",
+      "new": "huntersgates$observeBaseHurt(DungeonMobEntity receiver,DamageSource source,float amount,Operation<Boolean> original)"
+    }
+  ],
+  "delta_bytes": 9,
+  "actual_failure_log": {
+    "size_bytes": 474408,
+    "sha256": "cdd0932f8e1c5cff8796c591bb146f670703c943fe860cca6156074b7df156a4",
+    "git_blob": "6f22f5bd3e1251d02ea4f5b78371371dafdacec1"
+  },
+  "native_disassembly": {
+    "size_bytes": 311068,
+    "sha256": "07b87d6cf53120c43f813698c27c9782c3974d07ae9be6645a014d064adbe65a",
+    "git_blob": "c48795b91ae36dc307f2dc1285c16fb3746b7f61"
+  },
+  "native_method_span": {
+    "first_line": 2758,
+    "last_line": 2895,
+    "identity": {
+      "size_bytes": 6346,
+      "sha256": "6054b6634944eabcff55a253d6244f9b170c38f3768c3d3800ee0b2a2e8b28b2",
+      "git_blob": "d7ab19795310f394d8daa81a0bb85b2b35613634"
+    }
+  },
+  "expected_runtime_handler_descriptor": "(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/damagesource/DamageSource;FLcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)Z",
+  "scope": "Only the wrapper receiver parameter type changes. Target Monster.hurt, original forwarding and all other bytes remain exact."
+}

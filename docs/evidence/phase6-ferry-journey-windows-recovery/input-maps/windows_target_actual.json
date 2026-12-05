@@ -1,0 +1,68 @@
+[
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "96192e52bbfff4503f35166937f3c60f998309d8"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8f5070e0f7c6d64439e35fc17a980f063c603b52"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e79a5218246b71ea371a3792224446d1f4febb52"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/log-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d182d14c38373e9d6da64dcd6fbb992876b6977b"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/source-commit.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "646f2e8362570b7346be256695850bcaba8fd2ff"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/source-bindings.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f48ac8c5be6e98c1cdcd48d7635f9dc196644aa3"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/literal-records.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4216f3e67ebeed54b126107a1f6e69d62320dcc3"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/source-boundaries.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1299aef06658b6b063f549879f5d9da230cb0823"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/interpretation-checks.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9d273c55b1d53e84316b9a66441b895a42e228b5"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/phase-handoff-native-boundaries.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "52ba7a46f0e204afa579810ba255f622dd6b5754"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-target-observation-5578/analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e90e25fdc97b683c40625535736b7df4946e55c5"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "one_original_log_request_intent",
+  "owner": "/root",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "commit": "16af375c51062c35db8e1d863e33569da824efc5",
+  "run_id": 47454816259,
+  "job_id": 145465493880,
+  "attempt": 1,
+  "terminal_metadata": "b99d2af48f02181cd6415c12d85779243b574b3f",
+  "original_full_job_log_budget": 1,
+  "requests_before": 0,
+  "irreversible_consumption": "One call only, including transport failure; persist complete decoded UTF-8 including BOM before any analysis; no retry or alternate original."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "fixed_original_ferry_report_reader_launch_readback",
+  "intent": "e5795809b33474b783861551fd448fb34d1b6906",
+  "filled_contract": "d4cae14bcdfb1954a90614e4e33964d8742abacf",
+  "artifact_budget_marker": "f3ccd3999143275a6cf2dc73f5d788405f28cb0d",
+  "branch": "diagnostic/phase6-ferry-protocol-originals-20261205",
+  "commit": "74fde36f72388070949a17cf5de7d359de0655ab",
+  "tree": "1f7c0bc66d687efe8c698377604ee4331a32c613",
+  "parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "branch_create": {
+    "branch": "diagnostic/phase6-ferry-protocol-originals-20261205"
+  },
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-ferry-protocol-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAPnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmVycnktcHJvdG9jb2wtb3JpZ2luYWxzLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ferry-protocol-originals-20261205",
+    "object": {
+      "sha": "74fde36f72388070949a17cf5de7d359de0655ab",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/74fde36f72388070949a17cf5de7d359de0655ab"
+    }
+  },
+  "atomic_create_and_readback_exact": true,
+  "original_acquisition_outcome": "pending hosted receipt",
+  "native_acceptance": false
+}

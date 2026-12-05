@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_d172_original_reader_tree_proof",
+  "plan": "32085e101f00d949148e823bd6390310da3a6c23",
+  "candidate_commit": "74fde36f72388070949a17cf5de7d359de0655ab",
+  "candidate_tree": "1f7c0bc66d687efe8c698377604ee4331a32c613",
+  "base_commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "base_tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "source_ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "actual_complete_recursive_api_trees": {
+    "base_entries": 8446,
+    "candidate_entries": 8447,
+    "base_truncated": false,
+    "candidate_truncated": false
+  },
+  "checks": {
+    "base_leaves": 7506,
+    "candidate_leaves": 7507,
+    "preserved": 7506,
+    "additions": 1,
+    "replacements": 0,
+    "removals": 0,
+    "directories_each": 941,
+    "all_directory_hashes_reencoded": true,
+    "all_tuples_exact": true,
+    "source_parent_ordered": [
+      "a6b42e2a63462857a99d275f15708bdb5a57675f"
+    ],
+    "candidate_parent_ordered": [
+      "d17238bbd54c6a75834b05249d135f6175f77d0e"
+    ],
+    "ready_only_fill": true,
+    "producer_exact": true
+  },
+  "sole_addition": {
+    "path": ".github/workflows/phase6-ferry-protocol-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "015f9d18932749fcc01dcb1ddd826ed0622c1b61"
+  },
+  "ready_spec": {
+    "size_bytes": 1580,
+    "sha256": "2c25d6ef86c533b9d3203ae22533d9779ac3c4498d109174852e78e91aade080",
+    "git_blob": "519aefbe9796dfd9e302bf614deaca5d4353f80c",
+    "baseline": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+  },
+  "ready_workflow": {
+    "size_bytes": 35701,
+    "sha256": "90a8cb7b25a8df48dcaf76f08a576b4e2ea33cc96550546cbee3833cfcea7ebd",
+    "git_blob": "015f9d18932749fcc01dcb1ddd826ed0622c1b61",
+    "baseline": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+  },
+  "embedded_producer": "025612d33a23cb1207ccc45da551cccbab915cc9",
+  "git_encoder": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "original_endpoints_requested": 0,
+  "ref_mutations": 0,
+  "native_execution": false
+}

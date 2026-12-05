@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "kind": "bounded_saved_native_source_custody_search",
+  "reviewer": "merge_client_acceptance",
+  "decision": "no_actual_custody_copy_located_in_reviewed_evidence",
+  "evidence_checkpoint": {
+    "commit": "ff6c71b9cec41708ea57d224af2cf82b7a2f263f",
+    "tree": "39fffc6e097eba4fcfe6546189f0a65e361852c2",
+    "recursive_api_untruncated": true,
+    "leaves": 8569,
+    "directories": 1107,
+    "scope": "Complete path inventory read; content search limited to the21 listed targeted saved manifests/receipts/reviews. Not a claim to have read every evidence blob."
+  },
+  "wanted_archive": {
+    "path": "/workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "actual_archive_sha256_independently_checked": true
+  },
+  "archive_custody": {
+    "run_id": null,
+    "job_id": null,
+    "artifact_id": null,
+    "outer_archive_identity": null,
+    "member_name": null,
+    "original_archive_git_blob": null,
+    "conclusion": "Historical local Gradle-cache path,size and SHA256 are retained. No source-archive artifact/custody/member binding was located in the inspected records."
+  },
+  "path_search": {
+    "zip_or_jar_count": 80,
+    "native_source_archive_name_matches": [],
+    "exact_9400903_byte_zip_or_jar_matches": [],
+    "exact_requested_native_body_filename_matches": []
+  },
+  "inspected_content": [
+    {
+      "path": "docs/evidence/phase6-combined-native-aec2cf70/README.md",
+      "size_bytes": 2669,
+      "sha256": "ea1cac9b8b2bf32501a18b2c6396b699b8af05f0249d231aa8b19e5e768fedaf",
+      "git_blob": "742372cd2152f41e538a30071b16eaf511975507"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-native-aec2cf70/source-binding.json",
+      "size_bytes": 2809,
+      "sha256": "a54a4b4262ff040ca24e687cf6697e518e2ee9191f24de4561f2b82482b6abc0",
+      "git_blob": "38919384be6b902e6c467e1e4b9b27fb1c6760e4"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-native-f106179c/README.md",
+      "size_bytes": 6119,
+      "sha256": "78d29aafe73d66d0095c8dadb0c547353450380327cdf48668e9f95cef98f519",
+      "git_blob": "a4c9517c23fb416c18e42329622214818631bc30"
+    },
+    {
+      "path": "docs/evidence/phase6-combined-native-f106179c/source-binding.json",
+      "size_bytes": 609,
+      "sha256": "2347101fd9750babf44f80b66c4b2d93b8267599df12c83cfbe41be7222d9a14",
+      "git_blob": "ff14479f3fdcce05a3a200795b0f3826b3114aef"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-modern-60b78010/archive-manifest.json",
+      "size_bytes": 4293,
+      "sha256": "2e5dfe0756449221896999f3e367976c20277497657943acb9f01850c00b360c",
+      "git_blob": "0ecf45ab86b94696795f4492d75fa0ac2deb60b6"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/author-handoff.json",
+      "size_bytes": 2955,
+      "sha256": "f92667a1e45391a37f9663a4935ec257b1c56cdb3ae01aa7301b57006df87a8f",
+      "git_blob": "34a5f22eb4d0c0862c4d0a93a3c4581430272a6d"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-scheduler-review.json",
+      "size_bytes": 18464,
+      "sha256": "e23fd253ab7daff0b37ad011a114d473f9e2d908259f0abe1ff1c9d19125ad90",
+      "git_blob": "40d433c2a36508fad768ef294797a60502381932"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json",
+      "size_bytes": 7081,
+      "sha256": "faa7d7c897306b42adc4118d214d7a2e70a8b5ae0d8885b13d577a1875c54e11",
+      "git_blob": "9802633f7589a5c25e6c204ed46d1a2194202cfb"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/source-manifest.json",
+      "size_bytes": 1728,
+      "sha256": "a1268d5b9dae4bc0e34e24b4bade1c6516f81721a0edfd610e1b6a38baded750",
+      "git_blob": "44ff15b1f091c192da412fb0b509b06fd3d27cc3"
+    },
+    {
+      "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/native-api-binding.json",
+      "size_bytes": 5281,
+      "sha256": "e507e864146b5cfd7bee74f7667001557425d1717a9ac7e30b94d28aede7bb79",
+      "git_blob": "b8d29cb3336f91743ea7b677bb4cc6bc945dc10f"
+    },
+    {
+      "path": "docs/evidence/phase6-native-closeout-source-review/20261204-readiness-handoff.json",
+      "size_bytes": 5393,
+      "sha256": "a08f4d77b8f7e52ab0432645cd1dee771d3619416b438e8f55ac125e9d9f9233",
+      "git_blob": "40c00c3798e71f2b87aef0fb809a8ce3e2807230"
+    },
+    {
+      "path": "docs/evidence/phase6-native-d9f63ea8/source-manifest-packaging.json",
+      "size_bytes": 1215,
+      "sha256": "51314b8745029dfc878728a992aac823c583871ec850de99b229a68ed6145a27",
+      "git_blob": "c012d8b3642a47d9023e219e02902f7e8b12a2da"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/README.md",
+      "size_bytes": 2748,
+      "sha256": "40cc08390e282a1007ad33953086ef5b956ac410589e6fc2ed321e84465a002b",
+      "git_blob": "61147c973f1069ab1843a9e917e8a2a78ea02c8f"
+    },
+    {
+      "path": "docs/evidence/phase6-native-presence-class-recovery/inspection.json",
+      "size_bytes": 5987,
+      "sha256": "a2bd5e970d005b9a4a39c46ec75a777987cb51b710a6086b1f731dee7c3f7375",
+      "git_blob": "9fae4a4d8157aff8070e1b18eee4808990f07035"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-native-altar-inspector/handoff.json",
+      "size_bytes": 3343,
+      "sha256": "2864f6f54aece11c22d1fdfb31d81d78806d8a9c7254f42fbdf24cb579c98a2c",
+      "git_blob": "045e93428f71915b0aaeec4e93ff0d6bd6c5f7a9"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-native-altar-inspector/spec.json",
+      "size_bytes": 2200,
+      "sha256": "f57bd2505f78f52db581f62e1555405afe82dbd398e5135fcdec72213611c809",
+      "git_blob": "7350abecf286d61e3414e21ddd387e4548df6773"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/README.md",
+      "size_bytes": 5250,
+      "sha256": "41972429938f697fa505c6cdac61642ec5b3253adacf835ef8857bc2aff8a665",
+      "git_blob": "0ef435334f61455c709c5ebb0f0d7e7719797b1b"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json",
+      "size_bytes": 3077,
+      "sha256": "a73ca94d52a7a71fc0771d2786a009087762f2374938739bda92745da4d93868",
+      "git_blob": "e90933e8833bc5b1191e1786934cdda454f6e608"
+    },
+    {
+      "path": "docs/evidence/phase6-slow-active-tick-observation-6a64c571/native-api-binding.json",
+      "size_bytes": 3221,
+      "sha256": "11a29ac10bb7e0255b0141a5269c44e0ce35e29cfaebda97f89406b728cbce9c",
+      "git_blob": "f001cc38b2805d5b1bc87c4db7a93f3d2202d65c"
+    },
+    {
+      "label": "native-api-review",
+      "size_bytes": 6756,
+      "sha256": "01b00d527919baac5d9741ff3fc3cb1713135ab3bda1621514233a4afc6806b2",
+      "git_blob": "99d4bd404036212f71ca7d4fa3a893d2716a15c2"
+    },
+    {
+      "label": "readiness-author-review",
+      "size_bytes": 5097,
+      "sha256": "91522a0f95f36d0e4e843535a9d8c796a9f041627b88335b0c2ca09961ca6f6b",
+      "git_blob": "82628b179d1b7ac8bc556773977171316d039647"
+    }
+  ],
+  "known_pinned_member_identities": [
+    {
+      "member": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "size": 6510,
+      "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+      "source_receipt": "e90933e8833bc5b1191e1786934cdda454f6e608",
+      "complete_body_recovered": false
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java",
+      "size": 1991,
+      "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153",
+      "source_receipt": "e90933e8833bc5b1191e1786934cdda454f6e608",
+      "complete_body_recovered": false
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/IOWorker.java",
+      "size": 11438,
+      "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc",
+      "source_receipt": "e90933e8833bc5b1191e1786934cdda454f6e608",
+      "complete_body_recovered": false
+    },
+    {
+      "member": "net/minecraft/util/thread/ProcessorMailbox.java",
+      "size": 4670,
+      "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6",
+      "source_receipt": "e90933e8833bc5b1191e1786934cdda454f6e608",
+      "complete_body_recovered": false
+    },
+    {
+      "member": "net/minecraft/util/thread/StrictQueue.java",
+      "size": 2945,
+      "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72",
+      "source_receipt": "e90933e8833bc5b1191e1786934cdda454f6e608",
+      "complete_body_recovered": false
+    },
+    {
+      "path": "net/minecraft/world/level/chunk/status/ChunkStatusTasks.java",
+      "bytes": 11504,
+      "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc",
+      "git_blob": "300db52caabe5cb65a157800f8b4f669f4c10064",
+      "source_receipt": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+      "complete_body_recovered": false,
+      "git_blob_is_historical_computed_identity": true
+    }
+  ],
+  "unlocated_requested_bodies": [
+    "net/minecraft/world/level/chunk/storage/ChunkStorage.java",
+    "net/minecraft/world/level/levelgen/blending/Blender.java",
+    "net/minecraft/server/level/WorldGenRegion.java"
+  ],
+  "concrete_findings": [
+    "980263 source inventory and40d433 scheduler review embed only the local sourcesWithNeoForge archive path/identity and selected member identities; the landmark handoff34a5 uploads fixture/patch/manifest/review objects, not that archive.",
+    "Readiness manifest e90933 and API review99d4 independently retain IOWorker.java's exact11,438-byte/SHA256a72ead identity in the same archive. They contain reviewed existing-field/queue semantics, not the producer's complete source.",
+    "Lectern native API binding b8d29 explicitly says its complete native members were not uploaded and prior computed-ID Git lookups returned404; retained excerpts are distinct from complete-member availability.",
+    "The reviewed modern native archive manifest0ecf contains original result/cost/funds/source-record evidence. Canonical collector84b0 retains modern-native-evidence files, not the Gradle source-cache archive.",
+    "The source-manifest packaging receipt c012d retains lossless JSON source manifests, not the source archives those JSON records may identify.",
+    "Known static primary-class recovery containers are different inputs: the altar inspector7350 binds the89,310,737-byte pinned Dungeons JAR; presence inspection9fae binds the2,664,252-byte Society JAR. Neither supplies the wanted Minecraft/NeoForge source archive."
+  ],
+  "limits": [
+    "This bounded search does not prove no unrelated or unindexed copy exists. It establishes no actual custody copy identity usable for a saved-copy reader was found in the complete reviewed path inventory and21 targeted content records.",
+    "No artifact/log/ZIP endpoint, original input re-acquisition, archive contents inspection, local runtime, ref mutation or native source reconstruction occurred.",
+    "Historical member Git identities remain computed-only unless actual bytes have separately been recovered. No missing member read was retried.",
+    "Use these exact recorded member hashes as verification constraints if the separately authorized primary-input recovery reconstructs the pinned archive; no substitute-version source is approved by this search."
+  ]
+}

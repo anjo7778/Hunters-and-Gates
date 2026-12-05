@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "root_filled_windows_native_damage_receiver_correction_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-core-damage-receiver-20261205",
+  "workflow": ".github/workflows/phase6-windows-core-damage-receiver.yml",
+  "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "tree": "2d489db6512298140b879d2de526a0352372420e",
+  "ordered_parents": [
+    "16af375c51062c35db8e1d863e33569da824efc5"
+  ],
+  "source": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+    "baseline": "855e0603988d1868ca9dc88269c931f3b04547ca",
+    "candidate": "5a8edbf6afb883758439fd82180f24b4938ef502",
+    "change": "One wrapper receiver parameter Monster→DungeonMobEntity, exactly9 added bytes; all other bytes identical"
+  },
+  "workflow_blob": "d26f6befd9c3ec1f8780bd029acc78f83961836c",
+  "whole_windows_job": "13 declared steps with unchanged40-minute job/resources/full native dependencies/all strict checks/collector/7-day retention; only display name/pushbranch/concurrency differ",
+  "actual_failure": {
+    "commit": "16af375c51062c35db8e1d863e33569da824efc5",
+    "run_id": 47454816259,
+    "job_id": 145465493880,
+    "log": "6f22f5bd3e1251d02ea4f5b78371371dafdacec1",
+    "custody": "b669c80ce1e54a5f8f4da21e11d5183760ff94f9",
+    "meaning": "Observer invalid receiver signature aborted NPC mod loading before gameplay. Successful process step did not establish gameplay or acquisition."
+  },
+  "proofs": {
+    "full_plan": "3350a6a31d6502154faa5368f70025172a26f175",
+    "root_tree": "048347feb4ccc998b9c216ba153418e679fff38c",
+    "independent_tree": "5a6d482abfa70e05b09c758781bdf48671943bac",
+    "independent_tree_proof": "ecd5ac77e64cf0f77a56c3d988730086d0d1c146",
+    "root_source": "66ba3ae7c9328266ef8bc5147be64a7e0e508c24",
+    "native_source_peer": "7a46d04f912aaec04b56fa147cc553c6f8767b8f",
+    "native_source_proof": "a8cdbf48ded109902dce4497031ebd1b3251b0e0",
+    "wrapper_derivation": "be7cc9fa943754f512471690aca1058f7d4a05c0",
+    "independent_wrapper": "a575f3364e06c6b13c2a9274090f8f36085a3ec3"
+  },
+  "preservation": {
+    "base_leaves": 7512,
+    "candidate_leaves": 7513,
+    "preserved": 7511,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "original_log": {
+    "owner": "/root",
+    "budget": 1,
+    "requests": 0,
+    "run_id": null,
+    "job_id": null,
+    "attempt": null
+  },
+  "original_artifact_requests": 0,
+  "acceptance": "pending isolated diagnostic only; no combined qualification",
+  "prohibitions_preserved": "No production acceptance/actor/boss/drop/custody/item/fund/room/reach/chunk/clock/deadline/cleanup change; no forced boarding, revival, immunity, culling, preload or repeated original request"
+}

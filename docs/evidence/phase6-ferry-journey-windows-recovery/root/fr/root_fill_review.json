@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "root_original_ferry_protocol_report_reader_and_ready_fill_review",
+  "producer": "025612d33a23cb1207ccc45da551cccbab915cc9",
+  "pending_spec": "21ac10c2aea7734bc79a81026d740476651ddf3c",
+  "pending_workflow": "f98dbbbd8bad53afa662d61aca2faee344285e26",
+  "ready_spec": "519aefbe9796dfd9e302bf614deaca5d4353f80c",
+  "ready_workflow": "015f9d18932749fcc01dcb1ddd826ed0622c1b61",
+  "change": "Only ready:false→true in standalone specification and its single embedded copy.",
+  "original_source": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "original_tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "original_source_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "original_run": 47449385212,
+  "original_job": 145446965519,
+  "original_artifact": 15904020160,
+  "original_artifact_metadata": "8e3a254bbbd3a2d623908f7437332e2f4f8f0630",
+  "original_log": "4311e2f0a5a76f7d7868fabd293374bafd5485e3",
+  "original_log_custody": "292b301a53f4434cec58c60ce7c9e855fd0914fe",
+  "canonical_source_pins": {
+    ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+    ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    "tools/verify_modern_ferry.py": "a75ed2c14028cc387798c2728211822ee15dbff2",
+    "tools/verify_modern_smoke.py": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+    "tools/verify_client_smoke.py": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+    ".github/workflows/phase6-ferry-protocol-observation.yml": "9b8a6f34bc890bb306acdef27892d7a396cfe91f",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java": "69947259eb21e97670531d2ce70f5a6081900d31"
+  },
+  "complete_embedding_exact": true,
+  "findings": [
+    "Complete producer reviewed. Exact original terminal push run/job/attempt/source/workflow and fixed artifact size/digest gates precede a single no-retry archive acquisition.",
+    "Read-only API token stays on GitHub; redirected fixed artifact storage request omits credentials and onward redirects. All ZIP members receive bounded path/type/size/CRC/hash handling and unchanged post-read checks.",
+    "Only whole original result.json is selected for lossless gzip export. The complete existing native_rail_protocol_observation value is emitted as separately marked derived JSON, preserving all fields and fallback/snapshot metadata.",
+    "The original process step7 success and strict step8 failure remain recorded independently. First-leg drowning and later unreached checks are never promoted to passing acceptance.",
+    "No PNG selection, native task, verifier/collector replay, original full-job-log request, release or source mutation is executed."
+  ],
+  "limits": {
+    "archive": 134217728,
+    "member": 16777216,
+    "expanded": 536870912,
+    "members": 512,
+    "portable": 4194304,
+    "retention_days": 90
+  },
+  "source_peer_pending": true,
+  "paired_decoder_peer_pending": true,
+  "whole_tree_peer_pending": true
+}

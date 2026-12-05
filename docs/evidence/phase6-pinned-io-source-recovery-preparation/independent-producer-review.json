@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "independent_pinned_source_recovery_producer_review",
+  "status": "clear_for_concrete_tree_review_runtime_materialization_unproved",
+  "script": {
+    "size_bytes": 22973,
+    "sha256": "1d056ffc23b0aedd29f92a9147496e65bf3f7f5e7931e099e0fab277bd7abd4c",
+    "git_blob": "bf1d7974910defa319d4d0390c1ddf09f350cb4c"
+  },
+  "workflow": {
+    "size_bytes": 38378,
+    "sha256": "6661a30c100e9304db05f5b52ba4a23b72d134b66b2d176504f5b578a6934c6c",
+    "git_blob": "9acbd5442101df056cc3629d444b02cb95113d6e"
+  },
+  "spec": {
+    "size_bytes": 11802,
+    "sha256": "8ecb764bc9bc9a5fd42dc312cfca32bd1da733e4df417cc2c8eb1e70aec07c1a",
+    "git_blob": "2d00c3a137352187378ee7e079d1c091010aded1"
+  },
+  "proof": {
+    "size_bytes": 7761,
+    "sha256": "05214412d82a3013678ef7e506ad743b059d7624fb84cb3f140d3e07b056b7e4",
+    "git_blob": "00c9f3a5e303f5562912aeb6d253f8960e05bc64"
+  },
+  "review_scope": [
+    "Entire 410-line Python producer and standalone workflow/spec read",
+    "Exact script/spec embedding, six complete reused definitions and NoRedirect/opener",
+    "Fresh actual source commit, ordered parents, all eight pinned leaf metadata bindings",
+    "Historical archive and ten known member hashes, three isolated project identities",
+    "Acquisition credential boundaries, POSIX process/output limits and cleanup",
+    "All-member ZIP validation/CRC/hash custody, selected-source fidelity, post-read archive/source checks",
+    "Always-retained archive, bounded materialization log, manifest, selected source bytes and explicit incomplete portable export"
+  ],
+  "findings": {
+    "source_binding": "The exact d285 merge and ordered [86bfb,0dba] parents are enforced. The helper must be a sole child of that source; the tested checkout is exact and clean before/after. Eight source leaf identities match fresh directory metadata. Binary Gradle wrapper bytes were not fetched by this peer; their exact source leaf SHA/size is bound and the producer hashes the checked-out bytes before copying.",
+    "credentials": "The read-only GitHub token is sent only to the fixed GitHub API with redirect disabled. Checkout does not persist credentials. The child receives the explicit environment allowlist and a fresh isolated GRADLE_USER_HOME; token variables, JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, GRADLE_OPTS and CLASSPATH are absent.",
+    "execution_scope": "The reviewed isolated project invokes only :createMinecraftArtifacts through the exact Gradle 9.2.1 wrapper and distribution checksum, with ModDev 2.0.149 and NeoForge 21.1.259. Dependency transformation/decompilation is authorized hosted preparation; no addon compilation task, GameTest, game application, javap, acceptance verifier or original Actions endpoint is requested.",
+    "process": "One owned POSIX process group and one daemon output reader. At most 4 MiB of combined stdout/stderr are retained. Overflow, reader error or timeout kills the group; all waits/joins are bounded and success requires stopped process/reader, EOF and zero exit. The 1,200-second process wait can be followed by up to 40 seconds of abnormal shutdown waiting; the 30-minute workflow cap is separate. Static review does not prove all possible transitive tools' process-group behavior.",
+    "archive": "Only a <=16 MiB generated archive is copied into retained output. The exact historical 9,400,903-byte/SHA-256 identity is mandatory before inspecting sources; mismatch is preserved then refused. Central count, per-member and total expanded bounds are checked before reading all entries. Original-name equality, normalized paths, duplicates, encrypted entries, symlinks and traversal are refused. Every entry is read fully for CRC and hashes. Only the twenty fixed members are written to selected-source paths.",
+    "source_text": "Ten preexisting member identities must match their historical manifests; other selected member identities are computed only from the exact matched whole archive. Selected bytes are preserved before strict UTF-8 validation. Required method-name text checks do not establish behavior. No charset fallback is used.",
+    "retention": "Full copied archive, bounded materialization log, all-member manifest when completed, and selected raw files are under the existing always-uploaded 90-day directory. A pipeline failure before archive copy is reported as an inspection error, not complete source custody. Portable raw-byte budget is 4 MiB including reserved receipt capacity; omitted selected files remain explicit and retained in the custody artifact.",
+    "no_acceptance": "The receipt and completion marker expressly deny native acceptance. Runtime source materialization and exact archive match remain unproved; no primary recovered source or cause finding exists from this static review."
+  },
+  "open_requirements": [
+    "Final ready-only fill and fresh concrete helper tree/sole-parent review",
+    "Actual hosted source materialization, exact historical archive match and whole-member checks",
+    "Independent paired decoder review and exact saved-log readback when an actual output exists"
+  ],
+  "not_performed": [
+    "Python, Gradle or JVM execution",
+    "Native game/test or behavioral simulation",
+    "Synthetic accepted-log parse",
+    "Source archive, original Actions log/artifact or native JAR acquisition",
+    "Source/ref/branch/release mutation"
+  ],
+  "ready": false
+}

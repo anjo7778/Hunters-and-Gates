@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "single_original_ferry_protocol_native_log_custody",
+  "owner": "/root",
+  "run_id": 47449385212,
+  "job_id": 145446965519,
+  "commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "terminal_metadata": "3e2b960baf72d64c8b4b389ee5db9d21d04b1276",
+  "intent": "726cbb4f913d449bcfe85adbabb417f3ed7bbecf",
+  "consumed_marker": "7a68b66f2294d7c1ec1bfc474f4c6e7982780eb7",
+  "original_endpoint_requests": 1,
+  "retry_forbidden": true,
+  "outcome": {
+    "state": "present",
+    "git_blob": "4311e2f0a5a76f7d7868fabd293374bafd5485e3",
+    "bytes": 713487,
+    "sha256": "4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5",
+    "saved_before_analysis": true,
+    "complete_saved_readback_exact": true,
+    "chunk_reconstruction_proof": null
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "kind": "exact_indexed_windows_damage_observer_derivation",
+  "parent_commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "base": {
+        "size_bytes": 21231,
+        "sha256": "7ea6983bed102791cae3a175109ee2f3f42d149faa1ded3c28d798cf2b469588",
+        "git_blob": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+      },
+      "output": {
+        "size_bytes": 21464,
+        "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+        "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+      },
+      "edits": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+          "old": "            armed=watch;return watch;",
+          "new": "            armed=watch;NativeCoreDamageObservation.arm(watch);return watch;",
+          "base_character_offset": 4330,
+          "start_line": 85,
+          "end_line": 86
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+          "old": "        call.lastReturnedTarget=value;\n",
+          "new": "        call.lastReturnedTarget=value;\n        if(call.ownerDepth==0)NativeCoreDamageObservation.escrowTarget(call.watch,value);\n",
+          "base_character_offset": 8469,
+          "start_line": 157,
+          "end_line": 158
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+          "old": "            reportFirstLiveTarget(watch,trigger);\n",
+          "new": "            reportFirstLiveTarget(watch,trigger);\n            NativeCoreDamageObservation.finish(watch,trigger);\n",
+          "base_character_offset": 18751,
+          "start_line": 312,
+          "end_line": 313
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+          "old": "            watch.closed=true;if(armed==watch)armed=null;",
+          "new": "            watch.closed=true;NativeCoreDamageObservation.close(watch);if(armed==watch)armed=null;",
+          "base_character_offset": 20761,
+          "start_line": 336,
+          "end_line": 337
+        }
+      ],
+      "added_text": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "base": {
+        "size_bytes": 75821,
+        "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+        "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+      },
+      "output": {
+        "size_bytes": 75945,
+        "sha256": "8459e74661ace7b2f49b87e9b5bc25b9b81f47fb7246e6e0fbbdee9a166bebbb",
+        "git_blob": "5f9da3bad81599cdb22eedc02c4ca8f818082c45"
+      },
+      "edits": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+          "old": "            incomingListener = event -> {\n",
+          "new": "            incomingListener = event -> {\n                NativeCoreDamageObservation.incoming(event);\n",
+          "base_character_offset": 27999,
+          "start_line": 440,
+          "end_line": 441
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+          "old": "            damageListener = event -> {\n",
+          "new": "            damageListener = event -> {\n                NativeCoreDamageObservation.damagePost(event);\n",
+          "base_character_offset": 28255,
+          "start_line": 445,
+          "end_line": 446
+        }
+      ],
+      "added_text": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "base": {
+        "size_bytes": 1109,
+        "sha256": "82444fe8b4105698286e2f78b3d7793ccf85cea70e75fba033ccb223c8339d23",
+        "git_blob": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+      },
+      "output": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      },
+      "edits": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+          "old": "                ||Boolean.getBoolean(\"huntersgates.npcCoreTargetAssignments\"));",
+          "new": "                ||Boolean.getBoolean(\"huntersgates.npcCoreTargetAssignments\"))\n            &&(!(mixin.endsWith(\".NativeSocietyCoreDamageObservationGameTests\")\n                    ||mixin.endsWith(\".NativeSocietyCoreCombatObservationGameTests\"))\n                ||Boolean.getBoolean(\"huntersgates.npcCoreDamageObservation\"));",
+          "base_character_offset": 676,
+          "start_line": 14,
+          "end_line": 15
+        }
+      ],
+      "added_text": null
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "base": {
+        "size_bytes": 1035,
+        "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+        "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      },
+      "output": {
+        "size_bytes": 1166,
+        "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+        "git_blob": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+      },
+      "edits": [
+        {
+          "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+          "old": "config=\"huntersgates.game_test.original_lair_retention.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrdungeons\"]\n",
+          "new": "config=\"huntersgates.game_test.original_lair_retention.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrdungeons\"]\n\n[[mixins]]\nconfig=\"huntersgates.game_test.npc_core_damage_observation.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrdungeons\"]\n",
+          "base_character_offset": 920,
+          "start_line": 39,
+          "end_line": 41
+        }
+      ],
+      "added_text": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "base": null,
+      "output": {
+        "size_bytes": 17252,
+        "sha256": "6a59da2c6ba2cb984e7cab2fd53ceab0f0fcd3569646a30830f524f1345cfab7",
+        "git_blob": "b0844d2888d8368dca805f6834d5566b3deb6648"
+      },
+      "edits": [],
+      "added_text": "package com.huntersandgates.test;\n\nimport com.google.gson.GsonBuilder;\nimport com.mojang.logging.LogUtils;\nimport java.nio.charset.StandardCharsets;\nimport java.util.LinkedHashMap;\nimport java.util.Map;\nimport net.minecraft.core.registries.BuiltInRegistries;\nimport net.minecraft.world.damagesource.DamageSource;\nimport net.minecraft.world.entity.Entity;\nimport net.minecraft.world.entity.LivingEntity;\nimport net.neoforged.neoforge.event.entity.living.LivingDamageEvent;\nimport net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;\nimport net.solocraft.entity.HunterEntity;\n\n/** Passive phase-0 observations; original native calls and supplied events remain authoritative. */\npublic final class NativeCoreDamageObservation {\n    private static final int MAX_CALLS=256,MAX_COMBAT_SCOPES=4000,MAX_BYTES=8192;\n    private static volatile State armed;\n    private static final ThreadLocal<CombatCall> COMBAT=new ThreadLocal<>();\n    private static final ThreadLocal<HurtCall> HURT=new ThreadLocal<>();\n\n    private static final class State {\n        final NativeCoreCollectionObservation.Watch watch;\n        LivingEntity lastTarget;\n        String targetSite=\"unobserved\";\n        int targetBodyTick=-1;\n        boolean reported;\n        long errors,combatCalls,combatScopeOmissions,combatThrows;\n        long actions,actionOmissions,actionReturns,actionTrue,actionThrows;\n        long hurtCalls,hurtOmissions,hurtReturns,hurtTrue,hurtThrows,refusals,baseCalls,baseTrue;\n        long incomingEvents,incomingOmissions,incomingCanceled,postEvents,postOmissions,positivePosts;\n        long unmatchedIncoming,unmatchedPosts;\n        double capturedPostDamage;\n        Map<String,Object> firstAction,lastAction,firstHurt,lastHurt,firstUnmatchedPost,lastUnmatchedPost;\n        State(NativeCoreCollectionObservation.Watch watch){this.watch=watch;}\n    }\n    public static final class CombatCall {\n        final State state;\n        final CombatCall prior;\n        final int bodyTick;\n        Map<String,Object> action;\n        boolean executeEntered,executeReturned;\n        CombatCall(State state,CombatCall prior){\n            this.state=state;this.prior=prior;bodyTick=state==null?-1:state.watch.body.tickCount;\n        }\n    }\n    public static final class HurtCall {\n        final State state;\n        final HurtCall prior;\n        final LivingEntity receiver;\n        final DamageSource source;\n        final Map<String,Object> facts;\n        long incoming,post;\n        double damage;\n        HurtCall(State state,HurtCall prior,LivingEntity receiver,DamageSource source){\n            this.state=state;this.prior=prior;this.receiver=receiver;this.source=source;\n            facts=state==null?null:new LinkedHashMap<>();\n        }\n    }\n\n    public static void arm(NativeCoreCollectionObservation.Watch watch){\n        try{\n            if(watch!=null&&Boolean.getBoolean(\"huntersgates.npcAegisAcquisition\")\n                    &&Boolean.getBoolean(\"huntersgates.npcCoreDamageObservation\"))armed=new State(watch);\n        }catch(Throwable ignored){}\n    }\n    private static State scope(){\n        var state=armed;\n        return state!=null&&!state.watch.closed&&state.watch.thread==Thread.currentThread()\n            &&state.watch.calls<=MAX_CALLS?state:null;\n    }\n    public static void escrowTarget(NativeCoreCollectionObservation.Watch watch,LivingEntity value){\n        try{\n            var state=scope();if(state==null||state.watch!=watch)return;\n            state.lastTarget=value;state.targetSite=\"original_escrow_getTarget\";\n            state.targetBodyTick=watch.body.tickCount;\n        }catch(Throwable unavailable){error();}\n    }\n    public static CombatCall beginCombat(HunterEntity body){\n        CombatCall call=null;\n        try{\n            var prior=COMBAT.get();\n            // A nested unmatched native call must not borrow its caller's observations.\n            if(prior!=null){call=new CombatCall(null,prior);COMBAT.set(call);}\n            var state=scope();if(state==null||body!=state.watch.body)return call;\n            if(++state.combatCalls>MAX_COMBAT_SCOPES){state.combatScopeOmissions++;return call;}\n            call=new CombatCall(state,prior);COMBAT.set(call);return call;\n        }catch(Throwable unavailable){error();return call;}\n    }\n    public static void combatTarget(HunterEntity body,LivingEntity value){\n        try{\n            var call=COMBAT.get();\n            if(call==null||call.state==null||body!=call.state.watch.body)return;\n            var state=call.state;state.lastTarget=value;\n            state.targetSite=\"original_combat_getTarget\";state.targetBodyTick=body.tickCount;\n        }catch(Throwable unavailable){error();}\n    }\n    public static void executeEntered(){\n        try{\n            var call=COMBAT.get();if(call==null||call.state==null)return;\n            var state=call.state;call.executeEntered=true;\n            if(++state.actions>MAX_CALLS){state.actionOmissions++;return;}\n            var row=new LinkedHashMap<String,Object>();row.put(\"call\",state.actions);\n            row.put(\"body_tick\",call.bodyTick);\n            row.put(\"scope\",\"Native execute entered; cached original getter is not an execute-argument capture\");\n            targetContext(row,state);\n            call.action=row;\n        }catch(Throwable unavailable){error();}\n    }\n    public static void executeReturned(boolean value){\n        try{\n            var call=COMBAT.get();if(call==null||call.state==null||!call.executeEntered)return;\n            call.executeReturned=true;call.state.actionReturns++;if(value)call.state.actionTrue++;\n            if(call.action!=null){call.action.put(\"returned_normally\",true);call.action.put(\"returned\",value);}\n        }catch(Throwable unavailable){error();}\n    }\n    public static void endCombat(CombatCall call,boolean returnedNormally){\n        if(call==null)return;\n        try{\n            if(call.state!=null){\n                var state=call.state;\n                if(!returnedNormally)state.combatThrows++;\n                if(call.executeEntered&&!call.executeReturned){\n                    state.actionThrows++;\n                    if(call.action!=null)call.action.put(\"returned_normally\",false);\n                }\n                if(call.action!=null){\n                    call.action.put(\"outer_tick_returned_normally\",returnedNormally);\n                    if(state.firstAction==null)state.firstAction=Map.copyOf(call.action);\n                    state.lastAction=Map.copyOf(call.action);\n                }\n            }\n        }catch(Throwable unavailable){error();}\n        finally{try{if(COMBAT.get()==call){if(call.prior==null)COMBAT.remove();else COMBAT.set(call.prior);}}catch(Throwable ignored){}}\n    }\n\n    public static HurtCall beginHurt(LivingEntity receiver,DamageSource source,float amount){\n        HurtCall call=null;\n        try{\n            var prior=HURT.get();\n            if(prior!=null){call=new HurtCall(null,prior,null,null);HURT.set(call);}\n            var state=scope();\n            if(state==null||source==null||source.getEntity()!=state.watch.body)return call;\n            if(++state.hurtCalls>MAX_CALLS){state.hurtOmissions++;return call;}\n            call=new HurtCall(state,prior,receiver,source);HURT.set(call);\n            var row=call.facts;row.put(\"call\",state.hurtCalls);row.put(\"body_tick\",state.watch.body.tickCount);\n            row.put(\"receiver\",entity(receiver));row.put(\"amount_argument\",number(amount));\n            row.put(\"source_type\",bounded(source.getMsgId()));\n            row.put(\"responsible_same_original_body\",true);\n            row.put(\"direct_same_original_body\",source.getDirectEntity()==state.watch.body);\n            row.put(\"same_as_last_original_target\",receiver==state.lastTarget);\n            targetContext(row,state);return call;\n        }catch(Throwable unavailable){error();return call;}\n    }\n    public static void refusalReturned(LivingEntity receiver,DamageSource source,boolean normal,boolean value){\n        try{\n            var call=HURT.get();if(!matches(call,receiver,source))return;\n            call.facts.put(\"original_GodDominion_refuses_returned_normally\",normal);\n            if(normal){call.facts.put(\"original_GodDominion_refuses\",value);if(value)call.state.refusals++;}\n        }catch(Throwable unavailable){error();}\n    }\n    public static void baseHurtReturned(LivingEntity receiver,DamageSource source,boolean normal,boolean value){\n        try{\n            var call=HURT.get();if(!matches(call,receiver,source))return;\n            call.state.baseCalls++;call.facts.put(\"original_Monster_hurt_returned_normally\",normal);\n            if(normal){call.facts.put(\"original_Monster_hurt\",value);if(value)call.state.baseTrue++;}\n        }catch(Throwable unavailable){error();}\n    }\n    private static boolean matches(HurtCall call,LivingEntity receiver,DamageSource source){\n        return call!=null&&call.state!=null&&call.receiver==receiver&&call.source==source;\n    }\n    public static void incoming(LivingIncomingDamageEvent event){\n        try{\n            var state=scope();if(state==null||event.getSource().getEntity()!=state.watch.body)return;\n            if(++state.incomingEvents>MAX_CALLS){state.incomingOmissions++;return;}\n            boolean canceled=event.isCanceled();if(canceled)state.incomingCanceled++;\n            var call=HURT.get();\n            if(matches(call,event.getEntity(),event.getSource())){\n                call.incoming++;call.facts.put(\"incoming_canceled_at_existing_lowest_listener\",canceled);\n            }else state.unmatchedIncoming++;\n        }catch(Throwable unavailable){error();}\n    }\n    public static void damagePost(LivingDamageEvent.Post event){\n        try{\n            var state=scope();if(state==null||event.getSource().getEntity()!=state.watch.body)return;\n            if(++state.postEvents>MAX_CALLS){state.postOmissions++;return;}\n            float damage=event.getNewDamage();\n            if(Float.isFinite(damage)){state.capturedPostDamage+=damage;if(damage>0)state.positivePosts++;}\n            var call=HURT.get();\n            if(matches(call,event.getEntity(),event.getSource())){\n                call.post++;if(Float.isFinite(damage))call.damage+=damage;\n                call.facts.put(\"last_original_Post_new_damage\",number(damage));\n            }else{\n                state.unmatchedPosts++;\n                var row=new LinkedHashMap<String,Object>();row.put(\"event\",state.postEvents);\n                row.put(\"body_tick\",state.watch.body.tickCount);row.put(\"receiver\",entity(event.getEntity()));\n                row.put(\"source_type\",bounded(event.getSource().getMsgId()));row.put(\"new_damage\",number(damage));\n                row.put(\"responsible_same_original_body\",true);\n                row.put(\"direct_same_original_body\",event.getSource().getDirectEntity()==state.watch.body);\n                row.put(\"same_as_last_original_target\",event.getEntity()==state.lastTarget);\n                if(state.firstUnmatchedPost==null)state.firstUnmatchedPost=Map.copyOf(row);\n                state.lastUnmatchedPost=Map.copyOf(row);\n            }\n        }catch(Throwable unavailable){error();}\n    }\n    public static void endHurt(HurtCall call,boolean normal,boolean value){\n        if(call==null)return;\n        try{\n            if(call.state!=null){\n                var state=call.state;var row=call.facts;\n                row.put(\"hurt_returned_normally\",normal);\n                if(normal){state.hurtReturns++;if(value)state.hurtTrue++;row.put(\"hurt_returned\",value);}\n                else state.hurtThrows++;\n                row.put(\"same_receiver_and_source_incoming_events\",call.incoming);\n                row.put(\"same_receiver_and_source_Post_events\",call.post);\n                row.put(\"captured_Post_new_damage_sum\",number(call.damage));\n                if(state.firstHurt==null)state.firstHurt=Map.copyOf(row);state.lastHurt=Map.copyOf(row);\n            }\n        }catch(Throwable unavailable){error();}\n        finally{try{if(HURT.get()==call){if(call.prior==null)HURT.remove();else HURT.set(call.prior);}}catch(Throwable ignored){}}\n    }\n\n    private static void targetContext(Map<String,Object> row,State state){\n        row.put(\"last_original_target\",state.lastTarget==null?\"none_or_unobserved\":state.lastTarget.getUUID().toString());\n        row.put(\"last_original_target_site\",state.targetSite);row.put(\"last_original_target_body_tick\",state.targetBodyTick);\n    }\n    private static Map<String,Object> entity(LivingEntity value){\n        return Map.of(\"uuid\",value.getUUID().toString(),\"type\",bounded(String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(value.getType()))),\n            \"java_class\",bounded(value.getClass().getName()),\"tick\",value.tickCount);\n    }\n    private static Object number(double value){return Double.isFinite(value)?value:\"nonfinite\";}\n    private static String bounded(String value){return value.length()<=128?value:value.substring(0,112)+\"...[truncated]\";}\n    private static void error(){var state=armed;if(state!=null&&state.watch.thread==Thread.currentThread())state.errors++;}\n    public static void finish(NativeCoreCollectionObservation.Watch watch,String trigger){\n        try{\n            var state=armed;if(state==null||state.watch!=watch||state.reported)return;state.reported=true;\n            var row=new LinkedHashMap<String,Object>();row.put(\"schema\",1);row.put(\"status\",\"diagnostic_only\");\n            row.put(\"trigger\",bounded(trigger));row.put(\"original_body\",watch.body.getUUID().toString());\n            row.put(\"scope\",\"Original body/thread in phase0; first256 hurt/action/event captures and first4000 combat contexts; later calls counted only\");\n            row.put(\"semantics\",\"Hurt/execute booleans are original returns. Incoming cancellation is an existing-listener observation, not accepted damage.\");\n            row.put(\"damage_semantics\",\"Only original Post.newDamage is accepted damage; association requires identical receiver and DamageSource references.\");\n            row.put(\"absence_scope\",\"No native execute/hurt observation is not proof of no other attack path. Absent operands were not reached or captured.\");\n            row.put(\"cached_target_scope\",\"Last originally returned target with its own site/tick; never a current target or authority requery.\");\n            row.put(\"capture_limit\",MAX_CALLS);row.put(\"combat_scope_limit\",MAX_COMBAT_SCOPES);row.put(\"errors\",state.errors);\n            row.put(\"combat_calls\",state.combatCalls);row.put(\"combat_scope_omissions\",state.combatScopeOmissions);row.put(\"combat_throws\",state.combatThrows);\n            row.put(\"native_execute_entries\",state.actions);row.put(\"action_omissions\",state.actionOmissions);\n            row.put(\"native_execute_returns\",state.actionReturns);row.put(\"native_execute_true\",state.actionTrue);row.put(\"native_execute_throws\",state.actionThrows);\n            row.put(\"native_hurt_calls\",state.hurtCalls);row.put(\"hurt_omissions\",state.hurtOmissions);row.put(\"native_hurt_returns\",state.hurtReturns);\n            row.put(\"native_hurt_true\",state.hurtTrue);row.put(\"native_hurt_throws\",state.hurtThrows);\n            row.put(\"captured_GodDominion_refusals\",state.refusals);row.put(\"captured_base_hurt_calls\",state.baseCalls);row.put(\"captured_base_hurt_true\",state.baseTrue);\n            row.put(\"incoming_events\",state.incomingEvents);row.put(\"incoming_omissions\",state.incomingOmissions);row.put(\"captured_incoming_canceled\",state.incomingCanceled);\n            row.put(\"Post_events\",state.postEvents);row.put(\"Post_omissions\",state.postOmissions);row.put(\"captured_positive_Post_events\",state.positivePosts);\n            row.put(\"captured_Post_new_damage_sum\",number(state.capturedPostDamage));\n            row.put(\"captured_unmatched_incoming_events\",state.unmatchedIncoming);row.put(\"captured_unmatched_Post_events\",state.unmatchedPosts);\n            row.put(\"first_action\",state.firstAction==null?Map.of():state.firstAction);row.put(\"last_action\",state.lastAction==null?Map.of():state.lastAction);\n            row.put(\"first_hurt\",state.firstHurt==null?Map.of():state.firstHurt);row.put(\"last_hurt\",state.lastHurt==null?Map.of():state.lastHurt);\n            row.put(\"first_unmatched_Post\",state.firstUnmatchedPost==null?Map.of():state.firstUnmatchedPost);\n            row.put(\"last_unmatched_Post\",state.lastUnmatchedPost==null?Map.of():state.lastUnmatchedPost);\n            String json=new GsonBuilder().setPrettyPrinting().create().toJson(row);\n            if(json.getBytes(StandardCharsets.UTF_8).length>MAX_BYTES||json.lines().anyMatch(line->line.length()>512)){\n                LogUtils.getLogger().warn(\"HG_NPC_CORE_DAMAGE_UNAVAILABLE payload_bound\");return;\n            }\n            LogUtils.getLogger().info(\"HG_NPC_CORE_DAMAGE {}\",json);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_NPC_CORE_DAMAGE_UNAVAILABLE observation_failed\");}catch(Throwable ignored){}\n        }\n    }\n    public static void close(NativeCoreCollectionObservation.Watch watch){\n        try{\n            var state=armed;if(state==null||state.watch!=watch)return;\n            armed=null;state.lastTarget=null;COMBAT.remove();HURT.remove();\n        }catch(Throwable ignored){}\n    }\n    private NativeCoreDamageObservation(){}\n}\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "base": null,
+      "output": {
+        "size_bytes": 2653,
+        "sha256": "e62bcdd669d6a62d1ca80f11f0dc2d1755d482a332ad11fbe71b0a7ff8370bf1",
+        "git_blob": "855e0603988d1868ca9dc88269c931f3b04547ca"
+      },
+      "edits": [],
+      "added_text": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.test.NativeCoreDamageObservation;\nimport com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;\nimport fr.saruki.slrdungeons.entity.mob.DungeonMobEntity;\nimport net.minecraft.world.damagesource.DamageSource;\nimport net.minecraft.world.entity.LivingEntity;\nimport net.minecraft.world.entity.monster.Monster;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.Pseudo;\nimport org.spongepowered.asm.mixin.injection.At;\n\n/** Exact pinned native hurt/refusal/base-hurt calls, never a second damage or authority query. */\n@Pseudo\n@Mixin(targets=\"fr.saruki.slrdungeons.entity.mob.DungeonMobEntity\",remap=false)\npublic abstract class NativeSocietyCoreDamageObservationGameTests {\n    @WrapMethod(method=\"hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z\",require=1)\n    private boolean huntersgates$observeHurt(DamageSource source,float amount,Operation<Boolean> original){\n        var call=NativeCoreDamageObservation.beginHurt((LivingEntity)(Object)this,source,amount);\n        boolean normal=false,value=false;\n        try{value=original.call(source,amount);normal=true;return value;}\n        finally{NativeCoreDamageObservation.endHurt(call,normal,value);}\n    }\n    @WrapOperation(method=\"hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z\",\n        at=@At(value=\"INVOKE\",target=\"Lfr/saruki/slrdungeons/progress/GodDominion;refuses(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/damagesource/DamageSource;)Z\"),\n        require=1,allow=1)\n    private boolean huntersgates$observeRefusal(DungeonMobEntity receiver,DamageSource source,Operation<Boolean> original){\n        boolean normal=false,value=false;\n        try{value=original.call(receiver,source);normal=true;return value;}\n        finally{NativeCoreDamageObservation.refusalReturned(receiver,source,normal,value);}\n    }\n    @WrapOperation(method=\"hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z\",\n        at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/entity/monster/Monster;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z\"),\n        require=1,allow=1)\n    private boolean huntersgates$observeBaseHurt(Monster receiver,DamageSource source,float amount,Operation<Boolean> original){\n        boolean normal=false,value=false;\n        try{value=original.call(receiver,source,amount);normal=true;return value;}\n        finally{NativeCoreDamageObservation.baseHurtReturned(receiver,source,normal,value);}\n    }\n}\n"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "base": null,
+      "output": {
+        "size_bytes": 2850,
+        "sha256": "c5ff13a7eee49cf91e38b0ca9f6d57e8aa90a5116fd901def6801871899274fb",
+        "git_blob": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+      },
+      "edits": [],
+      "added_text": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.test.NativeCoreDamageObservation;\nimport com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;\nimport net.minecraft.world.entity.LivingEntity;\nimport net.solocraft.entity.HunterEntity;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.Pseudo;\nimport org.spongepowered.asm.mixin.injection.At;\nimport org.spongepowered.asm.mixin.injection.Inject;\nimport org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;\n\n/** Native combat entry/return and original target reads for the held body only. */\n@Pseudo\n@Mixin(targets=\"com.nexshey.huntersociety.combat.HunterCombatAIManager\",remap=false)\npublic abstract class NativeSocietyCoreCombatObservationGameTests {\n    @WrapMethod(method=\"tickEntity(Lnet/solocraft/entity/HunterEntity;)V\",require=1)\n    private static void huntersgates$observeTick(HunterEntity body,Operation<Void> original){\n        var call=NativeCoreDamageObservation.beginCombat(body);boolean normal=false;\n        try{original.call(body);normal=true;}\n        finally{NativeCoreDamageObservation.endCombat(call,normal);}\n    }\n    @WrapOperation(method=\"tickEntity(Lnet/solocraft/entity/HunterEntity;)V\",\n        at=@At(value=\"INVOKE\",target=\"Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;\"),\n        require=1,allow=1)\n    private static LivingEntity huntersgates$observeOriginalTarget(HunterEntity body,Operation<LivingEntity> original){\n        var value=original.call(body);NativeCoreDamageObservation.combatTarget(body,value);return value;\n    }\n    @Inject(method=\"execute(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z\",\n        at=@At(\"HEAD\"),require=1,allow=1)\n    private static void huntersgates$observeExecuteEntry(CallbackInfoReturnable<Boolean> callback){\n        NativeCoreDamageObservation.executeEntered();\n    }\n    @Inject(method=\"execute(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z\",\n        at=@At(\"RETURN\"),require=14,allow=14)\n    private static void huntersgates$observeExecuteReturn(CallbackInfoReturnable<Boolean> callback){\n        NativeCoreDamageObservation.executeReturned(callback.getReturnValueZ());\n    }\n}\n"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "base": null,
+      "output": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      },
+      "edits": [],
+      "added_text": "{\n  \"required\": true,\n  \"minVersion\": \"0.8\",\n  \"package\": \"com.huntersandgates.test.mixin\",\n  \"plugin\": \"com.huntersandgates.test.mixin.NativeCoreObservationPlugin\",\n  \"compatibilityLevel\": \"JAVA_21\",\n  \"mixins\": [\n    \"NativeSocietyCoreDamageObservationGameTests\",\n    \"NativeSocietyCoreCombatObservationGameTests\"\n  ],\n  \"injectors\": {\n    \"defaultRequire\": 1\n  }\n}\n"
+    }
+  ]
+}

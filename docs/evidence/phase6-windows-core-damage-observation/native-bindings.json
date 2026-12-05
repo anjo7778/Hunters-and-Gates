@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "pinned_native_damage_combat_observer_target_bindings",
+  "status": "matched_saved_primary_disassembly_only",
+  "manifest": "444d4935744cfcd1b8ab72885d6cf53974f523e9",
+  "parent_commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "parent_pack_lock": {
+    "path": "pack.lock.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+    "size": 5864,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+  },
+  "society_pin": {
+    "filename": "SLHS-1.0.11.jar",
+    "size": 2664252,
+    "sha256": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+    "url": "https://edge.forgecdn.net/files/9083/180/SLHS-1.0.11.jar"
+  },
+  "society_class": {
+    "owner": "com/nexshey/huntersociety/combat/HunterCombatAIManager",
+    "member": "com/nexshey/huntersociety/combat/HunterCombatAIManager.class",
+    "class_path": "com__nexshey__huntersociety__combat__HunterCombatAIManager.class",
+    "class": {
+      "size": 38245,
+      "sha256": "8c547c3ea7f29efb47c32d861ca53bf24b2f3712115e3706baed41a797b7899a",
+      "git_blob": "0106f0ccc6f41760973019e541542b95b98145ce"
+    },
+    "disassembly_path": "com__nexshey__huntersociety__combat__HunterCombatAIManager.javap.txt",
+    "disassembly": {
+      "size": 191123,
+      "sha256": "465abd30a908d88b00499cfb0f850b72f1cbc7169d5d52d20e236c69ca5905fb",
+      "git_blob": "97d6733bb69f61d2c75b58269259cf5f9f05c878"
+    }
+  },
+  "dungeons_jar": {
+    "bytes": 89310737,
+    "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+    "git_blob": "8572687f5d1dc85bb80a50c0fbc40f087d88b2f3",
+    "retained_path": "inputs/slrdungeons-0.34.1-beta.jar",
+    "verified_against_source_lock": true,
+    "post_read_unchanged": true
+  },
+  "dungeons_class": {
+    "path": "classes/fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class",
+    "kind": "original_class",
+    "bytes": 36869,
+    "sha256": "aaa855e8f50b082de52bbe5d8730d5408911159bd512df87965915d5efc50a6f",
+    "git_blob": "d17d57fe1c0e110064457f22645edc133219e3e9"
+  },
+  "complete_primary_sources": [
+    {
+      "size_bytes": 191123,
+      "sha256": "465abd30a908d88b00499cfb0f850b72f1cbc7169d5d52d20e236c69ca5905fb",
+      "git_blob": "97d6733bb69f61d2c75b58269259cf5f9f05c878"
+    },
+    {
+      "size_bytes": 311068,
+      "sha256": "07b87d6cf53120c43f813698c27c9782c3974d07ae9be6645a014d064adbe65a",
+      "git_blob": "c48795b91ae36dc307f2dc1285c16fb3746b7f61"
+    }
+  ],
+  "checks": {
+    "hurt_descriptor": true,
+    "refuses_sites": [
+      {
+        "offset": 12,
+        "instruction": "12: invokestatic  #562                // Method fr/saruki/slrdungeons/progress/GodDominion.refuses:(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/damagesource/DamageSource;)Z"
+      }
+    ],
+    "base_hurt_sites": [
+      {
+        "offset": 77,
+        "instruction": "77: invokespecial #592                // Method net/minecraft/world/entity/monster/Monster.hurt:(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      }
+    ],
+    "tick_descriptor": true,
+    "target_sites": [
+      {
+        "offset": 94,
+        "instruction": "94: invokevirtual #153                // Method net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;"
+      }
+    ],
+    "execute_sites": [
+      {
+        "offset": 435,
+        "instruction": "435: invokestatic  #266                // Method execute:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z"
+      }
+    ],
+    "execute_descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Lcom/nexshey/huntersociety/combat/HunterCombatAIManager$TeamState;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z",
+    "execute_ireturn_offsets": [
+      6,
+      221,
+      314,
+      438,
+      558,
+      665,
+      766,
+      870,
+      891,
+      906,
+      1028,
+      1207,
+      1220,
+      1222
+    ],
+    "execute_recursive_sites": []
+  },
+  "bindings": [
+    {
+      "target": "DungeonMobEntity.hurt",
+      "observation": "WrapMethod once/finally; original DamageSource/float arguments, boolean or exception retained."
+    },
+    {
+      "target": "GodDominion.refuses",
+      "observation": "Single original static INVOKESTATIC@12 within hurt; original result/exception recorded without re-query."
+    },
+    {
+      "target": "Monster.hurt",
+      "observation": "Single original INVOKESPECIAL@77 within hurt; receiver/source/float and special original invocation preserved."
+    },
+    {
+      "target": "HunterCombatAIManager.tickEntity",
+      "observation": "WrapMethod once/finally; exact held original HunterEntity body context, nested unmatched masking."
+    },
+    {
+      "target": "HunterEntity.getTarget",
+      "observation": "Single original INVOKEVIRTUAL@94 within tickEntity. Return is cached with its site/tick, not queried again."
+    },
+    {
+      "target": "HunterCombatAIManager.execute",
+      "observation": "Callback-only HEAD once and all14 original IRETURN sites; no inaccessible TeamState capture, original invocation/cadence/return untouched. Return counts are native action results, not proof of accepted damage."
+    },
+    {
+      "target": "Existing God fixture incoming/Post listeners",
+      "observation": "Two additive observer callbacks receive the original event before exact unchanged boss filters. Existing registration/priority/cancellation semantics unchanged; Post linkage requires identical receiver and DamageSource references."
+    }
+  ],
+  "existing_event_source": {
+    "size_bytes": 75821,
+    "sha256": "ba74e0115289ee561689b89168afc6efd343941388ddd9e13dbd79ce9bcb66cd",
+    "git_blob": "c548a97404511d5f1ecc28c6c00846fc81d63260"
+  },
+  "source_compile_profile": {
+    "build": {
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    "unchanged_exclusion": "java.exclude '**/NativeSociety*GameTests.java' in withoutSociety",
+    "new_config_required_mods": [
+      "hunter_society",
+      "slrdungeons"
+    ],
+    "property": "huntersgates.npcCoreDamageObservation",
+    "genuine_property": "huntersgates.npcAegisAcquisition"
+  },
+  "limits": [
+    "No new JAR/class/Actions-original request or Java/native execution.",
+    "Primary class/JAR identities were already recovered; methods were read from saved complete disassemblies.",
+    "Exact hosted compile, Mixin selection and native execution remain required; static matching is not launch or gameplay acceptance.",
+    "First/latest summaries are completion ordered within the event cap; nested invocation indices can differ from completion order."
+  ]
+}

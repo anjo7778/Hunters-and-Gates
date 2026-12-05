@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "independent_windows_damage_receiver_complete_tree_proof",
+  "candidate_commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "candidate_tree": "2d489db6512298140b879d2de526a0352372420e",
+  "ordered_parents": [
+    "16af375c51062c35db8e1d863e33569da824efc5"
+  ],
+  "base_commit": "16af375c51062c35db8e1d863e33569da824efc5",
+  "base_tree": "b4c0b8bd5861bd703a76392d556f92ef9e1d30f7",
+  "base_ordered_parents": [
+    "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f"
+  ],
+  "plan": {
+    "size_bytes": 3281390,
+    "sha256": "3c3d6d4611bf29ec6edcf358ba222657c07078c20204717f09beb0e8a41f4c27",
+    "git_blob": "3350a6a31d6502154faa5368f70025172a26f175"
+  },
+  "base_leaves": 7512,
+  "candidate_leaves": 7513,
+  "base_directories": 941,
+  "candidate_directories": 941,
+  "preserved": 7511,
+  "replacements": 1,
+  "additions": 1,
+  "removals": 0,
+  "changes": [
+    {
+      "kind": "replace",
+      "before": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "855e0603988d1868ca9dc88269c931f3b04547ca"
+      },
+      "after": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a8edbf6afb883758439fd82180f24b4938ef502"
+      }
+    },
+    {
+      "kind": "add",
+      "after": {
+        "path": ".github/workflows/phase6-windows-core-damage-receiver.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d26f6befd9c3ec1f8780bd029acc78f83961836c"
+      }
+    }
+  ],
+  "all_actual_recursive_leaves_equal_full_plan": true,
+  "all_actual_and_planned_directories_reencoded": true,
+  "source_and_existing_workflows_outside_two_declared_paths_unchanged": true,
+  "full_parent_workflow_count": 22,
+  "full_candidate_workflow_count": 23,
+  "actual_commit_response": {
+    "size_bytes": 1230,
+    "sha256": "c008bd68449e9090aa40041143339159353e0a749b39b651e9a48c0bde8438b8",
+    "git_blob": "9cd9ff46a7a2618250d57554ba2c4f6da8bec81f"
+  },
+  "actual_base_commit_response": {
+    "size_bytes": 1238,
+    "sha256": "a68f59f55ec11d77bbf4b3cd2e5c2b37a157e77a8fc94c17a5653ed1c540020a",
+    "git_blob": "70bf04641a0e0b741e193ab58aaae838051d8fb5"
+  },
+  "actual_recursive_tree_response": {
+    "size_bytes": 2423541,
+    "sha256": "526c88aee5028ef6fba5f21d4194c2d09d6dbfe613cda3ef32662d0c2e08227c",
+    "git_blob": "3da44be2b760bb3b105e08543c3372d722bf4773"
+  },
+  "actual_base_recursive_tree_response": {
+    "size_bytes": 2423266,
+    "sha256": "ce581d8b3fc7eeac4ec5f651a5ea6798482975a62fedd12548a325ce6760a19f",
+    "git_blob": "cf100d41efb031d23ff6488edbc83a9a8777ac27"
+  },
+  "scope": "Fresh complete immutable Git APIs plus exact full tuple comparison and Git object reencoding, including root. No source ABI/runtime acceptance, original endpoint or ref action.",
+  "checker": {
+    "size_bytes": 3182,
+    "sha256": "6925bf00539192e5202b0d9f0107006917b52494669e07cc0590a8e62686d27f",
+    "git_blob": "23fbe84462bbe6d765973fb975f73e232c33830d"
+  },
+  "response_identity_scope": "Response hashes are computed snapshot identities; repository commit/tree IDs and the immutable full plan are the authoritative retrievable objects. The response-hash fields do not assert separately uploaded response blobs."
+}

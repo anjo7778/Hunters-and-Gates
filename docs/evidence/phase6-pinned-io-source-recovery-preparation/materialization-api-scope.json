@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "kind": "primary_source_materialization_route_and_limit",
+  "current_upstream_only": true,
+  "not_pinned_plugin_implementation": true,
+  "repository": "neoforged/ModDevGradle",
+  "workflow_source": {
+    "git_blob": "40b1723d3d350dff9eba06c0c057ca79864859ae",
+    "size_bytes": 21751,
+    "sha256": "5cf1689c94d5b073d7d5530408e140cff8f57808f769784a046308a75bf5d9ec",
+    "ranges": [
+      {
+        "first_line": 119,
+        "last_line": 171,
+        "text": "        var createArtifacts = tasks.register(\"createMinecraftArtifacts\", CreateMinecraftArtifacts.class, task -> {\n            task.setGroup(branding.internalTaskGroup());\n            task.setDescription(\"Creates the NeoForge and Minecraft artifacts by invoking NFRT.\");\n            for (var configuration : createManifestConfigurations) {\n                task.addArtifactsToManifest(configuration);\n            }\n\n            // NFRT needs access to a JDK of the right version to be able to correctly decompile and recompile the code\n            task.getToolsJavaExecutable().set(javaToolchainService\n                    .launcherFor(spec -> spec.getLanguageVersion().set(JavaLanguageVersion.of(versionCapabilities.javaVersion())))\n                    .map(javaLauncher -> javaLauncher.getExecutablePath().getAsFile().getAbsolutePath()));\n            // NFRT itself needs to run with a newer version of the JDK to be able to compile with -release 25, for example\n            // It can however not run with Java 25 and compile Java 8 code while maintaining the same lambda naming.\n            if (versionCapabilities.javaVersion() > 21) {\n                task.getJavaExecutable().set(javaToolchainService\n                        .launcherFor(spec -> spec.getLanguageVersion().set(JavaLanguageVersion.of(versionCapabilities.javaVersion())))\n                        .map(javaLauncher -> javaLauncher.getExecutablePath().getAsFile().getAbsolutePath()));\n            }\n\n            task.getAccessTransformers().from(accessTransformers);\n            // If AT validation is enabled, add the user-supplied AT paths as files to be validated,\n            // they're also part of the normal AT collection, so if AT validation is disabled, just return an empty list.\n            task.getValidatedAccessTransformers().from(\n                    extension.getValidateAccessTransformers().map(validate -> {\n                        if (validate) {\n                            return extension.getAccessTransformers().getFiles();\n                        } else {\n                            return project.files();\n                        }\n                    }));\n            task.getInterfaceInjectionData().from(interfaceInjectionData);\n            task.getParchmentData().from(parchmentData);\n            task.getParchmentEnabled().set(parchment.getEnabled());\n            task.getParchmentConflictResolutionPrefix().set(parchment.getConflictResolutionPrefix());\n\n            Function<WorkflowArtifact, Provider<RegularFile>> artifactPathStrategy = artifact -> artifactsBuildDir.map(dir -> dir.file(artifactNamingStrategy.getFilename(artifact)));\n\n            task.getIncludeNeoForgeInGameJar().set(versionCapabilities.needsNeoForgeInMinecraftJar());\n            task.getGameJarArtifact().set(artifactPathStrategy.apply(WorkflowArtifact.COMPILED));\n            if (disableRecompilation) {\n                task.getDisableRecompilation().set(true);\n            } else {\n                task.getGameJarWithSourcesArtifact().set(artifactPathStrategy.apply(WorkflowArtifact.COMPILED_WITH_SOURCES));\n                task.getGameSourcesArtifact().set(artifactPathStrategy.apply(WorkflowArtifact.SOURCES));\n            }\n            if (versionCapabilities.needsNeoForgeInMinecraftJar()) {\n                task.getResourcesArtifact().set(artifactPathStrategy.apply(WorkflowArtifact.CLIENT_RESOURCES));\n            }\n\n            task.getNeoForgeArtifact().set(moddingDependencies.neoForgeDependencyNotation());\n            task.getNeoFormArtifact().set(moddingDependencies.neoFormDependencyNotation());\n            task.getAdditionalResults().putAll(extension.getAdditionalMinecraftArtifacts());\n        });"
+      }
+    ]
+  },
+  "readme": {
+    "size_bytes": 23906,
+    "sha256": "5fce6ebf9ae64ef010d3e59a043051a2f87fa8606897d3eeb1551dccb46373da",
+    "git_blob": "ae299905d4a73dbd977043803fea3259febe8323",
+    "ranges": [
+      {
+        "first_line": 111,
+        "last_line": 133,
+        "text": "## Disabling Decompilation and Recompilation\nBy default, MDG will use the [NeoForm](https://github.com/neoforged/NeoForm) decompilation/recompilation pipeline to produce\nMinecraft sources and a matching compiled game jar. This leads to a great debugging experience, at the cost of longer setup times.\n\nAs of MDG 2.0.124, an alternative pipeline can be used, which will skip decompilation and recompilation entirely.\nAs of MDG 2.0.136, this pipeline will be used by default in CI/CD pipelines, if the `CI` environment variable is `true`.\nThis is true by default in many CI/CD systems such as GitHub Actions.\n\nTo control this setting manually, replace:\n```groovy\nneoForge {\n    version = \"...\" // or neoFormVersion = \"...\"\n}\n```\n\nBy:\n```groovy\nneoForge {\n    enable {\n        version = \"...\" // or neoFormVersion = \"...\"\n        disableRecompilation = true\n    }\n}"
+      },
+      {
+        "first_line": 651,
+        "last_line": 664,
+        "text": "### Requesting Additional Minecraft Artifacts\n\nThe NeoForm process executed to create the Minecraft jars contains additional intermediate results, which may be useful in advanced build scripts.\n\nYou can request those results to be written to specific output files by using the `additionalMinecraftArtifacts` property.\n\nWhich results are available depends on the NeoForm/NeoForge and NFRT versions used. (See below to pin the NFRT version.)\n\n```groovy\nneoForge {\n    // Request NFRT to write additional results to the given locations\n    // This happens alongside the creation of the normal Minecraft jar\n    additionalMinecraftArtifacts.put('vanillaDeobfuscated', project.file('vanilla.jar'))\n}"
+      }
+    ]
+  },
+  "source_route": "createMinecraftArtifacts passes extension.additionalMinecraftArtifacts into task.additionalResults. The isolated project requests sourcesWithNeoForge with original dependency/plugin versions, and explicitly enables recompilation to retain source-pipeline behavior despite CI defaults.",
+  "critical_limit": "This is current upstream route evidence, not proof of plugin 2.0.149 implementation or a successful exact historical reconstruction. Hosted task/API execution and mandatory complete cc2300 archive equality decide recovery.",
+  "exact_project_source": [
+    {
+      "path": "settings.gradle",
+      "text": "pluginManagement {\n    repositories {\n        gradlePluginPortal()\n        maven { url = 'https://maven.neoforged.net/releases' }\n    }\n}\nrootProject.name = 'phase6-pinned-io-source-inspection'\n",
+      "size_bytes": 194,
+      "sha256": "9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b",
+      "git_blob": "462dfae26c42a50acbad2ae985f652f191a85c15"
+    },
+    {
+      "path": "build.gradle",
+      "text": "plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.149'\n}\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\nneoForge {\n    enable {\n        version = '21.1.259'\n        disableRecompilation = false\n    }\n    additionalMinecraftArtifacts.put('sourcesWithNeoForge', project.file('build/pinned-sources/sourcesWithNeoForge.zip'))\n}\n",
+      "size_bytes": 362,
+      "sha256": "bd128b7ff90b6f163829677f2107e7e6b9d8f357f762dd5858952500816ebb39",
+      "git_blob": "bdd5ad07eb04dd20642de71ba80c142c51ac9836"
+    },
+    {
+      "path": "gradle.properties",
+      "text": "org.gradle.jvmargs=-Xmx3G\norg.gradle.daemon=false\norg.gradle.parallel=false\norg.gradle.caching=false\n",
+      "size_bytes": 101,
+      "sha256": "fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a",
+      "git_blob": "4c1714ad568d80cbaa8491b686d20647e3039a2a"
+    }
+  ],
+  "original_source_versions": [
+    {
+      "path": "addon/build.gradle",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "bytes": 71260
+    },
+    {
+      "path": "addon/gradle.properties",
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+      "bytes": 252
+    },
+    {
+      "path": "addon/settings.gradle",
+      "git_blob": "76ec4f65d627eb1c8282dca33231c1dd2af9da59",
+      "bytes": 270
+    }
+  ],
+  "archive_gate": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  }
+}

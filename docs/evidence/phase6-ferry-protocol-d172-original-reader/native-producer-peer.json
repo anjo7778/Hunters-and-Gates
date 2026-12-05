@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "independent_d172_ferry_original_reader_producer_review",
+  "status": "clear_static_scope",
+  "candidate": {
+    "producer": "025612d33a23cb1207ccc45da551cccbab915cc9",
+    "workflow": "f98dbbbd8bad53afa662d61aca2faee344285e26",
+    "pending_spec": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+  },
+  "baseline": {
+    "producer": "5a7f618454a9a79218f64f1e338b00d6e69571ae",
+    "workflow": "bc36508010d86dd033742f723635884e9f640977",
+    "spec": "6b5aa6a2056c0b8419f15a0e728376ced24dcf1d"
+  },
+  "source": {
+    "commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+    "tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+    "sole_parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "helper_sole_parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+    "helper_branch": "diagnostic/phase6-ferry-protocol-originals-20261205",
+    "source_role": "push_head"
+  },
+  "original": {
+    "run_id": 47449385212,
+    "job_id": 145446965519,
+    "attempt": 1,
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "artifact_id": 15904020160,
+    "artifact_bytes": 173761,
+    "artifact_sha256": "42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee",
+    "terminal_blob": "3e2b960baf72d64c8b4b389ee5db9d21d04b1276",
+    "artifact_binding_blob": "8e3a254bbbd3a2d623908f7437332e2f4f8f0630",
+    "saved_log_custody_blob": "292b301a53f4434cec58c60ce7c9e855fd0914fe"
+  },
+  "checks": [
+    {
+      "topic": "Exact preservation",
+      "finding": "Read all441 producer lines and full spec/workflow. Eleven producer spans, ten workflow spans and fifteen spec field changes reconstruct complete original/candidate files forward and reverse. Sixteen complete inherited functions and NoRedirect/opener remain byte-identical, including API/download/ZIP/hash/postcheck/framing routines. Embedded script and ready-false spec match exactly."
+    },
+    {
+      "topic": "Source and metadata binding",
+      "finding": "Fresh saved-source Git commit metadata confirms D172/tree70f98 and sole a6b42 parent. Four actual directory listings independently match all twelve canonical source leaves. Producer checks clean exact D172 checkout and those bytes, helper sole D172 parent, fixed push run/attempt/workflow/branch, exact failed job and fixed artifact identity before acquisition. Saved terminal/artifact/custody records match all reviewed spec facts. No PR merge role is invented."
+    },
+    {
+      "topic": "One original acquisition and credentials",
+      "finding": "Exactly one call to download_original, with no retry path. Authorization is sent only to the fixed GitHub API origin. The expected302 location must be HTTPS without credentials, with approved storage suffix/443; the fresh storage request carries no Authorization/cookie and onward redirects remain disabled. Exact length and SHA256 gate the retained original.zip before archive processing. No original Actions log request or native/verification process is present."
+    },
+    {
+      "topic": "Whole archive custody",
+      "finding": "Unchanged128MiB ZIP,16MiB per member,512MiB expanded and512-entry limits. Original filename/NUL normalization, relative paths, case-folded duplicate rejection, encryption/symlink/type checks remain intact. Every member is read through EOF for CRC verification and hashed; originals and original.zip are rehashed after analysis. Complete ZIP is retained under an always-upload90-day path, even when a later inspection fails. This review performs no artifact acquisition."
+    },
+    {
+      "topic": "Whole report and derived section",
+      "finding": "The only selected original payload is the complete result.json, gzip-compressed losslessly with distinct original/compressed identities. derive_protocol_export assigns the entire existing native_rail_protocol_observation value directly to a separately identified derived document, without choosing/truncating events or fields. Missing key, unavailable parse and present-null are retained distinctly. The derived document binds original report identity; it is never labelled an original archive member. No PNG is exported, while all PNG members remain covered by whole-ZIP CRC/hash custody."
+    },
+    {
+      "topic": "Bounds and failure preservation",
+      "finding": "Raw report and derived document each use the fixed16MiB ceiling, compressed payloads and aggregate transport keep4MiB limits. Individual/compressed/aggregate omissions remain explicit; no partial object substitutes for a complete one. Strict JSON refusal leaves original bytes in custody. No verifier, collector, gameplay, acceptance or rerun is executed."
+    },
+    {
+      "topic": "Original outcome precision",
+      "finding": "The saved terminal shows native process step7 success and strict step8 failure. The producer validates failed overall run/job and preserves the complete original steps; it does not itself assert numbered step7/8 conclusions. It therefore must not be described as performing those two ordinal assertions. Matching decoder review is separate. Successful custody cannot change the original failed outcome, establish later-leg completion or prove that uncaptured native calls were absent."
+    }
+  ],
+  "ready": false,
+  "changes_requested": [],
+  "limitations": [
+    "Static producer/source/custody review only; paired decoder and concrete-tree reviews remain separate.",
+    "No actual archive member, original report/protocol value or failure cause has been recovered or interpreted by this review.",
+    "Original artifact acquisition remains root-owned and unconsumed by this reviewer.",
+    "No native runtime, Python execution, synthetic accepted-log test or ref action."
+  ]
+}

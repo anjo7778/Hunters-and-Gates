@@ -1,0 +1,1834 @@
+{
+  "schema": 1,
+  "kind": "phase6_ferry_journey_windows_recovery_checkpoint",
+  "freeze_utc": "2026-12-05 01:13:57 UTC",
+  "parent_commit": "45e43dfc68a05d752b3f8470d2aa415df94d4558",
+  "parent_tree": "6837f9cff25590cb3469b4d9a1f8317bf4a9d712",
+  "source_qualification": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "actual_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "success": 16,
+    "failure": 5,
+    "qualified": false
+  },
+  "input_maps": [
+    {
+      "name": "journey_current_analysis",
+      "blob": "c2c11e74bb89b779432bd2d0a33fecf9c17f41f5"
+    },
+    {
+      "name": "movement_wait_design",
+      "blob": "178b460f0cf3d2abc1b6efc8776d6e0148329fc6"
+    },
+    {
+      "name": "pinned_source_recovery",
+      "blob": "ec58d7e874e3383349167fc695eb929103c35608"
+    },
+    {
+      "name": "windows_damage_source",
+      "blob": "812dfb00a289d6ec9acc284bd1195cba90f66d83"
+    },
+    {
+      "name": "windows_target_actual",
+      "blob": "46dc8317cb9a6d3d673f6358adca41393479c425"
+    },
+    {
+      "name": "ferry_protocol_report_reader",
+      "blob": "58a2a1df7619ab5a92be859a91ca7c3b9031de0a"
+    },
+    {
+      "name": "windows_receiver_source",
+      "blob": "b6fe0bd781c23832374d46baf54860be83d82a70"
+    },
+    {
+      "name": "io_process_log_reader",
+      "blob": "a62dc139108d554211fc5359f4a8ff8565afb1f1"
+    },
+    {
+      "name": "native_door_getter",
+      "blob": "e746ffc2f0101f5a803d66a069c4d1b8de46d2f7"
+    }
+  ],
+  "root_record_identities": [
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/journey_current_analysis.json",
+      "role": "exact package map",
+      "size_bytes": 1804,
+      "sha256": "340c2d1b973ad2fad488fc8d6686afc4997cb5c6e434c5e3d2cd889a8d0857f8",
+      "git_blob": "c2c11e74bb89b779432bd2d0a33fecf9c17f41f5"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/movement_wait_design.json",
+      "role": "exact package map",
+      "size_bytes": 407,
+      "sha256": "4004cd7823d617cbe559b19cc6a98a57e6c087cb21ed45fb8ca6827fce72490e",
+      "git_blob": "178b460f0cf3d2abc1b6efc8776d6e0148329fc6"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/pinned_source_recovery.json",
+      "role": "exact package map",
+      "size_bytes": 3185,
+      "sha256": "12627af6b49e92387cedf9e437f77cbec358034a929e6b94ccbae79a94f62e24",
+      "git_blob": "ec58d7e874e3383349167fc695eb929103c35608"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/windows_damage_source.json",
+      "role": "exact package map",
+      "size_bytes": 4687,
+      "sha256": "d880ab06bf521d5dc81b8067ade17682866f6c96c0d689b591d580496bb26664",
+      "git_blob": "812dfb00a289d6ec9acc284bd1195cba90f66d83"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/windows_target_actual.json",
+      "role": "exact package map",
+      "size_bytes": 2139,
+      "sha256": "f09d2a15935a1590516da621981d5ba44de39a457e9b9358e9a42308a93b51c8",
+      "git_blob": "46dc8317cb9a6d3d673f6358adca41393479c425"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/ferry_protocol_report_reader.json",
+      "role": "exact package map",
+      "size_bytes": 4235,
+      "sha256": "459de45aa6b19b0063d2bb07d11c9025848680d486b18558a111667199d8a05a",
+      "git_blob": "58a2a1df7619ab5a92be859a91ca7c3b9031de0a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/windows_receiver_source.json",
+      "role": "exact package map",
+      "size_bytes": 3531,
+      "sha256": "4ccb743fd53b620b16474b08255cdd1988bd927f5db0e8ec756ca9f3f7cae010",
+      "git_blob": "b6fe0bd781c23832374d46baf54860be83d82a70"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/io_process_log_reader.json",
+      "role": "exact package map",
+      "size_bytes": 13332,
+      "sha256": "f4501c06ca46032771c5684e5cf26989d1544b404115cd7ffd648bb494d07e24",
+      "git_blob": "a62dc139108d554211fc5359f4a8ff8565afb1f1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/native_door_getter.json",
+      "role": "exact package map",
+      "size_bytes": 903,
+      "sha256": "7da378c23c6eecbb1e7e92f53d85dfeb249f8ac67262691481677813793379f9",
+      "git_blob": "e746ffc2f0101f5a803d66a069c4d1b8de46d2f7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/terminal.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 19192,
+      "sha256": "3742a0a61c6b4a1398564298d87cab467d73a1cf57a9af0d073b13cdc486b7e4",
+      "git_blob": "b99d2af48f02181cd6415c12d85779243b574b3f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/log_intent.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 555,
+      "sha256": "bafa79169c53ecd943a5edb8667efa18f99de4bd9dc8027749ed4ae83762ec3d",
+      "git_blob": "a85468a9302a6033d42ee79fbe191a642745aaff"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/log_consumed.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 384,
+      "sha256": "a67dba3f7052e7f058daa06be484e04da03a80ec5994ad82d6636fb970fcb7a8",
+      "git_blob": "83c4ba351137e61752d082ac4009e06146039498"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/log_custody.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 797,
+      "sha256": "1ef789216d3bd725e6f4275e645a07c0576857cee5072d58003eee1cc05d29df",
+      "git_blob": "b669c80ce1e54a5f8f4da21e11d5183760ff94f9"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/registration.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1032,
+      "sha256": "bf6c77d4e43c688833ccb8042814f5d69b704924fbe845ddac11893568a08416",
+      "git_blob": "b6e3e06d604547dbccf8a041f6ae7573272c4a97"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/source_peer.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1428,
+      "sha256": "05f229e5fb6062f7c11f42a93fa12eed87927cf398ae0ee348d3f915c1d466f2",
+      "git_blob": "66ba3ae7c9328266ef8bc5147be64a7e0e508c24"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/wrapper_review.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1338,
+      "sha256": "d0bcd37fdc6ca7e5ed3e13681c9530590703457925a6c2ca018cc9c4a95f4404",
+      "git_blob": "be7cc9fa943754f512471690aca1058f7d4a05c0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/full_plan.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 3281390,
+      "sha256": "3c3d6d4611bf29ec6edcf358ba222657c07078c20204717f09beb0e8a41f4c27",
+      "git_blob": "3350a6a31d6502154faa5368f70025172a26f175"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/tree_proof.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1258,
+      "sha256": "c7e87f645747b2a775a84c1bc8a3623393f873591d573368eaf9ae6ce1ca9b86",
+      "git_blob": "048347feb4ccc998b9c216ba153418e679fff38c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/concrete_peer.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 3558,
+      "sha256": "6015b05e18335a4a17f08ef3521e5db5dbc482ef72ac7b292674f1702c0d1f03",
+      "git_blob": "5a6d482abfa70e05b09c758781bdf48671943bac"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/concrete_peer_proof.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 3406,
+      "sha256": "59655ca38f69f84e96772dde060c17a90e68cd7f3b45000274b1b9ade822aed0",
+      "git_blob": "ecd5ac77e64cf0f77a56c3d988730086d0d1c146"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/filled_contract.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 2843,
+      "sha256": "aec7605fd5027001e94801b72ada81d2dd242103c98c4422c6384e78ede943f8",
+      "git_blob": "8988d6e3d7dd4525014d73c02eb668805c6edf27"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/launch_intent.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1236,
+      "sha256": "b5bd8ad23b4254f4889fe6f9975c3543b23d0818a5b77544ecd82d283dab8e09",
+      "git_blob": "55a5db9156f9c50a2aa934a34b530f6649a78da7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/launch_readback.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1318,
+      "sha256": "80e75c00d19016eb7a07340ddb324b36afc9b0dac1dc7aaaccb6ef4154d82cf7",
+      "git_blob": "e75d98c9a08136abb47fd26efb8d6a3f5563f9b0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/registration.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1027,
+      "sha256": "1805a5ad3c4319811f4053c0652660027ea6a35f8b459c9e3be1b90a351ee91a",
+      "git_blob": "3db7cae9d4fede651d601a5727c941f6b305e680"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/root_fill_review.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 3728,
+      "sha256": "9c1cc080d93b66ac031e96609bc1e97a91c283a3149802ad5572522384639e40",
+      "git_blob": "02af59c8b00d08ecadc03810717c89b05cdfbf63"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/full_plan.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 2636507,
+      "sha256": "a4da95ced16dfd8f9612065d3ebe766e1abd1a90e00a89f57b7d641cd0232890",
+      "git_blob": "32085e101f00d949148e823bd6390310da3a6c23"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/tree_proof.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1043,
+      "sha256": "85ded683d8a0f98bbe886c44761a38f0657aeebf99797b7a36ebce1b8fc353b9",
+      "git_blob": "2839687c20aef93e95e44d482f36676347811ab8"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/concrete_peer.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 2298,
+      "sha256": "56f064dcfeab843c3cfbd147ddffc40299fb585f407223952e66a97acb61e38a",
+      "git_blob": "bbcb8907abc0c8dbd0ea1999492283d71a5e1e67"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/concrete_peer_proof.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 2040,
+      "sha256": "c08d2364af9f447b04566d81ddd66b04cb453b26e2ef27e56b3291e80f9288b5",
+      "git_blob": "b3629b57229425ad45e5a43482741149bed19c5f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/ready_spec.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1580,
+      "sha256": "2c25d6ef86c533b9d3203ae22533d9779ac3c4498d109174852e78e91aade080",
+      "git_blob": "519aefbe9796dfd9e302bf614deaca5d4353f80c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/ready_workflow.yml",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 35701,
+      "sha256": "90a8cb7b25a8df48dcaf76f08a576b4e2ea33cc96550546cbee3833cfcea7ebd",
+      "git_blob": "015f9d18932749fcc01dcb1ddd826ed0622c1b61"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/filled_contract.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 9550,
+      "sha256": "f7c54b588b42650363db797deb71e8aaaf0ae2fd2c767dba3821c013ea8f5d32",
+      "git_blob": "d4cae14bcdfb1954a90614e4e33964d8742abacf"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/launch_intent.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1648,
+      "sha256": "3a249ef01e343b6f4f877fa82517af184adef523c5dd7ab5070568c4ce91274c",
+      "git_blob": "e5795809b33474b783861551fd448fb34d1b6906"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/launch_readback.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1330,
+      "sha256": "ba02eee1a8aa0e54686acef703c8626001c70d3278eaf00844e853a1c48e7997",
+      "git_blob": "8bd85d6ec27c9d54ee1147af22e8cd9916e7e8b7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/artifact_consumed_marker.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 560,
+      "sha256": "b86cb7de166fa971d2c1ad11c7e536afcdb4709028de17dca7da999cc00d92aa",
+      "git_blob": "f3ccd3999143275a6cf2dc73f5d788405f28cb0d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/registration.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 993,
+      "sha256": "b012fe30bb16d1f4f6c48713ddc31db838bcdf50fa995f00b857423663e42b4b",
+      "git_blob": "6658f1c5d18f4518d45e32fba26a67b963aabb7a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/terminal.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 17146,
+      "sha256": "278ea28eace2ca20337f0bf59cda45825e233ca13d266b36f069f79218d54835",
+      "git_blob": "5bf90627c8b10fbe6cd7c3194618bef7255808be"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/log_intent.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 514,
+      "sha256": "ca40d6a99eb25fae875a7550d1c015191c468464a3debc371f44e9c544d01c77",
+      "git_blob": "50041e9487525cd444bfafe47a7ca40af179b645"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/log_consumed.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 378,
+      "sha256": "ee275d3f5ca01795a0ad70ee75d8f700ed276e9feec55217acb8490e98d44ae2",
+      "git_blob": "fc2c3d2f81b97ab32bca1472dca3529e0f7b8754"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/log_custody.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 798,
+      "sha256": "fcf8f8742aa869acc75eed47b9c129d6883cddb689a637b98cb6867866f9d725",
+      "git_blob": "b3d4d7e1cb63bbda9eba0b583557c60f66b04a8a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/recovery_proof.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 3943,
+      "sha256": "e0b6e8de488d37d288bd332e2533dafbd30985c6dddf345ae2dc0f01ccd48774",
+      "git_blob": "d1cff6b3ce0875e10d8349c03e8aa41023f99d64"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/root_fill_review.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 2232,
+      "sha256": "e3bc862d5ee4357912dd8415edc76668e2e130afea0ab896077979465b73f8cb",
+      "git_blob": "92a4de6e2624f865b4beb409d38046ea37ace9b7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/full_plan.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 3278171,
+      "sha256": "88c2e287b100beffd7c4bb9068828ed8e2bfeed2ef725ff49ab8d6f2ae40d36d",
+      "git_blob": "a5bca6180cc56e37cfb4edf0915d66b1041473c8"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/tree_proof.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 994,
+      "sha256": "ace98b11e0710a3dc20d7eb2d3ab1cad7df446e6aa98114c45b4914b614fe4fa",
+      "git_blob": "8f14bbf5da1c49d567625f68a474d476fb92c30b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/concrete_peer.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 4066,
+      "sha256": "10aee57d6d1b9011facbcb33771d0edc2c37722f9dfe1d727656976d6346b206",
+      "git_blob": "babc1a9601016a11c45cdb9e750adb55e779e8bb"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/concrete_peer_proof.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 3947,
+      "sha256": "31806f7491bd9badb0bbe6a9e5d1c954c9ea8609cc357a056168d44c673c1342",
+      "git_blob": "4204b1026b670df0646cab00a278ce9b5145aed7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/ready_spec.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 2174,
+      "sha256": "b59fa46bfbb0a486069dbb4f8d78a22af40814df13560c7ac563d3090d1230ec",
+      "git_blob": "37e4b352d008e4f4d2e2c6436b36b1bd965a23a1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/ready_workflow.yml",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 30329,
+      "sha256": "1e5c464318302ffd5ab6ca45f787f5b9a4afd380361afa855b9095d903a67982",
+      "git_blob": "a9cebd6010da1a9d30f90f63e31581af48d41855"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/filled_contract.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 9208,
+      "sha256": "81a497777a436bf9f434cfd4fa67b5e34c410a9ae8c517b593b6c62891b7b362",
+      "git_blob": "7a351fb83f9ca1c797a7a0e280ed522ac9ac7c27"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/fresh_original_binding.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 18064,
+      "sha256": "57dc0ec8d412eadeeeca7ef6c8ec07b2341caca2912c9a044b2c6d6aee1150c7",
+      "git_blob": "4ad3808e89347fcd47ff28e329094a2ef5400ccb"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/launch_intent.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1682,
+      "sha256": "bed1ab2772360449939937dbc815b0fce9c510998472ef49128d4b350bd04b34",
+      "git_blob": "5a1d9fecd507b59e9e16bda0473a2fb62fde86dc"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/launch_readback.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1390,
+      "sha256": "4c7684bcb028d9b0de913670c033379afebe7fa3d533ddc23b44b8f17b8da49b",
+      "git_blob": "dd1745e95796a8e11909037487001a3ec19c6112"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/artifact_consumed_marker.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 569,
+      "sha256": "2655306ac155347fc1f5a9034e3067bd6747d83b41932bb18dc648fce14964cd",
+      "git_blob": "a7fab520d97b567125b2c8a52e3e2bd3687dd951"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/registration.json",
+      "role": "root reviewed preparation or actual custody receipt",
+      "size_bytes": 1016,
+      "sha256": "09d31d2b923292eb248eff9f27ef7f2d641f2dd699fab15f3547a9fb18952690",
+      "git_blob": "f40a1c87dc31b776ff923218ddb62e92f5115e69"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/windows-damage-16af-full-job.log.txt",
+      "role": "complete original Actions log, saved before analysis",
+      "size_bytes": 474408,
+      "sha256": "cdd0932f8e1c5cff8796c591bb146f670703c943fe860cca6156074b7df156a4",
+      "git_blob": "6f22f5bd3e1251d02ea4f5b78371371dafdacec1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-report-reader-full-job.log.txt",
+      "role": "complete original reader Actions log",
+      "size_bytes": 123755,
+      "sha256": "240dda2034e5490974bd628e0616884717d18d7b8182061f9924a662942b2935",
+      "git_blob": "18c5712b7fb270559ae9bd4262c96dad86c2bf19"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172-full-job.log.txt",
+      "role": "complete original failed native job log",
+      "size_bytes": 713487,
+      "sha256": "4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5",
+      "git_blob": "4311e2f0a5a76f7d7868fabd293374bafd5485e3"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/inspection.json",
+      "role": "exact recovered original or complete lossless transport copy",
+      "size_bytes": 15077,
+      "sha256": "54d0115e37fdbf8f08974bd402d6bb2c4cb94e19a0cf8a4cf883ee1dc00252c5",
+      "git_blob": "c916da9f6d8714e8d133d239650f371509c2b66c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/original-result.json",
+      "role": "exact recovered original or complete lossless transport copy",
+      "size_bytes": 126075,
+      "sha256": "3924aa2782b0d52ba7301c5929baebd050b9d0a308489d67a6529b6de6cec94b",
+      "git_blob": "c58fa852e3ba6a8fbd7f38257a61ff06aac4f57e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/derived-protocol-sections.json",
+      "role": "separately labeled whole derived observer document or its lossless transport",
+      "size_bytes": 31952,
+      "sha256": "3f9f8291b01d23871c1d8d38903978962c2d3643ec73fccb71ab127e921285e8",
+      "git_blob": "f356594bdf104c43a01e6fc6e583ef86ae51b3a3"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/original-result.json.gz.base64.txt",
+      "role": "exact recovered original or complete lossless transport copy",
+      "size_bytes": 17549,
+      "sha256": "1fbf5b3cfe6009bff762db6aa9b421d3fe8240bafafb4b78491fde59db2f00ab",
+      "git_blob": "a7b951efe9e02105b504d1cc0ade54d52e82e9c4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/derived-protocol-sections.json.gz.base64.txt",
+      "role": "separately labeled whole derived observer document or its lossless transport",
+      "size_bytes": 5521,
+      "sha256": "7f4879729c1beb19f1d8597bb73d21ee0bee85b1076d21b50ebe110f24638c39",
+      "git_blob": "2232ffdce0769d72301f2dcff864a9d4ef0c6aba"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-result.json",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 1449511,
+      "sha256": "a3e1b94b8f99eef82ddb4fae85b3d63ec7488a3116afe3a04473ea050d470e68",
+      "git_blob": "8c704eabf659c467dd6ead40dc7b85d672aeb5c2"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-watchdog.txt",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 28457,
+      "sha256": "fc11d8d071d8ee3e8fd8755c9377ffaf6c4045cfa6132356ef74d5560ad6b743",
+      "git_blob": "40750aa970a28c0c690deeb83984e9af93166ca1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-collector.log.txt",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 257178,
+      "sha256": "5f52f75bf04368a0174988d5de32667912c8addee637282ced47f506344eb9cf",
+      "git_blob": "ab9f926ecfeb394b04f8c45c59e3e6fd09aa6260"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/inspection.json",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 25010,
+      "sha256": "2f0610da66ccf0e66b2e1a1dc1f39d6848e38fdf342913e1e1a0acc40cd97d14",
+      "git_blob": "afb313576d9a43045e50eb9701cf7f5591ffe3b6"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/report-sections.derived.json",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 107149,
+      "sha256": "76f25a6a844ef0ad14bf6657a05ce4c9c41a4861f136d0102340a41c83cada1f",
+      "git_blob": "4b92e374ecf3b1bbbf3575ea2b52cb96bdaad7d2"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/collector-excerpts.derived.json",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 68565,
+      "sha256": "60896cc7b9d0a7e4cdcb1607bd01a93ba230f3753a83a2afb12261fdafa8d570",
+      "git_blob": "4eac6f68118844ff0ccc2625fd7d6e1593821941"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-result.json.gz.base64.txt",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 140245,
+      "sha256": "365385d0a7a24ad77ab4b47a346009b506becd3ba75b6620a36136a1546dd5a3",
+      "git_blob": "7e7976277893193fceb3fc80301d1122acd464b3"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-collector.log.txt.gz.base64.txt",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 29725,
+      "sha256": "83387a32db5ffeea7f87a639e25974104a0ea573c799273782139f55f09a7390",
+      "git_blob": "64eb86b66ffbb44bf137a07bf04aa3398c2e0bc4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/recovery-proof.json",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 31618,
+      "sha256": "ffef920b569bcc6547879e911c283f4e8d27124b11a7b6529d218d079225b2f5",
+      "git_blob": "707f6509f4522c5161d5a4f6e27477b6a66f01ef"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/reader-full-job.log.txt",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 567204,
+      "sha256": "fb1ac39c74ce45716c4fbae4842c34fecd93e33a269b619bf83ea3889681f9fe",
+      "git_blob": "8f495be02686a4f29dc18c8c54537d2f8738b00f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/reader-log-custody.json",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 783,
+      "sha256": "08701b17993a25c13ea124c67ec8a9224a23f417b1576591f773cf87a8db8b7a",
+      "git_blob": "9f22c65b7174f10507f71d5a2894f358fbf804c7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/reader-terminal.json",
+      "role": "whole recovered original, marked derivative, or immutable custody proof",
+      "size_bytes": 16689,
+      "sha256": "59fe7582b013e13694292457e97b5dd57b92a01cacabf54ff3ee4ec41cb7824c",
+      "git_blob": "fa3c552449c47e7cb9bf97702aa18f88dbe74ee3"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/source-helper-full-job.log.txt",
+      "role": "actual failed preparation; no source archive accepted",
+      "size_bytes": 140697,
+      "sha256": "b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37",
+      "git_blob": "9eeb665d488ff8dda539011fcac3c4a81c322b65"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/inspection.json",
+      "role": "actual failed preparation; no source archive accepted",
+      "size_bytes": 17593,
+      "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+      "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/recovery-proof.json",
+      "role": "actual failed preparation; no source archive accepted",
+      "size_bytes": 1166,
+      "sha256": "d158d81391fa0a8026c25f348ca0c12535be6146e696a61c9a1efc40b7b23a2f",
+      "git_blob": "620dc8a10426a44f470d808118cd8f639c45161e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/log-custody.json",
+      "role": "actual failed preparation; no source archive accepted",
+      "size_bytes": 781,
+      "sha256": "bf63470f27e2702ecd833366a1a4621c2294326552e73fdb60f7030b89791d54",
+      "git_blob": "a0d53074c8de8c437a21e729404f48a1a1750872"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/terminal.json",
+      "role": "actual failed preparation; no source archive accepted",
+      "size_bytes": 16918,
+      "sha256": "4269c5d63a4114fc82dbc3872e54192055a76126b3a9f4fa82c656443e00333a",
+      "git_blob": "e1edc7a9afb8ba18d08e3004f040f130f7c33a3d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/custody-at-freeze.json",
+      "role": "truthful captured progress",
+      "size_bytes": 48927,
+      "sha256": "ad2e88912e41c0f49bd136b399b1039091d7140ee04a26e5fc1c3034a695ff52",
+      "git_blob": "fa9de8b6d6433409f10f15e367a41c67fe7823f1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/pr206-body-at-freeze.md",
+      "role": "truthful captured progress",
+      "size_bytes": 29505,
+      "sha256": "0a35758c9c582802636969f941ad3e627052e072dad66d0ac9d9c3c313a1cd52",
+      "git_blob": "82fbda11f6536b3a41370587ac3cd30daf12111b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/pr206-progress-intent.json",
+      "role": "truthful captured progress",
+      "size_bytes": 754,
+      "sha256": "4211d003f6e72adc2b57c3026d593d85c2579b28713b15bc914be5df49147b22",
+      "git_blob": "81e1f1cba392c2ceb883036b554ef6ac787e8cb8"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/pr206-progress-readback.json",
+      "role": "truthful captured progress",
+      "size_bytes": 495,
+      "sha256": "65f9671e137fc17a26b1ee3525f68cbbbc598bf2b30c81cffcbfd89899f78827",
+      "git_blob": "438a90fcb79ecaf2bdb97215f90880b9956c078f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/observed-states.json",
+      "role": "historical last-observed metadata",
+      "size_bytes": 5288,
+      "sha256": "a2c90ea00d1c9ce976085932e93814332ac9a280f02ab8492ef890036752ffd6",
+      "git_blob": "aaa496ed6d54f2ee2914ad464aad8306b625bbf4"
+    }
+  ],
+  "already_identical_parent_paths": [],
+  "new_evidence_paths": [
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29c99e8c98bbc588a8073615093dc540b64499fa"
+    },
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/arithmetic.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad161f86c5cd36a3ce9747f9597f572534b00fef"
+    },
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/movement-wait-design.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7eaff80a28fc96b01b5ead9453df56a3aa937c8b"
+    },
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/movement-wait-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81bba0b0b0e76107f1e7d6f3dd321ed246a544f7"
+    },
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a30330773ec2a44b246c3f49a5412d6b717662b4"
+    },
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/selection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab0536cfb386cc892f3057057a9a422fcc4866a4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-d172-native-door-target/literal-and-availability.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddde16d1226a56ddd983c4dedfc14fc053ddcca0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-d172-native-door-target/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cea25ec2bd35688d429dfa0d492aff7332e0d33"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/ferry_protocol_report_reader.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58a2a1df7619ab5a92be859a91ca7c3b9031de0a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/io_process_log_reader.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a62dc139108d554211fc5359f4a8ff8565afb1f1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/journey_current_analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2c11e74bb89b779432bd2d0a33fecf9c17f41f5"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/movement_wait_design.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "178b460f0cf3d2abc1b6efc8776d6e0148329fc6"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/native_door_getter.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e746ffc2f0101f5a803d66a069c4d1b8de46d2f7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/pinned_source_recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec58d7e874e3383349167fc695eb929103c35608"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/windows_damage_source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "812dfb00a289d6ec9acc284bd1195cba90f66d83"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/windows_receiver_source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6fe0bd781c23832374d46baf54860be83d82a70"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/input-maps/windows_target_actual.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46dc8317cb9a6d3d673f6358adca41393479c425"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/collector-excerpts.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4eac6f68118844ff0ccc2625fd7d6e1593821941"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afb313576d9a43045e50eb9701cf7f5591ffe3b6"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-collector.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab9f926ecfeb394b04f8c45c59e3e6fd09aa6260"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-collector.log.txt.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64eb86b66ffbb44bf137a07bf04aa3398c2e0bc4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c704eabf659c467dd6ead40dc7b85d672aeb5c2"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-result.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e7976277893193fceb3fc80301d1122acd464b3"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/original-watchdog.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40750aa970a28c0c690deeb83984e9af93166ca1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/reader-full-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f495be02686a4f29dc18c8c54537d2f8738b00f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/reader-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f22c65b7174f10507f71d5a2894f358fbf804c7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/reader-terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa3c552449c47e7cb9bf97702aa18f88dbe74ee3"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/recovery-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "707f6509f4522c5161d5a4f6e27477b6a66f01ef"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/current-journey-d285/report-sections.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b92e374ecf3b1bbbf3575ea2b52cb96bdaad7d2"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172-full-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4311e2f0a5a76f7d7868fabd293374bafd5485e3"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/derived-protocol-sections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f356594bdf104c43a01e6fc6e583ef86ae51b3a3"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/derived-protocol-sections.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2232ffdce0769d72301f2dcff864a9d4ef0c6aba"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c916da9f6d8714e8d133d239650f371509c2b66c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c58fa852e3ba6a8fbd7f38257a61ff06aac4f57e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-d172/original-result.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7b951efe9e02105b504d1cc0ade54d52e82e9c4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/ferry-protocol-report-reader-full-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18c5712b7fb270559ae9bd4262c96dad86c2bf19"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0d53074c8de8c437a21e729404f48a1a1750872"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/recovery-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "620dc8a10426a44f470d808118cd8f639c45161e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/source-helper-full-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9eeb665d488ff8dda539011fcac3c4a81c322b65"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/io-source-preparation-failure/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1edc7a9afb8ba18d08e3004f040f130f7c33a3d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/originals/windows-damage-16af-full-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f22f5bd3e1251d02ea4f5b78371371dafdacec1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/custody-at-freeze.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa9de8b6d6433409f10f15e367a41c67fe7823f1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/artifact_consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3ccd3999143275a6cf2dc73f5d788405f28cb0d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3629b57229425ad45e5a43482741149bed19c5f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbcb8907abc0c8dbd0ea1999492283d71a5e1e67"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4cae14bcdfb1954a90614e4e33964d8742abacf"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32085e101f00d949148e823bd6390310da3a6c23"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5795809b33474b783861551fd448fb34d1b6906"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bd85d6ec27c9d54ee1147af22e8cd9916e7e8b7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc2c3d2f81b97ab32bca1472dca3529e0f7b8754"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/log_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3d4d7e1cb63bbda9eba0b583557c60f66b04a8a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50041e9487525cd444bfafe47a7ca40af179b645"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/ready_spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "519aefbe9796dfd9e302bf614deaca5d4353f80c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/ready_workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "015f9d18932749fcc01dcb1ddd826ed0622c1b61"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/recovery_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1cff6b3ce0875e10d8349c03e8aa41023f99d64"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6658f1c5d18f4518d45e32fba26a67b963aabb7a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/root_fill_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02af59c8b00d08ecadc03810717c89b05cdfbf63"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bf90627c8b10fbe6cd7c3194618bef7255808be"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/fr/tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2839687c20aef93e95e44d482f36676347811ab8"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/artifact_consumed_marker.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7fab520d97b567125b2c8a52e3e2bd3687dd951"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4204b1026b670df0646cab00a278ce9b5145aed7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "babc1a9601016a11c45cdb9e750adb55e779e8bb"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a351fb83f9ca1c797a7a0e280ed522ac9ac7c27"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/fresh_original_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ad3808e89347fcd47ff28e329094a2ef5400ccb"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5bca6180cc56e37cfb4edf0915d66b1041473c8"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a1d9fecd507b59e9e16bda0473a2fb62fde86dc"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd1745e95796a8e11909037487001a3ec19c6112"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/ready_spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37e4b352d008e4f4d2e2c6436b36b1bd965a23a1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/ready_workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9cebd6010da1a9d30f90f63e31581af48d41855"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f40a1c87dc31b776ff923218ddb62e92f5115e69"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/root_fill_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92a4de6e2624f865b4beb409d38046ea37ace9b7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/il/tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f14bbf5da1c49d567625f68a474d476fb92c30b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/observed-states.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aaa496ed6d54f2ee2914ad464aad8306b625bbf4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/pr206-body-at-freeze.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82fbda11f6536b3a41370587ac3cd30daf12111b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/pr206-progress-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81e1f1cba392c2ceb883036b554ef6ac787e8cb8"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/pr206-progress-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "438a90fcb79ecaf2bdb97215f90880b9956c078f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83c4ba351137e61752d082ac4009e06146039498"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/log_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b669c80ce1e54a5f8f4da21e11d5183760ff94f9"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a85468a9302a6033d42ee79fbe191a642745aaff"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6e3e06d604547dbccf8a041f6ae7573272c4a97"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wd/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b99d2af48f02181cd6415c12d85779243b574b3f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecd5ac77e64cf0f77a56c3d988730086d0d1c146"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a6d482abfa70e05b09c758781bdf48671943bac"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8988d6e3d7dd4525014d73c02eb668805c6edf27"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3350a6a31d6502154faa5368f70025172a26f175"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55a5db9156f9c50a2aa934a34b530f6649a78da7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e75d98c9a08136abb47fd26efb8d6a3f5563f9b0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3db7cae9d4fede651d601a5727c941f6b305e680"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/source_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66ba3ae7c9328266ef8bc5147be64a7e0e508c24"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "048347feb4ccc998b9c216ba153418e679fff38c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-journey-windows-recovery/root/wr/wrapper_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be7cc9fa943754f512471690aca1058f7d4a05c0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2043ee149c7e046f3780a06adbc8301a69cacc41"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/check-decoder-sources.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86939f11a7e46f3c352ee04bebfa024b35d0c332"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/client-decoder-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a709cf1e71fbeebe1a8b4ac108cb6cc6f9c047a7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/client-decoder-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf4c2e53f867a2c3876ab80674eb2eb4ecf42a13"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/client-decoder-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88d79cb582d7b3c0b8c8424336aaf938e81e88c5"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/contract.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "162de38dfe0c9048067b12397a89009407481ebe"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/decode-original-ferry.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/decoder-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c577f35f5d9a9776065038ebe16c8795c9918e95"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/decoder-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b78ab6082b4b5a8168b3c8fdd6f33e11bc1ee608"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/inspect-original-ferry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "025612d33a23cb1207ccc45da551cccbab915cc9"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/native-producer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "568dd6065cad6c4e14843ab3b64084fab6893da6"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/native-producer-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4dd1c4077b3b60004f698d9478b4a2ed42a4d91"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/native-producer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e8247e47251f5e4e576b3933398e8987df08591"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/original-artifact-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e3a254bbbd3a2d623908f7437332e2f4f8f0630"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "292b301a53f4434cec58c60ce7c9e855fd0914fe"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/original-terminal-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e2b960baf72d64c8b4b389ee5db9d21d04b1276"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/producer-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7305f4fc58d1bb79523229612ca3df831a4f496b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/producer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7092e1ed0e510e0d040cb371eb8f35a53556047f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bce24917f4f8e9489590ebe959ce1601ad73722"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/spec.pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-d172-original-reader/workflow.template.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/artifact-metadata-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50037aa95fa73e89bab5a1faa888006f3c350140"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/check-decoder-peer.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d66f30ed9a17c4fde0221b625ecc4fa3e23193ea"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/check-preservation.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e57c38f1e406a3f5cbd7e913d774883cdcbd0c79"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/check-producer-peer.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "106eef00c247a088664067e13596d6512afa4e9c"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/complete-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44a85000b3594d6d20b3bdc979f746efd7cc2bec"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/decode-retained-process-log.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbf2ada6ee726c450eb66020968152fff3a6beab"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/decoder-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5da72a1a0058138d5a28a46eb353c3caadbae8b8"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/decoder-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "753ea129e08e9e4b21e053b403a41efc801f16de"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/fill-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d229e02a3cf1cb264c73f8cfb31166db01d2ea96"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/inspect-retained-process-log.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/original-source-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/portable-git-hash.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fb2c00747eb327bd91e2ea900eb4f73ab19636d"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/producer-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "629239255b6bce77f49c412e45c1e3543678ef16"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/producer-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8235d870e6ac5af5da2807343a04707e47f559d2"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf4301bd28eca1fd7ddb9183c0e4c30ccea888ce"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/source-helper-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a596eb034f39539fa8ae9c26e6a443110c35714b"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a36a7e013bd92ab13e4a89a2a00aec697689752e"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/spec.unfilled.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/strict-transport-utilities.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/workflow.unfilled.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/check_decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ffb519a57670a8e02dc898eef2bc33e5e90ce95"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/decode_io_sources.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56609fff6b72ed70a388f75585a99b8aa9c52c73"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/decoder-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a03883a9acd57686d5ccb0e62dfd5828259949b3"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/decoder-static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7055f18018d8d47f9416fbf50465733cac895f8a"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/independent-producer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00c9f3a5e303f5562912aeb6d253f8960e05bc64"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/independent-producer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abeab18c10abe7ef8c211b9161e564ba61858c60"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/inspect_pinned_io_sources.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf1d7974910defa319d4d0390c1ddf09f350cb4c"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/materialization-api-scope.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "782c3cebb8f7d7f6f579d49e65221871d110c301"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd1f113936695db658e4615684a030734860df03"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/pending-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d00c3a137352187378ee7e079d1c091010aded1"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/producer-static-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f047ef88e573550e211f0d41c62f180f14696f09"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f14464da4f70bde39bd27b2c2f48c9532f9cf66b"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/saved-custody-search.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-source-recovery-preparation/workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9acbd5442101df056cc3629d444b02cb95113d6e"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d597cfc69577f9bcaa8f9c25aa182fcdb84990b8"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81c7cbe110bd3a6ec7bc6044d68de480259b5c4f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "855e0603988d1868ca9dc88269c931f3b04547ca"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0844d2888d8368dca805f6834d5566b3deb6648"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f9da3bad81599cdb22eedc02c4ca8f818082c45"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b71948a5cb073397cf98d244e24152f8488b1780"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/check-preservation.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db8043946c86822adcb360ec087f18a2c940654f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/checker-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cbeb5a097359a1c22d22b020bed72c336b589ed"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/cleanup-isolation.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f44c7fb3f5a40a08356841c97a741702045652a"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8678cb7eeeac79389f63b62c4bff34f71a5c9e8b"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/native-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f965f3b6e1455454c9f64b1233ad9accf64901c5"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/native-method-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6bcfa1c886ec22a2efcdef6d07b15e4b638eb55"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/payload-sizing.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a13e09d40c2e2b82cf13d7f4ffddf4e5ae8c509"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "318d571d4a9f5a05763901610f7cf2baf8829cfd"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f7ca5e8ca1f09c0b86f27bfc8b19ab5d0842a56"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/source-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a01a092679a4c79b6ef84b89479caf266dc3f02f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-damage-observation/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "444d4935744cfcd1b8ab72885d6cf53974f523e9"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9c2a9f02f5759fa10ce4aa3b0641176d1e799b2"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf39458276b506780cb419ef6d68128b0709629e"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/candidate/NativeSocietyCoreDamageObservationGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a8edbf6afb883758439fd82180f24b4938ef502"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/candidate/phase6-windows-core-damage-receiver.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d26f6befd9c3ec1f8780bd029acc78f83961836c"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/check-preservation.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d4bdc0f869b0d1fd1fcfc5198873638e6224533"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6afc62e9fa3f0dd7c30afb0a156b25263dd5fdf0"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/native-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c99f69b5cf6f678e65fa1984d3aa244ad89916d"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/native-source-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a46d04f912aaec04b56fa147cc553c6f8767b8f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/native-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8cdbf48ded109902dce4497031ebd1b3251b0e0"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/original-literal-evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "880b3e291decd069c5c88628affafb05ad95818d"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b669c80ce1e54a5f8f4da21e11d5183760ff94f9"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/original-terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b99d2af48f02181cd6415c12d85779243b574b3f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ba7fa7661b7136720896fee8d0c46981c55928a"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10767f62174fdbd0dbc54c9f49697e207ccfd7f9"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34c63c8b8e51d41d185369f519ca26c8163ada5f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2af5b3804d1d35b010f01274649edf3cbb523f18"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/wrapper-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be7cc9fa943754f512471690aca1058f7d4a05c0"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-damage-receiver-16af/wrapper-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a575f3364e06c6b13c2a9274090f8f36085a3ec3"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90e25fdc97b683c40625535736b7df4946e55c5"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/interpretation-checks.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d273c55b1d53e84316b9a66441b895a42e228b5"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/literal-records.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4216f3e67ebeed54b126107a1f6e69d62320dcc3"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d182d14c38373e9d6da64dcd6fbb992876b6977b"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f5070e0f7c6d64439e35fc17a980f063c603b52"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/phase-handoff-native-boundaries.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52ba7a46f0e204afa579810ba255f622dd6b5754"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96192e52bbfff4503f35166937f3c60f998309d8"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/source-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f48ac8c5be6e98c1cdcd48d7635f9dc196644aa3"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/source-boundaries.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1299aef06658b6b063f549879f5d9da230cb0823"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/source-commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "646f2e8362570b7346be256695850bcaba8fd2ff"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-target-observation-5578/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e79a5218246b71ea371a3792224446d1f4febb52"
+    }
+  ],
+  "scope": "Additive immutable diagnostic evidence only. All prior leaves, including inherited non-evidence differences, are preserved. This branch is never a production or integration merge source."
+}

@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "kind": "current_0dba_journey_recovered_original_failure_analysis",
+  "source": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "run": 47420134157,
+    "attempt": 1,
+    "job": 145346176085
+  },
+  "originals": {
+    "report": {
+      "size_bytes": 1449511,
+      "sha256": "a3e1b94b8f99eef82ddb4fae85b3d63ec7488a3116afe3a04473ea050d470e68",
+      "git_blob": "8c704eabf659c467dd6ead40dc7b85d672aeb5c2"
+    },
+    "watchdog": {
+      "size_bytes": 28457,
+      "sha256": "fc11d8d071d8ee3e8fd8755c9377ffaf6c4045cfa6132356ef74d5560ad6b743",
+      "git_blob": "40750aa970a28c0c690deeb83984e9af93166ca1"
+    },
+    "complete_sections": {
+      "size_bytes": 107149,
+      "sha256": "76f25a6a844ef0ad14bf6657a05ce4c9c41a4861f136d0102340a41c83cada1f",
+      "git_blob": "4b92e374ecf3b1bbbf3575ea2b52cb96bdaad7d2"
+    },
+    "original_log": "fe3c538c70a87e575458c80cf81c68170f8d63b0",
+    "log_custody": "7a881c7cf0f0689a9ba8bd89c741368d4630af9e",
+    "root_recovery": "707f6509f4522c5161d5a4f6e27477b6a66f01ef"
+  },
+  "decision": "Original total-deadline failure confirmed; a movement-packet synchronous chunk wait is observed. No behavior-changing repair is justified by these saved observations alone.",
+  "terminal": {
+    "status": "failed",
+    "error": "Disposable city fixture watchdog: total deadline exceeded",
+    "current_step": "passenger_flight leg 1 native movement checkpoint 7680m",
+    "completed_checks": 967,
+    "screenshots": 45,
+    "watchdog": {
+      "reason": "total",
+      "step_sequence": 967,
+      "step_elapsed_ms": 49041,
+      "total_elapsed_ms": 4500006,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "native_step": "failure",
+    "strict_step": "skipped",
+    "collector_and_upload": "success"
+  },
+  "budget": {
+    "total_limit_unchanged_ms": 4500000,
+    "step_limit_unchanged_ms": 240000,
+    "pending_step_elapsed_ms": 49041,
+    "pending_step_remaining_total_on_entry_ms": 49035,
+    "first_flight_memory_sample_elapsed_floor_seconds": 3616,
+    "moving_capture_memory_sample_elapsed_floor_seconds": 3736,
+    "last_memory_sample_elapsed_floor_seconds": 4488,
+    "first_flight_sample_remaining_total_upper_seconds": 884,
+    "moving_capture_sample_remaining_total_upper_seconds": 764,
+    "scope": "Monotonic memory-sample bounds are separate from log wall-timestamp phase intervals. The native_waits residual_millis field is a frozen native timetable field, not the fixture's remaining75-minute wall budget."
+  },
+  "completed_and_pending": {
+    "completed": [
+      "ordinary original road journeys and gallery preceding rail",
+      "international TRAIN",
+      "return TRAIN",
+      "two-leg Metro including supported crouched hold, positive same-body closure and later exact-door revalidation"
+    ],
+    "air_state": "Original player2c6c04d7-358b-3034-a651-77d6014b06da and ticket269d2bec-e9d9-4be8-af12-68fd01666033 remain alive20/TRAVELLING/riding native vehicle-6574007537084047831 in all33 saved movement observations.",
+    "highest_checkpoint_complete_metres": 7424,
+    "pending_metres": 7680,
+    "last_pre_observation_accepted_travelled_metres": 7648.543973767396,
+    "still_required": [
+      "pending7680 and later7936/8192 movement checkpoints",
+      "actual AIR arrival and native alighting",
+      "charter journey",
+      "separate private-aircraft journeys and gallery",
+      "same-world save/rejoin and final strict verification"
+    ],
+    "scope": "Prior completion follows original serial step progression and report receipts. No unreached stage passed."
+  },
+  "actual_work_attribution": {
+    "watchdog_server_thread": "ServerGamePacketListenerImpl.handleMovePlayer -> Entity.move/setPos/setPosRaw -> Level.getChunk -> ServerChunkCache.getChunk -> MainThreadExecutor.managedBlock",
+    "outer_context": "TickTask/BlockableEventLoop.runAllTasks under MinecraftServer.waitUntilNextTick, outside MinecraftServer.tickServer",
+    "watchdog_worker": "One concurrently sampled worker in NoiseBasedChunkGenerator.getBaseHeight -> VillageUtilityStructureInjector.surfaceHeight/placementAt/addPiece/inject;48-frame limit cuts off its older callers.",
+    "not_observed": [
+      "requested chunk coordinates/status/future identity",
+      "link between this movement request and the sampled generation worker",
+      "duration or aggregate count of this exact request",
+      "which process consumed the long between-tick AIR intervals"
+    ],
+    "prior_presence_cause_transferred": false
+  },
+  "runtime_scope": {
+    "journeys_tick_calls": 67875,
+    "journeys_tick_sum_ns": 479529150262,
+    "journeys_tick_max_ns": 8779436712,
+    "journeys_transport_sum_ns": 2747312525,
+    "journeys_transport_max_ns": 10234081,
+    "transport_budget_violations": 0,
+    "recorded_active_ticks": 0,
+    "recorded_active_transport_passes": 0,
+    "observer_errors": 0,
+    "unbalanced_contexts": 0,
+    "loaded_holder_high_water": 6550,
+    "sampled_jvm_heap_used_high_water_bytes": 8128561152,
+    "jvm_heap_max_bytes": 8589934592,
+    "scope": "These HEAD/RETURN metrics cover tickServer, not arbitrary queued work in waitUntilNextTick. The watchdog annotates the last completed report rather than taking new world snapshots, so active=0 is a retained sample, not a simultaneous guarantee about all work at expiry. Resource map counts are not all FULL or ticking chunks."
+  },
+  "progress_and_memory": {
+    "air_native_game_tick_delta": 2229,
+    "air_native_ms_delta": 111450,
+    "air_wall_seconds": 743.481742978,
+    "game_ticks_per_wall_second": 2.9980561339297838,
+    "whole_jvm_recorded_gc_ms": 37747,
+    "moving_memory_sample_to_last_gc_ms": 16443,
+    "moving_memory_sample_to_last_seconds": 752,
+    "memory_ring_retained": 180,
+    "scope": "Recorded GC time alone does not account for hundreds of seconds of AIR wall delay. This does not rule out allocation/CPU/memory pressure and is not addon-only attribution."
+  },
+  "pose_sampling": {
+    "source": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+    "assessment": "5a69662ebe5f3bc4092d1143a5a887f203b2b164",
+    "last_raw_head_distance_metres": 377.97954498016645,
+    "meaning": "observeMovement records before observePassenger. NativePassengerObservation defers an incoherent ordinary player position before updating prior position/time or counting progress. Thus raw separation is not an accepted movement or a failed original continuity assertion.",
+    "actor_or_pose_mutation": false
+  },
+  "source_findings": {
+    "report_publication": "Existing15-second memory/report cadence plus original per-step reports; no new cadence. Timeout preserves last complete report and performs no post-timeout world query.",
+    "native_clock": "Current source retains the authoritative native clock and at-most-one-quantum client interpolation. Current AIR original sample deltas agree exactly with50ms per server game tick; no clock change is proposed.",
+    "worldgen_selection": "Rehashed pinned38fbaa selection has finite10×16 candidate search plus fallback, five WORLD_SURFACE height queries and a distinct OCEAN_FLOOR query per placement. It does not establish unconditional identical work or the current blocking chunk linkage."
+  },
+  "next_evidence_boundary": {
+    "needed_primary_bodies": [
+      "ServerGamePacketListenerImpl.handleMovePlayer",
+      "Entity.move/setPosRaw",
+      "Level.getChunk",
+      "ServerChunkCache.getChunk",
+      "MinecraftServer.waitUntilNextTick"
+    ],
+    "plan": "Native peer is adding only these fixed current-stack members to the already planned single hash-bound cc2300 source recovery. They may clarify exact synchronous request semantics without native gameplay or another acquisition.",
+    "limits": "If primary bodies show no behavior-preserving defect, actual request/future-to-producer correlation would be the missing fact; do not infer a producer fix from one unrelated worker stack."
+  },
+  "preservation": {
+    "no_new_original_endpoint": true,
+    "no_timer_clock_pose_speed_ticket_geometry_or_preload_change": true,
+    "no_source_ref_mutation": true,
+    "no_runtime_replay_or_new_acceptance": true
+  }
+}

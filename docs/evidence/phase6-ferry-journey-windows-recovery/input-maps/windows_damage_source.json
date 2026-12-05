@@ -1,0 +1,128 @@
+[
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0f7ca5e8ca1f09c0b86f27bfc8b19ab5d0842a56"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "444d4935744cfcd1b8ab72885d6cf53974f523e9"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/source-elements.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a01a092679a4c79b6ef84b89479caf266dc3f02f"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "81c7cbe110bd3a6ec7bc6044d68de480259b5c4f"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/indexed-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8678cb7eeeac79389f63b62c4bff34f71a5c9e8b"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/check-preservation.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "db8043946c86822adcb360ec087f18a2c940654f"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/checker-inputs.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2cbeb5a097359a1c22d22b020bed72c336b589ed"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "318d571d4a9f5a05763901610f7cf2baf8829cfd"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/native-bindings.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f965f3b6e1455454c9f64b1233ad9accf64901c5"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/native-method-spans.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c6bcfa1c886ec22a2efcdef6d07b15e4b638eb55"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/cleanup-isolation.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9f44c7fb3f5a40a08356841c97a741702045652a"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/author-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d597cfc69577f9bcaa8f9c25aa182fcdb84990b8"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/payload-sizing.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6a13e09d40c2e2b82cf13d7f4ffddf4e5ae8c509"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5f9da3bad81599cdb22eedc02c4ca8f818082c45"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/NativeCoreDamageObservation.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b0844d2888d8368dca805f6834d5566b3deb6648"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "855e0603988d1868ca9dc88269c931f3b04547ca"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreCombatObservationGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-core-damage-observation/candidate/addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b71948a5cb073397cf98d244e24152f8488b1780"
+  }
+]

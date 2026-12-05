@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "kind": "final_read_only_retained_process_log_reader_preparation_evidence_map",
+  "prefix": "docs/evidence/phase6-io-materialization-log-reader-preparation/",
+  "file_count": 21,
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf4301bd28eca1fd7ddb9183c0e4c30ccea888ce"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/inspect-retained-process-log.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/workflow.unfilled.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/spec.unfilled.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/decode-retained-process-log.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbf2ada6ee726c450eb66020968152fff3a6beab"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a36a7e013bd92ab13e4a89a2a00aec697689752e"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/complete-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44a85000b3594d6d20b3bdc979f746efd7cc2bec"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/check-preservation.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e57c38f1e406a3f5cbd7e913d774883cdcbd0c79"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fb2c00747eb327bd91e2ea900eb4f73ab19636d"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/fill-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d229e02a3cf1cb264c73f8cfb31166db01d2ea96"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/original-source-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/artifact-metadata-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50037aa95fa73e89bab5a1faa888006f3c350140"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/source-helper-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a596eb034f39539fa8ae9c26e6a443110c35714b"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/producer-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8235d870e6ac5af5da2807343a04707e47f559d2"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/producer-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "629239255b6bce77f49c412e45c1e3543678ef16"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/check-producer-peer.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "106eef00c247a088664067e13596d6512afa4e9c"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/strict-transport-utilities.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/portable-git-hash.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/decoder-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "753ea129e08e9e4b21e053b403a41efc801f16de"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/decoder-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5da72a1a0058138d5a28a46eb353c3caadbae8b8"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/check-decoder-peer.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d66f30ed9a17c4fde0221b625ecc4fa3e23193ea"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf4301bd28eca1fd7ddb9183c0e4c30ccea888ce",
+      "size_bytes": 4274,
+      "sha256": "60b51e457d9b6839eb78ca21010691c2648e2a679f685cd99cf2bdc8a4262009",
+      "git_blob": "cf4301bd28eca1fd7ddb9183c0e4c30ccea888ce"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/inspect-retained-process-log.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0",
+      "size_bytes": 22200,
+      "sha256": "b0ecd680bbc4d01251407b98cefae7586746ae407b26237a14c055df835f9991",
+      "git_blob": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/workflow.unfilled.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3",
+      "size_bytes": 30330,
+      "sha256": "8c2647da3fc1dbe6d1416c908d5a7f58d795c62618a8b2835cf34110012a74dc",
+      "git_blob": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/spec.unfilled.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243",
+      "size_bytes": 2175,
+      "sha256": "02cabcce619360c1bfdbf576c5abffb3186e5c7de80af6ab1d662a0dc298b12c",
+      "git_blob": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/decode-retained-process-log.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbf2ada6ee726c450eb66020968152fff3a6beab",
+      "size_bytes": 17992,
+      "sha256": "b0f4f18a578067e94c18a6b864971dbb9fe201cd9e595d13644327ec5b2fe955",
+      "git_blob": "cbf2ada6ee726c450eb66020968152fff3a6beab"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a36a7e013bd92ab13e4a89a2a00aec697689752e",
+      "size_bytes": 3132,
+      "sha256": "cfe919eb38f734a55c61899ffc5a966f4fbe39764c07992cc95280fc810b35e7",
+      "git_blob": "a36a7e013bd92ab13e4a89a2a00aec697689752e"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/complete-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44a85000b3594d6d20b3bdc979f746efd7cc2bec",
+      "size_bytes": 99156,
+      "sha256": "672c3cc30cea1f7d3642b24b5d7ca22408081cee21136f594354182afe88cfcd",
+      "git_blob": "44a85000b3594d6d20b3bdc979f746efd7cc2bec"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/check-preservation.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e57c38f1e406a3f5cbd7e913d774883cdcbd0c79",
+      "size_bytes": 6777,
+      "sha256": "248883336b4c662f4400e5974140b21041302648ea6884a02f44f482c080ba2e",
+      "git_blob": "e57c38f1e406a3f5cbd7e913d774883cdcbd0c79"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fb2c00747eb327bd91e2ea900eb4f73ab19636d",
+      "size_bytes": 9071,
+      "sha256": "6916e2faa5d8e75544ed83229d7559dd0f7e775c9fd2adb531e2fbf67f91ce32",
+      "git_blob": "4fb2c00747eb327bd91e2ea900eb4f73ab19636d"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/fill-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d229e02a3cf1cb264c73f8cfb31166db01d2ea96",
+      "size_bytes": 8181,
+      "sha256": "b5d6833d3974ae01552b02ec8acd714c42caf185b07f54260b7c3e280419b6a2",
+      "git_blob": "d229e02a3cf1cb264c73f8cfb31166db01d2ea96"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/original-source-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5165dfd510d34b938633a1a782b7fc492aadf83c",
+      "size_bytes": 17593,
+      "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+      "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/artifact-metadata-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50037aa95fa73e89bab5a1faa888006f3c350140",
+      "size_bytes": 1950,
+      "sha256": "73699bb017fc9df5a66764f2623739991eba6bbd9bef3fb0658912bbefbc5382",
+      "git_blob": "50037aa95fa73e89bab5a1faa888006f3c350140"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/source-helper-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a596eb034f39539fa8ae9c26e6a443110c35714b",
+      "size_bytes": 38377,
+      "sha256": "2495a07c97050e4a0f5f09068aed9af83bd35c803927652e2c8071e65fa1a97f",
+      "git_blob": "a596eb034f39539fa8ae9c26e6a443110c35714b"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/producer-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8235d870e6ac5af5da2807343a04707e47f559d2",
+      "size_bytes": 7277,
+      "sha256": "39bd0aa16d7dab55dc9b8c8a6dd3a3808ee8b9aa6dfb17fb8fbaac4a3d1ce5c4",
+      "git_blob": "8235d870e6ac5af5da2807343a04707e47f559d2"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/producer-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "629239255b6bce77f49c412e45c1e3543678ef16",
+      "size_bytes": 6589,
+      "sha256": "0f03e59155193920b4ac7a8d435d91b8bf10db9f5f6ccecf9c2453c27936c3f9",
+      "git_blob": "629239255b6bce77f49c412e45c1e3543678ef16"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/check-producer-peer.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "106eef00c247a088664067e13596d6512afa4e9c",
+      "size_bytes": 5992,
+      "sha256": "07bb0c18a100226cdbd6089392277f5e968e681513f70104b6839548ee54a5d9",
+      "git_blob": "106eef00c247a088664067e13596d6512afa4e9c"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/strict-transport-utilities.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7852e040beff662ebf95dbcabb83d4003375c934",
+      "size_bytes": 27400,
+      "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+      "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/portable-git-hash.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28038afa3843be48e4a18ebed257a9790242d5a4",
+      "size_bytes": 4917,
+      "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+      "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/decoder-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "753ea129e08e9e4b21e053b403a41efc801f16de",
+      "size_bytes": 6962,
+      "sha256": "ac105fc98b35b856aaea0dcea66a9a74d4b5b60b24d5a90f65ce6830963ee0ba",
+      "git_blob": "753ea129e08e9e4b21e053b403a41efc801f16de"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/decoder-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5da72a1a0058138d5a28a46eb353c3caadbae8b8",
+      "size_bytes": 4146,
+      "sha256": "7ec5821cfbbf43f6e57d0144b86ff2d4e98ef739aa0b1c9d1e227e203434b69f",
+      "git_blob": "5da72a1a0058138d5a28a46eb353c3caadbae8b8"
+    },
+    {
+      "path": "docs/evidence/phase6-io-materialization-log-reader-preparation/check-decoder-peer.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d66f30ed9a17c4fde0221b625ecc4fa3e23193ea",
+      "size_bytes": 7781,
+      "sha256": "2cd090a56730305258cc93b2cf80d94b2f312af4adef07fde9bdce4da2fb211b",
+      "git_blob": "d66f30ed9a17c4fde0221b625ecc4fa3e23193ea"
+    }
+  ],
+  "scope": "Evidence-only final preparation map with both independent code reviews. Workflow is retained under docs/evidence and ready=false; no workflow/ref/run or original request is created by this map.",
+  "supersedes_map": "25b8b40126a7307020ca7346cab157ac92d30238"
+}

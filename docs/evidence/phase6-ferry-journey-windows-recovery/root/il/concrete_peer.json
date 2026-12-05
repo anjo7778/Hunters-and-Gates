@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "independent_io_retained_process_log_reader_candidate_review",
+  "status": "clear_complete_tree_parent_and_ready_only_scope",
+  "candidate_commit": "90e726976d72392ed4451da12c4b8c9101cebb01",
+  "candidate_tree": "046b44ed3decc616b3c31542a25fdde9fd255806",
+  "ordered_parents": [
+    "546d67750c45dfd7a026a24b5f53415f664241dd"
+  ],
+  "parent_commit": "546d67750c45dfd7a026a24b5f53415f664241dd",
+  "parent_tree": "8feed3122ac09ef566a34458511a23327f9847cf",
+  "parent_ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "full_plan": {
+    "size_bytes": 3278171,
+    "sha256": "88c2e287b100beffd7c4bb9068828ed8e2bfeed2ef725ff49ab8d6f2ae40d36d",
+    "git_blob": "a5bca6180cc56e37cfb4edf0915d66b1041473c8"
+  },
+  "proof": {
+    "size_bytes": 3947,
+    "sha256": "31806f7491bd9badb0bbe6a9e5d1c954c9ea8609cc357a056168d44c673c1342",
+    "git_blob": "4204b1026b670df0646cab00a278ce9b5145aed7"
+  },
+  "checker": {
+    "size_bytes": 3182,
+    "sha256": "6925bf00539192e5202b0d9f0107006917b52494669e07cc0590a8e62686d27f",
+    "git_blob": "23fbe84462bbe6d765973fb975f73e232c33830d"
+  },
+  "counts": {
+    "base_leaves": 7505,
+    "candidate_leaves": 7506,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7505,
+    "replacements": 0,
+    "additions": 1,
+    "removals": 0
+  },
+  "changes": [
+    {
+      "kind": "add",
+      "after": {
+        "path": ".github/workflows/phase6-io-materialization-log-inspection.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a9cebd6010da1a9d30f90f63e31581af48d41855"
+      }
+    }
+  ],
+  "ready_fill": {
+    "baseline_spec": {
+      "size_bytes": 2175,
+      "sha256": "02cabcce619360c1bfdbf576c5abffb3186e5c7de80af6ab1d662a0dc298b12c",
+      "git_blob": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+    },
+    "ready_spec": {
+      "size_bytes": 2174,
+      "sha256": "b59fa46bfbb0a486069dbb4f8d78a22af40814df13560c7ac563d3090d1230ec",
+      "git_blob": "37e4b352d008e4f4d2e2c6436b36b1bd965a23a1"
+    },
+    "baseline_workflow": {
+      "size_bytes": 30330,
+      "sha256": "8c2647da3fc1dbe6d1416c908d5a7f58d795c62618a8b2835cf34110012a74dc",
+      "git_blob": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+    },
+    "ready_workflow": {
+      "size_bytes": 30329,
+      "sha256": "1e5c464318302ffd5ab6ca45f787f5b9a4afd380361afa855b9095d903a67982",
+      "git_blob": "a9cebd6010da1a9d30f90f63e31581af48d41855"
+    },
+    "spec_full_reverse_exact": true,
+    "workflow_full_reverse_exact": true,
+    "only_field_changed": "ready:false→true",
+    "complete_python_unchanged": {
+      "size_bytes": 22200,
+      "sha256": "b0ecd680bbc4d01251407b98cefae7586746ae407b26237a14c055df835f9991",
+      "git_blob": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+    },
+    "embedded_ready_spec_exact": true
+  },
+  "findings": [
+    "Fresh full candidate/base commits and recursive tree APIs are complete and match every plan tuple. All941 directory hashes for each tree reencode exactly, including root046b for the candidate.",
+    "Candidate90e has sole parent546d;546d keeps its exact sole parentD285. All7,505 parent leaves are preserved; the only addition is the fixed retained-log reader workflow.",
+    "Both ready spec and embedded workflow reverse byte-for-byte to cleared65c7/fdf0 by changing the single ready boolean. The complete4eb4 producer remains byte-identical; branch, permissions, actions, source binding, bounds and transport are unchanged.",
+    "This candidate reads only the separately authorized retained artifact15904527193. It does not rerun source materialization or retry the already-consumed Actions log. Actual acquisition and log recovery remain future root-owned work."
+  ],
+  "producer_peer": "8235d870e6ac5af5da2807343a04707e47f559d2",
+  "producer_proof": "629239255b6bce77f49c412e45c1e3543678ef16",
+  "paired_decoder_scope": "Separate peer; this full-tree review does not execute or qualify the decoder.",
+  "changes_requested": [],
+  "original_requests": 0,
+  "native_or_parser_execution": false,
+  "refs_changed": false
+}

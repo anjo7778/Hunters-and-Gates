@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_protocol_original_reader_concrete_tree_review",
+  "status": "clear",
+  "candidate_commit": "74fde36f72388070949a17cf5de7d359de0655ab",
+  "candidate_tree": "1f7c0bc66d687efe8c698377604ee4331a32c613",
+  "ordered_parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "source_commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "source_tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "source_ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "plan": "32085e101f00d949148e823bd6390310da3a6c23",
+  "read_only_scope": "Fresh actual complete recursive Git trees and candidate/source commit metadata; every leaf tuple and directory/root Git object independently checked. No original log, ZIP, native or ref action.",
+  "results": {
+    "base_leaves": 7506,
+    "candidate_leaves": 7507,
+    "preserved": 7506,
+    "additions": 1,
+    "replacements": 0,
+    "removals": 0,
+    "directories_each": 941,
+    "all_directory_hashes_reencoded": true,
+    "all_tuples_exact": true,
+    "source_parent_ordered": [
+      "a6b42e2a63462857a99d275f15708bdb5a57675f"
+    ],
+    "candidate_parent_ordered": [
+      "d17238bbd54c6a75834b05249d135f6175f77d0e"
+    ],
+    "ready_only_fill": true,
+    "producer_exact": true
+  },
+  "changes": [
+    {
+      "path": ".github/workflows/phase6-ferry-protocol-originals.yml",
+      "git_blob": "015f9d18932749fcc01dcb1ddd826ed0622c1b61",
+      "scope": "Only added inspection workflow; every original7506 leaf remains byte-identical."
+    }
+  ],
+  "source_producer_peer": "f4dd1c4077b3b60004f698d9478b4a2ed42a4d91",
+  "fill": "Standalone ready spec and embedded workflow each reverse exactly with only ready true changed to false. The complete441-line producer remains025612. The initial checker assumed compact whitespace in the standalone spec; adapting the checker to its actual pretty JSON confirmed exact one-scalar reversal. No source revision occurred.",
+  "outcome": "Concrete helper tree/parent/fill is clear. It performs original custody only and preserves the recorded native-process-success/strict-failure distinction; no acceptance or recovered-data claim.",
+  "paired_decoder_review": "Separate client scope; not repeated or claimed here.",
+  "no_changes_requested": true
+}

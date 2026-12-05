@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "independent_windows_damage_receiver_candidate_tree_review",
+  "status": "clear_complete_tree_and_preservation_scope",
+  "candidate_commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "candidate_tree": "2d489db6512298140b879d2de526a0352372420e",
+  "ordered_parents": [
+    "16af375c51062c35db8e1d863e33569da824efc5"
+  ],
+  "parent_commit": "16af375c51062c35db8e1d863e33569da824efc5",
+  "parent_tree": "b4c0b8bd5861bd703a76392d556f92ef9e1d30f7",
+  "parent_ordered_parents": [
+    "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f"
+  ],
+  "full_plan": {
+    "size_bytes": 3281390,
+    "sha256": "3c3d6d4611bf29ec6edcf358ba222657c07078c20204717f09beb0e8a41f4c27",
+    "git_blob": "3350a6a31d6502154faa5368f70025172a26f175"
+  },
+  "proof": {
+    "size_bytes": 3406,
+    "sha256": "59655ca38f69f84e96772dde060c17a90e68cd7f3b45000274b1b9ade822aed0",
+    "git_blob": "ecd5ac77e64cf0f77a56c3d988730086d0d1c146"
+  },
+  "checker": {
+    "size_bytes": 3182,
+    "sha256": "6925bf00539192e5202b0d9f0107006917b52494669e07cc0590a8e62686d27f",
+    "git_blob": "23fbe84462bbe6d765973fb975f73e232c33830d"
+  },
+  "counts": {
+    "base_leaves": 7512,
+    "candidate_leaves": 7513,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7511,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0
+  },
+  "changes": [
+    {
+      "kind": "replace",
+      "before": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "855e0603988d1868ca9dc88269c931f3b04547ca"
+      },
+      "after": {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a8edbf6afb883758439fd82180f24b4938ef502"
+      }
+    },
+    {
+      "kind": "add",
+      "after": {
+        "path": ".github/workflows/phase6-windows-core-damage-receiver.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d26f6befd9c3ec1f8780bd029acc78f83961836c"
+      }
+    }
+  ],
+  "findings": [
+    "Fresh actual candidate/base commit and recursive tree APIs match all complete plan tuples; neither recursive response is truncated.",
+    "All941 base and941 candidate directory objects, including both roots, independently reencode from the complete leaf sets to their actual Git hashes.",
+    "The candidate has sole parent16af;16af's ordered sole parent5578 is preserved. No rebase or alternative source parent is inferred.",
+    "Exactly7,511 parent leaves are unchanged. The sole replacement is the planned test-only damage observer mixin855e→5a8ed, and the sole addition is the d26f standalone receiver workflow. No prior file or workflow is removed or otherwise altered."
+  ],
+  "separate_source_and_wrapper_review": {
+    "root_source_peer": "66ba3ae7c9328266ef8bc5147be64a7e0e508c24",
+    "root_wrapper_review": "be7cc9fa943754f512471690aca1058f7d4a05c0",
+    "scope": "Referenced as supplied plan dependencies. This receipt verifies actual composition/preservation, not repeated ABI, runtime or wrapper semantics; those remain separately reviewed."
+  },
+  "changes_requested": [],
+  "original_requests": 0,
+  "source_execution": false,
+  "refs_changed": false,
+  "scope": "Independent immutable full-tree/parent preservation audit only. Root owns fresh branch checks, launch and all original custody. No native compilation, Mixin selection or runtime efficacy is claimed."
+}

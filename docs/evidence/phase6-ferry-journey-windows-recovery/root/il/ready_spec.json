@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "546d67750c45dfd7a026a24b5f53415f664241dd",
+  "source_tree": "8feed3122ac09ef566a34458511a23327f9847cf",
+  "source_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_role": "push_head",
+  "source_event": "push",
+  "source_branch": "diagnostic/phase6-pinned-io-source-inspection-20261205",
+  "source_workflow": ".github/workflows/phase6-pinned-io-source-inspection.yml",
+  "source_workflow_git_blob": "a596eb034f39539fa8ae9c26e6a443110c35714b",
+  "run_id": 47454429227,
+  "run_attempt": 1,
+  "run_conclusion": "failure",
+  "job_id": 145464166538,
+  "job_name": "inspect-pinned-io-sources",
+  "job_conclusion": "failure",
+  "artifact_id": 15904527193,
+  "artifact_name": "phase6-pinned-io-source-47454429227",
+  "artifact_bytes": 5964,
+  "artifact_sha256": "59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad",
+  "helper_branch": "diagnostic/phase6-io-materialization-log-inspection-20261205",
+  "helper_parent": "546d67750c45dfd7a026a24b5f53415f664241dd",
+  "tested_source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "expected_receipt": {
+    "path": "inspection.json",
+    "bytes": 17593,
+    "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+    "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+  },
+  "expected_process_log": {
+    "path": "dependency-source-materialization.log",
+    "bytes": 3033,
+    "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+    "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0"
+  },
+  "metadata_binding": "50037aa95fa73e89bab5a1faa888006f3c350140",
+  "original_actions_log": {
+    "git_blob": "9eeb665d488ff8dda539011fcac3c4a81c322b65",
+    "bytes": 140697,
+    "sha256": "b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37",
+    "custody": "a0d53074c8de8c437a21e729404f48a1a1750872",
+    "scope": "Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member."
+  },
+  "event_head": "546d67750c45dfd7a026a24b5f53415f664241dd"
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "pinned_io_source_decoder_static_preservation",
+  "candidate": {
+    "size_bytes": 31057,
+    "sha256": "0bfdc73eaa8a8f1ff0d1d307ed1474af756e8f1d5002c70d84bd96ae0a8873d2",
+    "git_blob": "56609fff6b72ed70a388f75585a99b8aa9c52c73"
+  },
+  "baseline": {
+    "size_bytes": 21186,
+    "sha256": "c67d1042452fb7bde7f2ac7a4700222780c85ac07bbbf6d2a380fc3f1d0a2d9e",
+    "git_blob": "04a830b0a1da09eb16f9fc42c32f6b54882b9102"
+  },
+  "indexed_span_count": 34,
+  "exact_forward_reconstruction": true,
+  "exact_reverse_reconstruction": true,
+  "unchanged_complete_functions": [
+    "obj",
+    "same",
+    "keys",
+    "integer",
+    "digest",
+    "triplet",
+    "parseJson"
+  ],
+  "unchanged_strict_dependencies": {
+    "utilities": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "git_helper": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "framing_loop_exact_after_only": {
+    "marker_prefix": "HG_PHASE6_NATIVE_CLASS_ to HG_PHASE6_IO_SOURCE_",
+    "header_binding_argument": "supplied actual helper binding",
+    "completion_helper_reference": "same supplied binding"
+  },
+  "framing_loop_identity": {
+    "size_bytes": 2604,
+    "sha256": "10b30a3f80a591ca0597c5c0b610ab7a8a15150728ec7cee1e446872dc89b8ae",
+    "git_blob": "072997feef321214890e3dff97a290931a8061e0"
+  },
+  "pending_spec_exact": true,
+  "selected_sources": 20,
+  "max_frames": 21,
+  "known_member_pins": 10,
+  "syntax_compilation_only_passed": true,
+  "no_decoder_parse_invocation": true,
+  "no_synthetic_or_actual_hosted_log": true,
+  "no_python_or_gradle_or_jvm": true,
+  "old_native_class_and_javap_logic_absent": true,
+  "scope": "Static identity, exact reconstruction, fixed selector/spec and framing preservation only; source API/materialization and actual bytes remain pending."
+}

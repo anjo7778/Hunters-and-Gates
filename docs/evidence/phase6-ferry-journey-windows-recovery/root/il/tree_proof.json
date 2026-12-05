@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "root_actual_retained_io_process_log_reader_whole_tree_proof",
+  "commit": "90e726976d72392ed4451da12c4b8c9101cebb01",
+  "tree": "046b44ed3decc616b3c31542a25fdde9fd255806",
+  "ordered_parents": [
+    "546d67750c45dfd7a026a24b5f53415f664241dd"
+  ],
+  "parent_commit": "546d67750c45dfd7a026a24b5f53415f664241dd",
+  "parent_tree": "8feed3122ac09ef566a34458511a23327f9847cf",
+  "parent_ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "plan": "a5bca6180cc56e37cfb4edf0915d66b1041473c8",
+  "root_review": "92a4de6e2624f865b4beb409d38046ea37ace9b7",
+  "ready_spec": "37e4b352d008e4f4d2e2c6436b36b1bd965a23a1",
+  "ready_workflow": "a9cebd6010da1a9d30f90f63e31581af48d41855",
+  "counts": {
+    "preserved": 7505,
+    "additions": 1,
+    "replacements": 0,
+    "removals": 0,
+    "candidate_leaves": 7506,
+    "directories": 941
+  },
+  "all_leaves_directories_root_actual_verified": true,
+  "no_ref_created": true,
+  "original_artifact_requests": 0
+}

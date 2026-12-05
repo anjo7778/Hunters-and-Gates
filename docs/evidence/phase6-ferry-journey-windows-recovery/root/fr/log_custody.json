@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "complete_original_ferry_report_reader_log_custody",
+  "owner": "/root",
+  "run_id": 47457466365,
+  "job_id": 145474443221,
+  "attempt": 1,
+  "commit": "74fde36f72388070949a17cf5de7d359de0655ab",
+  "terminal_metadata": "5bf90627c8b10fbe6cd7c3194618bef7255808be",
+  "intent": "50041e9487525cd444bfafe47a7ca40af179b645",
+  "consumed_marker": "fc2c3d2f81b97ab32bca1472dca3529e0f7b8754",
+  "requests": 1,
+  "maximum": 1,
+  "original_log": {
+    "git_blob": "18c5712b7fb270559ae9bd4262c96dad86c2bf19",
+    "bytes": 123755,
+    "sha256": "240dda2034e5490974bd628e0616884717d18d7b8182061f9924a662942b2935"
+  },
+  "complete_decoded_utf8_saved_before_analysis": true,
+  "bom_preserved": true,
+  "complete_readback_exact": true,
+  "analysis_performed": false,
+  "no_retry": true
+}

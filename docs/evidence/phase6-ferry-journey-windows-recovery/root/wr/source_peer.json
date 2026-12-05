@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "root_independent_actual_runtime_receiver_correction_review",
+  "baseline": "855e0603988d1868ca9dc88269c931f3b04547ca",
+  "candidate": "5a8edbf6afb883758439fd82180f24b4938ef502",
+  "derivation": "6afc62e9fa3f0dd7c30afb0a156b25263dd5fdf0",
+  "actual_failed_job_log": "6f22f5bd3e1251d02ea4f5b78371371dafdacec1",
+  "custody": "b669c80ce1e54a5f8f4da21e11d5183760ff94f9",
+  "native_bytecode": "c48795b91ae36dc307f2dc1285c16fb3746b7f61",
+  "decision": "clear single receiver parameter correction for diagnostic observer",
+  "findings": [
+    "Saved whole log explicitly rejects Monster receiver and requires DungeonMobEntity for this invokespecial super.hurt wrapper. NPC gameplay never started and no observer combat result is inferred.",
+    "Pinned actual hurt bytecode at77 invokespecial Monster.hurt consumes aload_0; local slot0 is DungeonMobEntity. Declared invocation owner stays Monster; wrapper receiver uses the current subclass as requested by runtime.",
+    "Exactly one parameter type changes Monster→DungeonMobEntity, +9 bytes. All other bytes including imports, target descriptor, require/allow1, original.call arguments/result/exception propagation and finally observer are identical.",
+    "No production or fixture lifecycle, actor, drop, custody, resource, clock, bound or acceptance change."
+  ],
+  "complete_forward_and_reverse_exact": true,
+  "runtime_new_source": "not executed"
+}

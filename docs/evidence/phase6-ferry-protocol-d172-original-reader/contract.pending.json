@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "kind": "fixed_d172_original_ferry_protocol_reader_decoder_contract",
+  "ready": false,
+  "source": {
+    "commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+    "tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+    "sole_parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+    "role": "push_head",
+    "event": "push",
+    "branch": "diagnostic/phase6-ferry-protocol-observation-20261204",
+    "workflow": ".github/workflows/phase6-ferry-protocol-observation.yml"
+  },
+  "original": {
+    "run": 47449385212,
+    "job": 145446965519,
+    "attempt": 1,
+    "job_name": "rendered-coastal-ferry",
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "runtime_step7_conclusion": "success",
+    "strict_step8_conclusion": "failure",
+    "step_status_scope": "Saved terminal metadata and exact original_steps in the custody receipt; the paired decoder does not add a separate step-number acceptance gate.",
+    "artifact": {
+      "id": 15904020160,
+      "name": "huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e",
+      "bytes": 173761,
+      "sha256": "42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee"
+    },
+    "saved_job_log": {
+      "git_blob": "4311e2f0a5a76f7d7868fabd293374bafd5485e3",
+      "bytes": 713487,
+      "sha256": "4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5",
+      "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+      "retrieval_receipt_blob": "292b301a53f4434cec58c60ce7c9e855fd0914fe"
+    },
+    "terminal_metadata_blob": "3e2b960baf72d64c8b4b389ee5db9d21d04b1276",
+    "artifact_metadata_blob": "8e3a254bbbd3a2d623908f7437332e2f4f8f0630"
+  },
+  "helper": {
+    "proposed_path": ".github/workflows/phase6-ferry-protocol-originals.yml",
+    "proposed_branch": "diagnostic/phase6-ferry-protocol-originals-20261205",
+    "sole_parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+    "job": "inspect-original-ferry-protocol",
+    "actual_commit": null,
+    "actual_tree": null,
+    "actual_run": null,
+    "actual_job": null,
+    "actual_terminal_log": null,
+    "actual_archive_acquisitions": 0,
+    "scope": "Unlaunched author contract. Root owns ready-only fill, complete-tree review, ref/launch, the helper's one original log and the single original ZIP acquisition."
+  },
+  "sources": {
+    "producer": {
+      "size_bytes": 27565,
+      "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+      "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+    },
+    "workflow_template": {
+      "size_bytes": 35702,
+      "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+      "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+    },
+    "spec_template": {
+      "size_bytes": 1581,
+      "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+      "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+    },
+    "decoder": {
+      "size_bytes": 28854,
+      "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+      "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+    },
+    "producer_derivation": {
+      "size_bytes": 86463,
+      "sha256": "0e968a72bbf0557a70edb7a75dba4c18e39a5a574998ac1531142298dd03de29",
+      "git_blob": "7305f4fc58d1bb79523229612ca3df831a4f496b"
+    },
+    "producer_proof": {
+      "size_bytes": 6282,
+      "sha256": "5a7217c1332d3d208984711e99416492db6993ce05ca538c9a537bef9c75a76e",
+      "git_blob": "7092e1ed0e510e0d040cb371eb8f35a53556047f"
+    },
+    "decoder_derivation": {
+      "size_bytes": 21032,
+      "sha256": "0fb993393895d4f448e94d0b8159f589b318ac0b1aefeb0b2414df645f7d23f6",
+      "git_blob": "c577f35f5d9a9776065038ebe16c8795c9918e95"
+    },
+    "decoder_checker": {
+      "size_bytes": 5238,
+      "sha256": "ec3ad66f1909fd1f98227132c023fba403add97a78a57c889b769678eb83d927",
+      "git_blob": "86939f11a7e46f3c352ee04bebfa024b35d0c332"
+    },
+    "decoder_proof": {
+      "size_bytes": 4305,
+      "sha256": "7ef8d309b590f9333c262ab8e4f91ba64750ad1c676fa4c668fdf69604d3fd97",
+      "git_blob": "b78ab6082b4b5a8168b3c8fdd6f33e11bc1ee608"
+    }
+  },
+  "dependencies": {
+    "strict_byte_utility_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "git_hash_helper_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "gzip_decoder_wrapper_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "gzip_note": "Use the exact pako identity embedded in the reviewed gzip wrapper as authority; this contract does not widen the16MiB report/derived-document limit to the wrapper's32MiB ceiling.",
+    "gzip_pako_note": "Use the full pako blob identity embedded in the exact reviewed gzip wrapper. No substitute gzip implementation is authorized by this contract."
+  },
+  "limits": {
+    "archive_zip_bytes": 134217728,
+    "archive_member_bytes": 16777216,
+    "archive_expanded_bytes": 536870912,
+    "archive_members": 512,
+    "report_and_derived_document_bytes_each": 16777216,
+    "portable_payload_aggregate_bytes": 4194304,
+    "receipt_bytes": 1048576,
+    "reader_log_bytes": 16777216,
+    "reader_log_lines": 150000,
+    "frame_header_characters": 16384,
+    "base64_line_characters": 1024,
+    "original_zip_retention_days": 90
+  },
+  "exports": {
+    "ordered_allowed_names": [
+      "inspection.json",
+      "original-result.json.gz",
+      "derived-protocol-sections.json.gz"
+    ],
+    "conditional_order": "The report is included only when its exact member exists and individual/compressed bounds permit it; derived section is included only when its own uncompressed/compressed bounds permit it. Eligible payloads each appear once as complete BEGIN/END or explicit aggregate omission in this fixed relative order.",
+    "original_report": "Complete unchanged original result.json, losslessly gzip-compressed with distinct payload and original identities.",
+    "derived_section": "The whole value of native_rail_protocol_observation from the original report, inside a separately identified derived envelope. No field/event selection or truncation. Missing versus null versus parser-unavailable remains explicit.",
+    "png": "No PNG payload selected; all original PNG archive members remain subject to CRC/hash custody and90-day original ZIP retention.",
+    "overbound": "A derived document identity above16MiB is valid only as explicit derived_export_bound omission. It is never sent through the16MiB decode path. Other missing/individual/compressed/aggregate omissions remain explicit."
+  },
+  "decoder_call": {
+    "factory": "eval(verifiedDecoderSource)(verifiedU, verifiedDecodeGzipBounded)",
+    "input": "parseHostedLog(exactSavedLogString, expected)",
+    "expected_fields": [
+      "originalSpec (exact reviewed spec with only ready:true)",
+      "inspectionCommit (actual verified helper commit)",
+      "inspectionRun (actual terminal run ID)",
+      "inspectionJob (actual terminal job ID)",
+      "readerLog {bytes,sha256,git_blob} (saved exact log identity)"
+    ],
+    "outputs": [
+      "frames retain authoritative raw base64 and full identities",
+      "originalReportBytes(parsed) returns verified exact original result bytes",
+      "derivedObserverBytes(parsed) returns verified complete derived envelope bytes",
+      "whole section semantic equality is checked when both strict parsed documents are available"
+    ],
+    "strict_parse_scope": "If strict original/derived JSON parsing is unavailable, raw gzip/original identities remain preserved; no permissive normalization or replacement supplies inferred fields. Metadata or whole-value mismatches reject. Root independently binds helper terminal metadata and saved-log custody before calling."
+  },
+  "acceptance": {
+    "native_acceptance_granted": false,
+    "verifier_replay": false,
+    "first_leg_failure_preserved": true,
+    "later_legs_unreached": true,
+    "missing_observer_does_not_prove_no_calls": true,
+    "zip_claim_scope": "All member CRC, byte hashes and post-read invariance are exact hosted receipts, not an independent second archive download performed by the decoder."
+  },
+  "peer_status": {
+    "producer_peer": "f4dd1c4077b3b60004f698d9478b4a2ed42a4d91",
+    "producer_proof": "0e8247e47251f5e4e576b3933398e8987df08591",
+    "paired_decoder_peer": null,
+    "concrete_tree_peer": null
+  },
+  "runtime_or_synthetic_log_execution": false
+}

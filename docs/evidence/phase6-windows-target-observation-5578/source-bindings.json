@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "actual_windows_target_observer_source_binding",
+  "source_commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "source_tree": "27f7ccca1e77e7d4198544d48543b4c6ac2fce5d",
+  "ordered_parents": [
+    "333fb42b5c18312a88e1e7d1d9249a1efce7fe25"
+  ],
+  "actual_bindings": {
+    "observer_sources": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5dbb7797b2ff0c47782676fdaf4f7c8f8613b15f"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ce4ed9404d73434771c3d636532a3bb9f412934"
+      },
+      {
+        "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1dba1797d289c26eb2f5c06ebfc8e45c7b19ce6a"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreTargetObservationGameTests.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+      }
+    ],
+    "escrow": {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "size": 19653,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/c678f5e3497408cb8939f076c4404ebe3dd35dad"
+    },
+    "god": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c548a97404511d5f1ecc28c6c00846fc81d63260",
+      "size": 75821,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/c548a97404511d5f1ecc28c6c00846fc81d63260"
+    },
+    "npc": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "986d661a0b758f5a9c7f1a160f7838e8338827db",
+      "size": 85612,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/986d661a0b758f5a9c7f1a160f7838e8338827db"
+    },
+    "wrapper": {
+      "path": ".github/workflows/phase6-windows-core-target-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c639e39d6ec2052926b009899f1ac254c360c61",
+      "size": 8896,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/0c639e39d6ec2052926b009899f1ac254c360c61"
+    },
+    "commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+    "tree": "27f7ccca1e77e7d4198544d48543b4c6ac2fce5d",
+    "parents": [
+      "333fb42b5c18312a88e1e7d1d9249a1efce7fe25"
+    ],
+    "actual_api_untruncated": true
+  },
+  "scope": "Derived from the previously fetched exact source commit and untruncated recursive tree; no runtime or native acceptance is created."
+}

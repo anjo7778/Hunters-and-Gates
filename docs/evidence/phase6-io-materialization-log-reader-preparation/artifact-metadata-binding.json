@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "actual_failed_source_materialization_retained_artifact_binding",
+  "source_helper_commit": "546d67750c45dfd7a026a24b5f53415f664241dd",
+  "run_id": 47454429227,
+  "job_id": 145464166538,
+  "attempt": 1,
+  "terminal": "e1edc7a9afb8ba18d08e3004f040f130f7c33a3d",
+  "original_actions_log": "9eeb665d488ff8dda539011fcac3c4a81c322b65",
+  "original_actions_log_custody": "a0d53074c8de8c437a21e729404f48a1a1750872",
+  "exact_original_inspection": "5165dfd510d34b938633a1a782b7fc492aadf83c",
+  "artifact_acquisitions": 0,
+  "artifacts": [
+    {
+      "id": 15904527193,
+      "name": "phase6-pinned-io-source-47454429227",
+      "size_in_bytes": 5964,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15904527193",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15904527193/zip",
+      "expired": false,
+      "created_at": "2026-12-05T00:32:47Z",
+      "expires_at": "2027-03-05T00:26:55Z",
+      "updated_at": "2026-12-05T00:32:47Z",
+      "digest": "sha256:59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad",
+      "workflow_run": {
+        "id": 47454429227,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-pinned-io-source-inspection-20261205",
+        "head_sha": "546d67750c45dfd7a026a24b5f53415f664241dd"
+      }
+    }
+  ],
+  "required_distinct_member": {
+    "path": "dependency-source-materialization.log",
+    "bytes": 3033,
+    "sha256": "1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525",
+    "git_blob": "878fd233eed5fe53cca383ae2f0288a1d921d7f0",
+    "retained_path": "dependency-source-materialization.log"
+  },
+  "scope": "The distinct dependency subprocess log was retained only as an artifact member, never emitted in the already-consumed original Actions log. This original artifact has not been requested."
+}

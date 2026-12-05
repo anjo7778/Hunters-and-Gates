@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "actual_receiver_failure_and_pinned_native_owner_binding",
+  "source": {
+    "commit": "16af375c51062c35db8e1d863e33569da824efc5",
+    "tree": "b4c0b8bd5861bd703a76392d556f92ef9e1d30f7",
+    "ordered_parents": [
+      "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f"
+    ],
+    "branch": "diagnostic/phase6-windows-core-damage-observation-20261204",
+    "workflow": ".github/workflows/phase6-windows-core-damage-observation.yml"
+  },
+  "prior_complete_source_tree_proof": "0679ad6e6e0b5735756a09bf2f7a368d9422ea50",
+  "file": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+  "base": {
+    "size_bytes": 2653,
+    "sha256": "e62bcdd669d6a62d1ca80f11f0dc2d1755d482a332ad11fbe71b0a7ff8370bf1",
+    "git_blob": "855e0603988d1868ca9dc88269c931f3b04547ca"
+  },
+  "candidate": {
+    "size_bytes": 2662,
+    "sha256": "d4c3941e65ea52c090dcb1101db5ed6a0f0f93f20da3863b135bec62e0359dfd",
+    "git_blob": "5a8edbf6afb883758439fd82180f24b4938ef502"
+  },
+  "native_disassembly": {
+    "size_bytes": 311068,
+    "sha256": "07b87d6cf53120c43f813698c27c9782c3974d07ae9be6645a014d064adbe65a",
+    "git_blob": "c48795b91ae36dc307f2dc1285c16fb3746b7f61"
+  },
+  "native_slices": [
+    {
+      "label": "complete_disassembly_header",
+      "first_line": 1,
+      "last_line": 11,
+      "start_byte": 0,
+      "end_byte_exclusive": 861,
+      "size_bytes": 861,
+      "sha256": "eb736045d89ce47395f267fb0c186085d4a6f34c702a6e3d9b5a6dd7f2fa74f6",
+      "git_blob": "324553fb3a0fe877fd5c710b9f008d76e7fac728",
+      "raw": "Classfile /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/native-altar-class-inspection/classes/fr/saruki/slrdungeons/entity/mob/DungeonMobEntity.class\n  Last modified Dec 4, 2026; size 36869 bytes\n  SHA-256 checksum aaa855e8f50b082de52bbe5d8730d5408911159bd512df87965915d5efc50a6f\n  Compiled from \"DungeonMobEntity.java\"\npublic class fr.saruki.slrdungeons.entity.mob.DungeonMobEntity extends net.minecraft.world.entity.monster.Monster implements software.bernie.geckolib.animatable.GeoEntity,net.solocraft.dungeon.DungeonScalableEntity\n  minor version: 0\n  major version: 65\n  flags: (0x0021) ACC_PUBLIC, ACC_SUPER\n  this_class: #14                         // fr/saruki/slrdungeons/entity/mob/DungeonMobEntity\n  super_class: #2                         // net/minecraft/world/entity/monster/Monster\n  interfaces: 2, fields: 35, methods: 79, attributes: 4\n"
+    },
+    {
+      "label": "complete_original_hurt_method",
+      "first_line": 2758,
+      "last_line": 2895,
+      "start_byte": 186226,
+      "end_byte_exclusive": 192573,
+      "size_bytes": 6347,
+      "sha256": "2abbc4fed29bb0effe2cdd22bf66a2cbcd86623dac41dfec470b23bb9f6c25c3",
+      "git_blob": "105ce3b4130b020895bec881b446aaba2ff2057d",
+      "raw": "  public boolean hurt(net.minecraft.world.damagesource.DamageSource, float);\n    descriptor: (Lnet/minecraft/world/damagesource/DamageSource;F)Z\n    flags: (0x0001) ACC_PUBLIC\n    Code:\n      stack=5, locals=7, args_size=3\n         0: aload_0\n         1: invokevirtual #291                // Method level:()Lnet/minecraft/world/level/Level;\n         4: invokevirtual #295                // Method net/minecraft/world/level/Level.isClientSide:()Z\n         7: ifne          20\n        10: aload_0\n        11: aload_1\n        12: invokestatic  #562                // Method fr/saruki/slrdungeons/progress/GodDominion.refuses:(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/damagesource/DamageSource;)Z\n        15: ifeq          20\n        18: iconst_0\n        19: ireturn\n        20: aload_0\n        21: invokevirtual #291                // Method level:()Lnet/minecraft/world/level/Level;\n        24: invokevirtual #295                // Method net/minecraft/world/level/Level.isClientSide:()Z\n        27: ifne          40\n        30: aload_0\n        31: aload_1\n        32: invokestatic  #568                // Method fr/saruki/slrdungeons/combat/feel/Posture.deathblow:(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/world/damagesource/DamageSource;)Z\n        35: ifeq          40\n        38: iconst_1\n        39: ireturn\n        40: aload_1\n        41: getstatic     #573                // Field net/minecraft/tags/DamageTypeTags.BYPASSES_INVULNERABILITY:Lnet/minecraft/tags/TagKey;\n        44: invokevirtual #579                // Method net/minecraft/world/damagesource/DamageSource.is:(Lnet/minecraft/tags/TagKey;)Z\n        47: ifeq          54\n        50: fload_2\n        51: goto          65\n        54: aload_0\n        55: aload_1\n        56: aload_0\n        57: aload_1\n        58: fload_2\n        59: invokevirtual #585                // Method wardIncoming:(Lnet/minecraft/world/damagesource/DamageSource;F)F\n        62: invokevirtual #589                // Method filterThroughAbilities:(Lnet/minecraft/world/damagesource/DamageSource;F)F\n        65: fstore_3\n        66: fload_3\n        67: fconst_0\n        68: fcmpg\n        69: ifgt          74\n        72: iconst_0\n        73: ireturn\n        74: aload_0\n        75: aload_1\n        76: fload_3\n        77: invokespecial #592                // Method net/minecraft/world/entity/monster/Monster.hurt:(Lnet/minecraft/world/damagesource/DamageSource;F)Z\n        80: istore        4\n        82: iload         4\n        84: ifeq          180\n        87: aload_0\n        88: invokevirtual #291                // Method level:()Lnet/minecraft/world/level/Level;\n        91: invokevirtual #295                // Method net/minecraft/world/level/Level.isClientSide:()Z\n        94: ifne          180\n        97: aload_0\n        98: invokevirtual #543                // Method getPersistentData:()Lnet/minecraft/nbt/CompoundTag;\n       101: ldc_w         #547                // String slrdungeons_wounded\n       104: iconst_1\n       105: invokevirtual #595                // Method net/minecraft/nbt/CompoundTag.putBoolean:(Ljava/lang/String;Z)V\n       108: aload_0\n       109: invokevirtual #361                // Method isAlive:()Z\n       112: ifeq          180\n       115: aload_0\n       116: fload_3\n       117: invokevirtual #599                // Method flinch:(F)V\n       120: aload_1\n       121: invokevirtual #602                // Method net/minecraft/world/damagesource/DamageSource.getDirectEntity:()Lnet/minecraft/world/entity/Entity;\n       124: instanceof    #240                // class net/minecraft/world/entity/player/Player\n       127: ifeq          152\n       130: aload_0\n       131: getfield      #32                 // Field strikeAt:I\n       134: ifge          152\n       137: aload_0\n       138: invokevirtual #264                // Method abilityController:()Lfr/saruki/slrdungeons/combat/ability/AbilityController;\n       141: invokevirtual #300                // Method fr/saruki/slrdungeons/combat/ability/AbilityController.isBusy:()Z\n       144: ifne          152\n       147: aload_0\n       148: iconst_2\n       149: invokevirtual #406                // Method hitStop:(I)V\n       152: aload_1\n       153: invokevirtual #606                // Method net/minecraft/world/damagesource/DamageSource.getEntity:()Lnet/minecraft/world/entity/Entity;\n       156: astore        6\n       158: aload         6\n       160: instanceof    #608                // class net/minecraft/server/level/ServerPlayer\n       163: ifeq          180\n       166: aload         6\n       168: checkcast     #608                // class net/minecraft/server/level/ServerPlayer\n       171: astore        5\n       173: aload_0\n       174: aload         5\n       176: fload_3\n       177: invokestatic  #610                // Method fr/saruki/slrdungeons/combat/feel/Posture.struck:(Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;Lnet/minecraft/server/level/ServerPlayer;F)V\n       180: iload         4\n       182: ireturn\n      LineNumberTable:\n        line 502: 0\n        line 503: 18\n        line 507: 20\n        line 508: 38\n        line 510: 40\n        line 511: 50\n        line 512: 54\n        line 516: 66\n        line 517: 72\n        line 519: 74\n        line 520: 82\n        line 522: 97\n        line 523: 108\n        line 524: 115\n        line 527: 120\n        line 528: 147\n        line 530: 152\n        line 531: 173\n        line 535: 180\n      LocalVariableTable:\n        Start  Length  Slot  Name   Signature\n          173       7     5 hunter   Lnet/minecraft/server/level/ServerPlayer;\n            0     183     0  this   Lfr/saruki/slrdungeons/entity/mob/DungeonMobEntity;\n            0     183     1 source   Lnet/minecraft/world/damagesource/DamageSource;\n            0     183     2 amount   F\n           66     117     3 incoming   F\n           82     101     4  hurt   Z\n      StackMapTable: number_of_entries = 7\n        frame_type = 20 /* same */\n        frame_type = 19 /* same */\n        frame_type = 13 /* same */\n        frame_type = 74 /* same_locals_1_stack_item */\n          stack = [ float ]\n        frame_type = 252 /* append */\n          offset_delta = 8\n          locals = [ float ]\n        frame_type = 252 /* append */\n          offset_delta = 77\n          locals = [ int ]\n        frame_type = 27 /* same */\n\n"
+    }
+  ],
+  "actual_failure": {
+    "original_log": {
+      "size_bytes": 474408,
+      "sha256": "cdd0932f8e1c5cff8796c591bb146f670703c943fe860cca6156074b7df156a4",
+      "git_blob": "6f22f5bd3e1251d02ea4f5b78371371dafdacec1"
+    },
+    "first_descriptor_line": 1264,
+    "found_receiver": "net.minecraft.world.entity.monster.Monster",
+    "expected_receiver": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity"
+  },
+  "interpretation": "The actual Mixin failure names the required handler receiver. Pinned hurt bytecode invokespecial Monster.hurt at offset 77 using aload_0, whose live local 0 is DungeonMobEntity. Changing only that handler parameter retains the Monster invocation target and original call/argument/result/exception flow.",
+  "limits": [
+    "Saved Git original and previously recovered pinned javap only; no new native bytecode execution or acquisition.",
+    "Complete application of this corrected diagnostic remains a future hosted runtime gate."
+  ]
+}

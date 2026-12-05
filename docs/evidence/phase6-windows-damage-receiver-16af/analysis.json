@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "kind": "actual_windows_damage_startup_failure_and_minimal_diagnostic_correction",
+  "status": "ORIGINAL_RUN_FAILED_CORRECTION_STATICALLY_REVIEWED_RUNTIME_PENDING",
+  "source": {
+    "commit": "16af375c51062c35db8e1d863e33569da824efc5",
+    "tree": "b4c0b8bd5861bd703a76392d556f92ef9e1d30f7",
+    "ordered_parents": [
+      "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f"
+    ],
+    "branch": "diagnostic/phase6-windows-core-damage-observation-20261204",
+    "workflow": ".github/workflows/phase6-windows-core-damage-observation.yml"
+  },
+  "run": {
+    "id": 47454816259,
+    "attempt": 1,
+    "event": "push",
+    "head_sha": "16af375c51062c35db8e1d863e33569da824efc5",
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "job": {
+    "id": 145465493880,
+    "name": "windows-workshop-qualification",
+    "status": "completed",
+    "conclusion": "failure",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Require Windows and the exact candidate source",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Prepare hash-verified pinned native dependencies",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Compile exact combined production and fixture classes",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Exercise real Windows file locks, failed saves and separate-JVM restart",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Acquire the NPC-first Aegis in its own fresh Windows native world",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Independently require the single Windows NPC acquisition and original custody receipts",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "number": 11,
+        "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Execute every required native workshop case including ordinary scheduler ticks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 13,
+        "name": "Require complete exact-source Windows and native evidence without skips",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 14,
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 26,
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 27,
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 28,
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 29,
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "original_log": {
+    "size_bytes": 474408,
+    "sha256": "cdd0932f8e1c5cff8796c591bb146f670703c943fe860cca6156074b7df156a4",
+    "git_blob": "6f22f5bd3e1251d02ea4f5b78371371dafdacec1"
+  },
+  "terminal_metadata_blob": "b99d2af48f02181cd6415c12d85779243b574b3f",
+  "custody_blob": "b669c80ce1e54a5f8f4da21e11d5183760ff94f9",
+  "findings": [
+    {
+      "scope": "NPC startup",
+      "evidence_lines": [
+        1264,
+        1265,
+        1358,
+        1512,
+        1515
+      ],
+      "finding": "The damage observer's observeBaseHurt wrapper fails Mixin application: argument 0 Monster is rejected and DungeonMobEntity is explicitly required. The native NPC server fails to start before fixture gameplay."
+    },
+    {
+      "scope": "process versus acceptance",
+      "evidence_lines": [
+        1551,
+        1553,
+        1581,
+        1582
+      ],
+      "finding": "Gradle/process completion reports success, but the unchanged strict NPC verifier fails its original-file guard for gametest-results.xml. The exact literal is 'Missing or linked original evidence'; it is not a combat finite-bound or custody outcome from an executed NPC fixture."
+    },
+    {
+      "scope": "observer payload",
+      "marker_scan": [
+        {
+          "marker": "HG_NPC_CORE_",
+          "occurrences": 0
+        },
+        {
+          "marker": "HG_NPC_AEGIS",
+          "occurrences": 0
+        },
+        {
+          "marker": "HG_GOD_ACQUISITION",
+          "occurrences": 0
+        }
+      ],
+      "finding": "No NPC core observation JSON was emitted into the complete original. Actual target identity, attack attempts, event newDamage and health changes cannot be compared from this run."
+    },
+    {
+      "scope": "separate subsequent workshop",
+      "evidence_lines": [
+        2813,
+        2907
+      ],
+      "finding": "The later workshop qualification reports pass with nine unit and 55 native cases. Its release_acceptance is false and it does not establish NPC acquisition or whole-job success."
+    }
+  ],
+  "correction": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+    "base_blob": "855e0603988d1868ca9dc88269c931f3b04547ca",
+    "candidate_blob": "5a8edbf6afb883758439fd82180f24b4938ef502",
+    "patch_blob": "bf39458276b506780cb419ef6d68128b0709629e",
+    "indexed_derivation_blob": "6afc62e9fa3f0dd7c30afb0a156b25263dd5fdf0",
+    "byte_delta": 9,
+    "only_change": "observeBaseHurt handler receiver type Monster -> DungeonMobEntity",
+    "preservation_proof": "0ba7fa7661b7136720896fee8d0c46981c55928a",
+    "checker": "2d4bdc0f869b0d1fd1fcfc5198873638e6224533",
+    "native_peer": "7a46d04f912aaec04b56fa147cc553c6f8767b8f",
+    "unchanged": [
+      "Monster.hurt invocation target",
+      "original receiver/source/amount forwarding and result",
+      "original normal/return/finally exception behavior",
+      "all other wrappers and imports",
+      "NPC fixture actors, geometry, damage, health, funds, custody, deadlines and strict gates"
+    ]
+  },
+  "wrapper": {
+    "blob": "d26f6befd9c3ec1f8780bd029acc78f83961836c",
+    "peer": "a575f3364e06c6b13c2a9274090f8f36085a3ec3",
+    "only_changes": [
+      "display name",
+      "exact diagnostic push branch",
+      "noncancelling concurrency group"
+    ],
+    "whole_jobs_block_byte_exact": true
+  },
+  "limitations": [
+    "The signature cause is directly observed, but corrected Mixin application and actual attack/damage observation remain unmeasured until a new hosted run.",
+    "This diagnostic-only correction does not resolve or reinterpret the prior genuine live-target/custody failures.",
+    "No original log/artifact request, runtime, source ref or launch performed in this analysis. Root owns all future actions."
+  ]
+}

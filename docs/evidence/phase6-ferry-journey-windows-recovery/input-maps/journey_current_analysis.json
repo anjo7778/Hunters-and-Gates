@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "additive_evidence_elements",
+  "scope": "Four derived current-journey recovered-original analysis files; no source or original acquisition.",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29c99e8c98bbc588a8073615093dc540b64499fa",
+      "identity": {
+        "size_bytes": 8400,
+        "sha256": "f519e0fad64f8e341fd5f3bd8836af907c1313a6c8e1e73dc9a984cac1045989",
+        "git_blob": "29c99e8c98bbc588a8073615093dc540b64499fa"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/selection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab0536cfb386cc892f3057057a9a422fcc4866a4",
+      "identity": {
+        "size_bytes": 69442,
+        "sha256": "94ad92fc0238c2362cb331445d7536c40a6e2207bc51ec2147214cb6de096c99",
+        "git_blob": "ab0536cfb386cc892f3057057a9a422fcc4866a4"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/arithmetic.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad161f86c5cd36a3ce9747f9597f572534b00fef",
+      "identity": {
+        "size_bytes": 4573,
+        "sha256": "6af77d25307904fd790d20d50f69c28531d418bf4dfc27444227081c57ff4282",
+        "git_blob": "ad161f86c5cd36a3ce9747f9597f572534b00fef"
+      }
+    },
+    {
+      "path": "docs/evidence/phase6-current-journey-d285-recovered/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a30330773ec2a44b246c3f49a5412d6b717662b4",
+      "identity": {
+        "size_bytes": 1914,
+        "sha256": "70d48d91a6c44386f22a619a78a56c80a9be0831eff2e3c04398aa12bda96797",
+        "git_blob": "a30330773ec2a44b246c3f49a5412d6b717662b4"
+      }
+    }
+  ]
+}

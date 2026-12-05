@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "independent_retained_dependency_process_log_decoder_review",
+  "reviewer": "merge_client_acceptance",
+  "decision": "CLEAR_FOR_FIXED_SOURCE_REVIEW_ACTUAL_TRANSPORT_PENDING",
+  "decoder": {
+    "size_bytes": 17992,
+    "sha256": "b0f4f18a578067e94c18a6b864971dbb9fe201cd9e595d13644327ec5b2fe955",
+    "git_blob": "cbf2ada6ee726c450eb66020968152fff3a6beab"
+  },
+  "baseline": {
+    "size_bytes": 21546,
+    "sha256": "cdb22a30a8cb18a49fcf934d958cafd695497aa0cf88be987033d66c10a3e7c2",
+    "git_blob": "25f87189bcedcedf9a296b382df525cc876de4d4"
+  },
+  "producer": {
+    "size_bytes": 22200,
+    "sha256": "b0ecd680bbc4d01251407b98cefae7586746ae407b26237a14c055df835f9991",
+    "git_blob": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+  },
+  "workflow": {
+    "size_bytes": 30330,
+    "sha256": "8c2647da3fc1dbe6d1416c908d5a7f58d795c62618a8b2835cf34110012a74dc",
+    "git_blob": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+  },
+  "pending_spec": {
+    "size_bytes": 2175,
+    "sha256": "02cabcce619360c1bfdbf576c5abffb3186e5c7de80af6ab1d662a0dc298b12c",
+    "git_blob": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+  },
+  "indexed_derivation": {
+    "size_bytes": 99156,
+    "sha256": "672c3cc30cea1f7d3642b24b5d7ca22408081cee21136f594354182afe88cfcd",
+    "git_blob": "44a85000b3594d6d20b3bdc979f746efd7cc2bec"
+  },
+  "proof": {
+    "size_bytes": 4146,
+    "sha256": "7ec5821cfbbf43f6e57d0144b86ff2d4e98ef739aa0b1c9d1e227e203434b69f",
+    "git_blob": "5da72a1a0058138d5a28a46eb353c3caadbae8b8"
+  },
+  "checker": {
+    "size_bytes": 7781,
+    "sha256": "2cd090a56730305258cc93b2cf80d94b2f312af4adef07fde9bdce4da2fb211b",
+    "git_blob": "d66f30ed9a17c4fde0221b625ecc4fa3e23193ea"
+  },
+  "actual_saved_bindings": {
+    "metadata": {
+      "size_bytes": 1950,
+      "sha256": "73699bb017fc9df5a66764f2623739991eba6bbd9bef3fb0658912bbefbc5382",
+      "git_blob": "50037aa95fa73e89bab5a1faa888006f3c350140"
+    },
+    "receipt": {
+      "size_bytes": 17593,
+      "sha256": "963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1",
+      "git_blob": "5165dfd510d34b938633a1a782b7fc492aadf83c"
+    },
+    "source_helper_workflow": {
+      "size_bytes": 38377,
+      "sha256": "2495a07c97050e4a0f5f09068aed9af83bd35c803927652e2c8071e65fa1a97f",
+      "git_blob": "a596eb034f39539fa8ae9c26e6a443110c35714b"
+    },
+    "strict_utility": {
+      "size_bytes": 27400,
+      "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+      "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+    }
+  },
+  "findings": [
+    {
+      "scope": "Independent exact derivation",
+      "finding": "All 19 indexed decoder spans reconstruct the complete candidate from the reviewed 25f871 baseline and reverse to every baseline byte. Eight inherited JavaScript declaration blocks, the complete 3,745-byte frame parser/control prefix, and the 1,157-byte member-inventory validation block are exact. This is a static source reconstruction, not a parser invocation."
+    },
+    {
+      "scope": "Fixed producer and spec",
+      "finding": "The complete Python body embedded in the workflow equals producer 4eb4. The standalone ready=false spec, decoder FIXED_SPEC, workflow JSON and producer FIXED values agree. The only original source helper is push head 546d, with its exact tree and sole d285 parent; the custody helper must be a child of 546d. The actual run, attempt, job, fixed 5,964-byte artifact, saved receipt and distinct process-log identities agree with saved metadata 50037 and the previously saved receipt 5165. The exact source helper workflow a596 was freshly read and rehashed."
+    },
+    {
+      "scope": "Raw frame identity and bounds",
+      "finding": "The decoder requires exactly inspection.json, original-source-inspection.json and dependency-source-materialization.log, in that order. Raw payload and original identities must be equal; the two selected original identities are pinned by exact length, SHA256 and Git blob. Matching BEGIN/END and complete canonical base64 are required, and all bytes are rehashed. Duplicate, out-of-order, malformed, truncated, missing or omitted required outputs are refused. Maximum bounded aggregate is 1,069,202 bytes, below the existing 4 MiB cap; the full log remains bounded at 16 MiB and 150,000 lines."
+    },
+    {
+      "scope": "Receipt and process linkage",
+      "finding": "The complete original inspection receipt is independently matched to its saved 17,593-byte Git identity before strict UTF-8/JSON decoding. Its actual failure kind, source/helper/run/attempt/job and materialization state are checked. The selected 3,033-byte process log must equal the exact identity referenced by that original receipt. The failed return code, process/reader stopped state, no timeout/overflow, EOF and retained-byte count are explicit. The source helper's consumed Actions log is a different object and is not requested or replayed."
+    },
+    {
+      "scope": "Text interpretation",
+      "finding": "Only the four concrete strict-UTF8 decoding failures from unchanged utility 7852 are caught for the subprocess log. In that case text remains null with an explicit unavailable state; verified base64/raw bytes remain authoritative and no charset or replacement bytes are invented. The original receipt remains strict UTF-8 JSON, with no permissive fallback."
+    },
+    {
+      "scope": "Framing and BOM",
+      "finding": "The complete inherited frame loop accepts an optional BOM only immediately before an anchored Actions timestamp. It does not strip BOMs or normalize payload bytes. Original helper-log identity must match the caller's saved complete-log identity before frame processing."
+    },
+    {
+      "scope": "Custody and attribution limits",
+      "finding": "The decoder validates the hosted receipt's ZIP/member CRC/hash/post-read/source-cleanliness claims and the selected recovered bytes. It does not independently acquire or inspect the ZIP. Helper commit, terminal run/job metadata, sole-parent binding and the saved Actions-log custody must still be independently supplied and verified by root; numeric helper run/job IDs are not fabricated payload facts. No native acceptance, dependency success, runtime cause or source correction is granted."
+    }
+  ],
+  "limitations": [
+    "This peer covers the paired decoder and its exact producer/spec/source-output bindings. It does not duplicate the separate producer/ZIP/credential review.",
+    "The current workflow is ready=false and unlaunched as this review input. Actual filled spec, helper tree, terminal metadata and one artifact acquisition remain root-owned.",
+    "No decoder factory, hosted-log parse, actual or synthetic accepted log, original endpoint, native/JVM/dependency pipeline, verifier or ref action was executed in this review.",
+    "The selected process-log identity is taken from the saved original receipt; its raw contents have not yet been recovered by this peer."
+  ]
+}

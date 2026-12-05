@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "windows_receiver_native_diagnostic_atomic_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-core-damage-receiver-20261205",
+  "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "tree": "2d489db6512298140b879d2de526a0352372420e",
+  "ordered_parents": [
+    "16af375c51062c35db8e1d863e33569da824efc5"
+  ],
+  "filled_contract": "8988d6e3d7dd4525014d73c02eb668805c6edf27",
+  "full_plan": "3350a6a31d6502154faa5368f70025172a26f175",
+  "root_tree_proof": "048347feb4ccc998b9c216ba153418e679fff38c",
+  "independent_tree_peer": "5a6d482abfa70e05b09c758781bdf48671943bac",
+  "fresh_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "action": "Atomic new branch create only; existing main/integration/release/diagnostic refs unchanged.",
+  "original_log_budget": 1,
+  "original_log_owner": "/root",
+  "original_artifact_requests": 0
+}

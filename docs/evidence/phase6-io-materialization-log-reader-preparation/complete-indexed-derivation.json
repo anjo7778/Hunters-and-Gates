@@ -1,0 +1,560 @@
+{
+  "schema": 1,
+  "kind": "fixed_retained_dependency_log_complete_indexed_derivation",
+  "scope": "Static byte reconstruction only; does not invoke producer, decoder, source dependency pipeline or original transport.",
+  "offset_units": "UTF-16 code units in each original before/after text; edits sorted ascending",
+  "files": [
+    {
+      "name": "script",
+      "base": {
+        "size_bytes": 27565,
+        "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+        "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+      },
+      "output": {
+        "size_bytes": 22200,
+        "sha256": "b0ecd680bbc4d01251407b98cefae7586746ae407b26237a14c055df835f9991",
+        "git_blob": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+      },
+      "edits": [
+        {
+          "before_offset_utf16": 0,
+          "after_offset_utf16": 0,
+          "old": "\"\"\"Inspect one fixed failed push-source Ferry protocol report; custody only, never native qualification.\"\"\"\n",
+          "new": "\"\"\"Inspect one fixed retained source-materialization artifact; no dependency/native rerun or Actions-log request.\"\"\"\n"
+        },
+        {
+          "before_offset_utf16": 122,
+          "after_offset_utf16": 131,
+          "old": "import gzip\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 449,
+          "after_offset_utf16": 446,
+          "old": "OUT = Path(\"ferry-protocol-originals\").resolve()\nWORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-ferry-protocol-originals\"\n",
+          "new": "OUT = Path(\"io-materialization-log-originals\").resolve()\nWORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-io-materialization-log-originals\"\n"
+        },
+        {
+          "before_offset_utf16": 733,
+          "after_offset_utf16": 746,
+          "old": "    \".github/workflows/powers.yml\": \"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\",\n    \".github/workflows/modern-world.yml\": \"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\",\n    \"tools/verify_modern_ferry.py\": \"a75ed2c14028cc387798c2728211822ee15dbff2\",\n    \"tools/verify_modern_smoke.py\": \"ae496a0200738c546a8c8483b4f865632c81ba1b\",\n    \"tools/verify_client_smoke.py\": \"bed659d55236c1bc7afaf86a434a92ac7ca7a156\",\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java\": \"5f88e379828f77953f1d3787cb11d54bd2a48624\",\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\": \"b8d399dc173ea37414ffce3f4c9c44796b6d6e2a\",\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java\": \"146cb14e51966dfe467262ddb5ec0d3722a20c76\",\n    \".github/workflows/phase6-ferry-protocol-observation.yml\": \"9b8a6f34bc890bb306acdef27892d7a396cfe91f\",\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java\": \"fcf7087caa02dc143dee0aefa073ee182eb6638c\",\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java\": \"7219aa1d81dd0ca139085d104e5e7080a14f20db\",\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java\": \"69947259eb21e97670531d2ce70f5a6081900d31\"\n",
+          "new": "    \".github/workflows/phase6-pinned-io-source-inspection.yml\": \"a596eb034f39539fa8ae9c26e6a443110c35714b\"\n"
+        },
+        {
+          "before_offset_utf16": 4170,
+          "after_offset_utf16": 2907,
+          "old": "    \"source_commit\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n    \"source_tree\": \"70f98a7b50db6543219a99447c195f5e8e400b89\",\n    \"event_head\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n    \"source_parent\": \"a6b42e2a63462857a99d275f15708bdb5a57675f\",\n",
+          "new": "    \"source_commit\": \"546d67750c45dfd7a026a24b5f53415f664241dd\",\n    \"source_tree\": \"8feed3122ac09ef566a34458511a23327f9847cf\",\n    \"source_parent\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n"
+        },
+        {
+          "before_offset_utf16": 4485,
+          "after_offset_utf16": 3160,
+          "old": "    \"source_branch\": \"diagnostic/phase6-ferry-protocol-observation-20261204\",\n    \"source_workflow\": \".github/workflows/phase6-ferry-protocol-observation.yml\",\n    \"run_id\": 47449385212,\n",
+          "new": "    \"source_branch\": \"diagnostic/phase6-pinned-io-source-inspection-20261205\",\n    \"source_workflow\": \".github/workflows/phase6-pinned-io-source-inspection.yml\",\n    \"source_workflow_git_blob\": \"a596eb034f39539fa8ae9c26e6a443110c35714b\",\n    \"run_id\": 47454429227,\n"
+        },
+        {
+          "before_offset_utf16": 4694,
+          "after_offset_utf16": 3447,
+          "old": "    \"run_terminal_required\": True,\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 4762,
+          "after_offset_utf16": 3480,
+          "old": "    \"job_id\": 145446965519,\n    \"job_name\": \"rendered-coastal-ferry\",\n",
+          "new": "    \"job_id\": 145464166538,\n    \"job_name\": \"inspect-pinned-io-sources\",\n"
+        },
+        {
+          "before_offset_utf16": 4865,
+          "after_offset_utf16": 3586,
+          "old": "    \"artifact_id\": 15904020160,\n    \"artifact_name\": \"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\n    \"artifact_bytes\": 173761,\n    \"artifact_sha256\": \"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\n    \"expected_seed\": 70,\n    \"expected_country_size\": 4096,\n    \"helper_branch\": \"diagnostic/phase6-ferry-protocol-originals-20261205\",\n    \"helper_parent\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\"\n",
+          "new": "    \"artifact_id\": 15904527193,\n    \"artifact_name\": \"phase6-pinned-io-source-47454429227\",\n    \"artifact_bytes\": 5964,\n    \"artifact_sha256\": \"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad\",\n    \"helper_branch\": \"diagnostic/phase6-io-materialization-log-inspection-20261205\",\n    \"helper_parent\": \"546d67750c45dfd7a026a24b5f53415f664241dd\",\n    \"tested_source_commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n    \"expected_receipt\": {\n        \"path\": \"inspection.json\",\n        \"bytes\": 17593,\n        \"sha256\": \"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1\",\n        \"git_blob\": \"5165dfd510d34b938633a1a782b7fc492aadf83c\"\n    },\n    \"expected_process_log\": {\n        \"path\": \"dependency-source-materialization.log\",\n        \"bytes\": 3033,\n        \"sha256\": \"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525\",\n        \"git_blob\": \"878fd233eed5fe53cca383ae2f0288a1d921d7f0\"\n    },\n    \"metadata_binding\": \"50037aa95fa73e89bab5a1faa888006f3c350140\",\n    \"original_actions_log\": {\n        \"git_blob\": \"9eeb665d488ff8dda539011fcac3c4a81c322b65\",\n        \"bytes\": 140697,\n        \"sha256\": \"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37\",\n        \"custody\": \"a0d53074c8de8c437a21e729404f48a1a1750872\",\n        \"scope\": \"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member.\"\n    },\n    \"event_head\": \"546d67750c45dfd7a026a24b5f53415f664241dd\"\n"
+        },
+        {
+          "before_offset_utf16": 5562,
+          "after_offset_utf16": 5354,
+          "old": "            \"Fixed original ferry specification differs\")\n",
+          "new": "            \"Fixed source-materialization custody specification differs\")\n"
+        },
+        {
+          "before_offset_utf16": 11101,
+          "after_offset_utf16": 10909,
+          "old": "REPORT_LIMIT = 16 << 20\nPNG_LIMIT = 2 << 20\nSELECTED = (\n    (\"result.json\", \"original-result.json.gz\", 16777216, \"original_report\", None, True),\n)\n\ndef capture_binding(original, name, raw, pointer):\n    \"\"\"Only exact held report fields; no PNG decode, new pixel test or acceptance.\"\"\"\n    parsed = type(original) is dict\n    shots = original.get(\"screenshots\") if parsed else None\n    stem = name[:-4]\n    normal_present = type(shots) is dict and stem in shots\n    record = (original.get(\"capture_diagnostic\") if parsed else None) if pointer == \"/capture_diagnostic\" else (\n        shots.get(stem) if type(shots) is dict else None)\n    present = type(record) is dict\n    signature = raw[:8] == b\"\\x89PNG\\r\\n\\x1a\\n\"\n    ihdr = signature and len(raw) >= 33 and raw[8:16] == b\"\\0\\0\\0\\rIHDR\"\n    width = int.from_bytes(raw[16:20], \"big\") if ihdr else None\n    height = int.from_bytes(raw[20:24], \"big\") if ihdr else None\n    filename_matches = present and record.get(\"filename\") == name\n    digest_matches = present and record.get(\"sha256\") == identity(raw)[\"sha256\"]\n    dimensions_match = present and ihdr and type(record.get(\"width\")) is int and type(record.get(\"height\")) is int and (\n        record[\"width\"] == width and record[\"height\"] == height)\n    return {\"report_parsed\": parsed, \"report_pointer\": pointer, \"record_present\": present,\n            \"record\": {key: record.get(key) for key in (\"filename\", \"width\", \"height\", \"sampled_colors\", \"world_frame\", \"sha256\", \"view\")} if present else None,\n            \"normal_screenshot_entry_present\": normal_present,\n            \"filename_matches\": filename_matches, \"sha256_matches\": digest_matches,\n            \"png_signature_matches\": signature, \"png_ihdr_dimensions\": {\"width\": width, \"height\": height} if ihdr else None,\n            \"dimensions_match_png_ihdr\": dimensions_match,\n            \"record_matches_original_png\": filename_matches and digest_matches and dimensions_match,\n            \"scope\": \"Raw selected member remains an original even if its report binding is absent or inconsistent. A failed capture is never promoted into screenshots; no manual visual or gameplay acceptance is granted.\"}\n\ndef derive_protocol_export(original, result_summary):\n    \"\"\"Preserve the whole existing observer value; never choose, cap or rewrite its fields.\"\"\"\n    key = \"native_rail_protocol_observation\"\n    parsed = type(original) is dict\n    present = key in original if parsed else None\n    source_report = result_summary.get(\"original_report_identity\")\n    document = {\"schema\": 1, \"kind\": \"derived_whole_ferry_protocol_report_section\",\n                \"source_commit\": SPEC[\"source_commit\"], \"original_report\": source_report,\n                \"report_parse_available\": parsed, \"section_key\": key, \"section_present\": present,\n                \"scope\": \"Whole value from the original report, with no event/field selection or truncation. This is derived JSON, not an original archive member. Missing or unavailable observer data does not prove absent native calls; original snapshot age, caps and fallback fields remain authoritative.\"}\n    if present:\n        document[\"section\"] = original[key]\n    raw = (json.dumps(document, indent=2, allow_nan=False) + \"\\n\").encode(\"utf-8\")\n    output = \"derived-protocol-sections.json.gz\"\n    row = {\"output\": output, \"role\": \"derived_whole_original_report_section\",\n           \"section_key\": key, \"source_report\": source_report, \"report_parse_available\": parsed,\n           \"section_present\": present, \"limit\": REPORT_LIMIT, \"original\": identity(raw)}\n    if len(raw) > REPORT_LIMIT:\n        row.update(status=\"portable_omitted\", reason=\"derived_export_bound\")\n        return row, None\n    payload = gzip.compress(raw, compresslevel=9, mtime=0)\n    require(gzip.decompress(payload) == raw, \"Derived section compression is not lossless\")\n    (OUT / output).write_bytes(payload)\n    row.update(payload=identity(payload), payload_format=\"gzip\", retained_in_inspection_artifact=True)\n    if len(payload) > PORTABLE_TOTAL:\n        row.update(status=\"portable_omitted\", reason=\"compressed_export_bound\", compressed_limit=PORTABLE_TOTAL)\n        return row, None\n    row.update(status=\"retained_in_inspection_artifact\", portable_completion_requires_end_marker=True)\n    return row, (output, payload, raw, \"gzip\")\n\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 16554,
+          "after_offset_utf16": 12065,
+          "old": "",
+          "new": "def saved_receipt():\n    pin = SPEC[\"expected_receipt\"]\n    blob = api(\"/git/blobs/\" + pin[\"git_blob\"])\n    require(blob.get(\"sha\") == pin[\"git_blob\"] and blob.get(\"size\") == pin[\"bytes\"]\n            and blob.get(\"encoding\") == \"base64\" and type(blob.get(\"content\")) is str,\n            \"Saved immutable source receipt metadata differs\")\n    encoded = \"\".join(blob[\"content\"].splitlines())\n    require(len(encoded) == 4 * ((pin[\"bytes\"] + 2) // 3), \"Saved receipt base64 length differs\")\n    raw = base64.b64decode(encoded, validate=True)\n    require(base64.b64encode(raw).decode(\"ascii\") == encoded\n            and identity(raw) == {key: pin[key] for key in (\"bytes\", \"sha256\", \"git_blob\")},\n            \"Saved immutable source receipt bytes differ\")\n    return raw\n\n"
+        },
+        {
+          "before_offset_utf16": 16747,
+          "after_offset_utf16": 13026,
+          "old": "    require(SPEC[\"source_role\"] == \"push_head\" and SPEC[\"source_commit\"] == SPEC[\"event_head\"],\n            \"Original source is not the fixed push head\")\n    require(original_commit[\"sha\"] == SPEC[\"source_commit\"] and original_commit[\"tree\"][\"sha\"] == SPEC[\"source_tree\"],\n            \"Original push-source API tree differs\")\n    require([p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],\n            \"Original push-source sole parent differs\")\n    require(helper[\"sha\"] == os.environ[\"GITHUB_SHA\"] and [p[\"sha\"] for p in helper[\"parents\"]] == [SPEC[\"helper_parent\"]],\n            \"Inspector is not an exact single-parent child of the original push source\")\n",
+          "new": "    require(SPEC[\"source_role\"] == \"push_head\"\n            and original_commit[\"sha\"] == SPEC[\"source_commit\"]\n            and original_commit[\"tree\"][\"sha\"] == SPEC[\"source_tree\"]\n            and [p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],\n            \"Original source-only helper identity or sole parent differs\")\n    require(helper[\"sha\"] == os.environ[\"GITHUB_SHA\"]\n            and [p[\"sha\"] for p in helper[\"parents\"]] == [SPEC[\"helper_parent\"]],\n            \"Custody helper is not the exact single-parent child of the source-only helper\")\n"
+        },
+        {
+          "before_offset_utf16": 17606,
+          "after_offset_utf16": 13779,
+          "old": "    require(run[\"id\"] == SPEC[\"run_id\"] and run[\"head_sha\"] == SPEC[\"event_head\"] and run[\"event\"] == SPEC[\"source_event\"]\n",
+          "new": "    require(run[\"id\"] == SPEC[\"run_id\"] and run[\"head_sha\"] == SPEC[\"source_commit\"] and run[\"event\"] == SPEC[\"source_event\"]\n"
+        },
+        {
+          "before_offset_utf16": 17835,
+          "after_offset_utf16": 14011,
+          "old": "            and run[\"path\"] == SPEC[\"source_workflow\"] and SPEC[\"run_terminal_required\"] is True\n            and run[\"status\"] == \"completed\" and run[\"conclusion\"] == SPEC[\"run_conclusion\"],\n            \"Original terminal push run identity or conclusion differs\")\n",
+          "new": "            and run[\"path\"] == SPEC[\"source_workflow\"] and run[\"status\"] == \"completed\"\n            and run[\"conclusion\"] == SPEC[\"run_conclusion\"], \"Original source-only run identity or failure differs\")\n"
+        },
+        {
+          "before_offset_utf16": 18304,
+          "after_offset_utf16": 14421,
+          "old": "            and job[\"head_sha\"] == SPEC[\"event_head\"] and job[\"run_attempt\"] == SPEC[\"run_attempt\"],\n            \"Original job identity, source, attempt or conclusion differs\")\n",
+          "new": "            and job[\"head_sha\"] == SPEC[\"source_commit\"] and job[\"run_attempt\"] == SPEC[\"run_attempt\"],\n            \"Original source-only job identity or failure differs\")\n"
+        },
+        {
+          "before_offset_utf16": 18800,
+          "after_offset_utf16": 14912,
+          "old": "            and artifact[\"workflow_run\"][\"head_sha\"] == SPEC[\"event_head\"]\n            and artifact[\"workflow_run\"][\"head_branch\"] == SPEC[\"source_branch\"], \"Original artifact metadata differs\")\n",
+          "new": "            and artifact[\"workflow_run\"][\"head_sha\"] == SPEC[\"source_commit\"]\n            and artifact[\"workflow_run\"][\"head_branch\"] == SPEC[\"source_branch\"], \"Retained artifact metadata differs\")\n    prior = saved_receipt()\n"
+        },
+        {
+          "before_offset_utf16": 19293,
+          "after_offset_utf16": 15436,
+          "old": "    zip_identity = download_original(OUT / \"original.zip\")  # Exactly one attempt; no retry loop.\n",
+          "new": "    zip_identity = download_original(OUT / \"original.zip\")  # One new artifact acquisition; no retry.\n"
+        },
+        {
+          "before_offset_utf16": 19548,
+          "after_offset_utf16": 15695,
+          "old": "    report_path = destination / \"result.json\"\n    original = None\n    result_summary = {\"present\": \"result.json\" in by_name and not by_name[\"result.json\"][\"directory\"]}\n    if result_summary[\"present\"]:\n        result_summary[\"original_report_identity\"] = {key: by_name[\"result.json\"][key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n        try:\n            original = decode(read_bounded(report_path, REPORT_LIMIT).decode(\"utf-8\"))\n            require(type(original) is dict, \"Original result is not an object\")\n            result_summary.update({key: original.get(key) for key in (\"schema\", \"status\", \"source_commit\", \"recorded_at\", \"current_step\", \"error\", \"fixture\")})\n            result_summary[\"source_matches\"] = original.get(\"source_commit\") == SPEC[\"source_commit\"]\n            result_summary[\"fixture_matches\"] = original.get(\"fixture\") == \"coastal_ferry\"\n            result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\"\n        except (ValueError, TypeError, UnicodeError):\n            original = None\n            result_summary[\"summary_unavailable\"] = \"Invalid original UTF-8 JSON or explicit16MiB report bound exceeded; complete original remains in retained ZIP.\"\n    items, selected = [], []\n    for original_name, output_name, limit, role, pointer, compress in SELECTED:\n        row = {\"name\": original_name, \"output\": output_name, \"role\": role, \"report_pointer\": pointer, \"limit\": limit}\n        member = by_name.get(original_name)\n        if member is None or member[\"directory\"]:\n            row.update({\"status\": \"missing\", \"reason\": \"No exact regular member at the fixed original path\"})\n            selected.append(row)\n            continue\n        original_id = {key: member[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n        row[\"original\"] = original_id\n        row[\"retained_in_original_zip\"] = True\n        if member[\"bytes\"] > limit:\n            row.update({\"status\": \"portable_omitted\", \"reason\": \"individual_export_bound\"})\n            selected.append(row)\n            continue\n        raw = read_bounded(destination / original_name, limit)\n        require(identity(raw) == original_id, \"Selected member differs from original manifest\")\n        payload = gzip.compress(raw, compresslevel=9, mtime=0) if compress else raw\n        require(not compress or gzip.decompress(payload) == raw, \"Report compression is not lossless\")\n        (OUT / output_name).write_bytes(payload)\n        row.update({\"payload\": identity(payload), \"payload_format\": \"gzip\" if compress else \"raw\",\n                    \"retained_in_inspection_artifact\": True})\n        if compress and len(payload) > PORTABLE_TOTAL:\n            row.update({\"status\": \"portable_omitted\", \"reason\": \"compressed_export_bound\", \"compressed_limit\": PORTABLE_TOTAL})\n            selected.append(row)\n            continue\n        row.update({\"status\": \"retained_in_inspection_artifact\", \"portable_completion_requires_end_marker\": True})\n        if pointer is not None:\n            row[\"capture_binding\"] = capture_binding(original, original_name, raw, pointer)\n        selected.append(row)\n        items.append((output_name, payload, raw, \"gzip\" if compress else \"raw\"))\n    derived_observer, derived_item = derive_protocol_export(original, result_summary)\n    if derived_item is not None:\n        items.append(derived_item)\n",
+          "new": "    for pin in (SPEC[\"expected_receipt\"], SPEC[\"expected_process_log\"]):\n        row = by_name.get(pin[\"path\"])\n        require(row is not None and not row[\"directory\"]\n                and all(row[key] == pin[key] for key in (\"bytes\", \"sha256\", \"git_blob\")),\n                \"Required complete original member differs or is missing\")\n    receipt = read_bounded(destination / SPEC[\"expected_receipt\"][\"path\"], SPEC[\"expected_receipt\"][\"bytes\"])\n    require(receipt == prior, \"Original receipt is not byte-identical to the previously saved complete receipt\")\n    original = decode(receipt.decode(\"utf-8\", \"strict\"))\n    require(type(original) is dict, \"Original source receipt is not an object\")\n    materialization = original.get(\"materialization\")\n    require(type(original) is dict and original.get(\"schema\") == 1\n            and original.get(\"kind\") == \"pinned_native_io_java_source_inspection\"\n            and original.get(\"status\") == \"inspection_error\" and original.get(\"source_binding_verified\") is True\n            and original.get(\"source_commit\") == SPEC[\"tested_source_commit\"]\n            and original.get(\"helper_commit\") == SPEC[\"source_commit\"]\n            and original.get(\"run_id\") == str(SPEC[\"run_id\"])\n            and original.get(\"run_attempt\") == str(SPEC[\"run_attempt\"])\n            and original.get(\"job\") == SPEC[\"job_name\"]\n            and type(materialization) is dict and materialization.get(\"return_code\") == 1\n            and materialization.get(\"process_stopped\") is True and materialization.get(\"reader_stopped\") is True,\n            \"Exact failed source receipt context differs\")\n    expected_log = SPEC[\"expected_process_log\"]\n    require(materialization.get(\"log\") == {**{key: expected_log[key] for key in (\"bytes\", \"sha256\", \"git_blob\")},\n                                           \"retained_path\": expected_log[\"path\"]},\n            \"Original receipt does not bind the selected dependency-process log\")\n    selected, items = [], []\n    for pin, output, role in (\n            (SPEC[\"expected_receipt\"], \"original-source-inspection.json\", \"original_source_recovery_receipt\"),\n            (SPEC[\"expected_process_log\"], \"dependency-source-materialization.log\", \"original_dependency_process_log\")):\n        raw = read_bounded(destination / pin[\"path\"], pin[\"bytes\"])\n        require(identity(raw) == {key: pin[key] for key in (\"bytes\", \"sha256\", \"git_blob\")},\n                \"Selected original member changed\")\n        (OUT / output).write_bytes(raw)\n        selected.append({\"name\": pin[\"path\"], \"output\": output, \"role\": role,\n                         \"original\": identity(raw), \"payload\": identity(raw), \"payload_format\": \"raw\",\n                         \"status\": \"retained_in_inspection_artifact\",\n                         \"retained_in_original_zip\": True, \"retained_in_inspection_artifact\": True,\n                         \"portable_completion_requires_end_marker\": True})\n        items.append((output, raw, raw, \"raw\"))\n"
+        },
+        {
+          "before_offset_utf16": 23051,
+          "after_offset_utf16": 18820,
+          "old": "    require(source_proof() == source_rows, \"Original source changed during inspection\")\n    summary = {\"schema\": 1, \"kind\": \"original_failed_ferry_protocol_report_custody_only\",\n",
+          "new": "    require(source_proof() == source_rows, \"Source helper checkout changed during inspection\")\n    summary = {\"schema\": 1, \"kind\": \"original_failed_dependency_log_custody_only\",\n"
+        },
+        {
+          "before_offset_utf16": 23393,
+          "after_offset_utf16": 19162,
+          "old": "               \"event_head\": SPEC[\"event_head\"], \"source_parent\": SPEC[\"source_parent\"], \"source_role\": SPEC[\"source_role\"],\n",
+          "new": "               \"source_parent\": SPEC[\"source_parent\"], \"source_role\": SPEC[\"source_role\"],\n"
+        },
+        {
+          "before_offset_utf16": 23609,
+          "after_offset_utf16": 19344,
+          "old": "               \"original_run_snapshot\": {\"status\": run[\"status\"], \"conclusion\": run[\"conclusion\"],\n                                         \"terminal_required\": True, \"scope\": \"The fixed original push run and exact ferry job are terminal failures.\"},\n               \"original_job_conclusion\": job[\"conclusion\"], \"original_steps\": job.get(\"steps\", []),\n               \"original_zip\": zip_identity, \"original_zip_retained_in_inspection_artifact\": \"original.zip\",\n",
+          "new": "               \"original_run_conclusion\": run[\"conclusion\"], \"original_job_conclusion\": job[\"conclusion\"],\n               \"original_steps\": job.get(\"steps\", []), \"original_zip\": zip_identity,\n               \"original_zip_retained_in_inspection_artifact\": \"original.zip\",\n"
+        },
+        {
+          "before_offset_utf16": 24138,
+          "after_offset_utf16": 19683,
+          "old": "               \"canonical_collector_report_sources\": source_rows, \"original_result_summary\": result_summary,\n",
+          "new": "               \"canonical_source_helper_workflow\": source_rows,\n               \"original_receipt_byte_identical_to_saved_git_blob\": True,\n               \"saved_receipt\": identity(prior), \"selected_original_exports\": selected,\n"
+        },
+        {
+          "before_offset_utf16": 24442,
+          "after_offset_utf16": 20104,
+          "old": "               \"selected_original_exports\": selected, \"derived_observer_export\": derived_observer,\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 24728,
+          "after_offset_utf16": 20291,
+          "old": "               \"archive_limit_provenance\": \"Unchanged reviewed final21 ferry archive profile; original report uses the same16MiB member ceiling.\",\n               \"strict_replay\": {\"status\": \"not_requested\", \"executed\": False,\n                                  \"scope\": \"No verifier, collector, native task or original job-log request is executed by this custody reader.\"},\n               \"scope\": [\"The original failed result and original strict-step outcome remain unchanged.\",\n                         \"No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.\",\n                         \"All archive members retain original bytes and CRC/hash custody; no selected member is synthesized.\",\n                         \"The complete original report is transported as lossless gzip with original and compressed identities kept separate.\",\n                         \"The existing native_rail_protocol_observation value is exported whole as separately identified derived JSON; no field or event is truncated.\",\n                         \"No PNG payload is requested. All original PNG members still receive complete ZIP CRC/hash custody and remain in the retained original ZIP.\",\n                         \"Original process step7 success and strict step8 failure remain separate in original_steps. The recorded failure is first-leg boarding; no completion of later legs or absent native calls is inferred.\",\n                         \"Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.\",\n                         \"Once this original ferry ZIP is consumed, no full21 or other reader may download it again for this source.\"]}\n",
+          "new": "               \"dependency_or_native_rerun\": False, \"actions_log_request\": False,\n               \"scope\": [\"One never-acquired retained artifact, not an original Actions-log retry.\",\n                         \"Complete5964-byte ZIP and all member CRC/hash custody precede selected output.\",\n                         \"The original inspection receipt must equal its already-saved Git copy byte for byte.\",\n                         \"The3033-byte dependency subprocess log is a distinct original artifact member, transported intact as raw bytes.\",\n                         \"No dependency pipeline, JVM, GameTest, native gameplay, verifier, collector, source mutation or ref action.\",\n                         \"Original source materialization failure remains failure; no cause is inferred before reading its complete subprocess log.\"]}\n"
+        }
+      ]
+    },
+    {
+      "name": "workflow",
+      "base": {
+        "size_bytes": 35702,
+        "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+        "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+      },
+      "output": {
+        "size_bytes": 30330,
+        "sha256": "8c2647da3fc1dbe6d1416c908d5a7f58d795c62618a8b2835cf34110012a74dc",
+        "git_blob": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+      },
+      "edits": [
+        {
+          "before_offset_utf16": 0,
+          "after_offset_utf16": 0,
+          "old": "name: Phase 6 fixed Ferry protocol original report inspection\n",
+          "new": "name: Phase 6 retained dependency-process log inspection\n"
+        },
+        {
+          "before_offset_utf16": 177,
+          "after_offset_utf16": 172,
+          "old": "    branches: ['diagnostic/phase6-ferry-protocol-originals-20261205']\n",
+          "new": "    branches: ['diagnostic/phase6-io-materialization-log-inspection-20261205']\n"
+        },
+        {
+          "before_offset_utf16": 306,
+          "after_offset_utf16": 310,
+          "old": "  group: phase6-ferry-protocol-originals-${{ github.ref }}\n",
+          "new": "  group: phase6-io-materialization-log-originals-${{ github.ref }}\n"
+        },
+        {
+          "before_offset_utf16": 399,
+          "after_offset_utf16": 411,
+          "old": "  inspect-original-ferry-protocol:\n",
+          "new": "  inspect-original-materialization-log:\n"
+        },
+        {
+          "before_offset_utf16": 558,
+          "after_offset_utf16": 575,
+          "old": "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_tree\":\"70f98a7b50db6543219a99447c195f5e8e400b89\",\"event_head\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_parent\":\"a6b42e2a63462857a99d275f15708bdb5a57675f\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-ferry-protocol-observation-20261204\",\"source_workflow\":\".github/workflows/phase6-ferry-protocol-observation.yml\",\"run_id\":47449385212,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145446965519,\"job_name\":\"rendered-coastal-ferry\",\"job_conclusion\":\"failure\",\"artifact_id\":15904020160,\"artifact_name\":\"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\"artifact_bytes\":173761,\"artifact_sha256\":\"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\"expected_seed\":70,\"expected_country_size\":4096,\"helper_branch\":\"diagnostic/phase6-ferry-protocol-originals-20261205\",\"helper_parent\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"original_full_job_log\":{\"git_blob\":\"4311e2f0a5a76f7d7868fabd293374bafd5485e3\",\"bytes\":713487,\"sha256\":\"4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5\",\"scope\":\"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"292b301a53f4434cec58c60ce7c9e855fd0914fe\"}}\n",
+          "new": "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"546d67750c45dfd7a026a24b5f53415f664241dd\",\"source_tree\":\"8feed3122ac09ef566a34458511a23327f9847cf\",\"source_parent\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-pinned-io-source-inspection-20261205\",\"source_workflow\":\".github/workflows/phase6-pinned-io-source-inspection.yml\",\"source_workflow_git_blob\":\"a596eb034f39539fa8ae9c26e6a443110c35714b\",\"run_id\":47454429227,\"run_attempt\":1,\"run_conclusion\":\"failure\",\"job_id\":145464166538,\"job_name\":\"inspect-pinned-io-sources\",\"job_conclusion\":\"failure\",\"artifact_id\":15904527193,\"artifact_name\":\"phase6-pinned-io-source-47454429227\",\"artifact_bytes\":5964,\"artifact_sha256\":\"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad\",\"helper_branch\":\"diagnostic/phase6-io-materialization-log-inspection-20261205\",\"helper_parent\":\"546d67750c45dfd7a026a24b5f53415f664241dd\",\"tested_source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"expected_receipt\":{\"path\":\"inspection.json\",\"bytes\":17593,\"sha256\":\"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1\",\"git_blob\":\"5165dfd510d34b938633a1a782b7fc492aadf83c\"},\"expected_process_log\":{\"path\":\"dependency-source-materialization.log\",\"bytes\":3033,\"sha256\":\"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525\",\"git_blob\":\"878fd233eed5fe53cca383ae2f0288a1d921d7f0\"},\"metadata_binding\":\"50037aa95fa73e89bab5a1faa888006f3c350140\",\"original_actions_log\":{\"git_blob\":\"9eeb665d488ff8dda539011fcac3c4a81c322b65\",\"bytes\":140697,\"sha256\":\"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37\",\"custody\":\"a0d53074c8de8c437a21e729404f48a1a1750872\",\"scope\":\"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member.\"},\"event_head\":\"546d67750c45dfd7a026a24b5f53415f664241dd\"}\n"
+        },
+        {
+          "before_offset_utf16": 3194,
+          "after_offset_utf16": 3743,
+          "old": "      - name: Preserve complete original report and whole observer section\n",
+          "new": "      - name: Preserve exact original dependency subprocess log and receipt\n"
+        },
+        {
+          "before_offset_utf16": 3363,
+          "after_offset_utf16": 3913,
+          "old": "          \"\"\"Inspect one fixed failed push-source Ferry protocol report; custody only, never native qualification.\"\"\"\n",
+          "new": "          \"\"\"Inspect one fixed retained source-materialization artifact; no dependency/native rerun or Actions-log request.\"\"\"\n"
+        },
+        {
+          "before_offset_utf16": 3505,
+          "after_offset_utf16": 4064,
+          "old": "          import gzip\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 3992,
+          "after_offset_utf16": 4529,
+          "old": "          OUT = Path(\"ferry-protocol-originals\").resolve()\n          WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-ferry-protocol-originals\"\n",
+          "new": "          OUT = Path(\"io-materialization-log-originals\").resolve()\n          WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-io-materialization-log-originals\"\n"
+        },
+        {
+          "before_offset_utf16": 4336,
+          "after_offset_utf16": 4889,
+          "old": "              \".github/workflows/powers.yml\": \"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\",\n              \".github/workflows/modern-world.yml\": \"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\",\n              \"tools/verify_modern_ferry.py\": \"a75ed2c14028cc387798c2728211822ee15dbff2\",\n              \"tools/verify_modern_smoke.py\": \"ae496a0200738c546a8c8483b4f865632c81ba1b\",\n              \"tools/verify_client_smoke.py\": \"bed659d55236c1bc7afaf86a434a92ac7ca7a156\",\n              \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java\": \"5f88e379828f77953f1d3787cb11d54bd2a48624\",\n              \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\": \"b8d399dc173ea37414ffce3f4c9c44796b6d6e2a\",\n              \"addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java\": \"146cb14e51966dfe467262ddb5ec0d3722a20c76\",\n              \".github/workflows/phase6-ferry-protocol-observation.yml\": \"9b8a6f34bc890bb306acdef27892d7a396cfe91f\",\n              \"addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java\": \"fcf7087caa02dc143dee0aefa073ee182eb6638c\",\n              \"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java\": \"7219aa1d81dd0ca139085d104e5e7080a14f20db\",\n              \"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java\": \"69947259eb21e97670531d2ce70f5a6081900d31\"\n",
+          "new": "              \".github/workflows/phase6-pinned-io-source-inspection.yml\": \"a596eb034f39539fa8ae9c26e6a443110c35714b\"\n"
+        },
+        {
+          "before_offset_utf16": 8503,
+          "after_offset_utf16": 7670,
+          "old": "              \"source_commit\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n              \"source_tree\": \"70f98a7b50db6543219a99447c195f5e8e400b89\",\n              \"event_head\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n              \"source_parent\": \"a6b42e2a63462857a99d275f15708bdb5a57675f\",\n",
+          "new": "              \"source_commit\": \"546d67750c45dfd7a026a24b5f53415f664241dd\",\n              \"source_tree\": \"8feed3122ac09ef566a34458511a23327f9847cf\",\n              \"source_parent\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n"
+        },
+        {
+          "before_offset_utf16": 8878,
+          "after_offset_utf16": 7973,
+          "old": "              \"source_branch\": \"diagnostic/phase6-ferry-protocol-observation-20261204\",\n              \"source_workflow\": \".github/workflows/phase6-ferry-protocol-observation.yml\",\n              \"run_id\": 47449385212,\n",
+          "new": "              \"source_branch\": \"diagnostic/phase6-pinned-io-source-inspection-20261205\",\n              \"source_workflow\": \".github/workflows/phase6-pinned-io-source-inspection.yml\",\n              \"source_workflow_git_blob\": \"a596eb034f39539fa8ae9c26e6a443110c35714b\",\n              \"run_id\": 47454429227,\n"
+        },
+        {
+          "before_offset_utf16": 9127,
+          "after_offset_utf16": 8310,
+          "old": "              \"run_terminal_required\": True,\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 9215,
+          "after_offset_utf16": 8353,
+          "old": "              \"job_id\": 145446965519,\n              \"job_name\": \"rendered-coastal-ferry\",\n",
+          "new": "              \"job_id\": 145464166538,\n              \"job_name\": \"inspect-pinned-io-sources\",\n"
+        },
+        {
+          "before_offset_utf16": 9348,
+          "after_offset_utf16": 8489,
+          "old": "              \"artifact_id\": 15904020160,\n              \"artifact_name\": \"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\n              \"artifact_bytes\": 173761,\n              \"artifact_sha256\": \"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\n              \"expected_seed\": 70,\n              \"expected_country_size\": 4096,\n              \"helper_branch\": \"diagnostic/phase6-ferry-protocol-originals-20261205\",\n              \"helper_parent\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\"\n",
+          "new": "              \"artifact_id\": 15904527193,\n              \"artifact_name\": \"phase6-pinned-io-source-47454429227\",\n              \"artifact_bytes\": 5964,\n              \"artifact_sha256\": \"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad\",\n              \"helper_branch\": \"diagnostic/phase6-io-materialization-log-inspection-20261205\",\n              \"helper_parent\": \"546d67750c45dfd7a026a24b5f53415f664241dd\",\n              \"tested_source_commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n              \"expected_receipt\": {\n                  \"path\": \"inspection.json\",\n                  \"bytes\": 17593,\n                  \"sha256\": \"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1\",\n                  \"git_blob\": \"5165dfd510d34b938633a1a782b7fc492aadf83c\"\n              },\n              \"expected_process_log\": {\n                  \"path\": \"dependency-source-materialization.log\",\n                  \"bytes\": 3033,\n                  \"sha256\": \"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525\",\n                  \"git_blob\": \"878fd233eed5fe53cca383ae2f0288a1d921d7f0\"\n              },\n              \"metadata_binding\": \"50037aa95fa73e89bab5a1faa888006f3c350140\",\n              \"original_actions_log\": {\n                  \"git_blob\": \"9eeb665d488ff8dda539011fcac3c4a81c322b65\",\n                  \"bytes\": 140697,\n                  \"sha256\": \"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37\",\n                  \"custody\": \"a0d53074c8de8c437a21e729404f48a1a1750872\",\n                  \"scope\": \"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member.\"\n              },\n              \"event_head\": \"546d67750c45dfd7a026a24b5f53415f664241dd\"\n"
+        },
+        {
+          "before_offset_utf16": 10175,
+          "after_offset_utf16": 10587,
+          "old": "                      \"Fixed original ferry specification differs\")\n",
+          "new": "                      \"Fixed source-materialization custody specification differs\")\n"
+        },
+        {
+          "before_offset_utf16": 16674,
+          "after_offset_utf16": 17102,
+          "old": "          REPORT_LIMIT = 16 << 20\n          PNG_LIMIT = 2 << 20\n          SELECTED = (\n              (\"result.json\", \"original-result.json.gz\", 16777216, \"original_report\", None, True),\n          )\n          \n          def capture_binding(original, name, raw, pointer):\n              \"\"\"Only exact held report fields; no PNG decode, new pixel test or acceptance.\"\"\"\n              parsed = type(original) is dict\n              shots = original.get(\"screenshots\") if parsed else None\n              stem = name[:-4]\n              normal_present = type(shots) is dict and stem in shots\n              record = (original.get(\"capture_diagnostic\") if parsed else None) if pointer == \"/capture_diagnostic\" else (\n                  shots.get(stem) if type(shots) is dict else None)\n              present = type(record) is dict\n              signature = raw[:8] == b\"\\x89PNG\\r\\n\\x1a\\n\"\n              ihdr = signature and len(raw) >= 33 and raw[8:16] == b\"\\0\\0\\0\\rIHDR\"\n              width = int.from_bytes(raw[16:20], \"big\") if ihdr else None\n              height = int.from_bytes(raw[20:24], \"big\") if ihdr else None\n              filename_matches = present and record.get(\"filename\") == name\n              digest_matches = present and record.get(\"sha256\") == identity(raw)[\"sha256\"]\n              dimensions_match = present and ihdr and type(record.get(\"width\")) is int and type(record.get(\"height\")) is int and (\n                  record[\"width\"] == width and record[\"height\"] == height)\n              return {\"report_parsed\": parsed, \"report_pointer\": pointer, \"record_present\": present,\n                      \"record\": {key: record.get(key) for key in (\"filename\", \"width\", \"height\", \"sampled_colors\", \"world_frame\", \"sha256\", \"view\")} if present else None,\n                      \"normal_screenshot_entry_present\": normal_present,\n                      \"filename_matches\": filename_matches, \"sha256_matches\": digest_matches,\n                      \"png_signature_matches\": signature, \"png_ihdr_dimensions\": {\"width\": width, \"height\": height} if ihdr else None,\n                      \"dimensions_match_png_ihdr\": dimensions_match,\n                      \"record_matches_original_png\": filename_matches and digest_matches and dimensions_match,\n                      \"scope\": \"Raw selected member remains an original even if its report binding is absent or inconsistent. A failed capture is never promoted into screenshots; no manual visual or gameplay acceptance is granted.\"}\n          \n          def derive_protocol_export(original, result_summary):\n              \"\"\"Preserve the whole existing observer value; never choose, cap or rewrite its fields.\"\"\"\n              key = \"native_rail_protocol_observation\"\n              parsed = type(original) is dict\n              present = key in original if parsed else None\n              source_report = result_summary.get(\"original_report_identity\")\n              document = {\"schema\": 1, \"kind\": \"derived_whole_ferry_protocol_report_section\",\n                          \"source_commit\": SPEC[\"source_commit\"], \"original_report\": source_report,\n                          \"report_parse_available\": parsed, \"section_key\": key, \"section_present\": present,\n                          \"scope\": \"Whole value from the original report, with no event/field selection or truncation. This is derived JSON, not an original archive member. Missing or unavailable observer data does not prove absent native calls; original snapshot age, caps and fallback fields remain authoritative.\"}\n              if present:\n                  document[\"section\"] = original[key]\n              raw = (json.dumps(document, indent=2, allow_nan=False) + \"\\n\").encode(\"utf-8\")\n              output = \"derived-protocol-sections.json.gz\"\n              row = {\"output\": output, \"role\": \"derived_whole_original_report_section\",\n                     \"section_key\": key, \"source_report\": source_report, \"report_parse_available\": parsed,\n                     \"section_present\": present, \"limit\": REPORT_LIMIT, \"original\": identity(raw)}\n              if len(raw) > REPORT_LIMIT:\n                  row.update(status=\"portable_omitted\", reason=\"derived_export_bound\")\n                  return row, None\n              payload = gzip.compress(raw, compresslevel=9, mtime=0)\n              require(gzip.decompress(payload) == raw, \"Derived section compression is not lossless\")\n              (OUT / output).write_bytes(payload)\n              row.update(payload=identity(payload), payload_format=\"gzip\", retained_in_inspection_artifact=True)\n              if len(payload) > PORTABLE_TOTAL:\n                  row.update(status=\"portable_omitted\", reason=\"compressed_export_bound\", compressed_limit=PORTABLE_TOTAL)\n                  return row, None\n              row.update(status=\"retained_in_inspection_artifact\", portable_completion_requires_end_marker=True)\n              return row, (output, payload, raw, \"gzip\")\n          \n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 22927,
+          "after_offset_utf16": 18438,
+          "old": "",
+          "new": "          def saved_receipt():\n              pin = SPEC[\"expected_receipt\"]\n              blob = api(\"/git/blobs/\" + pin[\"git_blob\"])\n              require(blob.get(\"sha\") == pin[\"git_blob\"] and blob.get(\"size\") == pin[\"bytes\"]\n                      and blob.get(\"encoding\") == \"base64\" and type(blob.get(\"content\")) is str,\n                      \"Saved immutable source receipt metadata differs\")\n              encoded = \"\".join(blob[\"content\"].splitlines())\n              require(len(encoded) == 4 * ((pin[\"bytes\"] + 2) // 3), \"Saved receipt base64 length differs\")\n              raw = base64.b64decode(encoded, validate=True)\n              require(base64.b64encode(raw).decode(\"ascii\") == encoded\n                      and identity(raw) == {key: pin[key] for key in (\"bytes\", \"sha256\", \"git_blob\")},\n                      \"Saved immutable source receipt bytes differ\")\n              return raw\n          \n"
+        },
+        {
+          "before_offset_utf16": 23170,
+          "after_offset_utf16": 19589,
+          "old": "              require(SPEC[\"source_role\"] == \"push_head\" and SPEC[\"source_commit\"] == SPEC[\"event_head\"],\n                      \"Original source is not the fixed push head\")\n              require(original_commit[\"sha\"] == SPEC[\"source_commit\"] and original_commit[\"tree\"][\"sha\"] == SPEC[\"source_tree\"],\n                      \"Original push-source API tree differs\")\n              require([p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],\n                      \"Original push-source sole parent differs\")\n              require(helper[\"sha\"] == os.environ[\"GITHUB_SHA\"] and [p[\"sha\"] for p in helper[\"parents\"]] == [SPEC[\"helper_parent\"]],\n                      \"Inspector is not an exact single-parent child of the original push source\")\n",
+          "new": "              require(SPEC[\"source_role\"] == \"push_head\"\n                      and original_commit[\"sha\"] == SPEC[\"source_commit\"]\n                      and original_commit[\"tree\"][\"sha\"] == SPEC[\"source_tree\"]\n                      and [p[\"sha\"] for p in original_commit[\"parents\"]] == [SPEC[\"source_parent\"]],\n                      \"Original source-only helper identity or sole parent differs\")\n              require(helper[\"sha\"] == os.environ[\"GITHUB_SHA\"]\n                      and [p[\"sha\"] for p in helper[\"parents\"]] == [SPEC[\"helper_parent\"]],\n                      \"Custody helper is not the exact single-parent child of the source-only helper\")\n"
+        },
+        {
+          "before_offset_utf16": 24139,
+          "after_offset_utf16": 20452,
+          "old": "              require(run[\"id\"] == SPEC[\"run_id\"] and run[\"head_sha\"] == SPEC[\"event_head\"] and run[\"event\"] == SPEC[\"source_event\"]\n",
+          "new": "              require(run[\"id\"] == SPEC[\"run_id\"] and run[\"head_sha\"] == SPEC[\"source_commit\"] and run[\"event\"] == SPEC[\"source_event\"]\n"
+        },
+        {
+          "before_offset_utf16": 24388,
+          "after_offset_utf16": 20704,
+          "old": "                      and run[\"path\"] == SPEC[\"source_workflow\"] and SPEC[\"run_terminal_required\"] is True\n                      and run[\"status\"] == \"completed\" and run[\"conclusion\"] == SPEC[\"run_conclusion\"],\n                      \"Original terminal push run identity or conclusion differs\")\n",
+          "new": "                      and run[\"path\"] == SPEC[\"source_workflow\"] and run[\"status\"] == \"completed\"\n                      and run[\"conclusion\"] == SPEC[\"run_conclusion\"], \"Original source-only run identity or failure differs\")\n"
+        },
+        {
+          "before_offset_utf16": 24907,
+          "after_offset_utf16": 21154,
+          "old": "                      and job[\"head_sha\"] == SPEC[\"event_head\"] and job[\"run_attempt\"] == SPEC[\"run_attempt\"],\n                      \"Original job identity, source, attempt or conclusion differs\")\n",
+          "new": "                      and job[\"head_sha\"] == SPEC[\"source_commit\"] and job[\"run_attempt\"] == SPEC[\"run_attempt\"],\n                      \"Original source-only job identity or failure differs\")\n"
+        },
+        {
+          "before_offset_utf16": 25453,
+          "after_offset_utf16": 21695,
+          "old": "                      and artifact[\"workflow_run\"][\"head_sha\"] == SPEC[\"event_head\"]\n                      and artifact[\"workflow_run\"][\"head_branch\"] == SPEC[\"source_branch\"], \"Original artifact metadata differs\")\n",
+          "new": "                      and artifact[\"workflow_run\"][\"head_sha\"] == SPEC[\"source_commit\"]\n                      and artifact[\"workflow_run\"][\"head_branch\"] == SPEC[\"source_branch\"], \"Retained artifact metadata differs\")\n              prior = saved_receipt()\n"
+        },
+        {
+          "before_offset_utf16": 26006,
+          "after_offset_utf16": 22289,
+          "old": "              zip_identity = download_original(OUT / \"original.zip\")  # Exactly one attempt; no retry loop.\n",
+          "new": "              zip_identity = download_original(OUT / \"original.zip\")  # One new artifact acquisition; no retry.\n"
+        },
+        {
+          "before_offset_utf16": 26301,
+          "after_offset_utf16": 22588,
+          "old": "              report_path = destination / \"result.json\"\n              original = None\n              result_summary = {\"present\": \"result.json\" in by_name and not by_name[\"result.json\"][\"directory\"]}\n              if result_summary[\"present\"]:\n                  result_summary[\"original_report_identity\"] = {key: by_name[\"result.json\"][key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n                  try:\n                      original = decode(read_bounded(report_path, REPORT_LIMIT).decode(\"utf-8\"))\n                      require(type(original) is dict, \"Original result is not an object\")\n                      result_summary.update({key: original.get(key) for key in (\"schema\", \"status\", \"source_commit\", \"recorded_at\", \"current_step\", \"error\", \"fixture\")})\n                      result_summary[\"source_matches\"] = original.get(\"source_commit\") == SPEC[\"source_commit\"]\n                      result_summary[\"fixture_matches\"] = original.get(\"fixture\") == \"coastal_ferry\"\n                      result_summary[\"failure_status_matches\"] = original.get(\"status\") == \"failed\"\n                  except (ValueError, TypeError, UnicodeError):\n                      original = None\n                      result_summary[\"summary_unavailable\"] = \"Invalid original UTF-8 JSON or explicit16MiB report bound exceeded; complete original remains in retained ZIP.\"\n              items, selected = [], []\n              for original_name, output_name, limit, role, pointer, compress in SELECTED:\n                  row = {\"name\": original_name, \"output\": output_name, \"role\": role, \"report_pointer\": pointer, \"limit\": limit}\n                  member = by_name.get(original_name)\n                  if member is None or member[\"directory\"]:\n                      row.update({\"status\": \"missing\", \"reason\": \"No exact regular member at the fixed original path\"})\n                      selected.append(row)\n                      continue\n                  original_id = {key: member[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n                  row[\"original\"] = original_id\n                  row[\"retained_in_original_zip\"] = True\n                  if member[\"bytes\"] > limit:\n                      row.update({\"status\": \"portable_omitted\", \"reason\": \"individual_export_bound\"})\n                      selected.append(row)\n                      continue\n                  raw = read_bounded(destination / original_name, limit)\n                  require(identity(raw) == original_id, \"Selected member differs from original manifest\")\n                  payload = gzip.compress(raw, compresslevel=9, mtime=0) if compress else raw\n                  require(not compress or gzip.decompress(payload) == raw, \"Report compression is not lossless\")\n                  (OUT / output_name).write_bytes(payload)\n                  row.update({\"payload\": identity(payload), \"payload_format\": \"gzip\" if compress else \"raw\",\n                              \"retained_in_inspection_artifact\": True})\n                  if compress and len(payload) > PORTABLE_TOTAL:\n                      row.update({\"status\": \"portable_omitted\", \"reason\": \"compressed_export_bound\", \"compressed_limit\": PORTABLE_TOTAL})\n                      selected.append(row)\n                      continue\n                  row.update({\"status\": \"retained_in_inspection_artifact\", \"portable_completion_requires_end_marker\": True})\n                  if pointer is not None:\n                      row[\"capture_binding\"] = capture_binding(original, original_name, raw, pointer)\n                  selected.append(row)\n                  items.append((output_name, payload, raw, \"gzip\" if compress else \"raw\"))\n              derived_observer, derived_item = derive_protocol_export(original, result_summary)\n              if derived_item is not None:\n                  items.append(derived_item)\n",
+          "new": "              for pin in (SPEC[\"expected_receipt\"], SPEC[\"expected_process_log\"]):\n                  row = by_name.get(pin[\"path\"])\n                  require(row is not None and not row[\"directory\"]\n                          and all(row[key] == pin[key] for key in (\"bytes\", \"sha256\", \"git_blob\")),\n                          \"Required complete original member differs or is missing\")\n              receipt = read_bounded(destination / SPEC[\"expected_receipt\"][\"path\"], SPEC[\"expected_receipt\"][\"bytes\"])\n              require(receipt == prior, \"Original receipt is not byte-identical to the previously saved complete receipt\")\n              original = decode(receipt.decode(\"utf-8\", \"strict\"))\n              require(type(original) is dict, \"Original source receipt is not an object\")\n              materialization = original.get(\"materialization\")\n              require(type(original) is dict and original.get(\"schema\") == 1\n                      and original.get(\"kind\") == \"pinned_native_io_java_source_inspection\"\n                      and original.get(\"status\") == \"inspection_error\" and original.get(\"source_binding_verified\") is True\n                      and original.get(\"source_commit\") == SPEC[\"tested_source_commit\"]\n                      and original.get(\"helper_commit\") == SPEC[\"source_commit\"]\n                      and original.get(\"run_id\") == str(SPEC[\"run_id\"])\n                      and original.get(\"run_attempt\") == str(SPEC[\"run_attempt\"])\n                      and original.get(\"job\") == SPEC[\"job_name\"]\n                      and type(materialization) is dict and materialization.get(\"return_code\") == 1\n                      and materialization.get(\"process_stopped\") is True and materialization.get(\"reader_stopped\") is True,\n                      \"Exact failed source receipt context differs\")\n              expected_log = SPEC[\"expected_process_log\"]\n              require(materialization.get(\"log\") == {**{key: expected_log[key] for key in (\"bytes\", \"sha256\", \"git_blob\")},\n                                                     \"retained_path\": expected_log[\"path\"]},\n                      \"Original receipt does not bind the selected dependency-process log\")\n              selected, items = [], []\n              for pin, output, role in (\n                      (SPEC[\"expected_receipt\"], \"original-source-inspection.json\", \"original_source_recovery_receipt\"),\n                      (SPEC[\"expected_process_log\"], \"dependency-source-materialization.log\", \"original_dependency_process_log\")):\n                  raw = read_bounded(destination / pin[\"path\"], pin[\"bytes\"])\n                  require(identity(raw) == {key: pin[key] for key in (\"bytes\", \"sha256\", \"git_blob\")},\n                          \"Selected original member changed\")\n                  (OUT / output).write_bytes(raw)\n                  selected.append({\"name\": pin[\"path\"], \"output\": output, \"role\": role,\n                                   \"original\": identity(raw), \"payload\": identity(raw), \"payload_format\": \"raw\",\n                                   \"status\": \"retained_in_inspection_artifact\",\n                                   \"retained_in_original_zip\": True, \"retained_in_inspection_artifact\": True,\n                                   \"portable_completion_requires_end_marker\": True})\n                  items.append((output, raw, raw, \"raw\"))\n"
+        },
+        {
+          "before_offset_utf16": 30314,
+          "after_offset_utf16": 26123,
+          "old": "              require(source_proof() == source_rows, \"Original source changed during inspection\")\n              summary = {\"schema\": 1, \"kind\": \"original_failed_ferry_protocol_report_custody_only\",\n",
+          "new": "              require(source_proof() == source_rows, \"Source helper checkout changed during inspection\")\n              summary = {\"schema\": 1, \"kind\": \"original_failed_dependency_log_custody_only\",\n"
+        },
+        {
+          "before_offset_utf16": 30696,
+          "after_offset_utf16": 26505,
+          "old": "                         \"event_head\": SPEC[\"event_head\"], \"source_parent\": SPEC[\"source_parent\"], \"source_role\": SPEC[\"source_role\"],\n",
+          "new": "                         \"source_parent\": SPEC[\"source_parent\"], \"source_role\": SPEC[\"source_role\"],\n"
+        },
+        {
+          "before_offset_utf16": 30932,
+          "after_offset_utf16": 26707,
+          "old": "                         \"original_run_snapshot\": {\"status\": run[\"status\"], \"conclusion\": run[\"conclusion\"],\n                                                   \"terminal_required\": True, \"scope\": \"The fixed original push run and exact ferry job are terminal failures.\"},\n                         \"original_job_conclusion\": job[\"conclusion\"], \"original_steps\": job.get(\"steps\", []),\n                         \"original_zip\": zip_identity, \"original_zip_retained_in_inspection_artifact\": \"original.zip\",\n",
+          "new": "                         \"original_run_conclusion\": run[\"conclusion\"], \"original_job_conclusion\": job[\"conclusion\"],\n                         \"original_steps\": job.get(\"steps\", []), \"original_zip\": zip_identity,\n                         \"original_zip_retained_in_inspection_artifact\": \"original.zip\",\n"
+        },
+        {
+          "before_offset_utf16": 31511,
+          "after_offset_utf16": 27086,
+          "old": "                         \"canonical_collector_report_sources\": source_rows, \"original_result_summary\": result_summary,\n",
+          "new": "                         \"canonical_source_helper_workflow\": source_rows,\n                         \"original_receipt_byte_identical_to_saved_git_blob\": True,\n                         \"saved_receipt\": identity(prior), \"selected_original_exports\": selected,\n"
+        },
+        {
+          "before_offset_utf16": 31845,
+          "after_offset_utf16": 27557,
+          "old": "                         \"selected_original_exports\": selected, \"derived_observer_export\": derived_observer,\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 32161,
+          "after_offset_utf16": 27764,
+          "old": "                         \"archive_limit_provenance\": \"Unchanged reviewed final21 ferry archive profile; original report uses the same16MiB member ceiling.\",\n                         \"strict_replay\": {\"status\": \"not_requested\", \"executed\": False,\n                                            \"scope\": \"No verifier, collector, native task or original job-log request is executed by this custody reader.\"},\n                         \"scope\": [\"The original failed result and original strict-step outcome remain unchanged.\",\n                                   \"No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.\",\n                                   \"All archive members retain original bytes and CRC/hash custody; no selected member is synthesized.\",\n                                   \"The complete original report is transported as lossless gzip with original and compressed identities kept separate.\",\n                                   \"The existing native_rail_protocol_observation value is exported whole as separately identified derived JSON; no field or event is truncated.\",\n                                   \"No PNG payload is requested. All original PNG members still receive complete ZIP CRC/hash custody and remain in the retained original ZIP.\",\n                                   \"Original process step7 success and strict step8 failure remain separate in original_steps. The recorded failure is first-leg boarding; no completion of later legs or absent native calls is inferred.\",\n                                   \"Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.\",\n                                   \"Once this original ferry ZIP is consumed, no full21 or other reader may download it again for this source.\"]}\n",
+          "new": "                         \"dependency_or_native_rerun\": False, \"actions_log_request\": False,\n                         \"scope\": [\"One never-acquired retained artifact, not an original Actions-log retry.\",\n                                   \"Complete5964-byte ZIP and all member CRC/hash custody precede selected output.\",\n                                   \"The original inspection receipt must equal its already-saved Git copy byte for byte.\",\n                                   \"The3033-byte dependency subprocess log is a distinct original artifact member, transported intact as raw bytes.\",\n                                   \"No dependency pipeline, JVM, GameTest, native gameplay, verifier, collector, source mutation or ref action.\",\n                                   \"Original source materialization failure remains failure; no cause is inferred before reading its complete subprocess log.\"]}\n"
+        },
+        {
+          "before_offset_utf16": 35328,
+          "after_offset_utf16": 29953,
+          "old": "      - name: Retain complete original ferry ZIP, whole report and inspection receipts\n",
+          "new": "      - name: Retain complete source-inspection artifact and original process log\n"
+        },
+        {
+          "before_offset_utf16": 35529,
+          "after_offset_utf16": 30149,
+          "old": "          name: phase6-original-ferry-protocol-${{ github.run_id }}\n          path: ferry-protocol-originals/\n",
+          "new": "          name: phase6-original-io-process-log-${{ github.run_id }}\n          path: io-materialization-log-originals/\n"
+        }
+      ]
+    },
+    {
+      "name": "spec",
+      "base": {
+        "size_bytes": 1581,
+        "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+        "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+      },
+      "output": {
+        "size_bytes": 2175,
+        "sha256": "02cabcce619360c1bfdbf576c5abffb3186e5c7de80af6ab1d662a0dc298b12c",
+        "git_blob": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+      },
+      "edits": [
+        {
+          "before_offset_utf16": 81,
+          "after_offset_utf16": 81,
+          "old": "  \"source_commit\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n  \"source_tree\": \"70f98a7b50db6543219a99447c195f5e8e400b89\",\n  \"event_head\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n  \"source_parent\": \"a6b42e2a63462857a99d275f15708bdb5a57675f\",\n",
+          "new": "  \"source_commit\": \"546d67750c45dfd7a026a24b5f53415f664241dd\",\n  \"source_tree\": \"8feed3122ac09ef566a34458511a23327f9847cf\",\n  \"source_parent\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n"
+        },
+        {
+          "before_offset_utf16": 384,
+          "after_offset_utf16": 324,
+          "old": "  \"source_branch\": \"diagnostic/phase6-ferry-protocol-observation-20261204\",\n  \"source_workflow\": \".github/workflows/phase6-ferry-protocol-observation.yml\",\n  \"run_id\": 47449385212,\n",
+          "new": "  \"source_branch\": \"diagnostic/phase6-pinned-io-source-inspection-20261205\",\n  \"source_workflow\": \".github/workflows/phase6-pinned-io-source-inspection.yml\",\n  \"source_workflow_git_blob\": \"a596eb034f39539fa8ae9c26e6a443110c35714b\",\n  \"run_id\": 47454429227,\n"
+        },
+        {
+          "before_offset_utf16": 585,
+          "after_offset_utf16": 601,
+          "old": "  \"run_terminal_required\": true,\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 649,
+          "after_offset_utf16": 632,
+          "old": "  \"job_id\": 145446965519,\n  \"job_name\": \"rendered-coastal-ferry\",\n",
+          "new": "  \"job_id\": 145464166538,\n  \"job_name\": \"inspect-pinned-io-sources\",\n"
+        },
+        {
+          "before_offset_utf16": 746,
+          "after_offset_utf16": 732,
+          "old": "  \"artifact_id\": 15904020160,\n  \"artifact_name\": \"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\n  \"artifact_bytes\": 173761,\n  \"artifact_sha256\": \"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\n  \"expected_seed\": 70,\n  \"expected_country_size\": 4096,\n  \"helper_branch\": \"diagnostic/phase6-ferry-protocol-originals-20261205\",\n  \"helper_parent\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n  \"original_full_job_log\": {\n    \"git_blob\": \"4311e2f0a5a76f7d7868fabd293374bafd5485e3\",\n    \"bytes\": 713487,\n    \"sha256\": \"4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5\",\n    \"scope\": \"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.\",\n    \"retrieval_receipt_blob\": \"292b301a53f4434cec58c60ce7c9e855fd0914fe\"\n  }\n",
+          "new": "  \"artifact_id\": 15904527193,\n  \"artifact_name\": \"phase6-pinned-io-source-47454429227\",\n  \"artifact_bytes\": 5964,\n  \"artifact_sha256\": \"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad\",\n  \"helper_branch\": \"diagnostic/phase6-io-materialization-log-inspection-20261205\",\n  \"helper_parent\": \"546d67750c45dfd7a026a24b5f53415f664241dd\",\n  \"tested_source_commit\": \"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\n  \"expected_receipt\": {\n    \"path\": \"inspection.json\",\n    \"bytes\": 17593,\n    \"sha256\": \"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1\",\n    \"git_blob\": \"5165dfd510d34b938633a1a782b7fc492aadf83c\"\n  },\n  \"expected_process_log\": {\n    \"path\": \"dependency-source-materialization.log\",\n    \"bytes\": 3033,\n    \"sha256\": \"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525\",\n    \"git_blob\": \"878fd233eed5fe53cca383ae2f0288a1d921d7f0\"\n  },\n  \"metadata_binding\": \"50037aa95fa73e89bab5a1faa888006f3c350140\",\n  \"original_actions_log\": {\n    \"git_blob\": \"9eeb665d488ff8dda539011fcac3c4a81c322b65\",\n    \"bytes\": 140697,\n    \"sha256\": \"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37\",\n    \"custody\": \"a0d53074c8de8c437a21e729404f48a1a1750872\",\n    \"scope\": \"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member.\"\n  },\n  \"event_head\": \"546d67750c45dfd7a026a24b5f53415f664241dd\"\n"
+        }
+      ]
+    },
+    {
+      "name": "decoder",
+      "base": {
+        "size_bytes": 21546,
+        "sha256": "cdb22a30a8cb18a49fcf934d958cafd695497aa0cf88be987033d66c10a3e7c2",
+        "git_blob": "25f87189bcedcedf9a296b382df525cc876de4d4"
+      },
+      "output": {
+        "size_bytes": 17992,
+        "sha256": "b0f4f18a578067e94c18a6b864971dbb9fe201cd9e595d13644327ec5b2fe955",
+        "git_blob": "cbf2ada6ee726c450eb66020968152fff3a6beab"
+      },
+      "edits": [
+        {
+          "before_offset_utf16": 0,
+          "after_offset_utf16": 0,
+          "old": "/* Pure V8 fixed ferry-frame transport decoder. No I/O or native execution.\n * Dependency: exact reviewed utility blob 7852e040beff662ebf95dbcabb83d4003375c934.\n * Verify that source with Git helper28038, eval it, then pass the returned U here.\n * Only U strict byte/base64/UTF-8/JSON/hash methods are used; its old rail parser is NOT called.\n",
+          "new": "/* Pure V8 fixed retained dependency-process log decoder. No I/O, dependency or native execution.\n * Use exact strict utilities7852e040beff662ebf95dbcabb83d4003375c934 after independent source verification.\n * Producer4eb4e5953b28ee3950d6ca46144bd11deda79bb0/workflowfdf0f09ff6f18c97a7c95e7fe2303751783929f3.\n"
+        },
+        {
+          "before_offset_utf16": 347,
+          "after_offset_utf16": 313,
+          "old": "(function createFerryFrameDecoder(U) {\n",
+          "new": "(function createIoProcessLogDecoder(U) {\n"
+        },
+        {
+          "before_offset_utf16": 400,
+          "after_offset_utf16": 368,
+          "old": "const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,summaryBytes:1024*1024,reportBytes:2000000,pngBytes:2*1024*1024,memberBytes:16*1024*1024,members:512,zipBytes:128*1024*1024,expandedBytes:512*1024*1024});\nconst FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_tree\":\"86a2c743b6e956c8dd612bd84610eecc2d14b7ae\",\"event_head\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"base_commit\":\"86bfb6838065cc5703cf5fb989d1bc70b76e7c15\",\"pull_request\":206,\"source_event\":\"pull_request\",\"source_branch\":\"integration/phase6-native-closeout-20261204\",\"source_workflow\":\".github/workflows/powers.yml\",\"run_id\":47420134157,\"run_attempt\":1,\"run_terminal_required\":false,\"job_id\":145346175476,\"job_name\":\"modern-smoke / rendered-coastal-ferry\",\"job_conclusion\":\"failure\",\"artifact_id\":15891426291,\"artifact_name\":\"huntersgates-modern-coastal-ferry-d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"artifact_bytes\":191173,\"artifact_sha256\":\"371c0ce4604fdd6c5f4c2355922d30473e6df8e74a8ebc93743d0d4d4a6b1431\",\"expected_seed\":70,\"expected_country_size\":4096,\"helper_branch\":\"diagnostic/phase6-0dba-ferry-frame-inspection-20261204\",\"helper_parent\":\"0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b\",\"original_full_job_log\":{\"git_blob\":\"8d9bedd24093fc413d4a55292dfaa487b557c3d7\",\"bytes\":548367,\"sha256\":\"cd6bbd7790b7949ec63b4fd2d35f1accd0a848d4f005460a06e92374d35d51d7\",\"scope\":\"Already retrieved exactly once by the client evidence owner; declared provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"ec307aee76adc2179276ecfe86a87226cad9b6b9\"}};\nconst CANONICAL={\".github/workflows/powers.yml\":{\"bytes\":12714,\"sha256\":\"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb\",\"git_blob\":\"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\"},\".github/workflows/modern-world.yml\":{\"bytes\":14277,\"sha256\":\"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f\",\"git_blob\":\"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\"},\"tools/verify_modern_ferry.py\":{\"bytes\":11589,\"sha256\":\"9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d\",\"git_blob\":\"a75ed2c14028cc387798c2728211822ee15dbff2\"},\"tools/verify_modern_smoke.py\":{\"bytes\":15951,\"sha256\":\"5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04\",\"git_blob\":\"ae496a0200738c546a8c8483b4f865632c81ba1b\"},\"tools/verify_client_smoke.py\":{\"bytes\":154563,\"sha256\":\"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3\",\"git_blob\":\"bed659d55236c1bc7afaf86a434a92ac7ca7a156\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java\":{\"bytes\":56655,\"sha256\":\"ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e\",\"git_blob\":\"5f88e379828f77953f1d3787cb11d54bd2a48624\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\":{\"bytes\":124586,\"sha256\":\"0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b\",\"git_blob\":\"11acf67e99fc799ce3a67b1ddc10859eefd2dac5\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java\":{\"bytes\":1556,\"sha256\":\"7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154\",\"git_blob\":\"146cb14e51966dfe467262ddb5ec0d3722a20c76\"}};\n",
+          "new": "const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,headerChars:16384,payloadTotal:4*1024*1024,summaryBytes:1024*1024,receiptBytes:17593,processLogBytes:3033,memberBytes:16*1024*1024,members:512,expandedBytes:512*1024*1024,zipBytes:128*1024*1024});\nconst FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"546d67750c45dfd7a026a24b5f53415f664241dd\",\"source_tree\":\"8feed3122ac09ef566a34458511a23327f9847cf\",\"source_parent\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-pinned-io-source-inspection-20261205\",\"source_workflow\":\".github/workflows/phase6-pinned-io-source-inspection.yml\",\"source_workflow_git_blob\":\"a596eb034f39539fa8ae9c26e6a443110c35714b\",\"run_id\":47454429227,\"run_attempt\":1,\"run_conclusion\":\"failure\",\"job_id\":145464166538,\"job_name\":\"inspect-pinned-io-sources\",\"job_conclusion\":\"failure\",\"artifact_id\":15904527193,\"artifact_name\":\"phase6-pinned-io-source-47454429227\",\"artifact_bytes\":5964,\"artifact_sha256\":\"59795307ae707fe6e0505ff7a3e243b7d3356a5905d8a529d8d9d929be34c0ad\",\"helper_branch\":\"diagnostic/phase6-io-materialization-log-inspection-20261205\",\"helper_parent\":\"546d67750c45dfd7a026a24b5f53415f664241dd\",\"tested_source_commit\":\"d285f20293a1d60d08a8604749ab5467f4c59d6c\",\"expected_receipt\":{\"path\":\"inspection.json\",\"bytes\":17593,\"sha256\":\"963292c62c9d9941a0df677f656fd122aeb974421ec16bc9e60485cdfb2a9fa1\",\"git_blob\":\"5165dfd510d34b938633a1a782b7fc492aadf83c\"},\"expected_process_log\":{\"path\":\"dependency-source-materialization.log\",\"bytes\":3033,\"sha256\":\"1e392a98994d1e92cfa017eae5be4adb07dbc4f6daca49eb80a153ea7d136525\",\"git_blob\":\"878fd233eed5fe53cca383ae2f0288a1d921d7f0\"},\"metadata_binding\":\"50037aa95fa73e89bab5a1faa888006f3c350140\",\"original_actions_log\":{\"git_blob\":\"9eeb665d488ff8dda539011fcac3c4a81c322b65\",\"bytes\":140697,\"sha256\":\"b9a634f66e3910e9c56284a2d68c90e812f3ed4af46d7153fccde6a242504c37\",\"custody\":\"a0d53074c8de8c437a21e729404f48a1a1750872\",\"scope\":\"Already consumed and saved by root. This inspector never requests the Actions log; the selected3033-byte subprocess log is a distinct original artifact member.\"},\"event_head\":\"546d67750c45dfd7a026a24b5f53415f664241dd\"};\nconst CANONICAL={\".github/workflows/phase6-pinned-io-source-inspection.yml\":{\"bytes\":38377,\"sha256\":\"2495a07c97050e4a0f5f09068aed9af83bd35c803927652e2c8071e65fa1a97f\",\"git_blob\":\"a596eb034f39539fa8ae9c26e6a443110c35714b\"}};\n"
+        },
+        {
+          "before_offset_utf16": 3729,
+          "after_offset_utf16": 2861,
+          "old": " [\"result.json\",\"original-result.json\",2000000,\"original_report\",null],\n [\"coastal_ferry_leg1_boarded.png\",\"original-coastal_ferry_leg1_boarded.png\",2*1024*1024,\"failed_frame\",\"/capture_diagnostic\"],\n [\"creation.png\",\"original-creation.png\",2*1024*1024,\"earlier_passed_capture\",\"/screenshots/creation\"],\n [\"coastal_ferry_ticket.png\",\"original-coastal_ferry_ticket.png\",2*1024*1024,\"earlier_passed_capture\",\"/screenshots/coastal_ferry_ticket\"]\n",
+          "new": " [\"inspection.json\",\"original-source-inspection.json\",\"original_source_recovery_receipt\",FIXED_SPEC.expected_receipt],\n [\"dependency-source-materialization.log\",\"dependency-source-materialization.log\",\"original_dependency_process_log\",FIXED_SPEC.expected_process_log]\n"
+        },
+        {
+          "before_offset_utf16": 4286,
+          "after_offset_utf16": 3243,
+          "old": "function fail(code){throw new Error(\"FERRY_FRAME_\"+code);}\n",
+          "new": "function fail(code){throw new Error(\"IO_PROCESS_LOG_\"+code);}\n"
+        },
+        {
+          "before_offset_utf16": 5669,
+          "after_offset_utf16": 4629,
+          "old": "function pngFacts(raw){const sig=[137,80,78,71,13,10,26,10].every((v,i)=>raw[i]===v);const ihdr=sig&&raw.length>=33&&[0,0,0,13,73,72,68,82].every((v,i)=>raw[i+8]===v);const n=p=>raw[p]*16777216+raw[p+1]*65536+raw[p+2]*256+raw[p+3];return {png_signature_matches:sig,png_ihdr_dimensions:ihdr?{width:n(16),height:n(20)}:null};}\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 6927,
+          "after_offset_utf16": 5562,
+          "old": " const max=h.name===\"inspection.json\"?LIMITS.summaryBytes:h.name===\"original-result.json\"?LIMITS.reportBytes:LIMITS.pngBytes;\n",
+          "new": " const pin=SELECTED.find(x=>x[1]===h.name)?.[3],max=h.name===\"inspection.json\"?LIMITS.summaryBytes:pin?.bytes;\n"
+        },
+        {
+          "before_offset_utf16": 7186,
+          "after_offset_utf16": 5806,
+          "old": "",
+          "new": " if(pin)need(same(h.original,{bytes:pin.bytes,sha256:pin.sha256,git_blob:pin.git_blob}),\"FIXED_ORIGINAL_MEMBER\");\n"
+        },
+        {
+          "before_offset_utf16": 7268,
+          "after_offset_utf16": 6002,
+          "old": "function replayCaptureBinding(row,frame,report){\n const b=row.capture_binding;need(obj(b)&&b.report_pointer===row.report_pointer,\"CAPTURE_BINDING\");\n for(const key of [\"report_parsed\",\"record_present\",\"normal_screenshot_entry_present\",\"filename_matches\",\"sha256_matches\",\"png_signature_matches\",\"dimensions_match_png_ihdr\",\"record_matches_original_png\"])need(typeof b[key]===\"boolean\",\"CAPTURE_BOOLEAN\");\n const record=b.record;need(b.record_present===obj(record),\"CAPTURE_RECORD_TYPE\");\n const filename=b.record_present&&record.filename===row.name;\n const hash=b.record_present&&record.sha256===row.original.sha256;\n need(b.filename_matches===filename&&b.sha256_matches===hash,\"CAPTURE_RECORDED_FILE_HASH\");\n if(frame){\n  const raw=rawFrame(frame),p=pngFacts(raw);need(b.png_signature_matches===p.png_signature_matches&&same(b.png_ihdr_dimensions,p.png_ihdr_dimensions),\"PNG_HEADER_FACTS\");\n  const dims=b.record_present&&p.png_ihdr_dimensions!==null&&Number.isInteger(record.width)&&Number.isInteger(record.height)&&record.width===p.png_ihdr_dimensions.width&&record.height===p.png_ihdr_dimensions.height;\n  need(b.dimensions_match_png_ihdr===dims&&b.record_matches_original_png===(filename&&hash&&dims),\"PNG_RECORD_DIMENSIONS\");\n }\n if(report!==null){\n  const shots=report.screenshots,stem=row.name.slice(0,-4),recordOriginal=row.report_pointer===\"/capture_diagnostic\"?report.capture_diagnostic:(obj(shots)?shots[stem]:undefined);\n  const present=obj(recordOriginal);need(b.report_parsed===true&&b.record_present===present,\"RAW_REPORT_CAPTURE_MEMBERSHIP\");\n  need(b.normal_screenshot_entry_present===(obj(shots)&&Object.prototype.hasOwnProperty.call(shots,stem)),\"RAW_REPORT_NORMAL_MEMBERSHIP\");\n  if(present){const selected={};for(const key of [\"filename\",\"width\",\"height\",\"sampled_colors\",\"world_frame\",\"sha256\",\"view\"])selected[key]=recordOriginal[key]??null;need(same(record,selected),\"RAW_REPORT_CAPTURE_VALUES\");}\n }\n return {name:row.name,report_pointer:row.report_pointer,raw_png_bytes_verified:!!frame,report_record_replayed_from_raw:report!==null,\n  record_matches_original_png:b.record_matches_original_png,normal_screenshot_entry_present:b.normal_screenshot_entry_present,\n  failed_capture:row.role===\"failed_frame\",visual_acceptance_granted:false};\n}\n",
+          "new": ""
+        },
+        {
+          "before_offset_utf16": 9600,
+          "after_offset_utf16": 6067,
+          "old": " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_ferry_frame_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.event_head===s.event_head&&r.base_commit===s.base_commit&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),\"RECEIPT_SOURCE\");\n need(r.original_job_conclusion===\"failure\"&&r.strict_replay?.status===\"not_requested\"&&r.strict_replay.executed===false,\"ORIGINAL_FAILURE_NO_REPLAY\");\n need(obj(r.original_run_snapshot)&&r.original_run_snapshot.terminal_required===false,\"SHARED_RUN_SCOPE\");\n for(const k of [\"all_member_crcs_checked\",\"all_original_member_hashes_unchanged_after_inspection\",\"original_zip_hash_unchanged_after_inspection\",\"source_checkout_clean_before_and_after\"])need(r[k]===true,\"CUSTODY_\"+k);\n checkId(r.original_zip,LIMITS.zipBytes,\"ZIP_ID\");need(r.original_zip.bytes===s.artifact_bytes&&r.original_zip.sha256===s.artifact_sha256&&r.original_zip_retained_in_inspection_artifact===\"original.zip\",\"FIXED_ZIP\");\n need(r.portable_aggregate_payload_limit===LIMITS.payloadTotal,\"PAYLOAD_LIMIT\");\n",
+          "new": " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_dependency_log_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n need(r.source===s.source_commit&&r.source_tree===s.source_tree&&r.source_parent===s.source_parent&&r.source_role===\"push_head\"&&r.inspection_commit===e.inspectionCommit&&same(r.fixed_original_spec,s),\"RECEIPT_SOURCE\");\n need(r.original_run_conclusion===\"failure\"&&r.original_job_conclusion===\"failure\"&&r.dependency_or_native_rerun===false&&r.actions_log_request===false,\"ORIGINAL_FAILURE_NO_RERUN\");\n for(const k of [\"all_member_crcs_checked\",\"all_original_member_hashes_unchanged_after_inspection\",\"original_zip_hash_unchanged_after_inspection\",\"source_checkout_clean_before_and_after\",\"original_receipt_byte_identical_to_saved_git_blob\"])need(r[k]===true,\"CUSTODY_\"+k);\n checkId(r.original_zip,LIMITS.zipBytes,\"ZIP_ID\");\n need(r.original_zip.bytes===s.artifact_bytes&&r.original_zip.sha256===s.artifact_sha256&&r.original_zip_retained_in_inspection_artifact===\"original.zip\",\"FIXED_ZIP\");\n need(r.portable_aggregate_payload_limit===LIMITS.payloadTotal&&same(r.archive_limits,{zip:LIMITS.zipBytes,member:LIMITS.memberBytes,expanded:LIMITS.expandedBytes,members:LIMITS.members}),\"ARCHIVE_LIMITS\");\n"
+        },
+        {
+          "before_offset_utf16": 12188,
+          "after_offset_utf16": 8765,
+          "old": " need(Array.isArray(r.canonical_collector_report_sources)&&r.canonical_collector_report_sources.length===Object.keys(CANONICAL).length,\"CANONICAL_COUNT\");\n const seenSources=new Set();\n for(const x of r.canonical_collector_report_sources){need(obj(x)&&typeof x.path===\"string\"&&!seenSources.has(x.path)&&CANONICAL[x.path]&&same({bytes:x.bytes,sha256:x.sha256,git_blob:x.git_blob},CANONICAL[x.path]),\"CANONICAL_SOURCE_HASH\");seenSources.add(x.path);}\n need(Array.isArray(r.selected_original_exports)&&r.selected_original_exports.length===SELECTED.length,\"SELECTED_COUNT\");\n const expectedNames=[\"inspection.json\"];\n",
+          "new": " need(Array.isArray(r.canonical_source_helper_workflow)&&r.canonical_source_helper_workflow.length===1,\"CANONICAL_COUNT\");\n const source=r.canonical_source_helper_workflow[0];need(source.path===s.source_workflow&&same({bytes:source.bytes,sha256:source.sha256,git_blob:source.git_blob},CANONICAL[source.path]),\"CANONICAL_SOURCE_HASH\");\n const prior={bytes:s.expected_receipt.bytes,sha256:s.expected_receipt.sha256,git_blob:s.expected_receipt.git_blob};\n need(same(r.saved_receipt,prior),\"SAVED_RECEIPT_PIN\");\n need(Array.isArray(r.selected_original_exports)&&r.selected_original_exports.length===2,\"SELECTED_COUNT\");\n"
+        },
+        {
+          "before_offset_utf16": 12839,
+          "after_offset_utf16": 9418,
+          "old": "  const [name,output,limit,role,pointer]=SELECTED[i],row=r.selected_original_exports[i],m=members.get(name);\n  need(obj(row)&&row.name===name&&row.output===output&&row.limit===limit&&row.role===role&&row.report_pointer===pointer,\"SELECTED_FIXED_PATH\");\n  if(!m||m.directory){need(row.status===\"missing\"&&!frames.has(output)&&!omissions.has(output),\"MISSING_MEMBER_STATUS\");continue;}\n  const id={bytes:m.bytes,sha256:m.sha256,git_blob:m.git_blob};\n  need(same(row.original,id)&&row.retained_in_original_zip===true,\"SELECTED_ORIGINAL_ID\");\n  if(m.bytes>limit){need(row.status===\"portable_omitted\"&&row.reason===\"individual_export_bound\"&&!frames.has(output)&&!omissions.has(output),\"INDIVIDUAL_OMISSION\");continue;}\n  need(row.status===\"retained_in_inspection_artifact\"&&row.payload_format===\"raw\"&&row.portable_completion_requires_end_marker===true&&same(row.payload,id),\"SELECTED_RETAINED\");\n  expectedNames.push(output);const f=frames.get(output)||omissions.get(output);need(f&&same(f.header.payload,id)&&same(f.header.original,id),\"SELECTED_FRAME_OR_OMISSION\");\n",
+          "new": "  const [name,output,role,pin]=SELECTED[i],row=r.selected_original_exports[i],m=members.get(name),id={bytes:pin.bytes,sha256:pin.sha256,git_blob:pin.git_blob};\n  need(m&&!m.directory&&same({bytes:m.bytes,sha256:m.sha256,git_blob:m.git_blob},id),\"REQUIRED_ORIGINAL_MEMBER\");\n  need(obj(row)&&row.name===name&&row.output===output&&row.role===role&&same(row.original,id)&&same(row.payload,id),\"SELECTED_FIXED_IDENTITY\");\n  need(row.status===\"retained_in_inspection_artifact\"&&row.payload_format===\"raw\"&&row.retained_in_original_zip===true&&row.retained_in_inspection_artifact===true&&row.portable_completion_requires_end_marker===true,\"SELECTED_CUSTODY\");\n  const frame=frames.get(output);need(frame&&same(frame.header.payload,id)&&same(frame.header.original,id),\"SELECTED_FRAME\");\n"
+        },
+        {
+          "before_offset_utf16": 13907,
+          "after_offset_utf16": 10201,
+          "old": " need(same(expectedNames,observed),\"EXACT_EXPORT_ORDER_AND_ACCOUNTING\");\n let report=null,reportParse={state:\"not_transported\",scope:\"Raw report remains authoritative in the original ZIP or omitted portable frame.\"};\n const reportFrame=frames.get(\"original-result.json\");\n if(reportFrame){\n  try{const raw=rawFrame(reportFrame);report=U.strictJson(U.decodeUtf8Strict(raw,LIMITS.reportBytes),LIMITS.reportBytes);need(obj(report),\"REPORT_OBJECT\");reportParse={state:\"strict_utf8_json_parsed\",unrelated_numbers_rewritten:false};}\n  catch(error){report=null;reportParse={state:\"strict_parse_unavailable\",reason:String(error.message).slice(0,180),raw_bytes_retained:true,scope:\"No permissive JSON or text conversion was substituted; capture membership replay from raw report is unavailable.\"};}\n",
+          "new": " need(omissions.size===0&&same(observed,ORDER)&&same([...frames.keys()],ORDER),\"COMPLETE_FIXED_EXPORT_ORDER\");\n const priorBytes=rawFrame(frames.get(\"original-source-inspection.json\"));\n need(same(U.identityBytes(priorBytes),prior),\"ORIGINAL_RECEIPT_BYTES_PIN\");\n const original=U.strictJson(U.decodeUtf8Strict(priorBytes,LIMITS.receiptBytes),LIMITS.receiptBytes),m=original?.materialization;\n need(obj(original)&&original.kind===\"pinned_native_io_java_source_inspection\"&&original.status===\"inspection_error\"&&original.source_binding_verified===true&&original.source_commit===s.tested_source_commit&&original.helper_commit===s.source_commit&&original.run_id===String(s.run_id)&&original.run_attempt===String(s.run_attempt)&&original.job===s.job_name,\"ORIGINAL_SOURCE_RECEIPT_CONTEXT\");\n need(obj(m)&&m.return_code===1&&m.process_stopped===true&&m.reader_stopped===true&&m.timed_out===false&&m.overflow===false&&m.reader_error===null&&m.eof===true&&m.bytes_retained===s.expected_process_log.bytes,\"ORIGINAL_PROCESS_FAILURE\");\n const processId={bytes:s.expected_process_log.bytes,sha256:s.expected_process_log.sha256,git_blob:s.expected_process_log.git_blob};\n need(same(m.log,{...processId,retained_path:s.expected_process_log.path}),\"ORIGINAL_RECEIPT_LOG_LINK\");\n const processRaw=rawFrame(frames.get(\"dependency-source-materialization.log\"));\n need(same(U.identityBytes(processRaw),processId),\"ORIGINAL_PROCESS_LOG_PIN\");\n let processText=null,processTextState={state:\"strict_utf8\",original_bytes_preserved:true};\n try{processText=U.decodeUtf8Strict(processRaw,LIMITS.processLogBytes);}\n catch(error){\n  need([\"RAIL_READER_INVALID_UTF8_LEAD\",\"RAIL_READER_INVALID_UTF8_CONTINUATION\",\"RAIL_READER_TRUNCATED_UTF8\",\"RAIL_READER_NONCANONICAL_UTF8\"].includes(error.message),\"UNEXPECTED_LOG_TEXT_FAILURE\");\n  processTextState={state:\"strict_utf8_unavailable\",reason:error.message,original_bytes_preserved:true,charset_inferred:false};\n"
+        },
+        {
+          "before_offset_utf16": 14700,
+          "after_offset_utf16": 12134,
+          "old": " const summary=r.original_result_summary;need(obj(summary),\"RESULT_SUMMARY\");\n const rm=members.get(\"result.json\");need(summary.present===!!(rm&&!rm.directory),\"RESULT_PRESENCE\");\n if(rm&&!rm.directory)need(same(summary.original_report_identity,{bytes:rm.bytes,sha256:rm.sha256,git_blob:rm.git_blob}),\"RESULT_ORIGINAL_IDENTITY\");\n if(report!==null){\n  for(const k of [\"schema\",\"status\",\"source_commit\",\"recorded_at\",\"current_step\",\"error\",\"fixture\"])need(same(summary[k],report[k]??null),\"RESULT_SUMMARY_\"+k);\n  need(summary.source_matches===(report.source_commit===s.source_commit)&&summary.fixture_matches===(report.fixture===\"coastal_ferry\")&&summary.failure_status_matches===(report.status===\"failed\"),\"RESULT_SUMMARY_MATCHES\");\n }\n const captures=[];\n for(const row of r.selected_original_exports)if(row.report_pointer!==null&&row.status===\"retained_in_inspection_artifact\")captures.push(replayCaptureBinding(row,frames.get(row.output),report));\n return {expectedNames,captures,reportParse,expanded};\n",
+          "new": " return {expectedNames:ORDER.slice(),expanded,original,processText,processTextState};\n"
+        },
+        {
+          "before_offset_utf16": 19453,
+          "after_offset_utf16": 15967,
+          "old": " return {schema:1,kind:\"verified_original_failed_ferry_binary_transport\",native_acceptance_granted:false,\n",
+          "new": " return {schema:1,kind:\"verified_original_failed_io_process_log_transport\",native_acceptance_granted:false,\n"
+        },
+        {
+          "before_offset_utf16": 19768,
+          "after_offset_utf16": 16284,
+          "old": "  reader_job_binding_scope:\"Actual helper terminal metadata and original-log custody are supplied and independently bound by the caller; numeric helper job IDs do not occur in the framed payload.\",\n",
+          "new": "  reader_job_binding_scope:\"Actual helper terminal metadata, sole source parent and complete original Actions-log custody are independently bound by the caller; numeric helper IDs are not invented payload fields.\",\n"
+        },
+        {
+          "before_offset_utf16": 20110,
+          "after_offset_utf16": 16643,
+          "old": "  capture_binding_replay:facts.captures,raw_report_parse:facts.reportParse,all_declared_exports_accounted_for:true,\n",
+          "new": "  original_source_failure_receipt:facts.original,original_process_log_text:facts.processText,original_process_log_text_state:facts.processTextState,\n  all_declared_exports_accounted_for:true,all_required_original_bytes_verified:true,\n"
+        },
+        {
+          "before_offset_utf16": 20292,
+          "after_offset_utf16": 16943,
+          "old": "  limitations:[\"ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.\",\"Raw PNG base64/bytes/hash identities are authoritative; no UTF-8 decoding is applied to PNG data.\",\"A report binding or a displayed PNG does not make the original failed capture pass.\",\"Missing, individually oversized and aggregate-omitted outputs remain explicit.\",\"No native gameplay, verifier replay, pixel acceptance or release qualification is granted.\"]};\n",
+          "new": "  limitations:[\"The distinct3033-byte dependency subprocess log is not a repeat of the source helper's already-consumed Actions log.\",\n   \"Complete original receipt and process-log payloads are independently verified against their fixed byte lengths/SHA256/Git identities; raw bytes remain authoritative.\",\n   \"Byte-for-byte artifact-receipt equality with the saved Git copy, ZIP CRCs and source/API custody are hosted claims, not another archive acquisition by this decoder.\",\n   \"All three fixed raw outputs fit the reviewed4MiB budget under their bounds; any missing, omitted, malformed or truncated required frame is refused.\",\n   \"A process log that is not strict UTF-8 remains raw verified bytes without guessed text or byte replacement.\",\n   \"No source dependency rerun, JVM/native execution, GameTest/verifier replay, cause attribution, corrective edit, acceptance or release qualification is granted.\"]};\n"
+        },
+        {
+          "before_offset_utf16": 20773,
+          "after_offset_utf16": 17859,
+          "old": "function pngDataUrl(parsed,name){\n need(obj(parsed)&&parsed.kind===\"verified_original_failed_ferry_binary_transport\",\"PARSED_RESULT_REQUIRED\");\n need(SELECTED.some(x=>x[1]===name&&x[4]!==null),\"FIXED_PNG_NAME\");\n const frame=parsed.frames.find(x=>x.header.name===name);need(frame,\"PNG_NOT_TRANSPORTED\");\n need(pngFacts(rawFrame(frame)).png_signature_matches,\"PNG_SIGNATURE_REQUIRED\");\n return {image_url:\"data:image/png;base64,\"+frame.payload_base64,original_identity:frame.header.original,\n  scope:\"Display of exact recovered original PNG bytes only; consult the separate capture-binding result and original failed status.\"};\n}\nreturn Object.freeze({parseHostedLog,frameBytes:rawFrame,pngDataUrl,limits:LIMITS,utility_blob:\"7852e040beff662ebf95dbcabb83d4003375c934\"});\n",
+          "new": "return Object.freeze({parseHostedLog,frameBytes:rawFrame,limits:LIMITS,utility_blob:\"7852e040beff662ebf95dbcabb83d4003375c934\"});\n"
+        }
+      ]
+    }
+  ]
+}

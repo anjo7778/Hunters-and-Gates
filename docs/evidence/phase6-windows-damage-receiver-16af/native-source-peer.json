@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "independent_actual_mixin_receiver_correction_review",
+  "reviewer": "merge_native_systems",
+  "result": "CLEAR_FOR_SOURCE_REVIEW_RUNTIME_PENDING",
+  "parent_commit": "16af375c51062c35db8e1d863e33569da824efc5",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSocietyCoreDamageObservationGameTests.java",
+  "base": {
+    "size_bytes": 2653,
+    "sha256": "e62bcdd669d6a62d1ca80f11f0dc2d1755d482a332ad11fbe71b0a7ff8370bf1",
+    "git_blob": "855e0603988d1868ca9dc88269c931f3b04547ca"
+  },
+  "candidate": {
+    "size_bytes": 2662,
+    "sha256": "d4c3941e65ea52c090dcb1101db5ed6a0f0f93f20da3863b135bec62e0359dfd",
+    "git_blob": "5a8edbf6afb883758439fd82180f24b4938ef502"
+  },
+  "patch": {
+    "size_bytes": 1207,
+    "sha256": "13a997772514ce9a3952d10f285b83ada6ff45aa899607cab2ff3d50392ccf87",
+    "git_blob": "bf39458276b506780cb419ef6d68128b0709629e"
+  },
+  "checker": {
+    "size_bytes": 3131,
+    "sha256": "5812595945235251a014a331fff55cf32d2115c087d60cb2a64abda47557a0f0",
+    "git_blob": "1c99f69b5cf6f678e65fa1984d3aa244ad89916d"
+  },
+  "proof": {
+    "size_bytes": 3034,
+    "sha256": "be8bd8cafcf0c5148e8432450bb70b202310a4705e28ad850e49e8cecff19cb2",
+    "git_blob": "a8cdbf48ded109902dce4497031ebd1b3251b0e0"
+  },
+  "actual_failure_log": {
+    "size_bytes": 474408,
+    "sha256": "cdd0932f8e1c5cff8796c591bb146f670703c943fe860cca6156074b7df156a4",
+    "git_blob": "6f22f5bd3e1251d02ea4f5b78371371dafdacec1"
+  },
+  "primary_native_disassembly": {
+    "size_bytes": 311068,
+    "sha256": "07b87d6cf53120c43f813698c27c9782c3974d07ae9be6645a014d064adbe65a",
+    "git_blob": "c48795b91ae36dc307f2dc1285c16fb3746b7f61"
+  },
+  "findings": [
+    "The independently rehashed saved original log explicitly rejects Monster at wrapper argument0 and requires DungeonMobEntity. This is the actual runtime Mixin signature failure, before gameplay, not a newly inferred gameplay cause.",
+    "The pinned hurt body calls Monster.hurt by invokespecial at77 after aload_0 at74; its live local0 is DungeonMobEntity. The invocation target owner remains Monster; the actual receiver wrapper parameter is now the subclass required by the runtime.",
+    "Independent unique substitution and strict one-hunk full-file forward/reverse prove that only the receiver parameter type changed, adding9bytes. Existing Operation.call(receiver,source,amount), normal/result flags, finally observation, target descriptor, require/allow, imports, other wrappers and exception flow are byte-identical.",
+    "The retained Monster import is unused after this change and intentionally left untouched to preserve the one-parameter scope."
+  ],
+  "limits": [
+    "No original endpoint, JAR acquisition, Java compile, Mixin application, native run, ref or launch occurred in this review.",
+    "This corrects the signature named by the actual failure. Successful compilation/application of the complete observer and its diagnostic runtime behavior remain gates for the next actual hosted run.",
+    "The earlier static ABI peer3054502a left hosted Mixin application pending; actual16af failure resolves that pending gate adversely for base855e. This receipt supersedes only its observeBaseHurt receiver-type clearance, not the preserved original-call/exception evidence."
+  ]
+}

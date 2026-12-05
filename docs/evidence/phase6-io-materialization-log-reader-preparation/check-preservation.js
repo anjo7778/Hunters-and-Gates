@@ -1,0 +1,34 @@
+/* Static complete-text reconstruction and producer/decoder binding proof. No hosted-log test or pipeline execution. */
+(function checkIoProcessReader(input,H){
+"use strict";const need=(x,m)=>{if(!x)throw Error(m);};
+const files=input.files,derivation=JSON.parse(input.derivation);
+need(derivation.kind==="fixed_retained_dependency_log_complete_indexed_derivation"&&derivation.files.length===4,"derivation");
+function apply(s,edits,reverse){let shift=0;for(const e of edits){const from=reverse?e.new:e.old,to=reverse?e.old:e.new,at=(reverse?e.after_offset_utf16:e.before_offset_utf16)+shift;need(s.slice(at,at+from.length)===from,"indexed span");s=s.slice(0,at)+to+s.slice(at+from.length);shift+=to.length-from.length;}return s;}
+const roundtrips=derivation.files.map(f=>{const a=files[f.name].base,b=files[f.name].output;need(H.blob(a)===f.base.git_blob&&H.blob(b)===f.output.git_blob,"file identities "+f.name);need(JSON.stringify(H.identity(a))===JSON.stringify(f.base)&&JSON.stringify(H.identity(b))===JSON.stringify(f.output),"complete identities "+f.name);need(apply(a,f.edits,false)===b&&apply(b,f.edits,true)===a,"full reconstruction "+f.name);return{name:f.name,base:f.base,output:f.output,indexed_spans:f.edits.length,whole_forward_reverse:true};});
+const p=files.script.output,w=files.workflow.output,d=files.decoder.output,bp=files.script.base,bd=files.decoder.base,spec=JSON.parse(files.spec.output);
+function pyDefinition(s,kind,name){const start=s.indexOf(kind+" "+name+(kind==="def"?"(":"("));need(start>=0,"Python declaration "+name);let at=s.indexOf("\n",start)+1,end=at;while(at<s.length){const n=s.indexOf("\n",at),stop=n<0?s.length:n+1,line=s.slice(at,stop);if(line.trim()&& !/^[ \t]/.test(line)){end=at;break;}end=stop;at=stop;}return s.slice(start,end).replace(/\n+$/,"\n");}
+const names=["require","unique","invalid_constant","decode","identity","write_json","read_bounded","api","git","source_proof","download_original","inspect_zip","check_originals","export_frames"];
+const shared=names.map(n=>{const a=pyDefinition(bp,"def",n),b=pyDefinition(p,"def",n);need(a===b,"shared Python "+n);return{name:n,identity:H.identity(b)};});
+const oldRedirect=pyDefinition(bp,"class","NoRedirect"),newRedirect=pyDefinition(p,"class","NoRedirect");need(oldRedirect===newRedirect,"NoRedirect exact");
+const marker="      - name: Preserve exact original dependency subprocess log and receipt\n";
+const at=w.indexOf(marker),run=w.indexOf("        run: |\n",at),start=run+"        run: |\n".length,end=w.indexOf("      - name: Retain complete source-inspection artifact and original process log\n",start);need(at>=0&&run>at&&end>start,"fixed producer block");
+const block=w.slice(start,end),lines=block.split("\n");need(lines.pop()==="","block final LF");need(lines.every(x=>x.startsWith("          ")),"literal block indent");const embedded=lines.map(x=>x.slice(10)).join("\n")+"\n";need(embedded===p,"whole embedded Python");
+const specMarker="      TERMINAL_SPEC_JSON: >-\n        ",spAt=w.indexOf(specMarker);need(spAt>=0,"spec block");const spStart=spAt+specMarker.length,spEnd=w.indexOf("\n",spStart),wspec=JSON.parse(w.slice(spStart,spEnd));need(JSON.stringify(wspec)===JSON.stringify(spec),"workflow spec");
+const fixedStart=p.indexOf("FIXED = ")+8,fixedEnd=p.indexOf("\ndef validate_spec",fixedStart);const fixed=JSON.parse(p.slice(fixedStart,fixedEnd).trim()),minusReady={...spec};delete minusReady.ready;need(JSON.stringify(fixed)===JSON.stringify(minusReady)&&spec.ready===false,"fixed original spec");
+const ds=d.indexOf("const FIXED_SPEC=")+17,de=d.indexOf(";\nconst CANONICAL",ds);need(JSON.stringify(JSON.parse(d.slice(ds,de)))===JSON.stringify(spec),"decoder spec");
+function jsFunction(s,name){const start=s.indexOf("function "+name+"(");need(start>=0,"JS function "+name);const end=s.indexOf("\nfunction ",start+1);return s.slice(start,end<0?s.length:end);}
+const jsNames=["need","obj","keys","int","same","checkId","rawFrame","validateExpected"];
+const sameJs=jsNames.map(n=>{const a=jsFunction(bd,n),b=jsFunction(d,n);need(a===b,"shared JS "+n);return{name:n,identity:H.identity(b)};});
+const controlStart="function parseHostedLog",oldEnd=' return {schema:1,kind:"verified_original_failed_ferry_binary_transport"',newEnd=' return {schema:1,kind:"verified_original_failed_io_process_log_transport"';
+const oldControl=bd.slice(bd.indexOf(controlStart),bd.indexOf(oldEnd)),newControl=d.slice(d.indexOf(controlStart),d.indexOf(newEnd));need(oldControl===newControl&&oldControl.length===3745,"entire framing/control prefix");
+const oldMembers=bd.slice(bd.search(/^ +need\(Array\.isArray\(r\.members\)/m),bd.search(/^ +need\(Array\.isArray\(r\.canonical_collector_report_sources\)/m));
+const newMembers=d.slice(d.search(/^ +need\(Array\.isArray\(r\.members\)/m),d.search(/^ +need\(Array\.isArray\(r\.canonical_source_helper_workflow\)/m));need(oldMembers===newMembers,"complete member inventory loop");
+need(H.blob(input.utility)==="7852e040beff662ebf95dbcabb83d4003375c934","strict utility pin");
+need(H.blob(input.originalReceipt)==="5165dfd510d34b938633a1a782b7fc492aadf83c","saved original receipt");
+const original=JSON.parse(input.originalReceipt),m=original.materialization;need(original.status==="inspection_error"&&m.return_code===1&&m.process_stopped===true&&m.reader_stopped===true&&m.log.bytes===3033&&m.log.git_blob===spec.expected_process_log.git_blob,"actual recorded process failure");
+need(!/pngFacts|PNG|gzip|canonical_collector_report_sources|native_rail_protocol_observation/.test(d),"unrelated decoder paths removed");
+need((p.match(/zip_identity = download_original\(/g)||[]).length===1,"one fixed artifact call");
+need(d.includes("COMPLETE_FIXED_EXPORT_ORDER")&&d.includes("omissions.size===0")&&d.includes("ORIGINAL_RECEIPT_BYTES_PIN")&&d.includes("ORIGINAL_PROCESS_LOG_PIN"),"required complete fixed outputs");
+new Function("return ("+d+")"); // syntax only; factory and parser are never invoked.
+return{schema:1,kind:"static_io_process_reader_preservation_proof",roundtrips,shared_python_definitions:shared,no_redirect:H.identity(newRedirect),whole_embedded_python:true,workflow_fixed_spec:true,decoder_fixed_spec:true,shared_js_functions:sameJs,framing_control_prefix:H.identity(newControl),member_inventory_loop:H.identity(newMembers),strict_utility:H.identity(input.utility),original_receipt:H.identity(input.originalReceipt),decoder_syntax_compiled_only:true,decoder_factory_or_parser_invoked:false,actual_or_synthetic_accepted_log_used:false,original_artifact_or_log_request:false,dependency_or_native_execution:false,required_complete_raw_outputs:["inspection.json","original-source-inspection.json","dependency-source-materialization.log"],maximum_total_payload_bytes:1048576+17593+3033,portable_payload_limit:4194304};
+})

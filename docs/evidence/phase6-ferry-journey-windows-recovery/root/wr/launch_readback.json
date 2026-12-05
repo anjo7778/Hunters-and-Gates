@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "windows_receiver_native_diagnostic_atomic_launch_readback",
+  "launch_intent": "55a5db9156f9c50a2aa934a34b530f6649a78da7",
+  "filled_contract": "8988d6e3d7dd4525014d73c02eb668805c6edf27",
+  "branch": "diagnostic/phase6-windows-core-damage-receiver-20261205",
+  "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "tree": "2d489db6512298140b879d2de526a0352372420e",
+  "ordered_parents": [
+    "16af375c51062c35db8e1d863e33569da824efc5"
+  ],
+  "create_response": {
+    "branch": "diagnostic/phase6-windows-core-damage-receiver-20261205"
+  },
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-windows-core-damage-receiver-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtd2luZG93cy1jb3JlLWRhbWFnZS1yZWNlaXZlci0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-windows-core-damage-receiver-20261205",
+    "object": {
+      "sha": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/db6aaabee1934fc55d98aac49adb1dd622af7ea8"
+    }
+  },
+  "readback_exact": true,
+  "native_outcome": "pending",
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_log_requests": 0
+}

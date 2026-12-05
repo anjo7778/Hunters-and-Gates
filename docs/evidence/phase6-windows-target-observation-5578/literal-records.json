@@ -1,0 +1,460 @@
+{
+  "schema": 1,
+  "kind": "literal_original_windows_core_target_observation",
+  "source_log": {
+    "size_bytes": 607365,
+    "sha256": "8066f40d19c94f51416a423cf0512fff2394812725a6265094aa3bffc2917463",
+    "git_blob": "8f5070e0f7c6d64439e35fc17a980f063c603b52"
+  },
+  "source_commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "native_run_id": 47446692535,
+  "native_job_id": 145437841874,
+  "run_attempt": 1,
+  "native_conclusion": "failure",
+  "scope": "Saved Git original log only; every raw_text is an exact continuous UTF-8 byte/line range with original timestamps and CR characters retained. Parsed JSON strips only outer Actions timestamps and line CR for interpretation; raw identity remains authoritative. Records were printed at the terminal deadline and contain earlier retained observations, not new target queries.",
+  "blocks": [
+    {
+      "marker": "HG_NPC_CORE_LIVE_TARGET",
+      "first_line": 2100,
+      "last_line": 2163,
+      "start_utf8_byte": 296183,
+      "end_utf8_byte": 300920,
+      "raw_text": "2026-12-04T23:34:33.0889447Z [23:34:33] [Server thread/INFO] [co.hu.te.NativeCoreCollectionObservation/]: HG_NPC_CORE_LIVE_TARGET {\r\n2026-12-04T23:34:33.0890739Z   \"schema\": 1,\r\n2026-12-04T23:34:33.0891287Z   \"status\": \"diagnostic_only\",\r\n2026-12-04T23:34:33.0892234Z   \"trigger\": \"post_discovery_deadline\",\r\n2026-12-04T23:34:33.0893336Z   \"snapshot_scope\": \"First reached actual live-target predicate within first256 escrow calls; retained on success or failure\",\r\n2026-12-04T23:34:33.0895201Z   \"setter_scope\": \"Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment\",\r\n2026-12-04T23:34:33.0896448Z   \"captured\": true,\r\n2026-12-04T23:34:33.0897044Z   \"capture_attempted\": true,\r\n2026-12-04T23:34:33.0897685Z   \"setter_observer_enabled\": true,\r\n2026-12-04T23:34:33.0898294Z   \"target_observation_errors\": 0,\r\n2026-12-04T23:34:33.0898918Z   \"setter_calls\": 2800,\r\n2026-12-04T23:34:33.0899496Z   \"null_setter_calls\": 2,\r\n2026-12-04T23:34:33.0918954Z   \"setter_stack_requests\": 3,\r\n2026-12-04T23:34:33.0921895Z   \"uncaptured_setters\": 2795,\r\n2026-12-04T23:34:33.0936018Z   \"stack_frame_scope\": \"First8 frames after observer, each at most128 characters; may omit deeper callers\",\r\n2026-12-04T23:34:33.0936966Z   \"snapshot\": {\r\n2026-12-04T23:34:33.0937368Z     \"same_as_original_player\": false,\r\n2026-12-04T23:34:33.0937841Z     \"original_context_captured\": true,\r\n2026-12-04T23:34:33.0938281Z     \"target_tick\": 1574,\r\n2026-12-04T23:34:33.0938700Z     \"held_helper_references_omitted\": 0,\r\n2026-12-04T23:34:33.0939163Z     \"same_as_watched_body\": false,\r\n2026-12-04T23:34:33.0939597Z     \"native_phase\": \"tick\",\r\n2026-12-04T23:34:33.0940005Z     \"target_removed\": false,\r\n2026-12-04T23:34:33.0940423Z     \"uncaptured_setters_at_snapshot\": 0,\r\n2026-12-04T23:34:33.0940869Z     \"captured_call\": 1,\r\n2026-12-04T23:34:33.0941563Z     \"target_nbt_provenance\": \"unavailable: no noninitializing existing-field accessor bound\",\r\n2026-12-04T23:34:33.0942374Z     \"same_as_last_getTarget_return\": true,\r\n2026-12-04T23:34:33.0942865Z     \"setter_stack_requests_at_snapshot\": 3,\r\n2026-12-04T23:34:33.0943357Z     \"target_type\": \"slrdungeons:unnamed_thing\",\r\n2026-12-04T23:34:33.0943942Z     \"target_uuid\": \"090b1d99-8c59-4beb-ab0e-457119c75046\",\r\n2026-12-04T23:34:33.0945168Z     \"body_tick_at_call_entry\": 2160,\r\n2026-12-04T23:34:33.0945710Z     \"same_as_original_boss\": false,\r\n2026-12-04T23:34:33.0946179Z     \"held_helper_reference_count\": 8,\r\n2026-12-04T23:34:33.0946662Z     \"actual_target_alive_return\": true,\r\n2026-12-04T23:34:33.0947155Z     \"original_helper_reference_index\": -1,\r\n2026-12-04T23:34:33.0947839Z     \"target_java_class\": \"fr.saruki.slrdungeons.entity.mob.DungeonMobEntity\",\r\n2026-12-04T23:34:33.0948461Z     \"last_captured_setter\": {\r\n2026-12-04T23:34:33.0948797Z       \"returned_normally\": true,\r\n2026-12-04T23:34:33.0949119Z       \"sequence\": 5,\r\n2026-12-04T23:34:33.0949718Z       \"argument_same_as_actual_target\": true,\r\n2026-12-04T23:34:33.0950108Z       \"body_tick_at_entry\": 2159,\r\n2026-12-04T23:34:33.0950435Z       \"caller_frames\": [\r\n2026-12-04T23:34:33.0951171Z         \"net.minecraft.world.entity.Mob.wrapMethod$zme000$huntersgates_test$huntersgates$observeTargetAssignment:3150\",\r\n2026-12-04T23:34:33.0952164Z         \"net.minecraft.world.entity.Mob.setTarget:-1\",\r\n2026-12-04T23:34:33.0952756Z         \"net.solocraft.entity.HunterEntity.setTarget:187\",\r\n2026-12-04T23:34:33.0953564Z         \"net.minecraft.world.entity.ai.goal.target.TargetGoal.canContinueToUse:73\",\r\n2026-12-04T23:34:33.0954439Z         \"net.solocraft.entity.HunterEntity$1.canContinueToUse:125\",\r\n2026-12-04T23:34:33.0955440Z         \"net.minecraft.world.entity.ai.goal.WrappedGoal.canContinueToUse:27\",\r\n2026-12-04T23:34:33.0956269Z         \"net.minecraft.world.entity.ai.goal.GoalSelector.tick:82\",\r\n2026-12-04T23:34:33.0956916Z         \"net.minecraft.world.entity.Mob.serverAiStep:774\"\r\n2026-12-04T23:34:33.0957428Z       ],\r\n2026-12-04T23:34:33.0957858Z       \"argument_uuid_at_entry\": \"090b1d99-8c59-4beb-ab0e-457119c75046\",\r\n2026-12-04T23:34:33.0958439Z       \"observed\": true,\r\n2026-12-04T23:34:33.0959159Z       \"scope\": \"Last captured nonnull setter attempt; no accepted-state requery; first32 stack requests only\"\r\n2026-12-04T23:34:33.0959947Z     },\r\n2026-12-04T23:34:33.0960269Z     \"target_position\": [\r\n2026-12-04T23:34:33.0960645Z       4032.673687679747,\r\n2026-12-04T23:34:33.0960964Z       98.0,\r\n2026-12-04T23:34:33.0961241Z       4163.307735598944\r\n2026-12-04T23:34:33.0961536Z     ],\r\n2026-12-04T23:34:33.0961815Z     \"setter_calls_at_snapshot\": 5,\r\n2026-12-04T23:34:33.0962199Z     \"target_removal_reason\": \"none\"\r\n2026-12-04T23:34:33.0962551Z   }\r\n2026-12-04T23:34:33.0962783Z }\r\n",
+      "raw_identity": {
+        "size_bytes": 4737,
+        "sha256": "cc85929d0b0eaffb54dd4f1c9a7dbbfbfe1957935b60db14d3c46c1160c64e9c",
+        "git_blob": "26a4d0c4a0bf258e999069f69d00cf0eaf40b225"
+      },
+      "json_text": "{\n  \"schema\": 1,\n  \"status\": \"diagnostic_only\",\n  \"trigger\": \"post_discovery_deadline\",\n  \"snapshot_scope\": \"First reached actual live-target predicate within first256 escrow calls; retained on success or failure\",\n  \"setter_scope\": \"Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment\",\n  \"captured\": true,\n  \"capture_attempted\": true,\n  \"setter_observer_enabled\": true,\n  \"target_observation_errors\": 0,\n  \"setter_calls\": 2800,\n  \"null_setter_calls\": 2,\n  \"setter_stack_requests\": 3,\n  \"uncaptured_setters\": 2795,\n  \"stack_frame_scope\": \"First8 frames after observer, each at most128 characters; may omit deeper callers\",\n  \"snapshot\": {\n    \"same_as_original_player\": false,\n    \"original_context_captured\": true,\n    \"target_tick\": 1574,\n    \"held_helper_references_omitted\": 0,\n    \"same_as_watched_body\": false,\n    \"native_phase\": \"tick\",\n    \"target_removed\": false,\n    \"uncaptured_setters_at_snapshot\": 0,\n    \"captured_call\": 1,\n    \"target_nbt_provenance\": \"unavailable: no noninitializing existing-field accessor bound\",\n    \"same_as_last_getTarget_return\": true,\n    \"setter_stack_requests_at_snapshot\": 3,\n    \"target_type\": \"slrdungeons:unnamed_thing\",\n    \"target_uuid\": \"090b1d99-8c59-4beb-ab0e-457119c75046\",\n    \"body_tick_at_call_entry\": 2160,\n    \"same_as_original_boss\": false,\n    \"held_helper_reference_count\": 8,\n    \"actual_target_alive_return\": true,\n    \"original_helper_reference_index\": -1,\n    \"target_java_class\": \"fr.saruki.slrdungeons.entity.mob.DungeonMobEntity\",\n    \"last_captured_setter\": {\n      \"returned_normally\": true,\n      \"sequence\": 5,\n      \"argument_same_as_actual_target\": true,\n      \"body_tick_at_entry\": 2159,\n      \"caller_frames\": [\n        \"net.minecraft.world.entity.Mob.wrapMethod$zme000$huntersgates_test$huntersgates$observeTargetAssignment:3150\",\n        \"net.minecraft.world.entity.Mob.setTarget:-1\",\n        \"net.solocraft.entity.HunterEntity.setTarget:187\",\n        \"net.minecraft.world.entity.ai.goal.target.TargetGoal.canContinueToUse:73\",\n        \"net.solocraft.entity.HunterEntity$1.canContinueToUse:125\",\n        \"net.minecraft.world.entity.ai.goal.WrappedGoal.canContinueToUse:27\",\n        \"net.minecraft.world.entity.ai.goal.GoalSelector.tick:82\",\n        \"net.minecraft.world.entity.Mob.serverAiStep:774\"\n      ],\n      \"argument_uuid_at_entry\": \"090b1d99-8c59-4beb-ab0e-457119c75046\",\n      \"observed\": true,\n      \"scope\": \"Last captured nonnull setter attempt; no accepted-state requery; first32 stack requests only\"\n    },\n    \"target_position\": [\n      4032.673687679747,\n      98.0,\n      4163.307735598944\n    ],\n    \"setter_calls_at_snapshot\": 5,\n    \"target_removal_reason\": \"none\"\n  }\n}",
+      "json_identity": {
+        "size_bytes": 2715,
+        "sha256": "18df9a1b35c62bd7e01664413f71eb2016cfdf1a1250e57047bc25a666ad8ea9",
+        "git_blob": "333fb83e59bc03ca48763a7d1305133df2658d43"
+      },
+      "parsed": {
+        "schema": 1,
+        "status": "diagnostic_only",
+        "trigger": "post_discovery_deadline",
+        "snapshot_scope": "First reached actual live-target predicate within first256 escrow calls; retained on success or failure",
+        "setter_scope": "Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment",
+        "captured": true,
+        "capture_attempted": true,
+        "setter_observer_enabled": true,
+        "target_observation_errors": 0,
+        "setter_calls": 2800,
+        "null_setter_calls": 2,
+        "setter_stack_requests": 3,
+        "uncaptured_setters": 2795,
+        "stack_frame_scope": "First8 frames after observer, each at most128 characters; may omit deeper callers",
+        "snapshot": {
+          "same_as_original_player": false,
+          "original_context_captured": true,
+          "target_tick": 1574,
+          "held_helper_references_omitted": 0,
+          "same_as_watched_body": false,
+          "native_phase": "tick",
+          "target_removed": false,
+          "uncaptured_setters_at_snapshot": 0,
+          "captured_call": 1,
+          "target_nbt_provenance": "unavailable: no noninitializing existing-field accessor bound",
+          "same_as_last_getTarget_return": true,
+          "setter_stack_requests_at_snapshot": 3,
+          "target_type": "slrdungeons:unnamed_thing",
+          "target_uuid": "090b1d99-8c59-4beb-ab0e-457119c75046",
+          "body_tick_at_call_entry": 2160,
+          "same_as_original_boss": false,
+          "held_helper_reference_count": 8,
+          "actual_target_alive_return": true,
+          "original_helper_reference_index": -1,
+          "target_java_class": "fr.saruki.slrdungeons.entity.mob.DungeonMobEntity",
+          "last_captured_setter": {
+            "returned_normally": true,
+            "sequence": 5,
+            "argument_same_as_actual_target": true,
+            "body_tick_at_entry": 2159,
+            "caller_frames": [
+              "net.minecraft.world.entity.Mob.wrapMethod$zme000$huntersgates_test$huntersgates$observeTargetAssignment:3150",
+              "net.minecraft.world.entity.Mob.setTarget:-1",
+              "net.solocraft.entity.HunterEntity.setTarget:187",
+              "net.minecraft.world.entity.ai.goal.target.TargetGoal.canContinueToUse:73",
+              "net.solocraft.entity.HunterEntity$1.canContinueToUse:125",
+              "net.minecraft.world.entity.ai.goal.WrappedGoal.canContinueToUse:27",
+              "net.minecraft.world.entity.ai.goal.GoalSelector.tick:82",
+              "net.minecraft.world.entity.Mob.serverAiStep:774"
+            ],
+            "argument_uuid_at_entry": "090b1d99-8c59-4beb-ab0e-457119c75046",
+            "observed": true,
+            "scope": "Last captured nonnull setter attempt; no accepted-state requery; first32 stack requests only"
+          },
+          "target_position": [
+            4032.673687679747,
+            98,
+            4163.307735598944
+          ],
+          "setter_calls_at_snapshot": 5,
+          "target_removal_reason": "none"
+        }
+      }
+    },
+    {
+      "marker": "HG_NPC_CORE_COLLECTION",
+      "first_line": 2164,
+      "last_line": 2323,
+      "start_utf8_byte": 300920,
+      "end_utf8_byte": 311342,
+      "raw_text": "2026-12-04T23:34:33.0963376Z [23:34:33] [Server thread/INFO] [co.hu.te.NativeCoreCollectionObservation/]: HG_NPC_CORE_COLLECTION {\r\n2026-12-04T23:34:33.0964461Z   \"schema\": 1,\r\n2026-12-04T23:34:33.0964979Z   \"status\": \"diagnostic_only\",\r\n2026-12-04T23:34:33.0965391Z   \"trigger\": \"post_discovery_deadline\",\r\n2026-12-04T23:34:33.0965921Z   \"original_body\": \"df02bf64-edc9-4d4b-a870-5b73d17f3b81\",\r\n2026-12-04T23:34:33.0966536Z   \"original_drop\": \"0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7\",\r\n2026-12-04T23:34:33.0967063Z   \"expected_party\": {\r\n2026-12-04T23:34:33.0967462Z     \"finder\": \"76d39449-6f73-4041-9386-dc58e3594bf9\",\r\n2026-12-04T23:34:33.0967986Z     \"player\": \"0dc31f04-c3f0-41fd-bbeb-7226148a552f\",\r\n2026-12-04T23:34:33.0968473Z     \"gate\": \"311dc314-30bc-4ab1-94d7-7db49a8656b6\",\r\n2026-12-04T23:34:33.0968957Z     \"party\": \"42b0b833-e299-4410-b383-2f07e114e906\",\r\n2026-12-04T23:34:33.0969467Z     \"instance\": \"a7e4036b-6800-415a-8d9d-388668403e18\",\r\n2026-12-04T23:34:33.0969980Z     \"body\": \"df02bf64-edc9-4d4b-a870-5b73d17f3b81\"\r\n2026-12-04T23:34:33.0970408Z   },\r\n2026-12-04T23:34:33.0970749Z   \"armed_at_existing_fixture_tick\": 2217,\r\n2026-12-04T23:34:33.0971202Z   \"native_tick_calls\": 200,\r\n2026-12-04T23:34:33.0971574Z   \"same_uuid_other_body_calls\": 0,\r\n2026-12-04T23:34:33.0972003Z   \"observed_collection_returns\": 0,\r\n2026-12-04T23:34:33.0972762Z   \"observed_collection_true_returns\": 0,\r\n2026-12-04T23:34:33.0973250Z   \"capture_limit\": 256,\r\n2026-12-04T23:34:33.0973621Z   \"uncaptured_calls\": 0,\r\n2026-12-04T23:34:33.0974008Z   \"observation_errors\": 0,\r\n2026-12-04T23:34:33.0976658Z   \"semantics\": \"First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.\",\r\n2026-12-04T23:34:33.0979188Z   \"first\": {\r\n2026-12-04T23:34:33.0979520Z     \"body_tick\": 2160,\r\n2026-12-04T23:34:33.0979858Z     \"body_position\": [\r\n2026-12-04T23:34:33.0980178Z       4031.4640644144997,\r\n2026-12-04T23:34:33.0980521Z       97.0,\r\n2026-12-04T23:34:33.0980839Z       4165.801175105495\r\n2026-12-04T23:34:33.0981457Z     ],\r\n2026-12-04T23:34:33.0981739Z     \"body_removed\": false,\r\n2026-12-04T23:34:33.0982094Z     \"body_no_ai\": false,\r\n2026-12-04T23:34:33.0982432Z     \"drop_tick\": 9,\r\n2026-12-04T23:34:33.0982746Z     \"drop_position\": [\r\n2026-12-04T23:34:33.0983064Z       4031.8778446518004,\r\n2026-12-04T23:34:33.0983393Z       97.59274168994381,\r\n2026-12-04T23:34:33.0983710Z       4166.80903482136\r\n2026-12-04T23:34:33.0984311Z     ],\r\n2026-12-04T23:34:33.0984616Z     \"drop_removed\": false,\r\n2026-12-04T23:34:33.0984982Z     \"drop_alive\": true,\r\n2026-12-04T23:34:33.0985331Z     \"tick.eligible\": true,\r\n2026-12-04T23:34:33.0985775Z     \"last_recorded_native_call\": \"tick.target_alive\",\r\n2026-12-04T23:34:33.0986285Z     \"tick.discovery_present\": true,\r\n2026-12-04T23:34:33.0986732Z     \"tick.discovery_matches_expected\": true,\r\n2026-12-04T23:34:33.0987191Z     \"tick.issued\": false,\r\n2026-12-04T23:34:33.0987566Z     \"tick.services_present\": true,\r\n2026-12-04T23:34:33.0987981Z     \"tick.profile_present\": true,\r\n2026-12-04T23:34:33.0988381Z     \"tick.profile\": {\r\n2026-12-04T23:34:33.0988734Z       \"retirement_requested\": false,\r\n2026-12-04T23:34:33.0989147Z       \"operation\": \"RAIDING\",\r\n2026-12-04T23:34:33.0989523Z       \"status\": \"ACTIVE\",\r\n2026-12-04T23:34:33.0989874Z       \"finder_matches\": true\r\n2026-12-04T23:34:33.0990209Z     },\r\n2026-12-04T23:34:33.0990489Z     \"tick.identity\": true,\r\n2026-12-04T23:34:33.0990886Z     \"tick.commerce_same_as_fixture\": true,\r\n2026-12-04T23:34:33.0991375Z     \"tick.actual_lot_at_commerce_return\": false,\r\n2026-12-04T23:34:33.0991902Z     \"tick.fixture_lot_at_commerce_return\": false,\r\n2026-12-04T23:34:33.0992401Z     \"tick.existing_authentic_cores\": 0,\r\n2026-12-04T23:34:33.0992850Z     \"tick.loaded_body_same_object\": true,\r\n2026-12-04T23:34:33.0993315Z     \"tick.loaded_body_present\": true,\r\n2026-12-04T23:34:33.0993980Z     \"tick.session_party_present\": true,\r\n2026-12-04T23:34:33.0994467Z     \"tick.session_party_matches_expected\": true,\r\n2026-12-04T23:34:33.0994962Z     \"tick.party_present\": true,\r\n2026-12-04T23:34:33.0995391Z     \"tick.party_matches_expected\": true,\r\n2026-12-04T23:34:33.0995835Z     \"tick.owner.entered\": true,\r\n2026-12-04T23:34:33.0996269Z     \"tick.owner.loaded_drop_same_object\": true,\r\n2026-12-04T23:34:33.0996774Z     \"tick.owner.loaded_drop_present\": true,\r\n2026-12-04T23:34:33.0997264Z     \"tick.owner.loaded_body_same_object\": true,\r\n2026-12-04T23:34:33.0997764Z     \"tick.owner.loaded_body_present\": true,\r\n2026-12-04T23:34:33.0998246Z     \"tick.owner.session_party_present\": true,\r\n2026-12-04T23:34:33.0998795Z     \"tick.owner.session_party_matches_expected\": true,\r\n2026-12-04T23:34:33.0999329Z     \"tick.owner.party_present\": true,\r\n2026-12-04T23:34:33.0999791Z     \"tick.owner.party_matches_expected\": true,\r\n2026-12-04T23:34:33.1000348Z     \"tick.owner.owner\": \"76d39449-6f73-4041-9386-dc58e3594bf9\",\r\n2026-12-04T23:34:33.1000869Z     \"tick.query_bounds\": [\r\n2026-12-04T23:34:33.1001207Z       4019.164064402579,\r\n2026-12-04T23:34:33.1001513Z       85.0,\r\n2026-12-04T23:34:33.1001782Z       4153.501175093574,\r\n2026-12-04T23:34:33.1002114Z       4043.7640644264206,\r\n2026-12-04T23:34:33.1002438Z       110.79999995231628,\r\n2026-12-04T23:34:33.1002767Z       4178.101175117416\r\n2026-12-04T23:34:33.1003061Z     ],\r\n2026-12-04T23:34:33.1003355Z     \"tick.filtered_drop_count\": 1,\r\n2026-12-04T23:34:33.1004224Z     \"tick.selected_drop_same_object\": true,\r\n2026-12-04T23:34:33.1005122Z     \"tick.selected_drop_uuid\": \"0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7\",\r\n2026-12-04T23:34:33.1006226Z     \"tick.target\": \"090b1d99-8c59-4beb-ab0e-457119c75046\",\r\n2026-12-04T23:34:33.1006941Z     \"tick.target_alive\": true,\r\n2026-12-04T23:34:33.1007445Z     \"native_tick_returned_normally\": true,\r\n2026-12-04T23:34:33.1007951Z     \"actual_lot_after\": false,\r\n2026-12-04T23:34:33.1008367Z     \"fixture_lot_after\": false\r\n2026-12-04T23:34:33.1008751Z   },\r\n2026-12-04T23:34:33.1009018Z   \"last\": {\r\n2026-12-04T23:34:33.1009327Z     \"body_tick\": 6140,\r\n2026-12-04T23:34:33.1009689Z     \"body_position\": [\r\n2026-12-04T23:34:33.1010335Z       4026.1534878600046,\r\n2026-12-04T23:34:33.1010661Z       97.0,\r\n2026-12-04T23:34:33.1010967Z       4159.744692442706\r\n2026-12-04T23:34:33.1011298Z     ],\r\n2026-12-04T23:34:33.1011592Z     \"body_removed\": false,\r\n2026-12-04T23:34:33.1012016Z     \"body_no_ai\": false,\r\n2026-12-04T23:34:33.1012405Z     \"drop_tick\": 3989,\r\n2026-12-04T23:34:33.1012786Z     \"drop_position\": [\r\n2026-12-04T23:34:33.1013136Z       4032.033565574114,\r\n2026-12-04T23:34:33.1013507Z       97.0,\r\n2026-12-04T23:34:33.1013778Z       4166.870718777791\r\n2026-12-04T23:34:33.1014099Z     ],\r\n2026-12-04T23:34:33.1014407Z     \"drop_removed\": false,\r\n2026-12-04T23:34:33.1015060Z     \"drop_alive\": true,\r\n2026-12-04T23:34:33.1015544Z     \"tick.eligible\": true,\r\n2026-12-04T23:34:33.1016044Z     \"last_recorded_native_call\": \"tick.target_alive\",\r\n2026-12-04T23:34:33.1016609Z     \"tick.discovery_present\": true,\r\n2026-12-04T23:34:33.1017145Z     \"tick.discovery_matches_expected\": true,\r\n2026-12-04T23:34:33.1017647Z     \"tick.issued\": false,\r\n2026-12-04T23:34:33.1018066Z     \"tick.services_present\": true,\r\n2026-12-04T23:34:33.1018542Z     \"tick.profile_present\": true,\r\n2026-12-04T23:34:33.1019002Z     \"tick.profile\": {\r\n2026-12-04T23:34:33.1019409Z       \"retirement_requested\": false,\r\n2026-12-04T23:34:33.1019895Z       \"operation\": \"RAIDING\",\r\n2026-12-04T23:34:33.1020333Z       \"status\": \"ACTIVE\",\r\n2026-12-04T23:34:33.1020729Z       \"finder_matches\": true\r\n2026-12-04T23:34:33.1021098Z     },\r\n2026-12-04T23:34:33.1021425Z     \"tick.identity\": true,\r\n2026-12-04T23:34:33.1021900Z     \"tick.commerce_same_as_fixture\": true,\r\n2026-12-04T23:34:33.1022492Z     \"tick.actual_lot_at_commerce_return\": false,\r\n2026-12-04T23:34:33.1023111Z     \"tick.fixture_lot_at_commerce_return\": false,\r\n2026-12-04T23:34:33.1023661Z     \"tick.existing_authentic_cores\": 0,\r\n2026-12-04T23:34:33.1024193Z     \"tick.loaded_body_same_object\": true,\r\n2026-12-04T23:34:33.1024956Z     \"tick.loaded_body_present\": true,\r\n2026-12-04T23:34:33.1025446Z     \"tick.session_party_present\": true,\r\n2026-12-04T23:34:33.1025996Z     \"tick.session_party_matches_expected\": true,\r\n2026-12-04T23:34:33.1026587Z     \"tick.party_present\": true,\r\n2026-12-04T23:34:33.1027076Z     \"tick.party_matches_expected\": true,\r\n2026-12-04T23:34:33.1027623Z     \"tick.owner.entered\": true,\r\n2026-12-04T23:34:33.1028070Z     \"tick.owner.loaded_drop_same_object\": true,\r\n2026-12-04T23:34:33.1028668Z     \"tick.owner.loaded_drop_present\": true,\r\n2026-12-04T23:34:33.1029268Z     \"tick.owner.loaded_body_same_object\": true,\r\n2026-12-04T23:34:33.1029853Z     \"tick.owner.loaded_body_present\": true,\r\n2026-12-04T23:34:33.1030414Z     \"tick.owner.session_party_present\": true,\r\n2026-12-04T23:34:33.1030967Z     \"tick.owner.session_party_matches_expected\": true,\r\n2026-12-04T23:34:33.1031610Z     \"tick.owner.party_present\": true,\r\n2026-12-04T23:34:33.1032162Z     \"tick.owner.party_matches_expected\": true,\r\n2026-12-04T23:34:33.1032864Z     \"tick.owner.owner\": \"76d39449-6f73-4041-9386-dc58e3594bf9\",\r\n2026-12-04T23:34:33.1033425Z     \"tick.query_bounds\": [\r\n2026-12-04T23:34:33.1033841Z       4013.8534878480837,\r\n2026-12-04T23:34:33.1034220Z       85.0,\r\n2026-12-04T23:34:33.1034702Z       4147.444692430785,\r\n2026-12-04T23:34:33.1035074Z       4038.4534878719255,\r\n2026-12-04T23:34:33.1035487Z       110.79999995231628,\r\n2026-12-04T23:34:33.1035857Z       4172.044692454627\r\n2026-12-04T23:34:33.1036166Z     ],\r\n2026-12-04T23:34:33.1036481Z     \"tick.filtered_drop_count\": 1,\r\n2026-12-04T23:34:33.1037219Z     \"tick.selected_drop_same_object\": true,\r\n2026-12-04T23:34:33.1037976Z     \"tick.selected_drop_uuid\": \"0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7\",\r\n2026-12-04T23:34:33.1038712Z     \"tick.target\": \"ce519f89-5117-416f-a511-5c9af4b46c18\",\r\n2026-12-04T23:34:33.1039348Z     \"tick.target_alive\": true,\r\n2026-12-04T23:34:33.1039838Z     \"native_tick_returned_normally\": true,\r\n2026-12-04T23:34:33.1040379Z     \"actual_lot_after\": false,\r\n2026-12-04T23:34:33.1040827Z     \"fixture_lot_after\": false\r\n2026-12-04T23:34:33.1041167Z   }\r\n2026-12-04T23:34:33.1041390Z }\r\n",
+      "raw_identity": {
+        "size_bytes": 10422,
+        "sha256": "1399ca24de5c0df02bccddbf38cdd03c3238e7c5c69b77b0b595e35243947ca8",
+        "git_blob": "551a178cdc79c1f9faf457cb8673a53b5fe38668"
+      },
+      "json_text": "{\n  \"schema\": 1,\n  \"status\": \"diagnostic_only\",\n  \"trigger\": \"post_discovery_deadline\",\n  \"original_body\": \"df02bf64-edc9-4d4b-a870-5b73d17f3b81\",\n  \"original_drop\": \"0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7\",\n  \"expected_party\": {\n    \"finder\": \"76d39449-6f73-4041-9386-dc58e3594bf9\",\n    \"player\": \"0dc31f04-c3f0-41fd-bbeb-7226148a552f\",\n    \"gate\": \"311dc314-30bc-4ab1-94d7-7db49a8656b6\",\n    \"party\": \"42b0b833-e299-4410-b383-2f07e114e906\",\n    \"instance\": \"a7e4036b-6800-415a-8d9d-388668403e18\",\n    \"body\": \"df02bf64-edc9-4d4b-a870-5b73d17f3b81\"\n  },\n  \"armed_at_existing_fixture_tick\": 2217,\n  \"native_tick_calls\": 200,\n  \"same_uuid_other_body_calls\": 0,\n  \"observed_collection_returns\": 0,\n  \"observed_collection_true_returns\": 0,\n  \"capture_limit\": 256,\n  \"uncaptured_calls\": 0,\n  \"observation_errors\": 0,\n  \"semantics\": \"First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.\",\n  \"first\": {\n    \"body_tick\": 2160,\n    \"body_position\": [\n      4031.4640644144997,\n      97.0,\n      4165.801175105495\n    ],\n    \"body_removed\": false,\n    \"body_no_ai\": false,\n    \"drop_tick\": 9,\n    \"drop_position\": [\n      4031.8778446518004,\n      97.59274168994381,\n      4166.80903482136\n    ],\n    \"drop_removed\": false,\n    \"drop_alive\": true,\n    \"tick.eligible\": true,\n    \"last_recorded_native_call\": \"tick.target_alive\",\n    \"tick.discovery_present\": true,\n    \"tick.discovery_matches_expected\": true,\n    \"tick.issued\": false,\n    \"tick.services_present\": true,\n    \"tick.profile_present\": true,\n    \"tick.profile\": {\n      \"retirement_requested\": false,\n      \"operation\": \"RAIDING\",\n      \"status\": \"ACTIVE\",\n      \"finder_matches\": true\n    },\n    \"tick.identity\": true,\n    \"tick.commerce_same_as_fixture\": true,\n    \"tick.actual_lot_at_commerce_return\": false,\n    \"tick.fixture_lot_at_commerce_return\": false,\n    \"tick.existing_authentic_cores\": 0,\n    \"tick.loaded_body_same_object\": true,\n    \"tick.loaded_body_present\": true,\n    \"tick.session_party_present\": true,\n    \"tick.session_party_matches_expected\": true,\n    \"tick.party_present\": true,\n    \"tick.party_matches_expected\": true,\n    \"tick.owner.entered\": true,\n    \"tick.owner.loaded_drop_same_object\": true,\n    \"tick.owner.loaded_drop_present\": true,\n    \"tick.owner.loaded_body_same_object\": true,\n    \"tick.owner.loaded_body_present\": true,\n    \"tick.owner.session_party_present\": true,\n    \"tick.owner.session_party_matches_expected\": true,\n    \"tick.owner.party_present\": true,\n    \"tick.owner.party_matches_expected\": true,\n    \"tick.owner.owner\": \"76d39449-6f73-4041-9386-dc58e3594bf9\",\n    \"tick.query_bounds\": [\n      4019.164064402579,\n      85.0,\n      4153.501175093574,\n      4043.7640644264206,\n      110.79999995231628,\n      4178.101175117416\n    ],\n    \"tick.filtered_drop_count\": 1,\n    \"tick.selected_drop_same_object\": true,\n    \"tick.selected_drop_uuid\": \"0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7\",\n    \"tick.target\": \"090b1d99-8c59-4beb-ab0e-457119c75046\",\n    \"tick.target_alive\": true,\n    \"native_tick_returned_normally\": true,\n    \"actual_lot_after\": false,\n    \"fixture_lot_after\": false\n  },\n  \"last\": {\n    \"body_tick\": 6140,\n    \"body_position\": [\n      4026.1534878600046,\n      97.0,\n      4159.744692442706\n    ],\n    \"body_removed\": false,\n    \"body_no_ai\": false,\n    \"drop_tick\": 3989,\n    \"drop_position\": [\n      4032.033565574114,\n      97.0,\n      4166.870718777791\n    ],\n    \"drop_removed\": false,\n    \"drop_alive\": true,\n    \"tick.eligible\": true,\n    \"last_recorded_native_call\": \"tick.target_alive\",\n    \"tick.discovery_present\": true,\n    \"tick.discovery_matches_expected\": true,\n    \"tick.issued\": false,\n    \"tick.services_present\": true,\n    \"tick.profile_present\": true,\n    \"tick.profile\": {\n      \"retirement_requested\": false,\n      \"operation\": \"RAIDING\",\n      \"status\": \"ACTIVE\",\n      \"finder_matches\": true\n    },\n    \"tick.identity\": true,\n    \"tick.commerce_same_as_fixture\": true,\n    \"tick.actual_lot_at_commerce_return\": false,\n    \"tick.fixture_lot_at_commerce_return\": false,\n    \"tick.existing_authentic_cores\": 0,\n    \"tick.loaded_body_same_object\": true,\n    \"tick.loaded_body_present\": true,\n    \"tick.session_party_present\": true,\n    \"tick.session_party_matches_expected\": true,\n    \"tick.party_present\": true,\n    \"tick.party_matches_expected\": true,\n    \"tick.owner.entered\": true,\n    \"tick.owner.loaded_drop_same_object\": true,\n    \"tick.owner.loaded_drop_present\": true,\n    \"tick.owner.loaded_body_same_object\": true,\n    \"tick.owner.loaded_body_present\": true,\n    \"tick.owner.session_party_present\": true,\n    \"tick.owner.session_party_matches_expected\": true,\n    \"tick.owner.party_present\": true,\n    \"tick.owner.party_matches_expected\": true,\n    \"tick.owner.owner\": \"76d39449-6f73-4041-9386-dc58e3594bf9\",\n    \"tick.query_bounds\": [\n      4013.8534878480837,\n      85.0,\n      4147.444692430785,\n      4038.4534878719255,\n      110.79999995231628,\n      4172.044692454627\n    ],\n    \"tick.filtered_drop_count\": 1,\n    \"tick.selected_drop_same_object\": true,\n    \"tick.selected_drop_uuid\": \"0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7\",\n    \"tick.target\": \"ce519f89-5117-416f-a511-5c9af4b46c18\",\n    \"tick.target_alive\": true,\n    \"native_tick_returned_normally\": true,\n    \"actual_lot_after\": false,\n    \"fixture_lot_after\": false\n  }\n}",
+      "json_identity": {
+        "size_bytes": 5521,
+        "sha256": "aa2d5c520e2cb0d1fe5c77e453af05b99d7906a2baa11220caef919088faa30d",
+        "git_blob": "b11166deb524134a442f18f1c59067734dcbbe98"
+      },
+      "parsed": {
+        "schema": 1,
+        "status": "diagnostic_only",
+        "trigger": "post_discovery_deadline",
+        "original_body": "df02bf64-edc9-4d4b-a870-5b73d17f3b81",
+        "original_drop": "0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7",
+        "expected_party": {
+          "finder": "76d39449-6f73-4041-9386-dc58e3594bf9",
+          "player": "0dc31f04-c3f0-41fd-bbeb-7226148a552f",
+          "gate": "311dc314-30bc-4ab1-94d7-7db49a8656b6",
+          "party": "42b0b833-e299-4410-b383-2f07e114e906",
+          "instance": "a7e4036b-6800-415a-8d9d-388668403e18",
+          "body": "df02bf64-edc9-4d4b-a870-5b73d17f3b81"
+        },
+        "armed_at_existing_fixture_tick": 2217,
+        "native_tick_calls": 200,
+        "same_uuid_other_body_calls": 0,
+        "observed_collection_returns": 0,
+        "observed_collection_true_returns": 0,
+        "capture_limit": 256,
+        "uncaptured_calls": 0,
+        "observation_errors": 0,
+        "semantics": "First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.",
+        "first": {
+          "body_tick": 2160,
+          "body_position": [
+            4031.4640644144997,
+            97,
+            4165.801175105495
+          ],
+          "body_removed": false,
+          "body_no_ai": false,
+          "drop_tick": 9,
+          "drop_position": [
+            4031.8778446518004,
+            97.59274168994381,
+            4166.80903482136
+          ],
+          "drop_removed": false,
+          "drop_alive": true,
+          "tick.eligible": true,
+          "last_recorded_native_call": "tick.target_alive",
+          "tick.discovery_present": true,
+          "tick.discovery_matches_expected": true,
+          "tick.issued": false,
+          "tick.services_present": true,
+          "tick.profile_present": true,
+          "tick.profile": {
+            "retirement_requested": false,
+            "operation": "RAIDING",
+            "status": "ACTIVE",
+            "finder_matches": true
+          },
+          "tick.identity": true,
+          "tick.commerce_same_as_fixture": true,
+          "tick.actual_lot_at_commerce_return": false,
+          "tick.fixture_lot_at_commerce_return": false,
+          "tick.existing_authentic_cores": 0,
+          "tick.loaded_body_same_object": true,
+          "tick.loaded_body_present": true,
+          "tick.session_party_present": true,
+          "tick.session_party_matches_expected": true,
+          "tick.party_present": true,
+          "tick.party_matches_expected": true,
+          "tick.owner.entered": true,
+          "tick.owner.loaded_drop_same_object": true,
+          "tick.owner.loaded_drop_present": true,
+          "tick.owner.loaded_body_same_object": true,
+          "tick.owner.loaded_body_present": true,
+          "tick.owner.session_party_present": true,
+          "tick.owner.session_party_matches_expected": true,
+          "tick.owner.party_present": true,
+          "tick.owner.party_matches_expected": true,
+          "tick.owner.owner": "76d39449-6f73-4041-9386-dc58e3594bf9",
+          "tick.query_bounds": [
+            4019.164064402579,
+            85,
+            4153.501175093574,
+            4043.7640644264206,
+            110.79999995231628,
+            4178.101175117416
+          ],
+          "tick.filtered_drop_count": 1,
+          "tick.selected_drop_same_object": true,
+          "tick.selected_drop_uuid": "0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7",
+          "tick.target": "090b1d99-8c59-4beb-ab0e-457119c75046",
+          "tick.target_alive": true,
+          "native_tick_returned_normally": true,
+          "actual_lot_after": false,
+          "fixture_lot_after": false
+        },
+        "last": {
+          "body_tick": 6140,
+          "body_position": [
+            4026.1534878600046,
+            97,
+            4159.744692442706
+          ],
+          "body_removed": false,
+          "body_no_ai": false,
+          "drop_tick": 3989,
+          "drop_position": [
+            4032.033565574114,
+            97,
+            4166.870718777791
+          ],
+          "drop_removed": false,
+          "drop_alive": true,
+          "tick.eligible": true,
+          "last_recorded_native_call": "tick.target_alive",
+          "tick.discovery_present": true,
+          "tick.discovery_matches_expected": true,
+          "tick.issued": false,
+          "tick.services_present": true,
+          "tick.profile_present": true,
+          "tick.profile": {
+            "retirement_requested": false,
+            "operation": "RAIDING",
+            "status": "ACTIVE",
+            "finder_matches": true
+          },
+          "tick.identity": true,
+          "tick.commerce_same_as_fixture": true,
+          "tick.actual_lot_at_commerce_return": false,
+          "tick.fixture_lot_at_commerce_return": false,
+          "tick.existing_authentic_cores": 0,
+          "tick.loaded_body_same_object": true,
+          "tick.loaded_body_present": true,
+          "tick.session_party_present": true,
+          "tick.session_party_matches_expected": true,
+          "tick.party_present": true,
+          "tick.party_matches_expected": true,
+          "tick.owner.entered": true,
+          "tick.owner.loaded_drop_same_object": true,
+          "tick.owner.loaded_drop_present": true,
+          "tick.owner.loaded_body_same_object": true,
+          "tick.owner.loaded_body_present": true,
+          "tick.owner.session_party_present": true,
+          "tick.owner.session_party_matches_expected": true,
+          "tick.owner.party_present": true,
+          "tick.owner.party_matches_expected": true,
+          "tick.owner.owner": "76d39449-6f73-4041-9386-dc58e3594bf9",
+          "tick.query_bounds": [
+            4013.8534878480837,
+            85,
+            4147.444692430785,
+            4038.4534878719255,
+            110.79999995231628,
+            4172.044692454627
+          ],
+          "tick.filtered_drop_count": 1,
+          "tick.selected_drop_same_object": true,
+          "tick.selected_drop_uuid": "0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7",
+          "tick.target": "ce519f89-5117-416f-a511-5c9af4b46c18",
+          "tick.target_alive": true,
+          "native_tick_returned_normally": true,
+          "actual_lot_after": false,
+          "fixture_lot_after": false
+        }
+      }
+    },
+    {
+      "marker": "HG_NPC_PHASE0_TERMINAL",
+      "first_line": 2324,
+      "last_line": 2392,
+      "start_utf8_byte": 311342,
+      "end_utf8_byte": 315548,
+      "raw_text": "2026-12-04T23:34:33.1042269Z [23:34:33] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_PHASE0_TERMINAL {\r\n2026-12-04T23:34:33.1043112Z   \"schema\": 1,\r\n2026-12-04T23:34:33.1043498Z   \"status\": \"diagnostic_only_original_guard_failed\",\r\n2026-12-04T23:34:33.1044132Z   \"scope\": \"First/last existing phase-0 wait returns; no current authority recheck\",\r\n2026-12-04T23:34:33.1044934Z   \"trigger\": \"post_discovery_deadline\",\r\n2026-12-04T23:34:33.1045322Z   \"frozen_guard_pass\": false,\r\n2026-12-04T23:34:33.1045683Z   \"original_bound_native_ticks\": 4000,\r\n2026-12-04T23:34:33.1046112Z   \"post_discovery_bound_evaluated_this_call\": true,\r\n2026-12-04T23:34:33.1046531Z   \"stage_tick\": 2216,\r\n2026-12-04T23:34:33.1046814Z   \"npc_phase\": 0,\r\n2026-12-04T23:34:33.1047109Z   \"home_game_time_at_failed_bound\": 6216,\r\n2026-12-04T23:34:33.1047512Z   \"elapsed_native_ticks\": 4000,\r\n2026-12-04T23:34:33.1047931Z   \"original_body\": \"df02bf64-edc9-4d4b-a870-5b73d17f3b81\",\r\n2026-12-04T23:34:33.1048421Z   \"original_drop\": \"0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7\",\r\n2026-12-04T23:34:33.1048840Z   \"core_pickup_tick\": 0,\r\n2026-12-04T23:34:33.1049142Z   \"last_scoped_portal_count\": -1,\r\n2026-12-04T23:34:33.1049482Z   \"last_navigation_tick\": 2215,\r\n2026-12-04T23:34:33.1049798Z   \"navigation_steps\": 180,\r\n2026-12-04T23:34:33.1050067Z   \"waits\": [\r\n2026-12-04T23:34:33.1050284Z     {\r\n2026-12-04T23:34:33.1050496Z       \"first\": {\r\n2026-12-04T23:34:33.1050790Z         \"homeGameTime\": 2217,\r\n2026-12-04T23:34:33.1051102Z         \"raidBodyTick\": 2152,\r\n2026-12-04T23:34:33.1051403Z         \"bodyX\": 4031.6022391943657,\r\n2026-12-04T23:34:33.1051719Z         \"bodyY\": 97.9143,\r\n2026-12-04T23:34:33.1051998Z         \"bodyZ\": 4166.699862368642,\r\n2026-12-04T23:34:33.1052326Z         \"playerX\": 4028.9660664163853,\r\n2026-12-04T23:34:33.1052674Z         \"playerY\": 98.1875,\r\n2026-12-04T23:34:33.1052966Z         \"playerZ\": 4165.11572772698,\r\n2026-12-04T23:34:33.1053298Z         \"originalDropX\": 4031.6022391943657,\r\n2026-12-04T23:34:33.1053662Z         \"originalDropY\": 97.9143,\r\n2026-12-04T23:34:33.1054036Z         \"originalDropZ\": 4166.699862368642,\r\n2026-12-04T23:34:33.1054631Z         \"scopedPortalCount\": -1,\r\n2026-12-04T23:34:33.1054980Z         \"corePickupTick\": 0,\r\n2026-12-04T23:34:33.1055305Z         \"portalQueryEvaluated\": false\r\n2026-12-04T23:34:33.1055624Z       },\r\n2026-12-04T23:34:33.1055869Z       \"observations\": 3999,\r\n2026-12-04T23:34:33.1056210Z       \"last\": {\r\n2026-12-04T23:34:33.1056489Z         \"homeGameTime\": 6215,\r\n2026-12-04T23:34:33.1056835Z         \"raidBodyTick\": 6150,\r\n2026-12-04T23:34:33.1057159Z         \"bodyX\": 4026.441439161539,\r\n2026-12-04T23:34:33.1057521Z         \"bodyY\": 97.0,\r\n2026-12-04T23:34:33.1057810Z         \"bodyZ\": 4159.015027207445,\r\n2026-12-04T23:34:33.1058188Z         \"playerX\": 4028.9660664163853,\r\n2026-12-04T23:34:33.1058576Z         \"playerY\": 98.1875,\r\n2026-12-04T23:34:33.1058912Z         \"playerZ\": 4165.11572772698,\r\n2026-12-04T23:34:33.1059283Z         \"originalDropX\": 4032.033565574114,\r\n2026-12-04T23:34:33.1059705Z         \"originalDropY\": 97.0,\r\n2026-12-04T23:34:33.1060082Z         \"originalDropZ\": 4166.870718777791,\r\n2026-12-04T23:34:33.1060511Z         \"scopedPortalCount\": -1,\r\n2026-12-04T23:34:33.1060920Z         \"corePickupTick\": 0,\r\n2026-12-04T23:34:33.1061286Z         \"portalQueryEvaluated\": false\r\n2026-12-04T23:34:33.1061667Z       },\r\n2026-12-04T23:34:33.1061949Z       \"branch\": \"missing_core_lot\"\r\n2026-12-04T23:34:33.1062556Z     },\r\n2026-12-04T23:34:33.1062832Z     {\r\n2026-12-04T23:34:33.1063079Z       \"first\": {},\r\n2026-12-04T23:34:33.1063390Z       \"observations\": 0,\r\n2026-12-04T23:34:33.1063722Z       \"last\": {},\r\n2026-12-04T23:34:33.1064043Z       \"branch\": \"empty_scoped_portal_query\"\r\n2026-12-04T23:34:33.1064632Z     },\r\n2026-12-04T23:34:33.1064879Z     {\r\n2026-12-04T23:34:33.1065119Z       \"first\": {},\r\n2026-12-04T23:34:33.1065386Z       \"observations\": 0,\r\n2026-12-04T23:34:33.1065690Z       \"last\": {},\r\n2026-12-04T23:34:33.1066004Z       \"branch\": \"bounded_party_movement_pending\"\r\n2026-12-04T23:34:33.1066596Z     }\r\n2026-12-04T23:34:33.1066821Z   ]\r\n2026-12-04T23:34:33.1067058Z }\r\n",
+      "raw_identity": {
+        "size_bytes": 4206,
+        "sha256": "e395eb57f65eea35ced6e36d82f74bca0d8a36d81fd93e1be0a60830986c5f0d",
+        "git_blob": "89b28d9423961dad9b7e19e4c3696134519711c2"
+      },
+      "json_text": "{\n  \"schema\": 1,\n  \"status\": \"diagnostic_only_original_guard_failed\",\n  \"scope\": \"First/last existing phase-0 wait returns; no current authority recheck\",\n  \"trigger\": \"post_discovery_deadline\",\n  \"frozen_guard_pass\": false,\n  \"original_bound_native_ticks\": 4000,\n  \"post_discovery_bound_evaluated_this_call\": true,\n  \"stage_tick\": 2216,\n  \"npc_phase\": 0,\n  \"home_game_time_at_failed_bound\": 6216,\n  \"elapsed_native_ticks\": 4000,\n  \"original_body\": \"df02bf64-edc9-4d4b-a870-5b73d17f3b81\",\n  \"original_drop\": \"0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7\",\n  \"core_pickup_tick\": 0,\n  \"last_scoped_portal_count\": -1,\n  \"last_navigation_tick\": 2215,\n  \"navigation_steps\": 180,\n  \"waits\": [\n    {\n      \"first\": {\n        \"homeGameTime\": 2217,\n        \"raidBodyTick\": 2152,\n        \"bodyX\": 4031.6022391943657,\n        \"bodyY\": 97.9143,\n        \"bodyZ\": 4166.699862368642,\n        \"playerX\": 4028.9660664163853,\n        \"playerY\": 98.1875,\n        \"playerZ\": 4165.11572772698,\n        \"originalDropX\": 4031.6022391943657,\n        \"originalDropY\": 97.9143,\n        \"originalDropZ\": 4166.699862368642,\n        \"scopedPortalCount\": -1,\n        \"corePickupTick\": 0,\n        \"portalQueryEvaluated\": false\n      },\n      \"observations\": 3999,\n      \"last\": {\n        \"homeGameTime\": 6215,\n        \"raidBodyTick\": 6150,\n        \"bodyX\": 4026.441439161539,\n        \"bodyY\": 97.0,\n        \"bodyZ\": 4159.015027207445,\n        \"playerX\": 4028.9660664163853,\n        \"playerY\": 98.1875,\n        \"playerZ\": 4165.11572772698,\n        \"originalDropX\": 4032.033565574114,\n        \"originalDropY\": 97.0,\n        \"originalDropZ\": 4166.870718777791,\n        \"scopedPortalCount\": -1,\n        \"corePickupTick\": 0,\n        \"portalQueryEvaluated\": false\n      },\n      \"branch\": \"missing_core_lot\"\n    },\n    {\n      \"first\": {},\n      \"observations\": 0,\n      \"last\": {},\n      \"branch\": \"empty_scoped_portal_query\"\n    },\n    {\n      \"first\": {},\n      \"observations\": 0,\n      \"last\": {},\n      \"branch\": \"bounded_party_movement_pending\"\n    }\n  ]\n}",
+      "json_identity": {
+        "size_bytes": 2017,
+        "sha256": "512ea4ddf3aeb0b6cc3004abe73c292b5de16d85d6a33bb0430cdc255f965cb7",
+        "git_blob": "3e42df70525662f20f455a43d41e12731f19e82f"
+      },
+      "parsed": {
+        "schema": 1,
+        "status": "diagnostic_only_original_guard_failed",
+        "scope": "First/last existing phase-0 wait returns; no current authority recheck",
+        "trigger": "post_discovery_deadline",
+        "frozen_guard_pass": false,
+        "original_bound_native_ticks": 4000,
+        "post_discovery_bound_evaluated_this_call": true,
+        "stage_tick": 2216,
+        "npc_phase": 0,
+        "home_game_time_at_failed_bound": 6216,
+        "elapsed_native_ticks": 4000,
+        "original_body": "df02bf64-edc9-4d4b-a870-5b73d17f3b81",
+        "original_drop": "0a267e4c-a2fb-4765-9a12-8a0fce4bbfc7",
+        "core_pickup_tick": 0,
+        "last_scoped_portal_count": -1,
+        "last_navigation_tick": 2215,
+        "navigation_steps": 180,
+        "waits": [
+          {
+            "first": {
+              "homeGameTime": 2217,
+              "raidBodyTick": 2152,
+              "bodyX": 4031.6022391943657,
+              "bodyY": 97.9143,
+              "bodyZ": 4166.699862368642,
+              "playerX": 4028.9660664163853,
+              "playerY": 98.1875,
+              "playerZ": 4165.11572772698,
+              "originalDropX": 4031.6022391943657,
+              "originalDropY": 97.9143,
+              "originalDropZ": 4166.699862368642,
+              "scopedPortalCount": -1,
+              "corePickupTick": 0,
+              "portalQueryEvaluated": false
+            },
+            "observations": 3999,
+            "last": {
+              "homeGameTime": 6215,
+              "raidBodyTick": 6150,
+              "bodyX": 4026.441439161539,
+              "bodyY": 97,
+              "bodyZ": 4159.015027207445,
+              "playerX": 4028.9660664163853,
+              "playerY": 98.1875,
+              "playerZ": 4165.11572772698,
+              "originalDropX": 4032.033565574114,
+              "originalDropY": 97,
+              "originalDropZ": 4166.870718777791,
+              "scopedPortalCount": -1,
+              "corePickupTick": 0,
+              "portalQueryEvaluated": false
+            },
+            "branch": "missing_core_lot"
+          },
+          {
+            "first": {},
+            "observations": 0,
+            "last": {},
+            "branch": "empty_scoped_portal_query"
+          },
+          {
+            "first": {},
+            "observations": 0,
+            "last": {},
+            "branch": "bounded_party_movement_pending"
+          }
+        ]
+      }
+    }
+  ],
+  "snippets": [
+    {
+      "label": "actual exact checkout",
+      "first_line": 181,
+      "last_line": 184,
+      "start_utf8_byte": 14109,
+      "end_utf8_byte": 14441,
+      "raw_identity": {
+        "size_bytes": 332,
+        "sha256": "6499d33043c9f0f9c1661b5399a2c48c226c256573e3d3d67ed416c88a7002ac",
+        "git_blob": "3e6a6ca0db9b18efcea2934298f5810abd72589e"
+      },
+      "raw_text": "2026-12-04T23:28:25.6997214Z HEAD is now at 5578e3c Observe original Windows NPC target assignment without changing custody\r\n2026-12-04T23:28:25.7302081Z ##[endgroup]\r\n2026-12-04T23:28:25.7794490Z [command]\"C:\\Program Files\\Git\\bin\\git.exe\" log -1 --format=%H\r\n2026-12-04T23:28:25.8165728Z 5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f\r\n"
+    },
+    {
+      "label": "original fresh NPC command, exact source and observer opt-in",
+      "first_line": 1028,
+      "last_line": 1051,
+      "start_utf8_byte": 121857,
+      "end_utf8_byte": 124489,
+      "raw_identity": {
+        "size_bytes": 2632,
+        "sha256": "96f4433b9d14c1ed7abe0460adf1c8308902dc9682f54d89dc19ca7968ecb262",
+        "git_blob": "4577946ec2e18671f8a77e1abd9ab903ae1dc5ad"
+      },
+      "raw_text": "2026-12-04T23:32:41.8018967Z > Task :test\r\n2026-12-04T23:32:41.8020815Z Picked up JAVA_TOOL_OPTIONS: -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m\r\n2026-12-04T23:32:45.3059256Z \r\n2026-12-04T23:32:45.3060300Z BUILD SUCCESSFUL in 19s\r\n2026-12-04T23:32:45.3061042Z 7 actionable tasks: 3 executed, 4 up-to-date\r\n2026-12-04T23:32:45.3062851Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html\r\n2026-12-04T23:32:45.5183445Z ##[group]Run .\\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest\r\n2026-12-04T23:32:45.5184856Z \u001b[36;1m.\\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest\u001b[0m\r\n2026-12-04T23:32:45.5256679Z shell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"\r\n2026-12-04T23:32:45.5257025Z env:\r\n2026-12-04T23:32:45.5257430Z   EXACT_SOURCE: 5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f\r\n2026-12-04T23:32:45.5258054Z   JAVA_TOOL_OPTIONS: -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -Dhuntersgates.npcCoreTargetAssignments=true\r\n2026-12-04T23:32:45.5259186Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:32:45.5259641Z   PKG_CONFIG_PATH: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64/lib/pkgconfig\r\n2026-12-04T23:32:45.5260132Z   Python_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:32:45.5260544Z   Python2_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:32:45.5260933Z   Python3_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:32:45.5261419Z   JAVA_HOME: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T23:32:45.5261968Z   JAVA_HOME_21_X64: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T23:32:45.5262371Z   MAVEN_ARGS: -ntp\r\n2026-12-04T23:32:45.5262564Z ##[endgroup]\r\n2026-12-04T23:32:45.8309557Z Picked up JAVA_TOOL_OPTIONS: -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -Dhuntersgates.npcCoreTargetAssignments=true\r\n2026-12-04T23:32:46.9026781Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\r\n2026-12-04T23:32:48.8883469Z Daemon will be stopped at the end of the build \r\n"
+    },
+    {
+      "label": "actual original boss death and first stage5 progress",
+      "first_line": 1859,
+      "last_line": 1864,
+      "start_utf8_byte": 253301,
+      "end_utf8_byte": 254632,
+      "raw_identity": {
+        "size_bytes": 1331,
+        "sha256": "d525b17c3eb7c082105e76a1088ae17cbe2575a40905cb9f1e707e6b5ef1a1aa",
+        "git_blob": "3f44601fad1fc0eb0b3d0506c0f5c6440c343159"
+      },
+      "raw_text": "2026-12-04T23:34:17.3988696Z [23:34:17] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_NATIVE_DEATH instance=a7e4036b-6800-415a-8d9d-388668403e18 boss=9d688118-ecb8-423e-ac65-c20032b355bd originalHealth=5683.43994140625 hits=84 damage=4774.089614868164 core=8eb64fd6-a115-44cc-87f1-21b231c3da5c crystal=NONE treasure=NONE\r\n2026-12-04T23:34:17.4889462Z [23:34:17] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T23:34:17.5862465Z [23:34:17] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T23:34:17.7856296Z [23:34:17] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T23:34:17.8907838Z [23:34:17] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-04T23:34:17.9866680Z [23:34:17] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=a7e4036b-6800-415a-8d9d-388668403e18 boss=0.0/5683.44 attacks=90 hits=84 damage=4774.089614868164 attackEvents=0 canceledAttacks=0 incomingEvents=146 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=df02bf64-edc9-4d4b-a870-5b73d17f3b81 health=616.37164 removed=null nativeBodyLoaded=true\r\n"
+    },
+    {
+      "label": "original failure and actual source stack",
+      "first_line": 2393,
+      "last_line": 2410,
+      "start_utf8_byte": 315548,
+      "end_utf8_byte": 320435,
+      "raw_identity": {
+        "size_bytes": 4887,
+        "sha256": "da9e6d78baab0caaa9278a6641e1f813bf140d4ddb6e436bfe9c26de86abbb02",
+        "git_blob": "a3d7f7c07cf54edadbc01dc19cdaf35cbf812db2"
+      },
+      "raw_text": "2026-12-04T23:34:33.2097365Z [23:34:33] [Server thread/INFO] [co.hu.te.TestHunters/]: HG_TEST_NATIVE_KEEPALIVE_REPLIES handled=2 source=actual_successful_outbound_packets\r\n2026-12-04T23:34:33.4869529Z [23:34:33] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition\r\n2026-12-04T23:34:33.4873288Z net.minecraft.gametest.framework.GameTestAssertException: Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=a7e4036b-6800-415a-8d9d-388668403e18 boss=0.0/5683.44 attacks=90 hits=84 damage=4774.089614868164 attackEvents=0 canceledAttacks=0 incomingEvents=146 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=df02bf64-edc9-4d4b-a870-5b73d17f3b81 health=616.37164 removed=null nativeBodyLoaded=true\r\n2026-12-04T23:34:33.4876644Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}\r\n2026-12-04T23:34:33.4878486Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests$Fixture.afterDrops(NativeSocietyNpcAegisAcquisitionGameTests.java:669) ~[%23129!/:?] {re:classloading}\r\n2026-12-04T23:34:33.4880742Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.tick(NativeSocietyGodAcquisitionGameTests.java:603) ~[%23129!/:?] {re:classloading}\r\n2026-12-04T23:34:33.4882649Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests.lambda$run$1(NativeSocietyNpcAegisAcquisitionGameTests.java:123) ~[%23129!/:?] {re:classloading}\r\n2026-12-04T23:34:33.4885340Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:133) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}\r\n2026-12-04T23:34:33.4888300Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}\r\n2026-12-04T23:34:33.4890712Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}\r\n2026-12-04T23:34:33.4892171Z \tat java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891) ~[?:?] {}\r\n2026-12-04T23:34:33.4893131Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}\r\n2026-12-04T23:34:33.4895188Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}\r\n2026-12-04T23:34:33.4897508Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}\r\n2026-12-04T23:34:33.4899229Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}\r\n2026-12-04T23:34:33.4901529Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}\r\n2026-12-04T23:34:33.4903807Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}\r\n2026-12-04T23:34:33.4905140Z \tat java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}\r\n"
+    },
+    {
+      "label": "original native command and strict verifier failures",
+      "first_line": 2453,
+      "last_line": 2482,
+      "start_utf8_byte": 324763,
+      "end_utf8_byte": 327593,
+      "raw_identity": {
+        "size_bytes": 2830,
+        "sha256": "a4ce2584c610ac7192e64bae04f0b4c23a429316f07abdebd09757f4beebf70f",
+        "git_blob": "8fb9571ce00f7ad2e3b0525a7de2b912fe146962"
+      },
+      "raw_text": "2026-12-04T23:34:36.5023938Z BUILD FAILED in 1m 50s\r\n2026-12-04T23:34:36.7949409Z ##[error]Process completed with exit code 1.\r\n2026-12-04T23:34:36.8160420Z ##[group]Run python tools/verify_npc_aegis_acquisition.py --source \"$env:EXACT_SOURCE\" --output test-results/phase6-windows/npc-aegis-acquisition\r\n2026-12-04T23:34:36.8161521Z \u001b[36;1mpython tools/verify_npc_aegis_acquisition.py --source \"$env:EXACT_SOURCE\" --output test-results/phase6-windows/npc-aegis-acquisition\u001b[0m\r\n2026-12-04T23:34:36.8236691Z shell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"\r\n2026-12-04T23:34:36.8237050Z env:\r\n2026-12-04T23:34:36.8237296Z   EXACT_SOURCE: 5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f\r\n2026-12-04T23:34:36.8237770Z   JAVA_TOOL_OPTIONS: -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m\r\n2026-12-04T23:34:36.8238264Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:34:36.8238735Z   PKG_CONFIG_PATH: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64/lib/pkgconfig\r\n2026-12-04T23:34:36.8239179Z   Python_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:34:36.8239608Z   Python2_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:34:36.8239998Z   Python3_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:34:36.8240450Z   JAVA_HOME: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T23:34:36.8241005Z   JAVA_HOME_21_X64: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T23:34:36.8241412Z   MAVEN_ARGS: -ntp\r\n2026-12-04T23:34:36.8241601Z ##[endgroup]\r\n2026-12-04T23:34:37.3889925Z Traceback (most recent call last):\r\n2026-12-04T23:34:37.3897188Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 336, in <module>\r\n2026-12-04T23:34:37.3897911Z     main()\r\n2026-12-04T23:34:37.3899010Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 325, in main\r\n2026-12-04T23:34:37.3899671Z     result, files = verify_run(args.run_dir, ROOT)\r\n2026-12-04T23:34:37.3952537Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n2026-12-04T23:34:37.3953360Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 261, in verify_run\r\n2026-12-04T23:34:37.3955736Z     require(cases[0].get(\"status\", \"run\") in {\"run\", \"pass\", \"passed\"}\r\n2026-12-04T23:34:37.3956561Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_god_acquisition.py\", line 44, in require\r\n2026-12-04T23:34:37.3957486Z     raise ValueError(message)\r\n2026-12-04T23:34:37.3958228Z ValueError: Native NPC acquisition did not pass\r\n2026-12-04T23:34:37.5315541Z ##[error]Process completed with exit code 1.\r\n2026-12-04T23:34:37.5491953Z ##[group]Run import hashlib\r\n"
+    },
+    {
+      "label": "separate successful Windows/workshop exact-source receipt header",
+      "first_line": 3731,
+      "last_line": 3745,
+      "start_utf8_byte": 593421,
+      "end_utf8_byte": 594413,
+      "raw_identity": {
+        "size_bytes": 992,
+        "sha256": "1b1a008bf151fb5da2e5600b79def89d20e36d2dc2851aa79f838fddcfc0b72a",
+        "git_blob": "93edfbf0ca1d58644a296a5d99a5fd2d094e0ac0"
+      },
+      "raw_text": "2026-12-04T23:36:21.0365831Z   \"scope\": \"windows_workshop_qualification\",\r\n2026-12-04T23:36:21.0366394Z   \"release_acceptance\": false,\r\n2026-12-04T23:36:21.0366755Z   \"status\": \"pass\",\r\n2026-12-04T23:36:21.0367198Z   \"requested_source\": \"5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f\",\r\n2026-12-04T23:36:21.0367887Z   \"source_commit\": \"5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f\",\r\n2026-12-04T23:36:21.0368514Z   \"source_tree\": \"27f7ccca1e77e7d4198544d48543b4c6ac2fce5d\",\r\n2026-12-04T23:36:21.0368961Z   \"units\": {\r\n2026-12-04T23:36:21.0369237Z     \"status\": \"pass\",\r\n2026-12-04T23:36:21.0370323Z     \"expected\": 9,\r\n2026-12-04T23:36:21.0370592Z     \"passed\": 9,\r\n2026-12-04T23:36:21.0370877Z     \"provider\": {\r\n2026-12-04T23:36:21.0371171Z       \"os_name\": \"Windows Server 2025\",\r\n2026-12-04T23:36:21.0371562Z       \"java_specification\": \"21\",\r\n2026-12-04T23:36:21.0371930Z       \"java_version\": \"21.0.13.1\",\r\n2026-12-04T23:36:21.0372367Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n"
+    },
+    {
+      "label": "original final artifact upload",
+      "first_line": 3838,
+      "last_line": 3852,
+      "start_utf8_byte": 602105,
+      "end_utf8_byte": 603394,
+      "raw_identity": {
+        "size_bytes": 1289,
+        "sha256": "2e875feaa3ace2080281d3f689b0ec375fc422c6bff124a53704d128e7509580",
+        "git_blob": "2b2c97ab0f213983c8e22fed1f7330e45b1bb264"
+      },
+      "raw_text": "2026-12-04T23:36:21.1910871Z   PKG_CONFIG_PATH: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64/lib/pkgconfig\r\n2026-12-04T23:36:21.1912053Z   Python_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:36:21.1912605Z   Python2_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:36:21.1913129Z   Python3_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-04T23:36:21.1913589Z   JAVA_HOME: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T23:36:21.1914149Z   JAVA_HOME_21_X64: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-04T23:36:21.1914564Z   MAVEN_ARGS: -ntp\r\n2026-12-04T23:36:21.1914762Z ##[endgroup]\r\n2026-12-04T23:36:21.4238311Z With the provided path, there will be 11 files uploaded\r\n2026-12-04T23:36:21.4246210Z Artifact name is valid!\r\n2026-12-04T23:36:21.4248675Z Root directory input is valid!\r\n2026-12-04T23:36:21.8645915Z Beginning upload of artifact content to blob storage\r\n2026-12-04T23:36:22.5085250Z Uploaded bytes 308120\r\n2026-12-04T23:36:22.5824495Z Finished uploading artifact content to blob storage!\r\n2026-12-04T23:36:22.5825733Z SHA256 digest of uploaded artifact zip is a0af447452660b0beac379c31c86db7b2fd29051fbb8df18588b120b45a8959f\r\n"
+    }
+  ]
+}

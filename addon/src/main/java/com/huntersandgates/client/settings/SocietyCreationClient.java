@@ -1,10 +1,7 @@
 package com.huntersandgates.client.settings;
 
 import com.huntersandgates.society.generation.NewWorldSocietyHandoff;
-import com.huntersandgates.society.generation.OriginalSocietyExperimental;
 import com.huntersandgates.society.generation.SocietyGenerationDraft;
-import com.huntersandgates.society.generation.SocietyGenerationSettings.EventIntensity;
-import static com.huntersandgates.society.generation.SocietyGenerationPlan.*;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
@@ -19,21 +16,21 @@ final class SocietyCreationClient {
     private SocietyCreationClient() {}
 
     static boolean available() {
-        return OriginalSocietyExperimental.enabled() && ModList.get().isLoaded("hunter_society");
+        return ModList.get().isLoaded("hunter_society");
     }
 
     static void open(CreateWorldScreen parent) {
         if (!available()) return;
-        var draft = DRAFTS.getOrDefault(parent, new SocietyGenerationDraft(Mode.ORIGINAL, null, Era.DEVELOPING,
-                Population.NORMAL, true, true, true, EventIntensity.NORMAL, true));
+        var draft = DRAFTS.getOrDefault(parent, SocietyGenerationDraft.DEFAULT);
         Minecraft.getInstance().setScreen(new SocietyCreationScreen(parent, draft, next -> DRAFTS.put(parent, next)));
     }
 
     static void stage(CreateWorldScreen world, LevelStorageSource.LevelStorageAccess access) {
         var draft = DRAFTS.remove(world);
-        if (draft != null && available())
-            NewWorldSocietyHandoff.stage(access.getLevelPath(LevelResource.ROOT),
-                    Minecraft.getInstance().getGameProfile().getId(), draft);
+        if (!available()) return;
+        NewWorldSocietyHandoff.stage(access.getLevelPath(LevelResource.ROOT),
+                Minecraft.getInstance().getGameProfile().getId(),
+                draft == null ? SocietyGenerationDraft.DEFAULT : draft);
     }
 
     static void cancel(CreateWorldScreen world) {

@@ -1,0 +1,98 @@
+{
+  "scope": "Focused native positive and passive-negative protocol control on stable locally modified source; not a story duration extension or full hosted acceptance",
+  "command": [
+    "python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PgameTestFilter=.*exactnativekeepaliverepliesretainoriginalplayerwhilepassiveclienttimesout.*",
+    ":runGameTestServer"
+  ],
+  "context": {
+    "scope": "Dedicated native keepalive answering/passive-client control; not a story duration extension or full hosted acceptance",
+    "head": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "profile": "pack-cities-no-transport-society-no-tacz",
+    "source_files": 3496,
+    "source_monitor": "All files under addon/src including non-code resources",
+    "fresh_world": true,
+    "started_at_utc": "2026-12-04T23:07:16.873470+00:00"
+  },
+  "process_exit": 0,
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "exactnativekeepaliverepliesretainoriginalplayerwhilepassiveclienttimesout",
+      "time": "31.846"
+    }
+  ],
+  "full_dimension_save": true,
+  "source_stability": {
+    "scope": "All files under addon/src including non-code resources",
+    "monitored_files": 3496,
+    "after_files": 3496,
+    "changed": [],
+    "added": [],
+    "removed": [],
+    "all_unchanged": true
+  },
+  "original_challenge_response_rows": [
+    "[18:08:35] [Server thread/INFO] [co.hu.te.TestHunters/]: HG_NATIVE_TEST_KEEPALIVE_RESPONSE player=b15189fc-38e7-44bb-b312-b3e2eac53288 challenge=13082599 response=13082599 count=1 nativeTick=292",
+    "[18:08:50] [Server thread/INFO] [co.hu.te.TestHunters/]: HG_NATIVE_TEST_KEEPALIVE_RESPONSE player=b15189fc-38e7-44bb-b312-b3e2eac53288 challenge=13097643 response=13097643 count=2 nativeTick=593"
+  ],
+  "protocol_proof": [
+    {
+      "scope": "NATIVE_CLIENT_PROTOCOL_ONLY",
+      "observations": 620,
+      "wall_millis": 31001,
+      "answered_player": "b15189fc-38e7-44bb-b312-b3e2eac53288",
+      "answered": {
+        "loginMillis": 31100,
+        "challengesObserved": 2,
+        "responsesSubmitted": 2,
+        "nativePlayerTickDelta": 620,
+        "connected": true,
+        "originalPlayerRegistered": true,
+        "originalListenerPlayer": true
+      },
+      "passive_player": "e8969df4-28d7-491a-a605-95cc55662a52",
+      "passive": {
+        "loginMillis": 31008,
+        "challengesObserved": 0,
+        "responsesSubmitted": 0,
+        "nativePlayerTickDelta": 600,
+        "connected": false,
+        "originalPlayerRegistered": false,
+        "originalListenerPlayer": true
+      },
+      "passive_challenges_observed": 1,
+      "passive_disconnects_observed": 1,
+      "passive_disconnect_key": "disconnect.timeout",
+      "answered_native_ticks_after_passive_disconnect": 20
+    }
+  ],
+  "native_timeout_rows": [
+    "[18:08:50] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: HG_PvP_2 lost connection: Timed out"
+  ],
+  "fixed_limits": {
+    "assert_outcomes_once_at_seconds": 31,
+    "outer_ticks": 800,
+    "observation_limit": 760,
+    "real_watchdog_seconds": 40,
+    "ordinary_tick_budget_millis": 50
+  },
+  "unchanged_story_bounds": {
+    "journey_outer_ticks": 4200,
+    "aftermath_observations": 120,
+    "minimum_native_player_ticks": 90
+  },
+  "source_sha256": {
+    "TestHunters.java": "68bb90edf8dec2c64811ad605f4cb5c57ce7e9441c3163df0b08c15f0c8d659b",
+    "NativeClientProtocolGameTests.java": "ab0fd49496c83fcaa8c7e7f5d544efeffe880c7280c8acdf76b4b2172dec59ca"
+  },
+  "conclusion": "Actual exact-ID native replies retained the same original live registered player beyond31seconds through two real challenges. Passive observation left the other original challenge unanswered; native timeout and logout remained enforced. No native timer fields, original journey bounds, survival or gameplay changed."
+}

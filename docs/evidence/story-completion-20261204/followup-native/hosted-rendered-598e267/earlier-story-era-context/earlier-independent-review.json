@@ -1,0 +1,148 @@
+[
+  {
+    "artifact_id": 15893258612,
+    "scope": "pr",
+    "name": "huntersgates-original-era-DEVELOPING-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "status": "passed",
+    "era": "DEVELOPING",
+    "checks": 117,
+    "decoded_framebuffers": 9,
+    "native_founders": 1000
+  },
+  {
+    "artifact_id": 15892507155,
+    "scope": "pr",
+    "name": "huntersgates-native-story-without-society-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "status": "passed",
+    "profile": "without-society",
+    "passed": 33,
+    "current_source_hashes": true
+  },
+  {
+    "artifact_id": 15892226564,
+    "scope": "pr",
+    "name": "huntersgates-native-story-full-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "status": "passed",
+    "profile": "full",
+    "passed": 56,
+    "current_source_hashes": true
+  },
+  {
+    "artifact_id": 15892195925,
+    "scope": "pr",
+    "name": "huntersgates-original-era-VETERAN-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "status": "passed",
+    "era": "VETERAN",
+    "checks": 117,
+    "decoded_framebuffers": 9,
+    "native_founders": 1000
+  },
+  {
+    "artifact_id": 15891163368,
+    "scope": "pr",
+    "name": "huntersgates-original-era-FIRST_AWAKENING-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "status": "passed",
+    "era": "FIRST_AWAKENING",
+    "checks": 117,
+    "decoded_framebuffers": 9,
+    "native_founders": 1000
+  },
+  {
+    "artifact_id": 15890233826,
+    "scope": "pr",
+    "name": "huntersgates-original-era-ESTABLISHED-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "status": "passed",
+    "era": "ESTABLISHED",
+    "checks": 117,
+    "decoded_framebuffers": 9,
+    "native_founders": 1000
+  },
+  {
+    "artifact_id": 15889998433,
+    "scope": "pr",
+    "name": "huntersgates-rendered-story-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "status": "passed",
+    "checks": 157,
+    "decoded_framebuffers": 11
+  },
+  {
+    "artifact_id": 15893353099,
+    "scope": "push",
+    "name": "huntersgates-original-era-VETERAN-598e267053b0b743b6a6d7077454129df0151fb0",
+    "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "status": "passed",
+    "era": "VETERAN",
+    "checks": 117,
+    "decoded_framebuffers": 9,
+    "native_founders": 1000
+  },
+  {
+    "artifact_id": 15893128707,
+    "scope": "push",
+    "name": "huntersgates-original-era-FIRST_AWAKENING-598e267053b0b743b6a6d7077454129df0151fb0",
+    "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "status": "passed",
+    "era": "FIRST_AWAKENING",
+    "checks": 117,
+    "decoded_framebuffers": 9,
+    "native_founders": 1000
+  },
+  {
+    "artifact_id": 15892820780,
+    "scope": "push",
+    "name": "huntersgates-native-story-without-society-598e267053b0b743b6a6d7077454129df0151fb0",
+    "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "status": "passed",
+    "profile": "without-society",
+    "passed": 33,
+    "current_source_hashes": true
+  },
+  {
+    "artifact_id": 15891443119,
+    "scope": "push",
+    "name": "huntersgates-rendered-story-598e267053b0b743b6a6d7077454129df0151fb0",
+    "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "status": "passed",
+    "checks": 157,
+    "decoded_framebuffers": 11
+  },
+  {
+    "artifact_id": 15891205933,
+    "scope": "push",
+    "name": "huntersgates-original-era-DEVELOPING-598e267053b0b743b6a6d7077454129df0151fb0",
+    "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "status": "passed",
+    "era": "DEVELOPING",
+    "checks": 117,
+    "decoded_framebuffers": 9,
+    "native_founders": 1000
+  },
+  {
+    "artifact_id": 15890747171,
+    "scope": "push",
+    "name": "huntersgates-original-era-ESTABLISHED-598e267053b0b743b6a6d7077454129df0151fb0",
+    "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "status": "passed",
+    "era": "ESTABLISHED",
+    "checks": 117,
+    "decoded_framebuffers": 9,
+    "native_founders": 1000
+  },
+  {
+    "artifact_id": 15889318145,
+    "scope": "push",
+    "name": "huntersgates-native-story-full-598e267053b0b743b6a6d7077454129df0151fb0",
+    "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "status": "passed",
+    "profile": "full",
+    "passed": 56,
+    "current_source_hashes": true
+  }
+]

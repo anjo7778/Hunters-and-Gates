@@ -1,0 +1,143 @@
+{
+  "scope": "Compact original hosted modern-rendered evidence for published head 598e2670 and its identical-tree PR checkout only. The failed PR taxi original remains failed. No acceptance is attributed to the later local follow-up source, fixture corrections or diagnostic patch.",
+  "head": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "merge": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+  "tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+  "cases": [
+    {
+      "case": "pr-journey-failed",
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "source_tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+      "run_id": 47419132621,
+      "job_id": 145342745905,
+      "artifact_id": 15896655093,
+      "original_status": "failed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745905",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/artifacts/15896655093",
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original.zip",
+        "bytes": 6283578,
+        "sha256": "ea0e3d0b17157f14a5b4353bfc51cc79824fbf55d83da135a2addef82a830ebb"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original",
+      "original_result": {
+        "archive_member": "result.json",
+        "bytes": 73260,
+        "sha256": "0068b882882b6024ba6589e0e8a09c05362983738d877f89eb6fddb3b7bc0b3e",
+        "retained_here": "pr-journey-failed/original-result.json.gz",
+        "gzip_bytes": 13512,
+        "gzip_sha256": "68dc448a239f836abaa9a3e2b163e554d9a2aeff711ae9669ca5a3ffe109de56",
+        "compression": "gzip, mtime=0; decompression equals original bytes"
+      },
+      "independent_verifier_exit_code": 1,
+      "decoded_full_job_log": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr-journeys-145342745905-full.log",
+        "bytes": 590488,
+        "sha256": "ff6c5bc513238e9579e51b8c6796529a24eebeeed2770cf7aa1245b96a722f10"
+      },
+      "extra_originals": [
+        {
+          "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original/diagnostic-watchdog-modern-smoke.txt",
+          "bytes": 27163,
+          "sha256": "38f820b250004c24a84bad400967b10009a84e65b02a7744913c732be54113ab",
+          "retained_here": "original-watchdog.txt.gz"
+        }
+      ]
+    },
+    {
+      "case": "push-journey-passed",
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "source_tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+      "run_id": 47419125295,
+      "job_id": 145342710275,
+      "artifact_id": 15899886659,
+      "original_status": "passed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710275",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/artifacts/15899886659",
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original.zip",
+        "bytes": 19097442,
+        "sha256": "f7941f1495957da7e31ed94dd7935e71f112cc076d13033713fec83cb9e9bc3d"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15899886659/original",
+      "original_result": {
+        "archive_member": "result.json",
+        "bytes": 1663359,
+        "sha256": "0e136c9fb8d742df934c0cd7cbfe86d875ab663abdabbff18f53beab9b480b09",
+        "retained_here": "push-journey-passed/original-result.json.gz",
+        "gzip_bytes": 122409,
+        "gzip_sha256": "760c1981bc0a32cbefe1cb333bd7c86f2644a2d2b747ec87d1733057dd8797b3",
+        "compression": "gzip, mtime=0; decompression equals original bytes"
+      },
+      "independent_verifier_exit_code": 0,
+      "decoded_full_job_log": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push-journeys-145342710275-full.log",
+        "bytes": 3558135,
+        "sha256": "e77101a3fdcadd575da212b9e4f801cf263ae75261b37608c05ed19c4c77759c"
+      },
+      "extra_originals": []
+    },
+    {
+      "case": "pr-ferry-passed",
+      "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "source_tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+      "run_id": 47419132621,
+      "job_id": 145342746355,
+      "artifact_id": 15896955885,
+      "original_status": "passed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342746355",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/artifacts/15896955885",
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original.zip",
+        "bytes": 3280563,
+        "sha256": "f1a6caca017ae212d9ce5ca6273ce9197f3bb7c75b82d962fe4468998f1a307d"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original",
+      "original_result": {
+        "archive_member": "result.json",
+        "bytes": 253741,
+        "sha256": "6e1c50448fcb354899aea4669db55c399c809ae5fcbac3d700a4eb20eef3c50d",
+        "retained_here": "pr-ferry-passed/original-result.json.gz",
+        "gzip_bytes": 21777,
+        "gzip_sha256": "d48575c6faa6e1a9e2ac641827b48954e51ea8f10923263259ba37c0059a4457",
+        "compression": "gzip, mtime=0; decompression equals original bytes"
+      },
+      "independent_verifier_exit_code": 0,
+      "decoded_full_job_log": null,
+      "extra_originals": []
+    },
+    {
+      "case": "push-ferry-passed",
+      "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "source_tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+      "run_id": 47419125295,
+      "job_id": 145342710144,
+      "artifact_id": 15894751441,
+      "original_status": "passed",
+      "run_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710144",
+      "artifact_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/artifacts/15894751441",
+      "archive": {
+        "scratch_path": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15894751441/original.zip",
+        "bytes": 3186163,
+        "sha256": "b1ad4fcff6a01ebb80109986c41b560f10569644490a0856c851d90d420e41b0"
+      },
+      "original_directory": "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15894751441/original",
+      "original_result": {
+        "archive_member": "result.json",
+        "bytes": 294736,
+        "sha256": "ac81b01c0a7c2f2cfcede5f328f08be52ab7b4161d015a8554e159b0c1eeda7f",
+        "retained_here": "push-ferry-passed/original-result.json.gz",
+        "gzip_bytes": 23614,
+        "gzip_sha256": "32b1493d53287b09dab78cbc4fe2a0eb20a6234222579da5ad9db37d99ef1736",
+        "compression": "gzip, mtime=0; decompression equals original bytes"
+      },
+      "independent_verifier_exit_code": 0,
+      "decoded_full_job_log": null,
+      "extra_originals": []
+    }
+  ]
+}

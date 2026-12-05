@@ -1,0 +1,17 @@
+{
+  "source_base": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "scope": "Fresh complete native full-pack profile on stable locally modified source; not clean-source hosted acceptance.",
+  "process_exit": 1,
+  "elapsed_seconds": 340.6441718040005,
+  "source_files_before": 3496,
+  "source_files_after": 3496,
+  "source_file_set_unchanged": true,
+  "source_bytes_unchanged": true,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    ":runGameTestServer"
+  ]
+}

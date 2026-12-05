@@ -1,0 +1,43 @@
+{
+  "kind": "bounded_source_integrity_summary_not_full_source_manifest",
+  "scope": "Focused native verification on stable locally modified source; not hosted acceptance or a clean committed-source CLI receipt.",
+  "source_base": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "committed_source_clean": false,
+  "source_stability": {
+    "files_before": 3273,
+    "files_after": 3273,
+    "changed": [],
+    "stable": true
+  },
+  "complete_monitor_manifests": {
+    "source-hashes-before.json": {
+      "bytes": 508652,
+      "sha256": "6d5a8ccc64d8ae3c405bf2b240d5cd17bf2fb41d116d5d246cb2e391c6ea88db"
+    },
+    "source-hashes-after.json": {
+      "bytes": 508652,
+      "sha256": "6d5a8ccc64d8ae3c405bf2b240d5cd17bf2fb41d116d5d246cb2e391c6ea88db"
+    }
+  },
+  "runtime_source_manifest": {
+    "bytes": 1085981,
+    "sha256": "3a8602f6b10804870391c0043e5e5bdc2f0a2dbf10c30f5b33e655bb6e2b6f92",
+    "source_files": 3066,
+    "compiled_files": 3313,
+    "fresh_world_run": "dc2a6b0e-24c7-407c-b4ca-ed44ef82feae",
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+    "selected_source_files": {
+      "addon/build.gradle": "e48df885c55e677c34f76b832f1a7577af2b193e00045b5175e4252dd9b77ba0",
+      "addon/dependencies.lock.json": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "6e5cd4a4e13ecd1472813b8b9dee54f2417813b7428f2f7aae1abbde5386111d",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "10700e516564e01bf6bdd0f2d96939e9fbaaf9c76155a1e3f383b2db55cd0a1b"
+    },
+    "selected_compiled_files": {
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$1.class": "d3ff6e9298e9c4c87fcd22e979c14e430e30070a3f7c225d38ac38d5e4007083",
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture$MeleeApproach.class": "cc5ae9e8f15f03e3ca7f82953204dc0cc85ffa7328dc6dba04817e9282baad14",
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests$Fixture.class": "fde891905a19b4c7f0ad28ad984cf7fc9ca0f7afc9bbb0af81af3c16e4151955",
+      "addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.class": "084b72f195605277897487e5c823b9e4c06d06238dae49d39cb98a13dfa4ad59"
+    }
+  },
+  "retention": "The strict receipt verified all actual native checkpoints. Small inventory and ledger originals are retained unchanged; two original escrow checkpoints remain outside this bundle with exact paths, sizes, and hashes in omitted-checkpoints.json. Full source and monitor manifests are also omitted and identified by complete hashes."
+}

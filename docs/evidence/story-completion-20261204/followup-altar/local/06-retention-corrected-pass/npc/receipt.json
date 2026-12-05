@@ -1,0 +1,18 @@
+{
+  "scope": "Fresh focused native validation of bounded altar search and original-room retention ordering on locally modified source",
+  "process_exit": 0,
+  "elapsed_seconds": 83.46709152100084,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    ":runNpcAegisAcquisitionGameTest"
+  ],
+  "committed_source_clean": false,
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "strict_verifier": "pass"
+}

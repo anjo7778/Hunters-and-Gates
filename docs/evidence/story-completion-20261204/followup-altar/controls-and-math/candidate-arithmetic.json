@@ -1,0 +1,16 @@
+{
+  "scope": "Pure offline candidate arithmetic against retained original coordinates; no native collision, ray, movement, or attack result inferred",
+  "original_count": 27,
+  "grid_count": 363,
+  "shared_positions": 3,
+  "combined_distinct_count": 387,
+  "original_inside_room": 0,
+  "fallback_inside_room_and_eye_reach": 8,
+  "example_new_candidate": [
+    3971.5,
+    97.0,
+    4078.5
+  ],
+  "example_inside_room": true,
+  "example_eye_distance_squared": 6.624400000000015
+}

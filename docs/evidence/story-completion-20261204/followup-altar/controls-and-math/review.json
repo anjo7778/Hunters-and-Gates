@@ -1,0 +1,28 @@
+{
+  "decision": "approved_for_native_validation",
+  "scope": "Independent read-only review of exactly three current modified files; no source edits or native execution",
+  "base_commit": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "reviewed_patch_sha256": "5321f518f810441277428c543a9c946a3f830adc8df3aed7d230fdc4972bbe2c",
+  "preserved_behavior": [
+    "The original ordered 27 probes run first and decide selection whenever they have a valid candidate.",
+    "Only an empty original search appends the finite half-block grid, with exact duplicate suppression.",
+    "Both sets use the unchanged original-room, squared eye reach<=9, native player body-clearance and native collision-ray predicates in the same order.",
+    "First-null return, even-tick altar cadence, nearest-player ordering, moveWithinOriginalParty and final native canInteractWithEntity plus hasLineOfSight assertions remain unchanged.",
+    "Native boss/altar bodies, native protection/window, combat10000/400, outer16000/240s, original pickup4000 and all custody assertions are unchanged.",
+    "No production, workflow, profile filter or cleanup changes; additional bounded log counters are observation-only."
+  ],
+  "expected_count_review": {
+    "arithmetic": "27 original + 363 grid - 3 shared centers = 387 distinct positions",
+    "applicability": "Exact387 is checked only when the complete original+fallback search is empty; the unexpanded successful27 path produces no empty-search receipt.",
+    "negative_controls": "Old27,388, negative and boolean values, missing or extra keys, nonclosing rejection sums, invented clear positions, original identity/window/budget violations are rejected.",
+    "limits": "These are parser controls, not physics simulation. Their synthetic counts are labelled as parser inputs. Source enumeration and recorded-coordinate arithmetic were reviewed separately; collision/ray/attack requires native evidence.",
+    "observational_counters": "Expanded searches/selections are not verifier acceptance criteria and cannot replace original death/drop/custody/native XML checks.",
+    "historical_receipts": "Old source-specific empty-search27 receipts are not reinterpreted with this new source-specific387 verifier; original failed5a evidence remains preserved."
+  },
+  "concrete_issues": [],
+  "verification_receipt": "receipt.json",
+  "verifier_tests": 14,
+  "result": "pass",
+  "source_hashes_before_after": "3274 addon Java/JSON/TOML plus4 verifier/build files, identical; reviewed diff identical",
+  "native_validation": "pending separately under root ownership"
+}

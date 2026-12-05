@@ -1,0 +1,149 @@
+{
+  "base_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "baseline_fixture": {
+    "path": "fixture-baseline-598e267.java",
+    "repository_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java",
+    "sha256": "0aec2609611a426f3ec5b9b54163d04c252f22e48023f63d78061f61e6530b7c"
+  },
+  "native_case": "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+  "command_for_both_controls": [
+    "python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    "-PgameTestFilter=.*exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload.*",
+    ":runGameTestServer"
+  ],
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "game_heap_mib": 1280,
+  "gradle_heap_mib": 512,
+  "source_custody": "The original source files, results, and logs remain outside the repository. Retained XML, receipts, and fixture snapshots are byte-for-byte copies. Gzip logs are lossless; raw byte lengths and SHA256 digests are listed per file.",
+  "runs": {
+    "original-fixed-target": {
+      "purpose": "Expected diagnostic failure under forced native fallback; not acceptance",
+      "exit_code": 1,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "fixture_sha256": "a464abeb2d5e78d6c40683d863e1ba5b961c9eec50a41695af9a8e26ed398959",
+      "all_dimensions_saved": true,
+      "files": [
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/original-fixed-target/gametest-results.xml",
+          "retained": "original-fixed-target/gametest-results.xml",
+          "source_bytes": 1284,
+          "source_sha256": "8708f0c1e5e376e558f428171526f7294becaf7c1960ce8db00205a8db83183b",
+          "stored_bytes": 1284,
+          "stored_sha256": "8708f0c1e5e376e558f428171526f7294becaf7c1960ce8db00205a8db83183b",
+          "encoding": "unmodified bytes"
+        },
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/original-fixed-target/receipt.json",
+          "retained": "original-fixed-target/receipt.json",
+          "source_bytes": 2557,
+          "source_sha256": "a4ada01c1bd117b95dbf3ff7cf95a3543a4be47b0c1ae372c0aacd173adb6786",
+          "stored_bytes": 2557,
+          "stored_sha256": "a4ada01c1bd117b95dbf3ff7cf95a3543a4be47b0c1ae372c0aacd173adb6786",
+          "encoding": "unmodified bytes"
+        },
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/original-fixed-target/original-fixed-target.java",
+          "retained": "original-fixed-target/original-fixed-target.java",
+          "source_bytes": 16988,
+          "source_sha256": "a464abeb2d5e78d6c40683d863e1ba5b961c9eec50a41695af9a8e26ed398959",
+          "stored_bytes": 16988,
+          "stored_sha256": "a464abeb2d5e78d6c40683d863e1ba5b961c9eec50a41695af9a8e26ed398959",
+          "encoding": "unmodified bytes"
+        },
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/original-fixed-target/runtime.log",
+          "retained": "original-fixed-target/runtime.log.gz",
+          "source_bytes": 87271,
+          "source_sha256": "7877b2c8d602e016f651ed82b024fcd08eca6c20c22c21f11f65ef585c3df942",
+          "stored_bytes": 12643,
+          "stored_sha256": "bf064537709a3d75a4c35682aa658d25aa2050919e024154eda921229ef066e8",
+          "encoding": "gzip, unmodified decompressed bytes"
+        },
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/original-fixed-target/latest.log",
+          "retained": "original-fixed-target/latest.log.gz",
+          "source_bytes": 85408,
+          "source_sha256": "28d67e3380b3b56ee0010766ed6ccf8a3e2c09aef6f2f251cab0fa81833f0e1e",
+          "stored_bytes": 11892,
+          "stored_sha256": "b70e98f8eb1a2e55174a5b68c49ade97ed76cfd3d97bb2dea749b377e6712753",
+          "encoding": "gzip, unmodified decompressed bytes"
+        }
+      ]
+    },
+    "corrected": {
+      "purpose": "Focused local corrected positive; not full hosted acceptance",
+      "exit_code": 0,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "fixture_sha256": "53c7a986235cf0b247c3d8150707bf87c6f1422f5ea639f06af2d479d43151f3",
+      "all_dimensions_saved": true,
+      "files": [
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/corrected/gametest-results.xml",
+          "retained": "corrected/gametest-results.xml",
+          "source_bytes": 294,
+          "source_sha256": "b568d712d1cb3494b61199a45728052b7699f008c30de72e70d6f50439440f75",
+          "stored_bytes": 294,
+          "stored_sha256": "b568d712d1cb3494b61199a45728052b7699f008c30de72e70d6f50439440f75",
+          "encoding": "unmodified bytes"
+        },
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/corrected/receipt.json",
+          "retained": "corrected/receipt.json",
+          "source_bytes": 2692,
+          "source_sha256": "b8e08a4d5927e6f42e6ca7edbf7241561ca9bae93db47a91f3482b1ecc4f94a1",
+          "stored_bytes": 2692,
+          "stored_sha256": "b8e08a4d5927e6f42e6ca7edbf7241561ca9bae93db47a91f3482b1ecc4f94a1",
+          "encoding": "unmodified bytes"
+        },
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/corrected/corrected-fixture.java",
+          "retained": "corrected/corrected-fixture.java",
+          "source_bytes": 18327,
+          "source_sha256": "53c7a986235cf0b247c3d8150707bf87c6f1422f5ea639f06af2d479d43151f3",
+          "stored_bytes": 18327,
+          "stored_sha256": "53c7a986235cf0b247c3d8150707bf87c6f1422f5ea639f06af2d479d43151f3",
+          "encoding": "unmodified bytes"
+        },
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/corrected/runtime.log",
+          "retained": "corrected/runtime.log.gz",
+          "source_bytes": 64217,
+          "source_sha256": "d69167ac656c2832063c710ed26f49e187dc3280cf307fe5c368ae2550340ace",
+          "stored_bytes": 10849,
+          "stored_sha256": "3e2ea6dd9bae2a3429d5c341916f73fe540dbe26c1f5b8a5e091d9439bac1936",
+          "encoding": "gzip, unmodified decompressed bytes"
+        },
+        {
+          "source": "/workspace/scratch/2c3b3619963b/exceptional-objective-fallback/corrected/latest.log",
+          "retained": "corrected/latest.log.gz",
+          "source_bytes": 68013,
+          "source_sha256": "0645daee1083b231802b2560e330024742285150ce861daadeb62015f61fb4ca",
+          "stored_bytes": 10517,
+          "stored_sha256": "87ae887c9297dab2b826daf662bd38430f551eb8b560a4d70af1dbe09f50aff5",
+          "encoding": "gzip, unmodified decompressed bytes"
+        }
+      ]
+    }
+  },
+  "original_assertion_scope": {
+    "timeout_ticks": 12000,
+    "actual_native_movement_squared_minimum_exclusive": 4,
+    "stored_closest_distance_improvement_squared_minimum_exclusive": 4,
+    "post_completion_observation_ticks": 25,
+    "retained": "Original admitted champion and independent campaign; first real lethal attack cancellation without objective completion or casualty; later real native death completes exact objective and records one casualty; population/champion/supply conservation; exact native SavedData roundtrip; subsequent immutable completion and bounded history."
+  },
+  "limitations": [
+    "The negative control is intentionally failed evidence and must not be counted as acceptance.",
+    "The hosted original XML lacks admission coordinates; this control proves a fixture defect that produces the same assertion, not the exact geometry of that original hosted execution.",
+    "These are focused local runs; full hosted acceptance is separate."
+  ]
+}

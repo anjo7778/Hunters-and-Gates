@@ -1,0 +1,97 @@
+{
+  "source_archive": "/workspace/scratch/2c3b3619963b/story-completion/addon/build/moddev/artifacts/neoforge-21.1.259-sources.jar",
+  "source_archive_sha256": "f16c7ad13cd51c9b124f32af783ab3443d8ca05e9a2db6cceac7c797230c1af6",
+  "members": [
+    {
+      "member": "net/minecraft/server/level/ServerLevel.java",
+      "member_sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+      "sections": [
+        {
+          "needle": "public boolean addFreshEntity(",
+          "first_line": 893,
+          "source": "    public boolean addFreshEntity(Entity p_8837_) {\n        return this.addEntity(p_8837_);\n    }\n\n    public boolean addWithUUID(Entity p_8848_) {\n        return this.addEntity(p_8848_);\n    }\n\n    public void addDuringTeleport(Entity p_143335_) {\n        if (p_143335_ instanceof ServerPlayer serverplayer) {\n            this.addPlayer(serverplayer);\n        } else {"
+        },
+        {
+          "needle": "private boolean addEntity(",
+          "first_line": 930,
+          "source": "    private boolean addEntity(Entity p_8873_) {\n        if (p_8873_.isRemoved()) {\n            LOGGER.warn(\"Tried to add entity {} but it was marked as removed already\", EntityType.getKey(p_8873_.getType()));\n            return false;\n        } else {\n            if (this.entityManager.addNewEntity(p_8873_)) {\n                p_8873_.onAddedToLevel();\n                return true;\n            } else {\n                return false;\n            }\n        }\n    }\n\n    public boolean tryAddFreshEntityWithPassengers(Entity p_8861_) {\n        if (p_8861_.getSelfAndPassengers().map(Entity::getUUID).anyMatch(this.entityManager::isLoaded)) {\n            return false;"
+        }
+      ]
+    },
+    {
+      "member": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "member_sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+      "sections": [
+        {
+          "needle": "public boolean addNewEntity(",
+          "first_line": 70,
+          "source": "    public boolean addNewEntity(T p_157534_) {\n        return this.addEntity(p_157534_, false);\n    }\n\n    public boolean addNewEntityWithoutEvent(T entity) {\n        return this.addEntityWithoutEvent(entity, false);\n    }\n\n    private boolean addEntity(T p_157539_, boolean p_157540_) {\n        if (p_157539_ instanceof Entity entity && net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.EntityJoinLevelEvent(entity, entity.level(), p_157540_)).isCanceled()) return false;\n        return addEntityWithoutEvent(p_157539_, p_157540_);\n    }\n\n    private boolean addEntityWithoutEvent(T p_157539_, boolean p_157540_) {\n        if (!this.addEntityUuid(p_157539_)) {\n            return false;\n        } else {\n            long i = SectionPos.asLong(p_157539_.blockPosition());\n            EntitySection<T> entitysection = this.sectionStorage.getOrCreateSection(i);\n            entitysection.add(p_157539_);"
+        },
+        {
+          "needle": "private boolean processChunkUnload(",
+          "first_line": 224,
+          "source": "    private boolean processChunkUnload(long p_157569_) {\n        boolean flag = this.storeChunkSections(p_157569_, p_157595_ -> p_157595_.getPassengersAndSelf().forEach(this::unloadEntity));\n        if (!flag) {\n            return false;\n        } else {\n            this.chunkLoadStatuses.remove(p_157569_);\n            return true;\n        }\n    }\n\n    private void unloadEntity(EntityAccess p_157586_) {\n        p_157586_.setRemoved(Entity.RemovalReason.UNLOADED_TO_CHUNK);\n        p_157586_.setLevelCallback(EntityInLevelCallback.NULL);\n    }\n\n    private void processUnloads() {\n        this.chunksToUnload.removeIf(p_157584_ -> this.chunkVisibility.get(p_157584_) != Visibility.HIDDEN ? true : this.processChunkUnload(p_157584_));\n    }\n\n    private void processPendingLoads() {\n        ChunkEntities<T> chunkentities;\n        while ((chunkentities = this.loadingInbox.poll()) != null) {\n            chunkentities.getEntities().forEach(p_157593_ -> {\n                this.addEntity(p_157593_, true);\n                if (p_157593_ instanceof Entity entity) entity.onAddedToLevel();\n            });\n            this.chunkLoadStatuses.put(chunkentities.getPos().toLong(), PersistentEntitySectionManager.ChunkLoadStatus.LOADED);\n        }\n    }\n\n    public void tick() {\n        this.processPendingLoads();"
+        }
+      ]
+    },
+    {
+      "member": "net/minecraft/world/entity/EntityType.java",
+      "member_sha256": "a41c8270be7f5e14592181cba8cf135b9a2a8441b9e3badc859b60b9d35bb3f8",
+      "sections": [
+        {
+          "needle": "private static Optional<Entity> loadStaticEntity(",
+          "first_line": 1178,
+          "source": "    private static Optional<Entity> loadStaticEntity(CompoundTag p_20670_, Level p_20671_) {\n        try {\n            return create(p_20670_, p_20671_);\n        } catch (RuntimeException runtimeexception) {\n            LOGGER.warn(\"Exception loading entity: \", (Throwable)runtimeexception);\n            return Optional.empty();\n        }\n    }\n\n    public int clientTrackingRange() {\n        return trackingRangeSupplier.applyAsInt(this);\n    }\n    private int defaultTrackingRangeSupplier() {\n        return this.clientTrackingRange;\n    }\n\n    public int updateInterval() {\n        return updateIntervalSupplier.applyAsInt(this);\n    }\n    private int defaultUpdateIntervalSupplier() {"
+        },
+        {
+          "needle": "public static Entity loadEntityRecursive(",
+          "first_line": 1133,
+          "source": "    public static Entity loadEntityRecursive(CompoundTag p_20646_, Level p_20647_, Function<Entity, Entity> p_20648_) {\n        return loadStaticEntity(p_20646_, p_20647_).map(p_20648_).map(p_185995_ -> {\n            if (p_20646_.contains(\"Passengers\", 9)) {\n                ListTag listtag = p_20646_.getList(\"Passengers\", 10);\n\n                for (int i = 0; i < listtag.size(); i++) {\n                    Entity entity = loadEntityRecursive(listtag.getCompound(i), p_20647_, p_20648_);\n                    if (entity != null) {\n                        entity.startRiding(p_185995_, true);\n                    }\n                }\n            }\n\n            return (Entity)p_185995_;\n        }).orElse(null);\n    }\n\n    public static Stream<Entity> loadEntitiesRecursive(final List<? extends Tag> p_147046_, final Level p_147047_) {\n        final Spliterator<? extends Tag> spliterator = p_147046_.spliterator();\n        return StreamSupport.stream(new Spliterator<Entity>() {"
+        },
+        {
+          "needle": "public static Optional<Entity> create(CompoundTag",
+          "first_line": 1100,
+          "source": "    public static Optional<Entity> create(CompoundTag p_20643_, Level p_20644_) {\n        return Util.ifElse(\n            by(p_20643_).map(p_185998_ -> p_185998_.create(p_20644_)),\n            p_185990_ -> p_185990_.load(p_20643_),\n            () -> LOGGER.warn(\"Skipping Entity with id {}\", p_20643_.getString(\"id\"))\n        );\n    }\n\n    public AABB getSpawnAABB(double p_338403_, double p_338190_, double p_338227_) {\n        float f = this.spawnDimensionsScale * this.getWidth() / 2.0F;\n        float f1 = this.spawnDimensionsScale * this.getHeight();\n        return new AABB(p_338403_ - (double)f, p_338190_, p_338227_ - (double)f, p_338403_ + (double)f, p_338190_ + (double)f1, p_338227_ + (double)f);"
+        }
+      ]
+    },
+    {
+      "member": "net/minecraft/world/entity/Entity.java",
+      "member_sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+      "sections": [
+        {
+          "needle": "if (p_20259_.hasUUID(\"UUID\"))",
+          "first_line": 1777,
+          "source": "            if (p_20259_.hasUUID(\"UUID\")) {\n                this.uuid = p_20259_.getUUID(\"UUID\");\n                this.stringUUID = this.uuid.toString();\n            }\n"
+        },
+        {
+          "needle": "if (p_20259_.contains(\"NeoForgeData\", 10))",
+          "first_line": 1803,
+          "source": "                if (p_20259_.contains(\"NeoForgeData\", 10)) persistentData = p_20259_.getCompound(\"NeoForgeData\");\n                if (p_20259_.contains(ATTACHMENTS_NBT_KEY, net.minecraft.nbt.Tag.TAG_COMPOUND)) deserializeAttachments(registryAccess(), p_20259_.getCompound(ATTACHMENTS_NBT_KEY));"
+        }
+      ]
+    },
+    {
+      "member": "net/neoforged/neoforge/event/entity/EntityJoinLevelEvent.java",
+      "member_sha256": "63f3a66ce430bc4ca49ae03190733f95baad7387a85c5417450d9947acca929f",
+      "sections": [
+        {
+          "needle": "public class EntityJoinLevelEvent",
+          "first_line": 30,
+          "source": "public class EntityJoinLevelEvent extends EntityEvent implements ICancellableEvent {\n    private final Level level;\n    private final boolean loadedFromDisk;\n\n    public EntityJoinLevelEvent(Entity entity, Level level) {\n        this(entity, level, false);\n    }\n\n    public EntityJoinLevelEvent(Entity entity, Level level, boolean loadedFromDisk) {\n        super(entity);\n        this.level = level;\n        this.loadedFromDisk = loadedFromDisk;\n    }\n\n    /**\n     * {@return the level that the entity is set to join}\n     */\n    public Level getLevel() {\n        return level;\n    }\n\n    /**\n     * @return {@code true} if the entity was loaded from disk, {@code false} otherwise.\n     *         On the {@linkplain LogicalSide#CLIENT logical client}, this will always return {@code false}.\n     */\n    public boolean loadedFromDisk() {\n        return loadedFromDisk;\n    }\n}"
+        }
+      ]
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "member_sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+      "sections": [
+        {
+          "needle": "loadEntities(ChunkPos",
+          "first_line": 42,
+          "source": "    public CompletableFuture<ChunkEntities<Entity>> loadEntities(ChunkPos p_156551_) {\n        if (this.emptyChunks.contains(p_156551_.toLong())) {\n            return CompletableFuture.completedFuture(emptyChunk(p_156551_));\n        } else {\n            CompletableFuture<Optional<CompoundTag>> completablefuture = this.simpleRegionStorage.read(p_156551_);\n            this.reportLoadFailureIfPresent(completablefuture, p_156551_);\n            return completablefuture.thenApplyAsync(p_351988_ -> {\n                if (p_351988_.isEmpty()) {\n                    this.emptyChunks.add(p_156551_.toLong());\n                    return emptyChunk(p_156551_);\n                } else {\n                    try {\n                        ChunkPos chunkpos = readChunkPos(p_351988_.get());\n                        if (!Objects.equals(p_156551_, chunkpos)) {\n                            LOGGER.error(\"Chunk file at {} is in the wrong location. (Expected {}, got {})\", p_156551_, p_156551_, chunkpos);\n                            this.level.getServer().reportMisplacedChunk(chunkpos, p_156551_, this.simpleRegionStorage.storageInfo());\n                        }\n                    } catch (Exception exception) {\n                        LOGGER.warn(\"Failed to parse chunk {} position info\", p_156551_, exception);\n                        this.level.getServer().reportChunkLoadFailure(exception, this.simpleRegionStorage.storageInfo(), p_156551_);\n                    }\n\n                    CompoundTag compoundtag = this.simpleRegionStorage.upgradeChunkTag(p_351988_.get(), -1);\n                    ListTag listtag = compoundtag.getList(\"Entities\", 10);\n                    List<Entity> list = EntityType.loadEntitiesRecursive(listtag, this.level).collect(ImmutableList.toImmutableList());\n                    return new ChunkEntities<>(p_156551_, list);\n                }\n            }, this.entityDeserializerQueue::tell);\n        }\n    }"
+        }
+      ]
+    }
+  ]
+}

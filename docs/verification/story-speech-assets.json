@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "clips": 65,
+  "duration_seconds": 397.642,
+  "script_sha256": "7b4479bd2c02f11cd5aaf21f8d8372f5eaf90c4a405b2bbe2325f36711c044dd",
+  "manifest_sha256": "22900980957d58cd1669a3f2e40ca5d908cd5597e88f7d211b953f8eaf533cf6",
+  "scope": "Actual Vorbis decode, exact text/resource/hash coverage, duration, non-silence and clipping checks; not a human listening review"
+}

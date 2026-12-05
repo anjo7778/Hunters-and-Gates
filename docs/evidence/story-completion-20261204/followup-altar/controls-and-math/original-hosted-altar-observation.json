@@ -1,0 +1,112 @@
+{
+  "altar_loaded": true,
+  "player_eye_height": 1.62,
+  "player_pose": "STANDING",
+  "altar_bounds": [
+    3970.850000023842,
+    97.0,
+    4079.850000023842,
+    3972.149999976158,
+    99.20000004768372,
+    4081.149999976158
+  ],
+  "npc_eye_height": 1.53,
+  "native_window_ticks_left": 0,
+  "lair_min": [
+    3958,
+    96,
+    4048
+  ],
+  "player": "[UUID]",
+  "player_position": [
+    3980.3,
+    97.75,
+    4076.3
+  ],
+  "original_altar": true,
+  "instance": "[UUID]",
+  "npc_body": "[UUID]",
+  "elapsed_ticks": 2478,
+  "npc_position": [
+    3980.3065262392415,
+    97.0,
+    4077.1595251467043
+  ],
+  "player_bounds": [
+    3979.9999999880793,
+    97.75,
+    4075.9999999880793,
+    3980.600000011921,
+    99.54999995231628,
+    4076.600000011921
+  ],
+  "altar_removed": false,
+  "npc_body_loaded": true,
+  "player_eye": [
+    3980.3,
+    99.37000000476837,
+    4076.3
+  ],
+  "altar": "[UUID]",
+  "candidates": {
+    "outside_room": 27,
+    "positions": 27,
+    "outside_eye_reach": 0,
+    "player_collision": 0,
+    "eye_ray_blocked": 0,
+    "clear": 0
+  },
+  "boss_position": [
+    3979.6526246306953,
+    98.0,
+    4074.247530151155
+  ],
+  "altar_position": [
+    3971.5,
+    97.0,
+    4080.5
+  ],
+  "boss_eye": [
+    3979.6526246306953,
+    103.67334270477295,
+    4074.247530151155
+  ],
+  "altar_count": 3,
+  "boss_alive": true,
+  "altar_index": 0,
+  "altar_eye": [
+    3971.5,
+    97.0,
+    4080.5
+  ],
+  "npc_bounds": [
+    3980.0065262273206,
+    97.0,
+    4076.8595251347833,
+    3980.6065262511624,
+    98.79999995231628,
+    4077.459525158625
+  ],
+  "lair_max": [
+    3988,
+    109,
+    4078
+  ],
+  "boss": "[UUID]",
+  "npc_eye": [
+    3980.3065262392415,
+    98.52999997138977,
+    4077.1595251467043
+  ],
+  "altar_open": false,
+  "boss_bounds": [
+    3977.586701655155,
+    98.0,
+    4072.1816071756148,
+    3981.7185476062355,
+    104.67452049255371,
+    4076.313453126695
+  ],
+  "combat_elapsed_ticks": 2361,
+  "boss_no_ai": false
+}

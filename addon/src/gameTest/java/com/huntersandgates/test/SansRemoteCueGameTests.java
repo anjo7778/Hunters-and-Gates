@@ -25,7 +25,15 @@ public final class SansRemoteCueGameTests {
         var f=FormationGameTests.prepare(h,PowerMastery.MASTER);var viewer=TestHunters.opposing(h);var target=FormationGameTests.enemy(h);
         var forced=new HashSet<Long>();
         var terrain=new HashMap<net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState>();
-        Runnable close=()->{PowerCombat.clear(f.player);target.discard();viewer.close();f.close();terrain.forEach((pos,state)->h.getLevel().setBlock(pos,state,2));terrain.clear();for(long key:forced)h.getLevel().setChunkForced(net.minecraft.world.level.ChunkPos.getX(key),net.minecraft.world.level.ChunkPos.getZ(key),false);};
+        var observed=new ArrayList<SansRemoteCues.Snapshot>();
+        boolean[] closed={false};
+        Runnable close=()->{if(closed[0])return;closed[0]=true;PowerCombat.clear(f.player);target.discard();viewer.close();f.close();terrain.forEach((pos,state)->h.getLevel().setBlock(pos,state,2));terrain.clear();for(long key:forced)h.getLevel().setChunkForced(net.minecraft.world.level.ChunkPos.getX(key),net.minecraft.world.level.ChunkPos.getZ(key),false);};
+        h.testInfo.addListener(new GameTestListener(){
+            public void testStructureLoaded(GameTestInfo info){}
+            public void testPassed(GameTestInfo info,GameTestRunner runner){close.run();}
+            public void testFailed(GameTestInfo info,GameTestRunner runner){close.run();}
+            public void testAddedForRerun(GameTestInfo old,GameTestInfo next,GameTestRunner runner){close.run();}
+        });
         try {
             f.state().Level=81;f.state().prevLevel=81;PowerProfiles.ensureAwakening(f.player);
             f.state().Mana=HunterMana.maximum(f.player);f.state().MP=f.state().Mana;
@@ -49,27 +57,69 @@ public final class SansRemoteCueGameTests {
             var source=h.getLevel().getEntitiesOfClass(PowerConstructEntity.class,f.player.getBoundingBox().inflate(8),e->e.ownedBy(f.player)&&e.kind()==PowerConstructEntity.BLASTER).getFirst();
             viewer.player.setPos(source.muzzlePosition().add(0,-1,110));
             h.assertTrue(HunterMana.current(f.player)<before&&source.renderAdmitted(),"The exact source is actually paid before any cue is emitted");
-            h.runAfterDelay(2,()->{try{
+            long castTick=h.getTick();
+            long[] warningTick={-1},departedTick={-1};
+            Vec3[] warnedPosition={null};
+            h.onEachTick(()->{if(closed[0])return;try{
                 var packets=receive(h,viewer,source.getUUID());
-                h.assertTrue(!packets.isEmpty(),"A remote native listener receives real server-authored warning packets; source="+source.renderAdmitted()+"/"+source.visualAge()
-                        +", nativeAudience="+h.getLevel().players().contains(viewer.player)+", clippedPreview="+SansRemoteCues.blaster(source,source.muzzlePosition(),source.visualDirection(),0,256,source.visualAge(),source.chargeTicks(),2,1.5).previewLength());
-                var frame=packets.getLast();var node=frame.nodes().getFirst();
-                h.assertTrue(frame.world().equals(h.getLevel().dimension().location())&&frame.owner().equals(f.player.getUUID())
-                        &&node.origin().distanceToSqr(source.muzzlePosition())<.0001&&node.length()==0&&node.previewLength()>110
-                        &&node.profile()==SansBlasterProfiles.Profile.TITAN.ordinal(),"Registered codec preserves actual source/world/owner, paid profile and clipped charging geometry");
-                h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"A newly arriving remote warning cannot authorize an immediate unseen hit");
-            }catch(RuntimeException|Error error){close.run();throw error;}});
-            h.runAfterDelay(7,()->{try{
-                h.assertTrue(SansRemoteCues.canAffect(source,viewer.player,0),"The still-live native paid source has a fresh warning older than four ticks");
-                viewer.player.setPos(f.player.position().add(0,0,-240));receive(h,viewer,source.getUUID());
-            }catch(RuntimeException|Error error){close.run();throw error;}});
-            h.runAfterDelay(18,()->{try{
-                h.assertTrue(receive(h,viewer,source.getUUID()).isEmpty(),"A distant viewer outside the actual clipped ray receives no fresh snapshots");
-                h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"Remote eligibility expires after eight ticks without an actual audience refresh");
-                PowerCombat.clear(f.player);h.assertTrue(source.isRemoved()&&!SansRemoteCues.canAffect(source,viewer.player,0),"Native cleanup retires the source and all future cue eligibility");
-                close.run();h.succeed();
+                observed.addAll(packets);
+                long now=h.getLevel().getGameTime();
+                h.assertTrue(source.renderAdmitted(),"The original paid source remains live throughout warning, admission and expiry; "+cueObservation(h,viewer,source,observed));
+                if(warningTick[0]<0){
+                    if(packets.isEmpty()){
+                        h.assertTrue(h.getTick()-castTick<2,"A remote native listener receives its first real warning within the original two-tick bound; "
+                                +cueObservation(h,viewer,source,observed));
+                        return;
+                    }
+                    var frame=packets.getFirst();var node=frame.nodes().getFirst();
+                    h.assertTrue(frame.world().equals(h.getLevel().dimension().location())&&frame.owner().equals(f.player.getUUID())
+                            &&node.origin().distanceToSqr(source.muzzlePosition())<.0001&&node.length()==0&&node.previewLength()>110
+                            &&node.profile()==SansBlasterProfiles.Profile.TITAN.ordinal(),"Registered codec preserves actual source/world/owner, paid profile and clipped charging geometry");
+                    // The native profile can turn while charging. Arrange this observer
+                    // inside the actual delivered ray, rather than assuming a +Z ray.
+                    warnedPosition[0]=node.origin().add(node.direction().scale(110)).add(0,-1,0);
+                    viewer.player.setPos(warnedPosition[0]);
+                    h.assertTrue(PowerCombat.isLoadedAndUnobstructed(h.getLevel(),viewer.player,viewer.player.getBoundingBox())
+                                    &&viewer.player.getBoundingBox().inflate(.7*node.width()).clip(node.origin(),node.previewEnd()).isPresent()
+                                    &&!SansRemoteCues.ordinaryDistanceVisible(source,viewer.player.getEyePosition()),
+                            "The real remote observer stands in the delivered warning volume beyond ordinary rendering, in loaded clear space");
+                    warningTick[0]=frame.tick();
+                    h.assertTrue(now>=warningTick[0]&&now-warningTick[0]<SansRemoteCues.REFRESH,
+                            "The first received warning is genuinely newer than the four-tick admission threshold");
+                    h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"A newly arriving remote warning cannot authorize an immediate unseen hit even inside its actual ray");
+                }else if(departedTick[0]<0){
+                    h.assertTrue(viewer.player.position().distanceToSqr(warnedPosition[0])<.0001,"The observer remains in the original delivered warning volume");
+                    // Observe the original packet's authoritative world clock. Never
+                    // wait for canAffect itself or manufacture a warning/refresh.
+                    if(now-warningTick[0]<SansRemoteCues.REFRESH){
+                        h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"Every actual pre-threshold tick remains protected");
+                        return;
+                    }
+                    h.assertTrue(now-warningTick[0]==SansRemoteCues.REFRESH,"Eligibility is checked at the original four-world-tick threshold, without extending its grace period");
+                    h.assertTrue(SansRemoteCues.canAffect(source,viewer.player,0),"The still-live native paid source admits the actually warned volume after four real ticks; "
+                            +cueObservation(h,viewer,source,observed));
+                    var first=observed.getFirst().nodes().getFirst();
+                    viewer.player.setPos(first.origin().subtract(first.direction().scale(240)));
+                    h.assertTrue(!SansRemoteCues.near(viewer.player.getEyePosition(),observed.getLast().nodes()),"The observer really leaves the current finite cue audience");
+                    departedTick[0]=now;
+                }else{
+                    h.assertTrue(packets.isEmpty(),"A distant viewer outside the actual clipped ray receives no fresh snapshots");
+                    if(now-departedTick[0]<=SansRemoteCues.EXPIRES)return;
+                    h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"Remote eligibility expires after eight ticks without an actual audience refresh");
+                    PowerCombat.clear(f.player);h.assertTrue(source.isRemoved()&&!SansRemoteCues.canAffect(source,viewer.player,0),"Native cleanup retires the source and all future cue eligibility");
+                    close.run();h.succeed();
+                }
             }catch(RuntimeException|Error error){close.run();throw error;}});
         }catch(RuntimeException|Error error){close.run();throw error;}
+    }
+    private static String cueObservation(GameTestHelper h,TestHunters viewer,PowerConstructEntity source,List<SansRemoteCues.Snapshot> observed){
+        var frames=observed.stream().map(frame->"tick="+frame.tick()+", nodes="+frame.nodes().stream().map(node->{
+            var volume=viewer.player.getBoundingBox().inflate(.7*node.width());
+            return "age="+node.age()+", epoch="+(frame.tick()-node.age())+", origin="+node.origin()+", direction="+node.direction()
+                    +", preview="+node.previewLength()+", warned="+(volume.contains(node.origin())||volume.clip(node.origin(),node.previewEnd()).isPresent());
+        }).toList()).toList();
+        return "now="+h.getLevel().getGameTime()+", sourceAge="+source.visualAge()+", admitted="+source.renderAdmitted()
+                +", viewer="+viewer.player.position()+", bounds="+viewer.player.getBoundingBox()+", actualFrames="+frames;
     }
     @GameTest(template="formation_arena",batch="sans_remote_cue",setupTicks=4,timeoutTicks=60)
     public static void remoteCuesRespectActualGasterNinetySixBlockRendererBoundary(GameTestHelper h){

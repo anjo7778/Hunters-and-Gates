@@ -1,0 +1,534 @@
+{
+  "README.md": {
+    "bytes": 6751,
+    "sha256": "8b631ddcc4758fb4ec477d1248ae534f81dc74bd740f95a2535249c7a3e3479d"
+  },
+  "bundle-verification.json": {
+    "bytes": 734,
+    "sha256": "d278f10d9994fd370cc5f7d72e641beab20ce7e830c2285497f3455caafaa9db"
+  },
+  "controls-and-math/after-source-hashes.json.gz": {
+    "bytes": 145236,
+    "sha256": "4afd743ad824ef817935a0138fb2aef72fe069db611ffe04db09a84da80e5703"
+  },
+  "controls-and-math/before-source-hashes.json.gz": {
+    "bytes": 145236,
+    "sha256": "4afd743ad824ef817935a0138fb2aef72fe069db611ffe04db09a84da80e5703"
+  },
+  "controls-and-math/candidate-arithmetic.json": {
+    "bytes": 479,
+    "sha256": "b96a55547579a48455c43f28181e16476d96ffcd4e0c777453df752486f2ec07"
+  },
+  "controls-and-math/original-hosted-altar-observation.json": {
+    "bytes": 1954,
+    "sha256": "d44762e6a99b006f2fb439c55aa73436e70f54b7ebc350bd34b43610a3c08f1e"
+  },
+  "controls-and-math/receipt.json": {
+    "bytes": 2269,
+    "sha256": "56c29f2ce4d791bba9499381b7bb91e9474ff036d74ebf84a5cbb5c3025fe1ca"
+  },
+  "controls-and-math/recorded-coordinate-proof.json": {
+    "bytes": 3792,
+    "sha256": "ec8eada7e913694d4f6fde4c5a6c5ce6605e6d7af11fcede0dcb1416eed06adc"
+  },
+  "controls-and-math/recorded-coordinate-proof.py": {
+    "bytes": 3468,
+    "sha256": "c065068b3c416da87e695540b7080f90eb328ce260045979aa059ae710fca3f7"
+  },
+  "controls-and-math/review.json": {
+    "bytes": 2582,
+    "sha256": "598429f5bf3b9bba7ad00c9bcc43c165e7e1e21bc81b83dd3579e8edf9bf0ed0"
+  },
+  "controls-and-math/reviewed.patch": {
+    "bytes": 12903,
+    "sha256": "5321f518f810441277428c543a9c946a3f830adc8df3aed7d230fdc4972bbe2c"
+  },
+  "controls-and-math/sha256.json": {
+    "bytes": 1365,
+    "sha256": "9b0d5a60c37f01b64ea28793ede5c44157958f3732e98b30dafdc7be2e9f03dc"
+  },
+  "controls-and-math/verifier-controls.log": {
+    "bytes": 2673,
+    "sha256": "6bbaffca3594d3b0ad0753ef553d660241de8a46e1388059980e0a85c81657b4"
+  },
+  "final-source/current-source.patch": {
+    "bytes": 25609,
+    "sha256": "7793bf0e3e7ff85f7651b59e4d21fb942378aa82efcbc6bd165f9a23a02fe0b4"
+  },
+  "final-source/independent-strict-verification.json": {
+    "bytes": 8983,
+    "sha256": "5391b66b2ec68306de05483e98fd3468baa656bf118bdb054ac55ddc51763be3"
+  },
+  "final-source/snapshot/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+    "bytes": 65397,
+    "sha256": "6a9a6dad87c94d7109abc027dd8f0383333fcfa7b368d3d8f8c0b6d9f28ba43a"
+  },
+  "final-source/snapshot/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+    "bytes": 92336,
+    "sha256": "98cd6db606742529308d14422290e6412dab06e896ed44942a74b4efaff437e0"
+  },
+  "final-source/snapshot/tests/test_npc_aegis_evidence.py": {
+    "bytes": 27793,
+    "sha256": "389ce9b84db7123ae871005603cd65a55516db6d18751e84eab263a8a53bf99a"
+  },
+  "final-source/snapshot/tools/verify_god_acquisition.py": {
+    "bytes": 15558,
+    "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f"
+  },
+  "final-source/snapshot/tools/verify_npc_aegis_acquisition.py": {
+    "bytes": 24048,
+    "sha256": "c1a7cb8430362cbfc7723ebe77ba6e8dfd44e6cb31fc154daa5b8bd6d68e810d"
+  },
+  "final-source/source-provenance.json": {
+    "bytes": 1233,
+    "sha256": "a19af39bd71288d626b0821b9fbb5fe4da889caefec58ef9f99525f74bd9ddf2"
+  },
+  "hosted-pr-5a-failure/artifact-public-metadata.json": {
+    "bytes": 1839,
+    "sha256": "c920fabb803b46486be8f603d424e3bc0d7b3a099019209d8b8b125903a237fa"
+  },
+  "hosted-pr-5a-failure/build-verification.json": {
+    "bytes": 3043,
+    "sha256": "59ed54f80c2a06d1adb222322496fdb5cace947f5ba8e171a64d091af8aabd05"
+  },
+  "hosted-pr-5a-failure/causal-review/NativeSocietyNpcAegisAcquisitionGameTests-5a75eacf.java": {
+    "bytes": 89681,
+    "sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7"
+  },
+  "hosted-pr-5a-failure/causal-review/analysis.json": {
+    "bytes": 8204,
+    "sha256": "4a163e753991433750f533602c06feeb05cbae81ee77a7219d25ea87228b2c1a"
+  },
+  "hosted-pr-5a-failure/causal-review/first-altar-observation.json": {
+    "bytes": 1954,
+    "sha256": "d44762e6a99b006f2fb439c55aa73436e70f54b7ebc350bd34b43610a3c08f1e"
+  },
+  "hosted-pr-5a-failure/causal-review/timeline.json": {
+    "bytes": 7105,
+    "sha256": "09080f30c5aeb30aae275e6a80d188eaa96f018729d7f91b3d926aef1f8c3978"
+  },
+  "hosted-pr-5a-failure/native/diagnostics.json": {
+    "bytes": 1148,
+    "sha256": "695182d671c2c679d6875c851c0a5a4dc6a1d5ce309a50dcbefc91b60bc2ec38"
+  },
+  "hosted-pr-5a-failure/native/fresh-world.marker": {
+    "bytes": 37,
+    "sha256": "ef99c819cb0f95b4c470357af1501362c46a5c7a48b28c11fa74417633e648dc"
+  },
+  "hosted-pr-5a-failure/native/latest.scrubbed.log.gz": {
+    "bytes": 15619,
+    "sha256": "7470d09b4aa6f2eb7476d908c105d2104baa605a24d04fc6a69672de3ea93bd8"
+  },
+  "hosted-pr-5a-failure/native/native.xml": {
+    "bytes": 804,
+    "sha256": "dcecd84089a8913d2fde5fc6d60f615247323f3b92dd3df4ac8eebe1ed64af7a"
+  },
+  "hosted-pr-5a-failure/native/source-manifest.json.gz": {
+    "bytes": 296148,
+    "sha256": "3ac929893fc71b207f1e707af1ec72942d8456d731218814027b00a9a99446b4"
+  },
+  "hosted-pr-5a-failure/public-metadata-provenance.json": {
+    "bytes": 384,
+    "sha256": "c9ea224a3e9f6f702fed2264624fccce7d64db50da943010ca7aa43b5d83758d"
+  },
+  "index.json": {
+    "bytes": 6525,
+    "sha256": "1e8c0bb30c41208b3e74ed00e73b4f57576368ef7fb24ff42c21f250cb352429"
+  },
+  "local/01-local-grid-spawn-failure/npc/command.json": {
+    "bytes": 237,
+    "sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9"
+  },
+  "local/01-local-grid-spawn-failure/npc/fresh-world.marker": {
+    "bytes": 37,
+    "sha256": "6ab00528f7940de0cb0afcfc69ef26068de7c4e45697660128060c7e4ad0f472"
+  },
+  "local/01-local-grid-spawn-failure/npc/logs-latest.log.gz": {
+    "bytes": 11401,
+    "sha256": "224dd0cbf996248f1333e0ed8ed4170301acdd2e184f12864926830d6a31c344"
+  },
+  "local/01-local-grid-spawn-failure/npc/native.xml": {
+    "bytes": 418,
+    "sha256": "4bdcd019d1bbaca633eeab9edc516124d3ec4bf9102054326967003a6c0784a9"
+  },
+  "local/01-local-grid-spawn-failure/npc/npc-aegis-acquisition-source.json.gz": {
+    "bytes": 296151,
+    "sha256": "f8dfdbee731c5b75c8340e54ff6763812abc808eef65ef863b2b00b7ba995871"
+  },
+  "local/01-local-grid-spawn-failure/npc/preserved-files.json": {
+    "bytes": 905,
+    "sha256": "ae5bc309cb1c1d7decff3b9e459b0dfc495fb67517fb8b2bbbbc0b6281d23fa1"
+  },
+  "local/01-local-grid-spawn-failure/npc/receipt.json": {
+    "bytes": 496,
+    "sha256": "3e93cee0853a00dc8ca118ad245980f1a3a65e6496615b449f2b6022fe81db21"
+  },
+  "local/01-local-grid-spawn-failure/npc/runtime.log.gz": {
+    "bytes": 12182,
+    "sha256": "df807af45d39c69f2781c08f32aaa77ff3b627d562348c8b18ba90d7ad68b7b1"
+  },
+  "local/01-local-grid-spawn-failure/observations.json": {
+    "bytes": 213,
+    "sha256": "eb6a80342cf9cb7fb3614cddbce68afe91e37fc74ba0535bd486bb8a1ed54c5e"
+  },
+  "local/01-local-grid-spawn-failure/source-hashes-after.json.gz": {
+    "bytes": 156313,
+    "sha256": "8c183514386a513c8f54e641f84b00ee351b55ce0e1b0d63bc1e9b32ec056c2d"
+  },
+  "local/01-local-grid-spawn-failure/source-hashes-before.json.gz": {
+    "bytes": 156313,
+    "sha256": "8c183514386a513c8f54e641f84b00ee351b55ce0e1b0d63bc1e9b32ec056c2d"
+  },
+  "local/01-local-grid-spawn-failure/summary.json": {
+    "bytes": 760,
+    "sha256": "9f57e20a7a20922a5030d513ae0bc4e6a4fd141c4f85f5ecbe9a0ad1021b026f"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/npc/command.json": {
+    "bytes": 237,
+    "sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/npc/native.xml": {
+    "bytes": 416,
+    "sha256": "b23feef804f32c26c00f8e7ad60d5138da283237ae61e8ae442c1f40ff6d5de1"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/npc/original-spawn-guard-observation.json": {
+    "bytes": 816,
+    "sha256": "7f096ca7a25045c17f582d29f38e30d2e8880ffbc8dec6e35ba8903b08b1ee3d"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/npc/receipt.json": {
+    "bytes": 549,
+    "sha256": "7e51c3b87ad4a030501420f02b9ba6158b0d31b4c602c5a77cf32c6b78ec94df"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/npc/runtime.log.gz": {
+    "bytes": 12464,
+    "sha256": "a16ff226767f309bd98cb3d2c3214f0b0f8b4ec8b74e9df9219063fd3e51ce07"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/observations.json": {
+    "bytes": 2179,
+    "sha256": "fcd4e371b8f078a00ee4381f63fae90d3e0e7fd42865a6c3331d778fca861651"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/retained-world-metadata/fresh-world.marker": {
+    "bytes": 37,
+    "sha256": "00fc8d7de923f88c05cf97d2e26631cd940a6ffc599d202e1d0846df5164fdb8"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/retained-world-metadata/npc-aegis-acquisition-source.json.gz": {
+    "bytes": 296152,
+    "sha256": "fb3f0fd1928f7f862453887e69a1e69a42c0e41ddd06ba0f59af512af12ffa07"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/source-hashes-after.json.gz": {
+    "bytes": 156310,
+    "sha256": "0039c050f0b56209d1cab97eddd442eb6ce05554c405ca3990a62d7a74e679bc"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/source-hashes-before.json.gz": {
+    "bytes": 156310,
+    "sha256": "0039c050f0b56209d1cab97eddd442eb6ce05554c405ca3990a62d7a74e679bc"
+  },
+  "local/02-spawn-predicate-diagnostic-failure/summary.json": {
+    "bytes": 813,
+    "sha256": "4cf4b9f59315fc830eae88da2cf37eb6b84ea4d7edab3488f0afe19540aaac23"
+  },
+  "local/03-lifecycle-diagnostic-compiler-failure/npc/command.json": {
+    "bytes": 237,
+    "sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9"
+  },
+  "local/03-lifecycle-diagnostic-compiler-failure/npc/receipt.json": {
+    "bytes": 490,
+    "sha256": "d663536c745ac0f47374202a65a1f2a19b38455827231c1c64259e04ece0e360"
+  },
+  "local/03-lifecycle-diagnostic-compiler-failure/npc/runtime.log.gz": {
+    "bytes": 1306,
+    "sha256": "e57568e31fd369a2db557b42878314c41863bf8f250284cf1118216581250856"
+  },
+  "local/03-lifecycle-diagnostic-compiler-failure/observations.json": {
+    "bytes": 213,
+    "sha256": "d6493819904a4af310d6ce9588ab9edb9f067a6d6cf8c5da4156cfca7c89aa45"
+  },
+  "local/03-lifecycle-diagnostic-compiler-failure/source-hashes-after.json.gz": {
+    "bytes": 156313,
+    "sha256": "60c3bd049e9a4860ef563c3b6cb8efb47014b00fbc6d46bb671f6bfea1fe66b4"
+  },
+  "local/03-lifecycle-diagnostic-compiler-failure/source-hashes-before.json.gz": {
+    "bytes": 156313,
+    "sha256": "60c3bd049e9a4860ef563c3b6cb8efb47014b00fbc6d46bb671f6bfea1fe66b4"
+  },
+  "local/03-lifecycle-diagnostic-compiler-failure/summary.json": {
+    "bytes": 738,
+    "sha256": "88cfa84641f04a05d400968ab27f05c6ae9b3acab70736c88485ff8b8084e0bf"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/command.json": {
+    "bytes": 237,
+    "sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/native.xml": {
+    "bytes": 262,
+    "sha256": "01e166e8b798bda1c3899b1a418fb39c5430fee0859486595075eb57443ed893"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/receipt.json": {
+    "bytes": 578,
+    "sha256": "96a895419006675632f9252fb6293798616cdd21bb1db585c6434f6d9dc3b5f5"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/runtime.log.gz": {
+    "bytes": 18281,
+    "sha256": "8936b832bdaab440578c3d3f67aeddc3b814d9b50e4898c31f02143a5225cb38"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/evidence.json": {
+    "bytes": 5884,
+    "sha256": "8450c7607639e65deaf20646e54ce8d88519867f29bf5177a3360bdfa51b6d82"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/fresh-world.marker": {
+    "bytes": 37,
+    "sha256": "481a28230c126b85d78fb14d8bb9c5ab351d4d98e098de471a4a1f8b2e2c42d1"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/huntersgates_unique_aegis.dat": {
+    "bytes": 324,
+    "sha256": "ea67690cc177c1707077386a82159e823194563def65712206f2b69bcccf8022"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/npc-aegis-acquired-inventory.nbt": {
+    "bytes": 321,
+    "sha256": "992dc32689eacd4bb16281eca07e1d98d5fe6a0e8c3b5a2087c7b1275d0e8aed"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt.gz": {
+    "bytes": 999415,
+    "sha256": "f277c7c6b4e2e8fbf20b5fd52b1d03c720ae9c6e65ce41b19eaef6d83d960be0"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt.gz": {
+    "bytes": 999570,
+    "sha256": "058f99e053f8cb84a477267eea162c150db35a1eb9c95bc23d3c4769ed7a7a46"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/npc-aegis-restored-ledger.dat": {
+    "bytes": 303,
+    "sha256": "8cfdca82621f2ff61640a70e35561843c3edd6165b240684e132951101a299da"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native.xml": {
+    "bytes": 262,
+    "sha256": "01e166e8b798bda1c3899b1a418fb39c5430fee0859486595075eb57443ed893"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/result.json": {
+    "bytes": 1794,
+    "sha256": "94f9f67b1ff43d210e396ea39a0c9b933c04f1bfd7b9a9801d63ffcac96b64c8"
+  },
+  "local/04-lifecycle-diagnostic-pass/npc/strict-verification/source-manifest.json.gz": {
+    "bytes": 296157,
+    "sha256": "39a1f7452db042f45e987fff79f6d3cfb946a3037ca053952b0d24aae34b5028"
+  },
+  "local/04-lifecycle-diagnostic-pass/observations.json": {
+    "bytes": 6260,
+    "sha256": "744ec0c8e895b2300476b60b2b437b7db891689b943ebaa81931cd98ebbf11ef"
+  },
+  "local/04-lifecycle-diagnostic-pass/source-hashes-after.json.gz": {
+    "bytes": 156312,
+    "sha256": "0595699a0783ccd3f769d9272cff2a857e21993d82afd00ccafac13cb8c20338"
+  },
+  "local/04-lifecycle-diagnostic-pass/source-hashes-before.json.gz": {
+    "bytes": 156312,
+    "sha256": "0595699a0783ccd3f769d9272cff2a857e21993d82afd00ccafac13cb8c20338"
+  },
+  "local/04-lifecycle-diagnostic-pass/summary.json": {
+    "bytes": 846,
+    "sha256": "89f30ba9f8bdac9323840bf2ce704b86672d494e57da3a200d5da1f0bb1e80fd"
+  },
+  "local/05-lifecycle-reproduction-startup137/npc/command.json": {
+    "bytes": 237,
+    "sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9"
+  },
+  "local/05-lifecycle-reproduction-startup137/npc/receipt.json": {
+    "bytes": 512,
+    "sha256": "f0a5dae96c42362f75d6fc42308fa567f8b3e1d71d72fafafe283ade3f53b664"
+  },
+  "local/05-lifecycle-reproduction-startup137/npc/runtime.log.gz": {
+    "bytes": 7685,
+    "sha256": "d9d9d7e7762f6896ac613613bfcc94c88ca25b3cdb026198ee50bb2430134bfd"
+  },
+  "local/05-lifecycle-reproduction-startup137/observations.json": {
+    "bytes": 213,
+    "sha256": "7e8fac2935845579197cf70265626f13218140a988128f2eebc0e364f46f04cd"
+  },
+  "local/05-lifecycle-reproduction-startup137/retained-world-metadata/fresh-world.marker": {
+    "bytes": 37,
+    "sha256": "9e1efa740371b65d7693b9984aabeed82ed9a485c8abd7e33d508d548f72ef29"
+  },
+  "local/05-lifecycle-reproduction-startup137/retained-world-metadata/npc-aegis-acquisition-source.json.gz": {
+    "bytes": 296157,
+    "sha256": "796f3753ce29ffe0d49f8bf2bdad967c816f2235f1d7cc1561759df402a362cd"
+  },
+  "local/05-lifecycle-reproduction-startup137/source-hashes-after.json.gz": {
+    "bytes": 156312,
+    "sha256": "0595699a0783ccd3f769d9272cff2a857e21993d82afd00ccafac13cb8c20338"
+  },
+  "local/05-lifecycle-reproduction-startup137/source-hashes-before.json.gz": {
+    "bytes": 156312,
+    "sha256": "0595699a0783ccd3f769d9272cff2a857e21993d82afd00ccafac13cb8c20338"
+  },
+  "local/05-lifecycle-reproduction-startup137/summary.json": {
+    "bytes": 760,
+    "sha256": "66ca435ad450a74d9ef90bbfaef4930a165a9f8d09f7517e5d774e0b86009713"
+  },
+  "local/06-retention-corrected-pass/local-runtime-env.json": {
+    "bytes": 237,
+    "sha256": "5656ee2d0c69c8f28408675f93ee75b4b4c698d6281ad707a8a939d047a50ed9"
+  },
+  "local/06-retention-corrected-pass/npc/command.json": {
+    "bytes": 237,
+    "sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9"
+  },
+  "local/06-retention-corrected-pass/npc/native.xml": {
+    "bytes": 261,
+    "sha256": "bc2d7d79e56c90931a9abc01d038de07c050ed30bd83b9caf2c581555d806384"
+  },
+  "local/06-retention-corrected-pass/npc/receipt.json": {
+    "bytes": 585,
+    "sha256": "612bd54f1f3bd755bae7e33453b9b7634670b949c674fa4b4a38caab4352acd2"
+  },
+  "local/06-retention-corrected-pass/npc/runtime.log.gz": {
+    "bytes": 17941,
+    "sha256": "776fd8010e0d07c4515e64ef823e32b31e52994be5a6ccb042c362815991c6e9"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/evidence.json": {
+    "bytes": 5871,
+    "sha256": "90669f64ef7c914ff20fa6d15ac66bc01b48cf15cb422e1fc28b8eeb5fe9e9e3"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/fresh-world.marker": {
+    "bytes": 37,
+    "sha256": "0c37f0985d3a12b1f67fe7cebdb469f115f8862975f0d484e107ec9c4fba8da8"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/native-data/huntersgates_unique_aegis.dat": {
+    "bytes": 323,
+    "sha256": "a497feb34394e6f53ba669c9b45be8d0cd40a824c0e8b2effba4eb04e11d81e3"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/native-data/npc-aegis-acquired-inventory.nbt": {
+    "bytes": 308,
+    "sha256": "f271ef26d65d03f7f6526f1418c3f945401d1304e553ed0d6e7a3f53f22b819f"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt.gz": {
+    "bytes": 963924,
+    "sha256": "8cb11289e1c256d80c3cb4cd25d6a396be2693b8d7cefe4bb6e7be03b8ec77f0"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt.gz": {
+    "bytes": 964084,
+    "sha256": "4bede7480601b08ea87e2fcf29fc71a928fd7e706e42e1e167b69f2b3bebdc1e"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/native-data/npc-aegis-restored-ledger.dat": {
+    "bytes": 303,
+    "sha256": "5fe9dfb4c78c8194bbeeded5309d010e26a657549bc727309534f58d91453710"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/native.xml": {
+    "bytes": 261,
+    "sha256": "bc2d7d79e56c90931a9abc01d038de07c050ed30bd83b9caf2c581555d806384"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/result.json": {
+    "bytes": 1751,
+    "sha256": "601e213866d22bf757257c24a506775792dc2b0f667b556748e6cc51c456b1fd"
+  },
+  "local/06-retention-corrected-pass/npc/strict-verification/source-manifest.json.gz": {
+    "bytes": 296161,
+    "sha256": "90bba15bd4d6ef4ef4f2221d606c84749412a769e9e4bc1f35bef575e303d20f"
+  },
+  "local/06-retention-corrected-pass/observations.json": {
+    "bytes": 6264,
+    "sha256": "1fcbcf46b241bd4ff33622b169a323dedab497b29e61540e765798943852e8c7"
+  },
+  "local/06-retention-corrected-pass/source-hashes-after.json.gz": {
+    "bytes": 156315,
+    "sha256": "4d5e047440c381be622ab987ad64e9299b391edd457428d6690fa9c9d927b0bc"
+  },
+  "local/06-retention-corrected-pass/source-hashes-before.json.gz": {
+    "bytes": 156315,
+    "sha256": "4d5e047440c381be622ab987ad64e9299b391edd457428d6690fa9c9d927b0bc"
+  },
+  "local/06-retention-corrected-pass/summary.json": {
+    "bytes": 853,
+    "sha256": "d9811c834fd8d268ac46de837b65e60098c750bca245767099a0c31fb1dd6984"
+  },
+  "metadata-and-credential-check.json": {
+    "bytes": 668,
+    "sha256": "63aac5a89f583c15c316abd8229e28999a340e224f06ca481ae9952ca0511367"
+  },
+  "prior-5a-partial/native-city-verification-summary.json": {
+    "bytes": 5310,
+    "sha256": "97ffbaaec58fc9d46ec5e5c1b22d89427fd591b933d047823c6cb97e52d1a00d"
+  },
+  "prior-5a-partial/rendered-independent-summary.json": {
+    "bytes": 17212,
+    "sha256": "f6234f28fb667c5f7b543d03ca0d2d10fc333c15909e70651bca2f12adcfa0f9"
+  },
+  "prior-5a-partial/scope.json": {
+    "bytes": 1175,
+    "sha256": "c99ef3860cad0d06930e4a953c5d8e65ff264a941ff3d5f3a713265445260a79"
+  },
+  "provenance.json": {
+    "bytes": 55750,
+    "sha256": "258ebed30f8724c4b2c106696c29ffb07c05e028e146fb7280393c0e627fcf1b"
+  },
+  "reviews/local-spawn/NativeSocietyGodAcquisitionGameTests-original.java": {
+    "bytes": 59260,
+    "sha256": "d1490f2c1b6deb25c2dcf7b79d63ceacbd7297a6595a75f923e268f67110e346"
+  },
+  "reviews/local-spawn/findings.json": {
+    "bytes": 4461,
+    "sha256": "08a469217f825404ece47599ebe197f8be5398ca52327b15579b24236c4d06cc"
+  },
+  "reviews/local-spawn/layout-seed-feasibility.json": {
+    "bytes": 2225,
+    "sha256": "50a770625c4cc646ae620c220fc1298e1e3ac457de4797f295e8a2c5257e0dc7"
+  },
+  "reviews/local-spawn/native-seed-derivation.json": {
+    "bytes": 1761,
+    "sha256": "ef78723624770f56698ba8a8e4a37f03092e283cdca992c7f5357036120cdfb3"
+  },
+  "reviews/local-spawn/original-bounded-world-records/world/data/sololeveling_dungeon_instances.dat.gz": {
+    "bytes": 93,
+    "sha256": "525e27aa7ddc5e23a07fffd4b2eee8e1393b6aeec3dcfdb59e295393ca828f2f"
+  },
+  "reviews/local-spawn/original-bounded-world-records/world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.7.mca.gz": {
+    "bytes": 24349,
+    "sha256": "1c507547dcabbfb969284b37fb42710ad1774e74dd5518e0b8d1de32fedefa11"
+  },
+  "reviews/local-spawn/original-bounded-world-records/world/level.dat.gz": {
+    "bytes": 4047,
+    "sha256": "6dfe82aace9c85ecef164dbf61c32bed0562dc565ba93012a4bc5cfbc67f5c89"
+  },
+  "reviews/local-spawn/saved-boss-summary.json": {
+    "bytes": 996,
+    "sha256": "d0e6cf6cb0b2e1517a9f90ccdd9d9e97b3428a14a81cd3187c90d9b9384468fa"
+  },
+  "reviews/local-spawn/saved-world-inspection.json.gz": {
+    "bytes": 6739,
+    "sha256": "23b2ccf5da9676305cc4646fb524f80e6859a805b1de9d8a1388203ce3aa6505"
+  },
+  "reviews/local-spawn/sha256.json": {
+    "bytes": 999,
+    "sha256": "f7bd35a397631f7404908e34cd5dce7c6a4c0e489ee5a03f75f44f11167036ca"
+  },
+  "reviews/local-spawn/supported-seed-source-excerpts.json": {
+    "bytes": 2566,
+    "sha256": "ba661fe200cfd64b94365755661cc36f4a6b0c8ecaea0245d23022af6a1192a8"
+  },
+  "reviews/native-path/DungeonMobLevelAdapter.javap.txt.gz": {
+    "bytes": 6132,
+    "sha256": "75bf2334d73cef866e021aaac2f8c86d94f8f5a65d745e5800d47601a07b2fc8"
+  },
+  "reviews/native-path/candidate-integration-note.md": {
+    "bytes": 8205,
+    "sha256": "59767de1c03f6f6ed02cab766382e874d0986d206ea2a3086cd45721acb424df"
+  },
+  "reviews/native-path/final-four-file-review.json": {
+    "bytes": 4038,
+    "sha256": "c247db3a160d202a8fb0a9f1cf40f9cf8af3f49475ec1380bc23587ac5d5cf91"
+  },
+  "reviews/native-path/integration-source-evidence.json": {
+    "bytes": 4232,
+    "sha256": "14b3e3b65ca0d5ef11ad4c312c7cbba671b96a0e9d6dfa28ce125e731a8eac44"
+  },
+  "reviews/native-path/native-join-source-excerpts.json": {
+    "bytes": 12062,
+    "sha256": "542bf50e2bd7525a1e465e5d088f71dab5f484b1ccefdcd70c220ac0000e7bad"
+  },
+  "reviews/native-path/original-altar-causal-review.json": {
+    "bytes": 4403,
+    "sha256": "e603a006a2400d75405dcd3f80a7366ad2f0f8adc304e38318513d7346b5ea26"
+  },
+  "reviews/native-path/spawn-path-review.json": {
+    "bytes": 2325,
+    "sha256": "dc25c4ebe58fbf2ef1e8a807475c5852c216914103a33973333bd625f44536c3"
+  }
+}

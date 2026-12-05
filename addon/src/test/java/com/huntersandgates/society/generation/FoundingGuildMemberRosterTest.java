@@ -47,4 +47,19 @@ class FoundingGuildMemberRosterTest {
         var bad = new FoundingGuildMemberRoster(plan.version(), plan.seed(), Map.of("a", List.of(independents.names().getFirst())));
         assertThrows(IllegalArgumentException.class, () -> bad.validateAgainst(plan, guilds, independents));
     }
+
+    @Test void noGuildEraCanReserveItsEntireNativePopulationWithoutAnyGuildVacancy() {
+        var plan = original(316, null, Era.FIRST_AWAKENING, Population.SMALL);
+        var guilds = FoundingGuildManifest.from(plan, Map.of());
+        var independent = FoundingIndependentRoster.plan(plan, plan.population().target(), List.of());
+        var members = FoundingGuildMemberRoster.plan(plan, guilds, independent, Map.of(), List.of());
+        members.validateAgainst(plan, guilds, independent);
+        assertEquals(0, members.total());
+        assertEquals(1000, independent.names().size());
+        byte[] bytes = members.encode();
+        assertEquals(2, java.nio.ByteBuffer.wrap(bytes).getInt(4));
+        assertEquals(members, FoundingGuildMemberRoster.decode(bytes));
+        java.nio.ByteBuffer.wrap(bytes).putInt(4, 1);
+        assertThrows(IllegalArgumentException.class, () -> FoundingGuildMemberRoster.decode(bytes));
+    }
 }

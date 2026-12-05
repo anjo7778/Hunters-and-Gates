@@ -1,0 +1,23 @@
+{
+  "gate_uuid": "1c147e6b-ecc6-4c5f-839a-fd808f72ddf7",
+  "world_generation_seed": 0,
+  "layout_seed_signed_long": -6949472127972765272,
+  "formula": "gate UUID mostSignificantBits XOR leastSignificantBits XOR destination ServerLevel.getSeed()",
+  "original_gate_fields": {
+    "slr_datapack_gate_rank": "S",
+    "slr_datapack_gate_bound_revision": 1,
+    "slr_datapack_gate_dungeon": "slrdungeons:the_absolute_being",
+    "slr_datapack_gate_manual": 1,
+    "slr_datapack_gate_generating": 0,
+    "slr_datapack_gate_instance": "eec98103-0387-42a9-b1ad-f09908c615c5",
+    "slr_datapack_gate_start_x": 4104.0,
+    "slr_datapack_gate": 1,
+    "slr_datapack_gate_start_y": 97.0,
+    "slr_datapack_gate_generated": 1,
+    "slr_datapack_gate_start_z": 4109.0,
+    "slr_datapack_gate_awaiting_selection": 0
+  },
+  "original_level_dat_sha256": "f0af4bb9da6cdf051e0f384ceebce1359e369d694be036a178d2022292c3f768",
+  "gate_chunk_nbt_sha256": "98fd60d60b580381d285cbbd36eff7c79dd43cd5128fce35a7b8ee0019a26b96",
+  "note": "Derived from pinned native bytecode and original saved gate/world. Reproducing layout does not by itself reproduce native combat movement, loot momentum, or server event ordering."
+}

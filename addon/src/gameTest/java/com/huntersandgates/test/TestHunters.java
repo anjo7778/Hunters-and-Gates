@@ -33,6 +33,10 @@ public final class TestHunters implements AutoCloseable {
     private final CommonListenerCookie loginCookie;
     private final boolean opposingLogin;
     private boolean observing;
+    private long observedLoginNanos;
+    private int observedLoginPlayerTick;
+    private int nativeKeepAliveChallenges;
+    private int nativeKeepAliveResponses;
 
     private TestHunters(GameTestHelper helper) {
         this(helper, helper.getLevel(), false);
@@ -47,8 +51,14 @@ public final class TestHunters implements AutoCloseable {
     }
 
     private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level, boolean opposing) {
+        this(helper, level, opposing, null);
+    }
+
+    private TestHunters(GameTestHelper helper, net.minecraft.server.level.ServerLevel level, boolean opposing,
+                        GameProfile returningIdentity) {
         opposingLogin=opposing;
-        var profile = new GameProfile(UUID.randomUUID(), opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
+        var profile = returningIdentity != null ? returningIdentity : new GameProfile(UUID.randomUUID(),
+                opposing?"HG_PvP_"+Integer.toUnsignedString(++opposingNames,36):"HG_Test");
         var initial = CommonListenerCookie.createInitial(profile, false);
         var cookie = new CommonListenerCookie(profile, 0, initial.clientInformation(), false,
                 ConnectionType.NEOFORGE);
@@ -56,7 +66,21 @@ public final class TestHunters implements AutoCloseable {
         player = new ServerPlayer(level.getServer(), level, profile, cookie.clientInformation());
         var connection = new Connection(PacketFlow.SERVERBOUND);
         transport=connection;
-        channel = new EmbeddedChannel(connection);
+        // Execute the real protocol-configuration control messages emitted by
+        // PlayerList.placeNewPlayer. Retain original native packets before
+        // encoding in the channel's one outbound queue, shared by direct
+        // EmbeddedChannel readers and drainOutboundPackets().
+        channel = new EmbeddedChannel(new net.minecraft.network.UnconfiguredPipelineHandler.Inbound(),
+                new net.minecraft.network.UnconfiguredPipelineHandler.Outbound(),
+                new io.netty.channel.ChannelOutboundHandlerAdapter() {
+                    @Override public void write(io.netty.channel.ChannelHandlerContext context, Object message,
+                                                io.netty.channel.ChannelPromise promise) throws Exception {
+                        if (message instanceof Packet<?> packet) {
+                            ((EmbeddedChannel) context.channel()).outboundMessages().add(packet);
+                            promise.setSuccess();
+                        } else context.write(message, promise);
+                    }
+                }, connection);
         // NeoForge's official GameTest transport negotiates every registered pinned
         // payload, including Epic Fight entity tracking when a fixture joins a level.
         NetworkRegistry.configureMockConnection(connection);
@@ -72,6 +96,11 @@ public final class TestHunters implements AutoCloseable {
 
     public static TestHunters unawakened(GameTestHelper helper) {
         return new TestHunters(helper);
+    }
+
+    /** A fresh transport for the same authenticated native profile; saved NBT cannot change account identity. */
+    static TestHunters reconnecting(GameTestHelper helper, GameProfile identity) {
+        return new TestHunters(helper, helper.getLevel(), false, java.util.Objects.requireNonNull(identity));
     }
 
     static TestHunters awakened(GameTestHelper helper) {
@@ -101,9 +130,14 @@ public final class TestHunters implements AutoCloseable {
     void observeNativePresences(){
         if(observing)return;
         player.server.getPlayerList().placeNewPlayer(transport,player,loginCookie);
+        // The native server listener owns player.doTick and its PlayerTick events.
+        // A real login without registering this transport leaves native timers frozen.
+        player.server.getConnection().getConnections().add(transport);
         // The native GameTest level defaults to Creative. These real opponents
         // explicitly enter Survival after login so native casts must pay.
         if(opposingLogin)player.setGameMode(GameType.SURVIVAL);
+        observedLoginNanos=System.nanoTime();
+        observedLoginPlayerTick=player.tickCount;
         observing=true;
     }
     /** Observe packets actually sent by the native listener through its mock transport. */
@@ -119,17 +153,45 @@ public final class TestHunters implements AutoCloseable {
         return List.copyOf(sent);
     }
 
-    /** Complete only teleports actually sent by the original server listener.
+    /** Complete only teleports and keepalive challenges actually sent by the original server listener.
      * This models the client's required acknowledgement, including removal of
-     * vanilla dimension-transfer damage protection; it does not set that flag. */
+     * vanilla dimension-transfer damage protection; it does not set that flag.
+     * Packet observation alone remains passive; only this explicit client step
+     * answers a real challenge, without changing native timeout state or clocks. */
     void acknowledgeNativeTeleports(){
-        for(var packet:drainOutboundPackets())if(packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)
-            player.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
+        for(var packet:drainOutboundPackets()){
+            if(packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket move)
+                player.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
+            else if(packet instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket challenge){
+                nativeKeepAliveChallenges++;
+                var response=new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(challenge.getId());
+                player.connection.handleKeepAlive(response);
+                nativeKeepAliveResponses++;
+                // At most four original challenge/response pairs per fixture;
+                // aggregate counts remain available without an unbounded log.
+                if(nativeKeepAliveResponses<=4)com.mojang.logging.LogUtils.getLogger().info(
+                        "HG_NATIVE_TEST_KEEPALIVE_RESPONSE player={} challenge={} response={} count={} nativeTick={}",
+                        player.getUUID(),challenge.getId(),response.getId(),nativeKeepAliveResponses,player.tickCount);
+            }
+        }
+    }
+
+    record NativeProtocolObservation(long loginMillis, int challengesObserved, int responsesSubmitted,
+                                     int nativePlayerTickDelta, boolean connected,
+                                     boolean originalPlayerRegistered, boolean originalListenerPlayer) {}
+    NativeProtocolObservation nativeProtocolObservation(){
+        return new NativeProtocolObservation(observedLoginNanos==0?-1:(System.nanoTime()-observedLoginNanos)/1_000_000L,
+                nativeKeepAliveChallenges,nativeKeepAliveResponses,player.tickCount-observedLoginPlayerTick,
+                transport.isConnected(),player.server.getPlayerList().getPlayer(player.getUUID())==player,
+                transport.getPacketListener()==player.connection&&player.connection.getPlayer()==player);
     }
 
     @Override
     public void close() {
-        if(observing){player.server.getPlayerList().remove(player);observing=false;}
+        if(observing){
+            player.server.getConnection().getConnections().remove(transport);
+            player.server.getPlayerList().remove(player);observing=false;
+        }
         player.discard();
         channel.finishAndReleaseAll();
     }

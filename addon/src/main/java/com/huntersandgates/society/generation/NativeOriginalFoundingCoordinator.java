@@ -19,8 +19,10 @@ public final class NativeOriginalFoundingCoordinator {
             Objects.requireNonNull(settings); Objects.requireNonNull(guilds);
             Objects.requireNonNull(independents); Objects.requireNonNull(members);
             members.validateAgainst(settings.plan(), guilds, independents);
-            if (independents.names().size() != IndependentHunterPopulation.TARGET_INDEPENDENT_HUNTERS
-                    || guilds.names().size() != NpcGuildRegistry.TARGET_NPC_GUILDS
+            if (settings.eraPolicy() == null && (independents.names().size() != IndependentHunterPopulation.TARGET_INDEPENDENT_HUNTERS
+                    || guilds.names().size() != NpcGuildRegistry.TARGET_NPC_GUILDS)
+                    || settings.eraPolicy() != null && guilds.names().size() != NativeOriginalGuildDefinitions.scale(
+                            NpcGuildRegistry.TARGET_NPC_GUILDS, settings.eraPolicy().guildPresencePercent())
                     || (long) members.total() + guilds.names().size() + independents.names().size()
                     != settings.plan().population().target())
                 throw new IllegalArgumentException("Incomplete original founding quota");
@@ -46,22 +48,23 @@ public final class NativeOriginalFoundingCoordinator {
         if (settings.plan().mode() != SocietyGenerationPlan.Mode.ORIGINAL
                 || definitions.size() != NpcGuildRegistry.TARGET_NPC_GUILDS)
             throw new IllegalArgumentException("Original generation requires the complete native guild catalog");
-        var proposal = NativeFoundingPopulationBudget.propose(settings.plan(), definitions);
+        var proposal = NativeFoundingPopulationBudget.propose(settings, definitions);
         if (!proposal.feasible()) throw new IllegalArgumentException("Original population preset cannot fit the pinned native quotas: "
                 + proposal.decision() + " (" + proposal.minimum() + ".." + proposal.maximum() + " template units)");
         var reserved = new ArrayList<String>();
         var ordinarySlots = new TreeMap<String, Integer>();
-        for (var definition : definitions) {
+        var active = NativeOriginalGuildDefinitions.activeDefinitions(settings, definitions);
+        definitions.forEach(definition -> reserved.add(definition.guildMaster()));
+        for (var definition : active) {
             if (definition.guildMaster() == null || definition.guildMaster().isBlank())
                 throw new IllegalArgumentException("Native founding definition has no leader: " + definition.id());
-            reserved.add(definition.guildMaster());
             Integer size = proposal.guildSlots().get(definition.id());
             if (size == null || size < 1 || size > FoundingGuildMemberIdentity.MAX_ROSTER
                     || ordinarySlots.putIfAbsent(definition.id(), size - 1) != null)
                 throw new IllegalArgumentException("Invalid original guild quota: " + definition.id());
         }
         var plan = settings.plan();
-        var guilds = NativeOriginalGuildDefinitions.prepare(plan, definitions, List.of(), reserved);
+        var guilds = NativeOriginalGuildDefinitions.prepare(plan, active, List.of(), reserved);
         var independents = NativeOriginalIndependentFactory.prepare(plan, guilds, proposal.independentSlots(), reserved);
         var members = NativeOriginalGuildMembers.prepare(plan, guilds, independents, ordinarySlots, reserved);
         return new Prepared(settings, guilds, independents, members);

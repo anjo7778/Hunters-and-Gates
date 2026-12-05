@@ -1,0 +1,521 @@
+{
+  "scope": "Independent read-only inspection of the untouched original failed PR rendered-journey archive; no edits, reruns, deadline changes or waived assertions.",
+  "artifact_id": 15896655093,
+  "archive_sha256": "ea0e3d0b17157f14a5b4353bfc51cc79824fbf55d83da135a2addef82a830ebb",
+  "source_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+  "head_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+  "failure": {
+    "step": "border_taxi travelled checkpoint 256m",
+    "error": "Disposable city fixture watchdog: step deadline exceeded",
+    "watchdog": {
+      "reason": "step",
+      "step_sequence": 295,
+      "step_elapsed_ms": 240074,
+      "total_elapsed_ms": 1150453,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    },
+    "last_persisted_road_observation": {
+      "road_distance": 1743,
+      "observed_tick": 6880,
+      "diagnostics": {
+        "front": "CityAutopilotAttachment",
+        "nativeHitboxes": "[AABB[-688.6685275510657, 70.5, -287.37471889461494] -> [-686.9185275510657, 72.90000009536743, -285.62471889461494], AABB[-687.6060275510742, 70.5, -287.3747231390201] -> [-685.8560275510742, 72.90000009536743, -285.6247231390201], AABB[-686.5435275510828, 70.5, -287.37472738342524] -> [-684.7935275510828, 72.90000009536743, -285.62472738342524]]",
+        "clearanceEntityShapes": "0",
+        "signalApproach": "west",
+        "state": "active",
+        "pavementAhead": "true",
+        "yaw": "-90.00023",
+        "position": "(-686.7310275510742, 70.5, -286.4997231390201)",
+        "rigidBoxBlocks": "[]",
+        "controller": "null",
+        "boardingTicks": "0",
+        "driverStop": "commanded_stop",
+        "nativeTicks": "1592",
+        "signalStop": "true",
+        "input": "false/false/0.0",
+        "rigidBoxBlocksAvailable": "true",
+        "signalDirection": "(1.0, -0.0, 1.2246468525851679E-16)",
+        "signalGameTick": "6880",
+        "loadedAhead": "true",
+        "signalBodyGeometry": "original_native_hitboxes",
+        "signalReason": "red_phase",
+        "signalHead": "Point[x=-680, z=-296]",
+        "signalJunction": "Point[x=-668, z=-289]",
+        "passengers": "[2c6c04d7-358b-3034-a651-77d6014b06da]",
+        "stuckTicks": "97",
+        "signalPhase": "280",
+        "driverCommand": "target=(-686.7310275510742, 70.5, -286.4997231390201)/stop=true/until=6900",
+        "routeAvailable": "true",
+        "clearanceEntities": "[]",
+        "target": "(-676.7310275510742, 70.0, -286.5)",
+        "signalAlong": "19.23102755107425",
+        "speed": "0.0",
+        "clear": "true",
+        "clearancePolicy": "completed_per_column_grade",
+        "progress": "232.76897244892575/1743",
+        "signalAcross": "2.000276860979909",
+        "rigidBoxUnloadedChunks": "[]"
+      },
+      "destination": "f/1/0/rail_station/0",
+      "observed_distance": 223.17412346211552,
+      "mode": "TAXI",
+      "ticket": "24b1c8b6-f824-4ac8-8b42-0a5db08d397e",
+      "current_gold": 929921,
+      "projected_progress": 232.76897244892575,
+      "origin": "f/0/1/bus_terminal/0",
+      "native_vehicle": "c76bf613-cc02-357e-a1f0-6a5ae0f7a676",
+      "gold_after_purchase": 929921,
+      "ticket_status": "TRAVELLING",
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "position": [
+        -686.7310275510742,
+        70.5,
+        -286.4997231390201
+      ],
+      "fare": 14,
+      "kind": "native_road",
+      "native_entity": "e2c8b257-0280-3ac3-a3df-a65c53b1fead",
+      "passenger_position": [
+        -686.4185258033805,
+        70.7125,
+        -286.062224387378
+      ]
+    }
+  },
+  "confirmed_findings": [
+    "The first failed boundary was road taxi checkpoint 256m. The actual taxi reached maximum projected progress 232.76897244892575m with its exact paid14-gold ticket still TRAVELLING and current_gold equal gold_after_purchase.",
+    "Native car tickCount stayed404 while world game time advanced4459 through5566; car speed remained0.52863395 and road clear/loadedAhead/pavementAhead were true. Logs alone do not distinguish all native gating conditions for this interval.",
+    "At game ticks6076,6177,6680, actual west signal head was red, registered, entitiesLoaded=true, entityTicking=false during nominal green phase. Production correctly retained a physical red stop.",
+    "Two observed server lag warnings during the checkpoint reported63.290s and40.841s behind. The failure watchdog captured the server running native ChunkMap.processUnloads/scheduleUnload, while three native terrain workers were actively generating noise; this is not evidence of the previously fixed idle shutdown drain failure.",
+    "No rail/air/private-charter journey or new native passenger admission observation was reached in this failed original.",
+    "All seven compared road fixture/production/generation files have identical Git blobs in prior complete passing12f6530 and current598e2670."
+  ],
+  "limits": {
+    "step_ms": 240000,
+    "total_ms": 4500000,
+    "unchanged": true
+  },
+  "provenance_review": {
+    "integration_signal_and_modern_feature_files": "byte-identical to current",
+    "existing_taxi_diagnostic_commits": [
+      "7d65a34246bc079ee1c0c62d56c5f5c118c75e37",
+      "1c6111b146b12629c4ebd5e3a9b9f9f6abdca2c6"
+    ],
+    "existing_document": "docs/PHASE4_A24D_FAILURE_FOLLOWUP.md",
+    "existing_document_conclusion": "Prior unchanged movement replay naturally recovered from 22/73 entity-readiness pauses, with distance ticking true, global freeze false and actual player camera/lastSection following. It explicitly claims no production taxi repair."
+  },
+  "recommendation": "Do not infer a production signal, movement, ticket or clock repair or extend a deadline from this failed sample. Existing bounded native tick-readiness diagnostics can supply missing exact state on a future source; this original remains failed.",
+  "compared_git_blobs": {
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java": {
+      "12f653099314dffef0d03b980493972bd662a1f5": "33be2c873a69e71acb3f0742ea6096b9e16545f8",
+      "598e267053b0b743b6a6d7077454129df0151fb0": "33be2c873a69e71acb3f0742ea6096b9e16545f8"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/vehicle/CityAutopilotAttachment.java": {
+      "12f653099314dffef0d03b980493972bd662a1f5": "02d48cb1ffa58d8170b60eaff80339f80128d43b",
+      "598e267053b0b743b6a6d7077454129df0151fb0": "02d48cb1ffa58d8170b60eaff80339f80128d43b"
+    },
+    "addon/src/main/java/com/huntersandgates/transport/roads/RoadFurnitureServer.java": {
+      "12f653099314dffef0d03b980493972bd662a1f5": "2960cda40569380a7ba5aebd71a8c6dba5513b9d",
+      "598e267053b0b743b6a6d7077454129df0151fb0": "2960cda40569380a7ba5aebd71a8c6dba5513b9d"
+    },
+    "addon/src/main/java/com/huntersandgates/worldgen/CityGenerationCoordinator.java": {
+      "12f653099314dffef0d03b980493972bd662a1f5": "741d2a5e751817ed273aea6f19d22a3e7fc3c46f",
+      "598e267053b0b743b6a6d7077454129df0151fb0": "741d2a5e751817ed273aea6f19d22a3e7fc3c46f"
+    },
+    "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernFeatureCoordinator.java": {
+      "12f653099314dffef0d03b980493972bd662a1f5": "fba8235b6a08e132bd035dbcd149c05fe9dc9af7",
+      "598e267053b0b743b6a6d7077454129df0151fb0": "fba8235b6a08e132bd035dbcd149c05fe9dc9af7"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+      "12f653099314dffef0d03b980493972bd662a1f5": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+      "598e267053b0b743b6a6d7077454129df0151fb0": "90d1498b404e49a6fad77f355c0d9fd05d099650"
+    },
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": {
+      "12f653099314dffef0d03b980493972bd662a1f5": "1fc64a1b48673852c7c7c778ed1e14c46e8eaf3c",
+      "598e267053b0b743b6a6d7077454129df0151fb0": "1fc64a1b48673852c7c7c778ed1e14c46e8eaf3c"
+    }
+  },
+  "taxi_timeline": [
+    {
+      "timestamp": "2026-12-04T22:13:02.0426703Z",
+      "tick": "4117",
+      "travelled": "16.34731942872344",
+      "nativeTicks": "73",
+      "progress": "19.478348467520846/1743",
+      "driverStop": "pedestrian:2a6c0737-0279-4d3e-a56f-5e72d1aadbb0",
+      "stuckTicks": "10",
+      "signalStop": "false",
+      "signalPhase": "517",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:07.0437076Z",
+      "tick": "4218",
+      "travelled": "16.34731942872344",
+      "nativeTicks": "174",
+      "progress": "19.478348467520846/1743",
+      "driverStop": "pedestrian:2a6c0737-0279-4d3e-a56f-5e72d1aadbb0",
+      "stuckTicks": "111",
+      "signalStop": "false",
+      "signalPhase": "18",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:12.1426358Z",
+      "tick": "4319",
+      "travelled": "16.34731942872344",
+      "nativeTicks": "275",
+      "progress": "19.478348467520846/1743",
+      "driverStop": "pedestrian:2a6c0737-0279-4d3e-a56f-5e72d1aadbb0",
+      "stuckTicks": "212",
+      "signalStop": "false",
+      "signalPhase": "119",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:19.1440910Z",
+      "tick": "4459",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "11",
+      "signalStop": "false",
+      "signalPhase": "259",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:24.1426226Z",
+      "tick": "4560",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "112",
+      "signalStop": "false",
+      "signalPhase": "360",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:29.1455819Z",
+      "tick": "4660",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "212",
+      "signalStop": "false",
+      "signalPhase": "460",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:34.2426701Z",
+      "tick": "4761",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "313",
+      "signalStop": "false",
+      "signalPhase": "561",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:39.2426531Z",
+      "tick": "4861",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "413",
+      "signalStop": "false",
+      "signalPhase": "61",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:44.2476154Z",
+      "tick": "4962",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "514",
+      "signalStop": "false",
+      "signalPhase": "162",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:49.2486087Z",
+      "tick": "5062",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "614",
+      "signalStop": "false",
+      "signalPhase": "262",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:54.2445891Z",
+      "tick": "5162",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "714",
+      "signalStop": "false",
+      "signalPhase": "362",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:13:59.3426877Z",
+      "tick": "5263",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "815",
+      "signalStop": "false",
+      "signalPhase": "463",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:14:04.3434716Z",
+      "tick": "5364",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "916",
+      "signalStop": "false",
+      "signalPhase": "564",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:14:09.3426200Z",
+      "tick": "5464",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "1016",
+      "signalStop": "false",
+      "signalPhase": "64",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:14:14.4426812Z",
+      "tick": "5566",
+      "travelled": "61.653201232633094",
+      "nativeTicks": "404",
+      "progress": "64.78386811532448/1743",
+      "driverStop": "clear",
+      "stuckTicks": "1118",
+      "signalStop": "false",
+      "signalPhase": "166",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:14:19.5448418Z",
+      "tick": "5667",
+      "travelled": "64.84600467511004",
+      "nativeTicks": "410",
+      "progress": "67.97667153600037/1743",
+      "driverStop": "clear",
+      "stuckTicks": "0",
+      "signalStop": "false",
+      "signalPhase": "267",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:14:24.5425905Z",
+      "tick": "5767",
+      "travelled": "102.82810036734155",
+      "nativeTicks": "510",
+      "progress": "111.87688596137997/1743",
+      "driverStop": "clear",
+      "stuckTicks": "0",
+      "signalStop": "false",
+      "signalPhase": "367",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:15:33.5461404Z",
+      "tick": "5874",
+      "travelled": "135.9646076221132",
+      "nativeTicks": "586",
+      "progress": "146.14858480515636/1743",
+      "driverStop": "clear",
+      "stuckTicks": "0",
+      "signalStop": "false",
+      "signalPhase": "474",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:15:38.1436460Z",
+      "tick": "5974",
+      "travelled": "181.94212905633836",
+      "nativeTicks": "686",
+      "progress": "191.7195375860033/1743",
+      "driverStop": "clear",
+      "stuckTicks": "0",
+      "signalStop": "false",
+      "signalPhase": "574",
+      "signalReason": "clear"
+    },
+    {
+      "timestamp": "2026-12-04T22:15:43.2428036Z",
+      "tick": "6076",
+      "travelled": "220.58888806858417",
+      "nativeTicks": "788",
+      "progress": "230.30159299072432/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "28",
+      "signalStop": "true",
+      "signalPhase": "76",
+      "signalReason": "physical_head_not_green",
+      "signalHeadRegistered": "true}",
+      "signalHeadEntitiesLoaded": "true",
+      "signalHeadEntityTicking": "false"
+    },
+    {
+      "timestamp": "2026-12-04T22:15:48.2435539Z",
+      "tick": "6177",
+      "travelled": "220.58888806858417",
+      "nativeTicks": "889",
+      "progress": "230.30159299072432/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "129",
+      "signalStop": "true",
+      "signalPhase": "177",
+      "signalReason": "physical_head_not_green",
+      "signalHeadRegistered": "true}",
+      "signalHeadEntitiesLoaded": "true",
+      "signalHeadEntityTicking": "false"
+    },
+    {
+      "timestamp": "2026-12-04T22:16:34.1427107Z",
+      "tick": "6278",
+      "travelled": "220.58888806858417",
+      "nativeTicks": "990",
+      "progress": "230.30159299072432/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "230",
+      "signalStop": "true",
+      "signalPhase": "278",
+      "signalReason": "red_phase"
+    },
+    {
+      "timestamp": "2026-12-04T22:16:39.1447951Z",
+      "tick": "6379",
+      "travelled": "220.58888806858417",
+      "nativeTicks": "1091",
+      "progress": "230.30159299072432/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "331",
+      "signalStop": "true",
+      "signalPhase": "379",
+      "signalReason": "red_phase"
+    },
+    {
+      "timestamp": "2026-12-04T22:16:44.1427247Z",
+      "tick": "6479",
+      "travelled": "220.58888806858417",
+      "nativeTicks": "1191",
+      "progress": "230.30159299072432/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "431",
+      "signalStop": "true",
+      "signalPhase": "479",
+      "signalReason": "red_phase"
+    },
+    {
+      "timestamp": "2026-12-04T22:16:49.2467781Z",
+      "tick": "6580",
+      "travelled": "220.58888806858417",
+      "nativeTicks": "1292",
+      "progress": "230.30159299072432/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "532",
+      "signalStop": "true",
+      "signalPhase": "580",
+      "signalReason": "red_phase"
+    },
+    {
+      "timestamp": "2026-12-04T22:16:54.2447892Z",
+      "tick": "6680",
+      "travelled": "220.58888806858417",
+      "nativeTicks": "1392",
+      "progress": "230.30159299072432/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "632",
+      "signalStop": "true",
+      "signalPhase": "80",
+      "signalReason": "physical_head_not_green",
+      "signalHeadRegistered": "true}",
+      "signalHeadEntitiesLoaded": "true",
+      "signalHeadEntityTicking": "false"
+    },
+    {
+      "timestamp": "2026-12-04T22:16:59.2438169Z",
+      "tick": "6780",
+      "travelled": "222.62429041382137",
+      "nativeTicks": "1492",
+      "progress": "232.2904868497693/1743",
+      "driverStop": "clear",
+      "stuckTicks": "0",
+      "signalStop": "true",
+      "signalPhase": "180",
+      "signalReason": "red_phase"
+    },
+    {
+      "timestamp": "2026-12-04T22:17:04.2427921Z",
+      "tick": "6880",
+      "travelled": "223.17412346211552",
+      "nativeTicks": "1592",
+      "progress": "232.76897244892575/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "97",
+      "signalStop": "true",
+      "signalPhase": "280",
+      "signalReason": "red_phase"
+    },
+    {
+      "timestamp": "2026-12-04T22:17:09.2426595Z",
+      "tick": "6981",
+      "travelled": "223.17412346211552",
+      "nativeTicks": "1693",
+      "progress": "232.76897244892575/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "198",
+      "signalStop": "true",
+      "signalPhase": "381",
+      "signalReason": "red_phase"
+    },
+    {
+      "timestamp": "2026-12-04T22:17:14.3448492Z",
+      "tick": "7081",
+      "travelled": "223.17412346211552",
+      "nativeTicks": "1793",
+      "progress": "232.76897244892575/1743",
+      "driverStop": "commanded_stop",
+      "stuckTicks": "298",
+      "signalStop": "true",
+      "signalPhase": "481",
+      "signalReason": "red_phase"
+    }
+  ],
+  "full_job_log_sha256": "ff6c5bc513238e9579e51b8c6796529a24eebeeed2770cf7aa1245b96a722f10",
+  "native_source_gate_excerpts": {
+    "net/minecraft/server/level/ServerLevel.java:boolean isPositionEntityTicking": "1689:     public boolean isPositionEntityTicking(BlockPos p_143341_) {\n1690:         return this.entityManager.canPositionTick(p_143341_) && this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(ChunkPos.asLong(p_143341_));\n1691:     }\n1692: \n1693:     public boolean isNaturalSpawningAllowed(BlockPos p_201919_) {\n1694:         return this.entityManager.canPositionTick(p_201919_);\n1695:     }\n1696: \n1697:     public boolean isNaturalSpawningAllowed(ChunkPos p_201917_) {\n1698:         return this.entityManager.canPositionTick(p_201917_);\n1699:     }\n1700: \n1701:     @Override\n1702:     public FeatureFlagSet enabledFeatures() {\n1703:         return this.server.getWorldData().enabledFeatures();",
+    "net/minecraft/server/level/ServerLevel.java:void tickNonPassenger": "766:     public void tickNonPassenger(Entity p_8648_) {\n767:         p_8648_.setOldPosAndRot();\n768:         ProfilerFiller profilerfiller = this.getProfiler();\n769:         p_8648_.tickCount++;\n770:         this.getProfiler().push(() -> BuiltInRegistries.ENTITY_TYPE.getKey(p_8648_.getType()).toString());\n771:         profilerfiller.incrementCounter(\"tickNonPassenger\");\n772:         // Neo: Permit cancellation of Entity#tick via EntityTickEvent.Pre\n773:         if (!net.neoforged.neoforge.event.EventHooks.fireEntityTickPre(p_8648_).isCanceled()) {\n774:             p_8648_.tick();\n775:             net.neoforged.neoforge.event.EventHooks.fireEntityTickPost(p_8648_);\n776:         }\n777:         this.getProfiler().pop();\n778: \n779:         for (Entity entity : p_8648_.getPassengers()) {\n780:             this.tickPassenger(p_8648_, entity);",
+    "net/minecraft/server/level/ServerLevel.java:boolean areEntitiesLoaded": "1681:     public boolean areEntitiesLoaded(long p_143320_) {\n1682:         return this.entityManager.areEntitiesLoaded(p_143320_);\n1683:     }\n1684: \n1685:     private boolean isPositionTickingWithEntitiesLoaded(long p_184111_) {\n1686:         return this.areEntitiesLoaded(p_184111_) && this.chunkSource.isPositionTicking(p_184111_);\n1687:     }\n1688: \n1689:     public boolean isPositionEntityTicking(BlockPos p_143341_) {\n1690:         return this.entityManager.canPositionTick(p_143341_) && this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(ChunkPos.asLong(p_143341_));\n1691:     }\n1692: \n1693:     public boolean isNaturalSpawningAllowed(BlockPos p_201919_) {\n1694:         return this.entityManager.canPositionTick(p_201919_);\n1695:     }",
+    "net/minecraft/server/level/ChunkMap.java:prepareEntityTickingChunk": "364:     public CompletableFuture<ChunkResult<LevelChunk>> prepareEntityTickingChunk(ChunkHolder p_281455_) {\n365:         return this.getChunkRangeFuture(p_281455_, 2, p_329942_ -> ChunkStatus.FULL)\n366:             .thenApplyAsync(p_329945_ -> p_329945_.map(p_214939_ -> (LevelChunk)p_214939_.get(p_214939_.size() / 2)), this.mainThreadExecutor);\n367:     }\n368: \n369:     @Nullable\n370:     ChunkHolder updateChunkScheduling(long p_140177_, int p_140178_, @Nullable ChunkHolder p_140179_, int p_140180_) {\n371:         if (!ChunkLevel.isLoaded(p_140180_) && !ChunkLevel.isLoaded(p_140178_)) {\n372:             return p_140179_;\n373:         } else {\n374:             if (p_140179_ != null) {\n375:                 p_140179_.setTicketLevel(p_140178_);\n376:             }\n377: \n378:             if (p_140179_ != null) {\n379:                 if (!ChunkLevel.isLoaded(p_140178_)) {\n380:                     this.toDrop.add(p_140177_);\n381:                 } else {\n382:                     this.toDrop.remove(p_140177_);\n383:                 }\n384:             }\n385: "
+  },
+  "native_source_qualification": "Different activation halos and exact boundary position explain why adjacent taxi/head readiness can differ. The failed original does not identify the precise outstanding holder or native gate at the frozen taxi; do not infer a completed production repair."
+}

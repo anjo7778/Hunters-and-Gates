@@ -10,7 +10,7 @@ public record FoundingGuildMemberRoster(int version, long seed, Map<String, List
     private static final int MAX_BYTES = 2 * 1024 * 1024;
 
     public FoundingGuildMemberRoster {
-        if (version != SocietyGenerationPlan.VERSION || members == null || members.isEmpty()
+        if (version != SocietyGenerationPlan.VERSION || members == null
                 || members.size() > OriginalSocietyCandidates.GUILD_NAME_CAPACITY) throw invalid();
         var sorted = new TreeMap<String, List<String>>();
         var used = new HashSet<String>();
@@ -80,7 +80,7 @@ public record FoundingGuildMemberRoster(int version, long seed, Map<String, List
         try {
             var bytes = new ByteArrayOutputStream();
             try (var out = new DataOutputStream(bytes)) {
-                out.writeInt(MAGIC); out.writeInt(SCHEMA); out.writeInt(version); out.writeLong(seed);
+                out.writeInt(MAGIC); out.writeInt(members.isEmpty() ? 2 : SCHEMA); out.writeInt(version); out.writeLong(seed);
                 out.writeInt(members.size());
                 for (var entry : members.entrySet()) {
                     out.writeUTF(entry.getKey()); out.writeInt(entry.getValue().size());
@@ -95,9 +95,12 @@ public record FoundingGuildMemberRoster(int version, long seed, Map<String, List
     public static FoundingGuildMemberRoster decode(byte[] bytes) {
         if (bytes == null || bytes.length < 24 || bytes.length > MAX_BYTES) throw invalid();
         try (var in = new DataInputStream(new ByteArrayInputStream(bytes))) {
-            if (in.readInt() != MAGIC || in.readInt() != SCHEMA) throw invalid();
+            if (in.readInt() != MAGIC) throw invalid();
+            int schema = in.readInt();
+            if (schema != SCHEMA && schema != 2) throw invalid();
             int version = in.readInt(); long seed = in.readLong(); int count = in.readInt();
-            if (count <= 0 || count > OriginalSocietyCandidates.GUILD_NAME_CAPACITY) throw invalid();
+            if (count < 0 || count > OriginalSocietyCandidates.GUILD_NAME_CAPACITY
+                    || (count == 0) != (schema == 2)) throw invalid();
             var result = new TreeMap<String, List<String>>();
             int total = 0;
             for (int i = 0; i < count; i++) {

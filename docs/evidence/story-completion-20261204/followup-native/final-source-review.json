@@ -1,0 +1,52 @@
+{
+  "reviewer": "/root/story_ci_audit",
+  "decision": "approved_for_integration_source_review_only",
+  "scope": "Seven modified test/client-test files plus the new NativeClientProtocolGameTests; no production source, existing workflow, filter or test selection changes.",
+  "sources": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "sha256": "6301c8c184fb46efeb8ca88f19d544d8c43728c9d0344e2dcc67a137dc05e1ea"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/CampaignQuestGameTests.java",
+      "sha256": "d4132e826f5ef4b3761d11969e612978c318f9b0d9351cac1e50292e695a8a3a"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeClientProtocolGameTests.java",
+      "sha256": "ab0fd49496c83fcaa8c7e7f5d544efeffe880c7280c8acdf76b4b2172dec59ca"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java",
+      "sha256": "53c7a986235cf0b247c3d8150707bf87c6f1422f5ea639f06af2d479d43151f3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "sha256": "d1490f2c1b6deb25c2dcf7b79d63ceacbd7297a6595a75f923e268f67110e346"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "sha256": "4a232ed3d65ed284e73068d57ac0efb38cf1333d472178d97dec6bab87e93cbe"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "sha256": "68bb90edf8dec2c64811ad605f4cb5c57ce7e9441c3163df0b08c15f0c8d659b"
+    }
+  ],
+  "findings": [
+    "Actual native keepalive challenge IDs use the public response handler; passive observations remain passive.",
+    "The new timed protocol control has its own sequential native batch, so ordinary-clock pacing does not run alongside other test callbacks.",
+    "Idempotent cleanup closes both protocol transports and restores all 60 owned pad states; the God/NPC and NPC cadence observers are removed.",
+    "God, NPC, landmark, campaign, Exceptional and rendered transport acceptance bounds remain intact.",
+    "Final NPC setup uses original room geometry, native reach, body clearance, closest-drop selection and controlled motion reset; collection still belongs to the native tick.",
+    "Once the native original core lot exists, removed-drop navigation stops and unchanged original custody and portal return assertions remain."
+  ],
+  "limitations": [
+    "The exact native decision gate behind the retained historical NPC custody failure is unproved.",
+    "Source review is not runtime acceptance.",
+    "The complete local general profile subsequently ended when the native Java child exited 137 (Gradle/wrapper exit 1) before final XML; it is incomplete, and the termination cause is unproved. Required current-source hosted acceptance remains pending."
+  ]
+}

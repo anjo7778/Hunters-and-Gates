@@ -8,6 +8,10 @@ import static com.huntersandgates.society.generation.SocietyGenerationSettings.E
 public record SocietyGenerationDraft(Mode mode, Long seedOverride, Era era, Population population,
         boolean dynamicProgression, boolean permanentNpcDeaths, boolean dynamicGuildFormation,
         EventIntensity eventIntensity, boolean exceptionalAwakenings) {
+    /** One immutable default for the editor and confirmed worlds with no explicit society draft. */
+    public static final SocietyGenerationDraft DEFAULT = new SocietyGenerationDraft(Mode.ORIGINAL, null,
+            Era.FIRST_AWAKENING, Population.SMALL, true, true, true, EventIntensity.NORMAL, true);
+
     public SocietyGenerationDraft {
         Objects.requireNonNull(mode); Objects.requireNonNull(era); Objects.requireNonNull(population);
         Objects.requireNonNull(eventIntensity);
@@ -20,6 +24,7 @@ public record SocietyGenerationDraft(Mode mode, Long seedOverride, Era era, Popu
                 ? SocietyGenerationPlan.original(worldSeed, seedOverride, era, population)
                 : new SocietyGenerationPlan(VERSION, Mode.LEGACY, worldSeed, era, population);
         return new SocietyGenerationSettings(plan, dynamicProgression, permanentNpcDeaths,
-                dynamicGuildFormation, eventIntensity, exceptionalAwakenings);
+                dynamicGuildFormation, eventIntensity, exceptionalAwakenings,
+                mode == Mode.ORIGINAL ? EraFoundingPolicy.forEra(era) : null);
     }
 }

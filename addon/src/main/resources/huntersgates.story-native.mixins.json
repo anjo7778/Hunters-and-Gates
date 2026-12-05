@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.story.recovery.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["CartenonPlayerProgressAccess", "CartenonProgressReadMixin"],
+  "injectors": {"defaultRequire": 1}
+}

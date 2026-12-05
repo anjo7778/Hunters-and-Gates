@@ -1,0 +1,604 @@
+{
+  "observed_at": "2026-12-04T22:19:15.786Z",
+  "head_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "merge_commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+  "shared_tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+  "runs": [
+    {
+      "id": 47419125295,
+      "job": {
+        "id": 145342709120,
+        "run_id": 47419125295,
+        "workflow_name": "Hunter powers addon",
+        "head_branch": "feature/story-era-voice",
+        "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47419125295",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOWB8r6M8AAAAh1xm9gA",
+        "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145342709120",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709120",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-04T20:29:37Z",
+        "started_at": "2026-12-04T20:53:01Z",
+        "completed_at": "2026-12-04T21:03:11Z",
+        "name": "build-and-test",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:53:02Z",
+            "completed_at": "2026-12-04T20:53:05Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:53:05Z",
+            "completed_at": "2026-12-04T20:53:15Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:53:15Z",
+            "completed_at": "2026-12-04T20:53:15Z"
+          },
+          {
+            "name": "Validate exact release branch and addon version",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-04T20:53:15Z",
+            "completed_at": "2026-12-04T20:53:15Z"
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:53:15Z",
+            "completed_at": "2026-12-04T20:53:16Z"
+          },
+          {
+            "name": "Enforce family contribution ownership",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-04T20:53:16Z",
+            "completed_at": "2026-12-04T20:53:16Z"
+          },
+          {
+            "name": "Assemble family PR outputs without requiring workers to commit aggregates",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-04T20:53:16Z",
+            "completed_at": "2026-12-04T20:53:16Z"
+          },
+          {
+            "name": "Require deterministic family source and generated catalogues",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:53:16Z",
+            "completed_at": "2026-12-04T20:53:17Z"
+          },
+          {
+            "name": "Validate pack definition",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:53:17Z",
+            "completed_at": "2026-12-04T20:54:55Z"
+          },
+          {
+            "name": "Verify NPC acquisition evidence negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-04T20:54:55Z",
+            "completed_at": "2026-12-04T20:54:55Z"
+          },
+          {
+            "name": "Prepare verified native dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-04T20:54:55Z",
+            "completed_at": "2026-12-04T20:55:00Z"
+          },
+          {
+            "name": "Audit exact native gate and Forgeworks resource contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-04T20:55:00Z",
+            "completed_at": "2026-12-04T20:55:29Z"
+          },
+          {
+            "name": "Verify asset permissions, source hashes and required notices",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-04T20:55:29Z",
+            "completed_at": "2026-12-04T20:55:29Z"
+          },
+          {
+            "name": "Build addon and run unit tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-04T20:55:29Z",
+            "completed_at": "2026-12-04T20:57:38Z"
+          },
+          {
+            "name": "Test native System integration in a disposable game world",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 15,
+            "started_at": "2026-12-04T20:57:38Z",
+            "completed_at": "2026-12-04T21:02:17Z"
+          },
+          {
+            "name": "Earn the authentic God discovery in a separate always-fresh native world",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 16,
+            "started_at": "2026-12-04T21:02:17Z",
+            "completed_at": "2026-12-04T21:02:17Z"
+          },
+          {
+            "name": "Require exactly one genuine God acquisition and original saved receipts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 17,
+            "started_at": "2026-12-04T21:02:17Z",
+            "completed_at": "2026-12-04T21:02:17Z"
+          },
+          {
+            "name": "Acquire the NPC-first Aegis through its separate always-fresh native world",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 18,
+            "started_at": "2026-12-04T21:02:17Z",
+            "completed_at": "2026-12-04T21:03:04Z"
+          },
+          {
+            "name": "Require exactly one genuine NPC acquisition and original custody receipts",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 19,
+            "started_at": "2026-12-04T21:03:04Z",
+            "completed_at": "2026-12-04T21:03:05Z"
+          },
+          {
+            "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20,
+            "started_at": "2026-12-04T21:03:05Z",
+            "completed_at": "2026-12-04T21:03:05Z"
+          },
+          {
+            "name": "Verify player powers with optional Hunter Society absent",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 21,
+            "started_at": "2026-12-04T21:03:05Z",
+            "completed_at": "2026-12-04T21:03:05Z"
+          },
+          {
+            "name": "Collect scrubbed test evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-12-04T21:03:05Z",
+            "completed_at": "2026-12-04T21:03:05Z"
+          },
+          {
+            "name": "Package verified first-party addon and checksums",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 23,
+            "started_at": "2026-12-04T21:03:05Z",
+            "completed_at": "2026-12-04T21:03:05Z"
+          },
+          {
+            "name": "Upload addon",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 24,
+            "started_at": "2026-12-04T21:03:05Z",
+            "completed_at": "2026-12-04T21:03:05Z"
+          },
+          {
+            "name": "Upload test results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-04T21:03:05Z",
+            "completed_at": "2026-12-04T21:03:07Z"
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 48,
+            "started_at": "2026-12-04T21:03:07Z",
+            "completed_at": "2026-12-04T21:03:07Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 49,
+            "started_at": "2026-12-04T21:03:07Z",
+            "completed_at": "2026-12-04T21:03:07Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 50,
+            "started_at": "2026-12-04T21:03:07Z",
+            "completed_at": "2026-12-04T21:03:07Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 51,
+            "started_at": "2026-12-04T21:03:08Z",
+            "completed_at": "2026-12-04T21:03:08Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145342709120",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000009162,
+        "runner_name": "GitHub Actions 1000009162",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "artifacts": [
+        {
+          "id": 15888563830,
+          "node_id": "MDg6QXJ0aWZhY3QxNTg4ODU2MzgzMA==",
+          "name": "huntersgates-test-results-598e267053b0b743b6a6d7077454129df0151fb0",
+          "size_in_bytes": 565018,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15888563830",
+          "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15888563830/zip",
+          "expired": false,
+          "digest": "sha256:39a6aba4d0620c4cbb5bbe251e651e47aa78799621a7dfd3ead10ed8f7c304f1",
+          "created_at": "2026-12-04T21:03:07Z",
+          "updated_at": "2026-12-04T21:03:07Z",
+          "expires_at": "2026-12-11T21:03:05Z",
+          "workflow_run": {
+            "id": 47419125295,
+            "repository_id": 1478437864,
+            "head_repository_id": 1478437864,
+            "head_branch": "feature/story-era-voice",
+            "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+          }
+        }
+      ]
+    },
+    {
+      "id": 47419132621,
+      "job": {
+        "id": 145342745267,
+        "run_id": 47419132621,
+        "workflow_name": "Hunter powers addon",
+        "head_branch": "feature/story-era-voice",
+        "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47419132621",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOWB8r6M8AAAAh1xpKsw",
+        "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/145342745267",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745267",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-04T20:29:41Z",
+        "started_at": "2026-12-04T20:53:18Z",
+        "completed_at": "2026-12-04T21:11:48Z",
+        "name": "build-and-test",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-04T20:53:19Z",
+            "completed_at": "2026-12-04T20:53:21Z"
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-04T20:53:21Z",
+            "completed_at": "2026-12-04T20:53:35Z"
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-04T20:53:35Z",
+            "completed_at": "2026-12-04T20:53:35Z"
+          },
+          {
+            "name": "Validate exact release branch and addon version",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 4,
+            "started_at": "2026-12-04T20:53:35Z",
+            "completed_at": "2026-12-04T20:53:35Z"
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-04T20:53:35Z",
+            "completed_at": "2026-12-04T20:53:35Z"
+          },
+          {
+            "name": "Enforce family contribution ownership",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-04T20:53:35Z",
+            "completed_at": "2026-12-04T20:53:35Z"
+          },
+          {
+            "name": "Assemble family PR outputs without requiring workers to commit aggregates",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 7,
+            "started_at": "2026-12-04T20:53:35Z",
+            "completed_at": "2026-12-04T20:53:35Z"
+          },
+          {
+            "name": "Require deterministic family source and generated catalogues",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-04T20:53:35Z",
+            "completed_at": "2026-12-04T20:53:36Z"
+          },
+          {
+            "name": "Validate pack definition",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-04T20:53:36Z",
+            "completed_at": "2026-12-04T20:55:44Z"
+          },
+          {
+            "name": "Verify NPC acquisition evidence negative controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-04T20:55:44Z",
+            "completed_at": "2026-12-04T20:55:44Z"
+          },
+          {
+            "name": "Prepare verified native dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-04T20:55:44Z",
+            "completed_at": "2026-12-04T20:55:52Z"
+          },
+          {
+            "name": "Audit exact native gate and Forgeworks resource contracts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-04T20:55:52Z",
+            "completed_at": "2026-12-04T20:56:31Z"
+          },
+          {
+            "name": "Verify asset permissions, source hashes and required notices",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-04T20:56:31Z",
+            "completed_at": "2026-12-04T20:56:31Z"
+          },
+          {
+            "name": "Build addon and run unit tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-04T20:56:31Z",
+            "completed_at": "2026-12-04T20:59:31Z"
+          },
+          {
+            "name": "Test native System integration in a disposable game world",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-04T20:59:31Z",
+            "completed_at": "2026-12-04T21:05:49Z"
+          },
+          {
+            "name": "Earn the authentic God discovery in a separate always-fresh native world",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-04T21:05:49Z",
+            "completed_at": "2026-12-04T21:06:32Z"
+          },
+          {
+            "name": "Require exactly one genuine God acquisition and original saved receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-04T21:06:32Z",
+            "completed_at": "2026-12-04T21:06:32Z"
+          },
+          {
+            "name": "Acquire the NPC-first Aegis through its separate always-fresh native world",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-04T21:06:32Z",
+            "completed_at": "2026-12-04T21:07:28Z"
+          },
+          {
+            "name": "Require exactly one genuine NPC acquisition and original custody receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-04T21:07:28Z",
+            "completed_at": "2026-12-04T21:07:28Z"
+          },
+          {
+            "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20,
+            "started_at": "2026-12-04T21:07:28Z",
+            "completed_at": "2026-12-04T21:07:28Z"
+          },
+          {
+            "name": "Verify player powers with optional Hunter Society absent",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-12-04T21:07:28Z",
+            "completed_at": "2026-12-04T21:11:33Z"
+          },
+          {
+            "name": "Collect scrubbed test evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-12-04T21:11:33Z",
+            "completed_at": "2026-12-04T21:11:37Z"
+          },
+          {
+            "name": "Package verified first-party addon and checksums",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-04T21:11:37Z",
+            "completed_at": "2026-12-04T21:11:38Z"
+          },
+          {
+            "name": "Upload addon",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-04T21:11:38Z",
+            "completed_at": "2026-12-04T21:11:41Z"
+          },
+          {
+            "name": "Upload test results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-04T21:11:41Z",
+            "completed_at": "2026-12-04T21:11:44Z"
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 48,
+            "started_at": "2026-12-04T21:11:44Z",
+            "completed_at": "2026-12-04T21:11:44Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 49,
+            "started_at": "2026-12-04T21:11:44Z",
+            "completed_at": "2026-12-04T21:11:44Z"
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 50,
+            "started_at": "2026-12-04T21:11:44Z",
+            "completed_at": "2026-12-04T21:11:44Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 51,
+            "started_at": "2026-12-04T21:11:44Z",
+            "completed_at": "2026-12-04T21:11:44Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/145342745267",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000009165,
+        "runner_name": "GitHub Actions 1000009165",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      "artifacts": [
+        {
+          "id": 15891136124,
+          "node_id": "MDg6QXJ0aWZhY3QxNTg5MTEzNjEyNA==",
+          "name": "huntersgates-test-results-32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+          "size_in_bytes": 3087317,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15891136124",
+          "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15891136124/zip",
+          "expired": false,
+          "digest": "sha256:3fa863d786f3ae3698dad42318f1bdd59c9dd0426b59fba24fd4e75a49699075",
+          "created_at": "2026-12-04T21:11:43Z",
+          "updated_at": "2026-12-04T21:11:43Z",
+          "expires_at": "2026-12-11T21:11:41Z",
+          "workflow_run": {
+            "id": 47419132621,
+            "repository_id": 1478437864,
+            "head_repository_id": 1478437864,
+            "head_branch": "feature/story-era-voice",
+            "head_sha": "598e267053b0b743b6a6d7077454129df0151fb0"
+          }
+        }
+      ]
+    }
+  ],
+  "log_retrieval": {
+    "status": "unavailable_from_connector",
+    "primary_error": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+        }
+      ],
+      "isError": true
+    },
+    "allowed_endpoint_fallback": {
+      "content": [
+        {
+          "type": "text",
+          "text": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)"
+        }
+      ],
+      "structuredContent": {
+        "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "retained_log_scope": "Both workflow artifact ZIPs retained unchanged. The failed NPC fixture includes its original workflow-produced scrubbed log. Full original job-console logs could not be downloaded; the connector returned Transport closed for both jobs."
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "source": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+  "original_snapshot_path": "/workspace/scratch/2c3b3619963b/story-original-hosted-final-jobs.json",
+  "original_snapshot_bytes": 140372,
+  "original_snapshot_sha256": "58f1174516172f7ee9daf7b5f6002d729505d697146a17f476384f21380672bb",
+  "scope": "Final original hosted jobs; no later local correction or passing counterpart overrides an original failure. City-disabled is diagnostic; publication was skipped.",
+  "runs": [
+    {
+      "run_id": 47419132621,
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621",
+      "total_jobs": 21,
+      "all_jobs_completed": true,
+      "conclusions": {
+        "success": 18,
+        "failure": 2,
+        "skipped": 1
+      },
+      "jobs": [
+        {
+          "id": 145342745267,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745267",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745675,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745675",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745677,
+          "name": "city-smoke / rendered-cities",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745677",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745740,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": true,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745740",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745743,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745743",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745752,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745752",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745782,
+          "name": "modern-smoke / native-modern",
+          "status": "completed",
+          "conclusion": "failure",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745782",
+          "failed_steps": [
+            "Test physical roads, native engines, aircraft, ownership and civilian integration"
+          ]
+        },
+        {
+          "id": 145342745816,
+          "name": "era-smoke / rendered-founding (ESTABLISHED)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745816",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745840,
+          "name": "modern-smoke / independent-modern-orders (29)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745840",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745850,
+          "name": "native-staff / native-staff-candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745850",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745858,
+          "name": "story-smoke / native-story (full)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745858",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745905,
+          "name": "modern-smoke / rendered-journeys",
+          "status": "completed",
+          "conclusion": "failure",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745905",
+          "failed_steps": [
+            "Exercise actual modern creation, paid journeys and same-world save/reopen"
+          ]
+        },
+        {
+          "id": 145342745909,
+          "name": "story-smoke / rendered-story",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745909",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745949,
+          "name": "story-smoke / native-story (without-society)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745949",
+          "failed_steps": []
+        },
+        {
+          "id": 145342745988,
+          "name": "era-smoke / rendered-founding (FIRST_AWAKENING)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745988",
+          "failed_steps": []
+        },
+        {
+          "id": 145342746063,
+          "name": "era-smoke / rendered-founding (VETERAN)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342746063",
+          "failed_steps": []
+        },
+        {
+          "id": 145342746109,
+          "name": "era-smoke / rendered-founding (DEVELOPING)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342746109",
+          "failed_steps": []
+        },
+        {
+          "id": 145342746310,
+          "name": "modern-smoke / independent-modern-orders (24)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342746310",
+          "failed_steps": []
+        },
+        {
+          "id": 145342746355,
+          "name": "modern-smoke / rendered-coastal-ferry",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342746355",
+          "failed_steps": []
+        },
+        {
+          "id": 145386455057,
+          "name": "era-smoke / compare-original-eras",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145386455057",
+          "failed_steps": []
+        },
+        {
+          "id": 145419897596,
+          "name": "publish-prerelease",
+          "status": "completed",
+          "conclusion": "skipped",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145419897596",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47419125295,
+      "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295",
+      "total_jobs": 21,
+      "all_jobs_completed": true,
+      "conclusions": {
+        "failure": 2,
+        "success": 18,
+        "skipped": 1
+      },
+      "jobs": [
+        {
+          "id": 145342709120,
+          "name": "build-and-test",
+          "status": "completed",
+          "conclusion": "failure",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709120",
+          "failed_steps": [
+            "Test native System integration in a disposable game world",
+            "Require exactly one genuine God acquisition and original saved receipts",
+            "Acquire the NPC-first Aegis through its separate always-fresh native world",
+            "Require exactly one genuine NPC acquisition and original custody receipts"
+          ]
+        },
+        {
+          "id": 145342709474,
+          "name": "city-smoke / city-disabled-order-control",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": true,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709474",
+          "failed_steps": []
+        },
+        {
+          "id": 145342709681,
+          "name": "story-smoke / native-story (full)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709681",
+          "failed_steps": []
+        },
+        {
+          "id": 145342709741,
+          "name": "native-staff / native-staff-candidate",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709741",
+          "failed_steps": []
+        },
+        {
+          "id": 145342709755,
+          "name": "modern-smoke / independent-modern-orders (29)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709755",
+          "failed_steps": []
+        },
+        {
+          "id": 145342709830,
+          "name": "modern-smoke / native-modern",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709830",
+          "failed_steps": []
+        },
+        {
+          "id": 145342709856,
+          "name": "story-smoke / rendered-story",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709856",
+          "failed_steps": []
+        },
+        {
+          "id": 145342709897,
+          "name": "era-smoke / rendered-founding (DEVELOPING)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709897",
+          "failed_steps": []
+        },
+        {
+          "id": 145342709950,
+          "name": "client-smoke / rendered-client",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342709950",
+          "failed_steps": []
+        },
+        {
+          "id": 145342710018,
+          "name": "story-smoke / native-story (without-society)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710018",
+          "failed_steps": []
+        },
+        {
+          "id": 145342710060,
+          "name": "modern-smoke / independent-modern-orders (24)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710060",
+          "failed_steps": []
+        },
+        {
+          "id": 145342710087,
+          "name": "city-smoke / independent-city-orders (23)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710087",
+          "failed_steps": []
+        },
+        {
+          "id": 145342710096,
+          "name": "era-smoke / rendered-founding (ESTABLISHED)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710096",
+          "failed_steps": []
+        },
+        {
+          "id": 145342710102,
+          "name": "era-smoke / rendered-founding (VETERAN)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710102",
+          "failed_steps": []
+        },
+        {
+          "id": 145342710144,
+          "name": "modern-smoke / rendered-coastal-ferry",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710144",
+          "failed_steps": []
+        },
+        {
+          "id": 145342710220,
+          "name": "era-smoke / rendered-founding (FIRST_AWAKENING)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710220",
+          "failed_steps": []
+        },
+        {
+          "id": 145342710231,
+          "name": "city-smoke / rendered-cities",
+          "status": "completed",
+          "conclusion": "failure",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710231",
+          "failed_steps": [
+            "Verify optional city runtime and existing-world isolation"
+          ]
+        },
+        {
+          "id": 145342710275,
+          "name": "modern-smoke / rendered-journeys",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710275",
+          "failed_steps": []
+        },
+        {
+          "id": 145342710414,
+          "name": "city-smoke / independent-city-orders (3)",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710414",
+          "failed_steps": []
+        },
+        {
+          "id": 145385742484,
+          "name": "era-smoke / compare-original-eras",
+          "status": "completed",
+          "conclusion": "success",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145385742484",
+          "failed_steps": []
+        },
+        {
+          "id": 145434534468,
+          "name": "publish-prerelease",
+          "status": "completed",
+          "conclusion": "skipped",
+          "diagnostic_city_disabled": false,
+          "url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145434534468",
+          "failed_steps": []
+        }
+      ]
+    }
+  ]
+}

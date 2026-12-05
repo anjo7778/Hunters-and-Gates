@@ -1,0 +1,49 @@
+{
+  "source_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "artifact_id": 15894751441,
+  "status": "passed",
+  "strict_ferry_verifier": {
+    "expected_seed": 70,
+    "countries": 8,
+    "country_size": 4096,
+    "regionals": 3,
+    "require_clock_pause": true,
+    "ferry_journeys": 2
+  },
+  "observer_pipeline": [
+    {
+      "leg": "coastal_ferry_leg1_native_admission",
+      "vehicle_id": "1520512098212796575",
+      "events_total": 12,
+      "counts": {
+        "client_send_begin": 2,
+        "client_send_return": 2,
+        "guard_received": 2,
+        "guard_return": 2,
+        "native_apply_begin": 2,
+        "native_apply_return": 2
+      },
+      "all_admitted_and_applied": true,
+      "unavailable_samples": 0,
+      "events_dropped": 0,
+      "initial_send_to_apply_millis": 77
+    },
+    {
+      "leg": "return_ferry_leg1_native_admission",
+      "vehicle_id": "-552077957386785722",
+      "events_total": 6,
+      "counts": {
+        "client_send_begin": 1,
+        "client_send_return": 1,
+        "guard_received": 1,
+        "guard_return": 1,
+        "native_apply_begin": 1,
+        "native_apply_return": 1
+      },
+      "all_admitted_and_applied": true,
+      "unavailable_samples": 0,
+      "events_dropped": 0,
+      "initial_send_to_apply_millis": 48
+    }
+  ]
+}

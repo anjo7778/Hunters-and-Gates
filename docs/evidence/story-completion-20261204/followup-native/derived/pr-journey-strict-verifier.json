@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "tools/verify_modern_journeys.py",
+    "--evidence",
+    "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896655093/original",
+    "--expected-source",
+    "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "--expected-seed",
+    "24",
+    "--expected-country-size",
+    "1024"
+  ],
+  "exit_code": 1,
+  "status": "rejected_failed_original",
+  "log": "pr-journey-strict-verifier.log"
+}

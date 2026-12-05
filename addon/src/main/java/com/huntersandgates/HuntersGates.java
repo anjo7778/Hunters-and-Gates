@@ -24,6 +24,12 @@ public final class HuntersGates {
 
     public HuntersGates(IEventBus modBus) {
         com.huntersandgates.platform.extensions.FamilyModules.bootstrap(modBus);
+        com.huntersandgates.story.StoryJournal.ATTACHMENTS.register(modBus);
+        com.huntersandgates.story.quest.CampaignQuestService.ATTACHMENTS.register(modBus);
+        modBus.addListener(com.huntersandgates.story.StoryNetwork::register);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.story.StoryJournal.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.story.StoryCommands.class);
+        NeoForge.EVENT_BUS.register(com.huntersandgates.story.quest.CampaignQuestService.class);
         PowerProfiles.ATTACHMENTS.register(modBus);
         com.huntersandgates.endgame.PrivateSystemVault.ATTACHMENTS.register(modBus);
         com.huntersandgates.endgame.PrivateSystemObjectives.ATTACHMENTS.register(modBus);

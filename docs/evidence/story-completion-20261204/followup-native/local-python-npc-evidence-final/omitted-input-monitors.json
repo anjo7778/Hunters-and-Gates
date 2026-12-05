@@ -1,0 +1,12 @@
+{
+  "input-hashes-before.json": {
+    "original_path": "/workspace/scratch/2c3b3619963b/python-npc-evidence-final-20261204/input-hashes-before.json",
+    "bytes": 572954,
+    "sha256": "e8ad80c5850f65750c016159f02b6d02b053102e66db61f016a135570ee901dc"
+  },
+  "input-hashes-after.json": {
+    "original_path": "/workspace/scratch/2c3b3619963b/python-npc-evidence-final-20261204/input-hashes-after.json",
+    "bytes": 572954,
+    "sha256": "e8ad80c5850f65750c016159f02b6d02b053102e66db61f016a135570ee901dc"
+  }
+}

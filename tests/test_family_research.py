@@ -11,6 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import family_research as research
+import story_asset_paths as story_assets
 
 
 class FamilyResearchTests(unittest.TestCase):
@@ -77,7 +78,7 @@ class FamilyResearchTests(unittest.TestCase):
         self.assertEqual({item['family'] for item in value['families']},set(research.load(ROOT/'powers/baseline.json')['families']))
         self.assertEqual(before, {path: path.read_bytes() for path in paths})
 
-    def test_only_main_recorded_project_original_assets_keep_existing_research_provenance(self):
+    def test_only_reviewed_project_original_assets_keep_existing_research_provenance(self):
         manifest = research.load(ROOT / "asset-library/manifest.json")
         index = research.asset_index(manifest)
         originals = [key for key, (_, record) in index.items() if record.get("license") == "PROJECT-ORIGINAL"]
@@ -114,7 +115,8 @@ class FamilyResearchTests(unittest.TestCase):
             "assets:huntersgates/immersion/models/item/advanced_gate_scanner.json",
             "assets:huntersgates/immersion/textures/item/advanced_gate_scanner.png",
             "assets:huntersgates/immersion/sounds/emergency/gate_warning.ogg",
-        })
+        } | {"assets:huntersgates/" + path.removeprefix(story_assets.PREFIX + "assets/huntersgates/sounds/")
+             for path in story_assets.PATHS})
         for key in originals:
             self.assertEqual(research.verified_asset(ROOT, key, index)[1]["license"], "PROJECT-ORIGINAL")
         forged = self.manifest["assets"][0]

@@ -16,6 +16,8 @@ import java.time.Instant;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.LockSupport;
 
@@ -43,10 +45,12 @@ final class CityFixtureWatchdog implements AutoCloseable {
     private final Path output;
     private final Deadlines deadlines;
     private final Thread monitor;
+    private final MovementStalls movementStalls;
     private final Object reportLock = new Object();
     // Only completed report publications are retained. No mutable fixture,
     // client, country or native planning data is traversed by the watchdog.
     private String latestReport = "{}";
+    private String publishedMovementStalls = "";
 
     CityFixtureWatchdog(Fixture fixture, Path output, long startedAt, long totalLimit, long stepLimit) {
         if (!Boolean.getBoolean(fixture.property))
@@ -54,13 +58,30 @@ final class CityFixtureWatchdog implements AutoCloseable {
         this.fixture = fixture;
         this.output = output;
         deadlines = new Deadlines(startedAt, totalLimit, stepLimit);
+        movementStalls = fixture == Fixture.MODERN ? new MovementStalls(deadlines) : null;
         monitor = new Thread(this::monitor, "HuntersGates-city-fixture-watchdog");
         monitor.setDaemon(true);
         monitor.start();
+        if (movementStalls != null) movementStalls.start();
     }
 
-    long beginStep(String name, long startedAt) { return deadlines.beginStep(name, startedAt); }
-    long beginNativeStep(String name,long startedAt){return deadlines.beginNativeStep(name,startedAt);}
+    long beginStep(String name, long startedAt) {
+        if (movementStalls != null) movementStalls.clear();
+        return deadlines.beginStep(name, startedAt);
+    }
+    long beginNativeStep(String name,long startedAt){
+        if (movementStalls != null) movementStalls.clear();
+        return deadlines.beginNativeStep(name,startedAt);
+    }
+    static boolean isMovementCheckpoint(String name) {
+        return name != null && name.matches("[a-z_]+ leg [1-9][0-9]* native movement checkpoint [1-9][0-9]*m");
+    }
+    void observeMovementFuture(long token, String name, long serverThreadId, long submittedAt, CompletableFuture<?> future) {
+        if (movementStalls != null) movementStalls.register(token, name, serverThreadId, submittedAt, future);
+    }
+    void clearMovementFuture(CompletableFuture<?> future) {
+        if (movementStalls != null) movementStalls.clear(future);
+    }
     boolean nativeProgress(long token,long entry,long limit,long current,long observedAt){
         boolean accepted=deadlines.nativeProgress(token,entry,limit,current,observedAt,System.nanoTime());
         if(!accepted)LockSupport.unpark(monitor);
@@ -68,6 +89,7 @@ final class CityFixtureWatchdog implements AutoCloseable {
     }
     boolean completeStep(long token) {
         boolean completed = deadlines.completeStep(token, System.nanoTime());
+        if (completed && movementStalls != null) movementStalls.clear();
         if (!completed) LockSupport.unpark(monitor);
         return completed;
     }
@@ -76,6 +98,7 @@ final class CityFixtureWatchdog implements AutoCloseable {
     /** Close wins atomically against a pending timeout, before reporting success. */
     boolean finish() {
         boolean completed = deadlines.finish(System.nanoTime());
+        if (movementStalls != null) movementStalls.close();
         monitor.interrupt();
         return completed;
     }
@@ -88,7 +111,18 @@ final class CityFixtureWatchdog implements AutoCloseable {
             if (deadlines.snapshot().phase() == Phase.TIMED_OUT) return;
             writeAtomically(output.resolve("result.json"), json);
             latestReport = json;
+            publishMovementStalls();
         }
+    }
+
+    /** Only ordinary report writers do diagnostic I/O; neither sampling nor
+     * deadline enforcement waits for the diagnostic worker. */
+    private void publishMovementStalls() throws IOException {
+        if (movementStalls == null) return;
+        String text = movementStalls.snapshot();
+        if (text.isEmpty() || text.equals(publishedMovementStalls)) return;
+        writeAtomically(output.resolve("diagnostic-movement-stalls-" + fixture.label + ".txt"), text);
+        publishedMovementStalls = text;
     }
 
     private void monitor() {
@@ -115,6 +149,7 @@ final class CityFixtureWatchdog implements AutoCloseable {
         }, "HuntersGates-city-fixture-timeout-exit");
         terminator.setDaemon(true);
         terminator.start();
+        if (movementStalls != null) movementStalls.close();
         String diagnostic = "diagnostic-watchdog-" + fixture.label + ".txt";
         try {
             synchronized (reportLock) {
@@ -134,6 +169,7 @@ final class CityFixtureWatchdog implements AutoCloseable {
                 details.addProperty("evidence_scope", "last completed report; no post-timeout world queries");
                 failed.add("watchdog", details);
                 writeAtomically(output.resolve("result.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));
+                publishMovementStalls();
             }
         } catch (Throwable error) {
             // Class names only: throwable messages can contain unrelated paths.
@@ -226,6 +262,107 @@ final class CityFixtureWatchdog implements AutoCloseable {
         Files.writeString(pending, value);
         try { Files.move(pending, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING); }
         catch (AtomicMoveNotSupportedException unsupported) { Files.move(pending, target, StandardCopyOption.REPLACE_EXISTING); }
+    }
+
+    /** Read-only pending-future observations. This separate daemon can never
+     * hold up the deadline daemon, even if the management bean is slow. It
+     * retains no world/thread object and never submits server work or writes
+     * files. A pending stack is an observation, not proof of a causal caller. */
+    static final class MovementStalls implements AutoCloseable {
+        static final long PENDING_NANOS = 2_000_000_000L, SPACING_NANOS = 10_000_000_000L;
+        static final int MAX_CAPTURES = 16, STACK_DEPTH = 32;
+        @FunctionalInterface interface StackReader { ThreadInfo read(long threadId, int depth); }
+        private record Pending(long id, long token, String step, long threadId, long submittedAt, CompletableFuture<?> future) {}
+        private final Deadlines deadlines;
+        private final StackReader reader;
+        private final AtomicReference<Pending> pending = new AtomicReference<>();
+        private final AtomicLong identities = new AtomicLong();
+        private final Thread worker;
+        private volatile boolean closed;
+        private volatile String published = "";
+        private volatile int captures;
+        private long lastIdentity = -1, lastCapture;
+
+        MovementStalls(Deadlines deadlines) {
+            this(deadlines, (id, depth) -> ManagementFactory.getThreadMXBean().getThreadInfo(id, depth));
+        }
+        MovementStalls(Deadlines deadlines, StackReader reader) {
+            this.deadlines = deadlines;
+            this.reader = reader;
+            worker = new Thread(this::monitor, "HuntersGates-city-movement-stall-observer");
+            worker.setDaemon(true);
+        }
+        void start() { worker.start(); }
+        boolean register(long token, String name, long threadId, long submittedAt, CompletableFuture<?> future) {
+            State state = deadlines.snapshot();
+            if (closed || captures >= MAX_CAPTURES || !isMovementCheckpoint(name) || threadId <= 0 || future == null
+                    || future.isDone() || state.phase() != Phase.ACTIVE || state.sequence() != token || !state.step().equals(name)) return false;
+            Pending value = new Pending(identities.incrementAndGet(), token, name, threadId, submittedAt, future);
+            pending.set(value);
+            // Close/completion can race registration; never retain a late
+            // future or let it attach to another step's observation window.
+            if (!current(value) || future.isDone()) { pending.compareAndSet(value, null); return false; }
+            LockSupport.unpark(worker);
+            return true;
+        }
+        void clear(CompletableFuture<?> future) {
+            Pending value = pending.get();
+            if (value != null && value.future() == future) pending.compareAndSet(value, null);
+        }
+        void clear() { pending.set(null); }
+        String snapshot() { return published; }
+        @Override public void close() { closed = true; clear(); worker.interrupt(); }
+
+        private void monitor() {
+            while (!closed && captures < MAX_CAPTURES && deadlines.snapshot().phase() == Phase.ACTIVE) {
+                sample(System.nanoTime());
+                LockSupport.parkNanos(POLL_NANOS);
+                Thread.interrupted();
+            }
+            clear();
+        }
+        private boolean current(Pending value) {
+            State state = deadlines.snapshot();
+            return !closed && pending.get() == value && state.phase() == Phase.ACTIVE
+                    && state.sequence() == value.token() && state.step().equals(value.step());
+        }
+        /** Also exercised with a controlled reader by the separate JVM checks. */
+        void sample(long now) {
+            Pending value = pending.get();
+            if (value == null || captures >= MAX_CAPTURES || value.id() == lastIdentity || !current(value)
+                    || value.future().isDone() || now - value.submittedAt() < PENDING_NANOS
+                    || captures > 0 && now - lastCapture < SPACING_NANOS) return;
+            lastIdentity = value.id(); lastCapture = now; int number = ++captures;
+            long captureStarted = System.nanoTime();
+            ThreadInfo info = null; String error = null;
+            try { info = reader.read(value.threadId(), STACK_DEPTH); }
+            catch (Throwable failure) { error = symbol(failure.getClass().getName()); }
+            long captureElapsed = Math.max(0, System.nanoTime() - captureStarted);
+            boolean sameScope = current(value), completed = value.future().isDone();
+            String association = !sameScope ? "scope_changed_during_capture" : completed ? "future_completed_during_capture"
+                    : info == null ? "thread_unavailable" : "pending_before_and_after_capture";
+            StringBuilder text = new StringBuilder(published);
+            if (text.isEmpty()) append(text, "Bounded native movement checkpoint stall observations\n"
+                    + "scope=actual server thread ID; Java symbols and lock identity only; no world queries or mutation; a pending stack is not causal proof\n"
+                    + "limits=captures " + MAX_CAPTURES + ", frames " + STACK_DEPTH + ", characters " + MAX_DUMP_CHARS
+                    + ", pending_ms 2000, spacing_ms 10000, one_capture_per_future=true\n");
+            append(text, "\ncapture=" + number + " recorded_at=" + Instant.now() + " step_sequence=" + value.token()
+                    + " step=" + value.step() + "\nthread_id=" + value.threadId() + " pending_before_capture_ms=" + (now - value.submittedAt()) / 1_000_000L
+                    + " capture_elapsed_ms=" + captureElapsed / 1_000_000L + " association=" + association
+                    + " future_completed_after_capture=" + completed + " same_scope_after_capture=" + sameScope + "\n");
+            if (error != null) append(text, "capture_error_class=" + error + "\n");
+            if (info != null) {
+                append(text, "state=" + info.getThreadState() + " native=" + info.isInNative() + " suspended=" + info.isSuspended()
+                        + " lock_owner_id=" + info.getLockOwnerId() + "\n");
+                if (info.getLockInfo() != null) append(text, "waiting_on=" + lock(info.getLockInfo()) + "\n");
+                StackTraceElement[] stack = info.getStackTrace();
+                for (int index = 0; index < Math.min(stack.length, STACK_DEPTH); index++) {
+                    StackTraceElement frame = stack[index];
+                    append(text, "  at " + symbol(frame.getClassName()) + "." + symbol(frame.getMethodName()) + ":" + frame.getLineNumber() + "\n");
+                }
+            }
+            published = text.toString();
+        }
     }
 
     enum Phase { ACTIVE, FINISHED, TIMED_OUT }

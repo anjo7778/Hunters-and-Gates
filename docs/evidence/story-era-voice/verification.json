@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "base_commit": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+  "development_version": "0.6.0-story-dev.1",
+  "source_blobs": {
+    "addon/build.gradle": "dbb840628c999cd7750f3f63f808848e2e73f000",
+    "addon/gradle.properties": "998b7b5c824e7aef963f6825ab3ca20935ae8c73",
+    "addon/src/gameTest/java/com/huntersandgates/test/StoryJournalGameTests.java": "5564f4b84264e0f40d9479651214a5929800b462",
+    "addon/src/gameTest/java/com/huntersandgates/test/StoryNativeBridgeGameTests.java": "24246b7521c61969e0ab61958a97d4230db59bc0",
+    "addon/src/main/java/com/huntersandgates/HuntersGates.java": "e0dc26c8de9783f2115a0c75cd73897d00367f16",
+    "addon/src/main/java/com/huntersandgates/client/settings/HunterTabletScreen.java": "c2693c63cbd6f7ff8d1d12924de805c3f81fe1e3",
+    "addon/src/main/java/com/huntersandgates/client/settings/StoryClient.java": "a51a122568371f882908aff6345b21aba4ea3efd",
+    "addon/src/main/java/com/huntersandgates/client/settings/StoryScreen.java": "25a3f402d82cc9f2ed737fb5af30d13cff193f09",
+    "addon/src/main/java/com/huntersandgates/story/NativeStoryBridge.java": "643d8c17ebcafcda5abfd1b5d9fa31cfaf325b64",
+    "addon/src/main/java/com/huntersandgates/story/StoryCommands.java": "6cf1119d81766cafe9d65fad36263eec8ba1a464",
+    "addon/src/main/java/com/huntersandgates/story/StoryGateMemory.java": "e3cf24d710f57daa98da04bd94bceb70811c53b1",
+    "addon/src/main/java/com/huntersandgates/story/StoryJournal.java": "a55129d7eca7a8f437307c7997d614a4c236d7ac",
+    "addon/src/main/java/com/huntersandgates/story/StoryNetwork.java": "f3d8efee2e93a9ce875c8751f2470b7d6a944709",
+    "addon/src/main/java/com/huntersandgates/story/StoryView.java": "59fc60a7bf6284049490c09fc2ccefdee1bf4226",
+    "addon/src/main/java/com/huntersandgates/story/campaign/CampaignCatalog.java": "7602faf87fa62bbbfa40f194faf74f3c4ef05b26",
+    "addon/src/main/java/com/huntersandgates/story/campaign/CampaignCodec.java": "6b7ba6977fdd626c6a0af3d04e74e96364070400",
+    "addon/src/main/java/com/huntersandgates/story/campaign/CampaignRules.java": "b5c4cc049c443b29666359d53e6ba075e75cff19",
+    "addon/src/main/java/com/huntersandgates/story/campaign/CampaignState.java": "5158a308c48e89b236f388777013d9eaf548e9db",
+    "addon/src/main/java/com/huntersandgates/story/voice/StoryVoiceClient.java": "629b61f996cf79fd6a5d7847a502ed3d1d692d52",
+    "addon/src/main/java/com/huntersandgates/story/voice/VoiceAssignments.java": "9f7dd66bcacb62330b02935b414c6e92e1ff1062",
+    "addon/src/main/java/com/huntersandgates/story/voice/VoiceCacheKey.java": "639c4a10179369777dc2b436362a665e49aec994",
+    "addon/src/main/java/com/huntersandgates/story/voice/VoiceCatalog.java": "16d273cd2df93afbf685ad0269405ded28c2211b",
+    "addon/src/main/java/com/huntersandgates/story/voice/VoiceCue.java": "fc2d833babaecac7f9253867294ac9025b7fcbc5",
+    "addon/src/main/java/com/huntersandgates/story/voice/VoicePlaybackQueue.java": "48ead222dc8f44d95e2a14919ae86c8bc57e8dd6",
+    "addon/src/main/java/com/huntersandgates/story/voice/VoiceProfile.java": "aa29db3277edeb89f2492b559aebb3aa2527951d",
+    "addon/src/main/java/com/huntersandgates/story/voice/VoiceResolver.java": "9a574fddeec1ccd032b37afb3c81936fb86853f2",
+    "addon/src/test/java/com/huntersandgates/client/settings/TabletResponsiveGridTest.java": "0c9209d5ba1b62e693af7daf25c708291a6b17a9",
+    "addon/src/test/java/com/huntersandgates/story/StoryProjectionTest.java": "9ebb710c86ae1e6a260ee3e43f554f733468ad0e",
+    "addon/src/test/java/com/huntersandgates/story/campaign/CampaignCodecTest.java": "1fe792fdd7713eb683bc69a333cb1c8c6c9f7fda",
+    "addon/src/test/java/com/huntersandgates/story/campaign/CampaignRulesTest.java": "08f61f8558b8ee7712f33269775f2d9664f9c02a",
+    "addon/src/test/java/com/huntersandgates/story/voice/VoiceRulesTest.java": "ea1fbb72be2d06b2877f34c80751ccd0cefed123"
+  },
+  "gradle_compile_and_unit": {
+    "status": "passed",
+    "exit_code": 0,
+    "jdk": "21",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.259",
+    "command": ":compileJava :compileGameTestJava :test --tests com.huntersandgates.story.* --tests com.huntersandgates.client.settings.TabletResponsiveGridTest",
+    "full_pack_runtime": true,
+    "test_count": 47,
+    "suites": [
+      {
+        "name": "com.huntersandgates.client.settings.TabletResponsiveGridTest",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.huntersandgates.story.StoryProjectionTest",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.huntersandgates.story.campaign.CampaignCodecTest",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.huntersandgates.story.campaign.CampaignRulesTest",
+        "tests": "14",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "name": "com.huntersandgates.story.voice.VoiceRulesTest",
+        "tests": "22",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ]
+  },
+  "native_game_tests": {
+    "status": "focused_passed_full_regression_incomplete",
+    "full_pack_process_exit_code": 137,
+    "full_pack_elapsed": "4m 27s",
+    "completed_native_report": false,
+    "scope": "Full normal native suite started but process was killed before completion; this is not a native acceptance pass.",
+    "focused_story_check": {
+      "status": "passed",
+      "exit_code": 0,
+      "test_count": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "full_pack_runtime": true,
+      "actual_game_jvm_max_heap": "1G",
+      "gradle_daemon_max_heap": "512m",
+      "elapsed": "28s",
+      "report": "focused-native.xml",
+      "report_sha256": "2c06b954dd7643b03ead4690a020c5516521d9ca62f44c3771dc0a5fe49a3e10",
+      "selector_property": "huntersgates.gameTestFilter",
+      "selector": "existingsystemandacceptedordeclinedtempleremaindistinct,gatediscoveryrequiresitsrealaudienceinstanceandlocalpresence,newnativeevidencedoesnotreportanunavailablechoiceasaccepted,observerpreservesnativeprogressionandsavedreceipts,returntrialabsencedoesnotinventeligibilityorera,returntrialentryneedsadmittedoccupantinsidetherecordedhall,staleandunstartedchoicescannotcreateastoryreceipt,startingjournalpreservespowerandnativeprogressionandserializes,unreadablejournalisretainedandcannotbereinitialized",
+      "selection_owner": "Existing development-only JudgmentGameTestSelectionMixin; no production or normal CI registration changes.",
+      "configuration": "External Gradle init kept all baseline test classes/resources, selected the nine Story methods, copied hash-validated pinned full-pack configuration to a disposable world, and bounded the actual game JVM heap.",
+      "test_names": [
+        "existingsystemandacceptedordeclinedtempleremaindistinct",
+        "gatediscoveryrequiresitsrealaudienceinstanceandlocalpresence",
+        "newnativeevidencedoesnotreportanunavailablechoiceasaccepted",
+        "observerpreservesnativeprogressionandsavedreceipts",
+        "returntrialabsencedoesnotinventeligibilityorera",
+        "returntrialentryneedsadmittedoccupantinsidetherecordedhall",
+        "staleandunstartedchoicescannotcreateastoryreceipt",
+        "startingjournalpreservespowerandnativeprogressionandserializes",
+        "unreadablejournalisretainedandcannotbereinitialized"
+      ],
+      "scope": "Native fixtures verify observation, state boundaries and persistence; this is not an earned encounter or rendered client playthrough."
+    }
+  },
+  "rendered_story_ui_and_audible_playback": {
+    "status": "pending"
+  },
+  "actual_starting_era_worlds": {
+    "status": "pending_separate_history_integration"
+  },
+  "full_campaign_and_new_voice_assets": {
+    "status": "incomplete"
+  },
+  "release_and_pack_activation": "not_performed"
+}

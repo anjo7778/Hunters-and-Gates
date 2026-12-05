@@ -2,14 +2,17 @@ package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
+import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /** Separate JVM checks; never registered as a Minecraft mod or fixture listener. */
 public final class CityFixtureWatchdogChecks {
@@ -107,7 +110,7 @@ public final class CityFixtureWatchdogChecks {
         System.out.println("CITY_WATCHDOG_SEPARATE_JVM_CHECKS_PASSED: " + results.size() + " checks");
     }
 
-    private static void atomicCompletionChecks() {
+    private static void atomicCompletionChecks() throws Exception {
         var deadlines = new CityFixtureWatchdog.Deadlines(0, 1_000, 100);
         long first = deadlines.beginStep("first", 10);
         var stale = deadlines.snapshot();
@@ -133,7 +136,100 @@ public final class CityFixtureWatchdogChecks {
         long token = lateStep.beginStep("late step", 10);
         require(!lateStep.completeStep(token, 111), "Late step completion extended its deadline");
         nativeClockChecks();
+        movementStallChecks();
         System.out.println("CITY_WATCHDOG_ATOMIC_CHECKS_PASSED");
+    }
+
+    private static void movementStallChecks() throws Exception {
+        String name = "passenger_flight leg 1 native movement checkpoint 256m";
+        long wait = CityFixtureWatchdog.MovementStalls.PENDING_NANOS;
+        long spacing = CityFixtureWatchdog.MovementStalls.SPACING_NANOS;
+        var deadlines = new CityFixtureWatchdog.Deadlines(0, 500_000_000_000L, 500_000_000_000L);
+        long token = deadlines.beginStep(name, 10), thread = Thread.currentThread().threadId(), submitted = 100;
+        AtomicInteger calls = new AtomicInteger();
+        var stalls = new CityFixtureWatchdog.MovementStalls(deadlines, (id, depth) -> {
+            require(id == thread && depth == 32, "Stall sampler did not retain the exact server-thread/depth boundary");
+            calls.incrementAndGet();
+            return ManagementFactory.getThreadMXBean().getThreadInfo(id, depth);
+        });
+        require(!CityFixtureWatchdog.isMovementCheckpoint("explore only passenger_flight endpoint footprints")
+                        && !CityFixtureWatchdog.isMovementCheckpoint("private user supplied native movement checkpoint 256m")
+                        && !CityFixtureWatchdog.isMovementCheckpoint("passenger_flight leg 1 native movement checkpoint 0m"),
+                "Non-authored movement work entered the stall observation scope");
+        var first = new CompletableFuture<Boolean>();
+        require(!stalls.register(token + 1, name, thread, submitted, first)
+                        && !stalls.register(token, "unrelated", thread, submitted, first)
+                        && !stalls.register(token, name, thread, submitted, CompletableFuture.completedFuture(true)),
+                "Stale, unrelated or completed future was registered as pending movement");
+        require(stalls.register(token, name, thread, submitted, first), "Actual pending movement was not registered");
+        stalls.sample(submitted + wait - 1);
+        require(calls.get() == 0 && stalls.snapshot().isEmpty(), "A short future produced a stall stack");
+        stalls.sample(submitted + wait);
+        require(calls.get() == 1 && stalls.snapshot().contains("association=pending_before_and_after_capture"),
+                "Actual still-pending future was not identified accurately");
+        stalls.sample(submitted + wait + spacing);
+        require(calls.get() == 1, "One submitted future produced repeated stack captures");
+        for (int index = 1; index < 20; index++) {
+            long began = submitted + index * spacing;
+            var next = new CompletableFuture<Boolean>();
+            boolean registered = stalls.register(token, name, thread, began, next);
+            require(registered == (index < 16), "The global sixteen-capture boundary changed");
+            stalls.clear(first); // A late completion cannot erase the current future.
+            stalls.sample(began + wait - 1);
+            require(calls.get() == Math.min(index, 16), "Capture ignored its pending-duration threshold");
+            stalls.sample(began + wait);
+            require(calls.get() == Math.min(index + 1, 16), "Capture count or stale-future isolation changed");
+        }
+        require(stalls.snapshot().length() <= 131_072, "Bounded movement diagnostic exceeded its text limit");
+        stalls.close();
+
+        var completion = new CompletableFuture<Boolean>();
+        var completedDuringRead = new CityFixtureWatchdog.MovementStalls(deadlines, (id, depth) -> {
+            completion.complete(true);
+            return ManagementFactory.getThreadMXBean().getThreadInfo(id, depth);
+        });
+        require(completedDuringRead.register(token, name, thread, submitted, completion), "Completion-race fixture failed registration");
+        completedDuringRead.sample(submitted + wait);
+        require(completedDuringRead.snapshot().contains("association=future_completed_during_capture")
+                        && !completedDuringRead.snapshot().contains("association=pending_before_and_after_capture"),
+                "A completed future masqueraded as a still-pending captured call");
+        completedDuringRead.close();
+
+        AtomicInteger rateCalls = new AtomicInteger();
+        var rate = new CityFixtureWatchdog.MovementStalls(deadlines, (id, depth) -> { rateCalls.incrementAndGet(); return null; });
+        require(rate.register(token, name, thread, submitted, new CompletableFuture<>()), "Rate fixture failed initial registration");
+        rate.sample(submitted + wait);
+        require(rate.register(token, name, thread, submitted + 1, new CompletableFuture<>()), "Rate fixture failed replacement");
+        rate.sample(submitted + wait + 1);
+        require(rateCalls.get() == 1, "Different pending futures bypassed the ten-second global spacing");
+        rate.sample(submitted + wait + spacing);
+        require(rateCalls.get() == 2, "Spaced pending future lost its observation");
+        rate.close();
+
+        // A management bean can itself be slow. Its own daemon must hold no
+        // lock used by deadline expiry, and the resulting late stack must be
+        // explicitly detached from the finished/expired observation scope.
+        var blockedDeadlines = new CityFixtureWatchdog.Deadlines(0, 20_000_000_000L, 5_000_000_000L);
+        long blockedToken = blockedDeadlines.beginStep(name, 10);
+        var entered = new CountDownLatch(1); var release = new CountDownLatch(1);
+        var blocked = new CityFixtureWatchdog.MovementStalls(blockedDeadlines, (id, depth) -> {
+            entered.countDown(); await(release);
+            return ManagementFactory.getThreadMXBean().getThreadInfo(id, depth);
+        });
+        require(blocked.register(blockedToken, name, thread, submitted, new CompletableFuture<>()), "Blocked-reader fixture failed registration");
+        Thread reader = new Thread(() -> blocked.sample(submitted + wait), "watchdog-check-blocked-reader");
+        reader.setDaemon(true); reader.start();
+        try {
+            require(entered.await(2, TimeUnit.SECONDS), "Controlled stack reader never started");
+            var timeout = blockedDeadlines.expire(blockedDeadlines.snapshot(), 6_000_000_000L);
+            require(timeout != null && timeout.reason().equals("step"), "Slow diagnostics prevented the unchanged deadline from expiring");
+        } finally { release.countDown(); }
+        reader.join(2_000);
+        require(!reader.isAlive() && blocked.snapshot().contains("association=scope_changed_during_capture")
+                        && !blocked.snapshot().contains("association=pending_before_and_after_capture"),
+                "A late stack was attributed to an already expired movement step");
+        blocked.close();
+        System.out.println("CITY_WATCHDOG_MOVEMENT_STALL_CHECKS_PASSED");
     }
 
     private static void nativeClockChecks(){

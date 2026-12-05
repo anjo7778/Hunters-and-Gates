@@ -1,0 +1,12 @@
+{
+  "input-hashes-before.json": {
+    "original_path": "/workspace/scratch/2c3b3619963b/python-definition-transaction-gate-20261204/input-hashes-before.json",
+    "bytes": 572954,
+    "sha256": "fd614d56e655197618bc51db230dcd28f8c505ed8eb5c54f8e3d8746637a7498"
+  },
+  "input-hashes-after.json": {
+    "original_path": "/workspace/scratch/2c3b3619963b/python-definition-transaction-gate-20261204/input-hashes-after.json",
+    "bytes": 572954,
+    "sha256": "fd614d56e655197618bc51db230dcd28f8c505ed8eb5c54f8e3d8746637a7498"
+  }
+}

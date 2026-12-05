@@ -330,7 +330,21 @@ public final class RenderedModernRoadJourneys {
         ride.progress=Math.max(ride.progress,projected);ride.previousPosition=auto.position();ride.lastTick=now;
         if(now-ride.lastDiagnostic>=100){
             ride.lastDiagnostic=now;
-            var diagnostics=com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(p.serverLevel(),ride.vehicle);
+            var level=p.serverLevel();
+            var diagnostics=new LinkedHashMap<>(com.huntersandgates.transport.vehicle.RoadTrafficServer.diagnostics(level,ride.vehicle));
+            // Read the exact current native body/player gates at the existing bounded cadence.
+            // In the pinned runtime isNaturalSpawningAllowed reads entityManager.canPositionTick;
+            // isPositionEntityTicking additionally requires the independent distance-manager range.
+            diagnostics.put("nativeEntityManagerTicking",Boolean.toString(level.isNaturalSpawningAllowed(auto.blockPosition())));
+            diagnostics.put("nativeDistanceTicking",Boolean.toString(level.getChunkSource().chunkMap.getDistanceManager().inEntityTickingRange(auto.chunkPosition().toLong())));
+            diagnostics.put("nativeEntityTicking",Boolean.toString(level.isPositionEntityTicking(auto.blockPosition())));
+            diagnostics.put("nativeEntitiesLoaded",Boolean.toString(level.areEntitiesLoaded(auto.chunkPosition().toLong())));
+            diagnostics.put("nativeFrozen",Boolean.toString(level.tickRateManager().isEntityFrozen(auto)));
+            diagnostics.put("nativeChunk",auto.chunkPosition().toString());
+            diagnostics.put("nativeVelocity",auto.getDeltaMovement().toString());
+            diagnostics.put("playerTracking","ticks="+p.tickCount+"/position="+p.position()+"/lastSection="+p.getLastSectionPos()
+                    +"/cameraIsPlayer="+(p.getCamera()==p)+"/spectator="+p.isSpectator()
+                    +"/ticking="+level.isPositionEntityTicking(p.blockPosition()));
             LOG.info("Native road journey {}: tick={} travelled={} diagnostics={}",ride.name,now,ride.travelled,diagnostics);
             Map<String,Object> observation=new LinkedHashMap<>();
             observation.put("kind","native_road");observation.put("observed_tick",now);observation.put("mode",ride.mode.name());
@@ -340,7 +354,7 @@ public final class RenderedModernRoadJourneys {
             observation.put("position",point(auto.position()));observation.put("passenger_position",point(p.position()));
             observation.put("projected_progress",ride.progress);observation.put("observed_distance",ride.travelled);observation.put("road_distance",ride.path.distance());
             observation.put("fare",ride.paid);observation.put("gold_after_purchase",ride.goldAfter);observation.put("current_gold",PlayerGuildFunds.balance(p));
-            observation.put("diagnostics",diagnostics);h.nativeJourneyEvidence(ride.name+"_road",Map.copyOf(observation));
+            observation.put("diagnostics",Map.copyOf(diagnostics));h.nativeJourneyEvidence(ride.name+"_road",Map.copyOf(observation));
         }
         ride.countries.add(CountryServer.data(p.server).state().countryAt(auto.getX(),auto.getZ()));
         if(ride.samples.isEmpty()||ride.samples.size()<256&&(now-((Number)ride.samples.getLast().get("tick")).longValue()>=100))sample(p,ride);

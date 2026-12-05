@@ -1,0 +1,107 @@
+{
+  "scope": "Read-only original rendered-city job failure analysis; no source or runtime change",
+  "shared_tree": "5c5c1c35802c927aeb622b86bb56422f37276550",
+  "profiles": {
+    "push": {
+      "artifact_id": 15896180767,
+      "archive_sha256": "sha256:216de3dff54dce97818418781de6ec00dbd657fe5bb93a028ea91c0a700e54fb",
+      "archive_bytes": 35672,
+      "job_id": 145342710231,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419125295/job/145342710231",
+      "job_conclusion": "failure",
+      "expected_source": "598e267053b0b743b6a6d7077454129df0151fb0",
+      "xml_sha256": "6b6d0e66366d4d43193f4753a266263080881170a91046dba24813a1d9f4e0ba",
+      "tests": 1098,
+      "failures": [
+        {
+          "name": "vanguardjourney",
+          "time_seconds": "31.21",
+          "message": "(-3151900, -60, -8841159) Campaign action ENTER accepted: This action is unavailable now."
+        }
+      ],
+      "errors": 0,
+      "skips": 0,
+      "steps": [
+        {
+          "name": "Verify optional city runtime and existing-world isolation",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Generate physical country cities and verify real save/rejoin",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Require current successful client evidence",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    "pr": {
+      "artifact_id": 15894703371,
+      "archive_sha256": "sha256:ac6527946afe6cc44ffeb7f1ab1369181aed877b9dbb27c0fe4eb56459b731dc",
+      "archive_bytes": 2198625,
+      "job_id": 145342745677,
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47419132621/job/145342745677",
+      "job_conclusion": "success",
+      "expected_source": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+      "xml_sha256": "5511d4dd30211cd9261952228105718fd52f3ad335447f6d1382841271565d3d",
+      "tests": 1098,
+      "failures": [],
+      "errors": 0,
+      "skips": 0,
+      "steps": [
+        {
+          "name": "Verify optional city runtime and existing-world isolation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate physical country cities and verify real save/rejoin",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require current successful client evidence",
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "exact_failure_boundary": {
+    "method": "CampaignQuestService.act",
+    "source": "addon/src/main/java/com/huntersandgates/story/quest/CampaignQuestService.java",
+    "message": "This action is unavailable now.",
+    "conditions": [
+      "actionId null or longer than24",
+      "player not alive",
+      "player removed",
+      "player spectator"
+    ],
+    "narrowing": "The fixture passes literal ENTER, so an actual dead/removed/spectator player caused the generic rejection before native entry permission/grounding/phase gates. Original footing assertions passed first. The original XML does not distinguish the player-life predicate or calling stage."
+  },
+  "fixture_context": {
+    "test": "vanguardJourney",
+    "route": "RESEARCH",
+    "faction": "WARDENS",
+    "ending": "VANGUARD",
+    "batch": "story_quest_late",
+    "outer_timeout_ticks": 4200,
+    "simultaneous_journeys": 3,
+    "owned_room_spacing_blocks": 128,
+    "finite_native_potions": 7,
+    "potion_healing": 20,
+    "ordinary_iron_armor": 15,
+    "initial_players": "Actual Survival login, unique UUID and unique opposing display name per fixture",
+    "entry_paths": [
+      "Chapter READY entry checks life and may consume one original finite potion; choices then delay5ticks before ENTER",
+      "Chapter3 Ivo resume: LEAVE, real player serialization,5ticks, ENTER",
+      "Final aftermath: completed ending, LEAVE,5ticks, ENTER"
+    ],
+    "healing_scope": "Existing recovery occurs only before READY expeditions, not Ivo resume or final aftermath reentry."
+  },
+  "hypotheses_not_proven": [
+    "Final actual Wither Skeleton/Sentinel combat can leave a native harmful effect after enemy death; surviving Wither is a plausible cause of late death but is not in the original retained evidence.",
+    "Actual removal/spectator state or a different entry call cannot be excluded without original player-state diagnostics."
+  ],
+  "diagnostic_next_step": "Reviewed bounded failure-only Campaign diagnostics applied to fixture; exact fullPack+city/no-transport guardian/seeker/vanguard control is running. Original failed ENTER predicate/prefix and all survival behavior/deadlines remain unchanged. No result yet.",
+  "job_log_retrieval": "Original connector and one justified completed-job retry both returned Transport closed before content. Reviewer independently observed the same limit. Root generic GitHub fetch fallback was rejected by its endpoint allowlist withHTTP400; this is a connector limit, not a code/test failure.",
+  "acceptance": "Push city job remains failed. Passing PR counterpart is comparison evidence only."
+}

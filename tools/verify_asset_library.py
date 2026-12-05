@@ -5,6 +5,7 @@ import json
 import re
 import urllib.parse
 import zipfile
+import story_asset_paths as story_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "addon/src/main/resources/"
@@ -169,9 +170,11 @@ PROJECT_ORIGINALS = {ORIGINAL_SOURCE: ORIGINAL_PATHS, MODERN_SOURCE: MODERN_PATH
 ORIGINAL_TEXT_SOURCE = "Hunters & Gates original appearance localization"
 ORIGINAL_TEXT_PATH = PREFIX + "assets/huntersgates/lang/en_us.json"
 PROJECT_ORIGINALS[ORIGINAL_TEXT_SOURCE] = {ORIGINAL_TEXT_PATH}
+PROJECT_ORIGINALS[story_assets.SOURCE] = story_assets.PATHS
 NOTICES.update({IMMERSION_SOURCE: "Immersion-Original.txt", PHONE_SOURCE: "Smartphone-Original.txt", ORIGINAL_SOURCE: "Civic-Original.txt", MODERN_SOURCE: "Modern-Original.txt", "FxUndertale": "FxUndertale-MIT.txt", "Kenney Particle Pack": "Kenney-CC0.txt", "Quaternius Medieval Weapons": "Quaternius-CC0.txt", "Wings": "Wings-MIT.txt", "Cleannrooster Assets": "Cleannrooster-MIT.txt", "Quaternius Ultimate Monsters": "QuaterniusMonsters-CC0.txt", "Voxel Weapons and Loot": "ZaddyVoxel-CC0.txt", "Polyy Crystal and Ore Sprites": "Polyy-CC0.txt", "Medieval Items": "MedievalItems-CC0.txt",
            "Inter": "Inter-OFL.txt", "Rajdhani": "Rajdhani-OFL.txt", "Orbitron": "Orbitron-OFL.txt"})
 NOTICES[ORIGINAL_TEXT_SOURCE] = "Appearance-Original.txt"
+NOTICES[story_assets.SOURCE] = story_assets.NOTICE
 
 
 def original_asset_allowed(record, path):
@@ -184,6 +187,54 @@ def font_asset_allowed(record, path):
     source=record.get('source')
     return (isinstance(source,str) and source in FONT_PATHS and path==FONT_PATHS[source]
             and record.get('license')=='OFL-1.1' and record.get('license_verified') is True)
+
+
+def verify_story_assets(root, manifest, packaged):
+    records = [item for item in manifest["assets"] if item.get("source") == story_assets.SOURCE]
+    if not records:
+        return
+    if {item["path"] for item in records} != story_assets.PATHS or len(records) != len(story_assets.PATHS):
+        raise ValueError("Story delivery must retain the exact reviewed audio and metadata inventory")
+    notice = art_bytes(root, story_assets.NOTICE_PATH)
+    if notice != (root / "asset-library/licenses" / story_assets.NOTICE).read_bytes():
+        raise ValueError("Story production notice must match its exact reviewed license notice")
+    base = PREFIX + "assets/huntersgates/sounds/story/"
+    script = json.loads(art_bytes(root, base + "script.json"))
+    speech = json.loads(art_bytes(root, base + "manifest.json"))
+    music = json.loads(art_bytes(root, base + "music/manifest.json"))
+    sounds_path = PREFIX + "assets/huntersgates/sounds.json"
+    sounds = json.loads(art_bytes(root, sounds_path))
+    if (not isinstance(script, list) or len(script) != len(story_assets.SPEECH_RESOURCES)
+            or speech.get("schema") != 1 or music.get("schema") != 1
+            or not isinstance(speech.get("clips"), list) or not isinstance(music.get("tracks"), list)):
+        raise ValueError("Malformed story script or measured audio manifest")
+    lines = {line["sound"]: line for line in script}
+    if len(lines) != len(script):
+        raise ValueError("Duplicate story script line")
+    expected_events = {story_assets.event_for(resource): resource for resource in story_assets.AUDIO_RESOURCES}
+    if {name for name in sounds if name.startswith("story.")} != set(expected_events):
+        raise ValueError("Story sound events differ from the reviewed delivery inventory")
+    for entries, allowed in ((speech["clips"], story_assets.SPEECH_RESOURCES),
+                             (music["tracks"], story_assets.MUSIC_RESOURCES)):
+        if len(entries) != len(allowed) or {item.get("resource") for item in entries} != {"huntersgates:" + name for name in allowed}:
+            raise ValueError("Story audio manifest differs from the reviewed delivery inventory")
+        for item in entries:
+            resource = item["resource"].removeprefix("huntersgates:")
+            event = story_assets.event_for(resource)
+            if (item.get("sound") != "huntersgates:" + event
+                    or sounds[event] != {"sounds": [{"name": "huntersgates:" + resource, "stream": True}]}):
+                raise ValueError("Story sound event must stream its exact reviewed recording")
+            data = art_bytes(root, PREFIX + "assets/huntersgates/sounds/" + resource + ".ogg")
+            checked_hash(data, item.get("sha256"), "Story recording integrity mismatch")
+            if (item.get("bytes") != len(data) or not data.startswith(b"OggS") or b"\x01vorbis" not in data[:128]
+                    or type(item.get("duration_ms")) is not int or not 0 < item["duration_ms"] <= 180000):
+                raise ValueError("Story recording must retain its measured Vorbis metadata")
+            if resource in story_assets.SPEECH_RESOURCES:
+                line = lines.get(item["sound"])
+                if (line is None or item.get("profile") != line.get("profile")
+                        or item.get("text_sha256") != hashlib.sha256(line["text"].encode("utf-8")).hexdigest()):
+                    raise ValueError("Story recording does not match its exact authored line")
+    packaged[sounds_path.removeprefix(PREFIX)] = art_bytes(root, sounds_path)
 
 
 def verify(root=ROOT, jar=None):
@@ -201,8 +252,10 @@ def verify(root=ROOT, jar=None):
         path = item["path"]
         parts = safe_relative(path)
         family = family_owner(root, "assets", item)
+        exact_story_notice = path == story_assets.NOTICE_PATH and item.get("source") == story_assets.SOURCE
         if (not path.startswith((PREFIX + "assets/huntersgates/", "asset-library/sources/")) and family is None
-                or parts.suffix.lower() not in ART_SUFFIXES | {".ttf"} or path.lower() in tracked):
+                or parts.suffix.lower() not in ART_SUFFIXES | {".ttf"} and not exact_story_notice
+                or path.lower() in tracked):
             raise ValueError("Unsafe, duplicate or non-art library path")
         tracked.add(path.lower())
         source = item.get("source")
@@ -255,6 +308,7 @@ def verify(root=ROOT, jar=None):
             if not source_notice.is_file() or not packed_notice.is_file() or source_notice.read_bytes() != packed_notice.read_bytes():
                 raise ValueError("License notice must be retained verbatim in the addon")
             packaged["META-INF/licenses/" + notice] = packed_notice.read_bytes()
+    verify_story_assets(root, manifest, packaged)
     # Original visual-track assets use a separate, restricted provenance record.
     # No external license is assigned or assumed for the project's own work.
     first_party = manifest.get("first_party_assets", [])

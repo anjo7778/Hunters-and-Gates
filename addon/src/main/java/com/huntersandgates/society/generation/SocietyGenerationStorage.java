@@ -24,7 +24,11 @@ public final class SocietyGenerationStorage {
                     || guilds != null && (settings == null || !guilds.matches(settings.plan()))
                     || independents != null && (guilds == null || !independents.roster().matches(settings.plan()))
                     || guildMembers != null && (independents == null || guildMembers.version() != settings.plan().version()
-                        || guildMembers.seed() != settings.plan().seed()))
+                        || guildMembers.seed() != settings.plan().seed())
+                    || guilds != null && guilds.names().isEmpty() && (settings.eraPolicy() == null
+                        || settings.eraPolicy().guildPresencePercent() != 0)
+                    || guildMembers != null && guildMembers.members().isEmpty() && (settings.eraPolicy() == null
+                        || settings.eraPolicy().guildPresencePercent() != 0))
                 throw new IllegalArgumentException("Inconsistent society founding metadata");
             if (quarantined != null) quarantined = quarantined.copy();
         }
@@ -45,6 +49,10 @@ public final class SocietyGenerationStorage {
         }
         public Status status() {
             return quarantined != null ? Status.QUARANTINED : settings == null ? Status.ABSENT : Status.CONFIGURED;
+        }
+        /** Frozen new-world policy only; an older configured record intentionally returns empty. */
+        public java.util.Optional<EraFoundingPolicy> eraPolicy() {
+            return settings == null ? java.util.Optional.empty() : java.util.Optional.ofNullable(settings.eraPolicy());
         }
         @Override public Tag quarantined() { return quarantined == null ? null : quarantined.copy(); }
     }

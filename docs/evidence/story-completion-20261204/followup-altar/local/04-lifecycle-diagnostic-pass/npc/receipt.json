@@ -1,0 +1,18 @@
+{
+  "scope": "Diagnostic native acquisition on locally modified source; prior spawn failure unresolved, not regression closure",
+  "process_exit": 0,
+  "elapsed_seconds": 79.24983817700195,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    ":runNpcAegisAcquisitionGameTest"
+  ],
+  "committed_source_clean": false,
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "strict_verifier": "pass"
+}

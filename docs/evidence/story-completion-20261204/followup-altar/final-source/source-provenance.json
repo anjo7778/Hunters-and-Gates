@@ -1,0 +1,14 @@
+{
+  "base_commit": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "base_tree": "442504432c4eec0956b581e7546068ae86f5d4f4",
+  "modified_sources": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "6a9a6dad87c94d7109abc027dd8f0383333fcfa7b368d3d8f8c0b6d9f28ba43a",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "98cd6db606742529308d14422290e6412dab06e896ed44942a74b4efaff437e0",
+    "tools/verify_npc_aegis_acquisition.py": "c1a7cb8430362cbfc7723ebe77ba6e8dfd44e6cb31fc154daa5b8bd6d68e810d",
+    "tests/test_npc_aegis_evidence.py": "389ce9b84db7123ae871005603cd65a55516db6d18751e84eab263a8a53bf99a"
+  },
+  "full_four_file_patch_sha256": "7793bf0e3e7ff85f7651b59e4d21fb942378aa82efcbc6bd165f9a23a02fe0b4",
+  "scope": "Locally modified final source. Source snapshots match final native strict manifest where applicable; no new clean-source hosted receipt exists here.",
+  "fourteen_controls_parser_and_test_sources_still_identical": true,
+  "controls_scope": "The existing14-test receipt predates later God lifecycle/retention edits; the parser and test files themselves are byte-identical. It is not a final native suite pass."
+}

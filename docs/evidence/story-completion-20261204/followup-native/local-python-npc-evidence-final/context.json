@@ -1,0 +1,9 @@
+{
+  "scope": "Targeted NPC evidence negative controls on final controlled-pickup fixture source",
+  "head": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "started_at_utc": "2026-12-04T23:24:58.939250+00:00",
+  "working_directory": "/workspace/scratch/2c3b3619963b/story-completion",
+  "monitored_files": 3739,
+  "monitor_scope": "All addon/src/tests/tools files and top-level .py/.toml/.cfg/.ini, excluding Python bytecode caches",
+  "npc_fixture_sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7"
+}

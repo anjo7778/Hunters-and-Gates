@@ -1,0 +1,9 @@
+{
+  "scope": "All addon/src/tests/tools files and top-level .py/.toml/.cfg/.ini, excluding Python bytecode caches",
+  "files_before": 3739,
+  "files_after": 3739,
+  "changed": [],
+  "added": [],
+  "removed": [],
+  "all_unchanged": true
+}

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "tracks": 3,
+  "duration_seconds": 67.2,
+  "manifest_sha256": "b9681569b9c091fb9b0d9b85228e00a8f3327add4c3d7da5ef4822b267bc0ee6",
+  "scope": "Decoded stereo Vorbis, exact durations/hashes, non-silence, clipping and loop-boundary checks; not a human listening review"
+}

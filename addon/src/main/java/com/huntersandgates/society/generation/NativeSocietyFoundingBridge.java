@@ -16,9 +16,8 @@ public final class NativeSocietyFoundingBridge {
                 || !GuildSavedData.get(level).allGuilds().isEmpty()) return false;
         var nativeData = HunterSocietySavedData.get(level);
         if (draft.mode() == SocietyGenerationPlan.Mode.ORIGINAL) {
-            if (!OriginalSocietyExperimental.enabled()) return false;
-            // Explicit disposable-world testing only. Reject infeasible or
-            // inconsistent full manifests rather than quietly spawning canon.
+            // Reject infeasible or inconsistent full manifests before native bootstrap.
+            // An original creation request cannot fall back to canonical founding.
             var prepared = NativeOriginalFoundingCoordinator.prepare(draft.resolve(level.getSeed()), level.getSeed());
             var countries = com.huntersandgates.country.CountryServer.freshFoundingGeography(level)
                     .orElseThrow(() -> new IllegalStateException("Original founding requires genuine new-world geography"));
@@ -28,7 +27,7 @@ public final class NativeSocietyFoundingBridge {
                     .orElseThrow(() -> new IllegalStateException("Original founding history preflight failed"));
             if (!prepared.installWithHistory(nativeData,history))
                 throw new IllegalStateException("Original founding and history cannot be installed on this native owner");
-            LogUtils.getLogger().warn("Experimental original society initialized with {} reserved Hunters; native gameplay acceptance pending.",
+            LogUtils.getLogger().info("Original society initialized with {} reserved Hunters and matching starting-era history.",
                     prepared.settings().plan().population().target());
             return true;
         }

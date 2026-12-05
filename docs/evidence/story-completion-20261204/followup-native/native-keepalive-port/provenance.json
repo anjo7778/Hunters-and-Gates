@@ -1,0 +1,71 @@
+{
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_base_commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "donor_commit": "8c67af3cf22750c44ac3f7c571f57cfcc20d9a42",
+  "source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+  "base_file_sha256": "6e5cd4a4e13ecd1472813b8b9dee54f2417813b7428f2f7aae1abbde5386111d",
+  "donor_complete_file_sha256": "915f4045dca841efc76e265b18cdf48ae59d1f684e16da4bb2f1fbe13ee71c43",
+  "ported_file_sha256": "d1490f2c1b6deb25c2dcf7b79d63ceacbd7297a6595a75f923e268f67110e346",
+  "patch_file": "applied-keepalive.patch",
+  "patch_sha256": "95a31f69a66a345cd16b1f3bf6fe3110f8bc844ca40276514fa410eb97fa746f",
+  "added_lines": 33,
+  "removed_lines": 0,
+  "verification": {
+    "all_five_keepalive_blocks_exactly_match_donor": true,
+    "removing_only_added_keepalive_blocks_reconstructs_source_base_byte_for_byte": true,
+    "original_180_second_wall_limit_retained": true,
+    "original_12000_tick_limit_retained": true,
+    "native_response_uses_original_public_handler": true,
+    "outbound_original_packet_forwarding_preserved": true,
+    "compile_or_runtime_claimed_by_this_bundle": false
+  },
+  "bounds": {
+    "maximum_queued_challenges": 2,
+    "maximum_submitted_responses": 32
+  },
+  "included_blocks": [
+    {
+      "name": "bounded_queue_and_observer_fields",
+      "lines": 3,
+      "sha256": "4f58b4c93e91605377493cebad8d3419a07c96c63f88d0f41411f3d67f2f9d33",
+      "exact_donor_match": true,
+      "text": "        int nativeKeepAliveResponses;\n        final java.util.Queue<Long> nativeKeepAliveChallenges = new java.util.concurrent.ConcurrentLinkedQueue<>();\n        io.netty.channel.ChannelOutboundHandler nativeKeepAliveObserver;\n"
+    },
+    {
+      "name": "original_outbound_challenge_observer",
+      "lines": 15,
+      "sha256": "4d9da850cbee56e2f4ea4959cdbec2d3acf5d5d431b286070015cb9613947fde",
+      "exact_donor_match": true,
+      "text": "            nativeKeepAliveObserver = new io.netty.channel.ChannelOutboundHandlerAdapter() {\n                @Override public void write(io.netty.channel.ChannelHandlerContext context, Object message,\n                        io.netty.channel.ChannelPromise promise) throws Exception {\n                    if (message instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket challenge) {\n                        if (nativeKeepAliveChallenges.size() >= 2) throw new IllegalStateException(\"Native keepalive challenge queue exceeds its finite bound\");\n                        nativeKeepAliveChallenges.add(challenge.getId());\n                    }\n                    // A passive fixture observer: preserve all original packets\n                    // and protocol-configuration messages in their native order.\n                    context.write(message, promise);\n                }\n            };\n            helper.assertTrue(connection.channel().pipeline().get(\"hg_phase4_native_keepalive\") == null,\n                    \"The exact fixture transport owns its sole keepalive observer\");\n            connection.channel().pipeline().addLast(\"hg_phase4_native_keepalive\", nativeKeepAliveObserver);\n"
+    },
+    {
+      "name": "native_exact_id_response",
+      "lines": 9,
+      "sha256": "b443eca1e897eae10a7b16e3d5aa4dc54a07951ccf560b2a37228adc557e3074",
+      "exact_donor_match": true,
+      "text": "            // This transport has no LocalPlayer. Answer only the actual native\n            // outbound challenge with its exact ID, just as that client would.\n            // Do not reset keepalive fields, clocks or the connection check.\n            Long nativeChallenge;\n            while ((nativeChallenge = nativeKeepAliveChallenges.poll()) != null) {\n                helper.assertTrue(++nativeKeepAliveResponses <= 32, \"Native keepalive responses stay bounded within the original acquisition wall limit\");\n                hunter.player.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(nativeChallenge));\n                LogUtils.getLogger().info(\"HG_NATIVE_TEST_KEEPALIVE_RESPONSE count={}\",nativeKeepAliveResponses);\n            }\n"
+    },
+    {
+      "name": "owned_observer_and_queue_cleanup",
+      "lines": 5,
+      "sha256": "0587c1777ac5f973c93683f8af4023d339254741cf22532a63ae888c230287bf",
+      "exact_donor_match": true,
+      "text": "            clean(failures, () -> {\n                if (connection != null && connection.channel().pipeline().get(\"hg_phase4_native_keepalive\") == nativeKeepAliveObserver)\n                    connection.channel().pipeline().remove(nativeKeepAliveObserver);\n                nativeKeepAliveChallenges.clear();\n            });\n"
+    },
+    {
+      "name": "response_evidence_counter",
+      "lines": 1,
+      "sha256": "df83421e6c071099c9c347a13b483c097f288f6604d86d13a7e9763b909faffb",
+      "exact_donor_match": true,
+      "text": "            row.put(\"native_keepalive_responses\", nativeKeepAliveResponses);\n"
+    }
+  ],
+  "scope": "Only the shared God/NPC acquisition fixture keepalive observer, challenge queue, exact-ID response, response evidence counter, and cleanup. No other donor changes imported.",
+  "explicitly_excluded_donor_changes": [
+    "native boss disk-reload provenance and associated observations",
+    "boss identity/health acceptance changes",
+    "unrelated altar or encounter lifecycle changes"
+  ],
+  "related_root_change": "The NPC subclass receipt separately exposes the same inherited nativeKeepAliveResponses counter. It does not change response behavior.",
+  "validation_note": "This bundle proves source-port fidelity and records read-only review. Exact-source compilation, native acquisition, and hosted acceptance require their own receipts; none are inferred here."
+}

@@ -13,6 +13,28 @@ import java.util.TreeMap;
 public final class NativeFoundingPopulationBudget {
     private NativeFoundingPopulationBudget() {}
 
+    /** A frozen new-era plan uses only its selected guilds; all remaining people are independent. */
+    public static FoundingQuotaAllocation.Result propose(SocietyGenerationSettings settings,
+                                                          List<NpcGuildDefinition> definitions) {
+        if (settings.eraPolicy() == null) return propose(settings.plan(), definitions);
+        var bounds = new TreeMap<String, FoundingQuotaAllocation.Bounds>();
+        int preferredGuildSlots = 0;
+        for (var definition : NativeOriginalGuildDefinitions.activeDefinitions(settings, definitions)) {
+            int preferred = 1 + (int) NativeOriginalGuildDefinitions.scale(
+                    Math.max(0, Math.min(FoundingGuildMemberIdentity.MAX_ROSTER, definition.rosterSize()) - 1),
+                    settings.eraPolicy().guildRosterPercent());
+            if (bounds.putIfAbsent(definition.id(), new FoundingQuotaAllocation.Bounds(1, preferred, preferred)) != null)
+                throw new IllegalArgumentException("Duplicate original guild definition");
+            preferredGuildSlots = Math.addExact(preferredGuildSlots, preferred);
+        }
+        int requested = settings.plan().population().target();
+        int capacity = Math.min(LifeState.MAX_PEOPLE, FoundingIndependentRoster.MAX_SLOTS);
+        int preferredIndependent = Math.min(capacity, Math.max(IndependentHunterPopulation.TARGET_INDEPENDENT_HUNTERS,
+                requested - preferredGuildSlots));
+        return FoundingQuotaAllocation.allocate(requested, capacity,
+                new FoundingQuotaAllocation.Bounds(0, preferredIndependent, capacity), bounds);
+    }
+
     public static FoundingPopulationBudget inspect(SocietyGenerationPlan plan, List<NpcGuildDefinition> definitions) {
         Objects.requireNonNull(definitions);
         var ids = new HashSet<String>();

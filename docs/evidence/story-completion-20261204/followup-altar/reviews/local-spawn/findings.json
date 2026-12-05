@@ -1,0 +1,52 @@
+{
+  "scope": "Read-only original failed world/source plus separately identified later predicate diagnostic; no source edits or new runtime by reviewer",
+  "first_run": {
+    "fresh_world_run": "2152ceb7-76ec-43a9-9ad2-f190e3b98c7d",
+    "native_xml_sha256": "4bdcd019d1bbaca633eeab9edc516124d3ec4bf9102054326967003a6c0784a9",
+    "runtime_log_sha256": "98dd667c78ef72d5ff6d2d283df19c886258c5bd27142d8ec9170358a4abb3af",
+    "god_source_sha256": "d1490f2c1b6deb25c2dcf7b79d63ceacbd7297a6595a75f923e268f67110e346",
+    "assertion": "The untouched native spawn carries its original instance/encounter/marker provenance and full health",
+    "established_before_assertion": [
+      "The original encounter is activated and tracks exactly one UUID.",
+      "The tracked UUID resolves to a loaded LivingEntity with expected native boss entity type."
+    ],
+    "failing_predicate": "not individually recorded; remains unproved for this run",
+    "world_scope": "Original instance metadata is empty after cleanup. Serialized native boss record survives in entity region with correct original instance/tag fields and full saved health, but has no assertion-time object identity set or original room bounds.",
+    "later_diagnostic_does_not_rewrite_original_result": true
+  },
+  "later_diagnostic": {
+    "observation_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/npc/original-spawn-guard-observation.json",
+    "observation_sha256": "7f096ca7a25045c17f582d29f38e30d2e8880ffbc8dec6e35ba8903b08b1ee3d",
+    "boss_uuid": "ea7d5fec-5590-4af1-a0a5-092cfda86eba",
+    "instance": "c2d1a9a6-89f7-421b-a412-6abf010ed9dc",
+    "only_failing_predicate": "originalNativeBosses.contains(current boss object)",
+    "observed_original_spawn": false,
+    "other_predicates": "Original runtime tag, instance/encounter/marker tags, room membership, alive and full health are true in this run.",
+    "identity_lifecycle": "No original snapshot is keyed by current object. This does not yet distinguish a reload from another unwitnessed join path."
+  },
+  "registration_trace": [
+    "prepare assigns dungeon before beforeEntry and observe registration.",
+    "stage0 waits10 ticks, enters initial confirmation and asserts no generation/active gate.",
+    "stage1 waits5 ticks then confirmEntry triggers real admission/generation.",
+    "Therefore fixture source registers its spawn observer before the confirmation-triggered generation, not afterward."
+  ],
+  "retention_trace": [
+    "stage2 waits for actual destination/entered flags and validates original instance/deposit facts.",
+    "readyForBoss runs before lair resolution and force(). It can wait for8 native helper roster rows and actual bodies.",
+    "That helper readiness path pins only actual helper entry chunks, at most4, not the unresolved lair.",
+    "After readiness, the original authored lair/encounter/marker are resolved, original lair chunks forced, and every navigation step retains them.",
+    "Source-gate fixture ticket restoration operates on home only. The per-fixture dungeon force map remains bounded to16 chunks and restores previous forced state at cleanup."
+  ],
+  "causal_limit": "The source permits an original generation-to-lair-retention residency gap. A native boss unload/reload in that gap is a hypothesis until join/leave or original-object removal evidence establishes it.",
+  "recommended_passive_proof": [
+    "At each bounded expected-boss join, record native tick/stage, UUID, stable per-fixture object identity, loadedFromDisk, whether spawnExact is in the actual join stack, and the existing forced-chunk flag.",
+    "Observe expected-boss leave events with original object identity and actual removal reason; do not mutate tickets or entity state.",
+    "At failure, include all existing at-most8 original spawn snapshots and current removal/lookup status for those same original objects, not only the current-object map lookup.",
+    "A same-UUID new object loaded from disk after an original observed object left UNLOADED_TO_CHUNK would establish the lifecycle; an original-free asynchronous join needs its native caller path established separately."
+  ],
+  "preserved_requirements": [
+    "Native original-object witness remains strict.",
+    "Do not accept UUID/copied tags/reloaded object as original merely to pass.",
+    "No health reset, replacement spawn, native protection change, deadline increase, or expansion beyond16 original fixture tickets."
+  ]
+}

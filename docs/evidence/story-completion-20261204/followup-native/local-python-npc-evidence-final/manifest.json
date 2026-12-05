@@ -1,0 +1,30 @@
+{
+  "command.json": {
+    "bytes": 118,
+    "sha256": "158d40c0bcf017268bab5aeca6a2ba28d991674e0d07350ddbbaf22fdbcea594"
+  },
+  "context.json": {
+    "bytes": 525,
+    "sha256": "ca7aaca7cd707437312bac8348220567f5c2f3d376d794f2402bb84fadf0e7bf"
+  },
+  "exit.json": {
+    "bytes": 78,
+    "sha256": "49ad66192a32a8a44f40043f4b1c97eeb9d80ecc0c069804784e98ba0d0b115b"
+  },
+  "input-stability.json": {
+    "bytes": 238,
+    "sha256": "ef28af0ddb6da2a80df5313ba64f6e918721cb6b624d0b72c39a5739c3369ea3"
+  },
+  "omitted-input-monitors.json": {
+    "bytes": 511,
+    "sha256": "b56fe705fe28361bf250b57cfc8dcf71a4a18bd4159f4400cebf2f9c74074d8a"
+  },
+  "receipt.json": {
+    "bytes": 889,
+    "sha256": "e7925043822770f01e8077498d74c7fd149e6d1181ce1adaf7ca6f220769511a"
+  },
+  "runtime.log": {
+    "bytes": 2671,
+    "sha256": "7908dfefc02a68a89f9916b579a83bc44056dc8f117595014769c3c02304ed42"
+  }
+}

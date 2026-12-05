@@ -18,6 +18,50 @@ from interface_journey_fixtures import add_interface_journeys
 from tournament_enrollment_fixtures import add_tournament_enrollment
 
 
+SOCIETY_CREATION_CHECKS = (
+    "open mature Society fixture creation settings",
+    "mature Society fixture uses actual creation editor",
+    "select explicit Legacy baseline for mature Society services",
+    "apply mature Society fixture creation baseline",
+    "mature Society fixture returns to native creation",
+    "create configured disposable world",
+    "singleplayer joined",
+    "actual native owner retained explicit Legacy fixture choice",
+)
+
+
+def add_sequential_barrage(result):
+    """Synthetic parser inputs only; never submitted as rendered-game acceptance."""
+    key = "sans_blaster_barrage"
+    native = {"schema": 1, "source_ability": key, "catalog_sha256": client.CATALOG_SHA,
+              "controller_uuid": "a0000000-0000-4000-8000-000000000001",
+              "owner_uuid": "a0000000-0000-4000-8000-000000000002",
+              "native_event_uuid": "a0000000-0000-4000-8000-000000000003",
+              "cast_session_uuid": "a0000000-0000-4000-8000-000000000004",
+              "world": "minecraft:overworld", "native_cast_tick": 1000, "native_paid": 100,
+              "payment_kind": "PLAYER_MANA", "borrowed": False, "expected_nodes": 8,
+              "mode": "sequential", "charge_ticks": 24, "duration_ticks": 16, "firing_gap": 2,
+              "created_in_native_invocation": True, "commit_observed": True}
+    identities = {field: native[field] for field in ("controller_uuid", "owner_uuid", "native_event_uuid", "source_ability")}
+    observed = [dict(identities, index=index, audit_frame=110 + 2 * index, local_age=24,
+                     formation_age=24 + 2 * index, charge_ticks=24, beam_length=32, submitted_vertices=96)
+                for index in range(8)]
+    result["sequential_barrage"] = dict(native, armed_frame=100, last_observed_frame=124, complete=True, nodes=observed)
+    result.setdefault("family_gameplay", {}).setdefault(key, {})["native_formation"] = dict(native)
+    captures = result.setdefault("screenshots", {})
+    captures.setdefault("family_" + key, {})["formation_nodes"] = 8
+    rows = [dict(observed[index], audit_frame=114, local_age=28 - 2 * index, formation_age=28) for index in range(3)]
+    captures.setdefault("firing_" + key, {}).update({
+        "source_ability": key, "render_component": "formation_firing", "construct_age": 28,
+        "formation_nodes": 8, "formation_firing_nodes": 3,
+        "sequential_formation": dict(identities, catalog_sha256=client.CATALOG_SHA, audit_frame=114, nodes=rows)})
+    result.setdefault("family_render_audit", {}).setdefault(key, []).extend(["sans:formation_nodes_8", "sans:formation_firing_3"])
+    result.setdefault("checks", []).extend([
+        "observe original sequential Barrage invocation", "gallery native input sans_blaster_barrage",
+        "gallery native cast sans_blaster_barrage", "gallery beam firing sans_blaster_barrage",
+        "gallery all sequential firing nodes sans_blaster_barrage", "retain sequential Barrage render coverage"])
+
+
 @lru_cache(maxsize=64)
 def png_fixture(menu_variant=0):
     def chunk(kind, data):
@@ -69,6 +113,8 @@ class ClientEvidenceTests(unittest.TestCase):
                 for key in client.NEW_TRANSCENDENT_FIXTURE_ROOTS & client.GALLERY.keys()},
             "family_native_models":{key:[s["entity"] for s in a["operators"] if s["type"]=="summon"] for key,a in client.GALLERY.items()},
             "family_render_audit":{key:[a["family"]+":effect_4",a["family"]+":beam_firing",a['family']+':mechanical_soul_state'] for key,a in client.GALLERY.items()},
+            # Synthetic parser receipt; the real producer records this only after owner UI selection and native join.
+            "society_creation_baseline":{"selection":"actual_owner_creation_ui", "mode":"LEGACY", "era_policy_present":False},
             "society_visible_textures":{"society_art_original":6,"society_art_active":6},
             "shader_environment":{"iris_loaded":False,"oculus_loaded":False,"mode":"baseline-no-shader"},
             "shader_gallery_color_evidence":{name:{"upper_red":40,"lower_cyan":40}
@@ -87,6 +133,7 @@ class ClientEvidenceTests(unittest.TestCase):
             "native_sls_window":{"window":"com.nexs.sls.client.hud.SkillsWindow","native_access":True,
                 "renderer_textures":["huntersgates:textures/appearance/skills/"+name+".png" for name in ("bone_barrage","shortcut","gaster_blaster")]},
             "observed_render_types": [0, 1, 2, 3, 4], "screenshots": {}, "checks": [
+                *SOCIETY_CREATION_CHECKS,
                 "six original computer textures drawn", "society_art_original screenshot saved", "original computer fixture closed", "six replacement computer textures drawn", "society_art_active screenshot saved", "replacement computer fixture closed",
                 "verify actual SLS resolver and native fallback",
                 "five original Epic Fight textures drawn",
@@ -689,6 +736,7 @@ class ClientEvidenceTests(unittest.TestCase):
             self.result["family_render_audit"]["sans_osteoforge"]+=osteoforge["family_render_audit"]["sans_osteoforge"]
         add_interface_journeys(self.result)
         add_tournament_enrollment(self.result)
+        add_sequential_barrage(self.result)
         # Synthetic protocol inputs for verifier rejection tests; these counters
         # and health values are not actual rendered-gameplay evidence.
         diagnostics = self.result["capture_diagnostics"] = {}
@@ -766,6 +814,61 @@ class ClientEvidenceTests(unittest.TestCase):
 
     def save(self):
         (self.evidence / "result.json").write_text(json.dumps(self.result), encoding="utf-8")
+
+    def test_society_creation_baseline_is_required_by_full_gate(self):
+        self.result.pop("society_creation_baseline")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "actual owner-selected Legacy"):
+            client.verify(self.evidence, "abc123")
+
+    def test_society_creation_baseline_requires_exact_native_owner_receipt(self):
+        good = self.result["society_creation_baseline"]
+        invalid = [None, {}, [], True]
+        for field, value in (("selection", "fixture_handoff"), ("selection", "default"),
+                             ("mode", "ORIGINAL"), ("mode", "legacy"),
+                             ("era_policy_present", True), ("era_policy_present", 0),
+                             ("era_policy_present", None)):
+            invalid.append(dict(good, **{field: value}))
+        invalid.append(dict(good, synthetic_owner_override=True))
+        for field in good:
+            incomplete = dict(good)
+            incomplete.pop(field)
+            invalid.append(incomplete)
+        for baseline in invalid:
+            with self.subTest(baseline=baseline):
+                changed = dict(self.result, society_creation_baseline=baseline)
+                with self.assertRaisesRegex(ValueError, "actual owner-selected Legacy"):
+                    client.verify_society_creation_baseline(changed)
+
+    def test_society_creation_baseline_requires_every_real_creation_checkpoint(self):
+        for checkpoint in SOCIETY_CREATION_CHECKS:
+            with self.subTest(checkpoint=checkpoint):
+                checks = list(self.result["checks"])
+                checks.remove(checkpoint)
+                with self.assertRaisesRegex(ValueError, "real creation UI or native saved-owner"):
+                    client.verify_society_creation_baseline(dict(self.result, checks=checks))
+
+    def test_society_creation_baseline_cannot_be_selected_after_world_creation(self):
+        for checkpoint in SOCIETY_CREATION_CHECKS[:5]:
+            with self.subTest(late_selection=checkpoint):
+                checks = list(self.result["checks"])
+                checks.remove(checkpoint)
+                checks.insert(checks.index("singleplayer joined") + 1, checkpoint)
+                with self.assertRaisesRegex(ValueError, "before creating its actual native world"):
+                    client.verify_society_creation_baseline(dict(self.result, checks=checks))
+        checks = list(self.result["checks"])
+        confirmation = SOCIETY_CREATION_CHECKS[-1]
+        checks.remove(confirmation)
+        checks.insert(checks.index("singleplayer joined"), confirmation)
+        with self.assertRaisesRegex(ValueError, "before creating its actual native world"):
+            client.verify_society_creation_baseline(dict(self.result, checks=checks))
+
+    def test_society_creation_baseline_rejects_duplicate_creation_checkpoints(self):
+        for checkpoint in SOCIETY_CREATION_CHECKS:
+            with self.subTest(checkpoint=checkpoint):
+                checks = self.result["checks"] + [checkpoint]
+                with self.assertRaisesRegex(ValueError, "real creation UI or native saved-owner"):
+                    client.verify_society_creation_baseline(dict(self.result, checks=checks))
 
     def test_current_complete_evidence_passes_but_wrong_source_fails(self):
         self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
@@ -1844,6 +1947,17 @@ class ClientEvidenceTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError,"firing-stage beam frame"):
                 client.verify(self.evidence,"abc123")
 
+    def test_sequential_barrage_full_gate_accepts_all_eight_draws_across_one_cast(self):
+        self.assertEqual(len(self.result["sequential_barrage"]["nodes"]), 8)
+        self.assertEqual(self.result["screenshots"]["firing_sans_blaster_barrage"]["formation_firing_nodes"], 3)
+        self.assertEqual(client.verify(self.evidence, "abc123")["status"], "passed")
+
+    def test_sequential_barrage_full_gate_cannot_substitute_a_partial_firing_frame_for_coverage(self):
+        self.result.pop("sequential_barrage")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Sequential Barrage"):
+            client.verify(self.evidence, "abc123")
+
     def test_flat_dashboard_uses_spatial_contrast_not_world_color_count(self):
         good=deepcopy(self.result)
         self.result["screenshots"]["settings_creation"]["sampled_colors"]=8
@@ -2325,6 +2439,162 @@ class ClientEvidenceTests(unittest.TestCase):
             self.save()
             with self.subTest(name=name, field=field), self.assertRaisesRegex(ValueError, "Native presentation"):
                 client.verify(self.evidence, "abc123")
+
+
+class SequentialBarrageEvidenceTests(unittest.TestCase):
+    """Malformed parser receipts cannot weaken the actual sequential-cast requirement."""
+
+    def setUp(self):
+        self.result = {}
+        add_sequential_barrage(self.result)
+        self.formation = deepcopy(client.GALLERY["sans_blaster_barrage"]["operators"][0])
+
+    def reject(self, change, message="Sequential Barrage"):
+        result = deepcopy(self.result)
+        change(result)
+        with self.assertRaisesRegex(ValueError, message):
+            client.verify_sequential_barrage(result, self.formation)
+
+    def test_all_nodes_may_be_drawn_in_shared_frames_and_capture_may_show_one_or_eight(self):
+        client.verify_sequential_barrage(self.result, self.formation)
+        for count in (1, 8):
+            result = deepcopy(self.result)
+            proof = result["sequential_barrage"]
+            for row in proof["nodes"]:
+                row.update(audit_frame=124, formation_age=38, local_age=38 - 2 * row["index"])
+            frame = result["screenshots"]["firing_sans_blaster_barrage"]
+            frame["formation_firing_nodes"] = count
+            frame["sequential_formation"].update(audit_frame=124, nodes=deepcopy(proof["nodes"][:count]))
+            result["family_render_audit"]["sans_blaster_barrage"].append("sans:formation_firing_" + str(count))
+            with self.subTest(captured_nodes=count):
+                client.verify_sequential_barrage(result, self.formation)
+
+    def test_coverage_and_native_binding_have_exact_bounded_schemas(self):
+        for value in (None, {}, [], True):
+            self.reject(lambda r, value=value: r.update(sequential_barrage=value))
+        for field in self.result["sequential_barrage"]:
+            with self.subTest(missing=field):
+                self.reject(lambda r, field=field: r["sequential_barrage"].pop(field))
+        self.reject(lambda r: r["sequential_barrage"].update(per_frame_events=[]))
+        for value in (None, {}, [], True):
+            self.reject(lambda r, value=value: r["family_gameplay"]["sans_blaster_barrage"].update(native_formation=value))
+        self.reject(lambda r: r["family_gameplay"]["sans_blaster_barrage"]["native_formation"].update(complete=True))
+
+    def test_missing_duplicate_or_unrelated_nodes_cannot_complete_coverage(self):
+        self.reject(lambda r: r["sequential_barrage"]["nodes"].pop())
+        self.reject(lambda r: r["sequential_barrage"]["nodes"].append(deepcopy(r["sequential_barrage"]["nodes"][0])))
+        for index in (-1, 8, True, 0.0, "0", 1):
+            with self.subTest(index=index):
+                self.reject(lambda r, index=index: r["sequential_barrage"]["nodes"][0].update(index=index))
+        self.reject(lambda r: r["sequential_barrage"]["nodes"][0].update(extra_draw=True))
+        self.reject(lambda r: r["sequential_barrage"]["nodes"][0].pop("submitted_vertices"))
+
+    def test_nodes_and_capture_cannot_mix_native_casts_owners_or_controllers(self):
+        for field in ("controller_uuid", "owner_uuid", "native_event_uuid", "source_ability"):
+            with self.subTest(field=field):
+                self.reject(lambda r, field=field: r["sequential_barrage"]["nodes"][0].update({field: "another-cast"}))
+                self.reject(lambda r, field=field: r["screenshots"]["firing_sans_blaster_barrage"]["sequential_formation"].update({field: "another-cast"}))
+                self.reject(lambda r, field=field: r["screenshots"]["firing_sans_blaster_barrage"]["sequential_formation"]["nodes"][0].update({field: "another-cast"}))
+
+    def test_completed_native_receipt_must_match_every_binding_field_and_type(self):
+        native = self.result["family_gameplay"]["sans_blaster_barrage"]["native_formation"]
+        for field, value in native.items():
+            bad = not value if type(value) is bool else value + 1 if type(value) is int else value + "changed"
+            with self.subTest(field=field):
+                self.reject(lambda r, field=field, bad=bad: r["family_gameplay"]["sans_blaster_barrage"]["native_formation"].update({field: bad}))
+        # Python equality alone would accept these booleans as matching numeric receipts.
+        self.reject(lambda r: r["family_gameplay"]["sans_blaster_barrage"]["native_formation"].update(schema=True))
+        self.reject(lambda r: r["family_gameplay"]["sans_blaster_barrage"]["native_formation"].update(commit_observed=1))
+
+    def test_all_original_identities_must_be_canonical_nonzero_uuids(self):
+        for field in ("controller_uuid", "owner_uuid", "native_event_uuid", "cast_session_uuid"):
+            for value in (None, True, "invented", "00000000-0000-0000-0000-000000000000",
+                          "A0000000-0000-4000-8000-000000000001"):
+                with self.subTest(field=field, value=value):
+                    self.reject(lambda r, field=field, value=value: r["sequential_barrage"].update({field: value}))
+
+    def test_catalog_payment_and_authored_schedule_cannot_be_replaced(self):
+        for field, value in (("schema", True), ("source_ability", "sans_quad_blasters"), ("catalog_sha256", "0" * 64),
+                             ("expected_nodes", 4), ("mode", "parallel"), ("charge_ticks", 1), ("duration_ticks", 160),
+                             ("firing_gap", 0), ("world", "minecraft:the_nether"), ("payment_kind", "NPC_FATIGUE"),
+                             ("borrowed", True), ("created_in_native_invocation", False), ("commit_observed", False),
+                             ("complete", False), ("native_paid", 0), ("native_paid", True), ("native_paid", 100.0),
+                             ("native_cast_tick", -1), ("native_cast_tick", True), ("native_cast_tick", 1000.0)):
+            with self.subTest(field=field, value=value):
+                self.reject(lambda r, field=field, value=value: r["sequential_barrage"].update({field: value}))
+        for field, value in (("node_count", 4), ("mode", "parallel"), ("duration_ticks", 32), ("firing_gap", 1)):
+            formation = dict(self.formation, **{field: value})
+            with self.subTest(catalog_field=field), self.assertRaisesRegex(ValueError, "exact authored"):
+                client.verify_sequential_barrage(self.result, formation)
+
+    def test_node_clocks_cannot_predate_arming_or_exceed_retained_observation(self):
+        for frame in (100, 125, -1, True, 110.0, "110"):
+            with self.subTest(frame=frame):
+                self.reject(lambda r, frame=frame: r["sequential_barrage"]["nodes"][0].update(audit_frame=frame))
+        for field, value in (("armed_frame", -1), ("armed_frame", True), ("last_observed_frame", 100),
+                             ("last_observed_frame", 123), ("last_observed_frame", 124.0)):
+            with self.subTest(field=field, value=value):
+                self.reject(lambda r, field=field, value=value: r["sequential_barrage"].update({field: value}))
+
+    def test_each_node_requires_its_real_integer_firing_age_and_sequential_offset(self):
+        for field, value in (("local_age", 23), ("local_age", 40), ("local_age", 24.0), ("local_age", True),
+                             ("charge_ticks", 0), ("charge_ticks", 24.0), ("formation_age", 25),
+                             ("formation_age", True), ("formation_age", 24.0)):
+            with self.subTest(field=field, value=value):
+                self.reject(lambda r, field=field, value=value: r["sequential_barrage"]["nodes"][0].update({field: value}))
+        self.reject(lambda r: r["sequential_barrage"]["nodes"][7].update(formation_age=24))
+
+    def test_positive_finite_submitted_beam_geometry_is_mandatory(self):
+        for length in (0, -1, True, "32", float("nan"), float("inf"), 32.02):
+            with self.subTest(length=length):
+                self.reject(lambda r, length=length: r["sequential_barrage"]["nodes"][0].update(beam_length=length))
+        for count in (0, -1, True, 96.0, "96", 100_001):
+            with self.subTest(vertices=count):
+                self.reject(lambda r, count=count: r["sequential_barrage"]["nodes"][0].update(submitted_vertices=count))
+
+    def test_screenshot_requires_its_exact_current_frame_and_not_just_the_coverage_list(self):
+        frame = "firing_sans_blaster_barrage"
+        for value in (None, {}, [], True):
+            self.reject(lambda r, value=value: r["screenshots"][frame].update(sequential_formation=value))
+        for field in self.result["screenshots"][frame]["sequential_formation"]:
+            with self.subTest(missing=field):
+                self.reject(lambda r, field=field: r["screenshots"][frame]["sequential_formation"].pop(field))
+        for value in ([], deepcopy(self.result["sequential_barrage"]["nodes"]),
+                      [deepcopy(self.result["screenshots"][frame]["sequential_formation"]["nodes"][0])] * 2):
+            self.reject(lambda r, value=value: r["screenshots"][frame]["sequential_formation"].update(nodes=value))
+        for field, value in (("catalog_sha256", "0" * 64), ("audit_frame", 100), ("audit_frame", 125),
+                             ("audit_frame", True), ("audit_frame", 113)):
+            with self.subTest(field=field, value=value):
+                self.reject(lambda r, field=field, value=value: r["screenshots"][frame]["sequential_formation"].update({field: value}))
+        self.reject(lambda r: r["screenshots"][frame]["sequential_formation"].update(unbounded_events=[]))
+
+    def test_capture_cannot_precede_a_retained_first_draw_or_mix_actual_formation_ages(self):
+        self.reject(lambda r: r["sequential_barrage"]["nodes"][0].update(audit_frame=115))
+        self.reject(lambda r: r["sequential_barrage"]["nodes"][0].update(local_age=29, formation_age=29))
+        self.reject(lambda r: r["screenshots"]["firing_sans_blaster_barrage"]["sequential_formation"]["nodes"][0].update(
+            local_age=27, formation_age=27))
+
+    def test_capture_counts_and_production_audit_must_match_the_actual_firing_subset(self):
+        for name, field, value in (("family_", "formation_nodes", 7), ("firing_", "formation_nodes", 7),
+                                   ("firing_", "formation_firing_nodes", 8), ("firing_", "formation_firing_nodes", True),
+                                   ("firing_", "source_ability", "sans_quad_blasters"),
+                                   ("firing_", "render_component", "beam_charging")):
+            with self.subTest(name=name, field=field):
+                self.reject(lambda r, name=name, field=field, value=value: r["screenshots"][name + "sans_blaster_barrage"].update({field: value}))
+        for missing in ("sans:formation_nodes_8", "sans:formation_firing_3"):
+            self.reject(lambda r, missing=missing: r["family_render_audit"]["sans_blaster_barrage"].remove(missing))
+
+    def test_checkpoints_cannot_be_missing_duplicated_or_reordered(self):
+        for checkpoint in self.result["checks"]:
+            with self.subTest(checkpoint=checkpoint):
+                self.reject(lambda r, checkpoint=checkpoint: r["checks"].remove(checkpoint))
+                self.reject(lambda r, checkpoint=checkpoint: r["checks"].append(checkpoint))
+        for index in range(len(self.result["checks"]) - 1):
+            def swapped(result, index=index):
+                checks = result["checks"]
+                checks[index], checks[index + 1] = checks[index + 1], checks[index]
+            with self.subTest(swapped_index=index):
+                self.reject(swapped)
 
 
 if __name__ == "__main__":

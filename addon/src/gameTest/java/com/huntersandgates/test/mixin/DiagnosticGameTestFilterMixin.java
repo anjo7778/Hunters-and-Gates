@@ -32,7 +32,7 @@ public abstract class DiagnosticGameTestFilterMixin {
         // The exact required Phase 6 list now has 22 named cases. Retain a
         // finite test-only bound while admitting the expanded literal filter.
         if(expression.length()>4096)throw new IllegalArgumentException("Diagnostic GameTest filter is too large");
-        var pattern=java.util.regex.Pattern.compile(expression,java.util.regex.Pattern.CASE_INSENSITIVE);
+        var pattern=com.huntersandgates.test.support.NativeTestFilter.pattern(expression);
         var selected=callback.getReturnValue().stream().filter(t->pattern.matcher(t.testName()).find()).toList();
         if(selected.isEmpty())throw new IllegalArgumentException("Diagnostic GameTest filter selected no native tests: "+expression);
         com.mojang.logging.LogUtils.getLogger().warn("HG_DIAGNOSTIC_ONLY: {} of {} native tests selected by {}; this is not a full acceptance run",

@@ -24,12 +24,12 @@ final class TabletResponsiveGridTest {
         }
     }
     @Test void tournamentAppRemainsReachableAcrossSupportedGuiScales(){
-        for(int w=320;w<=1920;w+=16)for(int h=240;h<=1080;h+=16){
+        for(int count:new int[]{13,14})for(int w=320;w<=1920;w+=16)for(int h=240;h<=1080;h+=16){
             var layout=new CivicLayout(w,h,true,37,40);
             int reserved=TabletGrid.identityHeight(layout.wide,h);
             var grid=new TabletGrid(layout.bodyX+8,65+reserved,layout.bodyWidth-16,
-                    layout.bottom-72-reserved,layout.wide,13);
-            assertTrue(grid.fits(),"Thirteen apps overflow at "+w+"x"+h);
+                    layout.bottom-72-reserved,layout.wide,count);
+            assertTrue(grid.fits(),count+" apps overflow at "+w+"x"+h);
             verify(grid);
         }
         var shortGrid=new TabletGrid(28,65,424,63,false,13);

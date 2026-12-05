@@ -41,6 +41,7 @@ public final class HunterTabletScreen extends Screen {
             new App("Hunters","Public Hunter identities and careers",1,()->SocietyClient.open(this,Page.HUNTERS)),
             new App("Guild roster","Original authorized roster. Alt+Home returns; Alt+F toggles optional frame.",0,this::openGuildRoster),
             new App("Market","Actual auctions and escrow",3,()->SocietyClient.open(this,Page.MARKET)),
+            new App("Story","Your private journal, temple lead and conversations",6,()->StoryClient.open(this)),
             new App("News","Reported events from the running world",6,()->SocietyClient.open(this,Page.NEWS)),
             new App("Native Hunter Hub","Original guilds, teams, gates and profile. Alt+Home returns; Alt+F toggles optional frame.",9,this::openNativeHub),
             new App("Hunter Society","Public society dashboard",10,()->SocietyClient.open(this,Page.OVERVIEW)),

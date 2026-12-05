@@ -1,0 +1,15 @@
+{
+  "scope": "Reviewed controlled-fixture correction verified by fresh native execution and original strict verify_run; not clean-source or hosted acceptance",
+  "fixture_sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "process_exit": 0,
+  "strict_verifier": "pass",
+  "committed_source_clean": false,
+  "source_files_unchanged": 3496,
+  "correction": "Restrict original core approach to actual native room positions, choose nearest valid original-drop candidate, stop the inherited navigation and velocity only during existing controlled approach, assert original native party, and stop approaching after the real lot is present.",
+  "unchanged": "Native collection handler, ownership/custody, loot authority, boss health/AI, native pickup cadence, original combat and4000-tick post-discovery limits.",
+  "historical_limit": "Earlier failure remains preserved. No original room reconstruction or failing-cadence observation proves the exact historical predicate; the correction addresses demonstrated fixture precondition gaps without retroactively assigning one exact cause."
+}

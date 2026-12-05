@@ -1,0 +1,9 @@
+{
+  "scope": "All files under addon/src including non-code resources",
+  "monitored_files": 3496,
+  "after_files": 3496,
+  "changed": [],
+  "added": [],
+  "removed": [],
+  "all_unchanged": true
+}

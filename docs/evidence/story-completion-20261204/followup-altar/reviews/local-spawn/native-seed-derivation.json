@@ -1,0 +1,8 @@
+{
+  "pinned_jar": "SLR1.3.3.jar",
+  "pinned_jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+  "source": "DatapackDungeonGateHandler.lambda$teleportEntrants$3 native bytecode",
+  "text": "     151: aload_0\n     152: invokestatic  #108                // Method isGenerated:(Lnet/solocraft/entity/DatapackGateEntity;)Z\n     155: ifne          335\n     158: aload_0\n     159: invokevirtual #857                // Method net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;\n     162: invokevirtual #858                // Method java/util/UUID.getMostSignificantBits:()J\n     165: aload_0\n     166: invokevirtual #857                // Method net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;\n     169: invokevirtual #861                // Method java/util/UUID.getLeastSignificantBits:()J\n     172: lxor\n     173: aload         5\n     175: invokevirtual #864                // Method net/minecraft/server/level/ServerLevel.getSeed:()J\n     178: lxor\n     179: lstore        11\n     181: aload         5\n     183: aload_3\n     184: aload         6\n     186: lload         11\n     188: aload         7\n     190: aconst_null\n     191: invokestatic  #869                // Method net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/util/Collection;Ljava/lang/Integer;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;\n     194: astore        13",
+  "native_open_at_signature": "public static boolean openAt(ServerLevel, BlockPos, float, ResourceLocation, DungeonRank);",
+  "no_layout_seed_parameter_in_original_gate_opener": true
+}

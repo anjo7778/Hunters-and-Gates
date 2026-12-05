@@ -17,7 +17,10 @@ public interface SocietyGenerationCarrier {
     boolean hg$initializeGeneration(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
                                     FoundingIndependentRoster roster, FoundingGuildMemberRoster members);
 
-    /** The complete original manifest and matching chronology install on the same fresh native owner. */
+    /**
+     * The complete original manifest, optional frozen era policy, and matching chronology
+     * install on the same fresh native owner. New policy-bearing settings require this path.
+     */
     boolean hg$initializeGenerationWithHistory(SocietyGenerationSettings settings, FoundingGuildManifest guilds,
             FoundingIndependentRoster roster, FoundingGuildMemberRoster members,
             com.huntersandgates.history.WorldChronicle history);

@@ -480,9 +480,22 @@ public final class RenderedModernWorldSmoke {
     private void waitTicks(String name,int amount){int[] end={0};steps.add(new Step(name,()->end[0]=tick+amount,()->tick>=end[0]));}
     private void serverAction(String name,Consumer<ServerPlayer> action){serverAwait(name,p->{action.accept(p);return true;});}
     private void serverAwait(String name,Function<ServerPlayer,Boolean> condition){
-        class Poll implements BooleanSupplier{CompletableFuture<Boolean> pending;
-            public boolean getAsBoolean(){if(pending==null){var server=mc.getSingleplayerServer();check(server!=null,"Integrated server absent: "+name);pending=server.submit(()->{var player=server.getPlayerList().getPlayer(playerId);check(player!=null,"Actual customer absent");return condition.apply(player);});return false;}
-                if(!pending.isDone())return false;boolean done=pending.join();pending=null;return done;}}
+        class Poll implements BooleanSupplier{
+            final boolean movementCheckpoint=CityFixtureWatchdog.isMovementCheckpoint(name);
+            CompletableFuture<Boolean> pending;
+            public boolean getAsBoolean(){
+                if(pending==null){
+                    var server=mc.getSingleplayerServer();check(server!=null,"Integrated server absent: "+name);
+                    long submittedAt=System.nanoTime();
+                    pending=server.submit(()->{var player=server.getPlayerList().getPlayer(playerId);check(player!=null,"Actual customer absent");return condition.apply(player);});
+                    if(movementCheckpoint)watchdog.observeMovementFuture(stepToken,name,server.getRunningThread().threadId(),submittedAt,pending);
+                    return false;
+                }
+                if(!pending.isDone())return false;
+                if(movementCheckpoint)watchdog.clearMovementFuture(pending);
+                boolean done=pending.join();pending=null;return done;
+            }
+        }
         steps.add(new Step(name,()->{},new Poll()));
     }
     private void capture(String name,boolean gui){capture(name,gui,gui?()->mc.screen!=null:this::viewReady,true);}

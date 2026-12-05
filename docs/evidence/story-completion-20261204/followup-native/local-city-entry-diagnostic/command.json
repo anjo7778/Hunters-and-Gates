@@ -1,0 +1,9 @@
+[
+  "python",
+  "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+  "--offline",
+  "-PfullPackRuntime=true",
+  "-PcityRuntime=true",
+  "-PgameTestFilter=.*(guardianjourney|seekerjourney|vanguardjourney).*",
+  ":runGameTestServer"
+]

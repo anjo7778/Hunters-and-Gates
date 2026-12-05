@@ -13,7 +13,7 @@ public final class NewWorldSocietyHandoff {
 
     private NewWorldSocietyHandoff() {}
 
-    /** Reserved for a future confirmed original-world creation screen; not exposed to players yet. */
+    /** Staged only by the confirmed local new-world screen, before its integrated server starts. */
     public static void stage(Path world, UUID owner, SocietyGenerationDraft draft) {
         PENDING.set(new Pending(normalize(world), Objects.requireNonNull(owner), Objects.requireNonNull(draft)));
     }

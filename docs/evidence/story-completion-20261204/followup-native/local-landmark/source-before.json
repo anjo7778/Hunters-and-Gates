@@ -1,0 +1,8 @@
+{
+  "base": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "modified_source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java": "2bbb426ebd76e12de7b723d122afbf7f73e42d05cedcd56fd79a3049e341162b",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "10700e516564e01bf6bdd0f2d96939e9fbaaf9c76155a1e3f383b2db55cd0a1b",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": "4a232ed3d65ed284e73068d57ac0efb38cf1333d472178d97dec6bab87e93cbe"
+  }
+}

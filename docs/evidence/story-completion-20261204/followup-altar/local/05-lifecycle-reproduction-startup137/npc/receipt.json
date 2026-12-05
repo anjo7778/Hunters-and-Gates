@@ -1,0 +1,13 @@
+{
+  "scope": "One bounded lifecycle reproduction to observe missing original-body witness; any pass remains diagnostic and is not regression closure",
+  "process_exit": 1,
+  "elapsed_seconds": 113.20073477999904,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "-PfullPackRuntime=true",
+    ":runNpcAegisAcquisitionGameTest"
+  ],
+  "committed_source_clean": false
+}

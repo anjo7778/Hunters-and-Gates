@@ -1,0 +1,50 @@
+{
+  "NativeClientProtocolGameTests.java.gz": {
+    "sha256": "802c525da36cf92c038084eb4641bc978a3f5ee188f6322d040bbf3fc3de671e",
+    "bytes": 3104
+  },
+  "TestHunters.java.gz": {
+    "sha256": "59e79ea655d536dcbeeb2b3a8ab0f26d669427eabd1913d382251e29849487b7",
+    "bytes": 3375
+  },
+  "command.json": {
+    "sha256": "0e959060058e48a7358992ba63a4085f917c898e303484904bad438f4dd3b820",
+    "bytes": 282
+  },
+  "exit.json": {
+    "sha256": "33f3af9a6c778496e90d2d22d1b55ed47cb2b6b77f3290710042dd82e385ca7e",
+    "bytes": 78
+  },
+  "gametest-results.xml": {
+    "sha256": "fb4bcb6b6c1c67c4ef400b683dc83574022c109d465dadbf83c797c4264e9ae8",
+    "bytes": 294
+  },
+  "latest.log.gz": {
+    "sha256": "7adf7bd6a09902e01f0f2456a5b7eb866f6ef0465440d2d3b53d9aba2cf3d7a1",
+    "bytes": 10910
+  },
+  "protocol-proof.json": {
+    "sha256": "8498dca6ffb849489fc24810f571795fb5091be35c3b3991846f9ea3ae85d104",
+    "bytes": 925
+  },
+  "receipt.json": {
+    "sha256": "4d23de58523345a73b859ba0180d32ee7c2ae8d9ee6e135d9ef582f0ed00533b",
+    "bytes": 3972
+  },
+  "run-context.json": {
+    "sha256": "62214a28d9632d187ee0145df4d9b243d1bebf7db1d8ffcca883c72969582c4b",
+    "bytes": 427
+  },
+  "runtime.log.gz": {
+    "sha256": "82a20c53245aaad11e4c143d4b95ffd5dbeebd4979fa5642c7e0bdea65b04397",
+    "bytes": 11270
+  },
+  "source-integrity-summary.json": {
+    "sha256": "faeab58040c25f543ab380320adcff89e96b872c6961f7667e4ff6bb615691ed",
+    "bytes": 938
+  },
+  "source-stability.json": {
+    "sha256": "9da0bd921fd4147da3786bf475a5b9ce5e01852acdaeb40e8eb94c239ef6a141",
+    "bytes": 196
+  }
+}

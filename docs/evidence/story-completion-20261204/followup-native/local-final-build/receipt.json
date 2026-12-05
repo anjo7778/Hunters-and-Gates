@@ -1,0 +1,35 @@
+{
+  "source_base": "598e267053b0b743b6a6d7077454129df0151fb0",
+  "scope": "Fresh unit execution and build on stable locally modified source; not clean-source hosted acceptance.",
+  "process_exit": 0,
+  "elapsed_seconds": 48.12417407900102,
+  "source_files_before": 3499,
+  "source_files_after": 3499,
+  "source_file_set_unchanged": true,
+  "source_bytes_unchanged": true,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/2c3b3619963b/native-cue-investigation/run-gradle.py",
+    "--offline",
+    "--no-build-cache",
+    "-PfullPackRuntime=true",
+    "-PcityRuntime=true",
+    "-PtransportRuntime=true",
+    ":build",
+    ":compileClientTestJava"
+  ],
+  "suites": 248,
+  "tests": 1056,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "jars": [
+    {
+      "name": "huntersgates-0.6.0-story-dev.2.jar",
+      "bytes": 24119774,
+      "sha256": "53eeb07c5dcb7bad3c47eebd4d7a3dd15af9a92118bbd66be57a941b2f8dd476",
+      "entries": 4667,
+      "crc_error": null
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "scope": "Diagnosis of preserved first local city three-ending diagnostic control; original hosted city XML lacks lifecycle detail",
+  "native_log_rows": [
+    {
+      "line": 434,
+      "text": "[17:48:46] [Server thread/INFO] [minecraft/MinecraftServer]: HG_PvP_1 joined the game"
+    },
+    {
+      "line": 438,
+      "text": "[17:48:47] [Server thread/INFO] [minecraft/MinecraftServer]: HG_PvP_2 joined the game"
+    },
+    {
+      "line": 442,
+      "text": "[17:48:48] [Server thread/INFO] [minecraft/MinecraftServer]: HG_PvP_3 joined the game"
+    },
+    {
+      "line": 799,
+      "text": "[17:49:16] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: HG_PvP_1 lost connection: Timed out"
+    },
+    {
+      "line": 800,
+      "text": "[17:49:16] [Server thread/INFO] [minecraft/MinecraftServer]: HG_PvP_1 left the game"
+    },
+    {
+      "line": 830,
+      "text": "[17:49:17] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: HG_PvP_2 lost connection: Timed out"
+    },
+    {
+      "line": 831,
+      "text": "[17:49:17] [Server thread/INFO] [minecraft/MinecraftServer]: HG_PvP_2 left the game"
+    },
+    {
+      "line": 903,
+      "text": "[17:49:18] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: HG_PvP_3 lost connection: Timed out"
+    },
+    {
+      "line": 904,
+      "text": "[17:49:18] [Server thread/INFO] [minecraft/MinecraftServer]: HG_PvP_3 left the game"
+    }
+  ],
+  "direct_observation": "All three genuine login transports timed out 30 seconds after login before their aftermath assertions failed. No refused ENTER observation was emitted in this control.",
+  "fixture_cause": "TestHunters.acknowledgeNativeTeleports drained every outbound packet but acknowledged only actual teleport IDs; it discarded native keepalive challenges.",
+  "pinned_native_protocol": {
+    "source_archive": "/workspace/scratch/2c3b3619963b/story-completion/addon/build/moddev/artifacts/neoforge-21.1.259-sources.jar",
+    "source_members_sha256": {
+      "net/minecraft/server/network/ServerCommonPacketListenerImpl.java": "eccb1d592fead6173134b7ef6e40b606f8edc7f08c353dd14aad5bb2985a341a",
+      "net/minecraft/client/multiplayer/ClientCommonPacketListenerImpl.java": "f01cda9b3c1d46372aa5ed247d8784ea052f4e132eb22f2fc5162fd02af7b7cf"
+    },
+    "challenge_interval_ms": 15000,
+    "next_unanswered_interval_disconnects": true,
+    "accepted_response": "Only a pending challenge with exactly the original challenge ID clears pending; invalid response disconnects non-owner."
+  },
+  "logout_effect": "CampaignQuestService.logout closes the original session ticket. Native connection logout removes the server player; original room entities then unload. This accounts for the actual frozen player tick and missing aftermath body observations.",
+  "original_hosted_failure_limit": "The hosted Vanguard case failed at31.21s with unavailable ENTER, whose concrete guard is nonliving/removed/spectator. The lost keepalive diagnosis is consistent with that timing and guard, but the original full job log is unavailable; the exact hosted lifecycle/caller was not directly observed.",
+  "rejected_hypotheses": [
+    "No observed evidence for lingering Wither death in this control.",
+    "No aftermath pacing, timeout, readiness, survival or production-session change is justified by these failures."
+  ],
+  "connector_limitations": [
+    "Completed original city-job log retrieval repeatedly returned Transport closed.",
+    "Generic GitHub fetch of individual job logs was outside endpoint allowlist (HTTP400). These are connector limitations, not code failures."
+  ],
+  "source_monitor_scope": "3273 Java/JSON/TOML addon/src files unchanged; 222 other resource suffixes were not snapshotted before this run. Complete monitor originals remain outside the repository."
+}

@@ -11,8 +11,7 @@ import static com.huntersandgates.society.generation.SocietyGenerationSettings.E
 class NewWorldSocietyHandoffTest {
     private static final UUID OWNER = new UUID(316, 1);
     private static final Path WORLD = Path.of("worlds", "original");
-    private static final SocietyGenerationDraft DRAFT = new SocietyGenerationDraft(Mode.ORIGINAL, null,
-            Era.FIRST_AWAKENING, Population.SMALL, true, true, true, EventIntensity.NORMAL, true);
+    private static final SocietyGenerationDraft DRAFT = SocietyGenerationDraft.DEFAULT;
 
     @AfterEach void clear() { NewWorldSocietyHandoff.cancel(); }
 
@@ -35,6 +34,31 @@ class NewWorldSocietyHandoffTest {
         NewWorldSocietyHandoff.stage(WORLD, OWNER, DRAFT);
         NewWorldSocietyHandoff.cancel();
         assertTrue(NewWorldSocietyHandoff.consume(WORLD, OWNER, true).isEmpty());
+    }
+
+    @Test void sharedDefaultKeepsFirstAwakeningAndSupportedPopulationThroughSave() {
+        assertNull(DRAFT.seedOverride());
+        var settings = DRAFT.resolve(718L);
+        assertEquals(Mode.ORIGINAL, settings.plan().mode());
+        assertEquals(Era.FIRST_AWAKENING, settings.plan().era());
+        assertEquals(Population.SMALL, settings.plan().population());
+        assertEquals(1000, settings.plan().population().target());
+        assertEquals(EraFoundingPolicy.forEra(Era.FIRST_AWAKENING), settings.eraPolicy());
+        assertEquals(settings, SocietyGenerationSettings.decode(settings.encode()));
+    }
+
+    @Test void explicitLegacyChoiceSurvivesHandoffWithoutNewOriginalPolicy() {
+        var legacy = new SocietyGenerationDraft(Mode.LEGACY, null, Era.VETERAN, Population.LARGE,
+                false, false, false, EventIntensity.OFF, false);
+        NewWorldSocietyHandoff.stage(WORLD, OWNER, legacy);
+        var selected = NewWorldSocietyHandoff.consume(WORLD, OWNER, true).orElseThrow();
+        assertSame(legacy, selected);
+        var settings = selected.resolve(718L);
+        assertEquals(Mode.LEGACY, settings.plan().mode());
+        assertEquals(718L, settings.plan().seed());
+        assertNull(settings.eraPolicy());
+        assertEquals(25, settings.encode().length);
+        assertEquals(settings, SocietyGenerationSettings.decode(settings.encode()));
     }
 
     @Test void worldSeedResolvedOnlyOnServerAndExplicitZeroIsPreserved() {

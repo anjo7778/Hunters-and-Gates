@@ -6,6 +6,13 @@ issueTrackerURL="https://github.com/anjo7778/Hunters-and-Gates/issues"
 [[mixins]]
 config="huntersgates.mixins.json"
 
+[[mixins]]
+config="huntersgates.story-native.mixins.json"
+
+[[mixins]]
+config="huntersgates.story-client.mixins.json"
+requiredMods=["slrdungeons"]
+
 [[mods]]
 modId="huntersgates"
 version="${version}"

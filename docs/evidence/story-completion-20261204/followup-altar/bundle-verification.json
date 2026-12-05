@@ -1,0 +1,17 @@
+{
+  "verified_at_utc": "2026-12-05T01:15:42.225306+00:00",
+  "status": "pass",
+  "retained_original_files_verified": 117,
+  "all_original_paths_unchanged": true,
+  "all_losslessly_decoded_copies_match_original_hashes": true,
+  "all_final_source_snapshots_match_independent_strict_verification": true,
+  "local_attempts_separated": 6,
+  "original_hosted_failure_remains_failed": true,
+  "final_native_fallback_exercised": false,
+  "historical_reload_proved": false,
+  "no_complete_worlds_caches_or_generated_zip": true,
+  "scope": "Bundle integrity only; no additional native/test execution.",
+  "metadata_and_credential_scan": "pass",
+  "complete_original_download_outside_bundle": true,
+  "compressed_escrow_originals_verified": 4
+}

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python",
+    "tools/verify_modern_ferry.py",
+    "--evidence",
+    "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/push/15894751441/original",
+    "--expected-source",
+    "598e267053b0b743b6a6d7077454129df0151fb0",
+    "--expected-seed",
+    "70",
+    "--countries",
+    "8",
+    "--country-size",
+    "4096",
+    "--regionals",
+    "3",
+    "--require-clock-pause"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"ferry_journeys\": 2, \"seed\": 70, \"source\": \"598e267053b0b743b6a6d7077454129df0151fb0\"}\n",
+  "stderr": "",
+  "purpose": "Retain complete command and output for the compact evidence leaf; the earlier independent ferry result is preserved separately."
+}

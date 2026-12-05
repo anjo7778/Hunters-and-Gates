@@ -1,0 +1,39 @@
+{
+  "scope": "Whitelisted public GitHub metadata only; complete original retrieval response and download remain outside this bundle",
+  "observed_at": "2026-12-05T00:26:39.305Z",
+  "artifact": {
+    "id": 15903673934,
+    "name": "huntersgates-test-results-ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+    "size_in_bytes": 859627,
+    "digest": "sha256:147f4e3c6d36bac4540f20b6738d00e0af2226f3e14ed016ae690f95ff8640cc",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15903673934",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15903673934/zip",
+    "created_at": "2026-12-05T00:25:42Z",
+    "updated_at": "2026-12-05T00:25:42Z",
+    "expires_at": "2026-12-12T00:25:41Z"
+  },
+  "run": {
+    "id": 47449008007,
+    "head_branch": "feature/story-era-voice",
+    "head_sha": "5a75eacf7f3f364475ed84f4fb21903f48664342"
+  },
+  "job": {
+    "id": 145445688124,
+    "run_id": 47449008007,
+    "name": "build-and-test",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47449008007/job/145445688124",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-04T23:43:32Z",
+    "started_at": "2026-12-05T00:09:40Z",
+    "completed_at": "2026-12-05T00:25:44Z"
+  },
+  "actual_test_source": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+  "shared_source_tree": "442504432c4eec0956b581e7546068ae86f5d4f4",
+  "original_job_console": "Unavailable: connector returned Transport closed; original workflow scrubbed artifact log is retained.",
+  "outside_bundle_original_download": {
+    "path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/originals/pr-build-15903673934.zip",
+    "bytes": 859627,
+    "sha256": "147f4e3c6d36bac4540f20b6738d00e0af2226f3e14ed016ae690f95ff8640cc"
+  }
+}

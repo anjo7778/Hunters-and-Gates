@@ -191,6 +191,12 @@ public final class NativeSocietyGodAcquisitionGameTests {
         final List<Runnable> cleanup = new ArrayList<>();
         final List<ItemEntity> originalDrops = new ArrayList<>();
         final Set<LivingEntity> originalNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        final Map<LivingEntity,Map<String,Object>> originalNativeBossFacts = new java.util.IdentityHashMap<>();
+        final Map<LivingEntity,Integer> observedBossObjects = new java.util.IdentityHashMap<>();
+        int bossJoinObservations,bossLeaveObservations;
+        int nativeKeepAliveResponses;
+        final java.util.Queue<Long> nativeKeepAliveChallenges = new java.util.concurrent.ConcurrentLinkedQueue<>();
+        io.netty.channel.ChannelOutboundHandler nativeKeepAliveObserver;
         NativeSocietyGateRightsGameTests.Fixture civic;
         TestHunters hunter;
         Connection connection;
@@ -209,6 +215,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
         Consumer<AttackEntityEvent> attackListener;
         Consumer<LivingIncomingDamageEvent> incomingListener;
         Consumer<EntityJoinLevelEvent> spawnListener;
+        Consumer<net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent> bossLeaveListener;
         ItemStack originalCore;
         UUID runId;
         int stage, nativeHits, attacks, realDeaths, realDrops, attackEvents, canceledAttacks, incomingEvents, canceledIncoming;
@@ -247,6 +254,21 @@ public final class NativeSocietyGodAcquisitionGameTests {
             }
             home.addNewPlayer(hunter.player);
             connection = hunter.player.connection.getConnection();
+            nativeKeepAliveObserver = new io.netty.channel.ChannelOutboundHandlerAdapter() {
+                @Override public void write(io.netty.channel.ChannelHandlerContext context, Object message,
+                        io.netty.channel.ChannelPromise promise) throws Exception {
+                    if (message instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket challenge) {
+                        if (nativeKeepAliveChallenges.size() >= 2) throw new IllegalStateException("Native keepalive challenge queue exceeds its finite bound");
+                        nativeKeepAliveChallenges.add(challenge.getId());
+                    }
+                    // A passive fixture observer: preserve all original packets
+                    // and protocol-configuration messages in their native order.
+                    context.write(message, promise);
+                }
+            };
+            helper.assertTrue(connection.channel().pipeline().get("hg_phase4_native_keepalive") == null,
+                    "The exact fixture transport owns its sole keepalive observer");
+            connection.channel().pipeline().addLast("hg_phase4_native_keepalive", nativeKeepAliveObserver);
             connection.setupInboundProtocol(GameProtocols.SERVERBOUND_TEMPLATE.bind(
                     RegistryFriendlyByteBuf.decorator(server.registryAccess(), hunter.player.connection.getConnectionType())),
                     hunter.player.connection);
@@ -311,7 +333,25 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 if (originalSpawn) {
                     helper.assertTrue(originalNativeBosses.size() < 8, "The passive original-boss observer is finite");
                     originalNativeBosses.add(body);
+                    originalNativeBossFacts.put(body,nativeBossFacts(body));
                 }
+                if(++bossJoinObservations<=16){
+                    var facts=new LinkedHashMap<String,Object>();
+                    facts.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");facts.put("event","join");facts.put("stage",stage);
+                    facts.put("loaded_from_disk",event.loadedFromDisk());facts.put("native_spawn_exact_on_stack",originalSpawn);
+                    facts.put("same_original_object",originalNativeBosses.contains(body));facts.put("body",nativeBossFacts(body));
+                    facts.put("callers",StackWalker.getInstance().walk(frames->frames.limit(24).map(frame->frame.getClassName()+"."+frame.getMethodName()).toList()));
+                    logBossLifecycle(facts);
+                }
+            };
+            bossLeaveListener=event->{
+                if(event.getLevel()!=dungeon||!(event.getEntity() instanceof LivingEntity body)
+                        ||!BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).equals(BOSS)||++bossLeaveObservations>16)return;
+                var facts=new LinkedHashMap<String,Object>();
+                facts.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");facts.put("event","leave");facts.put("stage",stage);
+                facts.put("removal_reason",String.valueOf(body.getRemovalReason()));
+                facts.put("same_original_object",originalNativeBosses.contains(body));facts.put("body",nativeBossFacts(body));
+                logBossLifecycle(facts);
             };
             attackListener = event -> {
                 if (event.getEntity() == hunter.player && event.getTarget() == boss) {
@@ -349,6 +389,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             };
             NeoForge.EVENT_BUS.addListener(LivingDamageEvent.Post.class, damageListener);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityJoinLevelEvent.class, spawnListener);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent.class, bossLeaveListener);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, AttackEntityEvent.class, attackListener);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, LivingIncomingDamageEvent.class, incomingListener);
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingDeathEvent.class, deathListener);
@@ -356,6 +397,15 @@ public final class NativeSocietyGodAcquisitionGameTests {
         }
 
         boolean tick() throws Exception {
+            // This transport has no LocalPlayer. Answer only the actual native
+            // outbound challenge with its exact ID, just as that client would.
+            // Do not reset keepalive fields, clocks or the connection check.
+            Long nativeChallenge;
+            while ((nativeChallenge = nativeKeepAliveChallenges.poll()) != null) {
+                helper.assertTrue(++nativeKeepAliveResponses <= 32, "Native keepalive responses stay bounded within the original acquisition wall limit");
+                hunter.player.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(nativeChallenge));
+                LogUtils.getLogger().info("HG_NATIVE_TEST_KEEPALIVE_RESPONSE count={}",nativeKeepAliveResponses);
+            }
             helper.assertTrue(hunter.player.isAlive() && !hunter.player.isRemoved()
                             && server.getPlayerList().getPlayer(hunter.player.getUUID()) == hunter.player
                             && connection.isConnected(), "The exact registered survival entrant remains connected: " + status());
@@ -404,7 +454,6 @@ public final class NativeSocietyGodAcquisitionGameTests {
                                         && value.dimension().equals(DESTINATION.location().toString())).isPresent()
                                 && deposits.confirmedPlacements(id).filter(values -> values.size() == GateDepositPlan.count(9)).isPresent(),
                         "Native generation itself produces one complete genuine God ore-allocation witness");
-                if(!readyForBoss())return false;
                 var definition = DungeonDataManager.snapshot().room(LAIR).orElseThrow();
                 var rooms = instance.rooms().stream().filter(room -> room.roomId().equals(LAIR.toString())
                         && room.structureId().equals(definition.structure())).toList();
@@ -424,6 +473,11 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 // activation condition. Never add an invented trigger.
                 for (int x = lair.bounds().min().getX() >> 4; x <= lair.bounds().max().getX() >> 4; x++)
                     for (int z = lair.bounds().min().getZ() >> 4; z <= lair.bounds().max().getZ() >> 4; z++) force(x, z);
+                // Preserve this original room before waiting for native helper
+                // readiness. Loading may already have activated its encounter;
+                // a readiness wait must not precede the fixture's retention.
+                // The same ticket cap, cleanup and exact-object witness apply.
+                if(!readyForBoss())return false;
                 var target = encounter.triggerBounds().map(NativeSocietyGodAcquisitionGameTests::center)
                         .orElseGet(() -> center(lair.bounds()));
                 if(!moveToEncounter(Vec3.atBottomCenterOf(target)))return false;
@@ -439,12 +493,31 @@ public final class NativeSocietyGodAcquisitionGameTests {
                         "The original native God mob pool spawns That Which Made Them");
                 boss = (LivingEntity) body;
                 var tag = boss.getPersistentData();
-                helper.assertTrue(originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                boolean originalSpawn = originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
                                 && tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
                                 && tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
                                 && tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())
                                 && lair.bounds().contains(boss.blockPosition()) && boss.isAlive()
-                                && boss.getHealth() == boss.getMaxHealth(),
+                                && boss.getHealth() == boss.getMaxHealth();
+                if(!originalSpawn){
+                    var facts=new LinkedHashMap<String,Object>();
+                    facts.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");facts.put("stage",stage);
+                    facts.put("observed_original_spawn",originalNativeBosses.contains(boss));
+                    facts.put("instance_matches",tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString()));
+                    facts.put("encounter_matches",tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key()));
+                    facts.put("marker_matches",tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id()));
+                    facts.put("inside_original_room",lair.bounds().contains(boss.blockPosition()));
+                    facts.put("full_health",boss.getHealth()==boss.getMaxHealth());
+                    facts.put("original_spawn",originalNativeBossFacts.getOrDefault(boss,Map.of()));
+                    facts.put("original_observed_identities",originalNativeBosses.stream().map(observedBody->Map.of(
+                        "body",observedBody.getStringUUID(),"object_token",bossObjectToken(observedBody))).toList());
+                    facts.put("current",nativeBossFacts(boss));
+                    facts.put("lair_min",List.of(lair.bounds().min().getX(),lair.bounds().min().getY(),lair.bounds().min().getZ()));
+                    facts.put("lair_max",List.of(lair.bounds().max().getX(),lair.bounds().max().getY(),lair.bounds().max().getZ()));
+                    String diagnostic=new GsonBuilder().create().toJson(facts);
+                    LogUtils.getLogger().info("HG_NATIVE_BOSS_SPAWN_GUARD {}",diagnostic.length()<=8192?diagnostic:diagnostic.substring(0,8192));
+                }
+                helper.assertTrue(originalSpawn,
                         "The untouched native spawn carries its original instance/encounter/marker provenance and full health");
                 initialBossHealth = boss.getHealth(); initialBossMaxHealth = boss.getMaxHealth();
                 helper.assertTrue(initialBossHealth > 20 && !UniqueAegisLedger.get(server).discovered()
@@ -677,6 +750,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             row.put("boss_initial_health", initialBossHealth); row.put("boss_initial_max_health", initialBossMaxHealth);
             row.put("boss_health_unmodified", true); row.put("boss_ai_unmodified", true); row.put("native_player_attacks", attacks);
             row.put("original_native_spawn_observed", originalNativeBosses.contains(boss));
+            row.put("native_keepalive_responses", nativeKeepAliveResponses);
             row.put("native_damage_hits", nativeHits); row.put("native_damage", damage); row.put("native_attack_attribute", lastAttackAttribute);
             row.put("native_attack_events", attackEvents); row.put("native_attack_cancellations", canceledAttacks);
             row.put("native_incoming_events", incomingEvents); row.put("native_incoming_cancellations", canceledIncoming);
@@ -695,6 +769,31 @@ public final class NativeSocietyGodAcquisitionGameTests {
             row.put("saved_data_sha256", hashes);
             Files.writeString(EVIDENCE, new GsonBuilder().setPrettyPrinting().create().toJson(row) + "\n");
             LogUtils.getLogger().info("HG_GOD_ACQUISITION_PASS {}", row);
+        }
+
+        /** Passive, bounded snapshots only; never changes native spawn state. */
+        Map<String,Object> nativeBossFacts(LivingEntity body){
+            var tag=body.getPersistentData();var facts=new LinkedHashMap<String,Object>();
+            facts.put("body",body.getStringUUID());facts.put("native_tick",home.getGameTime());facts.put("body_ticks",body.tickCount);
+            facts.put("object_token",bossObjectToken(body));facts.put("chunk",List.of(body.chunkPosition().x,body.chunkPosition().z));
+            facts.put("chunk_already_forced",dungeon.getForcedChunks().contains(body.chunkPosition().toLong()));
+            facts.put("position",List.of(body.getX(),body.getY(),body.getZ()));
+            facts.put("health",body.getHealth());facts.put("max_health",body.getMaxHealth());
+            facts.put("alive",body.isAlive());facts.put("removed",body.isRemoved());
+            facts.put("runtime_spawn",tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG));
+            for(String key:List.of(DungeonMobLevelAdapter.INSTANCE_TAG,DungeonMobLevelAdapter.ENCOUNTER_TAG,DungeonMobLevelAdapter.MARKER_TAG)){
+                String value=tag.getString(key);facts.put(key,value.length()<=256?value:value.substring(0,256));
+            }
+            return Map.copyOf(facts);
+        }
+        int bossObjectToken(LivingEntity body){
+            var token=observedBossObjects.get(body);if(token!=null)return token;
+            if(observedBossObjects.size()>=32)return -1;
+            int next=observedBossObjects.size()+1;observedBossObjects.put(body,next);return next;
+        }
+        void logBossLifecycle(Map<String,Object> facts){
+            String diagnostic=new GsonBuilder().create().toJson(facts);
+            LogUtils.getLogger().info("HG_NATIVE_BOSS_LIFECYCLE {}",diagnostic.length()<=8192?diagnostic:diagnostic.substring(0,8192));
         }
 
         String status() {
@@ -760,7 +859,13 @@ public final class NativeSocietyGodAcquisitionGameTests {
             if (attackListener != null) NeoForge.EVENT_BUS.unregister(attackListener);
             if (incomingListener != null) NeoForge.EVENT_BUS.unregister(incomingListener);
             if (spawnListener != null) NeoForge.EVENT_BUS.unregister(spawnListener);
+            if (bossLeaveListener != null) NeoForge.EVENT_BUS.unregister(bossLeaveListener);
             if (connection != null) server.getConnection().getConnections().remove(connection);
+            clean(failures, () -> {
+                if (connection != null && connection.channel().pipeline().get("hg_phase4_native_keepalive") == nativeKeepAliveObserver)
+                    connection.channel().pipeline().remove(nativeKeepAliveObserver);
+                nativeKeepAliveChallenges.clear();
+            });
             clean(failures, () -> { if (civic != null) civic.close(); });
             clean(failures, () -> {
                 if (instance != null) {

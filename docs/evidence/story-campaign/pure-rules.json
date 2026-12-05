@@ -1,0 +1,32 @@
+{
+  "staged_commit": "8d9cdea1ab6c3daeb50e3c18f550e7476488b65b",
+  "source_hashes": {
+    "addon/src/main/java/com/huntersandgates/story/campaign/CampaignState.java": {
+      "sha256": "eec5a4120f2f5b16a4f9e68344dd5a72f551e622e1739b68855c3582d40348cc",
+      "git_blob": "5158a308c48e89b236f388777013d9eaf548e9db"
+    },
+    "addon/src/main/java/com/huntersandgates/story/campaign/CampaignRules.java": {
+      "sha256": "0705332f035332d8ae9d85141c84db08ba749780f0c1762057bc61ff82b6f6b5",
+      "git_blob": "b5c4cc049c443b29666359d53e6ba075e75cff19"
+    },
+    "addon/src/main/java/com/huntersandgates/story/campaign/CampaignCodec.java": {
+      "sha256": "9d9216c5640e7a6bc2d0f230d5798b352f09c8a510430d49d8f816672d88aae4",
+      "git_blob": "6b7ba6977fdd626c6a0af3d04e74e96364070400"
+    },
+    "addon/src/main/java/com/huntersandgates/story/campaign/CampaignCatalog.java": {
+      "sha256": "9fa70ee419062f6250584277812f28465fd28259bf6ba216f15e1a980fa03180",
+      "git_blob": "a09fe19df65b79b4f29cd7ef9acae7b39e977814"
+    },
+    "addon/src/test/java/com/huntersandgates/story/campaign/CampaignRulesTest.java": {
+      "sha256": "652d997d31965082d582d5a18a472805cacd51b265cf96fd3731b12ba0d8421d",
+      "git_blob": "be7f0bfe717560e489f05d3745a482311558e2bf"
+    },
+    "addon/src/test/java/com/huntersandgates/story/campaign/CampaignCodecTest.java": {
+      "sha256": "e46b4e54d067aee64a4fff304ed70d1f9aab8cb2314176290d1d98f371184e5d",
+      "git_blob": "1fe792fdd7713eb683bc69a333cb1c8c6c9f7fda"
+    }
+  },
+  "compile_exit": 0,
+  "test_exit": 0,
+  "test_output": "\nTest run finished after 197 ms\n[         3 containers found      ]\n[         0 containers skipped    ]\n[         3 containers started    ]\n[         0 containers aborted    ]\n[         3 containers successful ]\n[         0 containers failed     ]\n[        17 tests found           ]\n[         0 tests skipped         ]\n[        17 tests started         ]\n[         0 tests aborted         ]\n[        17 tests successful      ]\n[         0 tests failed          ]\n\n"
+}

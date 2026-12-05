@@ -1,0 +1,8 @@
+{
+  "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java": "f753416b59711cfde67a97866f9ac786e3f0ba201550019acf7794fe8b5ccb1f",
+  "addon/src/main/java/com/huntersandgates/monster/MonsterGuardRuntime.java": "345f42f40e017cfbe90769e8bf9893b0a8ad82395b9c7becb240f120c47774b5",
+  "addon/src/main/java/com/huntersandgates/monster/MonsterGuardEntity.java": "9fc1dd623156d5f13f03bf1736c450a226d5cc64c8f67faebef9d1dca704807e",
+  "addon/src/main/java/com/huntersandgates/monster/EliteObjectiveRuntime.java": "86f682af36b42d8c59cb5658e133f38f805eaf909ba4c9743c370b881034f128",
+  "addon/src/main/java/com/huntersandgates/monster/EliteObjectives.java": "a9a20da91df516059340aa21dc56c3a075f8c60c3248dd5bf006ff5f31b6be53",
+  "addon/src/testSupport/java/com/huntersandgates/test/ExceptionalObjectiveFixture.java": "a055e4f7e6ef4b920d3d8ff568093226b0e30ca93ee9615c105f8099a0f2a507"
+}

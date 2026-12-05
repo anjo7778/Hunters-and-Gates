@@ -1,0 +1,77 @@
+{
+  "run_id": 47449008007,
+  "job_id": 145445688124,
+  "source_commit": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+  "status": "failure",
+  "reports": {
+    "gametest-world/gametest-results.xml": {
+      "files": 1,
+      "tests": 1058,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "nonpassing": []
+    },
+    "god-acquisition/native.xml": {
+      "files": 1,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "nonpassing": []
+    },
+    "npc-aegis-acquisition/native.xml": {
+      "files": 1,
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "nonpassing": [
+        {
+          "name": "huntersgates:npc_aegis_native_acquisition",
+          "tags": [
+            "failure"
+          ],
+          "message": "(-5737941, -60, 7086034) Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=b41f2ec0-5ab9-4aca-9ec6-f646ba99d4c0 boss=1136.6842/5683.44 attacks=100 hits=80 damage=4546.752014160156 attackEvents=0 canceledAttacks=0 incomingEvents=82 canceledIncoming=0 npcPhase=0 altarStrikes=105 helpers=8 altarGeometryUnavailable=3820 altarGeometryRecoveries=0 raidBody=e67558de-3c0f-441f-a83f-3ae8cce59840 health=615.8635 removed=null nativeBodyLoaded=true"
+        }
+      ]
+    },
+    "unit": {
+      "files": 248,
+      "tests": 1056,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "nonpassing": []
+    }
+  },
+  "failure_classification": {
+    "primary": "Fresh native NPC test failed in stage4 native altar/combat geometry before discovery/custody",
+    "downstream": "Strict NPC verifier rejects its actual failed native XML; absence run and packaging were skipped",
+    "counterpart": "Successful push is independent and does not override this failure"
+  },
+  "without_society": "not_run_no_XML",
+  "god_strict_reverification": {
+    "test": "huntersgates:god_native_acquisition",
+    "expected": 1,
+    "passed": 1,
+    "xml_sha256": "1d174b46c962ad7cb1bd4966ab527417275da364a2a9676bd44f02600b025f17",
+    "source_manifest_sha256": "7ba74efe0e3567016105278a74dc977a80bf1737a4b2877e45859fbaabff29ee",
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+    "source_files": 3066,
+    "compiled_files": 3318,
+    "workspace_bytes_verified": false,
+    "schema": 1,
+    "scope": "native_god_acquisition",
+    "status": "pass",
+    "live_discovery": true,
+    "fresh_world_run": "58d73cf7-74ea-4eb3-9b46-e1c9a9a99064",
+    "crystal_outcome": "NONE",
+    "treasure_outcome": "NONE",
+    "evidence_sha256": "a622ecdecf0a15a49536cab985eca4c67cc735e3e2ec15783a98c82c9da743bb",
+    "source_commit": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+    "hosted_compiled_workspace_bytes_verified": true,
+    "independent_committed_source_bytes_verified": true,
+    "note": "Original retained native files and all source hashes independently checked. Hosted strict receipt checked compiled classes during original run; local classes were not substituted."
+  }
+}

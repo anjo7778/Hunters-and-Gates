@@ -104,6 +104,8 @@ public final class CommerceService {
             return fail("You already have eight open marketplace listings.");
         ItemStack held = player.getMainHandItem();
         if (held.isEmpty()||OwnedArmor.hasViewToken(held)) return fail("Hold an independently owned item eligible for the Hunter market.");
+        String eraRestriction = EraHunterIndustry.restriction(player.server, Owner.player(player.getUUID()), held);
+        if (eraRestriction != null) return fail(eraRestriction);
         var printed=PrintedCollectible.read(held);
         boolean duty=DutyArmamentService.accepted(held);
         if(duty&&state.lots.values().stream().filter(l->l.status!=LotStatus.CLAIMED&&l.dutyArmament).count()>=DutyArmamentPolicy.MAX_LOTS)
@@ -229,6 +231,8 @@ public final class CommerceService {
         ItemStack original;
         try{original=decode(lot.stack,server);}catch(RuntimeException unavailable){return fail("The original item is unavailable; no charge.");}
         if(!listingEligible(original,true)||marketValue(original,data)<=0)return fail("The original item is unavailable; no charge.");
+        String eraRestriction = EraHunterIndustry.restriction(server,buyer,original);
+        if (eraRestriction != null) return fail(eraRestriction);
         var freight=RegionalFreightService.checkBid(server,lot,buyer);
         if(!freight.allowed())return fail("No lawful regional freight route is available for this purchase.");
         // Prepare the payable and seller record before the only debit.
@@ -248,7 +252,7 @@ public final class CommerceService {
         else if(sellerProfile!=null){sellerProfile.marketSales++;sellerProfile.marketEarnings=cappedAdd(sellerProfile.marketEarnings,expected);}
         if(buyer.kind()==Kind.HUNTER){var profile=data.getHunterProfile(buyer.id());if(profile!=null)profile.marketPurchases++;}
         state.changed();data.setDirty();
-        recordCompletedTrade(server,data,seller,buyer);
+        recordCompletedTrade(server,data,seller,buyer,lot);
         return ok("Purchased for "+expected+" native gold. Claim the original item from the warehouse; the seller has funded proceeds.",lot.id);
     }
     public static Result cancelFixedPrice(ServerPlayer seller,HunterSocietySavedData data,CommerceState state,UUID id,long expected){
@@ -291,6 +295,8 @@ public final class CommerceService {
         try{original=decode(lot.stack,server);}catch(RuntimeException unavailable){return fail("The original item is unavailable.");}
         if(!listingEligible(original,true)||marketValue(original,data)<=0)
             return fail("The native item is not eligible for the marketplace.");
+        String eraRestriction = EraHunterIndustry.restriction(server,lot.owner,original);
+        if (eraRestriction != null) return fail(eraRestriction);
         int residence=RegionalFreightService.residence(server,lot.owner);
         if(lot.stockCountry>=0&&lot.stockCountry!=residence)return fail("Original stock is in a different region.");
         lot.stockCountry=residence;
@@ -318,6 +324,8 @@ public final class CommerceService {
                 ||state.lots.values().stream().filter(l->l.owner.equals(owner)&&(l.status==LotStatus.AUCTION||l.status==LotStatus.FIXED_PRICE)).count()>=8)
             return fail("Unique custody or auction capacity is unavailable.");
         var original=player.getMainHandItem().copy();
+        String eraRestriction = EraHunterIndustry.restriction(player.server,owner,original);
+        if (eraRestriction != null) return fail(eraRestriction);
         var ledger=com.huntersandgates.equipment.UniqueAegisLedger.get(player.server);
         if(!com.huntersandgates.equipment.UniqueAegisService.authorized(ledger.current().orElse(null),owner.id(),original)
                 ||OwnedArmor.hasViewToken(original)||encode(original,player.server).toString().length()>65_000)
@@ -638,6 +646,8 @@ public final class CommerceService {
             var plan=(assay?NativeRefiningCommission.prepareHeld(player,recipeId):NativeRefiningCommission.prepare(player,recipeId)).orElse(null);
             if(plan==null)return craftFailure("Bring one exact raw mineral and one coal; the native smelting recipe must be available.");
             var result=plan.output();int rarity=result.getRarity().ordinal();
+            String eraRestriction = EraHunterIndustry.restriction(player.server,Owner.hunter(specialistId),result);
+            if (eraRestriction != null) return craftFailure(eraRestriction);
             if(rarity>0&&specialist.professionalReputation<rarity*15)
                 return craftFailure("This specialist needs more earned professional reputation for that metal.");
             var industry=NativeIndustrialContext.quote(player.server,data,state,specialist,recipeId,result);
@@ -672,6 +682,8 @@ public final class CommerceService {
         if (!recipe.matches(input, player.serverLevel())) return craftFailure("The selected ingredients do not satisfy the native recipe.");
         ItemStack result = recipe.assemble(input, player.registryAccess());
         if (result.isEmpty() || result.getCount() > result.getMaxStackSize()) return craftFailure("The native recipe did not produce a supported stack.");
+        String eraRestriction = EraHunterIndustry.restriction(player.server,Owner.hunter(specialistId),result);
+        if (eraRestriction != null) return craftFailure(eraRestriction);
         if(EquipmentMarketValue.profile(result).filter(p->p.discoveryOnly()||p.unique()).isPresent())
             return craftFailure("Omega/God equipment and world-unique relics must be discovered, not manufactured by an ordinary specialist.");
         if (!professionAllows(player.server, specialist, result)) return craftFailure("That recipe belongs to another specialist profession.");
@@ -703,6 +715,8 @@ public final class CommerceService {
         if(state.orders.size()>=CommerceState.MAX_ORDERS||(activeOrders(state,specialistId)>=3||WorkshopReservations.working(state,specialistId)))return handsFailure("This workshop's commission queue is full.");
         ItemStack original=player.getMainHandItem(),book=player.getOffhandItem();
         if(original.isEmpty()||original.getCount()!=1||!book.is(net.minecraft.world.item.Items.ENCHANTED_BOOK))return handsFailure("Hold one equipment item and an enchanted book in the other hand.");
+        String eraRestriction = EraHunterIndustry.restriction(player.server,Owner.hunter(specialistId),original);
+        if (eraRestriction != null) return handsFailure(eraRestriction);
         var stored=book.getOrDefault(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS,net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
         if(stored.isEmpty()||stored.size()>16)return handsFailure("Use a supported enchanted book containing 1–16 enchantments.");
         var merged=new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentsForCrafting(original));
@@ -805,6 +819,8 @@ public final class CommerceService {
         thread(player.server);var provider=data.getHunterProfile(specialistId);
         if(!canWork(player.server,provider)||!canRepair(player.server,provider))return new Quote(false,"Choose an available blacksmith or engineer.",0,0);
         ItemStack item=player.getMainHandItem(),material=player.getOffhandItem();
+        String eraRestriction = EraHunterIndustry.restriction(player.server,Owner.hunter(specialistId),item);
+        if (eraRestriction != null) return new Quote(false,eraRestriction,0,0);
         if(item.isEmpty()||!item.isDamaged()||item.getCount()!=1||material.isEmpty()||!item.getItem().isValidRepairItem(item,material))
             return new Quote(false,"Hold a damaged item and its native repair material in the other hand.",0,0);
         if(state.orders.size()>=CommerceState.MAX_ORDERS||(activeOrders(state,specialistId)>=3||WorkshopReservations.working(state,specialistId)))return new Quote(false,"Workshop queue full.",0,0);
@@ -830,6 +846,8 @@ public final class CommerceService {
         if (!canWork(player.server, specialist) || !canRepair(player.server, specialist)) return fail("Choose an available blacksmith or equipment engineer.");
         if (state.orders.size() >= CommerceState.MAX_ORDERS || (activeOrders(state, specialistId) >= 3||WorkshopReservations.working(state,specialistId))) return fail("This workshop's commission queue is full.");
         ItemStack item = player.getMainHandItem(), material = player.getOffhandItem();
+        String eraRestriction = EraHunterIndustry.restriction(player.server,Owner.hunter(specialistId),item);
+        if (eraRestriction != null) return fail(eraRestriction);
         if (item.isEmpty() || !item.isDamaged() || item.getCount() != 1) return fail("Hold one damaged item in your main hand.");
         if (material.isEmpty() || !item.getItem().isValidRepairItem(item, material)) return fail("Hold the item's native repair material in your off hand.");
         int unit = Math.max(1, item.getMaxDamage() / 4);
@@ -1003,6 +1021,8 @@ public final class CommerceService {
                 ||lot.stockCountry>=0&&(buyerCountry!=lot.stockCountry||sellerCountry!=lot.stockCountry))
             return fail("A local private purchase requires both Hunters and the actual stock in the same region.");
         ItemStack item=decode(lot.stack,server); if(item.isEmpty())return fail("The lot's native item is unavailable.");
+        String eraRestriction = EraHunterIndustry.restriction(server,Owner.hunter(buyer),item);
+        if (eraRestriction != null) return fail(eraRestriction);
         long appraisal=regionalMarketValue(server,data,state,lot.owner,item,data.getSimulationCycle());
         if(appraisal<=0||amount<Math.max(1,appraisal/2)||amount>CommerceState.MAX_PRICE||state.payments.size()>=CommerceState.MAX_PAYMENTS-2)
             return fail("The private sale does not meet its reserve or payment capacity.");
@@ -1013,7 +1033,7 @@ public final class CommerceService {
         SocietyHunterProfile buyerProfile=data.getHunterProfile(buyer),sellerProfile=data.getHunterProfile(seller);
         if(buyerProfile!=null)buyerProfile.marketPurchases++;if(sellerProfile!=null)sellerProfile.marketSales++;
         state.changed();data.setDirty();
-        recordCompletedTrade(server,data,Owner.hunter(seller),Owner.hunter(buyer));
+        recordCompletedTrade(server,data,Owner.hunter(seller),Owner.hunter(buyer),lot);
         return ok("The original item and real payment changed owners.",lotId);
     }
 
@@ -1287,6 +1307,8 @@ public final class CommerceService {
         if (lot.status != LotStatus.AUCTION || cycle >= lot.endsCycle) return fail("This auction has closed.");
         if (lot.owner.equals(bidder)) return fail("The seller cannot bid on their own lot.");
         var item=decode(lot.stack,server);
+        String eraRestriction = EraHunterIndustry.restriction(server,bidder,item);
+        if (eraRestriction != null) return fail(eraRestriction);
         if(lot.uniqueAegis){
             if(!NpcAegisEscrow.authentic(server,data,state,lot)||!NpcAegisEscrow.identity(server,data,bidder))
                 return fail("Unique lot or recipient identity cannot be authenticated.");
@@ -1343,12 +1365,13 @@ public final class CommerceService {
         if(lot.dungeonMaterialSource!=null||PrintedCollectible.read(decode(lot.stack,server))!=null)
             lot.endsCycle=Math.max(lot.endsCycle,cycle);
         state.changed();data.setDirty();
-        if(settledSeller!=null)recordCompletedTrade(server,data,settledSeller,settledBuyer);
+        if(settledSeller!=null)recordCompletedTrade(server,data,settledSeller,settledBuyer,lot);
     }
 
     /** Observe only committed existing settlements; quotation and unpaid offers are never history. */
-    private static void recordCompletedTrade(MinecraftServer server,HunterSocietySavedData data,Owner seller,Owner buyer){
+    private static void recordCompletedTrade(MinecraftServer server,HunterSocietySavedData data,Owner seller,Owner buyer,Lot lot){
         com.huntersandgates.history.NativeChronicleRuntime.observeMarketSale(server,data,seller.id(),data.getSimulationCycle());
+        EraHunterIndustry.committed(server,data,lot.id,seller,decode(lot.stack,server));
         if(seller.kind()==Kind.HUNTER&&buyer.kind()==Kind.HUNTER)
             com.huntersandgates.history.NativeGuildPolitics.trade(server,data,seller.id(),buyer.id(),data.getSimulationCycle());
     }
@@ -1699,6 +1722,7 @@ public final class CommerceService {
         if(hunter.status==HunterLifeStatus.RETIRED){NpcArtifactUse.releaseSelection(lot);return;}
         if(lot.uniqueAegis){
             if(NpcAegisEscrow.shouldRelist(server,data,state,hunter,lot,cycle)
+                    &&EraHunterIndustry.restriction(server,lot.owner,decode(lot.stack,server))==null
                     &&NpcAegisEscrow.rotateLot(server,data,state,lot,lot.owner)){
                 startAuction(lot,NpcAegisEscrow.resaleReserve(lot),3,cycle);state.changed();data.setDirty();
             }
@@ -1754,6 +1778,7 @@ public final class CommerceService {
         long heldSince=Math.max(lot.ownedSinceCycle,lot.endsCycle);
         if (!lot.equipped && canWork(server, hunter) && cycle>=heldSince && cycle-heldSince>=7 && cycle <= Long.MAX_VALUE - 3
                 &&(lot.endsCycle==0||cycle>lot.endsCycle)) {
+            if (EraHunterIndustry.restriction(server,lot.owner,item) != null) return;
             int residence=RegionalFreightService.residence(server,lot.owner);
             if(lot.stockCountry>=0&&lot.stockCountry!=residence)return;
             lot.stockCountry=residence;
@@ -1860,6 +1885,8 @@ public final class CommerceService {
         if(completed){
             provider.professionalReputation=Math.min(100,provider.professionalReputation+1);
             provider.addCareerEvent("Completed paid commission: "+trim(order.description,80));
+            if (order.production != null && !order.outputs.isEmpty())
+                EraHunterIndustry.committed(server,data,order.id,Owner.hunter(provider.hunterId),decode(order.outputs.getFirst(),server));
         }
     }
 

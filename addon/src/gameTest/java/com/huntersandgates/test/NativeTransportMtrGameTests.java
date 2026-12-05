@@ -126,13 +126,41 @@ public final class NativeTransportMtrGameTests {
             Siding siding=depot.savedRails.iterator().next();List<Vehicle> fleet=new ArrayList<>();siding.iterateVehicles(fleet::add);Vehicle vehicle=fleet.getFirst();
             var update=new UpdateVehicleRidingEntities(siding.getId(),vehicle.getId());update.add(new VehicleRidingEntity(player.player.getUUID(),0,0,0,0,false,false,false,false,false,false,false));
             String json=Utilities.getJsonObjectFromData(update).toString();
+            player.drainOutboundPackets();
+            var authoritative=player.player.position();
             helper.assertFalse(com.huntersandgates.transport.service.MtrTicketGuard.allowPacket(player.player,json),"A player without a paid current ticket cannot board an owned native fleet");
+            var denial=player.drainOutboundPackets();
+            var corrections=denial.stream().filter(packet->packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket)
+                    .map(packet->(net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket)packet).toList();
+            helper.assertTrue(corrections.size()==1&&corrections.getFirst().getX()==authoritative.x
+                    &&corrections.getFirst().getY()==authoritative.y&&corrections.getFirst().getZ()==authoritative.z,
+                    "An unauthenticated native boarding is corrected only to its current authoritative position");
+            helper.assertTrue(denial.stream().anyMatch(packet->packet instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload
+                    &&payload.payload() instanceof com.huntersandgates.transport.service.TransportPassengerNetwork.Rejected rejected
+                    &&rejected.vehicle()==vehicle.getId()),"The rejected exact native vehicle receives a remount denial, not a normal destination exit");
+            helper.assertTrue(player.player.position().equals(authoritative),"Rejected boarding cannot grant travel to another destination");
+            player.player.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(corrections.getFirst().getId()));
             var forged=new UpdateVehicleRidingEntities(siding.getId(),vehicle.getId());forged.add(new VehicleRidingEntity(UUID.randomUUID(),0,0,0,0,false,false,false,false,false,false,false));
             helper.assertFalse(com.huntersandgates.transport.service.MtrTicketGuard.allowPacket(player.player,Utilities.getJsonObjectFromData(forged).toString()),"Native passenger packets cannot name another identity");
             var sender=new org.mtr.packet.PacketBufferSender();sender.writeString(json);sender.writeBoolean(false);int[] received={0};
             sender.send(bytes->org.mtr.packet.PacketBufferReceiver.receive(bytes,buffer->{received[0]++;new org.mtr.packet.PacketUpdateVehicleRidingEntities(buffer).runServer(player.player.server,player.player);},Runnable::run),Runnable::run);
             var ridersField=MTR.class.getDeclaredField("RIDING_PLAYERS");ridersField.setAccessible(true);
             helper.assertTrue(received[0]==1&&!((Map<?,?>)ridersField.get(null)).containsKey(player.player.getUUID()),"The actual native packet mixin rejects unpaid boarding before native no-physics riding is enabled");
+            // An existing native rider is a separate source. Rejecting another
+            // vehicle cannot revoke its registry, flags or position protocol.
+            MTR.updateRidingEntity(player.player,false);
+            com.huntersandgates.transport.service.mixin.MtrMainAccessor.huntersgates$updatePlayer(player.player,true);
+            player.drainOutboundPackets();
+            try{
+                helper.assertFalse(com.huntersandgates.transport.service.MtrTicketGuard.allowPacket(player.player,json),"The stale request is still denied");
+                helper.assertTrue(((Map<?,?>)ridersField.get(null)).containsKey(player.player.getUUID())
+                        &&player.player.isNoGravity()&&player.player.noPhysics,"A different existing native passenger retains its source-owned movement mode");
+                helper.assertTrue(player.drainOutboundPackets().stream().noneMatch(packet->packet instanceof net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket
+                        ||packet instanceof net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket payload
+                        &&payload.payload() instanceof com.huntersandgates.transport.service.TransportPassengerNetwork.Rejected),
+                        "A stale foreign-body denial sends no position correction or revocation to the existing native passenger");
+            }finally{MTR.updateRidingEntity(player.player,true);}
+
         }finally{active.remove(helper.getLevel());if(previous!=null)active.put(helper.getLevel(),previous);}
         Map<Long,String> before=new TreeMap<>();for(Siding siding:depot.savedRails)siding.iterateVehicles(v->before.put(v.getId(),Utilities.getJsonObjectFromData(v).toString()));
         long clock=simulator.getCurrentMillis();simulator.stop();

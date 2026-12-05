@@ -2,18 +2,78 @@ package com.huntersandgates.society.generation;
 
 import com.nexshey.huntersociety.guild.NpcGuildDefinition;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
+import com.nexshey.huntersociety.data.SocietyGuildProfile;
+import com.nexshey.huntersociety.guild.NpcGuildRegistry;
+import net.minecraft.server.MinecraftServer;
+import com.huntersandgates.society.SocietyServices;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import net.solocraft.guild.GuildData;
 
 /**
  * Adapter for the verified SLHS 1.0.11 immutable definition contract.
- * Only founding names change. No save, roster, canonical registry or guild
- * creation mutation occurs here. Call only with the complete founding list.
+ * Saved policy selects new-world institutions and starting resources. Old saves
+ * without that policy keep their exact names-only projection.
  */
 public final class NativeOriginalGuildDefinitions {
     private NativeOriginalGuildDefinitions() {}
+
+    /** New-world selection only. Runtime repair consults the saved manifest instead. */
+    public static List<NpcGuildDefinition> activeDefinitions(SocietyGenerationSettings settings,
+                                                            List<NpcGuildDefinition> definitions) {
+        Objects.requireNonNull(settings); Objects.requireNonNull(definitions);
+        var policy = settings.eraPolicy();
+        if (policy == null) return List.copyOf(definitions);
+        int count = (int) scale(definitions.size(), policy.guildPresencePercent());
+        var plan = settings.plan();
+        return definitions.stream().sorted(Comparator
+                .comparingInt((NpcGuildDefinition definition) -> plan.draw(SocietyGenerationPlan.Domain.GUILD,
+                        0, 0, "era-guild-presence/" + definition.id(), Integer.MAX_VALUE))
+                .thenComparing(NpcGuildDefinition::id)).limit(count).toList();
+    }
+
+    /** Exact integer scaling without overflowing large native treasury values. */
+    static long scale(long value, int percent) {
+        if (value < 0 || percent < 0 || percent > 100) throw new IllegalArgumentException("Invalid starting value");
+        return value / 100 * percent + value % 100 * percent / 100;
+    }
+
+    public static NpcGuildDefinition projectEra(EraFoundingPolicy policy, NpcGuildDefinition definition) {
+        if (policy == null) return definition;
+        int level = 1 + (int) scale(Math.max(0, definition.initialLevel() - 1), policy.guildExperiencePercent());
+        long xp = Math.min(scale(definition.initialXp(), policy.guildExperiencePercent()),
+                Math.max(0, GuildData.xpForLevel(level) - 1));
+        return new NpcGuildDefinition(definition.id(), definition.name(), definition.country(),
+                definition.guildMaster(), definition.masterRank(), definition.masterClass(), level, xp,
+                0, definition.rosterSize(), definition.targetRosterSize(),
+                scale(definition.initialTreasury(), policy.guildTreasuryPercent()),
+                (int) scale(definition.initialReputation(), policy.guildReputationPercent()),
+                definition.strategy(), definition.official(), definition.generationSlot());
+    }
+
+    /** All bootstrap queues use the persisted active set; repair never recomputes era defaults. */
+    public static List<NpcGuildDefinition> bootstrapDefinitions(MinecraftServer server, long seed) {
+        var definitions = NpcGuildRegistry.definitionsFor(seed);
+        var owner = SocietyServices.nativeData(server);
+        var saved = NativeOriginalPopulationGuard.snapshot(owner);
+        if (saved.status() == SocietyGenerationStorage.Status.QUARANTINED) return List.of();
+        if (saved.settings() == null || saved.settings().eraPolicy() == null) return definitions;
+        if (saved.guilds() == null) return List.of();
+        return definitions.stream().filter(definition -> saved.guilds().names().containsKey(definition.id())).toList();
+    }
+
+    /** Canonical template floors are not earned progress in a frozen original-era guild. */
+    public static boolean suppressCanonicalBaseline(HunterSocietySavedData owner, GuildData guild,
+                                                     SocietyGuildProfile profile) {
+        if (owner == null || guild == null || profile == null || !guild.id.equals(profile.slrGuildId)
+                || owner.getProfile(guild.id) != profile) return false;
+        var saved = NativeOriginalPopulationGuard.snapshot(owner);
+        return saved.settings() != null && saved.settings().eraPolicy() != null && saved.guilds() != null
+                && saved.guilds().names().containsKey(profile.definitionId);
+    }
 
     /**
      * Additional reservedPeople are combined with the pinned canonical name set. The native list, internal IDs, roles and economic
@@ -58,7 +118,7 @@ public final class NativeOriginalGuildDefinitions {
         // All published worlds and settings-only drafts remain native. No implicit allocation.
         if (snapshot.guilds() == null || NativeOriginalPopulationGuard.blockGuildDefinition(owner, definition.id()))
             return definition; // The native entry hook cancels blocked creation before any mutation.
-        var named = projectDefinition(snapshot.guilds(), definition);
+        var named = projectEra(snapshot.settings().eraPolicy(), projectDefinition(snapshot.guilds(), definition));
         if (snapshot.guildMembers() == null) return named;
         int size = snapshot.guildMembers().require(definition.id()).size() + 1;
         if (size < 1 || size > FoundingGuildMemberIdentity.MAX_ROSTER)

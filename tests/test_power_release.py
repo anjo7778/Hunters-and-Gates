@@ -128,6 +128,16 @@ class ReleaseTests(unittest.TestCase):
         record = release.package(self.root, self.output, SOURCE)
         return release.verify_bundle(self.root, self.output, SOURCE, record["sha256"], record["size"])
 
+    def sized_jar(self, size, extra=None):
+        # Stored ZIP entries make the outer byte budget exact. This owned
+        # payload is test data, not a new admitted production asset.
+        name = "assets/huntersgates/release_size_fixture.bin"
+        files = {name: b"", **(extra or {})}
+        files[name] = bytes(size - len(make_jar(files)))
+        result = make_jar(files)
+        self.assertEqual(len(result), size)
+        return result
+
     def test_only_exact_version_release_push_can_publish(self):
         env = {"GITHUB_ACTIONS": "true", "GITHUB_EVENT_NAME": "push", "GITHUB_REPOSITORY": release.REPOSITORY,
                "GITHUB_SHA": SOURCE, "GITHUB_REF": "refs/heads/release/huntersgates-v" + VERSION}
@@ -150,6 +160,51 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(checksums.decode(), record["sha256"] + "  " + self.filename + "\n")
         with self.assertRaises(release.ReleaseError):
             release.package(self.root, self.output, SOURCE)
+
+    def test_story_sized_bundle_keeps_bytes_checksums_and_content_validation(self):
+        self.jar = self.sized_jar(23 * 1024 * 1024)
+        (self.root / "addon/build/libs" / self.filename).write_bytes(self.jar)
+        record, jar, checksums = self.packaged()
+        self.assertEqual(jar, self.jar)
+        self.assertEqual(record["size"], 23 * 1024 * 1024)
+        self.assertEqual(record["sha256"], hashlib.sha256(self.jar).hexdigest())
+        self.assertEqual(checksums.decode(), record["sha256"] + "  " + self.filename + "\n")
+        for name, reason in (("foreign/Hidden.class", "test or third-party classes"),
+                             ("assets/huntersgates/sounds/story/unreviewed.ogg", "unreviewed story audio"),
+                             ("../escape.bin", "Unsafe or duplicate")):
+            with self.subTest(name=name), self.assertRaisesRegex(release.ReleaseError, reason):
+                release.inspect_jar(self.sized_jar(23 * 1024 * 1024, {name: CLASS}), VERSION)
+
+    def test_outer_archive_budget_accepts_24_mib_and_rejects_the_next_byte(self):
+        release.inspect_jar(self.sized_jar(24 * 1024 * 1024), VERSION)
+        for data in (b"", self.sized_jar(24 * 1024 * 1024 + 1)):
+            with self.subTest(size=len(data)), self.assertRaisesRegex(release.ReleaseError, "Unexpected addon JAR size"):
+                release.inspect_jar(data, VERSION)
+
+    def test_small_compressed_archive_still_rejects_excess_expanded_size(self):
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w", compression=zipfile.ZIP_DEFLATED) as jar:
+            jar.writestr("META-INF/neoforge.mods.toml", METADATA)
+            jar.writestr("com/huntersandgates/HuntersGates.class", CLASS)
+            remaining = 100 * 1024 * 1024 + 1 - len(METADATA.encode()) - len(CLASS)
+            chunk = bytes(1024 * 1024)
+            with jar.open("assets/huntersgates/expanded_size_fixture.bin", "w") as payload:
+                while remaining:
+                    part = chunk[:min(remaining, len(chunk))]
+                    payload.write(part)
+                    remaining -= len(part)
+        data = stream.getvalue()
+        self.assertLess(len(data), 20 * 1024 * 1024)
+        with self.assertRaisesRegex(release.ReleaseError, "Oversized addon archive"):
+            release.inspect_jar(data, VERSION)
+
+    def test_small_archive_still_rejects_more_than_ten_thousand_entries(self):
+        data = make_jar({f"assets/huntersgates/entry_budget/{number}.bin": b"" for number in range(9999)})
+        with zipfile.ZipFile(io.BytesIO(data)) as jar:
+            self.assertEqual(len(jar.infolist()), 10001)
+        self.assertLess(len(data), 20 * 1024 * 1024)
+        with self.assertRaisesRegex(release.ReleaseError, "Oversized addon archive"):
+            release.inspect_jar(data, VERSION)
 
     def test_exact_native_landmark_group_survives_package_and_bundle_verification(self):
         name = "huntersgates.dungeons.mixins.json"
@@ -270,7 +325,48 @@ class ReleaseTests(unittest.TestCase):
         config = json.loads(files[release.LOST_CITIES_MIXIN_CONFIG])
         for name in [config["plugin"]] + [config["package"] + "." + item for item in config["mixins"]]:
             files[name.replace(".", "/") + ".class"] = CLASS
+        for definition in release.STORY_MIXIN_DEFINITIONS.values():
+            for item in definition.get("mixins", []) + definition.get("client", []):
+                files[(definition["package"] + "." + item).replace(".", "/") + ".class"] = CLASS
         release.inspect_jar(make_jar(files, metadata), VERSION)
+
+    def test_story_mixin_groups_require_exact_owned_classes_conditions_and_definition(self):
+        for name, definition in release.STORY_MIXIN_DEFINITIONS.items():
+            declaration = release.REVIEWED_MIXIN_DECLARATIONS[name]
+            metadata = METADATA + '\n[[mixins]]\nconfig="' + name + '"\n'
+            if "requiredMods" in declaration:
+                metadata += "requiredMods=" + json.dumps(declaration["requiredMods"]) + "\n"
+            files = {name: json.dumps(definition)}
+            classes = [(definition["package"] + "." + item).replace(".", "/") + ".class"
+                       for item in definition.get("mixins", []) + definition.get("client", [])]
+            files.update({item: CLASS for item in classes})
+            release.inspect_jar(make_jar(files, metadata), VERSION)
+            for missing in [name] + classes:
+                with self.subTest(config=name, missing=missing), self.assertRaisesRegex(release.ReleaseError, "must agree"):
+                    release.inspect_jar(make_jar({key: value for key, value in files.items() if key != missing}, metadata), VERSION)
+            altered = deepcopy(definition)
+            altered["injectors"]["defaultRequire"] = 0
+            with self.subTest(config=name), self.assertRaisesRegex(release.ReleaseError, "Unexpected story mixin"):
+                release.inspect_jar(make_jar(dict(files, **{name: json.dumps(altered)}), metadata), VERSION)
+            with self.assertRaisesRegex(release.ReleaseError, "must agree"):
+                release.inspect_jar(make_jar(files), VERSION)
+
+    def test_story_audio_and_optional_runtime_are_exact_reviewed_files(self):
+        resources = Path(__file__).resolve().parents[1] / "addon/src/main/resources"
+        files = {name: (resources / name).read_bytes() for name in release.story_assets.PACKAGED_PATHS}
+        files.update({name: (resources / name).read_bytes() for name in release.story_assets.RUNTIME_FILES})
+        files["META-INF/licenses/Story-Original.txt"] = (resources / "META-INF/licenses/Story-Original.txt").read_bytes()
+        release.inspect_jar(make_jar(files), VERSION)
+        for name in ("assets/huntersgates/sounds/story/unreviewed.ogg", "assets/huntersgates/sounds/story/model.onnx",
+                     "assets/huntersgates/sounds/story/engine.jar", "assets/huntersgates/sounds/story/other.json",
+                     "META-INF/licenses/Story-Unreviewed.txt", "huntersgates/local_piper_other.py"):
+            with self.subTest(name=name), self.assertRaises(release.ReleaseError):
+                release.inspect_jar(make_jar({name: b"unreviewed"}), VERSION)
+        for name in release.story_assets.RUNTIME_FILES:
+            with self.assertRaisesRegex(release.ReleaseError, "unreviewed local speech"):
+                release.inspect_jar(make_jar({name: (resources / name).read_bytes() + b"\nprint('changed')"}), VERSION)
+        with self.assertRaisesRegex(release.ReleaseError, "exact reviewed runtime wrapper"):
+            release.inspect_jar(make_jar({"com/huntersandgates/story/voice/LocalPiperSpeech.class": CLASS}), VERSION)
 
     def test_native_mixin_metadata_rejects_unreviewed_conditions_fields_and_duplicates(self):
         declarations = (

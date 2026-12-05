@@ -1,0 +1,33 @@
+{
+  "scope": "Bounded diagnostic evidence. Exact full manifests and two large escrow checkpoints remain outside repository; strict original result verified them.",
+  "fixture_sha256": "c0cf08b42f1d6c3e58ea7a1c92812314908195dfe414325c1510cede113cc30b",
+  "fixture_original_path": "/workspace/scratch/2c3b3619963b/python-definition-transaction-gate-20261204/monitored-npc-cadence-fixture.java",
+  "source_files_unchanged": 3496,
+  "omitted_originals": {
+    "npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-native-cadence-diagnostic/npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt",
+      "bytes": 965916,
+      "sha256": "03e4eda2086f959a93d7872bd35b81ecc0d276715f96cd5925de5a667477e23b"
+    },
+    "npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-native-cadence-diagnostic/npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt",
+      "bytes": 1003302,
+      "sha256": "b5a3293a80086def62a13b708e3e3cefb2f5b00684cf05a69858b433f32bafda"
+    },
+    "source-hashes-before.json": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-native-cadence-diagnostic/source-hashes-before.json",
+      "bytes": 544751,
+      "sha256": "6e011cc02677e81cdd80994c3a8b522be53077f930accaafde1ac31e6cd8868b"
+    },
+    "source-hashes-after.json": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-native-cadence-diagnostic/source-hashes-after.json",
+      "bytes": 544751,
+      "sha256": "6e011cc02677e81cdd80994c3a8b522be53077f930accaafde1ac31e6cd8868b"
+    },
+    "npc/strict-verification/source-manifest.json": {
+      "original_path": "/workspace/scratch/2c3b3619963b/npc-native-cadence-diagnostic/npc/strict-verification/source-manifest.json",
+      "bytes": 1087267,
+      "sha256": "a1eb7480acb39dab6ae232c61196f77d3e45a5f9b9513785991db48db906fe99"
+    }
+  }
+}

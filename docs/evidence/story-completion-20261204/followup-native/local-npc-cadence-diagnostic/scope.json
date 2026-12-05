@@ -1,0 +1,24 @@
+{
+  "diagnostic_only": true,
+  "behavior_correction": false,
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "process_exit": 0,
+  "strict_verifier": "pass",
+  "committed_source_clean": false,
+  "source_files_unchanged": 3496,
+  "earlier_failed_receipt": "../local-acquisitions-combined/npc/receipt.json",
+  "earlier_failure_remains_open": true,
+  "first_actual_cadence_sample": {
+    "npc_tick": 2800,
+    "elapsed_post_discovery_ticks": 15,
+    "original_core_lot_present": true,
+    "original_drop_removed": true,
+    "fixture_original_core_collected_flag": false,
+    "npc_in_native_room": true,
+    "player_in_native_room": true
+  },
+  "interpretation": "First post-production native tick found the real original-core lot and removed drop; the fixture phase flag caught up by elapsed35. This healthy control does not fix the earlier uncollected-core failure."
+}

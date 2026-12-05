@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "scope": "Full local Python definition/verifier suite; not hosted native or rendered acceptance",
+  "command": "python -m unittest discover -s tests -v",
+  "python_version": "3.12.16",
+  "process_exit": 0,
+  "tests": 914,
+  "passed": 914,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 471.179,
+  "log": "python-unittest.log.txt",
+  "log_bytes": 160746,
+  "log_sha256": "2b8f254b2ae7b73dca06aae9e6faa0fed9918463ef21bb46dc7ea7a1f20cc9c7"
+}

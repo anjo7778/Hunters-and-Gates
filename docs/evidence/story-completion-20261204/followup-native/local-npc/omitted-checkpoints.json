@@ -1,0 +1,19 @@
+{
+  "scope": "These two exact original checkpoint files were verified by the strict receipt and remain outside the committed review bundle. They are not present at omitted_bundle_path.",
+  "originals": [
+    {
+      "omitted_bundle_path": "local-npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt",
+      "retained_original_path": "/workspace/scratch/2c3b3619963b/npc-custody-validation/strict-verification/native-data/npc-aegis-funded-escrow.nbt",
+      "bytes": 962992,
+      "sha256": "4e0610be77479f3a7000e78f5f0c6b37b9f50d79c8e992bf389d85c452dc0162",
+      "verified_by": "local-npc/strict-verification/result.json"
+    },
+    {
+      "omitted_bundle_path": "local-npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt",
+      "retained_original_path": "/workspace/scratch/2c3b3619963b/npc-custody-validation/strict-verification/native-data/npc-aegis-restored-escrow.nbt",
+      "bytes": 963155,
+      "sha256": "ebaf3556506495ba3e854c7c733e270c3b2ee3c125f8d15db1bfb08ce4202aeb",
+      "verified_by": "local-npc/strict-verification/result.json"
+    }
+  ]
+}

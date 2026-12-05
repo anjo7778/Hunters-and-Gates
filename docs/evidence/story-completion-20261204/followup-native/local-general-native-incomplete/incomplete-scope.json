@@ -1,0 +1,41 @@
+{
+  "scope": "INCOMPLETE_NATIVE_EXECUTION_NO_ACCEPTANCE",
+  "wrapper_process_exit": 1,
+  "native_java_process_exit": 137,
+  "final_xml_present": false,
+  "partial_xml_present": false,
+  "completed_full_profile": false,
+  "expected_cases": 1058,
+  "last_visible_ticker": {
+    "line": 6189,
+    "text": "[18:30:07] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ]"
+  },
+  "last_ticker_pass_markers": 114,
+  "last_ticker_failure_markers": 0,
+  "ticker_scope": "Partial progress telemetry only; not a completed XML test count or acceptance result.",
+  "original_native_exit_rows": [
+    {
+      "line": 6197,
+      "text": "> Process 'command '/workspace/scratch/1b79c3526799/toolchain/jdk-21.0.13.1+2/bin/java'' finished with non-zero exit value 137"
+    }
+  ],
+  "root_cause": "Not proven. Exit137 alone is not a confirmed out-of-memory diagnosis.",
+  "source_files_unchanged": 3496,
+  "source_file_set_unchanged": true,
+  "native_test_failures_inferred": false,
+  "retry_policy": "No additional local retry; fresh hosted complete matrix is the remaining acceptance gate.",
+  "originals": {
+    "runtime.log": {
+      "original_path": "/workspace/scratch/2c3b3619963b/followup-final-native-full/runtime.log",
+      "bytes": 6086303,
+      "sha256": "bd2c8340bacfaac67aca2f1b617d325c2f89f20ba8b550c105d51f9472f36661",
+      "retained_lossless_copy": "runtime.log.gz"
+    },
+    "latest.log": {
+      "original_path": "/workspace/scratch/2c3b3619963b/followup-final-native-full/latest.log",
+      "bytes": 6299883,
+      "sha256": "48cc0c066a931f656984974a0afa074ff28352db4e70928e6a7b3f557c912b86",
+      "retained_lossless_copy": "latest.log.gz"
+    }
+  }
+}

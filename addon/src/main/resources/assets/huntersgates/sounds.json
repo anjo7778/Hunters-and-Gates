@@ -20,5 +20,549 @@
     "sounds": [
       "huntersgates:emergency/gate_warning"
     ]
+  },
+  "story.cartenon_gate_sighted.cartenon_gate_sighted_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/cartenon_gate_sighted/cartenon_gate_sighted_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.cartenon_gate_sighted.cartenon_gate_sighted_2_bold": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/cartenon_gate_sighted/cartenon_gate_sighted_2_bold",
+        "stream": true
+      }
+    ]
+  },
+  "story.cartenon_gate_sighted.cartenon_gate_sighted_2_cautious": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/cartenon_gate_sighted/cartenon_gate_sighted_2_cautious",
+        "stream": true
+      }
+    ]
+  },
+  "story.cartenon_gate_sighted.cartenon_gate_sighted_2_undecided": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/cartenon_gate_sighted/cartenon_gate_sighted_2_undecided",
+        "stream": true
+      }
+    ]
+  },
+  "story.cartenon_gate_sighted.cartenon_gate_sighted_3": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/cartenon_gate_sighted/cartenon_gate_sighted_3",
+        "stream": true
+      }
+    ]
+  },
+  "story.developing_intro.developing_intro_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/developing_intro/developing_intro_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.developing_intro.developing_intro_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/developing_intro/developing_intro_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.developing_intro.developing_intro_3": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/developing_intro/developing_intro_3",
+        "stream": true
+      }
+    ]
+  },
+  "story.ending_guardian.ending_guardian_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/ending_guardian/ending_guardian_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.ending_guardian.ending_guardian_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/ending_guardian/ending_guardian_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.ending_seeker.ending_seeker_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/ending_seeker/ending_seeker_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.ending_seeker.ending_seeker_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/ending_seeker/ending_seeker_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.ending_vanguard.ending_vanguard_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/ending_vanguard/ending_vanguard_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.ending_vanguard.ending_vanguard_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/ending_vanguard/ending_vanguard_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.established_intro.established_intro_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/established_intro/established_intro_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.established_intro.established_intro_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/established_intro/established_intro_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.established_intro.established_intro_3": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/established_intro/established_intro_3",
+        "stream": true
+      }
+    ]
+  },
+  "story.first_awakening_intro.first_awakening_intro_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/first_awakening_intro/first_awakening_intro_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.first_awakening_intro.first_awakening_intro_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/first_awakening_intro/first_awakening_intro_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.first_awakening_intro.first_awakening_intro_3": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/first_awakening_intro/first_awakening_intro_3",
+        "stream": true
+      }
+    ]
+  },
+  "story.hunter_preparation.hunter_preparation_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/hunter_preparation/hunter_preparation_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.hunter_preparation.hunter_preparation_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/hunter_preparation/hunter_preparation_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.hunter_preparation.hunter_preparation_3_bold": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/hunter_preparation/hunter_preparation_3_bold",
+        "stream": true
+      }
+    ]
+  },
+  "story.hunter_preparation.hunter_preparation_3_cautious": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/hunter_preparation/hunter_preparation_3_cautious",
+        "stream": true
+      }
+    ]
+  },
+  "story.hunter_preparation.hunter_preparation_3_undecided": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/hunter_preparation/hunter_preparation_3_undecided",
+        "stream": true
+      }
+    ]
+  },
+  "story.initial_temple_entered.initial_temple_entered_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/initial_temple_entered/initial_temple_entered_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.initial_temple_entered.initial_temple_entered_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/initial_temple_entered/initial_temple_entered_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.journal_paused.journal_paused_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/journal_paused/journal_paused_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.lead_deferred.lead_deferred_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/lead_deferred/lead_deferred_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.lead_deferred.lead_deferred_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/lead_deferred/lead_deferred_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.npc_ivo.npc_ivo_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/npc_ivo/npc_ivo_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.npc_ivo.npc_ivo_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/npc_ivo/npc_ivo_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.npc_mara.npc_mara_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/npc_mara/npc_mara_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.npc_mara.npc_mara_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/npc_mara/npc_mara_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.npc_sera.npc_sera_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/npc_sera/npc_sera_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.npc_sera.npc_sera_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/npc_sera/npc_sera_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_abnormal_gates.quest_abnormal_gates_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_abnormal_gates/quest_abnormal_gates_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_abnormal_gates.quest_abnormal_gates_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_abnormal_gates/quest_abnormal_gates_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_architect.quest_architect_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_architect/quest_architect_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_architect.quest_architect_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_architect/quest_architect_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_beyond_divinity.quest_beyond_divinity_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_beyond_divinity/quest_beyond_divinity_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_beyond_divinity.quest_beyond_divinity_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_beyond_divinity/quest_beyond_divinity_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_dimensional_war.quest_dimensional_war_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_dimensional_war/quest_dimensional_war_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_dimensional_war.quest_dimensional_war_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_dimensional_war/quest_dimensional_war_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_first_gates.quest_first_gates_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_first_gates/quest_first_gates_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_first_gates.quest_first_gates_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_first_gates/quest_first_gates_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_forgotten_realms.quest_forgotten_realms_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_forgotten_realms/quest_forgotten_realms_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_forgotten_realms.quest_forgotten_realms_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_forgotten_realms/quest_forgotten_realms_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_national_catastrophes.quest_national_catastrophes_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_national_catastrophes/quest_national_catastrophes_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.quest_national_catastrophes.quest_national_catastrophes_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/quest_national_catastrophes/quest_national_catastrophes_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.return_confirmed.return_confirmed_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/return_confirmed/return_confirmed_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.return_confirmed.return_confirmed_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/return_confirmed/return_confirmed_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.return_entered.return_entered_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/return_entered/return_entered_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.return_entered.return_entered_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/return_entered/return_entered_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.selection_declined.selection_declined_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/selection_declined/selection_declined_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.selection_declined.selection_declined_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/selection_declined/selection_declined_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.system_confirmed.system_confirmed_path": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/system_confirmed/system_confirmed_path",
+        "stream": true
+      }
+    ]
+  },
+  "story.system_confirmed.system_confirmed_presence": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/system_confirmed/system_confirmed_presence",
+        "stream": true
+      }
+    ]
+  },
+  "story.system_confirmed.system_confirmed_return": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/system_confirmed/system_confirmed_return",
+        "stream": true
+      }
+    ]
+  },
+  "story.unrecorded_intro.unrecorded_intro_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/unrecorded_intro/unrecorded_intro_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.unrecorded_intro.unrecorded_intro_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/unrecorded_intro/unrecorded_intro_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.unrecorded_intro.unrecorded_intro_3": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/unrecorded_intro/unrecorded_intro_3",
+        "stream": true
+      }
+    ]
+  },
+  "story.veteran_intro.veteran_intro_1": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/veteran_intro/veteran_intro_1",
+        "stream": true
+      }
+    ]
+  },
+  "story.veteran_intro.veteran_intro_2": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/veteran_intro/veteran_intro_2",
+        "stream": true
+      }
+    ]
+  },
+  "story.veteran_intro.veteran_intro_3": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/en_us/veteran_intro/veteran_intro_3",
+        "stream": true
+      }
+    ]
+  },
+  "story.music.exploration": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/music/exploration",
+        "stream": true
+      }
+    ]
+  },
+  "story.music.danger": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/music/danger",
+        "stream": true
+      }
+    ]
+  },
+  "story.music.resolution": {
+    "sounds": [
+      {
+        "name": "huntersgates:story/music/resolution",
+        "stream": true
+      }
+    ]
   }
 }

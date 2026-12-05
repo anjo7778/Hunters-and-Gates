@@ -1,0 +1,12 @@
+{
+  "source-hashes-before.json": {
+    "original_path": "/workspace/scratch/2c3b3619963b/followup-final-native-full/source-hashes-before.json",
+    "bytes": 544751,
+    "sha256": "99950da0e9eb6abe85c0b3e73c889bf0d1f1d0b32d131626e79d0cb572d300c1"
+  },
+  "source-hashes-after.json": {
+    "original_path": "/workspace/scratch/2c3b3619963b/followup-final-native-full/source-hashes-after.json",
+    "bytes": 544751,
+    "sha256": "99950da0e9eb6abe85c0b3e73c889bf0d1f1d0b32d131626e79d0cb572d300c1"
+  }
+}

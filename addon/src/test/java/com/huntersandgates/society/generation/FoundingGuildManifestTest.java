@@ -48,4 +48,21 @@ class FoundingGuildManifestTest {
                 "b", new FoundingGuildNames.Names("twin", "Leader Two"))));
         assertThrows(IllegalArgumentException.class, () -> FoundingGuildManifest.from(legacy(316), names));
     }
+
+    @Test void explicitEmptyInstitutionSchemaDoesNotReinterpretMalformedLegacyManifest() {
+        var empty = FoundingGuildManifest.from(PLAN, Map.of());
+        byte[] bytes = empty.encode();
+        assertEquals(24, bytes.length);
+        assertEquals(2, java.nio.ByteBuffer.wrap(bytes).getInt(4));
+        assertEquals(empty, FoundingGuildManifest.decode(bytes));
+        assertThrows(IllegalArgumentException.class, () -> empty.require("inactive-native-guild"));
+        byte[] legacyZeroCount = bytes.clone();
+        java.nio.ByteBuffer.wrap(legacyZeroCount).putInt(4, 1);
+        assertThrows(IllegalArgumentException.class, () -> FoundingGuildManifest.decode(legacyZeroCount));
+        byte[] nonempty = FoundingGuildManifest.from(PLAN,
+                Map.of("a", new FoundingGuildNames.Names("Guild A", "Leader A"))).encode();
+        assertEquals(1, java.nio.ByteBuffer.wrap(nonempty).getInt(4));
+        java.nio.ByteBuffer.wrap(nonempty).putInt(4, 2);
+        assertThrows(IllegalArgumentException.class, () -> FoundingGuildManifest.decode(nonempty));
+    }
 }

@@ -1,0 +1,96 @@
+[
+  {
+    "label": "push",
+    "commit": "598e267053b0b743b6a6d7077454129df0151fb0",
+    "unit_tests": {
+      "status": "pass",
+      "tests": 1056,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native_integration": {
+      "status": "fail",
+      "tests": 1057,
+      "failed": 1,
+      "skipped": 0
+    },
+    "without_optional_society": {
+      "status": "not_run",
+      "tests": 0,
+      "failed": 0,
+      "skipped": 0
+    },
+    "original_xml": {
+      "gametest-world/gametest-results.xml": {
+        "bytes": 126098,
+        "sha256": "8f291fa39fdd5e8785bd548f05d17a772071bfcdd3f635c6eacc4df5244bcdfb",
+        "cases": 1057,
+        "failures": [
+          {
+            "name": "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+            "message": "(13033195, -60, 3508168) The actual native navigation moved the conserved individual toward its personally selected target"
+          }
+        ]
+      },
+      "npc-aegis-acquisition/native.xml": {
+        "bytes": 828,
+        "sha256": "5bd020b23bf657c60b2ae0accc2691ce8551d2f42beefd0afa05ed5f2d1fc77e",
+        "cases": 1,
+        "failures": [
+          {
+            "name": "huntersgates:npc_aegis_native_acquisition",
+            "message": "(-28864, -60, -13906570) Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=b74f63c6-d9d0-4011-8d86-6e3abebfc399 boss=0.0/5672.8 attacks=90 hits=85 damage=4821.879730224609 attackEvents=0 canceledAttacks=0 incomingEvents=129 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=3c5ab491-f407-4bac-9ef3-b0c882d3cf6c health=616.1176 removed=null nativeBodyLoaded=true"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "label": "pr",
+    "commit": "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "unit_tests": {
+      "status": "pass",
+      "tests": 1056,
+      "failed": 0,
+      "skipped": 0
+    },
+    "native_integration": {
+      "status": "pass",
+      "tests": 1057,
+      "failed": 0,
+      "skipped": 0
+    },
+    "without_optional_society": {
+      "status": "pass",
+      "tests": 628,
+      "failed": 0,
+      "skipped": 0
+    },
+    "original_xml": {
+      "gametest-world/gametest-results.xml": {
+        "bytes": 125981,
+        "sha256": "549ce198bf7141e4c326412783fff5f5aefdb26af849d78320665c039ca3f27a",
+        "cases": 1057,
+        "failures": []
+      },
+      "god-acquisition/native.xml": {
+        "bytes": 254,
+        "sha256": "61443f1b532ff92ad8453d7f593c94b2cc0d95eeb2dc95a031f41c97f5e9e3e9",
+        "cases": 1,
+        "failures": []
+      },
+      "npc-aegis-acquisition/native.xml": {
+        "bytes": 262,
+        "sha256": "6a12e967645abb3a74a54687de614983980e08dfd9dc4e67a96b32e7b6f7f5e2",
+        "cases": 1,
+        "failures": []
+      },
+      "gametest-without-society/gametest-results.xml": {
+        "bytes": 75754,
+        "sha256": "729592de415dd8aa7622f030641e22d18d5aa1f5db8ff5f4c585bd81760572c7",
+        "cases": 628,
+        "failures": []
+      }
+    }
+  }
+]

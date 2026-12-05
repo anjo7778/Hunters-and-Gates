@@ -1,0 +1,37 @@
+--- original-fixed-target/original-fixed-target.java
++++ corrected/corrected-fixture.java
+@@ -1,6 +1,7 @@
+ package com.huntersandgates.test;
+ 
+ import com.huntersandgates.monster.*;
++import com.huntersandgates.power.PowerCombat;
+ import com.nexshey.huntersociety.gate.GateBreakResponseManager;
+ import java.lang.reflect.Field;
+ import java.util.*;
+@@ -178,8 +179,24 @@
+                     "The native owner chooses its own fallback after the preferred placement is occupied");
+             start=guard.position();guard.getRandom().setSeed(41);
+             target=EntityType.HUSK.create(level);h.assertTrue(target!=null,"The registered native target exists");
+-            target.setNoAi(true);target.setPersistenceRequired();target.moveTo(Vec3.atBottomCenterOf(center.offset(-6,0,0)));
+-            targetStart=target.position();
++            target.setNoAi(true);target.setPersistenceRequired();
++            // Admission can choose any safe native fallback. Select the test
++            // intruder only after observing that original body's real position;
++            // an assumed -6 offset can coincide with the admitted champion.
++            var candidates=List.of(center.offset(-8,0,-8),center.offset(-8,0,8),
++                    center.offset(8,0,-8),center.offset(8,0,8)).stream()
++                .sorted(Comparator.comparingDouble((BlockPos pos)->start.distanceToSqr(Vec3.atBottomCenterOf(pos))).reversed()).toList();
++            for(var pos:candidates){
++                var point=Vec3.atBottomCenterOf(pos);if(start.distanceToSqr(point)<14*14)continue;
++                target.moveTo(point);
++                if(!MonsterSocietyState.Region.atBlock(pos.getX(),pos.getZ()).equals(home)
++                        ||!level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
++                        ||!PowerCombat.isLoadedAndUnobstructed(level,target,target.getBoundingBox())
++                        ||!PowerCombat.hasLoadedLineOfSight(guard,target))continue;
++                targetStart=point;break;
++            }
++            h.assertTrue(targetStart!=null&&start.distanceToSqr(targetStart)>=14*14,
++                    "The controlled intruder starts at least fourteen blocks from the actual admitted body in supported, clear, visible native terrain");
+             target.setHealth(Math.min(12,target.getMaxHealth()));target.setTarget(guard);
+             h.assertTrue(level.addFreshEntity(target)&&level.getEntity(target.getUUID())==target,"Actual native intruder joined before observation");
+             try{

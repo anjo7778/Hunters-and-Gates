@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python",
+    "tools/verify_modern_ferry.py",
+    "--evidence",
+    "/workspace/scratch/2c3b3619963b/story-rendered-598e2670/pr/15896955885/original",
+    "--expected-source",
+    "32ea06b71a8d8e086c388158f05df9ebe7dc087d",
+    "--expected-seed",
+    "70",
+    "--countries",
+    "8",
+    "--country-size",
+    "4096",
+    "--regionals",
+    "3",
+    "--require-clock-pause"
+  ],
+  "exit_code": 0,
+  "combined_output_file": "independent-verifier.log",
+  "result": {
+    "ferry_journeys": 2,
+    "seed": 70,
+    "source": "32ea06b71a8d8e086c388158f05df9ebe7dc087d"
+  }
+}

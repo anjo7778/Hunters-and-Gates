@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "status": "four_assigned_jobs_verified_success",
+  "published_head": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "pr_merge": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+  "shared_tree": "442504432c4eec0956b581e7546068ae86f5d4f4",
+  "jobs": [
+    {
+      "kind": "push_city",
+      "run_id": 47448999515,
+      "job_id": 145445658377,
+      "job_conclusion": "success",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47448999515/job/145445658377",
+      "source_commit": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+      "artifact_id": 15902766720,
+      "artifact_api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15902766720",
+      "original_directory": "push-city-15902766720",
+      "zip_bytes": 2222587,
+      "zip_sha256": "397c279c33b36d2949924176c2d8fcdb854fce68409982f42fafd003c70ede05",
+      "native_xml": [
+        {
+          "path": "original/native-city-tests.xml",
+          "bytes": 131213,
+          "sha256": "517c546b273f996a1ae7f9e836b6da4d7caf8ebd61350956e586dfe13b4f44db",
+          "cases": 1099,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "rendered_result_status": "passed",
+      "rendered_checks": 58
+    },
+    {
+      "kind": "push_modern",
+      "run_id": 47448999515,
+      "job_id": 145445658531,
+      "job_conclusion": "success",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47448999515/job/145445658531",
+      "source_commit": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+      "artifact_id": 15901204445,
+      "artifact_api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15901204445",
+      "original_directory": "push-modern-15901204445",
+      "zip_bytes": 52261,
+      "zip_sha256": "54a6bb51bac1a31de9cf9c36541bb8b42091f9031f5beec106b47b279f5a701c",
+      "native_xml": [
+        {
+          "path": "original/full-native.xml",
+          "bytes": 138956,
+          "sha256": "25319f2c828855f001e3ced3bf60f1457a86a408c8d2c483ee151e9b593bc70e",
+          "cases": 1159,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "original/without-society.xml",
+          "bytes": 86648,
+          "sha256": "eb3b6202029ecdfe9ffa5dd0657f41caa2846b18aedd729e990630cbee7b4874",
+          "cases": 715,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "kind": "pr_city",
+      "run_id": 47449008007,
+      "job_id": 145445688509,
+      "job_conclusion": "success",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47449008007/job/145445688509",
+      "source_commit": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+      "artifact_id": 15902961389,
+      "artifact_api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15902961389",
+      "original_directory": "pr-city-15902961389",
+      "zip_bytes": 2220520,
+      "zip_sha256": "b27b66539cfb921a6a4a2f0fbbdf7cb69793396fe45c064d4e6357ad8e12dcde",
+      "native_xml": [
+        {
+          "path": "original/native-city-tests.xml",
+          "bytes": 131219,
+          "sha256": "568ec312e751b6211d5c91adae5dcc679a7740787ac29e43434ec3d9ec570268",
+          "cases": 1099,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "rendered_result_status": "passed",
+      "rendered_checks": 58
+    },
+    {
+      "kind": "pr_modern",
+      "run_id": 47449008007,
+      "job_id": 145445688536,
+      "job_conclusion": "success",
+      "job_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47449008007/job/145445688536",
+      "source_commit": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+      "artifact_id": 15904658160,
+      "artifact_api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15904658160",
+      "original_directory": "pr-modern-15904658160",
+      "zip_bytes": 52402,
+      "zip_sha256": "63cbc07d6e06e2e49ea9c6ca192b3f7816b18e787a150a732723e8afe5b8acfe",
+      "native_xml": [
+        {
+          "path": "original/full-native.xml",
+          "bytes": 138996,
+          "sha256": "2c445131f0588d7f84cfa55e5dbcf43485b89344bdb871bd75cb64ed8aba92be",
+          "cases": 1159,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "path": "original/without-society.xml",
+          "bytes": 86665,
+          "sha256": "bb6ae3c55b4067f3750dcd5d9544d2295c8463dfc1e91e82031db5f6f84cfb51",
+          "cases": 715,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    }
+  ],
+  "source_identity_receipt": "run-and-source-identity.json",
+  "scope": [
+    "Original published candidate and its same-tree PR merge only; all ZIP digests and raw native XML counts verified independently.",
+    "Counts represent separate profile executions, not unique tests summed across jobs.",
+    "These successes do not override the independent PR build NPC stage4 failure.",
+    "Subsequent local altar-grid and spawn-diagnostic edits are outside these original hosted receipts.",
+    "No source edits, reruns, cancellation or local native execution were performed by this monitor."
+  ]
+}

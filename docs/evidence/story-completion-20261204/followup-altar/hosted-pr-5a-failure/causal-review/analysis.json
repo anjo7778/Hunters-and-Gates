@@ -1,0 +1,215 @@
+{
+  "scope": "Original PR NPC stage-4 failure analysis; no rerun, synthetic recreation, or source edits",
+  "run_id": 47449008007,
+  "job_id": 145445688124,
+  "artifact_id": 15903673934,
+  "source_commit": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+  "identical_committed_head": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "source_tree": "442504432c4eec0956b581e7546068ae86f5d4f4",
+  "fresh_world_run": "23e34fbf-f137-4f61-84c4-d6a7f6848624",
+  "manifest": {
+    "source_manifest_sha256": "cdb2957b879cbb6cce5b98f7776e8b6d473a5f9bb811f32451632f222b94cef5",
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+    "source_files": 3067,
+    "compiled_files": 3318,
+    "workspace_bytes_verified": false
+  },
+  "all_manifest_source_hashes_match_committed_tree": true,
+  "reviewed_eight_files": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java": {
+      "sha256": "6301c8c184fb46efeb8ca88f19d544d8c43728c9d0344e2dcc67a137dc05e1ea",
+      "matches_reviewed_source": true,
+      "present_in_original_native_profile_manifest": false
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/CampaignQuestGameTests.java": {
+      "sha256": "d4132e826f5ef4b3761d11969e612978c318f9b0d9351cac1e50292e695a8a3a",
+      "matches_reviewed_source": true,
+      "present_in_original_native_profile_manifest": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyExceptionalObjectiveGameTests.java": {
+      "sha256": "53c7a986235cf0b247c3d8150707bf87c6f1422f5ea639f06af2d479d43151f3",
+      "matches_reviewed_source": true,
+      "present_in_original_native_profile_manifest": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+      "sha256": "d1490f2c1b6deb25c2dcf7b79d63ceacbd7297a6595a75f923e268f67110e346",
+      "matches_reviewed_source": true,
+      "present_in_original_native_profile_manifest": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+      "sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7",
+      "matches_reviewed_source": true,
+      "present_in_original_native_profile_manifest": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": {
+      "sha256": "4a232ed3d65ed284e73068d57ac0efb38cf1333d472178d97dec6bab87e93cbe",
+      "matches_reviewed_source": true,
+      "present_in_original_native_profile_manifest": false
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+      "sha256": "68bb90edf8dec2c64811ad605f4cb5c57ce7e9441c3163df0b08c15f0c8d659b",
+      "matches_reviewed_source": true,
+      "present_in_original_native_profile_manifest": true
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeClientProtocolGameTests.java": {
+      "sha256": "ab0fd49496c83fcaa8c7e7f5d544efeffe880c7280c8acdf76b4b2172dec59ca",
+      "matches_reviewed_source": true,
+      "present_in_original_native_profile_manifest": true
+    }
+  },
+  "first_assertion": "(-5737941, -60, 7086034) Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=b41f2ec0-5ab9-4aca-9ec6-f646ba99d4c0 boss=1136.6842/5683.44 attacks=100 hits=80 damage=4546.752014160156 attackEvents=0 canceledAttacks=0 incomingEvents=82 canceledIncoming=0 npcPhase=0 altarStrikes=105 helpers=8 altarGeometryUnavailable=3820 altarGeometryRecoveries=0 raidBody=e67558de-3c0f-441f-a83f-3ae8cce59840 health=615.8635 removed=null nativeBodyLoaded=true",
+  "first_unavailable_geometry": {
+    "altar_loaded": true,
+    "player_eye_height": 1.62,
+    "player_pose": "STANDING",
+    "altar_bounds": [
+      3970.850000023842,
+      97.0,
+      4079.850000023842,
+      3972.149999976158,
+      99.20000004768372,
+      4081.149999976158
+    ],
+    "npc_eye_height": 1.53,
+    "native_window_ticks_left": 0,
+    "lair_min": [
+      3958,
+      96,
+      4048
+    ],
+    "player": "[UUID]",
+    "player_position": [
+      3980.3,
+      97.75,
+      4076.3
+    ],
+    "original_altar": true,
+    "instance": "[UUID]",
+    "npc_body": "[UUID]",
+    "elapsed_ticks": 2478,
+    "npc_position": [
+      3980.3065262392415,
+      97.0,
+      4077.1595251467043
+    ],
+    "player_bounds": [
+      3979.9999999880793,
+      97.75,
+      4075.9999999880793,
+      3980.600000011921,
+      99.54999995231628,
+      4076.600000011921
+    ],
+    "altar_removed": false,
+    "npc_body_loaded": true,
+    "player_eye": [
+      3980.3,
+      99.37000000476837,
+      4076.3
+    ],
+    "altar": "[UUID]",
+    "candidates": {
+      "outside_room": 27,
+      "positions": 27,
+      "outside_eye_reach": 0,
+      "player_collision": 0,
+      "eye_ray_blocked": 0,
+      "clear": 0
+    },
+    "boss_position": [
+      3979.6526246306953,
+      98.0,
+      4074.247530151155
+    ],
+    "altar_position": [
+      3971.5,
+      97.0,
+      4080.5
+    ],
+    "boss_eye": [
+      3979.6526246306953,
+      103.67334270477295,
+      4074.247530151155
+    ],
+    "altar_count": 3,
+    "boss_alive": true,
+    "altar_index": 0,
+    "altar_eye": [
+      3971.5,
+      97.0,
+      4080.5
+    ],
+    "npc_bounds": [
+      3980.0065262273206,
+      97.0,
+      4076.8595251347833,
+      3980.6065262511624,
+      98.79999995231628,
+      4077.459525158625
+    ],
+    "lair_max": [
+      3988,
+      109,
+      4078
+    ],
+    "boss": "[UUID]",
+    "npc_eye": [
+      3980.3065262392415,
+      98.52999997138977,
+      4077.1595251467043
+    ],
+    "altar_open": false,
+    "boss_bounds": [
+      3977.586701655155,
+      98.0,
+      4072.1816071756148,
+      3981.7185476062355,
+      104.67452049255371,
+      4076.313453126695
+    ],
+    "combat_elapsed_ticks": 2361,
+    "boss_no_ai": false
+  },
+  "raw_observation_log_rows": [
+    540,
+    651
+  ],
+  "causal_findings": [
+    "All 27 candidate positions failed the initial original-lair membership gate; no eye reach, collision, or ray predicate was reached.",
+    "Actual original altar index 0 is at Z4080.5 while original lair maximum block Z is4078. The finite offsets have minimum Z4079.3 (block4079), so every sampled point is outside that room regardless of height.",
+    "fight() returns on a null approach for index0, without examining the remaining native altar indices on that callback. This does not prove those other altars are usable.",
+    "Attacks100, nativehits80, altarstrikes105 and boss1136.6842 remain unchanged from combat tick2361 through unavailable3820 and zero recoveries. The original 10000-combat-tick assertion ends the stalled fight.",
+    "The native acquisition test failure is primary. Its strict verifier failure is downstream; without-Society and packaging are skipped. The independently successful push does not override this failure."
+  ],
+  "custody_scope": "Stage4 never advanced to post-discovery stage5; original native custody/inventory/escrow/unique-ledger receipts were not emitted. No pickup or return-portal result is inferred.",
+  "world_seed_scope": "Original artifact provides fresh-world marker, source manifest and exact native lair bounds in the geometry observation. It contains no world directory, level.dat, original gate entity NBT or layout seed; none recreated.",
+  "log_scope": {
+    "status": "scrubbed_diagnostic",
+    "original_bytes": 189880,
+    "retained_tail_bytes": 189880,
+    "scrubbed_bytes": 183342,
+    "omitted_overlong_lines": 0
+  },
+  "artifacts": {
+    "native.xml": {
+      "bytes": 804,
+      "sha256": "dcecd84089a8913d2fde5fc6d60f615247323f3b92dd3df4ac8eebe1ed64af7a"
+    },
+    "diagnostics.json": {
+      "bytes": 1148,
+      "sha256": "695182d671c2c679d6875c851c0a5a4dc6a1d5ce309a50dcbefc91b60bc2ec38"
+    },
+    "latest.scrubbed.log": {
+      "bytes": 183342,
+      "sha256": "5cec32b7a4d7826a4d5ae633251ff4f9aa4786ddcc9f51251302003237e719eb"
+    },
+    "source-manifest.json": {
+      "bytes": 1087267,
+      "sha256": "cdb2957b879cbb6cce5b98f7776e8b6d473a5f9bb811f32451632f222b94cef5"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "ef99c819cb0f95b4c470357af1501362c46a5c7a48b28c11fa74417633e648dc"
+    }
+  }
+}

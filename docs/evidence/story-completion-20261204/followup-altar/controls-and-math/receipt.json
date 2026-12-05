@@ -1,0 +1,60 @@
+{
+  "scope": "Read-only source review and existing Python verifier controls; no Minecraft/Gradle execution or repo edits",
+  "started_utc": "2026-12-05T00:36:26.881339+00:00",
+  "finished_utc": "2026-12-05T00:36:28.027396+00:00",
+  "base_commit": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_npc_aegis_evidence.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "test_count": 14,
+  "runner_seconds": 0.075,
+  "wall_seconds": 0.19266290800078423,
+  "result": "pass",
+  "addon_source_file_count": 3274,
+  "additional_monitored_files": [
+    "tools/verify_npc_aegis_acquisition.py",
+    "tools/verify_god_acquisition.py",
+    "tests/test_npc_aegis_evidence.py",
+    "addon/build.gradle"
+  ],
+  "monitored_file_count": 3278,
+  "source_hashes_stable": true,
+  "changed_source_files": [],
+  "addon_source_file_set_stable": true,
+  "reviewed_diff_stable": true,
+  "reviewed_diff_sha256": "5321f518f810441277428c543a9c946a3f830adc8df3aed7d230fdc4972bbe2c",
+  "status_before": " M addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\n M tests/test_npc_aegis_evidence.py\n M tools/verify_npc_aegis_acquisition.py\n",
+  "status_after": " M addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java\n M tests/test_npc_aegis_evidence.py\n M tools/verify_npc_aegis_acquisition.py\n",
+  "artifacts": {
+    "before-source-hashes.json": {
+      "bytes": 509223,
+      "sha256": "6702c48b557ea8820d969aa0773f8197a766932d34fbcbe949660b752c912616"
+    },
+    "after-source-hashes.json": {
+      "bytes": 509223,
+      "sha256": "6702c48b557ea8820d969aa0773f8197a766932d34fbcbe949660b752c912616"
+    },
+    "verifier-controls.log": {
+      "bytes": 2673,
+      "sha256": "6bbaffca3594d3b0ad0753ef553d660241de8a46e1388059980e0a85c81657b4"
+    },
+    "reviewed.patch": {
+      "bytes": 12903,
+      "sha256": "5321f518f810441277428c543a9c946a3f830adc8df3aed7d230fdc4972bbe2c"
+    },
+    "candidate-arithmetic.json": {
+      "bytes": 479,
+      "sha256": "b96a55547579a48455c43f28181e16476d96ffcd4e0c777453df752486f2ec07"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "README.md": {
+    "bytes": 5303,
+    "sha256": "ddc107f2a48af3fde4629ae86a706996ba7d672e5ff420be612f837c66c70db8"
+  },
+  "baseline-to-forced-fallback.diff": {
+    "bytes": 5000,
+    "sha256": "97f3c7f1e03226e788ca74f41b909974904655cedad1515304e5d907a96f068f"
+  },
+  "corrected/corrected-fixture.java": {
+    "bytes": 18327,
+    "sha256": "53c7a986235cf0b247c3d8150707bf87c6f1422f5ea639f06af2d479d43151f3"
+  },
+  "corrected/gametest-results.xml": {
+    "bytes": 294,
+    "sha256": "b568d712d1cb3494b61199a45728052b7699f008c30de72e70d6f50439440f75"
+  },
+  "corrected/latest.log.gz": {
+    "bytes": 10517,
+    "sha256": "87ae887c9297dab2b826daf662bd38430f551eb8b560a4d70af1dbe09f50aff5"
+  },
+  "corrected/receipt.json": {
+    "bytes": 2692,
+    "sha256": "b8e08a4d5927e6f42e6ca7edbf7241561ca9bae93db47a91f3482b1ecc4f94a1"
+  },
+  "corrected/runtime.log.gz": {
+    "bytes": 10849,
+    "sha256": "3e2ea6dd9bae2a3429d5c341916f73fe540dbe26c1f5b8a5e091d9439bac1936"
+  },
+  "corrected/source-hashes-before.json.gz": {
+    "bytes": 144958,
+    "sha256": "ad3bf2127323661171058f4d6257bef2cd0c0b43ceb104e4946a0e8e63a4b526"
+  },
+  "fixture-baseline-598e267.java": {
+    "bytes": 16026,
+    "sha256": "0aec2609611a426f3ec5b9b54163d04c252f22e48023f63d78061f61e6530b7c"
+  },
+  "forced-fallback-to-corrected.diff": {
+    "bytes": 2572,
+    "sha256": "4721505c61e088dcf0501e57684c6449c8cc19734b7b244ddbb25b75af4e4b91"
+  },
+  "original-fixed-target/gametest-results.xml": {
+    "bytes": 1284,
+    "sha256": "8708f0c1e5e376e558f428171526f7294becaf7c1960ce8db00205a8db83183b"
+  },
+  "original-fixed-target/latest.log.gz": {
+    "bytes": 11892,
+    "sha256": "b70e98f8eb1a2e55174a5b68c49ade97ed76cfd3d97bb2dea749b377e6712753"
+  },
+  "original-fixed-target/original-fixed-target.java": {
+    "bytes": 16988,
+    "sha256": "a464abeb2d5e78d6c40683d863e1ba5b961c9eec50a41695af9a8e26ed398959"
+  },
+  "original-fixed-target/receipt.json": {
+    "bytes": 2557,
+    "sha256": "a4ada01c1bd117b95dbf3ff7cf95a3543a4be47b0c1ae372c0aacd173adb6786"
+  },
+  "original-fixed-target/runtime.log.gz": {
+    "bytes": 12643,
+    "sha256": "bf064537709a3d75a4c35682aa658d25aa2050919e024154eda921229ef066e8"
+  },
+  "provenance.json": {
+    "bytes": 7868,
+    "sha256": "9dea679a83eee74debdb853d053b6884460abfc2412c0a452aca8c55955c8acc"
+  },
+  "source-stability.json": {
+    "bytes": 2052,
+    "sha256": "6467986ce0220c6f30c56d87802db10327ccaa598703ac4aa88947068aa14131"
+  }
+}

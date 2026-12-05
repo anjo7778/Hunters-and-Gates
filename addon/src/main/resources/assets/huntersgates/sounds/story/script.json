@@ -1,0 +1,522 @@
+[
+  {
+    "scene": "cartenon_gate_sighted",
+    "line": "cartenon_gate_sighted_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your journal records a permitted initial temple Gate sighting.",
+    "sound": "huntersgates:story.cartenon_gate_sighted.cartenon_gate_sighted_1"
+  },
+  {
+    "scene": "cartenon_gate_sighted",
+    "line": "cartenon_gate_sighted_2_bold",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your plan is to investigate directly. Resolve can carry you forward; preparation keeps you there.",
+    "sound": "huntersgates:story.cartenon_gate_sighted.cartenon_gate_sighted_2_bold"
+  },
+  {
+    "scene": "cartenon_gate_sighted",
+    "line": "cartenon_gate_sighted_2_cautious",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your plan is to observe, prepare, and keep a route back. A mystery does not need to be rushed.",
+    "sound": "huntersgates:story.cartenon_gate_sighted.cartenon_gate_sighted_2_cautious"
+  },
+  {
+    "scene": "cartenon_gate_sighted",
+    "line": "cartenon_gate_sighted_2_undecided",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "You can investigate carefully, move directly toward the unknown, or set the lead aside for now.",
+    "sound": "huntersgates:story.cartenon_gate_sighted.cartenon_gate_sighted_2_undecided"
+  },
+  {
+    "scene": "cartenon_gate_sighted",
+    "line": "cartenon_gate_sighted_3",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Check the current route when you are ready. A remembered sighting does not prove that a Gate is still present.",
+    "sound": "huntersgates:story.cartenon_gate_sighted.cartenon_gate_sighted_3"
+  },
+  {
+    "scene": "developing_intro",
+    "line": "developing_intro_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Small Hunter groups are becoming guilds. Their rules are new, and their promises are still being tested.",
+    "sound": "huntersgates:story.developing_intro.developing_intro_1"
+  },
+  {
+    "scene": "developing_intro",
+    "line": "developing_intro_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Some seek safety in numbers. Others chase the discoveries that will give their name a future.",
+    "sound": "huntersgates:story.developing_intro.developing_intro_2"
+  },
+  {
+    "scene": "developing_intro",
+    "line": "developing_intro_3",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "You enter this changing world with your own power and your own decisions to make.",
+    "sound": "huntersgates:story.developing_intro.developing_intro_3"
+  },
+  {
+    "scene": "ending_guardian",
+    "line": "ending_guardian_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The crossing is sealed. The sanctuary remains as a place to remember those who returned and those who did not.",
+    "sound": "huntersgates:story.ending_guardian.ending_guardian_1"
+  },
+  {
+    "scene": "ending_guardian",
+    "line": "ending_guardian_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your expedition has ended. Beyond this place, the world continues, and your power remains the power you actually earned.",
+    "sound": "huntersgates:story.ending_guardian.ending_guardian_2"
+  },
+  {
+    "scene": "ending_seeker",
+    "line": "ending_seeker_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The crossing has become an outpost for observation. Its light is contained behind a boundary your expedition can defend.",
+    "sound": "huntersgates:story.ending_seeker.ending_seeker_1"
+  },
+  {
+    "scene": "ending_seeker",
+    "line": "ending_seeker_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "There will be more questions. Your record begins with the discoveries you brought home and the people who survived to study them.",
+    "sound": "huntersgates:story.ending_seeker.ending_seeker_2"
+  },
+  {
+    "scene": "ending_vanguard",
+    "line": "ending_vanguard_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The crossing is gone. Broken stone marks the place where another invasion might have begun.",
+    "sound": "huntersgates:story.ending_vanguard.ending_vanguard_1"
+  },
+  {
+    "scene": "ending_vanguard",
+    "line": "ending_vanguard_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "You chose a clear boundary, and paid for it through the operation you completed. The living will decide what to build beyond it.",
+    "sound": "huntersgates:story.ending_vanguard.ending_vanguard_2"
+  },
+  {
+    "scene": "established_intro",
+    "line": "established_intro_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The city knows how to live beside the Gates. Hunters register, teams assemble, and another raid leaves at dawn.",
+    "sound": "huntersgates:story.established_intro.established_intro_1"
+  },
+  {
+    "scene": "established_intro",
+    "line": "established_intro_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Experience has brought order. It has not answered every question about what lies beyond.",
+    "sound": "huntersgates:story.established_intro.established_intro_2"
+  },
+  {
+    "scene": "established_intro",
+    "line": "established_intro_3",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "For now, you are one Hunter among many. Your story begins with the next choice you make.",
+    "sound": "huntersgates:story.established_intro.established_intro_3"
+  },
+  {
+    "scene": "first_awakening_intro",
+    "line": "first_awakening_intro_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The streets still carry the morning traffic. Beyond them, something has opened that no map can explain.",
+    "sound": "huntersgates:story.first_awakening_intro.first_awakening_intro_1"
+  },
+  {
+    "scene": "first_awakening_intro",
+    "line": "first_awakening_intro_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "There are no veteran raid teams to follow. The first awakened people must learn how to survive together.",
+    "sound": "huntersgates:story.first_awakening_intro.first_awakening_intro_2"
+  },
+  {
+    "scene": "first_awakening_intro",
+    "line": "first_awakening_intro_3",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your own awakening is a beginning. What waits beyond an ordinary Gate may change the course you choose.",
+    "sound": "huntersgates:story.first_awakening_intro.first_awakening_intro_3"
+  },
+  {
+    "scene": "hunter_preparation",
+    "line": "hunter_preparation_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your awakening is confirmed. Learn how your abilities behave before you trust them with your life.",
+    "sound": "huntersgates:story.hunter_preparation.hunter_preparation_1"
+  },
+  {
+    "scene": "hunter_preparation",
+    "line": "hunter_preparation_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Eligible ordinary dungeon victories can lead to a personal temple encounter. The first temple and the later Architect return are different trials.",
+    "sound": "huntersgates:story.hunter_preparation.hunter_preparation_2"
+  },
+  {
+    "scene": "hunter_preparation",
+    "line": "hunter_preparation_3_bold",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your plan is to investigate directly. Resolve can carry you forward; preparation keeps you there.",
+    "sound": "huntersgates:story.hunter_preparation.hunter_preparation_3_bold"
+  },
+  {
+    "scene": "hunter_preparation",
+    "line": "hunter_preparation_3_cautious",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your plan is to observe, prepare, and keep a route back. A mystery does not need to be rushed.",
+    "sound": "huntersgates:story.hunter_preparation.hunter_preparation_3_cautious"
+  },
+  {
+    "scene": "hunter_preparation",
+    "line": "hunter_preparation_3_undecided",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "You can investigate carefully, move directly toward the unknown, or set the lead aside for now.",
+    "sound": "huntersgates:story.hunter_preparation.hunter_preparation_3_undecided"
+  },
+  {
+    "scene": "initial_temple_entered",
+    "line": "initial_temple_entered_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your journal records the first temple encounter. The instructions and choices there belong to the trial itself.",
+    "sound": "huntersgates:story.initial_temple_entered.initial_temple_entered_1"
+  },
+  {
+    "scene": "initial_temple_entered",
+    "line": "initial_temple_entered_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Read the choice before answering. Declining the System inside the encounter is different from postponing an investigation.",
+    "sound": "huntersgates:story.initial_temple_entered.initial_temple_entered_2"
+  },
+  {
+    "scene": "journal_paused",
+    "line": "journal_paused_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your journal is paused. Resume it whenever you want to follow this thread again.",
+    "sound": "huntersgates:story.journal_paused.journal_paused_1"
+  },
+  {
+    "scene": "lead_deferred",
+    "line": "lead_deferred_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "You have set this investigation aside. You can reopen the lead in your journal.",
+    "sound": "huntersgates:story.lead_deferred.lead_deferred_1"
+  },
+  {
+    "scene": "lead_deferred",
+    "line": "lead_deferred_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "This postpones the investigation only. It does not undo a decision already made inside a trial.",
+    "sound": "huntersgates:story.lead_deferred.lead_deferred_2"
+  },
+  {
+    "scene": "npc_ivo",
+    "line": "npc_ivo_1",
+    "speaker": "Ivo Ren",
+    "profile": "huntersgates:association",
+    "text": "The relays preserve fragments of a much older route. Inspect them before we leave.",
+    "sound": "huntersgates:story.npc_ivo.npc_ivo_1"
+  },
+  {
+    "scene": "npc_ivo",
+    "line": "npc_ivo_2",
+    "speaker": "Ivo Ren",
+    "profile": "huntersgates:association",
+    "text": "I will follow when you are ready. A discovery is only useful if we survive to read it.",
+    "sound": "huntersgates:story.npc_ivo.npc_ivo_2"
+  },
+  {
+    "scene": "npc_mara",
+    "line": "npc_mara_1",
+    "speaker": "Mara Vale",
+    "profile": "huntersgates:expedition_lead",
+    "text": "I can still walk. Keep me in sight, and I will follow you to the extraction pad.",
+    "sound": "huntersgates:story.npc_mara.npc_mara_1"
+  },
+  {
+    "scene": "npc_mara",
+    "line": "npc_mara_2",
+    "speaker": "Mara Vale",
+    "profile": "huntersgates:expedition_lead",
+    "text": "Whatever you found here, make sure someone gets home to explain it.",
+    "sound": "huntersgates:story.npc_mara.npc_mara_2"
+  },
+  {
+    "scene": "npc_sera",
+    "line": "npc_sera_1",
+    "speaker": "Sera Holt",
+    "profile": "huntersgates:expedition_lead",
+    "text": "The extraction pad is our rally point. Keep the survivors together and clear a path.",
+    "sound": "huntersgates:story.npc_sera.npc_sera_1"
+  },
+  {
+    "scene": "npc_sera",
+    "line": "npc_sera_2",
+    "speaker": "Sera Holt",
+    "profile": "huntersgates:expedition_lead",
+    "text": "We hold this breach here so the people beyond it can keep living their lives.",
+    "sound": "huntersgates:story.npc_sera.npc_sera_2"
+  },
+  {
+    "scene": "quest_abnormal_gates",
+    "line": "quest_abnormal_gates_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Mara Vale's expedition sent one warning before its signal failed. The creatures beyond the landing do not belong together.",
+    "sound": "huntersgates:story.quest_abnormal_gates.quest_abnormal_gates_1"
+  },
+  {
+    "scene": "quest_abnormal_gates",
+    "line": "quest_abnormal_gates_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Choose what you will protect first. A surviving witness and a complete survey can lead to different futures.",
+    "sound": "huntersgates:story.quest_abnormal_gates.quest_abnormal_gates_2"
+  },
+  {
+    "scene": "quest_architect",
+    "line": "quest_architect_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The temple keeps its own account of your decision. This expedition will not rewrite it.",
+    "sound": "huntersgates:story.quest_architect.quest_architect_1"
+  },
+  {
+    "scene": "quest_architect",
+    "line": "quest_architect_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Beyond that decision, a damaged record points toward a crossing that was never meant to stay open. Recover what remains.",
+    "sound": "huntersgates:story.quest_architect.quest_architect_2"
+  },
+  {
+    "scene": "quest_beyond_divinity",
+    "line": "quest_beyond_divinity_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The Sentinel guards a crossing that has outlived its purpose. What replaces it is now your responsibility.",
+    "sound": "huntersgates:story.quest_beyond_divinity.quest_beyond_divinity_1"
+  },
+  {
+    "scene": "quest_beyond_divinity",
+    "line": "quest_beyond_divinity_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "You can seal a sanctuary, preserve a place for careful research, or leave no crossing for the next army. Earn that ending here.",
+    "sound": "huntersgates:story.quest_beyond_divinity.quest_beyond_divinity_2"
+  },
+  {
+    "scene": "quest_dimensional_war",
+    "line": "quest_dimensional_war_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The Wardens want a boundary that can hold. The Seekers want enough knowledge to know what lies beyond it.",
+    "sound": "huntersgates:story.quest_dimensional_war.quest_dimensional_war_1"
+  },
+  {
+    "scene": "quest_dimensional_war",
+    "line": "quest_dimensional_war_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Choose the expedition you will stand beside. The crossing ahead is contested, and your choice changes the ground you will have to hold.",
+    "sound": "huntersgates:story.quest_dimensional_war.quest_dimensional_war_2"
+  },
+  {
+    "scene": "quest_first_gates",
+    "line": "quest_first_gates_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The road back still leads to an ordinary city. Keep that road open for the people who cannot cross a Gate.",
+    "sound": "huntersgates:story.quest_first_gates.quest_first_gates_1"
+  },
+  {
+    "scene": "quest_first_gates",
+    "line": "quest_first_gates_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "This landing is our first foothold. Clear the creatures around it and examine the relay before anyone follows.",
+    "sound": "huntersgates:story.quest_first_gates.quest_first_gates_2"
+  },
+  {
+    "scene": "quest_forgotten_realms",
+    "line": "quest_forgotten_realms_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The ruins were built around a crossing, not around a throne. Their makers expected strangers to arrive.",
+    "sound": "huntersgates:story.quest_forgotten_realms.quest_forgotten_realms_1"
+  },
+  {
+    "scene": "quest_forgotten_realms",
+    "line": "quest_forgotten_realms_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Ivo Ren went ahead to read the surviving relays. Bring back the discoveries, and bring back the person who found them if you can.",
+    "sound": "huntersgates:story.quest_forgotten_realms.quest_forgotten_realms_2"
+  },
+  {
+    "scene": "quest_national_catastrophes",
+    "line": "quest_national_catastrophes_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "A breach here could become a disaster beyond the Gate. The streets behind us are still full of people going about their lives.",
+    "sound": "huntersgates:story.quest_national_catastrophes.quest_national_catastrophes_1"
+  },
+  {
+    "scene": "quest_national_catastrophes",
+    "line": "quest_national_catastrophes_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Sera Holt is holding the extraction route. Shut the relays, protect the expedition, and keep this danger from reaching the city.",
+    "sound": "huntersgates:story.quest_national_catastrophes.quest_national_catastrophes_2"
+  },
+  {
+    "scene": "return_confirmed",
+    "line": "return_confirmed_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The return trial is recorded as cleared. The answer you sought has opened another question.",
+    "sound": "huntersgates:story.return_confirmed.return_confirmed_1"
+  },
+  {
+    "scene": "return_confirmed",
+    "line": "return_confirmed_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your power still belongs to the path you have actually earned. The world beyond this temple has not stopped moving.",
+    "sound": "huntersgates:story.return_confirmed.return_confirmed_2"
+  },
+  {
+    "scene": "return_entered",
+    "line": "return_entered_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your journal records the later temple trial. It is separate from the choice that first gave you the System.",
+    "sound": "huntersgates:story.return_entered.return_entered_1"
+  },
+  {
+    "scene": "return_entered",
+    "line": "return_entered_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Check your current route status before continuing. This record keeps the places you have reached, even after you leave.",
+    "sound": "huntersgates:story.return_entered.return_entered_2"
+  },
+  {
+    "scene": "selection_declined",
+    "line": "selection_declined_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The temple records that you declined its offer. That decision is final under the current trial's rules.",
+    "sound": "huntersgates:story.selection_declined.selection_declined_1"
+  },
+  {
+    "scene": "selection_declined",
+    "line": "selection_declined_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your Hunter career continues. Reopening a journal entry does not reopen the temple's decision.",
+    "sound": "huntersgates:story.selection_declined.selection_declined_2"
+  },
+  {
+    "scene": "system_confirmed",
+    "line": "system_confirmed_path",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Your awakened power remains your own. The System has opened another path beside it.",
+    "sound": "huntersgates:story.system_confirmed.system_confirmed_path"
+  },
+  {
+    "scene": "system_confirmed",
+    "line": "system_confirmed_presence",
+    "speaker": "System",
+    "profile": "huntersgates:system",
+    "text": "System access recorded.",
+    "sound": "huntersgates:story.system_confirmed.system_confirmed_presence"
+  },
+  {
+    "scene": "system_confirmed",
+    "line": "system_confirmed_return",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The Architect's return trial has its own requirements. Prepare through the strength and experience you actually earn.",
+    "sound": "huntersgates:story.system_confirmed.system_confirmed_return"
+  },
+  {
+    "scene": "unrecorded_intro",
+    "line": "unrecorded_intro_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Every Hunter arrives with a different past. Your journal begins with the path in front of you.",
+    "sound": "huntersgates:story.unrecorded_intro.unrecorded_intro_1"
+  },
+  {
+    "scene": "unrecorded_intro",
+    "line": "unrecorded_intro_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "Learn your power, prepare for real expeditions, and pay attention when the familiar changes.",
+    "sound": "huntersgates:story.unrecorded_intro.unrecorded_intro_2"
+  },
+  {
+    "scene": "unrecorded_intro",
+    "line": "unrecorded_intro_3",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "An invitation can wait. The choice you make inside a trial may carry a lasting consequence.",
+    "sound": "huntersgates:story.unrecorded_intro.unrecorded_intro_3"
+  },
+  {
+    "scene": "veteran_intro",
+    "line": "veteran_intro_1",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "The city remembers Hunters you never met. Their names survive in records, stories, and the places they protected.",
+    "sound": "huntersgates:story.veteran_intro.veteran_intro_1"
+  },
+  {
+    "scene": "veteran_intro",
+    "line": "veteran_intro_2",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "A long history can teach you where to look. It cannot tell you what an unopened Gate contains.",
+    "sound": "huntersgates:story.veteran_intro.veteran_intro_2"
+  },
+  {
+    "scene": "veteran_intro",
+    "line": "veteran_intro_3",
+    "speaker": "Journal",
+    "profile": "huntersgates:narrator",
+    "text": "You inherit no one's victories. The life you build here will leave a record of its own.",
+    "sound": "huntersgates:story.veteran_intro.veteran_intro_3"
+  }
+]

@@ -393,6 +393,9 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             systemProperty 'huntersgates.cityProviderNative', 'true'
             systemProperty 'huntersgates.cityArchitectureProof', cityArchitectureEnabled.toString()
+            def streetProof = providers.gradleProperty('cityArchitectureStreetProof').getOrElse('false').toBoolean()
+            if (streetProof && !cityArchitectureEnabled) throw new GradleException('Street-to-door proof requires original architecture.')
+            systemProperty 'huntersgates.cityArchitectureStreetProof', streetProof.toString()
             systemProperty 'huntersgates.cityFacilityNative', cityFacilityProof.toString()
             systemProperty 'huntersgates.cityFacilityReopen', cityFacilityReopen.toString()
             systemProperty 'huntersgates.cityCivilizationNative', (cityCivilizationEnabled && !cityConstructionEnabled).toString()

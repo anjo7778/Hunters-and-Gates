@@ -63,6 +63,14 @@ jobs:
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture :runCityProviderNative
           python ../tools/verify_city_provider_native.py build/city-provider-native-architecture/city-provider-native-result.json --source "$GITHUB_SHA" --architecture
+      - name: Walk from actual native asphalt through original doors to upper homes
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityArchitectureStreetProof=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture-street :runCityProviderNative
+          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture-street/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --street-access
       - name: Reserve native facility space and reopen its real saved world
         working-directory: addon
         shell: bash
@@ -84,6 +92,8 @@ jobs:
             addon/build/city-provider-native/logs/
             addon/build/city-provider-native-architecture/city-provider-native-result.json
             addon/build/city-provider-native-architecture/logs/
+            addon/build/city-provider-native-architecture-street/city-provider-native-result.json
+            addon/build/city-provider-native-architecture-street/logs/
             addon/build/city-provider-native-facilities/city-facility-native-result.json
             addon/build/city-provider-native-facilities/city-facility-reopen-result.json
             addon/build/city-provider-native-facilities/world/data/cityworld_sites.json

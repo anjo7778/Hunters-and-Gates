@@ -5,7 +5,7 @@ import math
 import re
 from pathlib import Path
 
-def verify(path,source=None,architecture=False):
+def verify(path,source=None,architecture=False,street_access=False):
     data=json.loads(Path(path).read_text(encoding="utf-8-sig"))
     if data.get("schema")!=1 or data.get("status")!="passed":
         raise ValueError("Native provider component did not pass: "+str(data.get("error",data.get("status"))))
@@ -17,6 +17,11 @@ def verify(path,source=None,architecture=False):
         wanted|={"native_architecture_material_library_identity"}
         for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01"):
             wanted|={"native_original_building_blocks_and_access_path_"+name,"native_villager_enters_and_reaches_upper_home_"+name}
+    if street_access:
+        if not architecture or data.get("street_access_mode") is not True:
+            raise ValueError("Actual explicit architecture street-access mode is required")
+        for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01"):
+            wanted.add("native_villager_reaches_original_door_from_native_road_"+name)
     if len(checks)!=len(wanted) or {x.get("name") for x in checks}!=wanted:
         raise ValueError("Missing/duplicate native provider checks")
     road=next(x for x in checks if x["name"]=="native_full_road_blocks_and_clearance")
@@ -29,6 +34,7 @@ def verify(path,source=None,architecture=False):
         raise ValueError("Native negative-coordinate identity is incorrect")
     if architecture:
         verify_architecture(checks)
+    if street_access:verify_street_access(checks)
     return data
 
 
@@ -82,7 +88,44 @@ def verify_architecture(checks):
                 or sum((a-b)**2 for a,b in zip(end,[goal[0]+.5,goal[1],goal[2]+.5]))>=2.25):
             raise ValueError("Native walker did not physically reach the upstairs goal")
 
+
+def verify_street_access(checks):
+    records={record["name"]:record for record in checks};seen=set()
+    for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01"):
+        entry=records["native_villager_reaches_original_door_from_native_road_"+name]
+        home=records["native_villager_enters_and_reaches_upper_home_"+name]
+        actor=entry.get("actor_uuid")
+        if not isinstance(actor,str) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",actor) or actor in seen or home.get("actor_uuid")!=actor:
+            raise ValueError("Each street and upper-home journey needs the same actual distinct native actor")
+        seen.add(actor)
+        if (entry.get("start_road_block")!="roads:asphalt" or entry.get("native_road_lot") is not True
+                or entry.get("door_block")!="minecraft:birch_door" or entry.get("no_ai") is not False
+                or entry.get("no_gravity") is not False or entry.get("on_ground") is not True):
+            raise ValueError("Missing physical native pavement, door or ordinary walker state")
+        for key in ("server_ticks","actor_ticks"):
+            if type(entry.get(key)) is not int or not 1<=entry[key]<home[key] or home[key]>1000:
+                raise ValueError("Street and upper-home elapsed native ticks disagree")
+        for key in ("start","end","goal","door"):
+            at=entry.get(key)
+            if not isinstance(at,list) or len(at)!=3 or any(type(v) not in (float,int) or not math.isfinite(v) for v in at):
+                raise ValueError("Invalid physical street/door position")
+        start,end,goal,door=(entry[key] for key in ("start","end","goal","door"))
+        if any(type(v) is not int for v in goal+door) or door[1]!=goal[1] or abs(door[0]-goal[0])+abs(door[2]-goal[2])!=1:
+            raise ValueError("The goal must stand just inside the actual ground-floor door")
+        source=f"/lot/{math.floor(start[0])//16}/{math.floor(start[2])//16}"
+        if not isinstance(entry.get("native_road_id"),str) or not entry["native_road_id"].endswith(source):
+            raise ValueError("The physical road source and native lot identity disagree")
+        horizontal=(start[0]-(door[0]+.5))**2+(start[2]-(door[2]+.5))**2
+        if (not 64<=horizontal<=576 or home["start"]!=start
+                or sum((a-b)**2 for a,b in zip(end,[goal[0]+.5,goal[1],goal[2]+.5]))>=2.25):
+            raise ValueError("Missing actual bounded street-to-door body arrival")
+        route=entry.get("path")
+        if (not isinstance(route,list) or not 8<=len(route)<=4096 or route[-1]!=goal
+                or any(not isinstance(at,list) or len(at)!=3 or any(type(v) is not int for v in at) for at in route)
+                or sum((a-b)**2 for a,b in zip(start,[route[0][0]+.5,route[0][1],route[0][2]+.5]))>4):
+            raise ValueError("Missing exact original native street path")
+
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("result",type=Path);p.add_argument("--source");p.add_argument("--architecture",action="store_true");a=p.parse_args();d=verify(a.result,a.source,a.architecture)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("result",type=Path);p.add_argument("--source");p.add_argument("--architecture",action="store_true");p.add_argument("--street-access",action="store_true");a=p.parse_args();d=verify(a.result,a.source,a.architecture,a.street_access)
     print("Verified",len(d["checks"]),"real native provider component checks; full integration remains separate")
 if __name__=="__main__":main()

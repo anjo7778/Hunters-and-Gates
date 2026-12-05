@@ -47,6 +47,9 @@ public final class CityProviderNativeProbe {
     private static TestHunters architectureObserver;
     private static net.minecraft.world.phys.Vec3 walkStart;
     private static BlockPos walkGoal,landingGoal,lastIssuedWalkTarget;
+    private static final boolean STREET_ACCESS=Boolean.getBoolean("huntersgates.cityArchitectureStreetProof");
+    private static BlockPos streetDoor;
+    private static List<List<Integer>> streetPath=List.of();
     private static net.minecraft.world.phys.Vec3 landingArrival;
     private static boolean landingOnGround;
     private static int walkLeg,walkCursor,lastWalkInputTick;
@@ -126,7 +129,7 @@ public final class CityProviderNativeProbe {
                 require(walkTicks<=200,"Native walker did not settle on the actual sidewalk: ticks="+walker.tickCount+" position="+walker.position()+" entitiesLoaded="+city.areEntitiesLoaded(walker.chunkPosition().toLong())+" entityTicking="+city.isPositionEntityTicking(walker.blockPosition()));
                 if(walkTicks%20==0)com.mojang.logging.LogUtils.getLogger().info("HG_ARCHITECTURE_NATIVE_READY wait={} actorTicks={} entityLoaded={} entityTicking={} onGround={}",walkTicks,walker.tickCount,city.areEntitiesLoaded(walker.chunkPosition().toLong()),city.isPositionEntityTicking(walker.blockPosition()),walker.onGround());
                 if(walker.tickCount>=2&&walker.onGround()){
-                    startArchitecturePath();walkTicks=0;phase=5;report("running",null);
+                    if(STREET_ACCESS)startStreetPath();else startArchitecturePath();walkTicks=0;phase=5;report("running",null);
                 }
             }else if(phase==5){
                 walkTicks++;driveNativeWalkInput();
@@ -137,9 +140,24 @@ public final class CityProviderNativeProbe {
                 require(walker!=null&&walker.isAlive()&&!walker.isNoAi(),"Native building walker must remain alive with ordinary AI");
                 require(walkTicks<=400,"Directed native villager did not reach the upper home within 400 real server ticks: "+walker.position()+" goal="+walkGoal+" actorTicks="+walker.tickCount+" trace="+walkTrace);
                 if(walker.onGround()&&walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkGoal))<2.25&&walker.getY()>=walkGoal.getY()-.1){
+                    if(walkLeg==-1){
+                        var entry=new java.util.LinkedHashMap<String,Object>();
+                        entry.put("name","native_villager_reaches_original_door_from_native_road_"+ARCHITECTURE.get(architectureVariant));
+                        entry.put("actor_uuid",walker.getUUID().toString());entry.put("server_ticks",walkTicks);entry.put("actor_ticks",walker.tickCount);
+                        entry.put("start",List.of(walkStart.x,walkStart.y,walkStart.z));entry.put("end",List.of(walker.getX(),walker.getY(),walker.getZ()));
+                        entry.put("door",List.of(streetDoor.getX(),streetDoor.getY(),streetDoor.getZ()));entry.put("goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()));
+                        var sourceAt=BlockPos.containing(walkStart);var sourceLot=provider.peekLot(city,new ChunkPos(sourceAt)).orElseThrow();
+                        String sourceBlock=BuiltInRegistries.BLOCK.getKey(city.getBlockState(sourceAt.below()).getBlock()).toString();
+                        require(sourceLot.road()&&sourceBlock.equals("roads:asphalt"),"The original physical street source changed during the visit");
+                        entry.put("path",streetPath);entry.put("start_road_block",sourceBlock);entry.put("native_road_lot",sourceLot.road());entry.put("native_road_id",sourceLot.id());
+                        entry.put("door_block",BuiltInRegistries.BLOCK.getKey(city.getBlockState(streetDoor).getBlock()).toString());
+                        entry.put("no_ai",walker.isNoAi());entry.put("no_gravity",walker.isNoGravity());entry.put("on_ground",walker.onGround());CHECKS.add(entry);
+                        startArchitecturePath();report("running",null);return;
+                    }
                     if(walkLeg==0){landingArrival=walker.position();landingOnGround=walker.onGround();startRoomPath();walkLeg=1;report("running",null);return;}
                     require(walker.tickCount>=10&&walker.position().distanceToSqr(walkStart)>=25,"Actual native body movement/ticks are required");
-                    CHECKS.add(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"native_visitor",Map.of("profession",BuiltInRegistries.VILLAGER_PROFESSION.getKey(walker.getVillagerData().getProfession()).toString(),"adult",!walker.isBaby()),"landing_on_ground",landingOnGround,"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
+                    var completed=new java.util.LinkedHashMap<String,Object>(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"native_visitor",Map.of("profession",BuiltInRegistries.VILLAGER_PROFESSION.getKey(walker.getVillagerData().getProfession()).toString(),"adult",!walker.isBaby()),"landing_on_ground",landingOnGround,"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
+                    completed.put("actor_uuid",walker.getUUID().toString());CHECKS.add(completed);
                     clearArchitectureWalk();
                     if(++architectureVariant<ARCHITECTURE.size()){
                         pending=findOriginalArchitecture();phase=3;report("running",null);
@@ -185,7 +203,12 @@ public final class CityProviderNativeProbe {
         walker=net.minecraft.world.entity.EntityType.VILLAGER.create(city);require(walker!=null,"Actual native villager factory is unavailable");
         for(var door:doors){
             var facing=city.getBlockState(door).getValue(net.minecraft.world.level.block.DoorBlock.FACING);
-            var start=door.relative(facing,2);if(!clearStanding(start))continue;
+            var start=STREET_ACCESS?nativeRoadStart(door,lot.chunk()):door.relative(facing,2);
+            if(start==null||!clearStanding(start))continue;
+            if(STREET_ACCESS){
+                require(city.getBlockState(start.below()).is(net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("roads","asphalt"))),"The actual start is no longer native Roads asphalt");
+                streetDoor=door;
+            }
             architectureObserver=TestHunters.observerInLevel(city,start);
             walker.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(start));
             walker.finalizeSpawn(city,city.getCurrentDifficultyAt(start),net.minecraft.world.entity.MobSpawnType.COMMAND,null);walker.setPersistenceRequired();
@@ -233,6 +256,29 @@ public final class CityProviderNativeProbe {
             lastWalkInputTick=walkTicks;
         }
     }
+    /** Read only the fixture's already FULL native chunks; metadata alone cannot supply pavement. */
+    private static BlockPos nativeRoadStart(BlockPos door,ChunkPos center){
+        var positions=new ArrayList<BlockPos>();
+        for(int cz=center.z-1;cz<=center.z+1;cz++)for(int cx=center.x-1;cx<=center.x+1;cx++){
+            var chunk=new ChunkPos(cx,cz);require(city.hasChunk(cx,cz),"The bounded access footprint must already be loaded");
+            if(!provider.peekLot(city,chunk).map(CityGenerationProvider.Lot::road).orElse(false))continue;
+            for(int z=chunk.getMinBlockZ();z<=chunk.getMaxBlockZ();z++)for(int x=chunk.getMinBlockX();x<=chunk.getMaxBlockX();x++){
+                var stand=new BlockPos(x,city.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z),z);
+                double horizontal=(double)(x-door.getX())*(x-door.getX())+(double)(z-door.getZ())*(z-door.getZ());
+                if(horizontal<64||horizontal>24*24||!clearStanding(stand))continue;
+                if(BuiltInRegistries.BLOCK.getKey(city.getBlockState(stand.below()).getBlock()).toString().equals("roads:asphalt"))positions.add(stand);
+            }
+        }
+        return positions.stream().min(java.util.Comparator.comparingDouble(door::distSqr)).orElse(null);
+    }
+    private static void startStreetPath(){
+        var facing=city.getBlockState(streetDoor).getValue(net.minecraft.world.level.block.DoorBlock.FACING);
+        var inside=streetDoor.relative(facing.getOpposite());
+        require(clearStanding(inside),"Original entrance must have real inside support and headroom");
+        var path=exactNativePath(inside);
+        require(path!=null&&path.getNodeCount()>=8,"No exact native path from the actual road to the original entrance");
+        streetPath=pathNodes(path);issueNativeWalk(inside,path);walkLeg=-1;
+    }
     private static void startArchitecturePath(){
         int upperY=walkCandidates.stream().mapToInt(BlockPos::getY).min().orElseThrow();
         for(var stair:observedSteps){
@@ -267,7 +313,7 @@ public final class CityProviderNativeProbe {
         if(walker!=null){walker.discard();walker=null;}
         if(architectureObserver!=null){architectureObserver.close();architectureObserver=null;}
         if(city!=null)for(var chunk:architectureTickets)city.setChunkForced(chunk.x,chunk.z,false);
-        architectureTickets.clear();
+        architectureTickets.clear();streetDoor=null;streetPath=List.of();
     }
     private static void finish(Throwable failure){
         finished=true;clearArchitectureWalk();
@@ -279,7 +325,7 @@ public final class CityProviderNativeProbe {
     }
     private static void report(String status,Throwable failure){
         try{
-            var data=new java.util.LinkedHashMap<String,Object>();data.put("schema",1);data.put("status",status);data.put("scope","native provider component only; not whole-city/NPC/transport/performance acceptance");
+            var data=new java.util.LinkedHashMap<String,Object>();data.put("schema",1);data.put("status",status);data.put("street_access_mode",STREET_ACCESS);data.put("scope","native provider component only; not whole-city/NPC/transport/performance acceptance");
             data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("updated_utc",Instant.now().toString());data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);data.put("checks",List.copyOf(CHECKS));
             if(architectureObservation!=null)data.put("architecture_observation",architectureObservation);
             if(failure!=null)data.put("error",failure.toString());

@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_concrete_journey_tree_proof",
+  "pass": true,
+  "checks": 24730,
+  "commits": {
+    "base": {
+      "sha": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+      "ordered_parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    "candidate": {
+      "sha": "286959d27d47b25adcb912190cd5af2ab163de9c",
+      "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+      "ordered_parents": [
+        "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    }
+  },
+  "base": {
+    "leaves": 7504,
+    "directories": 941,
+    "root": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "tuples": {
+      "size_bytes": 1225438,
+      "sha256": "a371be0bd077f80858be0fc061b6bae95c464e5ab67381e12671770b5a47c52f",
+      "git_blob": "a493c369e632a5224c4c36313ff773aac92665bd"
+    },
+    "directory_hashes": {
+      "size_bytes": 91967,
+      "sha256": "5a80393abf28e3740191624ca5f6557f97b4e8b12de6179e52409b4b0550b39b",
+      "git_blob": "810bc4e8d391f824b98bfde1cf80d4442798c169"
+    }
+  },
+  "candidate": {
+    "leaves": 7512,
+    "directories": 941,
+    "root": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+    "tuples": {
+      "size_bytes": 1226897,
+      "sha256": "a52a7bb27d2788e8aa2105f55ec9839007201677b1509cf882cd6ea8a917b813",
+      "git_blob": "04e60d18de469a6f30b0c094da3fb33e93116f50"
+    },
+    "directory_hashes": {
+      "size_bytes": 91967,
+      "sha256": "b4c32ce60b9b4194f54faeff7b28e0404d412c18fc578786fa8b718a97b3a275",
+      "git_blob": "eb77c366a74cc3b23b53b482468a5a7a6bf7017c"
+    }
+  },
+  "preserved_leaves": 7502,
+  "additions": [
+    {
+      "path": ".github/workflows/phase6-journey-movement-chunk-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "443934e26d808d38acad2ffee19af0c683856d68"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e4ffb586fa52cd987bf8ef0c918957eeec6984"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8921f0c7e015d27d747836f179f98815dfe116da"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82e0a5fe82d6b9d38091b5b1d04aefb65fe6548e"
+    }
+  ],
+  "replacements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f314147760e6c2dace66646de329a5962b8b41d1"
+    }
+  ],
+  "removals": [],
+  "protected_categories": {
+    "production_main": 2654,
+    "original_workflows": 19,
+    "game_test": 308,
+    "evidence": 2910
+  },
+  "full_api_and_plan_leaf_tuple_comparison": true,
+  "all_directory_hashes_and_root_reencoded": true,
+  "ordered_parent_check": true,
+  "source_identity_only": true,
+  "runtime_acceptance": false,
+  "plan_identity": {
+    "size_bytes": 3281953,
+    "sha256": "5a42fc29d06215377ea58e25128be86e06ffef0fde4f70c5f3dbb183a04043d4",
+    "git_blob": "62b5e3f7f53e6646b454e062b200a06961421359"
+  },
+  "digest_note": "Tuple/directory JSON identities are computed comparison fingerprints, not separately uploaded blobs. Full verified plan plus immutable Git tree endpoints reproduce them."
+}

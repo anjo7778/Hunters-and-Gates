@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "windows_local_core_collection_pending",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-npc-local-collection-20261205",
+  "workflow_path": ".github/workflows/phase6-windows-npc-local-collection.yml",
+  "sole_parent": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "source_tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "workflow": {
+    "size_bytes": 8939,
+    "sha256": "1d30a6c6f2953cd5106e058ea939edbd504a9d25937f0a6842c31e07d70c99ce",
+    "git_blob": "7028bcf94a9869d4038f13aae814b3bf8a55917a"
+  },
+  "wrapper_derivation": "21ac940bbd34447b394e83bc220ecdc23f78b1c2",
+  "wrapper_proof": "8789ef88550aeb7dd30603438e1bd077b76f7a3e",
+  "source_manifest": "70fa29f5e62f4a55d1db91d2d97df51357d8050d",
+  "source_map": "c5b91091ea6c3c24f320facf2b5ccc0e66c66b14",
+  "source_peer": "aa56fe056c90ccbe04f99b88a2a3e52184ca91ee",
+  "wrapper_peer": "ad8c7cb38b3463dde5f2bddec514afc52d819835",
+  "candidate_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+  "candidate_tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+  "run_id": null,
+  "job_id": null,
+  "original_log_budget": 1,
+  "original_log_owner": "/root",
+  "original_zip_budget": 0,
+  "purpose": "Qualify the exact original native Windows job after the narrow original local-collection eligibility correction. Every original acceptance/custody/bound remains authoritative.",
+  "root_source_binding": "057fa92617c6c9dda5d0e379448eb9ec494fd884",
+  "full_plan": {
+    "size_bytes": 3284124,
+    "sha256": "4a47728e20cf5481a99f8ddce3bf18e4223ad39698b00213af3a347a8fd57af3",
+    "git_blob": "206472f3afc3c6366c9a5184d5bd536c0bf2769f"
+  },
+  "root_tree_proof": "aa8edeb223e1db4ffc4c6c0f8425f11275bcb4dd",
+  "concrete_peer": "14824b3f376b2410da354cbbe33450af68834c26",
+  "concrete_proof": "d2f6dceaa53bb0b8e4d795328c04f42dcf4e2ddb"
+}

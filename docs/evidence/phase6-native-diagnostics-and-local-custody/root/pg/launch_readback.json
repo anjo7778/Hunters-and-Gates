@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "npc_pickup_custody_validation_launch_readback",
+  "branch": "diagnostic/phase6-windows-npc-pickup-custody-20261205",
+  "commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "ordered_parents": [
+    "67576bde56cdad99d6653fc2a381e1e422b69bcf"
+  ],
+  "filled_contract": "dbda32a85367d1ee8cb329ab9991da1ef9897281",
+  "launch_intent": "2d91b97d8ec31040691f9f21097e4e73ca4bbd3f",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-windows-npc-pickup-custody-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtd2luZG93cy1ucGMtcGlja3VwLWN1c3RvZHktMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-windows-npc-pickup-custody-20261205",
+    "object": {
+      "sha": "379136595719dfe7a8f5618135f852f9fe4f321e",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/379136595719dfe7a8f5618135f852f9fe4f321e"
+    }
+  },
+  "exact_ref_readback": true,
+  "registration_pending": true
+}

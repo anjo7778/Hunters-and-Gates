@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "root_full_actual_windows_local_collection_tree_proof",
+  "plan": {
+    "size_bytes": 3284124,
+    "sha256": "4a47728e20cf5481a99f8ddce3bf18e4223ad39698b00213af3a347a8fd57af3",
+    "git_blob": "206472f3afc3c6366c9a5184d5bd536c0bf2769f"
+  },
+  "base_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "base_tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "candidate_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+  "candidate_tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+  "ordered_parents": [
+    "379136595719dfe7a8f5618135f852f9fe4f321e"
+  ],
+  "actual_baseline_leaves": 7517,
+  "actual_candidate_leaves": 7518,
+  "preserved_leaves": 7515,
+  "replacements": 2,
+  "additions": 1,
+  "deletions": 0,
+  "baseline_directories_including_root": 941,
+  "candidate_directories_including_root": 941,
+  "actual_all_leaf_tuples_exact": true,
+  "actual_all_directory_hashes_exact": true,
+  "actual_root_recomputed_exact": true,
+  "source_peer": {
+    "size_bytes": 7625,
+    "sha256": "91d87c53565730f58ede1bc457fe51386e5e326aa999d20dc1c77f8cc0db70aa",
+    "git_blob": "aa56fe056c90ccbe04f99b88a2a3e52184ca91ee"
+  },
+  "wrapper_peer": {
+    "size_bytes": 3774,
+    "sha256": "7ef44580844b4564c22621c5797549aa6b269d2fd4230fa64b0dd69512fb3eec",
+    "git_blob": "ad8c7cb38b3463dde5f2bddec514afc52d819835"
+  },
+  "native_qualification": false,
+  "ref_actions": false
+}

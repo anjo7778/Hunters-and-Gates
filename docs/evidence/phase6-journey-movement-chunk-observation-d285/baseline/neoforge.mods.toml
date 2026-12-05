@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="huntersgates_client_test"
+version="${version}"
+displayName="Hunters and Gates Rendered Client Tests"
+description='''Development-only client verification. Excluded from the production addon JAR.'''
+
+[[mixins]]
+config="huntersgates.client_test.society.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.city.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.modern_cost.mixins.json"
+
+[[dependencies.huntersgates_client_test]]
+modId="huntersgates"
+type="required"
+versionRange="[0.2.0-alpha.1,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[mixins]]
+config="huntersgates.client_test.sls.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.sans.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.rail_protocol_observation.mixins.json"
+requiredMods=["mtr"]

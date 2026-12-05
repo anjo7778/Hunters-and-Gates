@@ -1,0 +1,4020 @@
+{
+  "schema": 1,
+  "kind": "npc_original_pickup_guard_static_author_proof",
+  "status": "passed",
+  "base_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "base_tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "source_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "action": "replace",
+      "baseline": {
+        "size_bytes": 22626,
+        "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+        "git_blob": "5417125541833abf18c2217062576a75a232580b"
+      },
+      "candidate": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      },
+      "edits": 2
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "action": "replace",
+      "baseline": {
+        "size_bytes": 33630,
+        "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+        "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+      },
+      "candidate": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "edits": 6
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "action": "replace",
+      "baseline": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      },
+      "candidate": {
+        "size_bytes": 1435,
+        "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+        "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8"
+      },
+      "edits": 1
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "action": "replace",
+      "baseline": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      },
+      "candidate": {
+        "size_bytes": 415,
+        "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+        "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8"
+      },
+      "edits": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "action": "add",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 1248,
+        "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+        "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+      },
+      "edits": 1
+    }
+  ],
+  "counts": {
+    "indexed_spans": 11,
+    "unified_hunks": 10,
+    "production_static_methods_preserved": 15,
+    "helper_static_methods_checked": 33,
+    "helper_static_methods_byte_exact": 31,
+    "helper_methods_with_only_passive_addition": 2
+  },
+  "protected_methods": [
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "authorize",
+      "bytes": 3321,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "npcParty",
+      "bytes": 1552,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "nativeHelpersSpawned",
+      "bytes": 1107,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "members",
+      "bytes": 453,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "gateMatches",
+      "bytes": 984,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "sessionParty",
+      "bytes": 3304,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "one",
+      "bytes": 302,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "nativePartyEntityLeft",
+      "bytes": 645,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "nativePartyLogout",
+      "bytes": 242,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "beforeDeath",
+      "bytes": 358,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "drops",
+      "bytes": 2988,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "addDrop",
+      "bytes": 283,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "npcCoreOwner",
+      "bytes": 1176,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "npcTick",
+      "bytes": 313,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "name": "authentic",
+      "bytes": 705,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "arm",
+      "bytes": 1244,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "begin",
+      "bytes": 1157,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "end",
+      "bytes": 836,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "observe",
+      "bytes": 231,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "fact",
+      "bytes": 297,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "result",
+      "bytes": 283,
+      "restored_passive_addition": true
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "discovery",
+      "bytes": 320,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "profile",
+      "bytes": 412,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "commerce",
+      "bytes": 401,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "target",
+      "bytes": 274,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "targetAlive",
+      "bytes": 203,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "captureFirstLiveTarget",
+      "bytes": 3385,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "beginTargetAssignment",
+      "bytes": 1241,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "endTargetAssignment",
+      "bytes": 507,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "coordinate",
+      "bytes": 96,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "bounded",
+      "bytes": 118,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "reportFirstLiveTarget",
+      "bytes": 1902,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "query",
+      "bytes": 520,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "enterCollect",
+      "bytes": 433,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "enterOwner",
+      "bytes": 463,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "leave",
+      "bytes": 265,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "owner",
+      "bytes": 108,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "party",
+      "bytes": 237,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "loaded",
+      "bytes": 450,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "finish",
+      "bytes": 2192,
+      "restored_passive_addition": true
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "close",
+      "bytes": 468,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "armDropObservation",
+      "bytes": 1997,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "unregisterDropListeners",
+      "bytes": 476,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "observeDropEvent",
+      "bytes": 4188,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "dropRows",
+      "bytes": 463,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "finishDropObservation",
+      "bytes": 2643,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "closeDropObservation",
+      "bytes": 744,
+      "restored_passive_addition": false
+    },
+    {
+      "file": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "name": "position",
+      "bytes": 107,
+      "restored_passive_addition": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "patch_final_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_file_header",
+      "passed": true
+    },
+    {
+      "name": "patch_old_header",
+      "passed": true
+    },
+    {
+      "name": "patch_new_header",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "patch_file_header",
+      "passed": true
+    },
+    {
+      "name": "patch_old_header",
+      "passed": true
+    },
+    {
+      "name": "patch_new_header",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "patch_file_header",
+      "passed": true
+    },
+    {
+      "name": "patch_old_header",
+      "passed": true
+    },
+    {
+      "name": "patch_new_header",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "patch_file_header",
+      "passed": true
+    },
+    {
+      "name": "patch_old_header",
+      "passed": true
+    },
+    {
+      "name": "patch_new_header",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "patch_file_header",
+      "passed": true
+    },
+    {
+      "name": "patch_old_header",
+      "passed": true
+    },
+    {
+      "name": "patch_new_header",
+      "passed": true
+    },
+    {
+      "name": "patch_hunk_header",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_line_prefix",
+      "passed": true
+    },
+    {
+      "name": "patch_old_count",
+      "passed": true
+    },
+    {
+      "name": "patch_new_count",
+      "passed": true
+    },
+    {
+      "name": "base_tree",
+      "passed": true
+    },
+    {
+      "name": "manifest_ready_false",
+      "passed": true
+    },
+    {
+      "name": "five_complete_files",
+      "passed": true
+    },
+    {
+      "name": "file_path:0",
+      "passed": true
+    },
+    {
+      "name": "baseline_identity:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 22626,
+        "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+        "git_blob": "5417125541833abf18c2217062576a75a232580b"
+      }
+    },
+    {
+      "name": "candidate_identity:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      }
+    },
+    {
+      "name": "manifest_file_binding:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "actual_parent_leaf:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_forward:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_reverse:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "full_unified_forward:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "full_unified_reverse:addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "passed": true
+    },
+    {
+      "name": "file_path:1",
+      "passed": true
+    },
+    {
+      "name": "baseline_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 33630,
+        "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+        "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+      }
+    },
+    {
+      "name": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      }
+    },
+    {
+      "name": "manifest_file_binding:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "actual_parent_leaf:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "full_unified_forward:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "full_unified_reverse:addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "passed": true
+    },
+    {
+      "name": "file_path:2",
+      "passed": true
+    },
+    {
+      "name": "baseline_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      }
+    },
+    {
+      "name": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 1435,
+        "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+        "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8"
+      }
+    },
+    {
+      "name": "manifest_file_binding:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "actual_parent_leaf:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "full_unified_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "full_unified_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "passed": true
+    },
+    {
+      "name": "file_path:3",
+      "passed": true
+    },
+    {
+      "name": "baseline_identity:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true,
+      "detail": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      }
+    },
+    {
+      "name": "candidate_identity:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true,
+      "detail": {
+        "size_bytes": 415,
+        "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+        "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8"
+      }
+    },
+    {
+      "name": "manifest_file_binding:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "actual_parent_leaf:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_forward:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_reverse:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "full_unified_forward:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "full_unified_reverse:addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "passed": true
+    },
+    {
+      "name": "file_path:4",
+      "passed": true
+    },
+    {
+      "name": "baseline_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "name": "candidate_identity:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 1248,
+        "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+        "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+      }
+    },
+    {
+      "name": "manifest_file_binding:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "actual_parent_leaf:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_before:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "indexed_exact_after:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "full_indexed_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "full_unified_forward:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "patch_source_lf",
+      "passed": true
+    },
+    {
+      "name": "patch_position",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "patch_exact_line",
+      "passed": true
+    },
+    {
+      "name": "full_unified_reverse:addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "passed": true
+    },
+    {
+      "name": "eleven_spans",
+      "passed": true
+    },
+    {
+      "name": "ten_hunks",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:authorize",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:npcParty",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:nativeHelpersSpawned",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:members",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:gateMatches",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:sessionParty",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:one",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:nativePartyEntityLeft",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:nativePartyLogout",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:beforeDeath",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:drops",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:addDrop",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:npcCoreOwner",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:npcTick",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:authentic",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:authorize",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:npcParty",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:nativeHelpersSpawned",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:members",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:gateMatches",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:sessionParty",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:one",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:nativePartyEntityLeft",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:nativePartyLogout",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:beforeDeath",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:drops",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:addDrop",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:npcCoreOwner",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:originalNpcCorePickup",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:reservedNpcOriginal",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:npcTick",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:authentic",
+      "passed": true
+    },
+    {
+      "name": "unique_method:authorize",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:authorize",
+      "passed": true
+    },
+    {
+      "name": "unique_method:npcParty",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:npcParty",
+      "passed": true
+    },
+    {
+      "name": "unique_method:nativeHelpersSpawned",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:nativeHelpersSpawned",
+      "passed": true
+    },
+    {
+      "name": "unique_method:members",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:members",
+      "passed": true
+    },
+    {
+      "name": "unique_method:gateMatches",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:gateMatches",
+      "passed": true
+    },
+    {
+      "name": "unique_method:sessionParty",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:sessionParty",
+      "passed": true
+    },
+    {
+      "name": "unique_method:one",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:one",
+      "passed": true
+    },
+    {
+      "name": "unique_method:nativePartyEntityLeft",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:nativePartyEntityLeft",
+      "passed": true
+    },
+    {
+      "name": "unique_method:nativePartyLogout",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:nativePartyLogout",
+      "passed": true
+    },
+    {
+      "name": "unique_method:beforeDeath",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:beforeDeath",
+      "passed": true
+    },
+    {
+      "name": "unique_method:drops",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:drops",
+      "passed": true
+    },
+    {
+      "name": "unique_method:addDrop",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:addDrop",
+      "passed": true
+    },
+    {
+      "name": "unique_method:npcCoreOwner",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:npcCoreOwner",
+      "passed": true
+    },
+    {
+      "name": "unique_method:npcTick",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:npcTick",
+      "passed": true
+    },
+    {
+      "name": "unique_method:authentic",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:authentic",
+      "passed": true
+    },
+    {
+      "name": "old_method_count:0",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:arm",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:begin",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:end",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:observe",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:fact",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:result",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:discovery",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:profile",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:commerce",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:target",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:targetAlive",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:captureFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:beginTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:endTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:coordinate",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:bounded",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:reportFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:query",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:enterCollect",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:enterOwner",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:leave",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:owner",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:party",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:loaded",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:finish",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:close",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:armDropObservation",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:unregisterDropListeners",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:observeDropEvent",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:dropRows",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:finishDropObservation",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:closeDropObservation",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:position",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:arm",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:begin",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:end",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:observe",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:fact",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:result",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:discovery",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:profile",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:commerce",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:target",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:targetAlive",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:captureFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:beginTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:endTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:coordinate",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:bounded",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:reportFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:query",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:enterCollect",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:enterOwner",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:leave",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:owner",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:party",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:loaded",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:finish",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:close",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:armDropObservation",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:unregisterDropListeners",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:observeDropEvent",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:dropRows",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:pickupPreReturned",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:rememberOriginalCollection",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:finishPickupVerdicts",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:finishDropObservation",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:closeDropObservation",
+      "passed": true
+    },
+    {
+      "name": "method_balanced:position",
+      "passed": true
+    },
+    {
+      "name": "unique_method:arm",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:arm",
+      "passed": true
+    },
+    {
+      "name": "unique_method:begin",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:begin",
+      "passed": true
+    },
+    {
+      "name": "unique_method:end",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:end",
+      "passed": true
+    },
+    {
+      "name": "unique_method:observe",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:observe",
+      "passed": true
+    },
+    {
+      "name": "unique_method:fact",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:fact",
+      "passed": true
+    },
+    {
+      "name": "unique_method:result",
+      "passed": true
+    },
+    {
+      "name": "one_passive_method_edit:result",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:result",
+      "passed": true
+    },
+    {
+      "name": "unique_method:discovery",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:discovery",
+      "passed": true
+    },
+    {
+      "name": "unique_method:profile",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:profile",
+      "passed": true
+    },
+    {
+      "name": "unique_method:commerce",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:commerce",
+      "passed": true
+    },
+    {
+      "name": "unique_method:target",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:target",
+      "passed": true
+    },
+    {
+      "name": "unique_method:targetAlive",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:targetAlive",
+      "passed": true
+    },
+    {
+      "name": "unique_method:captureFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:captureFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "unique_method:beginTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:beginTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "unique_method:endTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:endTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "unique_method:coordinate",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:coordinate",
+      "passed": true
+    },
+    {
+      "name": "unique_method:bounded",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:bounded",
+      "passed": true
+    },
+    {
+      "name": "unique_method:reportFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:reportFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "unique_method:query",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:query",
+      "passed": true
+    },
+    {
+      "name": "unique_method:enterCollect",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:enterCollect",
+      "passed": true
+    },
+    {
+      "name": "unique_method:enterOwner",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:enterOwner",
+      "passed": true
+    },
+    {
+      "name": "unique_method:leave",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:leave",
+      "passed": true
+    },
+    {
+      "name": "unique_method:owner",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:owner",
+      "passed": true
+    },
+    {
+      "name": "unique_method:party",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:party",
+      "passed": true
+    },
+    {
+      "name": "unique_method:loaded",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:loaded",
+      "passed": true
+    },
+    {
+      "name": "unique_method:finish",
+      "passed": true
+    },
+    {
+      "name": "one_passive_method_edit:finish",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:finish",
+      "passed": true
+    },
+    {
+      "name": "unique_method:close",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:close",
+      "passed": true
+    },
+    {
+      "name": "unique_method:armDropObservation",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:armDropObservation",
+      "passed": true
+    },
+    {
+      "name": "unique_method:unregisterDropListeners",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:unregisterDropListeners",
+      "passed": true
+    },
+    {
+      "name": "unique_method:observeDropEvent",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:observeDropEvent",
+      "passed": true
+    },
+    {
+      "name": "unique_method:dropRows",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:dropRows",
+      "passed": true
+    },
+    {
+      "name": "unique_method:finishDropObservation",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:finishDropObservation",
+      "passed": true
+    },
+    {
+      "name": "unique_method:closeDropObservation",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:closeDropObservation",
+      "passed": true
+    },
+    {
+      "name": "unique_method:position",
+      "passed": true
+    },
+    {
+      "name": "protected_complete_method:position",
+      "passed": true
+    },
+    {
+      "name": "old_method_count:1",
+      "passed": true
+    },
+    {
+      "name": "production_only_false",
+      "passed": true
+    },
+    {
+      "name": "production_full_owner",
+      "passed": true
+    },
+    {
+      "name": "production_live_exact_item",
+      "passed": true
+    },
+    {
+      "name": "production_healthy_unissued",
+      "passed": true
+    },
+    {
+      "name": "production_count_and_authentic",
+      "passed": true
+    },
+    {
+      "name": "no_new_physical_mutator",
+      "passed": true
+    },
+    {
+      "name": "mixin_exact_static_descriptor",
+      "passed": true
+    },
+    {
+      "name": "mixin_passive_return",
+      "passed": true
+    },
+    {
+      "name": "config_new_mixin",
+      "passed": true
+    },
+    {
+      "name": "plugin_gate_retained",
+      "passed": true
+    },
+    {
+      "name": "verdict_scoped_to_original_refs",
+      "passed": true
+    },
+    {
+      "name": "verdict_after_listener_result",
+      "passed": true
+    },
+    {
+      "name": "no_verdict_acceptance",
+      "passed": true
+    },
+    {
+      "name": "verdict_caps",
+      "passed": true
+    },
+    {
+      "name": "actual_success_capture",
+      "passed": true
+    },
+    {
+      "name": "unchanged_registration",
+      "passed": true
+    },
+    {
+      "name": "registration_identity",
+      "passed": true,
+      "detail": {
+        "size_bytes": 7448,
+        "sha256": "92dee2aa5478cce5f98a50e561792d66d6e5dd9f79a0ff2e52e070d7ee3dc611",
+        "git_blob": "0dc4a2447c1f69665e3da9f78dcb0678b0c5a935"
+      }
+    },
+    {
+      "name": "registration_parent_leaf",
+      "passed": true
+    },
+    {
+      "name": "preserved_dependency:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 85947,
+        "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+        "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+      }
+    },
+    {
+      "name": "dependency_parent_leaf:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "dependency_not_changed:addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "passed": true
+    },
+    {
+      "name": "preserved_dependency:addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "passed": true,
+      "detail": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      }
+    },
+    {
+      "name": "dependency_parent_leaf:addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "passed": true
+    },
+    {
+      "name": "dependency_not_changed:addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "passed": true
+    },
+    {
+      "name": "preserved_dependency:addon/build.gradle",
+      "passed": true,
+      "detail": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      }
+    },
+    {
+      "name": "dependency_parent_leaf:addon/build.gradle",
+      "passed": true
+    },
+    {
+      "name": "dependency_not_changed:addon/build.gradle",
+      "passed": true
+    },
+    {
+      "name": "preserved_dependency:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "passed": true,
+      "detail": {
+        "size_bytes": 1166,
+        "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+        "git_blob": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+      }
+    },
+    {
+      "name": "dependency_parent_leaf:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "passed": true
+    },
+    {
+      "name": "dependency_not_changed:addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "passed": true
+    },
+    {
+      "name": "api_identity:api_pickup",
+      "passed": true,
+      "detail": {
+        "size_bytes": 4016,
+        "sha256": "cab9c5c58a63f07e3fed7e69321fb113eebffa817d39f4075c19149ca86eaa1f",
+        "git_blob": "70c69ac5a34f132214b5bf6fefd389af4f8f7629"
+      }
+    },
+    {
+      "name": "api_identity:api_hooks",
+      "passed": true,
+      "detail": {
+        "size_bytes": 59299,
+        "sha256": "83f577d8c146b0bb80e359054cc490829b3664ffbaf3b61a2cb141c6d2cc61ff",
+        "git_blob": "c0202f84b30303c24e14d41eeebb5f0161c31552"
+      }
+    },
+    {
+      "name": "api_identity:api_item_patch",
+      "passed": true,
+      "detail": {
+        "size_bytes": 6507,
+        "sha256": "6c48c1cacf8fa9b7afcb61f8b541782a6a5d0b48a4d32ae2868f1e2fe637e489",
+        "git_blob": "71d2564a7f6dd67dea58bdc981b3ad1658bee539"
+      }
+    },
+    {
+      "name": "public_static_api_exact",
+      "passed": true
+    },
+    {
+      "name": "native_false_return_patch",
+      "passed": true
+    },
+    {
+      "name": "projection_identity",
+      "passed": true,
+      "detail": {
+        "size_bytes": 2988,
+        "sha256": "3019d8b9034da15624c4490cdc153dad55bd22f85d51567cad44b5b7e4de23f6",
+        "git_blob": "107ab196e3ef443bdb9d7a0233cd706281ca9af5"
+      }
+    },
+    {
+      "name": "projection_only",
+      "passed": true
+    },
+    {
+      "name": "projection_encoding_bound",
+      "passed": true
+    }
+  ],
+  "scope": "Pure V8 complete-source/derivation/API text checks and encoding projection only. No JVM, compilation, Mixin application, hosted log parser, native behavior or original endpoint. Full candidate-tree/ref/acceptance remains separate."
+}

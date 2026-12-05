@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "fresh_terminal_modern_async_complete_tree_binding",
+  "commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "all_7514_leaf_tuples_exact": true,
+  "all_941_directory_hashes_exact": true,
+  "root_recomputed_exact": true,
+  "full_plan": {
+    "size_bytes": 3282925,
+    "sha256": "7f01a21e1b248aaf627224a114f9e4513e150a82e6c223065fec89c4f07b6d1a",
+    "git_blob": "f494dee3db2bc3f77d910ac9838a135ca8d8d2ab"
+  },
+  "root_composition_proof": "7e430a3bb3f7801b9dd1b6daf1c332c5f0a9f3a4",
+  "independent_composition_peer": "b59dd67e8569330d27a6343390ccba9d563eae40",
+  "scope": "Fresh complete actual tree compared with the frozen full composition; no runtime inference."
+}

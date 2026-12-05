@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "single_original_windows_local_collection_log_intent",
+  "owner": "/root",
+  "job_id": 145548470777,
+  "run_id": 47480017459,
+  "attempt": 1,
+  "event": "push",
+  "commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+  "tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+  "ordered_parents": [
+    "379136595719dfe7a8f5618135f852f9fe4f321e"
+  ],
+  "terminal": "ef88389f886eaec1e7ce1c49ae1c0b21038cc7c7",
+  "registration": "a36b847dd245aed1655d72e673895bdb46a9ad33",
+  "maximum": 1,
+  "requests_before": 0,
+  "complete_save_required_before_analysis": true,
+  "no_retry_or_alternate_original": true
+}

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "root_npc_original_pickup_custody_source_review",
+  "source_manifest": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f",
+  "source_map": "176c72f97aee8d2c61e850916ae3fe0a46a850af",
+  "reversals": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "baseline": {
+        "size_bytes": 22626,
+        "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+        "git_blob": "5417125541833abf18c2217062576a75a232580b"
+      },
+      "candidate": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      },
+      "indexed_spans": 2,
+      "whole_forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "baseline": {
+        "size_bytes": 33630,
+        "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+        "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+      },
+      "candidate": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "indexed_spans": 6,
+      "whole_forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "baseline": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      },
+      "candidate": {
+        "size_bytes": 1435,
+        "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+        "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8"
+      },
+      "indexed_spans": 1,
+      "whole_forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "baseline": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      },
+      "candidate": {
+        "size_bytes": 415,
+        "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+        "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8"
+      },
+      "indexed_spans": 1,
+      "whole_forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 1248,
+        "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+        "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+      },
+      "indexed_spans": 1,
+      "whole_forward_reverse_exact": true
+    }
+  ],
+  "explicit_existing_policy": "2c7e6f8a5403e13eeb5ecff3491d97daf7dccb85",
+  "official_public_pickup_event": "70c69ac5a34f132214b5bf6fefd389af4f8f7629",
+  "reviewed_points": [
+    "ServerPlayer actual logicalserver thread/samelevel/exactloadedoriginalitem checks; authentic onecountcore/healthyunissuedcurrentdiscovery.",
+    "Original NPC proofbody islookuphint only; entire npcCoreOwner validates privateadmission/currentbody/profile/party and seven original identities.",
+    "OnlyPre.FALSE. No TRUE, stack/inventory/owner/target/delay/cadence/geometry/clock mutation. Playerfirst and issuedrelic routes outsidepredicate.",
+    "Original productionmethods and allfixtureacceptance unchanged. Existing npcParty mayrevoke staleprivateadmission; no newauthority.",
+    "Passive testonlyEventHooksRETURN captures eventpoint after synchronous listenerdispatch, not proof that no laterinjector couldmodify.",
+    "FirstpostdelayFALSE among first64matchingreturns; capincludesdelay/nonFALSE and explicitomissions/none. Onebounded8frame/128charstack and4KiB/512lineactualserializationguards.",
+    "Existingnatural collect-return observation rememberssameoriginaltrue only; actual inventory/ownedlot assertions remainauthoritative.",
+    "Sameexistingoptinplugin/config; no new flags/inducedattempt or waits. ActualcompileMixinapplication and deniedattemptthenpositivecollection unobserved."
+  ],
+  "limits": [
+    "Private-session-loss physicalpolicy remainsoutside; no fallbackclassifies absentwitnessasplayerfirst.",
+    "Eventpoint witness alone doesnotclaim unmodifiablefinalpickupdecision.",
+    "Guard efficacy and sequence mustbeobserved inoriginalfullWindowsjob; sourceproof isnativeacceptancefalse."
+  ]
+}

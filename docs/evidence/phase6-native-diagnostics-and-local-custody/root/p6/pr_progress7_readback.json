@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "pr": 206,
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "updated_at": "2026-12-05T04:37:35Z",
+  "body": {
+    "size_bytes": 20158,
+    "sha256": "a7c3a291520c122184fb2ec74dabae163d53768ec42a4da374ebee1fc1408ed6",
+    "git_blob": "cad2a3b52ad227d6919a31cfe32f3ccffae4c7e0"
+  },
+  "complete_body_exact": true,
+  "protected_suffix_chars": 13217,
+  "protected_original_submission_chars": 6179,
+  "prior_progress6_retained_as_superseded": "a535092ff6e5ff128fa415e0514612349c44031e"
+}

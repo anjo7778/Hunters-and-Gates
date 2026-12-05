@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_concrete_windows_local_collection_tree_proof",
+  "status": "clear",
+  "passed": true,
+  "checks": 41422,
+  "commits": {
+    "base": {
+      "sha": "379136595719dfe7a8f5618135f852f9fe4f321e",
+      "tree": "61d805185feddaf55d2967045067ee837c5722a0",
+      "ordered_parents": [
+        "67576bde56cdad99d6653fc2a381e1e422b69bcf"
+      ],
+      "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/379136595719dfe7a8f5618135f852f9fe4f321e"
+    },
+    "candidate": {
+      "sha": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+      "ordered_parents": [
+        "379136595719dfe7a8f5618135f852f9fe4f321e"
+      ],
+      "api_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/4857e45f1824ae548264d21e647fef83b61490f2"
+    }
+  },
+  "base": {
+    "root": "61d805185feddaf55d2967045067ee837c5722a0",
+    "leaves": 7517,
+    "directories": 941,
+    "api_complete": true,
+    "canonical_leaf_tuple_identity": {
+      "size_bytes": 949459,
+      "sha256": "efbc34a31a6cb5f2881f9eebcb5d433a8cde6386d63169396bcaec5338f26769",
+      "git_blob": "9784a6bed23da9e1daa51dc721e3e1145805522e"
+    },
+    "canonical_directory_identity": {
+      "size_bytes": 88202,
+      "sha256": "3a1b28f87aa9aa247ec865ba3ea0fdfa16a29d53f6e7725eb7f89c00427989aa",
+      "git_blob": "5dd2a8ff3af4b0312f003a419872516b1e5befd5"
+    }
+  },
+  "candidate": {
+    "root": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+    "leaves": 7518,
+    "directories": 941,
+    "api_complete": true,
+    "canonical_leaf_tuple_identity": {
+      "size_bytes": 949570,
+      "sha256": "441c0a04e2b7c4be0fedd5eef9fda5745bf9ef99793176ef31cad3b8293d32a6",
+      "git_blob": "6c30390b9fc21b0164a5a48f356d1c43465e22b1"
+    },
+    "canonical_directory_identity": {
+      "size_bytes": 88202,
+      "sha256": "147bf0295710722379efa6190d9aa677d712c814323aa7bcbd06b870a327f639",
+      "git_blob": "7d463a1f66f921934c03b0acc625a475fe99998e"
+    }
+  },
+  "exact_diff": {
+    "preserved_leaves": 7515,
+    "replacements": [
+      {
+        "before": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+        },
+        "after": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+        }
+      },
+      {
+        "before": {
+          "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+        },
+        "after": {
+          "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "88ff676aa52f446477830241311d58f84be0fd82"
+        }
+      }
+    ],
+    "additions": [
+      {
+        "path": ".github/workflows/phase6-windows-npc-local-collection.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7028bcf94a9869d4038f13aae814b3bf8a55917a"
+      }
+    ],
+    "deletions": []
+  },
+  "protected_categories": {
+    "production_main": {
+      "total": 2654,
+      "preserved": 2653
+    },
+    "game_test": {
+      "total": 314,
+      "preserved": 313
+    },
+    "client_test": {
+      "total": 124,
+      "preserved": 124
+    },
+    "prior_workflows": {
+      "total": 26,
+      "preserved": 26
+    },
+    "evidence": {
+      "total": 2910,
+      "preserved": 2910
+    },
+    "all_other": {
+      "total": 1489,
+      "preserved": 1489
+    }
+  },
+  "protected_pins": {
+    "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java": "0229838cde9385553927c0c0aaf21b98d04b918c",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java": "8d8ade910ad0403b3910a8525416ce17e0cb0078",
+    "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+    "docs/PHASE6_NPC_UNIQUE_ACQUISITION.md": "06a8ee1122f4a5d49fdee4687b5714e27f70edfe",
+    ".github/workflows/phase6-windows-npc-pickup-custody.yml": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+  },
+  "source_manifest": {
+    "size_bytes": 3955,
+    "sha256": "c61aa44e916bbdc184e4d41b10de05f02ef8d151e6e32c104226827fca4a60a8",
+    "git_blob": "70fa29f5e62f4a55d1db91d2d97df51357d8050d"
+  },
+  "source_map": {
+    "size_bytes": 413,
+    "sha256": "e1516197f2f4ffd93c6f21990a66f55b4a768e15eb1dc61bd45428893568c419",
+    "git_blob": "c5b91091ea6c3c24f320facf2b5ccc0e66c66b14"
+  },
+  "source_peer": "aa56fe056c90ccbe04f99b88a2a3e52184ca91ee",
+  "wrapper_peer": "ad8c7cb38b3463dde5f2bddec514afc52d819835",
+  "all_recursive_tuples_checked": true,
+  "all_directory_roots_independently_reencoded": true,
+  "limits": [
+    "Full Git source composition and ordered-parent review only.",
+    "No Java compile, Mixin application, native qualification, original endpoint request, artifact/ZIP acquisition, ref or launch.",
+    "Root owns concrete branch creation, exact launch binding and the sole future original log."
+  ]
+}

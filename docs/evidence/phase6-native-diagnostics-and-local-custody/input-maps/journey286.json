@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "journey286_actual_original_episode_evidence_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-journey-286-border-taxi/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e00ecf581925cc618adc3a87cfc5e06051a9667",
+      "size_bytes": 7640,
+      "sha256": "2f2fe4c0267b160d150de57299ff356b0d1eeef7e6f30dd4975a1409c24e25bf"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286-border-taxi/complete-log-chronology.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c5f23982141e13d450885d40c31f0bb42477677",
+      "size_bytes": 296723,
+      "sha256": "2853d644b71af25aae9c4d0d9dcc81674b2e6eac7f7b70a2b1e6bb013d6a9c28"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286-border-taxi/source-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "396f4a1bbe61679b22eb9bc1af8bcf8382704205",
+      "size_bytes": 57653,
+      "sha256": "8cabdd94c7d8665283ce8fed6c1aa5785ac4cd43b904f2b9707eb64d23dc5bf3"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286-border-taxi/check-evidence.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7607dbe7ca04aeaeaabf69b4e26c40ddcc01f8c6",
+      "size_bytes": 3739,
+      "sha256": "2a185695bf45e273838653481c4e2871e6d7b95f1051935ffd9354e91378a873"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286-border-taxi/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5abd23087560d89d81b1796f68b6203c666122f0",
+      "size_bytes": 31495,
+      "sha256": "14f6f315df03792529a19a1c6ddf7a58d48a082c8ba2bc68c8809a62cb5b090c"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-286-border-taxi/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5062360d205fcde7b29b49699f2a8addf0fbc71",
+      "size_bytes": 872,
+      "sha256": "9ae7cbf735cdc33796863add3c56f05907745fbd9c81231ade425bec40a6827c"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "complete_original_journey_movement_log_custody",
+  "owner": "/root",
+  "job_id": 145543057965,
+  "run_id": 47478348972,
+  "attempt": 1,
+  "source_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "source_tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "terminal": "fe8ab3ac7edcb92e3a794b262d6a1010a1196a0c",
+  "intent": "333a3b060303df666d3133b8ef004d9ed574f802",
+  "consumed": "73b857a087e137e09bc33b461e6eb2e878b0c584",
+  "original_log": {
+    "size_bytes": 650253,
+    "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270",
+    "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2"
+  },
+  "full_utf8_body_saved": true,
+  "readback_exact": true,
+  "analysis_started": false,
+  "original_requests": 1,
+  "maximum": 1,
+  "no_retry_or_alternate_original": true
+}

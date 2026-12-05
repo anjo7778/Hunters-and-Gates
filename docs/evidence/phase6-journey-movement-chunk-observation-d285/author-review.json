@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "kind": "author_source_review",
+  "status": "SOURCE_FROZEN_PENDING_INDEPENDENT_PEERS_AND_HOSTED_VALIDATION",
+  "base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "manifest": {
+    "size_bytes": 5551,
+    "sha256": "25187e42be803dd5573a55342d4aeec0d5ad9ad9d2c2d69586612ba0db252b31",
+    "git_blob": "aea47c4d10cb869d6c10ebcc5ef2113fc6d9b4b3"
+  },
+  "source_map": {
+    "size_bytes": 1905,
+    "sha256": "a5b3f4c5b52f2746b18cbad13b3743e8d8f220de425a40f6423027a964e656ac",
+    "git_blob": "06ab306ea450fb8f1fb99881c2faf672962f9fbb"
+  },
+  "patch": {
+    "size_bytes": 54010,
+    "sha256": "959ecb6a1485605c616e2c97140e29bbdfe408f76bae0b9eb17fa492115364df",
+    "git_blob": "646d3cd03256593085558018963735d25fcaae7f"
+  },
+  "derivation": {
+    "size_bytes": 53560,
+    "sha256": "f8da0e7ac4b4b97a42cea61cfa6e51ab020faf187233cb453db65f023c4829fc",
+    "git_blob": "9452f1aaa2ba175879b2c9db2c5d70fb278d1bef"
+  },
+  "checker": {
+    "size_bytes": 13386,
+    "sha256": "d1d4ab2bbc5a57b40cf2716bdd85138f08b6628857f9580c490bc1df72f57ec4",
+    "git_blob": "165149efc57da11f8412c6f497247194aeb5f6b2"
+  },
+  "proof": {
+    "size_bytes": 16799,
+    "sha256": "0421c66d66b0f2d29ffea47d996c77384f17b407514ba9f3f204b2dd1ea2262a",
+    "git_blob": "a932bef6a28c2a0fdd1fa192abc3bc82f474d80b"
+  },
+  "api_binding": {
+    "size_bytes": 36378,
+    "sha256": "df897df8cfaa86213b81824435a11b523ee42057aa9e1b29b158144d6ecf7194",
+    "git_blob": "3d0c46b3c6503746652f80f10a0b69aa9ca665f9"
+  },
+  "serialized_shape": {
+    "size_bytes": 1096,
+    "sha256": "9058180893581b2ba41936757cd01a4b570370b3dbbd953312cba3413ac72242",
+    "git_blob": "dacef4d1bc9ce656affcba08bbd1a050a59160da"
+  },
+  "serialized_shape_checker": {
+    "size_bytes": 4606,
+    "sha256": "b5a97d11e7dec53db5dfc5487f6df5ce4b0fcaea6bcd3df77bda579f2adc07c2",
+    "git_blob": "873591f8ed8e307e7bf8df9bfd6bf19744635f2f"
+  },
+  "purpose": "The actual D285 watchdog showed a movement packet inside Entity.setPosRaw -> ServerChunkCache.getChunk -> managedBlock, but did not retain the original requested chunk/status/create or future/holder. This candidate observes that exact path without attempting a behavior correction or tying it to a concurrent worker.",
+  "actual_evidence": {
+    "report": "8c704eabf659c467dd6ead40dc7b85d672aeb5c2",
+    "watchdog": "40750aa970a28c0c690deeb83984e9af93166ca1",
+    "recovery": "707f6509f4522c5161d5a4f6e27477b6a66f01ef",
+    "interpretation": "Original total deadline remained failed. This source provides no new runtime result and makes no older Presence-cause transfer."
+  },
+  "source_scope": {
+    "new_files": 7,
+    "changed_files": 2,
+    "production": 0,
+    "gameTest": 0,
+    "shared_support": 0,
+    "transit_changed": false,
+    "existing_changes": [
+      "Same original serverAction calls observerProtection.begin(p) once, then arms with that existing held player.",
+      "Same original serverAction calls observerProtection.end(p) once, then closes the observer.",
+      "Same report method attaches the bounded passive record; original report cadence, watchdog and exception handling remain.",
+      "Append one provider-gated clientTest mixin configuration to the existing TOML."
+    ]
+  },
+  "exact_capture_chain": [
+    "Wrap the original handleMovePlayer ServerPlayer.move invocation after original thread/packet/passenger/teleport/speed checks. Other packet branches are outside scope.",
+    "Only that exact held actor/world/thread's existing setPosRaw Level.getChunk call creates a position scope; original three short-circuit guards execute unchanged.",
+    "Observe actual Level ChunkSource.getChunk arguments and its actual returned value. The ServerChunkCache whole-method scope requires that same pending source receiver/arguments/reference identity.",
+    "Retain only actual getVisibleChunkIfPresent returns, actual schedule receiver/status/map and returned future, and original getChunkFutureMainThread returned future.",
+    "At the existing managedBlock invocation, capture its sole original CompletableFuture local. Install a masking scope, without replacing or invoking its BooleanSupplier. AFTER restores on normal return; the original getChunk wrapper finally restores after abrupt unwind.",
+    "Wrap each original join invocation exactly once; only the admitted original cache scope records the actual receiver/result and direct future-reference comparison.",
+    "Reference comparisons are direct == within one request; diagnostic identity hashes are explicitly not unique IDs."
+  ],
+  "lifecycle_and_errors": [
+    "The only arm is reached through the full Journey plan; original generation-order/FERRY branches return earlier. Genuine optional-runtime absence profiles have no applied hooks.",
+    "Exact actor/world/thread references come from the existing serverAction, with under-lock live rechecks before native-reference writes. There is no actor lookup or chunk query added.",
+    "All wrappers invoke the original once with identical operands and return the original value. Boolean normal-return markers plus finally preserve original abrupt unwind without catching gameplay exceptions.",
+    "Helper probes contain their own Throwable failures and count errors. No observer lock is held across an original native call, wait or join.",
+    "Nested unscoped cache/position calls are masked. managedBlock pumped work cannot inherit the outer movement; a new actual held-player packet move can independently enter only within the two-active limit.",
+    "Close is idempotent and clears player/world/thread and active cache/status/future/holder references. Completed request references are cleared on completion. An already in-flight server wrapper clears/restores its own ThreadLocal in its original finally; external client-side close does not claim to remove another thread's local.",
+    "Closed in-flight elapsed values stop at the observation cutoff, not a presumed later original completion."
+  ],
+  "bounds_and_truthfulness": [
+    "At most two active movements and requests; at most three holder-return rows plus four reference slots within a request.",
+    "Completed retention is the unique union of first one, latest two and longest two requests; omission totals remain explicit. No finite early-call capture budget can exhaust before later AIR work.",
+    "The complete serialized record is checked at 65,536 UTF-8 bytes and 2,048 lines. A refusal returns a small explicit payload_bound record; snapshot errors likewise remain explicit.",
+    "The source-bound simultaneous full shape projects 48,206 bytes / 951 lines with all seven request rows, two active movement rows, maximum bounded text expanded to six-byte escapes, and conservative quoted long widths. This is not Java/Gson or native behavior execution; runtime refusal remains authoritative.",
+    "Step/dimension/thread labels are capped at 240/160/96 UTF-16 code units and are descriptive labels, not authorization identity. Raw full fixture reports retain their separate existing current_step field.",
+    "False/default booleans are interpreted together with their entered/normal_return/time fields. Missing original factory or schedule return is not a negative readiness result.",
+    "Cache/currentlyLoading early exits without a factory are not classified further. No extra future isDone/getNow/get/join, holder state getter, world query, ticket, callback, task, clock or preload is added.",
+    "Running records are current retained nonterminal snapshots and can be stale at a later watchdog. No link to concurrent noise/height work or worker future is inferred."
+  ],
+  "static_results": {
+    "checks": 1192,
+    "indexed_spans": 11,
+    "unified_hunks": 11,
+    "original_world_definitions_preserved": 42,
+    "original_operation_wrappers": 9,
+    "full_forward_reverse": true,
+    "files_read_back": 9
+  },
+  "runtime_unknowns": [
+    "Java compilation, remapping, target owner descriptors, Mixin application, @Local selection and runtime observer sufficiency remain pending.",
+    "The three movement-chain regenerated sources are not claimed identical to installed class bytes; six pinned inputs' provenance is distinguished in the API binding.",
+    "No native acceptance criterion or result is changed by this diagnostic; any future original native/strict results must be assessed separately."
+  ]
+}

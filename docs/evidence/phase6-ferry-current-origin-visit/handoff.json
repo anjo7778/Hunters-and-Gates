@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "kind": "ferry_current_origin_visit_final_source_handoff_v1",
+  "status": "SOURCE_AND_ORIGINAL_JOB_COPY_PEERED_RUNTIME_PENDING",
+  "source_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "source_parent_tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base_source": "06401be5cef3dd683d76f5e42554ac73b7f3319e",
+  "source": {
+    "role": "source",
+    "size_bytes": 150748,
+    "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+    "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+  },
+  "authored": [
+    {
+      "role": "source",
+      "size_bytes": 150748,
+      "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+      "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+    },
+    {
+      "role": "manifest",
+      "size_bytes": 2642,
+      "sha256": "0412160365a1119cc7cf4aa2a4effbae52b7a70946e9df14d746ee6da27f2f02",
+      "git_blob": "af202c624cb39fa82db454e7c02a9421b103203a"
+    },
+    {
+      "role": "source_map",
+      "size_bytes": 549,
+      "sha256": "492f06188173e5dc74c75ac6cf0451fa7794a321e6d8e4fde0cada56134c4286",
+      "git_blob": "cc102dd8d81fa70e4102691aea147cfbac3b6795"
+    },
+    {
+      "role": "derivation",
+      "size_bytes": 14999,
+      "sha256": "2355721e893346d0d7a61579ea93f68c84b3eb93a99ce8c29a63dd66f685f7cf",
+      "git_blob": "4d50bb280841d2ef5b860d717d68c1e2086485b0"
+    },
+    {
+      "role": "patch",
+      "size_bytes": 17714,
+      "sha256": "ba944dcc5669b1b247cdbc006e52228a41bce92e7b3b821aef861cc244af3521",
+      "git_blob": "e35a16be491d068ca73464567b933669ae4efb81"
+    },
+    {
+      "role": "checker",
+      "size_bytes": 12370,
+      "sha256": "e942436378b2c2658b1e1087fd83721fc4e64917da205061bb169e867804e0fd",
+      "git_blob": "661d5da798651ea6eea31dc01c39437d6b9787b4"
+    },
+    {
+      "role": "proof",
+      "size_bytes": 27695,
+      "sha256": "f73b6f0c32cc2ffb1c9dcbc05d1d92a607d50918de68e56a8148bb12b30136df",
+      "git_blob": "00adb06fbf2bc4d157389fcab8b1e632d7bacadc"
+    },
+    {
+      "role": "rationale",
+      "size_bytes": 5935,
+      "sha256": "3dd7e82f2f4188ec96ecfe759635055f6f608cbed8e00c7bada97f94cfa8f2bf",
+      "git_blob": "5ae522de3387fa66213252fac52c67954c60630e"
+    }
+  ],
+  "independent_source_review": [
+    {
+      "role": "client_source_peer",
+      "size_bytes": 7375,
+      "sha256": "161f0f8da53a733c0f005276f244e1198e77d102de379d2d347b0eada777981a",
+      "git_blob": "c72b51632642bddd748f644b0ed0224f49026536"
+    },
+    {
+      "role": "client_source_proof",
+      "size_bytes": 24578,
+      "sha256": "9743ec2f3d41d97d29434fc6f327ebb5c4cd1fed2a9908846a05dee8bac2383d",
+      "git_blob": "faa9ba9461ff5163e53ba63923a1347a719a0751"
+    },
+    {
+      "role": "client_source_checker",
+      "size_bytes": 6034,
+      "sha256": "ff8038baa3ed1dc4093cb451c666ab4ffdf0b0e4004da7e959f59ea413c7c012",
+      "git_blob": "2a9bdab2f36fba4e2bc288db0f1c8092b2d0a9d6"
+    }
+  ],
+  "original_job_wrapper": {
+    "git_blob": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a",
+    "root_derivation": "06232cc76563cc9b4323d46a0777791cbcf3f884",
+    "pending_contract": "bbd260f0adf0ca1c29498585bfede0823eda69b2",
+    "path": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+    "branch": "diagnostic/phase6-ferry-current-origin-visit-20261205",
+    "independent_peer": {
+      "size_bytes": 1891,
+      "sha256": "db989b7dd13acacb78d16dbf487424da44cdc09fe5c69f322822dd3acc15344c",
+      "git_blob": "f486ed0cb4f1494bf31de75f90bb9a9448fca04c"
+    },
+    "independent_proof": {
+      "size_bytes": 2009,
+      "sha256": "f7bf29bd0d79f8ac9c73c3be9463a1a506194e14ad9ae5d86fe010e0c89dc5c6",
+      "git_blob": "2f487fc6a41900db6d06dafa60ece70b34d7f90f"
+    }
+  },
+  "evidence_basis": {
+    "complete_previous_episode_handoff": "c86f31cad4aaee1b07e638e36db0c4f0484ee7d2",
+    "authorized_proposal": "50e67fea8b52111291f03feb3dbbe54073fbd90b"
+  },
+  "preservation": {
+    "indexed_spans": 14,
+    "unified_hunks": 12,
+    "author_static_checks": 130,
+    "client_static_checks": 683,
+    "source_files": 1,
+    "eligible_open_loop_bytes": 3987,
+    "original_rail_air_native_wait_suffix_bytes": 76424,
+    "original_jobs_bytes": 2466,
+    "original_job_steps": 9
+  },
+  "scope": [
+    "Separate actual stopped closed-door preparation from the unchanged eligible-open list, which remains the only entry authority.",
+    "Keep a genuine same-visit closure witness through safe same-goal recenter, and expire it on actual current-visit/eligible-opening/context invalidation.",
+    "Preserve original actor, paid-ticket, exact door, ordinary approach/support/standing release, native admission and one-fair-rotation deadline.",
+    "Clear forward and jump if later same-callback invalidation follows ordinary recenter input."
+  ],
+  "limits": [
+    "Static full-source and exact copy review only; no compilation/native efficacy or acceptance result is claimed.",
+    "Non-open pose/model/platform callback availability and runtime cost remain actual conditions; no extra rotation or successful admission is guaranteed.",
+    "Source selections differ only in inclusion of the trailing LF for the 5622/5623-byte protected support suffix; full source identities agree.",
+    "All original source/log/archive budgets remain unchanged. Root alone composes, reviews the full tree, moves refs, launches, and owns future original evidence."
+  ],
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "run_id": null,
+  "job_id": null,
+  "ready": false
+}

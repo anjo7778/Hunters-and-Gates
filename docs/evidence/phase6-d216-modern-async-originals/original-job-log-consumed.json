@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "original_modern_async_log_budget_consumed_before_endpoint",
+  "owner": "/root",
+  "job_id": 145542068938,
+  "run_id": 47478037348,
+  "attempt": 1,
+  "commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "intent": "106cc6b4a25d05fa4ac2ea8cfcfb82a2c5cb22eb",
+  "terminal": "6f3f9537675bdd9c926bf7867cfc56ff1578f8b5",
+  "requests": 1,
+  "maximum": 1,
+  "state": "consumed_before_endpoint",
+  "failure_also_spends_budget": true
+}

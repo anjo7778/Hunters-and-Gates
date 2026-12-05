@@ -1,0 +1,586 @@
+{
+  "schema": 1,
+  "kind": "root_independent_static_reexecution",
+  "checks": [
+    {
+      "name": "derivation_record_producer",
+      "pass": true
+    },
+    {
+      "name": "baseline_identity_producer",
+      "pass": true
+    },
+    {
+      "name": "current_identity_producer",
+      "pass": true
+    },
+    {
+      "name": "forward_span_producer_3",
+      "pass": true
+    },
+    {
+      "name": "forward_span_producer_4",
+      "pass": true
+    },
+    {
+      "name": "forward_span_producer_5",
+      "pass": true
+    },
+    {
+      "name": "forward_span_producer_6",
+      "pass": true
+    },
+    {
+      "name": "forward_span_producer_7",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_producer_8",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_producer_9",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_producer_10",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_producer_11",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_producer_12",
+      "pass": true
+    },
+    {
+      "name": "whole_roundtrip_producer",
+      "pass": true
+    },
+    {
+      "name": "derivation_record_workflow",
+      "pass": true
+    },
+    {
+      "name": "baseline_identity_workflow",
+      "pass": true
+    },
+    {
+      "name": "current_identity_workflow",
+      "pass": true
+    },
+    {
+      "name": "forward_span_workflow_17",
+      "pass": true
+    },
+    {
+      "name": "forward_span_workflow_18",
+      "pass": true
+    },
+    {
+      "name": "forward_span_workflow_19",
+      "pass": true
+    },
+    {
+      "name": "forward_span_workflow_20",
+      "pass": true
+    },
+    {
+      "name": "forward_span_workflow_21",
+      "pass": true
+    },
+    {
+      "name": "forward_span_workflow_22",
+      "pass": true
+    },
+    {
+      "name": "forward_span_workflow_23",
+      "pass": true
+    },
+    {
+      "name": "forward_span_workflow_24",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_workflow_25",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_workflow_26",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_workflow_27",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_workflow_28",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_workflow_29",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_workflow_30",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_workflow_31",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_workflow_32",
+      "pass": true
+    },
+    {
+      "name": "whole_roundtrip_workflow",
+      "pass": true
+    },
+    {
+      "name": "derivation_record_spec",
+      "pass": true
+    },
+    {
+      "name": "baseline_identity_spec",
+      "pass": true
+    },
+    {
+      "name": "current_identity_spec",
+      "pass": true
+    },
+    {
+      "name": "forward_span_spec_37",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_spec_38",
+      "pass": true
+    },
+    {
+      "name": "whole_roundtrip_spec",
+      "pass": true
+    },
+    {
+      "name": "derivation_record_decoder",
+      "pass": true
+    },
+    {
+      "name": "baseline_identity_decoder",
+      "pass": true
+    },
+    {
+      "name": "current_identity_decoder",
+      "pass": true
+    },
+    {
+      "name": "forward_span_decoder_43",
+      "pass": true
+    },
+    {
+      "name": "forward_span_decoder_44",
+      "pass": true
+    },
+    {
+      "name": "forward_span_decoder_45",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_decoder_46",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_decoder_47",
+      "pass": true
+    },
+    {
+      "name": "reverse_span_decoder_48",
+      "pass": true
+    },
+    {
+      "name": "whole_roundtrip_decoder",
+      "pass": true
+    },
+    {
+      "name": "complete_python_definition_names",
+      "pass": true
+    },
+    {
+      "name": "whole_unchanged_python_InspectionError",
+      "pass": true,
+      "detail": {
+        "size_bytes": 44,
+        "sha256": "731d8bd0e673530081e543baf8c2ec046cb0ebca36cf87781fbe5d19c9d05dc3",
+        "git_blob": "b53b3b20b778ef158db4955dcdbb30e2768509c4"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_require",
+      "pass": true,
+      "detail": {
+        "size_bytes": 94,
+        "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+        "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_unique",
+      "pass": true,
+      "detail": {
+        "size_bytes": 167,
+        "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+        "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_invalid_constant",
+      "pass": true,
+      "detail": {
+        "size_bytes": 78,
+        "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+        "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_decode",
+      "pass": true,
+      "detail": {
+        "size_bytes": 103,
+        "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+        "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_identity",
+      "pass": true,
+      "detail": {
+        "size_bytes": 192,
+        "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+        "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_write_json",
+      "pass": true,
+      "detail": {
+        "size_bytes": 151,
+        "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+        "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_read_bounded",
+      "pass": true,
+      "detail": {
+        "size_bytes": 290,
+        "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+        "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_NoRedirect",
+      "pass": true,
+      "detail": {
+        "size_bytes": 151,
+        "sha256": "835cf64adeb8d67df17c932913744d41fea40b27172398ba50742d96ba14a088",
+        "git_blob": "cd2dd8449c4b4926975ec4b6d6d9e5581c23fd70"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_api",
+      "pass": true,
+      "detail": {
+        "size_bytes": 516,
+        "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+        "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_validate_spec",
+      "pass": true,
+      "detail": {
+        "size_bytes": 566,
+        "sha256": "12aeb7647d6c68b014fccc4d8d7f5255fbeaff9bca688525300b31d851581ee0",
+        "git_blob": "4f1f3d7b868f0e916fad9cd2947e292cddb7fde3"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_git",
+      "pass": true,
+      "detail": {
+        "size_bytes": 160,
+        "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+        "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_source_proof",
+      "pass": true,
+      "detail": {
+        "size_bytes": 636,
+        "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+        "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_download_original",
+      "pass": true,
+      "detail": {
+        "size_bytes": 2131,
+        "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+        "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_inspect_zip",
+      "pass": true,
+      "detail": {
+        "size_bytes": 1978,
+        "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+        "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_check_originals",
+      "pass": true,
+      "detail": {
+        "size_bytes": 304,
+        "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+        "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_capture_binding",
+      "pass": true,
+      "detail": {
+        "size_bytes": 2009,
+        "sha256": "3daafa990b4a06ae4306a282df754971d4a8e0cebfbd3f0d6cc8d0d7692673d1",
+        "git_blob": "b362dd56b2e4145600fbe03a8524eaef223b8fc3"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_derive_protocol_export",
+      "pass": true,
+      "detail": {
+        "size_bytes": 2137,
+        "sha256": "0f2bb914ec0d827f66a9ef3e4ff852f3bc998016db7cd3bc7530d7af0989d235",
+        "git_blob": "30eb23a0e1b59b2e7aac075d8999cac09c172b95"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_export_frames",
+      "pass": true,
+      "detail": {
+        "size_bytes": 1155,
+        "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+        "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+      }
+    },
+    {
+      "name": "whole_unchanged_python_main",
+      "pass": true,
+      "detail": {
+        "size_bytes": 10817,
+        "sha256": "73095198aabe3a1e89e1695be02ef1155c6fcc6302ca4dc155d42f767675ccc3",
+        "git_blob": "10c105fd9ee4de1c5824cf0042667a4754542b4c"
+      }
+    },
+    {
+      "name": "eighteen_functions_two_classes",
+      "pass": true
+    },
+    {
+      "name": "complete_decoder_logic_suffix",
+      "pass": true,
+      "detail": {
+        "size_bytes": 24184,
+        "sha256": "e0f16eaee97b8197ead7d7b1b8086640851d6ea6ccd87b77db43be14fa4ff3d8",
+        "git_blob": "e4d1400753a470713278652f4bfc6cbb49db1944"
+      }
+    },
+    {
+      "name": "ready_false",
+      "pass": true
+    },
+    {
+      "name": "all_spec_fields_retained",
+      "pass": true
+    },
+    {
+      "name": "all_log_provenance_fields_retained",
+      "pass": true
+    },
+    {
+      "name": "exact_original_and_helper_source",
+      "pass": true
+    },
+    {
+      "name": "exact_original_tree_parent",
+      "pass": true
+    },
+    {
+      "name": "exact_original_push_role",
+      "pass": true
+    },
+    {
+      "name": "exact_new_helper_branch",
+      "pass": true
+    },
+    {
+      "name": "exact_original_allocation",
+      "pass": true
+    },
+    {
+      "name": "actual_failure_preserved",
+      "pass": true
+    },
+    {
+      "name": "python_dictionary_FIXED",
+      "pass": true
+    },
+    {
+      "name": "producer_exact_fixed_spec",
+      "pass": true
+    },
+    {
+      "name": "found_const FIXED_SPEC=",
+      "pass": true
+    },
+    {
+      "name": "decoder_exact_spec",
+      "pass": true
+    },
+    {
+      "name": "workflow_exact_spec",
+      "pass": true
+    },
+    {
+      "name": "whole_python_embedded_once",
+      "pass": true
+    },
+    {
+      "name": "always_upload_full_output_90days",
+      "pass": true
+    },
+    {
+      "name": "original_zip_under_retained_output",
+      "pass": true
+    },
+    {
+      "name": "found_const CANONICAL=",
+      "pass": true
+    },
+    {
+      "name": "python_dictionary_CANONICAL_SOURCES",
+      "pass": true
+    },
+    {
+      "name": "thirteen_source_pins",
+      "pass": true
+    },
+    {
+      "name": "producer_decoder_same_pins",
+      "pass": true
+    },
+    {
+      "name": "source_pin_.github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "source_pin_.github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "name": "source_pin_tools/verify_modern_ferry.py",
+      "pass": true
+    },
+    {
+      "name": "source_pin_tools/verify_modern_smoke.py",
+      "pass": true
+    },
+    {
+      "name": "source_pin_tools/verify_client_smoke.py",
+      "pass": true
+    },
+    {
+      "name": "source_pin_addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "pass": true
+    },
+    {
+      "name": "source_pin_addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "pass": true
+    },
+    {
+      "name": "source_pin_addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "pass": true
+    },
+    {
+      "name": "source_pin_addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "pass": true
+    },
+    {
+      "name": "source_pin_addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "source_pin_addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "pass": true
+    },
+    {
+      "name": "source_pin_.github/workflows/phase6-ferry-prepared-door-retention.yml",
+      "pass": true
+    },
+    {
+      "name": "source_pin_addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "pass": true
+    },
+    {
+      "name": "found_const CANONICAL=",
+      "pass": true
+    },
+    {
+      "name": "eleven_pins_unchanged",
+      "pass": true
+    },
+    {
+      "name": "saved_terminal_run_binding",
+      "pass": true
+    },
+    {
+      "name": "saved_terminal_job_listing_binding",
+      "pass": true,
+      "detail": "The saved purpose-built listing omits head_sha and run_attempt; those bindings are established by its containing exact run. The unchanged hosted producer will check the complete job API independently."
+    },
+    {
+      "name": "saved_native_failed_strict_skipped_not_new_decoder_gate",
+      "pass": true
+    },
+    {
+      "name": "saved_original_commit_binding",
+      "pass": true
+    },
+    {
+      "name": "saved_artifact_binding",
+      "pass": true
+    },
+    {
+      "name": "unconsumed_zip_at_preparation",
+      "pass": true
+    },
+    {
+      "name": "original_log_already_spent_do_not_request",
+      "pass": true
+    },
+    {
+      "name": "saved_original_log_provenance",
+      "pass": true
+    }
+  ],
+  "check_count": 117,
+  "source_ready": false,
+  "producer_or_decoder_executed": false,
+  "original_requests": 0,
+  "scope": "Static exact bytes and saved metadata only; no accepted-log simulation, native execution, new runtime acceptance or helper tree clearance.",
+  "root_review": "f2f24b460fa16a94adfffdaf93d9dbf8a1baeb33"
+}

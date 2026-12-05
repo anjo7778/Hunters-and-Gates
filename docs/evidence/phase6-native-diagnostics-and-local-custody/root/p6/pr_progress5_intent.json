@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr206_progress_only_update_intent",
+  "pr": 206,
+  "old_body": {
+    "size_bytes": 26557,
+    "sha256": "c4feae8e2e7806df3e98f4420e57b9148326888b60459c432a0277105b04595e",
+    "git_blob": "8631a3af1917b79bb6a3a993e94e697b8abdb1d7"
+  },
+  "new_body": {
+    "size_bytes": 21196,
+    "sha256": "204e5d35b155e27e977a9dcbd623fb54ec5c28768291c135a471340dd1445c41",
+    "git_blob": "25fba58b50d9a22e65de3df78d84949f1cdffae1"
+  },
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "protected_suffix_characters": 13217,
+  "protected_suffix_identity": {
+    "size_bytes": 13220,
+    "sha256": "caa77bad671f4cbdff86fa33b9e04d0c94eaaef36eec0efe531ae35d8109f225",
+    "git_blob": "fb6ebbacaad2b5b78635724f4b0bcea00a1e5526"
+  },
+  "preserved_original_submission_characters": 6179,
+  "changes": "Mutable progress prefix only; latest failed Ferry, launched pickup guard, complete source recovery and unchanged future gates.",
+  "previous_body_preserved_in_checkpoint": "82e82c48fc3a4d2327e47e342f221b470e407f54",
+  "source_ref_changed": false
+}

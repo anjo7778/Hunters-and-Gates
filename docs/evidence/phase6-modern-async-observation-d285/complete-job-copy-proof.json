@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "complete_original_native_modern_workflow_copy_proof",
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "canonical_workflow_git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+  "canonical_job": {
+    "size_bytes": 7059,
+    "sha256": "99cdfdd63dd0a8ffe26d5103cc86eaf72f5c8fd6384571446116dd079360674c",
+    "git_blob": "5576687b043138cd9c213d9ab2c78050632b6403"
+  },
+  "candidate_workflow": {
+    "size_bytes": 7546,
+    "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+    "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+  },
+  "candidate_job": {
+    "size_bytes": 7251,
+    "sha256": "77d02966ac4c2bc8264a6a52c68151e238bd9a584393068317c69e7b70871e9e",
+    "git_blob": "21af62bfdb1ccd8f695df16a79add1ad9c926b1c"
+  },
+  "canonical_job_steps": 10,
+  "exact_job_reverse": true,
+  "edits": [
+    {
+      "index": 631,
+      "before": "      - name: Test physical roads, native engines, aircraft, ownership and civilian integration\n        working-directory: addon\n",
+      "after": "      - name: Test physical roads, native engines, aircraft, ownership and civilian integration\n        working-directory: addon\n        env:\n          JAVA_TOOL_OPTIONS: '-Dhuntersgates.nativeAsyncReadinessObservation=true'\n"
+    },
+    {
+      "index": 1214,
+      "before": "      - name: Verify optional Society absence with city and transport engines installed\n        working-directory: addon\n",
+      "after": "      - name: Verify optional Society absence with city and transport engines installed\n        working-directory: addon\n        env:\n          JAVA_TOOL_OPTIONS: '-Dhuntersgates.nativeAsyncReadinessObservation=true'\n"
+    }
+  ],
+  "only_other_change": "Standalone push header/noncancelling concurrency. All original job commands, profiles, resources, deadlines, isolation, collector and pinned actions preserved.",
+  "branch": "diagnostic/phase6-native-async-readiness-observation-20261205",
+  "path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+  "parent_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "scope": "source-text proof only; no hosted compile, Mixin application, native result or acceptance claim"
+}

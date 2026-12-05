@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "kind": "source_bound_original_native_modern_async_observation_contract",
+  "ready": true,
+  "branch": "diagnostic/phase6-native-async-readiness-observation-20261205",
+  "workflow_path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+  "sole_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "candidate_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "candidate_tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+  "run_id": null,
+  "job_id": null,
+  "source_manifest": {
+    "size_bytes": 8217,
+    "sha256": "0679ab48a39987b3a22e9f323f114389cc47beae780b5513445142dbd90234d8",
+    "git_blob": "d3f6f44f6472a65b88c654c888c4f574d7062c2f"
+  },
+  "source_map": {
+    "size_bytes": 2759,
+    "sha256": "2ac114aab0ffafd6c990fc0ffe20f49e0cb55bf110eb78aff5bf677fcc4404eb",
+    "git_blob": "c78c3614329be73f4fa80ae041dd217a09ea0ae2"
+  },
+  "source_patch": {
+    "size_bytes": 59181,
+    "sha256": "33bfe8ab484190b1f8bcf880ced1d42e5270575d078e1fc2e113621ff4717650",
+    "git_blob": "4c9cd40a3b4bd2380c21ad3e3e8d20609edd2045"
+  },
+  "indexed_derivation": {
+    "size_bytes": 60362,
+    "sha256": "cb36392a12d65c6c24d8697b08fbbaa27ee4e70e58d0c5cd61f4d697c3492679",
+    "git_blob": "8927ba95120309d0c01c3f583c6249bb6f47a7d6"
+  },
+  "preservation_checker": {
+    "size_bytes": 6370,
+    "sha256": "4c07528cc5bbfbcbe9c8e9c2d9b7b9eae6933aa865ff1efe39180ed1b9aa5f73",
+    "git_blob": "117f27848dd83f703aa107a66e3ec94cbd6b88a6"
+  },
+  "preservation_proof": {
+    "size_bytes": 44149,
+    "sha256": "bf691eebf1b80e72b643b8daf1c8722f3b83d1e5b7ae5804953932e27999283c",
+    "git_blob": "0487f160fe2356618e7445b875d386ba1369f6af"
+  },
+  "api_binding": {
+    "size_bytes": 42423,
+    "sha256": "d2b2d1c99ae6c2264a9b2381a85226f5af6f3ebc1d073e3eed89e9a93a860ab1",
+    "git_blob": "8b003f47e57b1682ce0cf0a9dfc527d042e6221b"
+  },
+  "workflow": {
+    "size_bytes": 7546,
+    "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+    "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+  },
+  "canonical_job": {
+    "size_bytes": 7059,
+    "sha256": "99cdfdd63dd0a8ffe26d5103cc86eaf72f5c8fd6384571446116dd079360674c",
+    "git_blob": "5576687b043138cd9c213d9ab2c78050632b6403"
+  },
+  "workflow_proof": {
+    "size_bytes": 2236,
+    "sha256": "8cbe381274d0a713d17c3a77c1a23067b9d242afde4c1266614995f00fd9931c",
+    "git_blob": "774a2edc56db012d5c67609c2dd52ca6e98caeb5"
+  },
+  "source_peer_blob": "7bf527673d2d841eefb38fe859a2681747fa15b8",
+  "independent_lifecycle_peer_blob": "5f4930850ee372d1f001efbf0d7e30615188c2e3",
+  "complete_tree_peer_blob": "b59dd67e8569330d27a6343390ccba9d563eae40",
+  "canonical_workflow_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+  "job_contract": {
+    "name": "native-modern",
+    "runner": "ubuntu-latest",
+    "timeout_minutes": 35,
+    "declared_steps": 10,
+    "original_commands_preserved": true,
+    "profile_full": "-PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer",
+    "profile_absence": "-PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer",
+    "runtime_only_env": "JAVA_TOOL_OPTIONS=-Dhuntersgates.nativeAsyncReadinessObservation=true",
+    "artifact_directory": "addon/build/modern-native-evidence/",
+    "retention_days": 14
+  },
+  "expected_observation_members": [
+    "full-landmark-async-readiness.json",
+    "full-cold_signal-async-readiness.json",
+    "without-society-landmark-async-readiness.json",
+    "without-society-cold_signal-async-readiness.json"
+  ],
+  "observability_limits": {
+    "per_record_utf8_bytes": 32768,
+    "per_line_characters": 512,
+    "maximum_scopes": 2,
+    "workers_per_scope": 2,
+    "current_future_keys_per_scope": 8,
+    "terminal_stack_depth": 12,
+    "hard_process_exit_can_prevent_output": true,
+    "failure_or_omission_is_explicit": true
+  },
+  "readiness_semantics": "This external ready flag documents review status; the workflow itself has no synthetic readiness gate. Root creates the reviewed branch only after exact source, complete-job, concrete-tree and source-role reviews.",
+  "execution_scope": "Original complete native-modern job only. No isolated reduced test, gameplay behavior repair, timing/pacing/load change, relaxed acceptance, or current 21-job qualification claim.",
+  "ownership": {
+    "root_only": [
+      "concrete commit and branch/ref",
+      "workflow launch",
+      "single original terminal Actions log",
+      "all original artifacts/ZIPs"
+    ],
+    "author_original_requests": 0,
+    "run_or_ref_action_performed": false
+  },
+  "pending": "Fresh absent branch and atomic create/readback; hosted compile/Mixin/native outputs remain unknown.",
+  "interpretation": [
+    "No particular old failure is assumed to reproduce.",
+    "Normal diagnostic success is not a repair or proof that prior pending work was healthy.",
+    "Current/latest future state and exact original wait identity remain distinct from shared mailbox activity.",
+    "This Modern package is separate from the Journey clientTest observer being reviewed.",
+    "No new future/completion callback. The added GameTest lifecycle listener only closes diagnostic state.",
+    "Join counters are key-cumulative, not counts exclusively belonging to the current replacement future."
+  ],
+  "counter_only_revision": {
+    "size_bytes": 1813,
+    "sha256": "b3d9291958c71b214a9c1d9142e22cec8d224963c794d8bc972d89aebb742b4e",
+    "git_blob": "f03c31261bf8dd3b79b0b24e06c03a2a97c20715"
+  },
+  "complete_job_peer_blob": "167cb81473eef521a646eef4b41928937bfc839a",
+  "complete_job_peer_proof_blob": "5fd6fb3bfe90d79dee6ce2c47a4edaa89f7b9553",
+  "complete_job_peer_checker_blob": "c7da613dd2e5c60c0fedc0c8755ce139444159a2",
+  "filled_at_utc": "2026-12-05 04:19:32 UTC",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "root_source_review": "d263e63fce2a381c6294ea0e1830c4627b4730d3",
+  "root_source_proof": "e013a03509aa58cb82b9288fecad1e7e73e926f8",
+  "complete_tree_proof": "0f392960a37fbe8c645003a964e6a26cc0ea6563",
+  "complete_plan": {
+    "size_bytes": 3282925,
+    "sha256": "7f01a21e1b248aaf627224a114f9e4513e150a82e6c223065fec89c4f07b6d1a",
+    "git_blob": "f494dee3db2bc3f77d910ac9838a135ca8d8d2ab"
+  },
+  "root_tree_proof": "7e430a3bb3f7801b9dd1b6daf1c332c5f0a9f3a4"
+}

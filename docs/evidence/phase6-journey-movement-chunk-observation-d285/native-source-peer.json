@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "kind": "independent_journey_passive_native_call_and_scope_peer",
+  "verdict": "clear_for_source_scope_pending_hosted_compile_and_mixin_application",
+  "reviewed_manifest": {
+    "git_blob": "aea47c4d10cb869d6c10ebcc5ef2113fc6d9b4b3",
+    "sha256": "25187e42be803dd5573a55342d4aeec0d5ad9ad9d2c2d69586612ba0db252b31",
+    "size_bytes": 5551
+  },
+  "source_map_git_blob": "06ab306ea450fb8f1fb99881c2faf672962f9fbb",
+  "source_base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "full_patch_git_blob": "646d3cd03256593085558018963735d25fcaae7f",
+  "indexed_derivation_git_blob": "9452f1aaa2ba175879b2c9db2c5d70fb278d1bef",
+  "independent_full_preservation_proof": {
+    "size_bytes": 31134,
+    "sha256": "3a3231c3f89852dcec4eaf8800f45424eb4b7efd2b9c5792230024c0e08b2bf9",
+    "git_blob": "fdacdd97fd9bbb62b7c7094445562e1ca9219cda"
+  },
+  "independent_checker": {
+    "size_bytes": 5730,
+    "sha256": "feeb0cd9472d38b22d2135dda2a7747db586cf88e6964715665c582d112a1b6c",
+    "git_blob": "b792168dff99026f73b556226043508bd6b73329"
+  },
+  "independent_original_source_proof": {
+    "size_bytes": 40201,
+    "sha256": "6288b4565674a2321e3f26723c66e57148d5ba17fa521e991795cb7a2ce9f179",
+    "git_blob": "985a500242df643c79b82e8eb981ed0fe58d85f8"
+  },
+  "all_files_rehashed": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "before": null,
+      "after": {
+        "size_bytes": 33706,
+        "sha256": "49c8e7494c365ee7bbaa870ae72967c4bec265ebc8bfeb3541b9fe1eaac575c6",
+        "git_blob": "98e4ffb586fa52cd987bf8ef0c918957eeec6984"
+      },
+      "readback_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "before": null,
+      "after": {
+        "size_bytes": 1397,
+        "sha256": "20bd24953e0ac3745025b9b22c79ba4e43434debb2f9ad93c710c95fb5cd565c",
+        "git_blob": "8921f0c7e015d27d747836f179f98815dfe116da"
+      },
+      "readback_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "before": null,
+      "after": {
+        "size_bytes": 1336,
+        "sha256": "0bdd8d52621845fe80384fdc5ef711038c2f7c42d16540d7f598d0fd0d5f53ca",
+        "git_blob": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69"
+      },
+      "readback_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "before": null,
+      "after": {
+        "size_bytes": 1504,
+        "sha256": "fe40921ceb01395500749ba884a6ccde44f7d1473b62e29168be1d7e9feef399",
+        "git_blob": "65f30a16bcf6f5fcc80e9c9680e3777954dee294"
+      },
+      "readback_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "before": null,
+      "after": {
+        "size_bytes": 6532,
+        "sha256": "294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6",
+        "git_blob": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"
+      },
+      "readback_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "before": null,
+      "after": {
+        "size_bytes": 1379,
+        "sha256": "889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae",
+        "git_blob": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659"
+      },
+      "readback_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "before": null,
+      "after": {
+        "size_bytes": 418,
+        "sha256": "ad538f33ff860037268bb2eade80709fdc797980f6893979b2627cb2268c56f2",
+        "git_blob": "82e0a5fe82d6b9d38091b5b1d04aefb65fe6548e"
+      },
+      "readback_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "before": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "after": {
+        "size_bytes": 57019,
+        "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+        "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+      },
+      "readback_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "before": {
+        "size_bytes": 857,
+        "sha256": "8726414fc1b1fdbc2717bb3c430e404403fc03f5d6b9011ffb0aa3474c52b2b4",
+        "git_blob": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc"
+      },
+      "after": {
+        "size_bytes": 976,
+        "sha256": "8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4",
+        "git_blob": "f314147760e6c2dace66646de329a5962b8b41d1"
+      },
+      "readback_exact": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "Complete preservation",
+      "finding": "Nine candidate files and the two exact D285 baselines independently fetched/rehashed. All 11 indexed spans and 11 unified hunks apply and reverse exactly. The entire original WorldSmoke body is recovered by reversing only three bridge substitutions; its clocks, steps, ordinary calls, failures, frames, assertions, collection and transit source remain original."
+    },
+    {
+      "area": "Actual operands and invocation fidelity",
+      "finding": "Nine original.call expressions across packet/entity/Level/cache mixins forward the same receiver/arguments once at each reached original site. Normal returns and abrupt exits propagate; observer-owned helpers catch their own failures. The two holder callbacks run only after the original getter returns; an original getter throw remains a throw and the enclosing original scope records abrupt unwind."
+    },
+    {
+      "area": "Native source sites",
+      "finding": "Complete recovered source binds one packet ServerPlayer.move site, one Entity target Level.getChunk site after its existing guard, one Level ChunkSource.getChunk site, one cache visible-holder call and two factory visible-holder calls, one scheduling site, one existing cache managedBlock and two cache join expressions. These are source-method counts; actual installed/transformed bytecode remains pending."
+    },
+    {
+      "area": "Actual local/future relationship",
+      "finding": "The main-thread cache branch has exactly one declared CompletableFuture local used first by the existing managedBlock predicate and then its join. The BEFORE hook captures that actual local with ordinal0, compares its reference with the original factory result and masks work pumped during the original wait. No future state, holder readiness, result content, new future query, callback, wait or join is introduced. Compiled local capture/remapping must be proven by the hosted gate."
+    },
+    {
+      "area": "Exact actor/world/thread",
+      "finding": "The watch holds the real original ServerPlayer/world/arming thread. Each scoped transition validates the existing token kind and watch identity; actor/level/cache/coordinates/status/create are checked using actual operands and references. A new genuine nested held-player packet move can enter independently within the two-active limit; an unrelated nested operation is masked."
+    },
+    {
+      "area": "Wait masking and exceptions",
+      "finding": "A WAIT token suppresses ordinary reentrant work while native managedBlock pumps tasks. Normal AFTER restores the prior CACHE token. If managedBlock throws, the enclosing cache WrapMethod finally restores the prior SOURCE token; every higher original wrapper then restores its own prior token. If close cleared cache references during a wait, an AFTER match may be absent but the outer finally still restores context. No native operation is retried, cancelled or completed by the observer."
+    },
+    {
+      "area": "Cleanup and retained identity",
+      "finding": "Completed request rows clear cache/status/future/result/holder references after same-reference comparisons. Close clears the watched actor/world/thread and all active native references; scalar rows remain bounded for the report. An already-running server wrapper has its natural original-call lifetime and removes/restores its ThreadLocal during its own original finally."
+    },
+    {
+      "area": "Finite evidence",
+      "finding": "Two active movements and two active requests; three original holder rows plus bounded reference tokens; first one, latest two and longest two completed requests with deduplication. Refusals, holder omissions, extra schedules and unretained completions are explicit. Identity hash values are diagnostic only; actual equality booleans and per-request reference tokens carry the within-request evidence."
+    },
+    {
+      "area": "Output interpretation",
+      "finding": "Running/terminal snapshots use the unchanged fixture report cadence. Snapshot step text is explicitly the last published step, with publication time. Serialization is guarded at 65,536 standalone UTF-8 bytes and 2,048 lines, with explicit payload_bound or observer_snapshot_error states. The author's conservative shape projection is separate from Java/Gson execution and is not a runtime observation."
+    },
+    {
+      "area": "Optional and source-set scope",
+      "finding": "All changes are clientTest only. Config is required only with hunter_society; plugin requires modernSmoke, explicit journeyMovementChunkObservation and present Society metadata. The hook classes introduce no Society class dependency. The exact existing D285 WrapMethod usage is retained primary project context, not proof of the installed annotation version."
+    }
+  ],
+  "scope_limits": [
+    "No current native or Java execution, synthetic accepted-log test, original endpoint, ZIP, ref or launch action was performed.",
+    "The contemporary packet/Entity/Level members remain regenerated pinned-pipeline inputs, not independently historical or installed bytecode. Historical-matched cache/holder members do not recover the whole old archive.",
+    "Public annotation semantics and existing project usage support the source shape; compilation, Mixin target owners, injection count and @Local capture remain actual hosted gates.",
+    "This observer covers the existing packet move branch and target-chunk request. Passenger/later absMoveTo paths and other collision/world reads are outside scope.",
+    "No donor worker/future causal relation, performance cause or behavioral repair is claimed.",
+    "A diagnostic pass is neither failure reproduction nor final original 21-lane qualification."
+  ],
+  "source_changes_requested": [],
+  "performed": {
+    "immutable_git_reads": true,
+    "pure_text_hash_reversal": true,
+    "native_or_java_execution": false,
+    "original_requests": 0,
+    "refs_or_launches": false
+  }
+}

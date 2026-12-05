@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "kind": "independent_modern_d216_original_artifact_selector_source_review",
+  "state": "source_bound_selectors_only",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "event": "push",
+  "run_id": 47478037348,
+  "job_id": 145542068938,
+  "attempt": 1,
+  "artifact": {
+    "id": 15915677722,
+    "size_bytes": 41858,
+    "sha256": "aae69a09faff107a7dac5a268a02e856aa9ee5cbb5bc493b378a1f070b399242",
+    "binding_basis": "root/native supplied metadata; no artifact acquired by this reviewer"
+  },
+  "terminal": {
+    "git_blob": "6f3f9537675bdd9c926bf7867cfc56ff1578f8b5",
+    "steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Verify pinned complete native city and transport dependencies",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+        "conclusion": "failure"
+      },
+      {
+        "number": 7,
+        "name": "Reject stale transport test holders when switching to the city-only runtime",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 8,
+        "name": "Verify optional Society absence with city and transport engines installed",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 9,
+        "name": "Restore the full test profile without inheriting absence-run outputs",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 10,
+        "name": "Preserve exact-source native acceptance records",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "conclusion": "success"
+      },
+      {
+        "number": 20,
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "conclusion": "success"
+      },
+      {
+        "number": 21,
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 22,
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "conclusion": "success"
+      },
+      {
+        "number": 23,
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "spent_original_log": {
+    "git_blob": "101f36665070e4d9f5174c7f742d06f45bfce786",
+    "one_request_failed": "Transport closed",
+    "body_available": false,
+    "no_retry": true
+  },
+  "source_bindings": [
+    {
+      "key": "wrapper",
+      "path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+      "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/d21626fbcd48edea0596330955e480b6d56af0f5/.github/workflows/phase6-native-async-readiness-observation.yml",
+      "identity": {
+        "size_bytes": 7546,
+        "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+        "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+      },
+      "size_bytes": 7546,
+      "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+      "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+    },
+    {
+      "key": "build",
+      "path": "addon/build.gradle",
+      "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/d21626fbcd48edea0596330955e480b6d56af0f5/addon/build.gradle",
+      "identity": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    {
+      "key": "landmark",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/d21626fbcd48edea0596330955e480b6d56af0f5/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "identity": {
+        "size_bytes": 10880,
+        "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+        "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+      },
+      "size_bytes": 10880,
+      "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+      "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    {
+      "key": "signal",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/d21626fbcd48edea0596330955e480b6d56af0f5/addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "identity": {
+        "size_bytes": 16120,
+        "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+        "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+      },
+      "size_bytes": 16120,
+      "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+      "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    {
+      "key": "helper",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/d21626fbcd48edea0596330955e480b6d56af0f5/addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "identity": {
+        "size_bytes": 35661,
+        "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+        "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+      },
+      "size_bytes": 35661,
+      "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+      "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+    },
+    {
+      "key": "failureObserver",
+      "url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/d21626fbcd48edea0596330955e480b6d56af0f5/addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "size_bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+      "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    }
+  ],
+  "output_directory": "addon/build/modern-native-evidence/",
+  "member_selectors": [
+    {
+      "member": "source.json",
+      "profile": "both collector",
+      "writer": "wrapper lines 48–52",
+      "availability": "always-step writer; actual archive existence remains to be inspected"
+    },
+    {
+      "member": "full-native.xml",
+      "profile": "full",
+      "writer": "wrapper lines 53–55",
+      "availability": "copied only if the original gametest-world/gametest-results.xml exists"
+    },
+    {
+      "member": "without-society.xml",
+      "profile": "without-society",
+      "writer": "wrapper lines 56–58",
+      "availability": "copied only if the original absence XML exists; this actual absence step was skipped"
+    },
+    {
+      "member": "full-landmark-async-readiness.json",
+      "profile": "full",
+      "writer": "NativeAsyncReadinessObservation.finish",
+      "max_original_bytes": 32768,
+      "max_serialized_line_characters": 512,
+      "availability": "only a nonnull open armed scope that reaches finish and passes serialization/output guards; absent or unavailable remains explicit"
+    },
+    {
+      "member": "full-cold_signal-async-readiness.json",
+      "profile": "full",
+      "writer": "NativeAsyncReadinessObservation.finish",
+      "max_original_bytes": 32768,
+      "max_serialized_line_characters": 512,
+      "availability": "only a nonnull open armed scope that reaches finish and passes serialization/output guards; absent or unavailable remains explicit"
+    },
+    {
+      "member": "without-society-landmark-async-readiness.json",
+      "profile": "without-society",
+      "writer": "NativeAsyncReadinessObservation.finish",
+      "max_original_bytes": 32768,
+      "max_serialized_line_characters": 512,
+      "availability": "only a nonnull open armed scope that reaches finish and passes serialization/output guards; absent or unavailable remains explicit"
+    },
+    {
+      "member": "without-society-cold_signal-async-readiness.json",
+      "profile": "without-society",
+      "writer": "NativeAsyncReadinessObservation.finish",
+      "max_original_bytes": 32768,
+      "max_serialized_line_characters": 512,
+      "availability": "only a nonnull open armed scope that reaches finish and passes serialization/output guards; absent or unavailable remains explicit"
+    },
+    {
+      "member": "full-landmark-failure-observation.json",
+      "profile": "full",
+      "writer": "NativeLandmarkFailureObservation.failed/finish",
+      "max_original_bytes": 131072,
+      "availability": "only original landmark observation bound (observations >= 2300 and builds == 0), successful serialization and file output; absent or unavailable remains explicit"
+    },
+    {
+      "member": "without-society-landmark-failure-observation.json",
+      "profile": "without-society",
+      "writer": "NativeLandmarkFailureObservation.failed/finish",
+      "max_original_bytes": 131072,
+      "availability": "only original landmark observation bound (observations >= 2300 and builds == 0), successful serialization and file output; absent or unavailable remains explicit"
+    }
+  ],
+  "scope": [
+    "The wrapper uploads the complete output directory. The helper JSON files are written directly to that directory rather than copied by the collector.",
+    "The actual archive manifest must determine member existence and archive-relative path. Filename derivation alone does not prove an original member exists.",
+    "Source.json records the executed GITHUB_SHA. The push source is D216, not the ancestry of a later read-only inspector.",
+    "The full-native command includes :test and :runGameTestServer. Its failed step alone does not establish compile success, native execution, or an exact failing gameplay predicate.",
+    "The absence command and profile-restoration steps were skipped in this actual job. No absence execution or member existence is inferred.",
+    "All original assertions, deadlines and file-output limits are unchanged. This review performs no original-log or ZIP request, decoder execution, native/JVM action or ref mutation."
+  ],
+  "literal_spans": [
+    {
+      "source_key": "wrapper",
+      "source_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538",
+      "line_start": 15,
+      "line_end": 58,
+      "byte_start_inclusive": 289,
+      "byte_end_exclusive": 2984,
+      "body": "jobs:\n  native-modern:\n    runs-on: ubuntu-latest\n    timeout-minutes: 35\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Verify pinned complete native city and transport dependencies\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Test physical roads, native engines, aircraft, ownership and civilian integration\n        working-directory: addon\n        env:\n          JAVA_TOOL_OPTIONS: '-Dhuntersgates.nativeAsyncReadinessObservation=true'\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer\n      - name: Reject stale transport test holders when switching to the city-only runtime\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation\n      - name: Verify optional Society absence with city and transport engines installed\n        working-directory: addon\n        env:\n          JAVA_TOOL_OPTIONS: '-Dhuntersgates.nativeAsyncReadinessObservation=true'\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer\n      - name: Restore the full test profile without inheriting absence-run outputs\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation\n      - name: Preserve exact-source native acceptance records\n        if: always()\n        run: |\n          mkdir -p addon/build/modern-native-evidence\n          python -c 'import json,os,pathlib; pathlib.Path(\"addon/build/modern-native-evidence/source.json\").write_text(json.dumps({\"source_commit\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Native tests only; rendered passenger and independent generation gates remain separate\"},indent=2)+\"\\n\")'\n          if test -f addon/build/gametest-world/gametest-results.xml; then\n            cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml\n          fi\n          if test -f addon/build/gametest-without-society/gametest-results.xml; then\n            cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml\n          fi\n",
+      "body_sha256": "e482c26e9d3fb0a4012f5507708fbe7f264b0ed735bd22e98c3ce2223fd77915"
+    },
+    {
+      "source_key": "wrapper",
+      "source_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538",
+      "line_start": 129,
+      "line_end": 135,
+      "byte_start_inclusive": 7250,
+      "byte_end_exclusive": 7545,
+      "body": "      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-native-${{ github.sha }}\n          path: addon/build/modern-native-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n",
+      "body_sha256": "e102b88abd93905c3c920bd665d2f09c929526292c3891da95e954fec163f8ac"
+    },
+    {
+      "source_key": "build",
+      "source_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "line_start": 99,
+      "line_end": 101,
+      "byte_start_inclusive": 5924,
+      "byte_end_exclusive": 6180,
+      "body": "def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?\n        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :\n        (withoutSociety ? 'gametest-without-society' : 'gametest-world')\n",
+      "body_sha256": "cb51b47c07995e6ff8392f51bbb7451c3b8de53eff353ce736ad19632d81dca7"
+    },
+    {
+      "source_key": "build",
+      "source_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "line_start": 237,
+      "line_end": 245,
+      "byte_start_inclusive": 13131,
+      "byte_end_exclusive": 13811,
+      "body": "        gameTestServer {\n            type = 'gameTestServer'\n            sourceSet = sourceSets.gameTest\n            loadedMods = [mods.huntersgates, mods.huntersgates_test]\n            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'\n            systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')\n            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')\n            systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)\n            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile\n",
+      "body_sha256": "8c413ffd3839e0aef1fd4e6efe495af743667448b5ecdd87943ae70639546a99"
+    },
+    {
+      "source_key": "landmark",
+      "source_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "line_start": 79,
+      "line_end": 108,
+      "byte_start_inclusive": 4869,
+      "byte_end_exclusive": 6925,
+      "body": "            NativeLandmarkBuildObservation.watch(this); started = true;\n            data.record(kind, at); call(markPending, data, kind);\n            asyncObservation = NativeAsyncReadinessObservation.arm(h, \"landmark\", at);\n            call(raise, null, level, data);\n            admissionNanos = System.nanoTime(); // Passive elapsed observation only; never a completion or timeout condition.\n            NativeAsyncReadinessObservation.admitted(asyncObservation);\n            h.assertTrue(get(raising) == kind && at.equals(get(raisingAt)) && builds == 0,\n                    \"Original native admission retains its pending job without synchronous construction\");\n            h.assertTrue(ticketText().contains(\"slrdungeons_landmark\"), \"The native owner actually holds its original chunk ticket\");\n        }\n        @Override public void building(ServerLevel observed, BlockPos pos, Landmarks.Kind observedKind) {\n            if (observed != level || !at.equals(pos) || observedKind != kind) return;\n            builds++; allReadyAtBuild = NativeLandmarkChunks.ready(level, at);\n            ticketAtBuild = ticketText().contains(\"slrdungeons_landmark\");\n        }\n        void observe() {\n            if (completed || closed) return;\n            ticks++;\n            NativeAsyncReadinessObservation.progress(asyncObservation, ticks, builds, 0, 0);\n            // Normal LevelTickEvent advances the original pending job; no manual world clock or repeated native driver.\n            if (builds == 0) {\n                boolean withinOriginalBound = ticks < 2300;\n                try {\n                    if (!withinOriginalBound) {\n                        NativeAsyncReadinessObservation.finish(asyncObservation, \"original_landmark_bound\");\n                        NativeLandmarkFailureObservation.failed(h, data, at, kind, ticks, builds, admissionNanos);\n                    }\n                } finally {\n                    h.assertTrue(withinOriginalBound, \"Native landmark must eventually finish, rather than being deferred forever\");\n                }\n",
+      "body_sha256": "48be2c491830fe1f25a7ff2875fbf85cba8755e955bd9a29b916273aae1711fa"
+    },
+    {
+      "source_key": "landmark",
+      "source_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+      "line_start": 127,
+      "line_end": 132,
+      "byte_start_inclusive": 8594,
+      "byte_end_exclusive": 8988,
+      "body": "        void close() {\n            if (closed) return; closed = true;\n            NativeAsyncReadinessObservation.progress(asyncObservation, ticks, builds, 0, 0);\n            NativeAsyncReadinessObservation.finish(asyncObservation, completed ? \"original_landmark_success\" : \"original_landmark_cleanup\");\n            if (!started) return;\n            NativeLandmarkBuildObservation.clear(this);\n",
+      "body_sha256": "e9178610e5789d75cedeba56bc529bd0a82fd88de69e0cda14e04cadc1dbac87"
+    },
+    {
+      "source_key": "signal",
+      "source_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "line_start": 108,
+      "line_end": 115,
+      "byte_start_inclusive": 8821,
+      "byte_end_exclusive": 9562,
+      "body": "        NativeAsyncReadinessObservation.Scope[] asyncObservation={null};\n        helper.assertTrue(!level.getForcedChunks().contains(position.toLong()),\"The remote signal fixture starts outside all forced simulation chunks\");\n        Runnable cleanup=()->{\n            if(cleaned[0])return;cleaned[0]=true;\n            NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);\n            NativeAsyncReadinessObservation.finish(asyncObservation[0],\"original_signal_cleanup\");\n            RoadFurnitureServer.clear(level);if(previous!=null)active.put(level,previous);\n            level.setChunkForced(position.x,position.z,false);level.getChunkSource().removeRegionTicket(COLD_FULL,position,0,position);\n",
+      "body_sha256": "d057c90d1a6b0c4d30ac696ddc98c3ee7aaad132ade516e32aca1804a6cd2c3d"
+    },
+    {
+      "source_key": "signal",
+      "source_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+      "line_start": 131,
+      "line_end": 154,
+      "byte_start_inclusive": 10857,
+      "byte_end_exclusive": 12977,
+      "body": "        helper.onEachTick(()->{\n            if(finished[0])return;\n            try{\n                ticks[0]++;\n                NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);\n                helper.assertTrue(level.getChunkSource().getChunkNow(position.x,position.z)!=null,\"The actual cold FULL chunk remains loaded for the complete comparison\");\n                if(phase[0]==0){\n                    helper.assertTrue(!level.isPositionEntityTicking(vehicle),\"Read-only FULL access remains outside native entity simulation\");\n                    RoadFurnitureServer.tick(level);\n                    helper.assertTrue(level.getBlockState(vehicle).is(Blocks.RED_STAINED_GLASS)&&level.getBlockState(pedestrian).is(Blocks.BLACK_STAINED_GLASS),\n                            \"A generation-only FULL chunk retains its exact constructed red/black heads through a complete real signal cycle\");\n                    if(ticks[0]>RoadFurnitureServer.CYCLE_TICKS){\n                        com.mojang.logging.LogUtils.getLogger().info(\"HG_NATIVE_SIGNAL_COLD_PASSED game_tick={} fixture_ticks={} chunk={} entity_ticking=false\",level.getGameTime(),ticks[0],position);\n                        asyncObservation[0]=NativeAsyncReadinessObservation.arm(helper,\"cold_signal\",vehicle);\n                        level.setChunkForced(position.x,position.z,true);phase[0]=1;\n                        NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);\n                        NativeAsyncReadinessObservation.admitted(asyncObservation[0]);\n                    }\n                    return;\n                }\n                if(!NativeAsyncReadinessObservation.signalOperand(asyncObservation[0],true,level.isPositionEntityTicking(vehicle))\n                        ||!NativeAsyncReadinessObservation.signalOperand(asyncObservation[0],false,level.areEntitiesLoaded(position.toLong()))){\n                    if(++readyWait[0]>=4000)helper.fail(\"Native signal entity-chunk readiness did not complete after the ordinary forced ticket\");\n                    return;\n",
+      "body_sha256": "45b80686a784cbc92be4f0a4c3e71ebc89aa49366af8fd819581a11931ba2855"
+    },
+    {
+      "source_key": "helper",
+      "source_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2",
+      "line_start": 118,
+      "line_end": 127,
+      "byte_start_inclusive": 5553,
+      "byte_end_exclusive": 6147,
+      "body": "    public static Scope arm(GameTestHelper h,String kind,BlockPos position) {\n        Scope scope=null;\n        try {\n            if(!Boolean.getBoolean(PROPERTY)||!(\"landmark\".equals(kind)||\"cold_signal\".equals(kind)))return null;\n            scope=new Scope(h,kind,position);\n            synchronized(REGISTRY){\n                if(active.length>=MAX_SCOPES)return null;\n                for(var existing:active)if(existing.open&&existing.level==scope.level&&existing.kind.equals(kind))return null;\n                try{\n                    scope.chunkMap=scope.level.getChunkSource().chunkMap;\n",
+      "body_sha256": "e704a9acdc76db126d70452c51bd0bf0d361080030bec1e4856d197f81b5cdb5"
+    },
+    {
+      "source_key": "helper",
+      "source_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2",
+      "line_start": 420,
+      "line_end": 430,
+      "byte_start_inclusive": 26094,
+      "byte_end_exclusive": 26830,
+      "body": "    public static void finish(Scope scope,String trigger){\n        if(scope==null)return;\n        var row=new LinkedHashMap<String,Object>();\n        var stacks=new ArrayList<Map<String,Object>>(2);\n        try{\n            Thread[] runners=new Thread[2];\n            synchronized(scope.lock){\n                if(!scope.open)return;scope.open=false;\n                row.put(\"schema\",1);row.put(\"status\",\"diagnostic_only\");row.put(\"kind\",scope.kind);row.put(\"trigger\",bounded(trigger));\n                String source=System.getenv(\"GITHUB_SHA\");row.put(\"source_commit\",source==null?\"unobserved\":bounded(source));\n                row.put(\"chunk_x\",scope.x);row.put(\"chunk_z\",scope.z);row.put(\"armed_nano\",Long.toString(scope.armedNano));\n",
+      "body_sha256": "5143a4147b2953f4b5d8677790c76bfac03b23d6d4e7f0f78ed4b0937794b81c"
+    },
+    {
+      "source_key": "helper",
+      "source_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2",
+      "line_start": 478,
+      "line_end": 514,
+      "byte_start_inclusive": 32673,
+      "byte_end_exclusive": 35605,
+      "body": "            for(var runner:runners)stacks.add(runnerStack(runner));\n            row.put(\"active_io_runner_snapshots\",stacks);\n            row.put(\"limits\",\"Two scopes, two held I/O workers, eight current future keys, one 12-frame terminal stack per observed active worker; no callbacks, new requests, future payload reads, awaits, timing controls or per-tick output.\");\n            String json=new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().create().toJson(row)+\"\\n\";\n            byte[] bytes=json.getBytes(StandardCharsets.UTF_8);\n            if(bytes.length>32768||json.lines().anyMatch(line->line.length()>512)){\n                LogUtils.getLogger().warn(\"HG_NATIVE_ASYNC_READINESS_UNAVAILABLE kind={} payload_bound\",scope.kind);return;\n            }\n            // The unchanged native-modern collector uploads this existing sibling directory.\n            try{\n                Path cwd=Path.of(\"\").toAbsolutePath().normalize();\n                String profile=switch(cwd.getFileName().toString()){\n                    case \"gametest-world\" -> \"full\";\n                    case \"gametest-without-society\" -> \"without-society\";\n                    default -> null;\n                };\n                if(profile==null)LogUtils.getLogger().warn(\"HG_NATIVE_ASYNC_READINESS_FILE_UNAVAILABLE kind={} unexpected_working_directory\",scope.kind);\n                else{\n                    Path output=cwd.getParent().resolve(\"modern-native-evidence\");Files.createDirectories(output);\n                    Files.write(output.resolve(profile+\"-\"+scope.kind+\"-async-readiness.json\"),bytes);\n                }\n            }catch(Throwable unavailable){\n                LogUtils.getLogger().warn(\"HG_NATIVE_ASYNC_READINESS_FILE_UNAVAILABLE kind={} error={}\",scope.kind,unavailable.getClass().getName());\n            }\n            LogUtils.getLogger().info(\"HG_NATIVE_ASYNC_READINESS {}\",json);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_NATIVE_ASYNC_READINESS_UNAVAILABLE kind={} error={}\",scope.kind,unavailable.getClass().getName());}catch(Throwable ignored){observationError();}\n        }finally{\n            try{\n                synchronized(REGISTRY){var kept=new ArrayList<Scope>(MAX_SCOPES);for(var existing:active)if(existing!=scope)kept.add(existing);active=kept.toArray(Scope[]::new);}\n                synchronized(scope.lock){\n                    scope.open=false;scope.level=null;scope.helper=null;scope.chunkMap=null;scope.entityManager=null;scope.entityStorage=null;\n                    for(var future:scope.futures)if(future!=null){future.future=null;future.owner=null;future.caller=null;}\n                    for(var worker:scope.workers)if(worker!=null){worker.owner=null;worker.mailbox=null;worker.latestRunner=null;worker.shutdown=null;worker.mailboxStatus=null;worker.queueSize=null;}\n                }\n            }catch(Throwable ignored){observationError();}\n        }\n",
+      "body_sha256": "6cb4c82e2c1513384fcf63fdde71b18bfd01ce6094e846a8952e867275aeb0d6"
+    },
+    {
+      "source_key": "failureObserver",
+      "source_blob": "76945f869378d096109fae6f1a0b21c89fe42b10",
+      "line_start": 42,
+      "line_end": 49,
+      "byte_start_inclusive": 1735,
+      "byte_end_exclusive": 2337,
+      "body": "/** Failure-only reads after the original observation limit is reached.\n * Never requests, joins, refreshes or advances work; the original assertion still fails.\n * Derived from the separately qualified F106 read-only inspector.\n */\nfinal class NativeLandmarkFailureObservation {\n    private static final int MAX_SNAPSHOTS = 1, MAX_BYTES = 128 * 1024, MAX_CENTER_TICKETS = 256;\n    private static final int MAX_LAYER_FUTURES = 64, MAX_DEPENDENCIES = 1024, MAX_DEPENDENCY_EXAMPLES = 16;\n    private static final int MAX_QUEUE_LEVELS = 64, MAX_THREAD_CANDIDATES = 256, MAX_WORKERS = 16, MAX_FRAMES = 12;\n",
+      "body_sha256": "11cc1b46871578b121b9f669590074b81c85a07fb07097abed1f5cce5665addd"
+    },
+    {
+      "source_key": "failureObserver",
+      "source_blob": "76945f869378d096109fae6f1a0b21c89fe42b10",
+      "line_start": 68,
+      "line_end": 73,
+      "byte_start_inclusive": 3126,
+      "byte_end_exclusive": 3599,
+      "body": "    static void failed(GameTestHelper helper, LandmarkHandler.Data data, BlockPos at,\n            Landmarks.Kind kind, int observations, int builds, long admissionNanos) {\n        // This guard cannot turn the original bound failure into completion.\n        if (observations < 2300 || builds != 0) return;\n        new NativeLandmarkFailureObservation(helper, data, at, kind, admissionNanos)\n                .finish(observations, \"before_original_bound_assertion\", builds);\n",
+      "body_sha256": "4f0b901ab9ac7208c1e8566e35c9f7116e23e1d3faadecab2e51615347351ee9"
+    },
+    {
+      "source_key": "failureObserver",
+      "source_blob": "76945f869378d096109fae6f1a0b21c89fe42b10",
+      "line_start": 104,
+      "line_end": 138,
+      "byte_start_inclusive": 5815,
+      "byte_end_exclusive": 7909,
+      "body": "            report.put(\"snapshots\", snapshots);\n            String json = new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + \"\\n\";\n            byte[] bytes = json.getBytes(StandardCharsets.UTF_8);\n            if (bytes.length > MAX_BYTES) {\n                System.out.println(\"HG_NATIVE_LANDMARK_FAILURE_UNAVAILABLE byte_limit=\" + MAX_BYTES\n                        + \" actual_bytes=\" + bytes.length + \" snapshots=\" + snapshots.size());\n                return;\n            }\n            // Both canonical runs use these build-directory siblings. This is only diagnostic output;\n            // the unchanged always-run collector already uploads modern-native-evidence/.\n            try {\n                Path cwd = Path.of(\"\").toAbsolutePath().normalize();\n                String directory = cwd.getFileName().toString();\n                String profile = switch (directory) {\n                    case \"gametest-world\" -> \"full\";\n                    case \"gametest-without-society\" -> \"without-society\";\n                    default -> null;\n                };\n                if (profile != null) {\n                    Path output = cwd.getParent().resolve(\"modern-native-evidence\");\n                    Files.createDirectories(output);\n                    Files.write(output.resolve(profile + \"-landmark-failure-observation.json\"), bytes);\n                } else {\n                    System.out.println(\"HG_NATIVE_LANDMARK_FAILURE_FILE_UNAVAILABLE unexpected_working_directory\");\n                }\n            } catch (Exception failure) {\n                System.out.println(\"HG_NATIVE_LANDMARK_FAILURE_FILE_UNAVAILABLE \" + error(failure));\n            }\n            // Called only after the original bound is reached; no successful-path or per-tick I/O.\n            System.out.println(\"HG_NATIVE_LANDMARK_FAILURE_BEGIN\");\n            System.out.print(json);\n            System.out.println(\"HG_NATIVE_LANDMARK_FAILURE_END\");\n        } catch (Exception failure) {\n            System.out.println(\"HG_NATIVE_LANDMARK_FAILURE_UNAVAILABLE \" + error(failure));\n        }\n",
+      "body_sha256": "7bc04ddc8f76b2767f0f8e2b5ce089511fea700f2b5a59c3e3bd0545a8a6e4b6"
+    }
+  ]
+}

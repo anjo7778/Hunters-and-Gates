@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "windows_local_collection_atomic_new_branch_readback",
+  "launch_intent": "feae55c805bf1eb13fdaa73fca663465a284251d",
+  "contract": "8b3a5739e5172f4e8a88ca2c873c678312e825aa",
+  "fresh_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "create_response": {
+    "branch": "diagnostic/phase6-windows-npc-local-collection-20261205"
+  },
+  "readback": {
+    "ref": "refs/heads/diagnostic/phase6-windows-npc-local-collection-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtd2luZG93cy1ucGMtbG9jYWwtY29sbGVjdGlvbi0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-windows-npc-local-collection-20261205",
+    "object": {
+      "sha": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/4857e45f1824ae548264d21e647fef83b61490f2"
+    }
+  },
+  "candidate_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+  "candidate_tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+  "ordered_parents": [
+    "379136595719dfe7a8f5618135f852f9fe4f321e"
+  ],
+  "root_complete_tree_proof": "aa8edeb223e1db4ffc4c6c0f8425f11275bcb4dd",
+  "independent_complete_tree_peer": "14824b3f376b2410da354cbbe33450af68834c26",
+  "main_and_release_untouched": true
+}

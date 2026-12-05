@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "complete_indexed_npc_original_pickup_guard_derivation",
+  "index_unit": "UTF-16 code units; apply forward sequentially and reverse in reverse order",
+  "base_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "baseline": {
+        "size_bytes": 22626,
+        "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+        "git_blob": "5417125541833abf18c2217062576a75a232580b"
+      },
+      "candidate": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      },
+      "edits": [
+        {
+          "index": 1143,
+          "before": "import net.neoforged.fml.ModList;\n",
+          "after": "import net.neoforged.fml.ModList;\nimport net.neoforged.neoforge.common.util.TriState;\nimport net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;\n"
+        },
+        {
+          "index": 21267,
+          "before": "    @SubscribeEvent public static void npcTick(EntityTickEvent.Post event){\n",
+          "after": "    /**\n     * The witnessed, unissued NPC original belongs to its admitted helper.\n     * This is a live-session pickup refusal, not a new transferable reservation.\n     */\n    @SubscribeEvent(priority=EventPriority.NORMAL)\n    public static void originalNpcCorePickup(ItemEntityPickupEvent.Pre event){\n        if(event.getPlayer() instanceof ServerPlayer player\n                &&reservedNpcOriginal(player,event.getItemEntity()))event.setCanPickup(TriState.FALSE);\n    }\n    private static boolean reservedNpcOriginal(ServerPlayer player,ItemEntity drop){\n        if(!ModList.get().isLoaded(\"hunter_society\")||drop==null\n                ||!(drop.level() instanceof ServerLevel level)||player.level()!=level\n                ||!level.getServer().isSameThread()||drop.isRemoved()||!drop.isAlive()\n                ||level.getEntity(drop.getUUID())!=drop\n                ||!drop.getItem().is(ArtifactContent.AEGIS_CORE.get())||drop.getItem().getCount()!=1\n                ||!drop.getPersistentData().contains(NPC_DROP,Tag.TAG_COMPOUND))return false;\n        var ledger=UniqueAegisLedger.get(level.getServer());\n        if(!ledger.healthy()||ledger.issued())return false;\n        var discovery=ledger.discovery().orElse(null);\n        if(discovery==null||!authentic(discovery,discovery.finder(),drop.getItem()))return false;\n        var proof=drop.getPersistentData().getCompound(NPC_DROP);\n        if(!proof.hasUUID(\"body\")\n                ||!(level.getEntity(proof.getUUID(\"body\")) instanceof HunterEntity body))return false;\n        // The tag is only a lookup hint. Reuse every original item/body/party check,\n        // including the private admission witness and all seven current identities.\n        return discovery.finder().equals(npcCoreOwner(body,drop));\n    }\n    @SubscribeEvent public static void npcTick(EntityTickEvent.Post event){\n"
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "baseline": {
+        "size_bytes": 33630,
+        "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+        "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+      },
+      "candidate": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "edits": [
+        {
+          "index": 761,
+          "before": "import net.minecraft.world.entity.item.ItemEntity;\n",
+          "after": "import net.minecraft.world.entity.item.ItemEntity;\nimport net.minecraft.world.entity.player.Player;\n"
+        },
+        {
+          "index": 983,
+          "before": "import net.neoforged.neoforge.common.NeoForge;\n",
+          "after": "import net.neoforged.neoforge.common.NeoForge;\nimport net.neoforged.neoforge.common.util.TriState;\n"
+        },
+        {
+          "index": 7988,
+          "before": "            call.watch.collectionReturns++;if(Boolean.TRUE.equals(value))call.watch.collectionTrue++;\n",
+          "after": "            call.watch.collectionReturns++;if(Boolean.TRUE.equals(value)){\n                call.watch.collectionTrue++;rememberOriginalCollection(call);\n            }\n"
+        },
+        {
+          "index": 19873,
+          "before": "            finishDropObservation(watch,trigger);\n",
+          "after": "            finishPickupVerdicts(watch,trigger);\n            finishDropObservation(watch,trigger);\n"
+        },
+        {
+          "index": 23088,
+          "before": "        List<String> firstLeaveStack=List.of();\n",
+          "after": "        List<String> firstLeaveStack=List.of();\n        long finalReturns,finalReturnsOmitted,finalVerdictErrors,finalWrongThread,finalWrongWorld,postDelayRefusals;\n        long firstRefusalNano,firstCollectionNano;\n        Map<String,Object> firstFinalRefusal=Map.of(),firstOriginalCollection=Map.of();\n"
+        },
+        {
+          "index": 30542,
+          "before": "    private static void finishDropObservation(Watch watch,String trigger){\n",
+          "after": "    /** Observes the original public hook's returned event after every event listener. */\n    public static void pickupPreReturned(ItemEntity item,Player player,ItemEntityPickupEvent.Pre event){\n        Watch watch=null;DropObservation state=null;\n        try{\n            watch=armed;if(watch==null||watch.closed||item!=watch.drop||player!=watch.originalPlayer)return;\n            state=watch.dropObservation;if(state==null||!state.active)return;\n            synchronized(state){\n                if(!state.active||watch.closed||armed!=watch||watch.dropObservation!=state)return;\n                if(watch.thread!=Thread.currentThread()){state.finalWrongThread++;return;}\n                if(item.level()!=state.level||player.level()!=state.level){state.finalWrongWorld++;return;}\n                long sequence=++state.finalReturns;\n                if(sequence>state.pre.limit){state.finalReturnsOmitted++;return;}\n                if(event==null||event.getItemEntity()!=item||event.getPlayer()!=player||event.canPickup()==null){\n                    state.finalVerdictErrors++;return;\n                }\n                if(event.canPickup()!=TriState.FALSE||item.hasPickUpDelay())return;\n                state.postDelayRefusals++;\n                if(!state.firstFinalRefusal.isEmpty())return;\n                long nano=System.nanoTime();\n                var row=new LinkedHashMap<String,Object>();\n                row.put(\"seq\",sequence);row.put(\"nano\",Long.toString(nano));\n                row.put(\"body_tick\",watch.body.tickCount);row.put(\"drop_tick\",item.tickCount);\n                row.put(\"item_ref\",item==watch.drop);row.put(\"player_ref\",player==watch.originalPlayer);\n                row.put(\"player_uuid\",player.getUUID().toString());row.put(\"final_pre\",\"FALSE\");row.put(\"delay\",false);\n                row.put(\"current_count\",item.getItem().getCount());row.put(\"removed\",item.isRemoved());row.put(\"alive\",item.isAlive());\n                try{\n                    var frames=StackWalker.getInstance().walk(stream->stream.skip(1).limit(9).toList());\n                    var kept=new ArrayList<String>();int truncated=0;boolean playerTouch=false;\n                    for(int i=0;i<Math.min(8,frames.size());i++){\n                        var frame=frames.get(i);\n                        if(frame.getClassName().equals(\"net.minecraft.world.entity.item.ItemEntity\")\n                                &&frame.getMethodName().equals(\"playerTouch\"))playerTouch=true;\n                        String value=frame.getClassName()+\".\"+frame.getMethodName()+\":\"+frame.getLineNumber();\n                        if(value.length()>128)truncated++;\n                        kept.add(bounded(value));\n                    }\n                    row.put(\"caller_frames\",List.copyOf(kept));row.put(\"caller_more\",frames.size()>8);\n                    row.put(\"caller_truncated_frames\",truncated);row.put(\"item_player_touch_frame\",playerTouch);\n                }catch(Throwable unavailable){state.finalVerdictErrors++;row.put(\"caller_unavailable\",true);}\n                state.firstFinalRefusal=Map.copyOf(row);state.firstRefusalNano=nano;\n            }\n        }catch(Throwable unavailable){\n            if(state!=null)try{synchronized(state){state.finalVerdictErrors++;}}catch(Throwable ignored){}\n        }\n    }\n    private static void rememberOriginalCollection(Call call){\n        DropObservation state=null;\n        try{\n            var watch=call.watch;state=watch.dropObservation;\n            if(state==null||!state.active||watch.closed||watch.thread!=Thread.currentThread()\n                    ||!Boolean.TRUE.equals(call.facts.get(\"collect.drop_same_object\")))return;\n            synchronized(state){\n                if(!state.active||watch.closed||armed!=watch||!state.firstOriginalCollection.isEmpty())return;\n                long nano=System.nanoTime();var row=new LinkedHashMap<String,Object>();\n                row.put(\"nano\",Long.toString(nano));row.put(\"returned\",true);row.put(\"drop_same_object\",true);\n                row.put(\"body_tick_at_call_entry\",call.facts.getOrDefault(\"body_tick\",\"unobserved\"));\n                row.put(\"drop_tick_at_call_entry\",call.facts.getOrDefault(\"drop_tick\",\"unobserved\"));\n                state.firstOriginalCollection=Map.copyOf(row);state.firstCollectionNano=nano;\n            }\n        }catch(Throwable unavailable){\n            if(state!=null)try{synchronized(state){state.finalVerdictErrors++;}}catch(Throwable ignored){}\n        }\n    }\n    private static void finishPickupVerdicts(Watch watch,String trigger){\n        var state=watch.dropObservation;if(state==null)return;\n        try{\n            var row=new LinkedHashMap<String,Object>();\n            synchronized(state){\n                row.put(\"schema\",1);row.put(\"status\",\"diagnostic_only\");row.put(\"trigger\",bounded(trigger));\n                row.put(\"context\",state.context);\n                row.put(\"scope\",\"Actual fireItemPickupPre return after event dispatch, exact original player/item/thread/level. No pickup mutation or authority query.\");\n                row.put(\"final_return_limit\",state.pre.limit);row.put(\"final_return_calls\",state.finalReturns);\n                row.put(\"final_return_omitted\",state.finalReturnsOmitted);row.put(\"errors\",state.finalVerdictErrors);\n                row.put(\"wrong_thread\",state.finalWrongThread);row.put(\"wrong_world\",state.finalWrongWorld);\n                row.put(\"post_delay_false_returns_within_cap\",state.postDelayRefusals);\n                row.put(\"post_delay_refusal_state\",state.firstFinalRefusal.isEmpty()?\"none_observed\":\"observed\");\n                row.put(\"first_post_delay_false_return\",state.firstFinalRefusal);\n                row.put(\"first_same_original_collect_true\",state.firstOriginalCollection);\n                row.put(\"observed_collection_returns\",watch.collectionReturns);\n                row.put(\"observed_collection_true_returns\",watch.collectionTrue);\n                row.put(\"sequence_observed\",!state.firstFinalRefusal.isEmpty()&&!state.firstOriginalCollection.isEmpty()\n                        &&Boolean.TRUE.equals(state.firstFinalRefusal.get(\"item_player_touch_frame\"))\n                        &&state.firstCollectionNano-state.firstRefusalNano>0&&state.finalVerdictErrors==0\n                        &&state.finalWrongThread==0&&state.finalWrongWorld==0);\n                row.put(\"limits\",\"First post-delay FALSE within first 64 matching returns; one stack request, 8 frames/128 chars. Existing native collection and fixture assertions remain authoritative.\");\n            }\n            String json=new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().create().toJson(row);\n            if(json.getBytes(StandardCharsets.UTF_8).length>4096||json.lines().anyMatch(line->line.length()>512)){\n                LogUtils.getLogger().warn(\"HG_NPC_CORE_PICKUP_VERDICT_UNAVAILABLE payload_bound\");return;\n            }\n            LogUtils.getLogger().info(\"HG_NPC_CORE_PICKUP_VERDICT {}\",json);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_NPC_CORE_PICKUP_VERDICT_UNAVAILABLE observation_failed\");}catch(Throwable ignored){}\n        }\n    }\n    private static void finishDropObservation(Watch watch,String trigger){\n"
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "baseline": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      },
+      "candidate": {
+        "size_bytes": 1435,
+        "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+        "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8"
+      },
+      "edits": [
+        {
+          "index": 835,
+          "before": "                    ||mixin.endsWith(\".NativeSocietyCoreCombatObservationGameTests\"))\n",
+          "after": "                    ||mixin.endsWith(\".NativeSocietyCoreCombatObservationGameTests\")\n                    ||mixin.endsWith(\".NativeCorePickupVerdictObservationMixin\"))\n"
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "baseline": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      },
+      "candidate": {
+        "size_bytes": 415,
+        "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+        "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8"
+      },
+      "edits": [
+        {
+          "index": 266,
+          "before": "    \"NativeSocietyCoreCombatObservationGameTests\"\n",
+          "after": "    \"NativeSocietyCoreCombatObservationGameTests\",\n    \"NativeCorePickupVerdictObservationMixin\"\n"
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 1248,
+        "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+        "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+      },
+      "edits": [
+        {
+          "index": 0,
+          "before": "",
+          "after": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.test.NativeCoreCollectionObservation;\nimport net.minecraft.world.entity.item.ItemEntity;\nimport net.minecraft.world.entity.player.Player;\nimport net.neoforged.neoforge.event.EventHooks;\nimport net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.injection.At;\nimport org.spongepowered.asm.mixin.injection.Inject;\nimport org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;\n\n/** Test-only final event result: the original dispatch and native pickup remain unchanged. */\n@Mixin(value=EventHooks.class,remap=false)\npublic abstract class NativeCorePickupVerdictObservationMixin {\n    @Inject(method=\"fireItemPickupPre(Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/world/entity/player/Player;)Lnet/neoforged/neoforge/event/entity/player/ItemEntityPickupEvent$Pre;\",\n            at=@At(\"RETURN\"),require=1)\n    private static void huntersgates$pickupReturned(ItemEntity item,Player player,\n            CallbackInfoReturnable<ItemEntityPickupEvent.Pre> result){\n        NativeCoreCollectionObservation.pickupPreReturned(item,player,result.getReturnValue());\n    }\n}\n"
+        }
+      ]
+    }
+  ],
+  "scope": "Complete five-file source derivation. No runtime execution."
+}

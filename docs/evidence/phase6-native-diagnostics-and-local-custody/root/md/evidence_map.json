@@ -1,0 +1,613 @@
+{
+  "schema": 1,
+  "kind": "complete_modern_async_review_evidence_tree_map",
+  "source_base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_candidate_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "identity": {
+        "size_bytes": 10880,
+        "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+        "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "identity": {
+        "size_bytes": 16120,
+        "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+        "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "identity": {
+        "size_bytes": 1107,
+        "sha256": "badce2247fa4cf81a80f5edb3106a6064e291ff409323b58fc3fa2eda9df734c",
+        "git_blob": "a3eb0f69db23be0e835abec913ba980749c06288"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "identity": {
+        "size_bytes": 35661,
+        "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+        "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "identity": {
+        "size_bytes": 961,
+        "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+        "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "identity": {
+        "size_bytes": 3740,
+        "sha256": "de1fe73c59d2374c101dfa0c89ecb85ac362e894d4e8f21072259e4922afb024",
+        "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "identity": {
+        "size_bytes": 828,
+        "sha256": "413aae43b270d17a71a311f42c75d1aad496a5c11538dec336e4e5f4b89a962a",
+        "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "identity": {
+        "size_bytes": 1256,
+        "sha256": "2e3a1ccf69ea7ed0ed8f29c62a539b66ddffd2d3d81aa00400d12824c2191df1",
+        "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "identity": {
+        "size_bytes": 1208,
+        "sha256": "4f67fd562994cb23db85ce6a0068283d8d3725648aed268653e092102372ef42",
+        "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "identity": {
+        "size_bytes": 1224,
+        "sha256": "e7695eb268dce6fbd0006cf9d676c88dfb08ca8b9608058cf3e689f746ac8b99",
+        "git_blob": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "identity": {
+        "size_bytes": 944,
+        "sha256": "24afbe5a6d0d595eebff3de56b2c534b938177ffba89d0a9234ed838e9a8f39c",
+        "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "identity": {
+        "size_bytes": 515,
+        "sha256": "c24c6fcb70e863603b1edfd42106d195a54754a0dc3b0a8dc936406e59b117d9",
+        "git_blob": "7a85d43f11c7764df1ce7928853642e9e7525246"
+      },
+      "role": "reviewed_source"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-manifest.json",
+      "identity": {
+        "size_bytes": 8217,
+        "sha256": "0679ab48a39987b3a22e9f323f114389cc47beae780b5513445142dbd90234d8",
+        "git_blob": "d3f6f44f6472a65b88c654c888c4f574d7062c2f"
+      },
+      "role": "manifest"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-map.json",
+      "identity": {
+        "size_bytes": 2759,
+        "sha256": "2ac114aab0ffafd6c990fc0ffe20f49e0cb55bf110eb78aff5bf677fcc4404eb",
+        "git_blob": "c78c3614329be73f4fa80ae041dd217a09ea0ae2"
+      },
+      "role": "source_map"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/full-source.patch",
+      "identity": {
+        "size_bytes": 59181,
+        "sha256": "33bfe8ab484190b1f8bcf880ced1d42e5270575d078e1fc2e113621ff4717650",
+        "git_blob": "4c9cd40a3b4bd2380c21ad3e3e8d20609edd2045"
+      },
+      "role": "patch"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/indexed-source-derivation.json",
+      "identity": {
+        "size_bytes": 60362,
+        "sha256": "cb36392a12d65c6c24d8697b08fbbaa27ee4e70e58d0c5cd61f4d697c3492679",
+        "git_blob": "8927ba95120309d0c01c3f583c6249bb6f47a7d6"
+      },
+      "role": "derivation"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-preservation-checker.js",
+      "identity": {
+        "size_bytes": 6370,
+        "sha256": "4c07528cc5bbfbcbe9c8e9c2d9b7b9eae6933aa865ff1efe39180ed1b9aa5f73",
+        "git_blob": "117f27848dd83f703aa107a66e3ec94cbd6b88a6"
+      },
+      "role": "checker"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-preservation-proof.json",
+      "identity": {
+        "size_bytes": 44149,
+        "sha256": "bf691eebf1b80e72b643b8daf1c8722f3b83d1e5b7ae5804953932e27999283c",
+        "git_blob": "0487f160fe2356618e7445b875d386ba1369f6af"
+      },
+      "role": "preservation_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/primary-source-api-binding.json",
+      "identity": {
+        "size_bytes": 42423,
+        "sha256": "d2b2d1c99ae6c2264a9b2381a85226f5af6f3ebc1d073e3eed89e9a93a860ab1",
+        "git_blob": "8b003f47e57b1682ce0cf0a9dfc527d042e6221b"
+      },
+      "role": "api_binding"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/five-counter-only-delta.json",
+      "identity": {
+        "size_bytes": 1813,
+        "sha256": "b3d9291958c71b214a9c1d9142e22cec8d224963c794d8bc972d89aebb742b4e",
+        "git_blob": "f03c31261bf8dd3b79b0b24e06c03a2a97c20715"
+      },
+      "role": "counter_delta"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/original-native-modern-job.yml",
+      "identity": {
+        "size_bytes": 7059,
+        "sha256": "99cdfdd63dd0a8ffe26d5103cc86eaf72f5c8fd6384571446116dd079360674c",
+        "git_blob": "5576687b043138cd9c213d9ab2c78050632b6403"
+      },
+      "role": "canonical_native_job"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/diagnostic-workflow.yml",
+      "identity": {
+        "size_bytes": 7546,
+        "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+        "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+      },
+      "role": "workflow"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/complete-job-copy-proof.json",
+      "identity": {
+        "size_bytes": 2236,
+        "sha256": "8cbe381274d0a713d17c3a77c1a23067b9d242afde4c1266614995f00fd9931c",
+        "git_blob": "774a2edc56db012d5c67609c2dd52ca6e98caeb5"
+      },
+      "role": "workflow_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-contract.json",
+      "identity": {
+        "size_bytes": 6210,
+        "sha256": "650114cbbabdce304af58fb53803d57c33f1befc45dba9f757e03d1d9928cae5",
+        "git_blob": "28d0ee6a67703438046149e3f68e0ab98c7c2ab9"
+      },
+      "role": "final_contract"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/author-freeze.json",
+      "identity": {
+        "size_bytes": 2339,
+        "sha256": "930d610e75157172f9f4239e99218ea3d95ee70c3858ce7817eb56a89747fb51",
+        "git_blob": "6f7570325613e62894a9052160aa41d4e362ad3c"
+      },
+      "role": "author"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/README.md",
+      "identity": {
+        "size_bytes": 2369,
+        "sha256": "4b452befb21f9517ea0ad8363e8ce9c314a4151920c7d5355500046c95711021",
+        "git_blob": "9aec014e7ccf0393140b65be38dcca680c3fec61"
+      },
+      "role": "readme"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/final-handoff.json",
+      "identity": {
+        "size_bytes": 6166,
+        "sha256": "b8f374a2becd0f4b799084533b67c776f68f13dcd5c5c64ac3ce44869c0ec4e0",
+        "git_blob": "8df9cc6cf554e95740c580abb9eff9e36a4f8868"
+      },
+      "role": "final_handoff"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/ci-source-review.json",
+      "identity": {
+        "size_bytes": 9351,
+        "sha256": "25c399203c1084ecd1c44d98ad9c6efdeff713f772c89c683b5d40d383f9e0d3",
+        "git_blob": "7bf527673d2d841eefb38fe859a2681747fa15b8"
+      },
+      "role": "ci_review"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/ci-source-proof.json",
+      "identity": {
+        "size_bytes": 86492,
+        "sha256": "3e085d62946c9de12b07246c4877da29c11791183a1d7eb36375c9af75a064a6",
+        "git_blob": "15be224a4f4d68e1ba6417acd24ba039d8434c77"
+      },
+      "role": "ci_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/ci-source-checker.js",
+      "identity": {
+        "size_bytes": 10323,
+        "sha256": "2de50dc26a3e9911f8d471c6f34b103852274a9bf52cc83c8488a4c304de73bd",
+        "git_blob": "c96cd6657bf5ba5068dfaadb0486a30a51c3ece6"
+      },
+      "role": "ci_checker"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/client-lifecycle-review.json",
+      "identity": {
+        "size_bytes": 4270,
+        "sha256": "fe27758f731bdd189b8e0fced81a368f89cc647f08ea8f11ab77959f226f87a9",
+        "git_blob": "5f4930850ee372d1f001efbf0d7e30615188c2e3"
+      },
+      "role": "client_review"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/client-lifecycle-proof.json",
+      "identity": {
+        "size_bytes": 49468,
+        "sha256": "055d2b6168d8f23f3fb20c4319c16e683be8c0c2870277d051f3a72da2df2125",
+        "git_blob": "31e6d6cffe2dd68d68ca8e11071128bb3189b2c2"
+      },
+      "role": "client_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/client-lifecycle-checker.js",
+      "identity": {
+        "size_bytes": 10059,
+        "sha256": "088bedc54139bd607c7b275112332a9c06c33d1b59159bc0c8d59875cf91e100",
+        "git_blob": "4e8c0bd7061b11928cfaa972aa9254735a21180c"
+      },
+      "role": "client_checker"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/complete-job-review.json",
+      "identity": {
+        "size_bytes": 1442,
+        "sha256": "a82ae9ae33887f860b5807bddb28f9b39115e191a2e4cc29631791afe5477579",
+        "git_blob": "167cb81473eef521a646eef4b41928937bfc839a"
+      },
+      "role": "wrapper_peer"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/complete-job-peer-proof.json",
+      "identity": {
+        "size_bytes": 1653,
+        "sha256": "4a9b29580c66afba6bcab5378032795c198184fec1bfbc1407139bc48650723f",
+        "git_blob": "5fd6fb3bfe90d79dee6ce2c47a4edaa89f7b9553"
+      },
+      "role": "wrapper_peer_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/complete-job-peer-checker.js",
+      "identity": {
+        "size_bytes": 2379,
+        "sha256": "1dcddc9ed6fe943ffe7fb3adaa5fe756d589176b4a1c4ad0d907f1077c02810c",
+        "git_blob": "c7da613dd2e5c60c0fedc0c8755ce139444159a2"
+      },
+      "role": "wrapper_peer_checker"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/concrete-tree-review.json",
+      "identity": {
+        "size_bytes": 5768,
+        "sha256": "8c7187602807bf9474ba86be244ac69a382f89362b7b7e079ced99bca6cf3a4d",
+        "git_blob": "b59dd67e8569330d27a6343390ccba9d563eae40"
+      },
+      "role": "concrete_tree_review"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/concrete-tree-proof.json",
+      "identity": {
+        "size_bytes": 5306,
+        "sha256": "80db99e793f35fea01e71d938d2a516ee284704cff5461c5210b2f95d0059cce",
+        "git_blob": "0f392960a37fbe8c645003a964e6a26cc0ea6563"
+      },
+      "role": "concrete_tree_proof"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/concrete-tree-checker.js",
+      "identity": {
+        "size_bytes": 5904,
+        "sha256": "ec9d4146deb7995972801730a7b0681f3303bd6c1194842d513f81de69e56e5b",
+        "git_blob": "f8999258e53c0bfe4fbc27d20bb9cc1a27d62a4c"
+      },
+      "role": "concrete_tree_checker"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/superseded/helper-before-counter-accounting.java",
+      "identity": {
+        "size_bytes": 35553,
+        "sha256": "96d2e353a91f7386a1843b7045f5a46a3ada3a926de05bce4915a283e82313b0",
+        "git_blob": "38b69e6442b786399c818ab7f60f1813d833972e"
+      },
+      "role": "superseded_source_retained_for_exact_delta"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3eb0f69db23be0e835abec913ba980749c06288"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a47148f4ed632f888073a31084cc15a34b665c95"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/sources/addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a85d43f11c7764df1ce7928853642e9e7525246"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3f6f44f6472a65b88c654c888c4f574d7062c2f"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c78c3614329be73f4fa80ae041dd217a09ea0ae2"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/full-source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c9cd40a3b4bd2380c21ad3e3e8d20609edd2045"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/indexed-source-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8927ba95120309d0c01c3f583c6249bb6f47a7d6"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-preservation-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "117f27848dd83f703aa107a66e3ec94cbd6b88a6"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0487f160fe2356618e7445b875d386ba1369f6af"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/primary-source-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b003f47e57b1682ce0cf0a9dfc527d042e6221b"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/five-counter-only-delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f03c31261bf8dd3b79b0b24e06c03a2a97c20715"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/original-native-modern-job.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5576687b043138cd9c213d9ab2c78050632b6403"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/diagnostic-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/complete-job-copy-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "774a2edc56db012d5c67609c2dd52ca6e98caeb5"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/source-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28d0ee6a67703438046149e3f68e0ab98c7c2ab9"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/author-freeze.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f7570325613e62894a9052160aa41d4e362ad3c"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aec014e7ccf0393140b65be38dcca680c3fec61"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/final-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8df9cc6cf554e95740c580abb9eff9e36a4f8868"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/ci-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bf527673d2d841eefb38fe859a2681747fa15b8"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15be224a4f4d68e1ba6417acd24ba039d8434c77"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/ci-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c96cd6657bf5ba5068dfaadb0486a30a51c3ece6"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/client-lifecycle-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f4930850ee372d1f001efbf0d7e30615188c2e3"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/client-lifecycle-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31e6d6cffe2dd68d68ca8e11071128bb3189b2c2"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/client-lifecycle-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e8c0bd7061b11928cfaa972aa9254735a21180c"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/complete-job-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "167cb81473eef521a646eef4b41928937bfc839a"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/complete-job-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fd6fb3bfe90d79dee6ce2c47a4edaa89f7b9553"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/complete-job-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7da613dd2e5c60c0fedc0c8755ce139444159a2"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/concrete-tree-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b59dd67e8569330d27a6343390ccba9d563eae40"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/concrete-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f392960a37fbe8c645003a964e6a26cc0ea6563"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/concrete-tree-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8999258e53c0bfe4fbc27d20bb9cc1a27d62a4c"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-async-observation-d285/superseded/helper-before-counter-accounting.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38b69e6442b786399c818ab7f60f1813d833972e"
+    }
+  ],
+  "file_count": 40,
+  "all_referenced_blobs_created_and_exact_readback": true,
+  "source_runtime_pending": true
+}

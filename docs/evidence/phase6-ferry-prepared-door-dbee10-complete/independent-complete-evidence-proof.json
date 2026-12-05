@@ -1,0 +1,524 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_dbee_ferry_evidence_checks_v1",
+  "native_acceptance_granted": false,
+  "behavior_model_or_native_execution": false,
+  "inputs": {
+    "report": {
+      "size_bytes": 136381,
+      "sha256": "5b93ec79f812602d4f42eb57df6fe6b25f9b901d399bf9ae2fc51dcbb3ec6d78",
+      "git_blob": "cab499bd58c555e492650f26ea9956b8b4c9335b"
+    },
+    "derived": {
+      "size_bytes": 8876,
+      "sha256": "e1cd583aee1e4dad335afa530bae59ecc668f7acc260673e2687969c75971278",
+      "git_blob": "5b217f6b35f10c68b4b334434741ca0db1c757a7"
+    },
+    "watchdog": {
+      "size_bytes": 26876,
+      "sha256": "07b41e30044fa51d39bd727657074056a6688a00a739380d12d6c29cc5d26183",
+      "git_blob": "5f47f528588b1e07a0be0910eabdd23506df7455"
+    },
+    "inspection": {
+      "size_bytes": 16833,
+      "sha256": "8a1e2c6386e4ab82f2d2209ef868001c0c5dc97d642cb4a0a4067a31962bee5d",
+      "git_blob": "a55c5736c33ce008e29fcc21f6806719646c5ca0"
+    },
+    "recovery": {
+      "size_bytes": 4964,
+      "sha256": "5e36415135199fcd373edf11852e9a248d634ea98ac496d1cf0f1e454fb557d7",
+      "git_blob": "621effdb3d843927f48751e436bcd2cf0853c447"
+    },
+    "log": {
+      "size_bytes": 958959,
+      "sha256": "04426b4d6327200baa6468608cf20eebc7c93c1d857b689ebe4a81c1eb67b530",
+      "git_blob": "3da1cc5bfde22d3ac0cbfc8ebebfe35af8c35da7"
+    },
+    "terminal": {
+      "size_bytes": 19654,
+      "sha256": "38e50997fb3d492741f010e8d9bf5a479aba2c3147a3110fff992c4cc61788f1",
+      "git_blob": "cd5aecae7b9fb83571eebca4515696e2dc5c8e78"
+    },
+    "controller": {
+      "size_bytes": 143617,
+      "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+      "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+    },
+    "bound": {
+      "size_bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+    },
+    "observation": {
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+    },
+    "protocol_source": {
+      "size_bytes": 42965,
+      "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+      "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+    },
+    "approach": {
+      "size_bytes": 7103,
+      "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+      "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603"
+    },
+    "watchdog_source": {
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+    }
+  },
+  "checks": [
+    {
+      "name": "complete input available: report",
+      "pass": true
+    },
+    {
+      "name": "Git identity: report",
+      "pass": true
+    },
+    {
+      "name": "complete input available: derived",
+      "pass": true
+    },
+    {
+      "name": "Git identity: derived",
+      "pass": true
+    },
+    {
+      "name": "complete input available: watchdog",
+      "pass": true
+    },
+    {
+      "name": "Git identity: watchdog",
+      "pass": true
+    },
+    {
+      "name": "complete input available: inspection",
+      "pass": true
+    },
+    {
+      "name": "Git identity: inspection",
+      "pass": true
+    },
+    {
+      "name": "complete input available: recovery",
+      "pass": true
+    },
+    {
+      "name": "Git identity: recovery",
+      "pass": true
+    },
+    {
+      "name": "complete input available: log",
+      "pass": true
+    },
+    {
+      "name": "Git identity: log",
+      "pass": true
+    },
+    {
+      "name": "complete input available: terminal",
+      "pass": true
+    },
+    {
+      "name": "Git identity: terminal",
+      "pass": true
+    },
+    {
+      "name": "complete input available: controller",
+      "pass": true
+    },
+    {
+      "name": "Git identity: controller",
+      "pass": true
+    },
+    {
+      "name": "complete input available: bound",
+      "pass": true
+    },
+    {
+      "name": "Git identity: bound",
+      "pass": true
+    },
+    {
+      "name": "complete input available: observation",
+      "pass": true
+    },
+    {
+      "name": "Git identity: observation",
+      "pass": true
+    },
+    {
+      "name": "complete input available: protocol_source",
+      "pass": true
+    },
+    {
+      "name": "Git identity: protocol_source",
+      "pass": true
+    },
+    {
+      "name": "complete input available: approach",
+      "pass": true
+    },
+    {
+      "name": "Git identity: approach",
+      "pass": true
+    },
+    {
+      "name": "complete input available: watchdog_source",
+      "pass": true
+    },
+    {
+      "name": "Git identity: watchdog_source",
+      "pass": true
+    },
+    {
+      "name": "source and original failed status",
+      "pass": true
+    },
+    {
+      "name": "native schedule failure and leg1",
+      "pass": true
+    },
+    {
+      "name": "terminal run binding",
+      "pass": true
+    },
+    {
+      "name": "terminal job binding",
+      "pass": true
+    },
+    {
+      "name": "native step failed, strict skipped, collection/upload succeeded",
+      "pass": true
+    },
+    {
+      "name": "no accepted reader replay",
+      "pass": true
+    },
+    {
+      "name": "all members CRC and post hashes preserved",
+      "pass": true
+    },
+    {
+      "name": "four complete recovery frames, zero omissions",
+      "pass": true
+    },
+    {
+      "name": "whole derived value equals complete original report",
+      "pass": true
+    },
+    {
+      "name": "derived source/report binding",
+      "pass": true
+    },
+    {
+      "name": "recovery identity report",
+      "pass": true
+    },
+    {
+      "name": "recovery identity watchdog",
+      "pass": true
+    },
+    {
+      "name": "recovery identity derived",
+      "pass": true
+    },
+    {
+      "name": "complete five preparation rows with zero omission",
+      "pass": true
+    },
+    {
+      "name": "complete five console rows equal report history",
+      "pass": true
+    },
+    {
+      "name": "exact preparation phase order",
+      "pass": true
+    },
+    {
+      "name": "actual ticks and same original identity",
+      "pass": true
+    },
+    {
+      "name": "supported closed hold never released in complete history",
+      "pass": true
+    },
+    {
+      "name": "all 212 original boarding and timetable rows parse",
+      "pass": true
+    },
+    {
+      "name": "all 212 complete native progress rows remain unmounted",
+      "pass": true
+    },
+    {
+      "name": "all original timetable rows match report progression",
+      "pass": true
+    },
+    {
+      "name": "native clock advances monotonically",
+      "pass": true
+    },
+    {
+      "name": "frozen entry and deadline",
+      "pass": true
+    },
+    {
+      "name": "both original component sidings inactive at entry",
+      "pass": true
+    },
+    {
+      "name": "exact one-rotation arithmetic",
+      "pass": true
+    },
+    {
+      "name": "closed stopped A sampled before first eligible window",
+      "pass": true
+    },
+    {
+      "name": "first A opening actually eligible",
+      "pass": true
+    },
+    {
+      "name": "wrong-route later A not selected",
+      "pass": true
+    },
+    {
+      "name": "other original B opening rejected by retained selection",
+      "pass": true
+    },
+    {
+      "name": "all samples 21 through 212 retain settled actual position",
+      "pass": true
+    },
+    {
+      "name": "protocol is explicitly nonterminal retained state",
+      "pass": true
+    },
+    {
+      "name": "one protocol context, no context/error omission",
+      "pass": true
+    },
+    {
+      "name": "actual local start counts and no captured floor",
+      "pass": true
+    },
+    {
+      "name": "original canMount/box count distinction",
+      "pass": true
+    },
+    {
+      "name": "retained call detail and identity scope",
+      "pass": true
+    },
+    {
+      "name": "no captured packet/guide/admission event in retained snapshot",
+      "pass": true
+    },
+    {
+      "name": "ticket and protocol same actual player/leg",
+      "pass": true
+    },
+    {
+      "name": "only completed ticket frame plus creation",
+      "pass": true
+    },
+    {
+      "name": "last completed check is departure, no native ride completion",
+      "pass": true
+    },
+    {
+      "name": "watchdog exact reason and no post-timeout query scope",
+      "pass": true
+    },
+    {
+      "name": "watchdog server stack is next-tick wait at this instant",
+      "pass": true
+    },
+    {
+      "name": "source freezes only one fair rotation",
+      "pass": true
+    },
+    {
+      "name": "source complete open selector remains original",
+      "pass": true
+    },
+    {
+      "name": "source prepares only after full current open selection",
+      "pass": true
+    },
+    {
+      "name": "source closure currently requires already-held body",
+      "pass": true
+    },
+    {
+      "name": "source retains same prepared identity through absent current door",
+      "pass": true
+    },
+    {
+      "name": "source full support and actual posture release retained",
+      "pass": true
+    },
+    {
+      "name": "source current snapshot is not terminal native proof",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: schema",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: status",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: source_commit",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: recorded_at",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: current_step",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: error",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: screen",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: ticket_transactions",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: fixture",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: fixture_total_limit_millis",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: memory",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: runtime_cost",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: native_waits",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: native_journey_observations",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: native_rail_protocol_observation",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: observer_protection",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: scope",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: world",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: facilities",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: services",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: reload",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: journeys",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: explicit_chunk_requests",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: checks",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: screenshots",
+      "pass": true
+    },
+    {
+      "name": "exact top-level value parse: watchdog",
+      "pass": true
+    }
+  ],
+  "count": 100,
+  "facts": {
+    "source": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "run": 47471492426,
+    "job": 145520865885,
+    "preparation_phases": [
+      "supported_goal_prepared",
+      "same_goal_entry_pad_recentering",
+      "actual_entry_pad_restored",
+      "actual_crouched_hold",
+      "positive_same_vehicle_closure"
+    ],
+    "preparation_total": 5,
+    "preparation_omitted": 0,
+    "boarding_samples": 212,
+    "unmounted_progress": 212,
+    "entry_native_millis": 1796440923146,
+    "deadline_native_millis": 1796441361596,
+    "rotation_parts": [
+      {
+        "vehicle": "-3954317312335540787",
+        "maximum_gap_millis": 133334,
+        "circuit_millis": 128702,
+        "stop_grace_plus_quantum": 10050,
+        "total": 272086
+      },
+      {
+        "vehicle": "4373146753300915184",
+        "maximum_gap_millis": 83334,
+        "circuit_millis": 72979,
+        "stop_grace_plus_quantum": 10050,
+        "total": 166363
+      }
+    ],
+    "rotation_millis": 438449,
+    "budget_millis": 438450,
+    "last_report_native_millis": 1796441359646,
+    "last_report_remaining_millis": 1950,
+    "protocol_snapshot_nanos": "1101875073409",
+    "protocol_is_terminal": false,
+    "protocol_calls": 0,
+    "local_starts": 1018,
+    "box_returns": 202,
+    "box_true": 0,
+    "first_floor_match": "not_observed",
+    "snapshot_age_at_watchdog_nanos": null,
+    "snapshot_age_reason": "No common terminal capture nano value is exported; no exact age is inferred from integer memory elapsed fields."
+  },
+  "scope": "Static rehash, whole original JSON/value comparison, actual literal chronology and source relationship checks only. No native behavior simulation, original endpoint, artifact acquisition, reader/parser factory or ref action."
+}

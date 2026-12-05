@@ -1,0 +1,14 @@
+[
+  {
+    "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "88ff676aa52f446477830241311d58f84be0fd82"
+  },
+  {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+  }
+]

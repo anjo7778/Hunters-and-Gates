@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "kind": "windows379_saved_original_and_source_policy_binding",
+  "source_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "source_tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "run_id": 47474538555,
+  "job_id": 145530756323,
+  "actual_saved_original": {
+    "size_bytes": 612098,
+    "sha256": "724e10af851a52ed1109ecb2d2b1f5349b844a5583b4ae298a74e552eb113f00",
+    "git_blob": "b6dc41fd02a900d42b12476de004ecdc26fe2beb"
+  },
+  "full_record_extraction": {
+    "size_bytes": 81454,
+    "sha256": "56fb4fec7e02730bf6d82b2131a06e56bbd0b0662b706ce2701d01e2fbd1ee01",
+    "git_blob": "da204b7c916f08fdcdca5d79deb3ad6b02e1a169"
+  },
+  "record_reconstruction": [
+    {
+      "marker": "HG_NPC_CORE_LIVE_TARGET",
+      "first_line": 2072,
+      "last_line": 2135,
+      "literal": {
+        "size_bytes": 4734,
+        "sha256": "97aa6e4221524aa649809fd9f7fa89644982b470bbefc4d8e28013fe43eec71f",
+        "git_blob": "f1155a5e74db4cedd7a6bf9e2e1abcd034fbe4d5"
+      },
+      "json": {
+        "size_bytes": 2777,
+        "sha256": "a667b5953a758eb64a74e3081d12ed446f98038ebab784fe1c97366b9f43a17b",
+        "git_blob": "02f6a5f9764b12d4e3603b3b7ca021c5d442a40e"
+      },
+      "matches": true
+    },
+    {
+      "marker": "HG_NPC_CORE_DAMAGE",
+      "first_line": 2136,
+      "last_line": 2284,
+      "literal": {
+        "size_bytes": 10381,
+        "sha256": "b2c15656a48721c791b326e946112649218240cd2e998fa770643f113808db8a",
+        "git_blob": "3e84a992abfe5e3445041c2c8a7c63d755f523a7"
+      },
+      "json": {
+        "size_bytes": 5968,
+        "sha256": "7cfeb16182fc51084da1e8c4e13b2ae0fe149fd9c1bc697df7841d418fc8d6a5",
+        "git_blob": "ced42a26434dc7accd06c923cf23026a2df0877a"
+      },
+      "matches": true
+    },
+    {
+      "marker": "HG_NPC_CORE_PICKUP_VERDICT",
+      "first_line": 2285,
+      "last_line": 2312,
+      "literal": {
+        "size_bytes": 2067,
+        "sha256": "f00bb8f229c6e3d9d12cf41a47e919923033fbcdacc7bf3e3c311bccc367be40",
+        "git_blob": "09bfb5550364a2014caeb2031d92e6ec46fc82e7"
+      },
+      "json": {
+        "size_bytes": 1151,
+        "sha256": "22460737844fec329b1991eb6870eb28acc4eb1b79257df79e07243b160f02ab",
+        "git_blob": "08d0fe534cf6056968df2e686007e5c226572fb2"
+      },
+      "matches": true
+    },
+    {
+      "marker": "HG_NPC_CORE_DROP",
+      "first_line": 2313,
+      "last_line": 2364,
+      "literal": {
+        "size_bytes": 3115,
+        "sha256": "ade9293d437012122a6726d44eff50487d49e2bc419e42605a3ee82d29d84b08",
+        "git_blob": "86de33ef3330d6b13d6c7f5a293b1f9715bf4758"
+      },
+      "json": {
+        "size_bytes": 1513,
+        "sha256": "759e2ee734b071088226d03c442d343265edef920152f4cd5ae0bc6c58e6e19b",
+        "git_blob": "6a8fbea1f007dbd64ef7006a51a7d6e201ee8f3f"
+      },
+      "matches": true
+    },
+    {
+      "marker": "HG_NPC_CORE_COLLECTION",
+      "first_line": 2365,
+      "last_line": 2524,
+      "literal": {
+        "size_bytes": 10415,
+        "sha256": "cc7e4f6faf7fd152ffcd596b39d8b61c86b999322fee0721118a52d186b7361b",
+        "git_blob": "3b5d6092711528faac296e9895d29413269962aa"
+      },
+      "json": {
+        "size_bytes": 5675,
+        "sha256": "7df93cbbe7d5f5663d48426a4bd9b639ec10626e7d6703515f453d1e4a42d706",
+        "git_blob": "133173baf63e51a56f0fc7fdb57f4fd2abecfe32"
+      },
+      "matches": true
+    },
+    {
+      "marker": "HG_NPC_PHASE0_TERMINAL",
+      "first_line": 2525,
+      "last_line": 2593,
+      "literal": {
+        "size_bytes": 4197,
+        "sha256": "11bd4d9b004c9e810e60552d1a28d46656d51bfb59bf72d41963a066bf8a92cd",
+        "git_blob": "c62cd76271d427c1eb2afdb55688ff698706d6d3"
+      },
+      "json": {
+        "size_bytes": 2078,
+        "sha256": "c8368e3f8d8dea97da8c8fc96565f6fcfe7c516c70b628895cfb67048fb15170",
+        "git_blob": "126ba7ea7885c466033cd03ef8f6c82d577b205e"
+      },
+      "matches": true
+    }
+  ],
+  "bindings": [
+    {
+      "url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/379136595719dfe7a8f5618135f852f9fe4f321e/addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "identity": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/379136595719dfe7a8f5618135f852f9fe4f321e/docs/PHASE6_NPC_UNIQUE_ACQUISITION.md",
+      "identity": {
+        "size_bytes": 15326,
+        "sha256": "811a87a0ea9c13f14af1adcac0a6dc44c001b649b48117b708cd4c9b617c5c1a",
+        "git_blob": "06a8ee1122f4a5d49fdee4687b5714e27f70edfe"
+      }
+    }
+  ],
+  "ranges": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "source": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      },
+      "ranges": [
+        {
+          "first_line": 80,
+          "last_line": 116,
+          "start_byte": 5127,
+          "end_byte": 7774,
+          "literal": "    /** The actual NPC entity tick observes at most one sole world discovery. */\n    public static void tick(HunterEntity hunter){\n        if(!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||!NpcArtifactUse.eligible(hunter))return;\n        var server=level.getServer();var ledger=UniqueAegisLedger.get(server);\n        var discovery=ledger.discovery().orElse(null);\n        if(discovery==null||ledger.issued())return;\n        var services=SocietyServices.state(server);if(services==null)return;\n        var data=HunterSocietySavedData.get(server.overworld());\n        var profile=HunterPresenceManager.profileFor(data,hunter);\n        if(profile==null||!profile.hunterId.equals(discovery.finder())||!identity(server,data,Owner.hunter(profile.hunterId)))return;\n        var state=services.commerce();var owner=Owner.hunter(profile.hunterId);\n        var cores=state.lots.values().stream().filter(l->originalStored(l,owner)\n            &&NativeAegisDiscovery.authentic(discovery,owner.id(),read(server,l))).toList();\n        if(cores.size()>1)return; // Unknown duplicate custody is retained for recovery.\n        if(cores.isEmpty()){\n            // A native raid body may collect only its own original witnessed\n            // ground entity. It never fabricates loot or loads a remote chunk.\n            if(NativeAegisDiscovery.npcParty(hunter,discovery.instance())==null)return;\n            var drops=level.getEntitiesOfClass(ItemEntity.class,hunter.getBoundingBox().inflate(12),\n                drop->owner.id().equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)));\n            if(drops.size()!=1||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;\n            var drop=drops.getFirst();\n            if(hunter.distanceToSqr(drop)>4){\n                if(hunter.hasLineOfSight(drop))hunter.getNavigation().moveTo(drop,.9);\n                return;\n            }\n            collectCore(hunter,drop);return;\n        }\n        // Native temporary raid bodies do not claim the canonical home-body\n        // lease. Procurement/awakening waits for the real returning presence.\n        if(loaded(server,data,profile)!=hunter||!CommerceService.canWork(server,profile))return;\n        var core=cores.getFirst();\n        var frames=state.lots.values().stream().filter(l->originalStored(l,owner)\n            &&read(server,l).is(ArtifactContent.AEGIS_FRAME.get())&&read(server,l).getCount()==1\n            &&(l.stockCountry<0||l.stockCountry==RegionalFreightService.residence(server,owner))).toList();\n        if(!frames.isEmpty()){\n            awaken(hunter,data,state,profile,core,frames.getFirst());return;\n",
+          "identity": {
+            "size_bytes": 2647,
+            "sha256": "7b35ffcfa0da554b06db8a2251e8740a2fea65258734bef3d5eea4d197397330",
+            "git_blob": "d1fa397c377c955742d9900ce4522282379694c4"
+          }
+        },
+        {
+          "first_line": 146,
+          "last_line": 169,
+          "start_byte": 9974,
+          "end_byte": 12075,
+          "literal": "    /** Move the sole real delayed drop into the existing saved native escrow. */\n    public static boolean collectCore(HunterEntity hunter,ItemEntity drop){\n        if(hunter==null||drop==null||!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()\n                ||drop.hasPickUpDelay()||hunter.distanceToSqr(drop)>4||!hunter.hasLineOfSight(drop)\n                ||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return false;\n        var ownerId=NativeAegisDiscovery.npcCoreOwner(hunter,drop);if(ownerId==null)return false;\n        var server=level.getServer();var services=SocietyServices.state(server);if(services==null)return false;\n        var data=HunterSocietySavedData.get(server.overworld());var state=services.commerce();var owner=Owner.hunter(ownerId);\n        var ledger=UniqueAegisLedger.get(server);var discovery=ledger.discovery().orElse(null);\n        if(ledger.issued()||!identity(server,data,owner)||state.lots.size()>=MAX_LOTS||state.lots.containsKey(drop.getUUID())\n                ||state.lots.values().stream().anyMatch(l->l.status!=LotStatus.CLAIMED\n                    &&NativeAegisDiscovery.authentic(discovery,ownerId,read(server,l))))return false;\n        var original=drop.getItem().copy();\n        if(!NativeAegisDiscovery.authentic(discovery,ownerId,original))return false;\n        var encoded=(CompoundTag)original.save(server.registryAccess());\n        if(encoded.toString().length()>65_536)return false;\n        var lot=new Lot(drop.getUUID(),owner,encoded,original.getHoverName().getString(),data.getSimulationCycle());\n        lot.stockCountry=RegionalFreightService.residence(server,owner);\n        if(!ItemStack.matches(drop.getItem(),original)||!ownerId.equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)))return false;\n        drop.setItem(ItemStack.EMPTY);drop.discard();\n        state.lots.put(lot.id,lot);state.changed();data.setDirty();\n        var profile=data.getHunterProfile(ownerId);\n        profile.addCareerEvent(\"Recovered the original Aegis Core from a real native God raid encounter.\");\n        return true;\n",
+          "identity": {
+            "size_bytes": 2101,
+            "sha256": "e9325a710e11ea6c6526ec958fe10ed8d8b3f63dc71bc6fdf4c967f6773360cb",
+            "git_blob": "0ef54872d61aa44164ed3fc4199311950bbba776"
+          }
+        },
+        {
+          "first_line": 210,
+          "last_line": 237,
+          "start_byte": 15154,
+          "end_byte": 17595,
+          "literal": "    static boolean wantsPurchase(MinecraftServer server,HunterSocietySavedData data,CommerceState state,SocietyHunterProfile profile,Lot lot){\n        var owner=Owner.hunter(profile.hunterId);\n        return authentic(server,data,state,lot)&&identity(server,data,owner)&&loaded(server,data,profile)!=null\n            &&necklace(state,owner)==null;\n    }\n    static boolean shouldRelist(MinecraftServer server,HunterSocietySavedData data,CommerceState state,SocietyHunterProfile profile,Lot lot,long cycle){\n        long held=Math.max(lot.ownedSinceCycle,lot.endsCycle);\n        var actor=loaded(server,data,profile);\n        if(!authentic(server,data,state,lot)||lot.status!=LotStatus.STORED||resaleReserve(lot)<=0\n                ||!CommerceService.canWork(server,profile)||actor==null||cycle<held||cycle-held<7||cycle>Long.MAX_VALUE-3\n                ||lot.stockCountry>=0&&lot.stockCountry!=RegionalFreightService.residence(server,lot.owner))return false;\n        if(lot.accessorySlot.isEmpty())return necklace(state,lot.owner)!=null;\n        long now=server.overworld().getGameTime();\n        if(!lot.accessorySlot.equals(\"necklace\")||necklace(state,lot.owner)!=lot||actor.getTarget()!=null\n                ||actor.getAbsorptionAmount()>0||actor.hasEffect(net.minecraft.world.effect.MobEffects.ABSORPTION)\n                ||lot.accessorySelectedAt<0||now<lot.accessorySelectedAt||now-lot.accessorySelectedAt<200)return false;\n        boolean alternative=state.lots.values().stream().filter(other->originalStored(other,lot.owner)).anyMatch(other->{\n            var item=read(server,other);\n            if(CommerceService.marketValue(item,data)<=0||!NpcArtifactUse.retainReserve(server,data,state,profile,other))return false;\n            if(item.is(ArtifactContent.GUARDIAN_PENDANT.get()))return ArtifactActivation.Kind.GUARDIAN.remaining(item)>0;\n            if(item.is(ArtifactContent.MANA_HEART.get()))return ArtifactActivation.Kind.MANA_HEART.remaining(item)>0;\n            return com.huntersandgates.equipment.CatalogArtifactContent.find(item)\n                .filter(spec->spec.slot().equals(\"necklace\")&&spec.remaining(item)>0).isPresent();\n        });\n        if(!alternative)return false;\n        // The existing seven-day sale preference may release an idle selection\n        // after its ward ends when the owner has a real replacement. The world\n        // cooldown remains in the unique ledger through listing and settlement.\n",
+          "identity": {
+            "size_bytes": 2441,
+            "sha256": "95fabf8146a2fe55ada3208c5e3c00b1832f4a58b6b761e20449fdc2e0b64f1b",
+            "git_blob": "22c9ef896eb940c382fba8b8cca984e2a997af43"
+          }
+        }
+      ]
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "source": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      },
+      "ranges": [
+        {
+          "first_line": 301,
+          "last_line": 345,
+          "start_byte": 19987,
+          "end_byte": 23364,
+          "literal": "    /** Only the actual delayed ground entity from the witnessed NPC kill can enter NPC escrow. */\n    public static UUID npcCoreOwner(HunterEntity hunter,ItemEntity drop){\n        if(hunter==null||drop==null||!(hunter.level() instanceof ServerLevel level)||drop.level()!=level\n                ||!level.getServer().isSameThread()||drop.isRemoved()||!drop.isAlive()\n                ||level.getEntity(drop.getUUID())!=drop||!drop.getPersistentData().contains(NPC_DROP,Tag.TAG_COMPOUND))return null;\n        var discovery=UniqueAegisLedger.get(level.getServer()).discovery().orElse(null);\n        if(discovery==null||!authentic(discovery,discovery.finder(),drop.getItem()))return null;\n        var party=npcParty(hunter,discovery.instance());if(party==null)return null;\n        var proof=drop.getPersistentData().getCompound(NPC_DROP);\n        var expected=java.util.Map.of(\"original\",drop.getUUID(),\"finder\",party.finder(),\"body\",party.body(),\n            \"player\",party.player(),\"gate\",party.gate(),\"party\",party.party(),\"instance\",party.instance());\n        for(var entry:expected.entrySet())if(!proof.hasUUID(entry.getKey())||!entry.getValue().equals(proof.getUUID(entry.getKey())))return null;\n        return discovery.finder().equals(party.finder())?party.finder():null;\n    }\n    /**\n     * The witnessed, unissued NPC original belongs to its admitted helper.\n     * This is a live-session pickup refusal, not a new transferable reservation.\n     */\n    @SubscribeEvent(priority=EventPriority.NORMAL)\n    public static void originalNpcCorePickup(ItemEntityPickupEvent.Pre event){\n        if(event.getPlayer() instanceof ServerPlayer player\n                &&reservedNpcOriginal(player,event.getItemEntity()))event.setCanPickup(TriState.FALSE);\n    }\n    private static boolean reservedNpcOriginal(ServerPlayer player,ItemEntity drop){\n        if(!ModList.get().isLoaded(\"hunter_society\")||drop==null\n                ||!(drop.level() instanceof ServerLevel level)||player.level()!=level\n                ||!level.getServer().isSameThread()||drop.isRemoved()||!drop.isAlive()\n                ||level.getEntity(drop.getUUID())!=drop\n                ||!drop.getItem().is(ArtifactContent.AEGIS_CORE.get())||drop.getItem().getCount()!=1\n                ||!drop.getPersistentData().contains(NPC_DROP,Tag.TAG_COMPOUND))return false;\n        var ledger=UniqueAegisLedger.get(level.getServer());\n        if(!ledger.healthy()||ledger.issued())return false;\n        var discovery=ledger.discovery().orElse(null);\n        if(discovery==null||!authentic(discovery,discovery.finder(),drop.getItem()))return false;\n        var proof=drop.getPersistentData().getCompound(NPC_DROP);\n        if(!proof.hasUUID(\"body\")\n                ||!(level.getEntity(proof.getUUID(\"body\")) instanceof HunterEntity body))return false;\n        // The tag is only a lookup hint. Reuse every original item/body/party check,\n        // including the private admission witness and all seven current identities.\n        return discovery.finder().equals(npcCoreOwner(body,drop));\n    }\n    @SubscribeEvent public static void npcTick(EntityTickEvent.Post event){\n        if(event.getEntity() instanceof HunterEntity hunter&&!hunter.level().isClientSide&&hunter.tickCount%20==0\n                &&ModList.get().isLoaded(\"hunter_society\"))\n            com.huntersandgates.society.commerce.NpcAegisEscrow.tick(hunter);\n",
+          "identity": {
+            "size_bytes": 3377,
+            "sha256": "151385b1bdbab7fb05a508090a322182a6d07bf046eb63773c5fe1fedbb24d14",
+            "git_blob": "bed3321d77996015ce10e69bfd04c459e7b920e8"
+          }
+        },
+        {
+          "first_line": 355,
+          "last_line": 364,
+          "start_byte": 23771,
+          "end_byte": 24475,
+          "literal": "    public static boolean authentic(UniqueAegisLedger.Discovery discovery,UUID finder,ItemStack stack){\n        if(discovery==null||finder==null||!finder.equals(discovery.finder())||stack==null\n            ||!stack.is(ArtifactContent.AEGIS_CORE.get())||stack.getCount()!=1)return false;\n        var data=stack.get(DataComponents.CUSTOM_DATA);\n        if(data==null)return false;\n        var root=data.copyTag();\n        if(!root.contains(CORE_TOKEN,Tag.TAG_COMPOUND))return false;\n        var tag=root.getCompound(CORE_TOKEN);\n        return tag.hasUUID(\"identity\")&&tag.hasUUID(\"token\")&&tag.getUUID(\"identity\").equals(discovery.identity())\n            &&tag.getUUID(\"token\").equals(discovery.token());\n",
+          "identity": {
+            "size_bytes": 704,
+            "sha256": "11ee700eefb91bc73f4572d0f73e4594c99032269574f629695e24948eeb770f",
+            "git_blob": "46814025a1a301483801a999dcf410170ed370cc"
+          }
+        }
+      ]
+    },
+    {
+      "path": "docs/PHASE6_NPC_UNIQUE_ACQUISITION.md",
+      "source": {
+        "size_bytes": 15326,
+        "sha256": "811a87a0ea9c13f14af1adcac0a6dc44c001b649b48117b708cd4c9b617c5c1a",
+        "git_blob": "06a8ee1122f4a5d49fdee4687b5714e27f70edfe"
+      },
+      "ranges": [
+        {
+          "first_line": 7,
+          "last_line": 25,
+          "start_byte": 1948,
+          "end_byte": 6044,
+          "literal": "The original Aegis lineage can first belong to an NPC who earns its core in a real native God raid party. The existing player discovery, restoration and transfer route remains available when the player is the first genuine discoverer.\n\n## Native authority and acquisition\n\nThe NPC route follows a party that Hunter Society has already admitted through its public gate flow. It verifies the actual surviving player participant, the original generated God gate and instance, the gate's committed party roster, the player's native helper roster, and the exact native helper body/profile pair. An NPC profile, copied helper tag, simulated offscreen raid, or arbitrary body is insufficient. The addon does not insert NPCs into the native instance participant list, create entry permission, change a Hunter's family, or grant the player-only System or God qualification.\n\nThe original gate may unload normally while that live raid continues. At the native `spawnRaidHelpers` completion boundary, after the actual helper rows are committed, a private in-memory witness binds the exact body object and UUID, actual player object, profile, party, gate and instance. Creation requires the original generated, occupied, bound gate to be loaded and agree with all current native records. Subsequent checks still require the actual live native session, profile, helper rows and player participant. If the gate is loaded, contradictory binding, party or roster revokes the witness rather than falling back to old data. Explicit gate removal, body removal, player departure or logout ends eligibility; copied tags and replacement body objects cannot inherit it. This is session-only authority, with no new persisted party registry, production chunk ticket, access grant or reconnect continuity claim.\n\nThe same original boss room, active encounter, tracked mob, marker and automatic God ore-allocation receipt used by player discovery are required. An actual NPC-attributed death and drops event produces the one original core through the existing world-unique discovery ledger. Native God protection remains authoritative. In the pinned native runtime, NPC melee can exploit the genuine Divine Altar vulnerability window; it receives no player-only Divine Blade exception.\n\nThe original core's physical ItemEntity records its own identity and the witnessed helper party. Only that helper can collect it locally after the normal pickup delay while the same native party proof is still valid. Collection removes that physical original and moves its exact stack into the existing native Society escrow. A copied item entity or missing original helper record fails closed.\n\n## Restoration, use and resale\n\nProcurement and restoration wait for the returning NPC's canonical native presence and ordinary idle work eligibility. The owner can fund an existing Aegis Frame auction through the normal native wallet and settlement service. No frame, material, gold, payment, or reward stock is generated by this route. The funded bid is recorded alongside the sole core until the same frame lot arrives.\n\nRestoration consumes the authentic original core and the owned original frame together. The frame's existing lot becomes the sole Eternal Aegis lot, using the same world identity and issuance record as player restoration. The NPC's actual defensive-use decision rotates the bearer token, applies the native finite ward, and retains the world cooldown.\n\nThe existing resale preference still waits for seven native Society simulation cycles of ownership. A used Aegis may leave its necklace selection for that sale only when its loaded owner is idle, has no combat target or active absorption, has held the selection for at least 200 game ticks, and owns another actual usable necklace. That replacement remains its original stored lot. The initial relic reserve retains the funded frame cost; later resale retains the actual relic purchase price. Listing, settlement and claim rotate custody without shortening cooldown or reviving stale bearer tokens. An owner with no eligible replacement keeps the selected relic.\n",
+          "identity": {
+            "size_bytes": 4096,
+            "sha256": "7a017768b80ff3d044aea17c3b27117414b0ac9d39260b6da3c6d339ebdf4fc2",
+            "git_blob": "2939411db96b842976b97885ad130ba5048f07be"
+          }
+        },
+        {
+          "first_line": 27,
+          "last_line": 37,
+          "start_byte": 6045,
+          "end_byte": 9046,
+          "literal": "## Dedicated native acceptance\n\n`runNpcAegisAcquisitionGameTest` creates a separate, always-fresh disposable world. It cannot consume or reset the dedicated player-discovery test's world-unique record. The run's original sources, `build.gradle`, `gradle.properties`, dependency locks and compiled classes are bound to its fresh marker. `tools/verify_npc_aegis_acquisition.py` requires exactly the expected passing native case and the original evidence files.\n\nThe fixture uses controlled human S profiles generated through the native power rules, a controlled qualified player, and explicitly provisioned ordinary frame/replacement prerequisites. The actual public-party selection and confirmation create the helper bodies. The player attacks the original Divine Altar interaction bodies, and the NPC delivers real native melee against the untouched original boss. Player/helper survival and navigation are controlled; nonwinning helper AI is paused. The native helper spawn chunks, bounded navigation footprint and boss room stay within the existing sixteen-chunk dungeon limit. The winning helper keeps its original object and UUID throughout. Boss health, boss AI, native God protection, encounter ownership and reward rolls are not replaced.\n\nNative identity synchronization clears the helper's ordinary invulnerability flag. The fixture therefore cancels incoming damage only for its exact observed native helper objects and the returning canonical fixture body, and records the intervention count and native damage types. It does not cancel damage to the boss, change offensive attributes, heal or resurrect a dead helper, or claim difficulty-balanced NPC survival.\n\nThe acceptance also discloses its time controls: it advances `HunterSocietySavedData.nextSimulationCycle` and calls the existing `CommerceService.advance` to exercise funded settlement and the seven-cycle resale threshold. This proves behavior at the actual native simulation-cycle boundary. It does not claim that seven gameplay days elapsed. The ward itself expires through ordinary game ticks before the idle resale decision.\n\nA successful native raid can independently assign a return injury even when physical helper survival was controlled. The fixture first requires the actual native successful return, then calls `IndependentHunterPopulation.advanceDay` only if that original independent profile is injured. It checks the exact native one-day decrement and stops when the same profile recovers, within the pinned successful-raid maximum of seven cycles. A healthy return receives zero recovery cycles. These conditional recovery cycles and their native owner are recorded separately from settlement and resale; no injury field, outcome roll or elapsed world time is overwritten. The same ordinary frame remains in the player's physical offhand from before entry until recovery completes, and only then enters its normal seven-cycle auction so that a legitimate injury cannot expire its offer before the owner can work.\n",
+          "identity": {
+            "size_bytes": 3001,
+            "sha256": "922cb8b6605d2048afc473c29ab2b790384690715e6453686c62a5da1bc69898",
+            "git_blob": "62b0d712ec4a7181a4f185f521344cb13ff5fa14"
+          }
+        },
+        {
+          "first_line": 49,
+          "last_line": 53,
+          "start_byte": 12157,
+          "end_byte": 14325,
+          "literal": "The fixture releases the original remote gate's existing civic-region tickets. It requires the original gate to be absent with `UNLOADED_TO_CHUNK`, its entity chunk and full chunk to be unloaded, and no force ticket to remain. The real NPC boss fight and delayed original pickup complete while that source chunk remains absent. Focused negative controls deny a missing private body witness, a contradictory loaded gate, copied tags with a rewritten body row, dead/duplicate/missing native rows, a missing player participant, and stale active party/instance identifiers. A separate negative helper is actually discarded, and a different object with its same UUID and copied tags is denied; that negative object never earns a reward or replaces the winner. Native return retires the winning raid body and verifies that its admission is no longer usable. Logout revocation is implemented, but this fixture makes no reconnect-testing claim.\n\nThe same journey checks copied ground-drop rejection, absent helper-membership rejection, original NPC pickup before player acquisition, native return and canonical rematerialization, funded frame acquisition, two-original consumption, NPC ward use, the existing resale decision, funded player purchase, cooldown continuity, stale-token rejection, compressed inventory reload, production ledger reload, and original-event replay denial.\n\nTwo additional compressed native Society checkpoints exercise the production save/load callbacks before player handoff. The first preserves the NPC's sole authentic core, funded original frame bid, payment marker and native wallet without a second bid or debit. The second preserves the restored NPC-owned unique lot, consumed core tombstone and actual input price. Each decodes and installs the complete services envelope, preserving the other domains and refreshing references to its decoded lots while retaining the actual live native profile/body. The original unique ledger is also read from disk while the NPC is still the first owner, before its first ward use. Strict evidence retains and hashes all three intermediate original files as well as the final inventory and unique ledger.\n",
+          "identity": {
+            "size_bytes": 2168,
+            "sha256": "db8509164a35eabff8f4729a8d391cb072919f6af9a2f00c91172256832154d8",
+            "git_blob": "643964a6772819f37fce8ee8721c00314bc2c7c3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "source": {
+        "size_bytes": 85947,
+        "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+        "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+      },
+      "ranges": [
+        {
+          "first_line": 669,
+          "last_line": 706,
+          "start_byte": 49820,
+          "end_byte": 53318,
+          "literal": "        @Override boolean afterDrops(long now)throws Exception{\n            boolean withinPostDiscoveryBound=now-stageTick<4000;\n            String originalBoundMessage=\"Native post-discovery custody completes within its bounded journey: \"+status();\n            if(!withinPostDiscoveryBound&&afterPhase==0)reportPhase0Terminal(\"post_discovery_deadline\",now);\n            helper.assertTrue(withinPostDiscoveryBound,originalBoundMessage);\n            if(afterPhase==0){\n                helper.assertTrue(originalGateUnloaded&&gateAbsent(),\"Both original boss death and delayed core pickup occur with the real source gate chunk still unloaded\");\n                var drop=originalDrops.stream().filter(value->value.getUUID().equals(originalDrop)\n                    ||value.getItem().is(ArtifactContent.AEGIS_CORE.get())).findFirst().orElseThrow();\n                if(originalDrop==null){\n                    originalDrop=drop.getUUID();\n                    helper.assertTrue(dungeon.getEntity(originalDrop)==drop,\"The witnessed original core joined the native level\");\n                    nativeDropJoined=true;\n                    var copied=new ItemEntity(dungeon,drop.getX(),drop.getY(),drop.getZ(),drop.getItem().copy());\n                    copied.getPersistentData().merge(drop.getPersistentData().copy());copied.setNoPickUpDelay();\n                    helper.assertTrue(dungeon.addFreshEntity(copied),\"Negative duplicate has its own physical entity identity\");\n                    copiedDropDenied=NativeAegisDiscovery.npcCoreOwner(raidBody,copied)==null&&!NpcAegisEscrow.collectCore(raidBody,copied);\n                    copied.discard();\n                    var active=hunter.player.getPersistentData();var exact=active.getList(\"hs_active_gate_npcs\",Tag.TAG_COMPOUND).copy();\n                    active.remove(\"hs_active_gate_npcs\");\n                    missingRosterDenied=NativeAegisDiscovery.npcParty(raidBody,instance.id())==null\n                        &&!NpcAegisEscrow.collectCore(raidBody,drop);\n                    active.put(\"hs_active_gate_npcs\",exact);\n                    helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,\n                        \"Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority\");\n                    coreCollectionWatch=NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now,boss,hunter.player,nativeHelpers);\n                    raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());\n                }\n                core=commerce.lot(originalDrop);\n                if(core==null){\n                    observePhase0Wait(Phase0Wait.MISSING_CORE_LOT,now,drop,-1);\n                    return false; // The production native entity tick performs collection.\n                }\n                NativeCoreCollectionObservation.finish(coreCollectionWatch,\"fixture_core_lot_present\");\n                helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))\n                    &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0\n                    &&!UniqueAegisLedger.get(server).issued(),\n                    \"The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease\");\n",
+          "identity": {
+            "size_bytes": 3498,
+            "sha256": "4653a39810c910740d838060762f35e0b311094829f4288977f55c7337c3fb52",
+            "git_blob": "0a369cdea54549c12e96c93900e8d1183a6942ba"
+          }
+        }
+      ]
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "source": {
+        "size_bytes": 24023,
+        "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+        "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+      },
+      "ranges": [
+        {
+          "first_line": 23,
+          "last_line": 37,
+          "start_byte": 665,
+          "end_byte": 2063,
+          "literal": "FLAGS = (\n    \"native_public_party_admission\", \"native_helper_spawn_observed\", \"controlled_entrant_and_helpers\",\n    \"nonwinning_helpers_ai_paused\", \"boss_health_unmodified\", \"boss_ai_unmodified\", \"native_god_protection_unchanged\",\n    \"core_collected_before_player\", \"copied_drop_denied\", \"missing_native_body_membership_denied\", \"native_return\",\n    \"prerequisite_stock_preprovisioned\", \"original_core_and_frame_consumed\", \"npc_first_owner\", \"actual_npc_ward\",\n    \"native_seven_day_resale\", \"stale_bearer_denied\", \"cooldown_preserved\", \"production_ledger_reloaded_from_disk\",\n    \"inventory_reloaded_from_disk\", \"original_event_replay_denied\", \"sole_final_original\", \"controlled_native_simulation_cycles\",\n    \"original_helper_preserved_during_navigation\",\n    \"native_spawn_admission_witness\", \"original_gate_chunk_unloaded\", \"gate_unloaded_through_original_pickup\",\n    \"loaded_gate_contradiction_denied\", \"missing_private_body_witness_denied\", \"copied_native_body_tags_denied\",\n    \"discarded_body_uuid_replacement_denied\", \"dead_native_body_row_denied\", \"duplicate_native_body_row_denied\",\n    \"missing_native_player_participant_denied\", \"stale_native_session_witness_denied\", \"retired_original_body_denied\",\n    \"funded_npc_escrow_reloaded\", \"restored_npc_escrow_reloaded\", \"npc_ledger_reloaded_before_use\",\n    \"conditional_native_return_recovery\", \"original_frame_held_until_recovery\",\n)\n",
+          "identity": {
+            "size_bytes": 1398,
+            "sha256": "37d0cc84f7dde069bd0291f8e2a83b93d5b34ea095aad66bd16024ec345e5f74",
+            "git_blob": "976e331d674080bf36a6211334ba729fe5094fc0"
+          }
+        },
+        {
+          "first_line": 171,
+          "last_line": 198,
+          "start_byte": 11729,
+          "end_byte": 13973,
+          "literal": "            and row.get(\"test\") == TEST and row.get(\"world_directory\") == WORLD\n            and row.get(\"scope\") == \"native_npc_first_aegis_acquisition\" and row.get(\"status\") == \"pass\",\n            \"Wrong native NPC acquisition evidence identity\")\n    for flag in FLAGS:\n        require(row.get(flag) is True, \"Missing actual NPC acquisition observation: \" + flag)\n    require(row.get(\"npc_system_or_god_access_granted\") is False,\n            \"The native helper must not receive invented System or God entry privileges\")\n    require(row.get(\"seven_elapsed_gameplay_days\") is False\n            and row.get(\"cycle_control\") == \"HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance\",\n            \"The fixture must disclose its controlled native simulation clock and actual work processing\")\n    shared.integer(row, \"native_resale_cycle_threshold\", 7, 7)\n    require(row.get(\"helper_survival_control\") == \"exact_native_body_incoming_damage_cancellation\",\n            \"The native NPC fixture must disclose its exact helper survival control\")\n    shared.integer(row, \"helper_survival_interventions\", 1, 1_000_000)\n    damage_types = row.get(\"helper_survival_damage_types\")\n    require(type(damage_types) is list and 1 <= len(damage_types) <= 64\n            and all(type(value) is str and re.fullmatch(r\"[a-zA-Z0-9_.:/-]{1,160}\", value) for value in damage_types)\n            and len(set(damage_types)) == len(damage_types), \"Missing actual controlled helper damage observations\")\n    current_chunks = shared.integer(row, \"fixture_loaded_chunks\", 1, 16)\n    shared.integer(row, \"peak_fixture_loaded_chunks\", current_chunks, 16)\n    shared.integer(row, \"original_helper_entry_chunks\", 1, 4)\n    shared.integer(row, \"navigation_tickets_released\", 0, 16_000)\n    shared.integer(row, \"controlled_navigation_steps\", 1, 16_000)\n    require(shared.positive(row, \"maximum_player_navigation_step\") <= 4,\n            \"Controlled navigation must preserve the original native party through bounded per-tick movement\")\n    unloaded = shared.integer(row, \"gate_unload_elapsed_ticks\", 1, 16_000)\n    shared.integer(row, \"core_pickup_elapsed_ticks\", unloaded + 1, 16_000)\n    before = shared.integer(row, \"native_cycle_before\", 0, 2**63 - 1)\n",
+          "identity": {
+            "size_bytes": 2244,
+            "sha256": "ca7295b450a897f3af5a606acecec6612fe7da34529d40cc19c690efeb4e2f73",
+            "git_blob": "d1b369e36ab75e700caf7da9af0a9b128e8d01cb"
+          }
+        },
+        {
+          "first_line": 221,
+          "last_line": 245,
+          "start_byte": 15833,
+          "end_byte": 17927,
+          "literal": "    require(row.get(\"npc_rank\") == \"S\", \"The controlled native helper must retain its human S licence\")\n    for key in (\"actual_death_events\", \"actual_drop_events\", \"native_npc_refusals\"):\n        shared.integer(row, key, 1, 1)\n    for key in (\"npc_power\", \"actual_player_altar_strikes\", \"native_npc_attacks\", \"native_npc_damage_hits\",\n                \"actual_funded_frame_price\", \"final_revision\", \"native_elapsed_ticks\"):\n        shared.integer(row, key, 1, 2**63 - 1)\n    require(row[\"native_npc_attacks\"] <= 400 and row[\"native_elapsed_ticks\"] <= 16_000,\n            \"Native NPC journey exceeds its finite combat/runtime bounds\")\n    require(row[\"actual_funded_frame_price\"] >= 20 and row[\"final_revision\"] >= 4,\n            \"Native paid precursor and use/list/settle/claim transitions are incomplete\")\n    require(shared.positive(row, \"boss_initial_health\") > 20, \"The original boss must begin at genuine native health\")\n    shared.positive(row, \"native_npc_damage\")\n    identities = (\"fresh_world_run\", \"native_player_participant\", \"npc_profile\", \"npc_raid_body\", \"native_returning_presence\",\n                  \"instance\", \"boss\", \"original_source_gate\", \"original_core_drop\", \"original_frame_lot\", \"actual_replacement_original\", \"unique_identity\")\n    values = [shared.exact_uuid(row.get(key), key) for key in identities]\n    require(len(set(values)) == len(values), \"Distinct native actors, originals and world identity were conflated\")\n    verify_melee_geometry(row)\n    verify_altar_geometry(row)\n    require(row.get(\"discovery_finder\") == row[\"npc_profile\"]\n            and row.get(\"final_owner\") == row[\"native_player_participant\"],\n            \"The original NPC discoverer and final funded owner lineage do not agree\")\n    for key in (\"encounter\", \"marker\"):\n        require(type(row.get(key)) is str and re.fullmatch(r\"[a-zA-Z0-9_.:/-]{1,160}\", row[key]) is not None,\n                \"Missing exact native encounter provenance: \" + key)\n    for key in (\"inventory_sha256\", \"unique_ledger_sha256\", \"funded_escrow_sha256\", \"restored_escrow_sha256\", \"npc_ledger_checkpoint_sha256\"):\n",
+          "identity": {
+            "size_bytes": 2094,
+            "sha256": "39ab1200630e8ef0eda8ed9f858367824fd697db2b008ff9d264de40f3a8ef87",
+            "git_blob": "4dcb0584115213b20c4e1cb4cbfb8a37f328a071"
+          }
+        }
+      ]
+    },
+    {
+      "path": "tests/test_npc_aegis_evidence.py",
+      "source": {
+        "size_bytes": 27770,
+        "sha256": "acee0c07e7f3b9f92104a98dcda96b9974399fec4dad43b7637a867b83bf2960",
+        "git_blob": "5c0232a8905956b25eed782d81aeafde14b392a2"
+      },
+      "ranges": [
+        {
+          "first_line": 285,
+          "last_line": 325,
+          "start_byte": 20289,
+          "end_byte": 22942,
+          "literal": "    def test_every_native_and_negative_observation_is_required(self):\n        for flag in FLAGS:\n            with self.subTest(flag=flag):\n                row = original_evidence()\n                row[flag] = False\n                with self.assertRaises(ValueError):\n                    verify_evidence(row)\n\n    def test_reward_and_custody_identity_cannot_be_substituted(self):\n        for changed in (\n            {\"npc_system_or_god_access_granted\": True}, {\"seven_elapsed_gameplay_days\": True},\n            {\"native_resale_cycle_threshold\": 1}, {\"native_cycle_after\": 3}, {\"npc_rank\": \"God\"},\n            {\"fixture_loaded_chunks\": 0}, {\"fixture_loaded_chunks\": 17},\n            {\"peak_fixture_loaded_chunks\": 17}, {\"peak_fixture_loaded_chunks\": 11},\n            {\"original_helper_entry_chunks\": 5}, {\"navigation_tickets_released\": -1},\n            {\"controlled_navigation_steps\": 0}, {\"maximum_player_navigation_step\": 10.0},\n            {\"helper_survival_control\": \"\"}, {\"helper_survival_interventions\": 0}, {\"helper_survival_damage_types\": []},\n            {\"helper_survival_damage_types\": [\"mob\", \"mob\"]},\n            {\"gate_unload_elapsed_ticks\": 0}, {\"core_pickup_elapsed_ticks\": 120},\n            {\"actual_death_events\": 0}, {\"actual_drop_events\": 2}, {\"actual_death_events\": True},\n            {\"native_npc_refusals\": 0}, {\"actual_player_altar_strikes\": 0}, {\"native_npc_damage_hits\": 0},\n            {\"native_npc_damage\": 0.0}, {\"native_npc_damage\": float(\"nan\")},\n            {\"actual_funded_frame_price\": 0}, {\"final_revision\": 2}, {\"native_elapsed_ticks\": 16_001},\n            {\"scope\": \"native_god_acquisition\"}, {\"world_directory\": \"gametest-world\"}, {\"encounter\": \"\"},\n            {\"inventory_sha256\": \"\"}, {\"unique_ledger_sha256\": \"old-original\"},\n            {\"funded_escrow_sha256\": \"\"}, {\"restored_escrow_sha256\": \"\"}, {\"npc_ledger_checkpoint_sha256\": \"\"},\n        ):\n            with self.subTest(changed=changed):\n                row = original_evidence()\n                row.update(changed)\n                with self.assertRaises(ValueError):\n                    verify_evidence(row)\n\n        for target, source in ((\"discovery_finder\", \"native_player_participant\"), (\"final_owner\", \"npc_profile\"),\n                               (\"npc_raid_body\", \"npc_profile\"), (\"native_returning_presence\", \"npc_raid_body\"),\n                               (\"original_core_drop\", \"original_frame_lot\")):\n            with self.subTest(target=target):\n                row = copy.deepcopy(original_evidence())\n                row[target] = row[source]\n                with self.assertRaises(ValueError):\n                    verify_evidence(row)\n",
+          "identity": {
+            "size_bytes": 2653,
+            "sha256": "bb486b483a39cb07ab43f25ce990e9ee025836159ee65489e8bdc06ea3982acc",
+            "git_blob": "bff5c09ed72561d02a0a7bc08f42185fd0276a98"
+          }
+        }
+      ]
+    }
+  ],
+  "actual_entry_geometry": {
+    "scope": "Arithmetic from retained entry pose scalars, not an observed distanceToSqr invocation or later readiness/LOS claim.",
+    "first_squared_distance": 0.5385560547146129,
+    "last_squared_distance": 140.66656525178843,
+    "original_collect_distance_limit_squared": 4,
+    "first_drop_tick": 8,
+    "last_drop_tick": 3988
+  },
+  "bounded_test_search": {
+    "source_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+    "complete_directories": [
+      {
+        "path": "addon/src/test/java/com/huntersandgates/society",
+        "subtree": "cc4a76f4d018220a8f0d8efd06e452c743f24846",
+        "truncated": false
+      },
+      {
+        "path": "addon/src/test/java/com/huntersandgates/equipment",
+        "subtree": "5e719396fefde3c22e8bea40ec32e660c321b3a2",
+        "truncated": false
+      },
+      {
+        "path": "tests",
+        "subtree": "752b1117757eb073c0d6ac182039ab8a58a3405d",
+        "truncated": false
+      }
+    ],
+    "full_named_tests_read": [
+      {
+        "size_bytes": 27770,
+        "sha256": "acee0c07e7f3b9f92104a98dcda96b9974399fec4dad43b7637a867b83bf2960",
+        "git_blob": "5c0232a8905956b25eed782d81aeafde14b392a2"
+      },
+      {
+        "size_bytes": 3065,
+        "sha256": "1bb46bde4941a60e72c82aa44e85164fca41d0c5ca3e8818e9a37843a9d84781",
+        "git_blob": "7650635286175a78e3cc3ac39f9bdef08ffab472"
+      },
+      {
+        "size_bytes": 19026,
+        "sha256": "3a876d86b81b3ffe5777236cc8edc5927e24c02a57f652d37152a81de4c782fa",
+        "git_blob": "5b9ee552b3c172286b60c064f788e1eca2ceae4a"
+      }
+    ],
+    "finding": "No explicit combat-idle ground-collection acceptance requirement was found in these named tests and exact acquisition fixture/verifier/doc. This is a bounded review, not a claim that every repository source or historical intent was exhaustively searched.",
+    "executed": false
+  }
+}

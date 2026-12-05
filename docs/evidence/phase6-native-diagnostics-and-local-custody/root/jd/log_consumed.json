@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "original_journey_movement_log_budget_consumed_before_endpoint",
+  "owner": "/root",
+  "job_id": 145543057965,
+  "run_id": 47478348972,
+  "attempt": 1,
+  "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "intent": "333a3b060303df666d3133b8ef004d9ed574f802",
+  "terminal": "fe8ab3ac7edcb92e3a794b262d6a1010a1196a0c",
+  "requests": 1,
+  "maximum": 1,
+  "state": "consumed_before_endpoint",
+  "failure_also_spends_budget": true
+}

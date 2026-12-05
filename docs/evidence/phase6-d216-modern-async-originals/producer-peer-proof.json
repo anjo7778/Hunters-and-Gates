@@ -1,0 +1,1170 @@
+{
+  "schema": 1,
+  "kind": "independent_d216_modern_reader_static_proof",
+  "checks_passed": 197,
+  "checks": [
+    {
+      "name": "producer base identity",
+      "pass": true
+    },
+    {
+      "name": "producer candidate identity",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 0",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 1",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 2",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 3",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 4",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 5",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 6",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 7",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 8",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 9",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 10",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 11",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 12",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 13",
+      "pass": true
+    },
+    {
+      "name": "producer indexed before 14",
+      "pass": true
+    },
+    {
+      "name": "producer full forward",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 14",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 13",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 12",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 11",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 10",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 9",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 8",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 7",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 6",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 5",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 4",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 3",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 2",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 1",
+      "pass": true
+    },
+    {
+      "name": "producer indexed after 0",
+      "pass": true
+    },
+    {
+      "name": "producer full reverse",
+      "pass": true
+    },
+    {
+      "name": "workflow base identity",
+      "pass": true
+    },
+    {
+      "name": "workflow candidate identity",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 0",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 1",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 2",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 3",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 4",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 5",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 6",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 7",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 8",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed before 9",
+      "pass": true
+    },
+    {
+      "name": "workflow full forward",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 9",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 8",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 7",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 6",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 5",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 4",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 3",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 2",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 1",
+      "pass": true
+    },
+    {
+      "name": "workflow indexed after 0",
+      "pass": true
+    },
+    {
+      "name": "workflow full reverse",
+      "pass": true
+    },
+    {
+      "name": "spec base identity",
+      "pass": true
+    },
+    {
+      "name": "spec candidate identity",
+      "pass": true
+    },
+    {
+      "name": "spec indexed before 0",
+      "pass": true
+    },
+    {
+      "name": "spec full forward",
+      "pass": true
+    },
+    {
+      "name": "spec indexed after 0",
+      "pass": true
+    },
+    {
+      "name": "spec full reverse",
+      "pass": true
+    },
+    {
+      "name": "exact three artifact derivation",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python require",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python unique",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python invalid_constant",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python decode",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python identity",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python write_json",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python read_bounded",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python api",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python git",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python source_proof",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python download_original",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python inspect_zip",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python check_originals",
+      "pass": true
+    },
+    {
+      "name": "complete inherited Python export_frames",
+      "pass": true
+    },
+    {
+      "name": "complete inherited NoRedirect",
+      "pass": true
+    },
+    {
+      "name": "unlaunched ready false",
+      "pass": true
+    },
+    {
+      "name": "embedded spec found",
+      "pass": true
+    },
+    {
+      "name": "embedded complete spec",
+      "pass": true
+    },
+    {
+      "name": "embedded source boundaries",
+      "pass": true
+    },
+    {
+      "name": "entire embedded Python exact",
+      "pass": true
+    },
+    {
+      "name": "full fixed spec equality",
+      "pass": true
+    },
+    {
+      "name": "eighteen pinned sources",
+      "pass": true
+    },
+    {
+      "name": "actual source commit",
+      "pass": true
+    },
+    {
+      "name": "actual source tree",
+      "pass": true
+    },
+    {
+      "name": "actual sole ordered source parent",
+      "pass": true
+    },
+    {
+      "name": "source push role",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "name": "actual source path .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "actual source path .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/build.gradle",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/build.gradle",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "name": "actual source path tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash .github/workflows/phase6-native-async-readiness-observation.yml",
+      "pass": true
+    },
+    {
+      "name": "actual source path .github/workflows/phase6-native-async-readiness-observation.yml",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "pass": true
+    },
+    {
+      "name": "whole source rehash addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "pass": true
+    },
+    {
+      "name": "actual source path addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "pass": true
+    },
+    {
+      "name": "single saved exact job",
+      "pass": true
+    },
+    {
+      "name": "saved run id",
+      "pass": true
+    },
+    {
+      "name": "saved run head_sha",
+      "pass": true
+    },
+    {
+      "name": "saved run event",
+      "pass": true
+    },
+    {
+      "name": "saved run head_branch",
+      "pass": true
+    },
+    {
+      "name": "saved run path",
+      "pass": true
+    },
+    {
+      "name": "saved run run_attempt",
+      "pass": true
+    },
+    {
+      "name": "saved run status",
+      "pass": true
+    },
+    {
+      "name": "saved run conclusion",
+      "pass": true
+    },
+    {
+      "name": "saved job id",
+      "pass": true
+    },
+    {
+      "name": "saved job run_id",
+      "pass": true
+    },
+    {
+      "name": "saved job name",
+      "pass": true
+    },
+    {
+      "name": "saved job status",
+      "pass": true
+    },
+    {
+      "name": "saved job conclusion",
+      "pass": true
+    },
+    {
+      "name": "saved exact step 6",
+      "pass": true
+    },
+    {
+      "name": "saved exact step 7",
+      "pass": true
+    },
+    {
+      "name": "saved exact step 8",
+      "pass": true
+    },
+    {
+      "name": "saved exact step 9",
+      "pass": true
+    },
+    {
+      "name": "saved exact step 10",
+      "pass": true
+    },
+    {
+      "name": "saved exact step 11",
+      "pass": true
+    },
+    {
+      "name": "single saved exact artifact",
+      "pass": true
+    },
+    {
+      "name": "saved artifact id",
+      "pass": true
+    },
+    {
+      "name": "saved artifact name",
+      "pass": true
+    },
+    {
+      "name": "saved artifact size_in_bytes",
+      "pass": true
+    },
+    {
+      "name": "saved artifact digest",
+      "pass": true
+    },
+    {
+      "name": "saved artifact expired",
+      "pass": true
+    },
+    {
+      "name": "saved artifact run id",
+      "pass": true
+    },
+    {
+      "name": "saved artifact run head_sha",
+      "pass": true
+    },
+    {
+      "name": "saved artifact run head_branch",
+      "pass": true
+    },
+    {
+      "name": "permanently consumed original log",
+      "pass": true
+    },
+    {
+      "name": "no invented log original",
+      "pass": true
+    },
+    {
+      "name": "all sixteen exact whole selectors",
+      "pass": true
+    },
+    {
+      "name": "selectors unique",
+      "pass": true
+    },
+    {
+      "name": "actual async writer case \"gametest-world\" -> \"full\";",
+      "pass": true
+    },
+    {
+      "name": "actual async writer case \"gametest-without-society\" -> \"without-society\";",
+      "pass": true
+    },
+    {
+      "name": "actual async writer cwd.getParent().resolve(\"modern-native-evidence\")",
+      "pass": true
+    },
+    {
+      "name": "actual async writer profile+\"-\"+scope.kind+\"-async-readiness.json\"",
+      "pass": true
+    },
+    {
+      "name": "actual async writer bytes.length>32768",
+      "pass": true
+    },
+    {
+      "name": "actual landmark writer MAX_BYTES = 128 * 1024",
+      "pass": true
+    },
+    {
+      "name": "actual landmark writer profile + \"-landmark-failure-observation.json\"",
+      "pass": true
+    },
+    {
+      "name": "actual landmark writer cwd.getParent().resolve(\"modern-native-evidence\")",
+      "pass": true
+    },
+    {
+      "name": "full-landmark-async-readiness.json writer cap",
+      "pass": true
+    },
+    {
+      "name": "full-cold_signal-async-readiness.json writer cap",
+      "pass": true
+    },
+    {
+      "name": "full-landmark-failure-observation.json writer cap",
+      "pass": true
+    },
+    {
+      "name": "without-society-landmark-async-readiness.json writer cap",
+      "pass": true
+    },
+    {
+      "name": "without-society-cold_signal-async-readiness.json writer cap",
+      "pass": true
+    },
+    {
+      "name": "without-society-landmark-failure-observation.json writer cap",
+      "pass": true
+    },
+    {
+      "name": "canonical collector output full-native.xml",
+      "pass": true
+    },
+    {
+      "name": "canonical collector output without-society.xml",
+      "pass": true
+    },
+    {
+      "name": "canonical collector output source.json",
+      "pass": true
+    },
+    {
+      "name": "canonical collector output terrain-cost.json",
+      "pass": true
+    },
+    {
+      "name": "canonical collector output coarse-survey-cost.json",
+      "pass": true
+    },
+    {
+      "name": "canonical collector output weapon-funds-observations.log",
+      "pass": true
+    },
+    {
+      "name": "canonical collector output weapon-funds-retention.json",
+      "pass": true
+    },
+    {
+      "name": "whole-directory original upload",
+      "pass": true
+    },
+    {
+      "name": "unchanged cap MAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 128 << 20, 32 << 20, 512 << 20, 1024",
+      "pass": true
+    },
+    {
+      "name": "unchanged cap PORTABLE_TOTAL = 4 << 20",
+      "pass": true
+    },
+    {
+      "name": "one fixed original ZIP call in main",
+      "pass": true
+    },
+    {
+      "name": "whole custody semantics gzip.compress(raw, compresslevel=9, mtime=0)",
+      "pass": true
+    },
+    {
+      "name": "whole custody semantics require(gzip.decompress(payload) == raw",
+      "pass": true
+    },
+    {
+      "name": "whole custody semantics check_originals(destination, members)",
+      "pass": true
+    },
+    {
+      "name": "whole custody semantics require(source_proof() == source_rows",
+      "pass": true
+    },
+    {
+      "name": "whole custody semantics \"native_acceptance_granted\": False",
+      "pass": true
+    },
+    {
+      "name": "whole custody semantics \"strict_replay\": {\"status\": \"not_requested\"",
+      "pass": true
+    },
+    {
+      "name": "whole custody semantics \"unselected_regular_members\":",
+      "pass": true
+    },
+    {
+      "name": "wrapper safety/custody if: always()",
+      "pass": true
+    },
+    {
+      "name": "wrapper safety/custody retention-days: 90",
+      "pass": true
+    },
+    {
+      "name": "wrapper safety/custody persist-credentials: false",
+      "pass": true
+    },
+    {
+      "name": "wrapper safety/custody contents: read",
+      "pass": true
+    },
+    {
+      "name": "wrapper safety/custody actions: read",
+      "pass": true
+    }
+  ],
+  "reconstructed": [
+    {
+      "name": "producer",
+      "spans": 15,
+      "before": {
+        "size_bytes": 23545,
+        "sha256": "175f2885012c6e478c0d9f96646aa2e803c50dffeae9b745a74d17e8e80ef288",
+        "git_blob": "5d0b4adb18febf61031e665c933e535b796e9692"
+      },
+      "after": {
+        "size_bytes": 28802,
+        "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+        "git_blob": "b9986cad540290428010816872ecb997fa1be5d9"
+      }
+    },
+    {
+      "name": "workflow",
+      "spans": 10,
+      "before": {
+        "size_bytes": 31248,
+        "sha256": "7600b2e0d5782bfca09385d56f2d7ebee93562de30322b9ba00dce69a90ba9a4",
+        "git_blob": "5110c1bcb868cb27a0ac7a01cab78ea41e6abd74"
+      },
+      "after": {
+        "size_bytes": 38160,
+        "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+        "git_blob": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+      }
+    },
+    {
+      "name": "spec",
+      "spans": 1,
+      "before": {
+        "size_bytes": 1719,
+        "sha256": "c630d93cd75a452b4eb5819a2eb579d4c5b79ad7cdcb1c595d3ef42dcde68bd4",
+        "git_blob": "04830e6f4f935c6ffd1975f95db5da8e5f5e133a"
+      },
+      "after": {
+        "size_bytes": 2940,
+        "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+        "git_blob": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+      }
+    }
+  ],
+  "shared_complete_definitions": [
+    {
+      "name": "require",
+      "size_bytes": 95,
+      "sha256": "7d2f0d20b575db3e8d166918186abe23645bc48f818655e61771683f1d74455e",
+      "git_blob": "450d3602f84fe6c6b30b15e66f8c23d185a6dcd8"
+    },
+    {
+      "name": "unique",
+      "size_bytes": 168,
+      "sha256": "d3b6cfbfbdf708df9aa7fa9fa120062e3c13858465401912ddd60965b0db86b6",
+      "git_blob": "faa105092cb7fca2b5713a8807bec0b4834b9380"
+    },
+    {
+      "name": "invalid_constant",
+      "size_bytes": 79,
+      "sha256": "711a933299912f6ecc5499ccbc8d644bccbd2d7e656505d350e7de1c70635d24",
+      "git_blob": "7a8637187d168fd26da048b01688ab57cda1be01"
+    },
+    {
+      "name": "decode",
+      "size_bytes": 104,
+      "sha256": "16967f82114ccd1ed729b4cdcb699b8296fb0f55afc41f87c60a9c3339a6dde6",
+      "git_blob": "4ee78932e8e0b53324b53acb2c26d759a08344f0"
+    },
+    {
+      "name": "identity",
+      "size_bytes": 193,
+      "sha256": "07557cb7fb4ea3d7cba269ce7c40bd427bcba7eccc5be6bff7a34372f435b6bf",
+      "git_blob": "daeb099d3214f2f24cac7bd4932b5cddb2549b8f"
+    },
+    {
+      "name": "write_json",
+      "size_bytes": 152,
+      "sha256": "4ab05ad97aef5e20fa65d42ec76b2fbdeebc31d29ce13ee8c8f5190a62c66e8a",
+      "git_blob": "54f040f75f16bd6972dee251c216df0c745f75a8"
+    },
+    {
+      "name": "read_bounded",
+      "size_bytes": 291,
+      "sha256": "6b19f6d849118c9c9bc68b7fa0cc57cc0c1fb178eeae9f8738c1eb58202430aa",
+      "git_blob": "261c32430c05904493dd9cdfe159e3321eca41ea"
+    },
+    {
+      "name": "api",
+      "size_bytes": 517,
+      "sha256": "0e1b625c06b36744bd71d56c70436e70b60a9a484c7fb5c6a98f97ebe87c5e59",
+      "git_blob": "d0f28cf2de35429d716fe6ea5bf2c8df893d945a"
+    },
+    {
+      "name": "git",
+      "size_bytes": 161,
+      "sha256": "d883599438991d8b08059253938f3c8c317e16b5d3668de701567fda3a37dfdd",
+      "git_blob": "d68dcf5ffb01f3a5e110da6a5836436f37460884"
+    },
+    {
+      "name": "source_proof",
+      "size_bytes": 637,
+      "sha256": "8a51547604016227374e7d0ed3d71e03aa77ac849c1c03415b70a7fb2c905f81",
+      "git_blob": "32559cab207dfc28a6dd5e823bb0f5ab7bd99e55"
+    },
+    {
+      "name": "download_original",
+      "size_bytes": 2132,
+      "sha256": "45fbcbb9d75b286ea76182b1b1cfa12541fc96b602be9bfbc9f567b12b5082ae",
+      "git_blob": "dd73c60d5101e84d35767cdc82dd1f36480eb9f1"
+    },
+    {
+      "name": "inspect_zip",
+      "size_bytes": 1979,
+      "sha256": "9243d181eab81b011abdde269dd9d9b2ad25e93b650b52ef1179ac9057f2cd3f",
+      "git_blob": "dbcf6fecc0cf417ee3512087ae09b05062af5989"
+    },
+    {
+      "name": "check_originals",
+      "size_bytes": 305,
+      "sha256": "b82e132d2ceecdc9120c2815c35884df677520cf7355764accb7034d341692e0",
+      "git_blob": "4e60fbb4bcffd600d5c873ab3f410154c315f707"
+    },
+    {
+      "name": "export_frames",
+      "size_bytes": 1156,
+      "sha256": "6b3d74ecda103f8406b9e7d9598c5df59130889e28b4498b799cd9b9df0adcc8",
+      "git_blob": "23eb6d022b9116e631d33c97a7318e74ba8f687b"
+    },
+    {
+      "name": "NoRedirect",
+      "size_bytes": 152,
+      "sha256": "071f26f8db5514d7f95b2e3a897a315577b1597fa0cb65069a1e852550d44a47",
+      "git_blob": "944de86b91bd61c699a980ba73a190dc2ae1e2f5"
+    }
+  ],
+  "canonical_source_whole_rehashes": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": "addon/build.gradle",
+      "size_bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "size_bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    },
+    {
+      "path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+      "size_bytes": 7546,
+      "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+      "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "size_bytes": 10880,
+      "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+      "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "size_bytes": 16120,
+      "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+      "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "size_bytes": 1107,
+      "sha256": "badce2247fa4cf81a80f5edb3106a6064e291ff409323b58fc3fa2eda9df734c",
+      "git_blob": "a3eb0f69db23be0e835abec913ba980749c06288"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "size_bytes": 35661,
+      "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+      "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "size_bytes": 961,
+      "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+      "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "size_bytes": 3740,
+      "sha256": "de1fe73c59d2374c101dfa0c89ecb85ac362e894d4e8f21072259e4922afb024",
+      "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "size_bytes": 828,
+      "sha256": "413aae43b270d17a71a311f42c75d1aad496a5c11538dec336e4e5f4b89a962a",
+      "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "size_bytes": 1256,
+      "sha256": "2e3a1ccf69ea7ed0ed8f29c62a539b66ddffd2d3d81aa00400d12824c2191df1",
+      "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "size_bytes": 1208,
+      "sha256": "4f67fd562994cb23db85ce6a0068283d8d3725648aed268653e092102372ef42",
+      "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "size_bytes": 1224,
+      "sha256": "e7695eb268dce6fbd0006cf9d676c88dfb08ca8b9608058cf3e689f746ac8b99",
+      "git_blob": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "size_bytes": 944,
+      "sha256": "24afbe5a6d0d595eebff3de56b2c534b938177ffba89d0a9234ed838e9a8f39c",
+      "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "size_bytes": 515,
+      "sha256": "c24c6fcb70e863603b1edfd42106d195a54754a0dc3b0a8dc936406e59b117d9",
+      "git_blob": "7a85d43f11c7764df1ce7928853642e9e7525246"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "size_bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+      "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    }
+  ],
+  "selected_original_paths": [
+    {
+      "name": "full-native.xml",
+      "output": "original-full-native.xml.gz",
+      "limit": 8388608,
+      "role": "original_full_profile_native_report",
+      "content_kind": "utf8_xml"
+    },
+    {
+      "name": "source.json",
+      "output": "original-source.json.gz",
+      "limit": 8388608,
+      "role": "original_collector_source_record",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-landmark-async-readiness.json",
+      "output": "original-full-landmark-async-readiness.json.gz",
+      "limit": 32768,
+      "role": "original_full_profile_landmark_async_readiness",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-cold_signal-async-readiness.json",
+      "output": "original-full-cold_signal-async-readiness.json.gz",
+      "limit": 32768,
+      "role": "original_full_profile_cold_signal_async_readiness",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-landmark-failure-observation.json",
+      "output": "original-full-landmark-failure-observation.json.gz",
+      "limit": 131072,
+      "role": "original_full_profile_landmark_failure_observation",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society.xml",
+      "output": "original-without-society.xml.gz",
+      "limit": 8388608,
+      "role": "original_society_absence_native_report",
+      "content_kind": "utf8_xml"
+    },
+    {
+      "name": "without-society-landmark-async-readiness.json",
+      "output": "original-without-society-landmark-async-readiness.json.gz",
+      "limit": 32768,
+      "role": "original_absence_profile_landmark_async_readiness",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society-cold_signal-async-readiness.json",
+      "output": "original-without-society-cold_signal-async-readiness.json.gz",
+      "limit": 32768,
+      "role": "original_absence_profile_cold_signal_async_readiness",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society-landmark-failure-observation.json",
+      "output": "original-without-society-landmark-failure-observation.json.gz",
+      "limit": 131072,
+      "role": "original_absence_profile_landmark_failure_observation",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-terrain-cost.json",
+      "output": "original-full-terrain-cost.json.gz",
+      "limit": 8388608,
+      "role": "original_full_profile_terrain_cost",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-coarse-survey-cost.json",
+      "output": "original-full-coarse-survey-cost.json.gz",
+      "limit": 8388608,
+      "role": "original_full_profile_coarse_survey_cost",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society-terrain-cost.json",
+      "output": "original-without-society-terrain-cost.json.gz",
+      "limit": 8388608,
+      "role": "original_absence_profile_terrain_cost",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society-coarse-survey-cost.json",
+      "output": "original-without-society-coarse-survey-cost.json.gz",
+      "limit": 8388608,
+      "role": "original_absence_profile_coarse_survey_cost",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-weapon-funds-observations.log",
+      "output": "original-full-weapon-funds-observations.log.gz",
+      "limit": 262144,
+      "role": "original_full_profile_bounded_funds_observations",
+      "content_kind": "utf8_text"
+    },
+    {
+      "name": "without-society-weapon-funds-observations.log",
+      "output": "original-without-society-weapon-funds-observations.log.gz",
+      "limit": 262144,
+      "role": "original_absence_profile_bounded_funds_observations",
+      "content_kind": "utf8_text"
+    },
+    {
+      "name": "weapon-funds-retention.json",
+      "output": "original-weapon-funds-retention.json.gz",
+      "limit": 1048576,
+      "role": "original_collector_retention_record",
+      "content_kind": "utf8_json"
+    }
+  ],
+  "limits": [
+    "Static text/hash preservation and saved metadata binding only. No Python/decoder factory/native execution or original endpoint.",
+    "Saved job metadata lacks some direct job endpoint fields; the hosted producer separately requires head_sha and run_attempt from its fresh direct job API.",
+    "No original archive presence, failure case, cause, diagnostic content or native acceptance is asserted."
+  ],
+  "checker": {
+    "size_bytes": 10581,
+    "sha256": "be4b83542066bcb649fd3bcfef9f081e532018480f340b519428c5aaf0376e1c",
+    "git_blob": "940525e7a450c6c1f9f2c62c137d6e36f4fb01de"
+  },
+  "source_binding": {
+    "size_bytes": 15657,
+    "sha256": "62440c4f9323fc1b1eccc52073ee94e9d2c2450cab6a37549184cac62e2c5905",
+    "git_blob": "5beb04dc4abf67feaf9cdae4d9046b37b6f44cc7"
+  }
+}

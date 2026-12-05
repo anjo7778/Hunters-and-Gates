@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "kind": "fixed_D216_original_artifact_reader_static_reviewed_pending_launch_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "helper": {
+    "branch": "diagnostic/phase6-modern-async-originals-20261205",
+    "path": ".github/workflows/phase6-modern-async-originals.yml",
+    "sole_parent": "d21626fbcd48edea0596330955e480b6d56af0f5",
+    "candidate_commit": null,
+    "candidate_tree": null,
+    "run_id": null,
+    "job_id": null,
+    "run_attempt": null
+  },
+  "source": {
+    "commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+    "tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+    "ordered_parents": [
+      "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    ],
+    "event": "push",
+    "workflow": ".github/workflows/phase6-native-async-readiness-observation.yml"
+  },
+  "fixed_original": {
+    "run": 47478037348,
+    "job": 145542068938,
+    "attempt": 1,
+    "terminal": "failure",
+    "artifact": {
+      "id": 15915677722,
+      "name": "huntersgates-modern-native-d21626fbcd48edea0596330955e480b6d56af0f5",
+      "bytes": 41858,
+      "sha256": "aae69a09faff107a7dac5a268a02e856aa9ee5cbb5bc493b378a1f070b399242"
+    },
+    "metadata_receipt": {
+      "size_bytes": 1321,
+      "sha256": "8de952eb4febc7b31bdfce263d1ac54724e9bd9f6f8f799bde4a8e588b2c146f",
+      "git_blob": "d9d5bb4b50618dd05214221a1800e14556683503"
+    },
+    "original_log_failure_receipt": {
+      "size_bytes": 577,
+      "sha256": "0296852cd0594de63d7890a5b1a828229e9125841005771e0755d3ad1b33782e",
+      "git_blob": "101f36665070e4d9f5174c7f742d06f45bfce786"
+    },
+    "original_log_consumed_receipt": {
+      "size_bytes": 456,
+      "sha256": "706e67c4ecd740f03ead992710f07764bbeb3e8519f87ef548afb61f9644bf6a",
+      "git_blob": "54b8dae60e8447f53f9fb7aaf2dfab7b48379c2e"
+    }
+  },
+  "artifacts": {
+    "producer": {
+      "size_bytes": 28802,
+      "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+      "git_blob": "b9986cad540290428010816872ecb997fa1be5d9"
+    },
+    "pending_workflow": {
+      "size_bytes": 38160,
+      "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+      "git_blob": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+    },
+    "pending_spec": {
+      "size_bytes": 2940,
+      "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+      "git_blob": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+    },
+    "decoder": {
+      "size_bytes": 25618,
+      "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+      "git_blob": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+    },
+    "indexed_derivation": {
+      "size_bytes": 118992,
+      "sha256": "f767a205f04cc6974f430b51c8d281585ee92c1d07def6b736b6c41dc229673e",
+      "git_blob": "3ec7b1c1dd8f6e263a6539e083456ff0e4e138e8"
+    },
+    "full_patch": {
+      "size_bytes": 76817,
+      "sha256": "3e677bc70876a5b7b5f53b8a1cf63b8201048e483dd828c559d150b0f0fe2569",
+      "git_blob": "dc289e14ae82e02dc7930cc75aad65f57a663141"
+    },
+    "checker": {
+      "size_bytes": 14145,
+      "sha256": "d9b524e60509454daae5df63b41b00482fa7ca995c744c75518134ab728a06b9",
+      "git_blob": "60bdf6506d54796562d8c14a4bffede000a06e76"
+    },
+    "proof": {
+      "size_bytes": 19368,
+      "sha256": "2e7adefb85db9c5c01aa6752cba33ab4c94cd2a76db661f3dcb420aca6696bc3",
+      "git_blob": "e761c3f04ac20a0db77cc0b850ebfa7524c07e16"
+    }
+  },
+  "source_binding_identity": {
+    "size_bytes": 18397,
+    "sha256": "eadaa14bc571a6993e20e1b623fa06cf446f1c449d10349cc3c929abbf6733aa",
+    "git_blob": "b1b938e3bd4739c30520497e0d67bb6b940040cc"
+  },
+  "independent_peers": {
+    "producer": {
+      "size_bytes": 5671,
+      "sha256": "c37636638eeb0d4cb19cd09f292392f28667c18b45ebd5c061cd81fabfa675d8",
+      "git_blob": "5bdc0ff14bce3878928c9810969339d08ad5798f"
+    },
+    "producer_proof": {
+      "size_bytes": 32636,
+      "sha256": "a68e59b3ccbcb93d090106f84c4d10352fdf5660842ee9dbd9774e3db5bf280b",
+      "git_blob": "140d9c68dae7e728d554f553a760a4241f586e24"
+    },
+    "producer_source_binding": {
+      "size_bytes": 15657,
+      "sha256": "62440c4f9323fc1b1eccc52073ee94e9d2c2450cab6a37549184cac62e2c5905",
+      "git_blob": "5beb04dc4abf67feaf9cdae4d9046b37b6f44cc7"
+    },
+    "decoder": {
+      "size_bytes": 9502,
+      "sha256": "effe57160b16342116cb82606808baf4379e96fff7bea1987a2460cc76218795",
+      "git_blob": "365bc1a7796df93c8505af436ff72cf51ed54517"
+    },
+    "decoder_proof": {
+      "size_bytes": 14723,
+      "sha256": "28c9e7bbdaaa1b2e7817fa27e51896ead916c2a71f73dd58e2208fce394894c8",
+      "git_blob": "34f99395cca9a239a7f511704c5d1a226ee20c0b"
+    },
+    "concrete_tree": null
+  },
+  "root_only_prelaunch": [
+    "Rebind fresh exact original artifact/run/job metadata without acquiring the archive.",
+    "Fill only ready=false to ready=true in the reviewed spec and embedded workflow; preserve all other bytes and exact producer.",
+    "Compose one additive workflow on sole D216 and independently verify the actual complete candidate tree and ordered parent.",
+    "Record artifact acquisition as consumed before the single reviewed helper launch and never retry that original endpoint.",
+    "Preserve the root-owned sole complete helper original log before invoking the reviewed decoder with its actual helper identity and filled spec."
+  ],
+  "request_budgets": {
+    "original_artifact_id": 15915677722,
+    "maximum_attempts": 1,
+    "already_requested_by_author": 0,
+    "owner": "root",
+    "original_job_log_permanently_spent": true,
+    "helper_original_log_maximum_attempts": 1,
+    "helper_log_owner": "root"
+  },
+  "archive_limits": {
+    "zip": 134217728,
+    "member": 33554432,
+    "expanded": 536870912,
+    "members": 1024
+  },
+  "transport": {
+    "aggregate_bytes": 4194304,
+    "receipt_bytes": 1048576,
+    "decoder_log_bytes": 16777216,
+    "gzip_wrapper_original_bytes": 33554432,
+    "whole_zip_retention_days": 90
+  },
+  "decoding": {
+    "strict_utility_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "gzip_wrapper_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "factory_or_hosted_log_executed_in_preparation": false
+  },
+  "qualification": "Custody-only inspection. No runtime, failure-case, asynchronous cause, reproduction, repair or final native acceptance is granted.",
+  "author_contract": {
+    "size_bytes": 5420,
+    "sha256": "a278dd028f54436b1a37b572115b8e8020a49e79b29b8e26c36ce9e5baa4d56e",
+    "git_blob": "1af987fa86e6c645876e6c13c8d9c25f559c4cbd"
+  },
+  "static_source_review_complete": true,
+  "filled_at_utc": "2026-12-05 05:18:20 UTC",
+  "candidate_commit": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10",
+  "candidate_tree": "09855104b3a0e0c788cdb6240a16cbdb0a8c30fb",
+  "actual_ordered_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "ready_spec": {
+    "size_bytes": 2939,
+    "sha256": "4b480e78d87239ee03be3192a266cab359c951591860c5badb802babbd668b6f",
+    "git_blob": "6b96eaa90d18336b255e1de1551f8adb610b7333"
+  },
+  "ready_workflow": {
+    "size_bytes": 38159,
+    "sha256": "b227a9938d8ec0c136274f5a66d0cded0f8fee1df6a3c6e9e9b1477c144d911f",
+    "git_blob": "74effc52869358aef927b5bca2b75f4deb396e73"
+  },
+  "ready_fill": "c61c9ec6d6ae78db3fcb7aee2e29ec396081ee11",
+  "complete_plan": {
+    "size_bytes": 3282839,
+    "sha256": "f4bdd748b7cedca8a405776ebb19b0d447087deef1356cfc439077d7012ab844",
+    "git_blob": "f4950738e533bc72218e6e46b51faadf73b21905"
+  },
+  "root_tree_proof": "bb3f314064ec5b20721a9d88ddda6518381316cf",
+  "concrete_tree_peer": "93617597497711e948d9d43933f55e2e47e291d5",
+  "concrete_tree_proof": "2ed351f07afd0095e97cd5dd92b0a22fb8503cb0",
+  "root_source_review": "aa1bc8a02d6ef7bf691c56b53079892b3cba44b9",
+  "fresh_original_metadata": "2811920b38415eccbec7541ea861b5ff6a40ad41",
+  "original_zip_requests_before_launch": 0,
+  "helper_run_id": null,
+  "helper_job_id": null,
+  "remaining_before_launch": "Durable original ZIP budget allocation, fresh branch absence, atomic create, exact ref readback"
+}

@@ -1,0 +1,1425 @@
+{
+  "schema": 1,
+  "kind": "root_independent_local_collection_policy_source_proof",
+  "base_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "checks_passed": 326,
+  "files": 2,
+  "indexed_spans": 5,
+  "unified_hunks": 3,
+  "protected_production_methods": [
+    "identity",
+    "read",
+    "authentic",
+    "access",
+    "rotateLot",
+    "loaded",
+    "necklace",
+    "originalStored",
+    "awaken",
+    "frameCost",
+    "wantsPurchase",
+    "shouldRelist",
+    "resaleReserve",
+    "activate"
+  ],
+  "protected_observer_methods": [
+    "huntersgates$observeTick",
+    "huntersgates$observeCollection",
+    "huntersgates$eligible",
+    "huntersgates$discovery",
+    "huntersgates$issued",
+    "huntersgates$services",
+    "huntersgates$commerce",
+    "huntersgates$profile",
+    "huntersgates$identity",
+    "huntersgates$cores",
+    "huntersgates$query",
+    "huntersgates$target",
+    "huntersgates$targetAlive",
+    "huntersgates$distance",
+    "huntersgates$lineOfSight",
+    "huntersgates$pickupDelay"
+  ],
+  "callsite_counts": [
+    {
+      "label": "getTarget()",
+      "before": 4,
+      "after": 2
+    },
+    {
+      "label": "target.isAlive()",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "label": "distanceToSqr",
+      "before": 2,
+      "after": 2
+    },
+    {
+      "label": "hasLineOfSight",
+      "before": 2,
+      "after": 2
+    },
+    {
+      "label": "hasPickUpDelay",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "label": "npcCoreOwner",
+      "before": 3,
+      "after": 3
+    }
+  ],
+  "limits": [
+    "Source method invocation counts only; no compiled class or Mixin execution.",
+    "No fabricated gameplay/log result, actor simulation, deadline or guard relaxation beyond the explicitly authorized local target eligibility change.",
+    "The unchanged authority/transaction and remaining navigation target gate are exact source preservation, not runtime efficacy."
+  ],
+  "checks": [
+    {
+      "name": "two.source.files",
+      "pass": true
+    },
+    {
+      "name": "five.indexed.spans",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exists",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.before.identity",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.after.identity",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.forward.span.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.forward.span.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.forward.span.2",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.forward.whole",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.reverse.span.2",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.reverse.span.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.reverse.span.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.reverse.whole",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exists",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.before.identity",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.after.identity",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.forward.span.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.forward.span.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.forward.whole",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.reverse.span.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.reverse.span.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.reverse.whole",
+      "pass": true
+    },
+    {
+      "name": "patch.final.LF",
+      "pass": true
+    },
+    {
+      "name": "patch.file.header.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.minus.header",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.plus.header",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.header.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.5",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.6",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.7",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.8",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.9",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.10",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.11",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.12",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.13",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.14",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.15",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.oldCount.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.newCount.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.header.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.17",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.18",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.19",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.20",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.21",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.22",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.23",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.24",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.line.25",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.oldCount.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.hunk.newCount.1",
+      "pass": true
+    },
+    {
+      "name": "patch.file.header.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.minus.header",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.plus.header",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.header.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.30",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.31",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.32",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.33",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.34",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.35",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.36",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.37",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.38",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.39",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.40",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.41",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.line.42",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.oldCount.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.hunk.newCount.0",
+      "pass": true
+    },
+    {
+      "name": "patch.two.files",
+      "pass": true
+    },
+    {
+      "name": "patch.three.hunks",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.text.final.LF.false",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.ordered.hunk.false.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.0.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.0.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.0.2",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.0.3",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.0.5",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.0.6",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.0.8",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.0.9",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.0.10",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.ordered.hunk.false.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.1.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.1.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.1.2",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.1.3",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.1.4",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.1.6",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.1.7",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.false.1.8",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.patch.forward.whole",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.text.final.LF.true",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.ordered.hunk.true.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.2",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.4",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.5",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.6",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.7",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.8",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.9",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.0.10",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.ordered.hunk.true.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.1.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.1.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.1.2",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.1.5",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.1.6",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.1.7",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.exact.hunk.true.1.8",
+      "pass": true
+    },
+    {
+      "name": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java.patch.reverse.whole",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.text.final.LF.false",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.ordered.hunk.false.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.2",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.3",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.5",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.6",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.7",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.8",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.10",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.11",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.false.0.12",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.patch.forward.whole",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.text.final.LF.true",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.ordered.hunk.true.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.0",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.1",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.2",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.4",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.5",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.6",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.7",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.9",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.10",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.11",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.exact.hunk.true.0.12",
+      "pass": true
+    },
+    {
+      "name": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java.patch.reverse.whole",
+      "pass": true
+    },
+    {
+      "name": "method.open.identity",
+      "pass": true
+    },
+    {
+      "name": "method.close.identity",
+      "pass": true
+    },
+    {
+      "name": "method.open.read",
+      "pass": true
+    },
+    {
+      "name": "method.close.read",
+      "pass": true
+    },
+    {
+      "name": "method.open.authentic",
+      "pass": true
+    },
+    {
+      "name": "method.close.authentic",
+      "pass": true
+    },
+    {
+      "name": "method.open.access",
+      "pass": true
+    },
+    {
+      "name": "method.close.access",
+      "pass": true
+    },
+    {
+      "name": "method.open.rotateLot",
+      "pass": true
+    },
+    {
+      "name": "method.close.rotateLot",
+      "pass": true
+    },
+    {
+      "name": "method.open.loaded",
+      "pass": true
+    },
+    {
+      "name": "method.close.loaded",
+      "pass": true
+    },
+    {
+      "name": "method.open.necklace",
+      "pass": true
+    },
+    {
+      "name": "method.close.necklace",
+      "pass": true
+    },
+    {
+      "name": "method.open.originalStored",
+      "pass": true
+    },
+    {
+      "name": "method.close.originalStored",
+      "pass": true
+    },
+    {
+      "name": "method.open.tick",
+      "pass": true
+    },
+    {
+      "name": "method.close.tick",
+      "pass": true
+    },
+    {
+      "name": "method.open.collectCore",
+      "pass": true
+    },
+    {
+      "name": "method.close.collectCore",
+      "pass": true
+    },
+    {
+      "name": "method.open.awaken",
+      "pass": true
+    },
+    {
+      "name": "method.close.awaken",
+      "pass": true
+    },
+    {
+      "name": "method.open.frameCost",
+      "pass": true
+    },
+    {
+      "name": "method.close.frameCost",
+      "pass": true
+    },
+    {
+      "name": "method.open.wantsPurchase",
+      "pass": true
+    },
+    {
+      "name": "method.close.wantsPurchase",
+      "pass": true
+    },
+    {
+      "name": "method.open.shouldRelist",
+      "pass": true
+    },
+    {
+      "name": "method.close.shouldRelist",
+      "pass": true
+    },
+    {
+      "name": "method.open.resaleReserve",
+      "pass": true
+    },
+    {
+      "name": "method.close.resaleReserve",
+      "pass": true
+    },
+    {
+      "name": "method.open.activate",
+      "pass": true
+    },
+    {
+      "name": "method.close.activate",
+      "pass": true
+    },
+    {
+      "name": "method.open.identity",
+      "pass": true
+    },
+    {
+      "name": "method.close.identity",
+      "pass": true
+    },
+    {
+      "name": "method.open.read",
+      "pass": true
+    },
+    {
+      "name": "method.close.read",
+      "pass": true
+    },
+    {
+      "name": "method.open.authentic",
+      "pass": true
+    },
+    {
+      "name": "method.close.authentic",
+      "pass": true
+    },
+    {
+      "name": "method.open.access",
+      "pass": true
+    },
+    {
+      "name": "method.close.access",
+      "pass": true
+    },
+    {
+      "name": "method.open.rotateLot",
+      "pass": true
+    },
+    {
+      "name": "method.close.rotateLot",
+      "pass": true
+    },
+    {
+      "name": "method.open.loaded",
+      "pass": true
+    },
+    {
+      "name": "method.close.loaded",
+      "pass": true
+    },
+    {
+      "name": "method.open.necklace",
+      "pass": true
+    },
+    {
+      "name": "method.close.necklace",
+      "pass": true
+    },
+    {
+      "name": "method.open.originalStored",
+      "pass": true
+    },
+    {
+      "name": "method.close.originalStored",
+      "pass": true
+    },
+    {
+      "name": "method.open.tick",
+      "pass": true
+    },
+    {
+      "name": "method.close.tick",
+      "pass": true
+    },
+    {
+      "name": "method.open.collectCore",
+      "pass": true
+    },
+    {
+      "name": "method.close.collectCore",
+      "pass": true
+    },
+    {
+      "name": "method.open.awaken",
+      "pass": true
+    },
+    {
+      "name": "method.close.awaken",
+      "pass": true
+    },
+    {
+      "name": "method.open.frameCost",
+      "pass": true
+    },
+    {
+      "name": "method.close.frameCost",
+      "pass": true
+    },
+    {
+      "name": "method.open.wantsPurchase",
+      "pass": true
+    },
+    {
+      "name": "method.close.wantsPurchase",
+      "pass": true
+    },
+    {
+      "name": "method.open.shouldRelist",
+      "pass": true
+    },
+    {
+      "name": "method.close.shouldRelist",
+      "pass": true
+    },
+    {
+      "name": "method.open.resaleReserve",
+      "pass": true
+    },
+    {
+      "name": "method.close.resaleReserve",
+      "pass": true
+    },
+    {
+      "name": "method.open.activate",
+      "pass": true
+    },
+    {
+      "name": "method.close.activate",
+      "pass": true
+    },
+    {
+      "name": "production.method.names",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.identity",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.read",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.authentic",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.access",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.rotateLot",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.loaded",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.necklace",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.originalStored",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.awaken",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.frameCost",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.wantsPurchase",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.shouldRelist",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.resaleReserve",
+      "pass": true
+    },
+    {
+      "name": "protected.production.method.activate",
+      "pass": true
+    },
+    {
+      "name": "all.production.outside.two.methods",
+      "pass": true
+    },
+    {
+      "name": "whole.collection.transaction.unchanged",
+      "pass": true
+    },
+    {
+      "name": "local.gates.exact",
+      "pass": true
+    },
+    {
+      "name": "remote.navigation.live.target.refusal.exact",
+      "pass": true
+    },
+    {
+      "name": "sole.original.drop.selection.exact",
+      "pass": true
+    },
+    {
+      "name": "later.lease.work.procurement.exact",
+      "pass": true
+    },
+    {
+      "name": "original.callsite.count.getTarget()",
+      "pass": true,
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "name": "candidate.callsite.count.getTarget()",
+      "pass": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "original.callsite.count.target.isAlive()",
+      "pass": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "candidate.callsite.count.target.isAlive()",
+      "pass": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "name": "original.callsite.count.distanceToSqr",
+      "pass": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "candidate.callsite.count.distanceToSqr",
+      "pass": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "original.callsite.count.hasLineOfSight",
+      "pass": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "candidate.callsite.count.hasLineOfSight",
+      "pass": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "original.callsite.count.hasPickUpDelay",
+      "pass": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "name": "candidate.callsite.count.hasPickUpDelay",
+      "pass": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "name": "original.callsite.count.npcCoreOwner",
+      "pass": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "name": "candidate.callsite.count.npcCoreOwner",
+      "pass": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "name": "no.collection.target.requery",
+      "pass": true
+    },
+    {
+      "name": "mixin.remaining.getTarget.required",
+      "pass": true
+    },
+    {
+      "name": "mixin.remaining.isAlive.required",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$observeTick",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$observeTick",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$observeCollection",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$observeCollection",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$eligible",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$eligible",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$discovery",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$discovery",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$issued",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$issued",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$services",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$services",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$commerce",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$commerce",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$profile",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$profile",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$identity",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$identity",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$cores",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$cores",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$query",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$query",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$target",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$target",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$targetAlive",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$targetAlive",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$distance",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$distance",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$lineOfSight",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$lineOfSight",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$pickupDelay",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$pickupDelay",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$observeTick",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$observeTick",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$observeCollection",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$observeCollection",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$eligible",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$eligible",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$discovery",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$discovery",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$issued",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$issued",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$services",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$services",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$commerce",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$commerce",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$profile",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$profile",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$identity",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$identity",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$cores",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$cores",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$query",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$query",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$target",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$target",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$targetAlive",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$targetAlive",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$distance",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$distance",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$lineOfSight",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$lineOfSight",
+      "pass": true
+    },
+    {
+      "name": "method.open.huntersgates$pickupDelay",
+      "pass": true
+    },
+    {
+      "name": "method.close.huntersgates$pickupDelay",
+      "pass": true
+    },
+    {
+      "name": "observer.method.names",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$observeTick",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$observeCollection",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$eligible",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$discovery",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$issued",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$services",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$commerce",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$profile",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$identity",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$cores",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$query",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$target",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$targetAlive",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$distance",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$lineOfSight",
+      "pass": true
+    },
+    {
+      "name": "protected.observer.body.huntersgates$pickupDelay",
+      "pass": true
+    },
+    {
+      "name": "no.new.observer.original.call",
+      "pass": true
+    },
+    {
+      "name": "observer.two.annotation.edits.only",
+      "pass": true
+    }
+  ],
+  "manifest": "37677f01f3cb68b8e68963c40c4ddb35a3ac8a73",
+  "rationale": "ae20340d08c483865c26e665ece797e09e84b5a2",
+  "compatibility": "fd7f2b570cae60d39ec6085a09f9cd8c464d67aa"
+}

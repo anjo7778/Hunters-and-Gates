@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "at_utc": "2026-12-05 05:18:20 UTC",
+  "operation": "create absent branch at exact reviewed immutable commit",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-modern-async-originals-20261205",
+  "expected_absent": true,
+  "new_commit": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10",
+  "tree": "09855104b3a0e0c788cdb6240a16cbdb0a8c30fb",
+  "ordered_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "filled_contract": "f2f56d5e7cb0b9fb550f595cb5ee90ee48b89343",
+  "root_review": "aa1bc8a02d6ef7bf691c56b53079892b3cba44b9",
+  "concrete_peer": "93617597497711e948d9d43933f55e2e47e291d5",
+  "original_zip": {
+    "owner": "/root",
+    "id": 15915677722,
+    "maximum": 1,
+    "attempt_before_launch": 0,
+    "size": 41858,
+    "digest": "sha256:aae69a09faff107a7dac5a268a02e856aa9ee5cbb5bc493b378a1f070b399242"
+  },
+  "helper_original_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "run_id": null,
+    "job_id": null
+  },
+  "source_original_log_permanently_consumed": true,
+  "native_acceptance": false
+}

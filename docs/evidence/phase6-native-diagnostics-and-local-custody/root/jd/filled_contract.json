@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "journey_movement_chunk_diagnostic_pending_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-journey-movement-chunk-observation-20261205",
+  "workflow_path": ".github/workflows/phase6-journey-movement-chunk-observation.yml",
+  "sole_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "parent_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "workflow": {
+    "size_bytes": 2327,
+    "sha256": "06d745f55ec61d1bc30072aa0465c82bb070e0713816ec566c2eadd21425836e",
+    "git_blob": "443934e26d808d38acad2ffee19af0c683856d68"
+  },
+  "source_manifest": "aea47c4d10cb869d6c10ebcc5ef2113fc6d9b4b3",
+  "source_map": "06ab306ea450fb8f1fb99881c2faf672962f9fbb",
+  "source_derivation": "9452f1aaa2ba175879b2c9db2c5d70fb278d1bef",
+  "wrapper_derivation": "022533879ff58f8b89f407324f484c855da27c2b",
+  "wrapper_proof": "de01dcc41e8b204fb5a26fe0eadc7458d3424717",
+  "source_peer": "51df6296c3eb190bea11684a3552e2eb6056f04f",
+  "wrapper_peer": "024830255fd2a9db64320cd975f0ce39ddfbdcda",
+  "candidate_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "candidate_tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "concrete_peer": "3ab7e40add1c24b45858450cc1d65cda92a85d44",
+  "run_id": null,
+  "job_id": null,
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_zip_budget": 0,
+  "scope": "Passive actual movement-to-chunk observation under the exact original Journey fixture and clocks. A diagnostic pass is not qualification of a combined correction.",
+  "filled_at_utc": "2026-12-05 04:22:53 UTC",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "root_source_review": "d51e0da5eab5b69ea292128397d117887eb7c112",
+  "root_source_proof": "372b25174602b0128d176900e7469c2af948b5b2",
+  "concrete_proof": "437d87cbf035adb199ed5efe6d721a6cd352d627",
+  "complete_plan": {
+    "size_bytes": 3281953,
+    "sha256": "5a42fc29d06215377ea58e25128be86e06ffef0fde4f70c5f3dbb183a04043d4",
+    "git_blob": "62b5e3f7f53e6646b454e062b200a06961421359"
+  },
+  "root_tree_proof": "172f753383592268f98cb0b9d38a1bf12fb5b143",
+  "pending": "Fresh absent branch and atomic create/readback; hosted compile/Mixin/native output remain unknown."
+}

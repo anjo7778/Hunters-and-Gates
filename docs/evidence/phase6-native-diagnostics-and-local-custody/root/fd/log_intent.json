@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "single_original_ferry_job_log_intent",
+  "owner": "/root",
+  "job_id": 145520865885,
+  "run_id": 47471492426,
+  "attempt": 1,
+  "event": "push",
+  "commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "ordered_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ],
+  "terminal": "cd5aecae7b9fb83571eebca4515696e2dc5c8e78",
+  "registration": "14aaac2ba8221bd7927ef906f083891d493a8c78",
+  "maximum": 1,
+  "requests_before": 0,
+  "complete_save_required_before_analysis": true,
+  "no_retry_or_alternate_original": true
+}

@@ -1,0 +1,36 @@
+/* Pure V8 complete immutable-tree and exact ready-fill check; no I/O/ref/runtime. */
+(function checkDbeeReaderCandidate(x,G){
+ const checks=[];function ok(v,n,d){if(!v)throw Error(n);checks.push({name:n,pass:true,...(d===undefined?{}:{detail:d})});}
+ const sort=a=>a.map(v=>({path:v.path,mode:v.mode,type:v.type,sha:v.sha})).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+ const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ function mapEq(a,b){const ak=Object.keys(a).sort(),bk=Object.keys(b).sort();return eq(ak,bk)&&ak.every(k=>a[k]===b[k]);}
+ const pc=x.parentCommit,cc=x.candidateCommit,p=x.plan;
+ ok(pc.sha==="dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"&&pc.tree.sha==="4186f83a48a7523bc63bda990b9959c6bb7f53c4","exact_parent_commit_tree");
+ ok(eq(pc.parents.map(v=>v.sha),["b0c9d0e12c1b2c04067f71e6339641b45fa64a17"]),"exact_parent_ordered_parent");
+ ok(cc.sha==="e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc"&&cc.tree.sha==="f5668c8cde58ca6468d029477dc57f4016d49bbc","exact_candidate_commit_tree");
+ ok(eq(cc.parents.map(v=>v.sha),[pc.sha]),"exact_candidate_sole_parent");
+ ok(p.base_commit===pc.sha&&p.base_tree===pc.tree.sha&&p.candidate_commit===cc.sha&&p.candidate_tree===cc.tree.sha&&eq(p.ordered_parents,[pc.sha]),"full_plan_identity");
+ const base=sort(x.parentEntries.filter(v=>v.type!=="tree")),actual=sort(x.candidateEntries.filter(v=>v.type!=="tree"));
+ ok(base.length===7508&&actual.length===7509,"complete_leaf_counts");
+ ok(new Set(x.parentEntries.map(v=>v.path)).size===x.parentEntries.length&&new Set(x.candidateEntries.map(v=>v.path)).size===x.candidateEntries.length,"all_actual_paths_unique");
+ ok(eq(base,sort(p.base_leaves))&&eq(actual,sort(p.expected_leaves)),"all_actual_leaf_tuples_equal_full_plan");
+ const change={path:".github/workflows/phase6-ferry-prepared-door-originals.yml",mode:"100644",type:"blob",sha:"f236251fca8ab9c32c7475e5abfb4a1483cecfef"};
+ ok(!base.some(v=>v.path===change.path),"new_workflow_absent_in_parent");
+ ok(eq(actual,sort([...base,change]))&&eq(p.changes,[change]),"all_parent_leaves_preserved_exactly_one_addition");
+ const baseInfo=G.treeInfo(base),actualInfo=G.treeInfo(actual);
+ const bd=Object.fromEntries(x.parentEntries.filter(v=>v.type==="tree").map(v=>[v.path,v.sha]));bd[""]=pc.tree.sha;
+ const ad=Object.fromEntries(x.candidateEntries.filter(v=>v.type==="tree").map(v=>[v.path,v.sha]));ad[""]=cc.tree.sha;
+ ok(baseInfo.root===pc.tree.sha&&actualInfo.root===cc.tree.sha,"both_git_roots_reencoded_from_every_leaf");
+ ok(Object.keys(bd).length===941&&Object.keys(ad).length===941,"complete_directory_counts_including_root");
+ ok(x.parentEntries.filter(v=>v.type==="tree").every(v=>v.mode==="040000")&&x.candidateEntries.filter(v=>v.type==="tree").every(v=>v.mode==="040000"),"all_actual_directory_modes");
+ ok(mapEq(baseInfo.directories,bd)&&mapEq(actualInfo.directories,ad),"all_1882_actual_directory_hashes_reencoded");
+ ok(mapEq(p.base_directories,bd)&&mapEq(p.expected_directories,ad),"all_1882_plan_directory_hashes_equal_actual");
+ ok(x.pendingSpec.replace('"ready": false','"ready": true')===x.readySpec,"ready_spec_single_boolean_only");
+ ok(x.pendingWorkflow.replace('"ready":false','"ready":true')===x.readyWorkflow,"ready_workflow_single_boolean_only");
+ ok(G.identity(x.readySpec).git_blob==="ac8b3ab2a792a2d22741bd31ef0e77705078f5d4"&&G.identity(x.readyWorkflow).git_blob===change.sha,"actual_ready_file_byte_identities");
+ const spec=JSON.parse(x.readySpec),line=x.readyWorkflow.split("\n").find(v=>v.trim().startsWith('{"schema":1,'));
+ ok(spec.ready===true&&spec.source_commit===pc.sha&&spec.helper_parent===pc.sha&&eq(JSON.parse(line.trim()),spec),"whole_exact_ready_spec_embedding");
+ const embedded=x.producer.split("\n").slice(0,-1).map(v=>"          "+v).join("\n")+"\n";
+ ok(x.readyWorkflow.split(embedded).length===2,"whole_frozen_producer_embedded_once");
+ return {schema:1,kind:"independent_complete_dbee_ferry_reader_tree_proof",checks,check_count:checks.length,parent:{commit:pc.sha,tree:pc.tree.sha,leaves:base.length,directories:941,tuple_identity:G.identity(JSON.stringify(base))},candidate:{commit:cc.sha,tree:cc.tree.sha,ordered_parents:cc.parents.map(v=>v.sha),leaves:actual.length,directories:941,tuple_identity:G.identity(JSON.stringify(actual))},delta:{preserved:7508,added:[change],replaced:[],deleted:[]},all_leaf_tuples_checked:true,all_directory_hashes_reencoded:true,no_ref_or_original_or_runtime_actions:true};
+})

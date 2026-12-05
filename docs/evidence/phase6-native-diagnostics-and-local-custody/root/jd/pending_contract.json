@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "journey_movement_chunk_diagnostic_pending_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-journey-movement-chunk-observation-20261205",
+  "workflow_path": ".github/workflows/phase6-journey-movement-chunk-observation.yml",
+  "sole_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "parent_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "workflow": {
+    "size_bytes": 2327,
+    "sha256": "06d745f55ec61d1bc30072aa0465c82bb070e0713816ec566c2eadd21425836e",
+    "git_blob": "443934e26d808d38acad2ffee19af0c683856d68"
+  },
+  "source_manifest": "aea47c4d10cb869d6c10ebcc5ef2113fc6d9b4b3",
+  "source_map": "06ab306ea450fb8f1fb99881c2faf672962f9fbb",
+  "source_derivation": "9452f1aaa2ba175879b2c9db2c5d70fb278d1bef",
+  "wrapper_derivation": "022533879ff58f8b89f407324f484c855da27c2b",
+  "wrapper_proof": "de01dcc41e8b204fb5a26fe0eadc7458d3424717",
+  "source_peer": null,
+  "wrapper_peer": null,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "concrete_peer": null,
+  "run_id": null,
+  "job_id": null,
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_zip_budget": 0,
+  "scope": "Passive actual movement-to-chunk observation under the exact original Journey fixture and clocks. A diagnostic pass is not qualification of a combined correction."
+}

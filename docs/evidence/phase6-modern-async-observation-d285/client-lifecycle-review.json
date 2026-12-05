@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "CLEAR_STATIC_LIFECYCLE_AND_PRESERVATION_SCOPE",
+  "source_manifest": "d3f6f44f6472a65b88c654c888c4f574d7062c2f",
+  "final_helper": "59d7a30842d3322d06ce0ea763815a80081d99d2",
+  "patch": "4c9cd40a3b4bd2380c21ad3e3e8d20609edd2045",
+  "indexed": "8927ba95120309d0c01c3f583c6249bb6f47a7d6",
+  "source_api": "8b003f47e57b1682ce0cf0a9dfc527d042e6221b",
+  "checker": {
+    "size_bytes": 10059,
+    "sha256": "088bedc54139bd607c7b275112332a9c06c33d1b59159bc0c8d59875cf91e100",
+    "git_blob": "4e8c0bd7061b11928cfaa972aa9254735a21180c"
+  },
+  "proof": {
+    "size_bytes": 49468,
+    "sha256": "055d2b6168d8f23f3fb20c4319c16e683be8c0c2870277d051f3a72da2df2125",
+    "git_blob": "31e6d6cffe2dd68d68ca8e11071128bb3189b2c2"
+  },
+  "base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "reviewed_scope": [
+    "All twelve complete source files read and rehashed; complete twenty-two indexed spans and seventeen unified hunks reconstruct both ways. All paths remain gameTest-only, separate from Journey clientTest work.",
+    "The original landmark raise/admission/ticket expression/failure/cleanup calls remain once and in the same native order. The added observer does not participate in the original bound or completion predicate.",
+    "The cold-signal first and second readiness operands are called in the same left-to-right short-circuit order and return unchanged booleans. The original forced ticket, readiness wait and cleanup calls remain exact.",
+    "Scopes bind exact fixture level/position and actual held storage/worker identities; callbacks requiring fixture/native counters reject off-owner-thread readings. IO calls retain their actual caller thread and source-owned references.",
+    "Original I/O methods, mailbox.run, entity load, ticking-future operation, state-map put and the existing region join are invoked exactly once with unchanged arguments/results/exception propagation. No new native task, callback on a future, join, await, drain, ticket or gameplay mutation is added.",
+    "Existing GameTestInfo pass/fail/rerun lifecycle callbacks plus explicit original-bound/cleanup paths close the observer. Native fixture/storage/future/worker references are cleared; in-flight original wrapper locals/old-call ThreadLocal unwind through the same finally boundary.",
+    "Two scopes, two workers, eight current future keys and twelve terminal frames per active worker are bounded. Missing bindings/stack/output and over-cap or unlinked future identities remain explicit.",
+    "The identified swallowed-entry error-counter gap is corrected by only five observationError calls (+108 bytes). Independently reversing that exact delta recovers helper38b69; all eleven other source files remain exact.",
+    "Complete original native-modern wrapper separately cleared in peer167cb81473eef521a646eef4b41928937bfc839a; no source or runtime approval is inferred from that wrapper proof."
+  ],
+  "interpretation_limits": [
+    "State polling is a read-time observation, not a completion callback or exact completion timestamp. The current/latest future slots replace prior futures for the same owner/caller/kind; first-key and cumulative join counters do not identify every historical future.",
+    "Native shared-worker activity and its sampled stack alone do not prove membership in the awaited old-region work or a lost-work cause. Unlinked/omitted dependency identity stays unknown.",
+    "Old-call/request/run wrapper locals can remain alive until their original in-flight calls unwind. Scope.ownerThread is immutable identity metadata; this review does not claim all Thread object references vanish at close.",
+    "32,768-byte whole JSON and 512-character line limits may produce an explicit unavailable marker instead of a file. No future report/stack or complete runtime capture is assumed.",
+    "Private field/source/target ABI is covered by the complementary source/API peer. Hosted compilation, Mixin application, actual observer behavior, and the full original native/strict result remain pending."
+  ],
+  "result": {
+    "checks": 1105,
+    "files": 12,
+    "indexed_spans": 22,
+    "unified_hunks": 17,
+    "counter_additions": 5,
+    "native_execution": false,
+    "original_requests": 0,
+    "ref_changes": 0
+  }
+}

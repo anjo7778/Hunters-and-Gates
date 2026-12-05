@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "operation": "atomic create after fresh absence",
+  "branch": "diagnostic/phase6-modern-async-originals-20261205",
+  "expected_sha": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-modern-async-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAPHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtbW9kZXJuLWFzeW5jLW9yaWdpbmFscy0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-modern-async-originals-20261205",
+    "object": {
+      "sha": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/29e2aecc1094bd38acb45eebc68bd2f33d1f2f10"
+    }
+  },
+  "created_response": {
+    "branch": "diagnostic/phase6-modern-async-originals-20261205"
+  },
+  "absence_receipt": "fd7febcaa8a065c4bd5be50d3da385f0b6d2c399",
+  "launch_intent": "a807857c6a9c3e6b0a251734d331f54c29c60ea3",
+  "artifact_consumed": "4a9e467826fcba76bbc74e023cb0985250892ed9",
+  "contract": "f2f56d5e7cb0b9fb550f595cb5ee90ee48b89343",
+  "commit_tree": "09855104b3a0e0c788cdb6240a16cbdb0a8c30fb",
+  "ordered_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "native_acceptance": false
+}

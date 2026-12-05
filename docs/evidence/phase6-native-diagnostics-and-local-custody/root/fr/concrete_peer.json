@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "independent_dbee10_fixed_reader_concrete_tree_peer",
+  "decision": "CLEAR within exact full-tree/ready-fill scope",
+  "candidate_commit": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+  "candidate_tree": "f5668c8cde58ca6468d029477dc57f4016d49bbc",
+  "sole_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "full_plan": {
+    "size_bytes": 3279126,
+    "sha256": "462985ee309dad274121f470ca6390ce27de6b55e01cf6f8860b60043c37bcbd",
+    "git_blob": "23539c6467386365f8932d03b642c48ac6e68296"
+  },
+  "independent_proof": {
+    "size_bytes": 4209,
+    "sha256": "2350e2389729f22b6487a5ba5d604f6783d69cda8b0887366501ae7fb5450b57",
+    "git_blob": "95efd055832ba28187c6c3d639c59eb801ee2abf"
+  },
+  "checker": {
+    "size_bytes": 4424,
+    "sha256": "a4112f447948954bd5e3d086a026b822e42ab11aa0269efda238cec3619a2b09",
+    "git_blob": "a3370526a4a1261d0a78241492d6047265537b4c"
+  },
+  "actual_fresh_reads": [
+    "parent commit",
+    "candidate commit",
+    "complete parent recursive tree",
+    "complete candidate recursive tree",
+    "full plan",
+    "ready specification",
+    "ready workflow"
+  ],
+  "findings": [
+    "All 7,508 parent leaf mode/type/path/SHA tuples survive exactly; one new reviewed workflow yields 7,509 leaves. No replacement or deletion.",
+    "Every directory and root in both complete 941-directory trees was independently reencoded from every leaf and agrees with actual API and full plan.",
+    "Candidate sole parent is dbee10; its original sole parent is b0c9. Exact ready spec/workflow reverse by one false-to-true substitution each, and whole frozen producer remains embedded exactly once.",
+    "Original source, artifact budget, all code and transport remain the previously reviewed fixed reader package; this receipt grants no native acceptance or evidence recovery."
+  ],
+  "bounds": "No ref, branch, launch, original Actions log, artifact ZIP, native/JVM execution or decoder runtime parsing by this reviewer.",
+  "root_content_review": "f2f24b460fa16a94adfffdaf93d9dbf8a1baeb33",
+  "author_handoff": "54b46e05c9460c489ded662862fd9aa824fecc59"
+}

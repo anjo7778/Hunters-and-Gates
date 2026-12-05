@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "kind": "independent_Journey286_original_reader_producer_decoder_source_peer",
+  "reviewer": "/root/merge_native_systems",
+  "decision": "CLEAR",
+  "frozen": {
+    "producer": {
+      "size_bytes": 28892,
+      "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+      "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+    },
+    "workflow": {
+      "size_bytes": 37161,
+      "sha256": "e847508e183d919f28a211177eceb94e64d202f009cc57befb4e0ac6ceafe211",
+      "git_blob": "48cbcf3410e9686365fd71986a66728c17f0694f"
+    },
+    "spec": {
+      "size_bytes": 1590,
+      "sha256": "ad0dbc8848b09c00037e542de8df02e24afcc806022817da6c3cb045237964bc",
+      "git_blob": "6728b330d09787e97211c6335489f6ae87dd4c14"
+    },
+    "decoder": {
+      "size_bytes": 30382,
+      "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+      "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+    },
+    "indexed_derivation": {
+      "size_bytes": 104863,
+      "sha256": "8b8032c6247e3238f364ba2abf10c9bb72dfb2ab6728092ad93a897da6572dc0",
+      "git_blob": "1a066420577e5f9e0f92229992eb26a2732908c7"
+    },
+    "pending_contract": {
+      "size_bytes": 2924,
+      "sha256": "70f36c0bbc8f53479522c64abb50f501d1d2bacea059ca5b2015e178ada0856e",
+      "git_blob": "651389ac03cbfdbbaa4c416805918c22cb67afc6"
+    }
+  },
+  "baseline": {
+    "producer": {
+      "size_bytes": 28256,
+      "sha256": "09f7b10dc43d3afdb24f5b07592199b5e95b4f1ed7f12e7354e7e0054af828b0",
+      "git_blob": "03390d1c94535eb47f521b6c2435fa82a5ee797f"
+    },
+    "workflow": {
+      "size_bytes": 36503,
+      "sha256": "c0cdc9471c4e2ae42eadfaa95bf56e053147164a1c70080f5ebe0e63fb8ad01b",
+      "git_blob": "24fe404cecd840b11add4085c49aeb57413742e7"
+    },
+    "decoder": {
+      "size_bytes": 29382,
+      "sha256": "5e0ecd26135992ddec3f6ec6668f9558abf03d593d8e471484024f865d6f28e3",
+      "git_blob": "623451dac831271e9cfae4d13780ba4b804beae2"
+    },
+    "scope": "Exact reviewed dbee push-source custody reader. No prior PR-merge source role is substituted."
+  },
+  "evidence": {
+    "checker": {
+      "size_bytes": 12787,
+      "sha256": "d719346d954aa73616effc905a07b2db27206092050534dd15af83996b0f3272",
+      "git_blob": "d804f6d53385b1b856639cb10ee0935b4fba1797"
+    },
+    "proof": {
+      "size_bytes": 18508,
+      "sha256": "537c932bc5234964f997e1484d34bed138233e4eb1719d6954b866312a683d7a",
+      "git_blob": "6654c49cf12abae0f1bd3718b2e0064f49059d79"
+    },
+    "source_and_episode_selection": {
+      "size_bytes": 23546,
+      "sha256": "830c4f0213b04103a3c4d57fd89046438c1d1741b9fac051af6247088d2cf1cd",
+      "git_blob": "7474ee31883956ecceff9979f63f439b5a906c56"
+    },
+    "root_source_binding": {
+      "size_bytes": 8116,
+      "sha256": "6d4e8a0a723cbd5d4d59d3cc9d3bacd935698b3ace7bf95d64e3e012c15db934",
+      "git_blob": "1d2a075ecda46f1aac00fa2e8504bdf39d7eb807"
+    },
+    "saved_terminal": {
+      "size_bytes": 19713,
+      "sha256": "5bbf7a039859e882c0be22a446b6e275a67188edf0332d3f8219e3d024b398cc",
+      "git_blob": "fe8ab3ac7edcb92e3a794b262d6a1010a1196a0c"
+    },
+    "saved_artifact_metadata": {
+      "size_bytes": 1325,
+      "sha256": "aaed9272b722ae2a6ec89645381308f2c292ea5cd4a044c4441e21f63bf75d1e",
+      "git_blob": "5c5ecdc66f07f70235cf1e2eee44a3e15f576325"
+    },
+    "saved_original_log_custody": {
+      "size_bytes": 824,
+      "sha256": "f3badeea5173b08e227831032fcc1b8c1b4b2f816962157d165b5131b48a3b5c",
+      "git_blob": "756f35ea2874ead996d5bf79954f7a0461b4b842"
+    }
+  },
+  "preservation": {
+    "checks": 973,
+    "whole_indexed_reversals": {
+      "producer": {
+        "groups": 16,
+        "spans": 17
+      },
+      "decoder": {
+        "groups": 12,
+        "spans": 18
+      },
+      "workflow": {
+        "groups": 10,
+        "spans": 10
+      }
+    },
+    "standalone_spec": "Full identity plus exact producer FIXED, embedded workflow spec and decoder FIXED_SPEC checked.",
+    "unchanged_python_definitions": 17,
+    "unchanged_python_definition_scope": "15 functions and both classes, with complete definition boundaries ending before following module-level constants. validate_spec changes a label; derive_protocol_export changes the whole section key/kind/output; main changes fixed fixture/kind/scope prose.",
+    "unchanged_javascript_helpers": 11,
+    "strict_framing_bytes": 3449,
+    "source_bodies": 17,
+    "source_body_bytes": 480861,
+    "all_source_body_hashes_and_fresh_actual_paths_verified": true
+  },
+  "finding_resolved": {
+    "superseded_producer": "d414f29c2c78b5d4f5eb7eef87452e53795ae67f",
+    "issue": "One copied Ferry scope sentence described first-leg native-schedule boarding. The saved Journey286 episode is an ordinary STEP deadline at border_taxi travelled checkpoint 256m.",
+    "resolution": "Only the producer scope sentence and its exact embedded workflow occurrence were rebound; full derivation includes these two additional spans. The decoder, spec and 17 source pins remain unchanged.",
+    "new_exact_sentence": "The saved original log records a step deadline at border_taxi travelled checkpoint 256m; no later-leg completion, absent native calls or stall cause is inferred."
+  },
+  "findings": [
+    "Actual source286/tree6315 is a push head with sole D285; the proposed helper must be its sole child. Fresh actual commit metadata and seven narrow directory reads independently match all17 source paths and whole-body hashes.",
+    "The producer checks exact source checkout and all pins before acquisition, actual source/helper parents, fixed run/job/attempt/failure and fixed artifact ID/name/size/digest/run/head/branch. It issues one original artifact request and uses the unchanged redirect handler with a fresh storage request that omits authorization.",
+    "ZIP safe-path, duplicate/casefold/encryption/link/method protections, all-member CRC/hash reads, exact whole archive identity, post-inspection original member/ZIP/source rechecks and 90-day complete original custody remain unchanged.",
+    "The exact two original selectors are whole result.json lossless gzip up to16MiB and the optional original diagnostic-watchdog-modern-smoke.txt up to1MiB. Presence comes from the archive manifest, not a logged filename or upload success. No PNG payload is selected.",
+    "The separately labeled derived document retains the entire existing journey_movement_chunk_observation value; it makes no field/event selection. Raw report bytes and original/compressed identities remain distinct. The decoder compares the whole derived value only when both strict parses are available.",
+    "Report, watchdog and derived individual/compressed/aggregate omissions remain explicit under the unchanged4MiB total. Strict unsafe-number/invalid-UTF8/JSON refusal never substitutes a permissive conversion. Verified whole report bytes remain available independently of semantic parsing.",
+    "Exact current source publishes modern_complete and the movement field through the existing report path. Watchdog snapshots can use the last completed report; original age/caps/fallback/unavailable fields retain their meaning."
+  ],
+  "status_precision": "Saved terminal fe8ab3 confirms native step7 failure and strict step8 skipped. The producer independently enforces terminal run/job failure and retains original_steps; neither the current producer nor decoder separately asserts those numbered-step predicates. No stronger enforcement claim is made.",
+  "limits": [
+    "This is static code/source/custody review, not execution. No Python/JVM/native task, verifier, collector, decoder factory or actual/synthetic hosted log was run.",
+    "The decoder checks the exact hosted receipt and transported member bytes; it does not independently download the original ZIP or establish CRC claims by a second acquisition.",
+    "Root must still perform ready-only fill, concrete full-tree/ordered-parent review, fresh original metadata and consumed-before-one-acquisition launch. No original budget has been used by this reviewer.",
+    "No failure-cause, native timing equivalence, worker/request causal linkage, later-leg completion, repaired behavior or final acceptance is granted."
+  ],
+  "no_source_edits_by_reviewer": true,
+  "no_ref_or_original_requests": true
+}

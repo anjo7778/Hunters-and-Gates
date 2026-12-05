@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "independent_root_composed_ferry_current_origin_visit_complete_tree_peer",
+  "decision": "CLEAR",
+  "reviewer": "phase6_ci_audit",
+  "candidate_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "candidate_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "full_plan": {
+    "size_bytes": 3279987,
+    "sha256": "180f7874c3d5172c55cde795952873a8d57356f67b5f71bcd5d56ded07834153",
+    "git_blob": "ddd6370beed83567c6c75d576517e6737fe2dce9"
+  },
+  "checker": {
+    "size_bytes": 6389,
+    "sha256": "c27ed410ad4cac74560168ea4786a9eb3fbcde63b94542db53c7d7aa66c06e79",
+    "git_blob": "3511b7656301a627dca62bdc962870c9dcc26e4c"
+  },
+  "proof": {
+    "size_bytes": 6664,
+    "sha256": "be6fd718bb6cef0f08b6e83c85b21da283b590425102e7fcbbb905320ada59c4",
+    "git_blob": "0bc0f64757fa256c89c4caef4aae4287277521f1"
+  },
+  "findings": [
+    "Fresh actual candidate and parent commit APIs confirm exact trees and sole ordered parents; parent dbee itself is the sole child of b0c9.",
+    "Both complete recursive tree responses are untruncated. Every actual leaf path/mode/type/SHA equals the authenticated full plan: parent7508 and candidate7509.",
+    "All941 directory hashes including each root agree with the full plan and independent Git tree reencoding for both trees.",
+    "An independently reconstructed parent plus the exact source9c032 replacement and sole8057 workflow addition reproduces all7509 actual tuples and every candidate directory/root hash.",
+    "All7507 other leaves and every23 preexisting workflow leaf are preserved; no removal or unrelated source change exists.",
+    "The exact final source and wrapper bytes rehash to the actual leaves. Client semantic source peer c72b516 is separate; this review independently checks root's complete tree composition."
+  ],
+  "source_semantic_peer": "c72b51632642bddd748f644b0ed0224f49026536",
+  "wrapper_copy_peer": "f486ed0cb4f1494bf31de75f90bb9a9448fca04c",
+  "source_handoff": "7d5b0ed73ae65c97f3d1b396f526e70423c64c16",
+  "scope_limits": [
+    "No branch absence/ref mutation, original endpoint, archive transfer, local/native runtime or compilation was performed.",
+    "No actual current-visit availability, dwell, native boarding or qualification acceptance is inferred. Root retains fresh ref review and launch ownership."
+  ],
+  "changes_requested": false
+}

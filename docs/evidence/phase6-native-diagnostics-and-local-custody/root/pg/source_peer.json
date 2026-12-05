@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "independent_npc_original_pickup_guard_authority_lifecycle_source_review",
+  "status": "clear",
+  "base_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "base_tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "manifest": {
+    "size_bytes": 3902,
+    "sha256": "fb103a601d0bded32d82e61afb5039ec6cf4c47a64bdc2f999d794a5223abf54",
+    "git_blob": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f"
+  },
+  "source_map": {
+    "size_bytes": 1235,
+    "sha256": "5eada555303adda0415c57f00c87e7072b962bdda8df07292b9e11f6405f2a33",
+    "git_blob": "176c72f97aee8d2c61e850916ae3fe0a46a850af"
+  },
+  "production": "0229838cde9385553927c0c0aaf21b98d04b918c",
+  "helper": "8d8ade910ad0403b3910a8525416ce17e0cb0078",
+  "test_mixin": "cb83f109aece0cb52f18f4237261f51cba0bf07b",
+  "proof": {
+    "size_bytes": 43072,
+    "sha256": "1fa072e5a686de1bdfdfa327ce46408c22f669a34ac7a808876682655f76e66a",
+    "git_blob": "5a92f14bca1c6c82c89bc14243586ae9daa8c737"
+  },
+  "checker": {
+    "size_bytes": 14083,
+    "sha256": "04b900526ad52d848169d106767170ee0466ffeb2e8f9c42130a6de3aaa42db0",
+    "git_blob": "e3f524f9959f836f433af6375d05849a7d5f204c"
+  },
+  "preservation": {
+    "indexed_spans": 11,
+    "unified_hunks": 10,
+    "files": 5,
+    "complete_forward_reverse": true,
+    "unchanged_original_production_methods": 16,
+    "unchanged_protected_helper_methods": 31,
+    "detail": "The entire five-file candidate reconstructs in both directions from exact baseline bytes, through independent indexed and unified-patch application. The production changes are two imports plus one subscriber/private classifier. The helper's two original call-flow changes are one contained true-return observation and one contained finish-report call; original Pre/Post/Leave callbacks, arm/unregister/close and all complete authority methods compare byte-identical."
+  },
+  "authority_findings": [
+    "The public Pre subscriber can only set FALSE. It runs for an actual ServerPlayer and only on the same ServerLevel/server thread as the exact loaded, live original one-count core. Healthy and unissued ledger, current discovery and authentic identity/token are required.",
+    "The stored body UUID is only a same-level loaded-entity lookup hint. The actual HunterEntity must pass the complete unchanged npcCoreOwner predicate, including original physical object, all seven proof identities, private admission witness, current body/profile/participant/party/gate/session checks and finder equality. No tag-only, UUID-only or session-loss fallback is introduced.",
+    "The complete existing npcParty behavior is reused. It can revoke a contradictory private admission and refresh its existing gate reference; the classifier is not described as side-effect-free. It cannot create or restore a private admission.",
+    "Genuine player-origin cores, unrelated items and issued relics fail this sufficient live-NPC classifier. A false classification leaves the current event result untouched; it is not proof of player origin and is not a TRUE grant.",
+    "No item target/owner, delay, stack, inventory, movement, health, combat target, money, collection cadence, room/reach/chunk bound, timeout or fixture assertion is changed. Original NPC collection retains delay, native live-target, distance, line-of-sight and exact escrow custody checks."
+  ],
+  "witness_findings": [
+    "The test-only static RETURN injection matches the retained public EventHooks.fireItemPickupPre(ItemEntity,Player):Pre signature. It reads the event returned after synchronous listener dispatch at that injection point. It does not cancel, replace the returned object/result, invoke native pickup, or change exception/return flow.",
+    "This injection point is not proof that no later RETURN injector or modification can change the event. Default Mixin priority and NORMAL production-listener priority alone do not establish globally final immutability.",
+    "The new witness requires the exact already-held original ItemEntity and fixture-player references, unchanged active watch, original thread and level, and identical event item/player fields. It retains only the first observed post-delay FALSE within the first 64 matching returns, with one bounded stack request, eight frames and 128 characters per frame.",
+    "Early-delay, non-FALSE and malformed matching returns also consume that 64-return capture budget. Later returns are explicitly counted as omitted. none_observed means no retained post-delay FALSE, not a successful denial or proof that no attempt occurred.",
+    "The same-original collection row comes only from the existing actual collectCore true-return wrapper after its original call, with the held body and collect.drop_same_object fact. No authority or collection requery is introduced. This remains within the original 256-call collection observer cap.",
+    "sequence_observed requires both retained rows, an actual ItemEntity.playerTouch frame within the bounded stack, a later monotonic collection timestamp, and zero relevant new observer errors/thread/world mismatches. It is a diagnostic chronology flag, not acceptance; original-lot and zero-player-core assertions remain necessary.",
+    "The existing genuine-NPC plus damage-observation properties control the new test mixin and witness scope. New stored observations are scalars/strings/maps only. Original close clears the active state/level and existing actor references; old listener registration, unregister containment and failure reporting are unchanged."
+  ],
+  "bounds": {
+    "marker_bytes": 4096,
+    "marker_line_characters": 512,
+    "first_matching_return_cap": 64,
+    "stack_requests": 1,
+    "retained_stack_frames": 8,
+    "stack_frame_characters": 128,
+    "independent_ascii_field_union_projection": {
+      "kind": "bounded_ASCII_full_marker_projection_not_Java_or_native_execution",
+      "bytes": 3162,
+      "max_line": 181,
+      "bound_bytes": 4096,
+      "bound_line": 512,
+      "all_defined_fields_included": true,
+      "stack_frames": 8,
+      "stack_chars": 128,
+      "trigger_chars": 128,
+      "integer_widths": "signed int32 and signed int64 lexical widths",
+      "limit": "Projection uses ASCII. Runtime Gson may differ in ordering/escaping and non-ASCII strings can require more bytes; source enforces the actual full UTF-8/line ceiling with explicit unavailable fallback. This is not an accepted native evidence record.",
+      "branch_union_note": "Includes caller_unavailable together with populated caller fields as a conservative field-union size projection, not a possible/accepted native event claim."
+    },
+    "interpretation": "The 3,162-byte projection is a serialization-size check, not a Java/Gson execution or accepted event simulation. Actual full UTF-8/line bounds still reject oversized escaped or non-ASCII records explicitly. The new marker is separate from the unchanged original 8 KiB collection/drop markers."
+  },
+  "primary_bindings": {
+    "policy": "2c7e6f8a5403e13eeb5ecff3491d97daf7dccb85",
+    "policy_literals": "30e63d32b514dbb1c1c8e84fdc29249126c5cdaf",
+    "public_api_binding": "81e333581dc92e0e7aa8841d230f933e4d12f8f8",
+    "event": "70c69ac5a34f132214b5bf6fefd389af4f8f7629",
+    "event_hooks": "c0202f84b30303c24e14d41eeebb5f0161c31552",
+    "item_patch": "71d2564a7f6dd67dea58bdc981b3ad1658bee539",
+    "baseline_discovery": "5417125541833abf18c2217062576a75a232580b",
+    "escrow": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+    "ledger": "d48a7ba4b2916a7e6e3f739e5b4b3ca30ea98fe6",
+    "original_collection_observer": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+  },
+  "limits": [
+    "Static source and exact-byte preservation clearance only. Complete concrete-tree verification, actual hosted compile/Mixin application, real attempted post-delay denial and later same-original natural NPC collection remain unobserved by this review.",
+    "The public API evidence is the previously reviewed release-linked immutable official source mapping for NeoForge 21.1.259, not newly extracted installed-class equivalence.",
+    "The new marker must be read alongside original collection/drop error, registration, cap and custody records. Missing, unavailable or none-observed evidence is not promoted into negative or positive acceptance.",
+    "Physical policy after genuine private-session/body loss is not invented by this live-session correction.",
+    "No source edits, original log/artifact requests, runtime/native calls, refs or launches were performed."
+  ]
+}

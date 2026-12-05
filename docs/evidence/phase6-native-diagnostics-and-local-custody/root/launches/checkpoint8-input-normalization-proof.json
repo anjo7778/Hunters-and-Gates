@@ -1,0 +1,528 @@
+{
+  "schema": 1,
+  "kind": "checkpoint8_additive_map_verification_summary",
+  "reviewer": "merge_client_acceptance",
+  "normalized_map": {
+    "size_bytes": 335177,
+    "sha256": "d86461c4ab2cb28e10512eea14fffce2a72eb213a67fd465be8fb63e36f56740",
+    "git_blob": "a725b5eada34878acd6ecb96d197c5256f071fc0"
+  },
+  "exact_uploaded_map_readback": true,
+  "base_evidence_head": "82e82c48fc3a4d2327e47e342f221b470e407f54",
+  "frozen_state": false,
+  "counts": {
+    "file_paths": 421,
+    "unique_blobs": 354,
+    "mapped_bytes": 27161028,
+    "unique_blob_bytes": 26193187,
+    "root_inventory_v2": 208,
+    "prior_inventory_preserved": 134,
+    "input_map_and_inventory_records": 12,
+    "independent_additional_full_utf8_identity_checks": 64,
+    "shared_blob_multiple_path_groups": 67
+  },
+  "checks": [
+    "Every normalized path starts with docs/evidence/ and has exact blob mode100644/typeblob. No production, clientTest, gameTest or workflow path exists outside an evidence copy.",
+    "All208 root inventory v2 tuples and supplied sizes/SHA256 are exact; all134 earlier inventory paths remain exact.",
+    "Array, files, elements and tree_elements schemas were normalized. Dual files/tree_elements representations were cross-checked for exact count/path/blob equality.",
+    "Full metadata was retained from hashed input maps and root prior verification. Fifty-six initially metadata-missing unique saved Git text bodies were hashed in full, including three locally held own peer/proof/checker strings whose exact uploaded readback was already completed. Eight additional final-peer/handoff/prose bodies were fetched and hashed in full.",
+    "No large original log or full plan was re-fetched. PG379 full plan83bd identity is exactly root-supplied prior full-save/readback:3284665B/SHA256316690e83f6b54be5682a3baab7c3a48802cb649a2f8cd9f4b18b2c665d632ce.",
+    "All421 normalized entries have full size_bytes and SHA256. All repeated Git blobs have consistent identities and an explicit list of distinct evidence paths/roles.",
+    "All ten originally requested evidence/source maps are included as immutable input files. The newer final Modern24 map is additionally retained; its two conflicting prose rows are explicitly relocated while the requested pending17 paths remain unchanged.",
+    "The twelve contemporary regenerated Java members remain under docs/evidence/phase6-native-diagnostics-and-local-custody/native-sources/. Their original provenance expressly does not assert historical archive recovery or installed-runtime bytecode equivalence.",
+    "The exact Windows4857 original log/custody/five diagnostic records/strict literals/outcome are present via root v2. No new original request was used to add them.",
+    "Journey286 six-file episode map151e is fully included. Border_taxi STEP deadline remains distinct from earlier AIR total-deadline and Ferry episodes."
+  ],
+  "resolved_path_conflicts": [
+    {
+      "original_path": "docs/evidence/phase6-d216-modern-async-originals/pending-launch-contract.json",
+      "preserved_original_blob": "1af987fa86e6c645876e6c13c8d9c25f559c4cbd",
+      "incoming_final_blob": "060990bfcb44d96f59faf1a060685ca6904e4ede",
+      "incoming_retained_at": "docs/evidence/phase6-d216-modern-async-originals/final-peer-contract.json",
+      "resolution": "preserve_original_17_map_path_and_retain_final_prose_under_distinct_path"
+    },
+    {
+      "original_path": "docs/evidence/phase6-d216-modern-async-originals/README.md",
+      "preserved_original_blob": "417523d8f73e4f9e508c4706f675dd910b30014c",
+      "incoming_final_blob": "5fc9a8f8d77839b373f019ad0815858badbd1a2d",
+      "incoming_retained_at": "docs/evidence/phase6-d216-modern-async-originals/README-final-peer.md",
+      "resolution": "preserve_original_17_map_path_and_retain_final_prose_under_distinct_path"
+    }
+  ],
+  "unpublished_alias_cleanup": [
+    {
+      "draft_path": "docs/evidence/phase6-native-diagnostics-and-local-custody/modern-reader/decoder-peer.json",
+      "sha": "365bc1a7796df93c8505af436ff72cf51ed54517",
+      "canonical_path": "docs/evidence/phase6-d216-modern-async-originals/decoder-peer.json"
+    },
+    {
+      "draft_path": "docs/evidence/phase6-native-diagnostics-and-local-custody/modern-reader/decoder-proof.json",
+      "sha": "34f99395cca9a239a7f511704c5d1a226ee20c0b",
+      "canonical_path": "docs/evidence/phase6-d216-modern-async-originals/decoder-peer-proof.json"
+    },
+    {
+      "draft_path": "docs/evidence/phase6-native-diagnostics-and-local-custody/modern-reader/decoder-checker.js",
+      "sha": "b49ee32389b9e2c5f497cac66ee890c317e66205",
+      "canonical_path": "docs/evidence/phase6-d216-modern-async-originals/decoder-peer-checker.js"
+    }
+  ],
+  "independent_additional_full_text_identity_checks": [
+    {
+      "status": "fulfilled",
+      "sha": "1ff14cb69301be71500f8ebd021a45f10c4040fe",
+      "size_bytes": 16559,
+      "sha256": "8d69d6bfcc4974d749525210cdab330e9156123c7c889aad7ae37602aa982397",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "0c85b68082003129e40dc630163cd690cbbfbe23",
+      "size_bytes": 16670,
+      "sha256": "37f17b84bb5c9a8d2849eb859ebbbc798ec591ca9033d97c5da84a2213a4f51e",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "2c8911806dfcbe9f4228d62589e01e8c5f9e9b1a",
+      "size_bytes": 11157,
+      "sha256": "0d1fc7be4f72dcd132fab89198e3936970ee9bcedd459d4a22c5bd97ee558610",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "e4ff95e4a4ad3c46af5362d4c14a9e64007b2442",
+      "size_bytes": 3920,
+      "sha256": "2bb142839d5f4ab89c3f3e0b154d0541a012d46e94f8a37cd75bb6998a643076",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "a75a7bdf768e9ef6ce977a8cda58de51516b70b5",
+      "size_bytes": 6219,
+      "sha256": "a1333fba017ebdf0b45997cd855d1cfe33343c291a09f965868006a82d71b03c",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "5a92f14bca1c6c82c89bc14243586ae9daa8c737",
+      "size_bytes": 43072,
+      "sha256": "1fa072e5a686de1bdfdfa327ce46408c22f669a34ac7a808876682655f76e66a",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "e3f524f9959f836f433af6375d05849a7d5f204c",
+      "size_bytes": 14083,
+      "sha256": "04b900526ad52d848169d106767170ee0466ffeb2e8f9c42130a6de3aaa42db0",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "6557461d2d3d0e1f56ac47f6b7411ad90a5159eb",
+      "size_bytes": 24245,
+      "sha256": "e8654afd2215c3f72d92b237e92cbb860eacdd53f9a7b1f3d5c93ed4cb7227ea",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "cc859e56428df30b9f3ac386ba8a3be3869ba3a2",
+      "size_bytes": 10231,
+      "sha256": "61c0c778e3e1feb265a72ed546df4b8d4dccbe18db9d592f44bd6909ba57e27d",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "0229838cde9385553927c0c0aaf21b98d04b918c",
+      "size_bytes": 24520,
+      "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "8d8ade910ad0403b3910a8525416ce17e0cb0078",
+      "size_bytes": 41247,
+      "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "6c01e10fb00c79e44a663bc809554217785e98b8",
+      "size_bytes": 1435,
+      "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "4542abe7e51b282355c8a795f489791f5776d9e8",
+      "size_bytes": 415,
+      "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "cb83f109aece0cb52f18f4237261f51cba0bf07b",
+      "size_bytes": 1248,
+      "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "aea47c4d10cb869d6c10ebcc5ef2113fc6d9b4b3",
+      "size_bytes": 5551,
+      "sha256": "25187e42be803dd5573a55342d4aeec0d5ad9ad9d2c2d69586612ba0db252b31",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "06ab306ea450fb8f1fb99881c2faf672962f9fbb",
+      "size_bytes": 1905,
+      "sha256": "a5b3f4c5b52f2746b18cbad13b3743e8d8f220de425a40f6423027a964e656ac",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "9452f1aaa2ba175879b2c9db2c5d70fb278d1bef",
+      "size_bytes": 53560,
+      "sha256": "f8da0e7ac4b4b97a42cea61cfa6e51ab020faf187233cb453db65f023c4829fc",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "646d3cd03256593085558018963735d25fcaae7f",
+      "size_bytes": 54010,
+      "sha256": "959ecb6a1485605c616e2c97140e29bbdfe408f76bae0b9eb17fa492115364df",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "165149efc57da11f8412c6f497247194aeb5f6b2",
+      "size_bytes": 13386,
+      "sha256": "d1d4ab2bbc5a57b40cf2716bdd85138f08b6628857f9580c490bc1df72f57ec4",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "a932bef6a28c2a0fdd1fa192abc3bc82f474d80b",
+      "size_bytes": 16799,
+      "sha256": "0421c66d66b0f2d29ffea47d996c77384f17b407514ba9f3f204b2dd1ea2262a",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "3d0c46b3c6503746652f80f10a0b69aa9ca665f9",
+      "size_bytes": 36378,
+      "sha256": "df897df8cfaa86213b81824435a11b523ee42057aa9e1b29b158144d6ecf7194",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "873591f8ed8e307e7bf8df9bfd6bf19744635f2f",
+      "size_bytes": 4606,
+      "sha256": "b5a97d11e7dec53db5dfc5487f6df5ce4b0fcaea6bcd3df77bda579f2adc07c2",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "dacef4d1bc9ce656affcba08bbd1a050a59160da",
+      "size_bytes": 1096,
+      "sha256": "9058180893581b2ba41936757cd01a4b570370b3dbbd953312cba3413ac72242",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "bd2fd43ef9dde9adf822944aaa2898e3537980e8",
+      "size_bytes": 8400,
+      "sha256": "e762332a33ad90a8b075df689e37485440c9b8545721ba5183540e1af7259867",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "53d49ce5d9b081175e6aa522149e1bbadf068182",
+      "size_bytes": 2671,
+      "sha256": "e7fbbf52d983470ac1068aa991757dc2872acc0b473e0d240c801cbcda067ec7",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+      "size_bytes": 857,
+      "sha256": "8726414fc1b1fdbc2717bb3c430e404403fc03f5d6b9011ffb0aa3474c52b2b4",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "51df6296c3eb190bea11684a3552e2eb6056f04f",
+      "size_bytes": 11097,
+      "sha256": "e85c9ab616002b68f3a1578646ea4ffc655fcddd69dc8c8b6a54115dfa63992e",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "fdacdd97fd9bbb62b7c7094445562e1ca9219cda",
+      "size_bytes": 31134,
+      "sha256": "3a3231c3f89852dcec4eaf8800f45424eb4b7efd2b9c5792230024c0e08b2bf9",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "b792168dff99026f73b556226043508bd6b73329",
+      "size_bytes": 5730,
+      "sha256": "feeb0cd9472d38b22d2135dda2a7747db586cf88e6964715665c582d112a1b6c",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "985a500242df643c79b82e8eb981ed0fe58d85f8",
+      "size_bytes": 40201,
+      "sha256": "6288b4565674a2321e3f26723c66e57148d5ba17fa521e991795cb7a2ce9f179",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "73ec471c941a1423326c877e1744a9aaca85fa4b",
+      "size_bytes": 1905,
+      "sha256": "bb518bfc1db0ec4a3b14a760bd235c3b81b437c898e29ad2e9f89ece705b8408",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "ac7d63a632292096e7897888fb09d360464177f6",
+      "size_bytes": 1034,
+      "sha256": "9d41a874a1414c99e48d7765d4ba322207d7d2f1e44cdc1c1250b228f9365409",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "88ff676aa52f446477830241311d58f84be0fd82",
+      "size_bytes": 19606,
+      "sha256": "48643044eda3c75a03685032a61a9224529edc8ebeb94a65f269d3f99fc0b431",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "6a4ac376ddc2f78cd6c999688727f267dbdba56c",
+      "size_bytes": 8295,
+      "sha256": "2454797103f5f53a580bda5347ebb983a76ad051802216cbd1c4df84ec747415",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "8564c431afdeaa50693d3d0863500faf6a0f8f9f",
+      "size_bytes": 46739,
+      "sha256": "910a12b0f1539db24b5e80814ee413f833b8cb0688799e8828f29d6d164fe86e",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "c5b91091ea6c3c24f320facf2b5ccc0e66c66b14",
+      "size_bytes": 413,
+      "sha256": "e1516197f2f4ffd93c6f21990a66f55b4a768e15eb1dc61bd45428893568c419",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "3268c0505be42c1080b590186d12a3af500d6793",
+      "size_bytes": 3855,
+      "sha256": "ea38d07fac1b13201794ba6817ff37c37d113e02475fd8d76daca2866e2b3eba",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "6108e0abfc351ced05a7ce8d28ac312660478413",
+      "size_bytes": 3795,
+      "sha256": "e0d04f84183881605d6ae9f8b8289397cc7e7d1db4103f069c64c100780d1c16",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "00e895325ea791860ce4f58464eb0fc26ede737d",
+      "size_bytes": 9525,
+      "sha256": "3b7d68f64c80ef127aa93d72f5bfdfe593b79b9b421a1c7fe5be61a23e256bec",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "38b5a55f53857760536ce3befd75881770878009",
+      "size_bytes": 38115,
+      "sha256": "9592cb357e9d3a40b64860d21880b4af5a70ab9c8caf533b401c65fc75f0f64d",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "fd7f2b570cae60d39ec6085a09f9cd8c464d67aa",
+      "size_bytes": 14653,
+      "sha256": "68985c9f80893daa80127883c5dfbed46a540fb55203f141445b806cce784de1",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "fdf44b1d0748934f329da7443b35ef466fec4ae2",
+      "size_bytes": 1818,
+      "sha256": "fe2e7a229ff835716326ce921fd4941c32838f0e1d9bf23b04b6770bbdbc0028",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "size_bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d",
+      "size_bytes": 8327,
+      "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "08fbf1a940a53b288a9279fec4bce7d0beff4b26",
+      "size_bytes": 14131,
+      "sha256": "b5d02638b65eeda47d018fa6871794ae8e359f719043ceecdf52eee51ca9553b",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "a893fd522228831598f430d641af115201659a9c",
+      "size_bytes": 15568,
+      "sha256": "dcb03384feb82e38a3bd138b160a2626ad37fb5ac557e77a3ca0610e28fda343",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "813050eedca739c2f3ff2f9108fd0b1bfb63ca01",
+      "size_bytes": 40669,
+      "sha256": "1105b6b0f6333b9710ebd4b72ba052ef9078c52aefb934ffca1ec92582929029",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "1245a500eb3f0d06a7522a5e35d82e3527c8d257",
+      "size_bytes": 4415,
+      "sha256": "18463081c224821c45a33e0648904693e93d0174cb400467816b000197539b58",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "1c1ed65a3f519d539cf2888801b11be9735a68e5",
+      "size_bytes": 1836,
+      "sha256": "081d60dfb871350eecb2a90f8e75f86c7200e1a7b03e31e6addf320f7f55f141",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "964d15bdce4302860d18f5776b3eb1eff5019100",
+      "size_bytes": 2615,
+      "sha256": "f33c8db90223ab9e63e45c09a892fd770c8a6c35f4688780d2370b95ab017d7f",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "dbda32a85367d1ee8cb329ab9991da1ef9897281",
+      "size_bytes": 2992,
+      "sha256": "654f0f5e63633759c1e518d98ec9a47d988ccce89a1341a3a654c722aba8b951",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "d948ba837fcb693d199020e30bd53a78d8751e43",
+      "size_bytes": 26456,
+      "sha256": "a9036bfd685b6d596184f201305136e3cd369b62aadfa6f00c8c227218199545",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "365bc1a7796df93c8505af436ff72cf51ed54517",
+      "size_bytes": 9502,
+      "sha256": "effe57160b16342116cb82606808baf4379e96fff7bea1987a2460cc76218795",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "34f99395cca9a239a7f511704c5d1a226ee20c0b",
+      "size_bytes": 14723,
+      "sha256": "28c9e7bbdaaa1b2e7817fa27e51896ead916c2a71f73dd58e2208fce394894c8",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "b49ee32389b9e2c5f497cac66ee890c317e66205",
+      "size_bytes": 10380,
+      "sha256": "7b40971def6cf090215684efb478778f4d7ac1dc192772769c622828f7eb17a5",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "7d5b0ed73ae65c97f3d1b396f526e70423c64c16",
+      "size_bytes": 5620,
+      "sha256": "1b84796c26c22537fc0d5695d25148a13ab0997c10da0054328b50a11b7a0b0c",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "162ffb4f9b18f4fcf4982bc11dbd39aa721951bc",
+      "size_bytes": 3288,
+      "sha256": "87c74aa8f236445a573962171c3491bdf5b0f290a43fec29e5bd7066edcc7bad",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "060990bfcb44d96f59faf1a060685ca6904e4ede",
+      "size_bytes": 6635,
+      "sha256": "67b41b723f35b49c4c3ae6fe1208f8b698e01de5d73a528aa342a09564baac62",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "5fc9a8f8d77839b373f019ad0815858badbd1a2d",
+      "size_bytes": 4570,
+      "sha256": "cf5167af240112c66b7bfa15dbd0f1aaba34ecab614237c4c6f0f78e0315b21b",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "5bdc0ff14bce3878928c9810969339d08ad5798f",
+      "size_bytes": 5671,
+      "sha256": "c37636638eeb0d4cb19cd09f292392f28667c18b45ebd5c061cd81fabfa675d8",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "140d9c68dae7e728d554f553a760a4241f586e24",
+      "size_bytes": 32636,
+      "sha256": "a68e59b3ccbcb93d090106f84c4d10352fdf5660842ee9dbd9774e3db5bf280b",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "940525e7a450c6c1f9f2c62c137d6e36f4fb01de",
+      "size_bytes": 10581,
+      "sha256": "be4b83542066bcb649fd3bcfef9f081e532018480f340b519428c5aaf0376e1c",
+      "verification": "full_saved_git_bytes_rehashed"
+    },
+    {
+      "status": "fulfilled",
+      "sha": "5beb04dc4abf67feaf9cdae4d9046b37b6f44cc7",
+      "size_bytes": 15657,
+      "sha256": "62440c4f9323fc1b1eccc52073ee94e9d2c2450cab6a37549184cac62e2c5905",
+      "verification": "full_saved_git_bytes_rehashed"
+    }
+  ],
+  "limits": [
+    "This is an additive evidence-map draft, not a complete candidate tree or parent-preservation proof. Root owns the later full-tree comparison, INDEX/README, live observation/custody snapshot and ref CAS.",
+    "Already supplied file identities are not represented as new independent body fetches in this review. Entry identity_verification and references preserve that distinction.",
+    "Immutable pending preparation documents retain historical pending states. Later peer files and handoffs do not rewrite them or imply a launch.",
+    "No native/gameplay/JVM/verifier execution, original log or artifact acquisition, ref write or source behavior change occurred.",
+    "No whole-source qualification, integration/main merge, activation or release claim is granted.",
+    "Windows4857 isolated native/strict success does not exercise the zero-observed Pre/Post/final-verdict pickup guard. Other candidate failures remain in their own original evidence records."
+  ],
+  "root_next_step": "Append the three new diagnostic launch facts and one fresh coherent observation/custody snapshot, write INDEX/README, verify all base evidence leaves and every exact addition, then apply the root-owned reviewed CAS."
+}

@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "kind": "journey_observer_exact_source_and_api_binding",
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "candidate_manifest": "aea47c4d10cb869d6c10ebcc5ef2113fc6d9b4b3",
+  "native_provenance": {
+    "contemporary_map": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d",
+    "historical_matched_map": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+    "recovery": "b74b4036c41ebaeb5c2e398658f782dfd45606c9",
+    "inner_archive_sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "historical_whole_archive_recovered": false,
+    "installed_class_equivalence_claim": false,
+    "distinction": "Packet, Entity and Level are complete contemporary regenerated pinned-pipeline members. ServerChunkCache, ChunkHolder and GenerationChunkHolder also individually match retained historical member hashes; the whole historical cc2300 archive is not recovered."
+  },
+  "public_injector_context": {
+    "urls": [
+      "https://github.com/LlamaLad7/MixinExtras/wiki/WrapMethod",
+      "https://github.com/LlamaLad7/MixinExtras/wiki/WrapOperation"
+    ],
+    "notes": "Primary documentation confirms wrapper chaining/argument shape. The existing exact D285 WrapMethod source is the project binding; no newly inferred installed MixinExtras version is claimed."
+  },
+  "selected": [
+    {
+      "key": "packet",
+      "source": {
+        "size_bytes": 96669,
+        "sha256": "ec075b7115af7e755f209d1b459f80a61deb89f0069fdfffd8e31a2782064754",
+        "git_blob": "f6a3909be04f10e4810de40a2980cf66c7a5fb41"
+      },
+      "line_first": 857,
+      "line_last": 921,
+      "byte_start": 43969,
+      "byte_end_exclusive": 48201,
+      "text": "    public void handleMovePlayer(ServerboundMovePlayerPacket p_9874_) {\n        PacketUtils.ensureRunningOnSameThread(p_9874_, this, this.player.serverLevel());\n        if (containsInvalidValues(p_9874_.getX(0.0), p_9874_.getY(0.0), p_9874_.getZ(0.0), p_9874_.getYRot(0.0F), p_9874_.getXRot(0.0F))) {\n            this.disconnect(Component.translatable(\"multiplayer.disconnect.invalid_player_movement\"));\n        } else {\n            ServerLevel serverlevel = this.player.serverLevel();\n            if (!this.player.wonGame) {\n                if (this.tickCount == 0) {\n                    this.resetPosition();\n                }\n\n                if (!this.updateAwaitingTeleport()) {\n                    double d0 = clampHorizontal(p_9874_.getX(this.player.getX()));\n                    double d1 = clampVertical(p_9874_.getY(this.player.getY()));\n                    double d2 = clampHorizontal(p_9874_.getZ(this.player.getZ()));\n                    float f = Mth.wrapDegrees(p_9874_.getYRot(this.player.getYRot()));\n                    float f1 = Mth.wrapDegrees(p_9874_.getXRot(this.player.getXRot()));\n                    if (this.player.isPassenger()) {\n                        this.player.absMoveTo(this.player.getX(), this.player.getY(), this.player.getZ(), f, f1);\n                        this.player.serverLevel().getChunkSource().move(this.player);\n                    } else {\n                        double d3 = this.player.getX();\n                        double d4 = this.player.getY();\n                        double d5 = this.player.getZ();\n                        double d6 = d0 - this.firstGoodX;\n                        double d7 = d1 - this.firstGoodY;\n                        double d8 = d2 - this.firstGoodZ;\n                        double d9 = this.player.getDeltaMovement().lengthSqr();\n                        double d10 = d6 * d6 + d7 * d7 + d8 * d8;\n                        if (this.player.isSleeping()) {\n                            if (d10 > 1.0) {\n                                this.teleport(this.player.getX(), this.player.getY(), this.player.getZ(), f, f1);\n                            }\n                        } else {\n                            boolean flag = this.player.isFallFlying();\n                            if (serverlevel.tickRateManager().runsNormally()) {\n                                this.receivedMovePacketCount++;\n                                int i = this.receivedMovePacketCount - this.knownMovePacketCount;\n                                if (i > 5) {\n                                    LOGGER.debug(\"{} is sending move packets too frequently ({} packets since last tick)\", this.player.getName().getString(), i);\n                                    i = 1;\n                                }\n\n                                if (!this.player.isChangingDimension()\n                                    && (!this.player.level().getGameRules().getBoolean(GameRules.RULE_DISABLE_ELYTRA_MOVEMENT_CHECK) || !flag)) {\n                                    float f2 = flag ? 300.0F : 100.0F;\n                                    if (d10 - d9 > (double)(f2 * (float)i) && !this.isSingleplayerOwner()) {\n                                        LOGGER.warn(\"{} moved too quickly! {},{},{}\", this.player.getName().getString(), d6, d7, d8);\n                                        this.teleport(this.player.getX(), this.player.getY(), this.player.getZ(), this.player.getYRot(), this.player.getXRot());\n                                        return;\n                                    }\n                                }\n                            }\n\n                            AABB aabb = this.player.getBoundingBox();\n                            d6 = d0 - this.lastGoodX;\n                            d7 = d1 - this.lastGoodY;\n                            d8 = d2 - this.lastGoodZ;\n                            boolean flag4 = d7 > 0.0;\n                            if (this.player.onGround() && !p_9874_.isOnGround() && flag4) {\n                                this.player.jumpFromGround();\n                            }\n\n                            boolean flag1 = this.player.verticalCollisionBelow;\n                            this.player.move(MoverType.PLAYER, new Vec3(d6, d7, d8));\n",
+      "reason": "The original same-thread/packet/teleport/passenger/speed/sleep gates precede the exact ServerPlayer.move invocation; only that invocation is wrapped."
+    },
+    {
+      "key": "entity",
+      "source": {
+        "size_bytes": 139369,
+        "sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+        "git_blob": "3680e17fdbe119e06740cfb16dd2d36ec62fae11"
+      },
+      "line_first": 3368,
+      "line_last": 3385,
+      "byte_start": 126801,
+      "byte_end_exclusive": 127922,
+      "text": "    public final void setPosRaw(double p_20344_, double p_20345_, double p_20346_) {\n        if (this.position.x != p_20344_ || this.position.y != p_20345_ || this.position.z != p_20346_) {\n            this.position = new Vec3(p_20344_, p_20345_, p_20346_);\n            int i = Mth.floor(p_20344_);\n            int j = Mth.floor(p_20345_);\n            int k = Mth.floor(p_20346_);\n            if (i != this.blockPosition.getX() || j != this.blockPosition.getY() || k != this.blockPosition.getZ()) {\n                this.blockPosition = new BlockPos(i, j, k);\n                this.inBlockState = null;\n                if (SectionPos.blockToSectionCoord(i) != this.chunkPosition.x || SectionPos.blockToSectionCoord(k) != this.chunkPosition.z) {\n                    this.chunkPosition = new ChunkPos(this.blockPosition);\n                }\n            }\n\n            this.levelCallback.onMove();\n        }\n        if (this.isAddedToLevel() && !this.level.isClientSide && !this.isRemoved()) this.level.getChunk((int) Math.floor(p_20344_) >> 4, (int) Math.floor(p_20346_) >> 4); // Forge - ensure target chunk is loaded.\n    }\n",
+      "reason": "Only the existing added/server/not-removed short-circuit target Level.getChunk call is wrapped."
+    },
+    {
+      "key": "level",
+      "source": {
+        "size_bytes": 47885,
+        "sha256": "7f5e1a7a08b97eccf025c4e09e4f4d4a80d2278b1f0a65a6edcbb35fc551eda7",
+        "git_blob": "c41c2a8253640219b9fd586980a691440c3f5cd8"
+      },
+      "line_first": 195,
+      "line_last": 207,
+      "byte_start": 8944,
+      "byte_end_exclusive": 9525,
+      "text": "    public LevelChunk getChunk(int p_46727_, int p_46728_) {\n        return (LevelChunk)this.getChunk(p_46727_, p_46728_, ChunkStatus.FULL);\n    }\n\n    @Nullable\n    @Override\n    public ChunkAccess getChunk(int p_46502_, int p_46503_, ChunkStatus p_331611_, boolean p_46505_) {\n        ChunkAccess chunkaccess = this.getChunkSource().getChunk(p_46502_, p_46503_, p_331611_, p_46505_);\n        if (chunkaccess == null && p_46505_) {\n            throw new IllegalStateException(\"Should always be able to create a chunk!\");\n        } else {\n            return chunkaccess;\n        }\n",
+      "reason": "Observe original Level two-argument target request and four-argument ChunkSource invocation; do not infer unmeasured default-method operands."
+    },
+    {
+      "key": "chunkCache",
+      "source": {
+        "size_bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "line_first": 134,
+      "line_last": 169,
+      "byte_start": 5364,
+      "byte_end_exclusive": 7335,
+      "text": "    @Nullable\n    @Override\n    public ChunkAccess getChunk(int p_8360_, int p_8361_, ChunkStatus p_330876_, boolean p_8363_) {\n        if (Thread.currentThread() != this.mainThread) {\n            return CompletableFuture.<ChunkAccess>supplyAsync(() -> this.getChunk(p_8360_, p_8361_, p_330876_, p_8363_), this.mainThreadProcessor).join();\n        } else {\n            ProfilerFiller profilerfiller = this.level.getProfiler();\n            profilerfiller.incrementCounter(\"getChunk\");\n            long i = ChunkPos.asLong(p_8360_, p_8361_);\n\n            for (int j = 0; j < 4; j++) {\n                if (i == this.lastChunkPos[j] && p_330876_ == this.lastChunkStatus[j]) {\n                    ChunkAccess chunkaccess = this.lastChunk[j];\n                    if (chunkaccess != null || !p_8363_) {\n                        return chunkaccess;\n                    }\n                }\n            }\n\n            ChunkHolder chunkholder = this.getVisibleChunkIfPresent(i);\n            if (chunkholder != null && chunkholder.currentlyLoading != null)\n                return chunkholder.currentlyLoading; // Neo: If the requested chunk is loading, bypass the future chain to prevent a deadlock.\n\n            profilerfiller.incrementCounter(\"getChunkCacheMiss\");\n            CompletableFuture<ChunkResult<ChunkAccess>> completablefuture = this.getChunkFutureMainThread(p_8360_, p_8361_, p_330876_, p_8363_);\n            this.mainThreadProcessor.managedBlock(completablefuture::isDone);\n            ChunkResult<ChunkAccess> chunkresult = completablefuture.join();\n            ChunkAccess chunkaccess1 = chunkresult.orElse(null);\n            if (chunkaccess1 == null && p_8363_) {\n                throw (IllegalStateException)Util.pauseInIde(new IllegalStateException(\"Chunk not there when requested: \" + chunkresult.getError()));\n            } else {\n                this.storeInCache(i, chunkaccess1, p_330876_);\n                return chunkaccess1;\n            }\n        }\n    }\n",
+      "reason": "Existing cache/currentlyLoading early exits, actual factory future, original managedBlock on that local, original join and unchanged exceptions."
+    },
+    {
+      "key": "chunkCache",
+      "source": {
+        "size_bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "line_first": 227,
+      "line_last": 249,
+      "byte_start": 9846,
+      "byte_end_exclusive": 11077,
+      "text": "    private CompletableFuture<ChunkResult<ChunkAccess>> getChunkFutureMainThread(int p_8457_, int p_8458_, ChunkStatus p_331599_, boolean p_8460_) {\n        ChunkPos chunkpos = new ChunkPos(p_8457_, p_8458_);\n        long i = chunkpos.toLong();\n        int j = ChunkLevel.byStatus(p_331599_);\n        ChunkHolder chunkholder = this.getVisibleChunkIfPresent(i);\n        if (p_8460_) {\n            this.distanceManager.addTicket(TicketType.UNKNOWN, chunkpos, j, chunkpos);\n            if (this.chunkAbsent(chunkholder, j)) {\n                ProfilerFiller profilerfiller = this.level.getProfiler();\n                profilerfiller.push(\"chunkLoad\");\n                this.runDistanceManagerUpdates();\n                chunkholder = this.getVisibleChunkIfPresent(i);\n                profilerfiller.pop();\n                if (this.chunkAbsent(chunkholder, j)) {\n                    throw (IllegalStateException)Util.pauseInIde(new IllegalStateException(\"No chunk holder after ticket has been added\"));\n                }\n            }\n        }\n\n        return this.chunkAbsent(chunkholder, j)\n            ? GenerationChunkHolder.UNLOADED_CHUNK_FUTURE\n            : chunkholder.scheduleChunkGenerationTask(p_331599_, this.chunkMap);\n    }\n",
+      "reason": "Only original lookup returns and original holder schedule invocation are observed. Original UNKNOWN-ticket/distance-update branches are not edited or re-invoked."
+    },
+    {
+      "key": "chunkCache",
+      "source": {
+        "size_bytes": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306",
+        "git_blob": "124b918e9ad650c910343b884d8a880decdc91e0"
+      },
+      "line_first": 526,
+      "line_last": 569,
+      "byte_start": 21221,
+      "byte_end_exclusive": 22603,
+      "text": "    final class MainThreadExecutor extends BlockableEventLoop<Runnable> {\n        MainThreadExecutor(Level p_8494_) {\n            super(\"Chunk source main thread executor for \" + p_8494_.dimension().location());\n        }\n\n        @Override\n        public void managedBlock(BooleanSupplier p_347606_) {\n            super.managedBlock(() -> MinecraftServer.throwIfFatalException() && p_347606_.getAsBoolean());\n        }\n\n        @Override\n        protected Runnable wrapRunnable(Runnable p_8506_) {\n            return p_8506_;\n        }\n\n        @Override\n        protected boolean shouldRun(Runnable p_8504_) {\n            return true;\n        }\n\n        @Override\n        protected boolean scheduleExecutables() {\n            return true;\n        }\n\n        @Override\n        protected Thread getRunningThread() {\n            return ServerChunkCache.this.mainThread;\n        }\n\n        @Override\n        protected void doRunTask(Runnable p_8502_) {\n            ServerChunkCache.this.level.getProfiler().incrementCounter(\"runTask\");\n            super.doRunTask(p_8502_);\n        }\n\n        @Override\n        public boolean pollTask() {\n            if (ServerChunkCache.this.runDistanceManagerUpdates()) {\n                return true;\n            } else {\n                ServerChunkCache.this.lightEngine.tryScheduleUpdate();\n                return super.pollTask();\n            }\n",
+      "reason": "Original managedBlock can pump executor work; masking prevents inherited movement attribution."
+    },
+    {
+      "key": "holder",
+      "source": {
+        "size_bytes": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6",
+        "git_blob": "45e8a5d81861ae25eb59cab8d35c94bc15b781fe"
+      },
+      "line_first": 30,
+      "line_last": 34,
+      "byte_start": 1319,
+      "byte_end_exclusive": 1706,
+      "text": "import net.minecraft.world.level.lighting.LevelLightEngine;\n\npublic class ChunkHolder extends GenerationChunkHolder {\n    public static final ChunkResult<LevelChunk> UNLOADED_LEVEL_CHUNK = ChunkResult.error(\"Unloaded level chunk\");\n    private static final CompletableFuture<ChunkResult<LevelChunk>> UNLOADED_LEVEL_CHUNK_FUTURE = CompletableFuture.completedFuture(UNLOADED_LEVEL_CHUNK);\n",
+      "reason": "ChunkHolder is the source receiver type and extends GenerationChunkHolder."
+    },
+    {
+      "key": "generationHolder",
+      "source": {
+        "size_bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+      },
+      "line_first": 24,
+      "line_last": 57,
+      "byte_start": 919,
+      "byte_end_exclusive": 2910,
+      "text": "public abstract class GenerationChunkHolder {\n    private static final List<ChunkStatus> CHUNK_STATUSES = ChunkStatus.getStatusList();\n    private static final ChunkResult<ChunkAccess> NOT_DONE_YET = ChunkResult.error(\"Not done yet\");\n    public static final ChunkResult<ChunkAccess> UNLOADED_CHUNK = ChunkResult.error(\"Unloaded chunk\");\n    public static final CompletableFuture<ChunkResult<ChunkAccess>> UNLOADED_CHUNK_FUTURE = CompletableFuture.completedFuture(UNLOADED_CHUNK);\n    protected final ChunkPos pos;\n    @Nullable\n    private volatile ChunkStatus highestAllowedStatus;\n    private final AtomicReference<ChunkStatus> startedWork = new AtomicReference<>();\n    private final AtomicReferenceArray<CompletableFuture<ChunkResult<ChunkAccess>>> futures = new AtomicReferenceArray<>(CHUNK_STATUSES.size());\n    private final AtomicReference<ChunkGenerationTask> task = new AtomicReference<>();\n    private final AtomicInteger generationRefCount = new AtomicInteger();\n    public net.minecraft.world.level.chunk.LevelChunk currentlyLoading; // Forge: Used to bypass future chain when loading chunks.\n\n    public GenerationChunkHolder(ChunkPos p_347689_) {\n        this.pos = p_347689_;\n    }\n\n    public CompletableFuture<ChunkResult<ChunkAccess>> scheduleChunkGenerationTask(ChunkStatus p_347666_, ChunkMap p_347681_) {\n        if (this.isStatusDisallowed(p_347666_)) {\n            return UNLOADED_CHUNK_FUTURE;\n        } else {\n            CompletableFuture<ChunkResult<ChunkAccess>> completablefuture = this.getOrCreateFuture(p_347666_);\n            if (completablefuture.isDone()) {\n                return completablefuture;\n            } else {\n                ChunkGenerationTask chunkgenerationtask = this.task.get();\n                if (chunkgenerationtask == null || p_347666_.isAfter(chunkgenerationtask.targetStatus)) {\n                    this.rescheduleChunkTask(p_347681_, p_347666_);\n                }\n\n                return completablefuture;\n            }\n        }\n",
+      "reason": "The inherited scheduling method is public with the expected generic future return; no readiness query is added."
+    },
+    {
+      "key": "wrapMethodPattern",
+      "source": {
+        "size_bytes": 8330,
+        "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+        "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+      },
+      "line_first": 1,
+      "line_last": 40,
+      "byte_start": 0,
+      "byte_end_exclusive": 2143,
+      "text": "package com.huntersandgates.test.mixin;\n\nimport com.huntersandgates.equipment.UniqueAegisLedger;\nimport com.huntersandgates.society.SocietyServicesState;\nimport com.huntersandgates.society.commerce.CommerceState;\nimport com.huntersandgates.test.NativeCoreCollectionObservation;\nimport com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;\nimport com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;\nimport com.nexshey.huntersociety.data.HunterSocietySavedData;\nimport com.nexshey.huntersociety.data.SocietyHunterProfile;\nimport java.util.List;\nimport java.util.Optional;\nimport java.util.function.Predicate;\nimport java.util.stream.Stream;\nimport net.minecraft.server.MinecraftServer;\nimport net.minecraft.server.level.ServerLevel;\nimport net.minecraft.world.entity.Entity;\nimport net.minecraft.world.entity.LivingEntity;\nimport net.minecraft.world.entity.item.ItemEntity;\nimport net.minecraft.world.phys.AABB;\nimport net.solocraft.entity.HunterEntity;\nimport org.spongepowered.asm.mixin.Mixin;\nimport org.spongepowered.asm.mixin.injection.At;\n\n/** Only the genuine NPC test enables this passive, exact original-call observer. */\n@Mixin(targets=\"com.huntersandgates.society.commerce.NpcAegisEscrow\",remap=false)\npublic abstract class NativeCoreEscrowObservationMixin {\n    @WrapMethod(method=\"tick\",require=1)\n    private static void huntersgates$observeTick(HunterEntity hunter,Operation<Void> original){\n        var call=NativeCoreCollectionObservation.begin(hunter);boolean returned=false;\n        try{original.call(hunter);returned=true;}\n        finally{NativeCoreCollectionObservation.end(call,returned);}\n    }\n    @WrapMethod(method=\"collectCore\",require=1)\n    private static boolean huntersgates$observeCollection(HunterEntity hunter,ItemEntity drop,Operation<Boolean> original){\n        var scope=NativeCoreCollectionObservation.enterCollect(hunter,drop);\n        try{boolean value=original.call(hunter,drop);NativeCoreCollectionObservation.result(\"returned\",value);return value;}\n        finally{NativeCoreCollectionObservation.leave(scope);}\n    }\n",
+      "reason": "Existing exact D285 test source already uses MixinExtras WrapMethod and one original.call/finally cleanup."
+    },
+    {
+      "key": "world",
+      "source": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "line_first": 229,
+      "line_last": 230,
+      "byte_start": 16041,
+      "byte_end_exclusive": 16135,
+      "text": "        if(orderProbe!=null){planOrder();return;}\n        if(FERRY_ONLY){planFerry();return;}\n",
+      "reason": "Generation-order and FERRY plans return before the full Journey observation arm."
+    },
+    {
+      "key": "world",
+      "source": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "line_first": 279,
+      "line_last": 301,
+      "byte_start": 20503,
+      "byte_end_exclusive": 23353,
+      "text": "        action(\"begin observed journey cost window\",()->ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.JOURNEYS));\n        serverAction(\"protect the disposable noncombat journey observer from mob attacks\",observerProtection::begin);\n        roadJourneys.appendJourneysAndGallery();\n        serverAction(\"require complete generated native rail connections\",p->check(RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions().isEmpty(),\"Native rail geometry was omitted: \"+RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions()));\n        serverAwait(\"automatic native rail registration and depot paths ready\",p->{\n            String status=RailInfrastructureServer.status(p.serverLevel());\n            if(status.contains(\"suspended\")||status.contains(\"failed\")||status.contains(\"could not\")||status.contains(\"timed out\"))throw new IllegalStateException(status);\n            return RailInfrastructureServer.nativeReady(p.serverLevel());\n        });\n        serverAction(\"record actual native rail operations\",p->{\n            var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();\n            check(!simulator.stations.isEmpty()&&!simulator.platforms.isEmpty()&&!simulator.routes.isEmpty()&&!simulator.depots.isEmpty()&&!simulator.sidings.isEmpty(),\"Native rail registry is incomplete\");\n            Map<String,Object> updated=new LinkedHashMap<>(serviceEvidence);updated.put(\"native_stations\",simulator.stations.size());updated.put(\"native_platforms\",simulator.platforms.size());updated.put(\"native_routes\",simulator.routes.size());updated.put(\"native_depots\",simulator.depots.size());updated.put(\"native_sidings\",simulator.sidings.size());serviceEvidence=Map.copyOf(updated);\n        });\n        transitJourneys.appendJourneys();\n        privateAircraftJourneys.appendJourneysAndGallery();\n        serverAction(\"remove the disposable observer guard before the real checkpoint\",observerProtection::end);\n        serverAction(\"checkpoint the original wallet deed and native fleet\",p->{\n            walletSaved=PlayerGuildFunds.balance(p);savedGameTime=p.serverLevel().getGameTime();\n            var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();savedNativeClock=simulator.getCurrentMillis();\n            savedFleet=MtrJourneyServer.fleet(simulator,RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow()).keySet();\n            check(!savedFleet.isEmpty(),\"The generated operational network has no native fleet\");\n            Map<String,Object> updated=new LinkedHashMap<>(serviceEvidence);updated.put(\"gold_saved\",walletSaved);updated.put(\"game_time_saved\",savedGameTime);updated.put(\"native_clock_saved\",savedNativeClock);updated.put(\"native_fleet_saved\",savedFleet.stream().sorted().map(String::valueOf).toList());serviceEvidence=Map.copyOf(updated);\n",
+      "reason": "Same existing server protection begin/end actions bracket original journey and checkpoint flow."
+    },
+    {
+      "key": "world",
+      "source": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "line_first": 479,
+      "line_last": 487,
+      "byte_start": 43061,
+      "byte_end_exclusive": 44168,
+      "text": "    private void action(String name,Runnable start){steps.add(new Step(name,start,()->true));}\n    private void waitFor(String name,BooleanSupplier done){steps.add(new Step(name,()->{},done));}\n    private void waitTicks(String name,int amount){int[] end={0};steps.add(new Step(name,()->end[0]=tick+amount,()->tick>=end[0]));}\n    private void serverAction(String name,Consumer<ServerPlayer> action){serverAwait(name,p->{action.accept(p);return true;});}\n    private void serverAwait(String name,Function<ServerPlayer,Boolean> condition){\n        class Poll implements BooleanSupplier{CompletableFuture<Boolean> pending;\n            public boolean getAsBoolean(){if(pending==null){var server=mc.getSingleplayerServer();check(server!=null,\"Integrated server absent: \"+name);pending=server.submit(()->{var player=server.getPlayerList().getPlayer(playerId);check(player!=null,\"Actual customer absent\");return condition.apply(player);});return false;}\n                if(!pending.isDone())return false;boolean done=pending.join();pending=null;return done;}}\n        steps.add(new Step(name,()->{},new Poll()));\n",
+      "reason": "Original serverAction/serverAwait scheduling obtains the held original ServerPlayer; no extra scheduling is added."
+    },
+    {
+      "key": "world",
+      "source": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "line_first": 530,
+      "line_last": 565,
+      "byte_start": 48371,
+      "byte_end_exclusive": 51514,
+      "text": "    private void tick(ClientTickEvent.Post e){\n        if(finished||!watchdog.active()||activeTick)return;activeTick=true;\n        try{\n            tick++;\n            if(generationFailure!=null)throw new IllegalStateException(\"Modern generation-order load failed\",generationFailure);\n            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){\n                sampleMemory();\n                if(RailPassengerProtocolObservation.enabled())railProtocolEvidence=RailPassengerProtocolObservation.currentSnapshot();\n                report(\"running\",null);\n            }\n            if(mc.screen!=null&&mc.screen.getClass().getName().equals(\"org.mtr.screen.BetaWarningScreen\")){\n                // The exact pinned client requires twenty seconds of visible warning\n                // before its ordinary Escape handler accepts acknowledgement.\n                if(betaWarningSeen==0){betaWarningSeen=System.nanoTime();LOG.info(\"Modern verification: displaying native MTR beta warning\");}\n                if(System.nanoTime()-betaWarningSeen>=21_000_000_000L){var warning=mc.screen;warning.keyPressed(256,0,0);if(mc.screen!=warning)passed.add(\"acknowledged the visible native MTR beta warning through Escape\");}\n                return;\n            }\n            if(creating&&mc.screen instanceof ConfirmScreen s&&(s.getTitle().equals(Component.translatable(\"selectWorld.warning.experimental.title\"))||s.getTitle().equals(Component.translatable(\"selectWorld.warning.deprecated.title\")))){click(Component.translatable(\"gui.yes\").getString());return;}\n            if(dismissTutorial())return;\n            if(reloading&&mc.screen instanceof BackupConfirmScreen s){s.children().stream().filter(Button.class::isInstance).map(Button.class::cast).filter(b->b.getMessage().equals(Component.translatable(\"selectWorld.backupJoinSkipButton\"))).findFirst().orElseThrow().onPress();return;}\n            if(step==null&&!armNextStep())return;\n            if(stepNeedsStart){if(mc.screen!=null&&frames==lastGuiFrame)return;stepNeedsStart=false;step.start.run();}\n            if(step.done.getAsBoolean()){\n                if(!watchdog.completeStep(stepToken))return;passed.add(step.name);step=null;if(mc.screen!=null)lastGuiFrame=frames;\n                // Arm the next deadline before yielding to rendering or world\n                // startup. A stalled frame between steps must not escape the\n                // per-step limit and run until the much longer suite deadline.\n                armNextStep();\n            }\n        }catch(Throwable error){fail(error);}finally{activeTick=false;}\n    }\n    private boolean armNextStep(){\n        step=steps.poll();\n        if(step==null){if(!watchdog.finish())return false;finished=true;report(\"passed\",null);LOG.info(\"HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots\",passed.size(),screenshots.size());mc.stop();return false;}\n        LOG.info(\"Modern verification: {}\",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;\n        stepNeedsStart=true;report(\"running\",null);return true;\n",
+      "reason": "Existing running-report cadence and total/step watchdog flow remain unchanged."
+    },
+    {
+      "key": "world",
+      "source": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "line_first": 572,
+      "line_last": 604,
+      "byte_start": 52122,
+      "byte_end_exclusive": 56340,
+      "text": "    private void fail(Throwable error){observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error(\"HUNTERS_GATES_MODERN_SMOKE_FAILED at {}\",step==null?\"startup\":step.name,error);report(\"failed\",error.toString());mc.stop();}\n    private void sampleMemory(){\n        memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();\n        long collections=0,collectionMillis=0;\n        for(var gc:java.lang.management.ManagementFactory.getGarbageCollectorMXBeans()){\n            collections+=Math.max(0,gc.getCollectionCount());collectionMillis+=Math.max(0,gc.getCollectionTime());\n        }\n        if(memorySamples.size()==180)memorySamples.removeFirst();\n        memorySamples.add(Map.of(\"elapsed_seconds\",(memorySampleAt-started)/1_000_000_000L,\n                \"heap_used_bytes\",heap.getUsed(),\"heap_committed_bytes\",heap.getCommitted(),\"heap_max_bytes\",heap.getMax(),\n                \"gc_collections\",collections,\"gc_millis\",collectionMillis,\"step\",step==null?\"startup\":step.name));\n    }\n    private void report(String status,String error){try{\n        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&(\"passed\".equals(status)||\"failed\".equals(status))\n                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));\n    }catch(Exception failure){LOG.error(\"Could not publish modern acceptance evidence\",failure);}}\n",
+      "reason": "Existing failure/report flow; new bounded record is attached only at that report boundary."
+    }
+  ],
+  "limits": [
+    "Descriptors/receiver owners and local capture are source-derived. Hosted remapping, annotation processing, Mixin application and installed-class sufficiency remain pending.",
+    "The scope excludes passenger/later absMoveTo packet branches and other Entity.move world reads.",
+    "Actual returned holder/future references are captured and compared within original requests. No holder state or future state is re-queried.",
+    "Original managedBlock work is masked; a nested genuine held-player packet move may independently enter within the two-active bound.",
+    "Snapshot state is bounded retained evidence and can be nonterminal/stale. No worker/future or synchronous-generation cause follows solely from this witness.",
+    "Observer close clears retained native actor/world/thread/cache/future/holder references. A server wrapper already in flight removes its own ThreadLocal when its original finally eventually runs."
+  ]
+}

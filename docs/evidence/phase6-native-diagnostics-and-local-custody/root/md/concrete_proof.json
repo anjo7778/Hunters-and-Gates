@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_concrete_modern_tree_proof",
+  "pass": true,
+  "checks": 24557,
+  "commits": {
+    "base": {
+      "sha": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+      "ordered_parents": [
+        "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+        "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+      ]
+    },
+    "candidate": {
+      "sha": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+      "ordered_parents": [
+        "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ]
+    }
+  },
+  "base": {
+    "leaves": 7504,
+    "directories": 941,
+    "root": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "tuples": {
+      "size_bytes": 1225438,
+      "sha256": "a371be0bd077f80858be0fc061b6bae95c464e5ab67381e12671770b5a47c52f",
+      "git_blob": "a493c369e632a5224c4c36313ff773aac92665bd"
+    },
+    "directory_hashes": {
+      "size_bytes": 91967,
+      "sha256": "5a80393abf28e3740191624ca5f6557f97b4e8b12de6179e52409b4b0550b39b",
+      "git_blob": "810bc4e8d391f824b98bfde1cf80d4442798c169"
+    }
+  },
+  "candidate": {
+    "leaves": 7514,
+    "directories": 941,
+    "root": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+    "tuples": {
+      "size_bytes": 1227223,
+      "sha256": "e271be5fdaa2cd3a01786094b1fefe7125c46ea463c3f42e1784499311a947c0",
+      "git_blob": "38d851b3c570dac41e263b7202a3d05371cf06d5"
+    },
+    "directory_hashes": {
+      "size_bytes": 91967,
+      "sha256": "74656a046b03b938ec1795483168a612cc58ff9ce6e25dac24cb56ea2c7c46ed",
+      "git_blob": "57ab46d4305bf7b581d961990102336db0e67693"
+    }
+  },
+  "preserved_leaves": 7501,
+  "additions": [
+    {
+      "path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a47148f4ed632f888073a31084cc15a34b665c95"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a85d43f11c7764df1ce7928853642e9e7525246"
+    }
+  ],
+  "replacements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3eb0f69db23be0e835abec913ba980749c06288"
+    }
+  ],
+  "removals": [],
+  "protected_categories": {
+    "production_main": 2654,
+    "original_workflows": 19,
+    "client_test": 124,
+    "evidence": 2910
+  },
+  "full_api_and_plan_leaf_tuple_comparison": true,
+  "all_directory_hashes_and_root_reencoded": true,
+  "ordered_parent_check": true,
+  "source_identity_only": true,
+  "runtime_acceptance": false,
+  "plan_identity": {
+    "size_bytes": 3282925,
+    "sha256": "7f01a21e1b248aaf627224a114f9e4513e150a82e6c223065fec89c4f07b6d1a",
+    "git_blob": "f494dee3db2bc3f77d910ac9838a135ca8d8d2ab"
+  },
+  "digest_note": "Tuple/directory JSON identities are computed comparison fingerprints, not separately uploaded blobs. Full verified plan plus immutable Git tree endpoints reproduce them."
+}

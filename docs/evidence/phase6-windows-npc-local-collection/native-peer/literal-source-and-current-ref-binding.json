@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "kind": "independent_windows_local_collection_source_and_observer_literal_binding",
+  "scope": "Frozen two-file source and complete Windows jobs; source/API counts, not installed-bytecode or runtime acceptance.",
+  "fresh_actual_commit": {
+    "sha": "379136595719dfe7a8f5618135f852f9fe4f321e",
+    "node_id": "C_kwDOWB8r6NoAKDM3OTEzNjU5NTcxOWRmZTdhOGY1NjE4MTM1Zjg1MmY5ZmU0ZjMyMWU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/379136595719dfe7a8f5618135f852f9fe4f321e",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/379136595719dfe7a8f5618135f852f9fe4f321e",
+    "author": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T03:28:28Z"
+    },
+    "committer": {
+      "name": "Jonatan",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "date": "2026-12-05T03:28:28Z"
+    },
+    "tree": {
+      "sha": "61d805185feddaf55d2967045067ee837c5722a0",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/61d805185feddaf55d2967045067ee837c5722a0"
+    },
+    "message": "Protect the original NPC core during its authenticated native party session",
+    "parents": [
+      {
+        "sha": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/67576bde56cdad99d6653fc2a381e1e422b69bcf",
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/67576bde56cdad99d6653fc2a381e1e422b69bcf"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "fresh_commit_response_identity": {
+    "size_bytes": 1234,
+    "sha256": "8cdfe626a5da38a3c117c77b025d8b225c469cb9c26c14b0f8d229be14e9eab7",
+    "git_blob": "557afbb54ba3366fd430682288b6f0f7a01bf08c"
+  },
+  "immutable_current_file_reads": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java?ref=379136595719dfe7a8f5618135f852f9fe4f321e",
+      "identity": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java?ref=379136595719dfe7a8f5618135f852f9fe4f321e",
+      "identity": {
+        "size_bytes": 8327,
+        "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+        "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java?ref=379136595719dfe7a8f5618135f852f9fe4f321e",
+      "identity": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      }
+    },
+    {
+      "path": ".github/workflows/phase6-windows-npc-pickup-custody.yml",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/.github/workflows/phase6-windows-npc-pickup-custody.yml?ref=379136595719dfe7a8f5618135f852f9fe4f321e",
+      "identity": {
+        "size_bytes": 8933,
+        "sha256": "e08a842ffbcd7ba5fc9ef96e05faa5fe7441c0dfd36ae3337f24d0d6eb4cc679",
+        "git_blob": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java?ref=379136595719dfe7a8f5618135f852f9fe4f321e",
+      "identity": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      }
+    }
+  ],
+  "selections": [
+    {
+      "label": "Original tick pre-distance target refusal",
+      "source": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      },
+      "first_line": 80,
+      "last_line": 111,
+      "start_byte": 5127,
+      "end_byte": 7379,
+      "literal": "    /** The actual NPC entity tick observes at most one sole world discovery. */\n    public static void tick(HunterEntity hunter){\n        if(!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||!NpcArtifactUse.eligible(hunter))return;\n        var server=level.getServer();var ledger=UniqueAegisLedger.get(server);\n        var discovery=ledger.discovery().orElse(null);\n        if(discovery==null||ledger.issued())return;\n        var services=SocietyServices.state(server);if(services==null)return;\n        var data=HunterSocietySavedData.get(server.overworld());\n        var profile=HunterPresenceManager.profileFor(data,hunter);\n        if(profile==null||!profile.hunterId.equals(discovery.finder())||!identity(server,data,Owner.hunter(profile.hunterId)))return;\n        var state=services.commerce();var owner=Owner.hunter(profile.hunterId);\n        var cores=state.lots.values().stream().filter(l->originalStored(l,owner)\n            &&NativeAegisDiscovery.authentic(discovery,owner.id(),read(server,l))).toList();\n        if(cores.size()>1)return; // Unknown duplicate custody is retained for recovery.\n        if(cores.isEmpty()){\n            // A native raid body may collect only its own original witnessed\n            // ground entity. It never fabricates loot or loads a remote chunk.\n            if(NativeAegisDiscovery.npcParty(hunter,discovery.instance())==null)return;\n            var drops=level.getEntitiesOfClass(ItemEntity.class,hunter.getBoundingBox().inflate(12),\n                drop->owner.id().equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)));\n            if(drops.size()!=1||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;\n            var drop=drops.getFirst();\n            if(hunter.distanceToSqr(drop)>4){\n                if(hunter.hasLineOfSight(drop))hunter.getNavigation().moveTo(drop,.9);\n                return;\n            }\n            collectCore(hunter,drop);return;\n        }\n        // Native temporary raid bodies do not claim the canonical home-body\n        // lease. Procurement/awakening waits for the real returning presence.\n        if(loaded(server,data,profile)!=hunter||!CommerceService.canWork(server,profile))return;\n        var core=cores.getFirst();\n",
+      "literal_identity": {
+        "size_bytes": 2252,
+        "sha256": "eb0e29fef687997a0324ef9997194366213353e92a69508f035aab04e4939bac",
+        "git_blob": "836027ce932ed0a3622dd374a67d3c286724d262"
+      }
+    },
+    {
+      "label": "Changed tick distance-then-navigation-only target refusal",
+      "source": {
+        "size_bytes": 19606,
+        "sha256": "48643044eda3c75a03685032a61a9224529edc8ebeb94a65f269d3f99fc0b431",
+        "git_blob": "88ff676aa52f446477830241311d58f84be0fd82"
+      },
+      "first_line": 80,
+      "last_line": 112,
+      "start_byte": 5127,
+      "end_byte": 7405,
+      "literal": "    /** The actual NPC entity tick observes at most one sole world discovery. */\n    public static void tick(HunterEntity hunter){\n        if(!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()||!NpcArtifactUse.eligible(hunter))return;\n        var server=level.getServer();var ledger=UniqueAegisLedger.get(server);\n        var discovery=ledger.discovery().orElse(null);\n        if(discovery==null||ledger.issued())return;\n        var services=SocietyServices.state(server);if(services==null)return;\n        var data=HunterSocietySavedData.get(server.overworld());\n        var profile=HunterPresenceManager.profileFor(data,hunter);\n        if(profile==null||!profile.hunterId.equals(discovery.finder())||!identity(server,data,Owner.hunter(profile.hunterId)))return;\n        var state=services.commerce();var owner=Owner.hunter(profile.hunterId);\n        var cores=state.lots.values().stream().filter(l->originalStored(l,owner)\n            &&NativeAegisDiscovery.authentic(discovery,owner.id(),read(server,l))).toList();\n        if(cores.size()>1)return; // Unknown duplicate custody is retained for recovery.\n        if(cores.isEmpty()){\n            // A native raid body may collect only its own original witnessed\n            // ground entity. It never fabricates loot or loads a remote chunk.\n            if(NativeAegisDiscovery.npcParty(hunter,discovery.instance())==null)return;\n            var drops=level.getEntitiesOfClass(ItemEntity.class,hunter.getBoundingBox().inflate(12),\n                drop->owner.id().equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)));\n            if(drops.size()!=1)return;\n            var drop=drops.getFirst();\n            if(hunter.distanceToSqr(drop)>4){\n                if(hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;\n                if(hunter.hasLineOfSight(drop))hunter.getNavigation().moveTo(drop,.9);\n                return;\n            }\n            collectCore(hunter,drop);return;\n        }\n        // Native temporary raid bodies do not claim the canonical home-body\n        // lease. Procurement/awakening waits for the real returning presence.\n        if(loaded(server,data,profile)!=hunter||!CommerceService.canWork(server,profile))return;\n        var core=cores.getFirst();\n",
+      "literal_identity": {
+        "size_bytes": 2278,
+        "sha256": "d9cee053bcd30b99e35217e11beaa73780d5825ac8d5605d062ffad6a4c91466",
+        "git_blob": "1c4562cda2741f74427117ba48195c7a50d2a7db"
+      }
+    },
+    {
+      "label": "Complete changed local transaction",
+      "source": {
+        "size_bytes": 19606,
+        "sha256": "48643044eda3c75a03685032a61a9224529edc8ebeb94a65f269d3f99fc0b431",
+        "git_blob": "88ff676aa52f446477830241311d58f84be0fd82"
+      },
+      "first_line": 147,
+      "last_line": 170,
+      "start_byte": 10000,
+      "end_byte": 12034,
+      "literal": "    /** Move the sole real delayed drop into the existing saved native escrow. */\n    public static boolean collectCore(HunterEntity hunter,ItemEntity drop){\n        if(hunter==null||drop==null||!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()\n                ||drop.hasPickUpDelay()||hunter.distanceToSqr(drop)>4||!hunter.hasLineOfSight(drop))return false;\n        var ownerId=NativeAegisDiscovery.npcCoreOwner(hunter,drop);if(ownerId==null)return false;\n        var server=level.getServer();var services=SocietyServices.state(server);if(services==null)return false;\n        var data=HunterSocietySavedData.get(server.overworld());var state=services.commerce();var owner=Owner.hunter(ownerId);\n        var ledger=UniqueAegisLedger.get(server);var discovery=ledger.discovery().orElse(null);\n        if(ledger.issued()||!identity(server,data,owner)||state.lots.size()>=MAX_LOTS||state.lots.containsKey(drop.getUUID())\n                ||state.lots.values().stream().anyMatch(l->l.status!=LotStatus.CLAIMED\n                    &&NativeAegisDiscovery.authentic(discovery,ownerId,read(server,l))))return false;\n        var original=drop.getItem().copy();\n        if(!NativeAegisDiscovery.authentic(discovery,ownerId,original))return false;\n        var encoded=(CompoundTag)original.save(server.registryAccess());\n        if(encoded.toString().length()>65_536)return false;\n        var lot=new Lot(drop.getUUID(),owner,encoded,original.getHoverName().getString(),data.getSimulationCycle());\n        lot.stockCountry=RegionalFreightService.residence(server,owner);\n        if(!ItemStack.matches(drop.getItem(),original)||!ownerId.equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)))return false;\n        drop.setItem(ItemStack.EMPTY);drop.discard();\n        state.lots.put(lot.id,lot);state.changed();data.setDirty();\n        var profile=data.getHunterProfile(ownerId);\n        profile.addCareerEvent(\"Recovered the original Aegis Core from a real native God raid encounter.\");\n        return true;\n    }\n",
+      "literal_identity": {
+        "size_bytes": 2034,
+        "sha256": "1f5a2957ad23e7a5f0ad72b1342df91207743361536bad6da8841b166ca6b013",
+        "git_blob": "1d4c01dd9c94ea0e6e1640990d1afc29a7a5c2ed"
+      }
+    },
+    {
+      "label": "Original call wrappers with their only two changed annotations",
+      "source": {
+        "size_bytes": 8295,
+        "sha256": "2454797103f5f53a580bda5347ebb983a76ad051802216cbd1c4df84ec747415",
+        "git_blob": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+      },
+      "first_line": 26,
+      "last_line": 98,
+      "start_byte": 1127,
+      "end_byte": 8295,
+      "literal": "/** Only the genuine NPC test enables this passive, exact original-call observer. */\n@Mixin(targets=\"com.huntersandgates.society.commerce.NpcAegisEscrow\",remap=false)\npublic abstract class NativeCoreEscrowObservationMixin {\n    @WrapMethod(method=\"tick\",require=1)\n    private static void huntersgates$observeTick(HunterEntity hunter,Operation<Void> original){\n        var call=NativeCoreCollectionObservation.begin(hunter);boolean returned=false;\n        try{original.call(hunter);returned=true;}\n        finally{NativeCoreCollectionObservation.end(call,returned);}\n    }\n    @WrapMethod(method=\"collectCore\",require=1)\n    private static boolean huntersgates$observeCollection(HunterEntity hunter,ItemEntity drop,Operation<Boolean> original){\n        var scope=NativeCoreCollectionObservation.enterCollect(hunter,drop);\n        try{boolean value=original.call(hunter,drop);NativeCoreCollectionObservation.result(\"returned\",value);return value;}\n        finally{NativeCoreCollectionObservation.leave(scope);}\n    }\n    @WrapOperation(method=\"tick\",at=@At(value=\"INVOKE\",target=\"Lcom/huntersandgates/society/commerce/NpcArtifactUse;eligible(Lnet/solocraft/entity/HunterEntity;)Z\"),require=1)\n    private static boolean huntersgates$eligible(HunterEntity hunter,Operation<Boolean> original){\n        boolean value=original.call(hunter);NativeCoreCollectionObservation.result(\"eligible\",value);return value;\n    }\n    @WrapOperation(method={\"tick\",\"collectCore\"},at=@At(value=\"INVOKE\",target=\"Lcom/huntersandgates/equipment/UniqueAegisLedger;discovery()Ljava/util/Optional;\"),require=2)\n    private static Optional<UniqueAegisLedger.Discovery> huntersgates$discovery(UniqueAegisLedger ledger,\n            Operation<Optional<UniqueAegisLedger.Discovery>> original){\n        var value=original.call(ledger);NativeCoreCollectionObservation.discovery(value.orElse(null));return value;\n    }\n    @WrapOperation(method={\"tick\",\"collectCore\"},at=@At(value=\"INVOKE\",target=\"Lcom/huntersandgates/equipment/UniqueAegisLedger;issued()Z\"),require=2)\n    private static boolean huntersgates$issued(UniqueAegisLedger ledger,Operation<Boolean> original){\n        boolean value=original.call(ledger);NativeCoreCollectionObservation.result(\"issued\",value);return value;\n    }\n    @WrapOperation(method={\"tick\",\"collectCore\"},at=@At(value=\"INVOKE\",target=\"Lcom/huntersandgates/society/SocietyServices;state(Lnet/minecraft/server/MinecraftServer;)Lcom/huntersandgates/society/SocietyServicesState;\"),require=2)\n    private static SocietyServicesState huntersgates$services(MinecraftServer server,Operation<SocietyServicesState> original){\n        var value=original.call(server);NativeCoreCollectionObservation.result(\"services_present\",value!=null);return value;\n    }\n    @WrapOperation(method={\"tick\",\"collectCore\"},at=@At(value=\"INVOKE\",target=\"Lcom/huntersandgates/society/SocietyServicesState;commerce()Lcom/huntersandgates/society/commerce/CommerceState;\"),require=2)\n    private static CommerceState huntersgates$commerce(SocietyServicesState services,Operation<CommerceState> original){\n        var value=original.call(services);NativeCoreCollectionObservation.commerce(value);return value;\n    }\n    @WrapOperation(method=\"tick\",at=@At(value=\"INVOKE\",target=\"Lcom/nexshey/huntersociety/presence/HunterPresenceManager;profileFor(Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lnet/minecraft/world/entity/Entity;)Lcom/nexshey/huntersociety/data/SocietyHunterProfile;\"),require=1)\n    private static SocietyHunterProfile huntersgates$profile(HunterSocietySavedData data,Entity entity,Operation<SocietyHunterProfile> original){\n        var value=original.call(data,entity);NativeCoreCollectionObservation.profile(value);return value;\n    }\n    @WrapOperation(method={\"tick\",\"collectCore\"},at=@At(value=\"INVOKE\",target=\"Lcom/huntersandgates/society/commerce/NpcAegisEscrow;identity(Lnet/minecraft/server/MinecraftServer;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lcom/huntersandgates/society/commerce/CommerceState$Owner;)Z\"),require=2)\n    private static boolean huntersgates$identity(MinecraftServer server,HunterSocietySavedData data,CommerceState.Owner owner,Operation<Boolean> original){\n        boolean value=original.call(server,data,owner);NativeCoreCollectionObservation.result(\"identity\",value);return value;\n    }\n    @WrapOperation(method=\"tick\",at=@At(value=\"INVOKE\",target=\"Ljava/util/stream/Stream;toList()Ljava/util/List;\",ordinal=0),require=1)\n    private static List<?> huntersgates$cores(Stream<?> stream,Operation<List<?>> original){\n        var value=original.call(stream);NativeCoreCollectionObservation.result(\"existing_authentic_cores\",value.size());return value;\n    }\n    @WrapOperation(method=\"tick\",at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/server/level/ServerLevel;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;\"),require=1)\n    private static List<Entity> huntersgates$query(ServerLevel level,Class<Entity> type,AABB bounds,Predicate<Entity> predicate,Operation<List<Entity>> original){\n        var value=original.call(level,type,bounds,predicate);NativeCoreCollectionObservation.query(bounds,value);return value;\n    }\n    @WrapOperation(method=\"tick\",at=@At(value=\"INVOKE\",target=\"Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;\"),require=2)\n    private static LivingEntity huntersgates$target(HunterEntity hunter,Operation<LivingEntity> original){\n        var value=original.call(hunter);NativeCoreCollectionObservation.target(value);return value;\n    }\n    @WrapOperation(method=\"tick\",at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/entity/LivingEntity;isAlive()Z\"),require=1)\n    private static boolean huntersgates$targetAlive(LivingEntity target,Operation<Boolean> original){\n        boolean value=original.call(target);NativeCoreCollectionObservation.targetAlive(target,value);return value;\n    }\n    @WrapOperation(method={\"tick\",\"collectCore\"},at=@At(value=\"INVOKE\",target=\"Lnet/solocraft/entity/HunterEntity;distanceToSqr(Lnet/minecraft/world/entity/Entity;)D\"),require=2)\n    private static double huntersgates$distance(HunterEntity hunter,Entity drop,Operation<Double> original){\n        double value=original.call(hunter,drop);NativeCoreCollectionObservation.result(\"distance_squared\",value);return value;\n    }\n    @WrapOperation(method={\"tick\",\"collectCore\"},at=@At(value=\"INVOKE\",target=\"Lnet/solocraft/entity/HunterEntity;hasLineOfSight(Lnet/minecraft/world/entity/Entity;)Z\"),require=2)\n    private static boolean huntersgates$lineOfSight(HunterEntity hunter,Entity drop,Operation<Boolean> original){\n        boolean value=original.call(hunter,drop);NativeCoreCollectionObservation.result(\"line_of_sight\",value);return value;\n    }\n    @WrapOperation(method=\"collectCore\",at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/entity/item/ItemEntity;hasPickUpDelay()Z\"),require=1)\n    private static boolean huntersgates$pickupDelay(ItemEntity drop,Operation<Boolean> original){\n        boolean value=original.call(drop);NativeCoreCollectionObservation.result(\"pickup_delay\",value);return value;\n    }\n}\n",
+      "literal_identity": {
+        "size_bytes": 7168,
+        "sha256": "1fab6b69eaca4a1298279601f27f799cc8a10b2106eaf83c69cbeaecfd30eb05",
+        "git_blob": "8f3395780305cea4efe80b9db4233b95055136fb"
+      }
+    },
+    {
+      "label": "Unchanged complete live-session item authority, player pickup guard and 20-tick dispatch",
+      "source": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      },
+      "first_line": 302,
+      "last_line": 345,
+      "start_byte": 20086,
+      "end_byte": 23364,
+      "literal": "    public static UUID npcCoreOwner(HunterEntity hunter,ItemEntity drop){\n        if(hunter==null||drop==null||!(hunter.level() instanceof ServerLevel level)||drop.level()!=level\n                ||!level.getServer().isSameThread()||drop.isRemoved()||!drop.isAlive()\n                ||level.getEntity(drop.getUUID())!=drop||!drop.getPersistentData().contains(NPC_DROP,Tag.TAG_COMPOUND))return null;\n        var discovery=UniqueAegisLedger.get(level.getServer()).discovery().orElse(null);\n        if(discovery==null||!authentic(discovery,discovery.finder(),drop.getItem()))return null;\n        var party=npcParty(hunter,discovery.instance());if(party==null)return null;\n        var proof=drop.getPersistentData().getCompound(NPC_DROP);\n        var expected=java.util.Map.of(\"original\",drop.getUUID(),\"finder\",party.finder(),\"body\",party.body(),\n            \"player\",party.player(),\"gate\",party.gate(),\"party\",party.party(),\"instance\",party.instance());\n        for(var entry:expected.entrySet())if(!proof.hasUUID(entry.getKey())||!entry.getValue().equals(proof.getUUID(entry.getKey())))return null;\n        return discovery.finder().equals(party.finder())?party.finder():null;\n    }\n    /**\n     * The witnessed, unissued NPC original belongs to its admitted helper.\n     * This is a live-session pickup refusal, not a new transferable reservation.\n     */\n    @SubscribeEvent(priority=EventPriority.NORMAL)\n    public static void originalNpcCorePickup(ItemEntityPickupEvent.Pre event){\n        if(event.getPlayer() instanceof ServerPlayer player\n                &&reservedNpcOriginal(player,event.getItemEntity()))event.setCanPickup(TriState.FALSE);\n    }\n    private static boolean reservedNpcOriginal(ServerPlayer player,ItemEntity drop){\n        if(!ModList.get().isLoaded(\"hunter_society\")||drop==null\n                ||!(drop.level() instanceof ServerLevel level)||player.level()!=level\n                ||!level.getServer().isSameThread()||drop.isRemoved()||!drop.isAlive()\n                ||level.getEntity(drop.getUUID())!=drop\n                ||!drop.getItem().is(ArtifactContent.AEGIS_CORE.get())||drop.getItem().getCount()!=1\n                ||!drop.getPersistentData().contains(NPC_DROP,Tag.TAG_COMPOUND))return false;\n        var ledger=UniqueAegisLedger.get(level.getServer());\n        if(!ledger.healthy()||ledger.issued())return false;\n        var discovery=ledger.discovery().orElse(null);\n        if(discovery==null||!authentic(discovery,discovery.finder(),drop.getItem()))return false;\n        var proof=drop.getPersistentData().getCompound(NPC_DROP);\n        if(!proof.hasUUID(\"body\")\n                ||!(level.getEntity(proof.getUUID(\"body\")) instanceof HunterEntity body))return false;\n        // The tag is only a lookup hint. Reuse every original item/body/party check,\n        // including the private admission witness and all seven current identities.\n        return discovery.finder().equals(npcCoreOwner(body,drop));\n    }\n    @SubscribeEvent public static void npcTick(EntityTickEvent.Post event){\n        if(event.getEntity() instanceof HunterEntity hunter&&!hunter.level().isClientSide&&hunter.tickCount%20==0\n                &&ModList.get().isLoaded(\"hunter_society\"))\n            com.huntersandgates.society.commerce.NpcAegisEscrow.tick(hunter);\n",
+      "literal_identity": {
+        "size_bytes": 3278,
+        "sha256": "1a504a40145525b7559a124b928259a143ccf4c7d243e1cafdf5225a6ca3f0ca",
+        "git_blob": "49d373da0294b180ceea784d2f762f6824f71ec7"
+      }
+    },
+    {
+      "label": "Unchanged normal-return counter meaning",
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "first_line": 140,
+      "last_line": 153,
+      "start_byte": 7519,
+      "end_byte": 8174,
+      "literal": "    private static void fact(Call call,String key,Object value){\n        String prefix=call.phase+(call.ownerDepth>0?\".owner.\":\".\");\n        if(call.ownerDepth>0&&!call.watchedOwner)return;\n        call.facts.put(prefix+key,value);\n        call.facts.put(\"last_recorded_native_call\",prefix+key);\n    }\n    public static void result(String key,Object value){observe(call->{\n        fact(call,key,value);\n        if(key.equals(\"returned\")&&call.phase.equals(\"collect\")){\n            call.watch.collectionReturns++;if(Boolean.TRUE.equals(value)){\n                call.watch.collectionTrue++;rememberOriginalCollection(call);\n            }\n        }\n    });}\n",
+      "literal_identity": {
+        "size_bytes": 655,
+        "sha256": "0dfa79dec4309466f833d7eea70af0f09581885290b65561925cbbccee81145e",
+        "git_blob": "87ca3f9a4d26b0ae190781110dbbfd03e0a4ba27"
+      }
+    },
+    {
+      "label": "Unchanged actual-target-only observation",
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "first_line": 171,
+      "last_line": 179,
+      "start_byte": 9322,
+      "end_byte": 9809,
+      "literal": "    public static void target(LivingEntity value){observe(call->{\n        call.lastReturnedTarget=value;\n        if(call.ownerDepth==0)NativeCoreDamageObservation.escrowTarget(call.watch,value);\n        fact(call,\"target\",value==null?\"none\":value.getUUID().toString());\n    });}\n    public static void targetAlive(LivingEntity value,boolean alive){observe(call->{\n        fact(call,\"target_alive\",alive);\n        if(alive&&call.ownerDepth==0)captureFirstLiveTarget(call,value);\n    });}\n",
+      "literal_identity": {
+        "size_bytes": 487,
+        "sha256": "dcddc5e800399b57a6aafb4bb61797e2688d58226c34fb38200f81e035691bd5",
+        "git_blob": "b2a22cb5c6d5997de77b04d9da6614541c3e61d5"
+      }
+    },
+    {
+      "label": "Unchanged collection entry and scope restoration",
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "first_line": 289,
+      "last_line": 309,
+      "start_byte": 17613,
+      "end_byte": 18789,
+      "literal": "    public static Scope enterCollect(HunterEntity body,ItemEntity drop){\n        try{\n            var call=current.get();if(call==null||body!=call.watch.body)return null;\n            var saved=new Scope(call,call.phase,call.ownerDepth,call.watchedOwner);\n            call.phase=\"collect\";fact(call,\"entered\",true);fact(call,\"drop_same_object\",drop==call.watch.drop);return saved;\n        }catch(Throwable unavailable){return null;}\n    }\n    public static Scope enterOwner(HunterEntity body,ItemEntity drop){\n        try{\n            var call=current.get();if(call==null||body!=call.watch.body)return null;\n            var saved=new Scope(call,call.phase,call.ownerDepth,call.watchedOwner);\n            call.ownerDepth++;call.watchedOwner=drop==call.watch.drop;\n            if(call.watchedOwner)fact(call,\"entered\",true);\n            return saved;\n        }catch(Throwable unavailable){return null;}\n    }\n    public static void leave(Scope saved){\n        if(saved==null)return;\n        try{saved.call.phase=saved.phase;saved.call.ownerDepth=saved.ownerDepth;saved.call.watchedOwner=saved.watchedOwner;}\n        catch(Throwable unavailable){saved.call.watch.errors++;}\n    }\n",
+      "literal_identity": {
+        "size_bytes": 1176,
+        "sha256": "bfb7ec778fe4dbd367ac31d4b44c68416e145de97ce6e8f228191043c018b7ac",
+        "git_blob": "4086ad8cee1af6ae105879f5f5e53377228083b6"
+      }
+    },
+    {
+      "label": "Unchanged collection report unknown-if-absent and bounds",
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "first_line": 324,
+      "last_line": 350,
+      "start_byte": 19599,
+      "end_byte": 21839,
+      "literal": "    public static void finish(Watch watch,String trigger){\n        if(watch==null)return;\n        try{\n            if(watch.reported)return;watch.reported=true;\n            reportFirstLiveTarget(watch,trigger);\n            NativeCoreDamageObservation.finish(watch,trigger);\n            finishPickupVerdicts(watch,trigger);\n            finishDropObservation(watch,trigger);\n            var row=new LinkedHashMap<String,Object>();row.put(\"schema\",1);row.put(\"status\",\"diagnostic_only\");\n            row.put(\"trigger\",trigger);row.put(\"original_body\",watch.body.getUUID().toString());\n            row.put(\"original_drop\",watch.drop.getUUID().toString());row.put(\"expected_party\",watch.party);\n            row.put(\"armed_at_existing_fixture_tick\",watch.armedAtExistingFixtureTick);\n            row.put(\"native_tick_calls\",watch.calls);row.put(\"same_uuid_other_body_calls\",watch.otherObjectCalls);\n            row.put(\"observed_collection_returns\",watch.collectionReturns);\n            row.put(\"observed_collection_true_returns\",watch.collectionTrue);\n            row.put(\"capture_limit\",MAX_CALLS);row.put(\"uncaptured_calls\",watch.droppedCalls);\n            row.put(\"observation_errors\",watch.errors);\n            row.put(\"semantics\",\"First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.\");\n            row.put(\"first\",watch.first==null?Map.of():watch.first);row.put(\"last\",watch.last==null?Map.of():watch.last);\n            String json=new GsonBuilder().setPrettyPrinting().create().toJson(row);\n            if(json.getBytes(StandardCharsets.UTF_8).length>8192||json.lines().anyMatch(line->line.length()>512)){\n                LogUtils.getLogger().warn(\"HG_NPC_CORE_COLLECTION_UNAVAILABLE payload_bound\");return;\n            }\n            LogUtils.getLogger().info(\"HG_NPC_CORE_COLLECTION {}\",json);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_NPC_CORE_COLLECTION_UNAVAILABLE observation_failed\");}catch(Throwable ignored){}\n        }finally{close(watch);}\n",
+      "literal_identity": {
+        "size_bytes": 2240,
+        "sha256": "1270b87fe8c02f8f8f598d07d627964ca1399a8533463049208fb951819a5f6c",
+        "git_blob": "96e3376511cc00439a041996b3dfb5ff19584976"
+      }
+    },
+    {
+      "label": "Written local-ground versus later canonical idle work contract",
+      "source": {
+        "size_bytes": 15326,
+        "sha256": "811a87a0ea9c13f14af1adcac0a6dc44c001b649b48117b708cd4c9b617c5c1a",
+        "git_blob": "06a8ee1122f4a5d49fdee4687b5714e27f70edfe"
+      },
+      "first_line": 11,
+      "last_line": 25,
+      "start_byte": 2221,
+      "end_byte": 6044,
+      "literal": "The NPC route follows a party that Hunter Society has already admitted through its public gate flow. It verifies the actual surviving player participant, the original generated God gate and instance, the gate's committed party roster, the player's native helper roster, and the exact native helper body/profile pair. An NPC profile, copied helper tag, simulated offscreen raid, or arbitrary body is insufficient. The addon does not insert NPCs into the native instance participant list, create entry permission, change a Hunter's family, or grant the player-only System or God qualification.\n\nThe original gate may unload normally while that live raid continues. At the native `spawnRaidHelpers` completion boundary, after the actual helper rows are committed, a private in-memory witness binds the exact body object and UUID, actual player object, profile, party, gate and instance. Creation requires the original generated, occupied, bound gate to be loaded and agree with all current native records. Subsequent checks still require the actual live native session, profile, helper rows and player participant. If the gate is loaded, contradictory binding, party or roster revokes the witness rather than falling back to old data. Explicit gate removal, body removal, player departure or logout ends eligibility; copied tags and replacement body objects cannot inherit it. This is session-only authority, with no new persisted party registry, production chunk ticket, access grant or reconnect continuity claim.\n\nThe same original boss room, active encounter, tracked mob, marker and automatic God ore-allocation receipt used by player discovery are required. An actual NPC-attributed death and drops event produces the one original core through the existing world-unique discovery ledger. Native God protection remains authoritative. In the pinned native runtime, NPC melee can exploit the genuine Divine Altar vulnerability window; it receives no player-only Divine Blade exception.\n\nThe original core's physical ItemEntity records its own identity and the witnessed helper party. Only that helper can collect it locally after the normal pickup delay while the same native party proof is still valid. Collection removes that physical original and moves its exact stack into the existing native Society escrow. A copied item entity or missing original helper record fails closed.\n\n## Restoration, use and resale\n\nProcurement and restoration wait for the returning NPC's canonical native presence and ordinary idle work eligibility. The owner can fund an existing Aegis Frame auction through the normal native wallet and settlement service. No frame, material, gold, payment, or reward stock is generated by this route. The funded bid is recorded alongside the sole core until the same frame lot arrives.\n\nRestoration consumes the authentic original core and the owned original frame together. The frame's existing lot becomes the sole Eternal Aegis lot, using the same world identity and issuance record as player restoration. The NPC's actual defensive-use decision rotates the bearer token, applies the native finite ward, and retains the world cooldown.\n\nThe existing resale preference still waits for seven native Society simulation cycles of ownership. A used Aegis may leave its necklace selection for that sale only when its loaded owner is idle, has no combat target or active absorption, has held the selection for at least 200 game ticks, and owns another actual usable necklace. That replacement remains its original stored lot. The initial relic reserve retains the funded frame cost; later resale retains the actual relic purchase price. Listing, settlement and claim rotate custody without shortening cooldown or reviving stale bearer tokens. An owner with no eligible replacement keeps the selected relic.\n",
+      "literal_identity": {
+        "size_bytes": 3823,
+        "sha256": "8296bbacc2941dc4503df147e4ae227573b779920701fae1536429ab0b7709f8",
+        "git_blob": "c16b5c2af84ae29dc98db032bf0269158e746f04"
+      }
+    }
+  ],
+  "saved_actual_bundle": {
+    "size_bytes": 81454,
+    "sha256": "56fb4fec7e02730bf6d82b2131a06e56bbd0b0662b706ce2701d01e2fbd1ee01",
+    "git_blob": "da204b7c916f08fdcdca5d79deb3ad6b02e1a169"
+  },
+  "original_record_literals": [
+    {
+      "marker": "HG_NPC_CORE_DROP",
+      "first_line": 2313,
+      "last_line": 2364,
+      "literal_identity": {
+        "size_bytes": 3115,
+        "sha256": "ade9293d437012122a6726d44eff50487d49e2bc419e42605a3ee82d29d84b08",
+        "git_blob": "86de33ef3330d6b13d6c7f5a293b1f9715bf4758"
+      },
+      "json_identity": {
+        "size_bytes": 1513,
+        "sha256": "759e2ee734b071088226d03c442d343265edef920152f4cd5ae0bc6c58e6e19b",
+        "git_blob": "6a8fbea1f007dbd64ef7006a51a7d6e201ee8f3f"
+      },
+      "parsed_json_equals_retained_value": true
+    },
+    {
+      "marker": "HG_NPC_CORE_COLLECTION",
+      "first_line": 2365,
+      "last_line": 2524,
+      "literal_identity": {
+        "size_bytes": 10415,
+        "sha256": "cc7e4f6faf7fd152ffcd596b39d8b61c86b999322fee0721118a52d186b7361b",
+        "git_blob": "3b5d6092711528faac296e9895d29413269962aa"
+      },
+      "json_identity": {
+        "size_bytes": 5675,
+        "sha256": "7df93cbbe7d5f5663d48426a4bd9b639ec10626e7d6703515f453d1e4a42d706",
+        "git_blob": "133173baf63e51a56f0fc7fdb57f4fd2abecfe32"
+      },
+      "parsed_json_equals_retained_value": true
+    },
+    {
+      "marker": "HG_NPC_PHASE0_TERMINAL",
+      "first_line": 2525,
+      "last_line": 2593,
+      "literal_identity": {
+        "size_bytes": 4197,
+        "sha256": "11bd4d9b004c9e810e60552d1a28d46656d51bfb59bf72d41963a066bf8a92cd",
+        "git_blob": "c62cd76271d427c1eb2afdb55688ff698706d6d3"
+      },
+      "json_identity": {
+        "size_bytes": 2078,
+        "sha256": "c8368e3f8d8dea97da8c8fc96565f6fcfe7c516c70b628895cfb67048fb15170",
+        "git_blob": "126ba7ea7885c466033cd03ef8f6c82d577b205e"
+      },
+      "parsed_json_equals_retained_value": true
+    }
+  ],
+  "source_manifest": {
+    "size_bytes": 3955,
+    "sha256": "c61aa44e916bbdc184e4d41b10de05f02ef8d151e6e32c104226827fca4a60a8",
+    "git_blob": "70fa29f5e62f4a55d1db91d2d97df51357d8050d"
+  },
+  "source_map": {
+    "size_bytes": 413,
+    "sha256": "e1516197f2f4ffd93c6f21990a66f55b4a768e15eb1dc61bd45428893568c419",
+    "git_blob": "c5b91091ea6c3c24f320facf2b5ccc0e66c66b14"
+  },
+  "patch": {
+    "size_bytes": 3795,
+    "sha256": "e0d04f84183881605d6ae9f8b8289397cc7e7d1db4103f069c64c100780d1c16",
+    "git_blob": "6108e0abfc351ced05a7ce8d28ac312660478413"
+  },
+  "indexed_derivation": {
+    "size_bytes": 3855,
+    "sha256": "ea38d07fac1b13201794ba6817ff37c37d113e02475fd8d76daca2866e2b3eba",
+    "git_blob": "3268c0505be42c1080b590186d12a3af500d6793"
+  },
+  "independent_checker": {
+    "size_bytes": 15568,
+    "sha256": "dcb03384feb82e38a3bd138b160a2626ad37fb5ac557e77a3ca0610e28fda343",
+    "git_blob": "a893fd522228831598f430d641af115201659a9c"
+  },
+  "independent_proof": {
+    "size_bytes": 14131,
+    "sha256": "b5d02638b65eeda47d018fa6871794ae8e359f719043ceecdf52eee51ca9553b",
+    "git_blob": "08fbf1a940a53b288a9279fec4bce7d0beff4b26"
+  },
+  "limitations": [
+    "Collection counter measures observed normal original returns, not a distinct entry counter; exceptional or unretained middle invocation absence is not inferred.",
+    "Actual first/latest maps stop at tick.target_alive before original distance, delay, LOS or collection predicates; no post-delay local opportunity or changed-source pass is established.",
+    "Source-expression counts and old actual-project observer descriptors support the narrow annotation adaptation; Java compile and hosted Mixin application remain pending.",
+    "The two-file map contains no fixture, helper, pickup guard, verifier, config, timing or actor changes; the future concrete commit must be independently composed and checked.",
+    "No original log/artifact/ZIP request, native/runtime execution, source mutation, ref or launch."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "five_observer_error_counter_additions_only",
+  "before": {
+    "size_bytes": 35553,
+    "sha256": "96d2e353a91f7386a1843b7045f5a46a3ada3a926de05bce4915a283e82313b0",
+    "git_blob": "38b69e6442b786399c818ab7f60f1813d833972e"
+  },
+  "after": {
+    "size_bytes": 35661,
+    "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+    "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+  },
+  "edits": [
+    {
+      "index": 14221,
+      "before": "}catch(Throwable unavailable){\n            try{",
+      "after": "}catch(Throwable unavailable){\n            observationError();\n            try{",
+      "method": "public static OldCall beginOld"
+    },
+    {
+      "index": 16798,
+      "before": "}catch(Throwable ignored){return null;}",
+      "after": "}catch(Throwable ignored){observationError();return null;}",
+      "method": "public static Request request("
+    },
+    {
+      "index": 17255,
+      "before": "catch(Throwable ignored){return null;}",
+      "after": "catch(Throwable ignored){observationError();return null;}",
+      "method": "public static Request tickingRequest"
+    },
+    {
+      "index": 21785,
+      "before": "}catch(Throwable ignored){return null;}",
+      "after": "}catch(Throwable ignored){observationError();return null;}",
+      "method": "public static Join beginJoin"
+    },
+    {
+      "index": 23024,
+      "before": "}catch(Throwable ignored){return null;}",
+      "after": "}catch(Throwable ignored){observationError();return null;}",
+      "method": "public static Run beginRun"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "scope": "Only observer-owned catch paths count their errors. All original wrappers/calls/results/exceptions, fixtures, limits and every other source file remain exact."
+}

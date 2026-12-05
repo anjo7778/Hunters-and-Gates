@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "base_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "base_workflow": {
+    "size_bytes": 8933,
+    "sha256": "e08a842ffbcd7ba5fc9ef96e05faa5fe7441c0dfd36ae3337f24d0d6eb4cc679",
+    "git_blob": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+  },
+  "candidate_workflow": {
+    "size_bytes": 8939,
+    "sha256": "1d30a6c6f2953cd5106e058ea939edbd504a9d25937f0a6842c31e07d70c99ce",
+    "git_blob": "7028bcf94a9869d4038f13aae814b3bf8a55917a"
+  },
+  "edits": [
+    {
+      "index": 0,
+      "before": "name: Phase 6 Windows NPC original core pickup custody",
+      "after": "name: Phase 6 Windows NPC local original core collection"
+    },
+    {
+      "index": 86,
+      "before": "diagnostic/phase6-windows-npc-pickup-custody-20261205",
+      "after": "diagnostic/phase6-windows-npc-local-collection-20261205"
+    },
+    {
+      "index": 191,
+      "before": "group: phase6-windows-npc-pickup-custody-${{ github.ref }}",
+      "after": "group: phase6-windows-npc-local-collection-${{ github.ref }}"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "complete_jobs_block": {
+    "size_bytes": 8658,
+    "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+    "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+  },
+  "complete_job_preserved": true,
+  "job_steps": 13,
+  "scope": "Only workflow name, new push branch, and noncancelling concurrency-group labels change. Every original job byte including jobs header is preserved."
+}

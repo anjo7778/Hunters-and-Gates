@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kind": "independent_concrete_modern_d216_complete_tree_peer",
+  "verdict": "clear_for_reviewed_diagnostic_tree_only",
+  "candidate_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "candidate_tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "source_base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_base_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "full_plan": {
+    "size_bytes": 3282925,
+    "sha256": "7f01a21e1b248aaf627224a114f9e4513e150a82e6c223065fec89c4f07b6d1a",
+    "git_blob": "f494dee3db2bc3f77d910ac9838a135ca8d8d2ab"
+  },
+  "proof": {
+    "size_bytes": 5306,
+    "sha256": "80db99e793f35fea01e71d938d2a516ee284704cff5461c5210b2f95d0059cce",
+    "git_blob": "0f392960a37fbe8c645003a964e6a26cc0ea6563"
+  },
+  "checker": {
+    "size_bytes": 5904,
+    "sha256": "ec9d4146deb7995972801730a7b0681f3303bd6c1194842d513f81de69e56e5b",
+    "git_blob": "f8999258e53c0bfe4fbc27d20bb9cc1a27d62a4c"
+  },
+  "hash_utility_git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "verified": {
+    "fresh_actual_commit_metadata": true,
+    "fresh_complete_recursive_api_trees": true,
+    "all_plan_and_actual_leaf_tuples": true,
+    "all_directory_hashes_reencoded": true,
+    "root_hashes_reencoded": true,
+    "base_leaves": 7504,
+    "candidate_leaves": 7514,
+    "base_directories_including_root": 941,
+    "candidate_directories_including_root": 941,
+    "preserved_prior_leaves": 7501,
+    "replacements": 3,
+    "additions": 10,
+    "removals": 0,
+    "all_2654_production_main_leaves_unchanged": true,
+    "all_19_original_workflows_unchanged": true,
+    "all_124_client_test_leaves_unchanged": true,
+    "all_2910_evidence_leaves_unchanged": true
+  },
+  "exact_changes": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3eb0f69db23be0e835abec913ba980749c06288"
+    },
+    {
+      "path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a47148f4ed632f888073a31084cc15a34b665c95"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a85d43f11c7764df1ce7928853642e9e7525246"
+    }
+  ],
+  "source_manifest_git_blob": "d3f6f44f6472a65b88c654c888c4f574d7062c2f",
+  "source_map_git_blob": "c78c3614329be73f4fa80ae041dd217a09ea0ae2",
+  "final_helper_git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2",
+  "workflow_git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538",
+  "complete_job_scope": "Original canonical84b native-modern job; two runtime-only diagnostic opt-ins and standalone header, no other job changes.",
+  "independent_source_peers": [
+    "7bf527673d2d841eefb38fe859a2681747fa15b8",
+    "5f4930850ee372d1f001efbf0d7e30615188c2e3"
+  ],
+  "complete_job_peer": "167cb81473eef521a646eef4b41928937bfc839a",
+  "limits": [
+    "Tree/source review does not establish compilation, mappings, Mixin application, native diagnostic reproduction or acceptance.",
+    "The source role is the original tested D285 tree, not any recovery-helper source branch.",
+    "No original endpoint, native/JVM execution, ref or launch action performed.",
+    "Large transient plan/tree copies were discarded after the independently verified proof was saved."
+  ]
+}

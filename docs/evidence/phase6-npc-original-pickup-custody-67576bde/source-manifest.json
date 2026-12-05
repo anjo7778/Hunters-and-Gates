@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "npc_original_pickup_guard_and_passive_final_verdict_manifest",
+  "base_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "base_tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "candidate_commit": null,
+  "ready": false,
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "action": "replace",
+      "baseline": {
+        "size_bytes": 22626,
+        "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+        "git_blob": "5417125541833abf18c2217062576a75a232580b"
+      },
+      "candidate": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      },
+      "edits": 2
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "action": "replace",
+      "baseline": {
+        "size_bytes": 33630,
+        "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+        "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+      },
+      "candidate": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "edits": 6
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "action": "replace",
+      "baseline": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      },
+      "candidate": {
+        "size_bytes": 1435,
+        "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+        "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8"
+      },
+      "edits": 1
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "action": "replace",
+      "baseline": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      },
+      "candidate": {
+        "size_bytes": 415,
+        "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+        "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8"
+      },
+      "edits": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "action": "add",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 1248,
+        "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+        "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+      },
+      "edits": 1
+    }
+  ],
+  "production_scope": "Only authenticated live-session original NPC core pickup denial at public Pre.FALSE; existing original methods and NPC collection guards remain unchanged.",
+  "diagnostic_scope": "Only genuine NPC + existing damage-observation opt-in; record actual EventHooks RETURN after event dispatch, exact original item/player, first post-delay FALSE and later original collect true, or explicit none. No induced attempts, new waits or actor mutations.",
+  "known_limits": [
+    "Session-loss physical policy remains unspecified; no fallback classifier.",
+    "No actual compile/Mixin application or native efficacy observed.",
+    "An absent denial is not verified negative coverage.",
+    "No original endpoint, ref or runtime action."
+  ]
+}

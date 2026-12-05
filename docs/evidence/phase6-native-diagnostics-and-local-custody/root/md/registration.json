@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-05 04:27:05 UTC",
+  "commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "branch": "diagnostic/phase6-native-async-readiness-observation-20261205",
+  "workflow": ".github/workflows/phase6-native-async-readiness-observation.yml",
+  "event": "push",
+  "attempt": 1,
+  "run_id": 47478037348,
+  "job_id": 145542068938,
+  "job_name": "native-modern",
+  "observed_status": "in_progress",
+  "observed_conclusion": null,
+  "contract": "892ef912b766d90a5d970a223418549f259ec770",
+  "launch_readback": "508565355a8a09c2b3f5620ec182166e71cd16e7",
+  "owner": "/root",
+  "original_log_maximum": 1,
+  "original_log_requests": 0,
+  "original_zip_budget": 0
+}

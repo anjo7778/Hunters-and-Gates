@@ -1,0 +1,258 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+index 06401be..9c03297 100644
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -160,7 +160,8 @@
+         long railPreparationEvents;
+         RailPreparedWindow railPreparedWindow;
+         final ArrayDeque<Map<String,Object>> railPreparationHistory=new ArrayDeque<>();
+-        FerryPreparation ferryPreparation;
++        FerryPreparation ferryPreparation;
++        FerryVisitScan ferryVisitScan;
+         int ferryPreparationSequence;
+         long ferryPreparationEvents;
+         final ArrayDeque<Map<String,Object>> ferryPreparationHistory=new ArrayDeque<>();
+@@ -203,12 +204,40 @@
+         Vec3 from,goal;
+         long plannedAt;
+         RailSupport recovery,support;
+-        boolean pathReleased,held,heldRecorded,closed,released,entering,recentering;
++        boolean pathReleased,held,heldRecorded,closed,openingObserved,released,entering,recentering;
+         FerryPreparation(int sequence,Ride ride,int leg,net.minecraft.client.player.LocalPlayer player,net.minecraft.client.multiplayer.ClientLevel level,Door door){
+             this.sequence=sequence;this.ticket=ride.ticket;this.journey=ride.name;this.leg=leg;this.player=player;this.level=level;this.door=door;
+         }
+     }
+-    private record RailBoardingObservation(NativeTimetableObservation.Reading reading,
++    /** A non-open native door observation is preparation evidence, never boarding permission. */
++    private record FerryVisitCandidate(Door door,double multiplier) {}
++    private static final class FerryVisitScan {
++        final net.minecraft.client.player.LocalPlayer player;
++        final net.minecraft.client.multiplayer.ClientLevel level;
++        final UUID ticket;
++        final String journey;
++        final int leg,preparation;
++        final Door expected;
++        final Thread thread=Thread.currentThread();
++        boolean collecting=true;
++        FerryVisitCandidate current,nearestClosed;
++        FerryVisitScan(Ride ride,Leg leg,net.minecraft.client.player.LocalPlayer player,
++                net.minecraft.client.multiplayer.ClientLevel level,FerryPreparation prepared){
++            this.player=player;this.level=level;this.ticket=ride.ticket;this.journey=ride.name;
++            this.leg=ride.legs.indexOf(leg)+1;this.preparation=prepared==null?0:prepared.sequence;
++            this.expected=prepared==null?null:prepared.door;
++        }
++        void accept(FerryVisitCandidate candidate){
++            if(!collecting||Thread.currentThread()!=thread)return;
++            if(sameRailDoor(expected,candidate.door))current=candidate;
++            if(candidate.multiplier<=0){
++                int distance=nearestClosed==null?-1:Double.compare(candidate.door.distance,nearestClosed.door.distance);
++                if(nearestClosed==null||distance<0||distance==0&&candidate.door.vehicle<nearestClosed.door.vehicle)
++                    nearestClosed=candidate;
++            }
++        }
++    }
++    private record RailBoardingObservation(NativeTimetableObservation.Reading reading,
+             Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient){}
+     private record EndpointRequest(ServerLevel level,ChunkPos position,UUID owner,
+             CompletableFuture<ChunkResult<ChunkAccess>> future,long tick,long started){}
+@@ -493,7 +522,8 @@
+     void abandonEndpointExploration(){
+         stopWalking();
+         for(var ride:List.of(train,returnTrain,metro,flight,charter,ferry,returnFerry))
+-            for(var leg:ride.legs){leg.railPreparedWindow=null;leg.ferryPreparation=null;}
++            for(var leg:ride.legs){leg.railPreparedWindow=null;leg.ferryPreparation=null;
++                if(leg.ferryVisitScan!=null)leg.ferryVisitScan.collecting=false;leg.ferryVisitScan=null;}
+         var server=mc.getSingleplayerServer();
+         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
+     }
+@@ -533,7 +563,9 @@
+         boolean diagnostic=leg.diagnosticAt==0||now-leg.diagnosticAt>=BOARDING_DECISION_NANOS;
+         List<Map<String,Object>> fleetFacts=new ArrayList<>(),doorFacts=new ArrayList<>();
+         int[] counts=new int[6];
+-        List<Door> doors=new ArrayList<>();
++        List<Door> doors=new ArrayList<>();
++        FerryVisitScan ferryScan=ferry?new FerryVisitScan(ride,leg,mc.player,mc.level,leg.ferryPreparation):null;
++        if(ferry)leg.ferryVisitScan=ferryScan;
+         for(VehicleExtension vehicle:MinecraftClientData.getInstance().vehicles){
+             var extra=vehicle.vehicleExtraData;
+             counts[0]++;
+@@ -582,7 +614,11 @@
+                 });
+             }
+         }
+-        Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
++        if(ferry){
++            ferryScan.collecting=false;leg.ferryVisitScan=null;
++            reconcileFerryVisit(ride,leg,doors,ferryScan);
++        }
++        Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
+         if(ferry){
+             var prepared=leg.ferryPreparation;
+             if(ferryContextMatches(ride,leg,prepared)&&prepared.support!=null&&!prepared.released)
+@@ -635,9 +671,17 @@
+                 }
+                 return false;
+             }
+-            if(ferry){
+-                var prepared=leg.ferryPreparation;
+-                if(prepared!=null&&prepared.released)resetFerryPreparation(ride,leg,"eligible_open_door_lost");
++            if(ferry){
++                var prepared=leg.ferryPreparation;
++                FerryVisitCandidate approach=null;
++                if(ferryVisitScanMatches(ride,leg,ferryScan))
++                    approach=prepared==null?ferryScan.nearestClosed:
++                            ferryScan.preparation==prepared.sequence?ferryScan.current:null;
++                if(approach!=null){
++                    guideFerryPreparation(ride,leg,approach.door,false,approach.multiplier<=0?approach.multiplier:null);
++                    return false;
++                }
++                if(prepared!=null&&prepared.released)resetFerryPreparation(ride,leg,"eligible_open_door_lost");
+                 else if(prepared!=null&&prepared.support==null){resetFerryPath(prepared);prepared.recovery=null;}
+                 mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
+                 return false;
+@@ -696,7 +740,10 @@
+     }
+     private void resetFerryPreparation(Ride ride,Leg leg,String reason){
+         var prepared=leg.ferryPreparation;leg.ferryPreparation=null;
+-        if(prepared!=null)recordFerryPreparation(ride,leg,prepared,reason,null);
++        if(prepared!=null){
++            mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);
++            recordFerryPreparation(ride,leg,prepared,reason,null);
++        }
+     }
+     private static void resetFerryPath(FerryPreparation prepared){
+         prepared.path=List.of();prepared.point=0;prepared.from=null;prepared.plannedAt=0;prepared.pathReleased=false;
+@@ -718,7 +765,7 @@
+         }
+         mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
+         if(!atAirDoorPad(prepared.door.target)){
+-            prepared.held=false;prepared.closed=false;
++            prepared.held=false;
+             if(!ferryRecenteringGoalValid(prepared)){
+                 resetFerryPreparation(ride,leg,"entry_pad_or_goal_invalidated");return false;
+             }
+@@ -756,15 +803,65 @@
+                 &&BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,goal,mc.player.getBbWidth(),mc.player.getBbHeight())
+                 &&mc.level.getBlockState(BlockPos.containing(goal.add(0,-1e-5,0))).getBlock() instanceof org.mtr.block.PlatformHelper;
+     }
+-    private void observePreparedFerryClosure(Ride ride,Leg leg,VehicleExtension vehicle){
+-        var prepared=leg.ferryPreparation;
+-        if(!ferryContextMatches(ride,leg,prepared)||!prepared.held||prepared.closed||prepared.released
+-                ||vehicle.getId()!=prepared.door.vehicle)return;
+-        double multiplier=vehicle.vehicleExtraData.getDoorMultiplier();
+-        if(multiplier<=0){
+-            prepared.closed=true;recordFerryPreparation(ride,leg,prepared,"positive_same_vehicle_closure",multiplier);
+-        }
+-    }
++    /** Called by the unchanged non-open branch; no candidate is added to its eligible-door list. */
++    private void observePreparedFerryClosure(Ride ride,Leg leg,VehicleExtension vehicle){
++        var scan=leg.ferryVisitScan;
++        if(!ferryVisitScanMatches(ride,leg,scan)||!scan.collecting||Thread.currentThread()!=scan.thread)return;
++        var extra=vehicle.vehicleExtraData;
++        if(extra.getThisPlatformId()!=leg.originPlatform||extra.getNextPlatformId()!=leg.destinationPlatform
++                ||extra.getThisRouteId()!=leg.nativeRoute&&extra.getNextRouteId()!=leg.nativeRoute
++                ||vehicle.isMoving()||ride.charter&&vehicle.getId()!=ride.charterAircraft)return;
++        double multiplier=extra.getDoorMultiplier();
++        var cars=vehicle.getVehicleCarsAndPositions();
++        for(int index=0;index<cars.size();index++){
++            var pair=cars.get(index);var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
++            for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
++                poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}
++            var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);
++            final int car=index;
++            CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),pair.left().getVehicleId(),resource->{
++                if(!scan.collecting||Thread.currentThread()!=scan.thread||!ferryVisitScanMatches(ride,leg,scan))return;
++                var model=resource.left();if(!model.getId().equals(pair.left().getVehicleId()))return;
++                var cache=model.getCachedVehicleResource(car,cars.size());if(cache==null)return;
++                for(AABB box:cache.doorways){
++                    Vec3 local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);
++                    Vec3 target=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
++                    double distance=mc.player.position().distanceToSqr(target);
++                    if(distance<=64*64&&Math.abs(target.y-mc.player.getY())<=2
++                            &&RenderVehicleHelper.canOpenDoors(box,pose,ignored->{}))
++                        scan.accept(new FerryVisitCandidate(new Door(vehicle.getId(),model.getId(),car,box,target,distance),multiplier));
++                }
++            });
++        }
++    }
++    private boolean ferryVisitScanMatches(Ride ride,Leg leg,FerryVisitScan scan){
++        return scan!=null&&scan.player==mc.player&&scan.level==mc.level&&scan.ticket!=null&&scan.ticket.equals(ride.ticket)
++                &&scan.journey.equals(ride.name)&&scan.leg==ride.legs.indexOf(leg)+1;
++    }
++    private void recordFerryVisitClosure(Ride ride,Leg leg,FerryPreparation prepared,double multiplier){
++        if(!ferryContextMatches(ride,leg,prepared)||prepared.closed||prepared.released||multiplier>0)return;
++        prepared.closed=true;recordFerryPreparation(ride,leg,prepared,"positive_same_vehicle_closure",multiplier);
++    }
++    /** A preparation belongs to this stopped origin visit, not a later rotation of its native ID. */
++    private void reconcileFerryVisit(Ride ride,Leg leg,List<Door> doors,FerryVisitScan scan){
++        var prepared=leg.ferryPreparation;if(prepared==null)return;
++        if(!ferryContextMatches(ride,leg,prepared)||!ferryVisitScanMatches(ride,leg,scan)||scan.preparation!=prepared.sequence){
++            resetFerryPreparation(ride,leg,"current_visit_context_invalidated");return;
++        }
++        boolean eligible=doors.stream().anyMatch(door->sameRailDoor(prepared.door,door));
++        if(!eligible&&scan.current==null){
++            resetFerryPreparation(ride,leg,"current_origin_visit_not_revalidated");return;
++        }
++        if(prepared.openingObserved&&!eligible){
++            resetFerryPreparation(ride,leg,"current_eligible_opening_ended");return;
++        }
++        if(scan.current!=null&&scan.current.multiplier<=0)
++            recordFerryVisitClosure(ride,leg,prepared,scan.current.multiplier);
++        if(eligible&&prepared.closed&&!prepared.openingObserved){
++            prepared.openingObserved=true;
++            recordFerryPreparation(ride,leg,prepared,"actual_current_visit_opening_observed",null);
++        }
++    }
+     private boolean releaseFerryEntry(Ride ride,Leg leg,FerryPreparation prepared){
+         mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(false);
+         if(!prepared.entering){
+@@ -777,18 +874,24 @@
+                 &&new Vec3(mc.player.getX(),prepared.door.target.y,mc.player.getZ()).distanceToSqr(prepared.door.target)<=1.8*1.8)return true;
+         resetFerryPreparation(ride,leg,"entry_pad_or_posture_invalidated");return false;
+     }
+-    private boolean guideFerryPreparation(Ride ride,Leg leg,Door door){
++    private boolean guideFerryPreparation(Ride ride,Leg leg,Door door){
++        return guideFerryPreparation(ride,leg,door,true,null);
++    }
++    private boolean guideFerryPreparation(Ride ride,Leg leg,Door door,boolean currentEligible,Double closedMultiplier){
+         var prepared=leg.ferryPreparation;
+         if(!ferryContextMatches(ride,leg,prepared)||!sameRailDoor(prepared.door,door)){
+             resetFerryPreparation(ride,leg,"selected_door_or_context_changed");
+             prepared=new FerryPreparation(++leg.ferryPreparationSequence,ride,ride.legs.indexOf(leg)+1,mc.player,mc.level,door);
+             leg.ferryPreparation=prepared;
+         }
+-        // This caller has just passed the original complete open-door selector.
+-        // A released authorization is local to this exact actor/ticket/leg/door.
+-        if(prepared.released)return releaseFerryEntry(ride,leg,prepared);
+-        if(prepared.support!=null){
+-            if(!prepared.held||!prepared.closed)return false;
++        if(closedMultiplier!=null&&closedMultiplier<=0)recordFerryVisitClosure(ride,leg,prepared,closedMultiplier);
++        // Only the original three-argument caller has passed the complete open-door selector.
++        // The non-open visit branch may approach support, but cannot release or enter.
++        if(prepared.released&&!currentEligible)return false;
++        if(prepared.released)return releaseFerryEntry(ride,leg,prepared);
++        if(prepared.support!=null){
++            if(!currentEligible||!prepared.openingObserved)return false;
++            if(!prepared.held||!prepared.closed)return false;
+             prepared.released=true;recordFerryPreparation(ride,leg,prepared,"fresh_same_door_revalidated",null);
+             return releaseFerryEntry(ride,leg,prepared);
+         }
+@@ -885,7 +988,8 @@
+         facts.put("native_route",Long.toString(leg.nativeRoute));facts.put("origin_platform",Long.toString(leg.originPlatform));
+         facts.put("native_door_box",List.of(prepared.door.box.minX,prepared.door.box.minY,prepared.door.box.minZ,prepared.door.box.maxX,prepared.door.box.maxY,prepared.door.box.maxZ));
+         facts.put("world_target",point(prepared.door.target));if(prepared.goal!=null)facts.put("platform_goal",point(prepared.goal));
+-        facts.put("crouched_hold_observed",prepared.held);facts.put("positive_closure_observed",prepared.closed);
++        facts.put("crouched_hold_observed",prepared.held);facts.put("positive_closure_observed",prepared.closed);
++        facts.put("current_visit_opening_observed",prepared.openingObserved);
+         facts.put("retained_prepared_support",prepared.support!=null);
+         facts.put("fresh_window_released",prepared.released);facts.put("actual_standing_release",prepared.entering);
+         if(multiplier!=null)facts.put("observed_door_multiplier",multiplier);
+@@ -899,7 +1003,7 @@
+         h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_fresh_ferry_window",Map.of(
+                 "schema",1,"history_limit",8,"events_total",leg.ferryPreparationEvents,"events_omitted",Math.max(0,leg.ferryPreparationEvents-8),
+                 "history",List.copyOf(leg.ferryPreparationHistory),
+-                "scope","Last eight FERRY-only preparation transitions; real full support, actual crouch, same-vehicle closure and fresh exact-door selection. Local attachment is not authority admission; native clocks, timers, guards and deadlines are unchanged."));
++                "scope","Last eight FERRY-only preparation transitions; actual same-stop closed/open visit evidence is separate from full support and posture. Non-open candidates only guide supported approach; entry requires the unchanged current eligible-door list. Local attachment is not authority admission; native clocks, timers, guards and deadlines are unchanged."));
+         if(leg.ferryPreparationEvents<=8)LOG.info("HG_FERRY_FRESH_OPENING {}",new com.google.gson.Gson().toJson(safe));
+     }
+     /** Native client entry can precede its ordinary position packet. Finish a

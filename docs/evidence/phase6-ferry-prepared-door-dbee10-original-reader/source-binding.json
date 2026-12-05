@@ -1,0 +1,557 @@
+{
+  "schema": 1,
+  "kind": "fixed_dbee10_ferry_prepared_door_original_source_and_selector_binding",
+  "ready": false,
+  "actual_source": {
+    "commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+    "ordered_parents": [
+      "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+    ],
+    "source_role": "push_head",
+    "event": "push",
+    "branch": "diagnostic/phase6-ferry-prepared-door-retention-20261205",
+    "executed_workflow": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+    "complete_tree_binding_blob": "9cb0464cab691485462853afe31dcaf210460331",
+    "terminal_metadata_blob": "cd5aecae7b9fb83571eebca4515696e2dc5c8e78"
+  },
+  "original": {
+    "run_id": 47471492426,
+    "job_id": 145520865885,
+    "run_attempt": 1,
+    "job_name": "rendered-coastal-ferry",
+    "conclusion": "failure",
+    "terminal_steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install native display and software OpenGL",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Prepare verified complete runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 7
+      },
+      {
+        "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 8
+      },
+      {
+        "name": "Collect bounded scrubbed client diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 19
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21
+      }
+    ],
+    "original_full_job_log": {
+      "git_blob": "3da1cc5bfde22d3ac0cbfc8ebebfe35af8c35da7",
+      "bytes": 958959,
+      "sha256": "04426b4d6327200baa6468608cf20eebc7c93c1d857b689ebe4a81c1eb67b530",
+      "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+      "retrieval_receipt_blob": "9994851d9c6d9b8a3f27c8142e648789e86b24e9"
+    },
+    "artifact_metadata_binding_blob": "50ee6b587020646d461ba4adda14ad00096a0f1c",
+    "artifact": {
+      "id": 15912423851,
+      "name": "huntersgates-modern-coastal-ferry-dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+      "bytes": 169902,
+      "sha256": "dca66c820ca63ba13570b31da2f6c6c7f1ec56b143b572a4864a4c9f83c0dde2",
+      "expired": false
+    },
+    "original_zip_requests_at_preparation": 0,
+    "original_zip_maximum": 1,
+    "original_zip_owner": "/root",
+    "saved_terminal_job_scope": "The saved purpose-built job listing includes id/run_id/name/status/conclusion/steps, but not head_sha or run_attempt. Source and attempt are bound by its containing exact run and saved commit; the unchanged hosted producer separately requires full job-API head_sha/run_attempt."
+  },
+  "canonical_sources": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "actual_directory_pin": {
+        "path": ".github/workflows/powers.yml",
+        "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+        "size": 12714,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "actual_directory_pin": {
+        "path": ".github/workflows/modern-world.yml",
+        "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+        "size": 14277,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "actual_directory_pin": {
+        "path": "tools/verify_modern_ferry.py",
+        "sha": "a75ed2c14028cc387798c2728211822ee15dbff2",
+        "size": 11589,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "size_bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "actual_directory_pin": {
+        "path": "tools/verify_modern_smoke.py",
+        "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+        "size": 15951,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "actual_directory_pin": {
+        "path": "tools/verify_client_smoke.py",
+        "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+        "size": 154563,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "actual_directory_pin": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+        "size": 56655,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 143617,
+      "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+      "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e",
+      "actual_directory_pin": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "sha": "06401be5cef3dd683d76f5e42554ac73b7f3319e",
+        "size": 143617,
+        "type": "file"
+      },
+      "content_read_this_assignment": false,
+      "content_reused_exact_from_episode": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "size_bytes": 1556,
+      "sha256": "7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154",
+      "git_blob": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+      "actual_directory_pin": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+        "sha": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+        "size": 1556,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "size_bytes": 42965,
+      "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+      "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+      "actual_directory_pin": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "sha": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+        "size": 42965,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "size_bytes": 8083,
+      "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+      "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+      "actual_directory_pin": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+        "sha": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+        "size": 8083,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "size_bytes": 2703,
+      "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+      "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "actual_directory_pin": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+        "sha": "69947259eb21e97670531d2ce70f5a6081900d31",
+        "size": 2703,
+        "type": "file"
+      },
+      "content_read_this_assignment": true,
+      "content_reused_exact_from_episode": false
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+      "size_bytes": 2754,
+      "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+      "git_blob": "fbab874036bc0a131130b3cd52b796264c9aba18",
+      "actual_directory_pin": {
+        "path": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+        "sha": "fbab874036bc0a131130b3cd52b796264c9aba18",
+        "size": 2754,
+        "type": "file"
+      },
+      "content_read_this_assignment": false,
+      "content_reused_exact_from_episode": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "actual_directory_pin": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+        "sha": "9f45488951617244f11d0ed01b9bdb815af89581",
+        "size": 18713,
+        "type": "file"
+      },
+      "content_read_this_assignment": false,
+      "content_reused_exact_from_episode": true
+    }
+  ],
+  "unchanged_sources": 11,
+  "changed_sources": 2,
+  "source_verification_scope": "All 13 full source byte strings rehashed. Ten immutable source blobs were fetched in this reader assignment; the current controller, executed workflow and watchdog were reused from the exact dbee10 episode reads. All match exact-source Git contents directory entries; three directories fetched for this adaptation and the current client directory retained from the episode. This is pin verification, not a new full-tree candidate review.",
+  "selectors": [
+    {
+      "original_member": "result.json",
+      "output": "original-result.json.gz",
+      "role": "whole_original_report",
+      "original_bound": 16777216,
+      "encoding": "gzip",
+      "scope": "Complete exact member bytes; no LAST8, native_waits or other field selection/rewrite. Missing or portable omission is explicit."
+    },
+    {
+      "original_member": "diagnostic-watchdog-modern-smoke.txt",
+      "output": "original-watchdog-modern-smoke.txt",
+      "role": "optional_whole_original_watchdog",
+      "original_bound": 1048576,
+      "encoding": "raw",
+      "scope": "Exact regular member only, if present and within the selected bound. No glob, guessed ancestor, synthesis, or guarantee that the writer succeeded."
+    },
+    {
+      "original_member": null,
+      "output": "derived-protocol-sections.json.gz",
+      "role": "derived_whole_existing_protocol_value",
+      "original_bound": 16777216,
+      "encoding": "gzip",
+      "scope": "Separate derived JSON with exact raw-report identity and explicit field presence/parse state; whole existing native_rail_protocol_observation value, with no event/field truncation."
+    }
+  ],
+  "inherited_logic": {
+    "baseline_producer": {
+      "size_bytes": 28226,
+      "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+      "git_blob": "42c452f03e17ccd491523336d13a2047efacd462"
+    },
+    "baseline_decoder": {
+      "size_bytes": 29350,
+      "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446",
+      "git_blob": "8108db7005dd25972e7dcd634dd4e125711b77da"
+    },
+    "complete_python_definitions": [
+      {
+        "name": "InspectionError",
+        "identity": {
+          "size_bytes": 44,
+          "sha256": "731d8bd0e673530081e543baf8c2ec046cb0ebca36cf87781fbe5d19c9d05dc3",
+          "git_blob": "b53b3b20b778ef158db4955dcdbb30e2768509c4"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "require",
+        "identity": {
+          "size_bytes": 94,
+          "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+          "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "unique",
+        "identity": {
+          "size_bytes": 167,
+          "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+          "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "invalid_constant",
+        "identity": {
+          "size_bytes": 78,
+          "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+          "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "decode",
+        "identity": {
+          "size_bytes": 103,
+          "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+          "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "identity",
+        "identity": {
+          "size_bytes": 192,
+          "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+          "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "write_json",
+        "identity": {
+          "size_bytes": 151,
+          "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+          "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "read_bounded",
+        "identity": {
+          "size_bytes": 290,
+          "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+          "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "NoRedirect",
+        "identity": {
+          "size_bytes": 151,
+          "sha256": "835cf64adeb8d67df17c932913744d41fea40b27172398ba50742d96ba14a088",
+          "git_blob": "cd2dd8449c4b4926975ec4b6d6d9e5581c23fd70"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "api",
+        "identity": {
+          "size_bytes": 516,
+          "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+          "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "validate_spec",
+        "identity": {
+          "size_bytes": 566,
+          "sha256": "12aeb7647d6c68b014fccc4d8d7f5255fbeaff9bca688525300b31d851581ee0",
+          "git_blob": "4f1f3d7b868f0e916fad9cd2947e292cddb7fde3"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "git",
+        "identity": {
+          "size_bytes": 160,
+          "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+          "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "source_proof",
+        "identity": {
+          "size_bytes": 636,
+          "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+          "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "download_original",
+        "identity": {
+          "size_bytes": 2131,
+          "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+          "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "inspect_zip",
+        "identity": {
+          "size_bytes": 1978,
+          "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+          "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "check_originals",
+        "identity": {
+          "size_bytes": 304,
+          "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+          "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "capture_binding",
+        "identity": {
+          "size_bytes": 2009,
+          "sha256": "3daafa990b4a06ae4306a282df754971d4a8e0cebfbd3f0d6cc8d0d7692673d1",
+          "git_blob": "b362dd56b2e4145600fbe03a8524eaef223b8fc3"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "derive_protocol_export",
+        "identity": {
+          "size_bytes": 2137,
+          "sha256": "0f2bb914ec0d827f66a9ef3e4ff852f3bc998016db7cd3bc7530d7af0989d235",
+          "git_blob": "30eb23a0e1b59b2e7aac075d8999cac09c172b95"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "export_frames",
+        "identity": {
+          "size_bytes": 1155,
+          "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+          "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+        },
+        "unchanged": true
+      },
+      {
+        "name": "main",
+        "identity": {
+          "size_bytes": 10817,
+          "sha256": "73095198aabe3a1e89e1695be02ef1155c6fcc6302ca4dc155d42f767675ccc3",
+          "git_blob": "10c105fd9ee4de1c5824cf0042667a4754542b4c"
+        },
+        "unchanged": true
+      }
+    ],
+    "decoder_from_selected_through_return": {
+      "size_bytes": 24184,
+      "sha256": "e0f16eaee97b8197ead7d7b1b8086640851d6ea6ccd87b77db43be14fa4ff3d8",
+      "git_blob": "e4d1400753a470713278652f4bfc6cbb49db1944"
+    },
+    "receipt_kind": "original_failed_ferry_fresh_opening_report_custody_only",
+    "decoder_kind": "verified_original_failed_ferry_fresh_opening_report_transport",
+    "scope": "Existing generic fresh-opening labels and complete function bodies are unchanged; the fixed spec binds this distinct dbee10 episode."
+  },
+  "known_evidence_gap": {
+    "episode_analysis_blob": "ed14dfdb04a984385e86fb2f914164f9f3b29532",
+    "episode_handoff_blob": "1e6c8a2eccc57b7620fedda9ae3f9f15f75c1227",
+    "question": "Recover the complete last published LAST8 transition count/omissions, full native_waits progress and whole native_rail_protocol_observation, with retained watchdog snapshot/call evidence. Console absence is not proof of absent calls.",
+    "no_behavior_change_authorized_here": true
+  },
+  "limitations": [
+    "Root alone may fill ready, construct/review the exact single-workflow helper tree, create a new branch and acquire this one original ZIP.",
+    "Original step7 failure and strict8 skipped are independently saved terminal facts. The unchanged producer preserves all original step fields without introducing a numbered-step acceptance gate.",
+    "Whole report/protocol values may be stale, bounded, missing, invalid or omitted under unchanged explicit limits. Such states are not evidence of native absence or accepted boarding.",
+    "No new native/replay/collector/Actions-log request, production/fixture edit, deadline increase or new acceptance claim."
+  ]
+}

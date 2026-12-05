@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "exact_indexed_production_local_collection_and_passive_observer_delta",
+  "base_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "base_tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "index_semantics": "UTF-16 string index into the immediately previous text; reverse edits in reverse order at the same index. All source is retained exactly including trailing LF.",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "before": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      },
+      "after": {
+        "size_bytes": 19606,
+        "sha256": "48643044eda3c75a03685032a61a9224529edc8ebeb94a65f269d3f99fc0b431",
+        "git_blob": "88ff676aa52f446477830241311d58f84be0fd82"
+      },
+      "edits": [
+        {
+          "label": "Separate exact-drop selection from navigation combat eligibility",
+          "index": 6731,
+          "before": "            if(drops.size()!=1||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;",
+          "after": "            if(drops.size()!=1)return;"
+        },
+        {
+          "label": "Retain combat refusal only before original remote-item navigation",
+          "index": 6809,
+          "before": "            if(hunter.distanceToSqr(drop)>4){\n                if(hunter.hasLineOfSight(drop))hunter.getNavigation().moveTo(drop,.9);",
+          "after": "            if(hunter.distanceToSqr(drop)>4){\n                if(hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;\n                if(hunter.hasLineOfSight(drop))hunter.getNavigation().moveTo(drop,.9);"
+        },
+        {
+          "label": "Permit only the existing authenticated local transaction during combat",
+          "index": 10277,
+          "before": "                ||drop.hasPickUpDelay()||hunter.distanceToSqr(drop)>4||!hunter.hasLineOfSight(drop)\n                ||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return false;",
+          "after": "                ||drop.hasPickUpDelay()||hunter.distanceToSqr(drop)>4||!hunter.hasLineOfSight(drop))return false;"
+        }
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "before": {
+        "size_bytes": 8327,
+        "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+        "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+      },
+      "after": {
+        "size_bytes": 8295,
+        "sha256": "2454797103f5f53a580bda5347ebb983a76ad051802216cbd1c4df84ec747415",
+        "git_blob": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+      },
+      "edits": [
+        {
+          "label": "Observe only the two remaining original tick getTarget sites",
+          "index": 6356,
+          "before": "@WrapOperation(method={\"tick\",\"collectCore\"},at=@At(value=\"INVOKE\",target=\"Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;\"),require=4)",
+          "after": "@WrapOperation(method=\"tick\",at=@At(value=\"INVOKE\",target=\"Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;\"),require=2)"
+        },
+        {
+          "label": "Observe only the remaining original tick target-alive site",
+          "index": 6733,
+          "before": "@WrapOperation(method={\"tick\",\"collectCore\"},at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/entity/LivingEntity;isAlive()Z\"),require=2)",
+          "after": "@WrapOperation(method=\"tick\",at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/entity/LivingEntity;isAlive()Z\"),require=1)"
+        }
+      ]
+    }
+  ],
+  "total_spans": 5,
+  "unified_hunks": 3
+}

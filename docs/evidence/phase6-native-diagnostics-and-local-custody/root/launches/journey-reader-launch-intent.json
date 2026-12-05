@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "at_utc": "2026-12-05 05:16:50 UTC",
+  "operation": "create absent branch at exact reviewed immutable commit",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-journey-movement-originals-20261205",
+  "expected_absent": true,
+  "new_commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+  "tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+  "ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "filled_contract": "f960e3662aa01f060eaeed45eba6c6bd6b1eee98",
+  "source_and_decoder_peer": "7dd8032b2e1c40fa7b5d4bffc60b2b4bf3d7f092",
+  "concrete_peer": "13b6c14d0ffe0b35295ea2388669fb41e05893f3",
+  "original_zip": {
+    "owner": "/root",
+    "id": 15916250395,
+    "maximum": 1,
+    "attempt_before_launch": 0,
+    "size": 5731656,
+    "digest": "sha256:dccff0133e92a23df9b6706e68fe0b2a75158ca9e9b0bf1acadf21e139e34172"
+  },
+  "helper_original_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "run_id": null,
+    "job_id": null
+  },
+  "native_acceptance": false
+}

@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "exact379_local_collection_source_callsite_compatibility",
+  "base_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "production_before": {
+    "size_bytes": 19653,
+    "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+    "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+  },
+  "production_after": {
+    "size_bytes": 19606,
+    "sha256": "48643044eda3c75a03685032a61a9224529edc8ebeb94a65f269d3f99fc0b431",
+    "git_blob": "88ff676aa52f446477830241311d58f84be0fd82"
+  },
+  "observer_before": {
+    "size_bytes": 8327,
+    "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+    "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+  },
+  "observer_after": {
+    "size_bytes": 8295,
+    "sha256": "2454797103f5f53a580bda5347ebb983a76ad051802216cbd1c4df84ec747415",
+    "git_blob": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+  },
+  "scope": "Source callsite comparison and original observer semantics only; no fresh installed-bytecode extraction or runtime application.",
+  "invocations": [
+    {
+      "label": "getTarget()",
+      "before": 4,
+      "after": 2
+    },
+    {
+      "label": "target.isAlive()",
+      "before": 2,
+      "after": 1
+    },
+    {
+      "label": "distanceToSqr",
+      "before": 2,
+      "after": 2
+    },
+    {
+      "label": "hasLineOfSight",
+      "before": 2,
+      "after": 2
+    },
+    {
+      "label": "hasPickUpDelay",
+      "before": 1,
+      "after": 1
+    },
+    {
+      "label": "npcCoreOwner",
+      "before": 3,
+      "after": 3
+    }
+  ],
+  "annotation_adaptation": [
+    {
+      "method_before": [
+        "tick",
+        "collectCore"
+      ],
+      "method_after": [
+        "tick"
+      ],
+      "target": "Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;",
+      "require_before": 4,
+      "require_after": 2,
+      "handler": "huntersgates$target",
+      "handler_body_changed": false
+    },
+    {
+      "method_before": [
+        "tick",
+        "collectCore"
+      ],
+      "method_after": [
+        "tick"
+      ],
+      "target": "Lnet/minecraft/world/entity/LivingEntity;isAlive()Z",
+      "require_before": 2,
+      "require_after": 1,
+      "handler": "huntersgates$targetAlive",
+      "handler_body_changed": false
+    }
+  ],
+  "remaining_calls": "The same original receiver types, argument and result signatures are retained. The existing two getTarget expressions and one nonnull-shortcircuited target.isAlive expression are moved under only the original distance>4 branch. No temporary target lookup or observer-origin query is inserted.",
+  "unchanged_wrappers": [
+    "tick and collectCore WrapMethod scope/finally",
+    "discovery, issued, services, commerce, identity required2",
+    "profile, eligible, core list, bounded drop query",
+    "distanceToSqr required2, hasLineOfSight required2, hasPickUpDelay required1"
+  ],
+  "truthful_absence": [
+    "The unchanged helper's per-invocation Call facts receive target/target_alive only from the actual remaining handlers. Local collection has no collect.target or collect.target_alive entry after the original invocation is removed.",
+    "The first live-target summary is captured only if the original remaining navigation-target predicate returns true. A local-first run may legitimately have no such captured predicate.",
+    "The unchanged damage observer's target cache is explicitly a last originally returned target with its own site/tick, not a new current target query. Its independent native combat getTarget observation remains unchanged.",
+    "The same-original collection result is recorded only after the actual existing collectCore returns. The final player pickup RETURN and public Pre/Post/Leave witnesses remain unchanged."
+  ],
+  "source_inputs": {
+    "collection_helper": {
+      "size_bytes": 41247,
+      "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+      "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+    },
+    "authority_mixin": {
+      "size_bytes": 2391,
+      "sha256": "87c3b54a8c7f48fa913228b9d12fcc43e91772dc607bd849301a1bc6adad9e83",
+      "git_blob": "7aa19c2e1b855a8458b435b41fd202e2f9333d56"
+    },
+    "native_combat_mixin": {
+      "size_bytes": 2850,
+      "sha256": "c5ff13a7eee49cf91e38b0ca9f6d57e8aa90a5116fd901def6801871899274fb",
+      "git_blob": "ad6544cb9e897e73835369a9e3b25016a76a444c"
+    },
+    "native_target_mixin": {
+      "size_bytes": 1017,
+      "sha256": "71a2ef793cff905e4170400875c60a24c9d602ef9abc10d95a7c44a3e5ba9103",
+      "git_blob": "11f89db4f9526aaaffe936e50b771527a3ee7b2c"
+    },
+    "production_discovery_with_player_guard": {
+      "size_bytes": 24520,
+      "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+      "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+    },
+    "fixture": {
+      "size_bytes": 85947,
+      "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+      "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+    }
+  },
+  "retained_helper_ranges": [
+    {
+      "first_line": 101,
+      "last_line": 153,
+      "literal": "    public static Call begin(HunterEntity body){\n        try{\n            var watch=armed;\n            if(watch==null||watch.closed||watch.thread!=Thread.currentThread()||current.get()!=null)return null;\n            if(body!=watch.body){\n                if(body!=null&&body.getUUID().equals(watch.body.getUUID()))watch.otherObjectCalls++;\n                return null; // Observe discontinuity; never follow a replacement body.\n            }\n            watch.calls++;\n            if(watch.calls>MAX_CALLS){watch.droppedCalls++;return null;}\n            var call=new Call(watch);current.set(call);\n            call.facts.put(\"body_tick\",body.tickCount);\n            call.facts.put(\"body_position\",position(body));\n            call.facts.put(\"body_removed\",body.isRemoved());call.facts.put(\"body_no_ai\",body.isNoAi());\n            call.facts.put(\"drop_tick\",watch.drop.tickCount);\n            call.facts.put(\"drop_position\",position(watch.drop));\n            call.facts.put(\"drop_removed\",watch.drop.isRemoved());call.facts.put(\"drop_alive\",watch.drop.isAlive());\n            return call;\n        }catch(Throwable unavailable){current.remove();return null;}\n    }\n    public static void end(Call call,boolean returnedNormally){\n        if(call==null)return;\n        try{\n            call.facts.put(\"native_tick_returned_normally\",returnedNormally);\n            if(call.actualCommerce!=null){\n                // Pure map reads, explicitly after the original call; no service/authority lookup.\n                call.facts.put(\"actual_lot_after\",call.actualCommerce.lot(call.watch.drop.getUUID())!=null);\n                call.facts.put(\"fixture_lot_after\",call.watch.fixtureCommerce.lot(call.watch.drop.getUUID())!=null);\n            }\n            if(call.watch.first==null)call.watch.first=new LinkedHashMap<>(call.facts);\n            call.watch.last=new LinkedHashMap<>(call.facts);\n        }catch(Throwable unavailable){call.watch.errors++;}\n        finally{if(current.get()==call)current.remove();}\n    }\n    private static void observe(Consumer<Call> observation){\n        Call call=null;\n        try{call=current.get();if(call!=null)observation.accept(call);}\n        catch(Throwable unavailable){if(call!=null)call.watch.errors++;}\n    }\n    private static void fact(Call call,String key,Object value){\n        String prefix=call.phase+(call.ownerDepth>0?\".owner.\":\".\");\n        if(call.ownerDepth>0&&!call.watchedOwner)return;\n        call.facts.put(prefix+key,value);\n        call.facts.put(\"last_recorded_native_call\",prefix+key);\n    }\n    public static void result(String key,Object value){observe(call->{\n        fact(call,key,value);\n        if(key.equals(\"returned\")&&call.phase.equals(\"collect\")){\n            call.watch.collectionReturns++;if(Boolean.TRUE.equals(value)){\n                call.watch.collectionTrue++;rememberOriginalCollection(call);\n            }\n        }\n    });}\n",
+      "identity": {
+        "size_bytes": 2894,
+        "sha256": "f5209b60c0328fe6ba29ec0391cb60e3ce58a2807cbd31a43f2e1a0818ce3d5b",
+        "git_blob": "589b8cb18bae4cb4ca0de23ea0be5c0b4b169701"
+      }
+    },
+    {
+      "first_line": 171,
+      "last_line": 179,
+      "literal": "    public static void target(LivingEntity value){observe(call->{\n        call.lastReturnedTarget=value;\n        if(call.ownerDepth==0)NativeCoreDamageObservation.escrowTarget(call.watch,value);\n        fact(call,\"target\",value==null?\"none\":value.getUUID().toString());\n    });}\n    public static void targetAlive(LivingEntity value,boolean alive){observe(call->{\n        fact(call,\"target_alive\",alive);\n        if(alive&&call.ownerDepth==0)captureFirstLiveTarget(call,value);\n    });}\n",
+      "identity": {
+        "size_bytes": 487,
+        "sha256": "dcddc5e800399b57a6aafb4bb61797e2688d58226c34fb38200f81e035691bd5",
+        "git_blob": "b2a22cb5c6d5997de77b04d9da6614541c3e61d5"
+      }
+    },
+    {
+      "first_line": 258,
+      "last_line": 278,
+      "literal": "    private static void reportFirstLiveTarget(Watch watch,String trigger){\n        try{\n            if(watch.liveTargetReported)return;watch.liveTargetReported=true;\n            var row=new LinkedHashMap<String,Object>();\n            row.put(\"schema\",1);row.put(\"status\",\"diagnostic_only\");row.put(\"trigger\",bounded(trigger));\n            row.put(\"snapshot_scope\",\"First reached actual live-target predicate within first256 escrow calls; retained on success or failure\");\n            row.put(\"setter_scope\",\"Exact armed original body/thread only; argument/caller facts are not proof of accepted assignment\");\n            row.put(\"captured\",watch.firstLiveTarget!=null);row.put(\"capture_attempted\",watch.liveTargetAttempted);\n            row.put(\"setter_observer_enabled\",watch.observeTargetAssignments);row.put(\"target_observation_errors\",watch.targetErrors);\n            row.put(\"setter_calls\",watch.targetSetterCalls);row.put(\"null_setter_calls\",watch.nullTargetSetterCalls);\n            row.put(\"setter_stack_requests\",watch.targetSetterStackRequests);row.put(\"uncaptured_setters\",watch.uncapturedTargetSetters);\n            row.put(\"stack_frame_scope\",\"First8 frames after observer, each at most128 characters; may omit deeper callers\");\n            row.put(\"snapshot\",watch.firstLiveTarget==null?Map.of():watch.firstLiveTarget);\n            String json=new GsonBuilder().setPrettyPrinting().create().toJson(row);\n            if(json.getBytes(StandardCharsets.UTF_8).length>4096||json.lines().anyMatch(line->line.length()>512)){\n                LogUtils.getLogger().warn(\"HG_NPC_CORE_LIVE_TARGET_UNAVAILABLE payload_bound\");return;\n            }\n            LogUtils.getLogger().info(\"HG_NPC_CORE_LIVE_TARGET {}\",json);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_NPC_CORE_LIVE_TARGET_UNAVAILABLE observation_failed\");}catch(Throwable ignored){}\n        }\n",
+      "identity": {
+        "size_bytes": 1901,
+        "sha256": "3a0cb33f6308eab71ea26e16fb762dc906e52f2e3e9ce0159f86165f16604964",
+        "git_blob": "31292cfa149da09fec419ce12cb966117d7ee799"
+      }
+    },
+    {
+      "first_line": 528,
+      "last_line": 565,
+      "literal": "                        String value=frame.getClassName()+\".\"+frame.getMethodName()+\":\"+frame.getLineNumber();\n                        if(value.length()>128)truncated++;\n                        kept.add(bounded(value));\n                    }\n                    row.put(\"caller_frames\",List.copyOf(kept));row.put(\"caller_more\",frames.size()>8);\n                    row.put(\"caller_truncated_frames\",truncated);row.put(\"item_player_touch_frame\",playerTouch);\n                }catch(Throwable unavailable){state.finalVerdictErrors++;row.put(\"caller_unavailable\",true);}\n                state.firstFinalRefusal=Map.copyOf(row);state.firstRefusalNano=nano;\n            }\n        }catch(Throwable unavailable){\n            if(state!=null)try{synchronized(state){state.finalVerdictErrors++;}}catch(Throwable ignored){}\n        }\n    }\n    private static void rememberOriginalCollection(Call call){\n        DropObservation state=null;\n        try{\n            var watch=call.watch;state=watch.dropObservation;\n            if(state==null||!state.active||watch.closed||watch.thread!=Thread.currentThread()\n                    ||!Boolean.TRUE.equals(call.facts.get(\"collect.drop_same_object\")))return;\n            synchronized(state){\n                if(!state.active||watch.closed||armed!=watch||!state.firstOriginalCollection.isEmpty())return;\n                long nano=System.nanoTime();var row=new LinkedHashMap<String,Object>();\n                row.put(\"nano\",Long.toString(nano));row.put(\"returned\",true);row.put(\"drop_same_object\",true);\n                row.put(\"body_tick_at_call_entry\",call.facts.getOrDefault(\"body_tick\",\"unobserved\"));\n                row.put(\"drop_tick_at_call_entry\",call.facts.getOrDefault(\"drop_tick\",\"unobserved\"));\n                state.firstOriginalCollection=Map.copyOf(row);state.firstCollectionNano=nano;\n            }\n        }catch(Throwable unavailable){\n            if(state!=null)try{synchronized(state){state.finalVerdictErrors++;}}catch(Throwable ignored){}\n        }\n    }\n    private static void finishPickupVerdicts(Watch watch,String trigger){\n        var state=watch.dropObservation;if(state==null)return;\n        try{\n            var row=new LinkedHashMap<String,Object>();\n            synchronized(state){\n                row.put(\"schema\",1);row.put(\"status\",\"diagnostic_only\");row.put(\"trigger\",bounded(trigger));\n                row.put(\"context\",state.context);\n",
+      "identity": {
+        "size_bytes": 2407,
+        "sha256": "b3980bcc8d0f28f82c2d77e83f75871bda344e0eb5ba6cc2a739986b14b929eb",
+        "git_blob": "ae25edece85d59f49bf9c16c34227230161c27c5"
+      }
+    }
+  ],
+  "limits": [
+    "All source descriptors/selectors already existed; source count changes follow the authorized removed production calls. Actual compile/transformed matching remains a required hosted gate.",
+    "The existing require values remain minimum counts; no new allow attribute or claim of installed exact cardinality is introduced.",
+    "No fabricated native outcome, original request, added observer target query, fixture edit or runtime execution."
+  ]
+}

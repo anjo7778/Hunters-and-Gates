@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "complete_original_ferry_prepared_door_log_custody",
+  "owner": "/root",
+  "job_id": 145520865885,
+  "run_id": 47471492426,
+  "attempt": 1,
+  "commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "terminal": "cd5aecae7b9fb83571eebca4515696e2dc5c8e78",
+  "request_intent": "50badb4ae06f80835f07a2d04aa365066e13ccad",
+  "budget_consumed": "679f091159e9364a384d969f8f7b2fc9f557d222",
+  "original": {
+    "size_bytes": 958959,
+    "sha256": "04426b4d6327200baa6468608cf20eebc7c93c1d857b689ebe4a81c1eb67b530",
+    "git_blob": "3da1cc5bfde22d3ac0cbfc8ebebfe35af8c35da7"
+  },
+  "full_utf8_git_readback_exact": true,
+  "bom_and_line_endings_preserved": true,
+  "analysis_performed_before_full_readback": false,
+  "requests": 1,
+  "maximum": 1,
+  "no_retry": true
+}

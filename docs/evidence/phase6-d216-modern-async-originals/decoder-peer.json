@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "independent_D216_modern_original_decoder_source_transport_peer",
+  "verdict": "clear",
+  "reviewer": "merge_client_acceptance",
+  "scope": "Independent static decoder, exact source/selector pairing, complete derivation and saved metadata review. CI owns the complementary producer/archive review. No launch or runtime qualification is granted.",
+  "inputs": {
+    "decoder": {
+      "size_bytes": 25618,
+      "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+      "git_blob": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+    },
+    "producer": {
+      "size_bytes": 28802,
+      "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+      "git_blob": "b9986cad540290428010816872ecb997fa1be5d9"
+    },
+    "workflow": {
+      "size_bytes": 38160,
+      "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+      "git_blob": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+    },
+    "spec": {
+      "size_bytes": 2940,
+      "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+      "git_blob": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+    },
+    "baseline_decoder": {
+      "size_bytes": 19497,
+      "sha256": "60ead681d4741b84a057ecb27ab7f69225bb8dbef13aeb90abac416b6d3417db",
+      "git_blob": "b0095d200902a70c5073fee79535d9f596326a54"
+    },
+    "indexed_derivation": {
+      "size_bytes": 118992,
+      "sha256": "f767a205f04cc6974f430b51c8d281585ee92c1d07def6b736b6c41dc229673e",
+      "git_blob": "3ec7b1c1dd8f6e263a6539e083456ff0e4e138e8"
+    },
+    "unified_patch": {
+      "size_bytes": 76817,
+      "sha256": "3e677bc70876a5b7b5f53b8a1cf63b8201048e483dd828c559d150b0f0fe2569",
+      "git_blob": "dc289e14ae82e02dc7930cc75aad65f57a663141"
+    },
+    "selector_source_review": "85480ad19d9a0b71c51cc47a25e104a9c39b0e3f",
+    "saved_terminal_metadata": "6f3f9537675bdd9c926bf7867cfc56ff1578f8b5",
+    "saved_artifact_metadata": "d9d5bb4b50618dd05214221a1800e14556683503"
+  },
+  "immutable_proof": {
+    "size_bytes": 14723,
+    "sha256": "28c9e7bbdaaa1b2e7817fa27e51896ead916c2a71f73dd58e2208fce394894c8",
+    "git_blob": "34f99395cca9a239a7f511704c5d1a226ee20c0b"
+  },
+  "reproducible_checker": {
+    "size_bytes": 10380,
+    "sha256": "7b40971def6cf090215684efb478778f4d7ac1dc192772769c622828f7eb17a5",
+    "git_blob": "b49ee32389b9e2c5f497cac66ee890c317e66205"
+  },
+  "reconstruction": {
+    "checks_passed": 2577,
+    "indexed_spans": {
+      "producer": 15,
+      "workflow": 10,
+      "spec": 1,
+      "decoder": 13
+    },
+    "unified_hunks": {
+      "producer": 9,
+      "workflow": 12,
+      "spec": 2,
+      "decoder": 4
+    },
+    "all_complete_forward_and_reverse_exact": true,
+    "unchanged_js_definitions": [
+      "need",
+      "obj",
+      "keys",
+      "int",
+      "same",
+      "checkId",
+      "rawFrame",
+      "validateExpected",
+      "headerCheck",
+      "selectedBytesFromFrame",
+      "originalText"
+    ],
+    "unchanged_full_parse_control_span": {
+      "size_bytes": 3569,
+      "sha256": "57adb5a9e0e5c92ad20cf982b685ed78ff6d02f70be379078af234a32830eb34",
+      "git_blob": "8616b89d20ad33334f122af11f98a21f56923500",
+      "identity_scope": "Computed identity of the exact preserved source span; this receipt does not claim the span was separately uploaded."
+    },
+    "full_python_workflow_embedding_exact": true,
+    "all_18_source_path_and_git_pin_pairs_exact": true,
+    "all_16_ordered_selector_name_role_kind_and_cap_pairs_exact": true,
+    "original_caps_and_strict_dependency_blob_literals_unchanged": true
+  },
+  "exact_original": {
+    "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+    "source_tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+    "event": "push",
+    "checkout_role": "diagnostic_push_head",
+    "ordered_source_parents": [
+      "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    ],
+    "run_id": 47478037348,
+    "run_attempt": 1,
+    "job_id": 145542068938,
+    "job_conclusion": "failure",
+    "required_steps": "Saved step6 failure, steps7-9 skipped, steps10-11 success match the frozen producer/decoder contract. The grouped step6 status does not establish a native predicate, cause, file existence or exact subcommand completion.",
+    "artifact": {
+      "id": 15915677722,
+      "name": "huntersgates-modern-native-d21626fbcd48edea0596330955e480b6d56af0f5",
+      "bytes": 41858,
+      "sha256": "aae69a09faff107a7dac5a268a02e856aa9ee5cbb5bc493b378a1f070b399242",
+      "original_zip_acquired_by_this_review": false
+    },
+    "original_job_log": {
+      "state": "retrieval_failed",
+      "original_requests": 1,
+      "endpoint_permanently_consumed": true,
+      "retrieval_receipt": "101f36665070e4d9f5174c7f742d06f45bfce786",
+      "consumed_receipt": "54b8dae60e8447f53f9fb7aaf2dfab7b48379c2e",
+      "no_retry_or_alternate": true
+    }
+  },
+  "source_semantics": [
+    "The pending spec is ready=false. The decoder accepts only the same fixed spec with ready=true; it binds the actual helper commit, safe numeric helper run/job IDs and the entire saved helper-log bytes/SHA256/Git identity supplied by the caller.",
+    "The original source role is D216 push head and its sole D285 parent. It is not a PR test merge and not the future reader helper checkout. The helper must be a sole child of D216 in the producer.",
+    "The complete 18-path decoder source identity map matches the producer's fixed Git pins. Six executed-source writer/collector bindings were independently retained in the selector source review; this pairing review does not claim a new independent fetch of all 18 source bodies.",
+    "The fixed selectors preserve full native XML, source.json, full/without-society async readiness, full/without-society landmark failure observations, original terrain/coarse cost files, and the bounded funds collector files. The underscore in cold_signal is exact.",
+    "Every fixed selector is separately accounted for as missing, individual-bound omitted, compressed-bound omitted, aggregate-budget omitted or complete original bytes verified. All unselected regular manifest members are checked as an exact set. This is not a claim that all sixteen files exist.",
+    "Complete selected files are losslessly gzip transported. The decoder checks the narrower per-selector original size limit before invoking the unchanged bounded gzip wrapper, then rehashes the complete decompressed original and matches both frame and receipt/member identities.",
+    "The original JSON/XML/text bytes are authoritative. originalText performs strict UTF-8 decoding only when explicitly requested; this decoder does not parse original XML, replay a verifier, normalize JSON or infer gameplay success from a typed role.",
+    "Required summary, source, frame order, marker grammar, base64, hashes, original member identities and declared omissions remain fail-closed. Optional BOM handling is confined to the anchored Actions timestamp envelope; payload bytes are not trimmed or normalized.",
+    "The producer retains all actual member CRC/hash metadata and rechecks original members, ZIP and source after reading. The decoder authenticates these hosted claims and transported bytes; it explicitly does not claim an independent ZIP CRC check or second download.",
+    "The exact actual terminal steps prevent confusing the failed full-profile command with the skipped Society-absence command. Any absence-profile file found in the archive still needs its own original provenance interpretation and does not establish that the skipped command ran.",
+    "The 90-day always-upload custody path and original ZIP preservation remain unchanged. Portable omission or a later inspection error does not authorize another original acquisition."
+  ],
+  "limits": {
+    "original_zip_bytes": 134217728,
+    "individual_archive_member_bytes": 33554432,
+    "expanded_archive_bytes": 536870912,
+    "archive_members": 1024,
+    "portable_payload_bytes": 4194304,
+    "inspection_bytes": 1048576,
+    "log_bytes": 16777216,
+    "log_lines": 150000,
+    "header_chars": 16384,
+    "async_json_original_bytes": 32768,
+    "landmark_failure_original_bytes": 131072,
+    "strict_utility_blob": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "gzip_wrapper_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "dependency_scope": "The root caller must supply the already reviewed exact strict utility and gzip/Pako implementation and independently bind actual helper terminal/log custody. This static review did not instantiate the decoder factory."
+  },
+  "limitations": [
+    "No actual or synthetic accepted hosted log was parsed, and no decoder factory was invoked.",
+    "No original Actions-log endpoint, ZIP/artifact, native task, JVM, ref or branch action occurred.",
+    "The original job log is permanently unavailable. Artifact custody cannot recreate unretained log history or any diagnostic payload that was never written.",
+    "The source-grounded writer paths are conditional on real execution and successful original serialization. Missing observations remain missing.",
+    "No pending-future causality, worker linkage, native failure predicate, performance cause, gameplay repair or final qualification is inferred.",
+    "Future ready-only fill, complete concrete helper tree, original-acquisition ownership and actual helper terminal/output verification remain root gates."
+  ],
+  "changes_requested": [],
+  "native_acceptance_granted": false,
+  "source_edits_performed": false
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "single_original_windows_pickup_custody_log_intent",
+  "owner": "/root",
+  "job_id": 145530756323,
+  "run_id": 47474538555,
+  "attempt": 1,
+  "event": "push",
+  "commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "ordered_parents": [
+    "67576bde56cdad99d6653fc2a381e1e422b69bcf"
+  ],
+  "terminal": "01342eeb793c907720561d4682191751c7a7d47b",
+  "registration": "4da7c8e547f496d1a85871636edafeadcb6d6424",
+  "maximum": 1,
+  "requests_before": 0,
+  "complete_save_required_before_analysis": true,
+  "no_retry_or_alternate_original": true
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "branch": "diagnostic/phase6-ferry-prepared-door-originals-20261205",
+  "expected_commit": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+  "expected_tree": "f5668c8cde58ca6468d029477dc57f4016d49bbc",
+  "expected_ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "fresh_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "atomic_create_response": {
+    "branch": "diagnostic/phase6-ferry-prepared-door-originals-20261205"
+  },
+  "actual_ref_readback": {
+    "ref": "refs/heads/diagnostic/phase6-ferry-prepared-door-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQ3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmVycnktcHJlcGFyZWQtZG9vci1vcmlnaW5hbHMtMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ferry-prepared-door-originals-20261205",
+    "object": {
+      "sha": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc"
+    }
+  },
+  "exact": true,
+  "launch_intent": "3b249cec0b58b3bf62efff563565956452285204",
+  "artifact_budget_consumed": "fca04a6c8d6ac7ce9a09c19fb829f9ada38ec826"
+}

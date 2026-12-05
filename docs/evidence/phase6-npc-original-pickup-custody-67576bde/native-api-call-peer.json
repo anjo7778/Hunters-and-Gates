@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "kind": "independent_npc_pickup_guard_public_api_original_call_peer",
+  "reviewer": "merge_native_systems",
+  "result": "CLEAR_IN_REVIEWED_STATIC_SCOPE",
+  "base_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "source_manifest": {
+    "size_bytes": 3902,
+    "sha256": "fb103a601d0bded32d82e61afb5039ec6cf4c47a64bdc2f999d794a5223abf54",
+    "git_blob": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f"
+  },
+  "source_map": {
+    "size_bytes": 1235,
+    "sha256": "5eada555303adda0415c57f00c87e7072b962bdda8df07292b9e11f6405f2a33",
+    "git_blob": "176c72f97aee8d2c61e850916ae3fe0a46a850af"
+  },
+  "proof": {
+    "size_bytes": 24245,
+    "sha256": "e8654afd2215c3f72d92b237e92cbb860eacdd53f9a7b1f3d5c93ed4cb7227ea",
+    "git_blob": "6557461d2d3d0e1f56ac47f6b7411ad90a5159eb"
+  },
+  "checker": {
+    "size_bytes": 10231,
+    "sha256": "61c0c778e3e1feb265a72ed546df4b8d4dccbe18db9d592f44bd6909ba57e27d",
+    "git_blob": "cc859e56428df30b9f3ac386ba8a3be3869ba3a2"
+  },
+  "candidate_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "identity": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "identity": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "identity": {
+        "size_bytes": 1435,
+        "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+        "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "identity": {
+        "size_bytes": 415,
+        "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+        "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "identity": {
+        "size_bytes": 1248,
+        "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+        "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+      }
+    }
+  ],
+  "scope": "Pinned release-linked public pickup API, exact static RETURN injection signature and ordering, actual returned-reference and original-result fidelity, exception containment, and byte preservation. Authority/item/recipient/thread/world lifecycle and complete 4 KiB record projection are complementary client-review scope; no independent whole candidate tree or runtime claim here.",
+  "reconstruction": {
+    "files": 5,
+    "indexed_spans": 11,
+    "unified_hunks": 10,
+    "forward_and_reverse": "Complete exact source bytes in both directions for every file.",
+    "protected_definitions": 15,
+    "execution": "Pure V8 reconstruction and lexical source assertions only. The callback/factory, Java, Mixin, native game and accepted-log parser were not executed."
+  },
+  "primary_sources": [
+    {
+      "role": "Release-linked public API provenance",
+      "identity": {
+        "size_bytes": 9862,
+        "sha256": "7da40ec578abcc71899f327d2c7b8e00c8690841203f5d11790830434d245436",
+        "git_blob": "81e333581dc92e0e7aa8841d230f933e4d12f8f8"
+      }
+    },
+    {
+      "role": "EventHooks.java full saved primary source",
+      "identity": {
+        "size_bytes": 59299,
+        "sha256": "83f577d8c146b0bb80e359054cc490829b3664ffbaf3b61a2cb141c6d2cc61ff",
+        "git_blob": "c0202f84b30303c24e14d41eeebb5f0161c31552"
+      },
+      "lines": [
+        536,
+        546
+      ]
+    },
+    {
+      "role": "ItemEntityPickupEvent.java full saved primary source",
+      "identity": {
+        "size_bytes": 4016,
+        "sha256": "cab9c5c58a63f07e3fed7e69321fb113eebffa817d39f4075c19149ca86eaa1f",
+        "git_blob": "70c69ac5a34f132214b5bf6fefd389af4f8f7629"
+      },
+      "lines": [
+        20,
+        82
+      ]
+    },
+    {
+      "role": "Original ItemEntity patch consuming returned Pre",
+      "identity": {
+        "size_bytes": 6507,
+        "sha256": "6c48c1cacf8fa9b7afcb61f8b541782a6a5d0b48a4d32ae2868f1e2fe637e489",
+        "git_blob": "71d2564a7f6dd67dea58bdc981b3ad1658bee539"
+      },
+      "lines": [
+        106,
+        125
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "subject": "Exact target and ordinary return",
+      "source": "cb83f109aece0cb52f18f4237261f51cba0bf07b",
+      "fact": "The target is EventHooks with remap=false. The method descriptor takes ItemEntity and Player and returns ItemEntityPickupEvent$Pre. The callback is static, at RETURN, require=1, with CallbackInfoReturnable<Pre>. Retained public source c0202f84 has one normal return of EVENT_BUS.post(new Pre(player,itemEntity)), exactly matching the signature."
+    },
+    {
+      "subject": "Actual value and call preservation",
+      "fact": "The added callback reads result.getReturnValue() and forwards the same item/player arguments and returned event to pickupPreReturned. It does not call fireItemPickupPre again, post another event, wrap/substitute dispatch, cancel the method or set its return. Public canPickup/getPlayer/getItemEntity expose held fields. The diagnostic's two canPickup reads do not re-run native pickup or authority."
+    },
+    {
+      "subject": "Exception boundary",
+      "fact": "An original exception from event dispatch has no normal RETURN callback and remains an original exception. The new observer body and collection-remembrance body contain their observation failures with catch(Throwable), including guarded error-counter updates. They do not catch or replace the original event dispatch itself. Java linkage, Mixin verification and application remain untested hosted gates."
+    },
+    {
+      "subject": "Production denial and final verdict are different facts",
+      "fact": "The production NORMAL-priority listener intentionally sets Pre to TriState.FALSE only when its new classifier passes; it does not change inventory, item target, pickup delay or existing escrow cadence. The original public ItemEntity patch reads the returned Pre.canPickup and returns before Inventory.add when FALSE. Other listeners may alter the event after the production listener. The RETURN observation therefore captures a final event-point FALSE; it cannot attribute that value solely to this listener or guarantee that every valid attempt will end FALSE."
+    },
+    {
+      "subject": "Capture scope",
+      "source": "8d8ade910ad0403b3910a8525416ce17e0cb0078",
+      "fact": "The diagnostic requires the held original item and original fixture player, active original Watch/DropObservation, held thread and world, and the returned event's same original arguments. It keeps only the first post-delay FALSE among the first 64 matching returns. An absent record means none observed within that bounded scope, not successful negative coverage. Wrong thread/world, errors and omitted later returns are recorded."
+    },
+    {
+      "subject": "Original collection relationship",
+      "fact": "The pre-existing enterCollect records drop==watch.drop into collect.drop_same_object; result only calls the new remembrance for the existing collect returned==true observation. The added method reads that saved fact and stores the first true return and timestamp; it does not run collection, read inventory or re-evaluate owner/party authority. sequence_observed additionally requires a retained ItemEntity.playerTouch stack frame, later observed true-return time and no recorded final-verdict errors or wrong-thread/world events. This is observation ordering, not a replacement acceptance assertion."
+    },
+    {
+      "subject": "Bounds and unaffected behavior",
+      "fact": "The existing 256-call collection cap and original Pre/Post/Leave registration, handlers, finish and cleanup definitions are exact. The new output has a separate 4,096-byte UTF-8/512-character line guard with explicit payload-bound refusal, first denial stack capped to 8 retained frames/128 characters, and no per-tick output. The collection/fixture, movement and native timing sources are not edited by this five-file delta."
+    },
+    {
+      "subject": "Optional gating",
+      "fact": "The new hook is added only to the existing game-test damage-observation config and requires both huntersgates.npcAegisAcquisition and huntersgates.npcCoreDamageObservation through the unchanged plugin expression plus this hook's added name. No new production Mixin config or build change is present."
+    }
+  ],
+  "limitations": [
+    "The public API binding is the exact version-specific changelog linked to immutable merged official source, not a freshly extracted installed NeoForge21.1.259 class/JAR identity. Static source agreement does not prove actual application; hosted compilation and Mixin startup remain required.",
+    "This peer does not promote the diagnostic's none_observed, a passing future run, or a FALSE event to proof that the old Windows failure was reproduced or completely repaired.",
+    "The production classifier's session-loss policy and complete authority/lifecycle proof are independently reviewed by root/client; this receipt confirms exact preservation and API/call semantics, not a new fallback policy.",
+    "The first successful denial snapshot retains one stack. If observation fails before its row is committed, a subsequent matching return can attempt observation within the unchanged 64-return cap, with errors explicit. Deeper stack callers or uncaptured returns are not invented.",
+    "A final event FALSE can be the combined result of multiple listeners. No claim of exclusive production-listener attribution is made.",
+    "No original endpoint, archive/JAR request, ref mutation, hosted launch, Java/native execution or source edit occurred in this review."
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "kind": "checkpoint8_additional_root_launch_inventory",
+  "base_normalized_map": {
+    "size_bytes": 335177,
+    "sha256": "d86461c4ab2cb28e10512eea14fffce2a72eb213a67fd465be8fb63e36f56740",
+    "git_blob": "a725b5eada34878acd6ecb96d197c5256f071fc0"
+  },
+  "frozen_at_utc": "2026-12-05 05:21:26 UTC",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/ferry-concrete-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2469d74d00d5b88ae3b2e39873cde6c10ea71b7d",
+      "size_bytes": 2433,
+      "sha256": "74efeafdf085fd4cab9d5027176121c36139ca469af204a8e9b7dd3ef41aca5c",
+      "role": "fc.concrete_peer",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/ferry-concrete-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bc0f64757fa256c89c4caef4aae4287277521f1",
+      "size_bytes": 6664,
+      "sha256": "be6fd718bb6cef0f08b6e83c85b21da283b590425102e7fcbbb905320ada59c4",
+      "role": "fc.concrete_peer_proof",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/ferry-concrete-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3511b7656301a627dca62bdc962870c9dcc26e4c",
+      "size_bytes": 6389,
+      "sha256": "c27ed410ad4cac74560168ea4786a9eb3fbcde63b94542db53c7d7aa66c06e79",
+      "role": "fc.concrete_peer_checker",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/ferry-filled-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e839b180eca1ffdc2b053f3237645477c81b9437",
+      "size_bytes": 1887,
+      "sha256": "13df8dc48a3bc9a59480834b90d36c96d240d720525ef8a76f0efab2bbc9964f",
+      "role": "fc.filled_contract",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/ferry-launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45f5abbc3f8985a7fd835ac87614b648303c0775",
+      "size_bytes": 748,
+      "sha256": "58cbd9269f230cc079da36eec919ac66440121b113cc18617a6ad03a5f99edcd",
+      "role": "fc.launch_intent",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/ferry-launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69b5716377e22ea4b357589f48901ed0cfb99b6d",
+      "size_bytes": 1673,
+      "sha256": "b26654a0a5e4b90aa2bf1afe5136b6a5b4d0fbc7428692ddd3fd2c5d6f9ff9fd",
+      "role": "fc.launch_readback",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/ferry-run-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82994c8d5d3825c7d1a53667f7999a1df2487410",
+      "size_bytes": 17964,
+      "sha256": "93ca319f83fc0f8c5239ffd7cd0bda11408583e7c86c6540b2de389f2ed2b88b",
+      "role": "fc.registration",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-ready-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cebec3d22dfbc1902c01a9d537ebb95ed20fd41b",
+      "size_bytes": 1589,
+      "sha256": "ea33340eb530c9b0f7e767cb9d8a64f37431df85d4d691f3c4727479ed9e49c9",
+      "role": "jr.ready_spec",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-ready-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "178999451ae09672a83c6f8b94342c06ec532a7f",
+      "size_bytes": 37160,
+      "sha256": "f9332a464abd1310bab0a6b3b508312990f3ae69fc4d485f888bd903c4ba947e",
+      "role": "jr.ready_workflow",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-ready-fill.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10056824acb794d14ac0362170a9e5ce8b9ebb13",
+      "size_bytes": 1728,
+      "sha256": "e06f32c4925a7e247966d8e1c229e531a55ecf383aa8950a4bf904e9398e2efd",
+      "role": "jr.ready_fill",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-full-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8459de2a6fa3ec251c49afcb366b72a8a22a78fa",
+      "size_bytes": 3281944,
+      "sha256": "2cb03d564b0d31c6b7a8e80571ece71ac48865786b29fc09952ea3260de14b5e",
+      "role": "jr.full_plan",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-root-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e16fa04bc2c4b5911949fc8f3ca72269fa5eff68",
+      "size_bytes": 1265,
+      "sha256": "1d1ad75bd87307a7cbe8aa42d042fd8b1e2dd5412e80df163c5eb363361fa9bf",
+      "role": "jr.root_tree_proof",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-concrete-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13b6c14d0ffe0b35295ea2388669fb41e05893f3",
+      "size_bytes": 4522,
+      "sha256": "c060ac24488315b9647f9ad73b6a8ea84a9997c8bb6cc701d945d9b704e6c9bf",
+      "role": "jr.concrete_peer",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-concrete-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4101153f9eff41025f50fa64106dcab66d830d62",
+      "size_bytes": 4443,
+      "sha256": "353ea02671cfccf7de280eeaf2e794d26c66d5d2fdcc436d329a41c886cebb66",
+      "role": "jr.concrete_peer_proof",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-concrete-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b8eafe1906617d75e00f1d8c55907167a08213a",
+      "size_bytes": 8101,
+      "sha256": "9e29c4e1e8e0f4e2d5c225f67f688176511e511f9a5106f9a39b58095fe5fe26",
+      "role": "jr.concrete_peer_checker",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-original-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5527b45866aa0ec83f9679c52d79504582d2ba9",
+      "size_bytes": 18905,
+      "sha256": "ae6e2dbe643748e0d9376d10bf52af5ed85515483ed6491794db9dbcebedeead",
+      "role": "jr.fresh_original_metadata",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-filled-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f960e3662aa01f060eaeed45eba6c6bd6b1eee98",
+      "size_bytes": 4247,
+      "sha256": "98c31bcca7900784b51723091727b8f2733f8fd1a655c6134928ace223e9ec1c",
+      "role": "jr.filled_contract",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1593dc3fbe460ac210b9087003f6929f3210ce84",
+      "size_bytes": 1033,
+      "sha256": "341deb3894a39da4af13675ac19acce815e5454348184178aeccc6b6e209631c",
+      "role": "jr.launch_intent",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-zip-budget-consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc572962b5a7665a39e030c0f2ddc80ce5e80f55",
+      "size_bytes": 607,
+      "sha256": "ea2154c50bf29c47b79bee12d1d5152dca59cdfb6cc8049800341393ff1a74e2",
+      "role": "jr.artifact_consumed",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-branch-absence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1dc81142934b888cea90cc68c6c5c561e50f429",
+      "size_bytes": 628,
+      "sha256": "7ed5eba5b108c0134f2a18e7ebd9bd56f7235e53238449eabf097c3e273f3f3c",
+      "role": "jr.absence_receipt",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c66d22b0a890261f705cc77d00c787a90cf3c0d0",
+      "size_bytes": 1355,
+      "sha256": "765a5ff6260b81f4e070dbf6bd73776973347b8232271dc04df13eba4a879f72",
+      "role": "jr.launch_readback",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-run-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df9fbb50bba878318e096fcc17f319b0cac15e4b",
+      "size_bytes": 15556,
+      "sha256": "311e8ab7d6b366da80930e68f61bd7fc173c7532a89782dfcbf846902241ba98",
+      "role": "jr.registration",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-ready-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b96eaa90d18336b255e1de1551f8adb610b7333",
+      "size_bytes": 2939,
+      "sha256": "4b480e78d87239ee03be3192a266cab359c951591860c5badb802babbd668b6f",
+      "role": "mr.ready_spec",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-ready-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74effc52869358aef927b5bca2b75f4deb396e73",
+      "size_bytes": 38159,
+      "sha256": "b227a9938d8ec0c136274f5a66d0cded0f8fee1df6a3c6e9e9b1477c144d911f",
+      "role": "mr.ready_workflow",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-ready-fill.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c61c9ec6d6ae78db3fcb7aee2e29ec396081ee11",
+      "size_bytes": 1742,
+      "sha256": "14b1e1ec39fa309e1a642431481c341a9b7e0e6c104feea79cd122ce1ff92692",
+      "role": "mr.ready_fill",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-full-tree-plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4950738e533bc72218e6e46b51faadf73b21905",
+      "size_bytes": 3282839,
+      "sha256": "f4bdd748b7cedca8a405776ebb19b0d447087deef1356cfc439077d7012ab844",
+      "role": "mr.full_plan",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-root-tree-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb3f314064ec5b20721a9d88ddda6518381316cf",
+      "size_bytes": 1500,
+      "sha256": "434855099ceccf67010decd8b0e0abff69c84771960de08e235548c5e8173b3c",
+      "role": "mr.root_tree_proof",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-concrete-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93617597497711e948d9d43933f55e2e47e291d5",
+      "size_bytes": 2898,
+      "sha256": "63f067d7fc13ece2ccf3bea32ddf5387f5dd37572d24d96d27ed3c7d277c1518",
+      "role": "mr.concrete_peer",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-concrete-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ed351f07afd0095e97cd5dd92b0a22fb8503cb0",
+      "size_bytes": 13636,
+      "sha256": "bfa70b8df27307131a2f993737d01fe0dd9d2060377beebb4e5cfd36936b921b",
+      "role": "mr.concrete_peer_proof",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-concrete-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4c583fe498b62780e9fd41339c768f4dfe83636",
+      "size_bytes": 7291,
+      "sha256": "c62aba1b72dc39b116c262f85a111308a3c3e4f0e1a4142c4dea7b7f46eb2c14",
+      "role": "mr.concrete_peer_checker",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-original-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2811920b38415eccbec7541ea861b5ff6a40ad41",
+      "size_bytes": 19225,
+      "sha256": "65710590bab7885dc425731edaf06ac5283d2108df259db3c1531e652b28d8f9",
+      "role": "mr.fresh_original_metadata",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-filled-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2f56d5e7cb0b9fb550f595cb5ee90ee48b89343",
+      "size_bytes": 8092,
+      "sha256": "0d392f3a3d1d04abd82287c2d6f82c48ea076e09f1a2d66642d2cec9fdd42867",
+      "role": "mr.filled_contract",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-launch-intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a807857c6a9c3e6b0a251734d331f54c29c60ea3",
+      "size_bytes": 1067,
+      "sha256": "d3caeb7123eb8bc7327606390ba97f07d99bd6608b560e8ec44274767184051c",
+      "role": "mr.launch_intent",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-zip-budget-consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a9e467826fcba76bbc74e023cb0985250892ed9",
+      "size_bytes": 603,
+      "sha256": "37b75a22c451ae61fa512c7ee797879621136e3cef44e08639c4c14ad6a1a565",
+      "role": "mr.artifact_consumed",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-branch-absence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd7febcaa8a065c4bd5be50d3da385f0b6d2c399",
+      "size_bytes": 624,
+      "sha256": "6d1be5c10401cf5ef1ff3f98713afe199a638f1070246f789507d0ada75fdf2f",
+      "role": "mr.absence_receipt",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-launch-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60834ff512e6ddccf8d424d1c43fc951a2d8f601",
+      "size_bytes": 1334,
+      "sha256": "fd7284796b434d3b4df1531d5cc4c26e0bc7c099647c890401d0d90b4ca687be",
+      "role": "mr.launch_readback",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-run-registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50fa0f53dad5c6f47e3b926c600622a5c9d0430f",
+      "size_bytes": 15538,
+      "sha256": "e2f477099009ed7fd295cb6b1f3a41ffba66757af43697baa2b49fc90722fa0b",
+      "role": "mr.registration",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/checkpoint8-input-normalized-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a725b5eada34878acd6ecb96d197c5256f071fc0",
+      "size_bytes": 335177,
+      "sha256": "d86461c4ab2cb28e10512eea14fffce2a72eb213a67fd465be8fb63e36f56740",
+      "role": "ev8.normalized_map",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/checkpoint8-input-normalization-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66ff78896c368d63d606ceedca821a3bd8408057",
+      "size_bytes": 22867,
+      "sha256": "23a8684abe9c3638fb0f7bc358708ca21e8c701a40e3bd9b5465bdb01963303e",
+      "role": "ev8.normalization_proof",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-source-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7dd8032b2e1c40fa7b5d4bffc60b2b4bf3d7f092",
+      "size_bytes": 8289,
+      "sha256": "a7b9f2317fabc470d8014ee77c14c4c3c69e277f1e89f8a03c5e3caa9428a311",
+      "role": "jr.peer",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6654c49cf12abae0f1bd3718b2e0064f49059d79",
+      "size_bytes": 18508,
+      "sha256": "537c932bc5234964f997e1484d34bed138233e4eb1719d6954b866312a683d7a",
+      "role": "jr.peer_proof",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d804f6d53385b1b856639cb10ee0935b4fba1797",
+      "size_bytes": 12787,
+      "sha256": "d719346d954aa73616effc905a07b2db27206092050534dd15af83996b0f3272",
+      "role": "jr.peer_checker",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/journey-reader-source-binding-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7474ee31883956ecceff9979f63f439b5a906c56",
+      "size_bytes": 23546,
+      "sha256": "830c4f0213b04103a3c4d57fd89046438c1d1741b9fac051af6247088d2cf1cd",
+      "role": "jr.peer_binding",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-root-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "192e7764031a6c6f37fd8834b06b3d182d7daa16",
+      "size_bytes": 20025,
+      "sha256": "a423fb447770d15ae954a069f01b86f38bc0cf552d6ff3343181544a7cc5e245",
+      "role": "mr.root_static_proof",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/modern-reader-root-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa1bc8a02d6ef7bf691c56b53079892b3cba44b9",
+      "size_bytes": 2593,
+      "sha256": "aa7a168022e7e646836668eb21b8993efd4a09e7aa2f6aa3270e166a740a54a3",
+      "role": "mr.root_source_review",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/checkpoint8-frozen-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d060870a8040284b92ac2153d9dbc3e46417775b",
+      "size_bytes": 74961,
+      "sha256": "a9015bcdb9713df79b26cdd5fa85605516f9a7490db84cdcda89d54f86517cae",
+      "role": "ev8.frozen_custody",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    },
+    {
+      "path": "docs/evidence/phase6-native-diagnostics-and-local-custody/root/launches/checkpoint8-frozen-state.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65e8408210ccb24d921678b975b2c39d38595dc2",
+      "size_bytes": 9502,
+      "sha256": "3b44ed4e76610d43d656f7bf285302a0f64f4d973b3b8189c8c38f412e03bae9",
+      "role": "ev8.frozen_state",
+      "identity_verification": "root full saved UTF-8 readback and rehash"
+    }
+  ],
+  "scope": "Immutable candidates, launch and registration records, plus explicitly frozen status/custody. No native qualification inferred from readers.",
+  "native_acceptance": false
+}

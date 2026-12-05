@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "pr": 206,
+  "updated_at": "2026-12-05T04:27:31Z",
+  "exact_full_body": true,
+  "new_body": {
+    "size_bytes": 19958,
+    "sha256": "ac4d736a2512dfe51c24e5e7d8563d5d41d2d3208086b7755fbe5f42fc62d3fd",
+    "git_blob": "a535092ff6e5ff128fa415e0514612349c44031e"
+  },
+  "protected_suffix_exact": true,
+  "protected_suffix_chars": 13217,
+  "original_submission_exact": true,
+  "original_submission_chars": 6179,
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "intent": "86680051f855f0d063d6ccb1a89ce66755aee6eb"
+}

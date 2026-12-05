@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "modern_passive_author_freeze",
+  "source_manifest": {
+    "size_bytes": 8217,
+    "sha256": "0679ab48a39987b3a22e9f323f114389cc47beae780b5513445142dbd90234d8",
+    "git_blob": "d3f6f44f6472a65b88c654c888c4f574d7062c2f"
+  },
+  "source_map": {
+    "size_bytes": 2759,
+    "sha256": "2ac114aab0ffafd6c990fc0ffe20f49e0cb55bf110eb78aff5bf677fcc4404eb",
+    "git_blob": "c78c3614329be73f4fa80ae041dd217a09ea0ae2"
+  },
+  "source_patch": {
+    "size_bytes": 59181,
+    "sha256": "33bfe8ab484190b1f8bcf880ced1d42e5270575d078e1fc2e113621ff4717650",
+    "git_blob": "4c9cd40a3b4bd2380c21ad3e3e8d20609edd2045"
+  },
+  "indexed_derivation": {
+    "size_bytes": 60362,
+    "sha256": "cb36392a12d65c6c24d8697b08fbbaa27ee4e70e58d0c5cd61f4d697c3492679",
+    "git_blob": "8927ba95120309d0c01c3f583c6249bb6f47a7d6"
+  },
+  "source_proof": {
+    "size_bytes": 44149,
+    "sha256": "bf691eebf1b80e72b643b8daf1c8722f3b83d1e5b7ae5804953932e27999283c",
+    "git_blob": "0487f160fe2356618e7445b875d386ba1369f6af"
+  },
+  "api_binding": {
+    "size_bytes": 42423,
+    "sha256": "d2b2d1c99ae6c2264a9b2381a85226f5af6f3ebc1d073e3eed89e9a93a860ab1",
+    "git_blob": "8b003f47e57b1682ce0cf0a9dfc527d042e6221b"
+  },
+  "workflow": {
+    "size_bytes": 7546,
+    "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+    "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+  },
+  "workflow_proof": {
+    "size_bytes": 2236,
+    "sha256": "8cbe381274d0a713d17c3a77c1a23067b9d242afde4c1266614995f00fd9931c",
+    "git_blob": "774a2edc56db012d5c67609c2dd52ca6e98caeb5"
+  },
+  "contract": {
+    "size_bytes": 5824,
+    "sha256": "66bee8b47565a302503072b7862ce9bb02339c157ab92792a7e14b91169134ac",
+    "git_blob": "d2f24b9df1643a611c7454b169051d8c83932cd5"
+  },
+  "status": "frozen_source_and_complete_original_job_pending_independent_review",
+  "original_gameplay_changes": 0,
+  "source_changes": "Three gameTest replacements and nine additions only; original acceptance/tickets/cold-region/readiness operands/call order retained.",
+  "qualification": "Pure-text proof only; no Java, Mixin, native or accepted-log execution.",
+  "counter_only_revision": {
+    "size_bytes": 1813,
+    "sha256": "b3d9291958c71b214a9c1d9142e22cec8d224963c794d8bc972d89aebb742b4e",
+    "git_blob": "f03c31261bf8dd3b79b0b24e06c03a2a97c20715"
+  }
+}

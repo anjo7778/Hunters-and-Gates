@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "kind": "derived_whole_ferry_protocol_report_section",
+  "source_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "original_report": {
+    "bytes": 136381,
+    "sha256": "5b93ec79f812602d4f42eb57df6fe6b25f9b901d399bf9ae2fc51dcbb3ec6d78",
+    "git_blob": "cab499bd58c555e492650f26ea9956b8b4c9335b"
+  },
+  "report_parse_available": true,
+  "section_key": "native_rail_protocol_observation",
+  "section_present": true,
+  "scope": "Whole value from the original report, with no event/field selection or truncation. This is derived JSON, not an original archive member. Missing or unavailable observer data does not prove absent native calls; original snapshot age, caps and fallback fields remain authoritative.",
+  "section": {
+    "calls_total": 0,
+    "first_events": [
+      {
+        "sequence": 1,
+        "observation_nanos": "707462233039",
+        "thread": "Render thread",
+        "context": 1,
+        "session": 1,
+        "context_is_current_session": true,
+        "call": 0,
+        "kind": "controller_selected_context",
+        "facts": {}
+      }
+    ],
+    "scope": "Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.",
+    "guide_contexts_dropped": 0,
+    "already_zero_native_calls_omitted": 7482,
+    "snapshot_kind": "current_retained_nonterminal_state",
+    "local_start_returns_observed": 1018,
+    "snapshot_scope": "Retained observer buffers at snapshot_captured_nanos; reused by step reports until the next existing 15-second memory/report point. Row times remain their original observations. This is not a new native/world query or a terminal closure.",
+    "local_start_context_limit": 3,
+    "guide_context_limit": 3,
+    "output_bytes_limit": 131072,
+    "admission_operand_limit": 24,
+    "guide_last_limit": 6,
+    "different_server_object_calls_omitted": 0,
+    "kind": "bounded_original_rail_protocol_observation_v1",
+    "context_limit": 16,
+    "first_limit": 16,
+    "local_start_calls_total": 1018,
+    "local_start_observations": [
+      {
+        "first_call": 1,
+        "session": 1,
+        "exceptional_returns": 0,
+        "returns_observed": 1018,
+        "can_mount_true_calls": 1018,
+        "intermediate_call_details_omitted": 1016,
+        "can_mount_returns": 1018,
+        "retained_calls": [
+          {
+            "first_matching_box_call": {},
+            "thread": "Render thread",
+            "context": 1,
+            "start_call": 1,
+            "returned_normally": true,
+            "native_before": {
+              "native_vehicle": "0",
+              "native_siding": "0",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "session": 1,
+            "can_mount_vehicle": "-3954317312335540787",
+            "return_nanos": "707494151532",
+            "native_after": {
+              "native_vehicle": "0",
+              "native_siding": "0",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "box_contains_true": 0,
+            "begin_nanos": "707492871919",
+            "can_mount_returns": 1,
+            "can_mount_captured": true,
+            "first_box_call": {
+              "box": [
+                1.125,
+                1.0,
+                -1.0,
+                1.5,
+                1.0,
+                0.75
+              ],
+              "local_position": [
+                3.0,
+                1.0,
+                5.006294460770732
+              ],
+              "original_call_index": 1,
+              "original_result": false
+            },
+            "arguments": {
+              "yaw": 1.5707963267948966,
+              "local_position": [
+                3.0,
+                1.0,
+                5.006294460770732
+              ],
+              "depot": "-6192325726921147533",
+              "vehicle": "-3954317312335540787",
+              "siding": "-6453119045136755306",
+              "car": 0
+            },
+            "box_contains_returns": 1,
+            "original_can_mount_result": true
+          },
+          {
+            "first_matching_box_call": {},
+            "thread": "Render thread",
+            "context": 1,
+            "start_call": 1018,
+            "returned_normally": true,
+            "native_before": {
+              "native_vehicle": "0",
+              "native_siding": "0",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "session": 1,
+            "can_mount_vehicle": "-3954317312335540787",
+            "return_nanos": "1101775673172",
+            "native_after": {
+              "native_vehicle": "0",
+              "native_siding": "0",
+              "native_car": 0,
+              "send_position_update_time": "0",
+              "native_cooldown": 5,
+              "native_shift_holding_ticks": 0.0,
+              "native_local_position": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "box_contains_true": 0,
+            "begin_nanos": "1101775657813",
+            "can_mount_returns": 1,
+            "can_mount_captured": true,
+            "first_box_call": {},
+            "arguments": {
+              "yaw": 0.0,
+              "local_position": [
+                -5.024062228074854,
+                1.0,
+                -13.247572616422076
+              ],
+              "depot": "-6192325726921147533",
+              "vehicle": "-3954317312335540787",
+              "siding": "-6453119045136755306",
+              "car": 0
+            },
+            "box_contains_returns": 0,
+            "original_can_mount_result": true
+          }
+        ],
+        "box_contains_returns": 202,
+        "latest_call": 1018,
+        "box_contains_true": 0,
+        "context": 1,
+        "first_floor_match_call": "not_observed"
+      }
+    ],
+    "snapshot_captured_nanos": "1101875073409",
+    "sessions_total": 1,
+    "schema": 1,
+    "contexts_dropped": 0,
+    "last_events": [],
+    "contexts_total": 1,
+    "guide_plan_node_limit": 32,
+    "limits": "Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.",
+    "guide_observations": [],
+    "snapshot_is_terminal": false,
+    "server_reference_scope": "First actual ServerPlayer argument matching the armed client UUID; subsequent observations require that same object. This is not another authority validation.",
+    "events_dropped": 0,
+    "local_start_contexts_dropped": 0,
+    "contexts": [
+      {
+        "id": 1,
+        "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "session": 1,
+        "actual_client_object_identity": "362834615",
+        "first_actual_server_object_identity": "",
+        "ticket": "ae55c61d-693e-4464-8d51-878d4a20bf02",
+        "journey": "coastal_ferry",
+        "leg": 1,
+        "selected_vehicle": "-3954317312335540787",
+        "selected_car": 0,
+        "selected_model": "oak_boat_medium_two_level"
+      }
+    ],
+    "events_total": 1,
+    "guide_first_limit": 2,
+    "last_limit": 80,
+    "local_start_scope": "Actual startRiding calls for the armed actor and selected vehicle/car only. First/latest/first floor-match return per retained context; first/first matching original box calls within each. Counts include other observed returns, not unevaluated predicates. Native field snapshots are not an authority acknowledgement. In-flight or omitted calls cannot prove absence.",
+    "observer_errors": 0,
+    "observation_profile": "FERRY",
+    "guide_scope": "Original returned path and actual guide branches only; compound branch labels do not identify an unrecorded operand. Same-phase/waypoint inputs coalesce. Latest nonnull-body row is retained separately with its own observed time/phase; it is not a new sample at a later bodyless invalidation. No additional support/world/authority query.",
+    "observation_closed": false
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "kind": "phase6_checkpoint8_frozen_observation",
+  "frozen_at_utc": "2026-12-05 05:21:26 UTC",
+  "phase6_complete": false,
+  "prior_evidence": {
+    "commit": "82e82c48fc3a4d2327e47e342f221b470e407f54",
+    "checkpoint": 7,
+    "scope": "Preserve every earlier byte, including the historical 03:23:48 UTC observation. This checkpoint appends later evidence."
+  },
+  "pull_request": {
+    "number": 206,
+    "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "head_ref": "integration/phase6-native-closeout-20261204",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "base_ref": "main",
+    "body_identity": {
+      "size_bytes": 18782,
+      "sha256": "566ebae155f025a3f170d5194908ed2089608a2e9fcf0380dfe652b54b0bb76c",
+      "git_blob": "2406238e53a5d108f4b6d0df5aa10972e7fddb36"
+    },
+    "updated_at": "2026-12-05T04:59:06Z",
+    "merged": false,
+    "state": "open",
+    "actual_prior_test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  },
+  "final_combined_qualification": {
+    "state": "failed",
+    "required": 21,
+    "success": 16,
+    "failure": 5,
+    "registration_blob": "a45357e71e3ef730a79acb64b44a68c4346240aa",
+    "all_original_requests_consumed": true,
+    "originals_saved": 18,
+    "original_requests_failed": 3,
+    "new_combined_source_created": false
+  },
+  "windows_local_collection": {
+    "commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+    "run_id": 47480017459,
+    "job_id": 145548470777,
+    "status": "completed",
+    "conclusion": "success",
+    "original_log": {
+      "size_bytes": 583053,
+      "sha256": "37ef6e9183fb6bc11109cf9115a76aed3151108a449d57192f321a5290dc595e",
+      "git_blob": "ecc46ec258e4c1b9ea8ae928dd9038a146d86ad3"
+    },
+    "outcome_blob": "b28777367926aaeca7b617b2734a926161755b9f",
+    "strict_npc": {
+      "passed": 1,
+      "total": 1
+    },
+    "windows_units": {
+      "passed": 9,
+      "total": 9
+    },
+    "windows_native": {
+      "passed": 55,
+      "total": 55
+    },
+    "collection_observed": true,
+    "pickup_guard_exercised": false,
+    "scope": "Verified isolated qualification. Actual eligible original drop was collected at body tick 2800/drop tick 46; the first attempted collection returned false while pickup delay was active. No final combined or released-pack acceptance."
+  },
+  "ferry_current_origin_visit": {
+    "commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+    "tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+    "parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "branch": "diagnostic/phase6-ferry-current-origin-visit-20261205",
+    "workflow": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+    "contract": "e839b180eca1ffdc2b053f3237645477c81b9437",
+    "launch_intent": "45f5abbc3f8985a7fd835ac87614b648303c0775",
+    "launch_readback": "69b5716377e22ea4b357589f48901ed0cfb99b6d",
+    "original_log_owner": "/root",
+    "original_log_budget": 1,
+    "original_log_status": "pending_terminal",
+    "artifact_budget": 0,
+    "status": "in_progress",
+    "run_id": 47481780036,
+    "job_id": 145554154029,
+    "registration": "82994c8d5d3825c7d1a53667f7999a1df2487410",
+    "run_status_last_observed_at_utc": "2026-12-05 05:16:50 UTC",
+    "run_status": "in_progress",
+    "conclusion": null,
+    "scope": "Native isolated source candidate; terminal result and sole original log remain pending."
+  },
+  "modern_async_readiness": {
+    "commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+    "run_id": 47478037348,
+    "job_id": 145542068938,
+    "status": "completed",
+    "conclusion": "failure",
+    "failed_step": 6,
+    "skipped_steps": [
+      7,
+      8,
+      9
+    ],
+    "original_log_state": "sole endpoint request failed Transport closed; permanently consumed; no body recovered",
+    "failure_receipt": "101f36665070e4d9f5174c7f742d06f45bfce786",
+    "cause": "not yet inferred from native report",
+    "reader": {
+      "commit": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10",
+      "tree": "09855104b3a0e0c788cdb6240a16cbdb0a8c30fb",
+      "parent": "d21626fbcd48edea0596330955e480b6d56af0f5",
+      "branch": "diagnostic/phase6-modern-async-originals-20261205",
+      "workflow": ".github/workflows/phase6-modern-async-originals.yml",
+      "contract": "f2f56d5e7cb0b9fb550f595cb5ee90ee48b89343",
+      "launch_intent": "a807857c6a9c3e6b0a251734d331f54c29c60ea3",
+      "artifact_budget_consumed": "4a9e467826fcba76bbc74e023cb0985250892ed9",
+      "artifact_id": 15915677722,
+      "original_log_owner": "/root",
+      "original_log_budget": 1,
+      "original_log_status": "pending_terminal",
+      "status": "queued",
+      "native_acceptance": false,
+      "launch_readback": "60834ff512e6ddccf8d424d1c43fc951a2d8f601",
+      "run_id": 47483188270,
+      "job_id": 145558676349,
+      "registration": "50fa0f53dad5c6f47e3b926c600622a5c9d0430f",
+      "run_status_last_observed_at_utc": "2026-12-05 05:20:15 UTC",
+      "physical_zip_endpoint_status": "not yet observed by root; single budget allocated before helper launch"
+    }
+  },
+  "journey_movement_chunk": {
+    "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+    "run_id": 47478348972,
+    "job_id": 145543057965,
+    "status": "completed",
+    "conclusion": "failure",
+    "original_log": {
+      "size_bytes": 650253,
+      "sha256": "b703952ff9ad0fba0a7cc0a5e0dc568bbc0905e27b0ede9935d28de1e3d51270",
+      "git_blob": "865326ece447969faee1ac0250bf1d2be59363a2"
+    },
+    "analysis_blob": "3e00ecf581925cc618adc3a87cfc5e06051a9667",
+    "observed_failure": "STEP deadline at border_taxi travelled checkpoint 256m",
+    "causal_limit": "Repeated native vehicle tickCount/position plateaus exist; original report/watchdog required before causal interpretation. This is distinct from the earlier AIR 75-minute total-deadline episode.",
+    "reader": {
+      "commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+      "tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+      "parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+      "branch": "diagnostic/phase6-journey-movement-originals-20261205",
+      "workflow": ".github/workflows/phase6-journey-movement-originals.yml",
+      "contract": "f960e3662aa01f060eaeed45eba6c6bd6b1eee98",
+      "launch_intent": "1593dc3fbe460ac210b9087003f6929f3210ce84",
+      "artifact_budget_consumed": "cc572962b5a7665a39e030c0f2ddc80ce5e80f55",
+      "artifact_id": 15916250395,
+      "original_log_owner": "/root",
+      "original_log_budget": 1,
+      "original_log_status": "pending_terminal",
+      "status": "queued",
+      "native_acceptance": false,
+      "launch_readback": "c66d22b0a890261f705cc77d00c787a90cf3c0d0",
+      "run_id": 47483094686,
+      "job_id": 145558377055,
+      "registration": "df9fbb50bba878318e096fcc17f319b0cac15e4b",
+      "run_status_last_observed_at_utc": "2026-12-05 05:20:15 UTC",
+      "physical_zip_endpoint_status": "not yet observed by root; single budget allocated before helper launch"
+    }
+  },
+  "eye": {
+    "commit": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+    "run_id": 47444323469,
+    "job_id": 145429779637,
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "Existing isolated pass; not combined acceptance"
+  },
+  "source_recovery": {
+    "historical_members": 31,
+    "contemporary_regenerated_members": 12,
+    "historical_whole_archive_recovered": false,
+    "installed_bytecode_equivalence_claimed": false,
+    "contemporary_recovery_blob": "b74b4036c41ebaeb5c2e398658f782dfd45606c9"
+  },
+  "custody": {
+    "frozen_blob": "d060870a8040284b92ac2153d9dbc3e46417775b",
+    "root_original_job_log_budgets_consumed": 39,
+    "root_pending_original_logs": [
+      {
+        "job_id": 145554154029,
+        "run_id": 47481780036,
+        "owner": "/root",
+        "scope": "ferry_current_origin_visit",
+        "maximum": 1,
+        "commit": "f17427ed6250b529999c92a4d1f3759df0da42cc"
+      },
+      {
+        "job_id": 145558377055,
+        "run_id": 47483094686,
+        "owner": "/root",
+        "scope": "journey_movement_original_reader",
+        "maximum": 1,
+        "commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b"
+      },
+      {
+        "job_id": 145558676349,
+        "run_id": 47483188270,
+        "owner": "/root",
+        "scope": "modern_async_original_reader",
+        "maximum": 1,
+        "commit": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10"
+      }
+    ],
+    "original_zip_budgets_consumed": 16,
+    "retained_copy_zip_budgets_consumed": 2,
+    "scope": "Consumed budgets include the two freshly launched fixed original readers; no duplicate original request is authorized."
+  },
+  "remaining": [
+    "Evidence-backed Modern and Journey correction, plus Ferry candidate terminal validation",
+    "Fresh 21 checks on exact combined source and ordinary merge",
+    "12 exact-source native release prerequisites and publisher; immutable alpha.2 JAR",
+    "Separate schema3/16-archive pack activation",
+    "Released-pack native server and Windows install/update/rollback/resync/repair",
+    "Truthful final Phase6 documentation"
+  ],
+  "restrictions": [
+    "No final21 rerun against the failed old head",
+    "No local JVM/Gradle/Minecraft or javap",
+    "No limits widened, forced pose/boarding, actor replacement, preload or fabricated success",
+    "Evidence branch contains inherited non-document changes and must not be merged as source",
+    "Static peer proofs and original readers grant no native acceptance"
+  ]
+}

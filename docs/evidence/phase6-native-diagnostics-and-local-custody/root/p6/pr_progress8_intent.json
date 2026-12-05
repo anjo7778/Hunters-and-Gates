@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "pr206_progress8_exact_status_update",
+  "observed_at": "2026-12-05 04:58:37 UTC",
+  "expected_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "prior_updated_at": "2026-12-05T04:37:35Z",
+  "prior_body": {
+    "size_bytes": 20158,
+    "sha256": "a7c3a291520c122184fb2ec74dabae163d53768ec42a4da374ebee1fc1408ed6",
+    "git_blob": "cad2a3b52ad227d6919a31cfe32f3ccffae4c7e0"
+  },
+  "new_body": {
+    "size_bytes": 18742,
+    "sha256": "507e879b5a6613659c24ea4d913f75a489d6a4d5089d6548d029e28023410e94",
+    "git_blob": "b5b239a18d0cee32c8421fcf4bcfd922118bf095"
+  },
+  "protected_suffix_chars": 13217,
+  "protected_original_submission_chars": 6179,
+  "scope": "Current diagnostic status only; no source/head/base or completion claim change."
+}

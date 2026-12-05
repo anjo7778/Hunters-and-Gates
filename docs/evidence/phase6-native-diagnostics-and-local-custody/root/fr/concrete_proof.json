@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_dbee_ferry_reader_tree_proof",
+  "checks": [
+    {
+      "name": "exact_parent_commit_tree",
+      "pass": true
+    },
+    {
+      "name": "exact_parent_ordered_parent",
+      "pass": true
+    },
+    {
+      "name": "exact_candidate_commit_tree",
+      "pass": true
+    },
+    {
+      "name": "exact_candidate_sole_parent",
+      "pass": true
+    },
+    {
+      "name": "full_plan_identity",
+      "pass": true
+    },
+    {
+      "name": "complete_leaf_counts",
+      "pass": true
+    },
+    {
+      "name": "all_actual_paths_unique",
+      "pass": true
+    },
+    {
+      "name": "all_actual_leaf_tuples_equal_full_plan",
+      "pass": true
+    },
+    {
+      "name": "new_workflow_absent_in_parent",
+      "pass": true
+    },
+    {
+      "name": "all_parent_leaves_preserved_exactly_one_addition",
+      "pass": true
+    },
+    {
+      "name": "both_git_roots_reencoded_from_every_leaf",
+      "pass": true
+    },
+    {
+      "name": "complete_directory_counts_including_root",
+      "pass": true
+    },
+    {
+      "name": "all_actual_directory_modes",
+      "pass": true
+    },
+    {
+      "name": "all_1882_actual_directory_hashes_reencoded",
+      "pass": true
+    },
+    {
+      "name": "all_1882_plan_directory_hashes_equal_actual",
+      "pass": true
+    },
+    {
+      "name": "ready_spec_single_boolean_only",
+      "pass": true
+    },
+    {
+      "name": "ready_workflow_single_boolean_only",
+      "pass": true
+    },
+    {
+      "name": "actual_ready_file_byte_identities",
+      "pass": true
+    },
+    {
+      "name": "whole_exact_ready_spec_embedding",
+      "pass": true
+    },
+    {
+      "name": "whole_frozen_producer_embedded_once",
+      "pass": true
+    }
+  ],
+  "check_count": 20,
+  "parent": {
+    "commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+    "leaves": 7508,
+    "directories": 941,
+    "tuple_identity": {
+      "size_bytes": 1226012,
+      "sha256": "8fa2ed483d5de1996a0e561ba224a668a2a9fef37fc8b508452dbc3be6f60f75",
+      "git_blob": "3ba36df359dbaedefdfbbfd6a4d13c161f9df314"
+    }
+  },
+  "candidate": {
+    "commit": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+    "tree": "f5668c8cde58ca6468d029477dc57f4016d49bbc",
+    "ordered_parents": [
+      "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+    ],
+    "leaves": 7509,
+    "directories": 941,
+    "tuple_identity": {
+      "size_bytes": 1226161,
+      "sha256": "fe45d3d4594f26984d6de533053237039785e43a01085cf36b50fa9ed0c13f0c",
+      "git_blob": "506ae86dcf2a8906f4c98260f3bee87b2075ed3e"
+    }
+  },
+  "delta": {
+    "preserved": 7508,
+    "added": [
+      {
+        "path": ".github/workflows/phase6-ferry-prepared-door-originals.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f236251fca8ab9c32c7475e5abfb4a1483cecfef"
+      }
+    ],
+    "replaced": [],
+    "deleted": []
+  },
+  "all_leaf_tuples_checked": true,
+  "all_directory_hashes_reencoded": true,
+  "no_ref_or_original_or_runtime_actions": true,
+  "checker": {
+    "size_bytes": 4424,
+    "sha256": "a4112f447948954bd5e3d086a026b822e42ab11aa0269efda238cec3619a2b09",
+    "git_blob": "a3370526a4a1261d0a78241492d6047265537b4c"
+  },
+  "full_plan": {
+    "attempts": 1,
+    "available": true,
+    "reference": "23539c6467386365f8932d03b642c48ac6e68296",
+    "identity": {
+      "size_bytes": 3279126,
+      "sha256": "462985ee309dad274121f470ca6390ce27de6b55e01cf6f8860b60043c37bcbd",
+      "git_blob": "23539c6467386365f8932d03b642c48ac6e68296"
+    },
+    "keys": [
+      "schema",
+      "kind",
+      "base_commit",
+      "base_tree",
+      "candidate_commit",
+      "candidate_tree",
+      "ordered_parents",
+      "proposed_branch",
+      "base_leaves",
+      "expected_leaves",
+      "base_directories",
+      "expected_directories",
+      "changes",
+      "preserved_leaves",
+      "additions",
+      "replacements",
+      "deletions",
+      "root_review",
+      "ready_fill"
+    ]
+  },
+  "inputs_scope": "Fresh full untruncated parent/candidate recursive APIs and both actual commit APIs, plus the complete 3,279,126-byte full plan rehashed once and compared. No fallback reconstruction or changed-path-only shortcut."
+}

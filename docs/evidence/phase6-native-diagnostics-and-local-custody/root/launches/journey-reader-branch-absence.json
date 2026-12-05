@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "branch": "diagnostic/phase6-journey-movement-originals-20261205",
+  "expected_absent": true,
+  "actual": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "launch_intent": "1593dc3fbe460ac210b9087003f6929f3210ce84",
+  "artifact_budget_consumed": "cc572962b5a7665a39e030c0f2ddc80ce5e80f55"
+}

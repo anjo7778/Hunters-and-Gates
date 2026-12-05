@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "pr": 206,
+  "updated_at": "2026-12-05T04:58:40Z",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "body": {
+    "size_bytes": 18742,
+    "sha256": "507e879b5a6613659c24ea4d913f75a489d6a4d5089d6548d029e28023410e94",
+    "git_blob": "b5b239a18d0cee32c8421fcf4bcfd922118bf095"
+  },
+  "body_exact": true,
+  "protected_suffix_chars": 13217,
+  "protected_original_submission_chars": 6179
+}

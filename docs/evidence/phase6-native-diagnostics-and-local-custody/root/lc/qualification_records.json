@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "kind": "windows_local_collection_native_and_strict_original_records",
+  "source_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+  "original_log": {
+    "size_bytes": 583053,
+    "sha256": "37ef6e9183fb6bc11109cf9115a76aed3151108a449d57192f321a5290dc595e",
+    "git_blob": "ecc46ec258e4c1b9ea8ae928dd9038a146d86ad3"
+  },
+  "plain_json_records": [
+    {
+      "first_line": 463,
+      "last_line": 482,
+      "json_text": "{\r\n  \"status\": \"passed\",\r\n  \"families\": 74,\r\n  \"abilities\": 322,\r\n  \"selected_family\": null,\r\n  \"outputs\": [\r\n    \"addon/src/main/resources/data/huntersgates/powers/catalog.json\",\r\n    \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\",\r\n    \"addon/src/main/resources/data/huntersgates/powers/visuals.json\",\r\n    \"docs/power-designs/catalogue.json\",\r\n    \"asset-library/manifest.json\",\r\n    \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\",\r\n    \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\",\r\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\",\r\n    \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\",\r\n    \"asset-library/research.json\"\r\n  ],\r\n  \"changed\": [],\r\n  \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\"\r\n}\r",
+      "literal": "2026-12-05T04:43:48.6408751Z {\r\n2026-12-05T04:43:48.6408985Z   \"status\": \"passed\",\r\n2026-12-05T04:43:48.6409242Z   \"families\": 74,\r\n2026-12-05T04:43:48.6409472Z   \"abilities\": 322,\r\n2026-12-05T04:43:48.6409732Z   \"selected_family\": null,\r\n2026-12-05T04:43:48.6409991Z   \"outputs\": [\r\n2026-12-05T04:43:48.6410335Z     \"addon/src/main/resources/data/huntersgates/powers/catalog.json\",\r\n2026-12-05T04:43:48.6410869Z     \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\",\r\n2026-12-05T04:43:48.6411395Z     \"addon/src/main/resources/data/huntersgates/powers/visuals.json\",\r\n2026-12-05T04:43:48.6412250Z     \"docs/power-designs/catalogue.json\",\r\n2026-12-05T04:43:48.6412523Z     \"asset-library/manifest.json\",\r\n2026-12-05T04:43:48.6413004Z     \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\",\r\n2026-12-05T04:43:48.6414001Z     \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\",\r\n2026-12-05T04:43:48.6414746Z     \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\",\r\n2026-12-05T04:43:48.6415575Z     \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\",\r\n2026-12-05T04:43:48.6416111Z     \"asset-library/research.json\"\r\n2026-12-05T04:43:48.6422249Z   ],\r\n2026-12-05T04:43:48.6422549Z   \"changed\": [],\r\n2026-12-05T04:43:48.6423032Z   \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\"\r\n2026-12-05T04:43:48.6423527Z }\r",
+      "value": {
+        "status": "passed",
+        "families": 74,
+        "abilities": 322,
+        "selected_family": null,
+        "outputs": [
+          "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+          "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+          "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+          "docs/power-designs/catalogue.json",
+          "asset-library/manifest.json",
+          "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+          "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+          "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+          "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+          "asset-library/research.json"
+        ],
+        "changed": [],
+        "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+      }
+    },
+    {
+      "first_line": 980,
+      "last_line": 999,
+      "json_text": "{\r\n  \"status\": \"passed\",\r\n  \"families\": 74,\r\n  \"abilities\": 322,\r\n  \"selected_family\": null,\r\n  \"outputs\": [\r\n    \"addon/src/main/resources/data/huntersgates/powers/catalog.json\",\r\n    \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\",\r\n    \"addon/src/main/resources/data/huntersgates/powers/visuals.json\",\r\n    \"docs/power-designs/catalogue.json\",\r\n    \"asset-library/manifest.json\",\r\n    \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\",\r\n    \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\",\r\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\",\r\n    \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\",\r\n    \"asset-library/research.json\"\r\n  ],\r\n  \"changed\": [],\r\n  \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\"\r\n}\r",
+      "literal": "2026-12-05T04:45:16.3894808Z {\r\n2026-12-05T04:45:16.3896908Z   \"status\": \"passed\",\r\n2026-12-05T04:45:16.3909858Z   \"families\": 74,\r\n2026-12-05T04:45:16.3931829Z   \"abilities\": 322,\r\n2026-12-05T04:45:16.3946785Z   \"selected_family\": null,\r\n2026-12-05T04:45:16.3947995Z   \"outputs\": [\r\n2026-12-05T04:45:16.3950659Z     \"addon/src/main/resources/data/huntersgates/powers/catalog.json\",\r\n2026-12-05T04:45:16.3971616Z     \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\",\r\n2026-12-05T04:45:16.3975647Z     \"addon/src/main/resources/data/huntersgates/powers/visuals.json\",\r\n2026-12-05T04:45:16.3978728Z     \"docs/power-designs/catalogue.json\",\r\n2026-12-05T04:45:16.3979674Z     \"asset-library/manifest.json\",\r\n2026-12-05T04:45:16.3985221Z     \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\",\r\n2026-12-05T04:45:16.3986071Z     \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\",\r\n2026-12-05T04:45:16.3986735Z     \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\",\r\n2026-12-05T04:45:16.3990473Z     \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\",\r\n2026-12-05T04:45:16.3991010Z     \"asset-library/research.json\"\r\n2026-12-05T04:45:16.3995914Z   ],\r\n2026-12-05T04:45:16.3996302Z   \"changed\": [],\r\n2026-12-05T04:45:16.3996674Z   \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\"\r\n2026-12-05T04:45:16.3997085Z }\r",
+      "value": {
+        "status": "passed",
+        "families": 74,
+        "abilities": 322,
+        "selected_family": null,
+        "outputs": [
+          "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+          "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+          "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+          "docs/power-designs/catalogue.json",
+          "asset-library/manifest.json",
+          "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+          "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+          "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+          "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+          "asset-library/research.json"
+        ],
+        "changed": [],
+        "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+      }
+    },
+    {
+      "first_line": 1045,
+      "last_line": 1064,
+      "json_text": "{\r\n  \"status\": \"passed\",\r\n  \"families\": 74,\r\n  \"abilities\": 322,\r\n  \"selected_family\": null,\r\n  \"outputs\": [\r\n    \"addon/src/main/resources/data/huntersgates/powers/catalog.json\",\r\n    \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\",\r\n    \"addon/src/main/resources/data/huntersgates/powers/visuals.json\",\r\n    \"docs/power-designs/catalogue.json\",\r\n    \"asset-library/manifest.json\",\r\n    \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\",\r\n    \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\",\r\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\",\r\n    \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\",\r\n    \"asset-library/research.json\"\r\n  ],\r\n  \"changed\": [],\r\n  \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\"\r\n}\r",
+      "literal": "2026-12-05T04:45:30.7092862Z {\r\n2026-12-05T04:45:30.7093417Z   \"status\": \"passed\",\r\n2026-12-05T04:45:30.7093925Z   \"families\": 74,\r\n2026-12-05T04:45:30.7094235Z   \"abilities\": 322,\r\n2026-12-05T04:45:30.7094553Z   \"selected_family\": null,\r\n2026-12-05T04:45:30.7094974Z   \"outputs\": [\r\n2026-12-05T04:45:30.7095389Z     \"addon/src/main/resources/data/huntersgates/powers/catalog.json\",\r\n2026-12-05T04:45:30.7096301Z     \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\",\r\n2026-12-05T04:45:30.7096951Z     \"addon/src/main/resources/data/huntersgates/powers/visuals.json\",\r\n2026-12-05T04:45:30.7097569Z     \"docs/power-designs/catalogue.json\",\r\n2026-12-05T04:45:30.7097948Z     \"asset-library/manifest.json\",\r\n2026-12-05T04:45:30.7098450Z     \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\",\r\n2026-12-05T04:45:30.7099097Z     \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\",\r\n2026-12-05T04:45:30.7099814Z     \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\",\r\n2026-12-05T04:45:30.7103701Z     \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\",\r\n2026-12-05T04:45:30.7104248Z     \"asset-library/research.json\"\r\n2026-12-05T04:45:30.7104477Z   ],\r\n2026-12-05T04:45:30.7104641Z   \"changed\": [],\r\n2026-12-05T04:45:30.7105033Z   \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\"\r\n2026-12-05T04:45:30.7105485Z }\r",
+      "value": {
+        "status": "passed",
+        "families": 74,
+        "abilities": 322,
+        "selected_family": null,
+        "outputs": [
+          "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+          "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+          "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+          "docs/power-designs/catalogue.json",
+          "asset-library/manifest.json",
+          "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+          "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+          "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+          "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+          "asset-library/research.json"
+        ],
+        "changed": [],
+        "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+      }
+    },
+    {
+      "first_line": 2424,
+      "last_line": 2452,
+      "json_text": "{\r\n  \"schema\": 1,\r\n  \"scope\": \"native_npc_first_aegis_acquisition\",\r\n  \"status\": \"pass\",\r\n  \"test\": \"huntersgates:npc_aegis_native_acquisition\",\r\n  \"expected\": 1,\r\n  \"passed\": 1,\r\n  \"fresh_world_run\": \"f5802896-96a9-4b50-84b4-090f09bc219f\",\r\n  \"npc_first_owner\": true,\r\n  \"original_use_and_resale\": true,\r\n  \"artifact_sha256\": {\r\n    \"native.xml\": \"b11a2db67cd141e49ccc34bb2db8b5e3112872f254c62ab12449e41853d09cdd\",\r\n    \"evidence.json\": \"e2eeab31ff869cf31c0d155f9eee92ec81fbf6fa97a7d24a7db55c331ccc5b26\",\r\n    \"fresh-world.marker\": \"fae2164606fdedd79dbfcc5a42b58902730a72c049fb96ff7bdb2815a7ad9a16\",\r\n    \"source-manifest.json\": \"c60c0b0f524b56202ac3784d9fb43b0412443ad49eee3e6444ecedc250818d94\",\r\n    \"native-data/npc-aegis-acquired-inventory.nbt\": \"652e435c563955e3a9f5682377427c4d68c7a0a84c36e5b666ce85957f99b5a9\",\r\n    \"native-data/huntersgates_unique_aegis.dat\": \"ca1130b8d28a6ffa6e8ae8076e94572eb7a9116132026de2961dc895b909ca1e\",\r\n    \"native-data/npc-aegis-funded-escrow.nbt\": \"89ba192c509f85f6b8f3af6b9329b3cc4089300ee1ee7827613358a3151b10b0\",\r\n    \"native-data/npc-aegis-restored-escrow.nbt\": \"6248393abef48c3d50b412c3fb789292882d0d39af2abb6ba3dea766a5b89632\",\r\n    \"native-data/npc-aegis-restored-ledger.dat\": \"20f00e639a28a8a6814d5eac44539fd2cecaf203d51b4f75764916e2dc006053\"\r\n  },\r\n  \"source_manifest_sha256\": \"c60c0b0f524b56202ac3784d9fb43b0412443ad49eee3e6444ecedc250818d94\",\r\n  \"runtime_profile\": \"pack-cities-transport-society-no-tacz\",\r\n  \"source_files\": 2978,\r\n  \"compiled_files\": 3267,\r\n  \"workspace_bytes_verified\": true,\r\n  \"source_commit\": \"4857e45f1824ae548264d21e647fef83b61490f2\",\r\n  \"committed_source_clean\": true\r\n}\r",
+      "literal": "2026-12-05T04:46:35.6902581Z {\r\n2026-12-05T04:46:35.6902888Z   \"schema\": 1,\r\n2026-12-05T04:46:35.6903155Z   \"scope\": \"native_npc_first_aegis_acquisition\",\r\n2026-12-05T04:46:35.6903446Z   \"status\": \"pass\",\r\n2026-12-05T04:46:35.6903717Z   \"test\": \"huntersgates:npc_aegis_native_acquisition\",\r\n2026-12-05T04:46:35.6903982Z   \"expected\": 1,\r\n2026-12-05T04:46:35.6904148Z   \"passed\": 1,\r\n2026-12-05T04:46:35.6904378Z   \"fresh_world_run\": \"f5802896-96a9-4b50-84b4-090f09bc219f\",\r\n2026-12-05T04:46:35.6904668Z   \"npc_first_owner\": true,\r\n2026-12-05T04:46:35.6904916Z   \"original_use_and_resale\": true,\r\n2026-12-05T04:46:35.6905139Z   \"artifact_sha256\": {\r\n2026-12-05T04:46:35.6905466Z     \"native.xml\": \"b11a2db67cd141e49ccc34bb2db8b5e3112872f254c62ab12449e41853d09cdd\",\r\n2026-12-05T04:46:35.6905988Z     \"evidence.json\": \"e2eeab31ff869cf31c0d155f9eee92ec81fbf6fa97a7d24a7db55c331ccc5b26\",\r\n2026-12-05T04:46:35.6906556Z     \"fresh-world.marker\": \"fae2164606fdedd79dbfcc5a42b58902730a72c049fb96ff7bdb2815a7ad9a16\",\r\n2026-12-05T04:46:35.6907138Z     \"source-manifest.json\": \"c60c0b0f524b56202ac3784d9fb43b0412443ad49eee3e6444ecedc250818d94\",\r\n2026-12-05T04:46:35.6907781Z     \"native-data/npc-aegis-acquired-inventory.nbt\": \"652e435c563955e3a9f5682377427c4d68c7a0a84c36e5b666ce85957f99b5a9\",\r\n2026-12-05T04:46:35.6908438Z     \"native-data/huntersgates_unique_aegis.dat\": \"ca1130b8d28a6ffa6e8ae8076e94572eb7a9116132026de2961dc895b909ca1e\",\r\n2026-12-05T04:46:35.6909073Z     \"native-data/npc-aegis-funded-escrow.nbt\": \"89ba192c509f85f6b8f3af6b9329b3cc4089300ee1ee7827613358a3151b10b0\",\r\n2026-12-05T04:46:35.6909710Z     \"native-data/npc-aegis-restored-escrow.nbt\": \"6248393abef48c3d50b412c3fb789292882d0d39af2abb6ba3dea766a5b89632\",\r\n2026-12-05T04:46:35.6910343Z     \"native-data/npc-aegis-restored-ledger.dat\": \"20f00e639a28a8a6814d5eac44539fd2cecaf203d51b4f75764916e2dc006053\"\r\n2026-12-05T04:46:35.6910741Z   },\r\n2026-12-05T04:46:35.6911033Z   \"source_manifest_sha256\": \"c60c0b0f524b56202ac3784d9fb43b0412443ad49eee3e6444ecedc250818d94\",\r\n2026-12-05T04:46:35.6911470Z   \"runtime_profile\": \"pack-cities-transport-society-no-tacz\",\r\n2026-12-05T04:46:35.6911740Z   \"source_files\": 2978,\r\n2026-12-05T04:46:35.6911913Z   \"compiled_files\": 3267,\r\n2026-12-05T04:46:35.6912349Z   \"workspace_bytes_verified\": true,\r\n2026-12-05T04:46:35.6912602Z   \"source_commit\": \"4857e45f1824ae548264d21e647fef83b61490f2\",\r\n2026-12-05T04:46:35.6912861Z   \"committed_source_clean\": true\r\n2026-12-05T04:46:35.6913037Z }\r",
+      "value": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "f5802896-96a9-4b50-84b4-090f09bc219f",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "b11a2db67cd141e49ccc34bb2db8b5e3112872f254c62ab12449e41853d09cdd",
+          "evidence.json": "e2eeab31ff869cf31c0d155f9eee92ec81fbf6fa97a7d24a7db55c331ccc5b26",
+          "fresh-world.marker": "fae2164606fdedd79dbfcc5a42b58902730a72c049fb96ff7bdb2815a7ad9a16",
+          "source-manifest.json": "c60c0b0f524b56202ac3784d9fb43b0412443ad49eee3e6444ecedc250818d94",
+          "native-data/npc-aegis-acquired-inventory.nbt": "652e435c563955e3a9f5682377427c4d68c7a0a84c36e5b666ce85957f99b5a9",
+          "native-data/huntersgates_unique_aegis.dat": "ca1130b8d28a6ffa6e8ae8076e94572eb7a9116132026de2961dc895b909ca1e",
+          "native-data/npc-aegis-funded-escrow.nbt": "89ba192c509f85f6b8f3af6b9329b3cc4089300ee1ee7827613358a3151b10b0",
+          "native-data/npc-aegis-restored-escrow.nbt": "6248393abef48c3d50b412c3fb789292882d0d39af2abb6ba3dea766a5b89632",
+          "native-data/npc-aegis-restored-ledger.dat": "20f00e639a28a8a6814d5eac44539fd2cecaf203d51b4f75764916e2dc006053"
+        },
+        "source_manifest_sha256": "c60c0b0f524b56202ac3784d9fb43b0412443ad49eee3e6444ecedc250818d94",
+        "runtime_profile": "pack-cities-transport-society-no-tacz",
+        "source_files": 2978,
+        "compiled_files": 3267,
+        "workspace_bytes_verified": true,
+        "source_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+        "committed_source_clean": true
+      }
+    },
+    {
+      "first_line": 2568,
+      "last_line": 2587,
+      "json_text": "{\r\n  \"status\": \"passed\",\r\n  \"families\": 74,\r\n  \"abilities\": 322,\r\n  \"selected_family\": null,\r\n  \"outputs\": [\r\n    \"addon/src/main/resources/data/huntersgates/powers/catalog.json\",\r\n    \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\",\r\n    \"addon/src/main/resources/data/huntersgates/powers/visuals.json\",\r\n    \"docs/power-designs/catalogue.json\",\r\n    \"asset-library/manifest.json\",\r\n    \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\",\r\n    \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\",\r\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\",\r\n    \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\",\r\n    \"asset-library/research.json\"\r\n  ],\r\n  \"changed\": [],\r\n  \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\"\r\n}\r",
+      "literal": "2026-12-05T04:46:43.8302273Z {\r\n2026-12-05T04:46:43.8302670Z   \"status\": \"passed\",\r\n2026-12-05T04:46:43.8302987Z   \"families\": 74,\r\n2026-12-05T04:46:43.8303250Z   \"abilities\": 322,\r\n2026-12-05T04:46:43.8303544Z   \"selected_family\": null,\r\n2026-12-05T04:46:43.8303826Z   \"outputs\": [\r\n2026-12-05T04:46:43.8304189Z     \"addon/src/main/resources/data/huntersgates/powers/catalog.json\",\r\n2026-12-05T04:46:43.8304819Z     \"addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json\",\r\n2026-12-05T04:46:43.8305355Z     \"addon/src/main/resources/data/huntersgates/powers/visuals.json\",\r\n2026-12-05T04:46:43.8308569Z     \"docs/power-designs/catalogue.json\",\r\n2026-12-05T04:46:43.8309013Z     \"asset-library/manifest.json\",\r\n2026-12-05T04:46:43.8309524Z     \"addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java\",\r\n2026-12-05T04:46:43.8310206Z     \"addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java\",\r\n2026-12-05T04:46:43.8310951Z     \"addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java\",\r\n2026-12-05T04:46:43.8311717Z     \"addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java\",\r\n2026-12-05T04:46:43.8312253Z     \"asset-library/research.json\"\r\n2026-12-05T04:46:43.8312551Z   ],\r\n2026-12-05T04:46:43.8312783Z   \"changed\": [],\r\n2026-12-05T04:46:43.8313225Z   \"commit_policy\": \"Derived aggregates/provider indexes are lead-owned; workers do not stage them.\"\r\n2026-12-05T04:46:43.8313717Z }\r",
+      "value": {
+        "status": "passed",
+        "families": 74,
+        "abilities": 322,
+        "selected_family": null,
+        "outputs": [
+          "addon/src/main/resources/data/huntersgates/powers/catalog.json",
+          "addon/src/main/resources/data/huntersgates/powers/mastery_challenges.json",
+          "addon/src/main/resources/data/huntersgates/powers/visuals.json",
+          "docs/power-designs/catalogue.json",
+          "asset-library/manifest.json",
+          "addon/src/main/java/com/huntersandgates/platform/extensions/GeneratedFamilyModules.java",
+          "addon/src/main/java/com/huntersandgates/client/extensions/GeneratedFamilyClientModules.java",
+          "addon/src/clientTest/java/com/huntersandgates/test/client/extensions/GeneratedFamilyClientProbes.java",
+          "addon/src/gameTest/java/com/huntersandgates/test/extensions/GeneratedFamilyGameTestProbes.java",
+          "asset-library/research.json"
+        ],
+        "changed": [],
+        "commit_policy": "Derived aggregates/provider indexes are lead-owned; workers do not stage them."
+      }
+    },
+    {
+      "first_line": 3624,
+      "last_line": 3639,
+      "json_text": "{\r\n  \"schema\": 1,\r\n  \"kind\": \"pre_original_fuel_advance\",\r\n  \"game_tick\": 8272,\r\n  \"test_tick\": 25,\r\n  \"server_tick\": 8272,\r\n  \"native_mana_already_observed\": 320,\r\n  \"receipt_present\": true,\r\n  \"phase\": \"INSERTED\",\r\n  \"receipt_started_game_tick\": 8247,\r\n  \"lot_id\": \"59cc4324-acff-4fd1-b07f-b4dad64bdcb5\",\r\n  \"lot_present\": true,\r\n  \"lot_status\": \"WORKSHOP_FUEL\",\r\n  \"count_is_int\": true,\r\n  \"count\": 2\r\n}\r",
+      "literal": "2026-12-05T04:47:32.0151658Z {\r\n2026-12-05T04:47:32.0151812Z   \"schema\": 1,\r\n2026-12-05T04:47:32.0152011Z   \"kind\": \"pre_original_fuel_advance\",\r\n2026-12-05T04:47:32.0152273Z   \"game_tick\": 8272,\r\n2026-12-05T04:47:32.0152458Z   \"test_tick\": 25,\r\n2026-12-05T04:47:32.0152733Z   \"server_tick\": 8272,\r\n2026-12-05T04:47:32.0152933Z   \"native_mana_already_observed\": 320,\r\n2026-12-05T04:47:32.0153173Z   \"receipt_present\": true,\r\n2026-12-05T04:47:32.0153797Z   \"phase\": \"INSERTED\",\r\n2026-12-05T04:47:32.0153996Z   \"receipt_started_game_tick\": 8247,\r\n2026-12-05T04:47:32.0154283Z   \"lot_id\": \"59cc4324-acff-4fd1-b07f-b4dad64bdcb5\",\r\n2026-12-05T04:47:32.0154552Z   \"lot_present\": true,\r\n2026-12-05T04:47:32.0154763Z   \"lot_status\": \"WORKSHOP_FUEL\",\r\n2026-12-05T04:47:32.0154987Z   \"count_is_int\": true,\r\n2026-12-05T04:47:32.0155174Z   \"count\": 2\r\n2026-12-05T04:47:32.0155329Z }\r",
+      "value": {
+        "schema": 1,
+        "kind": "pre_original_fuel_advance",
+        "game_tick": 8272,
+        "test_tick": 25,
+        "server_tick": 8272,
+        "native_mana_already_observed": 320,
+        "receipt_present": true,
+        "phase": "INSERTED",
+        "receipt_started_game_tick": 8247,
+        "lot_id": "59cc4324-acff-4fd1-b07f-b4dad64bdcb5",
+        "lot_present": true,
+        "lot_status": "WORKSHOP_FUEL",
+        "count_is_int": true,
+        "count": 2
+      }
+    },
+    {
+      "first_line": 3676,
+      "last_line": 3770,
+      "json_text": "{\r\n  \"scope\": \"windows_workshop_qualification\",\r\n  \"release_acceptance\": false,\r\n  \"status\": \"pass\",\r\n  \"requested_source\": \"4857e45f1824ae548264d21e647fef83b61490f2\",\r\n  \"source_commit\": \"4857e45f1824ae548264d21e647fef83b61490f2\",\r\n  \"source_tree\": \"4217e72e6bb8912ac2f15b48946360a34394d77a\",\r\n  \"units\": {\r\n    \"status\": \"pass\",\r\n    \"expected\": 9,\r\n    \"passed\": 9,\r\n    \"provider\": {\r\n      \"os_name\": \"Windows Server 2025\",\r\n      \"java_specification\": \"21\",\r\n      \"java_version\": \"21.0.13.1\",\r\n      \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n      \"file_store_type\": \"NTFS\",\r\n      \"windows_lock_outcome\": \"denied_then_recovered\",\r\n      \"original_bytes_preserved\": true\r\n    },\r\n    \"report_sha256\": {\r\n      \"TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml\": \"541aeef20c0179620b36ad6c32e7d6d6db47e7a082762b086ad9cf32451e59bb\",\r\n      \"TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml\": \"fed2e0800682cb2e6b62dd9b740389330b95d4b4adc3e3ddad2717212b9ccdcc\",\r\n      \"TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml\": \"b85d9ae30d5f13a6fec98f8a2d2d5c1510300c0c13f4604581877f74c2ec58ae\"\r\n    }\r\n  },\r\n  \"native\": {\r\n    \"scope\": \"diagnostic_workshop_only\",\r\n    \"release_acceptance\": false,\r\n    \"status\": \"pass\",\r\n    \"expected\": 55,\r\n    \"passed\": 55,\r\n    \"missing\": [],\r\n    \"unexpected\": [],\r\n    \"failed_or_duplicate\": [],\r\n    \"methods\": [\r\n      \"assignedpubliccityworkshopfurnishesrealnativepaironlyonce\",\r\n      \"autonomouscityworkshopcompletespaidstockthroughrealnativeticks\",\r\n      \"autonomousrefiningconsumesoneunitfrommultistackownedlots\",\r\n      \"autonomousrefininglocksactualmaterialandfueluntilcompletednativework\",\r\n      \"cachednativeworkshophandlersobeysavedstockreservation\",\r\n      \"depositreceiptssurvivecompressedsaveanddenyduplicateclaims\",\r\n      \"exactconfirmedorecellspersistwithoutgrantinglegacyorreplay\",\r\n      \"exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload\",\r\n      \"expandedbattleaxeskeepnativedivisioncapsandresources\",\r\n      \"expandedbluntweaponskeepnativedivisioncapsandresources\",\r\n      \"expandedkatanaskeepnativedivisioncapsandresources\",\r\n      \"expandedmeleerejectsunreviewedenhancementsandspecialfamilies\",\r\n      \"expandedpolearmskeepnativedivisioncapsandresources\",\r\n      \"explicitnativelevelcapssurvivecompressedsaveandreload\",\r\n      \"invalidatednativeentrytokencannotretainprepareddungeonstate\",\r\n      \"nativeanvilmanufacturesprimordiumgreatblade\",\r\n      \"nativeanvilmanufacturesregenerationring\",\r\n      \"nativeanvilmanufacturesuniqueaegisprecursor\",\r\n      \"nativeanvilmanufacturesvoidsteelsaber\",\r\n      \"nativedonoranvilassemblescrystalalloysword\",\r\n      \"nativedonoranvilassemblespackedcrystalalloybow\",\r\n      \"nativefighterusespaidwornbattleaxewithoutreplacingitscustody\",\r\n      \"nativefighterusespaidwornhighkatanawithoutrankgrant\",\r\n      \"nativefighterusespaidwornhighpolearmwithoutrankgrant\",\r\n      \"nativefighterusespaidwornkatanathroughnativemelee\",\r\n      \"nativefighterusespaidwornmacethroughnativemelee\",\r\n      \"nativefighterusespaidwornpolearmthroughnativemelee\",\r\n      \"nativefighterusespaidwornwarhammerwithoutrankgrant\",\r\n      \"nativefighterusespaidwornxgradebattleaxewithoutrankgrant\",\r\n      \"nativepreparedgateentrysurvivesactualoverworldbiomepoll\",\r\n      \"nativepylonpowersrealtimedforgealloying\",\r\n      \"nativetankerusespaidwornbattleaxewithoutreplacingitscustody\",\r\n      \"nativetankerusespaidwornhighkatanawithoutrankgrant\",\r\n      \"nativetankerusespaidwornhighpolearmwithoutrankgrant\",\r\n      \"nativetankerusespaidwornkatanathroughnativemelee\",\r\n      \"nativetankerusespaidwornmacethroughnativemelee\",\r\n      \"nativetankerusespaidwornpolearmthroughnativemelee\",\r\n      \"nativetankerusespaidwornwarhammerwithoutrankgrant\",\r\n      \"nativetankerusespaidwornxgradebattleaxewithoutrankgrant\",\r\n      \"nativetwoslotanvilproducesswordandinfusedarmor\",\r\n      \"nativeworkshopactivationhonorsdefaultsandoptout\",\r\n      \"nativeworkshopcheckpointcollectsandreopensrealstation\",\r\n      \"nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness\",\r\n      \"nativeworkshopisolationrejectssharedpylonnetwork\",\r\n      \"newnativeworldrulesdefaulttounlimitedplayerlevels\",\r\n      \"npcnavigationjumpusesoriginalaccessoryandnativevelocity\",\r\n      \"npcnightvisionpaysonlyforactualdarkapproachingnativethreat\",\r\n      \"npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline\",\r\n      \"npcsoulanchorpaysforonenativefatalhitward\",\r\n      \"paidexpandedmeleeownershippreservesunsupportednativeloadouts\",\r\n      \"paidexpandedmeleereinforcementretainscapsandexactcosts\",\r\n      \"paidmaterialassayconsumesoriginalsandarchivesonceafternativework\",\r\n      \"privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts\",\r\n      \"unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody\",\r\n      \"worlduniqueaegishasoneidentityandguardedpaidtokentransitions\"\r\n    ],\r\n    \"report_sha256\": \"70f087ad170238f13eb17df84e1bdd2226c3feebbf6ee1daa4746286aa58fe64\"\r\n  }\r\n}\r",
+      "literal": "2026-12-05T04:47:34.9670708Z {\r\n2026-12-05T04:47:34.9671062Z   \"scope\": \"windows_workshop_qualification\",\r\n2026-12-05T04:47:34.9671376Z   \"release_acceptance\": false,\r\n2026-12-05T04:47:34.9671597Z   \"status\": \"pass\",\r\n2026-12-05T04:47:34.9671889Z   \"requested_source\": \"4857e45f1824ae548264d21e647fef83b61490f2\",\r\n2026-12-05T04:47:34.9672305Z   \"source_commit\": \"4857e45f1824ae548264d21e647fef83b61490f2\",\r\n2026-12-05T04:47:34.9672911Z   \"source_tree\": \"4217e72e6bb8912ac2f15b48946360a34394d77a\",\r\n2026-12-05T04:47:34.9673177Z   \"units\": {\r\n2026-12-05T04:47:34.9673337Z     \"status\": \"pass\",\r\n2026-12-05T04:47:34.9673512Z     \"expected\": 9,\r\n2026-12-05T04:47:34.9673669Z     \"passed\": 9,\r\n2026-12-05T04:47:34.9673827Z     \"provider\": {\r\n2026-12-05T04:47:34.9674015Z       \"os_name\": \"Windows Server 2025\",\r\n2026-12-05T04:47:34.9674250Z       \"java_specification\": \"21\",\r\n2026-12-05T04:47:34.9674467Z       \"java_version\": \"21.0.13.1\",\r\n2026-12-05T04:47:34.9674719Z       \"provider\": \"sun.nio.fs.WindowsFileSystemProvider\",\r\n2026-12-05T04:47:34.9674979Z       \"file_store_type\": \"NTFS\",\r\n2026-12-05T04:47:34.9675209Z       \"windows_lock_outcome\": \"denied_then_recovered\",\r\n2026-12-05T04:47:34.9675458Z       \"original_bytes_preserved\": true\r\n2026-12-05T04:47:34.9675655Z     },\r\n2026-12-05T04:47:34.9675799Z     \"report_sha256\": {\r\n2026-12-05T04:47:34.9676298Z       \"TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml\": \"541aeef20c0179620b36ad6c32e7d6d6db47e7a082762b086ad9cf32451e59bb\",\r\n2026-12-05T04:47:34.9677144Z       \"TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml\": \"fed2e0800682cb2e6b62dd9b740389330b95d4b4adc3e3ddad2717212b9ccdcc\",\r\n2026-12-05T04:47:34.9678023Z       \"TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml\": \"b85d9ae30d5f13a6fec98f8a2d2d5c1510300c0c13f4604581877f74c2ec58ae\"\r\n2026-12-05T04:47:34.9678573Z     }\r\n2026-12-05T04:47:34.9678702Z   },\r\n2026-12-05T04:47:34.9678834Z   \"native\": {\r\n2026-12-05T04:47:34.9679004Z     \"scope\": \"diagnostic_workshop_only\",\r\n2026-12-05T04:47:34.9679228Z     \"release_acceptance\": false,\r\n2026-12-05T04:47:34.9679420Z     \"status\": \"pass\",\r\n2026-12-05T04:47:34.9679584Z     \"expected\": 55,\r\n2026-12-05T04:47:34.9679738Z     \"passed\": 55,\r\n2026-12-05T04:47:34.9679885Z     \"missing\": [],\r\n2026-12-05T04:47:34.9680039Z     \"unexpected\": [],\r\n2026-12-05T04:47:34.9682029Z     \"failed_or_duplicate\": [],\r\n2026-12-05T04:47:34.9682385Z     \"methods\": [\r\n2026-12-05T04:47:34.9682658Z       \"assignedpubliccityworkshopfurnishesrealnativepaironlyonce\",\r\n2026-12-05T04:47:34.9683098Z       \"autonomouscityworkshopcompletespaidstockthroughrealnativeticks\",\r\n2026-12-05T04:47:34.9683520Z       \"autonomousrefiningconsumesoneunitfrommultistackownedlots\",\r\n2026-12-05T04:47:34.9684148Z       \"autonomousrefininglocksactualmaterialandfueluntilcompletednativework\",\r\n2026-12-05T04:47:34.9684576Z       \"cachednativeworkshophandlersobeysavedstockreservation\",\r\n2026-12-05T04:47:34.9684958Z       \"depositreceiptssurvivecompressedsaveanddenyduplicateclaims\",\r\n2026-12-05T04:47:34.9685363Z       \"exactconfirmedorecellspersistwithoutgrantinglegacyorreplay\",\r\n2026-12-05T04:47:34.9685839Z       \"exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload\",\r\n2026-12-05T04:47:34.9686304Z       \"expandedbattleaxeskeepnativedivisioncapsandresources\",\r\n2026-12-05T04:47:34.9686697Z       \"expandedbluntweaponskeepnativedivisioncapsandresources\",\r\n2026-12-05T04:47:34.9687058Z       \"expandedkatanaskeepnativedivisioncapsandresources\",\r\n2026-12-05T04:47:34.9687438Z       \"expandedmeleerejectsunreviewedenhancementsandspecialfamilies\",\r\n2026-12-05T04:47:34.9687821Z       \"expandedpolearmskeepnativedivisioncapsandresources\",\r\n2026-12-05T04:47:34.9688172Z       \"explicitnativelevelcapssurvivecompressedsaveandreload\",\r\n2026-12-05T04:47:34.9688574Z       \"invalidatednativeentrytokencannotretainprepareddungeonstate\",\r\n2026-12-05T04:47:34.9688933Z       \"nativeanvilmanufacturesprimordiumgreatblade\",\r\n2026-12-05T04:47:34.9689224Z       \"nativeanvilmanufacturesregenerationring\",\r\n2026-12-05T04:47:34.9689526Z       \"nativeanvilmanufacturesuniqueaegisprecursor\",\r\n2026-12-05T04:47:34.9689813Z       \"nativeanvilmanufacturesvoidsteelsaber\",\r\n2026-12-05T04:47:34.9690101Z       \"nativedonoranvilassemblescrystalalloysword\",\r\n2026-12-05T04:47:34.9690411Z       \"nativedonoranvilassemblespackedcrystalalloybow\",\r\n2026-12-05T04:47:34.9690789Z       \"nativefighterusespaidwornbattleaxewithoutreplacingitscustody\",\r\n2026-12-05T04:47:34.9691305Z       \"nativefighterusespaidwornhighkatanawithoutrankgrant\",\r\n2026-12-05T04:47:34.9691681Z       \"nativefighterusespaidwornhighpolearmwithoutrankgrant\",\r\n2026-12-05T04:47:34.9692054Z       \"nativefighterusespaidwornkatanathroughnativemelee\",\r\n2026-12-05T04:47:34.9692430Z       \"nativefighterusespaidwornmacethroughnativemelee\",\r\n2026-12-05T04:47:34.9692788Z       \"nativefighterusespaidwornpolearmthroughnativemelee\",\r\n2026-12-05T04:47:34.9693168Z       \"nativefighterusespaidwornwarhammerwithoutrankgrant\",\r\n2026-12-05T04:47:34.9693571Z       \"nativefighterusespaidwornxgradebattleaxewithoutrankgrant\",\r\n2026-12-05T04:47:34.9693974Z       \"nativepreparedgateentrysurvivesactualoverworldbiomepoll\",\r\n2026-12-05T04:47:34.9694318Z       \"nativepylonpowersrealtimedforgealloying\",\r\n2026-12-05T04:47:34.9694670Z       \"nativetankerusespaidwornbattleaxewithoutreplacingitscustody\",\r\n2026-12-05T04:47:34.9695063Z       \"nativetankerusespaidwornhighkatanawithoutrankgrant\",\r\n2026-12-05T04:47:34.9695426Z       \"nativetankerusespaidwornhighpolearmwithoutrankgrant\",\r\n2026-12-05T04:47:34.9695769Z       \"nativetankerusespaidwornkatanathroughnativemelee\",\r\n2026-12-05T04:47:34.9696091Z       \"nativetankerusespaidwornmacethroughnativemelee\",\r\n2026-12-05T04:47:34.9696411Z       \"nativetankerusespaidwornpolearmthroughnativemelee\",\r\n2026-12-05T04:47:34.9696743Z       \"nativetankerusespaidwornwarhammerwithoutrankgrant\",\r\n2026-12-05T04:47:34.9697100Z       \"nativetankerusespaidwornxgradebattleaxewithoutrankgrant\",\r\n2026-12-05T04:47:34.9697456Z       \"nativetwoslotanvilproducesswordandinfusedarmor\",\r\n2026-12-05T04:47:34.9697792Z       \"nativeworkshopactivationhonorsdefaultsandoptout\",\r\n2026-12-05T04:47:34.9698159Z       \"nativeworkshopcheckpointcollectsandreopensrealstation\",\r\n2026-12-05T04:47:34.9698584Z       \"nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness\",\r\n2026-12-05T04:47:34.9699602Z       \"nativeworkshopisolationrejectssharedpylonnetwork\",\r\n2026-12-05T04:47:34.9699989Z       \"newnativeworldrulesdefaulttounlimitedplayerlevels\",\r\n2026-12-05T04:47:34.9700376Z       \"npcnavigationjumpusesoriginalaccessoryandnativevelocity\",\r\n2026-12-05T04:47:34.9700837Z       \"npcnightvisionpaysonlyforactualdarkapproachingnativethreat\",\r\n2026-12-05T04:47:34.9701309Z       \"npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline\",\r\n2026-12-05T04:47:34.9701705Z       \"npcsoulanchorpaysforonenativefatalhitward\",\r\n2026-12-05T04:47:34.9702078Z       \"paidexpandedmeleeownershippreservesunsupportednativeloadouts\",\r\n2026-12-05T04:47:34.9702492Z       \"paidexpandedmeleereinforcementretainscapsandexactcosts\",\r\n2026-12-05T04:47:34.9702923Z       \"paidmaterialassayconsumesoriginalsandarchivesonceafternativework\",\r\n2026-12-05T04:47:34.9703458Z       \"privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts\",\r\n2026-12-05T04:47:34.9704226Z       \"unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody\",\r\n2026-12-05T04:47:34.9704705Z       \"worlduniqueaegishasoneidentityandguardedpaidtokentransitions\"\r\n2026-12-05T04:47:34.9705038Z     ],\r\n2026-12-05T04:47:34.9705344Z     \"report_sha256\": \"70f087ad170238f13eb17df84e1bdd2226c3feebbf6ee1daa4746286aa58fe64\"\r\n2026-12-05T04:47:34.9705700Z   }\r\n2026-12-05T04:47:34.9705838Z }\r",
+      "value": {
+        "scope": "windows_workshop_qualification",
+        "release_acceptance": false,
+        "status": "pass",
+        "requested_source": "4857e45f1824ae548264d21e647fef83b61490f2",
+        "source_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+        "source_tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+        "units": {
+          "status": "pass",
+          "expected": 9,
+          "passed": 9,
+          "provider": {
+            "os_name": "Windows Server 2025",
+            "java_specification": "21",
+            "java_version": "21.0.13.1",
+            "provider": "sun.nio.fs.WindowsFileSystemProvider",
+            "file_store_type": "NTFS",
+            "windows_lock_outcome": "denied_then_recovered",
+            "original_bytes_preserved": true
+          },
+          "report_sha256": {
+            "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": "541aeef20c0179620b36ad6c32e7d6d6db47e7a082762b086ad9cf32451e59bb",
+            "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": "fed2e0800682cb2e6b62dd9b740389330b95d4b4adc3e3ddad2717212b9ccdcc",
+            "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": "b85d9ae30d5f13a6fec98f8a2d2d5c1510300c0c13f4604581877f74c2ec58ae"
+          }
+        },
+        "native": {
+          "scope": "diagnostic_workshop_only",
+          "release_acceptance": false,
+          "status": "pass",
+          "expected": 55,
+          "passed": 55,
+          "missing": [],
+          "unexpected": [],
+          "failed_or_duplicate": [],
+          "methods": [
+            "assignedpubliccityworkshopfurnishesrealnativepaironlyonce",
+            "autonomouscityworkshopcompletespaidstockthroughrealnativeticks",
+            "autonomousrefiningconsumesoneunitfrommultistackownedlots",
+            "autonomousrefininglocksactualmaterialandfueluntilcompletednativework",
+            "cachednativeworkshophandlersobeysavedstockreservation",
+            "depositreceiptssurvivecompressedsaveanddenyduplicateclaims",
+            "exactconfirmedorecellspersistwithoutgrantinglegacyorreplay",
+            "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+            "expandedbattleaxeskeepnativedivisioncapsandresources",
+            "expandedbluntweaponskeepnativedivisioncapsandresources",
+            "expandedkatanaskeepnativedivisioncapsandresources",
+            "expandedmeleerejectsunreviewedenhancementsandspecialfamilies",
+            "expandedpolearmskeepnativedivisioncapsandresources",
+            "explicitnativelevelcapssurvivecompressedsaveandreload",
+            "invalidatednativeentrytokencannotretainprepareddungeonstate",
+            "nativeanvilmanufacturesprimordiumgreatblade",
+            "nativeanvilmanufacturesregenerationring",
+            "nativeanvilmanufacturesuniqueaegisprecursor",
+            "nativeanvilmanufacturesvoidsteelsaber",
+            "nativedonoranvilassemblescrystalalloysword",
+            "nativedonoranvilassemblespackedcrystalalloybow",
+            "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+            "nativefighterusespaidwornhighkatanawithoutrankgrant",
+            "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+            "nativefighterusespaidwornkatanathroughnativemelee",
+            "nativefighterusespaidwornmacethroughnativemelee",
+            "nativefighterusespaidwornpolearmthroughnativemelee",
+            "nativefighterusespaidwornwarhammerwithoutrankgrant",
+            "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+            "nativepreparedgateentrysurvivesactualoverworldbiomepoll",
+            "nativepylonpowersrealtimedforgealloying",
+            "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+            "nativetankerusespaidwornhighkatanawithoutrankgrant",
+            "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+            "nativetankerusespaidwornkatanathroughnativemelee",
+            "nativetankerusespaidwornmacethroughnativemelee",
+            "nativetankerusespaidwornpolearmthroughnativemelee",
+            "nativetankerusespaidwornwarhammerwithoutrankgrant",
+            "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+            "nativetwoslotanvilproducesswordandinfusedarmor",
+            "nativeworkshopactivationhonorsdefaultsandoptout",
+            "nativeworkshopcheckpointcollectsandreopensrealstation",
+            "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+            "nativeworkshopisolationrejectssharedpylonnetwork",
+            "newnativeworldrulesdefaulttounlimitedplayerlevels",
+            "npcnavigationjumpusesoriginalaccessoryandnativevelocity",
+            "npcnightvisionpaysonlyforactualdarkapproachingnativethreat",
+            "npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline",
+            "npcsoulanchorpaysforonenativefatalhitward",
+            "paidexpandedmeleeownershippreservesunsupportednativeloadouts",
+            "paidexpandedmeleereinforcementretainscapsandexactcosts",
+            "paidmaterialassayconsumesoriginalsandarchivesonceafternativework",
+            "privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts",
+            "unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody",
+            "worlduniqueaegishasoneidentityandguardedpaidtokentransitions"
+          ],
+          "report_sha256": "70f087ad170238f13eb17df84e1bdd2226c3feebbf6ee1daa4746286aa58fe64"
+        }
+      }
+    }
+  ],
+  "native_pass_literal_rows": [
+    {
+      "line": 2379,
+      "literal": "2026-12-05T04:46:29.3042352Z [04:46:29] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_AEGIS_ACQUISITION_PASS {schema=1, test=huntersgates:npc_aegis_native_acquisition, scope=native_npc_first_aegis_acquisition, status=pass, fresh_world_run=f5802896-96a9-4b50-84b4-090f09bc219f, world_directory=gametest-npc-aegis-acquisition, native_public_party_admission=true, native_helper_spawn_observed=true, native_player_participant=aea0e18b-9114-4a8f-abbe-01ef7436d323, npc_profile=7ff29988-5e49-4c8f-817e-5fadedbe0491, npc_raid_body=8846984f-0279-4ba5-968d-e9b8b57d7e59, npc_rank=S, npc_power=12850, npc_system_or_god_access_granted=false, controlled_entrant_and_helpers=true, nonwinning_helpers_ai_paused=true, helper_survival_control=exact_native_body_incoming_damage_cancellation, helper_survival_interventions=448, helper_survival_damage_types=[inWall, mob], fixture_loaded_chunks=10, peak_fixture_loaded_chunks=12, original_helper_entry_chunks=1, navigation_tickets_released=13, original_helper_preserved_during_navigation=true, controlled_navigation_steps=264, maximum_player_navigation_step=4.0, npc_melee_geometry_policy=recheck_native_geometry_within_original_combat_budget, npc_melee_geometry_unavailable_observations=0, npc_melee_geometry_recoveries=0, first_unavailable_melee_geometry={}, first_melee_geometry_recovery_elapsed_ticks=-1, npc_altar_geometry_policy=recheck_native_geometry_within_original_combat_budget, npc_altar_geometry_unavailable_observations=0, npc_altar_geometry_recoveries=0, first_unavailable_altar_geometry={}, first_altar_geometry_recovery_elapsed_ticks=-1, native_combat_tick_limit=10000, native_npc_attack_limit=400, native_spawn_admission_witness=true, original_source_gate=b4512b89-e6f8-44b9-9ae7-0890df696aaf, original_gate_chunk_unloaded=true, gate_unloaded_through_original_pickup=true, gate_unload_elapsed_ticks=118, core_pickup_elapsed_ticks=2862, loaded_gate_contradiction_denied=true, missing_private_body_witness_denied=true, copied_native_body_tags_denied=true, discarded_body_uuid_replacement_denied=true, dead_native_body_row_denied=true, duplicate_native_body_row_denied=true, missing_native_player_participant_denied=true, stale_native_session_witness_denied=true, retired_original_body_denied=true, boss_health_unmodified=true, boss_ai_unmodified=true, boss_initial_health=5672.7998046875, native_god_protection_unchanged=true, native_npc_refusals=1, actual_player_altar_strikes=120, native_npc_attacks=115, native_npc_damage_hits=97, native_npc_damage=5502.615692138672, actual_death_events=1, actual_drop_events=1, instance=7765dccb-1fc4-4bad-83be-4e3634cee689, boss=fcfe1285-c297-4008-8d34-e5e0a1578069, encounter=r8:boss:boss_wave, marker=boss_spawn_0, original_core_drop=0c24e983-19db-4549-b2dd-28508b421bb6, core_collected_before_player=true, copied_drop_denied=true, missing_native_body_membership_denied=true, native_return=true, native_returning_presence=a4f6acc3-b585-4e05-b1f8-0a2756d0a618, prerequisite_stock_preprovisioned=true, actual_funded_frame_price=20, original_frame_lot=b66e0045-5fa4-4a8c-ac13-b3723529d957, original_core_and_frame_consumed=true, npc_first_owner=true, actual_npc_ward=true, actual_replacement_original=4f21c150-04ee-4ae5-9d37-1b698a7b19ba, native_seven_day_resale=true, controlled_native_simulation_cycles=true, seven_elapsed_gameplay_days=false, native_resale_cycle_threshold=7, native_cycle_before=1, native_cycle_after=18, cycle_control=HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance, conditional_native_return_recovery=true, native_return_injured=false, native_return_injury_days=0, native_return_recovery_cycles=0, native_recovery_cycle_before=1, native_recovery_cycle_after=1, native_return_recovery_owner=IndependentHunterPopulation.advanceDay, original_frame_held_until_recovery=true, native_frame_listing_cycle=1, stale_bearer_denied=true, cooldown_preserved=true, final_owner=aea0e18b-9114-4a8f-abbe-01ef7436d323, unique_identity=0605544a-1b09-4c8a-8249-0f69ca945283, discovery_finder=7ff29988-5e49-4c8f-817e-5fadedbe0491, final_revision=4, production_ledger_reloaded_from_disk=true, inventory_reloaded_from_disk=true, original_event_replay_denied=true, funded_npc_escrow_reloaded=true, restored_npc_escrow_reloaded=true, npc_ledger_reloaded_before_use=true, native_checkpoint_file_limit=8388608, native_checkpoint_nbt_budget=67108864, native_checkpoint_reads={npc-aegis-funded-escrow.nbt={native_hunter_profiles=2819, nbt_accounted_bytes=36853279, compressed_bytes=962955}, npc-aegis-restored-escrow.nbt={native_hunter_profiles=2819, nbt_accounted_bytes=36856011, compressed_bytes=963148}}, sole_final_original=true, native_elapsed_ticks=3183, inventory_sha256=652e435c563955e3a9f5682377427c4d68c7a0a84c36e5b666ce85957f99b5a9, funded_escrow_sha256=89ba192c509f85f6b8f3af6b9329b3cc4089300ee1ee7827613358a3151b10b0, restored_escrow_sha256=6248393abef48c3d50b412c3fb789292882d0d39af2abb6ba3dea766a5b89632, npc_ledger_checkpoint_sha256=20f00e639a28a8a6814d5eac44539fd2cecaf203d51b4f75764916e2dc006053, unique_ledger_sha256=ca1130b8d28a6ffa6e8ae8076e94572eb7a9116132026de2961dc895b909ca1e}\r"
+    }
+  ],
+  "scope": "Full original timestamped literals and parsed whole native/strict output objects; source/run qualification remains distinct from combined final21."
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "operation": "replace root-owned Phase6 progress prefix only",
+  "pr": 206,
+  "base_body": {
+    "size_bytes": 21196,
+    "sha256": "204e5d35b155e27e977a9dcbd623fb54ec5c28768291c135a471340dd1445c41",
+    "git_blob": "25fba58b50d9a22e65de3df78d84949f1cdffae1"
+  },
+  "new_body": {
+    "size_bytes": 19958,
+    "sha256": "ac4d736a2512dfe51c24e5e7d8563d5d41d2d3208086b7755fbe5f42fc62d3fd",
+    "git_blob": "a535092ff6e5ff128fa415e0514612349c44031e"
+  },
+  "protected_suffix_chars": 13217,
+  "protected_suffix": {
+    "size_bytes": 13220,
+    "sha256": "caa77bad671f4cbdff86fa33b9e04d0c94eaaef36eec0efe531ae35d8109f225",
+    "git_blob": "fb6ebbacaad2b5b78635724f4b0bcea00a1e5526"
+  },
+  "original_submission_chars": 6179,
+  "original_submission": {
+    "size_bytes": 6182,
+    "sha256": "7119e06de30de579904666b8ea7b4a1a9a013be0b4f39069e0c1c2cb4cee5155",
+    "git_blob": "674c2bd550f593469aa51374f8ced42eede86b65"
+  },
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "title": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "source_or_ref_change": false,
+  "concurrent_body_check": "Fresh exact full old body and head/base/title compared immediately before update"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "helper_commit": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+  "helper_tree": "f5668c8cde58ca6468d029477dc57f4016d49bbc",
+  "branch": "diagnostic/phase6-ferry-prepared-door-originals-20261205",
+  "workflow": ".github/workflows/phase6-ferry-prepared-door-originals.yml",
+  "run_id": 47477074764,
+  "job_id": 145538969807,
+  "attempt": 1,
+  "event": "push",
+  "owner": "/root",
+  "original_log_maximum": 1,
+  "original_log_requests": 0,
+  "original_artifact_id": 15912423851,
+  "original_artifact_budget_consumed": "fca04a6c8d6ac7ce9a09c19fb829f9ada38ec826",
+  "launch_readback": "7d9395132a140cb155a02ec34f6d6618b49cb85b",
+  "observed_status": "completed",
+  "observed_conclusion": "success"
+}

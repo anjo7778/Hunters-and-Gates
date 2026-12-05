@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "independent_windows_original_pickup_custody_wrapper_review",
+  "status": "clear",
+  "candidate_workflow": {
+    "size_bytes": 8933,
+    "sha256": "e08a842ffbcd7ba5fc9ef96e05faa5fe7441c0dfd36ae3337f24d0d6eb4cc679",
+    "git_blob": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+  },
+  "baseline_workflow": {
+    "size_bytes": 8916,
+    "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+    "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba"
+  },
+  "workflow_path": ".github/workflows/phase6-windows-npc-pickup-custody.yml",
+  "branch": "diagnostic/phase6-windows-npc-pickup-custody-20261205",
+  "sole_parent": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "proof": {
+    "size_bytes": 1836,
+    "sha256": "081d60dfb871350eecb2a90f8e75f86c7200e1a7b03e31e6addf320f7f55f141",
+    "git_blob": "1c1ed65a3f519d539cf2888801b11be9735a68e5"
+  },
+  "checker": {
+    "size_bytes": 2781,
+    "sha256": "9368df1181d934dd75e2b84b32a771d596d7d81345ef974783055ce020ee5f4c",
+    "git_blob": "4139acbe9813eefd40c4bd2699dc354e98e6910b"
+  },
+  "findings": [
+    "All three indexed edits reconstruct the complete workflow forward and backward: display name, isolated push branch, and concurrency group only.",
+    "The complete 8,658-byte jobs block is byte-identical to baseline, including all 13 steps, Windows runner, 40-minute limit, three Java resource options, both existing diagnostic flags, full-pack/city/transport profile, compile/restart/native NPC/workshop/unit commands, strict verifiers, bounded collector, pinned actions, source checkout and 7-day artifact retention.",
+    "No source behavior, new fixture assertion or additional environment flag is introduced by the wrapper. The pending contract binds the five-file source manifest and map, leaves actual commit/tree null, and retains root's one-original-log ownership."
+  ],
+  "limits": [
+    "This wrapper copy review does not itself clear the new production guard or observer; their source/API review is separate.",
+    "ready=false is pending contract metadata, not a workflow execution gate. Root must verify the actual composed tree and ref before launch.",
+    "No refs, original endpoints, artifacts, native/runtime or workflow execution occurred. Isolated qualification is not final-source or release acceptance."
+  ]
+}

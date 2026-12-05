@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "root_journey_wrapper_exact_original_job_proof",
+  "base_workflow": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+  "baseline_job": {
+    "size_bytes": 1936,
+    "sha256": "f4dda47d32d10f4ba20a77d46c4d5aa3ba0d5f1cce2d5658f203e8bdb3142ded",
+    "git_blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766"
+  },
+  "workflow": {
+    "size_bytes": 2327,
+    "sha256": "06d745f55ec61d1bc30072aa0465c82bb070e0713816ec566c2eadd21425836e",
+    "git_blob": "443934e26d808d38acad2ffee19af0c683856d68"
+  },
+  "derivation": "022533879ff58f8b89f407324f484c855da27c2b",
+  "exact_job_forward_reverse": true,
+  "retained_steps": 9,
+  "step_titles": [
+    "      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6",
+    "      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6",
+    "      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5",
+    "      - name: Install native display and software OpenGL",
+    "      - name: Prepare verified complete runtime",
+    "      - name: Exercise actual modern creation, paid journeys and same-world save/reopen",
+    "      - name: Independently verify original frames, every paid leg and native reload evidence",
+    "      - name: Collect bounded scrubbed client diagnostics",
+    "      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6"
+  ],
+  "retained_controls": [
+    "90-minute job bound",
+    "original 78-minute command and 30-second kill grace",
+    "original 8192 MiB client heap and two Gradle workers",
+    "seed24 and full city/transport runtime",
+    "original strict verifier",
+    "unchanged collector and14-day original evidence artifact",
+    "all pinned action versions and permissions"
+  ],
+  "only_changed_job_bytes": "        env:\n          JAVA_TOOL_OPTIONS: '-Dhuntersgates.journeyMovementChunkObservation=true'\n",
+  "originals_requested": 0,
+  "acceptance_granted": false,
+  "ready_for_launch": false
+}

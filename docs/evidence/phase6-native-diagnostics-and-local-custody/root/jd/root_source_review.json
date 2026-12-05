@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "root_journey_passive_lifecycle_and_source_review",
+  "base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "manifest": "aea47c4d10cb869d6c10ebcc5ef2113fc6d9b4b3",
+  "source_map": "06ab306ea450fb8f1fb99881c2faf672962f9fbb",
+  "root_reexecution": "372b25174602b0128d176900e7469c2af948b5b2",
+  "complete_helper_and_all_mixins_read": true,
+  "independent_source_api_peer": "51df6296c3eb190bea11684a3552e2eb6056f04f",
+  "independent_wrapper_peer": "024830255fd2a9db64320cd975f0ce39ddfbdcda",
+  "decision": "Clear for isolated original Journey diagnostic after concrete tree/ref binding",
+  "findings": [
+    "All nine files are clientTest-only; reversing eleven exact edits recovers the complete original source. Forty-two unchanged WorldSmoke definitions and original nine-step workflow controls remain preserved.",
+    "Scope begins at the actual held ServerPlayer.move invocation following packet validation, then tracks only its existing setPosRaw target-chunk call and reached Level/cache operations.",
+    "The original factory, scheduled future, managedBlock local and join receiver are compared by actual reference. Identity hashes are explicitly diagnostic; there is no future or readiness requery.",
+    "Native calls execute outside observer locks and exactly once. WAIT masks pumped work, genuine nested movement has its own bounded scope, and original finally paths restore context on normal or abrupt return.",
+    "First/latest/longest records and active records are bounded. Native references are cleared when requests complete or observation closes; wrapper-local lifetimes follow original unwinding.",
+    "Existing report cadence and arm/close actions are preserved. Snapshot timestamps and step labels identify when they were observed; terminal snapshots do not query gameplay."
+  ],
+  "limits": [
+    "Only the selected packet move branch and reached setPosRaw request are covered.",
+    "No cause or linkage to concurrent donor worker stacks is inferred.",
+    "Hosted Java compilation, transformed ABI and local capture remain pending.",
+    "The 65,536-byte/2,048-line output guard can produce explicit unavailability; projected shape size is not runtime proof.",
+    "This observation changes no clocks, steps, movement goals, tickets, bounds, fixtures or acceptance assertions."
+  ],
+  "native_execution": false,
+  "original_requests": 0
+}

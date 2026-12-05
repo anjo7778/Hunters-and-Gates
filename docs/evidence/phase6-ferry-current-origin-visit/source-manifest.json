@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "ferry_current_origin_visit_source_manifest_v1",
+  "base_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "base_tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "source_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "base": {
+        "size_bytes": 143617,
+        "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+        "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+      },
+      "candidate": {
+        "size_bytes": 150748,
+        "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+        "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+      }
+    }
+  ],
+  "indexed_derivation": {
+    "size_bytes": 14999,
+    "sha256": "2355721e893346d0d7a61579ea93f68c84b3eb93a99ce8c29a63dd66f685f7cf",
+    "git_blob": "4d50bb280841d2ef5b860d717d68c1e2086485b0"
+  },
+  "unified_patch": {
+    "size_bytes": 17714,
+    "sha256": "ba944dcc5669b1b247cdbc006e52228a41bce92e7b3b821aef861cc244af3521",
+    "git_blob": "e35a16be491d068ca73464567b933669ae4efb81"
+  },
+  "source_file_count": 1,
+  "indexed_spans": 14,
+  "unified_hunks": 12,
+  "protected_blocks": {
+    "whole_original_eligible_open_loop": {
+      "base_lines": [
+        537,
+        584
+      ],
+      "size_bytes": 3987,
+      "sha256": "40c6531f9070c064b2674259d36bacd83966215380fee476ab2c5804a96592a7",
+      "git_blob": "a84bfadd2067432dec5a9a1ac513ffd4f95b607a"
+    },
+    "whole_original_rail_air_native_wait_suffix": {
+      "size_bytes": 76424,
+      "sha256": "431128e86b9824b8e74c6f36397b3ce4b2ebe9db0a8febc67551dbad2703de68",
+      "git_blob": "49afca1a10635e17b4a710ef52cb33adc9477282"
+    }
+  },
+  "scope": [
+    "Closed/non-open actual same-stop preparation is separate from original eligible-open list.",
+    "Real visit closure is independent of held/recenter readiness; no closure is inferred from absence or native_doors_open=false.",
+    "First actual current eligible opening can be used only after original support/posture and current-list checks.",
+    "Departure, itinerary, pose, current-opening and context invalidation revoke preparation and clear stale forward/jump input.",
+    "No native authority, clock, deadline, geometry, ticket, fixture relocation, packet, return pause or acceptance edit."
+  ],
+  "runtime_status": "not compiled or executed; closed-pose platform availability and timing efficacy remain native gates",
+  "preservation_proof": "separate complete static checker/proof; not a behavior-model simulation"
+}

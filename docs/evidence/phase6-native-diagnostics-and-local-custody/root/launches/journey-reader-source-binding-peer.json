@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "kind": "independent_Journey286_reader_source_and_original_episode_selection",
+  "source": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "source_binding": {
+    "size_bytes": 8116,
+    "sha256": "6d4e8a0a723cbd5d4d59d3cc9d3bacd935698b3ace7bf95d64e3e012c15db934",
+    "git_blob": "1d2a075ecda46f1aac00fa2e8504bdf39d7eb807"
+  },
+  "saved_terminal": {
+    "size_bytes": 19713,
+    "sha256": "5bbf7a039859e882c0be22a446b6e275a67188edf0332d3f8219e3d024b398cc",
+    "git_blob": "fe8ab3ac7edcb92e3a794b262d6a1010a1196a0c"
+  },
+  "saved_artifact_metadata": {
+    "size_bytes": 1325,
+    "sha256": "aaed9272b722ae2a6ec89645381308f2c292ea5cd4a044c4441e21f63bf75d1e",
+    "git_blob": "5c5ecdc66f07f70235cf1e2eee44a3e15f576325"
+  },
+  "saved_original_log_custody": {
+    "size_bytes": 824,
+    "sha256": "f3badeea5173b08e227831032fcc1b8c1b4b2f816962157d165b5131b48a3b5c",
+    "git_blob": "756f35ea2874ead996d5bf79954f7a0461b4b842"
+  },
+  "actual_episode_review": {
+    "size_bytes": 7640,
+    "sha256": "2f2fe4c0267b160d150de57299ff356b0d1eeef7e6f30dd4975a1409c24e25bf",
+    "git_blob": "3e00ecf581925cc618adc3a87cfc5e06051a9667"
+  },
+  "selections": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "source": {
+        "size_bytes": 57019,
+        "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+        "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+      },
+      "ranges": [
+        {
+          "first_line": 69,
+          "last_line": 78,
+          "utf16_start": 3237,
+          "utf16_end": 4263,
+          "utf8_start": 3237,
+          "utf8_end": 4263,
+          "text": "public final class RenderedModernWorldSmoke {\n    private static final Logger LOG=LogUtils.getLogger();\n    private static final String WORLD=\"hunters-gates-modern-smoke\";\n    private static final boolean FERRY_ONLY=Boolean.getBoolean(\"huntersgates.modernFerrySmoke\");\n    private static final CountryConfig COUNTRIES=new CountryConfig(Integer.getInteger(\"huntersgates.modernCountries\",2),\n            Integer.getInteger(\"huntersgates.modernCountrySize\",1024),Integer.getInteger(\"huntersgates.modernRegionals\",1));\n    private static final long TOTAL_LIMIT=FERRY_ONLY||!System.getProperty(\"huntersgates.modernOrder\",\"\").isEmpty()?2_700_000_000_000L:4_500_000_000_000L,STEP_LIMIT=240_000_000_000L;\n    private final long seed=Long.parseLong(System.getProperty(\"huntersgates.modernSeed\",\"24\"));\n    private final String generationOrder=System.getProperty(\"huntersgates.modernOrder\",\"\");\n    private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);\n",
+          "identity": {
+            "size_bytes": 1026,
+            "sha256": "9ec45ea9211ee299a68043bfa74b6f527e1a95b3930ea1c11ad9044628df9ccf",
+            "git_blob": "95db8a80a7c07db1bb3c6ed9520a098b33174501"
+          }
+        },
+        {
+          "first_line": 122,
+          "last_line": 129,
+          "utf16_start": 6863,
+          "utf16_end": 7429,
+          "utf8_start": 6863,
+          "utf8_end": 7429,
+          "text": "    public RenderedModernWorldSmoke(){\n        if(!Boolean.getBoolean(\"huntersgates.modernSmoke\"))throw new IllegalStateException(\"Select the isolated modern client profile\");\n        ModernRuntimeCostProbe.arm();\n        watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);\n        observerProtection=new ModernObserverProtection(watchdog::active);\n        NeoForge.EVENT_BUS.addListener(this::tick);\n        NeoForge.EVENT_BUS.addListener(this::rendered);\n        NeoForge.EVENT_BUS.addListener(this::frame);\n",
+          "identity": {
+            "size_bytes": 566,
+            "sha256": "c2f58a3ff4d46cf331ca6ead69b7acb3bf7b7b3412af2a133ba851c11d093077",
+            "git_blob": "5542e8bfffd6309e05ac75bb4435b5eaa9b56f05"
+          }
+        },
+        {
+          "first_line": 584,
+          "last_line": 605,
+          "utf16_start": 53370,
+          "utf16_end": 56605,
+          "utf8_start": 53370,
+          "utf8_end": 56605,
+          "text": "    private void report(String status,String error){try{\n        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&(\"passed\".equals(status)||\"failed\".equals(status))\n                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?\"startup\":step.name,\"passed\".equals(status)||\"failed\".equals(status));\n        if(!movementChunks.isEmpty())evidence.put(\"journey_movement_chunk_observation\",movementChunks);\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));\n",
+          "identity": {
+            "size_bytes": 3235,
+            "sha256": "ac5926c8cfeb6510e727c775efb9d31a89849acef473782d49677cd2117f5f30",
+            "git_blob": "ba2f600ffbd18bf45c62dbc959c8a11c19d91a22"
+          }
+        }
+      ]
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "source": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "ranges": [
+        {
+          "first_line": 28,
+          "last_line": 33,
+          "utf16_start": 1023,
+          "utf16_end": 1411,
+          "utf8_start": 1023,
+          "utf8_end": 1411,
+          "text": "final class CityFixtureWatchdog implements AutoCloseable {\n    enum Fixture {\n        SMOKE(\"huntersgates.citySmoke\", \"city-smoke\"), AUDIT(\"huntersgates.cityAudit\", \"city-audit\"), MODERN(\"huntersgates.modernSmoke\", \"modern-smoke\");\n        final String property;\n        final String label;\n        Fixture(String property, String label) { this.property = property; this.label = label; }\n",
+          "identity": {
+            "size_bytes": 388,
+            "sha256": "15740c280b1214551f7b50eed024a849e8df39bb017c13e0dc5c5a4b4cd84e7a",
+            "git_blob": "528c620ea31c9a23c3cab95101b0b4d023917747"
+          }
+        },
+        {
+          "first_line": 85,
+          "last_line": 92,
+          "utf16_start": 3737,
+          "utf16_end": 4098,
+          "utf8_start": 3737,
+          "utf8_end": 4098,
+          "text": "    /** A late render/server callback must never replace a watchdog failure. */\n    void publishReport(String json) throws IOException {\n        synchronized (reportLock) {\n            if (deadlines.snapshot().phase() == Phase.TIMED_OUT) return;\n            writeAtomically(output.resolve(\"result.json\"), json);\n            latestReport = json;\n        }\n    }\n",
+          "identity": {
+            "size_bytes": 361,
+            "sha256": "3f6fd9d55db8fe1b9e4b6bc2569b49041c5335045689d95146f5dd5255ddd1d5",
+            "git_blob": "f2d997de29b9717918c2471f22e7644cac8d3128"
+          }
+        },
+        {
+          "first_line": 117,
+          "last_line": 157,
+          "utf16_start": 5306,
+          "utf16_end": 7853,
+          "utf8_start": 5306,
+          "utf8_end": 7853,
+          "text": "        terminator.start();\n        String diagnostic = \"diagnostic-watchdog-\" + fixture.label + \".txt\";\n        try {\n            synchronized (reportLock) {\n                JsonObject failed = JsonParser.parseString(latestReport).getAsJsonObject();\n                failed.addProperty(\"status\", \"failed\");\n                failed.addProperty(\"recorded_at\", Instant.now().toString());\n                failed.addProperty(\"current_step\", timeout.step());\n                failed.addProperty(\"error\", \"Disposable city fixture watchdog: \" + timeout.reason() + \" deadline exceeded\");\n                JsonObject details = new JsonObject();\n                details.addProperty(\"reason\", timeout.reason());\n                details.addProperty(\"step_sequence\", timeout.sequence());\n                details.addProperty(\"step_elapsed_ms\", timeout.stepElapsed() / 1_000_000L);\n                details.addProperty(\"total_elapsed_ms\", timeout.totalElapsed() / 1_000_000L);\n                details.addProperty(\"step_limit_ms\", deadlines.stepLimit / 1_000_000L);\n                details.addProperty(\"total_limit_ms\", deadlines.totalLimit / 1_000_000L);\n                details.addProperty(\"diagnostic_file\", diagnostic);\n                details.addProperty(\"evidence_scope\", \"last completed report; no post-timeout world queries\");\n                failed.add(\"watchdog\", details);\n                writeAtomically(output.resolve(\"result.json\"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));\n            }\n        } catch (Throwable error) {\n            // Class names only: throwable messages can contain unrelated paths.\n            System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_REPORT_ERROR: \" + symbol(error.getClass().getName()));\n        }\n        try { writeAtomically(output.resolve(diagnostic), threadDump(timeout)); }\n        catch (Throwable error) {\n            System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_DUMP_ERROR: \" + symbol(error.getClass().getName()));\n        }\n        System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_FAILED: \" + fixture.label + \" \" + timeout.reason()\n                + \" deadline; step=\" + timeout.step() + \"; diagnostic=\" + diagnostic);\n        terminateDisposableJvm();\n    }\n\n    private void terminateDisposableJvm() {\n        // Recheck immediately before the only process-termination operation.\n        if (Boolean.getBoolean(fixture.property)) Runtime.getRuntime().halt(124);\n    }\n\n    private String threadDump(Timeout timeout) {\n        StringBuilder text = new StringBuilder();\n",
+          "identity": {
+            "size_bytes": 2547,
+            "sha256": "d458e1ad55e79b91adb070d33cbb5c16c4d210e6890c8a37d4a88b027fcb4edb",
+            "git_blob": "db4677c281292040ff86f8ff34788df6d6746ff4"
+          }
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/phase6-journey-movement-chunk-observation.yml",
+      "source": {
+        "size_bytes": 2327,
+        "sha256": "06d745f55ec61d1bc30072aa0465c82bb070e0713816ec566c2eadd21425836e",
+        "git_blob": "443934e26d808d38acad2ffee19af0c683856d68"
+      },
+      "ranges": [
+        {
+          "first_line": 32,
+          "last_line": 49,
+          "utf16_start": 1072,
+          "utf16_end": 2326,
+          "utf8_start": 1072,
+          "utf8_end": 2326,
+          "text": "        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Exercise actual modern creation, paid journeys and same-world save/reopen\n        env:\n          JAVA_TOOL_OPTIONS: '-Dhuntersgates.journeyMovementChunkObservation=true'\n        working-directory: addon\n        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke\n      - name: Independently verify original frames, every paid leg and native reload evidence\n        run: python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24\n      - name: Collect bounded scrubbed client diagnostics\n        if: always()\n        run: python tools/verify_modern_smoke.py --collect-only\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-journeys-${{ github.sha }}\n          path: addon/build/modern-test-world/modern-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n",
+          "identity": {
+            "size_bytes": 1254,
+            "sha256": "b81048de1cf0b178084ad1a1111d06fc672061dbdf3a9cfad7e782d784f4da22",
+            "git_blob": "1c7e1151fcbd24dc72913f42a82db10aa26b1603"
+          }
+        }
+      ]
+    }
+  ],
+  "actual_source_checks": [
+    {
+      "key": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/286959d27d47b25adcb912190cd5af2ab163de9c",
+      "actual": {
+        "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+        "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+        "ordered_parents": [
+          "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+        ]
+      },
+      "response_identity": {
+        "size_bytes": 1221,
+        "sha256": "9a06d35fc20e0bb75850c625e763fd9f01e45299517ba5b3e26a67fdd7f904ae",
+        "git_blob": "d5fd7f482900953aebcb5a73f87576d22a3f4039"
+      }
+    },
+    {
+      "key": "addon/src/clientTest/java/com/huntersandgates/test/client",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+          "sha": "98e4ffb586fa52cd987bf8ef0c918957eeec6984",
+          "size": 33706,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+          "sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+          "size": 57019,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+          "sha": "9f45488951617244f11d0ed01b9bdb815af89581",
+          "size": 18713,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+          "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+          "size": 57072,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 108973,
+        "sha256": "c804d134a3833df4674a8e231ec96940ec6f19a144547ee463912e9978ce038a",
+        "git_blob": "4d83c9036e3f6c7b19d72ed4b503b0555f874aed"
+      }
+    },
+    {
+      "key": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client/mixin?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+          "sha": "8921f0c7e015d27d747836f179f98815dfe116da",
+          "size": 1397,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+          "sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+          "size": 1336,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+          "sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+          "size": 1504,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+          "sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+          "size": 6532,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+          "sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+          "size": 1379,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 38070,
+        "sha256": "b7d7a8d7fd251d759259d98daccab9bc46df6aed9ce1b7b4340a344a3a074c4d",
+        "git_blob": "f7e2348c0cc88ea20385d73da200300b585cad07"
+      }
+    },
+    {
+      "key": "addon/src/clientTest/resources",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/resources?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+          "sha": "82e0a5fe82d6b9d38091b5b1d04aefb65fe6548e",
+          "size": 418,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 11054,
+        "sha256": "b21f1d2f8ef75c7569b4513fbd407f2b5fe63c905010d876099cb60c17eca06b",
+        "git_blob": "a4888d6e7391c6419b67baecad31afdff32992bb"
+      }
+    },
+    {
+      "key": "addon/src/clientTest/resources/META-INF",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/resources/META-INF?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+          "sha": "f314147760e6c2dace66646de329a5962b8b41d1",
+          "size": 976,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 1275,
+        "sha256": "220784cfac0181cbf9db952af959798d9ff184e8f4c858a38cecc75919e0ce68",
+        "git_blob": "222c759c567ea560e69eb234a3c540e98bafd824"
+      }
+    },
+    {
+      "key": ".github/workflows",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/.github/workflows?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": ".github/workflows/phase6-journey-movement-chunk-observation.yml",
+          "sha": "443934e26d808d38acad2ffee19af0c683856d68",
+          "size": 2327,
+          "type": "file"
+        },
+        {
+          "path": ".github/workflows/modern-world.yml",
+          "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+          "size": 14277,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 23346,
+        "sha256": "b5afbb46c59df5bef5983e4a0c498d1492b4942170da35de3724631d5cec536b",
+        "git_blob": "cdfb9a8da76655458c19f6a7c5609778a6abcacf"
+      }
+    },
+    {
+      "key": "tools",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/tools?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "tools/verify_modern_journeys.py",
+          "sha": "1f477cf9b994b527462edb7785f4c31883420d8d",
+          "size": 42972,
+          "type": "file"
+        },
+        {
+          "path": "tools/verify_modern_smoke.py",
+          "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+          "size": 15951,
+          "type": "file"
+        },
+        {
+          "path": "tools/verify_client_smoke.py",
+          "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+          "size": 154563,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 103083,
+        "sha256": "891b91ec632706c7a8dcb76704f4c62658b43ac8377e201b65a06a8b36c0a00f",
+        "git_blob": "ff73a7aae0b09907ea7e15a32a4e00760f683f98"
+      }
+    },
+    {
+      "key": "addon/src/main/java/com/huntersandgates/transport/vehicle",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/main/java/com/huntersandgates/transport/vehicle?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+          "sha": "33be2c873a69e71acb3f0742ea6096b9e16545f8",
+          "size": 70719,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 5423,
+        "sha256": "6e7a1bd190302bcf079fcf871228b28b5be2aa2de93263edad6ce03bfa844779",
+        "git_blob": "32f498eb27cba52fcd55b5b84fd88f403c0f53bb"
+      }
+    }
+  ],
+  "boundaries": [
+    "Existing report receives the whole journey_movement_chunk_observation snapshot only when nonempty; no missing snapshot is synthesized.",
+    "The MODERN watchdog may replace result.json from the last completed report; that source explicitly labels snapshot age and no post-timeout world queries.",
+    "The exact watchdog is conditional on the actual regular archive member. Filename publication or whole-directory upload alone does not prove the member exists.",
+    "The original metadata and custody are saved read-only evidence. No original endpoint was requested by this peer.",
+    "Actual border_taxi checkpoint STEP-deadline wording is bound to the client saved episode, not transferred from Ferry or prior AIR episodes."
+  ]
+}

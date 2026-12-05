@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "pr206_progress8_precision_correction",
+  "previous_body": {
+    "size_bytes": 18742,
+    "sha256": "507e879b5a6613659c24ea4d913f75a489d6a4d5089d6548d029e28023410e94",
+    "git_blob": "b5b239a18d0cee32c8421fcf4bcfd922118bf095"
+  },
+  "new_body": {
+    "size_bytes": 18782,
+    "sha256": "566ebae155f025a3f170d5194908ed2089608a2e9fcf0380dfe652b54b0bb76c",
+    "git_blob": "2406238e53a5d108f4b6d0df5aa10972e7fddb36"
+  },
+  "expected_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "previous_updated_at": "2026-12-05T04:58:40Z",
+  "before": "The existing pickup-delay check first returned false; the same original item was later collected",
+  "after": "The first collection attempt returned false because its normal pickup delay was still active; the same original item was later collected",
+  "reason": "Actual first native pickup-delay predicate was true and the collection return was false; distinguish the two observed return values.",
+  "observation_timestamp_retained": "2026-12-05 04:58:37 UTC",
+  "protected_suffix_chars": 13217,
+  "protected_original_submission_chars": 6179
+}

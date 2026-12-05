@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "independent_current_visit_ferry_complete_job_wrapper_static_proof_v1",
+  "base": {
+    "size_bytes": 2754,
+    "sha256": "2b83e653da35c54188967c46d904075a6dbbed7da2553c900944663767d037dc",
+    "git_blob": "fbab874036bc0a131130b3cd52b796264c9aba18"
+  },
+  "candidate": {
+    "size_bytes": 2745,
+    "sha256": "ea0f2332f0da5e44aced969b9c608609dd80ef56bdcb3fdce29de10832c288d2",
+    "git_blob": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a"
+  },
+  "derivation": {
+    "size_bytes": 1329,
+    "sha256": "0669f86d24e43230b5ba1c47fa6a8858296f21fe5c8876dc88e228dd7b5b80cd",
+    "git_blob": "06232cc76563cc9b4323d46a0777791cbcf3f884"
+  },
+  "contract": {
+    "size_bytes": 1210,
+    "sha256": "28581e4a9b162fabd0fe4a9ca4fb319ad4839d355d4d23d22b014a5dee81536c",
+    "git_blob": "bbd260f0adf0ca1c29498585bfede0823eda69b2"
+  },
+  "edits": [
+    {
+      "before": "name: Phase 6 native ferry prepared door retention validation",
+      "after": "name: Phase 6 native ferry current origin visit validation",
+      "sequential_start": 0
+    },
+    {
+      "before": "diagnostic/phase6-ferry-prepared-door-retention-20261205",
+      "after": "diagnostic/phase6-ferry-current-origin-visit-20261205",
+      "sequential_start": 88
+    },
+    {
+      "before": "group: phase6-ferry-prepared-door-retention-${{ github.ref }}",
+      "after": "group: phase6-ferry-current-origin-visit-${{ github.ref }}",
+      "sequential_start": 191
+    }
+  ],
+  "whole_forward_exact": true,
+  "whole_reverse_exact": true,
+  "only_header_edits": true,
+  "whole_jobs_block": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "whole_jobs_exact": true,
+  "steps": 9,
+  "declared_source_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "scope": "Full original nine-step job bytes; header only. No native execution, ref or original request. Source guard candidate remains separately reviewed."
+}

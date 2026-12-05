@@ -1,0 +1,429 @@
+{
+  "schema": 1,
+  "kind": "independent_static_pickup_guard_api_call_and_byte_preservation",
+  "result": "CLEAR_WITH_RUNTIME_AND_PROVENANCE_LIMITS",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "baseline": {
+        "size_bytes": 22626,
+        "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+        "git_blob": "5417125541833abf18c2217062576a75a232580b"
+      },
+      "candidate": {
+        "size_bytes": 24520,
+        "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+        "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+      },
+      "indexed_spans": 2,
+      "unified_hunks": 2,
+      "full_forward_and_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "baseline": {
+        "size_bytes": 33630,
+        "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+        "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+      },
+      "candidate": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "indexed_spans": 6,
+      "unified_hunks": 5,
+      "full_forward_and_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "baseline": {
+        "size_bytes": 1354,
+        "sha256": "45baeeb88dc8547d4acd379f43c84f9e0a566da890bed8277d68b3112df78e8b",
+        "git_blob": "42f80395cc195367b8d8c79db7ffd372cb02a2ce"
+      },
+      "candidate": {
+        "size_bytes": 1435,
+        "sha256": "9edb90bc6a84f9a73929cf2d4f6e632fed9fbaadc7eabd31903b3da06345455f",
+        "git_blob": "6c01e10fb00c79e44a663bc809554217785e98b8"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1,
+      "full_forward_and_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "baseline": {
+        "size_bytes": 368,
+        "sha256": "e223234bb3153f6dbedcc52e40bfdd2825f774cfb5dfc644eb2067b849312601",
+        "git_blob": "b71948a5cb073397cf98d244e24152f8488b1780"
+      },
+      "candidate": {
+        "size_bytes": 415,
+        "sha256": "f209c45298b9f7e2164f141582a108181416c721bd43f991c515f4978f3b15cd",
+        "git_blob": "4542abe7e51b282355c8a795f489791f5776d9e8"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1,
+      "full_forward_and_reverse": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 1248,
+        "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+        "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1,
+      "full_forward_and_reverse": true
+    }
+  ],
+  "protected_definitions": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "signature": "public static UUID npcCoreOwner(",
+      "identity": {
+        "size_bytes": 1176,
+        "sha256": "8ea86f012aaadceb1ea851b80d472455d8bca83b203f7a279fffcdcf636e739c",
+        "git_blob": "eec42b77a8904b9a89b5de61bb165cf72b52d28f"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "signature": "@SubscribeEvent public static void npcTick(",
+      "identity": {
+        "size_bytes": 329,
+        "sha256": "1426ff3a1a9ae5c0f8c7114a8eead5158b871b5a90568810facb04ed7dfcabef",
+        "git_blob": "5719274e23bc77ce50d303f6ee9247884dcc4c06"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "signature": "private static ItemEntity addDrop(",
+      "identity": {
+        "size_bytes": 283,
+        "sha256": "7db918b30f288f49164097725c7a82c8136b88d0bb47ac49e95cace1b345a664",
+        "git_blob": "df81d40d637a99155da25357c8fe7bb03463aa54"
+      }
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "signature": "public static boolean authentic(",
+      "identity": {
+        "size_bytes": 705,
+        "sha256": "2655736f68031c687cb94840cc6ce3a19c3d27e3365454943e9fe534eb405dd6",
+        "git_blob": "2030adaaddf1794ce6c4725a9413e3ddfd1594bc"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "public static Watch arm(",
+      "identity": {
+        "size_bytes": 1244,
+        "sha256": "9eb0282b9e0ee48c7e0fc25374c9c5eaddbf8c8d1ae21b255eaea2144ca987fe",
+        "git_blob": "105ac5171c1692a4c30f03c04d678fae8d817b7d"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "public static Call begin(",
+      "identity": {
+        "size_bytes": 1157,
+        "sha256": "9fc8bd43c5b86a791d4fbce000d0ba9b7312273045d7585d886f2db83342d9e4",
+        "git_blob": "de28ff696845af341dd44db100623bd0752ae881"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "public static void end(",
+      "identity": {
+        "size_bytes": 836,
+        "sha256": "8a104800dd4105549018559d99d96fb78958dd219e0d0df1a23cc00740692005",
+        "git_blob": "af484a7ee0d9b7f8cda7f9bba1bae64a51b35ad4"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "private static void observe(",
+      "identity": {
+        "size_bytes": 231,
+        "sha256": "b20ba45a522de6bb232ed02a8dfa1eb19c14c33b3932725e9c6712968fd6ecda",
+        "git_blob": "866b3e689889466c3b9d506c14034db5b1c3df72"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "public static void close(",
+      "identity": {
+        "size_bytes": 468,
+        "sha256": "e414d3dc402dc385ecf82669020f71a184d48ac79223f8430b69d93a8303c964",
+        "git_blob": "639cb8e1c454d44e6cdd590532e1e6c4b86959f3"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "private static void armDropObservation(",
+      "identity": {
+        "size_bytes": 1997,
+        "sha256": "afb6d40254f65648db3555567cf3397daef98e5da29d97f29571e50915697629",
+        "git_blob": "29f9d72c550cf92a6791f24930b8f505101f41e7"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "private static boolean unregisterDropListeners(",
+      "identity": {
+        "size_bytes": 476,
+        "sha256": "b01ab3ecb36deeffbcad88ea638e53d6a0be051ee47a55c46384821c58137596",
+        "git_blob": "e5968584960a77cc4a02431e324e7a97e1ba1df2"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "private static void observeDropEvent(",
+      "identity": {
+        "size_bytes": 4188,
+        "sha256": "98f94b6e0afc558fdc11614f19ee5a62d1910faffbcd60a8491c047534440453",
+        "git_blob": "e0e259189fcbc69184730675884809d7fee8647b"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "private static Map<String,Object> dropRows(",
+      "identity": {
+        "size_bytes": 463,
+        "sha256": "21372b9385b5fc635dba042a0ccc8daaea880cd3b8eba32efccdf9b0947130e6",
+        "git_blob": "e462d5d1e9c5386401e68e39a739b16af008d6d9"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "private static void finishDropObservation(",
+      "identity": {
+        "size_bytes": 2643,
+        "sha256": "20ab557afeb8533f2b9a9b7d1f2c475c1720213e861dc0722a9390a99be9f6fa",
+        "git_blob": "628f97f8842ea88a48e73e574f60a72ca492417d"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "signature": "private static void closeDropObservation(",
+      "identity": {
+        "size_bytes": 744,
+        "sha256": "b66346b1af791f0fcbc3ea3682f853aeb7ad8065e3c377efcaac0a6f377f0cb3",
+        "git_blob": "179c15429d97945d3783915e6b7e4e5c1a75a6cd"
+      }
+    }
+  ],
+  "public_hook": {
+    "size_bytes": 194,
+    "sha256": "507aaf5552789ae81fc8d4de0e05695d2513d540b29a076c9d480ed55e4ef584",
+    "git_blob": "39dd8c26a5b0b21664e31a558a20e766513b10f6"
+  },
+  "static_checks": {
+    "five_file_complete_reconstruction": true,
+    "indexed_spans": 11,
+    "unified_hunks": 10,
+    "static_exact_RETURN_signature": true,
+    "original_single_dispatch_unchanged": true,
+    "no_return_override_or_cancellation": true,
+    "public_returned_FALSE_consumption": true,
+    "observer_exception_containment": true,
+    "explicit_unobserved_and_payload_failure_states": true
+  },
+  "execution_scope": "Pure V8 source reconstruction and lexical assertions only; no Java, Mixin, native, decoder factory, original endpoint, ref or hosted execution.",
+  "checker": {
+    "size_bytes": 10231,
+    "sha256": "61c0c778e3e1feb265a72ed546df4b8d4dccbe18db9d592f44bd6909ba57e27d",
+    "git_blob": "cc859e56428df30b9f3ac386ba8a3be3869ba3a2"
+  },
+  "inputs": {
+    "manifest": {
+      "size_bytes": 3902,
+      "sha256": "fb103a601d0bded32d82e61afb5039ec6cf4c47a64bdc2f999d794a5223abf54",
+      "git_blob": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f"
+    },
+    "source_map": {
+      "size_bytes": 1235,
+      "sha256": "5eada555303adda0415c57f00c87e7072b962bdda8df07292b9e11f6405f2a33",
+      "git_blob": "176c72f97aee8d2c61e850916ae3fe0a46a850af"
+    },
+    "derivation": {
+      "size_bytes": 16559,
+      "sha256": "8d69d6bfcc4974d749525210cdab330e9156123c7c889aad7ae37602aa982397",
+      "git_blob": "1ff14cb69301be71500f8ebd021a45f10c4040fe"
+    },
+    "unified_patch": {
+      "size_bytes": 16670,
+      "sha256": "37f17b84bb5c9a8d2849eb859ebbbc798ec591ca9033d97c5da84a2213a4f51e",
+      "git_blob": "0c85b68082003129e40dc630163cd690cbbfbe23"
+    },
+    "primary_api_binding": {
+      "size_bytes": 9862,
+      "sha256": "7da40ec578abcc71899f327d2c7b8e00c8690841203f5d11790830434d245436",
+      "git_blob": "81e333581dc92e0e7aa8841d230f933e4d12f8f8"
+    }
+  },
+  "primary_source_scope": "The official version-specific changelog identifies PR3627; its merged1.21.1 Git commit is the immutable source revision read here. This is a release-linked primary-source binding, not a newly extracted installed-class or sources-JAR byte comparison. Version-number Git refs21.1.259 and Bus8.0.5 were unavailable; no floating branch source was substituted.",
+  "literal_bindings": [
+    {
+      "source": {
+        "size_bytes": 59299,
+        "sha256": "83f577d8c146b0bb80e359054cc490829b3664ffbaf3b61a2cb141c6d2cc61ff",
+        "git_blob": "c0202f84b30303c24e14d41eeebb5f0161c31552"
+      },
+      "line_start": 536,
+      "line_end": 546,
+      "utf8_offset": 28368,
+      "utf8_bytes": 536,
+      "literal_identity": {
+        "size_bytes": 536,
+        "sha256": "3cad3af85af9f9c2bdfc4f31f39518f7b8cb247af86a97fda8a5f886042f868a",
+        "git_blob": "00a330ca6f882f1d13c6641c4076b53eb663b3af"
+      },
+      "literal": "    /**\n     * Called in {@link ItemEntity#playerTouch(Player)} before any other processing occurs.\n     * <p>\n     * Fires {@link ItemEntityPickupEvent.Pre} and returns the event.\n     * \n     * @param itemEntity The item entity that a player collided with\n     * @param player     The player that collided with the item entity\n     */\n    public static ItemEntityPickupEvent.Pre fireItemPickupPre(ItemEntity itemEntity, Player player) {\n        return NeoForge.EVENT_BUS.post(new ItemEntityPickupEvent.Pre(player, itemEntity));\n    }\n"
+    },
+    {
+      "source": {
+        "size_bytes": 4016,
+        "sha256": "cab9c5c58a63f07e3fed7e69321fb113eebffa817d39f4075c19149ca86eaa1f",
+        "git_blob": "70c69ac5a34f132214b5bf6fefd389af4f8f7629"
+      },
+      "line_start": 56,
+      "line_end": 82,
+      "utf8_offset": 1835,
+      "utf8_bytes": 909,
+      "literal_identity": {
+        "size_bytes": 909,
+        "sha256": "26489bfc3a9a5229f44d29787e3cbde33b5efe1e9b44d46270d0ad19b5d38482",
+        "git_blob": "8d1bf3fae251909ccbc11648ee04d9385afd683f"
+      },
+      "literal": "    public static class Pre extends ItemEntityPickupEvent {\n        private TriState canPickup = TriState.DEFAULT;\n\n        public Pre(Player player, ItemEntity item) {\n            super(player, item);\n        }\n\n        /**\n         * Changes if the player may pickup the item. Setting {@link TriState#TRUE} or {@link TriState#FALSE} will allow/deny the pickup respectively.\n         * <p>\n         * The default rules require that {@link ItemEntity#pickupDelay} is zero, and that {@link ItemEntity#target} matches (or is null).\n         * \n         * @param state The new pickup state.\n         */\n        public void setCanPickup(TriState state) {\n            this.canPickup = state;\n        }\n\n        /**\n         * {@return the current pickup state}\n         * \n         * @see #setCanPickup(TriState)\n         */\n        public TriState canPickup() {\n            return this.canPickup;\n        }\n    }\n"
+    },
+    {
+      "source": {
+        "size_bytes": 6507,
+        "sha256": "6c48c1cacf8fa9b7afcb61f8b541782a6a5d0b48a4d32ae2868f1e2fe637e489",
+        "git_blob": "71d2564a7f6dd67dea58bdc981b3ad1658bee539"
+      },
+      "line_start": 106,
+      "line_end": 125,
+      "utf8_offset": 4429,
+      "utf8_bytes": 1345,
+      "literal_identity": {
+        "size_bytes": 1345,
+        "sha256": "bedffb9b15ed392aa734a8e14ba964edc8fdf6a29f6f93e751536ca41ed42000",
+        "git_blob": "b52eef58cf9707814a34cb2b9c475f96770b8d5b"
+      },
+      "literal": "-            if (this.pickupDelay == 0 && (this.target == null || this.target.equals(p_32040_.getUUID())) && p_32040_.getInventory().add(itemstack)) {\n+\n+            // Neo: Fire item pickup pre/post and adjust handling logic to adhere to the event result.\n+            var result = net.neoforged.neoforge.event.EventHooks.fireItemPickupPre(this, p_32040_).canPickup();\n+            if (result.isFalse()) {\n+                return;\n+            }\n+\n+            // Make a copy of the original stack for use in ItemEntityPickupEvent.Post\n+            ItemStack originalCopy = itemstack.copy();\n+            // Subvert the vanilla conditions (pickup delay and target check) if the result is true.\n+            if ((result.isTrue() || this.pickupDelay == 0 && (this.target == null || this.target.equals(p_32040_.getUUID()))) && p_32040_.getInventory().add(itemstack)) {\n+                // Fire ItemEntityPickupEvent.Post\n+                net.neoforged.neoforge.event.EventHooks.fireItemPickupPost(this, p_32040_, originalCopy);\n+                // Update `i` to reflect the actual pickup amount. Vanilla is wrong here and always reports the whole stack.\n+                i = originalCopy.getCount() - itemstack.getCount();\n+\n                 p_32040_.take(this, i);\n                 if (itemstack.isEmpty()) {\n                     this.discard();\n"
+    },
+    {
+      "source": {
+        "size_bytes": 1248,
+        "sha256": "a89ee8fe86a24264b35e892b28fcb6a19c215f2f7c27306b3e0244ac2a6aa52c",
+        "git_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+      },
+      "line_start": 13,
+      "line_end": 23,
+      "utf8_offset": 550,
+      "utf8_bytes": 698,
+      "literal_identity": {
+        "size_bytes": 698,
+        "sha256": "209a6e36cc3b1a109f4d0b2b50d9d6b6d76d8c0a94a7043b6d4db62d52ef8d13",
+        "git_blob": "c0e5bfa0078144df0fde7ebfec698ec84be3aca1"
+      },
+      "literal": "/** Test-only final event result: the original dispatch and native pickup remain unchanged. */\n@Mixin(value=EventHooks.class,remap=false)\npublic abstract class NativeCorePickupVerdictObservationMixin {\n    @Inject(method=\"fireItemPickupPre(Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/world/entity/player/Player;)Lnet/neoforged/neoforge/event/entity/player/ItemEntityPickupEvent$Pre;\",\n            at=@At(\"RETURN\"),require=1)\n    private static void huntersgates$pickupReturned(ItemEntity item,Player player,\n            CallbackInfoReturnable<ItemEntityPickupEvent.Pre> result){\n        NativeCoreCollectionObservation.pickupPreReturned(item,player,result.getReturnValue());\n    }\n}\n"
+    },
+    {
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "line_start": 146,
+      "line_end": 153,
+      "utf8_offset": 7821,
+      "utf8_bytes": 353,
+      "literal_identity": {
+        "size_bytes": 353,
+        "sha256": "7c9372562492d7879cc86e748f7599e821ed634c3dd5e17c2d978a780d996085",
+        "git_blob": "c1e3b3e8acf3df5e352e905239a275b8fd9a7118"
+      },
+      "literal": "    public static void result(String key,Object value){observe(call->{\n        fact(call,key,value);\n        if(key.equals(\"returned\")&&call.phase.equals(\"collect\")){\n            call.watch.collectionReturns++;if(Boolean.TRUE.equals(value)){\n                call.watch.collectionTrue++;rememberOriginalCollection(call);\n            }\n        }\n    });}\n"
+    },
+    {
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "line_start": 289,
+      "line_end": 295,
+      "utf8_offset": 17613,
+      "utf8_bytes": 438,
+      "literal_identity": {
+        "size_bytes": 438,
+        "sha256": "0703bd0a62753232b2bdf378ca7d0b8160b351183d91b9855eb2a9d811ea1020",
+        "git_blob": "496f1d423d01339c8770522a4bd431c56b6b80bd"
+      },
+      "literal": "    public static Scope enterCollect(HunterEntity body,ItemEntity drop){\n        try{\n            var call=current.get();if(call==null||body!=call.watch.body)return null;\n            var saved=new Scope(call,call.phase,call.ownerDepth,call.watchedOwner);\n            call.phase=\"collect\";fact(call,\"entered\",true);fact(call,\"drop_same_object\",drop==call.watch.drop);return saved;\n        }catch(Throwable unavailable){return null;}\n    }\n"
+    },
+    {
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "line_start": 497,
+      "line_end": 511,
+      "utf8_offset": 30632,
+      "utf8_bytes": 1094,
+      "literal_identity": {
+        "size_bytes": 1094,
+        "sha256": "a66737a2a5cb88a684ecc67ff7bb2967c4eb2f91799a8264481d56e4acbba1a1",
+        "git_blob": "d376975c3bbaccc1b4a4fc273b24bb03c63286db"
+      },
+      "literal": "    public static void pickupPreReturned(ItemEntity item,Player player,ItemEntityPickupEvent.Pre event){\n        Watch watch=null;DropObservation state=null;\n        try{\n            watch=armed;if(watch==null||watch.closed||item!=watch.drop||player!=watch.originalPlayer)return;\n            state=watch.dropObservation;if(state==null||!state.active)return;\n            synchronized(state){\n                if(!state.active||watch.closed||armed!=watch||watch.dropObservation!=state)return;\n                if(watch.thread!=Thread.currentThread()){state.finalWrongThread++;return;}\n                if(item.level()!=state.level||player.level()!=state.level){state.finalWrongWorld++;return;}\n                long sequence=++state.finalReturns;\n                if(sequence>state.pre.limit){state.finalReturnsOmitted++;return;}\n                if(event==null||event.getItemEntity()!=item||event.getPlayer()!=player||event.canPickup()==null){\n                    state.finalVerdictErrors++;return;\n                }\n                if(event.canPickup()!=TriState.FALSE||item.hasPickUpDelay())return;\n"
+    },
+    {
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "line_start": 541,
+      "line_end": 558,
+      "utf8_offset": 33832,
+      "utf8_bytes": 1180,
+      "literal_identity": {
+        "size_bytes": 1180,
+        "sha256": "6d8db735385ae749f284747fb23d42143e2f7547327aad8d033f2bf03c17dbad",
+        "git_blob": "5a564925aacb99b332a3c875ffb74039664aa968"
+      },
+      "literal": "    private static void rememberOriginalCollection(Call call){\n        DropObservation state=null;\n        try{\n            var watch=call.watch;state=watch.dropObservation;\n            if(state==null||!state.active||watch.closed||watch.thread!=Thread.currentThread()\n                    ||!Boolean.TRUE.equals(call.facts.get(\"collect.drop_same_object\")))return;\n            synchronized(state){\n                if(!state.active||watch.closed||armed!=watch||!state.firstOriginalCollection.isEmpty())return;\n                long nano=System.nanoTime();var row=new LinkedHashMap<String,Object>();\n                row.put(\"nano\",Long.toString(nano));row.put(\"returned\",true);row.put(\"drop_same_object\",true);\n                row.put(\"body_tick_at_call_entry\",call.facts.getOrDefault(\"body_tick\",\"unobserved\"));\n                row.put(\"drop_tick_at_call_entry\",call.facts.getOrDefault(\"drop_tick\",\"unobserved\"));\n                state.firstOriginalCollection=Map.copyOf(row);state.firstCollectionNano=nano;\n            }\n        }catch(Throwable unavailable){\n            if(state!=null)try{synchronized(state){state.finalVerdictErrors++;}}catch(Throwable ignored){}\n        }\n    }\n"
+    },
+    {
+      "source": {
+        "size_bytes": 41247,
+        "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+        "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+      },
+      "line_start": 576,
+      "line_end": 589,
+      "utf8_offset": 36456,
+      "utf8_bytes": 1226,
+      "literal_identity": {
+        "size_bytes": 1226,
+        "sha256": "40b90c6c33966554b70ef5836505553a6774644bf70d770209f9333299d881cf",
+        "git_blob": "e4f3200876e32e1d87d2b7a0cb840338e9d65e5d"
+      },
+      "literal": "                row.put(\"sequence_observed\",!state.firstFinalRefusal.isEmpty()&&!state.firstOriginalCollection.isEmpty()\n                        &&Boolean.TRUE.equals(state.firstFinalRefusal.get(\"item_player_touch_frame\"))\n                        &&state.firstCollectionNano-state.firstRefusalNano>0&&state.finalVerdictErrors==0\n                        &&state.finalWrongThread==0&&state.finalWrongWorld==0);\n                row.put(\"limits\",\"First post-delay FALSE within first 64 matching returns; one stack request, 8 frames/128 chars. Existing native collection and fixture assertions remain authoritative.\");\n            }\n            String json=new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().create().toJson(row);\n            if(json.getBytes(StandardCharsets.UTF_8).length>4096||json.lines().anyMatch(line->line.length()>512)){\n                LogUtils.getLogger().warn(\"HG_NPC_CORE_PICKUP_VERDICT_UNAVAILABLE payload_bound\");return;\n            }\n            LogUtils.getLogger().info(\"HG_NPC_CORE_PICKUP_VERDICT {}\",json);\n        }catch(Throwable unavailable){\n            try{LogUtils.getLogger().warn(\"HG_NPC_CORE_PICKUP_VERDICT_UNAVAILABLE observation_failed\");}catch(Throwable ignored){}\n        }\n"
+    }
+  ]
+}

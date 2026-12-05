@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "primary_public_annotation_declaration_binding",
+  "source_url": "https://raw.githubusercontent.com/LlamaLad7/MixinExtras/0.4.1/src/main/java/com/llamalad7/mixinextras/injector/wrapmethod/WrapMethod.java",
+  "retained_original_text": {
+    "size_bytes": 1905,
+    "sha256": "bb518bfc1db0ec4a3b14a760bd235c3b81b437c898e29ad2e9f89ece705b8408",
+    "git_blob": "73ec471c941a1423326c877e1744a9aaca85fa4b"
+  },
+  "assertions": [
+    "WrapMethod declares method(), remap(), require(), expect(), allow(); allow is int with default -1.",
+    "The source documentation specifies original method arguments followed by Operation and preserving arguments when calling original."
+  ],
+  "installed_version_claim": false,
+  "project_usage_binding": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+  "limits": "The primary tagged declaration establishes the published API, not the installed class/version, remapping or hosted annotation/Mixin application. Exact D285 project usage and actual runtime gates remain separate."
+}

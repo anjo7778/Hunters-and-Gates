@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "one_file_ferry_current_origin_visit_source_map_v1",
+  "base_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "tree_elements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+    }
+  ],
+  "file_count": 1,
+  "scope": "Only authored fixture controller source. Root owns separate unchanged original-job wrapper, candidate/ref/native execution."
+}

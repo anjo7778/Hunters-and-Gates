@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "kind": "complete_twelve_contemporary_regenerated_native_source_members",
+  "source_reader": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+  "run": 47472879640,
+  "job": 145525386472,
+  "original_log": {
+    "size_bytes": 1003754,
+    "sha256": "fb94f21db217d638a2a2ef16f9def45934a36ca83bb4ca1e0628b00b23add5f4",
+    "git_blob": "d68613d1f5377b7c66ea1f364d182769ba118912"
+  },
+  "log_custody": "364ec7e23a44eef42de85d67acc556702e4e8e66",
+  "inspection": {
+    "size_bytes": 59624,
+    "sha256": "a9eb282d9f719b2b7300eb704421fe5b1eaa38a5775a97fe180b70298511e878",
+    "git_blob": "3d4c458f3271b5305d3ef380531d007a0cbf3b2e"
+  },
+  "new_retained_copy": 15911565129,
+  "retained_inner_archive": {
+    "path": "inputs/sourcesWithNeoForge.zip",
+    "bytes": 9400903,
+    "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897"
+  },
+  "complete_manifest": {
+    "path": "source-archive-member-manifest.json",
+    "bytes": 5722764,
+    "sha256": "c77416cba17d02f18fdf237d2b41f46142d10e77ec9959dcc45cf57643689593",
+    "git_blob": "dfbea8e01ab274b703d11f66bc8b1e9ddfc5861c",
+    "members": 7342,
+    "expanded_bytes": 34038415
+  },
+  "source_generation": {
+    "neoforge": "21.1.259",
+    "moddev": "2.0.149",
+    "scope": "Current regenerated source bytes from the exact retained pinned pipeline archive; not historical member identity or installed runtime bytecode identity."
+  },
+  "historical_archive_recovered": false,
+  "historical_member_identity_claimed": false,
+  "installed_runtime_bytecode_equivalence": false,
+  "count": 12,
+  "total_bytes": 499677,
+  "members": [
+    {
+      "name": "regenerated-members/net/minecraft/world/entity/item/ItemEntity.java",
+      "identity": {
+        "bytes": 18747,
+        "sha256": "a6bb79f156a1ae177f369b0c88c61fb56181a4a0e294daa278a3d4c72e20018f",
+        "git_blob": "000ded9b9a79fee699f559ac194b4a357b8e10ae"
+      },
+      "stored_git_blob": "000ded9b9a79fee699f559ac194b4a357b8e10ae",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/world/entity/item/ItemEntity.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/world/entity/player/Player.java",
+      "identity": {
+        "bytes": 93155,
+        "sha256": "750fc78b308139047c444bf6ac766d4afa5285154b2d69c9da20bdda046515c8",
+        "git_blob": "66784f0ea221ced935bbd994fd47a303a1b06912"
+      },
+      "stored_git_blob": "66784f0ea221ced935bbd994fd47a303a1b06912",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/world/entity/player/Player.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/world/entity/Entity.java",
+      "identity": {
+        "bytes": 139369,
+        "sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+        "git_blob": "3680e17fdbe119e06740cfb16dd2d36ec62fae11"
+      },
+      "stored_git_blob": "3680e17fdbe119e06740cfb16dd2d36ec62fae11",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/world/entity/Entity.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/server/network/ServerGamePacketListenerImpl.java",
+      "identity": {
+        "bytes": 96669,
+        "sha256": "ec075b7115af7e755f209d1b459f80a61deb89f0069fdfffd8e31a2782064754",
+        "git_blob": "f6a3909be04f10e4810de40a2980cf66c7a5fb41"
+      },
+      "stored_git_blob": "f6a3909be04f10e4810de40a2980cf66c7a5fb41",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/server/network/ServerGamePacketListenerImpl.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/Util.java",
+      "identity": {
+        "bytes": 38789,
+        "sha256": "bf7105b1e651b7c93b1806b0b935bda060d668fb24f7c9813992c52f308a0471",
+        "git_blob": "e2b2462c2cee2b3bd71f891d200950daf667aea4"
+      },
+      "stored_git_blob": "e2b2462c2cee2b3bd71f891d200950daf667aea4",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/Util.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/util/thread/ProcessorHandle.java",
+      "identity": {
+        "bytes": 1742,
+        "sha256": "0e273540fd83c4e096772ff27f37706a662b14459926d43c89555747ae3187b5",
+        "git_blob": "87b99d81ce13e613240c7692c73d5ddf8f670141"
+      },
+      "stored_git_blob": "87b99d81ce13e613240c7692c73d5ddf8f670141",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/util/thread/ProcessorHandle.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/world/level/chunk/storage/ChunkStorage.java",
+      "identity": {
+        "bytes": 5574,
+        "sha256": "c1445891fe243ecaf1e0e41fc9f0205e64d16c021fe89340f3e60420f4e2bead",
+        "git_blob": "377670f9c5ac99164397e5dc8c07c38c6afb2f1e"
+      },
+      "stored_git_blob": "377670f9c5ac99164397e5dc8c07c38c6afb2f1e",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/world/level/chunk/storage/ChunkStorage.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/world/level/chunk/storage/RegionFileStorage.java",
+      "identity": {
+        "bytes": 3923,
+        "sha256": "fffaacb6b5ceaf95344608e7d79c55faab516794c7668ccef1645fc19fd4763a",
+        "git_blob": "1bee6bf776c98b0c985b983a6576c0f9ec3990a0"
+      },
+      "stored_git_blob": "1bee6bf776c98b0c985b983a6576c0f9ec3990a0",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/world/level/chunk/storage/RegionFileStorage.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/world/level/chunk/storage/RegionFile.java",
+      "identity": {
+        "bytes": 15586,
+        "sha256": "8a1af126966c80d6270bcc74dc229bd6083f68d513d67c883ba639208f5c7024",
+        "git_blob": "bdbf12b58b827778a30df6dad781da681fa09a98"
+      },
+      "stored_git_blob": "bdbf12b58b827778a30df6dad781da681fa09a98",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/world/level/chunk/storage/RegionFile.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/server/level/WorldGenRegion.java",
+      "identity": {
+        "bytes": 18071,
+        "sha256": "0af58ba75cf50fb5fd24a1f1feaa8547d3b681d5169418977b19496234c9e61c",
+        "git_blob": "c696b0508540719384627edda37193054153c72a"
+      },
+      "stored_git_blob": "c696b0508540719384627edda37193054153c72a",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/server/level/WorldGenRegion.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/world/level/levelgen/blending/Blender.java",
+      "identity": {
+        "bytes": 20167,
+        "sha256": "a186b8abd93c36e51636e4e26867768abeca84d16664f5c34e3ef217e1fed79a",
+        "git_blob": "0fec70ebb61e8fe92ec241f884f531fb3980807d"
+      },
+      "stored_git_blob": "0fec70ebb61e8fe92ec241f884f531fb3980807d",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/world/level/levelgen/blending/Blender.java"
+    },
+    {
+      "name": "regenerated-members/net/minecraft/world/level/Level.java",
+      "identity": {
+        "bytes": 47885,
+        "sha256": "7f5e1a7a08b97eccf025c4e09e4f4d4a80d2278b1f0a65a6edcbb35fc551eda7",
+        "git_blob": "c41c2a8253640219b9fd586980a691440c3f5cd8"
+      },
+      "stored_git_blob": "c41c2a8253640219b9fd586980a691440c3f5cd8",
+      "strict_utf8_verified": true,
+      "full_git_readback_exact": true,
+      "historical_member_identity_claimed": false,
+      "historical_archive_recovered": false,
+      "member": "net/minecraft/world/level/Level.java"
+    }
+  ],
+  "scope": "All12completecontemporarysources pass fullframe/header/receipt bytehashbinding andcompleteUTF8Gitreadback. No historicalmemberidentity orinstalledbytecodeequivalence. Wholemanifestreconstruction andalllayerCRC/hash are assertions of reviewedhostedinspector; complete5722764bytemanifest is explicitlyomittedfromportabletransport."
+}

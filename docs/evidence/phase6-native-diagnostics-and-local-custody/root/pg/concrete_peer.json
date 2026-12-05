@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_windows_npc_pickup_custody_candidate_tree_review",
+  "status": "clear",
+  "candidate": {
+    "commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+    "tree": "61d805185feddaf55d2967045067ee837c5722a0",
+    "ordered_parents": [
+      "67576bde56cdad99d6653fc2a381e1e422b69bcf"
+    ]
+  },
+  "base": {
+    "commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+    "tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+    "ordered_parents": [
+      "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+    ]
+  },
+  "full_plan": {
+    "size_bytes": 3284665,
+    "sha256": "316690e83f6b54be5682a3baab7c3a48802cb649a2f8cd9f4b18b2c665d632ce",
+    "git_blob": "83bd12441ed83271c60525dabb9b234c6180f6f0"
+  },
+  "counts": {
+    "base_leaves": 7515,
+    "candidate_leaves": 7517,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7511,
+    "replaced": 4,
+    "added": 2,
+    "removed": 0,
+    "production_total": 2654,
+    "production_preserved": 2653,
+    "client_test_preserved": 124,
+    "prior_workflows_preserved": 25,
+    "candidate_workflows": 26
+  },
+  "changes": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0229838cde9385553927c0c0aaf21b98d04b918c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c01e10fb00c79e44a663bc809554217785e98b8"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4542abe7e51b282355c8a795f489791f5776d9e8"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+    },
+    {
+      "path": ".github/workflows/phase6-windows-npc-pickup-custody.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+    }
+  ],
+  "proof": {
+    "size_bytes": 4668,
+    "sha256": "c30767263695d5bc9f49df371cfd73ff35caf39452da57d20a6e4fdd7260c3e0",
+    "git_blob": "c39b55cfd7172327142b20cb3cef1fdd1b7b01a6"
+  },
+  "checker": {
+    "size_bytes": 7312,
+    "sha256": "eb124d4cceb2142ca0ff0e123f135edc577830b542573d70fbadc25df0aaf18f",
+    "git_blob": "d4b5f96c87560ec4210fc6eed0c44070ffe44c61"
+  },
+  "source_peer": "0460807bdf2d4ede3dbf1aec3e3f4126c772b3e1",
+  "source_api_peer": "46f008d9228d4f3bfe29fe598d0320e710f898a1",
+  "wrapper_peer": "768b309489854aac3d5052f6b860f749b7dd13fe",
+  "findings": [
+    "Fresh complete, untruncated Git APIs bind candidate 379136 to tree 61d805 and sole parent 67576, with that parent bound to tree 78aa and sole parent fdd40. Every actual leaf path/mode/type/SHA tuple matches the immutable complete plan.",
+    "Both actual trees independently re-encode all 941 directory objects and their root hashes exactly. All 7,511 unchanged leaves match; the only four replacements and two additions are the five reviewed pickup guard/observer files and reviewed standalone Windows wrapper.",
+    "The only production change is NativeAegisDiscovery, blob 022983. All 2,653 other production leaves, all 124 clientTest leaves, all 25 existing workflows and the exact 64d51 NPC fixture remain unchanged. The candidate adds one workflow, for 26 total.",
+    "The actual five source baselines/candidates match the reviewed manifest's complete blob identities and byte sizes. The new passive test mixin was absent from the parent. No older fixture or evidence-branch source was substituted.",
+    "The actual wrapper is exactly 50e5, 8,933 bytes. Its full 8,658-byte jobs block is byte-identical to the actual parent's 4fc41 wrapper and the independently reviewed 5712 job: all 13 original steps, commands, flags, profiles, collectors, strict gates and limits remain unchanged."
+  ],
+  "unchanged_npc_fixture": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+  },
+  "workflow": {
+    "size_bytes": 8933,
+    "sha256": "e08a842ffbcd7ba5fc9ef96e05faa5fe7441c0dfd36ae3337f24d0d6eb4cc679",
+    "git_blob": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+  },
+  "complete_job": {
+    "size_bytes": 8658,
+    "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+    "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+  },
+  "scope": [
+    "This is actual immutable tree/composition clearance. Source/API semantics are separately bound by the two cited source peers; actual compile/Mixin application, post-delay player refusal and later same-original natural NPC collection are still runtime questions.",
+    "A diagnostic FALSE chronology flag alone is not acceptance. The unchanged original-lot and zero-player-core fixture assertions, full strict custody and complete original job remain required.",
+    "No original Actions log or artifact endpoint, ref mutation, launch, runtime or native execution occurred. Root retains actual branch/run/job/original-custody ownership.",
+    "The proof records hashes of fresh full API responses without claiming those raw API responses were uploaded. Large temporary tree/plan caches were cleared after the proof was saved."
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "kind": "modern_passive_original_call_primary_source_binding",
+  "source_manifest_git_blob": "d3f6f44f6472a65b88c654c888c4f574d7062c2f",
+  "source_map_git_blob": "c78c3614329be73f4fa80ae041dd217a09ea0ae2",
+  "base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "historical_member_map_git_blob": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513",
+  "contemporary_member_map_git_blob": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d",
+  "historical_container_recovered": false,
+  "installed_class_equivalence_established": false,
+  "target_methods": [
+    {
+      "owner": "net.minecraft.world.level.chunk.storage.IOWorker",
+      "methods": [
+        "scanChunk(Lnet/minecraft/world/level/ChunkPos;Lnet/minecraft/nbt/StreamTagVisitor;)Ljava/util/concurrent/CompletableFuture;",
+        "loadAsync(Lnet/minecraft/world/level/ChunkPos;)Ljava/util/concurrent/CompletableFuture;",
+        "getOrCreateOldDataForRegion(II)Ljava/util/concurrent/CompletableFuture;",
+        "isOldChunkAround(Lnet/minecraft/world/level/ChunkPos;I)Z"
+      ],
+      "original_callsite": "isOldChunkAround contains exactly one source expression getOrCreateOldDataForRegion(i,j).join(); the expression executes within the original nested region loop. The separate scanChunk(...).join() in createOldDataForRegion is not intercepted."
+    },
+    {
+      "owner": "net.minecraft.util.thread.ProcessorMailbox",
+      "methods": [
+        "run()V"
+      ],
+      "boundary": "Only original run wrapper lifecycle. registerForExecution and task execution behavior remain original; shared worker activity is not causal membership."
+    },
+    {
+      "owner": "net.minecraft.world.level.chunk.storage.EntityStorage",
+      "methods": [
+        "loadEntities(Lnet/minecraft/world/level/ChunkPos;)Ljava/util/concurrent/CompletableFuture;"
+      ],
+      "boundary": "The returned original future remains unchanged, including original completed-empty and deserialize continuation branches."
+    },
+    {
+      "owner": "net.minecraft.world.level.entity.PersistentEntitySectionManager",
+      "methods": [
+        "processPendingLoads()V"
+      ],
+      "original_callsite": "One source map put of actual supplied LOADED state after original entity ingestion. Proposed target Long2ObjectMap.put(J,Object):Object derived from declared receiver type; exact transformed invocation ABI awaits hosted Mixin application."
+    },
+    {
+      "owner": "net.minecraft.server.level.ChunkMap",
+      "methods": [
+        "prepareEntityTickingChunk(Lnet/minecraft/server/level/ChunkHolder;)Ljava/util/concurrent/CompletableFuture;"
+      ],
+      "boundary": "Original radius-two FULL range-future returned once. Held holder getPos is an existing public direct field getter."
+    },
+    {
+      "owner": "com.huntersandgates.city.infrastructure.NativeLandmarkChunks",
+      "methods": [
+        "ready(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z"
+      ],
+      "boundary": "Noncancellable RETURN hook reads actual primitive result only; it never calls readiness itself."
+    }
+  ],
+  "source_selections": [
+    {
+      "class": "IOWorker",
+      "source": {
+        "size_bytes": 11438,
+        "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc",
+        "git_blob": "58ebd6e97c3369e0bf611c59df95e737ae6ea6ca"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 30,
+          "last_line": 44,
+          "utf8_start": 1080,
+          "utf8_end": 2054,
+          "identity": {
+            "size_bytes": 974,
+            "sha256": "c90c960e011bf817673efa0502f01fbdd5173dce600cd48d26764b722cef3e73",
+            "git_blob": "210db58bf886e748c33b7faa6eb1371a36f67ce5"
+          },
+          "literal": "import org.slf4j.Logger;\n\npublic class IOWorker implements ChunkScanAccess, AutoCloseable {\n    private static final Logger LOGGER = LogUtils.getLogger();\n    private final AtomicBoolean shutdownRequested = new AtomicBoolean();\n    private final ProcessorMailbox<StrictQueue.IntRunnable> mailbox;\n    private final RegionFileStorage storage;\n    private final Map<ChunkPos, IOWorker.PendingStore> pendingWrites = Maps.newLinkedHashMap();\n    private final Long2ObjectLinkedOpenHashMap<CompletableFuture<BitSet>> regionCacheForBlender = new Long2ObjectLinkedOpenHashMap<>();\n    private static final int REGION_CACHE_SIZE = 1024;\n\n    protected IOWorker(RegionStorageInfo p_325953_, Path p_196930_, boolean p_196931_) {\n        this.storage = new RegionFileStorage(p_325953_, p_196930_, p_196931_);\n        this.mailbox = new ProcessorMailbox<>(\n            new StrictQueue.FixedPriorityQueue(IOWorker.Priority.values().length), Util.ioPool(), \"IOWorker-\" + p_325953_.type()\n"
+        },
+        {
+          "first_line": 48,
+          "last_line": 122,
+          "utf8_start": 2072,
+          "utf8_end": 5644,
+          "identity": {
+            "size_bytes": 3572,
+            "sha256": "145f3e634866d0952950b39189aaf0eeb0fe64e8152092b9995e44800832d54f",
+            "git_blob": "17b1023d95a02cd93c4f6933e7f15c58043ce12b"
+          },
+          "literal": "    public boolean isOldChunkAround(ChunkPos p_223472_, int p_223473_) {\n        ChunkPos chunkpos = new ChunkPos(p_223472_.x - p_223473_, p_223472_.z - p_223473_);\n        ChunkPos chunkpos1 = new ChunkPos(p_223472_.x + p_223473_, p_223472_.z + p_223473_);\n\n        for (int i = chunkpos.getRegionX(); i <= chunkpos1.getRegionX(); i++) {\n            for (int j = chunkpos.getRegionZ(); j <= chunkpos1.getRegionZ(); j++) {\n                BitSet bitset = this.getOrCreateOldDataForRegion(i, j).join();\n                if (!bitset.isEmpty()) {\n                    ChunkPos chunkpos2 = ChunkPos.minFromRegion(i, j);\n                    int k = Math.max(chunkpos.x - chunkpos2.x, 0);\n                    int l = Math.max(chunkpos.z - chunkpos2.z, 0);\n                    int i1 = Math.min(chunkpos1.x - chunkpos2.x, 31);\n                    int j1 = Math.min(chunkpos1.z - chunkpos2.z, 31);\n\n                    for (int k1 = k; k1 <= i1; k1++) {\n                        for (int l1 = l; l1 <= j1; l1++) {\n                            int i2 = l1 * 32 + k1;\n                            if (bitset.get(i2)) {\n                                return true;\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        return false;\n    }\n\n    private CompletableFuture<BitSet> getOrCreateOldDataForRegion(int p_223464_, int p_223465_) {\n        long i = ChunkPos.asLong(p_223464_, p_223465_);\n        synchronized (this.regionCacheForBlender) {\n            CompletableFuture<BitSet> completablefuture = this.regionCacheForBlender.getAndMoveToFirst(i);\n            if (completablefuture == null) {\n                completablefuture = this.createOldDataForRegion(p_223464_, p_223465_);\n                this.regionCacheForBlender.putAndMoveToFirst(i, completablefuture);\n                if (this.regionCacheForBlender.size() > 1024) {\n                    this.regionCacheForBlender.removeLast();\n                }\n            }\n\n            return completablefuture;\n        }\n    }\n\n    private CompletableFuture<BitSet> createOldDataForRegion(int p_223490_, int p_223491_) {\n        return CompletableFuture.supplyAsync(\n            () -> {\n                ChunkPos chunkpos = ChunkPos.minFromRegion(p_223490_, p_223491_);\n                ChunkPos chunkpos1 = ChunkPos.maxFromRegion(p_223490_, p_223491_);\n                BitSet bitset = new BitSet();\n                ChunkPos.rangeClosed(chunkpos, chunkpos1)\n                    .forEach(\n                        p_223480_ -> {\n                            CollectFields collectfields = new CollectFields(\n                                new FieldSelector(IntTag.TYPE, \"DataVersion\"), new FieldSelector(CompoundTag.TYPE, \"blending_data\")\n                            );\n\n                            try {\n                                this.scanChunk(p_223480_, collectfields).join();\n                            } catch (Exception exception) {\n                                LOGGER.warn(\"Failed to scan chunk {}\", p_223480_, exception);\n                                return;\n                            }\n\n                            if (collectfields.getResult() instanceof CompoundTag compoundtag && this.isOldChunk(compoundtag)) {\n                                int i = p_223480_.getRegionLocalZ() * 32 + p_223480_.getRegionLocalX();\n                                bitset.set(i);\n                            }\n                        }\n                    );\n                return bitset;\n            },\n            Util.backgroundExecutor()\n        );\n"
+        },
+        {
+          "first_line": 137,
+          "last_line": 151,
+          "utf8_start": 6337,
+          "utf8_end": 7112,
+          "identity": {
+            "size_bytes": 775,
+            "sha256": "df3c07ec9f9a8c9bf6610653f4bff9bdda82ee41e7be5eee7530d5ea5f9e7b12",
+            "git_blob": "c244150df08d109d27f6d1b97653643092546905"
+          },
+          "literal": "    public CompletableFuture<Optional<CompoundTag>> loadAsync(ChunkPos p_156588_) {\n        return this.submitTask(() -> {\n            IOWorker.PendingStore ioworker$pendingstore = this.pendingWrites.get(p_156588_);\n            if (ioworker$pendingstore != null) {\n                return Either.left(Optional.ofNullable(ioworker$pendingstore.copyData()));\n            } else {\n                try {\n                    CompoundTag compoundtag = this.storage.read(p_156588_);\n                    return Either.left(Optional.ofNullable(compoundtag));\n                } catch (Exception exception) {\n                    LOGGER.warn(\"Failed to read chunk {}\", p_156588_, exception);\n                    return Either.right(exception);\n                }\n            }\n        });\n"
+        },
+        {
+          "first_line": 173,
+          "last_line": 202,
+          "utf8_start": 8088,
+          "utf8_end": 9317,
+          "identity": {
+            "size_bytes": 1229,
+            "sha256": "1b2e9d4f99bfa9fd812f4022127a637fb7133bbab759317d1bee953a6a886120",
+            "git_blob": "a0ef6df5a6c14f1154fbc535d034e5b539cc10f2"
+          },
+          "literal": "    public CompletableFuture<Void> scanChunk(ChunkPos p_196939_, StreamTagVisitor p_196940_) {\n        return this.submitTask(() -> {\n            try {\n                IOWorker.PendingStore ioworker$pendingstore = this.pendingWrites.get(p_196939_);\n                if (ioworker$pendingstore != null) {\n                    if (ioworker$pendingstore.data != null) {\n                        ioworker$pendingstore.data.acceptAsRoot(p_196940_);\n                    }\n                } else {\n                    this.storage.scanChunk(p_196939_, p_196940_);\n                }\n\n                return Either.left(null);\n            } catch (Exception exception) {\n                LOGGER.warn(\"Failed to bulk scan chunk {}\", p_196939_, exception);\n                return Either.right(exception);\n            }\n        });\n    }\n\n    private <T> CompletableFuture<T> submitTask(Supplier<Either<T, Exception>> p_63546_) {\n        return this.mailbox.askEither(p_223483_ -> new StrictQueue.IntRunnable(IOWorker.Priority.FOREGROUND.ordinal(), () -> {\n                if (!this.shutdownRequested.get()) {\n                    p_223483_.tell(p_63546_.get());\n                }\n\n                this.tellStorePending();\n            }));\n    }\n\n"
+        }
+      ]
+    },
+    {
+      "class": "ProcessorMailbox",
+      "source": {
+        "size_bytes": 4670,
+        "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6",
+        "git_blob": "c0f9dd4aecd93d4339650071ed071129015894d5"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 18,
+          "last_line": 35,
+          "utf8_start": 688,
+          "utf8_end": 1637,
+          "identity": {
+            "size_bytes": 949,
+            "sha256": "54667964bc5b5e1500619b7f31e9ea7a9f7f0e29ad225a3af1b9489916d7c053",
+            "git_blob": "8e8916d1766657c9c79a5180d9acfe58d5f20142"
+          },
+          "literal": "public class ProcessorMailbox<T> implements ProfilerMeasured, ProcessorHandle<T>, AutoCloseable, Runnable {\n    private static final Logger LOGGER = LogUtils.getLogger();\n    private static final int CLOSED_BIT = 1;\n    private static final int SCHEDULED_BIT = 2;\n    private final AtomicInteger status = new AtomicInteger(0);\n    private final StrictQueue<? super T, ? extends Runnable> queue;\n    private final Executor dispatcher;\n    private final String name;\n\n    public static ProcessorMailbox<Runnable> create(Executor p_18752_, String p_18753_) {\n        return new ProcessorMailbox<>(new StrictQueue.QueueStrictQueue<>(new ConcurrentLinkedQueue<>()), p_18752_, p_18753_);\n    }\n\n    public ProcessorMailbox(StrictQueue<? super T, ? extends Runnable> p_18741_, Executor p_18742_, String p_18743_) {\n        this.dispatcher = p_18742_;\n        this.queue = p_18741_;\n        this.name = p_18743_;\n        MetricsRegistry.INSTANCE.add(this);\n"
+        },
+        {
+          "first_line": 38,
+          "last_line": 71,
+          "utf8_start": 1644,
+          "utf8_end": 2443,
+          "identity": {
+            "size_bytes": 799,
+            "sha256": "a3e7e4b79619141d2b69d0b5d398412f125a6097b44f5a2b1c8007c2708348f3",
+            "git_blob": "ee5ec3bed6f46f623854289c57a479f68ff434a2"
+          },
+          "literal": "    private boolean setAsScheduled() {\n        int i;\n        do {\n            i = this.status.get();\n            if ((i & 3) != 0) {\n                return false;\n            }\n        } while (!this.status.compareAndSet(i, i | 2));\n\n        return true;\n    }\n\n    private void setAsIdle() {\n        int i;\n        do {\n            i = this.status.get();\n        } while (!this.status.compareAndSet(i, i & -3));\n    }\n\n    private boolean canBeScheduled() {\n        return (this.status.get() & 1) != 0 ? false : !this.queue.isEmpty();\n    }\n\n    @Override\n    public void close() {\n        int i;\n        do {\n            i = this.status.get();\n        } while (!this.status.compareAndSet(i, i | 1));\n    }\n\n    private boolean shouldProcess() {\n        return (this.status.get() & 2) != 0;\n    }\n"
+        },
+        {
+          "first_line": 73,
+          "last_line": 129,
+          "utf8_start": 2444,
+          "utf8_end": 4051,
+          "identity": {
+            "size_bytes": 1607,
+            "sha256": "7aa6ca922f705dadd530bc0583b1dc7e3f47b6d7e33c5b57aeb042d57c160829",
+            "git_blob": "66305df2c95163d2e71169afe125016a95aa02f8"
+          },
+          "literal": "    private boolean pollTask() {\n        if (!this.shouldProcess()) {\n            return false;\n        } else {\n            Runnable runnable = this.queue.pop();\n            if (runnable == null) {\n                return false;\n            } else {\n                Util.wrapThreadWithTaskName(this.name, runnable).run();\n                return true;\n            }\n        }\n    }\n\n    @Override\n    public void run() {\n        try {\n            this.pollUntil(p_18746_ -> p_18746_ == 0);\n        } finally {\n            this.setAsIdle();\n            this.registerForExecution();\n        }\n    }\n\n    public void runAll() {\n        try {\n            this.pollUntil(p_182331_ -> true);\n        } finally {\n            this.setAsIdle();\n            this.registerForExecution();\n        }\n    }\n\n    @Override\n    public void tell(T p_18750_) {\n        this.queue.push(p_18750_);\n        this.registerForExecution();\n    }\n\n    private void registerForExecution() {\n        if (this.canBeScheduled() && this.setAsScheduled()) {\n            try {\n                this.dispatcher.execute(this);\n            } catch (RejectedExecutionException rejectedexecutionexception1) {\n                try {\n                    this.dispatcher.execute(this);\n                } catch (RejectedExecutionException rejectedexecutionexception) {\n                    LOGGER.error(\"Cound not schedule mailbox\", (Throwable)rejectedexecutionexception);\n                }\n            }\n        }\n    }\n\n    private int pollUntil(Int2BooleanFunction p_18748_) {\n        int i = 0;\n\n        while (p_18748_.get(i) && this.pollTask()) {\n"
+        }
+      ]
+    },
+    {
+      "class": "StrictQueue",
+      "source": {
+        "size_bytes": 2945,
+        "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72",
+        "git_blob": "39db1b807e17fb04815b9c56a6ee774c05b34693"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 19,
+          "last_line": 64,
+          "utf8_start": 348,
+          "utf8_end": 1845,
+          "identity": {
+            "size_bytes": 1497,
+            "sha256": "e6f02b29b2d0b8735cd61efb91d428e1d2c859079f827d2fe566854732b07600",
+            "git_blob": "f3fb5299e5a86983558bd6bec06fde3f72f374b8"
+          },
+          "literal": "    public static final class FixedPriorityQueue implements StrictQueue<StrictQueue.IntRunnable, Runnable> {\n        private final Queue<Runnable>[] queues;\n        private final AtomicInteger size = new AtomicInteger();\n\n        public FixedPriorityQueue(int p_18773_) {\n            this.queues = new Queue[p_18773_];\n\n            for (int i = 0; i < p_18773_; i++) {\n                this.queues[i] = Queues.newConcurrentLinkedQueue();\n            }\n        }\n\n        @Nullable\n        public Runnable pop() {\n            for (Queue<Runnable> queue : this.queues) {\n                Runnable runnable = queue.poll();\n                if (runnable != null) {\n                    this.size.decrementAndGet();\n                    return runnable;\n                }\n            }\n\n            return null;\n        }\n\n        public boolean push(StrictQueue.IntRunnable p_18778_) {\n            int i = p_18778_.priority;\n            if (i < this.queues.length && i >= 0) {\n                this.queues[i].add(p_18778_);\n                this.size.incrementAndGet();\n                return true;\n            } else {\n                throw new IndexOutOfBoundsException(String.format(Locale.ROOT, \"Priority %d not supported. Expected range [0-%d]\", i, this.queues.length - 1));\n            }\n        }\n\n        @Override\n        public boolean isEmpty() {\n            return this.size.get() == 0;\n        }\n\n        @Override\n        public int size() {\n            return this.size.get();\n        }\n    }\n"
+        }
+      ]
+    },
+    {
+      "class": "ChunkStorage",
+      "source": {
+        "size_bytes": 5574,
+        "sha256": "c1445891fe243ecaf1e0e41fc9f0205e64d16c021fe89340f3e60420f4e2bead",
+        "git_blob": "377670f9c5ac99164397e5dc8c07c38c6afb2f1e"
+      },
+      "provenance": "contemporary_regenerated_member_only",
+      "selections": [
+        {
+          "first_line": 23,
+          "last_line": 40,
+          "utf8_start": 868,
+          "utf8_end": 1593,
+          "identity": {
+            "size_bytes": 725,
+            "sha256": "f30523caa52d301066332f4cf8ad23a1776e2a39346144125e78535481ea9dfa",
+            "git_blob": "f8024d2a8b9fe3a38cc3f78b80900c465d592f34"
+          },
+          "literal": "import net.minecraft.world.level.storage.DimensionDataStorage;\n\npublic class ChunkStorage implements AutoCloseable {\n    public static final int LAST_MONOLYTH_STRUCTURE_DATA_VERSION = 1493;\n    private final IOWorker worker;\n    protected final DataFixer fixerUpper;\n    @Nullable\n    private volatile LegacyStructureDataHandler legacyStructureHandler;\n\n    public ChunkStorage(RegionStorageInfo p_326130_, Path p_196912_, DataFixer p_196913_, boolean p_196914_) {\n        this.fixerUpper = p_196913_;\n        this.worker = new IOWorker(p_326130_, p_196912_, p_196914_);\n    }\n\n    public boolean isOldChunkAround(ChunkPos p_223452_, int p_223453_) {\n        return this.worker.isOldChunkAround(p_223452_, p_223453_);\n    }\n\n"
+        }
+      ]
+    },
+    {
+      "class": "SimpleRegionStorage",
+      "source": {
+        "size_bytes": 1991,
+        "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153",
+        "git_blob": "03e6e9d0d35772dbf071abfb5801800ff1b20e2b"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 16,
+          "last_line": 33,
+          "utf8_start": 489,
+          "utf8_end": 1255,
+          "identity": {
+            "size_bytes": 766,
+            "sha256": "b9963440e0fbcdf8c75836ea99ddbfe04eb9a721f46bdff893ac699bf4283f76",
+            "git_blob": "bd66d138784d5d92ceb30c8df4163da1c24bbadf"
+          },
+          "literal": "public class SimpleRegionStorage implements AutoCloseable {\n    private final IOWorker worker;\n    private final DataFixer fixerUpper;\n    private final DataFixTypes dataFixType;\n\n    public SimpleRegionStorage(RegionStorageInfo p_326109_, Path p_321582_, DataFixer p_321815_, boolean p_321788_, DataFixTypes p_321522_) {\n        this.fixerUpper = p_321815_;\n        this.dataFixType = p_321522_;\n        this.worker = new IOWorker(p_326109_, p_321582_, p_321788_);\n    }\n\n    public CompletableFuture<Optional<CompoundTag>> read(ChunkPos p_321653_) {\n        return this.worker.loadAsync(p_321653_);\n    }\n\n    public CompletableFuture<Void> write(ChunkPos p_321715_, @Nullable CompoundTag p_321816_) {\n        return this.worker.store(p_321715_, p_321816_);\n    }\n"
+        }
+      ]
+    },
+    {
+      "class": "EntityStorage",
+      "source": {
+        "size_bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80",
+        "git_blob": "3b5558449190caeec32df8c1c15ecd5040ed351b"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 29,
+          "last_line": 72,
+          "utf8_start": 1133,
+          "utf8_end": 3651,
+          "identity": {
+            "size_bytes": 2518,
+            "sha256": "42a68f20aaa3d93cc76ce98873e0fa77dd4521e524de24faf7c445cc2f0451af",
+            "git_blob": "ee6af0bfa4b3295b7a401ee3361cbaf2098002a9"
+          },
+          "literal": "    private static final String POSITION_TAG = \"Position\";\n    private final ServerLevel level;\n    private final SimpleRegionStorage simpleRegionStorage;\n    private final LongSet emptyChunks = new LongOpenHashSet();\n    private final ProcessorMailbox<Runnable> entityDeserializerQueue;\n\n    public EntityStorage(SimpleRegionStorage p_321748_, ServerLevel p_196924_, Executor p_196928_) {\n        this.simpleRegionStorage = p_321748_;\n        this.level = p_196924_;\n        this.entityDeserializerQueue = ProcessorMailbox.create(p_196928_, \"entity-deserializer\");\n    }\n\n    @Override\n    public CompletableFuture<ChunkEntities<Entity>> loadEntities(ChunkPos p_156551_) {\n        if (this.emptyChunks.contains(p_156551_.toLong())) {\n            return CompletableFuture.completedFuture(emptyChunk(p_156551_));\n        } else {\n            CompletableFuture<Optional<CompoundTag>> completablefuture = this.simpleRegionStorage.read(p_156551_);\n            this.reportLoadFailureIfPresent(completablefuture, p_156551_);\n            return completablefuture.thenApplyAsync(p_351988_ -> {\n                if (p_351988_.isEmpty()) {\n                    this.emptyChunks.add(p_156551_.toLong());\n                    return emptyChunk(p_156551_);\n                } else {\n                    try {\n                        ChunkPos chunkpos = readChunkPos(p_351988_.get());\n                        if (!Objects.equals(p_156551_, chunkpos)) {\n                            LOGGER.error(\"Chunk file at {} is in the wrong location. (Expected {}, got {})\", p_156551_, p_156551_, chunkpos);\n                            this.level.getServer().reportMisplacedChunk(chunkpos, p_156551_, this.simpleRegionStorage.storageInfo());\n                        }\n                    } catch (Exception exception) {\n                        LOGGER.warn(\"Failed to parse chunk {} position info\", p_156551_, exception);\n                        this.level.getServer().reportChunkLoadFailure(exception, this.simpleRegionStorage.storageInfo(), p_156551_);\n                    }\n\n                    CompoundTag compoundtag = this.simpleRegionStorage.upgradeChunkTag(p_351988_.get(), -1);\n                    ListTag listtag = compoundtag.getList(\"Entities\", 10);\n                    List<Entity> list = EntityType.loadEntitiesRecursive(listtag, this.level).collect(ImmutableList.toImmutableList());\n                    return new ChunkEntities<>(p_156551_, list);\n                }\n            }, this.entityDeserializerQueue::tell);\n        }\n    }\n\n"
+        }
+      ]
+    },
+    {
+      "class": "PersistentEntitySectionManager",
+      "source": {
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395",
+        "git_blob": "dfccad50c90b20bdf41183165cb35688b4fff020"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 32,
+          "last_line": 44,
+          "utf8_start": 1122,
+          "utf8_end": 1971,
+          "identity": {
+            "size_bytes": 849,
+            "sha256": "8925a9700bbd55bb22035108011107ed58aa048b9de77cd11dc98c9a0aef50e9",
+            "git_blob": "76ff93daeffd3a52371ceb82ea5865243515f0ea"
+          },
+          "literal": "public class PersistentEntitySectionManager<T extends EntityAccess> implements AutoCloseable {\n    static final Logger LOGGER = LogUtils.getLogger();\n    final Set<UUID> knownUuids = Sets.newHashSet();\n    final LevelCallback<T> callbacks;\n    private final EntityPersistentStorage<T> permanentStorage;\n    private final EntityLookup<T> visibleEntityStorage;\n    final EntitySectionStorage<T> sectionStorage;\n    private final LevelEntityGetter<T> entityGetter;\n    private final Long2ObjectMap<Visibility> chunkVisibility = new Long2ObjectOpenHashMap<>();\n    private final Long2ObjectMap<PersistentEntitySectionManager.ChunkLoadStatus> chunkLoadStatuses = new Long2ObjectOpenHashMap<>();\n    private final LongSet chunksToUnload = new LongOpenHashSet();\n    private final Queue<ChunkEntities<T>> loadingInbox = Queues.newConcurrentLinkedQueue();\n\n"
+        },
+        {
+          "first_line": 214,
+          "last_line": 223,
+          "utf8_start": 9196,
+          "utf8_end": 9640,
+          "identity": {
+            "size_bytes": 444,
+            "sha256": "60e1b9003aa3876b6cb763fb87528c36c1cdbd2977acb5845d73b3dccfefb045",
+            "git_blob": "43c5a714a2621e1e87b20ceb3cc982c151eb6f2b"
+          },
+          "literal": "\n    private void requestChunkLoad(long p_157563_) {\n        this.chunkLoadStatuses.put(p_157563_, PersistentEntitySectionManager.ChunkLoadStatus.PENDING);\n        ChunkPos chunkpos = new ChunkPos(p_157563_);\n        this.permanentStorage.loadEntities(chunkpos).thenAccept(this.loadingInbox::add).exceptionally(p_157532_ -> {\n            LOGGER.error(\"Failed to read chunk {}\", chunkpos, p_157532_);\n            return null;\n        });\n    }\n\n"
+        },
+        {
+          "first_line": 243,
+          "last_line": 257,
+          "utf8_start": 10384,
+          "utf8_end": 10986,
+          "identity": {
+            "size_bytes": 602,
+            "sha256": "3914e57283f168f9e2d849ae4eb2d46efbfc7885394d92bbbb17db87ac40e099",
+            "git_blob": "b8ba6bb06ab95eb0ed4e1621453258bc5d934a21"
+          },
+          "literal": "    private void processPendingLoads() {\n        ChunkEntities<T> chunkentities;\n        while ((chunkentities = this.loadingInbox.poll()) != null) {\n            chunkentities.getEntities().forEach(p_157593_ -> {\n                this.addEntity(p_157593_, true);\n                if (p_157593_ instanceof Entity entity) entity.onAddedToLevel();\n            });\n            this.chunkLoadStatuses.put(chunkentities.getPos().toLong(), PersistentEntitySectionManager.ChunkLoadStatus.LOADED);\n        }\n    }\n\n    public void tick() {\n        this.processPendingLoads();\n        this.processUnloads();\n    }\n"
+        },
+        {
+          "first_line": 317,
+          "last_line": 324,
+          "utf8_start": 12855,
+          "utf8_end": 13165,
+          "identity": {
+            "size_bytes": 310,
+            "sha256": "2dddc5ecb578d1047f316d6ea54fa6e499b511135cee3b9f94fd052df2b7da2a",
+            "git_blob": "074df86cab5c09e667481fa013185ab85beb5e6c"
+          },
+          "literal": "    public boolean canPositionTick(ChunkPos p_202166_) {\n        return this.chunkVisibility.get(p_202166_.toLong()).isTicking();\n    }\n\n    public boolean areEntitiesLoaded(long p_157508_) {\n        return this.chunkLoadStatuses.get(p_157508_) == PersistentEntitySectionManager.ChunkLoadStatus.LOADED;\n    }\n\n"
+        }
+      ]
+    },
+    {
+      "class": "ChunkMap",
+      "source": {
+        "size_bytes": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648",
+        "git_blob": "69683598ada39f97dfd83ee0670676cfca578951"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 101,
+          "last_line": 101,
+          "utf8_start": 4639,
+          "utf8_end": 4742,
+          "identity": {
+            "size_bytes": 103,
+            "sha256": "9ae965d6afe253196fa610313356f798cd93862374d348e9136ad1b8d253cdf4",
+            "git_blob": "86556306f0abb9f1af27f52b124e452679e553fc"
+          },
+          "literal": "public class ChunkMap extends ChunkStorage implements ChunkHolder.PlayerProvider, GeneratingChunkMap {\n"
+        },
+        {
+          "first_line": 293,
+          "last_line": 326,
+          "utf8_start": 14012,
+          "utf8_end": 15836,
+          "identity": {
+            "size_bytes": 1824,
+            "sha256": "84aeee149a1bcb864f1e4ee8129c8d6a6bbb5f1a2322e05cf8f2da76a41434f2",
+            "git_blob": "266464b645290581c6e4463720974cfa0d21863c"
+          },
+          "literal": "    private CompletableFuture<ChunkResult<List<ChunkAccess>>> getChunkRangeFuture(ChunkHolder p_281446_, int p_282030_, IntFunction<ChunkStatus> p_282923_) {\n        if (p_282030_ == 0) {\n            ChunkStatus chunkstatus1 = p_282923_.apply(0);\n            return p_281446_.scheduleChunkGenerationTask(chunkstatus1, this).thenApply(p_329931_ -> p_329931_.map(List::of));\n        } else {\n            List<CompletableFuture<ChunkResult<ChunkAccess>>> list = new ArrayList<>();\n            ChunkPos chunkpos = p_281446_.getPos();\n\n            for (int i = -p_282030_; i <= p_282030_; i++) {\n                for (int j = -p_282030_; j <= p_282030_; j++) {\n                    int k = Math.max(Math.abs(j), Math.abs(i));\n                    long l = ChunkPos.asLong(chunkpos.x + j, chunkpos.z + i);\n                    ChunkHolder chunkholder = this.getUpdatingChunkIfPresent(l);\n                    if (chunkholder == null) {\n                        return UNLOADED_CHUNK_LIST_FUTURE;\n                    }\n\n                    ChunkStatus chunkstatus = p_282923_.apply(k);\n                    list.add(chunkholder.scheduleChunkGenerationTask(chunkstatus, this));\n                }\n            }\n\n            return Util.sequence(list).thenApply(p_347038_ -> {\n                List<ChunkAccess> list1 = Lists.newArrayList();\n\n                for (ChunkResult<ChunkAccess> chunkresult : p_347038_) {\n                    if (chunkresult == null) {\n                        throw this.debugFuturesAndCreateReportedException(new IllegalStateException(\"At least one of the chunk futures were null\"), \"n/a\");\n                    }\n\n                    ChunkAccess chunkaccess = chunkresult.orElse(null);\n                    if (chunkaccess == null) {\n                        return UNLOADED_CHUNK_LIST_RESULT;\n                    }\n"
+        },
+        {
+          "first_line": 364,
+          "last_line": 373,
+          "utf8_start": 17653,
+          "utf8_end": 18256,
+          "identity": {
+            "size_bytes": 603,
+            "sha256": "368562388c2f7283f6c9abd4a01ed262e44ee1c6eb58c2338caf80b3d1e03cea",
+            "git_blob": "1dedbadf362aa9959c82daf8b463c5f29f485a80"
+          },
+          "literal": "    public CompletableFuture<ChunkResult<LevelChunk>> prepareEntityTickingChunk(ChunkHolder p_281455_) {\n        return this.getChunkRangeFuture(p_281455_, 2, p_329942_ -> ChunkStatus.FULL)\n            .thenApplyAsync(p_329945_ -> p_329945_.map(p_214939_ -> (LevelChunk)p_214939_.get(p_214939_.size() / 2)), this.mainThreadExecutor);\n    }\n\n    @Nullable\n    ChunkHolder updateChunkScheduling(long p_140177_, int p_140178_, @Nullable ChunkHolder p_140179_, int p_140180_) {\n        if (!ChunkLevel.isLoaded(p_140180_) && !ChunkLevel.isLoaded(p_140178_)) {\n            return p_140179_;\n        } else {\n"
+        }
+      ]
+    },
+    {
+      "class": "GenerationChunkHolder",
+      "source": {
+        "size_bytes": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c",
+        "git_blob": "fa22a330ac97eeeba5335a648c43008f6b50cbfd"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 273,
+          "last_line": 279,
+          "utf8_start": 12036,
+          "utf8_end": 12184,
+          "identity": {
+            "size_bytes": 148,
+            "sha256": "05df5823a84c36685b9ceceab324368fad26922b3d94687e2517f9fdd33e6309",
+            "git_blob": "c4187e7b494c7504746a5440078008bfcea2551a"
+          },
+          "literal": "        return chunkaccess == null ? null : chunkaccess.getPersistedStatus();\n    }\n\n    public ChunkPos getPos() {\n        return this.pos;\n    }\n\n"
+        }
+      ]
+    },
+    {
+      "class": "ServerLevel",
+      "source": {
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+        "git_blob": "8ea26a88f5885242ee58dd0bfa5c877827b977b0"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 179,
+          "last_line": 187,
+          "utf8_start": 9000,
+          "utf8_end": 9444,
+          "identity": {
+            "size_bytes": 444,
+            "sha256": "62d38d091366a3e303c61481b332930053c60b4109187c91611f98d8550ac08f",
+            "git_blob": "eb0ce3baa459fc92c1dcc9e1ca2f9bcbc255bc9c"
+          },
+          "literal": "    private final ServerChunkCache chunkSource;\n    private final MinecraftServer server;\n    private final ServerLevelData serverLevelData;\n    private int lastSpawnChunkRadius;\n    final EntityTickList entityTickList = new EntityTickList();\n    private final PersistentEntitySectionManager<Entity> entityManager;\n    private final GameEventDispatcher gameEventDispatcher;\n    public boolean noSave;\n    private final SleepStatus sleepStatus;\n"
+        },
+        {
+          "first_line": 1131,
+          "last_line": 1135,
+          "utf8_start": 49156,
+          "utf8_end": 49244,
+          "identity": {
+            "size_bytes": 88,
+            "sha256": "ec0aca4680671507155b0dd22e72a344c3066497b68ba8650fb57285f41f0133",
+            "git_blob": "e7047f100d16005e1060999662bbc9ffe114a077"
+          },
+          "literal": "\n    public ServerChunkCache getChunkSource() {\n        return this.chunkSource;\n    }\n\n"
+        },
+        {
+          "first_line": 1680,
+          "last_line": 1691,
+          "utf8_start": 69365,
+          "utf8_end": 69904,
+          "identity": {
+            "size_bytes": 539,
+            "sha256": "9ee6969994a24b073e6b4ece16faa207991b044288d41379875ca7f04ede40fb",
+            "git_blob": "b567879c25f83f325a8b0bdc4cd34a2f772a78e0"
+          },
+          "literal": "\n    public boolean areEntitiesLoaded(long p_143320_) {\n        return this.entityManager.areEntitiesLoaded(p_143320_);\n    }\n\n    private boolean isPositionTickingWithEntitiesLoaded(long p_184111_) {\n        return this.areEntitiesLoaded(p_184111_) && this.chunkSource.isPositionTicking(p_184111_);\n    }\n\n    public boolean isPositionEntityTicking(BlockPos p_143341_) {\n        return this.entityManager.canPositionTick(p_143341_) && this.chunkSource.chunkMap.getDistanceManager().inEntityTickingRange(ChunkPos.asLong(p_143341_));\n    }\n"
+        }
+      ]
+    },
+    {
+      "class": "GameTestHelper",
+      "source": {
+        "size_bytes": 43982,
+        "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b",
+        "git_blob": "b03547f337ad9f1e035de784ef995870a923a0a6"
+      },
+      "provenance": "individually_historical_size_sha256_matched_member",
+      "selections": [
+        {
+          "first_line": 63,
+          "last_line": 67,
+          "utf8_start": 2826,
+          "utf8_end": 2935,
+          "identity": {
+            "size_bytes": 109,
+            "sha256": "5274fac1d2463ce8d3b22fd790238b18fc3d63f95abf21d2beb05efa3a53dc04",
+            "git_blob": "3b6b491d3b1d73f6f11aa82c2c5cf00a695520c7"
+          },
+          "literal": "\npublic class GameTestHelper {\n    public final GameTestInfo testInfo;\n    private boolean finalCheckAdded;\n\n"
+        },
+        {
+          "first_line": 910,
+          "last_line": 915,
+          "utf8_start": 42096,
+          "utf8_end": 42178,
+          "identity": {
+            "size_bytes": 82,
+            "sha256": "e1ba8bc787114c9210bf1db95a46a591a84fe32c9ae1d5e8bcc3b8f45a59355f",
+            "git_blob": "dbd928c4d1b8ccf151d074fe0494a4251a127e24"
+          },
+          "literal": "    }\n\n    public long getTick() {\n        return this.testInfo.getTick();\n    }\n\n"
+        }
+      ]
+    }
+  ],
+  "original_production_ready": {
+    "identity": {
+      "size_bytes": 903,
+      "sha256": "d20e569b82435e50d460695013501f5564f8bbc0f6b514c19da52160a0bc5825",
+      "git_blob": "4c60973e20236762a46971b275fe17c2f550739c"
+    },
+    "literal": "package com.huntersandgates.city.infrastructure;\n\nimport net.minecraft.core.BlockPos;\nimport net.minecraft.server.level.ServerLevel;\nimport net.minecraft.world.level.ChunkPos;\n\n/** Non-loading readiness for the exact radius-two region held by pinned SLR Dungeons.\n * The native handler retains its pending job and its own ticket until construction.\n */\npublic final class NativeLandmarkChunks {\n    public static final int NATIVE_HELD_RADIUS = 2;\n    private NativeLandmarkChunks() {}\n    public static boolean ready(ServerLevel level, BlockPos center) {\n        ChunkPos chunk = new ChunkPos(center);\n        for (int x = -NATIVE_HELD_RADIUS; x <= NATIVE_HELD_RADIUS; x++)\n            for (int z = -NATIVE_HELD_RADIUS; z <= NATIVE_HELD_RADIUS; z++)\n                if (level.getChunkSource().getChunkNow(chunk.x + x, chunk.z + z) == null)\n                    return false;\n        return true;\n    }\n}\n"
+  },
+  "existing_wrapmethod_source_convention": {
+    "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+    "scope": "Existing D285 source convention only. Does not substitute for hosted compilation/Mixin application."
+  },
+  "observed_field_routes": [
+    "ChunkMap extends ChunkStorage; the inherited worker is the existing chunk storage IOWorker.",
+    "ServerLevel.entityManager -> permanentStorage -> EntityStorage.simpleRegionStorage -> worker. No creating accessor or load request.",
+    "IOWorker.mailbox/shutdownRequested -> ProcessorMailbox.status/queue/dispatcher/name -> StrictQueue.FixedPriorityQueue.size AtomicInteger. Field lookup reads existing values; no queue polling/drain."
+  ],
+  "retention_interpretation": [
+    "Eight current/latest actual owner/caller/kind future keys. Same-key replacement records prior state; new-key omissions are explicit. An outstanding original region join is retained; omitted newer requests do not become fabricated blocking identities.",
+    "The first observed complete future state is not an exact completion timestamp. No future payload result, new join, callback or task is requested.",
+    "At most one depth12 stack snapshot per held worker's latest outstanding original run wrapper. Overlapping run wrappers and shared queue activity alone do not prove a dependency or lost work.",
+    "Original signal OR short-circuit stays exact. Entity-load second operand is not observed when the first original result is false; first-true/second-throw remains selected_but_return_not_observed.",
+    "Owner-thread native/test counters only. Worker hooks do not query the world off-thread. Existing held object references are cleared when scope closes; immutable location and original scope-owner-thread identity remain scope metadata.",
+    "Output is a bounded complete record or explicit unavailable marker; a hard process exit can prevent terminal output.",
+    "Join counters accumulate for the retained owner/caller/kind key across replacements; current identity/state/time fields refer to the current future. Active original joins prevent replacement.",
+    "No new future/completion callback is attached. A GameTest lifecycle listener closes the observer at the existing test lifecycle boundary."
+  ],
+  "protected_behavior": [
+    "Original calls/results/exceptions and original fixture cleanup/tickets/observations/clocks/limits retained.",
+    "No production edit, extra chunk query, force/load/preload, pacing, wait, callback, drain, timeout or assertion change.",
+    "Source-level descriptors/callsite counts and field routes are checked against recovered text; actual Java/Mixin runtime is pending."
+  ],
+  "counter_only_revision": {
+    "size_bytes": 1813,
+    "sha256": "b3d9291958c71b214a9c1d9142e22cec8d224963c794d8bc972d89aebb742b4e",
+    "git_blob": "f03c31261bf8dd3b79b0b24e06c03a2a97c20715"
+  }
+}

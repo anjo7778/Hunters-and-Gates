@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "at_utc": "2026-12-05 04:08:45 UTC",
+  "operation": "create absent branch at exact reviewed immutable commit",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-prepared-door-originals-20261205",
+  "expected_absent": true,
+  "new_commit": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+  "tree": "f5668c8cde58ca6468d029477dc57f4016d49bbc",
+  "ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "filled_contract": "ec70ce20b9e03c32fb73a2997c2ee0113909fd14",
+  "root_review": "f2f24b460fa16a94adfffdaf93d9dbf8a1baeb33",
+  "concrete_peer": "3f6f59ceb38c78bc23bd0bc16f20ae4b7cba8f94",
+  "original_zip": {
+    "owner": "/root",
+    "id": 15912423851,
+    "maximum": 1,
+    "attempt_before_launch": 0,
+    "size": 169902,
+    "digest": "sha256:dca66c820ca63ba13570b31da2f6c6c7f1ec56b143b572a4864a4c9f83c0dde2"
+  },
+  "helper_original_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "run_id": null,
+    "job_id": null
+  },
+  "native_acceptance": false
+}

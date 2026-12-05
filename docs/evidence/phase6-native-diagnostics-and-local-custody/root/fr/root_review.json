@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "root_independent_dbee10_ferry_reader_review",
+  "source_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "source_tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "source_parent": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "complete_bodies_verified": 32,
+  "complete_body_bytes": 858698,
+  "source_pins_verified_against_actual_full_tree": 13,
+  "base_leaves": 7508,
+  "base_directories": 941,
+  "full_directory_and_root_reencoding": true,
+  "author_static_checker": "4119d1ebafa5c9dec88a95b40e8889608d814786",
+  "static_checks_reexecuted": 117,
+  "forward_reverse_spans": {
+    "producer": 5,
+    "workflow": 8,
+    "spec": 1,
+    "decoder": 3
+  },
+  "preservation": {
+    "python_complete_functions": 18,
+    "python_complete_classes": 2,
+    "complete_decoder_logic_suffix_bytes": 24184,
+    "scope": "Only fixed source/terminal/artifact metadata, two of thirteen source pins, output paths and descriptive labels. All original ZIP reading, report/protocol/watchdog selectors, limits, failure/omission states and strict transport checks retain exact reviewed bytes."
+  },
+  "original_log_requests": 0,
+  "original_zip_requests": 0,
+  "original_zip_owner": "/root",
+  "native_execution": false,
+  "acceptance_granted": false,
+  "limitations": [
+    "This is read-only recovery of a failed run, not a Ferry pass.",
+    "Caller binds helper numeric run/job; root must verify terminal source/tree/job before the sole original helper-log request.",
+    "Whole report snapshot states and missing or bounded output remain explicit; no absent-console inference."
+  ],
+  "cleared_for_ready_boolean_only": true,
+  "cleared_for_ref_action": false
+}

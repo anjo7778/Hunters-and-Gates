@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "atomic_absent_branch_npc_pickup_custody_validation_launch",
+  "branch": "diagnostic/phase6-windows-npc-pickup-custody-20261205",
+  "workflow": ".github/workflows/phase6-windows-npc-pickup-custody.yml",
+  "commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "ordered_parents": [
+    "67576bde56cdad99d6653fc2a381e1e422b69bcf"
+  ],
+  "filled_contract": "dbda32a85367d1ee8cb329ab9991da1ef9897281",
+  "root_tree_proof": "1c8e26d88074065277ce93ca0ed55047c80c19ab",
+  "independent_tree_peer": "de28fca7b9aa0d14098d92ab9ce0457f2e89933e",
+  "original_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "requests": 0
+  },
+  "original_artifact_requests": 0,
+  "fresh_branch_absence": true,
+  "scope": "Full unchanged Windows job. Real denied pickup and later natural same-original collection remain unobserved."
+}

@@ -1,0 +1,42 @@
+diff --git a/addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java b/addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java
+--- a/addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java
++++ b/addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java
+@@ -97,9 +97,10 @@
+             if(NativeAegisDiscovery.npcParty(hunter,discovery.instance())==null)return;
+             var drops=level.getEntitiesOfClass(ItemEntity.class,hunter.getBoundingBox().inflate(12),
+                 drop->owner.id().equals(NativeAegisDiscovery.npcCoreOwner(hunter,drop)));
+-            if(drops.size()!=1||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;
++            if(drops.size()!=1)return;
+             var drop=drops.getFirst();
+             if(hunter.distanceToSqr(drop)>4){
++                if(hunter.getTarget()!=null&&hunter.getTarget().isAlive())return;
+                 if(hunter.hasLineOfSight(drop))hunter.getNavigation().moveTo(drop,.9);
+                 return;
+             }
+@@ -146,8 +147,7 @@
+     /** Move the sole real delayed drop into the existing saved native escrow. */
+     public static boolean collectCore(HunterEntity hunter,ItemEntity drop){
+         if(hunter==null||drop==null||!(hunter.level() instanceof ServerLevel level)||!level.getServer().isSameThread()
+-                ||drop.hasPickUpDelay()||hunter.distanceToSqr(drop)>4||!hunter.hasLineOfSight(drop)
+-                ||hunter.getTarget()!=null&&hunter.getTarget().isAlive())return false;
++                ||drop.hasPickUpDelay()||hunter.distanceToSqr(drop)>4||!hunter.hasLineOfSight(drop))return false;
+         var ownerId=NativeAegisDiscovery.npcCoreOwner(hunter,drop);if(ownerId==null)return false;
+         var server=level.getServer();var services=SocietyServices.state(server);if(services==null)return false;
+         var data=HunterSocietySavedData.get(server.overworld());var state=services.commerce();var owner=Owner.hunter(ownerId);
+diff --git a/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java
+--- a/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java
+@@ -75,11 +75,11 @@
+     private static List<Entity> huntersgates$query(ServerLevel level,Class<Entity> type,AABB bounds,Predicate<Entity> predicate,Operation<List<Entity>> original){
+         var value=original.call(level,type,bounds,predicate);NativeCoreCollectionObservation.query(bounds,value);return value;
+     }
+-    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;"),require=4)
++    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;"),require=2)
+     private static LivingEntity huntersgates$target(HunterEntity hunter,Operation<LivingEntity> original){
+         var value=original.call(hunter);NativeCoreCollectionObservation.target(value);return value;
+     }
+-    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;isAlive()Z"),require=2)
++    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;isAlive()Z"),require=1)
+     private static boolean huntersgates$targetAlive(LivingEntity target,Operation<Boolean> original){
+         boolean value=original.call(target);NativeCoreCollectionObservation.targetAlive(target,value);return value;
+     }

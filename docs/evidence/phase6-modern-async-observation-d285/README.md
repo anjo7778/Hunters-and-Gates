@@ -1,0 +1,11 @@
+# Passive Modern async readiness diagnostic
+
+The final source observes the existing landmark and cold-signal readiness work on the actual tested D285 source tree. It does not repair either failure or change the acceptance conditions. The concrete reviewed commit is d21626fbcd48edea0596330955e480b6d56af0f5, tree ea792b2aea6e8f422dd05c167fe636976e3e2888, with sole parent D285.
+
+The helper retains exact existing storage owners, original returned futures and original region-join lifecycle, entity-load and native LOADED results, entity-ticking future, and the two original signal predicate results in their existing short-circuit order. Existing fixture tickets, cold-region setup, clocks, counters, deadlines and cleanup remain authoritative. The original native-modern job is copied in full; only its full and absence runtime steps receive the opt-in property.
+
+Evidence remains bounded: two scopes, two held storage workers per scope, eight current/latest owner/caller/kind future keys, one twelve-frame terminal stack per observed active worker, and a complete 32 KiB/512-character-line record or an explicit unavailable marker. No future callback, extra await/join, query, loader, ticket, task drain or pacing control is added. The original native join is forwarded once. The GameTest listener only closes diagnostic state at an existing lifecycle boundary.
+
+Current future identity/state/times must be distinguished from cumulative per-key join counters. Shared worker or mailbox activity is not a causal link. A completion-state observation is not the actual completion instant. Missing or cap-omitted blocking identities remain unknown. The five counter-only refinements make observer capture failures visible without changing original flow.
+
+Both independent source peers, the complete-job peer and the complete actual-tree peer are clear. All 7,504 original leaves were checked: 7,501 are unchanged, three gameTest leaves are replaced, nine gameTest files and one workflow are added. All 941 directory hashes and root hashes were reencoded; production, clientTest and all 19 prior workflows are unchanged. Hosted compilation, Mixin application, actual diagnostic results and final qualification remain pending and must be recorded separately. Root owns every launch, ref and original endpoint. No runtime or original request was made in authoring or review.

@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "kind": "fixed_dbee10_ferry_original_reader_evidence_map",
+  "ready": false,
+  "prefix": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/reader.py",
+      "size_bytes": 28256,
+      "sha256": "09f7b10dc43d3afdb24f5b07592199b5e95b4f1ed7f12e7354e7e0054af828b0",
+      "git_blob": "03390d1c94535eb47f521b6c2435fa82a5ee797f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/workflow-pending.yml",
+      "size_bytes": 36503,
+      "sha256": "c0cdc9471c4e2ae42eadfaa95bf56e053147164a1c70080f5ebe0e63fb8ad01b",
+      "git_blob": "24fe404cecd840b11add4085c49aeb57413742e7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/spec-pending.json",
+      "size_bytes": 1592,
+      "sha256": "9706428689a5daca6e716cb5e9fbd65abdd4aca3bc0c3640fa2cf5e4b572c3ef",
+      "git_blob": "9a8525b19ad907409128018db0a4f45ee5617845"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/decoder.js",
+      "size_bytes": 29382,
+      "sha256": "5e0ecd26135992ddec3f6ec6668f9558abf03d593d8e471484024f865d6f28e3",
+      "git_blob": "623451dac831271e9cfae4d13780ba4b804beae2"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/indexed-derivation.json",
+      "size_bytes": 96866,
+      "sha256": "8162a69fabeb3889591d8cfc523638a62d6a8206247d1055cbf1299566a05f6d",
+      "git_blob": "19a78b607bcbca3bf996050af779f0beafd497ae"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/source-binding.json",
+      "size_bytes": 21977,
+      "sha256": "d5efbcbde708fb301cec67b51ac6d12692fff826392947f3d32dd631c3ca2174",
+      "git_blob": "33e783c25291b6f726860bf33a0ce79bba16d3a0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/check-static-adaptation.js",
+      "size_bytes": 8277,
+      "sha256": "d893d57750c788b2708c5fc1b5d515466a3fd89ffe7da03b283ea1ca96868a95",
+      "git_blob": "4119d1ebafa5c9dec88a95b40e8889608d814786"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/static-adaptation-proof.json",
+      "size_bytes": 15263,
+      "sha256": "9a8cf4a32a84174eb02cc502cae4562fa992b460f584cc8dbcaa8ecec2135255",
+      "git_blob": "1482133e63a51c9ff1d6bcd79aa5f36ff3038bbd"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/pending-contract.json",
+      "size_bytes": 9040,
+      "sha256": "a17ae458515499a1ac4ffa35df13e80ad40a9bdecba9d9900e077926057d7830",
+      "git_blob": "35749fa4d763b9dbab980641b08d814e21684487"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/author-review.md",
+      "size_bytes": 4603,
+      "sha256": "53c8f4c31fc942de707f5292e17071642fefa07f79fd2cb53b7dee76b6236357",
+      "git_blob": "fad4f2823de05fd1bfe5694d3bb543935f19d349"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/README.md",
+      "size_bytes": 1647,
+      "sha256": "89c92db7dcab8a686a8b3ff853bcda71e051676a4a025c37e64dae0deda4a309",
+      "git_blob": "06a4916371931ae2c0e3b999cfa00f73c8d2e487"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/original-artifact-metadata.json",
+      "size_bytes": 1786,
+      "sha256": "61a85caff9f6effdacd7343b686ad654adebcdefeef4fc6e223838ea686c488d",
+      "git_blob": "50ee6b587020646d461ba4adda14ad00096a0f1c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/original-terminal-metadata.json",
+      "size_bytes": 19654,
+      "sha256": "38e50997fb3d492741f010e8d9bf5a479aba2c3147a3110fff992c4cc61788f1",
+      "git_blob": "cd5aecae7b9fb83571eebca4515696e2dc5c8e78"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/original-log-custody.json",
+      "size_bytes": 840,
+      "sha256": "4cca4440f893fae730b5d9dc4c94cc8ae0cbe11e3fe031cb25384254b321f583",
+      "git_blob": "9994851d9c6d9b8a3f27c8142e648789e86b24e9"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/original-complete-tree-binding.json",
+      "size_bytes": 1271,
+      "sha256": "165e828c9a33613ae28f97b40a889709c8a68a3ee8ae94aa7507085feafa441a",
+      "git_blob": "9cb0464cab691485462853afe31dcaf210460331"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03390d1c94535eb47f521b6c2435fa82a5ee797f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/workflow-pending.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24fe404cecd840b11add4085c49aeb57413742e7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/spec-pending.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a8525b19ad907409128018db0a4f45ee5617845"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "623451dac831271e9cfae4d13780ba4b804beae2"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19a78b607bcbca3bf996050af779f0beafd497ae"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33e783c25291b6f726860bf33a0ce79bba16d3a0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/check-static-adaptation.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4119d1ebafa5c9dec88a95b40e8889608d814786"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/static-adaptation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1482133e63a51c9ff1d6bcd79aa5f36ff3038bbd"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35749fa4d763b9dbab980641b08d814e21684487"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/author-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fad4f2823de05fd1bfe5694d3bb543935f19d349"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06a4916371931ae2c0e3b999cfa00f73c8d2e487"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/original-artifact-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50ee6b587020646d461ba4adda14ad00096a0f1c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/original-terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd5aecae7b9fb83571eebca4515696e2dc5c8e78"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9994851d9c6d9b8a3f27c8142e648789e86b24e9"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-original-reader/original-complete-tree-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cb0464cab691485462853afe31dcaf210460331"
+    }
+  ],
+  "total_bytes": 276957,
+  "scope": "Additive documentation/evidence only. Executable candidate source is a separate one-workflow root-reviewed composition on dbee10; these pending files are not a launch."
+}

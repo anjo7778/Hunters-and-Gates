@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "kind": "independent_d216_modern_original_reader_complete_tree_and_ready_fill_proof",
+  "checks_passed": 69,
+  "checks": [
+    {
+      "name": "full plan bytes authenticated",
+      "pass": true
+    },
+    {
+      "name": "candidate actual commit",
+      "pass": true
+    },
+    {
+      "name": "candidate actual tree",
+      "pass": true
+    },
+    {
+      "name": "candidate sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "parent actual commit",
+      "pass": true
+    },
+    {
+      "name": "parent actual tree",
+      "pass": true
+    },
+    {
+      "name": "parent sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "plan parent/tree",
+      "pass": true
+    },
+    {
+      "name": "plan candidate/tree",
+      "pass": true
+    },
+    {
+      "name": "plan ordered parent",
+      "pass": true
+    },
+    {
+      "name": "plan base ordered parent",
+      "pass": true
+    },
+    {
+      "name": "parent recursive tree complete",
+      "pass": true
+    },
+    {
+      "name": "parent exact leaf count",
+      "pass": true
+    },
+    {
+      "name": "parent exact directory count",
+      "pass": true
+    },
+    {
+      "name": "parent every actual leaf tuple equals plan",
+      "pass": true
+    },
+    {
+      "name": "parent every actual directory equals plan",
+      "pass": true
+    },
+    {
+      "name": "parent independently reencoded root",
+      "pass": true
+    },
+    {
+      "name": "parent all independently reencoded directories",
+      "pass": true,
+      "detail": {
+        "directories_checked": 941
+      }
+    },
+    {
+      "name": "candidate recursive tree complete",
+      "pass": true
+    },
+    {
+      "name": "candidate exact leaf count",
+      "pass": true
+    },
+    {
+      "name": "candidate exact directory count",
+      "pass": true
+    },
+    {
+      "name": "candidate every actual leaf tuple equals plan",
+      "pass": true
+    },
+    {
+      "name": "candidate every actual directory equals plan",
+      "pass": true
+    },
+    {
+      "name": "candidate independently reencoded root",
+      "pass": true
+    },
+    {
+      "name": "candidate all independently reencoded directories",
+      "pass": true,
+      "detail": {
+        "directories_checked": 941
+      }
+    },
+    {
+      "name": "all 7514 parent leaves preserved",
+      "pass": true
+    },
+    {
+      "name": "no replacement",
+      "pass": true
+    },
+    {
+      "name": "no deletion",
+      "pass": true
+    },
+    {
+      "name": "exact sole new ready wrapper",
+      "pass": true
+    },
+    {
+      "name": "plan sole change",
+      "pass": true
+    },
+    {
+      "name": "independent one-add composition every tuple",
+      "pass": true
+    },
+    {
+      "name": "independent one-add root",
+      "pass": true
+    },
+    {
+      "name": "independent one-add every directory",
+      "pass": true
+    },
+    {
+      "name": "whole pending_workflow identity",
+      "pass": true
+    },
+    {
+      "name": "whole pending_spec identity",
+      "pass": true
+    },
+    {
+      "name": "whole ready_workflow identity",
+      "pass": true
+    },
+    {
+      "name": "whole ready_spec identity",
+      "pass": true
+    },
+    {
+      "name": "whole producer identity",
+      "pass": true
+    },
+    {
+      "name": "single fill literal \"ready\":false",
+      "pass": true
+    },
+    {
+      "name": "workflow exactly one ready false to true",
+      "pass": true
+    },
+    {
+      "name": "single fill literal \"ready\":true",
+      "pass": true
+    },
+    {
+      "name": "workflow full reverse",
+      "pass": true
+    },
+    {
+      "name": "single fill literal \"ready\": false",
+      "pass": true
+    },
+    {
+      "name": "spec exactly one ready false to true",
+      "pass": true
+    },
+    {
+      "name": "single fill literal \"ready\": true",
+      "pass": true
+    },
+    {
+      "name": "spec full reverse",
+      "pass": true
+    },
+    {
+      "name": "ready true only structural change",
+      "pass": true
+    },
+    {
+      "name": "ready embedded spec",
+      "pass": true
+    },
+    {
+      "name": "producer embed boundaries",
+      "pass": true
+    },
+    {
+      "name": "whole producer embedded unchanged",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved .github/workflows/modern-world.yml",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved .github/workflows/powers.yml",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/build.gradle",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved tools/fetch_addon_dependencies.py",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved .github/workflows/phase6-native-async-readiness-observation.yml",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "pass": true
+    },
+    {
+      "name": "canonical original pin preserved addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "pass": true
+    },
+    {
+      "name": "all eighteen original pins",
+      "pass": true
+    }
+  ],
+  "full_plan": {
+    "size_bytes": 3282839,
+    "sha256": "f4bdd748b7cedca8a405776ebb19b0d447087deef1356cfc439077d7012ab844",
+    "git_blob": "f4950738e533bc72218e6e46b51faadf73b21905"
+  },
+  "candidate_commit": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10",
+  "candidate_tree": "09855104b3a0e0c788cdb6240a16cbdb0a8c30fb",
+  "ordered_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "actual": {
+    "parent": {
+      "leaves": 7514,
+      "directories": 941,
+      "root": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+      "leaf_tuple_identity": {
+        "size_bytes": 1227224,
+        "sha256": "45d128f6cd5a9b56c45f560b398e48bd775cd162b22a06a99606048dbe9a67dc",
+        "git_blob": "08df8018023d7cb864398a28c834690e251cec95"
+      },
+      "directory_tuple_identity": {
+        "size_bytes": 93850,
+        "sha256": "1bb269dcc1f84ca5fb64965d554d25f073d2c188fa67eddebd596de9ebe1cd92",
+        "git_blob": "191d86a7472a5c034caa2f509bff76aa2e8a96a0"
+      },
+      "all_actual_plan_and_reencoded_mismatches": 0
+    },
+    "candidate": {
+      "leaves": 7515,
+      "directories": 941,
+      "root": "09855104b3a0e0c788cdb6240a16cbdb0a8c30fb",
+      "leaf_tuple_identity": {
+        "size_bytes": 1227366,
+        "sha256": "ae17bc047030df3c6b12c81ec41ae4e4ec94aa7292fb92a76f82261392301f33",
+        "git_blob": "a9563522c97bd7f58bd4c3477f0fbd1f1a96895d"
+      },
+      "directory_tuple_identity": {
+        "size_bytes": 93850,
+        "sha256": "07031856e9fd5efcae389cd535e3b9c2b838e692e483bcb82a9d07e67d964374",
+        "git_blob": "74b0d3a5d02f03d888913ad96a3f79235e977dd2"
+      },
+      "all_actual_plan_and_reencoded_mismatches": 0
+    }
+  },
+  "delta": {
+    "preserved": 7514,
+    "replacements": [],
+    "additions": [
+      {
+        "path": ".github/workflows/phase6-modern-async-originals.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "74effc52869358aef927b5bca2b75f4deb396e73"
+      }
+    ],
+    "deletions": []
+  },
+  "canonical_source_pins": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": "addon/build.gradle",
+      "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "sha": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    },
+    {
+      "path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+      "sha": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "sha": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "sha": "a3eb0f69db23be0e835abec913ba980749c06288"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "sha": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "sha": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "sha": "a47148f4ed632f888073a31084cc15a34b665c95"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "sha": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "sha": "7a85d43f11c7764df1ce7928853642e9e7525246"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "sha": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    }
+  ],
+  "ready_fill": {
+    "pending_workflow": {
+      "size_bytes": 38160,
+      "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+      "git_blob": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+    },
+    "ready_workflow": {
+      "size_bytes": 38159,
+      "sha256": "b227a9938d8ec0c136274f5a66d0cded0f8fee1df6a3c6e9e9b1477c144d911f",
+      "git_blob": "74effc52869358aef927b5bca2b75f4deb396e73"
+    },
+    "pending_spec": {
+      "size_bytes": 2940,
+      "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+      "git_blob": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+    },
+    "ready_spec": {
+      "size_bytes": 2939,
+      "sha256": "4b480e78d87239ee03be3192a266cab359c951591860c5badb802babbd668b6f",
+      "git_blob": "6b96eaa90d18336b255e1de1551f8adb610b7333"
+    },
+    "whole_producer": {
+      "size_bytes": 28802,
+      "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+      "git_blob": "b9986cad540290428010816872ecb997fa1be5d9"
+    },
+    "changes": "Only the single embedded/top-level ready boolean in each artifact; all other bytes exact."
+  },
+  "computed_identities_scope": "Canonicalized leaf/directory tuple selections are computed identities, not separately uploaded files. All compared complete inputs came from the authenticated full plan and fresh complete APIs.",
+  "scope": "No ref or original endpoint request, archive acquisition, Python/decoder factory/native execution or acceptance claim.",
+  "checker": {
+    "size_bytes": 7291,
+    "sha256": "c62aba1b72dc39b116c262f85a111308a3c3e4f0e1a4142c4dea7b7f46eb2c14",
+    "git_blob": "d4c583fe498b62780e9fd41339c768f4dfe83636"
+  }
+}

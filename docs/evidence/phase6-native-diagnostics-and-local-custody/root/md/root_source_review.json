@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "root_final_modern_passive_source_review",
+  "base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "manifest": "d3f6f44f6472a65b88c654c888c4f574d7062c2f",
+  "source_map": "c78c3614329be73f4fa80ae041dd217a09ea0ae2",
+  "root_source_reexecution": "e013a03509aa58cb82b9288fecad1e7e73e926f8",
+  "complete_helper_read": true,
+  "all_mixins_and_fixture_bridges_read": true,
+  "source_peer": "7bf527673d2d841eefb38fe859a2681747fa15b8",
+  "lifecycle_peer": "5f4930850ee372d1f001efbf0d7e30615188c2e3",
+  "wrapper_peer": "167cb81473eef521a646eef4b41928937bfc839a",
+  "decision": "Clear for isolated native diagnostic after concrete tree/ref binding",
+  "findings": [
+    "Original fixture counters, cold setup, tickets, short-circuit operands, bounds and cleanup are preserved; added bridges observe actual returns.",
+    "Actual held chunk/entity workers and current/latest original futures are bounded and distinctly attributed; shared scan activity is not asserted to be a parent-region dependency.",
+    "All original methods/operations, including the existing region join, forward once with unchanged operands and exception flow. No newly requested work, callback, await, join, drain, pacing or gameplay mutation.",
+    "The five suppressed observer-error paths now increment only the diagnostic error counter; exact reversal recovers the prior reviewed helper, and all other files/wrapper remain byte identical.",
+    "Full original ten-step native-modern job is retained, with only two step-level opt-in properties."
+  ],
+  "runtime_limits": [
+    "Hosted compilation, Mixin targets, private-field binding and actual reports are unproved until the isolated run.",
+    "State reads and bounded stacks are observation-time facts. Missing/capped/unlinked identities remain unknown.",
+    "A diagnostic success or observer output is not final combined-source or release acceptance."
+  ],
+  "native_execution": false,
+  "original_requests": 0
+}

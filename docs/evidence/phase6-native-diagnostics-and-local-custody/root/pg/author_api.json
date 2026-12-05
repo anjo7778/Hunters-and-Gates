@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "kind": "npc_original_pickup_guard_public_api_binding",
+  "status": "static_binding_complete_runtime_pending",
+  "source_manifest_blob": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f",
+  "base_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "base_tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "previous_primary_binding": {
+    "size_bytes": 9862,
+    "sha256": "7da40ec578abcc71899f327d2c7b8e00c8690841203f5d11790830434d245436",
+    "git_blob": "81e333581dc92e0e7aa8841d230f933e4d12f8f8"
+  },
+  "version_binding": {
+    "neoforge": "21.1.259",
+    "minecraft": "1.21.1",
+    "event_bus": "8.0.5",
+    "official_changelog": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-changelog.txt",
+    "observed_version_entry": {
+      "version": "21.1.259",
+      "pull_request": 3627,
+      "title": "Backport to 1.21.1: Fix Item#onLeftClickEntity being called using the wrong item stack during spin attacks"
+    },
+    "official_moddev_config": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.259/neoforge-21.1.259-moddev-config.json",
+    "observed_source_coordinate": "net.neoforged:neoforge:21.1.259:sources",
+    "upstream_pr_api_identity": {
+      "size_bytes": 18076,
+      "sha256": "d1f11bd66538e4a2fd54d7232324fc405bc0a44c5808131c40289cab2071d7e1",
+      "git_blob": "3097b58450739b323e4abf6d2f462da244ab379e"
+    },
+    "upstream_merge_commit": "3cae64530de368936d4c07497d3f0a25e2f9ffec",
+    "upstream_branch": "1.21.1",
+    "upstream_commit_api_identity": {
+      "size_bytes": 2615,
+      "sha256": "87d1cc70f46de5f0317db76da89d138acdaa6e33fff3ef34b018df640b7f6dc5",
+      "git_blob": "16a467f927b0cbb0d6033f250e810da0cb0cebda"
+    },
+    "mapping_scope": "The official version-specific changelog identifies PR3627; its merged1.21.1 Git commit is the immutable source revision read here. This is a release-linked primary-source binding, not a newly extracted installed-class or sources-JAR byte comparison. Version-number Git refs21.1.259 and Bus8.0.5 were unavailable; no floating branch source was substituted."
+  },
+  "api_sources": [
+    {
+      "size_bytes": 4016,
+      "sha256": "cab9c5c58a63f07e3fed7e69321fb113eebffa817d39f4075c19149ca86eaa1f",
+      "git_blob": "70c69ac5a34f132214b5bf6fefd389af4f8f7629"
+    },
+    {
+      "size_bytes": 59299,
+      "sha256": "83f577d8c146b0bb80e359054cc490829b3664ffbaf3b61a2cb141c6d2cc61ff",
+      "git_blob": "c0202f84b30303c24e14d41eeebb5f0161c31552"
+    },
+    {
+      "size_bytes": 6507,
+      "sha256": "6c48c1cacf8fa9b7afcb61f8b541782a6a5d0b48a4d32ae2868f1e2fe637e489",
+      "git_blob": "71d2564a7f6dd67dea58bdc981b3ad1658bee539"
+    }
+  ],
+  "literal_sections": [
+    {
+      "source": {
+        "size_bytes": 59299,
+        "sha256": "83f577d8c146b0bb80e359054cc490829b3664ffbaf3b61a2cb141c6d2cc61ff",
+        "git_blob": "c0202f84b30303c24e14d41eeebb5f0161c31552"
+      },
+      "first_line": 536,
+      "last_line": 546,
+      "text": "    /**\n     * Called in {@link ItemEntity#playerTouch(Player)} before any other processing occurs.\n     * <p>\n     * Fires {@link ItemEntityPickupEvent.Pre} and returns the event.\n     * \n     * @param itemEntity The item entity that a player collided with\n     * @param player     The player that collided with the item entity\n     */\n    public static ItemEntityPickupEvent.Pre fireItemPickupPre(ItemEntity itemEntity, Player player) {\n        return NeoForge.EVENT_BUS.post(new ItemEntityPickupEvent.Pre(player, itemEntity));\n    }",
+      "selection": {
+        "size_bytes": 535,
+        "sha256": "165566e2e7cfaae574c3e802439a4e190e6434993dbca4f026c856e7f7857e10",
+        "git_blob": "fb2530b39a5cf105418cc668a54d81bb99760cac"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 4016,
+        "sha256": "cab9c5c58a63f07e3fed7e69321fb113eebffa817d39f4075c19149ca86eaa1f",
+        "git_blob": "70c69ac5a34f132214b5bf6fefd389af4f8f7629"
+      },
+      "first_line": 20,
+      "last_line": 79,
+      "text": "public abstract class ItemEntityPickupEvent extends Event {\n    private final Player player;\n    private final ItemEntity item;\n\n    public ItemEntityPickupEvent(Player player, ItemEntity item) {\n        this.player = player;\n        this.item = item;\n    }\n\n    /**\n     * {@return the player who collided with the item}\n     */\n    public Player getPlayer() {\n        return this.player;\n    }\n\n    /**\n     * Returns the {@link ItemEntity} that was collided with.\n     * <p>\n     * Changes to this item entity will impact further processing by the game and other event handlers.\n     * <p>\n     * Modification of the stored stack {@link ItemEntity#getItem()} is legal, but consumers of this event\n     * must not call {@link ItemEntity#setItem(ItemStack)}, as it will incur undefined behavior.\n     */\n    public ItemEntity getItemEntity() {\n        return item;\n    }\n\n    /**\n     * This event is fired when a player collides with an {@link ItemEntity} on the ground.\n     * It can be used to determine if the item may be picked up by the player.\n     * <p>\n     * If the pickup is successful (either by force or by default rules) {@link ItemEntityPickupEvent.Post} will be fired.\n     * <p>\n     * This event is only fired on the logical server.\n     */\n    public static class Pre extends ItemEntityPickupEvent {\n        private TriState canPickup = TriState.DEFAULT;\n\n        public Pre(Player player, ItemEntity item) {\n            super(player, item);\n        }\n\n        /**\n         * Changes if the player may pickup the item. Setting {@link TriState#TRUE} or {@link TriState#FALSE} will allow/deny the pickup respectively.\n         * <p>\n         * The default rules require that {@link ItemEntity#pickupDelay} is zero, and that {@link ItemEntity#target} matches (or is null).\n         * \n         * @param state The new pickup state.\n         */\n        public void setCanPickup(TriState state) {\n            this.canPickup = state;\n        }\n\n        /**\n         * {@return the current pickup state}\n         * \n         * @see #setCanPickup(TriState)\n         */\n        public TriState canPickup() {",
+      "selection": {
+        "size_bytes": 2117,
+        "sha256": "7e6e0220b1c7b88f41e215d563ca93a67720596168403f560185dbbae51ff427",
+        "git_blob": "d35a8cb15f7ba23ed992222cc4bc38a590e56015"
+      }
+    },
+    {
+      "source": {
+        "size_bytes": 6507,
+        "sha256": "6c48c1cacf8fa9b7afcb61f8b541782a6a5d0b48a4d32ae2868f1e2fe637e489",
+        "git_blob": "71d2564a7f6dd67dea58bdc981b3ad1658bee539"
+      },
+      "first_line": 102,
+      "last_line": 126,
+      "text": "@@ -343,7 +_,22 @@\n             ItemStack itemstack = this.getItem();\n             Item item = itemstack.getItem();\n             int i = itemstack.getCount();\n-            if (this.pickupDelay == 0 && (this.target == null || this.target.equals(p_32040_.getUUID())) && p_32040_.getInventory().add(itemstack)) {\n+\n+            // Neo: Fire item pickup pre/post and adjust handling logic to adhere to the event result.\n+            var result = net.neoforged.neoforge.event.EventHooks.fireItemPickupPre(this, p_32040_).canPickup();\n+            if (result.isFalse()) {\n+                return;\n+            }\n+\n+            // Make a copy of the original stack for use in ItemEntityPickupEvent.Post\n+            ItemStack originalCopy = itemstack.copy();\n+            // Subvert the vanilla conditions (pickup delay and target check) if the result is true.\n+            if ((result.isTrue() || this.pickupDelay == 0 && (this.target == null || this.target.equals(p_32040_.getUUID()))) && p_32040_.getInventory().add(itemstack)) {\n+                // Fire ItemEntityPickupEvent.Post\n+                net.neoforged.neoforge.event.EventHooks.fireItemPickupPost(this, p_32040_, originalCopy);\n+                // Update `i` to reflect the actual pickup amount. Vanilla is wrong here and always reports the whole stack.\n+                i = originalCopy.getCount() - itemstack.getCount();\n+\n                 p_32040_.take(this, i);\n                 if (itemstack.isEmpty()) {\n                     this.discard();\n@@ -398,6 +_,15 @@",
+      "selection": {
+        "size_bytes": 1522,
+        "sha256": "68259ba30cd801fdec5e33815b7d4a61fce93d6ded7a0790b4fe9a57def73b32",
+        "git_blob": "790ad831f7073739e9092cbffaa1ceed05293416"
+      }
+    }
+  ],
+  "registration": {
+    "path": "addon/src/main/java/com/huntersandgates/HuntersGates.java",
+    "identity": {
+      "size_bytes": 7448,
+      "sha256": "92dee2aa5478cce5f98a50e561792d66d6e5dd9f79a0ff2e52e070d7ee3dc611",
+      "git_blob": "0dc4a2447c1f69665e3da9f78dcb0678b0c5a935"
+    },
+    "existing_literal": "NeoForge.EVENT_BUS.register(com.huntersandgates.equipment.NativeAegisDiscovery.class);",
+    "unchanged": true
+  },
+  "observed_descriptor": "fireItemPickupPre(Lnet/minecraft/world/entity/item/ItemEntity;Lnet/minecraft/world/entity/player/Player;)Lnet/neoforged/neoforge/event/entity/player/ItemEntityPickupEvent$Pre;",
+  "production_event_scope": {
+    "event": "ItemEntityPickupEvent.Pre",
+    "priority": "NORMAL",
+    "setter": "TriState.FALSE only",
+    "registration_changed": false,
+    "classification": "Use current healthy/unissued discovery, exact loaded original item/count/authentic core, exact loaded original Hunter body, then the entire unchanged npcCoreOwner predicate and private admission proof.",
+    "side_effect_qualification": "npcCoreOwner calls unchanged npcParty; contradictions can revoke an existing admission. The complete predicate is not described as side-effect-free.",
+    "unmatched": "No event result mutation. No fallback to tags, native target UUID, or stale session."
+  },
+  "passive_return_scope": {
+    "mixin_blob": "cb83f109aece0cb52f18f4237261f51cba0bf07b",
+    "target_owner": "net.neoforged.neoforge.event.EventHooks",
+    "static": true,
+    "remap": false,
+    "inject": "RETURN",
+    "require": 1,
+    "cancellable": false,
+    "dispatch": "The original method posts the event then returns that event. Injection observes the returned object after synchronous event dispatch; it does not replace the call or invoke dispatch again.",
+    "exceptions": "Exceptional dispatch has no normal RETURN observation and retains the original exceptional path. The observer catches its diagnostic exceptions.",
+    "priority_qualification": "A NORMAL handler is not presumed last. The recorded FALSE is the event value at this RETURN injection, not sole attribution to this listener. Other RETURN injectors, if present and later, are outside this callback's finality claim.",
+    "native_path": "The pinned primary ItemEntity patch reads the returned canPickup value and returns on FALSE before native inventory.add. TRUE would bypass native delay/target checks; this guard never sets TRUE."
+  },
+  "required_actual_evidence": {
+    "negative": "Natural original-player ItemEntity.playerTouch call, exact original item/player, no pickup delay, returned FALSE; bounded first record and explicit none.",
+    "positive": "A later actual original native collect return TRUE with the same held ItemEntity reference, plus all unchanged fixture lot/identity/ownership/inventory assertions.",
+    "no_claims": [
+      "Absent denied attempt is not negative coverage.",
+      "Successful diagnostic JSON is not fixture or release acceptance.",
+      "No artificial collision, forced collection, delay/owner/target mutation, timer/cadence widening or actor movement.",
+      "Session-loss physical custody is not implemented.",
+      "This release-linked primary Git source is not an installed-class/sources-JAR byte comparison or a successful Mixin application."
+    ]
+  }
+}

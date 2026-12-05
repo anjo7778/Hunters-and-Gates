@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "artifact_id": 15916250395,
+  "original_run_id": 47478348972,
+  "original_job_id": 145543057965,
+  "helper_commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+  "helper_branch": "diagnostic/phase6-journey-movement-originals-20261205",
+  "maximum": 1,
+  "budget_consumed_before_launch": true,
+  "physical_endpoint_invocation": "Delegated only to the single fixed reviewed hosted producer after atomic branch creation",
+  "no_retry": true,
+  "filled_contract": "f960e3662aa01f060eaeed45eba6c6bd6b1eee98",
+  "launch_intent": "1593dc3fbe460ac210b9087003f6929f3210ce84"
+}

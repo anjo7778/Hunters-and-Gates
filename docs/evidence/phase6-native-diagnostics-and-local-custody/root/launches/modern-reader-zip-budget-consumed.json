@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "artifact_id": 15915677722,
+  "original_run_id": 47478037348,
+  "original_job_id": 145542068938,
+  "helper_commit": "29e2aecc1094bd38acb45eebc68bd2f33d1f2f10",
+  "helper_branch": "diagnostic/phase6-modern-async-originals-20261205",
+  "maximum": 1,
+  "budget_consumed_before_launch": true,
+  "physical_endpoint_invocation": "Delegated only to the single fixed reviewed hosted producer after atomic branch creation",
+  "no_retry": true,
+  "filled_contract": "f2f56d5e7cb0b9fb550f595cb5ee90ee48b89343",
+  "launch_intent": "a807857c6a9c3e6b0a251734d331f54c29c60ea3"
+}

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "kind": "ferry_current_origin_visit_final_evidence_map_v1",
+  "scope": "Evidence-only paths; actual integration source is separately bound by cc102dd8d81fa70e4102691aea147cfbac3b6795.",
+  "source_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "file_count": 14,
+  "total_bytes": 280159,
+  "handoff_blob": "7d5b0ed73ae65c97f3d1b396f526e70423c64c16",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/RenderedModernTransitJourneys.java",
+      "size_bytes": 150748,
+      "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+      "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/source-manifest.json",
+      "size_bytes": 2642,
+      "sha256": "0412160365a1119cc7cf4aa2a4effbae52b7a70946e9df14d746ee6da27f2f02",
+      "git_blob": "af202c624cb39fa82db454e7c02a9421b103203a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/source-map.json",
+      "size_bytes": 549,
+      "sha256": "492f06188173e5dc74c75ac6cf0451fa7794a321e6d8e4fde0cada56134c4286",
+      "git_blob": "cc102dd8d81fa70e4102691aea147cfbac3b6795"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/source-indexed-derivation.json",
+      "size_bytes": 14999,
+      "sha256": "2355721e893346d0d7a61579ea93f68c84b3eb93a99ce8c29a63dd66f685f7cf",
+      "git_blob": "4d50bb280841d2ef5b860d717d68c1e2086485b0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/source.patch",
+      "size_bytes": 17714,
+      "sha256": "ba944dcc5669b1b247cdbc006e52228a41bce92e7b3b821aef861cc244af3521",
+      "git_blob": "e35a16be491d068ca73464567b933669ae4efb81"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/author-checker.js",
+      "size_bytes": 12370,
+      "sha256": "e942436378b2c2658b1e1087fd83721fc4e64917da205061bb169e867804e0fd",
+      "git_blob": "661d5da798651ea6eea31dc01c39437d6b9787b4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/author-proof.json",
+      "size_bytes": 27695,
+      "sha256": "f73b6f0c32cc2ffb1c9dcbc05d1d92a607d50918de68e56a8148bb12b30136df",
+      "git_blob": "00adb06fbf2bc4d157389fcab8b1e632d7bacadc"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/rationale.md",
+      "size_bytes": 5935,
+      "sha256": "3dd7e82f2f4188ec96ecfe759635055f6f608cbed8e00c7bada97f94cfa8f2bf",
+      "git_blob": "5ae522de3387fa66213252fac52c67954c60630e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/handoff.json",
+      "size_bytes": 5620,
+      "sha256": "1b84796c26c22537fc0d5695d25148a13ab0997c10da0054328b50a11b7a0b0c",
+      "git_blob": "7d5b0ed73ae65c97f3d1b396f526e70423c64c16"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/client-source-peer.json",
+      "size_bytes": 7375,
+      "sha256": "161f0f8da53a733c0f005276f244e1198e77d102de379d2d347b0eada777981a",
+      "git_blob": "c72b51632642bddd748f644b0ed0224f49026536"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/client-source-proof.json",
+      "size_bytes": 24578,
+      "sha256": "9743ec2f3d41d97d29434fc6f327ebb5c4cd1fed2a9908846a05dee8bac2383d",
+      "git_blob": "faa9ba9461ff5163e53ba63923a1347a719a0751"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/client-source-checker.js",
+      "size_bytes": 6034,
+      "sha256": "ff8038baa3ed1dc4093cb451c666ab4ffdf0b0e4004da7e959f59ea413c7c012",
+      "git_blob": "2a9bdab2f36fba4e2bc288db0f1c8092b2d0a9d6"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/original-job-copy-peer.json",
+      "size_bytes": 1891,
+      "sha256": "db989b7dd13acacb78d16dbf487424da44cdc09fe5c69f322822dd3acc15344c",
+      "git_blob": "f486ed0cb4f1494bf31de75f90bb9a9448fca04c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/original-job-copy-proof.json",
+      "size_bytes": 2009,
+      "sha256": "f7bf29bd0d79f8ac9c73c3be9463a1a506194e14ad9ae5d86fe010e0c89dc5c6",
+      "git_blob": "2f487fc6a41900db6d06dafa60ece70b34d7f90f"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af202c624cb39fa82db454e7c02a9421b103203a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc102dd8d81fa70e4102691aea147cfbac3b6795"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/source-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d50bb280841d2ef5b860d717d68c1e2086485b0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e35a16be491d068ca73464567b933669ae4efb81"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/author-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "661d5da798651ea6eea31dc01c39437d6b9787b4"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/author-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00adb06fbf2bc4d157389fcab8b1e632d7bacadc"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/rationale.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ae522de3387fa66213252fac52c67954c60630e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d5b0ed73ae65c97f3d1b396f526e70423c64c16"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/client-source-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c72b51632642bddd748f644b0ed0224f49026536"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/client-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faa9ba9461ff5163e53ba63923a1347a719a0751"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/client-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a9bdab2f36fba4e2bc288db0f1c8092b2d0a9d6"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/original-job-copy-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f486ed0cb4f1494bf31de75f90bb9a9448fca04c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-current-origin-visit/original-job-copy-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f487fc6a41900db6d06dafa60ece70b34d7f90f"
+    }
+  ]
+}

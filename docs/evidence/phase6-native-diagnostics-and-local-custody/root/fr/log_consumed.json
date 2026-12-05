@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "run_id": 47477074764,
+  "job_id": 145538969807,
+  "head": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+  "intent": "54971505d5bd6cbda92771f431c147a01f32c87c",
+  "maximum": 1,
+  "budget_consumed_before_endpoint": true,
+  "no_retry": true,
+  "analysis_started": false
+}

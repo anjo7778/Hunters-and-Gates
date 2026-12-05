@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "dbee10_complete_original_ferry_episode_evidence_map_v1",
+  "source_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "file_count": 10,
+  "total_bytes": 535730,
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc4fc5321e57efa29a3a90139610bd40a410383d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/controller-proposal-review-only.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50e67fea8b52111291f03feb3dbbe54073fbd90b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/literal-report-log-source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33731d2362a75bded279a070096c5d66f69b1594"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/independent-complete-evidence-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd560e7969e1d9bec2c59282b501f190c2bc12ff"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/independent-complete-evidence-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a457a30981c3bcb3cc5d9ef1545546d04d9f566a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cab499bd58c555e492650f26ea9956b8b4c9335b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/original-watchdog.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f47f528588b1e07a0be0910eabdd23506df7455"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/derived-whole-protocol.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b217f6b35f10c68b4b334434741ca0db1c757a7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/reader-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a55c5736c33ce008e29fcc21f6806719646c5ca0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/root-recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "621effdb3d843927f48751e436bcd2cf0853c447"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc4fc5321e57efa29a3a90139610bd40a410383d",
+      "size_bytes": 12247,
+      "sha256": "d06bf0ea62c0adc2775681cfe01c265ba8a96d4513629242c8b217a47463da7e",
+      "git_blob": "cc4fc5321e57efa29a3a90139610bd40a410383d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/controller-proposal-review-only.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50e67fea8b52111291f03feb3dbbe54073fbd90b",
+      "size_bytes": 7742,
+      "sha256": "58d58d96907e90d9a0b444b22d126d8081903048cc0e9f970c0be91581798f6b",
+      "git_blob": "50e67fea8b52111291f03feb3dbbe54073fbd90b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/literal-report-log-source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33731d2362a75bded279a070096c5d66f69b1594",
+      "size_bytes": 293765,
+      "sha256": "982efce6c77f81852c5789e32145a1d22aecb49d7b72ac211352957bd124a0e5",
+      "git_blob": "33731d2362a75bded279a070096c5d66f69b1594"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/independent-complete-evidence-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd560e7969e1d9bec2c59282b501f190c2bc12ff",
+      "size_bytes": 14618,
+      "sha256": "77aae4211c7e93f8ef582c202d43acaf9e71f0d37cd70817aeb2e23167f5d8e5",
+      "git_blob": "bd560e7969e1d9bec2c59282b501f190c2bc12ff"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/independent-complete-evidence-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a457a30981c3bcb3cc5d9ef1545546d04d9f566a",
+      "size_bytes": 13428,
+      "sha256": "1202fa3188bf75703a3af6e00063762c41304fbf35e0bdc832c8f0235532bdc8",
+      "git_blob": "a457a30981c3bcb3cc5d9ef1545546d04d9f566a"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/original-result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cab499bd58c555e492650f26ea9956b8b4c9335b",
+      "size_bytes": 136381,
+      "sha256": "5b93ec79f812602d4f42eb57df6fe6b25f9b901d399bf9ae2fc51dcbb3ec6d78",
+      "git_blob": "cab499bd58c555e492650f26ea9956b8b4c9335b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/original-watchdog.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f47f528588b1e07a0be0910eabdd23506df7455",
+      "size_bytes": 26876,
+      "sha256": "07b41e30044fa51d39bd727657074056a6688a00a739380d12d6c29cc5d26183",
+      "git_blob": "5f47f528588b1e07a0be0910eabdd23506df7455"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/derived-whole-protocol.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b217f6b35f10c68b4b334434741ca0db1c757a7",
+      "size_bytes": 8876,
+      "sha256": "e1cd583aee1e4dad335afa530bae59ecc668f7acc260673e2687969c75971278",
+      "git_blob": "5b217f6b35f10c68b4b334434741ca0db1c757a7"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/reader-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a55c5736c33ce008e29fcc21f6806719646c5ca0",
+      "size_bytes": 16833,
+      "sha256": "8a1e2c6386e4ab82f2d2209ef868001c0c5dc97d642cb4a0a4067a31962bee5d",
+      "git_blob": "a55c5736c33ce008e29fcc21f6806719646c5ca0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-prepared-door-dbee10-complete/root-recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "621effdb3d843927f48751e436bcd2cf0853c447",
+      "size_bytes": 4964,
+      "sha256": "5e36415135199fcd373edf11852e9a248d634ea98ac496d1cf0f1e454fb557d7",
+      "git_blob": "621effdb3d843927f48751e436bcd2cf0853c447"
+    }
+  ],
+  "scope": "Evidence-only additions. Proposal is unimplemented; no source/ref/native/original endpoint action. Complete authoritative original report/watchdog and derived whole protocol remain distinct.",
+  "prior_full_original_log": "3da1cc5bfde22d3ac0cbfc8ebebfe35af8c35da7",
+  "prior_console_handoff": "1e6c8a2eccc57b7620fedda9ae3f9f15f75c1227",
+  "original_endpoint_budgets": "root consumed; no requests by this analysis"
+}

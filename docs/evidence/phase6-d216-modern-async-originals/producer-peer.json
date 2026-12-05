@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "independent_d216_modern_original_artifact_producer_peer",
+  "reviewer": "phase6_ci_audit",
+  "decision": "CLEAR",
+  "producer": {
+    "size_bytes": 28802,
+    "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+    "git_blob": "b9986cad540290428010816872ecb997fa1be5d9"
+  },
+  "workflow": {
+    "size_bytes": 38160,
+    "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+    "git_blob": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+  },
+  "ready_false_spec": {
+    "size_bytes": 2940,
+    "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+    "git_blob": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+  },
+  "indexed_derivation": {
+    "size_bytes": 100515,
+    "sha256": "076cf9bbb214c9412e3ee25d18a918c993efd017f8243f58ef33d4905a6365e3",
+    "git_blob": "fcb234d6c979bbaa9df94504bc39929e40b8abd0"
+  },
+  "checker": {
+    "size_bytes": 10581,
+    "sha256": "be4b83542066bcb649fd3bcfef9f081e532018480f340b519428c5aaf0376e1c",
+    "git_blob": "940525e7a450c6c1f9f2c62c137d6e36f4fb01de"
+  },
+  "proof": {
+    "size_bytes": 32636,
+    "sha256": "a68e59b3ccbcb93d090106f84c4d10352fdf5660842ee9dbd9774e3db5bf280b",
+    "git_blob": "140d9c68dae7e728d554f553a760a4241f586e24"
+  },
+  "primary_binding": {
+    "size_bytes": 15657,
+    "sha256": "62440c4f9323fc1b1eccc52073ee94e9d2c2450cab6a37549184cac62e2c5905",
+    "git_blob": "5beb04dc4abf67feaf9cdae4d9046b37b6f44cc7"
+  },
+  "scope": "Producer, workflow, fixed source/terminal/archive provenance, complete inherited custody and source-grounded original selectors. Decoder content pairing and actual complete helper tree are separate.",
+  "findings": [
+    {
+      "area": "Exact preservation",
+      "result": "All 15 producer, 10 workflow and 1 specification indexed edits reconstruct the complete frozen artifacts forward and reverse. Fourteen complete inherited Python functions and the complete NoRedirect class are byte-identical to the reviewed direct Modern reader. Whole workflow Python and full environment specification match their standalone frozen inputs, and FIXED equals all non-ready specification fields."
+    },
+    {
+      "area": "Actual source",
+      "result": "Fresh Git commit metadata confirms D216 ea792 tree and sole ordered D285 parent. Seven fresh actual directory listings bind all eighteen canonical source leaves; every complete source blob was independently rehashed. This is a scoped source-path review, not a recursive full-tree peer."
+    },
+    {
+      "area": "Original failure and spent log",
+      "result": "Saved terminal 6f3f and saved artifact metadata d9d5 bind the exact push source/run/job/attempt and fixed 41,858-byte artifact. Full-profile step 6 failed, steps 7–9 were skipped, collector 10 and upload 11 succeeded. The original full-job-log request returned Transport closed and is permanently consumed. Neither metadata nor this reader establishes a native case or cause."
+    },
+    {
+      "area": "Hosted binding",
+      "result": "Before acquisition the producer requires fresh exact source/helper ordered parent, run push/head/path/branch/attempt/terminal failure, direct job head/attempt/name/conclusion, all six specified step records, and artifact identity/size/digest/source binding. Saved connector job metadata does not expose every direct-job field; those are correctly required from the hosted fresh direct job API."
+    },
+    {
+      "area": "Single archive custody",
+      "result": "The unchanged acquisition routine makes one fixed original-artifact request, validates the signed storage redirect, and uses a credential-separated storage request without retries. Original ZIP size/SHA, safe paths, case-folded duplicates, links/encryption/compression methods, all member CRC/full hashes, complete post-read member/ZIP hashes and source cleanliness are retained."
+    },
+    {
+      "area": "Whole original outputs",
+      "result": "Sixteen exact selectors derive from the original collector and the direct async/landmark writers. Full and absence async writer limits are 32 KiB, landmark-failure writer limit 128 KiB. Complete XML and selected raw bytes are losslessly gzip transported without testcase sampling or JSON/text normalization; fixed role labels are not parser acceptance. Missing, unselected and individual/compressed/aggregate omissions remain explicit."
+    },
+    {
+      "area": "Caps and provenance",
+      "result": "The reviewed native-modern profile remains 128 MiB ZIP, 32 MiB member, 512 MiB expanded, 1,024 members and 4 MiB aggregate payload. Source and receipt bounds are unchanged. Whole original ZIP is retained under always-upload 90-day custody; source and artifact acquisition precede no native/verifier/collector execution."
+    }
+  ],
+  "limits": [
+    "Static source and saved metadata only; no original Actions-log request, archive transfer, native/JVM/Gradle run, decoder/factory execution, ref change or launch.",
+    "Spec remains ready=false. Root still owns final ready fill, fresh full tree/ref review, one future archive acquisition and helper original-log custody.",
+    "The step failure does not identify native test execution, file presence, case or cause. Skipped absence-profile paths may be absent and are not reconstructed.",
+    "Weapon-funds files are already bounded collector outputs. Their retention record cannot restore omitted original history.",
+    "Artifact presence and diagnostic success do not grant qualification; matching decoder and actual bytes must be independently validated after the authorized one-time run."
+  ],
+  "revision_requested": false,
+  "static_checks_passed": 197
+}

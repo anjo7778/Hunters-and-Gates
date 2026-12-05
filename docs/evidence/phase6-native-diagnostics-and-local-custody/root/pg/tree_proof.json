@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "root_actual_windows_npc_pickup_custody_tree_verification",
+  "commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "ordered_parents": [
+    "67576bde56cdad99d6653fc2a381e1e422b69bcf"
+  ],
+  "fullplan": {
+    "size_bytes": 3284665,
+    "sha256": "316690e83f6b54be5682a3baab7c3a48802cb649a2f8cd9f4b18b2c665d632ce",
+    "git_blob": "83bd12441ed83271c60525dabb9b234c6180f6f0"
+  },
+  "counts": {
+    "base_leaves": 7515,
+    "candidate_leaves": 7517,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7511,
+    "replaced": 4,
+    "added": 2,
+    "removed": 0
+  },
+  "changes": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0229838cde9385553927c0c0aaf21b98d04b918c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c01e10fb00c79e44a663bc809554217785e98b8"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4542abe7e51b282355c8a795f489791f5776d9e8"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+    },
+    {
+      "path": ".github/workflows/phase6-windows-npc-pickup-custody.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+    }
+  ],
+  "all_actual_recursive_leaves_exact": true,
+  "all_directory_hashes_and_root_reencoded": true,
+  "source_map": "176c72f97aee8d2c61e850916ae3fe0a46a850af",
+  "wrapper_peer": "768b309489854aac3d5052f6b860f749b7dd13fe",
+  "all_other_source_and_workflows_unchanged": true,
+  "fixture_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+  "fixture_unchanged": true,
+  "scope": "Immutable candidate only; production/API peers, concrete independent peer and rootlaunch gate remain. No native result."
+}

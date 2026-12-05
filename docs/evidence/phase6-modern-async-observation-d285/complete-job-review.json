@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "CLEAR_STATIC_WRAPPER_SCOPE",
+  "candidate_workflow": "b4ebbb4fcbd658996ecc7475de16a2426f205538",
+  "checker": {
+    "size_bytes": 2379,
+    "sha256": "1dcddc9ed6fe943ffe7fb3adaa5fe756d589176b4a1c4ad0d907f1077c02810c",
+    "git_blob": "c7da613dd2e5c60c0fedc0c8755ce139444159a2"
+  },
+  "proof": {
+    "size_bytes": 1653,
+    "sha256": "4a9b29580c66afba6bcab5378032795c198184fec1bfbc1407139bc48650723f",
+    "git_blob": "5fd6fb3bfe90d79dee6ce2c47a4edaa89f7b9553"
+  },
+  "base_source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "findings": [
+    "Exact 7,059-byte ten-step original job is present in canonical84b0 and reverses completely after removing the two added runtime JAVA_TOOL_OPTIONS mappings.",
+    "Existing full-pack/native command, optional-Society-absence command, runtime-isolation step, strict original verifier, collector, 35-minute bound and pinned actions remain byte-identical.",
+    "No original JAVA_TOOL_OPTIONS value was replaced. The property is added only to the two native task steps.",
+    "Only standalone push header/read-only permissions/noncancelling concurrency surround that job. Default checkout remains actual future push SHA.",
+    "No source approval, current result, artifact existence or native success follows from this copy review. Source and concrete-tree gates remain separate."
+  ],
+  "pending": {
+    "candidate_commit": null,
+    "run": null,
+    "job": null
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "journey286_original_report_reader_pending_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-journey-movement-originals-20261205",
+  "workflow_path": ".github/workflows/phase6-journey-movement-originals.yml",
+  "sole_parent": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "original_spec": {
+    "size_bytes": 1590,
+    "sha256": "ad0dbc8848b09c00037e542de8df02e24afcc806022817da6c3cb045237964bc",
+    "git_blob": "6728b330d09787e97211c6335489f6ae87dd4c14"
+  },
+  "producer": {
+    "size_bytes": 28892,
+    "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+    "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+  },
+  "decoder": {
+    "size_bytes": 30382,
+    "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+    "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+  },
+  "workflow": {
+    "size_bytes": 37161,
+    "sha256": "e847508e183d919f28a211177eceb94e64d202f009cc57befb4e0ac6ceafe211",
+    "git_blob": "48cbcf3410e9686365fd71986a66728c17f0694f"
+  },
+  "indexed_derivation": {
+    "size_bytes": 104863,
+    "sha256": "8b8032c6247e3238f364ba2abf10c9bb72dfb2ab6728092ad93a897da6572dc0",
+    "git_blob": "1a066420577e5f9e0f92229992eb26a2732908c7"
+  },
+  "source_binding": {
+    "size_bytes": 8116,
+    "sha256": "6d4e8a0a723cbd5d4d59d3cc9d3bacd935698b3ace7bf95d64e3e012c15db934",
+    "git_blob": "1d2a075ecda46f1aac00fa2e8504bdf39d7eb807"
+  },
+  "checker": {
+    "size_bytes": 6099,
+    "sha256": "83c29eda3e9c2c7413e8c67fc757f5453bc608bd4d15e3eca9a105b799c229c4",
+    "git_blob": "e2d4e1172ed4fdf2a5911033a66ff7f5222ea41c"
+  },
+  "static_proof": {
+    "size_bytes": 25761,
+    "sha256": "40c3cf8c48b10140723920f00d92de479afed1ea61ee0a9c711f313fe8b4cf08",
+    "git_blob": "53b5a11bce3a21124a00c90cf17a51bf6aaa2496"
+  },
+  "independent_peer": "7dd8032b2e1c40fa7b5d4bffc60b2b4bf3d7f092",
+  "candidate_commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+  "candidate_tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+  "run_id": null,
+  "job_id": null,
+  "original_zip_budget": 1,
+  "original_zip_id": 15916250395,
+  "original_log_budget": 1,
+  "original_log_owner": "/root",
+  "prior_original_job_log_already_consumed": true,
+  "no_retry_or_alternate_original": true,
+  "no_native_execution": true,
+  "no_verifier_replay": true,
+  "whole_original_report_and_watchdog": true,
+  "whole_derived_movement_value": true,
+  "native_acceptance": false,
+  "scope_refinement": {
+    "before": "The recorded failure is first-leg native-schedule boarding; no later-leg completion or absent native calls is inferred.",
+    "after": "The saved original log records a step deadline at border_taxi travelled checkpoint 256m; no later-leg completion, absent native calls or stall cause is inferred.",
+    "reason": "Independent native peer caught inherited Ferry-only prose; only this reader scope sentence changed. Original step metadata is preserved rather than asserted as a numbered-step gate."
+  },
+  "filled_at_utc": "2026-12-05 05:16:50 UTC",
+  "concrete_tree_peer": "13b6c14d0ffe0b35295ea2388669fb41e05893f3",
+  "concrete_tree_proof": "4101153f9eff41025f50fa64106dcab66d830d62",
+  "actual_ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "ready_spec": {
+    "size_bytes": 1589,
+    "sha256": "ea33340eb530c9b0f7e767cb9d8a64f37431df85d4d691f3c4727479ed9e49c9",
+    "git_blob": "cebec3d22dfbc1902c01a9d537ebb95ed20fd41b"
+  },
+  "ready_workflow": {
+    "size_bytes": 37160,
+    "sha256": "f9332a464abd1310bab0a6b3b508312990f3ae69fc4d485f888bd903c4ba947e",
+    "git_blob": "178999451ae09672a83c6f8b94342c06ec532a7f"
+  },
+  "ready_fill": "10056824acb794d14ac0362170a9e5ce8b9ebb13",
+  "complete_plan": {
+    "size_bytes": 3281944,
+    "sha256": "2cb03d564b0d31c6b7a8e80571ece71ac48865786b29fc09952ea3260de14b5e",
+    "git_blob": "8459de2a6fa3ec251c49afcb366b72a8a22a78fa"
+  },
+  "root_tree_proof": "e16fa04bc2c4b5911949fc8f3ca72269fa5eff68",
+  "fresh_original_metadata": "b5527b45866aa0ec83f9679c52d79504582d2ba9",
+  "original_zip_requests_before_launch": 0,
+  "remaining_before_launch": "Durable original ZIP budget allocation, fresh branch absence, atomic create, exact ref readback"
+}

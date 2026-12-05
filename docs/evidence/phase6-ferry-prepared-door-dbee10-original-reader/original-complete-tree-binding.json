@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "fresh_terminal_ferry_complete_tree_binding",
+  "commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "ordered_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ],
+  "parent_tree": "b9c134684f265632614976753b855cc2eadacf4d",
+  "parent_ordered_parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "base_leaves": 7507,
+  "candidate_leaves": 7508,
+  "directories_each": 941,
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-prepared-door-retention.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbab874036bc0a131130b3cd52b796264c9aba18"
+    }
+  ],
+  "all_recursive_leaf_tuples_verified": true,
+  "all_directories_and_roots_reencoded": true,
+  "original_root_proof": "995f16aa01a7d9373375f24ef0b3fae2172afc70",
+  "original_independent_peer": "7312addb9400c58528da1ace288ad6d66d47dfdd",
+  "scope": "Fresh terminal source binding before one original log request. No runtime conclusion inferred from tree."
+}

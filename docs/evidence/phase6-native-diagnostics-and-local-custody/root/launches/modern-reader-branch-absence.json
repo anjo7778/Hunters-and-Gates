@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "branch": "diagnostic/phase6-modern-async-originals-20261205",
+  "expected_absent": true,
+  "actual": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "launch_intent": "a807857c6a9c3e6b0a251734d331f54c29c60ea3",
+  "artifact_budget_consumed": "4a9e467826fcba76bbc74e023cb0985250892ed9"
+}

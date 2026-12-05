@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "candidate_commit": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+  "tree": "f5668c8cde58ca6468d029477dc57f4016d49bbc",
+  "ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "plan": {
+    "size_bytes": 3279126,
+    "sha256": "462985ee309dad274121f470ca6390ce27de6b55e01cf6f8860b60043c37bcbd",
+    "git_blob": "23539c6467386365f8932d03b642c48ac6e68296"
+  },
+  "base_leaves": 7508,
+  "actual_leaves": 7509,
+  "actual_directories": 941,
+  "full_tuple_equality": true,
+  "full_directory_and_root_reencoding": true,
+  "preserved": 7508,
+  "added": 1,
+  "replaced": 0,
+  "deleted": 0,
+  "only_change": {
+    "path": ".github/workflows/phase6-ferry-prepared-door-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f236251fca8ab9c32c7475e5abfb4a1483cecfef"
+  },
+  "source_review": "f2f24b460fa16a94adfffdaf93d9dbf8a1baeb33",
+  "root_ready_fill": "bc7c44033d7b27bec1e85534cdf8c076f1626b0e",
+  "ref_actions": false
+}

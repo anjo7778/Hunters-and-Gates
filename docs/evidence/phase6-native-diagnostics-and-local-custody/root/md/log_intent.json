@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "single_original_modern_async_readiness_log_intent",
+  "owner": "/root",
+  "job_id": 145542068938,
+  "run_id": 47478037348,
+  "attempt": 1,
+  "event": "push",
+  "commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "terminal": "6f3f9537675bdd9c926bf7867cfc56ff1578f8b5",
+  "registration": "a287268d8b3ce4a1635749d3d80a05bf8b23e6c0",
+  "maximum": 1,
+  "requests_before": 0,
+  "complete_save_required_before_analysis": true,
+  "no_retry_or_alternate_original": true
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "complete_windows_original_job_copy_proof",
+  "base_workflow": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8",
+  "workflow": "7028bcf94a9869d4038f13aae814b3bf8a55917a",
+  "derivation": "21ac940bbd34447b394e83bc220ecdc23f78b1c2",
+  "jobs_block": {
+    "size_bytes": 8658,
+    "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+    "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+  },
+  "original_steps": 13,
+  "job_bytes_exact": true,
+  "original_control_scope": "40-minute Windows job, all original setup/build/restart/genuine NPC/strict NPC/collector/workshop/strict final steps, job resources, flags, original fixture profile, pinned actions, artifact path and7-day retention.",
+  "original_log_budget": 1,
+  "original_log_owner": "/root",
+  "artifact_requests": 0,
+  "native_execution": false,
+  "source_manifest_pending": true
+}

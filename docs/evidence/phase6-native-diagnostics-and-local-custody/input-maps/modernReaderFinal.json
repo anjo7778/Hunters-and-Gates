@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "kind": "D216_original_artifact_reader_final_static_reviewed_evidence_map",
+  "source_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "helper_parent": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/reader.py",
+      "size_bytes": 28802,
+      "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+      "git_blob": "b9986cad540290428010816872ecb997fa1be5d9"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/pending-workflow.yml",
+      "size_bytes": 38160,
+      "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+      "git_blob": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/fixed-original-spec.json",
+      "size_bytes": 2940,
+      "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+      "git_blob": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/transport-decoder.js",
+      "size_bytes": 25618,
+      "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+      "git_blob": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/full-indexed-derivation.json",
+      "size_bytes": 118992,
+      "sha256": "f767a205f04cc6974f430b51c8d281585ee92c1d07def6b736b6c41dc229673e",
+      "git_blob": "3ec7b1c1dd8f6e263a6539e083456ff0e4e138e8"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/complete-reversible.patch",
+      "size_bytes": 76817,
+      "sha256": "3e677bc70876a5b7b5f53b8a1cf63b8201048e483dd828c559d150b0f0fe2569",
+      "git_blob": "dc289e14ae82e02dc7930cc75aad65f57a663141"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/preservation-checker.js",
+      "size_bytes": 14145,
+      "sha256": "d9b524e60509454daae5df63b41b00482fa7ca995c744c75518134ab728a06b9",
+      "git_blob": "60bdf6506d54796562d8c14a4bffede000a06e76"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/preservation-proof.json",
+      "size_bytes": 19368,
+      "sha256": "2e7adefb85db9c5c01aa6752cba33ab4c94cd2a76db661f3dcb420aca6696bc3",
+      "git_blob": "e761c3f04ac20a0db77cc0b850ebfa7524c07e16"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/source-selector-custody-binding.json",
+      "size_bytes": 18397,
+      "sha256": "eadaa14bc571a6993e20e1b623fa06cf446f1c449d10349cc3c929abbf6733aa",
+      "git_blob": "b1b938e3bd4739c30520497e0d67bb6b940040cc"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/independent-selector-binding.json",
+      "size_bytes": 33169,
+      "sha256": "ef0792b190af0e9eac5e53b56d31eb87ce06dc02f7a2b50082f2f5bd60aa3fb3",
+      "git_blob": "85480ad19d9a0b71c51cc47a25e104a9c39b0e3f"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/original-terminal-metadata.json",
+      "size_bytes": 20017,
+      "sha256": "99cadaff6869fe8a5c806aa3ea76bbd4406bfb54e70594ceb3eacf02bd94ca86",
+      "git_blob": "6f3f9537675bdd9c926bf7867cfc56ff1578f8b5"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/original-artifact-metadata.json",
+      "size_bytes": 1321,
+      "sha256": "8de952eb4febc7b31bdfce263d1ac54724e9bd9f6f8f799bde4a8e588b2c146f",
+      "git_blob": "d9d5bb4b50618dd05214221a1800e14556683503"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/original-job-log-consumed.json",
+      "size_bytes": 456,
+      "sha256": "706e67c4ecd740f03ead992710f07764bbeb3e8519f87ef548afb61f9644bf6a",
+      "git_blob": "54b8dae60e8447f53f9fb7aaf2dfab7b48379c2e"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/original-job-log-failure.json",
+      "size_bytes": 577,
+      "sha256": "0296852cd0594de63d7890a5b1a828229e9125841005771e0755d3ad1b33782e",
+      "git_blob": "101f36665070e4d9f5174c7f742d06f45bfce786"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/pending-launch-contract.json",
+      "size_bytes": 6635,
+      "sha256": "67b41b723f35b49c4c3ae6fe1208f8b698e01de5d73a528aa342a09564baac62",
+      "git_blob": "060990bfcb44d96f59faf1a060685ca6904e4ede"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/author-review.json",
+      "size_bytes": 3430,
+      "sha256": "b543ede1b03436219175578c4d8abc8aa09eb3afe66b6b4a3d2eb0adf27daa58",
+      "git_blob": "37fdc533af7c0b364831b4e90214b6a60c31fd12"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/README.md",
+      "size_bytes": 4570,
+      "sha256": "cf5167af240112c66b7bfa15dbd0f1aaba34ecab614237c4c6f0f78e0315b21b",
+      "git_blob": "5fc9a8f8d77839b373f019ad0815858badbd1a2d"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/producer-peer.json",
+      "size_bytes": 5671,
+      "sha256": "c37636638eeb0d4cb19cd09f292392f28667c18b45ebd5c061cd81fabfa675d8",
+      "git_blob": "5bdc0ff14bce3878928c9810969339d08ad5798f"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/producer-peer-proof.json",
+      "size_bytes": 32636,
+      "sha256": "a68e59b3ccbcb93d090106f84c4d10352fdf5660842ee9dbd9774e3db5bf280b",
+      "git_blob": "140d9c68dae7e728d554f553a760a4241f586e24"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/producer-peer-checker.js",
+      "size_bytes": 10581,
+      "sha256": "be4b83542066bcb649fd3bcfef9f081e532018480f340b519428c5aaf0376e1c",
+      "git_blob": "940525e7a450c6c1f9f2c62c137d6e36f4fb01de"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/producer-peer-source-binding.json",
+      "size_bytes": 15657,
+      "sha256": "62440c4f9323fc1b1eccc52073ee94e9d2c2450cab6a37549184cac62e2c5905",
+      "git_blob": "5beb04dc4abf67feaf9cdae4d9046b37b6f44cc7"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/decoder-peer.json",
+      "size_bytes": 9502,
+      "sha256": "effe57160b16342116cb82606808baf4379e96fff7bea1987a2460cc76218795",
+      "git_blob": "365bc1a7796df93c8505af436ff72cf51ed54517"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/decoder-peer-proof.json",
+      "size_bytes": 14723,
+      "sha256": "28c9e7bbdaaa1b2e7817fa27e51896ead916c2a71f73dd58e2208fce394894c8",
+      "git_blob": "34f99395cca9a239a7f511704c5d1a226ee20c0b"
+    },
+    {
+      "path": "docs/evidence/phase6-d216-modern-async-originals/decoder-peer-checker.js",
+      "size_bytes": 10380,
+      "sha256": "7b40971def6cf090215684efb478778f4d7ac1dc192772769c622828f7eb17a5",
+      "git_blob": "b49ee32389b9e2c5f497cac66ee890c317e66205"
+    }
+  ],
+  "all_blobs_uploaded_and_exact_readback": true,
+  "peer_status": {
+    "producer": "CLEAR",
+    "decoder": "CLEAR",
+    "concrete_tree": "pending"
+  },
+  "original_archive_request_count_by_author": 0,
+  "author_map": {
+    "size_bytes": 5124,
+    "sha256": "404d4a585109eb01f75a90df354072b91b1dcd97913006915b97f7ba61b120d4",
+    "git_blob": "33b96cba6c9fb07e303ddf1e71a772529875d6b1"
+  }
+}

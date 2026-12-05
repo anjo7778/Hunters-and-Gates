@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "root_actual_journey_movement_original_reader_complete_tree_proof",
+  "plan": {
+    "size_bytes": 3281944,
+    "sha256": "2cb03d564b0d31c6b7a8e80571ece71ac48865786b29fc09952ea3260de14b5e",
+    "git_blob": "8459de2a6fa3ec251c49afcb366b72a8a22a78fa"
+  },
+  "base_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "base_tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "candidate_commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+  "candidate_tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+  "ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "actual_baseline_leaves": 7512,
+  "actual_candidate_leaves": 7513,
+  "preserved_leaves": 7512,
+  "replacements": 0,
+  "additions": 1,
+  "deletions": 0,
+  "baseline_directories_including_root": 941,
+  "candidate_directories_including_root": 941,
+  "actual_all_leaf_tuples_exact": true,
+  "actual_all_directory_hashes_exact": true,
+  "actual_root_recomputed_exact": true,
+  "producer_decoder_peer": {
+    "size_bytes": 8289,
+    "sha256": "a7b9f2317fabc470d8014ee77c14c4c3c69e277f1e89f8a03c5e3caa9428a311",
+    "git_blob": "7dd8032b2e1c40fa7b5d4bffc60b2b4bf3d7f092"
+  },
+  "native_qualification": false,
+  "ref_actions": false,
+  "original_requested": false
+}

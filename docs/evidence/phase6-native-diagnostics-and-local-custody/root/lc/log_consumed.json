@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "original_windows_local_collection_log_budget_consumed_before_endpoint",
+  "owner": "/root",
+  "job_id": 145548470777,
+  "run_id": 47480017459,
+  "attempt": 1,
+  "commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+  "intent": "e9ccccd2b1e4e7d09884e6a27d5e5daee0278353",
+  "terminal": "ef88389f886eaec1e7ce1c49ae1c0b21038cc7c7",
+  "requests": 1,
+  "maximum": 1,
+  "state": "consumed_before_endpoint",
+  "failure_also_spends_budget": true
+}

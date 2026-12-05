@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "complete_original_dbee10_failed_ferry_report_recovery",
+  "original_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "original_run": 47471492426,
+  "original_job": 145520865885,
+  "original_artifact": 15912423851,
+  "original_artifact_bytes": 169902,
+  "original_artifact_sha256": "dca66c820ca63ba13570b31da2f6c6c7f1ec56b143b572a4864a4c9f83c0dde2",
+  "helper_commit": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+  "helper_run": 47477074764,
+  "helper_job": 145538969807,
+  "root_original_log": {
+    "size_bytes": 163299,
+    "sha256": "71b9ff67b9a4f70eff876de5692f62f6440f1ed82bc7c0d30c74ee82360aef79",
+    "git_blob": "939ae0c82d58fe5e914552b24f9b585918f94efb"
+  },
+  "log_custody": "0b9b9587ba96e4b95a2bf84f3f6b12a60961e63f",
+  "decoder_binding": "1a892bbd168f8c3018999550f67fea42b8d26e91",
+  "complete_frames": 4,
+  "omissions": [],
+  "whole_original_report": {
+    "size_bytes": 136381,
+    "sha256": "5b93ec79f812602d4f42eb57df6fe6b25f9b901d399bf9ae2fc51dcbb3ec6d78",
+    "git_blob": "cab499bd58c555e492650f26ea9956b8b4c9335b"
+  },
+  "whole_original_watchdog": {
+    "size_bytes": 26876,
+    "sha256": "07b41e30044fa51d39bd727657074056a6688a00a739380d12d6c29cc5d26183",
+    "git_blob": "5f47f528588b1e07a0be0910eabdd23506df7455"
+  },
+  "whole_derived_protocol_value": {
+    "size_bytes": 8876,
+    "sha256": "e1cd583aee1e4dad335afa530bae59ecc668f7acc260673e2687969c75971278",
+    "git_blob": "5b217f6b35f10c68b4b334434741ca0db1c757a7"
+  },
+  "inspection": {
+    "size_bytes": 16833,
+    "sha256": "8a1e2c6386e4ab82f2d2209ef868001c0c5dc97d642cb4a0a4067a31962bee5d",
+    "git_blob": "a55c5736c33ce008e29fcc21f6806719646c5ca0"
+  },
+  "gzip_payloads": [
+    {
+      "name": "original-result.json.gz",
+      "identity": {
+        "bytes": 14425,
+        "sha256": "b2664af97337907d2fdd5fe26c3278341c68a558a68f85ebf464f3bf2797b6a7",
+        "git_blob": "b15f2ebbf2234b856f544492473eaf4e57da5d41"
+      },
+      "binary_create_sha": "b15f2ebbf2234b856f544492473eaf4e57da5d41",
+      "base64_copy": {
+        "key": "fr.report_gzip_base64",
+        "sha": "c6c2e03c6fe881aea68202e75bc4be29f12d5dad",
+        "size_bytes": 19237,
+        "sha256": "579f607a8d5aef1dadbf014e89306bb2fc94e14e769eda0d3fd440579f14a937",
+        "git_blob": "c6c2e03c6fe881aea68202e75bc4be29f12d5dad"
+      },
+      "full_base64_readback_and_strict_decode_rehash": true,
+      "direct_binary_readback": false
+    },
+    {
+      "name": "derived-protocol-sections.json.gz",
+      "identity": {
+        "bytes": 2564,
+        "sha256": "cfec35d33782448ad15147544c748768390cc5062cae5ea398bbdd0a193b88f4",
+        "git_blob": "6d701a51bde924ff1134504763cb1803d477548b"
+      },
+      "binary_create_sha": "6d701a51bde924ff1134504763cb1803d477548b",
+      "base64_copy": {
+        "key": "fr.protocol_gzip_base64",
+        "sha": "405fca24ba7851bb31cb712f9475e9e4298991d0",
+        "size_bytes": 3421,
+        "sha256": "3baf3bb63ffae080b9d8c97a77006568daf54565fd5a2331cd774f7b86734723",
+        "git_blob": "405fca24ba7851bb31cb712f9475e9e4298991d0"
+      },
+      "full_base64_readback_and_strict_decode_rehash": true,
+      "direct_binary_readback": false
+    }
+  ],
+  "raw_report_parse": {
+    "state": "strict_utf8_json_parsed",
+    "gzip_original_bytes_verified": true,
+    "unrelated_numbers_rewritten": false
+  },
+  "gzip_original_bytes_verified": true,
+  "derived_whole_protocol_semantic_replay": {
+    "derived_document_bytes_verified": true,
+    "raw_original_report_available": true,
+    "section_key": "native_rail_protocol_observation",
+    "section_present": true,
+    "whole_value_replayed_from_original": true,
+    "native_acceptance_granted": false,
+    "scope": "Derived JSON is separate from the authoritative complete original report. Missing, stale, capped or unavailable original observer evidence is not absence of native calls.",
+    "parse": {
+      "state": "strict_utf8_json_parsed",
+      "gzip_uncompressed_bytes_verified": true,
+      "raw_report_values_not_rewritten": true
+    }
+  },
+  "all_declared_exports_accounted_for": true,
+  "original_zip_independently_redownloaded": false,
+  "native_acceptance_granted": false,
+  "limitations": [
+    "ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.",
+    "The complete original report bytes retain any LAST8 preparation, native_waits and protocol values with their original snapshot/cap limits; the separately labeled derived observer document preserves its whole original value. The selected watchdog is a separate exact original member, when present.",
+    "Missing, stale, capped, parse-unavailable, individually oversized and aggregate-omitted evidence does not prove absent native calls.",
+    "No PNG payload is selected or decoded. Original archive member identities remain in the custody receipt.",
+    "No native gameplay, verifier replay, visual acceptance, later-leg completion or release qualification is granted."
+  ]
+}

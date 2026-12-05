@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "complete_original_regenerated_source_reader_log_custody",
+  "owner": "/root",
+  "job_id": 145525386472,
+  "run_id": 47472879640,
+  "attempt": 1,
+  "commit": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+  "tree": "6445662b1171be2eeb0fd33d627f41c410655fa3",
+  "terminal": "615f491547ea178d2bf337241ce0aef13daaa9cb",
+  "request_intent": "5a873f85b5ab9a84d55e07bf039c25e2d26fff88",
+  "budget_consumed": "57c706ec8075ca58e261124d11d284fc429f55f9",
+  "original": {
+    "size_bytes": 1003754,
+    "sha256": "fb94f21db217d638a2a2ef16f9def45934a36ca83bb4ca1e0628b00b23add5f4",
+    "git_blob": "d68613d1f5377b7c66ea1f364d182769ba118912"
+  },
+  "full_utf8_git_readback_exact": true,
+  "bom_and_line_endings_preserved": true,
+  "analysis_performed_before_full_readback": false,
+  "requests": 1,
+  "maximum": 1,
+  "no_retry": true
+}

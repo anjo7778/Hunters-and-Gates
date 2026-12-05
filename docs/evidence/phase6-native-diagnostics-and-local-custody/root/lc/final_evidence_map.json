@@ -1,0 +1,122 @@
+[
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/source/addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "88ff676aa52f446477830241311d58f84be0fd82"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/source/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/rationale.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b12ab1aeb6f0f3c7000d08114f1e0a6ef3635541"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/actual-source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8564c431afdeaa50693d3d0863500faf6a0f8f9f"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "70fa29f5e62f4a55d1db91d2d97df51357d8050d"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/source-map.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c5b91091ea6c3c24f320facf2b5ccc0e66c66b14"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/indexed-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3268c0505be42c1080b590186d12a3af500d6793"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/source.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6108e0abfc351ced05a7ce8d28ac312660478413"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/source-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "00e895325ea791860ce4f58464eb0fc26ede737d"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/source-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "38b5a55f53857760536ce3befd75881770878009"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/source-callsite-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fd7f2b570cae60d39ec6085a09f9cd8c464d67aa"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fdf44b1d0748934f329da7443b35ef466fec4ae2"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/baseline/NpcAegisEscrow.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/baseline/NativeCoreEscrowObservationMixin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-npc-local-collection/native-peer/source-peer.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "aa56fe056c90ccbe04f99b88a2a3e52184ca91ee"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-npc-local-collection/native-peer/wrapper-peer.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ad8c7cb38b3463dde5f2bddec514afc52d819835"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-npc-local-collection/native-peer/exact-preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "08fbf1a940a53b288a9279fec4bce7d0beff4b26"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-npc-local-collection/native-peer/exact-preservation-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "a893fd522228831598f430d641af115201659a9c"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-npc-local-collection/native-peer/literal-source-and-current-ref-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "813050eedca739c2f3ff2f9108fd0b1bfb63ca01"
+  },
+  {
+    "path": "docs/evidence/phase6-windows-local-core-collection-379136/final-handoff.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1245a500eb3f0d06a7522a5e35d82e3527c8d257"
+  }
+]

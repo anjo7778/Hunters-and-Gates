@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "operation": "atomic create after fresh absence",
+  "branch": "diagnostic/phase6-journey-movement-originals-20261205",
+  "expected_sha": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-journey-movement-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtam91cm5leS1tb3ZlbWVudC1vcmlnaW5hbHMtMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-journey-movement-originals-20261205",
+    "object": {
+      "sha": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b"
+    }
+  },
+  "created_response": {
+    "branch": "diagnostic/phase6-journey-movement-originals-20261205"
+  },
+  "absence_receipt": "e1dc81142934b888cea90cc68c6c5c561e50f429",
+  "launch_intent": "1593dc3fbe460ac210b9087003f6929f3210ce84",
+  "artifact_consumed": "cc572962b5a7665a39e030c0f2ddc80ce5e80f55",
+  "contract": "f960e3662aa01f060eaeed45eba6c6bd6b1eee98",
+  "commit_tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+  "ordered_parents": [
+    "286959d27d47b25adcb912190cd5af2ab163de9c"
+  ],
+  "native_acceptance": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "root_local_collection_final_prose_and_peer_binding",
+  "base_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "source_proof": {
+    "size_bytes": 38288,
+    "sha256": "d2409a940e80ecb8725fd0808f8db544360bd6ea46b16d8c5927b88d1afd42a2",
+    "git_blob": "c3a7dc6f6c867e1c5b64d8279e50bd821ab245d3"
+  },
+  "source_checks_passed": 326,
+  "source_file_map": {
+    "size_bytes": 413,
+    "sha256": "e1516197f2f4ffd93c6f21990a66f55b4a768e15eb1dc61bd45428893568c419",
+    "git_blob": "c5b91091ea6c3c24f320facf2b5ccc0e66c66b14"
+  },
+  "source_and_derivation_unchanged": true,
+  "final_manifest": {
+    "size_bytes": 3955,
+    "sha256": "c61aa44e916bbdc184e4d41b10de05f02ef8d151e6e32c104226827fca4a60a8",
+    "git_blob": "70fa29f5e62f4a55d1db91d2d97df51357d8050d"
+  },
+  "final_rationale": {
+    "size_bytes": 6975,
+    "sha256": "fb95bd5012ee5d3894837b5ec581b7d50842ec83513378bea748894f83c485e6",
+    "git_blob": "b12ab1aeb6f0f3c7000d08114f1e0a6ef3635541"
+  },
+  "final_evidence_map": {
+    "size_bytes": 4186,
+    "sha256": "17c287eac80449f2a16da821b842d5afb5a568fb8e9194288ac16cedb1285dc7",
+    "git_blob": "e883e8ad16187aacd989ef4121c90d001a6423e1"
+  },
+  "source_peer": {
+    "size_bytes": 7625,
+    "sha256": "91d87c53565730f58ede1bc457fe51386e5e326aa999d20dc1c77f8cc0db70aa",
+    "git_blob": "aa56fe056c90ccbe04f99b88a2a3e52184ca91ee"
+  },
+  "wrapper_peer": {
+    "size_bytes": 3774,
+    "sha256": "7ef44580844b4564c22621c5797549aa6b269d2fd4230fa64b0dd69512fb3eec",
+    "git_blob": "ad8c7cb38b3463dde5f2bddec514afc52d819835"
+  },
+  "correction": "Zero observed normal collectCore returns is not zero invocation entries. First/latest retained invocations stop before collection; unretained exceptional middle entry is not excluded.",
+  "runtime_status": "pending_changed_source_hosted_qualification",
+  "no_native_execution": true
+}

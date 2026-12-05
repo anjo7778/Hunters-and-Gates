@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "kind": "fixed_dbee10_ferry_prepared_door_original_reader_pending_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "purpose": "Recover complete original report/watchdog and whole report protocol value for the distinct dbee10 failed first-leg boarding episode; read-only custody, no native/replay/qualification.",
+  "proposed": {
+    "branch": "diagnostic/phase6-ferry-prepared-door-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-ferry-prepared-door-originals.yml",
+    "sole_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "source_checkout": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "pending_workflow": {
+      "size_bytes": 36503,
+      "sha256": "c0cdc9471c4e2ae42eadfaa95bf56e053147164a1c70080f5ebe0e63fb8ad01b",
+      "git_blob": "24fe404cecd840b11add4085c49aeb57413742e7"
+    },
+    "pending_spec": {
+      "size_bytes": 1592,
+      "sha256": "9706428689a5daca6e716cb5e9fbd65abdd4aca3bc0c3640fa2cf5e4b572c3ef",
+      "git_blob": "9a8525b19ad907409128018db0a4f45ee5617845"
+    }
+  },
+  "immutable_files": {
+    "producer": {
+      "size_bytes": 28256,
+      "sha256": "09f7b10dc43d3afdb24f5b07592199b5e95b4f1ed7f12e7354e7e0054af828b0",
+      "git_blob": "03390d1c94535eb47f521b6c2435fa82a5ee797f"
+    },
+    "decoder": {
+      "size_bytes": 29382,
+      "sha256": "5e0ecd26135992ddec3f6ec6668f9558abf03d593d8e471484024f865d6f28e3",
+      "git_blob": "623451dac831271e9cfae4d13780ba4b804beae2"
+    },
+    "derivation": {
+      "size_bytes": 96866,
+      "sha256": "8162a69fabeb3889591d8cfc523638a62d6a8206247d1055cbf1299566a05f6d",
+      "git_blob": "19a78b607bcbca3bf996050af779f0beafd497ae"
+    },
+    "source_binding": {
+      "size_bytes": 21977,
+      "sha256": "d5efbcbde708fb301cec67b51ac6d12692fff826392947f3d32dd631c3ca2174",
+      "git_blob": "33e783c25291b6f726860bf33a0ce79bba16d3a0"
+    },
+    "static_checker": {
+      "size_bytes": 8277,
+      "sha256": "d893d57750c788b2708c5fc1b5d515466a3fd89ffe7da03b283ea1ca96868a95",
+      "git_blob": "4119d1ebafa5c9dec88a95b40e8889608d814786"
+    },
+    "static_proof": {
+      "size_bytes": 15263,
+      "sha256": "9a8cf4a32a84174eb02cc502cae4562fa992b460f584cc8dbcaa8ecec2135255",
+      "git_blob": "1482133e63a51c9ff1d6bcd79aa5f36ff3038bbd"
+    }
+  },
+  "baseline": {
+    "producer": {
+      "size_bytes": 28226,
+      "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+      "git_blob": "42c452f03e17ccd491523336d13a2047efacd462"
+    },
+    "workflow": {
+      "size_bytes": 36453,
+      "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b",
+      "git_blob": "b79b68ba7eea826430e5feeb9b45414ccd6fc727"
+    },
+    "spec": {
+      "size_bytes": 1572,
+      "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e",
+      "git_blob": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934"
+    },
+    "decoder": {
+      "size_bytes": 29350,
+      "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446",
+      "git_blob": "8108db7005dd25972e7dcd634dd4e125711b77da"
+    },
+    "prior_handoff": "ff8a3a5d3600cf7978df49441724dba7e622b36c"
+  },
+  "fixed_original": {
+    "commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+    "tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+    "source_parent": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "run_id": 47471492426,
+    "job_id": 145520865885,
+    "attempt": 1,
+    "event": "push",
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "original_step7": "failure",
+    "original_step8": "skipped",
+    "artifact_id": 15912423851,
+    "artifact_bytes": 169902,
+    "artifact_sha256": "dca66c820ca63ba13570b31da2f6c6c7f1ec56b143b572a4864a4c9f83c0dde2",
+    "terminal_blob": "cd5aecae7b9fb83571eebca4515696e2dc5c8e78",
+    "artifact_metadata_binding_blob": "50ee6b587020646d461ba4adda14ad00096a0f1c",
+    "original_log": {
+      "git_blob": "3da1cc5bfde22d3ac0cbfc8ebebfe35af8c35da7",
+      "bytes": 958959,
+      "sha256": "04426b4d6327200baa6468608cf20eebc7c93c1d857b689ebe4a81c1eb67b530",
+      "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+      "retrieval_receipt_blob": "9994851d9c6d9b8a3f27c8142e648789e86b24e9"
+    }
+  },
+  "budgets": {
+    "original_zip_requests": 0,
+    "maximum": 1,
+    "owner": "/root",
+    "original_log_already_consumed": true,
+    "original_log_retries": 0,
+    "source_or_native_runs_requested_by_author": 0
+  },
+  "limits": {
+    "zip_bytes": 134217728,
+    "member_bytes": 16777216,
+    "expanded_bytes": 536870912,
+    "members": 512,
+    "raw_report_bytes": 16777216,
+    "raw_optional_watchdog_bytes": 1048576,
+    "derived_observer_original_bytes": 16777216,
+    "portable_aggregate_payload_bytes": 4194304,
+    "portable_inspection_bytes": 1048576,
+    "transport_base64_line_chars": 1024,
+    "decoder_saved_log_bytes": 16777216,
+    "decoder_log_lines": 150000,
+    "always_upload_days": 90
+  },
+  "complete_exports_in_existing_order": [
+    "inspection.json",
+    "original-result.json.gz (when exact report exists within bound)",
+    "original-watchdog-modern-smoke.txt (when exact optional member exists within bound)",
+    "derived-protocol-sections.json.gz (whole derived wrapper, with explicit report parse/presence state)"
+  ],
+  "original_vs_derived": "The report and watchdog are unmodified original bytes. Gzip transport preserves original and compressed identities separately. The separately labeled protocol wrapper copies the entire existing native_rail_protocol_observation value and binds the raw report identity; it is not an original file.",
+  "decoder": {
+    "utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "git_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "gzip_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "factory": "createFerryFreshOpeningReportDecoder",
+    "factory_scope": "Name, error prefix and generic fresh-opening result kinds remain inherited; exact FIXED_SPEC binds dbee10.",
+    "expected_call": {
+      "originalSpec": "the exact saved pending spec with only ready changed to true",
+      "inspectionCommit": null,
+      "inspectionRun": null,
+      "inspectionJob": null,
+      "readerLog": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob": null
+      }
+    },
+    "reader_job_binding_scope": "Root independently verifies actual helper terminal metadata and saves its sole original full log before parsing. Helper numeric run/job values are caller-bound; they are not separately emitted by the frames.",
+    "parse_invoked_during_preparation": false,
+    "pako_sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "gzip_wrapper_identity": {
+      "size_bytes": 4394,
+      "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+      "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a"
+    }
+  },
+  "source_peer_blob": "f2f24b460fa16a94adfffdaf93d9dbf8a1baeb33",
+  "decoder_peer_blob": "f2f24b460fa16a94adfffdaf93d9dbf8a1baeb33",
+  "candidate_commit": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+  "candidate_tree": "f5668c8cde58ca6468d029477dc57f4016d49bbc",
+  "concrete_tree_peer_blob": "3f6f59ceb38c78bc23bd0bc16f20ae4b7cba8f94",
+  "launch_receipt_blob": null,
+  "helper_run_id": null,
+  "helper_job_id": null,
+  "helper_original_log": null,
+  "recovered_originals": null,
+  "root_fill_steps": [
+    "Independently review exact producer/decoder and current source/artifact bindings. Preserve ready=false until review.",
+    "Change only the ready boolean false to true in the pending specification and its literal workflow embedding. The Python FIXED dictionary and decoder source remain unchanged.",
+    "Compose exactly one proposed workflow addition on sole parent dbee10, preserve every prior leaf, and verify full candidate tuples/directories/root and ordered parent before a fresh absent-branch launch.",
+    "Root owns the sole fixed artifact ZIP attempt in that execution and the single terminal helper-log request. Always retain original.zip and original member/inspection outputs for 90 days.",
+    "Save and hash the exact decoded UTF-8 helper log including BOMs before the strict decoder. Bind the actual helper commit/run/job and saved reader-log identity. Never use old parser assumptions or retry an original endpoint.",
+    "Recover complete bytes and preserve all explicit missing/oversized/aggregate-omitted/stale/snapshot states before episode interpretation."
+  ],
+  "static_scope": "117 pure V8 byte and saved metadata assertions; no Python, decoder factory, accepted-log simulation, native task, verifier, collector, original endpoint or ref action.",
+  "behavior_change": "None. A future controller proposal must preserve the original one-fair-rotation bound and genuine fresh-window/support/admission evidence; root review is required before any behavior authoring.",
+  "supersedes_pending_contract_blob": "eaa6907d582746169541d0bdee8d1c41ac5bbb46",
+  "contract_delta": "Dependency metadata only: resolve the unchanged gzip wrapper's full pako Git/SHA pin. No executable artifact changes.",
+  "filled_at_utc": "2026-12-05 04:08:45 UTC",
+  "root_source_and_decoder_review": "f2f24b460fa16a94adfffdaf93d9dbf8a1baeb33",
+  "ready_spec": {
+    "size_bytes": 1591,
+    "sha256": "7d02ff10944ad3ff126a7aa364a14dcc68c13497b8ad4a6b8591b520b0d298d6",
+    "git_blob": "ac8b3ab2a792a2d22741bd31ef0e77705078f5d4"
+  },
+  "ready_workflow": {
+    "size_bytes": 36502,
+    "sha256": "f8103dc24d74a86ddf6423c4a04196db16813df5af73fbec69d60f6f4d419b2f",
+    "git_blob": "f236251fca8ab9c32c7475e5abfb4a1483cecfef"
+  },
+  "ready_fill": "bc7c44033d7b27bec1e85534cdf8c076f1626b0e",
+  "actual_ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "complete_plan": {
+    "size_bytes": 3279126,
+    "sha256": "462985ee309dad274121f470ca6390ce27de6b55e01cf6f8860b60043c37bcbd",
+    "git_blob": "23539c6467386365f8932d03b642c48ac6e68296"
+  },
+  "root_tree_proof": "db11da1d0757882e4703c85496e55b17bb5d46ae",
+  "concrete_tree_proof_blob": "95efd055832ba28187c6c3d639c59eb801ee2abf",
+  "remaining_before_launch": "Fresh absent-branch check, durable single-artifact allocation, atomic create and exact ref readback"
+}

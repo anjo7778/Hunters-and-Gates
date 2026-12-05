@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_ferry_current_origin_visit_tree_proof",
+  "checks_passed": 36,
+  "checks": [
+    {
+      "name": "plan immutable full bytes",
+      "pass": true
+    },
+    {
+      "name": "candidate commit ID",
+      "pass": true
+    },
+    {
+      "name": "candidate commit tree",
+      "pass": true
+    },
+    {
+      "name": "candidate sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "parent commit ID",
+      "pass": true
+    },
+    {
+      "name": "parent commit tree",
+      "pass": true
+    },
+    {
+      "name": "parent sole ordered parent",
+      "pass": true
+    },
+    {
+      "name": "plan source parent/tree",
+      "pass": true
+    },
+    {
+      "name": "plan candidate/tree",
+      "pass": true
+    },
+    {
+      "name": "plan candidate ordered parents",
+      "pass": true
+    },
+    {
+      "name": "plan base ordered parents",
+      "pass": true
+    },
+    {
+      "name": "parent complete recursive API",
+      "pass": true
+    },
+    {
+      "name": "parent leaf count",
+      "pass": true
+    },
+    {
+      "name": "parent directory count",
+      "pass": true
+    },
+    {
+      "name": "parent all actual leaf tuples equal full plan",
+      "pass": true
+    },
+    {
+      "name": "parent all actual directory hashes equal full plan",
+      "pass": true
+    },
+    {
+      "name": "parent recomputed root",
+      "pass": true
+    },
+    {
+      "name": "parent all recomputed directory hashes equal actual API",
+      "pass": true,
+      "details": {
+        "directories_checked": 941,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "candidate complete recursive API",
+      "pass": true
+    },
+    {
+      "name": "candidate leaf count",
+      "pass": true
+    },
+    {
+      "name": "candidate directory count",
+      "pass": true
+    },
+    {
+      "name": "candidate all actual leaf tuples equal full plan",
+      "pass": true
+    },
+    {
+      "name": "candidate all actual directory hashes equal full plan",
+      "pass": true
+    },
+    {
+      "name": "candidate recomputed root",
+      "pass": true
+    },
+    {
+      "name": "candidate all recomputed directory hashes equal actual API",
+      "pass": true,
+      "details": {
+        "directories_checked": 941,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "exact sole source replacement",
+      "pass": true
+    },
+    {
+      "name": "exact sole new wrapper",
+      "pass": true
+    },
+    {
+      "name": "no deletion",
+      "pass": true
+    },
+    {
+      "name": "all other 7507 leaves preserved",
+      "pass": true
+    },
+    {
+      "name": "plan exact two changes",
+      "pass": true
+    },
+    {
+      "name": "independent exact two-change reconstruction equals actual",
+      "pass": true
+    },
+    {
+      "name": "independent two-change root equals actual candidate",
+      "pass": true
+    },
+    {
+      "name": "independent two-change all directory hashes equal actual candidate",
+      "pass": true
+    },
+    {
+      "name": "source bytes independently rehash",
+      "pass": true
+    },
+    {
+      "name": "wrapper bytes independently rehash",
+      "pass": true
+    },
+    {
+      "name": "every preexisting workflow preserved",
+      "pass": true
+    }
+  ],
+  "plan": {
+    "size_bytes": 3279987,
+    "sha256": "180f7874c3d5172c55cde795952873a8d57356f67b5f71bcd5d56ded07834153",
+    "git_blob": "ddd6370beed83567c6c75d576517e6737fe2dce9"
+  },
+  "candidate_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "candidate_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "actual": {
+    "parent": {
+      "leaves": 7508,
+      "directories": 941,
+      "leaf_tuple_identity": {
+        "size_bytes": 1226013,
+        "sha256": "9787bd4ae7e66f07ded155fee10d67ba4323aa1b5c727fb5f3b78e946de36be0",
+        "git_blob": "35dc152a0ae6681f1774a019704cb96ee6396108"
+      },
+      "directory_tuple_identity": {
+        "size_bytes": 93850,
+        "sha256": "8dc91804fa0b26938b1c740347f3a95663516f17daf492f51b9f7c5b89edcafa",
+        "git_blob": "2fdeb5df666361f0f2e20e2c0ba15cb5b5e8e4de"
+      },
+      "root": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+      "plan_leaf_mismatches": 0,
+      "plan_directory_mismatches": 0,
+      "recomputed_directory_mismatches": 0
+    },
+    "candidate": {
+      "leaves": 7509,
+      "directories": 941,
+      "leaf_tuple_identity": {
+        "size_bytes": 1226159,
+        "sha256": "97469ee047bc3daf681704a2bc51896a8e1904f4c79974f7b7047ce5cc21054b",
+        "git_blob": "e24c89f62dda8f7ef728b98d69bba58412f358eb"
+      },
+      "directory_tuple_identity": {
+        "size_bytes": 93850,
+        "sha256": "546cccc1deac8c17d7fb4aae15375698f32289a27e293a205036e3440402d6c0",
+        "git_blob": "40c1be3470b2cf25703da8f5388460d67fb0ff63"
+      },
+      "root": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+      "plan_leaf_mismatches": 0,
+      "plan_directory_mismatches": 0,
+      "recomputed_directory_mismatches": 0
+    }
+  },
+  "changes": {
+    "preserved": 7507,
+    "replacements": [
+      {
+        "before": {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+        },
+        "after": {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+        }
+      }
+    ],
+    "additions": [
+      {
+        "path": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a"
+      }
+    ],
+    "deletions": []
+  },
+  "existing_workflows_preserved": 23,
+  "scope": "Fresh complete actual parent/candidate commit and recursive tree APIs; full plan bytes authenticated; every leaf/mode/type/SHA tuple and every directory hash including root compared and independently Git-reencoded. No branch/ref state, native execution or runtime acceptance claimed.",
+  "checker": {
+    "size_bytes": 6389,
+    "sha256": "c27ed410ad4cac74560168ea4786a9eb3fbcde63b94542db53c7d7aa66c06e79",
+    "git_blob": "3511b7656301a627dca62bdc962870c9dcc26e4c"
+  },
+  "computed_selection_identities_scope": "Leaf/directory tuple identities identify canonicalized in-memory selections; those selection strings are not separately uploaded artifacts. Full immutable plan and fresh complete APIs supplied all compared tuples."
+}

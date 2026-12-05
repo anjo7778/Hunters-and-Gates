@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "new_branch_single_push_ferry_current_origin_visit_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-current-origin-visit-20261205",
+  "expected_ref_state": "absent",
+  "candidate_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "candidate_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "contract": "e839b180eca1ffdc2b053f3237645477c81b9437",
+  "workflow_path": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_zip_budget": 0,
+  "main_and_release_untouched": true,
+  "no_rerun_or_cancellation": true
+}

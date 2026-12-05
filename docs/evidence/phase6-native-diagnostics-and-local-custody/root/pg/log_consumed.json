@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "original_windows_pickup_custody_log_budget_consumed_before_endpoint",
+  "owner": "/root",
+  "job_id": 145530756323,
+  "run_id": 47474538555,
+  "attempt": 1,
+  "commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "intent": "21894e44514c5f1296dbb28bf63f90471ab8cfcd",
+  "terminal": "01342eeb793c907720561d4682191751c7a7d47b",
+  "requests": 1,
+  "maximum": 1,
+  "state": "consumed_before_endpoint",
+  "failure_also_spends_budget": true
+}

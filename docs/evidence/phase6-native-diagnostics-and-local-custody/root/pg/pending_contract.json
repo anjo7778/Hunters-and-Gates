@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "pending_npc_original_pickup_custody_validation_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-npc-pickup-custody-20261205",
+  "workflow_path": ".github/workflows/phase6-windows-npc-pickup-custody.yml",
+  "sole_parent": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "parent_tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "source_map": "176c72f97aee8d2c61e850916ae3fe0a46a850af",
+  "source_manifest": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f",
+  "workflow": {
+    "size_bytes": 8933,
+    "sha256": "e08a842ffbcd7ba5fc9ef96e05faa5fe7441c0dfd36ae3337f24d0d6eb4cc679",
+    "git_blob": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+  },
+  "wrapper_derivation": "07d8e9cd8012158500f574d2836f8f13c0fde537",
+  "complete_job": {
+    "size_bytes": 8658,
+    "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+    "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+  },
+  "runtime": "Complete original Windows job including genuine NPC delayed pickup, original workshop/restart and strict checks.",
+  "acceptance_scope": "Actual after-delay original player FALSE plus later same-original natural NPC collect under existing gates needed to establish refused-pickup sequence. None observed is not successful negative evidence. Original fixture assertions and all existing13steps unchanged.",
+  "prohibited_changes": [
+    "No forced collision/collection/pose/target/delay/cadence mutation.",
+    "No widened bounds/deadlines or changed assertions.",
+    "No rawtag/UUID authority; full private session and sevenidentitiesrequired.",
+    "No TRUE pickup grant or durable session-loss policy."
+  ],
+  "source_peer": null,
+  "api_peer": null,
+  "wrapper_peer": null,
+  "concrete_tree_peer": null,
+  "original_job_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "requests": 0
+  },
+  "original_artifact_requests": 0,
+  "launch_authority": "root_after_fresh_actual_tree_and_ref_verification",
+  "scope": "Isolated validation only; not final21or release or packactivation."
+}

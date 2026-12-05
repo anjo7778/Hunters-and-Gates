@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "ferry_current_origin_visit_pending",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-current-origin-visit-20261205",
+  "workflow_path": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+  "sole_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "source_tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "workflow": {
+    "size_bytes": 2745,
+    "sha256": "ea0f2332f0da5e44aced969b9c608609dd80ef56bdcb3fdce29de10832c288d2",
+    "git_blob": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a"
+  },
+  "wrapper_derivation": "06232cc76563cc9b4323d46a0777791cbcf3f884",
+  "wrapper_proof": "e235b8662faa1e129cc7dac76e0cd8339e2e93f6",
+  "source_manifest": null,
+  "source_map": null,
+  "source_peer": null,
+  "wrapper_peer": null,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "run_id": null,
+  "job_id": null,
+  "original_log_budget": 1,
+  "original_log_owner": "/root",
+  "original_zip_budget": 0,
+  "purpose": "Qualify the unchanged full original native Ferry job after same-current-origin-visit freshness sequencing correction; all actual eligibility/admission/support/ticket/deadline gates remain authoritative."
+}

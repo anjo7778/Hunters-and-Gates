@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "bounded_serialized_shape_projection",
+  "scope": "Not Java/Gson execution, a runtime record, or a behavior model. Complete simultaneous field union: two active + five distinct retained requests, two active movements, three holders each. Text maxima are replaced by six-byte HTML escapes; numeric long strings add conservative quotes. Runtime whole-record byte/line refusal remains authoritative.",
+  "bytes_ascii": 48206,
+  "lines": 951,
+  "limits": {
+    "bytes": 65536,
+    "lines": 2048
+  },
+  "helper_blob": "98e4ffb586fa52cd987bf8ef0c918957eeec6984",
+  "projection_source": {
+    "size_bytes": 4606,
+    "sha256": "b5a97d11e7dec53db5dfc5487f6df5ce4b0fcaea6bcd3df77bda579f2adc07c2",
+    "git_blob": "873591f8ed8e307e7bf8df9bfd6bf19744635f2f"
+  },
+  "full_projection_identity": {
+    "size_bytes": 48206,
+    "sha256": "2640b957b24673fac83d8aa4a841e558cc85f4b89d4d8c8af2b303977100ac94",
+    "git_blob": "416cf84d719cc7b2d63f250822f648837a4e40c3"
+  },
+  "full_projection_materialized_in_git": false,
+  "full_projection_available_by_exact_source_reexecution": true
+}

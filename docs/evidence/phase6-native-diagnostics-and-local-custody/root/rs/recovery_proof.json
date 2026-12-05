@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "root_complete_regenerated_source_recovery_proof",
+  "source_reader": "0c8623f8cfa01e1a19f89c6fedb45345edee572b",
+  "source_tree": "6445662b1171be2eeb0fd33d627f41c410655fa3",
+  "sole_parent": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "run": 47472879640,
+  "job": 145525386472,
+  "attempt": 1,
+  "conclusion": "success",
+  "terminal": "615f491547ea178d2bf337241ce0aef13daaa9cb",
+  "original_log": {
+    "size_bytes": 1003754,
+    "sha256": "fb94f21db217d638a2a2ef16f9def45934a36ca83bb4ca1e0628b00b23add5f4",
+    "git_blob": "d68613d1f5377b7c66ea1f364d182769ba118912"
+  },
+  "original_log_custody": "364ec7e23a44eef42de85d67acc556702e4e8e66",
+  "decoder": {
+    "size_bytes": 29300,
+    "sha256": "e8e52c77b406e4e4ac2feaba74f58af18e10341a0f9c581027c4741bce12d383",
+    "git_blob": "c24c2f88d22d9ad5fa6cb437e483a0bf0448a9b2"
+  },
+  "strict_utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+  "member_map": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d",
+  "complete_frames": 14,
+  "required_source_count": 12,
+  "original_source_bytes": 499677,
+  "single_manifest_omission": {
+    "path": "source-archive-member-manifest.json",
+    "bytes": 5722764,
+    "sha256": "c77416cba17d02f18fdf237d2b41f46142d10e77ec9959dcc45cf57643689593",
+    "git_blob": "dfbea8e01ab274b703d11f66bc8b1e9ddfc5861c",
+    "members": 7342,
+    "expanded_bytes": 34038415
+  },
+  "all_complete_frame_hashes_verified": true,
+  "all_full_utf8_git_readbacks_verified": true,
+  "original_saved_before_parsing": true,
+  "retained_copy_requests": 1,
+  "original_actions_log_requests": 1,
+  "spent_original_reacquired": false,
+  "historical_archive_recovered": false,
+  "historical_new_member_identity_claimed": false,
+  "installed_runtime_bytecode_equivalence": false,
+  "runtime_acceptance": false,
+  "recovery_note": "Original had complete saved/readback custody before temporarysharedruntime reset. Extraction resumed solely from savedGitobject; no originalendpoint repeated."
+}

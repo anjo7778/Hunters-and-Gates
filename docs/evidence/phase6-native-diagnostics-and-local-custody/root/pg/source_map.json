@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "source_tree_elements",
+  "base_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "elements": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0229838cde9385553927c0c0aaf21b98d04b918c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c01e10fb00c79e44a663bc809554217785e98b8"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4542abe7e51b282355c8a795f489791f5776d9e8"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+    }
+  ]
+}

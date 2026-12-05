@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "root_review": "f2f24b460fa16a94adfffdaf93d9dbf8a1baeb33",
+  "pending_spec": {
+    "size_bytes": 1592,
+    "sha256": "9706428689a5daca6e716cb5e9fbd65abdd4aca3bc0c3640fa2cf5e4b572c3ef",
+    "git_blob": "9a8525b19ad907409128018db0a4f45ee5617845"
+  },
+  "ready_spec": {
+    "size_bytes": 1591,
+    "sha256": "7d02ff10944ad3ff126a7aa364a14dcc68c13497b8ad4a6b8591b520b0d298d6",
+    "git_blob": "ac8b3ab2a792a2d22741bd31ef0e77705078f5d4"
+  },
+  "pending_workflow": {
+    "size_bytes": 36503,
+    "sha256": "c0cdc9471c4e2ae42eadfaa95bf56e053147164a1c70080f5ebe0e63fb8ad01b",
+    "git_blob": "24fe404cecd840b11add4085c49aeb57413742e7"
+  },
+  "ready_workflow": {
+    "size_bytes": 36502,
+    "sha256": "f8103dc24d74a86ddf6423c4a04196db16813df5af73fbec69d60f6f4d419b2f",
+    "git_blob": "f236251fca8ab9c32c7475e5abfb4a1483cecfef"
+  },
+  "only_change": "One false to true ready boolean in each spec and literal workflow embedding; reversible exact full bytes",
+  "producer": {
+    "size_bytes": 28256,
+    "sha256": "09f7b10dc43d3afdb24f5b07592199b5e95b4f1ed7f12e7354e7e0054af828b0",
+    "git_blob": "03390d1c94535eb47f521b6c2435fa82a5ee797f"
+  },
+  "decoder": {
+    "size_bytes": 29382,
+    "sha256": "5e0ecd26135992ddec3f6ec6668f9558abf03d593d8e471484024f865d6f28e3",
+    "git_blob": "623451dac831271e9cfae4d13780ba4b804beae2"
+  },
+  "original_requests": 0,
+  "ref_actions": 0
+}

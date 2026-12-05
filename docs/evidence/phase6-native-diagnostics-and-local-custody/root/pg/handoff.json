@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "npc_original_pickup_custody_source_final_handoff",
+  "status": "static_source_clear_runtime_pending",
+  "source_manifest": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f",
+  "source_elements": "176c72f97aee8d2c61e850916ae3fe0a46a850af",
+  "evidence_map": {
+    "size_bytes": 5224,
+    "sha256": "f23eb9af24b52d680c968c71ea2f3ce9dd7eb2099290b74f0c4a8cb1e169f1f0",
+    "git_blob": "e7cba090bb7ebd2fa4c9742a1304744c65de132f"
+  },
+  "author_review": {
+    "size_bytes": 6219,
+    "sha256": "a1333fba017ebdf0b45997cd855d1cfe33343c291a09f965868006a82d71b03c",
+    "git_blob": "a75a7bdf768e9ef6ce977a8cda58de51516b70b5"
+  },
+  "indexed_derivation": "1ff14cb69301be71500f8ebd021a45f10c4040fe",
+  "unified_patch": "0c85b68082003129e40dc630163cd690cbbfbe23",
+  "author_checker": "2c8911806dfcbe9f4228d62589e01e8c5f9e9b1a",
+  "author_proof": "4137455e951d19ec27ef1bf338ec0aec1baa2cef",
+  "public_api_receipt": "728e02d2e4c966702e58f0f159f005fa523e664a",
+  "client_peer": "0460807bdf2d4ede3dbf1aec3e3f4126c772b3e1",
+  "native_peer": "46f008d9228d4f3bfe29fe598d0320e710f898a1",
+  "source_parent": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "source_parent_tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "source_file_count": 5,
+  "source_changed_after_peer": false,
+  "root_owned_wrapper": {
+    "workflow": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8",
+    "derivation": "07d8e9cd8012158500f574d2836f8f13c0fde537",
+    "proof": "c7b7f4300de526c238213e035aae661d5bca4a42",
+    "pending_contract": "caeda095cf1658f7dbf104212a59bcdba57cb64f",
+    "independent_peer": "768b309489854aac3d5052f6b860f749b7dd13fe",
+    "not_authored_or_modified_here": true
+  },
+  "runtime": {
+    "candidate_commit": null,
+    "run": null,
+    "job": null,
+    "compile": null,
+    "mixin_application": null,
+    "actual_post_delay_denial": null,
+    "later_same_original_npc_collection": null,
+    "full_fixture_pass": null
+  },
+  "limits": [
+    "Exact existing full-authority predicate, live session only; no durable session-loss rule.",
+    "Event FALSE is measured at the post-dispatch RETURN injection; no sole-listener attribution or later-injector guarantee.",
+    "First 64 matching attempts can be consumed before delay expires; absent denial is explicitly not verified negative coverage.",
+    "Existing fixture assertions and native guards/clocks remain authoritative.",
+    "Static primary API binding is release-linked Git source; no installed-class or native efficacy claim.",
+    "All source/evidence bytes saved through immutable Git blobs; no ref or original endpoint or runtime action by author."
+  ]
+}

@@ -1,0 +1,952 @@
+{
+  "schema": 1,
+  "kind": "ferry_current_origin_visit_full_source_static_proof_v1",
+  "base": {
+    "size_bytes": 143617,
+    "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+    "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+  },
+  "candidate": {
+    "size_bytes": 150748,
+    "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+    "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+  },
+  "derivation": {
+    "size_bytes": 14999,
+    "sha256": "2355721e893346d0d7a61579ea93f68c84b3eb93a99ce8c29a63dd66f685f7cf",
+    "git_blob": "4d50bb280841d2ef5b860d717d68c1e2086485b0"
+  },
+  "patch": {
+    "size_bytes": 17714,
+    "sha256": "ba944dcc5669b1b247cdbc006e52228a41bce92e7b3b821aef861cc244af3521",
+    "git_blob": "e35a16be491d068ca73464567b933669ae4efb81"
+  },
+  "checks": [
+    {
+      "name": "exact base",
+      "pass": true
+    },
+    {
+      "name": "exact candidate",
+      "pass": true
+    },
+    {
+      "name": "exact indexed artifact",
+      "pass": true
+    },
+    {
+      "name": "exact unified artifact",
+      "pass": true
+    },
+    {
+      "name": "fourteen spans",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 1",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 2",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 3",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 4",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 5",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 6",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 7",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 8",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 9",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 10",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 11",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 12",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 13",
+      "pass": true
+    },
+    {
+      "name": "indexed forward span 14",
+      "pass": true
+    },
+    {
+      "name": "indexed full forward exact",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 1",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 2",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 3",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 4",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 5",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 6",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 7",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 8",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 9",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 10",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 11",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 12",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 13",
+      "pass": true
+    },
+    {
+      "name": "indexed reverse span 14",
+      "pass": true
+    },
+    {
+      "name": "indexed full reverse exact",
+      "pass": true
+    },
+    {
+      "name": "twelve strict unified hunks forward",
+      "pass": true
+    },
+    {
+      "name": "twelve strict unified hunks reverse",
+      "pass": true
+    },
+    {
+      "name": "complete original eligible-open fleet loop byte exact",
+      "pass": true,
+      "detail": {
+        "size_bytes": 3987,
+        "sha256": "40c6531f9070c064b2674259d36bacd83966215380fee476ab2c5804a96592a7",
+        "git_blob": "a84bfadd2067432dec5a9a1ac513ffd4f95b607a"
+      }
+    },
+    {
+      "name": "original eligible list construction appears once",
+      "pass": true
+    },
+    {
+      "name": "closed callback does not add to original open list",
+      "pass": true
+    },
+    {
+      "name": "whole rail AIR native-wait suffix exact",
+      "pass": true,
+      "detail": {
+        "size_bytes": 76424,
+        "sha256": "431128e86b9824b8e74c6f36397b3ce4b2ebe9db0a8febc67551dbad2703de68",
+        "git_blob": "49afca1a10635e17b4a710ef52cb33adc9477282"
+      }
+    },
+    {
+      "name": "constructor exact",
+      "pass": true,
+      "detail": {
+        "size_bytes": 576,
+        "sha256": "1993da49fef3a960e20030ed89250266926e8f283786a9275fac0af0c2398609",
+        "git_blob": "ea8ef31b1757d8ad7afdc52a7e20da1b4f1b4295"
+      }
+    },
+    {
+      "name": "protected complete definition: Candidate",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: Door",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: RailBoardingObservation",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: EndpointRequest",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: verifyAirPoseMath",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: appendJourneys",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: appendFerryJourneys",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: appendReloadVerification",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: append",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: appendLeg",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: select",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: exploreFerry",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: explore",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: releaseEndpoint",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: RailSupport",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: ferryContextMatches",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: resetFerryPath",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: ferrySupportMatches",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: ferryRecenteringGoalValid",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: releaseFerryEntry",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: continueRailRiderInput",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: railFloorSegment",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: recordRailRiderInput",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: guideRailApproach",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: holdRailPreparedWindow",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: observePreparedRailClosure",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: recordRailPreparation",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: observeRailGuide",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: railReleaseMatches",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: sameRailDoor",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: invalidateRailPath",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: onRailApproachSegment",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: railSupports",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: recordRailApproach",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: airMode",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: atAirDoorPad",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: guideAirApproach",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: observeRailBoarding",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: setRailWaitingCrouch",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: railClientPosture",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: railServerPosture",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: charterOffer",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: nativeWait",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: boundedNativeWait",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: stopWalking",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: nativeScene",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: observe",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: observePassenger",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: nativeAirRiderPose",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: observeMovement",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: observeMovementState",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: nativeFinalPlatformWitness",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: nativeCarPoseInputs",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: nativeVehicleObservation",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: sample",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: receipt",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: ready",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: platform",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: point",
+      "pass": true
+    },
+    {
+      "name": "protected complete definition: require",
+      "pass": true
+    },
+    {
+      "name": "complete standing release and entry predicates exact",
+      "pass": true,
+      "detail": {
+        "size_bytes": 1005,
+        "sha256": "e31cfc026e8f99ef26d2a5977418f2f914211824a49ca38efb77a44668af3f77",
+        "git_blob": "5ec730a88820715df5cc67d77ab6878fca703b1c"
+      }
+    },
+    {
+      "name": "complete original support recovery planner and path suffix exact",
+      "pass": true,
+      "detail": {
+        "size_bytes": 5622,
+        "sha256": "833ca149e619e71f8942cee86b2420d99f75fac0a674c5d484b724bfe941ab2d",
+        "git_blob": "94bcd99ca9467987f53965a18a2b0067a3267e2f"
+      }
+    },
+    {
+      "name": "real closure no longer erased by recenter",
+      "pass": true
+    },
+    {
+      "name": "actual Ferry closure has one assignment site",
+      "pass": true
+    },
+    {
+      "name": "actual visit opening has one assignment site",
+      "pass": true
+    },
+    {
+      "name": "actual observed multiplier is the only closure input",
+      "pass": true
+    },
+    {
+      "name": "separate non-open collector binds stopped paid itinerary",
+      "pass": true
+    },
+    {
+      "name": "closed candidate retained only for actual nonpositive multiplier",
+      "pass": true
+    },
+    {
+      "name": "real cached native model box and transform retained",
+      "pass": true
+    },
+    {
+      "name": "new preparation range and height match original",
+      "pass": true
+    },
+    {
+      "name": "collector current matching uses exact native door comparator",
+      "pass": true
+    },
+    {
+      "name": "collector admits only synchronous same-thread current callback",
+      "pass": true
+    },
+    {
+      "name": "collector closed and detached before reconciliation",
+      "pass": true
+    },
+    {
+      "name": "collector cleared by existing failure cleanup",
+      "pass": true
+    },
+    {
+      "name": "paid actor world journey leg collector identity exact",
+      "pass": true
+    },
+    {
+      "name": "visit generation and context required before current-list use",
+      "pass": true
+    },
+    {
+      "name": "no revalidation expires visit instead of reserving rotation",
+      "pass": true
+    },
+    {
+      "name": "previous observed window expires on loss of eligibility",
+      "pass": true
+    },
+    {
+      "name": "fresh opening requires both real closure and original current eligible list",
+      "pass": true
+    },
+    {
+      "name": "reset clears stale forward and jump before later callback return",
+      "pass": true
+    },
+    {
+      "name": "approach-only call returns without final entry input",
+      "pass": true
+    },
+    {
+      "name": "only original eligible caller uses true authorization",
+      "pass": true
+    },
+    {
+      "name": "approach cannot use already released entry",
+      "pass": true
+    },
+    {
+      "name": "fresh support release requires current eligibility and observed current opening",
+      "pass": true
+    },
+    {
+      "name": "release call sites otherwise unchanged",
+      "pass": true
+    },
+    {
+      "name": "native floor/packet/teleport direct invocation inventory unchanged",
+      "pass": true
+    },
+    {
+      "name": "last-eight and first-eight event bounds unchanged",
+      "pass": true
+    },
+    {
+      "name": "new fact labels visit evidence without changing existing flags",
+      "pass": true
+    }
+  ],
+  "check_count": 130,
+  "protected_definitions": [
+    {
+      "name": "Candidate",
+      "size_bytes": 109,
+      "sha256": "89cc168c59e3124680a93a511ba060996b5b07c2fe5d5e5fda67dfb04b574ae1",
+      "git_blob": "4ed182dde43135da854c70e5c6d781fb78975945"
+    },
+    {
+      "name": "Door",
+      "size_bytes": 97,
+      "sha256": "6df5af24ca95bfb377789ce651d352d45a8f2e644482f93d1d65f4dbef8886fe",
+      "git_blob": "fc4cf56621e29e0ac856f2165bc2e3c2878b06f5"
+    },
+    {
+      "name": "RailBoardingObservation",
+      "size_bytes": 180,
+      "sha256": "7c0d9791672bc9092857a1321875576c6863ef3dadf2a32cbae20dad2a8cd48c",
+      "git_blob": "70b2e452a6563c57b1d0f8f25c8c2a98f2567080"
+    },
+    {
+      "name": "EndpointRequest",
+      "size_bytes": 171,
+      "sha256": "ace09aa3aca91fb20d9f13ae5c08ff35d961f33854f89ebb12de5c74a77bf125",
+      "git_blob": "dc8f55f68b668448d7ec946c3f8b12d7e322d353"
+    },
+    {
+      "name": "verifyAirPoseMath",
+      "size_bytes": 2476,
+      "sha256": "2eb74e93ce9d92a52ef4bd03b8d3c97afef2142822ac8140004e95e5971290a5",
+      "git_blob": "a8cd3be734a84e43c60200b22e86794763da2d01"
+    },
+    {
+      "name": "appendJourneys",
+      "size_bytes": 155,
+      "sha256": "63871b40f29f23b5f59f6864c92b43aab0183375ec0a8aee4b517714ea5bfa0a",
+      "git_blob": "210ef69fc24922d06677672c55952b64de3752fa"
+    },
+    {
+      "name": "appendFerryJourneys",
+      "size_bytes": 84,
+      "sha256": "71840802e5448f3d1c7c17a7e9da4973685c4f86a210dc0287aff2212f7e7dec",
+      "git_blob": "1b81fc7d102f7cd8c17d236073878eefef340955"
+    },
+    {
+      "name": "appendReloadVerification",
+      "size_bytes": 967,
+      "sha256": "9505abaa1d8af945c20c16a3274db356d4881a1a1c710f083ae9067113fb9388",
+      "git_blob": "1c5c3e5b3721e111ebea2e6dd50912eecc83fc9d"
+    },
+    {
+      "name": "append",
+      "size_bytes": 7089,
+      "sha256": "5ad1fd85f4e7b4421114c2565eea9f6082bd65796621c8a15a331ecb49a8e351",
+      "git_blob": "6954a1e420265558fb282589e04e5a5f5e057f6c"
+    },
+    {
+      "name": "appendLeg",
+      "size_bytes": 5090,
+      "sha256": "208f0e5a1ef92bede8cf0d65f54f25362c0291e3ca5346c68c4f84a88dcf67f0",
+      "git_blob": "b8332994930ca90fbf10edd8f52ebedb3cf8382c"
+    },
+    {
+      "name": "select",
+      "size_bytes": 2860,
+      "sha256": "fe006644c767700af3e98d51ae0f58f3ddd9bffd7336676bad4da1108b43729d",
+      "git_blob": "fd4eaeafdc0117497cc75bcde92c7c94d48510ac"
+    },
+    {
+      "name": "exploreFerry",
+      "size_bytes": 1441,
+      "sha256": "17949c2a04bd069a0bac0b81dd71c9bcbf7493fa0529b5cbe1f7fa583deeabbe",
+      "git_blob": "deacb7acc400cea1aea099cd41e92871146f2445"
+    },
+    {
+      "name": "explore",
+      "size_bytes": 3087,
+      "sha256": "4ea89e39b98a6227151b657d98f538dcfc6dd04c5f7ea9e00d17aa75bae373ae",
+      "git_blob": "a8784fe16827ecedad5fb7be98b4b73073893898"
+    },
+    {
+      "name": "releaseEndpoint",
+      "size_bytes": 388,
+      "sha256": "1e68fce0cf97754f07ce276230d30ce63c2c52029943ab84811038bc1d4745b9",
+      "git_blob": "ac01f942b04c6297c42e9f32b6f6e72954898f32"
+    },
+    {
+      "name": "RailSupport",
+      "size_bytes": 70,
+      "sha256": "03ee3258f4130a74c0218e8a145214f458040d10f16aab4d8d03f5eed35c804f",
+      "git_blob": "4d7dca17a9e71c5691340dfa177e36bd1c8c8329"
+    },
+    {
+      "name": "ferryContextMatches",
+      "size_bytes": 329,
+      "sha256": "711a274468ca9ce4bde4a6045550573a4458537a0f379a993cc0412eabf67d5a",
+      "git_blob": "36d268b11189b247151c4a380e51eb82c44e1645"
+    },
+    {
+      "name": "resetFerryPath",
+      "size_bytes": 190,
+      "sha256": "1e81b517057237da0ce770b468919c079fb0682c1d6a7e43e23d93f53de48f53",
+      "git_blob": "36b4bdefba7da45749e4af4b1343bd8b9ebd9462"
+    },
+    {
+      "name": "ferrySupportMatches",
+      "size_bytes": 726,
+      "sha256": "5efd23e95e45328acf6b913ed513b623691568fb08de72da61fa382cd05b5da1",
+      "git_blob": "7a8fee12756b05a2c7e2df8763ff4fbaedce578f"
+    },
+    {
+      "name": "ferryRecenteringGoalValid",
+      "size_bytes": 1130,
+      "sha256": "86df80b031ee433e7652d475254748abd1c73658fe950d01994808c640579bbb",
+      "git_blob": "db9e47287bc14c508dcb77f9f63d26631221d39e"
+    },
+    {
+      "name": "releaseFerryEntry",
+      "size_bytes": 1005,
+      "sha256": "e31cfc026e8f99ef26d2a5977418f2f914211824a49ca38efb77a44668af3f77",
+      "git_blob": "5ec730a88820715df5cc67d77ab6878fca703b1c"
+    },
+    {
+      "name": "continueRailRiderInput",
+      "size_bytes": 4930,
+      "sha256": "be6743fa08d21072ac1ecaffdd2368330639e8e3f9eba553395efe06c522840a",
+      "git_blob": "e2e8602a260e79a3e94859895c37d3394217e991"
+    },
+    {
+      "name": "railFloorSegment",
+      "size_bytes": 1880,
+      "sha256": "e653da08ddb6e051335c6763e53a961472a8129bda6b3a3159338c8202cfdccc",
+      "git_blob": "2c343ee431d34201f2b19e24ca76f654aa477ef2"
+    },
+    {
+      "name": "recordRailRiderInput",
+      "size_bytes": 1551,
+      "sha256": "dd7a878861abc21c7dc514391017febb5f79ae3519fbefca875a328917ffa893",
+      "git_blob": "ba6fb881d4c2c99bd32f63dac262b19485edb6b1"
+    },
+    {
+      "name": "guideRailApproach",
+      "size_bytes": 8942,
+      "sha256": "63901a1e1c6cf91e5b7e1271642db517c4e3d3782d10d7219cbb93844cbac93d",
+      "git_blob": "9fcd3f6da00d2a774cd670fc94495613a0e9971b"
+    },
+    {
+      "name": "holdRailPreparedWindow",
+      "size_bytes": 1295,
+      "sha256": "3f2ee4d5d146868c270f7fdac7e1cd12cd1ada70835157bae36784be7e982794",
+      "git_blob": "d9a2682d6eba16dd102b1edd860347c3aea51853"
+    },
+    {
+      "name": "observePreparedRailClosure",
+      "size_bytes": 486,
+      "sha256": "1f43a3f449a82931913b24a2b8b2a78bab1764b2ae7a09be69f9eca2623b9cd0",
+      "git_blob": "3fa9b91470989c940ab09ee554cdca108dc5f6a5"
+    },
+    {
+      "name": "recordRailPreparation",
+      "size_bytes": 2576,
+      "sha256": "f114820af5cb585d3a53836bb7f665eda7f9630784ca9eb6f408a9118b38ef22",
+      "git_blob": "ce897636a03a0b1a96a504e428bf0a2f61ed3fd1"
+    },
+    {
+      "name": "observeRailGuide",
+      "size_bytes": 636,
+      "sha256": "e153627cbd906a6b429880e8821f8bff97452beb38517296df26e368484188af",
+      "git_blob": "dd08678ea564f3ba79b575948f1031be1bc16226"
+    },
+    {
+      "name": "railReleaseMatches",
+      "size_bytes": 155,
+      "sha256": "4ebbbda7e9d71150c41a68c932fddc40763de16d49a7b535028f28eeebc371b5",
+      "git_blob": "45a07294e04cd300b01a06b1798ca51c1b4f01fc"
+    },
+    {
+      "name": "sameRailDoor",
+      "size_bytes": 220,
+      "sha256": "9f9457b3c8c8ea5ee92e517b5ecb0e4954adbf3eaf00eb813f707569fbc7c643",
+      "git_blob": "909c589c974d4f640a056334c99605d49fb3cc51"
+    },
+    {
+      "name": "invalidateRailPath",
+      "size_bytes": 266,
+      "sha256": "1665a21046ed2850ad98b2d7a006cfcdd4bb0baeedcc232bf34bbf1eb43b0dc1",
+      "git_blob": "63d6546c59affaad0ed7f4883d151671ff877f69"
+    },
+    {
+      "name": "onRailApproachSegment",
+      "size_bytes": 516,
+      "sha256": "9b2e9eef3f79c9df8a6336fd90e27e945ae23de26d85202ed396b024e9143e95",
+      "git_blob": "67c72836b65656a6d16f4eab02a46350b46653b2"
+    },
+    {
+      "name": "railSupports",
+      "size_bytes": 1825,
+      "sha256": "af6f6cdab0ca49fad671f6b8febd76f78a5fc3d37347afbf39460ad5b1d431f6",
+      "git_blob": "9af3f8d6a71df0e27ebdeb8d631ed3bd8b5ad7c4"
+    },
+    {
+      "name": "recordRailApproach",
+      "size_bytes": 1985,
+      "sha256": "85459846bc4e8d1370b2bff9682d3d72ee7fddf2ca3724d1ce663f9341824aeb",
+      "git_blob": "1ebc4b48e9b7892636f943afc44e331b54b45137"
+    },
+    {
+      "name": "airMode",
+      "size_bytes": 114,
+      "sha256": "6df9cb8def49ba754b4d8f8f3fa9b7cb3db80404702ede2aec32802970019fcf",
+      "git_blob": "3db0f7e36bfd80b084a01659f0d93656a44d09c9"
+    },
+    {
+      "name": "atAirDoorPad",
+      "size_bytes": 434,
+      "sha256": "ad3caa014fffd402df20b0f0329035efc90965a13e848fccbb5c962d43d3d5dc",
+      "git_blob": "739719bb8688d26f5ede7039b5d2a01fe91d6261"
+    },
+    {
+      "name": "guideAirApproach",
+      "size_bytes": 5738,
+      "sha256": "21336061c63752e5feb6cf9edca06ef1946bf5ff2f7387975b1cfeffdb568390",
+      "git_blob": "5a4a3ad0201a8573b178b660349ac05d91b4c667"
+    },
+    {
+      "name": "observeRailBoarding",
+      "size_bytes": 4389,
+      "sha256": "c6dcf361659e4ea75c9f3db9e77421d93edd6c583188ed1f1d0c450fa3285fae",
+      "git_blob": "5684936e08153aa6e01daba92fa473ba403557a2"
+    },
+    {
+      "name": "setRailWaitingCrouch",
+      "size_bytes": 336,
+      "sha256": "d8727cee4fc9cdb0ecf5d3efc3b820059d26506c651d283c96f2f6baf95a70c2",
+      "git_blob": "f35c447cea0d12f784ccb25cac29391ecd40ff4e"
+    },
+    {
+      "name": "railClientPosture",
+      "size_bytes": 693,
+      "sha256": "4735139249eb96b2c369f48a66ba9c84c363d266f6cfd71ad0a79b638effcb90",
+      "git_blob": "cffc04fb0a3acb021f01071b5f757cfb38378e62"
+    },
+    {
+      "name": "railServerPosture",
+      "size_bytes": 1873,
+      "sha256": "7f2103f1e5bc17729b4879d552669f467414138f6f6f3d30b9ce3cc8abc00221",
+      "git_blob": "7e4c1c56a1639a7085e80899162c8ef4029f66b9"
+    },
+    {
+      "name": "charterOffer",
+      "size_bytes": 1308,
+      "sha256": "e8ca254f4544ef6187a6e1ed61f4c568843b25c22a96ff3626d95c1b94fc375f",
+      "git_blob": "1c6e8d4f1d601a0ca9722ca8e3bd58152d2ee909"
+    },
+    {
+      "name": "nativeWait",
+      "size_bytes": 5661,
+      "sha256": "7af9f1e15562a587575f25f6d088a2ec2a7427eb9306d02bb4d0d6483a5bf2a3",
+      "git_blob": "ab3e8e5156e05e9f522fbeced185193f927cba1c"
+    },
+    {
+      "name": "boundedNativeWait",
+      "size_bytes": 164,
+      "sha256": "95921e6751e639367439516ba07222cca8285ee94a99c97ca12a397e0dbdda01",
+      "git_blob": "35810f56a14cf253865556ac59c30031efc0757b"
+    },
+    {
+      "name": "stopWalking",
+      "size_bytes": 147,
+      "sha256": "462b5bad191f8e62fc7c157dfe63449ef08d37e5af464c41a43f86f7ffac9dec",
+      "git_blob": "87d90d59cf885588b87aa7e4e8a2c8127e32f9a6"
+    },
+    {
+      "name": "nativeScene",
+      "size_bytes": 1776,
+      "sha256": "c1a6ad830a8dd23be858dcd604c049d57244596029e8b93922a03aad90faf355",
+      "git_blob": "e4f60153b926ddbcf7f28cd96f5b0f0a4641cc23"
+    },
+    {
+      "name": "observe",
+      "size_bytes": 505,
+      "sha256": "c1a87a24f548c9d0e996b35c9de2910d84bad7c1ce35d00d73758780e80f239b",
+      "git_blob": "f6b0aefbd35f1d2dec9dc121e62e8a75e23bf5c5"
+    },
+    {
+      "name": "observePassenger",
+      "size_bytes": 4381,
+      "sha256": "1375dccbb28acb5eea19616444809d28f1535bec7014bbdb1d6a8df749b9b8d2",
+      "git_blob": "8762d3ef7c58ed9f8ccd16c8449f95eb8873336b"
+    },
+    {
+      "name": "nativeAirRiderPose",
+      "size_bytes": 999,
+      "sha256": "ddc7d8f25afb8a1caa46857f6e12a8da772a52290fc1d381a694088539ed8fc1",
+      "git_blob": "fb62376cfc7b07aec67514c3b56298431b021df0"
+    },
+    {
+      "name": "observeMovement",
+      "size_bytes": 271,
+      "sha256": "2becc4b888ff1e94ea85777a493adae430af4b7bf99a5de1e2ce4d8520855f5d",
+      "git_blob": "9f28d331bc2c698e063085a00d56203bffd110ad"
+    },
+    {
+      "name": "observeMovementState",
+      "size_bytes": 9002,
+      "sha256": "6c2640c66cb4e3e8ed5111b6653a51b16465d028270b5693fee9091908202c2a",
+      "git_blob": "471e3ae38c30c346b7ebcb8c689205ea98717cda"
+    },
+    {
+      "name": "nativeFinalPlatformWitness",
+      "size_bytes": 1776,
+      "sha256": "6ce1b240ae22bbb8630867e91cccce90235db4f315fbc9e8745987fff57bd587",
+      "git_blob": "8ffb39019c90d18897ecea9f18f75ddb1adde01d"
+    },
+    {
+      "name": "nativeCarPoseInputs",
+      "size_bytes": 1149,
+      "sha256": "d3d2cd42a430b8d0a723102e42ff901b9a2989e41c13813317a92fc317638775",
+      "git_blob": "733802525c65f95160a9d12a478036796f444c2d"
+    },
+    {
+      "name": "nativeVehicleObservation",
+      "size_bytes": 1874,
+      "sha256": "869528be794d1731dd4c3a6ab56eb89b37e7547461fff707c1d75a96e5e28fdd",
+      "git_blob": "44a3dddcb282dbcb3941d8167d724c1c495cf287"
+    },
+    {
+      "name": "sample",
+      "size_bytes": 342,
+      "sha256": "e89d729111ff36b50564d171069a99fbd43c16179b56c647f8a144cea5f5c7c1",
+      "git_blob": "754f19e0ab579731cf5d3fac4dd3a7ddb7c596b1"
+    },
+    {
+      "name": "receipt",
+      "size_bytes": 2628,
+      "sha256": "c33ffe4d61d78efeae68996c3b66ad8ad15da4f97400f2c5f585e74e948e981e",
+      "git_blob": "d184ad339fd12d750e241e2c05229ed3371eee8c"
+    },
+    {
+      "name": "ready",
+      "size_bytes": 140,
+      "sha256": "06914b93a22f289bbc753bb8ee436d199e01a296673b5e10eb9cc0d7c0e7c3e8",
+      "git_blob": "e9ee0b6db69dbb3feb2a6fea96e057b5c4f2d80a"
+    },
+    {
+      "name": "platform",
+      "size_bytes": 249,
+      "sha256": "a133c8d12072b1581200704e6e0e90120fbf23548f280bb9783176efa700d20d",
+      "git_blob": "2488af7a0a7f7b50154d6f2dadeb6731357fb806"
+    },
+    {
+      "name": "point",
+      "size_bytes": 75,
+      "sha256": "9253c4d7435971162be25ae247966dc6ebac175d7ae19310d68f8920d10eb0e8",
+      "git_blob": "32324616bdeabe461b7208d8e13d35bd6dc9220a"
+    },
+    {
+      "name": "require",
+      "size_bytes": 122,
+      "sha256": "57c7f726dde0bd30c6dc77cd56bac5be4d0ea718a3cb9536218e4447e5bcf684",
+      "git_blob": "dcb5227c3c5ea7b77474e6b3f29995ed756307e1"
+    }
+  ],
+  "protected_definition_count": 60,
+  "whole_eligible_loop": {
+    "size_bytes": 3987,
+    "sha256": "40c6531f9070c064b2674259d36bacd83966215380fee476ab2c5804a96592a7",
+    "git_blob": "a84bfadd2067432dec5a9a1ac513ffd4f95b607a"
+  },
+  "whole_rail_air_native_wait_suffix": {
+    "size_bytes": 76424,
+    "sha256": "431128e86b9824b8e74c6f36397b3ce4b2ebe9db0a8febc67551dbad2703de68",
+    "git_blob": "49afca1a10635e17b4a710ef52cb33adc9477282"
+  },
+  "whole_original_support_path_suffix": {
+    "size_bytes": 5622,
+    "sha256": "833ca149e619e71f8942cee86b2420d99f75fac0a674c5d484b724bfe941ab2d",
+    "git_blob": "94bcd99ca9467987f53965a18a2b0067a3267e2f"
+  },
+  "runtime_status": "not compiled or executed",
+  "scope": "Whole source identity/reversibility and concrete static source relationships only. No JVM, native fixture, behavior-model simulation, synthetic accepted log or original endpoint. Callback data is not a native authority acknowledgement."
+}

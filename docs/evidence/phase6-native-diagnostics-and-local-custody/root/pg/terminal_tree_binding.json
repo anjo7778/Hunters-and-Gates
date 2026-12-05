@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "fresh_terminal_pickup_custody_complete_tree_binding",
+  "commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "ordered_parents": [
+    "67576bde56cdad99d6653fc2a381e1e422b69bcf"
+  ],
+  "all_7517_leaf_tuples_reencoded_to_pinned_expected_root": true,
+  "all_941_directory_hashes_exact": true,
+  "all_six_reviewed_changes_exact": true,
+  "independent_complete_composition_peer": "de28fca7b9aa0d14098d92ab9ce0457f2e89933e",
+  "independent_complete_composition_proof": "c39b55cfd7172327142b20cb3cef1fdd1b7b01a6",
+  "root_complete_composition_proof": "1c8e26d88074065277ce93ca0ed55047c80c19ab",
+  "scope": "Fresh full tree hash/leaf binding plus prior exact complete baseline-to-candidate composition verification; no runtime inference."
+}

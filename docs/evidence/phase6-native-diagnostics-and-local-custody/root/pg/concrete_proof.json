@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_pickup_guard_candidate_tree_proof",
+  "status": "clear",
+  "candidate": {
+    "commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+    "tree": "61d805185feddaf55d2967045067ee837c5722a0",
+    "ordered_parents": [
+      "67576bde56cdad99d6653fc2a381e1e422b69bcf"
+    ]
+  },
+  "base": {
+    "commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+    "tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+    "ordered_parents": [
+      "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+    ]
+  },
+  "plan": {
+    "size_bytes": 3284665,
+    "sha256": "316690e83f6b54be5682a3baab7c3a48802cb649a2f8cd9f4b18b2c665d632ce",
+    "git_blob": "83bd12441ed83271c60525dabb9b234c6180f6f0"
+  },
+  "counts": {
+    "base_leaves": 7515,
+    "candidate_leaves": 7517,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7511,
+    "replaced": 4,
+    "added": 2,
+    "removed": 0,
+    "production_total": 2654,
+    "production_preserved": 2653,
+    "client_test_preserved": 124,
+    "prior_workflows_preserved": 25,
+    "candidate_workflows": 26
+  },
+  "changes": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0229838cde9385553927c0c0aaf21b98d04b918c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c01e10fb00c79e44a663bc809554217785e98b8"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4542abe7e51b282355c8a795f489791f5776d9e8"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+    },
+    {
+      "path": ".github/workflows/phase6-windows-npc-pickup-custody.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+    }
+  ],
+  "all_leaf_tuples_verified": true,
+  "all_941_directory_objects_per_tree_reencoded": true,
+  "source_manifest": {
+    "size_bytes": 3902,
+    "sha256": "fb103a601d0bded32d82e61afb5039ec6cf4c47a64bdc2f999d794a5223abf54",
+    "git_blob": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f"
+  },
+  "source_map": {
+    "size_bytes": 1235,
+    "sha256": "5eada555303adda0415c57f00c87e7072b962bdda8df07292b9e11f6405f2a33",
+    "git_blob": "176c72f97aee8d2c61e850916ae3fe0a46a850af"
+  },
+  "workflow": {
+    "size_bytes": 8933,
+    "sha256": "e08a842ffbcd7ba5fc9ef96e05faa5fe7441c0dfd36ae3337f24d0d6eb4cc679",
+    "git_blob": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+  },
+  "whole_job": {
+    "size_bytes": 8658,
+    "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+    "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+  },
+  "steps": 13,
+  "unchanged_npc_fixture": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+  },
+  "api_response_hashes": {
+    "base_commit": {
+      "bytes": 1230,
+      "sha256": "6075c7b7b56c31ea5efbc54f1747d58099831264e4225df3ae0d3c6f27c80313",
+      "scope": "Fresh full API response hash; raw API blob not claimed uploaded."
+    },
+    "candidate_commit": {
+      "bytes": 1234,
+      "sha256": "8cdfe626a5da38a3c117c77b025d8b225c469cb9c26c14b0f8d229be14e9eab7",
+      "scope": "Fresh full API response hash; raw API blob not claimed uploaded."
+    },
+    "base_tree": {
+      "bytes": 2424082,
+      "sha256": "6584063e4909442ac568640561d79c37962e00c5f2b7ff1e2e0782a5f1da4648",
+      "scope": "Fresh full API response hash; raw API blob not claimed uploaded."
+    },
+    "candidate_tree": {
+      "bytes": 2424672,
+      "sha256": "ec80e1b1ba10a2f0ef156d554afa79095e1f1f84e3feca97f74f5fe2b4694e24",
+      "scope": "Fresh full API response hash; raw API blob not claimed uploaded."
+    }
+  },
+  "checks_count": 50771,
+  "scope": "Static actual tree/composition proof. Changed source bytes were independently reviewed under046080 and wrapper768b; tuple/hash identity binds those bytes here. No original request/ref/launch/native/runtime acceptance."
+}

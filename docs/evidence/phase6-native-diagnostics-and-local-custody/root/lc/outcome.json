@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "isolated_windows_original_core_local_collection_qualified",
+  "source_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+  "source_tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+  "run_id": 47480017459,
+  "job_id": 145548470777,
+  "attempt": 1,
+  "terminal": {
+    "size_bytes": 20601,
+    "sha256": "d41f31af32a19e6cec524d74565460e7f9bc5ab801660da6cab2da06834e4445",
+    "git_blob": "ef88389f886eaec1e7ce1c49ae1c0b21038cc7c7"
+  },
+  "original_log": {
+    "size_bytes": 583053,
+    "sha256": "37ef6e9183fb6bc11109cf9115a76aed3151108a449d57192f321a5290dc595e",
+    "git_blob": "ecc46ec258e4c1b9ea8ae928dd9038a146d86ad3"
+  },
+  "custody": "22a4ae88552e38069071508566c61d9cbd0b47cf",
+  "complete_observation_records": {
+    "size_bytes": 81246,
+    "sha256": "5ae2f7e3f9041721c83b8c5610172894fd2cfbaa1457f3bbff91150da9de4f15",
+    "git_blob": "fcf6b3167c0b9bc70d8cf4840db8ec273d19c3b9"
+  },
+  "complete_qualification_records": {
+    "size_bytes": 49009,
+    "sha256": "a041941348f1bd8cd8bc5ef20ae50507e01e5e542549b0a5339d967543f26794",
+    "git_blob": "07cc24b71ddffb7c0826f1d84ba0575a1c344a66"
+  },
+  "actual_collection": {
+    "original_body": "8846984f-0279-4ba5-968d-e9b8b57d7e59",
+    "original_drop": "0c24e983-19db-4549-b2dd-28508b421bb6",
+    "expected_party": {
+      "finder": "7ff29988-5e49-4c8f-817e-5fadedbe0491",
+      "player": "aea0e18b-9114-4a8f-abbe-01ef7436d323",
+      "gate": "b4512b89-e6f8-44b9-9ae7-0890df696aaf",
+      "party": "8432d03d-0f3f-4e45-9b30-2dbd072f65d4",
+      "instance": "7765dccb-1fc4-4bad-83be-4e3634cee689",
+      "body": "8846984f-0279-4ba5-968d-e9b8b57d7e59"
+    },
+    "native_escrow_calls": 3,
+    "normal_collection_returns": 2,
+    "true_collection_returns": 1,
+    "first_pickup_delay": true,
+    "first_collection_return": false,
+    "success_body_tick": 2800,
+    "success_drop_tick": 46,
+    "success_native_distance_squared": 3.0237220625674737,
+    "success_native_los": true,
+    "success_normal_pickup_delay": false,
+    "same_original": true,
+    "actual_lot_after": true,
+    "fixture_lot_after": true,
+    "errors": 0,
+    "omissions": 0
+  },
+  "native_fixture_true_assertions": [
+    "core_collected_before_player",
+    "copied_drop_denied",
+    "missing_native_body_membership_denied",
+    "native_return",
+    "original_core_and_frame_consumed",
+    "npc_first_owner",
+    "actual_npc_ward",
+    "native_seven_day_resale",
+    "production_ledger_reloaded_from_disk",
+    "inventory_reloaded_from_disk",
+    "original_event_replay_denied",
+    "funded_npc_escrow_reloaded",
+    "restored_npc_escrow_reloaded",
+    "sole_final_original"
+  ],
+  "strict_npc": {
+    "schema": 1,
+    "scope": "native_npc_first_aegis_acquisition",
+    "status": "pass",
+    "test": "huntersgates:npc_aegis_native_acquisition",
+    "expected": 1,
+    "passed": 1,
+    "fresh_world_run": "f5802896-96a9-4b50-84b4-090f09bc219f",
+    "npc_first_owner": true,
+    "original_use_and_resale": true,
+    "artifact_sha256": {
+      "native.xml": "b11a2db67cd141e49ccc34bb2db8b5e3112872f254c62ab12449e41853d09cdd",
+      "evidence.json": "e2eeab31ff869cf31c0d155f9eee92ec81fbf6fa97a7d24a7db55c331ccc5b26",
+      "fresh-world.marker": "fae2164606fdedd79dbfcc5a42b58902730a72c049fb96ff7bdb2815a7ad9a16",
+      "source-manifest.json": "c60c0b0f524b56202ac3784d9fb43b0412443ad49eee3e6444ecedc250818d94",
+      "native-data/npc-aegis-acquired-inventory.nbt": "652e435c563955e3a9f5682377427c4d68c7a0a84c36e5b666ce85957f99b5a9",
+      "native-data/huntersgates_unique_aegis.dat": "ca1130b8d28a6ffa6e8ae8076e94572eb7a9116132026de2961dc895b909ca1e",
+      "native-data/npc-aegis-funded-escrow.nbt": "89ba192c509f85f6b8f3af6b9329b3cc4089300ee1ee7827613358a3151b10b0",
+      "native-data/npc-aegis-restored-escrow.nbt": "6248393abef48c3d50b412c3fb789292882d0d39af2abb6ba3dea766a5b89632",
+      "native-data/npc-aegis-restored-ledger.dat": "20f00e639a28a8a6814d5eac44539fd2cecaf203d51b4f75764916e2dc006053"
+    },
+    "source_manifest_sha256": "c60c0b0f524b56202ac3784d9fb43b0412443ad49eee3e6444ecedc250818d94",
+    "runtime_profile": "pack-cities-transport-society-no-tacz",
+    "source_files": 2978,
+    "compiled_files": 3267,
+    "workspace_bytes_verified": true,
+    "source_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+    "committed_source_clean": true
+  },
+  "strict_windows": {
+    "status": "pass",
+    "source_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+    "source_tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+    "unit_expected": 9,
+    "unit_passed": 9,
+    "windows_provider": {
+      "os_name": "Windows Server 2025",
+      "java_specification": "21",
+      "java_version": "21.0.13.1",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store_type": "NTFS",
+      "windows_lock_outcome": "denied_then_recovered",
+      "original_bytes_preserved": true
+    },
+    "native_expected": 55,
+    "native_passed": 55,
+    "missing": [],
+    "unexpected": [],
+    "failed_or_duplicate": [],
+    "report_sha256": "70f087ad170238f13eb17df84e1bdd2226c3feebbf6ee1daa4746286aa58fe64"
+  },
+  "pickup_guard_scope": {
+    "matching_Pre": 0,
+    "matching_Post": 0,
+    "matching_final_returns": 0,
+    "sequence_observed": false,
+    "actual_player_refusal_observed": false,
+    "note": "No matching player pickup attempt; guard is not exercised in this successful episode."
+  },
+  "limits": [
+    "This validates this isolated source and its unchanged original Windows job, not the final combined source or release.",
+    "Native collection target fields are absent because those original queries were removed; no idle/alive collection-time target is fabricated.",
+    "Native simulation-cycle resale is retained as the existing fixture control; seven elapsed gameplay days are not claimed.",
+    "Existing fixture actor/survival/navigation controls remain exactly those of its reviewed parent."
+  ],
+  "combined_final21_required": true,
+  "release_acceptance": false
+}

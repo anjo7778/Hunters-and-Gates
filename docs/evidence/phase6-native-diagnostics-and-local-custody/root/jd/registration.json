@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-05 04:27:05 UTC",
+  "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "branch": "diagnostic/phase6-journey-movement-chunk-observation-20261205",
+  "workflow": ".github/workflows/phase6-journey-movement-chunk-observation.yml",
+  "event": "push",
+  "attempt": 1,
+  "run_id": 47478348972,
+  "job_id": 145543057965,
+  "job_name": "rendered-journeys",
+  "observed_status": "in_progress",
+  "observed_conclusion": null,
+  "contract": "54554c816341dccc940a0b640f945cc645ebc075",
+  "launch_readback": "4b508ced779371d9f00ac6d03286c15a6f72d6a2",
+  "owner": "/root",
+  "original_log_maximum": 1,
+  "original_log_requests": 0,
+  "original_zip_budget": 0
+}

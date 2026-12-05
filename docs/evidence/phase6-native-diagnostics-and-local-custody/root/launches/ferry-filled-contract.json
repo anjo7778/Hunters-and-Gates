@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "ferry_current_origin_visit_pending",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-current-origin-visit-20261205",
+  "workflow_path": ".github/workflows/phase6-ferry-current-origin-visit.yml",
+  "sole_parent": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "source_tree": "4186f83a48a7523bc63bda990b9959c6bb7f53c4",
+  "workflow": {
+    "size_bytes": 2745,
+    "sha256": "ea0f2332f0da5e44aced969b9c608609dd80ef56bdcb3fdce29de10832c288d2",
+    "git_blob": "8057afe49d5bb603e617de1fa3bef07c7e42ff2a"
+  },
+  "wrapper_derivation": "06232cc76563cc9b4323d46a0777791cbcf3f884",
+  "wrapper_proof": "e235b8662faa1e129cc7dac76e0cd8339e2e93f6",
+  "source_manifest": "af202c624cb39fa82db454e7c02a9421b103203a",
+  "source_map": "cc102dd8d81fa70e4102691aea147cfbac3b6795",
+  "source_peer": "c72b51632642bddd748f644b0ed0224f49026536",
+  "wrapper_peer": "f486ed0cb4f1494bf31de75f90bb9a9448fca04c",
+  "candidate_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "candidate_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "run_id": null,
+  "job_id": null,
+  "original_log_budget": 1,
+  "original_log_owner": "/root",
+  "original_zip_budget": 0,
+  "purpose": "Qualify the unchanged full original native Ferry job after same-current-origin-visit freshness sequencing correction; all actual eligibility/admission/support/ticket/deadline gates remain authoritative.",
+  "root_source_review": "2a5851f06a82310ce96253dffbd9c86f37400a22",
+  "full_plan": {
+    "size_bytes": 3279987,
+    "sha256": "180f7874c3d5172c55cde795952873a8d57356f67b5f71bcd5d56ded07834153",
+    "git_blob": "ddd6370beed83567c6c75d576517e6737fe2dce9"
+  },
+  "root_tree_proof": "023270d44f404cf9cd5222ad4c053fae3165bcb2",
+  "concrete_peer": "2469d74d00d5b88ae3b2e39873cde6c10ea71b7d",
+  "concrete_proof": "0bc0f64757fa256c89c4caef4aae4287277521f1"
+}

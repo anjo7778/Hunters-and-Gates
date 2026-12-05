@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "run_id": 47477074764,
+  "job_id": 145538969807,
+  "attempt": 1,
+  "head": "e79a725c9e220f02d1cf3dbc8f577f1d191cfdcc",
+  "terminal": "64813cd2822bfec3776ef19641e668c08ef0c534",
+  "registration": "918186f637fcdb110265698cea3343ed573aebe2",
+  "action": "one original decoded full job-log request, save complete UTF-8/BOM bytes before parsing",
+  "maximum": 1,
+  "no_retry": true
+}

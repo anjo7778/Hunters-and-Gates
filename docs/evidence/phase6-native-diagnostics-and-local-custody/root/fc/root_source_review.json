@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "root_ferry_current_origin_visit_semantic_review",
+  "base": {
+    "size_bytes": 143617,
+    "sha256": "d05d23ccf9ff682712681c7a2e1ab607cdb17cab4616caf368f5b6b863b5616f",
+    "git_blob": "06401be5cef3dd683d76f5e42554ac73b7f3319e"
+  },
+  "candidate": {
+    "size_bytes": 150748,
+    "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+    "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+  },
+  "manifest": {
+    "size_bytes": 2642,
+    "sha256": "0412160365a1119cc7cf4aa2a4effbae52b7a70946e9df14d746ee6da27f2f02",
+    "git_blob": "af202c624cb39fa82db454e7c02a9421b103203a"
+  },
+  "root_static_proof": {
+    "size_bytes": 28080,
+    "sha256": "3079b3d63d9ac9a709c955744bb456fc63d670ac996f169a3f0365a57db5cbbf",
+    "git_blob": "0ccc1ff870f0d0512e960085f58eba8a19ff7a54"
+  },
+  "reviewed_changes": "Actual current stopped origin-visit closure is recorded separately from posture and survives same-goal recenter. A real first current eligible opening can qualify the existing support/crouch/standing release. A missing/changed/moving/ineligible visit revokes stored preparation and clears stale forward/jump input.",
+  "preserved_authority": "Whole original eligible-open loop remains the only boarding-door list; closed candidates never enter it. Closed approach always supplies false current eligibility and returns before entry-forward input. Actual server admission remains unchanged.",
+  "reviewed_limits": [
+    "Closed-pose platform availability remains an actual runtime condition.",
+    "Synchronous same-thread scan context bounds reject late resource callbacks; snapshots are not native authority acknowledgments.",
+    "No additional rotation, pause, time, geometry, range, actor movement, forced boarding, ticket, packet or acceptance change.",
+    "60 protected definitions include records as well as methods."
+  ],
+  "independent_source_peer_pending": true,
+  "wrapper_peer": {
+    "size_bytes": 1891,
+    "sha256": "db989b7dd13acacb78d16dbf487424da44cdc09fe5c69f322822dd3acc15344c",
+    "git_blob": "f486ed0cb4f1494bf31de75f90bb9a9448fca04c"
+  },
+  "native_qualification": false
+}

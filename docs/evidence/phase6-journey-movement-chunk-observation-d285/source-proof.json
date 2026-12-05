@@ -1,0 +1,453 @@
+{
+  "schema": 1,
+  "kind": "static_journey_source_preservation_proof",
+  "scope": "Pure source/byte reconstruction and structural controls; no Java compilation, mixin application, native execution or accepted-log model.",
+  "checks": 1192,
+  "passed": true,
+  "files": 9,
+  "indexed_spans": 11,
+  "unified_hunks": 11,
+  "original_call_handlers": 9,
+  "protected_original_definitions": [
+    {
+      "name": "orderWorldLoaded",
+      "signature": "    public void orderWorldLoaded(net.neoforged.neoforge.event.level.LevelEvent.Load event){",
+      "identity": {
+        "size_bytes": 382,
+        "sha256": "d2f6214fdffa9d140a5f340c69fbb09d9c5a29e33c70d1b4da3a872f9a8bee8f",
+        "git_blob": "a047d6b26f56dcd14b141c23d2c91d35819196a4"
+      }
+    },
+    {
+      "name": "orderChunkLoaded",
+      "signature": "    public void orderChunkLoaded(net.neoforged.neoforge.event.level.ChunkEvent.Load event){",
+      "identity": {
+        "size_bytes": 252,
+        "sha256": "c59f85c8516c2f55880b1b2ab99fdaf8c397155fe459d7fe0d0a282777148421",
+        "git_blob": "21cedf30c9af25d91610c721c99f358724e6186b"
+      }
+    },
+    {
+      "name": "orderChunkUnloaded",
+      "signature": "    public void orderChunkUnloaded(net.neoforged.neoforge.event.level.ChunkEvent.Unload event){",
+      "identity": {
+        "size_bytes": 262,
+        "sha256": "482aab70df8a390c0680fa4178f19c7ed7d3d9cef68dc5dc63c9bb1bc26442f8",
+        "git_blob": "80077b2e341173d8c2d6667d5795e6d1d5df9d59"
+      }
+    },
+    {
+      "name": "orderLevelTicked",
+      "signature": "    public void orderLevelTicked(net.neoforged.neoforge.event.tick.LevelTickEvent.Post event){",
+      "identity": {
+        "size_bytes": 243,
+        "sha256": "7b40eb1e7d82e91a30b3fde242123ca9bf250122f4235fa0c60a0aac00fd742c",
+        "git_blob": "3f281880a9d2cf5119884ab6defd46e200b5a95e"
+      }
+    },
+    {
+      "name": "planFerry",
+      "signature": "    private void planFerry(){",
+      "identity": {
+        "size_bytes": 4659,
+        "sha256": "be5992dd2dd85b2e158aa311df840782f21528ad6eac908219803a104b5cd5da",
+        "git_blob": "15446206a79f64615afbb56f796b16b73c55ada8"
+      }
+    },
+    {
+      "name": "planOrder",
+      "signature": "    private void planOrder(){",
+      "identity": {
+        "size_bytes": 1264,
+        "sha256": "fe48229d1a4412f0ecf8b1bec69bde68e50570f51a05ce86b0d496156b47ab32",
+        "git_blob": "955cd5b9c0af42404189e5f183fe8433d4665160"
+      }
+    },
+    {
+      "name": "currentIdentities",
+      "signature": "    private Map<String,String> currentIdentities(ServerPlayer p){",
+      "identity": {
+        "size_bytes": 566,
+        "sha256": "aa082e7bbc06acc018891f9937dacd145e454e107b10b343fab31fda7f14ac0a",
+        "git_blob": "547adff7e8535a047e03a596a7c7d64becf6fa58"
+      }
+    },
+    {
+      "name": "beginWorld",
+      "signature": "    private void beginWorld(ServerPlayer p){",
+      "identity": {
+        "size_bytes": 2924,
+        "sha256": "c647e19da4c06b5c83cffb6ce0ce838719ac80f0ca20b110913f8cb79e510c84",
+        "git_blob": "214dd8057b77c3cabd0d822d754fa569cb64f2c2"
+      }
+    },
+    {
+      "name": "select",
+      "signature": "    private void select(ServerPlayer p,FacilityKind kind){",
+      "identity": {
+        "size_bytes": 428,
+        "sha256": "465cb4f9ec80322933c6351e177b489afb81985a55ee46d65da98be46de8b54c",
+        "git_blob": "e068f28a1a3ace46b8cdb5157bdf29da0e094c52"
+      }
+    },
+    {
+      "name": "explore",
+      "signature": "    private boolean explore(ServerPlayer p){",
+      "identity": {
+        "size_bytes": 282,
+        "sha256": "a8230b1de6358d429b18de7e9b0814782831581eadb159b2301861253373be7b",
+        "git_blob": "4d6bc2183f4cffd13eb9630653c7cc9bb796f40d"
+      }
+    },
+    {
+      "name": "verifyFacility",
+      "signature": "    private boolean verifyFacility(ServerPlayer p,FacilityKind kind){",
+      "identity": {
+        "size_bytes": 2843,
+        "sha256": "5e0c7939a01fe47dee3ff8d1a0abeec8b09d95672910c12b16421ce8996af383",
+        "git_blob": "b0090bec55e488509ffa33e6d5eb5136e27cc4fb"
+      }
+    },
+    {
+      "name": "observe",
+      "signature": "    private void observe(ServerPlayer p,FacilityKind kind){",
+      "identity": {
+        "size_bytes": 410,
+        "sha256": "dae9ccc443bf8bfab8aa746bbe4fdd0a82b6c9335b74ca853a73b8fa7dd8d145",
+        "git_blob": "7ebc7449500dd0d2f9437f1947f8aa616a6a0da5"
+      }
+    },
+    {
+      "name": "openTerminal",
+      "signature": "    private void openTerminal(FacilityKind kind){",
+      "identity": {
+        "size_bytes": 214,
+        "sha256": "9d705953485475e2bb854a0e92fa59530bcd9cd4b10931026fd0f7dd9412ed09",
+        "git_blob": "d125ca83bef5d50c24bb8e1be1ca1d8cc00ab3c5"
+      }
+    },
+    {
+      "name": "viewReady",
+      "signature": "    private boolean viewReady(){",
+      "identity": {
+        "size_bytes": 157,
+        "sha256": "121ed7da361ee81f1be08b45f0020127fce08ac098f7506b45178114bd435545",
+        "git_blob": "9959ffac9b0a891fc726deae6a98a8cffef57401"
+      }
+    },
+    {
+      "name": "section",
+      "signature": "    private boolean section(CityTerminalNetwork.Section wanted){",
+      "identity": {
+        "size_bytes": 146,
+        "sha256": "6ef3039785ae702c882a63ac5dab64221ca61bcac9f33d78e9652015ced53be0",
+        "git_blob": "7339b9fb6b4bb7e182b1856cebfaaeaf51297bb5"
+      }
+    },
+    {
+      "name": "terminalMessage",
+      "signature": "    private String terminalMessage(){",
+      "identity": {
+        "size_bytes": 113,
+        "sha256": "b537404ec18931c2654894818023378025dd2120e4c4bfafa7aa8ec6cc243f79",
+        "git_blob": "c122f0094c33f53682f4b7165df0daa8baf60dc9"
+      }
+    },
+    {
+      "name": "clickAction",
+      "signature": "    private void clickAction(String verb){",
+      "identity": {
+        "size_bytes": 316,
+        "sha256": "decd1fab0bf8415b29f1406cdef791d377b3739c37dba467fd869b7b5bf9d3c2",
+        "git_blob": "47dcee1e459fae4ed02780be946bbe451d1a9b95"
+      }
+    },
+    {
+      "name": "country",
+      "signature": "    private CountryScreen country(){",
+      "identity": {
+        "size_bytes": 69,
+        "sha256": "06f95b8196478a1c311302d2c78b4f8782c722a89bf291dfa73b8070e543e9e9",
+        "git_blob": "5485b99c200bfa008b40bbe0abeec8b441a515d6"
+      }
+    },
+    {
+      "name": "countryList",
+      "signature": "    private AbstractSelectionList<?> countryList(){",
+      "identity": {
+        "size_bytes": 202,
+        "sha256": "60c746224ed5c18bf5c45bc1c796997532d9c8644fffd8bfee1c38d272daac1a",
+        "git_blob": "0b107eb151e0cfca94ba84e173a63ff563a645e3"
+      }
+    },
+    {
+      "name": "field",
+      "signature": "    private EditBox field(String label){",
+      "identity": {
+        "size_bytes": 234,
+        "sha256": "84858f4488fcfc061dd373ec2f122d93d1bb408473461d8b520495bfaa59db54",
+        "git_blob": "034cef6ddcea4bd323cf42863f61761c3c525cd4"
+      }
+    },
+    {
+      "name": "widgets",
+      "signature": "    private static List<AbstractWidget> widgets(List<? extends GuiEventListener> children){",
+      "identity": {
+        "size_bytes": 297,
+        "sha256": "16b0603d152b74d15a11ff2ce3c40558455a6bf5e3a3b343473391f5f05e593f",
+        "git_blob": "c8f5f84c40137d9ce0752290e178ec6246b338aa"
+      }
+    },
+    {
+      "name": "click",
+      "signature": "    private void click(String label){",
+      "identity": {
+        "size_bytes": 683,
+        "sha256": "bc12205df146c0025f10202b9149d3aca0d3a5add5a28c533dcb75fab01a22ef",
+        "git_blob": "9aedd89671c10262829ab532c1e3b45cec30d5a7"
+      }
+    },
+    {
+      "name": "joined",
+      "signature": "    private boolean joined(){",
+      "identity": {
+        "size_bytes": 120,
+        "sha256": "9795609b8028608d47bfb428fc1e4f74b9753ce44508c685bf3962f8455f8e45",
+        "git_blob": "4fb96727e618861318cd09fdbc6701fbd1ddadf1"
+      }
+    },
+    {
+      "name": "action",
+      "signature": "    private void action(String name,Runnable start){",
+      "identity": {
+        "size_bytes": 94,
+        "sha256": "99824568df6d61015c92fb305275c03435efae53953aa8339316ddd39605f6e4",
+        "git_blob": "f74e3b7be6a92a4c9f2533ed654d3ea58f2e59b1"
+      }
+    },
+    {
+      "name": "waitFor",
+      "signature": "    private void waitFor(String name,BooleanSupplier done){",
+      "identity": {
+        "size_bytes": 98,
+        "sha256": "8086b50564ff722a748fc355f75d0a1d6cf40529199b23aa3fe7daa89aad60e3",
+        "git_blob": "39f19c6f62848bf2f18e8cf1a8a47d401777c543"
+      }
+    },
+    {
+      "name": "waitTicks",
+      "signature": "    private void waitTicks(String name,int amount){",
+      "identity": {
+        "size_bytes": 132,
+        "sha256": "1d82df82d15fc4e374f82fdb8d54213ee43874c587cfd00199aa0de4dd24a241",
+        "git_blob": "2cf56843d7860876af7a8595484ba51a05999ec2"
+      }
+    },
+    {
+      "name": "serverAction",
+      "signature": "    private void serverAction(String name,Consumer<ServerPlayer> action){",
+      "identity": {
+        "size_bytes": 127,
+        "sha256": "056145cdaf0056cdd09fb534415dd5129db2fcd3718f4d1879de768d38065677",
+        "git_blob": "70513cce7811fada04baa10f5dda5f73a3ade70f"
+      }
+    },
+    {
+      "name": "serverAwait",
+      "signature": "    private void serverAwait(String name,Function<ServerPlayer,Boolean> condition){",
+      "identity": {
+        "size_bytes": 657,
+        "sha256": "a3264a97087962601cae007ad5c8b9094ba2cb1e66ce4b69a7c5753fba7252a5",
+        "git_blob": "a43e7f32614b6f90860962fc5156bb42ea8d4a05"
+      }
+    },
+    {
+      "name": "capture",
+      "signature": "    private void capture(String name,boolean gui){",
+      "identity": {
+        "size_bytes": 114,
+        "sha256": "3b8857d0e0a40cac1bcca063208dc6cefd4bbd9ab5f4d0dc3e4150c8e56fa028",
+        "git_blob": "10a2c98e60c80f99d3532f0fdfaafc1fb6cec46e"
+      }
+    },
+    {
+      "name": "capture",
+      "signature": "    private void capture(String name,boolean gui,BooleanSupplier ready){",
+      "identity": {
+        "size_bytes": 103,
+        "sha256": "54c01a21221442c165dbe1a35532f74fc93937936c08a3e46f59721376eb2605",
+        "git_blob": "f189ac0333cb170eff45e6a8120519027515a8d0"
+      }
+    },
+    {
+      "name": "capture",
+      "signature": "    private void capture(String name,boolean gui,BooleanSupplier ready,boolean facility){",
+      "identity": {
+        "size_bytes": 378,
+        "sha256": "cb74fae92c846658e07d004604b4123dec42f0813b788cbde91133555ee7e128",
+        "git_blob": "d67e363a590b3d0ad16a9b11268b4f5d745bfc69"
+      }
+    },
+    {
+      "name": "receipt",
+      "signature": "    private void receipt(String name,Map<String,Object> values){",
+      "identity": {
+        "size_bytes": 189,
+        "sha256": "fcd688a543ebee8a14d941de65df62eebc2fc26400c06d03e6fdcdc9f1ca14b2",
+        "git_blob": "96adca5ae70b36b73449f4aba5f43dd63f5c714c"
+      }
+    },
+    {
+      "name": "appliedCreationReady",
+      "signature": "    private boolean appliedCreationReady(){",
+      "identity": {
+        "size_bytes": 274,
+        "sha256": "56acc860d14ca283b553b044bc98f35cf38cd937d819902505f75a05d714a697",
+        "git_blob": "e0d9fbc2bf02e31677c685c4e89dc28bb9c426df"
+      }
+    },
+    {
+      "name": "rendered",
+      "signature": "    private void rendered(RenderLevelStageEvent e){",
+      "identity": {
+        "size_bytes": 126,
+        "sha256": "d9f3db778902b7a99547b38904710e354c8b97db3b3c54615d497a7fcc375765",
+        "git_blob": "b3290e3ace87a4c95e076350c9f0c232f5258da4"
+      }
+    },
+    {
+      "name": "frame",
+      "signature": "    private void frame(RenderFrameEvent.Post e){",
+      "identity": {
+        "size_bytes": 3006,
+        "sha256": "5a1781ddd78354479e95c1cb4394c2629425ca243f3d1b9394202ee4f0efa98c",
+        "git_blob": "8a144677e984b9c2419ed073ab2557aa513ff266"
+      }
+    },
+    {
+      "name": "tick",
+      "signature": "    private void tick(ClientTickEvent.Post e){",
+      "identity": {
+        "size_bytes": 2579,
+        "sha256": "afdbe187d80a3f760656043af0b1a8a8ed2df587b0ddfa01c723157c0ee2fb3c",
+        "git_blob": "28b47640601bdb32a5a62e1f13030995aafc34f3"
+      }
+    },
+    {
+      "name": "armNextStep",
+      "signature": "    private boolean armNextStep(){",
+      "identity": {
+        "size_bytes": 568,
+        "sha256": "b7e2ee6c1b53b20d67416e227f8ff406937d2eecfd6e08e95b799e1a47b358ac",
+        "git_blob": "f9f8297455cca1bd22755442b3c901e6047ce70d"
+      }
+    },
+    {
+      "name": "dismissTutorial",
+      "signature": "    private boolean dismissTutorial(){",
+      "identity": {
+        "size_bytes": 601,
+        "sha256": "5a96c05e0d13f743d273d89ebf1932532a84154e06458c9bfa72672b01f5e653",
+        "git_blob": "33f5a4eecc17764eb522ddf54bf00436e80d7fbe"
+      }
+    },
+    {
+      "name": "fail",
+      "signature": "    private void fail(Throwable error){",
+      "identity": {
+        "size_bytes": 326,
+        "sha256": "27948dd74ad9c1c1072de10997ca84362e5b26353a6de3193a27b86eb4885fd7",
+        "git_blob": "f1ce24eef40b94b18900ea74f074d44aa2f8a409"
+      }
+    },
+    {
+      "name": "sampleMemory",
+      "signature": "    private void sampleMemory(){",
+      "identity": {
+        "size_bytes": 825,
+        "sha256": "6d5f9938ac37379b30f6111384508645d56735472947204a5fc5acd77dceecd0",
+        "git_blob": "90c22f6c07477d9019ce5fa49188bca0a60f7986"
+      }
+    },
+    {
+      "name": "check",
+      "signature": "    private static void check(boolean condition,String message){",
+      "identity": {
+        "size_bytes": 120,
+        "sha256": "c731eeb35610e3e34f0a3dd90a34132e892b4296c32773b7f9e92180a6ecbf20",
+        "git_blob": "2343043320dadc52a90888c3c95a2122e2d30c77"
+      }
+    },
+    {
+      "name": "Step",
+      "signature": "    private record Step(String name,Runnable start,BooleanSupplier done,boolean nativeClock){",
+      "identity": {
+        "size_bytes": 191,
+        "sha256": "42d9445ee56b30cb7c54d8e6e083455f51f81a84037228eaf883636bf3e921e3",
+        "git_blob": "cb3daf5d45feab6a6231075327a52aed56ae787f"
+      }
+    }
+  ],
+  "source_map": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "size_bytes": 33706,
+      "sha256": "49c8e7494c365ee7bbaa870ae72967c4bec265ebc8bfeb3541b9fe1eaac575c6",
+      "git_blob": "98e4ffb586fa52cd987bf8ef0c918957eeec6984"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "size_bytes": 1397,
+      "sha256": "20bd24953e0ac3745025b9b22c79ba4e43434debb2f9ad93c710c95fb5cd565c",
+      "git_blob": "8921f0c7e015d27d747836f179f98815dfe116da"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "size_bytes": 1336,
+      "sha256": "0bdd8d52621845fe80384fdc5ef711038c2f7c42d16540d7f598d0fd0d5f53ca",
+      "git_blob": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "size_bytes": 1504,
+      "sha256": "fe40921ceb01395500749ba884a6ccde44f7d1473b62e29168be1d7e9feef399",
+      "git_blob": "65f30a16bcf6f5fcc80e9c9680e3777954dee294"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "size_bytes": 6532,
+      "sha256": "294c84dba2ecc8320fcc1bb803f70dc6274b8e349eb0415abab8fadc4ef0bea6",
+      "git_blob": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "size_bytes": 1379,
+      "sha256": "889740246c4a439229769434dfbb5b235c492f27f959ad4396c5cafd05bbadae",
+      "git_blob": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "size_bytes": 418,
+      "sha256": "ad538f33ff860037268bb2eade80709fdc797980f6893979b2627cb2268c56f2",
+      "git_blob": "82e0a5fe82d6b9d38091b5b1d04aefb65fe6548e"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 57019,
+      "sha256": "676b463998b6acf6cf58ce8f0ae3c534b3b8e67c9d462d1b6ec121f37b8ae580",
+      "git_blob": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "size_bytes": 976,
+      "sha256": "8d9a6a2f5253dfdde32862953b494b1c95ff8732e2a70cd4b3039b40c7d218b4",
+      "git_blob": "f314147760e6c2dace66646de329a5962b8b41d1"
+    }
+  ],
+  "limits": {
+    "runtime_abi": false,
+    "future_state_query": false,
+    "extra_native_operation": false,
+    "behavior_or_acceptance_claim": false
+  }
+}

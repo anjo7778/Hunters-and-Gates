@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "windows_local_core_collection_pending",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-npc-local-collection-20261205",
+  "workflow_path": ".github/workflows/phase6-windows-npc-local-collection.yml",
+  "sole_parent": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "source_tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "workflow": {
+    "size_bytes": 8939,
+    "sha256": "1d30a6c6f2953cd5106e058ea939edbd504a9d25937f0a6842c31e07d70c99ce",
+    "git_blob": "7028bcf94a9869d4038f13aae814b3bf8a55917a"
+  },
+  "wrapper_derivation": "21ac940bbd34447b394e83bc220ecdc23f78b1c2",
+  "wrapper_proof": "8789ef88550aeb7dd30603438e1bd077b76f7a3e",
+  "source_manifest": null,
+  "source_map": null,
+  "source_peer": null,
+  "wrapper_peer": null,
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "run_id": null,
+  "job_id": null,
+  "original_log_budget": 1,
+  "original_log_owner": "/root",
+  "original_zip_budget": 0,
+  "purpose": "Qualify the exact original native Windows job after the narrow original local-collection eligibility correction. Every original acceptance/custody/bound remains authoritative."
+}

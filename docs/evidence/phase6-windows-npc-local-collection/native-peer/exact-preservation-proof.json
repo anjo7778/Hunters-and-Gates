@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "kind": "independent_exact_windows_local_collection_source_and_job_proof",
+  "status": "clear_static_scope",
+  "checks": 479,
+  "source_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "source_tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "current_source_ordered_parents": [
+    "67576bde56cdad99d6653fc2a381e1e422b69bcf"
+  ],
+  "source_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "before": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      },
+      "after": {
+        "size_bytes": 19606,
+        "sha256": "48643044eda3c75a03685032a61a9224529edc8ebeb94a65f269d3f99fc0b431",
+        "git_blob": "88ff676aa52f446477830241311d58f84be0fd82"
+      },
+      "indexed_spans": 3,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "before": {
+        "size_bytes": 8327,
+        "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+        "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+      },
+      "after": {
+        "size_bytes": 8295,
+        "sha256": "2454797103f5f53a580bda5347ebb983a76ad051802216cbd1c4df84ec747415",
+        "git_blob": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+      },
+      "indexed_spans": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "source_indexed_spans": 5,
+  "source_unified_hunks": 3,
+  "protected_production_methods": [
+    {
+      "method": "identity",
+      "size_bytes": 433,
+      "sha256": "d63f80daee26c7d3b016688b1084a4e02bb2e2efd6a8fe26cc2c1938e0eb7f27",
+      "git_blob": "1d58243cc191319be8bebc467bb72903f90cabac"
+    },
+    {
+      "method": "read",
+      "size_bytes": 183,
+      "sha256": "15f457b9f941ddd63a86504c8dbd34e046642d18803b14533469faa9b0b21137",
+      "git_blob": "f076ea25e26804154647b8e2caebea5631a79c23"
+    },
+    {
+      "method": "authentic",
+      "size_bytes": 601,
+      "sha256": "1ef17cc069a24d6b297a042616169d67d5a145e7b1c3caf82d9e43a929bddfe4",
+      "git_blob": "c582072c185d3d427eccfcfc807b49855eec4b8c"
+    },
+    {
+      "method": "access",
+      "size_bytes": 811,
+      "sha256": "fc581a8a3e9b80bfcc64cb19068b322007456bb7bd777be2cc14d4eb6c2ffe9b",
+      "git_blob": "9d9a2e9633e641dc10c49041281899a5ad737695"
+    },
+    {
+      "method": "rotateLot",
+      "size_bytes": 376,
+      "sha256": "ad1c9970724fcdbf49266e315b30ede0063912d0b094b21905aadcdb742c7c15",
+      "git_blob": "a5fb55b9d61a0bc55a8c4081281ff2197f0df17a"
+    },
+    {
+      "method": "loaded",
+      "size_bytes": 605,
+      "sha256": "72244bc78ef4455437a4220c48331fe482c23b77972d50af75d9e9b29d3a76df",
+      "git_blob": "9b11e8912c02233ae527ee57cf728e01dc3af8ab"
+    },
+    {
+      "method": "necklace",
+      "size_bytes": 251,
+      "sha256": "b8c7e0b9d3125ef8a93251ce3a18b43a940ec07277556e4a89154ae92f1c1c54",
+      "git_blob": "2937ca1b69cc22bbab34d22a523bea526013b91e"
+    },
+    {
+      "method": "originalStored",
+      "size_bytes": 499,
+      "sha256": "70e52e9f6b86aeb77f04bd93ea699136a92b7933fa8d31495373c4d4010c1382",
+      "git_blob": "3d17fe970c1c86af07d5282afab1eea0257c18f5"
+    },
+    {
+      "method": "awaken",
+      "size_bytes": 2403,
+      "sha256": "aa222dd3ae5a605757176f2b1f04e46f586ee9f24063d6e138ab16affcfb2e7f",
+      "git_blob": "927e7390fd617538e9af59b595683269fdd3799b"
+    },
+    {
+      "method": "frameCost",
+      "size_bytes": 668,
+      "sha256": "2c976e2bd99845f16bbd99f35994a02c62c00bf4354a565484e56a768ebd23c7",
+      "git_blob": "f9f562e84f5a322166a14aaeaefdf4f224d237d3"
+    },
+    {
+      "method": "wantsPurchase",
+      "size_bytes": 353,
+      "sha256": "ba4ac3f2d3723cdec1c6d4c4c9b428b802f5c7bece22efb363d47c677574b89f",
+      "git_blob": "33ec19232a170dfa70155ef50e86695ddc71702e"
+    },
+    {
+      "method": "shouldRelist",
+      "size_bytes": 2182,
+      "sha256": "13c7ca2e7bc8d2889e4b260b114799a9d31f49ccfcc7fda79e1d5c8db652c96d",
+      "git_blob": "c129005818b1dec551ce417b81f41e3dc467e68d"
+    },
+    {
+      "method": "resaleReserve",
+      "size_bytes": 99,
+      "sha256": "a02b23ec1b65d16b70c593545cd488a949fd02002cdc8200281e8a8c4e08bc32",
+      "git_blob": "35779207a7e62a2610babe9c44ae391b3fd4868d"
+    },
+    {
+      "method": "activate",
+      "size_bytes": 1741,
+      "sha256": "69e3429e4eb06851ef0bca983493cd9cd80931c4ec998798020db71a6550ba92",
+      "git_blob": "d8ee86255a8a7b3daab44358c01ec87c5a3f37dc"
+    }
+  ],
+  "protected_observer_handlers": [
+    {
+      "method": "huntersgates$observeTick",
+      "size_bytes": 307,
+      "sha256": "3f67ac7c9430c66b9624f7c06c575930d14a09f24d896765e19f4ff6300d0e85",
+      "git_blob": "71c9d0a8920eb5626715b00e08687ce26b905c0d"
+    },
+    {
+      "method": "huntersgates$observeCollection",
+      "size_bytes": 394,
+      "sha256": "32d5772398b6894d6af634487b80be5994105d9c7ee55587d19e5839c16c4516",
+      "git_blob": "6a6b7f2b545b52e0c6d523d931ba3180ca23d479"
+    },
+    {
+      "method": "huntersgates$eligible",
+      "size_bytes": 219,
+      "sha256": "ed6e13148ed60dcf8f5f43499f63afba7db9351ac9cf5aea5916405d715844e7",
+      "git_blob": "52063ddb1d9e9ef7449a8792fdeef05e5c9f741e"
+    },
+    {
+      "method": "huntersgates$discovery",
+      "size_bytes": 299,
+      "sha256": "5b92b877421ee1b37114a0e7c80841fd9baf74227d0320a2f965f52fb286f1da",
+      "git_blob": "31e407a83701bd6fec902c8514ad785345135c18"
+    },
+    {
+      "method": "huntersgates$issued",
+      "size_bytes": 220,
+      "sha256": "fb93b09807d67af55dbfc16cc59b79ba2db1c8f70a2d371c044832f68907c353",
+      "git_blob": "516fbe278992f01c681792bfb27b8898c9d4b22d"
+    },
+    {
+      "method": "huntersgates$services",
+      "size_bytes": 258,
+      "sha256": "77e8b33bf46d3910e649e5a6ba1499ab81640d741ae720eb32fb4ef4ed307042",
+      "git_blob": "04dc3ca36e47565d980a98a31fa51770c099aaed"
+    },
+    {
+      "method": "huntersgates$commerce",
+      "size_bytes": 230,
+      "sha256": "34bd20c3a6148220570b30b6629dd1d190d17199f2ff1e5bcf08088d05cee07b",
+      "git_blob": "9df2c50af8899874c118b1bddf54959079250567"
+    },
+    {
+      "method": "huntersgates$profile",
+      "size_bytes": 257,
+      "sha256": "ea8d82400a728bfbf5b463a4a166954a011eda7bc59c4d31b22ee56da4edb27d",
+      "git_blob": "4fb2eccee81e05cfaa6a9cbf752e34920fff880d"
+    },
+    {
+      "method": "huntersgates$identity",
+      "size_bytes": 287,
+      "sha256": "a966bb0e6bbcba083a224c60e8fa98c555ff07e39f419b2227e723602db97d09",
+      "git_blob": "41a0a6f6e0eae4751938820c61694d2e93ff662b"
+    },
+    {
+      "method": "huntersgates$cores",
+      "size_bytes": 232,
+      "sha256": "6b2ab6c90150481072c1600c7792d10a2221b20e267e6c941143dffd305ac51a",
+      "git_blob": "64a3ab539d93f3bb880ee57d6aaed3451f610a40"
+    },
+    {
+      "method": "huntersgates$query",
+      "size_bytes": 295,
+      "sha256": "4e7ee741c4fd699704711988d9d29c1d1bf470da3fc561a1ef1b6ee62cc0bb4c",
+      "git_blob": "84e9fb9a8fa376ef24c5eb7415f7585be8238063"
+    },
+    {
+      "method": "huntersgates$target",
+      "size_bytes": 212,
+      "sha256": "bee65dd7eb10b4721b5a277808fa78f7cb3443204d142295952070a6dd472ec4",
+      "git_blob": "8271bcb5af773e5bd14fab93058a3c8323da4e10"
+    },
+    {
+      "method": "huntersgates$targetAlive",
+      "size_bytes": 223,
+      "sha256": "190b267aa8cefafae03d08eb19924aad157a641bd285d03285b2bf6df5702843",
+      "git_blob": "2dc657f5c258fe084a2fe1d5c51ebd2253d05d0b"
+    },
+    {
+      "method": "huntersgates$distance",
+      "size_bytes": 241,
+      "sha256": "1130e5e7239e5b0c7d7bfc67b05ca766240d651a7f7abb71d30c1a5dde8c3adb",
+      "git_blob": "71bbb7718ef464bcb7884f7cc88a140f901c9dde"
+    },
+    {
+      "method": "huntersgates$lineOfSight",
+      "size_bytes": 244,
+      "sha256": "77cefdb8c94a3924781924353548a8b125edd0ba7d39a1d255053fd7c5e7a1bf",
+      "git_blob": "f4c623d790f3ed78f4432531c0a420f9f0009ee7"
+    },
+    {
+      "method": "huntersgates$pickupDelay",
+      "size_bytes": 220,
+      "sha256": "e7ccb84678f2c2bfbc43551455a110c8e3c27c956748b18478ad407da1c547ef",
+      "git_blob": "0de9f6e50a9bb807ee64741cd9d56d6486521fe2"
+    }
+  ],
+  "exact_site_expression_counts": {
+    "tick": {
+      "hunter.getTarget()": 2,
+      "hunter.getTarget().isAlive()": 1,
+      "hunter.distanceToSqr(drop)": 1,
+      "hunter.hasLineOfSight(drop)": 1,
+      "drop.hasPickUpDelay()": 0,
+      "NativeAegisDiscovery.npcCoreOwner(hunter,drop)": 1
+    },
+    "collectCore": {
+      "hunter.getTarget()": 0,
+      "hunter.getTarget().isAlive()": 0,
+      "hunter.distanceToSqr(drop)": 1,
+      "hunter.hasLineOfSight(drop)": 1,
+      "drop.hasPickUpDelay()": 1,
+      "NativeAegisDiscovery.npcCoreOwner(hunter,drop)": 2
+    }
+  },
+  "local_transaction_tail_unchanged": true,
+  "all_outside_tick_collectCore_bytes_unchanged": true,
+  "later_idle_procurement_unchanged": true,
+  "workflow": {
+    "before": {
+      "size_bytes": 8933,
+      "sha256": "e08a842ffbcd7ba5fc9ef96e05faa5fe7441c0dfd36ae3337f24d0d6eb4cc679",
+      "git_blob": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+    },
+    "after": {
+      "size_bytes": 8939,
+      "sha256": "1d30a6c6f2953cd5106e058ea939edbd504a9d25937f0a6842c31e07d70c99ce",
+      "git_blob": "7028bcf94a9869d4038f13aae814b3bf8a55917a"
+    },
+    "header_spans": 3,
+    "complete_jobs": {
+      "size_bytes": 8658,
+      "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+      "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+    },
+    "steps": 13,
+    "exact_jobs_preserved": true
+  },
+  "actual_scope": {
+    "native_tick_calls": 200,
+    "observed_normal_collect_returns": 0,
+    "first_last_stopped_before_original_distance_and_collection": true,
+    "middle_exceptional_invocation_absence_not_inferred": true,
+    "post_delay_local_opportunity_unproved": true
+  },
+  "identities": {
+    "c678f5e3497408cb8939f076c4404ebe3dd35dad": {
+      "size_bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+    },
+    "88ff676aa52f446477830241311d58f84be0fd82": {
+      "size_bytes": 19606,
+      "sha256": "48643044eda3c75a03685032a61a9224529edc8ebeb94a65f269d3f99fc0b431",
+      "git_blob": "88ff676aa52f446477830241311d58f84be0fd82"
+    },
+    "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d": {
+      "size_bytes": 8327,
+      "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+      "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+    },
+    "6a4ac376ddc2f78cd6c999688727f267dbdba56c": {
+      "size_bytes": 8295,
+      "sha256": "2454797103f5f53a580bda5347ebb983a76ad051802216cbd1c4df84ec747415",
+      "git_blob": "6a4ac376ddc2f78cd6c999688727f267dbdba56c"
+    },
+    "70fa29f5e62f4a55d1db91d2d97df51357d8050d": {
+      "size_bytes": 3955,
+      "sha256": "c61aa44e916bbdc184e4d41b10de05f02ef8d151e6e32c104226827fca4a60a8",
+      "git_blob": "70fa29f5e62f4a55d1db91d2d97df51357d8050d"
+    },
+    "c5b91091ea6c3c24f320facf2b5ccc0e66c66b14": {
+      "size_bytes": 413,
+      "sha256": "e1516197f2f4ffd93c6f21990a66f55b4a768e15eb1dc61bd45428893568c419",
+      "git_blob": "c5b91091ea6c3c24f320facf2b5ccc0e66c66b14"
+    },
+    "3268c0505be42c1080b590186d12a3af500d6793": {
+      "size_bytes": 3855,
+      "sha256": "ea38d07fac1b13201794ba6817ff37c37d113e02475fd8d76daca2866e2b3eba",
+      "git_blob": "3268c0505be42c1080b590186d12a3af500d6793"
+    },
+    "6108e0abfc351ced05a7ce8d28ac312660478413": {
+      "size_bytes": 3795,
+      "sha256": "e0d04f84183881605d6ae9f8b8289397cc7e7d1db4103f069c64c100780d1c16",
+      "git_blob": "6108e0abfc351ced05a7ce8d28ac312660478413"
+    },
+    "0229838cde9385553927c0c0aaf21b98d04b918c": {
+      "size_bytes": 24520,
+      "sha256": "d3c0147829e6fd4a01ef8df244bdbd8febd39297ed7cad18d915daf1a1f22864",
+      "git_blob": "0229838cde9385553927c0c0aaf21b98d04b918c"
+    },
+    "8d8ade910ad0403b3910a8525416ce17e0cb0078": {
+      "size_bytes": 41247,
+      "sha256": "42e843afcfb4112ef56f1333003063e94f010c20bf82467cea32560246fcf882",
+      "git_blob": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+    },
+    "06a8ee1122f4a5d49fdee4687b5714e27f70edfe": {
+      "size_bytes": 15326,
+      "sha256": "811a87a0ea9c13f14af1adcac0a6dc44c001b649b48117b708cd4c9b617c5c1a",
+      "git_blob": "06a8ee1122f4a5d49fdee4687b5714e27f70edfe"
+    },
+    "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8": {
+      "size_bytes": 8933,
+      "sha256": "e08a842ffbcd7ba5fc9ef96e05faa5fe7441c0dfd36ae3337f24d0d6eb4cc679",
+      "git_blob": "50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+    },
+    "7028bcf94a9869d4038f13aae814b3bf8a55917a": {
+      "size_bytes": 8939,
+      "sha256": "1d30a6c6f2953cd5106e058ea939edbd504a9d25937f0a6842c31e07d70c99ce",
+      "git_blob": "7028bcf94a9869d4038f13aae814b3bf8a55917a"
+    },
+    "21ac940bbd34447b394e83bc220ecdc23f78b1c2": {
+      "size_bytes": 1491,
+      "sha256": "e593834d61fc7263cf1d8aeed4121ad571cc828a5d99bfa9ed91e37526693ed3",
+      "git_blob": "21ac940bbd34447b394e83bc220ecdc23f78b1c2"
+    },
+    "3efc6e37988e0df007293eeb5963071f602ca214": {
+      "size_bytes": 1190,
+      "sha256": "08ed368044427ab483de39a0a123796198706a107f0ef32138c2ef81e5b4330f",
+      "git_blob": "3efc6e37988e0df007293eeb5963071f602ca214"
+    },
+    "da204b7c916f08fdcdca5d79deb3ad6b02e1a169": {
+      "size_bytes": 81454,
+      "sha256": "56fb4fec7e02730bf6d82b2131a06e56bbd0b0662b706ce2701d01e2fbd1ee01",
+      "git_blob": "da204b7c916f08fdcdca5d79deb3ad6b02e1a169"
+    }
+  },
+  "limits": [
+    "Pure text/hash/source reconstruction only; no Java compile, Mixin application or native execution.",
+    "Expression counts bind source and annotation requirements, not newly executed bytecode.",
+    "No source commit was created by this checker; a future concrete full-tree review must bind the two replacements and added wrapper.",
+    "No original endpoints, artifact acquisition, native query, authority recheck, ref or launch."
+  ],
+  "passed": true
+}

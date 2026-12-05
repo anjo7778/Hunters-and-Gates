@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "final_frozen_windows379_local_collection_source_handoff",
+  "status": "author_and_independent_source_review_clear_hosted_qualification_pending",
+  "base_commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "base_tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "manifest": {
+    "size_bytes": 3955,
+    "sha256": "c61aa44e916bbdc184e4d41b10de05f02ef8d151e6e32c104226827fca4a60a8",
+    "git_blob": "70fa29f5e62f4a55d1db91d2d97df51357d8050d"
+  },
+  "source_map": {
+    "size_bytes": 413,
+    "sha256": "e1516197f2f4ffd93c6f21990a66f55b4a768e15eb1dc61bd45428893568c419",
+    "git_blob": "c5b91091ea6c3c24f320facf2b5ccc0e66c66b14"
+  },
+  "patch": {
+    "size_bytes": 3795,
+    "sha256": "e0d04f84183881605d6ae9f8b8289397cc7e7d1db4103f069c64c100780d1c16",
+    "git_blob": "6108e0abfc351ced05a7ce8d28ac312660478413"
+  },
+  "indexed_derivation": {
+    "size_bytes": 3855,
+    "sha256": "ea38d07fac1b13201794ba6817ff37c37d113e02475fd8d76daca2866e2b3eba",
+    "git_blob": "3268c0505be42c1080b590186d12a3af500d6793"
+  },
+  "author_checker": {
+    "size_bytes": 9525,
+    "sha256": "3b7d68f64c80ef127aa93d72f5bfdfe593b79b9b421a1c7fe5be61a23e256bec",
+    "git_blob": "00e895325ea791860ce4f58464eb0fc26ede737d"
+  },
+  "author_proof": {
+    "size_bytes": 38115,
+    "sha256": "9592cb357e9d3a40b64860d21880b4af5a70ab9c8caf533b401c65fc75f0f64d",
+    "git_blob": "38b5a55f53857760536ce3befd75881770878009"
+  },
+  "callsite_binding": {
+    "size_bytes": 14653,
+    "sha256": "68985c9f80893daa80127883c5dfbed46a540fb55203f141445b806cce784de1",
+    "git_blob": "fd7f2b570cae60d39ec6085a09f9cd8c464d67aa"
+  },
+  "rationale": {
+    "size_bytes": 6975,
+    "sha256": "fb95bd5012ee5d3894837b5ec581b7d50842ec83513378bea748894f83c485e6",
+    "git_blob": "b12ab1aeb6f0f3c7000d08114f1e0a6ef3635541"
+  },
+  "actual_original_and_source_binding": {
+    "size_bytes": 46739,
+    "sha256": "910a12b0f1539db24b5e80814ee413f833b8cb0688799e8828f29d6d164fe86e",
+    "git_blob": "8564c431afdeaa50693d3d0863500faf6a0f8f9f"
+  },
+  "independent_source_peer": "aa56fe056c90ccbe04f99b88a2a3e52184ca91ee",
+  "independent_proof": "08fbf1a940a53b288a9279fec4bce7d0beff4b26",
+  "independent_checker": "a893fd522228831598f430d641af115201659a9c",
+  "independent_literal_source_current_ref_binding": "813050eedca739c2f3ff2f9108fd0b1bfb63ca01",
+  "independent_wrapper_peer": "ad8c7cb38b3463dde5f2bddec514afc52d819835",
+  "root_authored_original_full_windows_wrapper": "7028bcf94a9869d4038f13aae814b3bf8a55917a",
+  "scope": [
+    "Only NpcAegisEscrow production body and its passive gameTest target annotations change.",
+    "Live-target refusal remains before original distance>4 item-directed navigation; the existing local collect transaction can proceed without interrupting combat.",
+    "Normal delay, distance<=4, LOS, full original npcCoreOwner/private party authority, transaction/stack/lot mutation, 20-tick cadence, fixture/actors/4000 bound, player pickup guard and final verdict helper remain unchanged.",
+    "Remaining original tick getTarget/isAlive source counts are2/1. Removed collect target calls produce no replacement or fabricated target facts."
+  ],
+  "evidence_scope": [
+    "Original379 remains failed; 200 observed escrow ticks and zero observed normal collection returns, first/latest stop before collect. An exceptional/unretained middle entry is not excluded by the return counter alone.",
+    "No matching player pickup return/event was observed in original379. This is not a positive denial result.",
+    "The original first pose is near at drop tick8; later valid post-delay local reach/LOS is not established by the retained first/latest rows.",
+    "Native compile, changed-site Mixin matching, runtime collection and complete original custody journey remain pending. No success is predicted."
+  ],
+  "preservation": {
+    "source_files": 2,
+    "indexed_spans": 5,
+    "unified_hunks": 3,
+    "author_checks": 326,
+    "other_production_methods": 14,
+    "observer_handler_bodies": 16,
+    "full_transaction_tail_exact": true,
+    "all_outside_changed_methods_exact": true
+  },
+  "performed": {
+    "immutable_git_reads_and_blob_writes": true,
+    "pure_text_static_proof": true,
+    "original_requests": 0,
+    "native_or_java_execution": false,
+    "refs_or_launches": false
+  },
+  "new_candidate_commit": null,
+  "new_candidate_tree": null,
+  "actual_new_run": null,
+  "actual_new_job": null
+}

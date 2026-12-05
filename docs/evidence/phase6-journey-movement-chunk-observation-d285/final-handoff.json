@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "frozen_journey_passive_movement_request_source_handoff",
+  "status": "source_review_clear_runtime_pending",
+  "base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "manifest": "aea47c4d10cb869d6c10ebcc5ef2113fc6d9b4b3",
+  "source_map": "06ab306ea450fb8f1fb99881c2faf672962f9fbb",
+  "indexed_derivation": "9452f1aaa2ba175879b2c9db2c5d70fb278d1bef",
+  "full_patch": "646d3cd03256593085558018963735d25fcaae7f",
+  "author_checker": "165149efc57da11f8412c6f497247194aeb5f6b2",
+  "author_proof": "a932bef6a28c2a0fdd1fa192abc3bc82f474d80b",
+  "api_binding": "3d0c46b3c6503746652f80f10a0b69aa9ca665f9",
+  "serialization_bound": "dacef4d1bc9ce656affcba08bbd1a050a59160da",
+  "independent_native_peer": {
+    "size_bytes": 11097,
+    "sha256": "e85c9ab616002b68f3a1578646ea4ffc655fcddd69dc8c8b6a54115dfa63992e",
+    "git_blob": "51df6296c3eb190bea11684a3552e2eb6056f04f"
+  },
+  "independent_native_preservation": {
+    "size_bytes": 31134,
+    "sha256": "3a3231c3f89852dcec4eaf8800f45424eb4b7efd2b9c5792230024c0e08b2bf9",
+    "git_blob": "fdacdd97fd9bbb62b7c7094445562e1ca9219cda"
+  },
+  "independent_native_checker": {
+    "size_bytes": 5730,
+    "sha256": "feeb0cd9472d38b22d2135dda2a7747db586cf88e6964715665c582d112a1b6c",
+    "git_blob": "b792168dff99026f73b556226043508bd6b73329"
+  },
+  "independent_native_source_calls": {
+    "size_bytes": 40201,
+    "sha256": "6288b4565674a2321e3f26723c66e57148d5ba17fa521e991795cb7a2ce9f179",
+    "git_blob": "985a500242df643c79b82e8eb981ed0fe58d85f8"
+  },
+  "public_annotation_declaration": "73ec471c941a1423326c877e1744a9aaca85fa4b",
+  "public_annotation_provenance": "ac7d63a632292096e7897888fb09d360464177f6",
+  "scope": [
+    "Nine clientTest files only: seven additions and two changes. Transit, production, shared support and gameTest source unchanged by this package.",
+    "Three original WorldSmoke bridges arm at the already-held actor, close at the existing cleanup and attach a bounded record at the original report cadence.",
+    "Actual movement, position, Level, cache, visible-holder, scheduling, local future, native wait and join are associated only by the original call chain and direct references; WAIT masks unrelated reentrant pumped work.",
+    "Original calls execute once with original operands, normal result and abrupt flow preserved. No additional query, future callback, wait, join, drain, chunk ticket, pose/input or clock change."
+  ],
+  "limits": [
+    "The native peer is static source scope; compile, remapping, actual transformed owner/count/local capture and native runtime remain pending.",
+    "Public WrapMethod 0.4.1 declaration is not an assertion about the actual installed annotation version.",
+    "Packet/Entity/Level are complete contemporary regenerated sources; individually historical-matched cache/holder sources do not imply historical whole-archive recovery.",
+    "No causal link to the concurrent worker stack, failure reproduction, behavioral fix or final 21-lane qualification is claimed.",
+    "Standalone serialized record is guarded at 65536 UTF-8 bytes/2048 lines, with explicit fallback; the 48206-byte static projection is not Java/Gson or runtime evidence.",
+    "Root owns complete wrapper, full candidate source/tree, refs and purposeful original runtime qualification. No originals were acquired for this handoff."
+  ],
+  "source_changes_after_peer": false
+}

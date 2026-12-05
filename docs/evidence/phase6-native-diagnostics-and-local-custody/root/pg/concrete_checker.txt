@@ -1,0 +1,42 @@
+(function verifyPickupTree(input,H){
+ let n=0;function need(x,k){n++;if(!x)throw Error(k);}
+ function same(a,b){if(a===b)return true;if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>same(v,b[i]));if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;const x=Object.keys(a).sort(),y=Object.keys(b).sort();return x.length===y.length&&x.every((k,i)=>k===y[i]&&same(a[k],b[k]));}
+ const p=JSON.parse(input.plan),bc=JSON.parse(input.baseCommit),cc=JSON.parse(input.commit),bt=JSON.parse(input.baseTree),ct=JSON.parse(input.tree),m=JSON.parse(input.manifest),sm=JSON.parse(input.map);
+ const base="67576bde56cdad99d6653fc2a381e1e422b69bcf",bs="78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",commit="379136595719dfe7a8f5618135f852f9fe4f321e",ts="61d805185feddaf55d2967045067ee837c5722a0";
+ need(H.blob(input.plan)==="83bd12441ed83271c60525dabb9b234c6180f6f0","PLAN_HASH");
+ need(bc.sha===base&&bc.tree.sha===bs&&same(bc.parents.map(x=>x.sha),["fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"]),"BASE_COMMIT_PARENT");
+ need(cc.sha===commit&&cc.tree.sha===ts&&same(cc.parents.map(x=>x.sha),[base]),"CANDIDATE_SOLE_PARENT");
+ need(p.parent_commit===base&&p.parent_tree===bs&&p.expected_candidate_tree===ts&&same(p.parent_ordered_parents,bc.parents.map(x=>x.sha)),"PLAN_BINDINGS");
+ const norm=a=>a.map(x=>({path:x.path,mode:x.mode,type:x.type,sha:x.sha})).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+ function inspect(t,sha,count,leaves,dirs,label){
+  need(t.sha===sha&&t.truncated===false&&Array.isArray(t.tree),label+"_UNTRUNCATED");
+  const seen=new Set();for(const e of t.tree){need(typeof e.path==="string"&&!e.path.startsWith("/")&&e.path.split("/").every(s=>s&&s!=="."&&s!=="..")&&!seen.has(e.path),label+"_PATH");seen.add(e.path);need(/^[a-f0-9]{40}$/.test(e.sha)&&["blob","tree","commit"].includes(e.type),label+"_OBJECT");need(e.type==="tree"?e.mode==="040000":e.type==="commit"?e.mode==="160000":["100644","100755","120000"].includes(e.mode),label+"_MODE");}
+  const a=norm(t.tree.filter(x=>x.type!=="tree"));need(a.length===count&&same(a,norm(leaves)),label+"_ALL_LEAVES");
+  const actual=Object.fromEntries([["",sha],...t.tree.filter(x=>x.type==="tree").map(x=>[x.path,x.sha])]),enc=H.treeInfo(a);
+  need(enc.root===sha&&Object.keys(actual).length===941&&Object.keys(enc.directories).length===941,label+"_ROOT_941_DIRS");
+  need(same(actual,dirs)&&same(enc.directories,actual),label+"_ALL_DIRECTORY_HASHES");return a;
+ }
+ const b=inspect(bt,bs,7515,p.base_leaves,p.base_directories,"BASE"),c=inspect(ct,ts,7517,p.candidate_leaves,p.candidate_directories,"CANDIDATE"),bm=new Map(b.map(x=>[x.path,x])),cm=new Map(c.map(x=>[x.path,x]));
+ need(H.blob(input.manifest)==="9aeef9cae92ff5f615c21117de643ef9d4a1f28f"&&H.blob(input.map)==="176c72f97aee8d2c61e850916ae3fe0a46a850af","REVIEWED_SOURCE_PACKAGE");
+ need(same(H.identity(input.manifest),p.source_manifest)&&same(H.identity(input.map),p.source_map)&&p.source_derivation.git_blob==="1ff14cb69301be71500f8ebd021a45f10c4040fe","PLAN_SOURCE_IDENTITIES");
+ need(m.base_commit===base&&m.base_tree===bs&&sm.base_commit===base&&m.files.length===5&&sm.elements.length===5,"SOURCE_SCOPE");
+ const workflowPath=".github/workflows/phase6-windows-npc-pickup-custody.yml",wf="50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8",expected=[...sm.elements,{path:workflowPath,mode:"100644",type:"blob",sha:wf}];
+ const added=c.filter(x=>!bm.has(x.path)),changed=c.filter(x=>bm.has(x.path)&&!same(x,bm.get(x.path))),removed=b.filter(x=>!cm.has(x.path)),kept=b.filter(x=>same(x,cm.get(x.path)));
+ need(same(norm([...added,...changed]),norm(expected))&&same(norm(p.changes),norm(expected)),"ONLY_SIX_APPROVED_CHANGES");
+ const counts={base_leaves:7515,candidate_leaves:7517,base_directories:941,candidate_directories:941,preserved:7511,replaced:4,added:2,removed:0};
+ need(added.length===2&&changed.length===4&&removed.length===0&&kept.length===7511&&same(p.counts,counts),"FULL_COUNTS");
+ for(const f of m.files){need(cm.get(f.path)?.sha===f.candidate.git_blob&&ct.tree.find(x=>x.path===f.path).size===f.candidate.size_bytes,"CANDIDATE_SOURCE_"+f.path);need(f.action==="add"?!bm.has(f.path):bm.get(f.path)?.sha===f.baseline.git_blob&&bt.tree.find(x=>x.path===f.path).size===f.baseline.size_bytes,"BASE_SOURCE_"+f.path);}
+ const prod=b.filter(x=>x.path.startsWith("addon/src/main/")),oldWf=b.filter(x=>x.path.startsWith(".github/workflows/")),client=b.filter(x=>x.path.startsWith("addon/src/clientTest/"));
+ need(prod.length===2654&&prod.filter(x=>same(x,cm.get(x.path))).length===2653&&changed.filter(x=>x.path.startsWith("addon/src/main/")).every(x=>x.path==="addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java"),"ONE_PRODUCTION_REPLACEMENT");
+ need(oldWf.length===25&&oldWf.every(x=>same(x,cm.get(x.path)))&&c.filter(x=>x.path.startsWith(".github/workflows/")).length===26,"ALL_25_PRIOR_WORKFLOWS");
+ need(client.length===124&&client.every(x=>same(x,cm.get(x.path))),"ALL_124_CLIENT_TESTS");
+ const fixture="addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java";
+ need(bm.get(fixture)?.sha==="64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"&&same(bm.get(fixture),cm.get(fixture)),"EXACT_OUTBOARD_FIXTURE");
+ need(H.blob(input.workflow)===wf&&same(H.identity(input.workflow),p.workflow)&&ct.tree.find(x=>x.path===workflowPath).size===8933,"EXACT_WORKFLOW_BYTES");
+ need(H.blob(input.baseWorkflow)==="4fc41d41e4d6e9a37a86378788fdc54f50dc3aba"&&bm.get(".github/workflows/phase6-windows-npc-outboard.yml")?.sha===H.blob(input.baseWorkflow),"EXACT_BASE_WRAPPER");
+ const jobs=input.workflow.slice(input.workflow.indexOf("jobs:\n")),oldJobs=input.baseWorkflow.slice(input.baseWorkflow.indexOf("jobs:\n"));
+ need(jobs===oldJobs&&H.blob(jobs)==="5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"&&H.utf8(jobs).length===8658&&(jobs.match(/^      - /gm)||[]).length===13,"WHOLE_ORIGINAL_JOB");
+ need(p.branch==="diagnostic/phase6-windows-npc-pickup-custody-20261205"&&input.workflow.includes("branches: ['"+p.branch+"']"),"EXACT_BRANCH");
+ const api=raw=>({bytes:H.utf8(raw).length,sha256:H.sha256(H.utf8(raw)),scope:"Fresh full API response hash; raw API blob not claimed uploaded."});
+ return{schema:1,kind:"independent_complete_pickup_guard_candidate_tree_proof",status:"clear",candidate:{commit,tree:ts,ordered_parents:cc.parents.map(x=>x.sha)},base:{commit:base,tree:bs,ordered_parents:bc.parents.map(x=>x.sha)},plan:H.identity(input.plan),counts:{...counts,production_total:2654,production_preserved:2653,client_test_preserved:124,prior_workflows_preserved:25,candidate_workflows:26},changes:expected,all_leaf_tuples_verified:true,all_941_directory_objects_per_tree_reencoded:true,source_manifest:H.identity(input.manifest),source_map:H.identity(input.map),workflow:H.identity(input.workflow),whole_job:H.identity(jobs),steps:13,unchanged_npc_fixture:bm.get(fixture),api_response_hashes:{base_commit:api(input.baseCommit),candidate_commit:api(input.commit),base_tree:api(input.baseTree),candidate_tree:api(input.tree)},checks_count:n,scope:"Static actual tree/composition proof. Changed source bytes were independently reviewed under046080 and wrapper768b; tuple/hash identity binds those bytes here. No original request/ref/launch/native/runtime acceptance."};
+})

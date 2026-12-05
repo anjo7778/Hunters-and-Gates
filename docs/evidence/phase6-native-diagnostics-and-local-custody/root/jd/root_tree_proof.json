@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "complete_plan": {
+    "size_bytes": 3281953,
+    "sha256": "5a42fc29d06215377ea58e25128be86e06ffef0fde4f70c5f3dbb183a04043d4",
+    "git_blob": "62b5e3f7f53e6646b454e062b200a06961421359"
+  },
+  "base_leaves": 7504,
+  "actual_leaves": 7512,
+  "directories": 941,
+  "full_tuple_equality": true,
+  "all_actual_and_expected_directories_and_root_reencoded": true,
+  "preserved": 7502,
+  "replaced": 2,
+  "added": 8,
+  "deleted": 0,
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e4ffb586fa52cd987bf8ef0c918957eeec6984"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8921f0c7e015d27d747836f179f98815dfe116da"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82e0a5fe82d6b9d38091b5b1d04aefb65fe6548e"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a"
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f314147760e6c2dace66646de329a5962b8b41d1"
+    },
+    {
+      "path": ".github/workflows/phase6-journey-movement-chunk-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "443934e26d808d38acad2ffee19af0c683856d68"
+    }
+  ],
+  "root_source_review": "d51e0da5eab5b69ea292128397d117887eb7c112",
+  "ref_actions": false
+}

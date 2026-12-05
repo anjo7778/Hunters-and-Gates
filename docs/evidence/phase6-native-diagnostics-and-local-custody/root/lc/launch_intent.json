@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "new_branch_single_push_windows_local_collection_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-npc-local-collection-20261205",
+  "expected_ref_state": "absent",
+  "candidate_commit": "4857e45f1824ae548264d21e647fef83b61490f2",
+  "candidate_tree": "4217e72e6bb8912ac2f15b48946360a34394d77a",
+  "ordered_parents": [
+    "379136595719dfe7a8f5618135f852f9fe4f321e"
+  ],
+  "contract": "8b3a5739e5172f4e8a88ca2c873c678312e825aa",
+  "workflow_path": ".github/workflows/phase6-windows-npc-local-collection.yml",
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_zip_budget": 0,
+  "main_and_release_untouched": true,
+  "no_rerun_or_cancellation": true
+}

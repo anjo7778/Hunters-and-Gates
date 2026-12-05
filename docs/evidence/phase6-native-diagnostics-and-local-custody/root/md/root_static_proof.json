@@ -1,0 +1,1195 @@
+{
+  "schema": 1,
+  "kind": "root_independent_final_modern_source_and_wrapper_reexecution",
+  "pass": true,
+  "checks": 246,
+  "indexed_spans": 22,
+  "unified_hunks": 17,
+  "source_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "baseline": {
+        "size_bytes": 10115,
+        "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c",
+        "git_blob": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+      },
+      "candidate": {
+        "size_bytes": 10880,
+        "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+        "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+      },
+      "indexed_spans": 7,
+      "unified_hunks": 4
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "baseline": {
+        "size_bytes": 15240,
+        "sha256": "b2054eb62be9ec9c060a1055bce6a2c2969cff0b6b647bd6e582f628db8d94b4",
+        "git_blob": "74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7"
+      },
+      "candidate": {
+        "size_bytes": 16120,
+        "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+        "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+      },
+      "indexed_spans": 5,
+      "unified_hunks": 3
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "baseline": {
+        "size_bytes": 1035,
+        "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+        "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+      },
+      "candidate": {
+        "size_bytes": 1107,
+        "sha256": "badce2247fa4cf81a80f5edb3106a6064e291ff409323b58fc3fa2eda9df734c",
+        "git_blob": "a3eb0f69db23be0e835abec913ba980749c06288"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 35661,
+        "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+        "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 961,
+        "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+        "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 3740,
+        "sha256": "de1fe73c59d2374c101dfa0c89ecb85ac362e894d4e8f21072259e4922afb024",
+        "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 828,
+        "sha256": "413aae43b270d17a71a311f42c75d1aad496a5c11538dec336e4e5f4b89a962a",
+        "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 1256,
+        "sha256": "2e3a1ccf69ea7ed0ed8f29c62a539b66ddffd2d3d81aa00400d12824c2191df1",
+        "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 1208,
+        "sha256": "4f67fd562994cb23db85ce6a0068283d8d3725648aed268653e092102372ef42",
+        "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 1224,
+        "sha256": "e7695eb268dce6fbd0006cf9d676c88dfb08ca8b9608058cf3e689f746ac8b99",
+        "git_blob": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 944,
+        "sha256": "24afbe5a6d0d595eebff3de56b2c534b938177ffba89d0a9234ed838e9a8f39c",
+        "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "baseline": {
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "candidate": {
+        "size_bytes": 515,
+        "sha256": "c24c6fcb70e863603b1edfd42106d195a54754a0dc3b0a8dc936406e59b117d9",
+        "git_blob": "7a85d43f11c7764df1ce7928853642e9e7525246"
+      },
+      "indexed_spans": 1,
+      "unified_hunks": 1
+    }
+  ],
+  "patch": {
+    "size_bytes": 59181,
+    "sha256": "33bfe8ab484190b1f8bcf880ced1d42e5270575d078e1fc2e113621ff4717650",
+    "git_blob": "4c9cd40a3b4bd2380c21ad3e3e8d20609edd2045"
+  },
+  "workflow": {
+    "size_bytes": 7546,
+    "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+    "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+  },
+  "canonical_job": {
+    "size_bytes": 7059,
+    "sha256": "99cdfdd63dd0a8ffe26d5103cc86eaf72f5c8fd6384571446116dd079360674c",
+    "git_blob": "5576687b043138cd9c213d9ab2c78050632b6403"
+  },
+  "results": [
+    {
+      "label": "12 source files",
+      "pass": true
+    },
+    {
+      "label": "12 patch blocks",
+      "pass": true
+    },
+    {
+      "label": "path 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java span index 1",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java forward literal 1",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java span index 2",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java forward literal 2",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java span index 3",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java forward literal 3",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java span index 4",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java forward literal 4",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java span index 5",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java forward literal 5",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java span index 6",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java forward literal 6",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java reverse literal 1",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java reverse literal 2",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java reverse literal 3",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java reverse literal 4",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java reverse literal 5",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java reverse literal 6",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java GameTest annotations exact",
+      "pass": true
+    },
+    {
+      "label": "path 1",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java span index 1",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java forward literal 1",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java span index 2",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java forward literal 2",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java span index 3",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java forward literal 3",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java span index 4",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java forward literal 4",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java reverse literal 1",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java reverse literal 2",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java reverse literal 3",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java reverse literal 4",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java GameTest annotations exact",
+      "pass": true
+    },
+    {
+      "label": "path 2",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "path 3",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "path 4",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "path 5",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "path 6",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "path 7",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "path 8",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "path 9",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "path 10",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java lexical delimiters only",
+      "pass": true
+    },
+    {
+      "label": "path 11",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json baseline size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json baseline sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json baseline git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json candidate size_bytes",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json candidate sha256",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json candidate git_blob",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json span index 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json forward literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json complete indexed forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json reverse literal 0",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json complete indexed reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json patch path",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json unified forward",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json unified reverse",
+      "pass": true
+    },
+    {
+      "label": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json symmetric hunk count",
+      "pass": true
+    },
+    {
+      "label": "22 indexed spans",
+      "pass": true
+    },
+    {
+      "label": "17 unified hunks",
+      "pass": true
+    },
+    {
+      "label": "signal original two-operand short-circuit call expressions",
+      "pass": true
+    },
+    {
+      "label": "whole candidate job suffix",
+      "pass": true
+    },
+    {
+      "label": "workflow reverse literal",
+      "pass": true
+    },
+    {
+      "label": "workflow reverse literal",
+      "pass": true
+    },
+    {
+      "label": "whole original 7059-byte job reconstruction",
+      "pass": true
+    },
+    {
+      "label": "canonical job byte count",
+      "pass": true
+    },
+    {
+      "label": "all ten original declared steps",
+      "pass": true
+    },
+    {
+      "label": "two runtime property edits only",
+      "pass": true
+    }
+  ],
+  "scope": "Pure text/hash/reconstruction and lexical delimiters only. Not Java compilation, Mixin application, native execution, current inventory/result acceptance, or causal validation.",
+  "source_manifest": "d3f6f44f6472a65b88c654c888c4f574d7062c2f",
+  "source_map": "c78c3614329be73f4fa80ae041dd217a09ea0ae2",
+  "error_delta": "f03c31261bf8dd3b79b0b24e06c03a2a97c20715"
+}

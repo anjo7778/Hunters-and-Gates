@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "fresh_terminal_journey_movement_complete_tree_binding",
+  "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "all_7512_leaf_tuples_exact": true,
+  "all_941_directory_hashes_exact": true,
+  "root_recomputed_exact": true,
+  "full_plan": {
+    "size_bytes": 3281953,
+    "sha256": "5a42fc29d06215377ea58e25128be86e06ffef0fde4f70c5f3dbb183a04043d4",
+    "git_blob": "62b5e3f7f53e6646b454e062b200a06961421359"
+  },
+  "root_composition_proof": "172f753383592268f98cb0b9d38a1bf12fb5b143",
+  "independent_composition_peer": "3ab7e40add1c24b45858450cc1d65cda92a85d44",
+  "scope": "Fresh complete actual tree compared with frozen full composition; no runtime inference."
+}

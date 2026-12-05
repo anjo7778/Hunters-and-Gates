@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "kind": "frozen_npc_original_pickup_custody_evidence_map",
+  "base_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "source_manifest": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f",
+  "source_elements": "176c72f97aee8d2c61e850916ae3fe0a46a850af",
+  "prefix": "docs/evidence/phase6-npc-original-pickup-custody-67576bde",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aeef9cae92ff5f615c21117de643ef9d4a1f28f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/source-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "176c72f97aee8d2c61e850916ae3fe0a46a850af"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/source-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ff14cb69301be71500f8ebd021a45f10c4040fe"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c85b68082003129e40dc630163cd690cbbfbe23"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/author-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c8911806dfcbe9f4228d62589e01e8c5f9e9b1a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/author-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4137455e951d19ec27ef1bf338ec0aec1baa2cef"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/author-ascii-encoding-projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4ff95e4a4ad3c46af5362d4c14a9e64007b2442"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/public-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "728e02d2e4c966702e58f0f159f005fa523e664a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a75a7bdf768e9ef6ce977a8cda58de51516b70b5"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/client-authority-lifecycle-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0460807bdf2d4ede3dbf1aec3e3f4126c772b3e1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/client-authority-lifecycle-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a92f14bca1c6c82c89bc14243586ae9daa8c737"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/client-authority-lifecycle-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3f524f9959f836f433af6375d05849a7d5f204c"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/native-api-call-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46f008d9228d4f3bfe29fe598d0320e710f898a1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/native-api-call-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6557461d2d3d0e1f56ac47f6b7411ad90a5159eb"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/native-api-call-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc859e56428df30b9f3ac386ba8a3be3869ba3a2"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/source/addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0229838cde9385553927c0c0aaf21b98d04b918c"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/source/addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d8ade910ad0403b3910a8525416ce17e0cb0078"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/source/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c01e10fb00c79e44a663bc809554217785e98b8"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/source/addon/src/gameTest/resources/huntersgates.game_test.npc_core_damage_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4542abe7e51b282355c8a795f489791f5776d9e8"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-original-pickup-custody-67576bde/source/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCorePickupVerdictObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb83f109aece0cb52f18f4237261f51cba0bf07b"
+    }
+  ],
+  "scope": "Only frozen five-source delta and its complete author/API/independent static evidence. Root-owned wrapper, concrete tree, ref, native execution and original acquisition are separate."
+}

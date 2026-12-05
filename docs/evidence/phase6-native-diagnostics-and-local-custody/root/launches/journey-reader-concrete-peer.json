@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "independent_concrete_Journey286_original_reader_tree_peer",
+  "reviewer": "/root/merge_native_systems",
+  "decision": "CLEAR",
+  "candidate": {
+    "commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+    "tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+    "ordered_parents": [
+      "286959d27d47b25adcb912190cd5af2ab163de9c"
+    ]
+  },
+  "base": {
+    "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+    "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+    "ordered_parents": [
+      "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    ]
+  },
+  "plan": {
+    "size_bytes": 3281944,
+    "sha256": "2cb03d564b0d31c6b7a8e80571ece71ac48865786b29fc09952ea3260de14b5e",
+    "git_blob": "8459de2a6fa3ec251c49afcb366b72a8a22a78fa"
+  },
+  "proof": {
+    "size_bytes": 4443,
+    "sha256": "353ea02671cfccf7de280eeaf2e794d26c66d5d2fdcc436d329a41c886cebb66",
+    "git_blob": "4101153f9eff41025f50fa64106dcab66d830d62"
+  },
+  "checker": {
+    "size_bytes": 8101,
+    "sha256": "9e29c4e1e8e0f4e2d5c225f67f688176511e511f9a5106f9a39b58095fe5fe26",
+    "git_blob": "1b8eafe1906617d75e00f1d8c55907167a08213a"
+  },
+  "pending_producer_decoder_peer": {
+    "size_bytes": 8289,
+    "sha256": "a7b9f2317fabc470d8014ee77c14c4c3c69e277f1e89f8a03c5e3caa9428a311",
+    "git_blob": "7dd8032b2e1c40fa7b5d4bffc60b2b4bf3d7f092"
+  },
+  "full_inventory_verification": {
+    "actual_recursive_apis_complete": true,
+    "parent_leaf_tuples": 7512,
+    "candidate_leaf_tuples": 7513,
+    "parent_directories_including_root": 941,
+    "candidate_directories_including_root": 941,
+    "every_actual_and_planned_directory_hash_reencoded": true,
+    "actual_ordered_candidate_parents": [
+      "286959d27d47b25adcb912190cd5af2ab163de9c"
+    ],
+    "actual_ordered_base_parents": [
+      "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    ],
+    "all_7512_prior_leaves_preserved": true,
+    "replacements": 0,
+    "deletions": 0,
+    "only_addition": {
+      "path": ".github/workflows/phase6-journey-movement-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "178999451ae09672a83c6f8b94342c06ec532a7f"
+    },
+    "protected_counts": {
+      "production": 2654,
+      "game_test": 308,
+      "client_test": 131,
+      "prior_workflows": 20,
+      "evidence": 2910
+    },
+    "checks": 40349
+  },
+  "ready_fill": {
+    "ready_spec": {
+      "size_bytes": 1589,
+      "sha256": "ea33340eb530c9b0f7e767cb9d8a64f37431df85d4d691f3c4727479ed9e49c9",
+      "git_blob": "cebec3d22dfbc1902c01a9d537ebb95ed20fd41b"
+    },
+    "ready_workflow": {
+      "size_bytes": 37160,
+      "sha256": "f9332a464abd1310bab0a6b3b508312990f3ae69fc4d485f888bd903c4ba947e",
+      "git_blob": "178999451ae09672a83c6f8b94342c06ec532a7f"
+    },
+    "pending_spec": {
+      "size_bytes": 1590,
+      "sha256": "ad0dbc8848b09c00037e542de8df02e24afcc806022817da6c3cb045237964bc",
+      "git_blob": "6728b330d09787e97211c6335489f6ae87dd4c14"
+    },
+    "pending_workflow": {
+      "size_bytes": 37161,
+      "sha256": "e847508e183d919f28a211177eceb94e64d202f009cc57befb4e0ac6ceafe211",
+      "git_blob": "48cbcf3410e9686365fd71986a66728c17f0694f"
+    },
+    "sole_difference": "One ready=false to true boolean, both in standalone spec and its exact workflow embedding.",
+    "whole_forward_reverse_equal": true,
+    "reviewed_producer": {
+      "size_bytes": 28892,
+      "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+      "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+    },
+    "whole_producer_embedding_unchanged": true
+  },
+  "scope": [
+    "Fresh complete actual parent and candidate Git tree inventories were checked against the full immutable plan, not only the changed path.",
+    "Both full roots and every directory hash were independently reencoded from actual leaf tuples; candidate has sole286 parent and original286 has soleD285.",
+    "All2,654 production,308 gameTest,131 clientTest,20 prior workflow and2,910 evidence leaves remain exact. The reader adds only its reviewed workflow.",
+    "The pending code/transport peer remains applicable to corrected664dd/48cb/69d653/6728. This ready-only fill adds no code, scope or endpoint change.",
+    "Original ZIP15916250395 and original helper-log ownership remain with root. Fresh metadata and consumed-before-one-acquisition are separate launch gates.",
+    "No refs, original logs/artifacts, decoder factory, JVM/native task or runtime acceptance were requested or executed."
+  ],
+  "temporary_large_tree_copies_cleared": true
+}

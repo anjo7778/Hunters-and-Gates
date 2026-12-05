@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_Journey286_original_reader_candidate_tree_and_readyfill",
+  "passed": true,
+  "checks": 40349,
+  "source": {
+    "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+    "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+    "ordered_parents": [
+      "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    ]
+  },
+  "candidate": {
+    "commit": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+    "tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+    "ordered_parents": [
+      "286959d27d47b25adcb912190cd5af2ab163de9c"
+    ]
+  },
+  "all_actual_api_inventories_complete": true,
+  "all_base_and_candidate_leaf_tuples_checked": true,
+  "all_directory_hashes_independently_reencoded_and_compared": true,
+  "base_leaves": 7512,
+  "candidate_leaves": 7513,
+  "base_directories_including_root": 941,
+  "candidate_directories_including_root": 941,
+  "preserved_leaves": 7512,
+  "replacements": [],
+  "deletions": [],
+  "additions": [
+    {
+      "path": ".github/workflows/phase6-journey-movement-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "178999451ae09672a83c6f8b94342c06ec532a7f"
+    }
+  ],
+  "protected_counts": {
+    "production": 2654,
+    "game_test": 308,
+    "client_test": 131,
+    "prior_workflows": 20,
+    "evidence": 2910
+  },
+  "ready_only_whole_spec_and_workflow_roundtrip": true,
+  "whole_reviewed_producer_exact": true,
+  "identities": {
+    "pending_spec": {
+      "size_bytes": 1590,
+      "sha256": "ad0dbc8848b09c00037e542de8df02e24afcc806022817da6c3cb045237964bc",
+      "git_blob": "6728b330d09787e97211c6335489f6ae87dd4c14"
+    },
+    "ready_spec": {
+      "size_bytes": 1589,
+      "sha256": "ea33340eb530c9b0f7e767cb9d8a64f37431df85d4d691f3c4727479ed9e49c9",
+      "git_blob": "cebec3d22dfbc1902c01a9d537ebb95ed20fd41b"
+    },
+    "pending_workflow": {
+      "size_bytes": 37161,
+      "sha256": "e847508e183d919f28a211177eceb94e64d202f009cc57befb4e0ac6ceafe211",
+      "git_blob": "48cbcf3410e9686365fd71986a66728c17f0694f"
+    },
+    "ready_workflow": {
+      "size_bytes": 37160,
+      "sha256": "f9332a464abd1310bab0a6b3b508312990f3ae69fc4d485f888bd903c4ba947e",
+      "git_blob": "178999451ae09672a83c6f8b94342c06ec532a7f"
+    },
+    "producer": {
+      "size_bytes": 28892,
+      "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+      "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+    }
+  },
+  "actual_api_response_audit_identities": {
+    "base": {
+      "size_bytes": 2423344,
+      "sha256": "c640a4f5d7152f60bdd537e9cbafafdda4378ef955b22153854f22ad9e16d443",
+      "git_blob": "8f11e384720eaf79654fd55bc9e10b43a271967c"
+    },
+    "candidate": {
+      "size_bytes": 2423618,
+      "sha256": "fcbf719aaaf27fc9c19e7dba1f18a3fc88e85c8004a100ff6b0e7af484d7313b",
+      "git_blob": "b08fb89e3b25189ff44836c21072d398f1aef4dc"
+    }
+  },
+  "source_and_custody_limits": [
+    "The response identities identify observed complete API text; their raw complete responses are not represented as separately uploaded blobs by this proof.",
+    "This verifies the actual helper source tree and ready-only transformation. It grants no original acquisition, runtime, report or native acceptance.",
+    "No refs, original logs/artifacts, decoder factory, JVM or native task were requested or executed."
+  ],
+  "full_plan": {
+    "size_bytes": 3281944,
+    "sha256": "2cb03d564b0d31c6b7a8e80571ece71ac48865786b29fc09952ea3260de14b5e",
+    "git_blob": "8459de2a6fa3ec251c49afcb366b72a8a22a78fa"
+  },
+  "actual_commit_api_observations": {
+    "base": {
+      "sha": "286959d27d47b25adcb912190cd5af2ab163de9c",
+      "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+      "ordered_parents": [
+        "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+      ],
+      "response_identity": {
+        "size_bytes": 1221,
+        "sha256": "9a06d35fc20e0bb75850c625e763fd9f01e45299517ba5b3e26a67fdd7f904ae",
+        "git_blob": "d5fd7f482900953aebcb5a73f87576d22a3f4039"
+      }
+    },
+    "candidate": {
+      "sha": "cf2b77ba0cd1986abee3fc1dafeb1b3235b48e0b",
+      "tree": "f31f227b7a27794ab7822f4dbb638381b7ba5c6d",
+      "ordered_parents": [
+        "286959d27d47b25adcb912190cd5af2ab163de9c"
+      ],
+      "response_identity": {
+        "size_bytes": 1213,
+        "sha256": "423d32d2f0fcdc6780ff65a6e727d617f652930b70e896e8a0ebcd22433f9427",
+        "git_blob": "43d5afcc00d07ff6388a7c204dbfd70ee7347dd8"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "terminal_original_artifact_metadata_only",
+  "source_commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "run_id": 47478348972,
+  "run_terminal_conclusion": "failure",
+  "artifacts": [
+    {
+      "id": 15916250395,
+      "name": "huntersgates-modern-journeys-286959d27d47b25adcb912190cd5af2ab163de9c",
+      "size_in_bytes": 5731656,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15916250395",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15916250395/zip",
+      "expired": false,
+      "created_at": "2026-12-05T04:43:52Z",
+      "expires_at": "2026-12-19T04:43:52Z",
+      "updated_at": "2026-12-05T04:43:52Z",
+      "digest": "sha256:dccff0133e92a23df9b6706e68fe0b2a75158ca9e9b0bf1acadf21e139e34172",
+      "workflow_run": {
+        "id": 47478348972,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-journey-movement-chunk-observation-20261205",
+        "head_sha": "286959d27d47b25adcb912190cd5af2ab163de9c"
+      }
+    }
+  ],
+  "archive_requested": false,
+  "scope": "Saved metadata observation; not original ZIP bytes or a download. A fresh metadata binding is still required before any frozen reader launch."
+}

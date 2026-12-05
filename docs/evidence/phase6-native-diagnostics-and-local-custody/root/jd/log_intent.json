@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "single_original_journey_movement_chunk_log_intent",
+  "owner": "/root",
+  "job_id": 145543057965,
+  "run_id": 47478348972,
+  "attempt": 1,
+  "event": "push",
+  "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "terminal": "fe8ab3ac7edcb92e3a794b262d6a1010a1196a0c",
+  "registration": "af3df620c24752c309d03d9432cf9f0dc6ecd69f",
+  "maximum": 1,
+  "requests_before": 0,
+  "complete_save_required_before_analysis": true,
+  "no_retry_or_alternate_original": true
+}

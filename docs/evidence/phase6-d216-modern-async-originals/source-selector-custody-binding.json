@@ -1,0 +1,445 @@
+{
+  "schema": 1,
+  "kind": "D216_original_artifact_reader_source_selector_and_custody_binding",
+  "source": {
+    "commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+    "tree": "ea792b2aea6e8f422dd05c167fe636976e3e2888",
+    "ordered_parents": [
+      "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+    ],
+    "role": "diagnostic_push_head",
+    "helper_sole_parent": "d21626fbcd48edea0596330955e480b6d56af0f5"
+  },
+  "terminal": {
+    "size_bytes": 20017,
+    "sha256": "99cadaff6869fe8a5c806aa3ea76bbd4406bfb54e70594ceb3eacf02bd94ca86",
+    "git_blob": "6f3f9537675bdd9c926bf7867cfc56ff1578f8b5"
+  },
+  "artifact_metadata": {
+    "size_bytes": 1321,
+    "sha256": "8de952eb4febc7b31bdfce263d1ac54724e9bd9f6f8f799bde4a8e588b2c146f",
+    "git_blob": "d9d5bb4b50618dd05214221a1800e14556683503"
+  },
+  "artifact_metadata_exactly_matches_fixed_spec": true,
+  "metadata_is_not_archive_bytes": true,
+  "original_log": {
+    "state": "retrieval_failed",
+    "budget_permanently_spent": true,
+    "retry": false,
+    "consumed_receipt": {
+      "size_bytes": 456,
+      "sha256": "706e67c4ecd740f03ead992710f07764bbeb3e8519f87ef548afb61f9644bf6a",
+      "git_blob": "54b8dae60e8447f53f9fb7aaf2dfab7b48379c2e"
+    },
+    "failure_receipt": {
+      "size_bytes": 577,
+      "sha256": "0296852cd0594de63d7890a5b1a828229e9125841005771e0755d3ad1b33782e",
+      "git_blob": "101f36665070e4d9f5174c7f742d06f45bfce786"
+    }
+  },
+  "source_pins": {
+    ".github/workflows/modern-world.yml": {
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    ".github/workflows/powers.yml": {
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    "addon/build.gradle": {
+      "bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+    },
+    "tools/fetch_addon_dependencies.py": {
+      "bytes": 3247,
+      "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+      "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+    },
+    ".github/workflows/phase6-native-async-readiness-observation.yml": {
+      "bytes": 7546,
+      "sha256": "c866951bcffb10d319ddf3964e6f053f44678186f04d54922358d224548aa836",
+      "git_blob": "b4ebbb4fcbd658996ecc7475de16a2426f205538"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": {
+      "bytes": 10880,
+      "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+      "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java": {
+      "bytes": 16120,
+      "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+      "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+    },
+    "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": {
+      "bytes": 1107,
+      "sha256": "badce2247fa4cf81a80f5edb3106a6064e291ff409323b58fc3fa2eda9df734c",
+      "git_blob": "a3eb0f69db23be0e835abec913ba980749c06288"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java": {
+      "bytes": 35661,
+      "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+      "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java": {
+      "bytes": 961,
+      "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+      "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java": {
+      "bytes": 3740,
+      "sha256": "de1fe73c59d2374c101dfa0c89ecb85ac362e894d4e8f21072259e4922afb024",
+      "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java": {
+      "bytes": 828,
+      "sha256": "413aae43b270d17a71a311f42c75d1aad496a5c11538dec336e4e5f4b89a962a",
+      "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java": {
+      "bytes": 1256,
+      "sha256": "2e3a1ccf69ea7ed0ed8f29c62a539b66ddffd2d3d81aa00400d12824c2191df1",
+      "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java": {
+      "bytes": 1208,
+      "sha256": "4f67fd562994cb23db85ce6a0068283d8d3725648aed268653e092102372ef42",
+      "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java": {
+      "bytes": 1224,
+      "sha256": "e7695eb268dce6fbd0006cf9d676c88dfb08ca8b9608058cf3e689f746ac8b99",
+      "git_blob": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java": {
+      "bytes": 944,
+      "sha256": "24afbe5a6d0d595eebff3de56b2c534b938177ffba89d0a9234ed838e9a8f39c",
+      "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+    },
+    "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json": {
+      "bytes": 515,
+      "sha256": "c24c6fcb70e863603b1edfd42106d195a54754a0dc3b0a8dc936406e59b117d9",
+      "git_blob": "7a85d43f11c7764df1ce7928853642e9e7525246"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java": {
+      "bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+      "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    }
+  },
+  "fresh_exact_source_directory_bindings": [
+    {
+      "path": ".github/workflows",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/.github/workflows?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "selected": [
+        {
+          "path": ".github/workflows/modern-world.yml",
+          "type": "file",
+          "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+          "size": 14277
+        },
+        {
+          "path": ".github/workflows/powers.yml",
+          "type": "file",
+          "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+          "size": 12714
+        },
+        {
+          "path": ".github/workflows/phase6-native-async-readiness-observation.yml",
+          "type": "file",
+          "sha": "b4ebbb4fcbd658996ecc7475de16a2426f205538",
+          "size": 7546
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 23346,
+        "sha256": "80d833d2e3336a77c843808ec0a0f7b55ba1cc9a592fae885982a49dbb207b4d",
+        "git_blob": "2bc5852ef4787f9e2f602cc6df9e6aaebf2dc6e3"
+      }
+    },
+    {
+      "path": "addon",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "selected": [
+        {
+          "path": "addon/build.gradle",
+          "type": "file",
+          "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+          "size": 71260
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 11222,
+        "sha256": "a86dbbd4893f307b6d1daaeaea5a88e5e2f661ad4a8d8f17696d9d3fa3953a3b",
+        "git_blob": "6c784d076f1ae95b30e4cc4bbbdaad16951b486f"
+      }
+    },
+    {
+      "path": "tools",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/tools?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "selected": [
+        {
+          "path": "tools/fetch_addon_dependencies.py",
+          "type": "file",
+          "sha": "33684b91aefb377c85268b5c0960a96a8ef04549",
+          "size": 3247
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 103083,
+        "sha256": "6c4a70387cd83ba8e6dca6165922412a0e3ea3668e84592617aa652f0e180e8e",
+        "git_blob": "970068b96d379ef7db25cd063a77889310163f38"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "selected": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+          "type": "file",
+          "sha": "803a89f0ccf33341666dafa799b0b8ef805581c7",
+          "size": 10880
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+          "type": "file",
+          "sha": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e",
+          "size": 16120
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+          "type": "file",
+          "sha": "59d7a30842d3322d06ce0ea763815a80081d99d2",
+          "size": 35661
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+          "type": "file",
+          "sha": "76945f869378d096109fae6f1a0b21c89fe42b10",
+          "size": 30661
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 346020,
+        "sha256": "adb9c8b1184971d4ada8e3ac8da9eba4f2dae93c90695a08d92d60ae0a10bf2f",
+        "git_blob": "b3bdb8a78e25e9619a1d6b414b7a0f888208fdba"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/resources/META-INF?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "selected": [
+        {
+          "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+          "type": "file",
+          "sha": "a3eb0f69db23be0e835abec913ba980749c06288",
+          "size": 1107
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 1264,
+        "sha256": "03867363ac2c3da17633b5b2940125f270488287acf28965dbc49bbe6ee21b78",
+        "git_blob": "679352db79992c36ce987b6cfe6a9ab1bd162ec4"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test/mixin?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "selected": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+          "type": "file",
+          "sha": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3",
+          "size": 961
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+          "type": "file",
+          "sha": "83fedfaf89216647143e41d13b3dd7f277d553a1",
+          "size": 3740
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+          "type": "file",
+          "sha": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7",
+          "size": 828
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+          "type": "file",
+          "sha": "a44a90c6169682fe1cfcb3d2e52e393c18072497",
+          "size": 1256
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+          "type": "file",
+          "sha": "a47148f4ed632f888073a31084cc15a34b665c95",
+          "size": 1208
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+          "type": "file",
+          "sha": "e8ce4f374cd2afb03b6482ab4ffb16cc419f3071",
+          "size": 1224
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+          "type": "file",
+          "sha": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e",
+          "size": 944
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 26974,
+        "sha256": "a862367e4dfde383bb38a52e0712ab96ff8e24b077662824cc326bd4ed36942a",
+        "git_blob": "e00bd57f52be2f379c439471e2035b658ebc1a2c"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/resources?ref=d21626fbcd48edea0596330955e480b6d56af0f5",
+      "selected": [
+        {
+          "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+          "type": "file",
+          "sha": "7a85d43f11c7764df1ce7928853642e9e7525246",
+          "size": 515
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 14287,
+        "sha256": "50cf8a9db4870718c6c4a5cbb2b6d136a734596c4bdcae2e0536970b540c2f17",
+        "git_blob": "342b9c28658fca9e7772b870be0ce84757e23b04"
+      }
+    }
+  ],
+  "directory_binding_scope": "Selected actual API rows were checked against complete fixed source pins. response_identity values are audit identities of the observed response text; this receipt does not represent those entire responses as separately uploaded blobs.",
+  "independent_selector_receipt": {
+    "size_bytes": 33169,
+    "sha256": "ef0792b190af0e9eac5e53b56d31eb87ce06dc02f7a2b50082f2f5bd60aa3fb3",
+    "git_blob": "85480ad19d9a0b71c51cc47a25e104a9c39b0e3f"
+  },
+  "selected_original_paths": [
+    {
+      "name": "full-native.xml",
+      "output": "original-full-native.xml.gz",
+      "limit": 8388608,
+      "role": "original_full_profile_native_report",
+      "content_kind": "utf8_xml"
+    },
+    {
+      "name": "source.json",
+      "output": "original-source.json.gz",
+      "limit": 8388608,
+      "role": "original_collector_source_record",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-landmark-async-readiness.json",
+      "output": "original-full-landmark-async-readiness.json.gz",
+      "limit": 32768,
+      "role": "original_full_profile_landmark_async_readiness",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-cold_signal-async-readiness.json",
+      "output": "original-full-cold_signal-async-readiness.json.gz",
+      "limit": 32768,
+      "role": "original_full_profile_cold_signal_async_readiness",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-landmark-failure-observation.json",
+      "output": "original-full-landmark-failure-observation.json.gz",
+      "limit": 131072,
+      "role": "original_full_profile_landmark_failure_observation",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society.xml",
+      "output": "original-without-society.xml.gz",
+      "limit": 8388608,
+      "role": "original_society_absence_native_report",
+      "content_kind": "utf8_xml"
+    },
+    {
+      "name": "without-society-landmark-async-readiness.json",
+      "output": "original-without-society-landmark-async-readiness.json.gz",
+      "limit": 32768,
+      "role": "original_absence_profile_landmark_async_readiness",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society-cold_signal-async-readiness.json",
+      "output": "original-without-society-cold_signal-async-readiness.json.gz",
+      "limit": 32768,
+      "role": "original_absence_profile_cold_signal_async_readiness",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society-landmark-failure-observation.json",
+      "output": "original-without-society-landmark-failure-observation.json.gz",
+      "limit": 131072,
+      "role": "original_absence_profile_landmark_failure_observation",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-terrain-cost.json",
+      "output": "original-full-terrain-cost.json.gz",
+      "limit": 8388608,
+      "role": "original_full_profile_terrain_cost",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-coarse-survey-cost.json",
+      "output": "original-full-coarse-survey-cost.json.gz",
+      "limit": 8388608,
+      "role": "original_full_profile_coarse_survey_cost",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society-terrain-cost.json",
+      "output": "original-without-society-terrain-cost.json.gz",
+      "limit": 8388608,
+      "role": "original_absence_profile_terrain_cost",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "without-society-coarse-survey-cost.json",
+      "output": "original-without-society-coarse-survey-cost.json.gz",
+      "limit": 8388608,
+      "role": "original_absence_profile_coarse_survey_cost",
+      "content_kind": "utf8_json"
+    },
+    {
+      "name": "full-weapon-funds-observations.log",
+      "output": "original-full-weapon-funds-observations.log.gz",
+      "limit": 262144,
+      "role": "original_full_profile_bounded_funds_observations",
+      "content_kind": "utf8_text"
+    },
+    {
+      "name": "without-society-weapon-funds-observations.log",
+      "output": "original-without-society-weapon-funds-observations.log.gz",
+      "limit": 262144,
+      "role": "original_absence_profile_bounded_funds_observations",
+      "content_kind": "utf8_text"
+    },
+    {
+      "name": "weapon-funds-retention.json",
+      "output": "original-weapon-funds-retention.json.gz",
+      "limit": 1048576,
+      "role": "original_collector_retention_record",
+      "content_kind": "utf8_json"
+    }
+  ],
+  "limits": [
+    "The six actual terminal step statuses are independently enforced before the one artifact request. Step6 failure does not establish native execution or any case/file existence.",
+    "All member presence is determined from the actual complete archive manifest; the producer also lists all unselected regular members.",
+    "Whole selected original bytes are losslessly gzipped; role labels are not content validation. Native JSON/XML is not replayed or converted.",
+    "No job log, artifact, native dependency, JVM, verifier, collector, ref or native task was requested by this preparation."
+  ]
+}

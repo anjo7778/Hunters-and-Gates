@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "independent_modern_passive_actual_call_abi_retention_peer",
+  "decision": "CLEAR within static source/primary-text/call/retention scope",
+  "base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "manifest": {
+    "size_bytes": 8217,
+    "sha256": "0679ab48a39987b3a22e9f323f114389cc47beae780b5513445142dbd90234d8",
+    "git_blob": "d3f6f44f6472a65b88c654c888c4f574d7062c2f"
+  },
+  "source_map": {
+    "size_bytes": 2759,
+    "sha256": "2ac114aab0ffafd6c990fc0ffe20f49e0cb55bf110eb78aff5bf677fcc4404eb",
+    "git_blob": "c78c3614329be73f4fa80ae041dd217a09ea0ae2"
+  },
+  "helper": {
+    "size_bytes": 35661,
+    "sha256": "040f0b8e3c6fd6000aa31a1ead24738e682c2569189554e31c92efd86b15d8ae",
+    "git_blob": "59d7a30842d3322d06ce0ea763815a80081d99d2"
+  },
+  "full_patch": {
+    "size_bytes": 59181,
+    "sha256": "33bfe8ab484190b1f8bcf880ced1d42e5270575d078e1fc2e113621ff4717650",
+    "git_blob": "4c9cd40a3b4bd2380c21ad3e3e8d20609edd2045"
+  },
+  "indexed": {
+    "size_bytes": 60362,
+    "sha256": "cb36392a12d65c6c24d8697b08fbbaa27ee4e70e58d0c5cd61f4d697c3492679",
+    "git_blob": "8927ba95120309d0c01c3f583c6249bb6f47a7d6"
+  },
+  "helper_only_delta": {
+    "size_bytes": 1813,
+    "sha256": "b3d9291958c71b214a9c1d9142e22cec8d224963c794d8bc972d89aebb742b4e",
+    "git_blob": "f03c31261bf8dd3b79b0b24e06c03a2a97c20715"
+  },
+  "independent_checker": {
+    "size_bytes": 10323,
+    "sha256": "2de50dc26a3e9911f8d471c6f34b103852274a9bf52cc83c8488a4c304de73bd",
+    "git_blob": "c96cd6657bf5ba5068dfaadb0486a30a51c3ece6"
+  },
+  "independent_proof": {
+    "size_bytes": 86492,
+    "sha256": "3e085d62946c9de12b07246c4877da29c11791183a1d7eb36375c9af75a064a6",
+    "git_blob": "15be224a4f4d68e1ba6417acd24ba039d8434c77"
+  },
+  "complementary_client_peer": "5f4930850ee372d1f001efbf0d7e30615188c2e3",
+  "preservation": {
+    "source_files": 12,
+    "replaced_test_files": 3,
+    "added_test_files": 9,
+    "indexed_spans": 22,
+    "unified_hunks": 17,
+    "full_forward_reverse_exact": true,
+    "final_five_catch_delta_exact": true,
+    "other_eleven_files_unchanged": true,
+    "scope": "Three existing files change only by the enumerated observer bridges/TOML registration. Every complete file was fetched, rehashed and reconstructed both ways; no production/client/build/workflow edit is part of this source map."
+  },
+  "actual_call_findings": [
+    "Seven whole-method wrappers and two original-operation wrappers each invoke their original exactly once with unchanged receiver/argument order, return the same value/future, and observe in finally. Original exceptions propagate; observer exceptions are caught. No cancellation or CallbackInfoReturnable mutation exists.",
+    "IOWorker.isOldChunkAround has one getOrCreateOldDataForRegion(...).join() instruction expression inside its existing nested region loop. The proposed join wrapper forwards every evaluated call once, without adding or moving joins. The separate scanChunk(...).join() inside createOldDataForRegion is untouched. Actual returned region/scan/load futures are only inspected for completion state; no future payload, callback, completion, cancel or new request is introduced.",
+    "The entity-load hook forwards the original processPendingLoads Long2ObjectMap.put and observes the actual supplied LOADED state and normal-return bit. Source declares that interface receiver; exact transformed invocation ABI and require/allow matching remain a hosted Mixin gate.",
+    "ChunkMap.prepareEntityTickingChunk returns the original existing radius-two FULL-range future unchanged. Holder.getPos is the held argument's existing direct field getter, not a new chunk readiness query. The noncancellable NativeLandmarkChunks.ready RETURN hook reads the original Boolean only.",
+    "The cold-signal OR evaluates the same original first operand once; the second original query still occurs only under the original short-circuit. The ticket bridge returns the already evaluated original string. Existing 2400/2301/2300 landmark and 6000/4000 signal bounds, cold setup, forced ticket, native clocks, assertions and cleanup remain unchanged."
+  ],
+  "scope_and_lifecycle": [
+    "Opt-in is game-test-only huntersgates.nativeAsyncReadinessObservation. The plugin rejects all mixins when false; arm then returns null, and new fixture bridges return originals or do nothing.",
+    "At most two active scopes are tied to exact held ServerLevel, fixture kind/chunk and owner thread. Existing workers/entity manager/storage are read through pinned field routes; no creating lookup, queue drain, ticket manipulation or off-thread world request is added.",
+    "Old-call ThreadLocal contexts mask nested unmatched calls and restore the previous context in finally. Closed scopes are removed under the registry lock; all held world/helper/manager/storage/future/worker/caller references are cleared. An already outstanding native wrapper may keep its closed lightweight context until its own finally; no foreign-thread ThreadLocal clearing is claimed.",
+    "The added GameTestListener is a lifecycle observer at pass/fail/rerun, not a future/completion callback. Explicit fixture cleanup closes the observer before original cleanup, and repeated finish is idempotent. The wording no callbacks is interpreted as no added future completion callbacks.",
+    "The final five-catch refinement adds only shared observer error counting before the existing return-null or context restoration. It fixes previously silent setup failures without changing native control flow. Shared error counts are diagnostic, not a guaranteed complete trace under process death or unrecoverable allocation failure."
+  ],
+  "retention_and_interpretation": [
+    "Two held workers per scope and eight current/latest future keys per actual owner/caller/kind. New keys beyond the fixed array are omitted with counters; replacement while an original join is active is also refused and counted. The omission counter is not solely a count of distinct new keys in that latter case.",
+    "Current state/time/coordinate fields refer to the retained current future. first_return_on_key and join counters accumulate on the key across replacements. First observed completion is a sampled fact, not the exact completion instant or a guarantee of normal payload success.",
+    "SCAN observations are same-held-worker activity and deliberately do not assert membership in a particular region request. A mailbox run entry/exit, outstanding runner stack, queue size or scheduled bit is shared activity, not proof of a dependency, stalled task or lost work.",
+    "At terminal snapshot, at most one 12-frame thread-info request is made per observed latest active held worker. No per-tick stack or output sampling is added. Overlap and unavailable stack/thread state remain explicit.",
+    "The JSON is retained whole or refused above 32768 UTF-8 bytes or a 512-character line, with an unavailable marker. Eight-key/two-worker retention remains fixed; file or log output can still be absent after a hard stop or write failure. No incomplete trace is promoted to absence of native work."
+  ],
+  "primary_evidence": {
+    "api_binding": {
+      "size_bytes": 42423,
+      "sha256": "d2b2d1c99ae6c2264a9b2381a85226f5af6f3ebc1d073e3eed89e9a93a860ab1",
+      "git_blob": "8b003f47e57b1682ce0cf0a9dfc527d042e6221b"
+    },
+    "historical_member_map": {
+      "size_bytes": 26543,
+      "sha256": "582cbc58f7efc72edba0a61158db4c011bdcef29ec5fbfa99edfee0ed0f4ba4f",
+      "git_blob": "49d5bd04447bb45ca6b6dc24b0b3b4acf32f2513"
+    },
+    "current_member_map": {
+      "size_bytes": 9302,
+      "sha256": "0680b1da7cdd50addb654615615f8b436fd0b0d54f53a2080451826eb7d398cf",
+      "git_blob": "73639ab3ecc2c337bfc7eb56a8cd8be19422b40d"
+    },
+    "complete_primary_sources_independently_rehashed": 11,
+    "exact_literal_spans_checked": 24,
+    "additional_lifecycle_source": {
+      "git_blob": "53fd80e72a8f371c56a5a0aeaec2a33f4fa02a32",
+      "scope": "GameTestInfo public listener registration and existing lifecycle dispatch read directly."
+    },
+    "production_readiness_source": {
+      "git_blob": "4c60973e20236762a46971b275fe17c2f550739c",
+      "scope": "Complete production readiness body rehashed; no modification."
+    },
+    "current_only_member": "ChunkStorage 377670f9c5ac99164397e5dc8c07c38c6afb2f1e is contemporary regenerated source, with no historical member or installed-class equivalence claim.",
+    "limitations": "The other selected API bodies individually match historical size/SHA identities. Neither the old whole archive nor exact installed/transformed runtime class equivalence is established. Source descriptors/field routes and existing MixinExtras source conventions support review; hosted compilation and Mixin application remain the actual gate."
+  },
+  "runtime_scope": {
+    "java": false,
+    "mixin_application": false,
+    "native_gameplay": false,
+    "accepted_log_simulation": false,
+    "original_endpoint_requests": 0,
+    "refs_or_launch": false,
+    "performance_equivalence_claimed": false
+  },
+  "next": "Root may proceed to the separate complete original-job wrapper and full candidate-tree review. This receipt does not grant native qualification or explain the prior failures without actual diagnostic output."
+}

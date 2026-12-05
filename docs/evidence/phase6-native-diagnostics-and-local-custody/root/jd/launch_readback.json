@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "at_utc": "2026-12-05 04:22:53 UTC",
+  "branch": "diagnostic/phase6-journey-movement-chunk-observation-20261205",
+  "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+  "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "fresh_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "atomic_create": {
+    "branch": "diagnostic/phase6-journey-movement-chunk-observation-20261205"
+  },
+  "actual_ref_readback": {
+    "ref": "refs/heads/diagnostic/phase6-journey-movement-chunk-observation-20261205",
+    "node_id": "REF_kwDOWB8r6NoASHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtam91cm5leS1tb3ZlbWVudC1jaHVuay1vYnNlcnZhdGlvbi0yMDI2MTIwNQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-journey-movement-chunk-observation-20261205",
+    "object": {
+      "sha": "286959d27d47b25adcb912190cd5af2ab163de9c",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/286959d27d47b25adcb912190cd5af2ab163de9c"
+    }
+  },
+  "exact": true,
+  "intent": "9bec2ccc002c0506ec6dff85f4bca16522e28b91"
+}

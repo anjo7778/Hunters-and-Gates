@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "original_modern_async_log_request_failure_permanently_consumed",
+  "job_id": 145542068938,
+  "run_id": 47478037348,
+  "original_requests": 1,
+  "no_retry": true,
+  "no_alternate_original": true,
+  "consumed": "54b8dae60e8447f53f9fb7aaf2dfab7b48379c2e",
+  "terminal": "6f3f9537675bdd9c926bf7867cfc56ff1578f8b5",
+  "response": {
+    "content": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+  },
+  "original_body_saved": false,
+  "original_body_available_for_analysis": false
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "complete_original_windows_pickup_custody_log_custody",
+  "owner": "/root",
+  "job_id": 145530756323,
+  "run_id": 47474538555,
+  "attempt": 1,
+  "commit": "379136595719dfe7a8f5618135f852f9fe4f321e",
+  "tree": "61d805185feddaf55d2967045067ee837c5722a0",
+  "terminal": "01342eeb793c907720561d4682191751c7a7d47b",
+  "request_intent": "21894e44514c5f1296dbb28bf63f90471ab8cfcd",
+  "budget_consumed": "621895aaa79857d4127a83a9378f54418f515931",
+  "original": {
+    "size_bytes": 612098,
+    "sha256": "724e10af851a52ed1109ecb2d2b1f5349b844a5583b4ae298a74e552eb113f00",
+    "git_blob": "b6dc41fd02a900d42b12476de004ecdc26fe2beb"
+  },
+  "full_utf8_git_readback_exact": true,
+  "bom_and_line_endings_preserved": true,
+  "analysis_performed_before_full_readback": false,
+  "requests": 1,
+  "maximum": 1,
+  "no_retry": true
+}

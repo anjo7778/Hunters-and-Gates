@@ -1,0 +1,521 @@
+{
+  "schema": 1,
+  "kind": "independent_journey286_original_reader_static_peer_proof",
+  "passed": true,
+  "checks": 973,
+  "files": [
+    {
+      "kind": "producer",
+      "before": {
+        "size_bytes": 28256,
+        "sha256": "09f7b10dc43d3afdb24f5b07592199b5e95b4f1ed7f12e7354e7e0054af828b0",
+        "git_blob": "03390d1c94535eb47f521b6c2435fa82a5ee797f"
+      },
+      "after": {
+        "size_bytes": 28892,
+        "sha256": "6a44131f67aa8b70d4dd8896adf78960673c75a5904a6040697ee9c8e1d2995a",
+        "git_blob": "664dd8e89578aed3ddc2db70605c567f5f456da3"
+      },
+      "indexed_groups": 16,
+      "indexed_spans": 17,
+      "whole_forward": true,
+      "whole_reverse": true
+    },
+    {
+      "kind": "decoder",
+      "before": {
+        "size_bytes": 29382,
+        "sha256": "5e0ecd26135992ddec3f6ec6668f9558abf03d593d8e471484024f865d6f28e3",
+        "git_blob": "623451dac831271e9cfae4d13780ba4b804beae2"
+      },
+      "after": {
+        "size_bytes": 30382,
+        "sha256": "e465639af48ffa345e5dddf21dc053bf73b9582e816aab263c30544d21c8904f",
+        "git_blob": "69d6530cba77a84ca5b676af1a0f1d20f46366f0"
+      },
+      "indexed_groups": 12,
+      "indexed_spans": 18,
+      "whole_forward": true,
+      "whole_reverse": true
+    },
+    {
+      "kind": "workflow",
+      "before": {
+        "size_bytes": 36503,
+        "sha256": "c0cdc9471c4e2ae42eadfaa95bf56e053147164a1c70080f5ebe0e63fb8ad01b",
+        "git_blob": "24fe404cecd840b11add4085c49aeb57413742e7"
+      },
+      "after": {
+        "size_bytes": 37161,
+        "sha256": "e847508e183d919f28a211177eceb94e64d202f009cc57befb4e0ac6ceafe211",
+        "git_blob": "48cbcf3410e9686365fd71986a66728c17f0694f"
+      },
+      "indexed_groups": 10,
+      "indexed_spans": 10,
+      "whole_forward": true,
+      "whole_reverse": true
+    }
+  ],
+  "total_indexed_spans": 45,
+  "unchanged_python_definitions": [
+    {
+      "name": "InspectionError",
+      "identity": {
+        "size_bytes": 44,
+        "sha256": "731d8bd0e673530081e543baf8c2ec046cb0ebca36cf87781fbe5d19c9d05dc3",
+        "git_blob": "b53b3b20b778ef158db4955dcdbb30e2768509c4"
+      }
+    },
+    {
+      "name": "require",
+      "identity": {
+        "size_bytes": 94,
+        "sha256": "89e6b887ee6bb74f9d3215f6318303523575661a6e50a4e6c429250d2380144e",
+        "git_blob": "f257ec41d986ca0acc15cccb19aa46d2c3b44068"
+      }
+    },
+    {
+      "name": "unique",
+      "identity": {
+        "size_bytes": 167,
+        "sha256": "c7e1439e231b09b51214524bf15c3765924ff424d2c32e5eb2240bc511adc00f",
+        "git_blob": "f2cfafda4af86c73449ec94bbfb5c4dec6c2f366"
+      }
+    },
+    {
+      "name": "invalid_constant",
+      "identity": {
+        "size_bytes": 78,
+        "sha256": "e9a7efe725abe33a92e8c83ab07e49f7263dbaa42cb6f2f915cc49233c841e8d",
+        "git_blob": "cc500a798de163d69935c907d0e913236e3df650"
+      }
+    },
+    {
+      "name": "decode",
+      "identity": {
+        "size_bytes": 103,
+        "sha256": "fff8814fd8c57536ca7a6bfe150a280ed18f1e58b9f43d7bce21d8402af13894",
+        "git_blob": "6b7b7ff58b34802f76593067b4a6c927b0c1beba"
+      }
+    },
+    {
+      "name": "identity",
+      "identity": {
+        "size_bytes": 192,
+        "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+        "git_blob": "9329ec6bcd5f4c919d5ca44b4f61845d0c497b59"
+      }
+    },
+    {
+      "name": "write_json",
+      "identity": {
+        "size_bytes": 151,
+        "sha256": "946a1d03eda0f4761a2d54c82563f838553bd1dacec167cd4d881bf8b5ae6ec2",
+        "git_blob": "0f317df2132345d6c8a7a0a10ecd0873d0c11278"
+      }
+    },
+    {
+      "name": "read_bounded",
+      "identity": {
+        "size_bytes": 290,
+        "sha256": "b439287986ad4dbcd9ed2089b9c69722ab086ecac30d14025df86f5f52e146f2",
+        "git_blob": "e954c926fdc672fcf487198eb3bc14ed2e04d700"
+      }
+    },
+    {
+      "name": "NoRedirect",
+      "identity": {
+        "size_bytes": 151,
+        "sha256": "835cf64adeb8d67df17c932913744d41fea40b27172398ba50742d96ba14a088",
+        "git_blob": "cd2dd8449c4b4926975ec4b6d6d9e5581c23fd70"
+      }
+    },
+    {
+      "name": "api",
+      "identity": {
+        "size_bytes": 516,
+        "sha256": "ebe7724e5910a4381f0b0ca85240f121ce426c777d656c458d77b0673a7e8f68",
+        "git_blob": "97c6d580a1dbbab1f33a43013bb69f05bb71e0b3"
+      }
+    },
+    {
+      "name": "git",
+      "identity": {
+        "size_bytes": 160,
+        "sha256": "2eedda4e6c8897f1678fb27ace630361d5a5226e7a9a2edbaa39f0c6c18f7ea8",
+        "git_blob": "d0da3097a9c467334551e8e26ba4ca772203ed7c"
+      }
+    },
+    {
+      "name": "source_proof",
+      "identity": {
+        "size_bytes": 636,
+        "sha256": "83bb9790827a61b0af75355b74306b6f67d4ee2882520ef78313ec07775d3c7e",
+        "git_blob": "76aa8b982fbb334135823700faf1ae6f8c08984b"
+      }
+    },
+    {
+      "name": "download_original",
+      "identity": {
+        "size_bytes": 2131,
+        "sha256": "3566643180e4423c0df85fa8a11f03bfc4cb34d8330c661e2fa65ecdd4ff0c15",
+        "git_blob": "f3d5a039efdbb6b79e40ac51ebe8984e3238a844"
+      }
+    },
+    {
+      "name": "inspect_zip",
+      "identity": {
+        "size_bytes": 1978,
+        "sha256": "f616c8b5d805c938f9baa800ff5cad40401aa086f41140f743241e696cc52e90",
+        "git_blob": "3a15d67c050a997cab853df9717fa762d249f9df"
+      }
+    },
+    {
+      "name": "check_originals",
+      "identity": {
+        "size_bytes": 304,
+        "sha256": "e2d633b167f6ffc7e3110334af402c2908424650f05f4a6379ae7dbfdc04313d",
+        "git_blob": "97c9828467cbd514ae85d9ec272ee53620e01e00"
+      }
+    },
+    {
+      "name": "capture_binding",
+      "identity": {
+        "size_bytes": 2009,
+        "sha256": "3daafa990b4a06ae4306a282df754971d4a8e0cebfbd3f0d6cc8d0d7692673d1",
+        "git_blob": "b362dd56b2e4145600fbe03a8524eaef223b8fc3"
+      }
+    },
+    {
+      "name": "export_frames",
+      "identity": {
+        "size_bytes": 1155,
+        "sha256": "6006da5827da91cc800f749e0f211ca6bc4504dacc732370341154d56470ca3e",
+        "git_blob": "0b82a5889e387425959c7485da193d8edaa34a90"
+      }
+    }
+  ],
+  "unchanged_javascript_helpers": [
+    {
+      "name": "need",
+      "identity": {
+        "size_bytes": 34,
+        "sha256": "aa4fee999b846863448df44d05976cf3e3fe6a24f362b37bb255381ea4a9ca84",
+        "git_blob": "9cc54c85ee0e0679c8a4cff9ff94091c939c715f"
+      }
+    },
+    {
+      "name": "obj",
+      "identity": {
+        "size_bytes": 73,
+        "sha256": "b42b551c76e17abd99d21f3d418583404594a4d14ea753de31888707120e467c",
+        "git_blob": "b7f788d322360fd53764bdf4a349d4932d49c8ad"
+      }
+    },
+    {
+      "name": "keys",
+      "identity": {
+        "size_bytes": 172,
+        "sha256": "be4358a19d7a7b81b6c42c370978e0be79b02b6cb9aab833768dc450fd05b995",
+        "git_blob": "231597d772a3b4400dc949f3894f02e3664b9ca7"
+      }
+    },
+    {
+      "name": "int",
+      "identity": {
+        "size_bytes": 75,
+        "sha256": "10f5216b2fcdc32691858ba462faf7adf7e5d6141935de41212a89c973b35314",
+        "git_blob": "788a2c61bfc2ce6fdd9f5303e3c19d9f89ac7efc"
+      }
+    },
+    {
+      "name": "same",
+      "identity": {
+        "size_bytes": 329,
+        "sha256": "04fd56923dbde4361bcf6fcccc5aae546333a124ba59cd80f85f9ecf62ee8cf4",
+        "git_blob": "e0a08e2a8d7c6a0d57bf0f4a428a1a737cb2de71"
+      }
+    },
+    {
+      "name": "checkId",
+      "identity": {
+        "size_bytes": 168,
+        "sha256": "cd662d8849ced42fddbf5a1cc6bcf31078fade141238c3c6f8d98dcea05ff5f0",
+        "git_blob": "755c66cbe86a219eddd1150c2aed29db87ec604f"
+      }
+    },
+    {
+      "name": "rawFrame",
+      "identity": {
+        "size_bytes": 297,
+        "sha256": "931d965aef925d2e0f95d47eb690eacf8064fcc5d19a1f628bb653f9522a1607",
+        "git_blob": "d2f55a366dc5cd3c7bb32a6c6ac2aed45c5396ea"
+      }
+    },
+    {
+      "name": "pngFacts",
+      "identity": {
+        "size_bytes": 324,
+        "sha256": "69158ee8f6fdc1703169d273600acdfea84f3797315bced2502a28bf6eb44def",
+        "git_blob": "d61c645eb2f0c68d50b8d624fcc8d7bc2bd1cf77"
+      }
+    },
+    {
+      "name": "validateExpected",
+      "identity": {
+        "size_bytes": 474,
+        "sha256": "6637dbd6a5ddef08ce5df43a65ef5a1b6ddc3f21e5164a7a0b77fe962f8ce2ea",
+        "git_blob": "477273a47755a888abd2739a94445fd3307b8356"
+      }
+    },
+    {
+      "name": "reportBytesFromFrame",
+      "identity": {
+        "size_bytes": 379,
+        "sha256": "8234209f9bbe5f228fc70296b3229208c598bb7df6f7de89ed1bc2b8c10af5d7",
+        "git_blob": "0c21717ac93e67b9454da03869f9bcc10b47a2fe"
+      }
+    },
+    {
+      "name": "replayCaptureBinding",
+      "identity": {
+        "size_bytes": 2175,
+        "sha256": "ec55500dcecf1fcb05ec942bb1d05fa6df0f58932dc8daecedb07b9f633510ba",
+        "git_blob": "91eaaa6a904dfec230b3a94a20fe20aa50dce083"
+      }
+    }
+  ],
+  "whole_strict_framing": {
+    "size_bytes": 3449,
+    "sha256": "e4d63bfd536957c3d7ec00f55582b3a612ed8b61ce5acad4c228ac5e47e0aecc",
+    "git_blob": "f5f0e7c5f22a9296ae4a3b7aa9e2b7f5b4491334"
+  },
+  "source_binding": {
+    "size_bytes": 8116,
+    "sha256": "6d4e8a0a723cbd5d4d59d3cc9d3bacd935698b3ace7bf95d64e3e012c15db934",
+    "git_blob": "1d2a075ecda46f1aac00fa2e8504bdf39d7eb807"
+  },
+  "actual_source_checks": [
+    {
+      "key": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/286959d27d47b25adcb912190cd5af2ab163de9c",
+      "actual": {
+        "commit": "286959d27d47b25adcb912190cd5af2ab163de9c",
+        "tree": "6315a25ab697cc6a78342d46e3ac91d97c30f6cd",
+        "ordered_parents": [
+          "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+        ]
+      },
+      "response_identity": {
+        "size_bytes": 1221,
+        "sha256": "9a06d35fc20e0bb75850c625e763fd9f01e45299517ba5b3e26a67fdd7f904ae",
+        "git_blob": "d5fd7f482900953aebcb5a73f87576d22a3f4039"
+      }
+    },
+    {
+      "key": "addon/src/clientTest/java/com/huntersandgates/test/client",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/JourneyMovementChunkObservation.java",
+          "sha": "98e4ffb586fa52cd987bf8ef0c918957eeec6984",
+          "size": 33706,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+          "sha": "32691ce2c487a3d8863e2427fa7ea91bdb2c398a",
+          "size": 57019,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+          "sha": "9f45488951617244f11d0ed01b9bdb815af89581",
+          "size": 18713,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+          "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+          "size": 57072,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 108973,
+        "sha256": "c804d134a3833df4674a8e231ec96940ec6f19a144547ee463912e9978ce038a",
+        "git_blob": "4d83c9036e3f6c7b19d72ed4b503b0555f874aed"
+      }
+    },
+    {
+      "key": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/java/com/huntersandgates/test/client/mixin?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementPacketMixin.java",
+          "sha": "8921f0c7e015d27d747836f179f98815dfe116da",
+          "size": 1397,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementEntityMixin.java",
+          "sha": "9c718fc6d39fbd24c9424425a83d78b4e0d5ba69",
+          "size": 1336,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementLevelMixin.java",
+          "sha": "65f30a16bcf6f5fcc80e9c9680e3777954dee294",
+          "size": 1504,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementChunkCacheMixin.java",
+          "sha": "7425d6680dfe6ec7cf2cdb7e1f3507b6bddb44cb",
+          "size": 6532,
+          "type": "file"
+        },
+        {
+          "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/JourneyMovementMixinPlugin.java",
+          "sha": "d5b1f091577e4aabc40fbaf5f23a3ca89350d659",
+          "size": 1379,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 38070,
+        "sha256": "b7d7a8d7fd251d759259d98daccab9bc46df6aed9ce1b7b4340a344a3a074c4d",
+        "git_blob": "f7e2348c0cc88ea20385d73da200300b585cad07"
+      }
+    },
+    {
+      "key": "addon/src/clientTest/resources",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/resources?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/clientTest/resources/huntersgates.client_test.journey_movement_observation.mixins.json",
+          "sha": "82e0a5fe82d6b9d38091b5b1d04aefb65fe6548e",
+          "size": 418,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 11054,
+        "sha256": "b21f1d2f8ef75c7569b4513fbd407f2b5fe63c905010d876099cb60c17eca06b",
+        "git_blob": "a4888d6e7391c6419b67baecad31afdff32992bb"
+      }
+    },
+    {
+      "key": "addon/src/clientTest/resources/META-INF",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/clientTest/resources/META-INF?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+          "sha": "f314147760e6c2dace66646de329a5962b8b41d1",
+          "size": 976,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 1275,
+        "sha256": "220784cfac0181cbf9db952af959798d9ff184e8f4c858a38cecc75919e0ce68",
+        "git_blob": "222c759c567ea560e69eb234a3c540e98bafd824"
+      }
+    },
+    {
+      "key": ".github/workflows",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/.github/workflows?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": ".github/workflows/phase6-journey-movement-chunk-observation.yml",
+          "sha": "443934e26d808d38acad2ffee19af0c683856d68",
+          "size": 2327,
+          "type": "file"
+        },
+        {
+          "path": ".github/workflows/modern-world.yml",
+          "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+          "size": 14277,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 23346,
+        "sha256": "b5afbb46c59df5bef5983e4a0c498d1492b4942170da35de3724631d5cec536b",
+        "git_blob": "cdfb9a8da76655458c19f6a7c5609778a6abcacf"
+      }
+    },
+    {
+      "key": "tools",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/tools?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "tools/verify_modern_journeys.py",
+          "sha": "1f477cf9b994b527462edb7785f4c31883420d8d",
+          "size": 42972,
+          "type": "file"
+        },
+        {
+          "path": "tools/verify_modern_smoke.py",
+          "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+          "size": 15951,
+          "type": "file"
+        },
+        {
+          "path": "tools/verify_client_smoke.py",
+          "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+          "size": 154563,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 103083,
+        "sha256": "891b91ec632706c7a8dcb76704f4c62658b43ac8377e201b65a06a8b36c0a00f",
+        "git_blob": "ff73a7aae0b09907ea7e15a32a4e00760f683f98"
+      }
+    },
+    {
+      "key": "addon/src/main/java/com/huntersandgates/transport/vehicle",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/main/java/com/huntersandgates/transport/vehicle?ref=286959d27d47b25adcb912190cd5af2ab163de9c",
+      "selected": [
+        {
+          "path": "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+          "sha": "33be2c873a69e71acb3f0742ea6096b9e16545f8",
+          "size": 70719,
+          "type": "file"
+        }
+      ],
+      "response_identity": {
+        "size_bytes": 5423,
+        "sha256": "6e7a1bd190302bcf079fcf871228b28b5be2aa2de93263edad6ce03bfa844779",
+        "git_blob": "32f498eb27cba52fcd55b5b84fd88f403c0f53bb"
+      }
+    }
+  ],
+  "metadata_identity": {
+    "size_bytes": 1325,
+    "sha256": "aaed9272b722ae2a6ec89645381308f2c292ea5cd4a044c4441e21f63bf75d1e",
+    "git_blob": "5c5ecdc66f07f70235cf1e2eee44a3e15f576325"
+  },
+  "saved_terminal_identity": {
+    "size_bytes": 19713,
+    "sha256": "5bbf7a039859e882c0be22a446b6e275a67188edf0332d3f8219e3d024b398cc",
+    "git_blob": "fe8ab3ac7edcb92e3a794b262d6a1010a1196a0c"
+  },
+  "saved_original_log_custody": {
+    "size_bytes": 824,
+    "sha256": "f3badeea5173b08e227831032fcc1b8c1b4b2f816962157d165b5131b48a3b5c",
+    "git_blob": "756f35ea2874ead996d5bf79954f7a0461b4b842"
+  },
+  "seventeen_source_bodies_bytes": 480861,
+  "all_source_paths_freshly_checked": true,
+  "decoder_function_expression_syntax_only": true,
+  "decoder_factory_executed": false,
+  "original_requests": 0,
+  "limits": [
+    "Actual numbered step7/8 statuses are bound here from the saved terminal receipt. Current producer enforces run/job failure and retains original_steps; the decoder does not independently assert numbered step statuses.",
+    "Report/derived strict JSON refusal preserves verified whole bytes and leaves membership/value replay unavailable; no permissive parser or number rewriting is substituted.",
+    "The derived document is separate from raw original report bytes; the complete archive and optional exact watchdog remain authoritative originals.",
+    "No Python, JVM, native verifier, original endpoint, decoder factory or actual/synthetic hosted log was executed."
+  ]
+}

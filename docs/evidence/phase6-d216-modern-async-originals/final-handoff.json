@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "D216_original_artifact_reader_final_static_reviewed_handoff",
+  "status": "both_static_peers_clear_no_code_change",
+  "author_handoff": {
+    "size_bytes": 2334,
+    "sha256": "839705258107a961a3c0a0817ed3ebc83c0780bfe8ed5df04f4190a5a2a6b81a",
+    "git_blob": "bcdd905fdadc9c647e25fc141d8fe4524238c219"
+  },
+  "evidence_map": {
+    "size_bytes": 7246,
+    "sha256": "34d8f2d7ded6199779818407f30ea9498088abd0f3e8361f85f069b4c71f5003",
+    "git_blob": "ff9a30e315b86f2975838af846a1fed5a2e95bdc"
+  },
+  "final_contract": {
+    "size_bytes": 6635,
+    "sha256": "67b41b723f35b49c4c3ae6fe1208f8b698e01de5d73a528aa342a09564baac62",
+    "git_blob": "060990bfcb44d96f59faf1a060685ca6904e4ede"
+  },
+  "frozen": {
+    "producer": {
+      "size_bytes": 28802,
+      "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+      "git_blob": "b9986cad540290428010816872ecb997fa1be5d9"
+    },
+    "workflow": {
+      "size_bytes": 38160,
+      "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+      "git_blob": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+    },
+    "spec": {
+      "size_bytes": 2940,
+      "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+      "git_blob": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+    },
+    "decoder": {
+      "size_bytes": 25618,
+      "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+      "git_blob": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+    }
+  },
+  "peers": {
+    "producer": {
+      "size_bytes": 5671,
+      "sha256": "c37636638eeb0d4cb19cd09f292392f28667c18b45ebd5c061cd81fabfa675d8",
+      "git_blob": "5bdc0ff14bce3878928c9810969339d08ad5798f"
+    },
+    "producer_proof": {
+      "size_bytes": 32636,
+      "sha256": "a68e59b3ccbcb93d090106f84c4d10352fdf5660842ee9dbd9774e3db5bf280b",
+      "git_blob": "140d9c68dae7e728d554f553a760a4241f586e24"
+    },
+    "producer_source_binding": {
+      "size_bytes": 15657,
+      "sha256": "62440c4f9323fc1b1eccc52073ee94e9d2c2450cab6a37549184cac62e2c5905",
+      "git_blob": "5beb04dc4abf67feaf9cdae4d9046b37b6f44cc7"
+    },
+    "decoder": {
+      "size_bytes": 9502,
+      "sha256": "effe57160b16342116cb82606808baf4379e96fff7bea1987a2460cc76218795",
+      "git_blob": "365bc1a7796df93c8505af436ff72cf51ed54517"
+    },
+    "decoder_proof": {
+      "size_bytes": 14723,
+      "sha256": "28c9e7bbdaaa1b2e7817fa27e51896ead916c2a71f73dd58e2208fce394894c8",
+      "git_blob": "34f99395cca9a239a7f511704c5d1a226ee20c0b"
+    },
+    "concrete_tree": null
+  },
+  "source": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "sole_parent": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "branch": "diagnostic/phase6-modern-async-originals-20261205",
+  "workflow_path": ".github/workflows/phase6-modern-async-originals.yml",
+  "ready": false,
+  "remaining_root_gates": [
+    "Fresh exact original metadata",
+    "Only ready:false to true spec/workflow fill",
+    "Actual complete candidate tree/sole-parent review",
+    "Consumed-before-one-artifact acquisition launch",
+    "Root's sole complete helper original log custody before reviewed decoding"
+  ],
+  "original_job_log_permanently_spent": true,
+  "original_archive_acquisitions_by_author": 0,
+  "no_native_or_cause_claim": true
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_current_origin_visit_source_peer",
+  "decision": "CLEAR",
+  "reviewer": "merge_client_acceptance",
+  "base_commit": "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c",
+  "base_source": "06401be5cef3dd683d76f5e42554ac73b7f3319e",
+  "candidate": {
+    "size_bytes": 150748,
+    "sha256": "aa31249a3556ec77ebf8da50fff9362ee5542622726beb7df7d99d3e859b5424",
+    "git_blob": "9c03297a85015a7ebb4d254cb79bd24179e1bca1"
+  },
+  "manifest": {
+    "size_bytes": 2642,
+    "sha256": "0412160365a1119cc7cf4aa2a4effbae52b7a70946e9df14d746ee6da27f2f02",
+    "git_blob": "af202c624cb39fa82db454e7c02a9421b103203a"
+  },
+  "source_map": {
+    "size_bytes": 549,
+    "sha256": "492f06188173e5dc74c75ac6cf0451fa7794a321e6d8e4fde0cada56134c4286",
+    "git_blob": "cc102dd8d81fa70e4102691aea147cfbac3b6795"
+  },
+  "derivation": {
+    "size_bytes": 14999,
+    "sha256": "2355721e893346d0d7a61579ea93f68c84b3eb93a99ce8c29a63dd66f685f7cf",
+    "git_blob": "4d50bb280841d2ef5b860d717d68c1e2086485b0"
+  },
+  "patch": {
+    "size_bytes": 17714,
+    "sha256": "ba944dcc5669b1b247cdbc006e52228a41bce92e7b3b821aef861cc244af3521",
+    "git_blob": "e35a16be491d068ca73464567b933669ae4efb81"
+  },
+  "checker": {
+    "size_bytes": 6034,
+    "sha256": "ff8038baa3ed1dc4093cb451c666ab4ffdf0b0e4004da7e959f59ea413c7c012",
+    "git_blob": "2a9bdab2f36fba4e2bc288db0f1c8092b2d0a9d6"
+  },
+  "proof": {
+    "size_bytes": 24578,
+    "sha256": "9743ec2f3d41d97d29434fc6f327ebb5c4cd1fed2a9908846a05dee8bac2383d",
+    "git_blob": "faa9ba9461ff5163e53ba63923a1347a719a0751"
+  },
+  "basis": [
+    "Complete frozen new source, all 14 indexed edits and all 12 unified hunks were independently read and reconstructed forward and reverse.",
+    "The full 3,987-byte original eligible-open fleet loop, full 76,424-byte rail/AIR/native-wait suffix and 16 complete protected definitions match the exact base bytes.",
+    "The entire inherited support/recovery/planner/path suffix is unchanged: this review's 5,623-byte selection includes its trailing LF, while the author's 5,622-byte convention excludes that LF. This is a selection-boundary difference, not a source difference.",
+    "The existing dbee episode and authorized proposal motivated this source scope; no runtime result is fabricated or replayed."
+  ],
+  "findings": [
+    {
+      "area": "Separate preparation from authority",
+      "result": "The existing full original eligibility loop remains byte-identical. Non-open candidates are collected separately and never appended to doors. They reproduce same origin/destination/route and stopped/native car/model/door/pose/platform/distance constraints, while a real nonpositive multiplier supplies closure. Neither a missing vehicle nor a false native open predicate alone establishes closure."
+    },
+    {
+      "area": "Actual actor and paid context",
+      "result": "Each scan holds the current LocalPlayer and ClientLevel references, paid ticket UUID, journey name, leg index, prior preparation sequence and exact expected door. The callback checks current context and its original thread before accepting. Existing sameRailDoor requires exact vehicle ID, car, model, native AABB and world target; all original paid-leg and authenticated server-riding predicates remain unchanged."
+    },
+    {
+      "area": "Closure versus readiness",
+      "result": "A real closed-visit witness no longer depends on already-held crouch and is not erased by safe same-goal horizontal recenter. Full support/context and the original pad bounds still govern readiness. Missing or invalid support resets the preparation; preserving the visit witness does not relax the support predicate."
+    },
+    {
+      "area": "Current visit and opening expiry",
+      "result": "After the complete fleet enumeration, reconciliation accepts the prepared exact door only if it appears in the current fully eligible doors or the separate current non-open scan. Actual loss of that current door/context expires preparation. Once a fully eligible opening has been observed, loss of that eligibility expires it. There is no persisted entitlement to a future rotation of the same native ID."
+    },
+    {
+      "area": "Entry authorization",
+      "result": "Only the original three-argument guide caller passes currentEligible=true. The separate non-open path always passes false; it can use the unchanged ordinary supported approach but cannot return release authorization. Release requires the actual current eligible opening, recorded closure, held support/crouch, original standing transition and unchanged actual <=1.8 m entry pad. Native incidental collision, local attachment and eventual authority admission remain runtime outcomes, not guaranteed by a false return value."
+    },
+    {
+      "area": "Callback lifetime and stale input",
+      "result": "The separate collector accepts only while collecting on its originating thread and current actor/world/ticket/leg context. It closes before reconciliation; late/wrong-thread callbacks are ignored. Existing failure cleanup closes any retained collector and clears it. Visit invalidation explicitly clears forward and jump; thus a recenter request made earlier in the same callback is stopped if that callback subsequently invalidates the visit. The inherited recenter return still prevents later branches from overriding valid recenter input."
+    },
+    {
+      "area": "Retained scope and observation",
+      "result": "Each per-callback scan retains only current and nearestClosed candidate slots. Extra reads inspect native non-open poses/resources/platform eligibility; no new world request, ticket, planner goal, clock, timer, packet, rider assignment, forced pose or acceptance change is introduced. Existing first-eight log/last-eight history bounds remain, with one explicit current_visit_opening_observed field and revised scope prose."
+    }
+  ],
+  "protected_semantics": [
+    "Original local-native-riding early branch and later server authority acknowledgement",
+    "Original nativeWait entry/residual/total and per-leg deadlines",
+    "Original rail input/floor/height and AIR behavior",
+    "Original support, recovery, planner, path segment and actual standing-release constraints",
+    "Original return-ferry 24-second native-clock pause and movement/reopen assertions",
+    "Original paid ticket, actor, car/model/door and native custody requirements"
+  ],
+  "limits": [
+    "Source-only clearance. No local JVM, compilation, installed Mixin/native callback execution, original log/ZIP acquisition, ref change or runtime acceptance occurred.",
+    "Current-visit validation is based on actual current callback observations; it is not an omniscient history of unobserved transitions.",
+    "Closed-stop resource/door/platform availability, callback timing, ordinary approach convergence and sufficient remaining dwell are not proved by this static review.",
+    "The new preparation path intentionally makes additional read-only pose/resource/platform queries for non-open candidates; their runtime cost and callback availability remain measured by the unchanged native qualification.",
+    "Successful client movement, native floor match, original delayed position packet and authoritative boarding still require actual execution under unchanged gates."
+  ],
+  "source_changes_requested": false,
+  "runtime_claim": false
+}

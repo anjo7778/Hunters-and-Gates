@@ -1,0 +1,47 @@
+# Independent concrete Windows local-collection tree peer
+
+**Verdict: CLEAR for complete Git composition and ordered-parent fidelity.** The actual candidate contains precisely the two independently reviewed source replacements and the complete original Windows-job wrapper. Native qualification remains pending.
+
+## Actual immutable candidate
+
+- Candidate commit: 4857e45f1824ae548264d21e647fef83b61490f2.
+- Candidate root tree: 4217e72e6bb8912ac2f15b48946360a34394d77a.
+- Exact sole ordered parent: 379136595719dfe7a8f5618135f852f9fe4f321e.
+- Parent root tree: 61d805185feddaf55d2967045067ee837c5722a0.
+- Fresh parent commit metadata confirms its own sole ordered parent 67576bde56cdad99d6653fc2a381e1e422b69bcf.
+- Full root plan: 206472f3afc3c6366c9a5184d5bd536c0bf2769f, 3,284,124 bytes, SHA256 4a47728e20cf5481a99f8ddce3bf18e4223ad39698b00213af3a347a8fd57af3.
+
+The complete plan and both fresh recursive Git API inventories were independently read. Neither recursive inventory was truncated. Every path/mode/type/blob tuple was compared with the full plan. Every directory, including the root, was independently rebuilt with Git tree encoding from actual leaf tuples and matched both the actual API directory identities and the plan.
+
+## Complete diff
+
+The actual parent has 7,517 leaves and 941 directories including root. The candidate has 7,518 leaves and941 directories. Exactly 7,515 parent leaves are preserved; there are two replacements, one addition and zero deletions.
+
+| Path | Parent blob | Candidate blob |
+|---|---|---|
+| addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java | c678f5e3497408cb8939f076c4404ebe3dd35dad | 88ff676aa52f446477830241311d58f84be0fd82 |
+| addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java | 2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d | 6a4ac376ddc2f78cd6c999688727f267dbdba56c |
+| .github/workflows/phase6-windows-npc-local-collection.yml | Absent | 7028bcf94a9869d4038f13aae814b3bf8a55917a |
+
+The two replacements exactly match final source map c5b91091ea6c3c24f320facf2b5ccc0e66c66b14 and manifest 70fa29f5e62f4a55d1db91d2d97df51357d8050d. The added wrapper is exactly the separately reviewed whole-job source, with the prior parent wrapper preserved.
+
+## Protected source planes
+
+All 2,653 other production leaves, 313 other gameTest leaves, 124 clientTest leaves, 26 prior workflows, 2,910 evidence leaves and 1,489 remaining parent leaves are unchanged. The complete native NPC fixture 64d51c6247e8d9c8aa1d693a2ba38b1505bb3107, Discovery/player-pickup guard 0229838cde9385553927c0c0aaf21b98d04b918c, collection/verdict helper 8d8ade910ad0403b3910a8525416ce17e0cb0078, strict verifier fe7cf6a43dd9e29648e745dc4b0d015e19034b1c and contract 06a8ee1122f4a5d49fdee4687b5714e27f70edfe were explicitly pinned and preserved.
+
+This closes the earlier source peer's pending concrete composition boundary. It does not add source changes, fixture controls, relaxed guards or a new native acceptance claim.
+
+## Reproducible proof and prior peers
+
+- Independent concrete checker: bb28598cf909f2e367bfc50878e32526adf13a21.
+- Independent concrete proof: d2f6dceaa53bb0b8e4d795328c04f42dcf4e2ddb.
+- Pure Git/text/hash assertions passed: 41,422.
+- Independent source peer: aa56fe056c90ccbe04f99b88a2a3e52184ca91ee.
+- Independent complete-wrapper peer: ad8c7cb38b3463dde5f2bddec514afc52d819835.
+- Source/job preservation proof: 08fbf1a940a53b288a9279fec4bce7d0beff4b26.
+
+The compact proof includes canonical tuple/directory audit digests, actual commit/API bindings, complete changed tuples and category preservation counts. Those audit digests are computed serialization identities, not claims that separate tuple-stream artifacts were uploaded; the complete durable plan retains all full inventories.
+
+All large temporary plan and recursive-tree copies were cleared immediately after the successful check, before this prose upload. Root was notified that the exclusive large-tree slot is free.
+
+No ref, branch, workflow, native/JVM process, original log or artifact/ZIP request was performed. Root retains branch creation, exact run binding, original-log ownership and hosted qualification. The prior normal-return/first-latest evidence limits and unproved post-delay local opportunity remain unchanged.

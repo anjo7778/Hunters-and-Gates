@@ -1,0 +1,103 @@
+function verifyConcreteWindowsLocalCollectionTree(plan,actualBase,actualCandidate,commits,sourceMap,H) {
+"use strict";
+let checks=0;
+function ok(value,label){checks++;if(!value)throw new Error(label);}
+function tuple(e){return e?[e.path,e.mode,e.type,e.sha].join("\0"):"<missing>";}
+function sameLeaves(actual,expected,label){
+ ok(actual.length===expected.length,label+" count");
+ const a=new Map(actual.map(e=>[e.path,tuple(e)]));ok(a.size===actual.length,label+" unique actual");
+ const seen=new Set();
+ for(const e of expected){ok(!seen.has(e.path),label+" unique expected "+e.path);seen.add(e.path);ok(a.get(e.path)===tuple(e),label+" tuple "+e.path);}
+}
+function sameDirs(a,b,label){
+ ok(Object.keys(a).length===Object.keys(b).length,label+" count");
+ for(const [path,sha]of Object.entries(b))ok(a[path]===sha,label+" directory "+path);
+}
+const base="379136595719dfe7a8f5618135f852f9fe4f321e";
+const candidate="4857e45f1824ae548264d21e647fef83b61490f2";
+const baseTree="61d805185feddaf55d2967045067ee837c5722a0";
+const candidateTree="4217e72e6bb8912ac2f15b48946360a34394d77a";
+ok(plan.base_commit===base&&plan.candidate_commit===candidate,"fixed commits");
+ok(plan.base_tree===baseTree&&plan.candidate_tree===candidateTree,"fixed trees");
+ok(commits.base.sha===base&&commits.candidate.sha===candidate,"fresh actual commit IDs");
+ok(commits.base.tree===baseTree&&commits.candidate.tree===candidateTree,"fresh actual commit tree fields");
+ok(JSON.stringify(commits.base.ordered_parents)===JSON.stringify(["67576bde56cdad99d6653fc2a381e1e422b69bcf"]),"actual base ordered parent");
+ok(JSON.stringify(commits.candidate.ordered_parents)===JSON.stringify([base]),"actual candidate sole ordered parent");
+ok(JSON.stringify(plan.base_ordered_parents)===JSON.stringify(commits.base.ordered_parents),"plan base parent");
+ok(JSON.stringify(plan.ordered_parents)===JSON.stringify(commits.candidate.ordered_parents),"plan candidate parent");
+ok(actualBase.api_truncated===false&&actualCandidate.api_truncated===false,"both recursive API inventories complete");
+ok(actualBase.sha===baseTree&&actualCandidate.sha===candidateTree,"actual recursive tree SHA");
+sameLeaves(actualBase.leaves,plan.base_leaves,"all actual base leaves vs plan");
+sameLeaves(actualCandidate.leaves,plan.expected_leaves,"all actual candidate leaves vs plan");
+ok(actualBase.leaves.length===7517&&actualCandidate.leaves.length===7518,"exact total leaves");
+const br=H.treeInfo(actualBase.leaves),cr=H.treeInfo(actualCandidate.leaves);
+ok(br.root===baseTree,"independently reencoded base root");
+ok(cr.root===candidateTree,"independently reencoded candidate root");
+sameDirs(br.directories,actualBase.directories,"base reencoded vs actual API");
+sameDirs(cr.directories,actualCandidate.directories,"candidate reencoded vs actual API");
+sameDirs(br.directories,plan.base_directories,"base reencoded vs complete plan");
+sameDirs(cr.directories,plan.expected_directories,"candidate reencoded vs complete plan");
+ok(Object.keys(br.directories).length===941&&Object.keys(cr.directories).length===941,"all 941 directories including root");
+const bm=new Map(actualBase.leaves.map(e=>[e.path,e])),cm=new Map(actualCandidate.leaves.map(e=>[e.path,e]));
+const preserved=[],replacements=[],additions=[],deletions=[];
+for(const e of actualBase.leaves){
+ const n=cm.get(e.path);
+ if(!n)deletions.push(e);else if(tuple(n)===tuple(e))preserved.push(e);else replacements.push({before:e,after:n});
+}
+for(const e of actualCandidate.leaves)if(!bm.has(e.path))additions.push(e);
+ok(preserved.length===7515&&replacements.length===2&&additions.length===1&&deletions.length===0,"exact complete diff");
+ok(plan.preserved_leaves===7515&&plan.replacements===2&&plan.additions===1&&plan.deletions===0,"plan diff counts");
+const production="addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java";
+const observer="addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java";
+const workflow=".github/workflows/phase6-windows-npc-local-collection.yml";
+const expected=[
+ {path:production,mode:"100644",type:"blob",sha:"88ff676aa52f446477830241311d58f84be0fd82"},
+ {path:observer,mode:"100644",type:"blob",sha:"6a4ac376ddc2f78cd6c999688727f267dbdba56c"},
+ {path:workflow,mode:"100644",type:"blob",sha:"7028bcf94a9869d4038f13aae814b3bf8a55917a"}
+];
+ok(sourceMap.length===2,"reviewed source map contains only two replacements");
+sameLeaves(sourceMap,expected.slice(0,2),"actual reviewed two-file source map");
+sameLeaves([...replacements.map(x=>x.after),...additions],expected,"only reviewed replacements and wrapper");
+sameLeaves(plan.changes,expected,"plan exact reviewed changes");
+ok(bm.get(production)?.sha==="c678f5e3497408cb8939f076c4404ebe3dd35dad","actual baseline production");
+ok(bm.get(observer)?.sha==="2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d","actual baseline observer");
+ok(!bm.has(workflow),"new workflow absent in actual parent");
+ok(plan.source_manifest.git_blob==="70fa29f5e62f4a55d1db91d2d97df51357d8050d","final author manifest");
+ok(plan.source_map.git_blob==="c5b91091ea6c3c24f320facf2b5ccc0e66c66b14","final two-file map");
+ok(plan.source_peer==="aa56fe056c90ccbe04f99b88a2a3e52184ca91ee","frozen independent source peer");
+ok(plan.wrapper_peer==="ad8c7cb38b3463dde5f2bddec514afc52d819835","frozen whole-job wrapper peer");
+ok(plan.proposed_branch==="diagnostic/phase6-windows-npc-local-collection-20261205","proposed branch");
+const protectedPins={
+"addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java":"0229838cde9385553927c0c0aaf21b98d04b918c",
+"addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java":"64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+"addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java":"8d8ade910ad0403b3910a8525416ce17e0cb0078",
+"tools/verify_npc_aegis_acquisition.py":"fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+"docs/PHASE6_NPC_UNIQUE_ACQUISITION.md":"06a8ee1122f4a5d49fdee4687b5714e27f70edfe",
+".github/workflows/phase6-windows-npc-pickup-custody.yml":"50e5afa94e7a3f92d0e29a7b8bf2d4d391740df8"
+};
+for(const [path,sha]of Object.entries(protectedPins)){
+ ok(bm.get(path)?.sha===sha,"protected actual parent pin "+path);
+ ok(tuple(cm.get(path))===tuple(bm.get(path)),"protected complete tuple "+path);
+}
+const categories={production_main:{total:0,preserved:0},game_test:{total:0,preserved:0},client_test:{total:0,preserved:0},prior_workflows:{total:0,preserved:0},evidence:{total:0,preserved:0},all_other:{total:0,preserved:0}};
+for(const e of actualBase.leaves){
+ const k=e.path.startsWith("addon/src/main/")?"production_main":e.path.startsWith("addon/src/gameTest/")?"game_test":e.path.startsWith("addon/src/clientTest/")?"client_test":e.path.startsWith(".github/workflows/")?"prior_workflows":e.path.startsWith("docs/evidence/")?"evidence":"all_other";
+ categories[k].total++;
+ if(e.path!==production&&e.path!==observer){ok(tuple(cm.get(e.path))===tuple(e),"every other parent leaf "+e.path);categories[k].preserved++;}
+}
+ok(categories.production_main.total-categories.production_main.preserved===1,"only one production replacement");
+ok(categories.game_test.total-categories.game_test.preserved===1,"only one gameTest replacement");
+for(const k of ["client_test","prior_workflows","evidence","all_other"])ok(categories[k].total===categories[k].preserved,"all protected category "+k);
+function canonicalLeaves(rows){return rows.map(tuple).sort().join("\n")+"\n";}
+function canonicalDirs(rows){return Object.entries(rows).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(([p,s])=>p+"\0"+s).join("\n")+"\n";}
+return {
+ schema:1,kind:"independent_complete_concrete_windows_local_collection_tree_proof",status:"clear",passed:true,checks,
+ commits,base:{root:br.root,leaves:actualBase.leaves.length,directories:Object.keys(br.directories).length,api_complete:true,canonical_leaf_tuple_identity:H.identity(canonicalLeaves(actualBase.leaves)),canonical_directory_identity:H.identity(canonicalDirs(br.directories))},
+ candidate:{root:cr.root,leaves:actualCandidate.leaves.length,directories:Object.keys(cr.directories).length,api_complete:true,canonical_leaf_tuple_identity:H.identity(canonicalLeaves(actualCandidate.leaves)),canonical_directory_identity:H.identity(canonicalDirs(cr.directories))},
+ exact_diff:{preserved_leaves:preserved.length,replacements,additions,deletions},
+ protected_categories:categories,protected_pins:protectedPins,
+ source_manifest:plan.source_manifest,source_map:plan.source_map,source_peer:plan.source_peer,wrapper_peer:plan.wrapper_peer,
+ all_recursive_tuples_checked:true,all_directory_roots_independently_reencoded:true,
+ limits:["Full Git source composition and ordered-parent review only.","No Java compile, Mixin application, native qualification, original endpoint request, artifact/ZIP acquisition, ref or launch.","Root owns concrete branch creation, exact launch binding and the sole future original log."]
+};
+}

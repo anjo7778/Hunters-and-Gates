@@ -83,6 +83,7 @@ public final class RenderedModernWorldSmoke {
     private final long started=System.nanoTime();
     private final CityFixtureWatchdog watchdog;
     private final JourneyCharterAvailabilityObservation charterObservation;
+    private final RailBoardingControllerObservation railControllerObservation;
     private final ModernObserverProtection observerProtection;
     private final Queue<Step> steps=new ArrayDeque<>();
     private final List<String> passed=new ArrayList<>();
@@ -125,6 +126,7 @@ public final class RenderedModernWorldSmoke {
         ModernRuntimeCostProbe.arm();
         watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);
         charterObservation=JourneyCharterAvailabilityObservation.create(watchdog,!FERRY_ONLY&&orderProbe==null);
+        railControllerObservation=RailBoardingControllerObservation.create(watchdog,!FERRY_ONLY&&orderProbe==null);
         observerProtection=new ModernObserverProtection(watchdog::active);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::rendered);
@@ -186,6 +188,7 @@ public final class RenderedModernWorldSmoke {
         };
         roadJourneys=new RenderedModernRoadJourneys(journeyHarness);
         transitJourneys=new RenderedModernTransitJourneys(journeyHarness,roadJourneys,!FERRY_ONLY&&orderProbe==null,charterObservation);
+        transitJourneys.railControllerObservation(railControllerObservation);
         privateAircraftJourneys=new RenderedPrivateAircraftJourneys(journeyHarness,roadJourneys);
         waitFor("title screen ready",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
         action("open ordinary new-world screen with exact native runtimes",()->{
@@ -562,9 +565,10 @@ public final class RenderedModernWorldSmoke {
     }
     private boolean armNextStep(){
         step=steps.poll();
-        if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
+        if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
         LOG.info("Modern verification: {}",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
         JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);
+        RailBoardingControllerObservation.step(railControllerObservation,stepToken);
         stepNeedsStart=true;report("running",null);return true;
     }
     private boolean dismissTutorial(){
@@ -572,7 +576,7 @@ public final class RenderedModernWorldSmoke {
         var s=mc.screen;int w=Math.min(society?560:590,s.width-36),h=Math.min(society?300:318,s.height-36),left=(s.width-w)/2,top=(s.height-h)/2,bw=(w-60)/3;
         check(s.mouseClicked(left+14+bw+8+bw/2.0,top+h-29,0)&&mc.screen!=s,"Native tutorial Later handler failed");return true;
     }
-    private void fail(Throwable error){JourneyCharterAvailabilityObservation.close(charterObservation);observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
+    private void fail(Throwable error){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
     private void sampleMemory(){
         memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
         long collections=0,collectionMillis=0;
@@ -599,6 +603,7 @@ public final class RenderedModernWorldSmoke {
         Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?"startup":step.name,"passed".equals(status)||"failed".equals(status));
         if(!movementChunks.isEmpty())evidence.put("journey_movement_chunk_observation",movementChunks);
         JourneyCharterAvailabilityObservation.appendFrozen(evidence,watchdog);
+        RailBoardingControllerObservation.appendFrozen(evidence,watchdog);
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
         if(!railProtocol.isEmpty())evidence.put("native_rail_protocol_observation",railProtocol);

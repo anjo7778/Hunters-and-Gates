@@ -323,6 +323,9 @@ neoForge {
             systemProperty 'huntersgates.modernFerrySmoke', providers.gradleProperty('modernFerrySmoke').getOrElse('false')
             systemProperty 'huntersgates.nativeClockPauseProbe', providers.gradleProperty('nativeClockPauseProbe').getOrElse('false')
             systemProperty 'huntersgates.journeyCharterAvailabilityObservation', providers.gradleProperty('journeyCharterAvailabilityObservation').getOrElse('false')
+            systemProperty 'huntersgates.railProtocolObservation', providers.gradleProperty('railProtocolObservation').getOrElse('false')
+            systemProperty 'huntersgates.railAdmissionBoundaryObservation', providers.gradleProperty('railAdmissionBoundaryObservation').getOrElse('false')
+            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')
             programArguments.addAll('--username', 'HG_Modern_Test', '--width', '1280', '--height', '720')
         }
         modernTerrainCalibration {

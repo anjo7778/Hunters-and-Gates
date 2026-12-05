@@ -28,6 +28,7 @@ public final class RailPassengerProtocolObservation {
             &&Boolean.getBoolean("huntersgates.modernSmoke")&&Boolean.getBoolean("huntersgates.modernFerrySmoke")
             &&System.getProperty("huntersgates.modernOrder","").isEmpty();
     private static final boolean ENABLED=RAIL_ENABLED||FERRY_ENABLED;
+    private static final boolean BOUNDARY_ENABLED=RAIL_ENABLED&&Boolean.getBoolean("huntersgates.railAdmissionBoundaryObservation");
     private static final int CONTEXT_LIMIT=16,FIRST_LIMIT=16,LAST_LIMIT=80,OUTPUT_BYTES=128*1024;
     private static final int OPERAND_LIMIT=24,GUIDE_CONTEXT_LIMIT=3,GUIDE_FIRST_LIMIT=2,GUIDE_LAST_LIMIT=6,GUIDE_PATH_LIMIT=32;
     private static final Object LOCK=new Object();
@@ -64,6 +65,7 @@ public final class RailPassengerProtocolObservation {
     public record Call(long id,long context,long session,String kind){}
     public static final class Admission {
         final Call call;final Admission previous;
+        RailAdmissionBoundaryObservation.Token boundary;
         final Map<String,Object> operands=new LinkedHashMap<>();int omitted;
         Admission(Call call,Admission previous){this.call=call;this.previous=previous;}
     }
@@ -79,6 +81,7 @@ public final class RailPassengerProtocolObservation {
     /** Per actual startRiding call; never retains the original floor list or actor. */
     public static final class Start {
         final Start previous;long id,context,session,began,canMountCalls,boxCalls,boxMatches;
+        boolean boundaryFrame;RailAdmissionBoundaryObservation.Token boundary;
         String thread="",canMountVehicle="";Boolean canMount;
         Map<String,Object> arguments=Map.of(),before=Map.of(),firstBox=Map.of(),firstMatchingBox=Map.of();
         Start(Start previous){this.previous=previous;}
@@ -119,7 +122,8 @@ public final class RailPassengerProtocolObservation {
         try{
             synchronized(LOCK){
                 if(closed)return;
-                if(!rail||actor==null||ticket==null||vehicle==0||car<0){active=null;return;}
+                if(!rail||actor==null||ticket==null||vehicle==0||car<0){active=null;
+                    if(BOUNDARY_ENABLED)RailAdmissionBoundaryObservation.clearSelection();return;}
                 String player=actor.getUUID().toString(),paid=ticket.toString();
                 if(session==null||session.clientActor!=actor)session=new Session(++sessionsCreated,actor);
                 Context old=active;
@@ -131,6 +135,8 @@ public final class RailPassengerProtocolObservation {
                 active=next;
                 if(CONTEXTS.size()==CONTEXT_LIMIT){CONTEXTS.removeFirst();contextsDropped++;}
                 CONTEXTS.addLast(next);
+                if(BOUNDARY_ENABLED)RailAdmissionBoundaryObservation.select(next.id,next.session.id,next.player,next.ticket,
+                        journey,next.leg,next.selectedVehicle,next.selectedCar,model);
                 append(next.id,next.session.id,0,"controller_selected_context",Map.of());
             }
         }catch(Throwable ignored){error();}
@@ -195,6 +201,7 @@ public final class RailPassengerProtocolObservation {
             Map<String,Object> row=nativeState(vehicle,siding,car,deadline,cooldown,shift,x,y,z);
             row.put("returned_normally",returned);append(call.context,call.session,call.id,call.kind+"_return",row);
         }catch(Throwable ignored){error();}
+        finally{cancelBoundary(call);}
     }
 
     /** Called only immediately after an existing native field write, never to create one. */
@@ -213,6 +220,28 @@ public final class RailPassengerProtocolObservation {
     public static Start beginStart(long depot,long siding,long vehicle,int car,double x,double y,double z,double yaw,
             long beforeVehicle,long beforeSiding,int beforeCar,long deadline,int cooldown,float shift,
             double beforeX,double beforeY,double beforeZ){
+        if(BOUNDARY_ENABLED){
+            Start capture=null;
+            try{
+                Start previous=START.get();
+                if(previous!=null){capture=new Start(previous);capture.boundaryFrame=true;START.set(capture);}
+                if(closed)return capture;
+                Context scope=client(vehicle,false);
+                if(scope==null||scope!=active||car!=scope.selectedCar)return capture;
+                if(capture==null){capture=new Start(null);capture.boundaryFrame=true;START.set(capture);}
+                synchronized(LOCK){
+                    if(closed||scope!=active||session==null||scope.session!=session)return capture;
+                    capture.boundary=RailAdmissionBoundaryObservation.beginStart(scope.id,scope.session.id,
+                            depot,siding,vehicle,car,x,y,z,yaw,beforeVehicle,beforeSiding,beforeCar,
+                            deadline,cooldown,shift,beforeX,beforeY,beforeZ);
+                }
+                return capture;
+            }catch(Throwable ignored){
+                try{START.remove();if(capture!=null)RailAdmissionBoundaryObservation.cancelIfPending(capture.boundary);}
+                catch(Throwable cleanupIgnored){error();}
+                error();return capture;
+            }
+        }
         if(!FERRY_ENABLED||closed)return null;
         Start capture=null;
         try{
@@ -235,6 +264,11 @@ public final class RailPassengerProtocolObservation {
 
     /** Called only after the one actual canMountOn invocation returns. */
     public static void startCanMount(long vehicle,boolean result){
+        if(BOUNDARY_ENABLED){
+            try{Start capture=START.get();if(capture!=null&&capture.boundaryFrame)
+                RailAdmissionBoundaryObservation.canMount(capture.boundary,vehicle,result);}
+            catch(Throwable ignored){error();}return;
+        }
         if(!FERRY_ENABLED||closed)return;
         try{
             Start capture=START.get();if(capture==null||capture.context==0)return;
@@ -244,6 +278,11 @@ public final class RailPassengerProtocolObservation {
 
     /** One instruction inside the original floor iterator; zero or many original calls are possible. */
     public static void startBoxContains(AABB box,double x,double y,double z,boolean result){
+        if(BOUNDARY_ENABLED){
+            try{Start capture=START.get();if(capture!=null&&capture.boundaryFrame)
+                RailAdmissionBoundaryObservation.boxContains(capture.boundary,result);}
+            catch(Throwable ignored){error();}return;
+        }
         if(!FERRY_ENABLED||closed)return;
         try{
             Start capture=START.get();if(capture==null||capture.context==0)return;
@@ -260,6 +299,18 @@ public final class RailPassengerProtocolObservation {
 
     public static void endStart(Start capture,boolean returned,long vehicle,long siding,int car,long deadline,
             int cooldown,float shift,double x,double y,double z){
+        if(capture!=null&&capture.boundaryFrame){
+            try{
+                if(START.get()!=capture){error();START.remove();}
+                else if(capture.previous==null)START.remove();else START.set(capture.previous);
+                RailAdmissionBoundaryObservation.endStart(capture.boundary,returned,vehicle,siding,car,deadline,cooldown,shift,x,y,z);
+            }catch(Throwable ignored){error();}
+            finally{
+                try{RailAdmissionBoundaryObservation.cancelIfPending(capture.boundary);}
+                catch(Throwable ignored){error();}
+            }
+            return;
+        }
         try{
             if(capture!=null){
                 if(START.get()!=capture){error();START.remove();}
@@ -516,7 +567,7 @@ public final class RailPassengerProtocolObservation {
     public static void nativeClear(int site,long originalVehicle,long vehicle,long siding,int car,long deadline,
             int cooldown,float shift,double x,double y,double z){
         moveClear(site,originalVehicle);
-        String kind=!FERRY_ENABLED?"native_move_player_clear_after_original_write":
+        String kind=!(FERRY_ENABLED||BOUNDARY_ENABLED)?"native_move_player_clear_after_original_write":
                 site==0?"native_move_player_gangway_clear_after_original_write":"native_move_player_empty_clamp_clear_after_original_write";
         nativeWrite(kind,originalVehicle,vehicle,siding,car,deadline,cooldown,shift,x,y,z);
     }
@@ -585,7 +636,11 @@ public final class RailPassengerProtocolObservation {
 
     public static Call beginRejection(ServerPlayer player,long vehicle,String reason){
         if(!ENABLED||closed)return null;
-        try{return begin(server(player,0,true),"existing_reject",Map.of("actual_vehicle",Long.toString(vehicle),
+        try{Context scope=server(player,0,true);
+            if(BOUNDARY_ENABLED){Admission capture=ADMISSION.get();
+                if(scope!=null&&capture!=null&&capture.call!=null&&scope.id==capture.call.context&&scope.session.id==capture.call.session)
+                    RailAdmissionBoundaryObservation.admissionReason(capture.boundary,vehicle,reason);}
+            return begin(scope,"existing_reject",Map.of("actual_vehicle",Long.toString(vehicle),
                 "binding","Exact armed actor; actual vehicle argument is retained without treating -1 as a vehicle sentinel.",
                 "already_selected_reason",shortText(reason)));}
         catch(Throwable ignored){error();return null;}
@@ -594,8 +649,27 @@ public final class RailPassengerProtocolObservation {
     /** Scope only the original allowPacket invocation; nested/unarmed calls cannot borrow an outer capture. */
     public static Admission openAdmission(Call call){
         if(!ENABLED||closed)return null;
-        try{var capture=new Admission(call,ADMISSION.get());ADMISSION.set(capture);return capture;}
-        catch(Throwable ignored){error();return null;}
+        try{var capture=new Admission(call,ADMISSION.get());ADMISSION.set(capture);
+            if(BOUNDARY_ENABLED&&call!=null)capture.boundary=RailAdmissionBoundaryObservation.admission(call.context,call.session,call.id);
+            return capture;}
+        catch(Throwable ignored){
+            if(BOUNDARY_ENABLED)try{ADMISSION.remove();}catch(Throwable cleanupIgnored){error();}
+            error();return null;
+        }
+    }
+    /** Original returned Simulator operand only; a nested empty admission mask cannot borrow its caller. */
+    public static void admissionSimulator(Object value){
+        if(!BOUNDARY_ENABLED||closed)return;
+        try{Admission capture=ADMISSION.get();if(capture!=null)
+            RailAdmissionBoundaryObservation.admissionSimulator(capture.boundary,value);}
+        catch(Throwable ignored){error();}
+    }
+    public static void admissionOnVehicle(boolean value){
+        if(!BOUNDARY_ENABLED||closed)return;
+        try{Admission capture=ADMISSION.get();if(capture!=null)
+            RailAdmissionBoundaryObservation.admissionOnVehicle(capture.boundary,value);
+            admissionOperand("original_on_vehicle",value);}
+        catch(Throwable ignored){error();}
     }
     /** Called after a targeted original invocation returned, with no second native/authority query. */
     public static void admissionOperand(String name,Object value){
@@ -621,6 +695,7 @@ public final class RailPassengerProtocolObservation {
             row.put("operand_scope","Original call returns in original order only. Absent operands were not captured; short-circuited operands remain unknown. No reconstructed re-evaluation.");
             append(call.context,call.session,call.id,call.kind+"_return",row);
         }catch(Throwable ignored){error();}
+        finally{cancelBoundary(call);}
     }
 
     /** Separate finite guide buffer: never evicts protocol events or drives input/path decisions. */
@@ -715,6 +790,13 @@ public final class RailPassengerProtocolObservation {
             if(returned&&result!=null)row.put("original_boolean_result",result);
             append(call.context,call.session,call.id,call.kind+"_return",row);
         }catch(Throwable ignored){error();}
+        finally{cancelBoundary(call);}
+    }
+
+    private static void cancelBoundary(Call call){
+        if(!BOUNDARY_ENABLED||call==null)return;
+        try{RailAdmissionBoundaryObservation.cancelOriginal(call.context,call.session,call.id,call.kind);}
+        catch(Throwable ignored){error();}
     }
 
     private static void append(long context,long sessionId,long call,String kind,Map<String,Object> facts){
@@ -728,6 +810,7 @@ public final class RailPassengerProtocolObservation {
             row.put("call",call);row.put("kind",kind);row.put("facts",facts);
             if(FIRST.size()<FIRST_LIMIT)FIRST.add(row);
             else{if(LAST.size()==LAST_LIMIT){LAST.removeFirst();eventsDropped++;}LAST.addLast(row);}
+            if(BOUNDARY_ENABLED)RailAdmissionBoundaryObservation.observeEvent(context,sessionId,call,kind,facts);
         }
     }
 
@@ -774,6 +857,8 @@ public final class RailPassengerProtocolObservation {
                 out.put("scope","Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.");
                 out.put("limits","Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.");
                 addFerryStartSnapshot(out);
+                if(BOUNDARY_ENABLED){Map<String,Object> boundary=RailAdmissionBoundaryObservation.currentSnapshot();
+                    if(!boundary.isEmpty())out.put("rail_admission_boundaries",boundary);}
                 out.put("snapshot_kind","current_retained_nonterminal_state");
                 out.put("snapshot_is_terminal",false);
                 out.put("snapshot_captured_nanos",Long.toString(System.nanoTime()));
@@ -796,6 +881,9 @@ public final class RailPassengerProtocolObservation {
         try{
             synchronized(LOCK){
                 closed=true;active=null;
+                Map<String,Object> boundary=Map.of();
+                if(BOUNDARY_ENABLED)try{boundary=RailAdmissionBoundaryObservation.finishAndSnapshot();}
+                    catch(Throwable ignored){error();}
                 List<Map<String,Object>> contexts=new ArrayList<>();
                 for(Context context:CONTEXTS){
                     Map<String,Object> row=new LinkedHashMap<>();row.put("id",context.id);row.put("player",context.player);
@@ -824,6 +912,7 @@ public final class RailPassengerProtocolObservation {
                 out.put("scope","Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.");
                 out.put("limits","Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.");
                 addFerryStartSnapshot(out);
+                if(!boundary.isEmpty())out.put("rail_admission_boundaries",boundary);
                 for(Context context:CONTEXTS){context.session.clientActor=null;context.session.serverActor=null;}
                 CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();GUIDES.clear();STARTS.clear();MOVES.clear();
                 byte[] encoded=new GsonBuilder().serializeNulls().setPrettyPrinting().create()

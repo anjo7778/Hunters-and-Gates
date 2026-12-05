@@ -95,3 +95,10 @@ The runtime callback adapter is still under component validation. Compiling the 
 
 
 The first exact `e3b3d48b` native stress attempt completed seven fresh checks. Both original generators received 234 callbacks on 234 consecutive server ticks without duplicate/wrong-owner entries. The actual queued wilderness/reference/road tokens and six hospital jobs retired. The source-matched reopen was correctly rejected by the reader: that test incorrectly recalculated support sampling heights instead of revisiting its observed coordinates. A read-only region audit subsequently reproduced the original 48-block digest at the original coordinates in both saved dimensions (`dacc8805325e8f8f872f0137e4094633796f82659aa92c97386ee927c1640275`). The failed reopen remains failed in its frozen receipt. The corrected test reuses those immutable observation coordinates and must pass a new fresh/reopen pair before acceptance.
+
+
+## Native climate-surface experiment (validation pending)
+
+The new full-construction preset now explicitly selects Tellus 0.8.4's original `climate_based_built_up_terrain` option in both native generator and biome-source settings. The native implementation substitutes its existing biome/climate cover palette for mapped built-up cover when this option is enabled. This is intended to improve exposed gray outskirts where Tellus roads/buildings are deliberately disabled in favor of HG/CityWorld. No custom surface painter, height input, second generator, Tellus street/building owner or clock is added. It is not yet a verified visual correction.
+
+The matching native full-world trial and direct unwrapped Tellus reference use exactly the same settings. Earlier terrain-only and placement profiles remain unchanged. The complete encoded native settings already participate in the saved provider configuration hash; old saved worlds and immutable Dev005 runtimes are not rewritten. Native deferred-job/owned-road/hospital fresh and same-world reopen comparisons, then actual current-source framebuffer review, remain required before accepting this experiment.

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "original_log_request_consumed_before_endpoint",
+  "owner": "/root",
+  "run_id": 47446692535,
+  "job_id": 145437841874,
+  "commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "intent": "2f0bf9f4bf6f32b4c7deca98344e14801579f508",
+  "terminal_metadata": "e79a5218246b71ea371a3792224446d1f4febb52",
+  "requests": 1,
+  "retry_forbidden": true,
+  "marked_utc": "2026-12-04 23:40:09 UTC"
+}

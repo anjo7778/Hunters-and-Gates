@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "kind": "landmark_observation_counter_and_timing_source_basis",
+  "executed_checkout": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "original_snapshot": {
+    "size_bytes": 86529,
+    "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+    "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5"
+  },
+  "selected_values": {
+    "json_pointer": "/snapshots/0",
+    "values": {
+      "observation_count": 2300,
+      "stage": "before_original_bound_assertion",
+      "builds": 0,
+      "elapsed_nanos_since_failure_observer_creation": 21142,
+      "elapsed_nanos_since_native_admission": 324388050,
+      "game_test_tick": 2299,
+      "native_game_time": 372087,
+      "native_server_tick": 372087,
+      "capture_nanos": 9623308
+    }
+  },
+  "source_ranges": [
+    {
+      "label": "original GameTest timeout and sequence",
+      "source": {
+        "size_bytes": 10115,
+        "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c",
+        "git_blob": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+      },
+      "line_first": 30,
+      "line_last": 43,
+      "byte_start": 1222,
+      "byte_end_exclusive": 2297,
+      "size_bytes": 1075,
+      "sha256": "dc8026c1701577b0a32e9e05d7971b823209df03c25f8c188c80f30f114547f8",
+      "git_blob": "4a4a45e7271ab9bf27fa37f04a2fbfe77eb82d9e",
+      "text": "        return List.of(new TestFunction(\"native_landmark_ticket\", \"huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket\",\n                \"huntersgates:empty\", 2400, 0, true, NativeTransportLandmarkGameTests::start));\n    }\n    private static void start(GameTestHelper helper) {\n        try {\n            Scope scope = new Scope(helper);\n            helper.testInfo.addListener(new GameTestListener() {\n                public void testStructureLoaded(GameTestInfo info) {}\n                public void testPassed(GameTestInfo info, GameTestRunner runner) { scope.close(); }\n                public void testFailed(GameTestInfo info, GameTestRunner runner) { scope.close(); }\n                public void testAddedForRerun(GameTestInfo old, GameTestInfo next, GameTestRunner runner) { scope.close(); }\n            });\n            helper.startSequence().thenWaitUntil(scope::beginWhenIdle).thenExecuteFor(2301, scope::observe);\n        } catch (ReflectiveOperationException failure) { throw new AssertionError(\"Pinned native landmark ABI changed\", failure); }\n"
+    },
+    {
+      "label": "admission timestamp and counter failure",
+      "source": {
+        "size_bytes": 10115,
+        "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c",
+        "git_blob": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+      },
+      "line_first": 61,
+      "line_last": 101,
+      "byte_start": 3597,
+      "byte_end_exclusive": 6452,
+      "size_bytes": 2855,
+      "sha256": "fa9904bde226f9aa9fa6f5b7d2d418e72dd12384daefa89a05112dfa8214ede5",
+      "git_blob": "2ac201cddc2157a29ba822b9dcf929f3fc3ba261",
+      "text": "        BlockPos previous;\n        Boolean priorActive;\n        boolean priorChecked, started, closed, completed, allReadyAtBuild, ticketAtBuild;\n        int builds, ticks;\n        long admissionNanos;\n        @SuppressWarnings(\"unchecked\") Scope(GameTestHelper h) throws ReflectiveOperationException {\n            this.h = h; level = h.getLevel(); data = LandmarkHandler.Data.get(level);\n            active = (Map<ServerLevel, Boolean>)field(ModernWorldServer.class, \"ACTIVE\").get(null);\n        }\n        void beginWhenIdle() {\n            h.assertTrue(get(raising) == null && call(first, data) == null,\n                    \"Wait for any earlier native landmark job without changing it\");\n            h.assertTrue(!NativeLandmarkChunks.ready(level, at), \"The fixture starts with an unloaded, unrequested native region\");\n            // The test activates the same production boundary as a modern world;\n            // newly generated fixture chunks must retain its real failure protection.\n            com.huntersandgates.city.infrastructure.ModernGenerationQuarantine.initialize(level);\n            previous = data.where(kind); priorChecked = (Boolean)get(checked); priorActive = active.put(level, true);\n            NativeLandmarkBuildObservation.watch(this); started = true;\n            data.record(kind, at); call(markPending, data, kind);\n            call(raise, null, level, data);\n            admissionNanos = System.nanoTime(); // Passive elapsed observation only; never a completion or timeout condition.\n            h.assertTrue(get(raising) == kind && at.equals(get(raisingAt)) && builds == 0,\n                    \"Original native admission retains its pending job without synchronous construction\");\n            h.assertTrue(ticketText().contains(\"slrdungeons_landmark\"), \"The native owner actually holds its original chunk ticket\");\n        }\n        @Override public void building(ServerLevel observed, BlockPos pos, Landmarks.Kind observedKind) {\n            if (observed != level || !at.equals(pos) || observedKind != kind) return;\n            builds++; allReadyAtBuild = NativeLandmarkChunks.ready(level, at);\n            ticketAtBuild = ticketText().contains(\"slrdungeons_landmark\");\n        }\n        void observe() {\n            if (completed || closed) return;\n            ticks++;\n            // Normal LevelTickEvent advances the original pending job; no manual world clock or repeated native driver.\n            if (builds == 0) {\n                boolean withinOriginalBound = ticks < 2300;\n                try {\n                    if (!withinOriginalBound) NativeLandmarkFailureObservation.failed(h, data, at, kind, ticks, builds, admissionNanos);\n                } finally {\n                    h.assertTrue(withinOriginalBound, \"Native landmark must eventually finish, rather than being deferred forever\");\n                }\n"
+    },
+    {
+      "label": "fresh failure observer and bounds",
+      "source": {
+        "size_bytes": 30661,
+        "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+        "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+      },
+      "line_first": 45,
+      "line_last": 73,
+      "byte_start": 1964,
+      "byte_end_exclusive": 3599,
+      "size_bytes": 1635,
+      "sha256": "5166d12a1fe27b144cdfbd012417f964aa9499e5cca480f33c46663a96bfad69",
+      "git_blob": "108b38f15c67025316ba3840b44b478264cfcd4d",
+      "text": " */\nfinal class NativeLandmarkFailureObservation {\n    private static final int MAX_SNAPSHOTS = 1, MAX_BYTES = 128 * 1024, MAX_CENTER_TICKETS = 256;\n    private static final int MAX_LAYER_FUTURES = 64, MAX_DEPENDENCIES = 1024, MAX_DEPENDENCY_EXAMPLES = 16;\n    private static final int MAX_QUEUE_LEVELS = 64, MAX_THREAD_CANDIDATES = 256, MAX_WORKERS = 16, MAX_FRAMES = 12;\n    private final GameTestHelper helper;\n    private final ServerLevel level;\n    private final LandmarkHandler.Data data;\n    private final BlockPos at;\n    private final Landmarks.Kind kind;\n    private final long admissionNanos;\n    private final long beganNanos = System.nanoTime();\n    private final List<Map<String, Object>> snapshots = new ArrayList<>();\n    private boolean emitted;\n    private int lastSampleTick = -1;\n    private long captureNanos;\n\n    private NativeLandmarkFailureObservation(GameTestHelper helper, LandmarkHandler.Data data,\n            BlockPos at, Landmarks.Kind kind, long admissionNanos) {\n        this.helper = helper; this.level = helper.getLevel(); this.data = data;\n        this.at = at; this.kind = kind; this.admissionNanos = admissionNanos;\n    }\n\n    static void failed(GameTestHelper helper, LandmarkHandler.Data data, BlockPos at,\n            Landmarks.Kind kind, int observations, int builds, long admissionNanos) {\n        // This guard cannot turn the original bound failure into completion.\n        if (observations < 2300 || builds != 0) return;\n        new NativeLandmarkFailureObservation(helper, data, at, kind, admissionNanos)\n                .finish(observations, \"before_original_bound_assertion\", builds);\n"
+    },
+    {
+      "label": "published timing scope",
+      "source": {
+        "size_bytes": 30661,
+        "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+        "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+      },
+      "line_first": 76,
+      "line_last": 105,
+      "byte_start": 3606,
+      "byte_end_exclusive": 5976,
+      "size_bytes": 2370,
+      "sha256": "d950afc6c47a94d7f89627d707b0b0326296dda22f6f7e2695ad3c237c798c7a",
+      "git_blob": "4d09ee1428c35a26d89859af7e829e721f311992",
+      "text": "    private void finish(int observations, String stage, int builds) {\n        if (emitted) return;\n        if (lastSampleTick != observations) capture(observations, stage, builds);\n        emitted = true;\n        try {\n            var report = new LinkedHashMap<String, Object>();\n            report.put(\"kind\", \"read_only_native_landmark_failure_v1\");\n            report.put(\"source_commit\", bounded(System.getenv(\"GITHUB_SHA\")));\n            report.put(\"scope\", \"Failure-only observation after the existing bound is reached; original native assertion still fails\");\n            report.put(\"terminal_stage\", stage);\n            report.put(\"snapshot_limit\", MAX_SNAPSHOTS);\n            report.put(\"scheduled_observation_counts\", List.of(2300));\n            report.put(\"original_ticket_identity_captured_at_admission\", false);\n            report.put(\"original_observation_bound\", 2300);\n            report.put(\"original_test_timeout_ticks\", 2400);\n            report.put(\"original_sequence_ticks\", 2301);\n            report.put(\"snapshot_reads_are_not_atomic\", true);\n            report.put(\"ticket_target_status_is_not_future_completion\", true);\n            report.put(\"admission_timing_scope\", \"One passive monotonic timestamp after the original native admission call; observation only, never a pass condition\");\n            report.put(\"work_observation_scope\", \"Failure-only racing reads of existing native objects; two immediate boundary reads do not wait for progress or prove deadlock\");\n            report.put(\"boundary_progress_scope\", \"Any observed change occurs after the original failure predicate was frozen, during diagnostic overhead; not pre-failure throughput or eventual completion\");\n            report.put(\"dependency_scan_limit\", MAX_DEPENDENCIES);\n            report.put(\"dependency_example_limit\", MAX_DEPENDENCY_EXAMPLES);\n            report.put(\"scheduled_layer_scan_limit\", MAX_LAYER_FUTURES);\n            report.put(\"worker_limit\", MAX_WORKERS);\n            report.put(\"worker_stack_frame_limit\", MAX_FRAMES);\n            report.put(\"total_capture_nanos\", captureNanos);\n            report.put(\"capture_timing_scope\", \"Snapshot reads only; excludes setup, serialization and output\");\n            report.put(\"snapshots\", snapshots);\n            String json = new GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + \"\\n\";\n"
+    },
+    {
+      "label": "exact separate reads",
+      "source": {
+        "size_bytes": 30661,
+        "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+        "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+      },
+      "line_first": 141,
+      "line_last": 153,
+      "byte_start": 7916,
+      "byte_end_exclusive": 8693,
+      "size_bytes": 777,
+      "sha256": "78327c41cbe61eb4e926a83f8fce8b796cc60d51476e19c7dbfbe37cbb676773",
+      "git_blob": "d0d3141051f6bb357b1b059141f3099bf436c84c",
+      "text": "    private void capture(int observations, String stage, int builds) {\n        if (snapshots.size() >= MAX_SNAPSHOTS || observations == lastSampleTick) return;\n        lastSampleTick = observations;\n        long beganRead = System.nanoTime();\n        var row = new LinkedHashMap<String, Object>();\n        row.put(\"observation_count\", observations);\n        row.put(\"stage\", stage);\n        row.put(\"builds\", builds);\n        row.put(\"elapsed_nanos_since_failure_observer_creation\", beganRead - beganNanos);\n        row.put(\"elapsed_nanos_since_native_admission\", beganRead - admissionNanos);\n        row.put(\"game_test_tick\", helper.getTick());\n        row.put(\"native_game_time\", level.getGameTime());\n        row.put(\"native_server_tick\", level.getServer().getTickCount());\n"
+    },
+    {
+      "label": "capture completion clock",
+      "source": {
+        "size_bytes": 30661,
+        "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+        "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+      },
+      "line_first": 183,
+      "line_last": 190,
+      "byte_start": 10793,
+      "byte_end_exclusive": 11265,
+      "size_bytes": 472,
+      "sha256": "a633e89b38ca267db95fdb12b445030b11b2444a475e5233195e9e5e9438ce74",
+      "git_blob": "affa66fb2e01d97d3b570e8b42ff9bf36f2761e3",
+      "text": "        row.put(\"held_region_chunks\", chunks);\n        row.put(\"center_existing_dependency_cache\", read(this::centerDependencies));\n        row.put(\"native_queues\", read(this::queues));\n        row.put(\"actual_worldgen_pool_workers\", read(this::workers));\n        row.put(\"work_boundary_after\", read(this::workBoundary));\n        long elapsed = System.nanoTime() - beganRead;\n        row.put(\"capture_nanos\", elapsed); captureNanos += elapsed;\n        snapshots.add(row);\n"
+    },
+    {
+      "label": "profile and directory selection",
+      "source": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "line_first": 94,
+      "line_last": 110,
+      "byte_start": 5530,
+      "byte_end_exclusive": 6932,
+      "size_bytes": 1402,
+      "sha256": "ef75b11153bd9c6dde006d2ed46f0ffab8cd46c6e274c28ad2a0708d4ece7986",
+      "git_blob": "b91f716e78f1103efc7445b296a895d48ade68d4",
+      "text": "if (taczCandidate != null && (taczCandidate.name != 'tacz-neoforge-1.21.1-1.2.0-hotfix.jar' ||\n        !(taczCandidateHash ==~ /[0-9a-fA-F]{64}/))) {\n    throw new GradleException('TaCZ trial requires the selected 1.21.1-1.2.0-hotfix candidate and a SHA-256 digest.')\n}\nif (currencyCandidate && taczCandidate != null) throw new GradleException('Keep the two optional runtime trials isolated.')\ndef gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?\n        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :\n        (withoutSociety ? 'gametest-without-society' : 'gametest-world')\n// Test holders are discovered from compiled mod output, not from Gradle's source\n// filters. Keep every optional-runtime combination in its own output directory\n// so a full-runtime compilation cannot leak stale holders into a later absence\n// run (or make that run silently inherit the previous classpath).\ndef gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +\n        (cityRuntime ? '-cities' : '-no-cities') +\n        (transportRuntime ? '-transport' : '-no-transport') +\n        (withoutSociety ? '-no-society' : '-society') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')\ndef modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)\n"
+    },
+    {
+      "label": "native GameTestServer run type",
+      "source": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "line_first": 237,
+      "line_last": 245,
+      "byte_start": 13131,
+      "byte_end_exclusive": 13811,
+      "size_bytes": 680,
+      "sha256": "8c413ffd3839e0aef1fd4e6efe495af743667448b5ecdd87943ae70639546a99",
+      "git_blob": "f6a3509e867c238d1a573fdc4e91666f26411f47",
+      "text": "        gameTestServer {\n            type = 'gameTestServer'\n            sourceSet = sourceSets.gameTest\n            loadedMods = [mods.huntersgates, mods.huntersgates_test]\n            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'\n            systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')\n            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')\n            systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)\n            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile\n"
+    },
+    {
+      "label": "original disposable environment",
+      "source": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "line_first": 464,
+      "line_last": 494,
+      "byte_start": 27048,
+      "byte_end_exclusive": 28772,
+      "size_bytes": 1724,
+      "sha256": "3908baceed8aefd376d50b07ba18b062dc780c1336a86546d367cb689cf35631",
+      "git_blob": "b8e471399355de5505892742c53f4062c0f5e231",
+      "text": "def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {\n    group = 'verification'\n    description = 'Prepares only the disposable GameTest directory and its pinned configuration.'\n    dependsOn verifyTaczCandidate\n    doLast {\n        def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile\n        directory.mkdirs()\n        // A prior successful report must never be mistaken for a crashed rerun.\n        new File(directory, 'gametest-results.xml').delete()\n        new File(directory, 'family-evidence.json').delete()\n        delete new File(directory, 'terrain-evidence')\n        new File(directory, 'server.properties').text =\n                'server-ip=127.0.0.1\\nonline-mode=false\\nenable-query=false\\nenable-rcon=false\\n'\n        if (fullPackRuntime) {\n            lockedPack.overrides.each { name, expectedHash ->\n                if (!name.startsWith('overrides/')) throw new GradleException('Invalid pack override path.')\n                def source = file('../' + name)\n                def actualHash = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()\n                if (actualHash != expectedHash) throw new GradleException(\"Pack override integrity check failed: ${name}\")\n                def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()\n                if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes GameTest directory.')\n                target.parent.toFile().mkdirs()\n                target.toFile().bytes = source.bytes\n            }\n        }\n    }\n}\n\ntasks.named('runGameTestServer').configure {\n    dependsOn prepareGameTestEnvironment\n}\n"
+    },
+    {
+      "label": "unchanged runtime isolation dependencies",
+      "source": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "line_first": 1114,
+      "line_last": 1120,
+      "byte_start": 68987,
+      "byte_end_exclusive": 69480,
+      "size_bytes": 493,
+      "sha256": "b2817bca12d219a872570cf5bcddf5d493af24fc96d72939e9890bcec58e85d8",
+      "git_blob": "aaa0aa3cd1302dbd70265ebc50f304fe25675eb0",
+      "text": "        logger.lifecycle(\"Linked ${holders.size()} GameTest holders in ${gameTestProfile} using isolated compiled output.\")\n    }\n}\ntasks.named('check').configure { dependsOn verifyGameTestRuntimeIsolation }\ntasks.named('runGameTestServer').configure { dependsOn verifyGameTestRuntimeIsolation }\ntasks.named('runGodAcquisitionGameTest').configure { dependsOn verifyGameTestRuntimeIsolation }\ntasks.named('runNpcAegisAcquisitionGameTest').configure { dependsOn verifyGameTestRuntimeIsolation }\n"
+    },
+    {
+      "label": "exact canonical full and absence command",
+      "source": {
+        "size_bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      "line_first": 11,
+      "line_last": 38,
+      "byte_start": 111,
+      "byte_end_exclusive": 1741,
+      "size_bytes": 1630,
+      "sha256": "33c60373ac74772caf929201839f43d5db227d38446aeae98cd8737791aae963",
+      "git_blob": "943aa506e05901b76c311cb3285839efe68bf4de",
+      "text": "  native-modern:\n    runs-on: ubuntu-latest\n    timeout-minutes: 35\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Verify pinned complete native city and transport dependencies\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Test physical roads, native engines, aircraft, ownership and civilian integration\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer\n      - name: Reject stale transport test holders when switching to the city-only runtime\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation\n      - name: Verify optional Society absence with city and transport engines installed\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer\n      - name: Restore the full test profile without inheriting absence-run outputs\n        working-directory: addon\n        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation\n"
+    },
+    {
+      "label": "pinned current versions",
+      "source": {
+        "size_bytes": 252,
+        "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+        "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397"
+      },
+      "line_first": 1,
+      "line_last": 12,
+      "byte_start": 0,
+      "byte_end_exclusive": 252,
+      "size_bytes": 252,
+      "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+      "text": "org.gradle.jvmargs=-Xmx2G\norg.gradle.daemon=false\norg.gradle.parallel=true\norg.gradle.caching=true\n\nminecraft_version=1.21.1\nneo_version=21.1.259\nmod_id=huntersgates\nmod_name=Hunters and Gates\nmod_version=0.6.0-alpha.2\nmod_group_id=com.huntersandgates\n"
+    }
+  ],
+  "scope": "Read-only source and saved original snapshot. No new original endpoints, class/JAR recovery, JVM execution, or scheduling changes."
+}

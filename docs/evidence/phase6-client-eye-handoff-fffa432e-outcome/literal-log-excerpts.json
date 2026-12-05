@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "kind": "lossless_selected_original_eye_success_log_ranges",
+  "source": {
+    "run_id": 47444323469,
+    "job_id": 145429779637,
+    "attempt": 1,
+    "event": "push",
+    "checkout": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+    "log": {
+      "size_bytes": 2348859,
+      "sha256": "556e65679589cef986060c799b76f9b513219e0fa1efc8a1ec23b297e75b5710",
+      "git_blob": "828b65677d5fae8e436314b735a0737f55019116"
+    },
+    "leading_bom": true
+  },
+  "scope": "Every selected text is an exact contiguous slice of the saved complete decoded original. Line numbers are 1-based; byte bounds are original UTF-8 offsets and retain timestamps, escapes, and newlines. This is a selection, not a replacement complete log.",
+  "ranges": [
+    {
+      "label": "actual checkout",
+      "line_first_1_based": 134,
+      "line_last_1_based": 139,
+      "byte_start_0_based": 10897,
+      "byte_end_exclusive": 11406,
+      "size_bytes": 509,
+      "sha256": "2b3265cde5c0dfe637d1b874231efa23109d2a01a15a0769a1abbce9a36ac314",
+      "git_blob": "87ab6aab5261edfe09dc1173a5cdbdfa66836af2",
+      "text": "2026-12-04T23:17:45.9113226Z Updating files: 100% (7505/7505), done.\n2026-12-04T23:17:45.9201440Z Switched to a new branch 'diagnostic/phase6-client-eye-handoff-20261204'\n2026-12-04T23:17:45.9208566Z branch 'diagnostic/phase6-client-eye-handoff-20261204' set up to track 'origin/diagnostic/phase6-client-eye-handoff-20261204'.\n2026-12-04T23:17:45.9276390Z ##[endgroup]\n2026-12-04T23:17:45.9328582Z [command]/usr/bin/git log -1 --format=%H\n2026-12-04T23:17:45.9355479Z fffa432e3c01ecfe94c1ce3fc42331c6193a864b\n"
+    },
+    {
+      "label": "unchanged full native command",
+      "line_first_1_based": 1631,
+      "line_last_1_based": 1633,
+      "byte_start_0_based": 128795,
+      "byte_end_exclusive": 129220,
+      "size_bytes": 425,
+      "sha256": "664c11bed6ae74e3c2ce3bfc711c7a4113ee2460111ce96978034b289247808d",
+      "git_blob": "dd834e8e433f8644ce8786ed76eba5d922b63059",
+      "text": "2026-12-04T23:18:06.8900211Z ##[group]Run timeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true :runClientSmoke\n2026-12-04T23:18:06.8901309Z \u001b[36;1mtimeout --signal=TERM --kill-after=30s 25m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true :runClientSmoke\u001b[0m\n2026-12-04T23:18:06.8934320Z shell: /usr/bin/bash -e {0}\n"
+    },
+    {
+      "label": "client test compilation task",
+      "line_first_1_based": 1965,
+      "line_last_1_based": 1969,
+      "byte_start_0_based": 170611,
+      "byte_end_exclusive": 170932,
+      "size_bytes": 321,
+      "sha256": "f4aee2b1242535bb7539062fd4f2bbff6c506cceb23e1fc5a22a92ffdbe0559f",
+      "git_blob": "6e69d0acb89d92c69382cf6faadaab1370fd1c17",
+      "text": "2026-12-04T23:20:26.9884035Z Note: Some input files use or override a deprecated API.\n2026-12-04T23:20:26.9884772Z Note: Recompile with -Xlint:deprecation for details.\n2026-12-04T23:20:26.9885144Z > Task :compileClientTestJava\n2026-12-04T23:20:27.4893683Z \n2026-12-04T23:20:27.4907071Z > Task :processClientTestResources\n"
+    },
+    {
+      "label": "native task",
+      "line_first_1_based": 2783,
+      "line_last_1_based": 2784,
+      "byte_start_0_based": 254841,
+      "byte_end_exclusive": 255014,
+      "size_bytes": 173,
+      "sha256": "4a8ecdb2cfa26b548a1c185338c7085f04e0c77e6028886b4aaaeeb6cca8f009",
+      "git_blob": "e917e8fbd138a5dd167d76d258fcb86f3f95a07b",
+      "text": "2026-12-04T23:20:49.7883991Z > Task :runClientSmoke\n2026-12-04T23:20:49.7885014Z WARN StatusConsoleListener Advanced terminal features are not available in this environment\n"
+    },
+    {
+      "label": "all original pre-save Eye cases and cleanup",
+      "line_first_1_based": 8988,
+      "line_last_1_based": 9111,
+      "byte_start_0_based": 1307740,
+      "byte_end_exclusive": 1328455,
+      "size_bytes": 20715,
+      "sha256": "a4b4e485504357469875b8bc66c4b18c9b243e05f75ae985aae9105497eb11e8",
+      "git_blob": "90abe4c019a515bf7c30bd715ab7ed145cdeeda9",
+      "text": "2026-12-04T23:29:48.0884907Z [23:29:48] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: prepare disposable Eye cosmetic fixtures\n2026-12-04T23:29:48.2903229Z [23:29:48] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: native Eye fixture slot and renderer synchronize\n2026-12-04T23:29:48.2904638Z [23:29:48] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: observe real native Eye front view\n2026-12-04T23:29:48.3882692Z [23:29:48] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: set native combat fixture for Eye 1:progressive:left\n2026-12-04T23:29:48.4883289Z [23:29:48] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send owner Eye commands 1:progressive:left\n2026-12-04T23:29:48.4884872Z [23:29:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: progressive | Side: left.\n2026-12-04T23:29:48.4886457Z [23:29:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: progressive | Side: left.\n2026-12-04T23:29:48.5883599Z [23:29:48] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: owner Eye settings saved 1:progressive:left\n2026-12-04T23:29:48.6898975Z [23:29:48] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: decoded Eye settings synchronize 1:progressive:left\n2026-12-04T23:29:49.1883061Z [23:29:49] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window progressive_learning\n2026-12-04T23:29:49.2883150Z [23:29:49] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_progressive_learning\n2026-12-04T23:29:49.3883271Z [23:29:49] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_progressive_learning\n2026-12-04T23:29:49.3884461Z [23:29:49] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: restore earned Transcendent Eye fixture\n2026-12-04T23:29:49.4891167Z [23:29:49] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: set native combat fixture for Eye 1:progressive:left\n2026-12-04T23:29:49.5884545Z [23:29:49] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send owner Eye commands 1:progressive:left\n2026-12-04T23:29:49.5886308Z [23:29:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: progressive | Side: left.\n2026-12-04T23:29:49.5887957Z [23:29:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: progressive | Side: left.\n2026-12-04T23:29:49.5889314Z [23:29:49] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: owner Eye settings saved 1:progressive:left\n2026-12-04T23:29:49.7882806Z [23:29:49] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: decoded Eye settings synchronize 1:progressive:left\n2026-12-04T23:29:50.1890240Z [23:29:50] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window progressive_transcendent\n2026-12-04T23:29:50.2883153Z [23:29:50] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_progressive_transcendent\n2026-12-04T23:29:50.3886030Z [23:29:50] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_progressive_transcendent\n2026-12-04T23:29:50.3887896Z [23:29:50] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: set native combat fixture for Eye 1:cast_only:left\n2026-12-04T23:29:50.4882969Z [23:29:50] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send owner Eye commands 1:cast_only:left\n2026-12-04T23:29:50.4884061Z [23:29:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: cast_only | Side: left.\n2026-12-04T23:29:50.4885225Z [23:29:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: cast_only | Side: left.\n2026-12-04T23:29:50.4886549Z [23:29:50] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: owner Eye settings saved 1:cast_only:left\n2026-12-04T23:29:50.6882899Z [23:29:50] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: decoded Eye settings synchronize 1:cast_only:left\n2026-12-04T23:29:51.1883199Z [23:29:51] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window cast_only_idle\n2026-12-04T23:29:51.2883635Z [23:29:51] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_cast_only_idle\n2026-12-04T23:29:51.2885048Z [23:29:51] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_cast_only_idle\n2026-12-04T23:29:51.3882948Z [23:29:51] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: prepare paid native Eye source\n2026-12-04T23:29:51.5883761Z [23:29:51] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window cast-only native pulse\n2026-12-04T23:29:51.7889190Z [23:29:51] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_cast_only_active\n2026-12-04T23:29:51.9882839Z [23:29:51] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: press real native Eye source hotbar input\n2026-12-04T23:29:51.9884056Z [23:29:51] [Render thread/WARN] [GeckoLib/]: Sound Keyframe found for PowerConstructEntity -> cast, but no keyframe handler registered\n2026-12-04T23:29:51.9885139Z [23:29:51] [Render thread/WARN] [GeckoLib/]: Sound Keyframe found for PowerConstructEntity -> cast, but no keyframe handler registered\n2026-12-04T23:29:52.0894802Z [23:29:52] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: native Eye source payment committed\n2026-12-04T23:29:52.4882896Z [23:29:52] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: release real native Eye source hotbar input\n2026-12-04T23:29:52.7884077Z [23:29:52] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_cast_only_active\n2026-12-04T23:29:52.9882688Z [23:29:52] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: cast-only source expires without a steady glow\n2026-12-04T23:29:59.9892786Z [23:29:59] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window cast_only_expired\n2026-12-04T23:30:00.1907557Z [23:30:00] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_cast_only_expired\n2026-12-04T23:30:00.3882828Z [23:30:00] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_cast_only_expired\n2026-12-04T23:30:00.5883082Z [23:30:00] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: Eye native source retires normally\n2026-12-04T23:30:00.9882773Z [23:30:00] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: close native Eye cast observation\n2026-12-04T23:30:01.0882832Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: set native combat fixture for Eye 1:combat_only:left\n2026-12-04T23:30:01.1887015Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send owner Eye commands 1:combat_only:left\n2026-12-04T23:30:01.1888554Z [23:30:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: combat_only | Side: left.\n2026-12-04T23:30:01.1890219Z [23:30:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: combat_only | Side: left.\n2026-12-04T23:30:01.1891944Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: owner Eye settings saved 1:combat_only:left\n2026-12-04T23:30:01.2882970Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: decoded Eye settings synchronize 1:combat_only:left\n2026-12-04T23:30:01.3882858Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window combat_only_on\n2026-12-04T23:30:01.4883523Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_combat_only_on\n2026-12-04T23:30:01.5883508Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_combat_only_on\n2026-12-04T23:30:01.5893619Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: set native combat fixture for Eye 1:combat_only:left\n2026-12-04T23:30:01.6882571Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send owner Eye commands 1:combat_only:left\n2026-12-04T23:30:01.6884035Z [23:30:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: combat_only | Side: left.\n2026-12-04T23:30:01.6884871Z [23:30:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: combat_only | Side: left.\n2026-12-04T23:30:01.7883056Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: owner Eye settings saved 1:combat_only:left\n2026-12-04T23:30:01.8883054Z [23:30:01] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: decoded Eye settings synchronize 1:combat_only:left\n2026-12-04T23:30:02.3883288Z [23:30:02] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window combat_only_off\n2026-12-04T23:30:02.4883355Z [23:30:02] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_combat_only_off\n2026-12-04T23:30:02.5882903Z [23:30:02] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_combat_only_off\n2026-12-04T23:30:02.5884244Z [23:30:02] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: use actual Epic Fight head for continuous Eye overlap\n2026-12-04T23:30:02.6882976Z [23:30:02] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: Epic Fight Eye layer is selected\n2026-12-04T23:30:02.6884306Z [23:30:02] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: set native combat fixture for Eye 1:always_on:left\n2026-12-04T23:30:02.7883264Z [23:30:02] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send owner Eye commands 1:always_on:left\n2026-12-04T23:30:02.7885288Z [23:30:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: always_on | Side: left.\n2026-12-04T23:30:02.7886755Z [23:30:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: always_on | Side: left.\n2026-12-04T23:30:02.7887768Z [23:30:02] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: owner Eye settings saved 1:always_on:left\n2026-12-04T23:30:02.8882952Z [23:30:02] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: decoded Eye settings synchronize 1:always_on:left\n2026-12-04T23:30:03.3883331Z [23:30:03] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window continuous steady native Eye overlap\n2026-12-04T23:30:03.4883139Z [23:30:03] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_always_on_before\n2026-12-04T23:30:03.5895035Z [23:30:03] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_always_on_before\n2026-12-04T23:30:03.5896441Z [23:30:03] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: prepare paid native Eye source\n2026-12-04T23:30:03.7882778Z [23:30:03] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_always_on_start\n2026-12-04T23:30:03.9883290Z [23:30:03] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_always_on_end\n2026-12-04T23:30:04.1898362Z [23:30:04] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_always_on_after\n2026-12-04T23:30:04.3907462Z [23:30:04] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: press real native Eye source hotbar input\n2026-12-04T23:30:04.4882859Z [23:30:04] [Render thread/WARN] [GeckoLib/]: Sound Keyframe found for PowerConstructEntity -> cast, but no keyframe handler registered\n2026-12-04T23:30:04.4884060Z [23:30:04] [Render thread/WARN] [GeckoLib/]: Sound Keyframe found for PowerConstructEntity -> cast, but no keyframe handler registered\n2026-12-04T23:30:04.5883086Z [23:30:04] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: native Eye source payment committed\n2026-12-04T23:30:04.9909663Z [23:30:04] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: release real native Eye source hotbar input\n2026-12-04T23:30:05.1883314Z [23:30:05] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_always_on_start\n2026-12-04T23:30:05.3903300Z [23:30:05] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_always_on_end\n2026-12-04T23:30:11.1883175Z [23:30:11] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_always_on_after\n2026-12-04T23:30:12.3886903Z [23:30:12] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: continuous Eye never fades at native cast boundaries\n2026-12-04T23:30:12.5883183Z [23:30:12] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: Eye native source retires normally\n2026-12-04T23:30:12.9882575Z [23:30:12] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: close native Eye cast observation\n2026-12-04T23:30:13.0883492Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: set native combat fixture for Eye 1:always_on:right\n2026-12-04T23:30:13.1883275Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send owner Eye commands 1:always_on:right\n2026-12-04T23:30:13.2888257Z [23:30:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: always_on | Side: left.\n2026-12-04T23:30:13.2889632Z [23:30:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: always_on | Side: right.\n2026-12-04T23:30:13.2891114Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: owner Eye settings saved 1:always_on:right\n2026-12-04T23:30:13.3882953Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: decoded Eye settings synchronize 1:always_on:right\n2026-12-04T23:30:13.4883230Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window always_on_right\n2026-12-04T23:30:13.5914274Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_always_on_right\n2026-12-04T23:30:13.5916029Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_always_on_right\n2026-12-04T23:30:13.6883175Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: set native combat fixture for Eye 1:off:right\n2026-12-04T23:30:13.6884816Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send owner Eye commands 1:off:right\n2026-12-04T23:30:13.7883493Z [23:30:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: off | Side: right.\n2026-12-04T23:30:13.7884752Z [23:30:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: off | Side: right.\n2026-12-04T23:30:13.7886257Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: owner Eye settings saved 1:off:right\n2026-12-04T23:30:13.8883302Z [23:30:13] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: decoded Eye settings synchronize 1:off:right\n2026-12-04T23:30:14.3882523Z [23:30:14] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: prepare paid native Eye source\n2026-12-04T23:30:14.6883371Z [23:30:14] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window disabled Eye during a real native cast\n2026-12-04T23:30:14.8883484Z [23:30:14] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_off_active\n2026-12-04T23:30:15.0882918Z [23:30:15] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: press real native Eye source hotbar input\n2026-12-04T23:30:15.1889369Z [23:30:15] [Render thread/WARN] [GeckoLib/]: Sound Keyframe found for PowerConstructEntity -> cast, but no keyframe handler registered\n2026-12-04T23:30:15.1891293Z [23:30:15] [Render thread/WARN] [GeckoLib/]: Sound Keyframe found for PowerConstructEntity -> cast, but no keyframe handler registered\n2026-12-04T23:30:15.2890097Z [23:30:15] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: native Eye source payment committed\n2026-12-04T23:30:15.6883007Z [23:30:15] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: release real native Eye source hotbar input\n2026-12-04T23:30:15.8893718Z [23:30:15] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_off_active\n2026-12-04T23:30:16.1883305Z [23:30:16] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: disabled Eye native source expires\n2026-12-04T23:30:23.0894649Z [23:30:23] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: Eye native source retires normally\n2026-12-04T23:30:23.4904475Z [23:30:23] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: close native Eye cast observation\n2026-12-04T23:30:23.6882967Z [23:30:23] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send original owner Eye settings\n2026-12-04T23:30:23.6883835Z [23:30:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: cast_only | Side: right.\n2026-12-04T23:30:23.6884815Z [23:30:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: cast_only | Side: left.\n2026-12-04T23:30:23.6885687Z [23:30:23] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: original owner Eye settings restored\n2026-12-04T23:30:23.7893062Z [23:30:23] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: restored Eye settings decoded\n2026-12-04T23:30:24.3889428Z [23:30:24] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: restore Eye fixture progression and native controls\n2026-12-04T23:30:24.4882900Z [23:30:24] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: Sans eye client fixture restored\n"
+    },
+    {
+      "label": "saved-before observation",
+      "line_first_1_based": 10860,
+      "line_last_1_based": 10871,
+      "byte_start_0_based": 1642773,
+      "byte_end_exclusive": 1644736,
+      "size_bytes": 1963,
+      "sha256": "ad512eec4631af2b261bacf4d4979f34e27fbdc37a8db81b65db50b0892aaa7f",
+      "git_blob": "88c83559ef2b1f6e5fca5847c0884223531409ee",
+      "text": "2026-12-04T23:34:52.9919981Z [23:34:52] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: set native combat fixture for Eye 1:always_on:right\n2026-12-04T23:34:53.0883199Z [23:34:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send owner Eye commands 1:always_on:right\n2026-12-04T23:34:53.1907816Z [23:34:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: always_on | Side: left.\n2026-12-04T23:34:53.1909791Z [23:34:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: always_on | Side: right.\n2026-12-04T23:34:53.1911681Z [23:34:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: owner Eye settings saved 1:always_on:right\n2026-12-04T23:34:53.2883149Z [23:34:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: decoded Eye settings synchronize 1:always_on:right\n2026-12-04T23:34:53.3882898Z [23:34:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: observe Eye before actual world save\n2026-12-04T23:34:53.3907231Z [23:34:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window saved_before\n2026-12-04T23:34:53.4897499Z [23:34:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_saved_before\n2026-12-04T23:34:53.5941391Z [23:34:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_saved_before\n2026-12-04T23:34:53.7917334Z [23:34:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: retain actual saved Eye owner\n2026-12-04T23:34:53.8899421Z [23:34:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: restore camera before actual world save\n"
+    },
+    {
+      "label": "actual rejoin and owner restoration",
+      "line_first_1_based": 12285,
+      "line_last_1_based": 12300,
+      "byte_start_0_based": 1899455,
+      "byte_end_exclusive": 1902063,
+      "size_bytes": 2608,
+      "sha256": "67c6f60f3b9116d5bfdb820fe6a445a62f55a4d450efb3363260fb8cebc6b713",
+      "git_blob": "8846910d6085f2cce48042d5655bf24a92b3c9bd",
+      "text": "2026-12-04T23:35:54.4886884Z [23:35:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: world power settings survive actual reconnect\n2026-12-04T23:35:54.5937660Z [23:35:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: appearance palette survives actual reconnect\n2026-12-04T23:35:54.6908737Z [23:35:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: verify saved Eye owner after actual rejoin\n2026-12-04T23:35:54.7883112Z [23:35:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: saved Eye decoded in the new client world\n2026-12-04T23:35:54.7884337Z [23:35:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: observe persisted Eye without reapplying commands\n2026-12-04T23:35:54.8883022Z [23:35:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: begin rendered Eye window saved_rejoined\n2026-12-04T23:35:54.8884872Z [23:35:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: arm actual short family phase probe_sans_twin_blasters_eye_saved_rejoined\n2026-12-04T23:35:54.9883252Z [23:35:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: family prerequisite frame saved probe_sans_twin_blasters_eye_saved_rejoined\n2026-12-04T23:35:54.9885485Z [23:35:54] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: Sans eye settings survive actual save and rejoin\n2026-12-04T23:35:55.0882792Z [23:35:55] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: send original owner Eye settings\n2026-12-04T23:35:55.0883833Z [23:35:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: cast_only | Side: right.\n2026-12-04T23:35:55.0884806Z [23:35:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Saved Eye of Judgment: cast_only | Side: left.\n2026-12-04T23:35:55.0885989Z [23:35:55] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: original owner Eye settings restored\n2026-12-04T23:35:55.1882720Z [23:35:55] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: restored Eye settings decoded\n2026-12-04T23:35:55.3883066Z [23:35:55] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: restore Eye reconnect viewport\n2026-12-04T23:35:55.3884739Z [23:35:55] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: countries and player residence survive actual reconnect\n"
+    },
+    {
+      "label": "native pass/build/client strict",
+      "line_first_1_based": 14794,
+      "line_last_1_based": 14823,
+      "byte_start_0_based": 2321922,
+      "byte_end_exclusive": 2324476,
+      "size_bytes": 2554,
+      "sha256": "ba1fdacde06d1a9195b7c45dbc61b43b494ec8e6e27790ee9a1da2809c5fa044",
+      "git_blob": "d71bd5c8cf3d2a5d6fbc276845d77d703906320d",
+      "text": "2026-12-04T23:37:06.6978966Z [23:37:06] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_PASSED: 5687 checks, 653 screenshots\n2026-12-04T23:37:06.7916989Z [23:37:06] [Render thread/INFO] [minecraft/Minecraft]: Stopping!\n2026-12-04T23:37:07.7726689Z \n2026-12-04T23:37:07.7728490Z [Incubating] Problems report is available at: file:///home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/reports/problems/problems-report.html\n2026-12-04T23:37:07.7729954Z \n2026-12-04T23:37:07.7730622Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.\n2026-12-04T23:37:07.7731503Z \n2026-12-04T23:37:07.7732767Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n2026-12-04T23:37:07.7733942Z \n2026-12-04T23:37:07.7735093Z For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n2026-12-04T23:37:07.7736647Z \n2026-12-04T23:37:07.7737015Z BUILD SUCCESSFUL in 19m\n2026-12-04T23:37:07.7737646Z 24 actionable tasks: 24 executed\n2026-12-04T23:37:07.9733105Z ##[group]Run python tools/verify_client_smoke.py\n2026-12-04T23:37:07.9733507Z \u001b[36;1mpython tools/verify_client_smoke.py\u001b[0m\n2026-12-04T23:37:07.9766361Z shell: /usr/bin/bash -e {0}\n2026-12-04T23:37:07.9766615Z env:\n2026-12-04T23:37:07.9766820Z   LIBGL_ALWAYS_SOFTWARE: true\n2026-12-04T23:37:07.9767065Z   ALSOFT_DRIVERS: null\n2026-12-04T23:37:07.9767357Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:07.9767805Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T23:37:07.9768278Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:07.9768799Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:07.9769208Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:07.9769615Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T23:37:07.9770079Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T23:37:07.9770622Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T23:37:07.9771044Z   MAVEN_ARGS: -ntp\n2026-12-04T23:37:07.9771258Z ##[endgroup]\n2026-12-04T23:37:08.3758192Z Rendered client passed 5687 steps; 322 abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence.\n"
+    },
+    {
+      "label": "appearance and history strict",
+      "line_first_1_based": 15010,
+      "line_last_1_based": 15043,
+      "byte_start_0_based": 2339597,
+      "byte_end_exclusive": 2342324,
+      "size_bytes": 2727,
+      "sha256": "42bef88dc17bb0d5082423ba59a4a7f6a99124d0e55d831f04a2ff69b1663eb4",
+      "git_blob": "5391922c5639a48dbe34eea5defe5674a73b9daa",
+      "text": "2026-12-04T23:37:13.2111122Z ##[group]Run python tools/verify_phase2_appearance.py\n2026-12-04T23:37:13.2111600Z \u001b[36;1mpython tools/verify_phase2_appearance.py\u001b[0m\n2026-12-04T23:37:13.2146276Z shell: /usr/bin/bash -e {0}\n2026-12-04T23:37:13.2146584Z env:\n2026-12-04T23:37:13.2146812Z   LIBGL_ALWAYS_SOFTWARE: true\n2026-12-04T23:37:13.2147106Z   ALSOFT_DRIVERS: null\n2026-12-04T23:37:13.2147444Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:13.2147959Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T23:37:13.2148670Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:13.2149375Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:13.2149801Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:13.2150231Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T23:37:13.2150703Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T23:37:13.2151278Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T23:37:13.2151719Z   MAVEN_ARGS: -ntp\n2026-12-04T23:37:13.2151957Z ##[endgroup]\n2026-12-04T23:37:18.4996274Z Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.\n2026-12-04T23:37:18.5118846Z ##[group]Run python tools/verify_history_client.py\n2026-12-04T23:37:18.5119302Z \u001b[36;1mpython tools/verify_history_client.py\u001b[0m\n2026-12-04T23:37:18.5151536Z shell: /usr/bin/bash -e {0}\n2026-12-04T23:37:18.5151814Z env:\n2026-12-04T23:37:18.5152035Z   LIBGL_ALWAYS_SOFTWARE: true\n2026-12-04T23:37:18.5152312Z   ALSOFT_DRIVERS: null\n2026-12-04T23:37:18.5152631Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:18.5153102Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig\n2026-12-04T23:37:18.5153562Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:18.5153970Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:18.5154386Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64\n2026-12-04T23:37:18.5154804Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib\n2026-12-04T23:37:18.5155268Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T23:37:18.5155911Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64\n2026-12-04T23:37:18.5156333Z   MAVEN_ARGS: -ntp\n2026-12-04T23:37:18.5156574Z ##[endgroup]\n2026-12-04T23:37:18.5672599Z Phase 3.17 connected-client history, scout, native defense and save/rejoin verification passed.\n"
+    },
+    {
+      "label": "original artifact destination and retention",
+      "line_first_1_based": 15060,
+      "line_last_1_based": 15065,
+      "byte_start_0_based": 2343558,
+      "byte_end_exclusive": 2343995,
+      "size_bytes": 437,
+      "sha256": "2b7aff603a6cfcdb225db63ac357c923eaca73dbda5ab1a731aed91ab40d3858",
+      "git_blob": "a6b8d32d0ed3612a156b960311d50fd2a7bd84cc",
+      "text": "2026-12-04T23:37:18.7823079Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f\n2026-12-04T23:37:18.7823544Z with:\n2026-12-04T23:37:18.7823929Z   name: huntersgates-rendered-client-fffa432e3c01ecfe94c1ce3fc42331c6193a864b\n2026-12-04T23:37:18.7824461Z   path: addon/build/client-test-world/client-evidence/\n2026-12-04T23:37:18.7824817Z   if-no-files-found: warn\n2026-12-04T23:37:18.7825081Z   retention-days: 7\n"
+    },
+    {
+      "label": "original hosted upload statement",
+      "line_first_1_based": 15082,
+      "line_last_1_based": 15105,
+      "byte_start_0_based": 2345147,
+      "byte_end_exclusive": 2346949,
+      "size_bytes": 1802,
+      "sha256": "9516a0e8733d3538d1f9939bf63b13f2652667c524a9b29225bec738d72afc1f",
+      "git_blob": "123249f35f292487cccad05315ed41d3fbeb8a8e",
+      "text": "2026-12-04T23:37:19.0636842Z With the provided path, there will be 700 files uploaded\n2026-12-04T23:37:19.0638512Z Artifact name is valid!\n2026-12-04T23:37:19.0639028Z Root directory input is valid!\n2026-12-04T23:37:19.3039336Z Beginning upload of artifact content to blob storage\n2026-12-04T23:37:19.8300885Z Uploaded bytes 8388608\n2026-12-04T23:37:20.0478530Z Uploaded bytes 16777216\n2026-12-04T23:37:20.3178048Z Uploaded bytes 25165824\n2026-12-04T23:37:20.5913607Z Uploaded bytes 33554432\n2026-12-04T23:37:20.8562608Z Uploaded bytes 41943040\n2026-12-04T23:37:21.1252262Z Uploaded bytes 50331648\n2026-12-04T23:37:21.4000576Z Uploaded bytes 58720256\n2026-12-04T23:37:21.6981307Z Uploaded bytes 67108864\n2026-12-04T23:37:21.9721462Z Uploaded bytes 75497472\n2026-12-04T23:37:22.2438518Z Uploaded bytes 83886080\n2026-12-04T23:37:22.5782111Z Uploaded bytes 92274688\n2026-12-04T23:37:22.8413870Z Uploaded bytes 100663296\n2026-12-04T23:37:23.1450172Z Uploaded bytes 109051904\n2026-12-04T23:37:23.2997856Z Uploaded bytes 113251364\n2026-12-04T23:37:23.3223606Z Finished uploading artifact content to blob storage!\n2026-12-04T23:37:23.3228181Z SHA256 digest of uploaded artifact zip is 205a164a21e54547c7755550761b5fea2089fd4bd7c5b63e0ae8c65d826ac597\n2026-12-04T23:37:23.3230686Z Finalizing artifact upload\n2026-12-04T23:37:23.7050698Z Artifact huntersgates-rendered-client-fffa432e3c01ecfe94c1ce3fc42331c6193a864b.zip successfully finalized. Artifact ID 15899784420\n2026-12-04T23:37:23.7052969Z Artifact huntersgates-rendered-client-fffa432e3c01ecfe94c1ce3fc42331c6193a864b has been successfully uploaded! Final size is 113251364 bytes. Artifact ID is 15899784420\n2026-12-04T23:37:23.7057417Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47444323469/artifacts/15899784420\n"
+    }
+  ],
+  "all_fifteen_eye_capture_markers": [
+    {
+      "case": "progressive_learning",
+      "line": 8999,
+      "timestamp": "2026-12-04T23:29:49.3883271Z"
+    },
+    {
+      "case": "progressive_transcendent",
+      "line": 9009,
+      "timestamp": "2026-12-04T23:29:50.3886030Z"
+    },
+    {
+      "case": "cast_only_idle",
+      "line": 9018,
+      "timestamp": "2026-12-04T23:29:51.2885048Z"
+    },
+    {
+      "case": "cast_only_active",
+      "line": 9027,
+      "timestamp": "2026-12-04T23:29:52.7884077Z"
+    },
+    {
+      "case": "cast_only_expired",
+      "line": 9031,
+      "timestamp": "2026-12-04T23:30:00.3882828Z"
+    },
+    {
+      "case": "combat_only_on",
+      "line": 9042,
+      "timestamp": "2026-12-04T23:30:01.5883508Z"
+    },
+    {
+      "case": "combat_only_off",
+      "line": 9051,
+      "timestamp": "2026-12-04T23:30:02.5882903Z"
+    },
+    {
+      "case": "always_on_before",
+      "line": 9062,
+      "timestamp": "2026-12-04T23:30:03.5895035Z"
+    },
+    {
+      "case": "always_on_start",
+      "line": 9072,
+      "timestamp": "2026-12-04T23:30:05.1883314Z"
+    },
+    {
+      "case": "always_on_end",
+      "line": 9073,
+      "timestamp": "2026-12-04T23:30:05.3903300Z"
+    },
+    {
+      "case": "always_on_after",
+      "line": 9074,
+      "timestamp": "2026-12-04T23:30:11.1883175Z"
+    },
+    {
+      "case": "always_on_right",
+      "line": 9086,
+      "timestamp": "2026-12-04T23:30:13.5916029Z"
+    },
+    {
+      "case": "off_active",
+      "line": 9101,
+      "timestamp": "2026-12-04T23:30:15.8893718Z"
+    },
+    {
+      "case": "saved_before",
+      "line": 10869,
+      "timestamp": "2026-12-04T23:34:53.5941391Z"
+    },
+    {
+      "case": "saved_rejoined",
+      "line": 12292,
+      "timestamp": "2026-12-04T23:35:54.9883252Z"
+    }
+  ],
+  "selection_actions": {
+    "original_endpoint_requests": 0,
+    "artifact_requests": 0,
+    "log_normalizations": 0
+  }
+}

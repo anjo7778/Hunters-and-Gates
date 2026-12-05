@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "independent_current_journey_original_reader_concrete_tree_peer",
+  "reviewer": "merge_native_systems",
+  "result": "CLEAR_FOR_REVIEWED_ORIGINAL_EVIDENCE_READER_TREE",
+  "candidate_commit": "c53a43a1faedceb896eb6db092303a2284d92d98",
+  "candidate_tree": "8d874f869d298c617abe53e7b755754e10a592a3",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "tested_source": {
+    "commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "ordered_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    ],
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "head_tree_equal": true
+  },
+  "plan": {
+    "size_bytes": 2636070,
+    "sha256": "499adb5bc7b081bf960cc202e9e7e6a79e5a584333e40113bdf420058c76def1",
+    "git_blob": "f835f421bb55d411f01fb131f9b7be00c940e4b8"
+  },
+  "proof": {
+    "size_bytes": 2463,
+    "sha256": "82fe9490bfe5988a2637b423cbcf314f45c52cef898a013308670ce6f32ca482",
+    "git_blob": "d9b686b8de2fb07eebe77f1d0ec13d0b71a8a0c9"
+  },
+  "checker": {
+    "size_bytes": 5660,
+    "sha256": "486a5c6a6535327e6ddba9ab5a76580678aa35aa6fc76629e08466946740153b",
+    "git_blob": "16f63a0697994502408da3392b4ef571b6fa32f0"
+  },
+  "source_peer": "3ad27e0081907696161bc4ab3c23c4c3fbd8d2e6",
+  "checks": {
+    "fresh_complete_recursive_API_trees": 2,
+    "base_leaves": 7504,
+    "candidate_leaves": 7505,
+    "directories_including_root_each": 941,
+    "all_leaf_tuples_match": true,
+    "all_directory_hashes_reencoded": true,
+    "all_prior_leaves_preserved": true,
+    "source_replacements": 0,
+    "removals": 0,
+    "sole_added_path": ".github/workflows/phase6-0dba-journey-originals.yml",
+    "sole_added_blob": "104dd43fdedc758e80fa818a3b508f338fe179b3",
+    "ready_spec": "850dab356d3904a5c2fdb8ffad5d3765c2423c04",
+    "ready_only_entire_text_roundtrip": true,
+    "complete_embedded_producer": "88a8c25ad9d9fed4e6e6c9d5a6f6c414bb964620",
+    "all_five_canonical_source_pins_in_actual_D285_tree": true
+  },
+  "scope": [
+    "Fresh candidate, tested merge and event-head commit metadata establish exact ordered parent/source roles. The helper is a sole child of actual tested D285, not the event-head commit.",
+    "Complete ready spec and workflow reverse exactly to the previously cleared ready=false bytes by the sole ready scalar substitution. No producer, decoder, custody, cap, selector or validation logic changed.",
+    "The fixed original artifact remains15899196582/run47420134157/job145346176085. This peer makes no acquisition request and does not claim a fresh artifact metadata check beyond the source peer and root's separately preserved fresh metadata.",
+    "Compilation/native qualification and the original journey failure are unchanged. Root owns actual branch launch, the single original archive acquisition, helper log and subsequent decoded evidence.",
+    "No ref, original log/ZIP endpoint, native/JVM task, strict replay or runtime parser was executed by this review."
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "schema": 1,
+  "kind": "actual_eye_handoff_full_rendered_client_outcome",
+  "status": "isolated_original_native_and_three_strict_gates_passed",
+  "reviewer": "merge_client_acceptance",
+  "source": {
+    "event": "push",
+    "branch": "diagnostic/phase6-client-eye-handoff-20261204",
+    "head_and_checkout": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+    "tree": "6ceb9ff40da3d9c7be73c216e61c0bb0251738e2",
+    "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "changed_test_source": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88",
+    "patch": "146e86fa33324409279b51871b3692231c9de981",
+    "workflow": "bbc23161ab4b30a675db2e173a2fa1caf5421f12",
+    "complete_tree_peer": "9bda2e2812a0294cd19947bd4171a467adf6ecec"
+  },
+  "run": {
+    "id": 47444323469,
+    "attempt": 1,
+    "job_id": 145429779637,
+    "name": "rendered-client",
+    "conclusion": "success",
+    "metadata_observed_utc": "2026-12-04 23:40:09 UTC",
+    "terminal_metadata": "01d4e0ee7a379e1fda3c4898fc1eae5afd818243"
+  },
+  "custody": {
+    "owner": "/root",
+    "receipt": "32d689f26b36c86dabdb676f572bfe042e7cef4e",
+    "original_requests": 1,
+    "original_log": {
+      "size_bytes": 2348859,
+      "sha256": "556e65679589cef986060c799b76f9b513219e0fa1efc8a1ec23b297e75b5710",
+      "git_blob": "828b65677d5fae8e436314b735a0737f55019116"
+    },
+    "leading_bom_preserved": true,
+    "root_saved_before_analysis": true,
+    "root_complete_readback_exact": true,
+    "this_analysis_saved_git_only": true
+  },
+  "observed_results": [
+    {
+      "stage": "original native client task",
+      "conclusion": "success",
+      "lines": [
+        1631,
+        1967,
+        2783,
+        14794,
+        14805,
+        14806
+      ],
+      "literal_counts": {
+        "native_checks": 5687,
+        "screenshots": 653,
+        "gradle_tasks_executed": 24
+      },
+      "duration_literal": "BUILD SUCCESSFUL in 19m"
+    },
+    {
+      "stage": "original strict client verifier",
+      "command": "python tools/verify_client_smoke.py",
+      "conclusion": "success",
+      "lines": [
+        14807,
+        14823
+      ],
+      "literal_ability_heading": 322,
+      "scope": "Full verification_scope and exact current source/catalog, required original PNG/hash/dimension/contrast checks, native gameplay/qualification evidence, and unconditional verify_sans_eye(result). The 322 heading is the verifier's catalog-derived count, not human playthrough or a claim that source-qualified denials were bypassed."
+    },
+    {
+      "stage": "original strict appearance verifier",
+      "command": "python tools/verify_phase2_appearance.py",
+      "conclusion": "success",
+      "lines": [
+        15010,
+        15026
+      ],
+      "scope": "Current successful source, synthetic Studio fixture import, real native geometry submissions, first/third person, armor fallback, retained fresh texture/shape through reconnect, native movement/weapon chains and cost, camera, defense, controls and render-budget predicates."
+    },
+    {
+      "stage": "original strict history verifier",
+      "command": "python tools/verify_history_client.py",
+      "conclusion": "success",
+      "lines": [
+        15027,
+        15043
+      ],
+      "scope": "Existing source-matched connected history/archive/scout/native defense/privacy/save-rejoin acceptance; actual PNG hashes/dimensions and paging prefix checks. This is existing Phase 3.17 regression coverage, not newly expanded Phase6 or future phase scope."
+    }
+  ],
+  "eye": {
+    "fifteen_capture_wait_markers": [
+      {
+        "case": "progressive_learning",
+        "line": 8999,
+        "timestamp": "2026-12-04T23:29:49.3883271Z"
+      },
+      {
+        "case": "progressive_transcendent",
+        "line": 9009,
+        "timestamp": "2026-12-04T23:29:50.3886030Z"
+      },
+      {
+        "case": "cast_only_idle",
+        "line": 9018,
+        "timestamp": "2026-12-04T23:29:51.2885048Z"
+      },
+      {
+        "case": "cast_only_active",
+        "line": 9027,
+        "timestamp": "2026-12-04T23:29:52.7884077Z"
+      },
+      {
+        "case": "cast_only_expired",
+        "line": 9031,
+        "timestamp": "2026-12-04T23:30:00.3882828Z"
+      },
+      {
+        "case": "combat_only_on",
+        "line": 9042,
+        "timestamp": "2026-12-04T23:30:01.5883508Z"
+      },
+      {
+        "case": "combat_only_off",
+        "line": 9051,
+        "timestamp": "2026-12-04T23:30:02.5882903Z"
+      },
+      {
+        "case": "always_on_before",
+        "line": 9062,
+        "timestamp": "2026-12-04T23:30:03.5895035Z"
+      },
+      {
+        "case": "always_on_start",
+        "line": 9072,
+        "timestamp": "2026-12-04T23:30:05.1883314Z"
+      },
+      {
+        "case": "always_on_end",
+        "line": 9073,
+        "timestamp": "2026-12-04T23:30:05.3903300Z"
+      },
+      {
+        "case": "always_on_after",
+        "line": 9074,
+        "timestamp": "2026-12-04T23:30:11.1883175Z"
+      },
+      {
+        "case": "always_on_right",
+        "line": 9086,
+        "timestamp": "2026-12-04T23:30:13.5916029Z"
+      },
+      {
+        "case": "off_active",
+        "line": 9101,
+        "timestamp": "2026-12-04T23:30:15.8893718Z"
+      },
+      {
+        "case": "saved_before",
+        "line": 10869,
+        "timestamp": "2026-12-04T23:34:53.5941391Z"
+      },
+      {
+        "case": "saved_rejoined",
+        "line": 12292,
+        "timestamp": "2026-12-04T23:35:54.9883252Z"
+      }
+    ],
+    "marker_interpretation": "Client verification lines name queued actions/waits. Later step progression plus final native and unchanged strict success establish completion; an individual named wait alone is not a capture acceptance receipt.",
+    "changed_boundary": [
+      {
+        "line": 9039,
+        "event": "Original decoded-settings wait for COMBAT_ONLY-on (now including current actual steady draw)"
+      },
+      {
+        "line": 9040,
+        "event": "Original one-time combat_only_on window begins"
+      },
+      {
+        "line": 9041,
+        "event": "Original family capture armed"
+      },
+      {
+        "line": 9042,
+        "event": "Original capture wait is reached and subsequently advances to combat_only_off"
+      }
+    ],
+    "continuous_window": {
+      "lines": [
+        9060,
+        9062,
+        9067,
+        9070,
+        9072,
+        9073,
+        9074,
+        9075,
+        9076
+      ],
+      "unchanged": true,
+      "scope": "Original one-window sequence before/start/end/after a paid native cast advanced through its original no-fade assertion and source retirement. The unchanged strict verifier requires common first_frame, increasing samples, nondecreasing cast_frames, nonincreasing minimum_opacity, every frame's actual layer/draw, minimum steady opacity >=0.749999, matching real native cast entity at start/expiry and matching native mana receipt."
+    },
+    "settings_and_cleanup": {
+      "lines": [
+        9111,
+        10869,
+        12292,
+        12293,
+        12297,
+        12298,
+        12299
+      ],
+      "scope": "Original fixture restoration, saved-before frame, actual disconnect/world/server-player replacement and saved-rejoined frame, no settings commands reapplied before persisted observation, original owner settings and viewport restored."
+    },
+    "inference": "Because the original strict client CLI returned success and its exact checkout source unconditionally executes verify_sans_eye(result), all 15 original mode/side/cast/rejoin cases and continuous-window predicates passed in that hosted execution. Individual raw window counts, minimum opacities, draw identities and PNG bytes were not independently recovered here.",
+    "original_28_gap_production_cause": "unresolved; this success does not identify which production/observation condition caused the prior zero-draw frames",
+    "supported_conclusion": "The exact preparation-only change completed the full original rendered-client acceptance in this isolated run without changing the existing 120-second settings wait, started-window/continuous checks or strict verifier sources."
+  },
+  "job_coverage": {
+    "declared_canonical_steps": 20,
+    "preserved_jobs_mapping": {
+      "size_bytes": 4457,
+      "sha256": "e3c8c56e4e30801b9fed68c10457f4a8a532b919bb5e44b2648c7ec55e0ec501",
+      "git_blob": "a83db0891046e9fbcbf3160709cd9110a543a591"
+    },
+    "metadata_steps": [
+      {
+        "number": 1,
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "number": 2,
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "conclusion": "success"
+      },
+      {
+        "number": 3,
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "conclusion": "success"
+      },
+      {
+        "number": 4,
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "conclusion": "success"
+      },
+      {
+        "number": 5,
+        "name": "Install virtual display and software OpenGL",
+        "conclusion": "success"
+      },
+      {
+        "number": 6,
+        "name": "Prepare verified complete client pack",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Assemble source-only family PR contributions",
+        "conclusion": "skipped"
+      },
+      {
+        "number": 8,
+        "name": "Require current family sources and provider indexes",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Inspect exact pinned SLS artwork resolver",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Exercise rendered client and real native skill connection",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Require current successful client evidence",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Assemble indexed optional visual ZIP collection",
+        "conclusion": "success"
+      },
+      {
+        "number": 13,
+        "name": "Upload indexed optional visual ZIP collection",
+        "conclusion": "success"
+      },
+      {
+        "number": 14,
+        "name": "Upload verified optional SLR compatibility artwork",
+        "conclusion": "success"
+      },
+      {
+        "number": 15,
+        "name": "Upload verified optional Forgeworks materials",
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "name": "Upload verified optional combat skill artwork",
+        "conclusion": "success"
+      },
+      {
+        "number": 17,
+        "name": "Upload verified optional Hunter Society materials",
+        "conclusion": "success"
+      },
+      {
+        "number": 18,
+        "name": "Require current weighted body geometry and appearance evidence",
+        "conclusion": "success"
+      },
+      {
+        "number": 19,
+        "name": "Require current Phase 3.17 history gameplay and archive evidence",
+        "conclusion": "success"
+      },
+      {
+        "number": 20,
+        "name": "Collect bounded scrubbed client diagnostics",
+        "conclusion": "success"
+      },
+      {
+        "number": 21,
+        "name": "Upload bounded client evidence",
+        "conclusion": "success"
+      },
+      {
+        "number": 40,
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "conclusion": "success"
+      },
+      {
+        "number": 41,
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "conclusion": "success"
+      },
+      {
+        "number": 42,
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "conclusion": "success"
+      },
+      {
+        "number": 43,
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "expected_skip": {
+      "number": 7,
+      "name": "Assemble source-only family PR contributions",
+      "reason": "Unchanged condition requires pull_request and power/ source branch; actual event was push."
+    },
+    "strict_gates_success": [
+      11,
+      18,
+      19
+    ],
+    "collector_success": 20,
+    "final_upload_success": 21
+  },
+  "artifact_upload_statement": {
+    "scope": "Exact original job-log upload statements only; no archive acquired, CRC verified or PNG visually inspected by this analysis.",
+    "name": "huntersgates-rendered-client-fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+    "artifact_id": 15899784420,
+    "files_announced": 700,
+    "size_bytes": 113251364,
+    "sha256": "205a164a21e54547c7755550761b5fea2089fd4bd7c5b63e0ae8c65d826ac597",
+    "retention_days": 7,
+    "log_lines": [
+      15062,
+      15065,
+      15082,
+      15101,
+      15103,
+      15104
+    ],
+    "downloaded": false
+  },
+  "evidence": {
+    "literal_ranges": {
+      "size_bytes": 41504,
+      "sha256": "350bdb5c231bbbfcf5e6d8ee27648e006ab7dff6dc15b0f9495c04c625ed3580",
+      "git_blob": "13f14587f6a52cd05d663aa238b8bdc36a8e255f"
+    },
+    "source_binding": {
+      "size_bytes": 48292,
+      "sha256": "049f2bc699568166ce32a73f82dcd25226036a87c0765079544694c2a89be25c",
+      "git_blob": "9cd08321bdf2268d8bc67778523b097903049440"
+    }
+  },
+  "remaining_limits": [
+    "This isolated diagnostic source is not the final combined source and does not qualify all 21 required leaves.",
+    "No new production Sans change, unrelated phase work, timer widening, window reset or acceptance relaxation occurred.",
+    "No original result.json, individual PNG bytes, PNG visual review, ZIP CRC proof or independent local verifier replay was obtained in this analysis. Hosted strict success and retained exact source define the acceptance scope.",
+    "The earlier 28 zero-draw gaps remain historically unresolved; successful preparation in this run is not a production root-cause proof.",
+    "Automated disposable fixture inputs and native observations are not a human playtest, organic progression, catalogue-wide manual playthrough or released-pack activation."
+  ],
+  "actions": {
+    "original_endpoints": 0,
+    "archive_downloads": 0,
+    "native_or_jvm_execution": 0,
+    "reruns": 0,
+    "ref_changes": 0,
+    "verifier_replays": 0
+  }
+}

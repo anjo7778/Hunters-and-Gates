@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "unlaunched_fixed_current_journey_original_reader_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": {
+    "schema": 1,
+    "ready": false,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "base_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "pull_request": 206,
+    "source_event": "pull_request",
+    "source_branch": "integration/phase6-native-closeout-20261204",
+    "source_workflow": ".github/workflows/powers.yml",
+    "run_id": 47420134157,
+    "run_attempt": 1,
+    "run_conclusion": "failure",
+    "job_id": 145346176085,
+    "job_name": "modern-smoke / rendered-journeys",
+    "job_conclusion": "failure",
+    "artifact_id": 15899196582,
+    "artifact_name": "huntersgates-modern-journeys-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "artifact_bytes": 14491003,
+    "artifact_sha256": "cfc8dca572a75198ccde6ed9d355654f10b94691123c272b6a0a5788c6823bdc",
+    "expected_seed": 24,
+    "expected_country_size": 1024,
+    "helper_branch": "diagnostic/phase6-0dba-journey-originals-20261204",
+    "original_full_job_log": {
+      "git_blob": "fe3c538c70a87e575458c80cf81c68170f8d63b0",
+      "bytes": 5109908,
+      "sha256": "5a77c0b90e1844e92154bbd2e508588ec1d4243bc356707f1990a94b516f61ea",
+      "scope": "Already retrieved exactly once by the client evidence owner; declared provenance only. This inspector never requests that log.",
+      "retrieval_receipt_blob": "7a881c7cf0f0689a9ba8bd89c741368d4630af9e",
+      "lossless_chunk_manifest": "6512ce12dba10a9bd4cb3d30f835a1f80104a7c3"
+    }
+  },
+  "proposed_workflow_path": ".github/workflows/phase6-0dba-journey-originals.yml",
+  "sole_helper_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "helper_commit": null,
+  "helper_tree": null,
+  "helper_run": null,
+  "helper_job": null,
+  "reader_log_identity": null,
+  "archive_acquisition_state": "reserved_for_root; not requested by this authoring operation",
+  "original_log_state": "already consumed once and preserved; never requested by this reader",
+  "code": {
+    "producer": {
+      "size_bytes": 25704,
+      "sha256": "b5580c01ba2b656770e0d4d9b4f218780d9a1e3b38d8a80abf7e155b83599860",
+      "git_blob": "88a8c25ad9d9fed4e6e6c9d5a6f6c414bb964620"
+    },
+    "workflow": {
+      "size_bytes": 33522,
+      "sha256": "e29a95af33b9ecee27e7b122cd5586d254a2ce7c76a110b1a23f171e1384df37",
+      "git_blob": "dd35fee42ea352944fee39ba7b96d4cfcbe36238"
+    },
+    "spec": {
+      "size_bytes": 1544,
+      "sha256": "9085a34529a6ab86ace7b8fe1d2e327b9033edc67dbbf572d8d2ec7e48f4ab22",
+      "git_blob": "561c4fe6222860b7acacaf5d299d7d1cc89bcded"
+    },
+    "decoder": {
+      "size_bytes": 40668,
+      "sha256": "5836a711bf93b1192dcb3351ce54c6721044b98351e768955ce1c9a9eec387e5",
+      "git_blob": "d330fa129fba75889f57f582c6b840a2f5ba1ef2"
+    },
+    "derivation": {
+      "size_bytes": 90323,
+      "sha256": "d00d0ea946b3d1fa773fd1762e59e39065c8454e9b3120a6df8407e1b7a8e0f1",
+      "git_blob": "6d35bac789865a0e7d6788974e6dec84d7a16317"
+    },
+    "proof": {
+      "size_bytes": 11830,
+      "sha256": "b84db02c7834b8e7c2b2044d94b2e0c40ad206befbc69779fc556a827049c82c",
+      "git_blob": "44c84ac510e34a3c7feb46ebba381d4a7013fb60"
+    }
+  },
+  "exact_original_metadata": {
+    "run_and_archive": "bb69b1d69e26d1d6f6a5f99c89b434b5743b03f3",
+    "terminal_job": "aa1e0a2b10f688db4a753154025246e03e5f22ae",
+    "source_binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+    "all_selected_saved_fields_match": true
+  },
+  "expected_outputs": [
+    "inspection.json",
+    "original-watchdog.txt",
+    "original-result.json.gz",
+    "report-sections.derived.json",
+    "collector-excerpts.derived.json",
+    "original-collector.log.txt.gz"
+  ],
+  "output_order": "Exactly reconstructed from the first verified inspection receipt: watchdog/result/collector selections plus collector-only excerpts, with report-sections inserted at min(2,current length). Missing or individually omitted outputs can shift that insertion; no unconditional all-present order is assumed.",
+  "bounds": {
+    "zip_bytes": 134217728,
+    "member_and_original_report_bytes": 16777216,
+    "expanded_bytes": 536870912,
+    "members": 512,
+    "portable_aggregate_bytes": 4194304,
+    "collector_original_bytes": 8388608,
+    "watchdog_bytes": 131072,
+    "receipt_and_derived_section_bytes": 1048576,
+    "collector_excerpts_bytes": 262144
+  },
+  "decoder": {
+    "factory": "eval(decoderSource)(decodeGzipBounded)",
+    "bounded_gzip_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pinned_inflate_source": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "required_parse_argument": {
+      "originalSpec": "Exact fixed source spec with only ready=true",
+      "inspectionCommit": "Actual independently reviewed and launched helper commit",
+      "inspectionRun": "Actual completed helper run",
+      "inspectionJob": "Actual completed helper job",
+      "readerLog": "Exact complete saved decoded UTF-8 log identity: bytes/SHA256/Git blob"
+    },
+    "scope": "Complete transport and archive/member source receipts are distinct from native acceptance. Report original is independently decompressed/hash-checked; strict UTF8/JSON refusal retains the original gzip and explicit semantic unavailability. Collector original decoding is a separate verified operation."
+  },
+  "gates_before_launch": [
+    "Independent source/decoder review.",
+    "Actual sole-parent helper commit/tree verification, preserving all source leaves and adding only the reviewed workflow.",
+    "Root authorizes and changes only the ready flag after current exact original metadata is reconfirmed."
+  ],
+  "not_claimed": [
+    "No native gameplay, JVM/Gradle, verifier replay or collector execution.",
+    "No original job-log request.",
+    "No original ZIP request by this authoring work.",
+    "No current report, watchdog, runtime cause or image outcome has been invented.",
+    "No source qualification or release action."
+  ]
+}

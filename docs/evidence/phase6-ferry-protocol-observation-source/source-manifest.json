@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "ferry_actual_call_observer_source_manifest",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "parent_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "parent_sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "source_scope": "Four clientTest replacements; no production, native jar, canonical workflow, verifier, packet, input, path, timer, authority or geometry change.",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "hunks": 6,
+      "base": {
+        "size_bytes": 32725,
+        "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+        "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      "candidate": {
+        "size_bytes": 42965,
+        "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+        "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "hunks": 2,
+      "base": {
+        "size_bytes": 124638,
+        "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+        "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+      },
+      "candidate": {
+        "size_bytes": 125008,
+        "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+        "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "hunks": 4,
+      "base": {
+        "size_bytes": 5003,
+        "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+        "git_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+      },
+      "candidate": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "hunks": 2,
+      "base": {
+        "size_bytes": 2584,
+        "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+        "git_blob": "862c667595f2e89c161df91696290dd648de69e0"
+      },
+      "candidate": {
+        "size_bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "unchanged_bindings": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72436487192a08f1359043fcc698c80a9c5258bf"
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+    }
+  ],
+  "patch": {
+    "size_bytes": 25145,
+    "sha256": "ab38250d5279546ec27668739c1e453f333354b4f01b29b309756aa583e3ae91",
+    "git_blob": "3dfcd747d28491682d074c1799f3cc381448f09a"
+  },
+  "derivation": {
+    "size_bytes": 24991,
+    "sha256": "38b3ac83c4878c8b56897df30c21b958283b315b339b7985942b0243b3b04970",
+    "git_blob": "329832549f67f5b5865e67a82fb95106ccdd47b2"
+  },
+  "activation": {
+    "property": "huntersgates.ferryProtocolObservation",
+    "required_existing_profile": [
+      "huntersgates.modernSmoke=true",
+      "huntersgates.modernFerrySmoke=true",
+      "huntersgates.modernOrder empty"
+    ],
+    "original_rail_gate_preserved": true,
+    "pinned_mod": "mtr",
+    "pinned_version": "4.1.0-beta.2",
+    "five_target_allowlist_unchanged": true
+  },
+  "retention": {
+    "existing_protocol_first": 16,
+    "existing_protocol_last": 80,
+    "existing_contexts": 16,
+    "existing_total_output_bytes": 131072,
+    "new_start_contexts": 3,
+    "new_start_return_rows_per_context": 3,
+    "new_box_rows_per_retained_start": 2,
+    "new_start_row_retention": "first, latest, first actual floor-match return, deduplicated by start_call; other observed returns counted",
+    "no_new_IO_or_report_cadence": true
+  },
+  "native_source_bindings": {
+    "independent_site_review": "652e9aebea03dc50cefea47affa948cb775a8787",
+    "complete_method_spans": "760f5089fa807a5b3ffe28e09603b559d86e26f0",
+    "bytecode": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5",
+    "prior_binding": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+  },
+  "limits": [
+    "This frozen source is not compiled or applied to a JVM; actual hosted compilation/injection/application remains pending.",
+    "boxContains has one static instruction site inside a loop and may execute zero or multiple times per startRiding call. The wrapper forwards every original invocation once; only retained summaries are bounded.",
+    "Existing per-segment packet scheduler/callback forwarding and actual admission operands are untouched. No transaction identity or wire/server-call bijection is inferred.",
+    "Only observed original calls/returns and existing native fields are captured. Missing, in-flight, unscoped, overwritten or output-capped rows remain unknown.",
+    "Native start and clear observations do not themselves establish authoritative admission or explain the prior drowned passenger."
+  ],
+  "allocation_refinement": {
+    "size_bytes": 1383,
+    "sha256": "570c4f34855c8bb9748546e114269e58c52d1ca921c5a6c4cbc1e0fd64b73c27",
+    "git_blob": "8304abe78f11f2ef858105015ff6e9ce4f2076e6"
+  }
+}

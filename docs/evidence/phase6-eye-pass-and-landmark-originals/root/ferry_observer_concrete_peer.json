@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_ferry_observation_candidate_tree_peer",
+  "reviewer": "merge_native_systems",
+  "result": "CLEAR_FOR_REVIEWED_DIAGNOSTIC_TREE",
+  "candidate_commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "candidate_tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "parent_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "plan": {
+    "size_bytes": 2637111,
+    "sha256": "7ac00962aa595b006556fec9c69b081a9c1ddc97a4ae1a80b7991b35442f3c5e",
+    "git_blob": "593595c4974022084577f853eeef1e2519029e77"
+  },
+  "proof": {
+    "size_bytes": 2103,
+    "sha256": "1befe94c62425d1bda6252c3baaa82548990a8d76c83c7068cb2eb33ac7c1d2b",
+    "git_blob": "d73432eb65af6fec01d0c787d79a57c32db5ca02"
+  },
+  "checker": {
+    "size_bytes": 4467,
+    "sha256": "c49029e022f89c4d64bcd9b59598cb66365bd622a26423e30214958bf0f519d6",
+    "git_blob": "9e11736bf5d2faae6263dc3f90ac56c50a862f65"
+  },
+  "actual_tree_checks": {
+    "parent_leaves": 7505,
+    "candidate_leaves": 7506,
+    "directories_including_root_each": 941,
+    "every_actual_API_leaf_matches_plan": true,
+    "every_directory_reencoded": true,
+    "root_hashes_exact": true,
+    "sole_ordered_parent_exact": true,
+    "preserved_prior_leaves": 7501,
+    "clientTest_source_replacements": 4,
+    "added_workflows": 1,
+    "removed_paths": 0,
+    "production_leaves_exact": 2654,
+    "prior_workflows_exact": 20
+  },
+  "source_binding": {
+    "source_map": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc",
+    "manifest": "5d3a8efc5f75c295b4873adb5d474811615896ee",
+    "native_peer": "87ec833d2cc7af778097938b8cbd0335cc117442",
+    "client_peer": "4d4d06e243d4aededc8e947a914f32c642a72c0b",
+    "wrapper": "9b8a6f34bc890bb306acdef27892d7a396cfe91f",
+    "wrapper_peer": "77f6440397f6807edf473d0a6ba785bb223a118a"
+  },
+  "scope": [
+    "Candidate commit and complete recursive tree freshly fetched; exact immutable parent commit and complete recursive tree response reused from this same session's preceding source/wrapper review. Both complete tree inventories and every directory hash were rechecked.",
+    "Exactly the four final reviewed clientTest files and one complete FERRY wrapper compose the candidate. All remaining source, prior workflows and evidence leaves are byte-identical to a6b42.",
+    "The source/ABI/retention and complete nine-step wrapper reviews remain separately bound. This tree peer grants no native, compiled-Mixin, observation-coverage, causal or strict outcome claim.",
+    "No native/JVM/Python execution, original artifact/log/ZIP request, ref movement, launch or cancellation was performed. Root owns launch and original evidence custody."
+  ]
+}

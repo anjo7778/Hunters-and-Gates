@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "PR206_body_update_readback",
+  "intent": "8d274bedc0da9cc203792ed9f9c0e81220e783d4",
+  "body": "810fe0a72b9c13bf28b3cded639d7da326bf5d67",
+  "body_identity": {
+    "size_bytes": 26076,
+    "sha256": "99008f195e06bba99d035fe0234b2538561669d513c9a7e35384a626b60f3434",
+    "git_blob": "810fe0a72b9c13bf28b3cded639d7da326bf5d67"
+  },
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "original_submission_chars": 6179,
+  "source_tail_byte_exact": true,
+  "complete": true
+}

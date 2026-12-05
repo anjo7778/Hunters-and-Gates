@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "ferry_start_allocation_helper_only_refinement",
+  "base": {
+    "size_bytes": 42833,
+    "sha256": "aa0df95079af0e3aa43a9ee749bc5a089d1fb558d952e5384738ad2d4f59c3a3",
+    "git_blob": "26dcb9c383d729cf064c365afa53590ce1569813"
+  },
+  "candidate": {
+    "size_bytes": 42965,
+    "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+    "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+  },
+  "before": "            capture=new Start(START.get());START.set(capture);\n            Context scope=client(vehicle,false);if(scope==null||car!=scope.selectedCar)return capture;\n            synchronized(LOCK){",
+  "after": "            Start previous=START.get();\n            if(previous!=null){capture=new Start(previous);START.set(capture);}\n            Context scope=client(vehicle,false);if(scope==null||car!=scope.selectedCar)return capture;\n            if(capture==null){capture=new Start(null);START.set(capture);}\n            synchronized(LOCK){",
+  "reason": "Avoid empty Start allocation on unscoped top-level per-visible-vehicle calls; retain nested empty masking before scope lookup and create the real capture only for a matched scope.",
+  "all_other_three_sources_unchanged": true,
+  "scope": "Observer bookkeeping only; native calls, results, exceptions, predicates and actor/session/retention gates unchanged."
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "complete_ferry_protocol_observation_wrapper_author_review",
+  "decision": "source_only_ready_for_independent_full_tree_composition",
+  "workflow": {
+    "size_bytes": 2734,
+    "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+    "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+  },
+  "canonical_workflow": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "canonical_complete_job": {
+    "size_bytes": 2371,
+    "sha256": "866222480169c0a4d6e5c54d7ae378f9f7f2b86e84cef4184a2eabb8045fc3e2",
+    "git_blob": "5cee0aaf89641a0206e88e7c66eb187b0bf4bd4e"
+  },
+  "previous_wrapper": {
+    "size_bytes": 2634,
+    "sha256": "0cb0c1758c88e1c3a37e38659f64f312ceec0a3ef4dd4bcedfbb317b4c5d5dbb",
+    "git_blob": "15b56c27214cbf29422b76db056f6e30f3aeb1d5"
+  },
+  "derivation": {
+    "size_bytes": 1879,
+    "sha256": "9d535e26807a93d2f49ba815ae60c9ef6cd6f105043470db84e8c5864554adca",
+    "git_blob": "4f5c721a0d4c580d8b1886f3b37d5cbe706f55de"
+  },
+  "proof": {
+    "size_bytes": 1363,
+    "sha256": "9d6a5b3ffd146849b72d2fad351b3cd2c503551db6591acad55355d8ae3154b1",
+    "git_blob": "d12079b698fbfb8b7e9dcfbd8d2d2d43ac871d55"
+  },
+  "checker": {
+    "size_bytes": 3069,
+    "sha256": "cc478023848106afec3be62da51c9a971d8d7285df64a2f52f3ef16cda5e0e7f",
+    "git_blob": "57c28f876dc1cc6d6a381b709a7ab2db455b78d9"
+  },
+  "contract": {
+    "size_bytes": 3113,
+    "sha256": "897c741251ed68396ff322a8e4fed4c6988d60cea5246efc711697eec104cbe7",
+    "git_blob": "5676085f2430c2b00936ada6988196bc5ab48f37"
+  },
+  "binding_delta": {
+    "size_bytes": 1069,
+    "sha256": "43d97863a34f6f3294e475957e58597b91c9454f3fa7d81975e68b0a907a6f57",
+    "git_blob": "923b18529dd706d2691afa686a321e0382c3d654"
+  },
+  "independent_wrapper_peer": "77f6440397f6807edf473d0a6ba785bb223a118a",
+  "independent_wrapper_proof": "b1c860104c8ed750354c3fd425d0dfcd216c5cad",
+  "final_source_map": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc",
+  "final_source_manifest": "5d3a8efc5f75c295b4873adb5d474811615896ee",
+  "source_peers": [
+    "87ec833d2cc7af778097938b8cbd0335cc117442",
+    "4d4d06e243d4aededc8e947a914f32c642a72c0b",
+    "de50904970b3f42bfcdd613a64c2a6390950a04c"
+  ],
+  "findings": [
+    "Full 2,371-byte canonical rendered-coastal-ferry job is byte-identical after removing only the sole native runtime-step JAVA_TOOL_OPTIONS mapping. All nine declared steps remain.",
+    "Only four indexed changes from the previously executed a6b42 standalone wrapper: name, exact branch, noncancelling concurrency group and runtime-only property. Full forward/reverse reconstruction passed.",
+    "Original45-minute job,35-minute command,30-second kill-after, seed70/countries8/size4096/regionals3,24-second native pause, reopen, strict verifier, collector, every action pin and14-day retention remain exact.",
+    "No Gradle -D forwarding assumption: JAVA_TOOL_OPTIONS is supplied to the same existing runtime shell process and its JVM children. No flag is added to dependency preparation, verification, collection or upload.",
+    "Ready=false is external preparation metadata. Root owns actual candidate/full-tree approval, branch creation and original outcome custody."
+  ],
+  "limits": [
+    "No YAML/Python/Java/native workflow execution, native retry, original log/ZIP/JAR request, ref or launch action.",
+    "Source peers establish static original-call and bounded observation scope; successful compiled injection, actual coverage, and full native/strict outcome remain pending.",
+    "No ferry drowning cause, packet/rejection, model-floor result or production acceptance is inferred."
+  ]
+}

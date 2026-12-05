@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "independent_concrete_current_journey_reader_tree_and_ready_proof",
+  "candidate_commit": "c53a43a1faedceb896eb6db092303a2284d92d98",
+  "candidate_tree": "8d874f869d298c617abe53e7b755754e10a592a3",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "source_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "event_head_tree_equal": true,
+  "trees": {
+    "base": {
+      "leaves": 7504,
+      "directories_including_root": 941,
+      "root": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+      "all_leaf_tuples_and_directory_hashes_exact": true
+    },
+    "candidate": {
+      "leaves": 7505,
+      "directories_including_root": 941,
+      "root": "8d874f869d298c617abe53e7b755754e10a592a3",
+      "all_leaf_tuples_and_directory_hashes_exact": true
+    }
+  },
+  "preserved_leaves": 7504,
+  "additions": 1,
+  "replacements": 0,
+  "removals": 0,
+  "added_workflow": {
+    "path": ".github/workflows/phase6-0dba-journey-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "104dd43fdedc758e80fa818a3b508f338fe179b3"
+  },
+  "ready_spec_identity": {
+    "size_bytes": 1543,
+    "sha256": "cc2fd9d9e0f733706f4fbab5af80d6fa365a3249d74b4d6f980cc55780907ec6",
+    "git_blob": "850dab356d3904a5c2fdb8ffad5d3765c2423c04"
+  },
+  "ready_workflow_identity": {
+    "size_bytes": 33521,
+    "sha256": "b6d74f0d204a680057a20ba2b4ccea3ff3d2c063460970eb21ca9461b44bcbfa",
+    "git_blob": "104dd43fdedc758e80fa818a3b508f338fe179b3"
+  },
+  "whole_ready_scalar_roundtrips": true,
+  "complete_embedded_producer_identity": {
+    "size_bytes": 25704,
+    "sha256": "b5580c01ba2b656770e0d4d9b4f218780d9a1e3b38d8a80abf7e155b83599860",
+    "git_blob": "88a8c25ad9d9fed4e6e6c9d5a6f6c414bb964620"
+  },
+  "five_source_pins_match_actual_merge_tree": true,
+  "scope": "Fresh immutable Git commit/tree metadata and source-byte reconstruction only. No original artifact/log/ZIP, native task, strict replay, ref or launch action.",
+  "plan": {
+    "size_bytes": 2636070,
+    "sha256": "499adb5bc7b081bf960cc202e9e7e6a79e5a584333e40113bdf420058c76def1",
+    "git_blob": "f835f421bb55d411f01fb131f9b7be00c940e4b8"
+  },
+  "source_peer": "3ad27e0081907696161bc4ab3c23c4c3fbd8d2e6",
+  "encoder": "28038afa3843be48e4a18ebed257a9790242d5a4"
+}

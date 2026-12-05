@@ -1,0 +1,97 @@
+{
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "snapshot_count": 1,
+  "observation_count": 2300,
+  "game_test_tick": 2299,
+  "builds": 0,
+  "native_game_time": 372087,
+  "native_server_tick": 372087,
+  "post_admission_return_to_failure_read_nanos": 324388050,
+  "post_admission_return_to_failure_read_seconds": 0.32438805,
+  "failure_capture_nanos": 9623308,
+  "boundary_interval_nanos": 8712100,
+  "held_count": 25,
+  "full_chunk_now": {
+    "false": 25
+  },
+  "full_futures": {
+    "pending": 25
+  },
+  "latest_status": {
+    "minecraft:structure_references": 25
+  },
+  "persisted_status": {
+    "minecraft:structure_references": 25
+  },
+  "target_status_only": {
+    "FULL": 16,
+    "BLOCK_TICKING": 8,
+    "ENTITY_TICKING": 1
+  },
+  "same_updating_visible_count": 25,
+  "same_generation_task_after_count": 25,
+  "generation_layer_sizes": {
+    "0": 1,
+    "480": 24
+  },
+  "dependencies": {
+    "task_present": true,
+    "task_identity_hint": "1547270502",
+    "min_x": 381239,
+    "min_z": 381239,
+    "size_x": 23,
+    "size_z": 23,
+    "existing_cells": 529,
+    "cells_scanned": 529,
+    "scan_truncated": false,
+    "cell_read_errors": 0,
+    "latest_completed_status_counts": {
+      "minecraft:structure_starts": 480,
+      "minecraft:structure_references": 49
+    },
+    "existing_future_state_counts": {
+      "completed_success": 1107,
+      "absent": 5167,
+      "pending": 74
+    },
+    "cells_with_pending_or_unsuccessful_future": 49,
+    "incomplete_examples_omitted": 33,
+    "same_center_task_reference_after": true
+  },
+  "worldgen_queued_chunk_keys": [
+    {
+      "priority": 32,
+      "count": 8
+    },
+    {
+      "priority": 33,
+      "count": 16
+    },
+    {
+      "priority": 34,
+      "count": 24
+    }
+  ],
+  "worldgen_queued_chunk_keys_sum": 48,
+  "workers": [
+    {
+      "thread_id": 49,
+      "name": "Worker-Main-3",
+      "state": "WAITING",
+      "frames_may_be_truncated": true
+    },
+    {
+      "thread_id": 68,
+      "name": "Worker-Main-4",
+      "state": "TIMED_WAITING",
+      "frames_may_be_truncated": false
+    },
+    {
+      "thread_id": 69,
+      "name": "worldgen",
+      "state": "WAITING",
+      "frames_may_be_truncated": true
+    }
+  ],
+  "all_read_errors_zero": true
+}

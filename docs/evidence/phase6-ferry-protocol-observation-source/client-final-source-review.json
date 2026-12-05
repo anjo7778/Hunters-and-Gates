@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "superseding_narrow_ferry_observer_allocation_peer",
+  "status": "CLEAR_FINAL_SOURCE_REBINDING",
+  "prior_review": "de50904970b3f42bfcdd613a64c2a6390950a04c",
+  "supersedes": "Only the helper identity and original unconditional empty-Start allocation wording. All other prior findings and limitations remain applicable.",
+  "final_manifest": {
+    "size_bytes": 7050,
+    "sha256": "434c9d11db6128d6e13ddcd580e0e942e15af5c90fc0ef61d244621a26f92f08",
+    "git_blob": "5d3a8efc5f75c295b4873adb5d474811615896ee"
+  },
+  "final_patch": {
+    "size_bytes": 25145,
+    "sha256": "ab38250d5279546ec27668739c1e453f333354b4f01b29b309756aa583e3ae91",
+    "git_blob": "3dfcd747d28491682d074c1799f3cc381448f09a"
+  },
+  "final_source_map": {
+    "size_bytes": 875,
+    "sha256": "2ac1baa7aa20ec6dcd3c51980f4cb2d6213efe018f7f79ac81da78f3d811170e",
+    "git_blob": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc"
+  },
+  "final_helper": {
+    "size_bytes": 42965,
+    "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+    "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+  },
+  "delta": {
+    "size_bytes": 1383,
+    "sha256": "570c4f34855c8bb9748546e114269e58c52d1ca921c5a6c4cbc1e0fd64b73c27",
+    "git_blob": "8304abe78f11f2ef858105015ff6e9ce4f2076e6"
+  },
+  "proof": {
+    "size_bytes": 5044,
+    "sha256": "6f79e02ebd8a2f2adee40fabd3e401893bb2488e8cd9d020d44946f0845516d2",
+    "git_blob": "f47bb908461130f7ef86fa8111aee2b0617bc9a5"
+  },
+  "checker": {
+    "size_bytes": 5316,
+    "sha256": "b4abb41a03ce2baf6c1db6419e14dc2a62bcfa13bdae0a14d273e6b8b7c47625",
+    "git_blob": "f93ad7bfc6fd3dfc01547e5bb2277da414cf9db7"
+  },
+  "checks": [
+    "The one exact helper span adds 132 bytes and reverses to the complete previously reviewed 26dcb source; no other helper byte changes.",
+    "An unscoped top-level call with START.get()==null returns without constructing a Start instance. The existing scope lookup still governs selection; this does not claim that every enclosing/native operation is allocation-free.",
+    "A nested call installs an empty blocker before scope lookup, preserving the original protection against borrowing its outer call's captured predicates when the nested call is unscoped.",
+    "A top-level matched scope creates its capture only after that existing lookup succeeds. A nested matched scope uses its already-installed capture. The same closed/current-session/car guards and original context/counter assignment then apply.",
+    "The unchanged finally path restores or removes the matching ThreadLocal before retaining any evidence. Null top-level captures are handled by the original null checks; no original return, exception or authority query is changed.",
+    "The other three source files and every unchanged manifest binding are byte-identical. All fourteen final patch hunks and every final indexed edit independently reconstruct the complete four original sources in both directions.",
+    "The original controller calls, FERRY/RAIL activation gates, native operation wrappers, record fields, three-context retention, protocol ring, 128 KiB cap and existing report lifecycle remain unchanged."
+  ],
+  "limits": [
+    "Narrow static source review and exact text reconstruction only; no additional semantic or native tests.",
+    "Native ABI/application, actual full-tree composition and runtime outcome remain separate gates.",
+    "No original endpoint, artifact, source ref or native execution occurred."
+  ]
+}

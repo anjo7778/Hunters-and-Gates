@@ -1,0 +1,68 @@
+[
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/workflow-template.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/canonical-rendered-coastal-ferry-job.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5cee0aaf89641a0206e88e7c66eb187b0bf4bd4e"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/indexed-derivation.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4f5c721a0d4c580d8b1886f3b37d5cbe706f55de"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d12079b698fbfb8b7e9dcfbd8d2d2d43ac871d55"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/preservation-checker.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "57c28f876dc1cc6d6a381b709a7ab2db455b78d9"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/pending-contract.initial.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "4ca07c6f5ada99dd44e6560453797b859db315cc"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/source-bound-pending-contract.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5676085f2430c2b00936ada6988196bc5ab48f37"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/source-binding-update.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "923b18529dd706d2691afa686a321e0382c3d654"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/author-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d83d8350083bc1a216c61bf8c376efb1a68a630b"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/independent-wrapper-peer.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "77f6440397f6807edf473d0a6ba785bb223a118a"
+  },
+  {
+    "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/independent-wrapper-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b1c860104c8ed750354c3fd425d0dfcd216c5cad"
+  }
+]

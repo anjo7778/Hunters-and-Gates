@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "additive_lifetime_analysis_evidence",
+  "entries": [
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/callback-lifetime-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c3bcd93588cefc30b3861ce9d646a73011d4149",
+      "bytes": 5748,
+      "sha256": "ca253d7d8384cce6c6800b0372e6cbc9df9227ae6ec55714033a0408b7553d85"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/exact-lifetime-source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e721e2591807d8285f1432fd692a9724838406db",
+      "bytes": 13305,
+      "sha256": "b077a2113547b70dca48fa2c4be97d8c58b0e55c7053875002f31d0c6f34d9e3"
+    }
+  ]
+}

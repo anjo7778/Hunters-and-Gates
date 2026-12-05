@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "kind": "source_bound_eye_success_acceptance_scope",
+  "checkout": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+  "tree": "6ceb9ff40da3d9c7be73c216e61c0bb0251738e2",
+  "sole_parent": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "actual_complete_tree_peer": "9bda2e2812a0294cd19947bd4171a467adf6ecec",
+  "source_proposal_handoff": "e54c5c808766a74251c58c5582139645aeb7f29b",
+  "source_patch": "146e86fa33324409279b51871b3692231c9de981",
+  "unchanged_job_suffix": {
+    "exact": true,
+    "identity": {
+      "size_bytes": 4457,
+      "sha256": "e3c8c56e4e30801b9fed68c10457f4a8a532b919bb5e44b2648c7ec55e0ec501",
+      "git_blob": "a83db0891046e9fbcbf3160709cd9110a543a591"
+    },
+    "canonical_workflow": {
+      "size_bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    "wrapper": {
+      "size_bytes": 4706,
+      "sha256": "058399fcbf5fd878f929e988a00224e13865fad55f8bf12798df0efb12b87fca",
+      "git_blob": "bbc23161ab4b30a675db2e173a2fa1caf5421f12"
+    },
+    "declared_step_count": 20
+  },
+  "sources": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/families/sans/clienttest/SansEyeClientProbe.java",
+      "identity": {
+        "size_bytes": 38192,
+        "sha256": "2e6d41201c117e4c95ba5d25324d399c8204400e266dd94f0f202d536b9d2a1e",
+        "git_blob": "0116a784d3a0c4c74d2ac1681a4e3412a3799b88"
+      },
+      "retrieval_scope": "Exact immutable checkout raw path independently matched to the saved blob identity.",
+      "ranges": [
+        {
+          "label": "fixture scope",
+          "line_first_1_based": 36,
+          "line_last_1_based": 42,
+          "byte_start_0_based": 1723,
+          "byte_end_exclusive": 2122,
+          "size_bytes": 399,
+          "sha256": "f3af4eea732c8a7e4f7ced81417dcdefaadfb627d9f7debac76f062ab30d2093",
+          "git_blob": "5c1739bb41c8ab8cf39d1043ad9ebd4ad181b67c",
+          "text": "\n/**\n * Disposable client-world acceptance of the existing cosmetic Eye settings.\n * Owner commands, native hotbar payments, decoded packets, real production eye\n * submissions and framebuffer captures remain separate observations. No draw,\n * server reply, source lifetime or payment is manufactured. Mastery stages are\n * explicit disposable fixture data; this is no earning or playthrough proof.\n"
+        },
+        {
+          "label": "unchanged continuous native-cast acceptance",
+          "line_first_1_based": 258,
+          "line_last_1_based": 270,
+          "byte_start_0_based": 16831,
+          "byte_end_exclusive": 17977,
+          "size_bytes": 1146,
+          "sha256": "9f64b9f601b374e3c447ee24b449994c1eb3299445b94422c989f98cac0f8ab9",
+          "git_blob": "5cb629f0c45a8a201cb79d994fac313291f5c11a",
+          "text": "                yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch.class).isVanillaMode());\n        select(host,SansEyeSettings.Mode.ALWAYS_ON,SansEyeSettings.Side.LEFT,true);\n        beginWindow(host,\"continuous steady native Eye overlap\");\n        arm(host,\"always_on_before\",true,false,()->true);host.awaitCapture(PREFIX+\"always_on_before\");\n        prepareCast(host);\n        arm(host,\"always_on_start\",true,true,()->age()<=3);\n        arm(host,\"always_on_end\",true,true,()->age()>=32);\n        arm(host,\"always_on_after\",true,false,()->window.castFrames>=2&&captured.contains(\"always_on_start\")&&captured.contains(\"always_on_end\"));\n        input(host);\n        host.awaitCapture(PREFIX+\"always_on_start\");host.awaitCapture(PREFIX+\"always_on_end\");host.awaitCapture(PREFIX+\"always_on_after\");\n        host.action(\"continuous Eye never fades at native cast boundaries\",()->host.check(window.samples>=4&&window.layerFrames==window.samples\n                &&window.drawFrames==window.samples&&window.castFrames>=2&&window.minimum>=.749999,\n                \"Actual steady Eye submissions survive native cast start and expiry\"));\n"
+        },
+        {
+          "label": "only prepared current-draw boundary",
+          "line_first_1_based": 296,
+          "line_last_1_based": 326,
+          "byte_start_0_based": 20451,
+          "byte_end_exclusive": 22803,
+          "size_bytes": 2352,
+          "sha256": "25e4e2c2b22a036da9889972c1042afbdc57bff043f57939ea6bd5d425d00b15",
+          "git_blob": "a1f329b758529acb4b1f67ad309f21a0a0b879b8",
+          "text": "            wireBefore=wireSequence;commands=List.of(\"hunterappearance eye mode \"+mode.name().toLowerCase(Locale.ROOT),\n                    \"hunterappearance eye side \"+side.name().toLowerCase(Locale.ROOT));\n            commands.forEach(mc.getConnection()::sendCommand);\n        });\n        host.serverAwait(\"owner Eye settings saved \"+expected.encode(),player->{\n            if(!AppearanceProfiles.eyeSettings(player).equals(expected))return false;appliedSettings=player.getData(AppearanceProfiles.SANS_EYE);return true;\n        });\n        host.await(\"decoded Eye settings synchronize \"+expected.encode(),()->matches(expected,nativeCombat)\n                &&(mode!=SansEyeSettings.Mode.COMBAT_ONLY||!nativeCombat||currentSteadyDrawReady()));\n    }\n    private boolean matches(SansEyeSettings expected,boolean nativeCombat){\n        if(wire==null||wire.sequence()<=wireBefore||wire.epoch()!=epoch||!appliedSettings.equals(expected.encode()))return false;\n        var state=wire.state();return state.side()==expected.side()&&state.pulses()==expected.mode().allowsPulse(nativeCombat)\n                &&state.steady()==expected.mode().steady(nativeCombat,mastery.equals(\"TRANSCENDENT\"));\n    }\n    /** Prepare from actual submitted geometry before the next window; never reset a started window. */\n    private boolean currentSteadyDrawReady(){\n        var draw=lastDraw;var received=wire;\n        if(!view||received==null||received.epoch()!=epoch||draw==null||draw.frame!=SansCastClient.frame()\n                ||draw.layerCalls<1||draw.quads<1||!draw.cast.isEmpty()||draw.tick<received.tick())return false;\n        var state=received.state();\n        return state.steady()&&draw.steady&&draw.kind.equals(\"BONE\")\n                &&draw.player.equals(state.owner().toString())&&draw.sourceId==state.entityId()\n                &&draw.side.equals(state.side().name().toLowerCase(Locale.ROOT))\n                &&draw.coreArgb>>>24!=0&&(draw.coreArgb&0xFFFFFF)==(state.argb()&0xFFFFFF)\n                &&(draw.coreArgb>>>24)<=(state.argb()>>>24)&&draw.center.size()==3&&draw.head.length==16\n                &&draw.opacity>=.749999&&draw.opacity<=1;\n    }\n    private void beginWindow(Host host,String reason){host.action(\"begin rendered Eye window \"+reason,()->{\n        window=new Window(reason);pulseWindow=reason.equals(\"cast-only native pulse\");\n    });}\n"
+        }
+      ]
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "identity": {
+        "size_bytes": 154563,
+        "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+        "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+      },
+      "retrieval_scope": "Exact immutable checkout raw path independently matched to the saved blob identity.",
+      "ranges": [
+        {
+          "label": "Eye import",
+          "line_first_1_based": 14,
+          "line_last_1_based": 14,
+          "byte_start_0_based": 338,
+          "byte_end_exclusive": 415,
+          "size_bytes": 77,
+          "sha256": "18ecfbc6b2a0d3be66e76b2e121090eb43826b5ae81bd62be51e4fcaedd8727d",
+          "git_blob": "b6ffb67540279a656612368c3406d997bf9b6917",
+          "text": "from sans_eye_evidence import CAPTURES as SANS_EYE_CAPTURES, verify_sans_eye\n"
+        },
+        {
+          "label": "all required Eye frames",
+          "line_first_1_based": 48,
+          "line_last_1_based": 48,
+          "byte_start_0_based": 4330,
+          "byte_end_exclusive": 4365,
+          "size_bytes": 35,
+          "sha256": "fc38a0b0f7402175d8a9e04cf1050cb804185af6e2a51fe476eef107a8b44b33",
+          "git_blob": "9f40e0f4265dc7f818be866e2d0bf99b3f72df7a",
+          "text": "REQUIRED |= set(SANS_EYE_CAPTURES)\n"
+        },
+        {
+          "label": "current source and full coverage",
+          "line_first_1_based": 879,
+          "line_last_1_based": 918,
+          "byte_start_0_based": 63233,
+          "byte_end_exclusive": 65951,
+          "size_bytes": 2718,
+          "sha256": "6edf5440a79d3d1550052db9e3b23da470d29185a9c289041a39b1148df834b0",
+          "git_blob": "f739a2ce4f15cab96e1233010cb195ec2909ead3",
+          "text": "def verify(evidence=EVIDENCE, expected=None, shader_mode=\"baseline\", require_shader_toggle=False):\n    if require_shader_toggle and shader_mode not in (\"complementary\",\"photon\"):\n        raise ValueError(\"Shader toggle requires an active pinned shader mode.\")\n    expected = expected if expected is not None else os.environ.get(\"GITHUB_SHA\", \"local\")\n    result = json.loads((evidence / \"result.json\").read_text(encoding=\"utf-8\"))\n    if result.get(\"verification_scope\", \"full\") != \"full\":\n        raise ValueError(\"Focused gallery evidence cannot establish complete rendered client acceptance.\")\n    if result.get(\"schema\") != 1 or result.get(\"status\") != \"passed\" or result.get(\"source_commit\") != expected:\n        raise ValueError(\"Rendered client did not pass for the current source commit.\")\n    if result.get(\"catalog_sha256\")!=CATALOG_SHA:\n        raise ValueError(\"Rendered client tested different kit definitions.\")\n    if \"sans_gaster_constellation\" in GALLERY:\n        verify_sans_remote_cues(result)\n    verify_family_probes(CATALOG,result)\n    denied=verify_native_qualification_denials(CATALOG,result)\n    verify_qualification_fixtures(CATALOG,result)\n    verify_performance(result)\n    verify_ranked_gallery_trials(result)\n    verify_live_ore_trial(result)\n    verify_ranked_live_trials(result)\n    verify_expansion_layouts(result)\n    verify_curios_artifacts(result)\n    verify_upper_generated_ores(result)\n    verify_upper_outcrops(result)\n    if result.get(\"observed_render_types\") != [0, 1, 2, 3, 4] or result.get(\"world_frames\", 0) < 20:\n        raise ValueError(\"Missing actual world-frame evidence for the native and family construct models.\")\n    screenshots = result.get(\"screenshots\", {})\n    denied_frames={prefix+key for key in denied for prefix in ('family_','firing_','active_','flight_')}\n    required=(REQUIRED-denied_frames)|{'probe_'+key+'_native_gate' for key in denied}\n    if require_shader_toggle:required|=set(TOGGLE_FRAMES)\n    if not required.issubset(screenshots):\n        if require_shader_toggle and not set(TOGGLE_FRAMES).issubset(screenshots):\n            raise ValueError(\"Client evidence is missing a required shader toggle screenshot.\")\n        raise ValueError(\"Client evidence is missing an ability, beam, native denial, or reconnect screenshot.\")\n    casts=result.get(\"family_native_casts\",[])\n    if set(casts)!=set(GALLERY)-denied or len(casts)!=len(GALLERY)-len(denied):\n        raise ValueError(\"Every available family ability must cast through the native skill interface.\")\n    verify_native_combat_interface(screenshots, result.get(\"checks\", []))\n    verify_interface_journeys(result, screenshots, result.get(\"checks\", []))\n    phone = result.get(\"phone\", {})\n"
+        },
+        {
+          "label": "actual PNG identity checks",
+          "line_first_1_based": 1043,
+          "line_last_1_based": 1065,
+          "byte_start_0_based": 77579,
+          "byte_end_exclusive": 79238,
+          "size_bytes": 1659,
+          "sha256": "81cdd2af44ae2c02801847043c3a49ea0dd0e132fad6d62ca058c04d75306809",
+          "git_blob": "024b3e6927380c35ff60190356820e27098a575e",
+          "text": "    for name in required:\n        entry = screenshots[name]\n        if entry.get(\"filename\") != name + \".png\":\n            raise ValueError(\"Unexpected screenshot path in client evidence.\")\n        data = (evidence / entry[\"filename\"]).read_bytes()\n        if not (1000 <= len(data) <= 4_000_000) or data[:8] != b\"\\x89PNG\\r\\n\\x1a\\n\":\n            raise ValueError(\"Missing or invalid client screenshot.\")\n        if hashlib.sha256(data).hexdigest() != entry.get(\"sha256\"):\n            raise ValueError(\"Client screenshot does not match its recorded hash.\")\n        width, height = struct.unpack(\">II\", data[16:24])\n        min_colors=3 if name in {\"system_icon_atlas\",\"system_skill_textures\",\"society_art_original\",\"society_art_active\"} else 33\n        if (width, height) != (entry.get(\"width\"), entry.get(\"height\")) or width < 640 or height < 360:\n            raise ValueError(\"Blank or inconsistent framebuffer capture.\")\n        colors = entry.get(\"sampled_colors\")\n        if name in FLAT_DASHBOARDS:\n            cells, rows, columns = (entry.get(\"dashboard_contrast_\"+key) for key in (\"cells\", \"rows\", \"columns\"))\n            if (type(colors) is not int or colors < 5\n                    or any(type(value) is not int for value in (cells, rows, columns))\n                    or not 6 <= cells <= 48 or not 2 <= rows <= 6 or not 2 <= columns <= 8\n                    or cells > rows * columns or cells < max(rows, columns)):\n                raise ValueError(\"Blank or inconsistent dashboard framebuffer capture: \"+name)\n        elif type(colors) is not int or colors < min_colors:\n            raise ValueError(\"Blank or inconsistent framebuffer capture.\")\n"
+        },
+        {
+          "label": "unconditional Eye verification",
+          "line_first_1_based": 1427,
+          "line_last_1_based": 1436,
+          "byte_start_0_based": 109683,
+          "byte_end_exclusive": 110247,
+          "size_bytes": 564,
+          "sha256": "21a87e2a1df099459f73dba269f84749a8fdc60dfb3dab8f43a4ecc7a18aef40",
+          "git_blob": "bc1551ea707a666d59a808db10abd6507437ad83",
+          "text": "    verify_countries(result.get(\"countries\", {}), screenshots)\n    verify_civic_layouts(screenshots)\n    verify_squad(result.get(\"npc_squad\", {}), screenshots)\n    verify_presentation(result.get(\"native_presentation\", {}), screenshots)\n    verify_society_services(result.get(\"society_services\", {}), screenshots, result.get(\"checks\", []))\n    verify_colossus_menu(result)\n    verify_sans_eye(result)\n    if \"sans_osteoforge\" in GALLERY:\n        verify_osteoforge(result)\n    verify_tournaments(result.get(\"tournaments\", {}), screenshots, result.get(\"checks\", []))\n"
+        },
+        {
+          "label": "strict CLI and success output",
+          "line_first_1_based": 1971,
+          "line_last_1_based": 1990,
+          "byte_start_0_based": 153319,
+          "byte_end_exclusive": 154563,
+          "size_bytes": 1244,
+          "sha256": "e56928642a3a4595601a50c01c7d5cb30d9b748dff1d5d480136472361586911",
+          "git_blob": "f93f8502e779f04fb3bf4945a392bffe3a658414",
+          "text": "def main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--collect-only\", action=\"store_true\")\n    parser.add_argument(\"--shader-mode\", choices=(\"baseline\",\"iris-off\",\"complementary\",\"photon\"), default=\"baseline\")\n    parser.add_argument(\"--require-shader-toggle\", action=\"store_true\")\n    args = parser.parse_args()\n    if args.require_shader_toggle and args.shader_mode not in (\"complementary\",\"photon\"):\n        parser.error(\"--require-shader-toggle requires complementary or photon\")\n    suffix=\"-toggle\" if args.require_shader_toggle else \"\"\n    directory=\"client-iris-test-world\" if args.shader_mode==\"iris-off\" else \"client-\"+args.shader_mode+suffix+\"-test-world\"\n    client=CLIENT if args.shader_mode==\"baseline\" else ROOT/\"addon/build\"/directory\n    evidence=client/\"client-evidence\"\n    collect(client,evidence)\n    if not args.collect_only:\n        result = verify(evidence,shader_mode=args.shader_mode,require_shader_toggle=args.require_shader_toggle)\n        print(f\"Rendered client passed {len(result['checks'])} steps; {len(GALLERY)+len(LEGACY)} abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence.\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+        }
+      ]
+    },
+    {
+      "path": "tools/sans_eye_evidence.py",
+      "identity": {
+        "size_bytes": 19335,
+        "sha256": "389fbc3ddac37441ddda8d2fa89d79981309aac9df74799ec924b52b68b955cf",
+        "git_blob": "0b9aab9d68e4367d657715aa98258a7c897e14fc"
+      },
+      "retrieval_scope": "Exact immutable checkout raw path independently matched to the saved blob identity.",
+      "ranges": [
+        {
+          "label": "15 original cases",
+          "line_first_1_based": 13,
+          "line_last_1_based": 56,
+          "byte_start_0_based": 446,
+          "byte_end_exclusive": 3484,
+          "size_bytes": 3038,
+          "sha256": "98791c22630fe101f4149098d6359effdde779936cdcb45d69d607a3ca8afc0a",
+          "git_blob": "f80c5bc09496f29f9e36ccc4bc34a98df8aa47e1",
+          "text": "PREFIX = \"probe_sans_twin_blasters_eye_\"\nSOURCE = \"sans_twin_blasters\"\nVIEWPOINT = \"test-only THIRD_PERSON_FRONT viewport; actual production world render\"\nRESTORED_CHECK = \"Sans eye client fixture restored\"\nSAVED_CHECK = \"Sans eye settings survive actual save and rejoin\"\nINT_MAX = 2**31 - 1\nLONG_MAX = 2**63 - 1\nMIN_STEADY = .749999\n# mode, side, combat, pulses, steady, visible, native cast, minimum samples\nCASES = {\n    \"progressive_learning\": (\"progressive\", \"left\", True, True, False, False, False, 2),\n    \"progressive_transcendent\": (\"progressive\", \"left\", True, True, True, True, False, 2),\n    \"cast_only_idle\": (\"cast_only\", \"left\", True, True, False, False, False, 2),\n    \"cast_only_active\": (\"cast_only\", \"left\", True, True, False, True, True, 1),\n    \"cast_only_expired\": (\"cast_only\", \"left\", True, True, False, False, False, 2),\n    \"combat_only_on\": (\"combat_only\", \"left\", True, True, True, True, False, 2),\n    \"combat_only_off\": (\"combat_only\", \"left\", False, False, False, False, False, 2),\n    \"always_on_before\": (\"always_on\", \"left\", True, True, True, True, False, 2),\n    \"always_on_start\": (\"always_on\", \"left\", True, True, True, True, True, 1),\n    \"always_on_end\": (\"always_on\", \"left\", True, True, True, True, True, 1),\n    \"always_on_after\": (\"always_on\", \"left\", True, True, True, True, False, 2),\n    \"always_on_right\": (\"always_on\", \"right\", True, True, True, True, False, 2),\n    \"off_active\": (\"off\", \"right\", True, False, False, False, True, 1),\n    \"saved_before\": (\"always_on\", \"right\", True, True, True, True, False, 2),\n    \"saved_rejoined\": (\"always_on\", \"right\", True, True, True, True, False, 2),\n}\nCAPTURES = tuple(PREFIX + case for case in CASES)\nPHASE_FIELDS = {\"probe\", \"case\", \"settings\", \"combat\", \"mastery\", \"commands\", \"wire\",\n                \"draw\", \"window\", \"native_cast\", \"save\", \"captured_frame\"}\nWIRE_FIELDS = {\"sequence\", \"world_epoch\", \"entity_id\", \"owner\", \"pulses\", \"steady\", \"argb\", \"side\", \"received_tick\"}\nDRAW_FIELDS = {\"frame\", \"world_tick\", \"renderer\", \"player\", \"layer_calls\", \"quads\", \"steady\", \"kind\",\n               \"source_id\", \"side\", \"opacity\", \"core_argb\", \"center\", \"head_matrix\", \"cast\", \"camera\"}\nWINDOW_FIELDS = {\"first_frame\", \"last_frame\", \"samples\", \"layer_frames\", \"draw_frames\", \"cast_frames\", \"minimum_opacity\"}\nCAST_FIELDS = {\"id\", \"age\", \"lifetime\", \"source\"}\nRECEIPT_FIELDS = {\"receipt_id\", \"actor\", \"source\", \"payment\", \"paid_amount\", \"borrowed\",\n                  \"mana_before\", \"mana_after\", \"native_max_mana\"}\nSAVE_FIELDS = {\"saved_settings\", \"rejoined_settings\", \"disconnected\", \"world_changed\",\n               \"server_player_changed\", \"old_epoch\", \"new_epoch\"}\nRECEIPT_GROUPS = ((\"cast_only_active\", \"cast_only_expired\"),\n                  (\"always_on_start\", \"always_on_end\", \"always_on_after\"), (\"off_active\",))\nPAID_CASES = {case for group in RECEIPT_GROUPS for case in group}\nCONTINUOUS = (\"always_on_before\", \"always_on_start\", \"always_on_end\", \"always_on_after\")\nNATIVE_CASES = set(tuple(CASES)[:7])\nEPIC_CASES = set(tuple(CASES)[7:13])\n"
+        },
+        {
+          "label": "wire draw and complete window predicates",
+          "line_first_1_based": 121,
+          "line_last_1_based": 219,
+          "byte_start_0_based": 5748,
+          "byte_end_exclusive": 12514,
+          "size_bytes": 6766,
+          "sha256": "4c39f478c545e6f64f82113d02a2ff10291b5758150cca804e8f4c85321ec130",
+          "git_blob": "8d7094a963f2f0b63945d5c6a714f54504274769",
+          "text": "def _wire(phase, case):\n    mode, side, combat, pulses, steady, _, _, _ = CASES[case]\n    wire = _mapping(phase.get(\"wire\"), WIRE_FIELDS, \"decoded wire observation\")\n    if (not _integer(wire.get(\"sequence\"), 1) or not _integer(wire.get(\"entity_id\"), 1, INT_MAX)\n            or not _integer(wire.get(\"received_tick\"))\n            or type(wire.get(\"world_epoch\")) is not int\n            or wire[\"world_epoch\"] != (2 if case == \"saved_rejoined\" else 1)\n            or wire.get(\"pulses\") is not pulses or wire.get(\"steady\") is not steady\n            or wire.get(\"side\") != side):\n        _fail(\"decoded wire state disagrees with the required mode, side, epoch, or bounded identity: \" + case)\n    _identity(wire.get(\"owner\"), \"wire owner\")\n    _argb(wire.get(\"argb\"), True)\n    if phase.get(\"settings\") != \"1:\" + mode + \":\" + side or phase.get(\"combat\") is not combat:\n        _fail(\"server preferences or combat state disagree with the required case: \" + case)\n    if phase.get(\"mastery\") != (\"BEGINNER\" if case == \"progressive_learning\" else \"TRANSCENDENT\"):\n        _fail(\"case lacks its actual required mastery observation: \" + case)\n    commands = [] if case == \"saved_rejoined\" else [\"hunterappearance eye mode \" + mode, \"hunterappearance eye side \" + side]\n    if phase.get(\"commands\") != commands:\n        _fail(\"settings are not tied to their exact owner commands, or were reapplied after rejoin: \" + case)\n    return wire\n\n\ndef _draw(phase, case, wire):\n    _, side, _, _, steady, visible, casting, _ = CASES[case]\n    draw = _mapping(phase.get(\"draw\"), DRAW_FIELDS, \"native layer observation\")\n    if (not _integer(draw.get(\"frame\"), 1) or not _integer(draw.get(\"world_tick\"))\n            or draw.get(\"renderer\") not in (\"native_humanoid\", \"epicfight_native\")\n            or case in NATIVE_CASES and draw[\"renderer\"] != \"native_humanoid\"\n            or case in EPIC_CASES and draw[\"renderer\"] != \"epicfight_native\"\n            or draw.get(\"camera\") != \"third_person_front\"\n            or not _integer(draw.get(\"layer_calls\"), 1, INT_MAX)\n            or not _integer(draw.get(\"quads\"), 0, INT_MAX)\n            or not _integer(draw.get(\"source_id\"), 0, INT_MAX)\n            or not _number(draw.get(\"opacity\")) or not 0 <= draw[\"opacity\"] <= 1\n            or draw.get(\"player\") != wire[\"owner\"]\n            or wire[\"received_tick\"] > draw[\"world_tick\"]):\n        _fail(\"layer frame lacks the actual owner, camera, decoded-state timing, or bounded draw observations: \" + case)\n    _identity(draw.get(\"player\"), \"drawn player\")\n    cast = draw.get(\"cast\")\n    if casting:\n        _mapping(cast, CAST_FIELDS, \"native cast entity observation\")\n        if (not _integer(cast.get(\"id\"), 1, INT_MAX) or not _integer(cast.get(\"age\"), 0, 35)\n                or type(cast.get(\"lifetime\")) is not int or cast[\"lifetime\"] != 36 or cast.get(\"source\") != SOURCE):\n            _fail(\"cast observation lacks the exact live native source and lifetime: \" + case)\n        if case == \"always_on_start\" and cast[\"age\"] > 3:\n            _fail(\"continuous glow was not observed at native cast start.\")\n        if case == \"always_on_end\" and cast[\"age\"] < 32:\n            _fail(\"continuous glow was not observed at native cast expiry.\")\n        if case == \"cast_only_active\" and not 2 <= cast[\"age\"] < 32:\n            _fail(\"cast-only pulse was not observed during its visible native interval.\")\n    elif cast != {}:\n        _fail(\"idle or expired case retained a native cast: \" + case)\n    if visible:\n        if (draw[\"quads\"] < 1 or draw.get(\"steady\") is not steady or draw.get(\"side\") != side\n                or draw.get(\"kind\") != (\"BLASTER\" if casting else \"BONE\")\n                or draw[\"source_id\"] != (cast[\"id\"] if casting else wire[\"entity_id\"])\n                or draw[\"opacity\"] <= 0 or steady and draw[\"opacity\"] < MIN_STEADY):\n            _fail(\"visible native layer disagrees with its source, mode, side, or continuous baseline: \" + case)\n        _argb(draw.get(\"core_argb\"), True)\n        if (draw[\"core_argb\"] & 0xFFFFFF) != (wire[\"argb\"] & 0xFFFFFF):\n            _fail(\"submitted eye color does not match the decoded owner palette.\")\n        if (draw[\"core_argb\"] >> 24 & 255) > (wire[\"argb\"] >> 24 & 255):\n            _fail(\"submitted alpha exceeds the decoded owner intensity.\")\n        center = draw.get(\"center\")\n        expected = (.125 if side == \"left\" else -.125, -.21875, -.2535)\n        if (not isinstance(center, list) or len(center) != 3 or any(not _number(value) for value in center)\n                or any(abs(value - target) > 1e-6 for value, target in zip(center, expected))):\n            _fail(\"submitted core is not at the actual selected head-local eye position.\")\n        _matrix(draw.get(\"head_matrix\"))\n    elif (draw[\"quads\"] != 0 or draw.get(\"steady\") is not False or draw.get(\"kind\") != \"NONE\"\n          or draw[\"source_id\"] != 0 or draw.get(\"side\") != \"none\" or draw[\"opacity\"] != 0\n          or type(draw.get(\"core_argb\")) is not int or draw[\"core_argb\"] != 0\n          or draw.get(\"center\") != [] or draw.get(\"head_matrix\") != []):\n        _fail(\"off, idle, or expired eye still submitted visible state: \" + case)\n    return draw\n\n\ndef _window(phase, case, draw):\n    _, _, _, _, steady, visible, casting, minimum_samples = CASES[case]\n    window = _mapping(phase.get(\"window\"), WINDOW_FIELDS, \"render window\")\n    if (not _integer(window.get(\"first_frame\"), 1) or not _integer(window.get(\"last_frame\"), 1)\n            or not _integer(window.get(\"samples\"), minimum_samples)\n            or window[\"last_frame\"] != draw[\"frame\"] or window[\"first_frame\"] > window[\"last_frame\"]\n            or window[\"samples\"] > window[\"last_frame\"] - window[\"first_frame\"] + 1\n            or not _integer(window.get(\"layer_frames\")) or window[\"layer_frames\"] != window[\"samples\"]\n            or not _integer(window.get(\"draw_frames\"))\n            or window[\"draw_frames\"] != (window[\"samples\"] if visible else 0)\n            or not _integer(window.get(\"cast_frames\"), 0, window[\"samples\"])\n            or casting and window[\"cast_frames\"] < 1\n            or not _number(window.get(\"minimum_opacity\")) or not 0 <= window[\"minimum_opacity\"] <= 1\n            or window[\"minimum_opacity\"] > draw[\"opacity\"] + 1e-8):\n        _fail(\"render window does not cover the captured actual layer observations: \" + case)\n    if (visible and window[\"minimum_opacity\"] <= 0\n            or visible and steady and window[\"minimum_opacity\"] < MIN_STEADY\n            or not visible and window[\"minimum_opacity\"] != 0):\n        _fail(\"render window contains a missing or faded eye for its expected mode: \" + case)\n    if not casting and case != \"always_on_after\" and window[\"cast_frames\"] != 0:\n        _fail(\"stable idle case retained cast frames: \" + case)\n    return window\n"
+        },
+        {
+          "label": "native payment custody",
+          "line_first_1_based": 222,
+          "line_last_1_based": 237,
+          "byte_start_0_based": 12516,
+          "byte_end_exclusive": 13619,
+          "size_bytes": 1103,
+          "sha256": "24e50b8c6bd867e2e5e0fcab66e2fa0e089392054ac6b10c803d184f279df4cf",
+          "git_blob": "9ae45a96aa8107c379ac70fef3a43c94e043240e",
+          "text": "def _receipt(phase, case, owner):\n    receipt = phase.get(\"native_cast\")\n    if case not in PAID_CASES:\n        if receipt != {}:\n            _fail(\"case unexpectedly reused a native payment receipt: \" + case)\n        return\n    _mapping(receipt, RECEIPT_FIELDS, \"native payment receipt\")\n    identity = _identity(receipt.get(\"receipt_id\"), \"native receipt identity\")\n    if (receipt.get(\"actor\") != owner or identity == owner or receipt.get(\"source\") != SOURCE\n            or receipt.get(\"payment\") != \"PLAYER_MANA\" or receipt.get(\"borrowed\") is not False\n            or not _integer(receipt.get(\"paid_amount\"), 1, INT_MAX)\n            or any(not _number(receipt.get(key)) for key in (\"mana_before\", \"mana_after\", \"native_max_mana\"))\n            or receipt[\"mana_before\"] <= 0 or receipt[\"mana_after\"] < 0 or receipt[\"native_max_mana\"] <= 0\n            or receipt[\"mana_after\"] > receipt[\"native_max_mana\"]\n            or receipt[\"mana_before\"] - receipt[\"mana_after\"] != receipt[\"paid_amount\"]):\n        _fail(\"native cast lacks one actual nonborrowed owner payment and matching mana trace: \" + case)\n"
+        },
+        {
+          "label": "ordered captures continuous window and real rejoin",
+          "line_first_1_based": 240,
+          "line_last_1_based": 330,
+          "byte_start_0_based": 13621,
+          "byte_end_exclusive": 19335,
+          "size_bytes": 5714,
+          "sha256": "0a3e783ef3162af46e19a384c471f9cc72664b87d21e01aec6192ddadffd9de2",
+          "git_blob": "d5b17d89f79d96998d217c6c37c32e67c9322c1e",
+          "text": "def verify_sans_eye(result):\n    if not isinstance(result, dict) or not isinstance(result.get(\"screenshots\"), dict):\n        _fail(\"acceptance lacks screenshot observations.\")\n    screenshots = result[\"screenshots\"]\n    if not set(CAPTURES).issubset(screenshots):\n        _fail(\"acceptance is missing a required mode, cast-boundary, side, or rejoin frame.\")\n    total = result.get(\"world_frames\")\n    if not _integer(total, 1):\n        _fail(\"acceptance lacks its actual total world-frame count.\")\n    previous_world = previous_draw = 0\n    previous_wire = None\n    owner = None\n    entity_ids = {}\n    phases = {}\n    for case in CASES:\n        capture = screenshots[PREFIX + case]\n        if (not isinstance(capture, dict) or capture.get(\"source_ability\") != SOURCE\n                or type(capture.get(\"construct_kind\")) is not int or capture[\"construct_kind\"] != -1\n                or capture.get(\"viewpoint\") != VIEWPOINT or capture.get(\"close_caster_view\") is not False\n                or not _integer(capture.get(\"world_frame\"), previous_world + 1, total)):\n            _fail(\"capture lacks its actual production caster view and ordered world frame: \" + case)\n        previous_world = capture[\"world_frame\"]\n        digest = capture.get(\"sha256\")\n        if not isinstance(digest, str) or re.fullmatch(r\"[0-9a-f]{64}\", digest) is None:\n            _fail(\"capture lacks a valid actual framebuffer hash.\")\n        phase = _mapping(capture.get(\"family_phase\"), PHASE_FIELDS, \"captured phase\")\n        if (phase.get(\"probe\") != \"sans_eye\" or phase.get(\"case\") != case\n                or not _integer(phase.get(\"captured_frame\"), previous_draw + 1)):\n            _fail(\"phase is not the required ordered native Eye observation: \" + case)\n        previous_draw = phase[\"captured_frame\"]\n        wire = _wire(phase, case)\n        if owner is None:\n            owner = wire[\"owner\"]\n        if wire[\"owner\"] != owner:\n            _fail(\"captures do not belong to one unchanged native player identity.\")\n        epoch = wire[\"world_epoch\"]\n        if epoch in entity_ids and entity_ids[epoch] != wire[\"entity_id\"]:\n            _fail(\"native player entity changed within one observed world epoch.\")\n        entity_ids[epoch] = wire[\"entity_id\"]\n        if previous_wire is not None:\n            if wire[\"sequence\"] < previous_wire[\"sequence\"]:\n                _fail(\"decoded packet observations moved backwards.\")\n            if wire[\"sequence\"] == previous_wire[\"sequence\"] and wire != previous_wire:\n                _fail(\"one decoded packet sequence has conflicting state.\")\n            if epoch == previous_wire[\"world_epoch\"] and wire[\"received_tick\"] < previous_wire[\"received_tick\"]:\n                _fail(\"decoded state receipt tick moved backwards within the same world.\")\n        previous_wire = wire\n        draw = _draw(phase, case, wire)\n        if draw[\"frame\"] != phase[\"captured_frame\"]:\n            _fail(\"layer observation is stale or from another frame than its capture.\")\n        _window(phase, case, draw)\n        _receipt(phase, case, owner)\n        if case != \"saved_rejoined\" and phase.get(\"save\") != {}:\n            _fail(\"save evidence appeared before the actual rejoin.\")\n        phases[case] = phase\n    first = phases[CONTINUOUS[0]][\"window\"][\"first_frame\"]\n    previous = None\n    for case in CONTINUOUS:\n        window = phases[case][\"window\"]\n        if window[\"first_frame\"] != first or previous is not None and (\n                window[\"samples\"] <= previous[\"samples\"] or window[\"cast_frames\"] < previous[\"cast_frames\"]\n                or window[\"minimum_opacity\"] > previous[\"minimum_opacity\"] + 1e-8):\n            _fail(\"continuous glow window was reset or omitted earlier frame observations.\")\n        previous = window\n    if phases[\"always_on_after\"][\"window\"][\"cast_frames\"] < 2:\n        _fail(\"continuous window did not include real cast start and expiry frames.\")\n    if phases[\"always_on_start\"][\"draw\"][\"cast\"][\"id\"] != phases[\"always_on_end\"][\"draw\"][\"cast\"][\"id\"]:\n        _fail(\"continuous boundary captures do not follow the same native cast entity.\")\n    receipt_ids = set()\n    source_ids = set()\n    for group in RECEIPT_GROUPS:\n        first_receipt = phases[group[0]][\"native_cast\"]\n        if any(phases[case][\"native_cast\"] != first_receipt for case in group[1:]):\n            _fail(\"one native cast was replaced by conflicting payment observations.\")\n        receipt_id = first_receipt[\"receipt_id\"]\n        source_id = phases[group[0]][\"draw\"][\"cast\"][\"id\"]\n        if receipt_id in receipt_ids or source_id in source_ids:\n            _fail(\"independent cast scenarios reused a native receipt or entity identity.\")\n        receipt_ids.add(receipt_id)\n        source_ids.add(source_id)\n    saved = _mapping(phases[\"saved_rejoined\"].get(\"save\"), SAVE_FIELDS, \"actual save/rejoin observation\")\n    expected = \"1:always_on:right\"\n    if (saved.get(\"saved_settings\") != expected or saved.get(\"rejoined_settings\") != expected\n            or phases[\"saved_before\"][\"settings\"] != expected or phases[\"saved_rejoined\"][\"settings\"] != expected\n            or any(saved.get(flag) is not True for flag in (\"disconnected\", \"world_changed\", \"server_player_changed\"))\n            or type(saved.get(\"old_epoch\")) is not int or saved[\"old_epoch\"] != 1\n            or type(saved.get(\"new_epoch\")) is not int or saved[\"new_epoch\"] != 2):\n        _fail(\"settings were not retained through the actual disconnect, world, and server-player replacement.\")\n    checks = result.get(\"checks\")\n    if not isinstance(checks, list) or RESTORED_CHECK not in checks or SAVED_CHECK not in checks:\n        _fail(\"acceptance lacks actual save/rejoin and disposable-fixture restoration checks.\")\n"
+        }
+      ]
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "identity": {
+        "size_bytes": 24705,
+        "sha256": "e2bc1245c75c6cdd36f4f7be60414ece6f9db1f19568149d8e7d560e2d089c29",
+        "git_blob": "824b3582ca784a42cccb338f97566e90632f6764"
+      },
+      "retrieval_scope": "Exact immutable checkout raw path independently matched to the saved blob identity.",
+      "ranges": [
+        {
+          "label": "source-matched geometry/appearance acceptance",
+          "line_first_1_based": 167,
+          "line_last_1_based": 225,
+          "byte_start_0_based": 9495,
+          "byte_end_exclusive": 15400,
+          "size_bytes": 5905,
+          "sha256": "30a6c10d2a6e6ea3e72a2ba0af01ac367c78b4fec20279f25df7f1e817e6983a",
+          "git_blob": "bc150a2ede1014152ef414b1693bb54ca42cde19",
+          "text": "def verify(evidence=EVIDENCE,expected=None,local_profile=None):\n    if local_profile is not None:\n        require_local_environment()\n        check(type(expected) is str and re.fullmatch(r\"[0-9a-f]{40}\",expected),\"Local evidence requires an exact 40-character source commit\")\n    result=json.loads((evidence/\"result.json\").read_text())\n    check(result.get(\"status\")==\"passed\" and result.get(\"source_commit\")==expected,\"Wrong source or unsuccessful client\")\n    phase=result.get(\"phase2_appearance\",{})\n    check(phase.get(\"loaded_mods\")==dict.fromkeys((\"epicfight\",\"wom\",\"parcool\",\"epicparcool\"),True),\"Combined native dependencies not loaded\")\n    cases,shape=project_cases(phase,local_profile)\n    check(same_body_settings(phase.get(\"body_settings_after_rejoin\"),shape) and phase.get(\"fresh_texture_after_rejoin\") is True,\"Shape not preserved through actual reconnect\")\n    check(phase.get(\"invalid_import_preserved_selection\") is True and phase.get(\"account_fallback_restored\") is True,\"Import/reset regression\")\n    walk=phase.get(\"shaped_walk\",{})\n    jump=phase.get(\"shaped_jump\",{})\n    check(walk.get(\"blocks\",0)>.6 and walk.get(\"native_torso_frames\",0)>0 and walk.get(\"mode\")==\"VANILLA\",\"Ordinary walking not established\")\n    check(jump.get(\"height_delta\",0)>.12 and jump.get(\"native_torso_frames\",0)>0,\"Jump not established\")\n    for weapon in (\"agony\",\"moonless\"):\n        mapped=phase.get(\"native_\"+weapon+\"_mapped\",[])\n        check(mapped and phase.get(\"native_\"+weapon+\"_server_animation\") in mapped and phase.get(\"native_\"+weapon+\"_client_animation\") in mapped,\"Native weapon combo not observed: \"+weapon)\n        neutral=phase.get(\"native_\"+weapon+\"_neutral_mapping\",[])\n        check(len(neutral)==(4 if weapon==\"agony\" else 3) and len(set(neutral))==len(neutral) and set(neutral).issubset(mapped),\"Incomplete native neutral mapping\")\n        check(phase.get(\"native_\"+weapon+\"_chain_server\")==neutral and phase.get(\"native_\"+weapon+\"_chain_client\")==neutral,\"Native neutral combo sequence not observed on both sides\")\n        innate=phase.get(\"native_\"+weapon+\"_innate_mapping\",{})\n        check(innate.get(\"skill\") and innate.get(\"resource\") and innate.get(\"activation\") and innate.get(\"class\"),\"Native innate slot mapping not observed\")\n        paid=phase.get(\"native_\"+weapon+\"_innate_execution\",{})\n        check(paid.get(\"skill\")==innate.get(\"skill\") and paid.get(\"animation\",\"\").startswith(\"wom:\") and paid.get(\"animation\") not in mapped and phase.get(\"native_\"+weapon+\"_innate_client\")==paid.get(\"animation\"),\"Native innate execution not synchronized\")\n        check(paid.get(\"fixture_charge\") is True and paid.get(\"stack_before\")==1 and (paid.get(\"stack_after\",999)<paid[\"stack_before\"] or paid.get(\"stamina_after\",999)<paid.get(\"stamina_before\",0)-.01),\"Native innate cost not paid\")\n    for name,(res,model,view) in cases.items():\n        entry=phase.get(name,{})\n        check((entry.get(\"resolution\"),entry.get(\"model\"),entry.get(\"camera\"))==(res,model,view),\"Wrong resolution/model/camera: \"+name)\n        check(entry.get(\"file\")==name+\".png\",\"Unexpected screenshot filename\")\n        data=(evidence/entry[\"file\"]).read_bytes()\n        check(len(data)>1000 and data[:8]==b\"\\x89PNG\\r\\n\\x1a\\n\",\"Missing actual PNG\")\n        check(hashlib.sha256(data).hexdigest()==entry.get(\"sha256\"),\"Screenshot checksum mismatch\")\n        width,height=struct.unpack(\">II\",data[16:24])\n        check(width>=640 and height>=360,\"Screenshot too small\")\n        check(entry.get(\"decoded_rgba_bytes\")==res*res*4 and entry.get(\"frame_samples\",0)>=2,\"Missing frame/memory measurement\")\n        for k in (\"import_ms\",\"frame_mean_ms\",\"frame_p95_ms\"):\n            value=entry.get(k)\n            check(type(value) in (int,float) and math.isfinite(value) and value>=0,\"Invalid \"+k)\n        if name==\"phase2_flat_front\":\n            check(entry.get(\"contour_enabled\") is False,\"Flat comparison is not disabled\")\n        if name.startswith(\"phase2_shaped\") or name in (\"phase2_rejoined\",\"phase2_agony\",\"phase2_moonless\",\"phase2_agony_chain\",\"phase2_moonless_chain\",\"phase2_agony_innate\",\"phase2_moonless_innate\"):\n            before=phase.get(name+\"_native_mesh_before\",{})\n            after=phase.get(name+\"_native_mesh\",{})\n            check(all(type(before.get(k)) is int and type(after.get(k)) is int and 0<=before[k]<=after[k] for k in COUNTERS),\"Missing native draw counters\")\n            check(after[\"draws\"]>before[\"draws\"] and after.get(\"lastVertices\",0)>0,\"No native geometry submitted\")\n            if name in (\"phase2_shaped_third\",\"phase2_shaped_front\",\"phase2_rejoined\",\"phase2_agony\",\"phase2_moonless\",\"phase2_agony_chain\",\"phase2_moonless_chain\",\"phase2_agony_innate\",\"phase2_moonless_innate\"):\n                check(after[\"torsoDraws\"]>before[\"torsoDraws\"] and after[\"jacketDraws\"]>before[\"jacketDraws\"] and after[\"jacketEdgeDraws\"]>before[\"jacketEdgeDraws\"] and after[\"edgeTriangles\"]>before[\"edgeTriangles\"],\"No shaped torso/clothing/edge draw\")\n            elif name==\"phase2_shaped_first\":\n                check(after[\"firstPersonDraws\"]>before[\"firstPersonDraws\"] and after[\"armDraws\"]>before[\"armDraws\"] and after[\"armEdgeDraws\"]>before[\"armEdgeDraws\"],\"No first-person native arm/edge draw\")\n            else:\n                check(after[\"armoredDraws\"]>before[\"armoredDraws\"] and after[\"torsoDraws\"]==before[\"torsoDraws\"] and after[\"jacketEdgeDraws\"]==before[\"jacketEdgeDraws\"] and after[\"armEdgeDraws\"]==before[\"armEdgeDraws\"],\"Armor-covered contour/edges were not suppressed\")\n    verify_parkour(result,evidence)\n    verify_camera(result,evidence)\n    verify_live_defense(result,evidence)\n    verify_hand_lifecycle(result,evidence)\n    verify_controls(result,evidence)\n    verify_render_budget(result,evidence)\n    print(\"Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.\")\n"
+        }
+      ]
+    },
+    {
+      "path": "tools/verify_history_client.py",
+      "identity": {
+        "size_bytes": 5336,
+        "sha256": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580",
+        "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0"
+      },
+      "retrieval_scope": "Exact immutable checkout raw path independently matched to the saved blob identity.",
+      "ranges": [
+        {
+          "label": "source-matched connected history acceptance",
+          "line_first_1_based": 44,
+          "line_last_1_based": 88,
+          "byte_start_0_based": 1975,
+          "byte_end_exclusive": 5336,
+          "size_bytes": 3361,
+          "sha256": "fb6648b10b649a2f89fcf8cc2f4d6a59505573625f6a9ab856ccf019f253e4d9",
+          "git_blob": "bcab027e7572505a13b2b46337812ce386fee807",
+          "text": "def verify(evidence=EVIDENCE, expected=None):\n    expected = expected if expected is not None else os.environ.get(\"GITHUB_SHA\", \"local\")\n    result = json.loads((evidence / \"result.json\").read_text(encoding=\"utf-8\"))\n    if result.get(\"schema\") != 1 or result.get(\"status\") != \"passed\" or result.get(\"source_commit\") != expected:\n        raise ValueError(\"History evidence is not from the current successful rendered client.\")\n    history = result.get(\"world_history\", {})\n    if any(history.get(key) is not True for key in FLAGS) or history.get(\"publications_archived\") != 18:\n        raise ValueError(\"Missing owner opt-in, native publication, real scout, native defense, privacy or rejoin proof.\")\n    if not CHECKS.issubset(result.get(\"checks\", [])):\n        raise ValueError(\"Missing actual history gameplay or connected UI checks.\")\n    frames = result.get(\"screenshots\", {})\n    for name, (page, group) in FRAMES.items():\n        frame = frames.get(name, {})\n        if (frame.get(\"screen\") != \"huntersgates_history\" or frame.get(\"status\") != \"READY\"\n                or frame.get(\"construct_kind\") != -2 or frame.get(\"page\") != page\n                or frame.get(\"filter\") != group or frame.get(\"rows\") != 8\n                or type(frame.get(\"total\")) is not int or not 18 <= frame[\"total\"] <= 32768\n                or type(frame.get(\"ceiling\")) is not int or not frame[\"total\"] <= frame[\"ceiling\"] <= 32768\n                or frame.get(\"filename\") != name + \".png\"):\n            raise ValueError(\"Incorrect authoritative archive view: \" + name)\n        data = (evidence / frame[\"filename\"]).read_bytes()\n        if (not 1000 <= len(data) <= 4_000_000 or data[:8] != b\"\\x89PNG\\r\\n\\x1a\\n\"\n                or hashlib.sha256(data).hexdigest() != frame.get(\"sha256\")):\n            raise ValueError(\"Invalid or altered history framebuffer: \" + name)\n        width, height = struct.unpack(\">II\", data[16:24])\n        if width < 640 or height < 360 or (width, height) != (frame.get(\"width\"), frame.get(\"height\")):\n            raise ValueError(\"Invalid archive frame dimensions: \" + name)\n        colors, cells, rows, columns = (frame.get(key) for key in (\"sampled_colors\", \"dashboard_contrast_cells\",\n                                                                  \"dashboard_contrast_rows\", \"dashboard_contrast_columns\"))\n        if (any(type(v) is not int for v in (colors, cells, rows, columns)) or colors < 5\n                or not 6 <= cells <= 48 or not 2 <= rows <= 6 or not 2 <= columns <= 8\n                or cells > rows * columns or cells < max(rows, columns)):\n            raise ValueError(\"Missing spatial archive framebuffer contrast: \" + name)\n    first, second, filtered, rejoined, phone_first, phone_rejoined = (frames[name] for name in FRAMES)\n    if (first[\"total\"] != first[\"ceiling\"] or first[\"total\"] != second[\"total\"]\n            or first[\"ceiling\"] != second[\"ceiling\"] or first[\"ceiling\"] != filtered[\"ceiling\"]\n            or rejoined[\"total\"] < first[\"total\"] or phone_first[\"total\"] < first[\"total\"]\n            or phone_rejoined[\"total\"] < phone_first[\"total\"]):\n        raise ValueError(\"Archive paging changed its prefix or lost public records on reopen.\")\n    return history\n\n\nif __name__ == \"__main__\":\n    verify()\n    print(\"Phase 3.17 connected-client history, scout, native defense and save/rejoin verification passed.\")\n"
+        }
+      ]
+    }
+  ],
+  "scope_limits": [
+    "Actual hosted commands passed; no verifier rerun, raw result parsing, PNG decoding or manual screenshot review was performed by this analysis.",
+    "The previous 28 zero-draw frames remain unexplained. This run demonstrates successful original acceptance after the narrow preparation change; it does not identify their production cause.",
+    "The exact source has only the reviewed Eye fixture change and isolated workflow addition relative to 0dba; production, broader Sans behavior and all original workflows remain unchanged according to the retained complete-tree peer."
+  ]
+}

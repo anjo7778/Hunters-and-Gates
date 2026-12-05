@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "root_complete_ferry_observation_candidate_tree_proof",
+  "candidate_commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "candidate_tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "base_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "plan": "593595c4974022084577f853eeef1e2519029e77",
+  "base_leaves": 7505,
+  "candidate_leaves": 7506,
+  "all941directories_reencoded": true,
+  "all_actual_recursive_API_tuples_exact": true,
+  "preserved_leaves": 7501,
+  "replacements": 4,
+  "additions": 1,
+  "removals": 0,
+  "production_leaves_preserved": 2654,
+  "prior_workflows_preserved": 20,
+  "changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69947259eb21e97670531d2ce70f5a6081900d31"
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-protocol-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+    }
+  ],
+  "all_source_changes_under_clientTest": true,
+  "original_runtime_limits_and_acceptance_unchanged": true,
+  "no_ref_or_original_or_runtime_request": true
+}

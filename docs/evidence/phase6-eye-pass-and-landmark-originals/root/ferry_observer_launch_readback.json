@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "atomic_ferry_observer_branch_creation_readback",
+  "intent": "dfd6a638d04fceb0e95773e5009f63ed098cb113",
+  "filled_contract": "06eaf0987e7dd18fd23bed60b14010058758c01b",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-ferry-protocol-observation-20261204",
+    "node_id": "REF_kwDOWB8r6NoAQHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmVycnktcHJvdG9jb2wtb2JzZXJ2YXRpb24tMjAyNjEyMDQ",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ferry-protocol-observation-20261204",
+    "object": {
+      "sha": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/d17238bbd54c6a75834b05249d135f6175f77d0e"
+    }
+  },
+  "commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "complete": true
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "landmark_timing_counter_scope_review",
+  "reviewer": "merge_client_acceptance",
+  "decision": "counter_and_timing_meanings_established_native_scheduler_body_not_recovered",
+  "source_basis": {
+    "size_bytes": 23516,
+    "sha256": "aa855ae14686c44c0f0d2f6fe49ad36868e284d5e3d3a13b0473790a83843668",
+    "git_blob": "580c5955b89a28f3df5ee6c5a3d6852050ff47ee"
+  },
+  "original_snapshot": {
+    "size_bytes": 86529,
+    "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+    "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5"
+  },
+  "actual_values": {
+    "observation_count": 2300,
+    "stage": "before_original_bound_assertion",
+    "builds": 0,
+    "elapsed_nanos_since_failure_observer_creation": 21142,
+    "elapsed_nanos_since_native_admission": 324388050,
+    "game_test_tick": 2299,
+    "native_game_time": 372087,
+    "native_server_tick": 372087,
+    "capture_nanos": 9623308
+  },
+  "findings": [
+    {
+      "claim": "observation_count=2300 is the fixture's int ticks count, incremented once at entry to each noncompleted/nonclosed observe callback.",
+      "basis": "8e6 lines91–101. It is not a count of native builder calls, chunk requests, successful server/world-generation work, or elapsed milliseconds."
+    },
+    {
+      "claim": "The original sequence is thenWaitUntil(beginWhenIdle).thenExecuteFor(2301, observe), within a TestFunction timeout of2400 test ticks; the fixture's own unchanged withinOriginalBound is ticks<2300.",
+      "basis": "8e6 lines30–42 and95–101. The captured count2300 with builds0 freezes the false predicate before the diagnostic and original assertion."
+    },
+    {
+      "claim": "admissionNanos is assigned once at the admission stage, immediately after the actual original raiseTick invocation returns.",
+      "basis": "8e6 lines80–81. The elapsed field excludes time spent inside that admission call and any earlier idle wait; the fixture has no per-observation timestamp reset."
+    },
+    {
+      "claim": "elapsed_nanos_since_native_admission=324388050 is beganRead−admissionNanos at failure-capture start, or0.32438805s.",
+      "basis": "76945 lines141–153. This is a monotonic observation only; it never controls the original success or timeout predicates."
+    },
+    {
+      "claim": "Failure-observer creation→capture is21142ns; snapshot reads take9623308ns. Neither should be added into or mistaken for the published admission-to-capture-start elapsed field.",
+      "basis": "76945 lines55–56/149–150/188–189 and exact19d7 values. The read duration excludes subsequent serialization/output."
+    },
+    {
+      "claim": "game_test_tick2299, native_game_time372087 and native_server_tick372087 are separate values read at failure capture.",
+      "basis": "76945 lines151–153. Global native game/server values are absolute terminal reads; admission game/server tick values are not captured, so this does not directly measure a global server TPS delta. Count2300 versus test tick2299 is consistent with one callback at tick0 through2299, but the exact sequence scheduler body was not recovered in this bounded review."
+    },
+    {
+      "claim": "The canonical absence run invokes runGameTestServer with fullPackRuntime,cityRuntime,transportRuntime and withoutSociety=true; the Gradle run type is gameTestServer, with the test source set and existing namespace/filter properties.",
+      "basis": "84b0 lines33–35 and e417 lines237–245. It is not the separate reopened dedicated-server fixture or rendered-client runtime. Current properties bind MC1.21.1,NeoForge21.1.259 and Java21."
+    },
+    {
+      "claim": "The reviewed run block and disposable GameTest setup do not set50ms wall pacing or a per-test tick-rate override.",
+      "basis": "e417 lines237–245 and464–494; the original namespaces/filter and runtime-isolation tasks do not define a millisecond completion deadline. Other dedicated-profile max-tick-time settings are not evidence about this GameTest run."
+    }
+  ],
+  "limitations": [
+    "No conversion of2300 test observations into115 wall seconds is justified by these actual bytes.",
+    "The exact pinned native GameTestServer/GameTestSequence/GameTestInfo scheduling implementation was not recovered here. Two official-tag source lookups found no21.1.259 repository ref; no alternative version was substituted or native body inferred.",
+    "The short measured interval and the pending state do not themselves prove deadlock, insufficient ticket radius, or a specific worker starvation cause. Native peer separately owns worker/dependency interpretation.",
+    "The failure diagnostic reads race native work and occur after the false original bound predicate was frozen. Any progress during those reads cannot be promoted to pre-failure throughput.",
+    "No counter, deadline, ticket, chunk bounds, preload, clock, scheduling, or acceptance change is proposed by this receipt."
+  ],
+  "actions": {
+    "original_requests": 0,
+    "archive_requests": 0,
+    "native_or_jvm_execution": 0,
+    "source_changes": 0,
+    "ref_changes": 0
+  }
+}

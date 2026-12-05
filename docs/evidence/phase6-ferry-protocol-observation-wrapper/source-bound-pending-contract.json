@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "pending_complete_ferry_protocol_observation_wrapper",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-protocol-observation-20261204",
+  "workflow_path": ".github/workflows/phase6-ferry-protocol-observation.yml",
+  "workflow": {
+    "size_bytes": 2734,
+    "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+    "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+  },
+  "base_commit": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "base_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "required_candidate_ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "canonical_workflow": {
+    "path": ".github/workflows/modern-world.yml",
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "canonical_job": {
+    "name": "rendered-coastal-ferry",
+    "size_bytes": 2371,
+    "sha256": "866222480169c0a4d6e5c54d7ae378f9f7f2b86e84cef4184a2eabb8045fc3e2",
+    "git_blob": "5cee0aaf89641a0206e88e7c66eb187b0bf4bd4e",
+    "steps": 9
+  },
+  "runtime_opt_in": {
+    "step_name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+    "environment": "JAVA_TOOL_OPTIONS",
+    "value": "-Dhuntersgates.ferryProtocolObservation=true",
+    "scope": "Only the original runtime step. The environment reaches its JVM children; this does not assume Gradle -D forwarding."
+  },
+  "observer_source_map": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc",
+  "observer_source_manifest": "5d3a8efc5f75c295b4873adb5d474811615896ee",
+  "source_peer_receipt": "87ec833d2cc7af778097938b8cbd0335cc117442",
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "full_tree_peer": null,
+  "run_id": null,
+  "job_id": null,
+  "run_attempt": null,
+  "original_log": null,
+  "original_artifact": null,
+  "limits": {
+    "job_minutes": 45,
+    "command_minutes": 35,
+    "kill_after_seconds": 30,
+    "seed": 70,
+    "countries": 8,
+    "country_size": 4096,
+    "regionals": 3,
+    "original_native_pause_seconds": 24,
+    "artifact_retention_days": 14
+  },
+  "scope": [
+    "Complete original nine-step ferry job preserved, including paid return trip, native pause continuity, original frames, same-world reload, strict verifier and collector.",
+    "Base retains the reviewed ferry-only first-person source change; the four observer files are now bound by the named final source map/manifest and independent source peers. Native source semantics are separate from this wrapper copy proof.",
+    "Ready=false is preparation metadata, not an executable workflow gate. Root alone may create the reviewed branch after source and complete-tree approval.",
+    "No source/ref/run/cancel/original log/ZIP/JAR/native action occurred. Actual observation coverage and outcome remain unmeasured."
+  ],
+  "client_source_peer_receipt": "4d4d06e243d4aededc8e947a914f32c642a72c0b",
+  "client_prior_source_peer_receipt": "de50904970b3f42bfcdd613a64c2a6390950a04c"
+}

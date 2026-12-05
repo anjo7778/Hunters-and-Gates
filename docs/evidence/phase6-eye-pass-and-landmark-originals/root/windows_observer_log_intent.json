@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "single_original_job_log_request_intent",
+  "owner": "/root",
+  "run_id": 47446692535,
+  "job_id": 145437841874,
+  "commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+  "terminal_metadata": "e79a5218246b71ea371a3792224446d1f4febb52",
+  "request_budget": 1,
+  "already_consumed": false,
+  "save_entire_decoded_utf8_before_analysis": true,
+  "no_retry_after_any_outcome": true
+}

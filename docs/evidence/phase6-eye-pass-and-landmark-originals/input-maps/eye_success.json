@@ -1,0 +1,58 @@
+[
+  {
+    "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/original-job.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "828b65677d5fae8e436314b735a0737f55019116",
+    "bytes": 2348859,
+    "sha256": "556e65679589cef986060c799b76f9b513219e0fa1efc8a1ec23b297e75b5710"
+  },
+  {
+    "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/terminal-metadata.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "01d4e0ee7a379e1fda3c4898fc1eae5afd818243",
+    "bytes": 19333,
+    "sha256": "84c75427dc2f414201d712e639e5c78990d7f18b3e35ee77f5af7bfa3ac45573"
+  },
+  {
+    "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/original-log-custody.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "32d689f26b36c86dabdb676f572bfe042e7cef4e",
+    "bytes": 729,
+    "sha256": "013987aa73c4639e64dc6fcbe5642790eb82cd88834ee566fe9568c77a9e987e"
+  },
+  {
+    "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/literal-log-excerpts.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "13f14587f6a52cd05d663aa238b8bdc36a8e255f",
+    "bytes": 41504,
+    "sha256": "350bdb5c231bbbfcf5e6d8ee27648e006ab7dff6dc15b0f9495c04c625ed3580"
+  },
+  {
+    "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/acceptance-source-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9cd08321bdf2268d8bc67778523b097903049440",
+    "bytes": 48292,
+    "sha256": "049f2bc699568166ce32a73f82dcd25226036a87c0765079544694c2a89be25c"
+  },
+  {
+    "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/analysis.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2603ed340db3361af8e9ae7f2451fc1bcdd1b33f",
+    "bytes": 14205,
+    "sha256": "6913d1722324d725604a09a1127ee70f3a7e2a9496fdbbcab25ec1d40d1cfa63"
+  },
+  {
+    "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5697e973653304f631797084bf9ea7c3e43232dd",
+    "bytes": 4810,
+    "sha256": "e471ac62979bfb74e608e41690866ce3c5c2024d09d47ca70cd16e90b9abad25"
+  }
+]

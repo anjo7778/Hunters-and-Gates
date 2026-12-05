@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "kind": "root_current_journey_reader_ready_fill",
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "source_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "actual_ordered_source_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+  ],
+  "draft_spec": "561c4fe6222860b7acacaf5d299d7d1cc89bcded",
+  "ready_spec": "850dab356d3904a5c2fdb8ffad5d3765c2423c04",
+  "draft_workflow": "dd35fee42ea352944fee39ba7b96d4cfcbe36238",
+  "ready_workflow": "104dd43fdedc758e80fa818a3b508f338fe179b3",
+  "producer": "88a8c25ad9d9fed4e6e6c9d5a6f6c414bb964620",
+  "decoder": "d330fa129fba75889f57f582c6b840a2f5ba1ef2",
+  "independent_peer": "3ad27e0081907696161bc4ab3c23c4c3fbd8d2e6",
+  "independent_proof": "f0fc5c6d75f56623a445d0793bc95b198e72937f",
+  "only_ready_false_to_true": true,
+  "whole_embedded_producer_unchanged": true,
+  "complete_source_leaves": 7504,
+  "all941base_directory_hashes_verified": true,
+  "fresh_original_artifact": {
+    "id": 15899196582,
+    "name": "huntersgates-modern-journeys-d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "size_in_bytes": 14491003,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15899196582",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15899196582/zip",
+    "expired": false,
+    "created_at": "2026-12-04T23:06:55Z",
+    "expires_at": "2026-12-18T23:06:52Z",
+    "updated_at": "2026-12-04T23:06:55Z",
+    "digest": "sha256:cfc8dca572a75198ccde6ed9d355654f10b94691123c272b6a0a5788c6823bdc",
+    "workflow_run": {
+      "id": 47420134157,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"
+    }
+  },
+  "original_log_already_saved_not_requested": true,
+  "no_native_or_original_requested_here": true
+}

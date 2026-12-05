@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "kind": "ferry_actual_call_source_static_proof",
+  "status": "passed",
+  "parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "parent_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "parent_leaves": 7505,
+  "parent_directories": 941,
+  "rows": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "base": {
+        "size_bytes": 32725,
+        "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+        "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      "candidate": {
+        "size_bytes": 42965,
+        "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+        "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      },
+      "hunks": 6,
+      "edits": 6,
+      "patch_and_indexed_forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "base": {
+        "size_bytes": 124638,
+        "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+        "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+      },
+      "candidate": {
+        "size_bytes": 125008,
+        "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+        "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+      },
+      "hunks": 2,
+      "edits": 2,
+      "patch_and_indexed_forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "base": {
+        "size_bytes": 5003,
+        "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+        "git_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+      },
+      "candidate": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      },
+      "hunks": 4,
+      "edits": 4,
+      "patch_and_indexed_forward_reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "base": {
+        "size_bytes": 2584,
+        "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+        "git_blob": "862c667595f2e89c161df91696290dd648de69e0"
+      },
+      "candidate": {
+        "size_bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      "hunks": 2,
+      "edits": 2,
+      "patch_and_indexed_forward_reverse_exact": true
+    }
+  ],
+  "unchanged_original_helper_methods": 30,
+  "unchanged_original_native_observer_methods": 3,
+  "whole_controller_reversal_exact": true,
+  "unchanged_binding_count": 7,
+  "pinned_start_static_sites": {
+    "canMountOn": 1,
+    "boxContains": 1,
+    "box_runtime_count": "zero or multiple; original iterator continues after a match"
+  },
+  "pinned_move_clear_sites": [
+    240,
+    845
+  ],
+  "native_original_calls_args_results_exceptions_static_check": true,
+  "separate_ferry_retention_and_legacy_rail_gate_static_check": true,
+  "scope": "Source/byte-preservation and retained pinned-bytecode checks only. No Java compilation, Mixin application, concurrency/runtime/behavior model, native gameplay, original retrieval or ref action.",
+  "checker": {
+    "size_bytes": 12636,
+    "sha256": "2a44648a73123ebfab52ce41fbdd38c7979295ac4128806318eb9c5fc1711f4f",
+    "git_blob": "f6abe8dbad3b015a415daca88377db9c4c371772"
+  },
+  "patch": {
+    "size_bytes": 25145,
+    "sha256": "ab38250d5279546ec27668739c1e453f333354b4f01b29b309756aa583e3ae91",
+    "git_blob": "3dfcd747d28491682d074c1799f3cc381448f09a"
+  },
+  "derivation": {
+    "size_bytes": 24991,
+    "sha256": "38b3ac83c4878c8b56897df30c21b958283b315b339b7985942b0243b3b04970",
+    "git_blob": "329832549f67f5b5865e67a82fb95106ccdd47b2"
+  },
+  "allocation_delta": {
+    "size_bytes": 1383,
+    "sha256": "570c4f34855c8bb9748546e114269e58c52d1ca921c5a6c4cbc1e0fd64b73c27",
+    "git_blob": "8304abe78f11f2ef858105015ff6e9ce4f2076e6"
+  }
+}

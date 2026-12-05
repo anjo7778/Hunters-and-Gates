@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_original_call_and_native_target_source_peer",
+  "reviewer": "merge_native_systems",
+  "result": "CLEAR_STATIC_SOURCE_SCOPE",
+  "parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "parent_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "manifest": {
+    "size_bytes": 7050,
+    "sha256": "434c9d11db6128d6e13ddcd580e0e942e15af5c90fc0ef61d244621a26f92f08",
+    "git_blob": "5d3a8efc5f75c295b4873adb5d474811615896ee"
+  },
+  "source_map": {
+    "size_bytes": 875,
+    "sha256": "2ac1baa7aa20ec6dcd3c51980f4cb2d6213efe018f7f79ac81da78f3d811170e",
+    "git_blob": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc"
+  },
+  "patch": {
+    "size_bytes": 25145,
+    "sha256": "ab38250d5279546ec27668739c1e453f333354b4f01b29b309756aa583e3ae91",
+    "git_blob": "3dfcd747d28491682d074c1799f3cc381448f09a"
+  },
+  "proof": {
+    "size_bytes": 4637,
+    "sha256": "961ed7481e15da6790a6a6fade1cd2699329030a13eb8ad9173a1f548fa3c444",
+    "git_blob": "ecfc2c4a71b5418abd4ddd40cc48c8fec74cf065"
+  },
+  "checker": {
+    "size_bytes": 5260,
+    "sha256": "4ca71cd4ef23550ef00d9fd066e86c0d873bb262efff4bce1cf5a84f90652b4a",
+    "git_blob": "f0d634f3cbd0931c2a9ca77508c8c16084e395f0"
+  },
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "baseline": {
+        "size_bytes": 32725,
+        "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+        "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      "candidate": {
+        "size_bytes": 42965,
+        "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+        "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "baseline": {
+        "size_bytes": 124638,
+        "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+        "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+      },
+      "candidate": {
+        "size_bytes": 125008,
+        "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+        "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "baseline": {
+        "size_bytes": 5003,
+        "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+        "git_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+      },
+      "candidate": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "baseline": {
+        "size_bytes": 2584,
+        "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+        "git_blob": "862c667595f2e89c161df91696290dd648de69e0"
+      },
+      "candidate": {
+        "size_bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      }
+    }
+  ],
+  "primary_native_binding": {
+    "site_review": "652e9aebea03dc50cefea47affa948cb775a8787",
+    "complete_selected_methods": "760f5089fa807a5b3ffe28e09603b559d86e26f0",
+    "pinned_selected_bytecode": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5",
+    "pinned_class_binding": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+  },
+  "checks": [
+    "Fresh complete parent recursive tree binds all four baselines and seven unchanged source/config/workflow leaves. Independently rehashed every frozen source and reconstructed/reversed all 14 unified hunks and all 14 indexed edits across complete files.",
+    "startRiding(ObjectArrayList;JJJIDDDD)V is the exact pinned 120-byte native method. The wrapper forwards the same original floor-list reference, depot/siding/vehicle/car, XYZ and yaw exactly once inside try; finally records normal versus exceptional return without catching or replacing the original native exception.",
+    "canMountOn(J)Z targets the one actual static instruction at offset2. Its wrapper forwards the original long once and records only the returned boolean. No observer availability/admission reevaluation occurs.",
+    "RenderVehicleHelper.boxContains(AABB;DDD)Z targets the one static instruction at offset44 inside the native floor loop. The wrapper forwards each dynamically evaluated original call once with its actual AABB/XYZ, retains the actual returned boolean, and returns it unchanged. allow=1 counts the static injection site, not dynamic iterations. Zero or multiple evaluations are possible; true does not break the original loop.",
+    "The two after-write injections match precisely the two ridingVehicleId:J PUTSTATIC sites: ordinal0@240 under the missing required gangway input branch, ordinal1@845 after the native accumulated clamp-result list is empty. Neither branch predicate is queried again. Both original sendUpdate(true) calls and all field writes precede/continue unchanged.",
+    "FERRY labels distinguish the two actual clear sites. The legacy RAIL marker string remains exact when FERRY is disabled; unchanged send/stop/timer-arm methods, packet scheduler/consumer forwarding, admission operand wrappers and Exit hooks retain their original operation semantics.",
+    "Controller changes only supply the already-held actual actor/ticket/selected vehicle/car/model to observation. Native choice, path, input, camera, ticket, clock, pause, reload, boarding and acceptance branches remain byte-identical after reversing the two observation edits.",
+    "The explicit FERRY property requires the existing modernSmoke + modernFerrySmoke + empty modernOrder profile. The existing RAIL truth conditions, five-target allowlist, pinned MTR4.1.0-beta.2 check and optional config/resource bindings remain.",
+    "Final helper fcf708 reverses by one +132-byte bookkeeping span to the reviewed26d draft. Top-level unscoped starts return without Start allocation. If an outer capture exists, an empty nested blocker is installed before lookup; endStart restores that exact previous ThreadLocal or removes the outermost value in finally.",
+    "Start captures retain scalar/value maps, no floor-list or actor reference. Each observed return is attached to its scoped session/context and selected car; inherited context lookup may select a retained prior context for the same actual client session and vehicle. This is diagnostic association, not new authority validation.",
+    "Retained start summaries are separate from protocol first16/last80 events: at most3 contexts, each first/latest/first floor-match return deduplicated by call; at most first and first-matching box return maps within each retained call. Intermediate returns, box calls, exceptional returns and dropped contexts have explicit counters.",
+    "Current snapshots copy retained values only at the existing report cadence. Terminal finish closes observation, clears held actor references and STARTS, and late returns are omitted. In-flight ThreadLocal state is removed on the original method's finally path; it is not synchronously cleared on a different thread.",
+    "Original128KiB total output cap remains. If serialization exceeds it, the existing bounded output_cap_exceeded fallback replaces the combined trace; retained-call caps do not guarantee universal JSON-size headroom. Original native failure/result handling remains unchanged."
+  ],
+  "limits": [
+    "No Java compilation, Mixin application, annotations execution, actual/synthetic native call, model FLOOR replay, original endpoint request, ref, workflow launch or runtime acceptance occurred.",
+    "Prior native site receipt is reused, not presented as a fresh JAR/class extraction. Actual hosted compilation/injection and full native/strict outcome remain required.",
+    "Only normally returned operand values are captured; an original exception can leave a predicate unobserved. Missing, in-flight, out-of-scope, overwritten, session-mismatched, capped or errored observations do not prove an operation was absent.",
+    "First floor-match means an actual true boxContains return, not successful server admission or continuous riding. Native fields are observed at wrapper boundaries and can race with other existing work.",
+    "The allocation refinement reduces a concrete unnecessary observer allocation path; it is not a measured performance claim. Instrumentation overhead and fatal-JVM recovery are not established.",
+    "No prior ferry drowning cause, unseen packet/Exit, native floor resource, transaction bijection or authority result is inferred."
+  ]
+}

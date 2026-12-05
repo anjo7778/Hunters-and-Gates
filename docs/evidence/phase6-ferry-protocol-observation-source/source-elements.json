@@ -1,0 +1,26 @@
+[
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+  },
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+  },
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+  },
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "69947259eb21e97670531d2ce70f5a6081900d31"
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "CLEAR_STATIC_CONTROLLER_GATING_COMPOSITION_RETENTION",
+  "manifest": {
+    "size_bytes": 6851,
+    "sha256": "f4fb69c1d3862ef26eb1a09952163f3b2dd02a1109dfb2c31a95ba5874a24bac",
+    "git_blob": "30e5ff1f70abc510fbb776931fba0d3a98a043fe"
+  },
+  "derivation": {
+    "size_bytes": 24857,
+    "sha256": "7d2373399806f81414768e879fb8703d4ac159a1a00fb6aa42996e419324264d",
+    "git_blob": "184bc79d79e972b2c167c0c88a6123d1824f87bc"
+  },
+  "patch": {
+    "size_bytes": 25011,
+    "sha256": "9a7b61819a14540dc0b9ebb9da18edd44427378dab677f588cde44658dc27eba",
+    "git_blob": "d4479b1c6989854c3cc5011c1cc124476b548394"
+  },
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "base": {
+        "size_bytes": 32725,
+        "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+        "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      "candidate": {
+        "size_bytes": 42833,
+        "sha256": "aa0df95079af0e3aa43a9ee749bc5a089d1fb558d952e5384738ad2d4f59c3a3",
+        "git_blob": "26dcb9c383d729cf064c365afa53590ce1569813"
+      },
+      "indexed_edits": 6,
+      "unified_hunks": 6,
+      "complete_forward_reverse": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "base": {
+        "size_bytes": 124638,
+        "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+        "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+      },
+      "candidate": {
+        "size_bytes": 125008,
+        "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+        "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+      },
+      "indexed_edits": 2,
+      "unified_hunks": 2,
+      "complete_forward_reverse": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "base": {
+        "size_bytes": 5003,
+        "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+        "git_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+      },
+      "candidate": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      },
+      "indexed_edits": 4,
+      "unified_hunks": 4,
+      "complete_forward_reverse": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "base": {
+        "size_bytes": 2584,
+        "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+        "git_blob": "862c667595f2e89c161df91696290dd648de69e0"
+      },
+      "candidate": {
+        "size_bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      "indexed_edits": 2,
+      "unified_hunks": 2,
+      "complete_forward_reverse": true
+    }
+  ],
+  "hunks": 14,
+  "controller_total_additional_bytes": 370,
+  "checks": {
+    "complete_whole_file_forward_reverse": true,
+    "unified_patch_independently_applied_both_directions": true,
+    "original_rail_gate_exact": true,
+    "controller_gameplay_reconstruction_exact": true,
+    "pinned_version_and_allowlist_retained": true,
+    "finite_retention_caps_present": true
+  },
+  "scope": "Text/source preservation only. Native ABI/application and runtime acceptance are not established by this checker."
+}

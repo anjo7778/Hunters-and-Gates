@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "exact_ferry_protocol_observation_registration",
+  "commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "branch": "diagnostic/phase6-ferry-protocol-observation-20261204",
+  "workflow": ".github/workflows/phase6-ferry-protocol-observation.yml",
+  "event": "push",
+  "run_id": 47449385212,
+  "attempt": 1,
+  "job_id": 145446965519,
+  "job_name": "rendered-coastal-ferry",
+  "state": "queued",
+  "launch_intent": "dfd6a638d04fceb0e95773e5009f63ed098cb113",
+  "launch_readback": "1ce5f55f8c9df3464900fd7cd43cd363a2b4412a",
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "native_acceptance": "pending"
+}

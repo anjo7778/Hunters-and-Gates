@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "truthful_component_status_PR206_body_update_intent",
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "old_body": {
+    "size_bytes": 22998,
+    "sha256": "e87bb5a7999a6d24d82d65a6997f21483ea5e9f7eb5bbbd9982440ec1d0c9ff9",
+    "git_blob": "566679d3f3904efa4bfd64e32eca4b010b7eee74"
+  },
+  "new_body": "810fe0a72b9c13bf28b3cded639d7da326bf5d67",
+  "source_section_and_entire_tail_byte_exact": true,
+  "original_submission_characters": 6179,
+  "source_qualification": "unchanged16success5failure",
+  "eye_component": "isolated_success",
+  "windows_observer": "failed_original_guard",
+  "ferry_observer": "launched_pending",
+  "journey_reader": "launched_pending",
+  "landmark_original": "recovered_pending_source_diagnosis"
+}

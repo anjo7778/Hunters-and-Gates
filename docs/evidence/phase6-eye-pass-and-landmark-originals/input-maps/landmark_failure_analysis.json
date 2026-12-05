@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "additive_evidence_tree_elements",
+  "source": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "prefix": "docs/evidence/phase6-current-native-landmark-d285/",
+  "entries": [
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/without-society-landmark-failure-observation.original.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19d7b7141793c962fa7162d307b501f4468dffb5",
+      "bytes": 86529,
+      "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f2078d65fea296cef99affd200687f5b7a97d87",
+      "bytes": 9457,
+      "sha256": "b5177a5997d33d08e7d66e3a2806dab29f842140abedfd31098a6e4a785aefa3"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/actual-original-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c51ea29e627b8e7bc5781961bc2146451457bde5",
+      "bytes": 34688,
+      "sha256": "aa1f89e0b1677e3bf774a6dbde33ea77564c20a239fe7bc7c257d4fe2dbbca2f"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/current-source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f3605e87bea4cf64764339f3077d6ed487b13d5",
+      "bytes": 48879,
+      "sha256": "876aa2a5a2904891ff2abc03005aa4ea5de79728e8947a89b35951e00563303d"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/derived-original-facts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6edb9df654c13c75bb270c3818db1d3b035316e7",
+      "bytes": 2244,
+      "sha256": "9c84580c645e5085d31d44c472e0ae8c6cc51f00fec71404f9284826b9104718"
+    }
+  ]
+}

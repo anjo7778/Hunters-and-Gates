@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "ferry_actual_call_observer_author_review",
+  "status": "static_source_review_complete_hosted_execution_pending",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "parent_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "source_manifest": {
+    "size_bytes": 7050,
+    "sha256": "434c9d11db6128d6e13ddcd580e0e942e15af5c90fc0ef61d244621a26f92f08",
+    "git_blob": "5d3a8efc5f75c295b4873adb5d474811615896ee"
+  },
+  "source_elements": {
+    "size_bytes": 875,
+    "sha256": "2ac1baa7aa20ec6dcd3c51980f4cb2d6213efe018f7f79ac81da78f3d811170e",
+    "git_blob": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc"
+  },
+  "patch": {
+    "size_bytes": 25145,
+    "sha256": "ab38250d5279546ec27668739c1e453f333354b4f01b29b309756aa583e3ae91",
+    "git_blob": "3dfcd747d28491682d074c1799f3cc381448f09a"
+  },
+  "derivation": {
+    "size_bytes": 24991,
+    "sha256": "38b3ac83c4878c8b56897df30c21b958283b315b339b7985942b0243b3b04970",
+    "git_blob": "329832549f67f5b5865e67a82fb95106ccdd47b2"
+  },
+  "checker": {
+    "size_bytes": 12636,
+    "sha256": "2a44648a73123ebfab52ce41fbdd38c7979295ac4128806318eb9c5fc1711f4f",
+    "git_blob": "f6abe8dbad3b015a415daca88377db9c4c371772"
+  },
+  "proof": {
+    "size_bytes": 4283,
+    "sha256": "f71915295f7a37018b6aebe0ffe28a2b14b4b284eb468b8cc672e9a2dfdc59d7",
+    "git_blob": "e3277e5365a4b614678343469407dbc959249617"
+  },
+  "checker_inputs": {
+    "size_bytes": 3909,
+    "sha256": "4911363df817b9ab1bddd2ed6719c0d5e63fdb00a183d7e1dd04162b628a5658",
+    "git_blob": "69867f7b623edef17dd9cfd5ab87fe1151e3d82f"
+  },
+  "allocation_refinement": {
+    "size_bytes": 1383,
+    "sha256": "570c4f34855c8bb9748546e114269e58c52d1ca921c5a6c4cbc1e0fd64b73c27",
+    "git_blob": "8304abe78f11f2ef858105015ff6e9ce4f2076e6"
+  },
+  "actual_evidence_boundary": {
+    "size_bytes": 2640,
+    "sha256": "9407b3d8e09d9e1b2a42046114ebcea32c2915204ae41fb2bbfd6c469850d91a",
+    "git_blob": "4cb164b29fd0e32c5e700f52d3283d6c7af3255b"
+  },
+  "static_results": {
+    "four_files_fourteen_hunks": true,
+    "full_forward_and_reverse_exact": true,
+    "parent_all_7505_leaves_and_941_directories_reencoded": true,
+    "thirty_existing_helper_methods_exact": true,
+    "three_existing_native_observer_methods_exact": true,
+    "controller_whole_reversal_exact": true,
+    "separate_ferry_gate_and_original_rail_gate": true,
+    "native_version_target_allowlist_and_required_mods_unchanged": true,
+    "source_only_no_new_native_predicate_or_world_query": true
+  },
+  "native_semantics": [
+    "The startRiding wrapper passes the identical original floor-list object, all three signed long IDs, car, coordinates and yaw to original.call exactly once; a finally block only retains existing native scalar fields and restores observation scope.",
+    "canMountOn and each actual looped boxContains invocation execute exactly once before observation. The original boolean is returned unchanged; exceptions from the original invocation propagate without substitution. One static boxContains site can execute zero or multiple times, including after an earlier match.",
+    "The two existing movePlayer ridingVehicleId PUTSTATIC sites retain after-write timing, each with ordinal0/1 require1/allow1. FERRY receives distinct gangway/empty-clamp instruction-site labels; the legacy rail marker remains unchanged. No branch predicate is evaluated again.",
+    "Packet content, scheduler, each original byte-array consumer, first-party admission operand wrappers, rejection, disembark and client Exit files are unchanged.",
+    "Unscoped top-level start calls return without allocating Start. A nested call installs an empty mask before scope lookup so it cannot borrow the outer capture. Matched calls hold only scalar/value data, never an original actor or floor-list reference."
+  ],
+  "retention_and_lifecycle": [
+    "Existing protocol first16/last80 and16 context bounds are unchanged. Repeated native start attempts go to a separate latest3-context store; only first/latest/first-floor-match return rows are retained, with other observed returns counted.",
+    "Each retained start row contains first and first matching actual box-return facts only. The original native iterator continues unchanged; omitted geometry remains unknown.",
+    "The same 128KiB total JSON cap and existing 15-second report cadence remain. A cap overflow returns the existing explicit cap result; fitting all possible retained data is not claimed.",
+    "Current snapshots retain their actual capture time; terminal publication closes observation, clears stored actor references and both old/new buffers. In-flight original native calls continue, with their native exceptions/results preserved."
+  ],
+  "qualification_limits": [
+    "No Java compiler, Mixin application, native/client/server runtime, gameplay, concurrency stress or behavior-model simulation was executed.",
+    "Static require/allow/ordinal bindings match the pinned primary bytecode, but actual target application and runtime efficacy remain hosted gates.",
+    "Instrumentation timing/allocation cost is not measured. The finite buffers can omit calls and older contexts; missing observations cannot prove absent native behavior.",
+    "This is evidence collection for a concrete missing actual-call history, not a survival, authority, boarding, geometry, deadline or movement correction."
+  ],
+  "independent_reviews": {
+    "client_initial": {
+      "size_bytes": 8658,
+      "sha256": "60bbc4aa2cef48ada9f5a43104d7bf9350458ebdb72f291dcf3123d880576fb2",
+      "git_blob": "de50904970b3f42bfcdd613a64c2a6390950a04c"
+    },
+    "client_final": {
+      "size_bytes": 3491,
+      "sha256": "c4000b16a0309bfac6bb1a8b9e9c7ed90947e49671ebb379821b9a41d11b0638",
+      "git_blob": "4d4d06e243d4aededc8e947a914f32c642a72c0b"
+    },
+    "client_final_proof": {
+      "size_bytes": 5044,
+      "sha256": "6f79e02ebd8a2f2adee40fabd3e401893bb2488e8cd9d020d44946f0845516d2",
+      "git_blob": "f47bb908461130f7ef86fa8111aee2b0617bc9a5"
+    },
+    "native_final": {
+      "size_bytes": 8940,
+      "sha256": "d6f883670d2056ae07ef34967530aee6823c0336ef693b710e95e5856d16fa19",
+      "git_blob": "87ec833d2cc7af778097938b8cbd0335cc117442"
+    },
+    "native_final_proof": {
+      "size_bytes": 4637,
+      "sha256": "961ed7481e15da6790a6a6fade1cd2699329030a13eb8ad9173a1f548fa3c444",
+      "git_blob": "ecfc2c4a71b5418abd4ddd40cc48c8fec74cf065"
+    }
+  }
+}

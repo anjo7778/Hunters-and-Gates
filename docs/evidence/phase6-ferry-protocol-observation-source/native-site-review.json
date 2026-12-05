@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_native_start_and_clear_target_review",
+  "reviewer": "merge_native_systems",
+  "decision": "clear_exact_native_targets_only",
+  "source": {
+    "size_bytes": 159786,
+    "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+    "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+  },
+  "binding": {
+    "size_bytes": 24752,
+    "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+    "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+  },
+  "selection": {
+    "size_bytes": 33481,
+    "sha256": "0ead7dd8ccd53397b894150e2405f91679e02d9d3666912de7976489b169efc3",
+    "git_blob": "760f5089fa807a5b3ffe28e09603b559d86e26f0"
+  },
+  "jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "size": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "class": {
+    "member": "org/mtr/client/VehicleRidingMovement.class",
+    "bytes": 19746,
+    "sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73"
+  },
+  "methods": {
+    "start": {
+      "name": "startRiding",
+      "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;JJJIDDDD)V",
+      "code_size": 120,
+      "code_sha256": "23c361b71d5b36bb3bf9cdce89a6394f7b75b32759a758ffc347251cfd00a06a"
+    },
+    "move": {
+      "name": "movePlayer",
+      "descriptor": "(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V",
+      "code_size": 1123,
+      "code_sha256": "65722038ea66f52d2bc9e54aaaf5f1e9d7be485a8713c14ec4a61e05e3ea5f26"
+    }
+  },
+  "actual_instruction_sites": {
+    "canMountOn": [
+      {
+        "offset": 2,
+        "literal": "   2 invokestatic     00d1         org/mtr/client/VehicleRidingMovement.canMountOn:(J)Z"
+      }
+    ],
+    "boxContains": [
+      {
+        "offset": 44,
+        "literal": "  44 invokestatic     00e7         org/mtr/render/RenderVehicleHelper.boxContains:(Lnet/minecraft/world/phys/AABB;DDD)Z"
+      }
+    ],
+    "ridingVehicleId_zero_writes": [
+      {
+        "offset": 240,
+        "literal": " 240 putstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J"
+      },
+      {
+        "offset": 845,
+        "literal": " 845 putstatic        005e         org/mtr/client/VehicleRidingMovement.ridingVehicleId:J"
+      }
+    ],
+    "clampPosition": [
+      {
+        "offset": 740,
+        "literal": " 740 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V"
+      },
+      {
+        "offset": 767,
+        "literal": " 767 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V"
+      },
+      {
+        "offset": 794,
+        "literal": " 794 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V"
+      },
+      {
+        "offset": 821,
+        "literal": " 821 invokestatic     0197         org/mtr/client/VehicleRidingMovement.clampPosition:(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V"
+      }
+    ]
+  },
+  "observed_argument_slots": {
+    "list": 0,
+    "depot_long": 1,
+    "siding_long": 3,
+    "vehicle_long": 5,
+    "car_int": 7,
+    "relative_x_double": 8,
+    "relative_y_double": 10,
+    "relative_z_double": 12,
+    "yaw_double": 14
+  },
+  "findings": [
+    "Exact complete startRiding method descriptor is (ObjectArrayList;JJJIDDDD)V with 120 Code bytes; selected derived span lines939–990 and the pinned metadata agree. Vehicle local5 is passed to the sole canMountOn(J)Z instruction at2. It is evaluated before iteration; false branches directly to return119.",
+    "BoxContains(AABB;DDD)Z is one instruction site at44, with actual AABB local17 and actual XYZ locals8/10/12. It is inside the iterator loop at14–116. It may execute zero, one or multiple times per method invocation, and a successful box does not end that native loop. An observer must forward every evaluated original invocation/result and only limit its retained diagnostics.",
+    "After a true box result, the native body writes depot/siding/vehicle/car and relative pose, clears position caches/yaw-difference, records previous yaw, and conditionally sends update only for native vehicle ID0. This is source behavior, not evidence that any actual BOAT start or packet occurred.",
+    "Exact 1123-byte movePlayer overload has precisely two PUTSTATIC ridingVehicleId:J instructions: ordinal0@240 and ordinal1@845. Distinct ordinal labels can describe those actual field-write sites without reevaluating native geometry.",
+    "The first clear branch is under the already-held isOnGangway flag and actual required gangway input local7 or local6 being null. sendUpdate(true)@228 and depot/siding zeroing precede ridingVehicleId=0@240. Naming this a missing-required-gangway-input branch is supported; no specific runtime connection is observed.",
+    "The second clear is selected by the actual accumulated local19 list being empty at isEmpty@826 after four existing clampPosition sites740/767/794/821. sendUpdate(true)@833 and depot/siding zeroing precede vehicle=0@845. It is an empty native clamp-result branch, not a fresh observer test of floors.",
+    "Signed vehicle IDs remain identities, including negative values; native zero is the unmounted/clear sentinel in these operations. Method-entry/start-return summaries alone are not server admission acknowledgements."
+  ],
+  "limits": [
+    "This uses already-uploaded selected disassembly and its pinned binding. The original JAR/class are not redownloaded or redecoded; method Code hashes are the preserved primary binding values, not a fresh binary hash claimed here.",
+    "This is exact target/offset/control-order review only. No forthcoming helper, annotation API, optional plugin, retention behavior, compiled Mixin application or runtime efficacy is cleared by this receipt.",
+    "Argument slot meanings follow the retained descriptor and actual loads/named field stores; no new local-variable-table or annotation implementation proof is claimed.",
+    "No source edit, local/JVM/native work, original log/ZIP/JAR endpoint or ref action occurred. No BOAT failure cause, unseen packet, model FLOOR resource or collision result is inferred."
+  ]
+}

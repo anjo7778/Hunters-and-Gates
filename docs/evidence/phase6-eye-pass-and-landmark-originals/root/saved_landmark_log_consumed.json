@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "kind": "single_original_helper_log_budget_consumed",
+  "owner": "/root",
+  "run_id": 47448660878,
+  "job_id": 145444513896,
+  "intent": "e5477f166d0e60b85fafde8b4f3ee07da1c40068",
+  "terminal_metadata": "05151a043e8041918c285e702232b9de52fb362b",
+  "requests": 1,
+  "retry_forbidden": true
+}

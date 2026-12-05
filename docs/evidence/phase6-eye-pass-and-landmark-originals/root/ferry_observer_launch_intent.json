@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "complete_ferry_protocol_observation_launch_intent",
+  "branch": "diagnostic/phase6-ferry-protocol-observation-20261204",
+  "commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "filled_contract": "06eaf0987e7dd18fd23bed60b14010058758c01b",
+  "full_tree_plan": "593595c4974022084577f853eeef1e2519029e77",
+  "root_proof": "326768d84b1c6261211e284a123aac5f52f137f3",
+  "independent_peer": "43d7547341a5eb565cc57049960142132c5f778c",
+  "original_log_owner": "/root",
+  "original_full_job_log_budget": 1,
+  "original_artifact_requests": 0,
+  "source_change_scope": "Four clientTest passive observation replacements; complete native9-step workflow addition only.",
+  "no_native_behavior_or_acceptance_change": true
+}

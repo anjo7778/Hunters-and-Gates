@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "pending_saved_copy_modern_landmark_fill_and_decode_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "20456e643643a5f2f8cc6779d2e295c9e45225b3",
+  "base_tree": "64d6788538b2d4d1a2118a21e6ebc6b904e64d8c",
+  "ordered_candidate_parents": [
+    "20456e643643a5f2f8cc6779d2e295c9e45225b3"
+  ],
+  "branch": "diagnostic/phase6-saved-modern-landmark-inspection-20261204",
+  "workflow_path": ".github/workflows/phase6-saved-modern-landmark-inspection.yml",
+  "producer": {
+    "size_bytes": 29202,
+    "sha256": "56b76551291f90c62de6e405878fa5aa95bdb725d5f36045b00cfcf45b4f2088",
+    "git_blob": "088fa0316770782768d06378ab3ba1951c1ae1b0"
+  },
+  "workflow": {
+    "size_bytes": 40296,
+    "sha256": "b3a007113b9658fbd9989228f39ffa59a416ed797635441b59efafc45c72ed45",
+    "git_blob": "a23069f10d7adce564789a735d8cec1266312bc0"
+  },
+  "spec": {
+    "size_bytes": 4036,
+    "sha256": "43f451a18b7e1682acdde627c2ac3f356b557ead21ca2f6aa4fb9fcff2e86169",
+    "git_blob": "aaf63c4f84b6dda2fc899dd3d57ad4cc97d18667"
+  },
+  "decoder": {
+    "size_bytes": 25221,
+    "sha256": "31a4f10c83636578247505764214991dde58a26a268a04e3e9ea566af079edfb",
+    "git_blob": "69b1e4dae5a58295bbe305c28e277aacaa5cdddb"
+  },
+  "derivation": {
+    "size_bytes": 211833,
+    "sha256": "7c772962f25fe6d43c052de2c81abd9d8f42731a51df17bbb46feb354b241d42",
+    "git_blob": "5ad2aa468bcb53fc5832a01505182fc6b771ec3b"
+  },
+  "static_proof": {
+    "size_bytes": 7522,
+    "sha256": "9cf30101acd8d659c8589fd610d65c7f4c1a765e58c7242564a0792a2b35b27b",
+    "git_blob": "a5aa1f76b313df82bb9a291ef1a905b0d6ee7f03"
+  },
+  "checker": {
+    "size_bytes": 7233,
+    "sha256": "4ca4b962dbd8a82cd27a862ee76da473512dc4f720cb9685e3c4fa69a008f19d",
+    "git_blob": "e8b923957bfb45b6aa0e8adc5a457f076b7e9929"
+  },
+  "new_acquisition_artifact_id": 15898779197,
+  "forbidden_original_artifact_id": 15894166469,
+  "ready_fill": "Only the top-level ready:false in standalone spec and embedded workflow spec may become true; all source/identity/cap/selector bytes remain exact.",
+  "candidate_commit": "af6ec5026db0099ffa4a0de3378b1aecfaac9db5",
+  "candidate_tree": "4eb1e7e214cf0c56f9d72e2cd149a209373677a2",
+  "full_tree_peer": "b9f267501fea15326d71e1fa5eb8cc3a61caff7e",
+  "run_id": null,
+  "job_id": null,
+  "saved_helper_log": null,
+  "artifact_request_consumed": false,
+  "original_artifact_endpoint_permanently_consumed": true,
+  "decoder_dependencies": {
+    "strict_utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "gzip_wrapper": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "decode_inputs": {
+    "originalSpec": "The exact filled spec, top-level ready=true only.",
+    "inspectionCommit": "Actual reviewed helper commit.",
+    "inspectionRun": "Actual helper run, independently bound by root.",
+    "inspectionJob": "Actual terminal helper job, independently bound by root.",
+    "readerLog": "Exact decoded UTF-8 full helper-log {bytes,sha256,git_blob} independently preserved once."
+  },
+  "decode_outputs": {
+    "inspection": "Derived hosted custody receipt; source/ZIP facts are scoped as hosted checks.",
+    "originalBytes": "Exact decompressed first receipt, binary original ZIP or landmark original, only if transported.",
+    "originalText": "Strict UTF-8 only for the two declared JSON roles; binary ZIP rejected.",
+    "omissions": "Explicit compressed/aggregate omissions; no presumed payload or original success."
+  },
+  "constraints": [
+    "No request of native original artifact15894166469 or any original/helper log endpoint from the hosted script.",
+    "Exactly one request of the fixed new custody artifact; no retry or alternate artifact substitution.",
+    "Root performs actual parent/tree/ready review and owns launch and later saved-helper-log custody.",
+    "No native acceptance, verifier replay, modelled gameplay, fixed cause or qualification assertion."
+  ],
+  "full_tree_plan": "f6a8ad81d436ea4c1409a47c772f41a102d48a89",
+  "root_proof": "ea08830d52f0bd54a0d4abcdbf1516788662e3ff",
+  "decoder_peer": "777885f3f901be948a5d7e6a463e5aae944a6f30",
+  "ready_spec": "19b8e0901356773e51a6e6b7613c1e4ed8d73606",
+  "ready_workflow": "448b6139a21bb4d060ec22f0fff0aac7b2bd92dd"
+}

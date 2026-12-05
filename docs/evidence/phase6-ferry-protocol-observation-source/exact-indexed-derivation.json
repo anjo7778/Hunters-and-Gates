@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "ferry_actual_call_observer_exact_indexed_derivation",
+  "parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "scope": "Only passive clientTest observations; no gameplay behavior change.",
+  "files": [
+    {
+      "key": "helper",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "base": {
+        "size_bytes": 32725,
+        "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+        "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      "candidate": {
+        "size_bytes": 42965,
+        "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+        "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      },
+      "edits": [
+        {
+          "label": "separate explicit ferry profile",
+          "index": 751,
+          "before": "    private static final boolean ENABLED=Boolean.getBoolean(\"huntersgates.railProtocolObservation\")\n            &&Boolean.getBoolean(\"huntersgates.modernSmoke\")&&!Boolean.getBoolean(\"huntersgates.modernFerrySmoke\")\n            &&System.getProperty(\"huntersgates.modernOrder\",\"\").isEmpty();",
+          "after": "    private static final boolean RAIL_ENABLED=Boolean.getBoolean(\"huntersgates.railProtocolObservation\")\n            &&Boolean.getBoolean(\"huntersgates.modernSmoke\")&&!Boolean.getBoolean(\"huntersgates.modernFerrySmoke\")\n            &&System.getProperty(\"huntersgates.modernOrder\",\"\").isEmpty();\n    private static final boolean FERRY_ENABLED=Boolean.getBoolean(\"huntersgates.ferryProtocolObservation\")\n            &&Boolean.getBoolean(\"huntersgates.modernSmoke\")&&Boolean.getBoolean(\"huntersgates.modernFerrySmoke\")\n            &&System.getProperty(\"huntersgates.modernOrder\",\"\").isEmpty();\n    private static final boolean ENABLED=RAIL_ENABLED||FERRY_ENABLED;"
+        },
+        {
+          "label": "bounded separate local start storage",
+          "index": 1998,
+          "before": "    private static final LinkedHashMap<Long,Guide> GUIDES=new LinkedHashMap<>();",
+          "after": "    private static final LinkedHashMap<Long,Guide> GUIDES=new LinkedHashMap<>();\n    private static final int START_CONTEXT_LIMIT=3;\n    private static final ThreadLocal<Start> START=new ThreadLocal<>();\n    private static final LinkedHashMap<Long,Starts> STARTS=new LinkedHashMap<>();\n    private static long startCallsCreated,startReturnsObserved,startContextsDropped;"
+        },
+        {
+          "label": "scalar local start types",
+          "index": 4186,
+          "before": "    public static boolean enabled(){return ENABLED;}",
+          "after": "    /** Per actual startRiding call; never retains the original floor list or actor. */\n    public static final class Start {\n        final Start previous;long id,context,session,began,canMountCalls,boxCalls,boxMatches;\n        String thread=\"\",canMountVehicle=\"\";Boolean canMount;\n        Map<String,Object> arguments=Map.of(),before=Map.of(),firstBox=Map.of(),firstMatchingBox=Map.of();\n        Start(Start previous){this.previous=previous;}\n    }\n    private static final class Starts {\n        final long context,session;long returns,exceptions,canMountReturns,canMountTrue,boxReturns,boxTrue;\n        Map<String,Object> first=Map.of(),latest=Map.of(),firstFloorMatch=Map.of();\n        Starts(long context,long session){this.context=context;this.session=session;}\n    }\n\n    public static boolean enabled(){return ENABLED;}\n    public static boolean ferryEnabled(){return FERRY_ENABLED;}"
+        },
+        {
+          "label": "original start return observations and distinct actual clear sites",
+          "index": 10492,
+          "before": "    private record Packet(long vehicle,long siding,int car,String player,Map<String,Object> facts){}",
+          "after": "    /** FERRY only: original supplied arguments and existing native fields, without a floor/world query.\n     * An unscoped nested invocation installs an empty capture so it cannot borrow an outer call. */\n    public static Start beginStart(long depot,long siding,long vehicle,int car,double x,double y,double z,double yaw,\n            long beforeVehicle,long beforeSiding,int beforeCar,long deadline,int cooldown,float shift,\n            double beforeX,double beforeY,double beforeZ){\n        if(!FERRY_ENABLED||closed)return null;\n        Start capture=null;\n        try{\n            Start previous=START.get();\n            if(previous!=null){capture=new Start(previous);START.set(capture);}\n            Context scope=client(vehicle,false);if(scope==null||car!=scope.selectedCar)return capture;\n            if(capture==null){capture=new Start(null);START.set(capture);}\n            synchronized(LOCK){\n                if(closed||session==null||scope.session!=session)return capture;\n                capture.id=++startCallsCreated;capture.context=scope.id;capture.session=scope.session.id;\n            }\n            capture.began=System.nanoTime();capture.thread=shortText(Thread.currentThread().getName());\n            capture.arguments=Map.of(\"depot\",Long.toString(depot),\"siding\",Long.toString(siding),\n                    \"vehicle\",Long.toString(vehicle),\"car\",car,\"local_position\",List.of(finite(x),finite(y),finite(z)),\n                    \"yaw\",finite(yaw));\n            capture.before=nativeState(beforeVehicle,beforeSiding,beforeCar,deadline,cooldown,shift,beforeX,beforeY,beforeZ);\n            return capture;\n        }catch(Throwable ignored){error();return capture;}\n    }\n\n    /** Called only after the one actual canMountOn invocation returns. */\n    public static void startCanMount(long vehicle,boolean result){\n        if(!FERRY_ENABLED||closed)return;\n        try{\n            Start capture=START.get();if(capture==null||capture.context==0)return;\n            capture.canMountCalls++;capture.canMountVehicle=Long.toString(vehicle);capture.canMount=result;\n        }catch(Throwable ignored){error();}\n    }\n\n    /** One instruction inside the original floor iterator; zero or many original calls are possible. */\n    public static void startBoxContains(AABB box,double x,double y,double z,boolean result){\n        if(!FERRY_ENABLED||closed)return;\n        try{\n            Start capture=START.get();if(capture==null||capture.context==0)return;\n            capture.boxCalls++;if(result)capture.boxMatches++;\n            if(!capture.firstBox.isEmpty()&&(!result||!capture.firstMatchingBox.isEmpty()))return;\n            Map<String,Object> row=Map.of(\"original_result\",result,\"original_call_index\",capture.boxCalls,\n                    \"box\",List.of(finite(box.minX),finite(box.minY),finite(box.minZ),\n                            finite(box.maxX),finite(box.maxY),finite(box.maxZ)),\n                    \"local_position\",List.of(finite(x),finite(y),finite(z)));\n            if(capture.firstBox.isEmpty())capture.firstBox=row;\n            if(result&&capture.firstMatchingBox.isEmpty())capture.firstMatchingBox=row;\n        }catch(Throwable ignored){error();}\n    }\n\n    public static void endStart(Start capture,boolean returned,long vehicle,long siding,int car,long deadline,\n            int cooldown,float shift,double x,double y,double z){\n        try{\n            if(capture!=null){\n                if(START.get()!=capture){error();START.remove();}\n                else if(capture.previous==null)START.remove();else START.set(capture.previous);\n            }\n            if(capture==null||capture.context==0||closed||capture.arguments.isEmpty()||capture.before.isEmpty())return;\n            Map<String,Object> row=new LinkedHashMap<>();\n            row.put(\"start_call\",capture.id);row.put(\"context\",capture.context);row.put(\"session\",capture.session);\n            row.put(\"begin_nanos\",Long.toString(capture.began));row.put(\"return_nanos\",Long.toString(System.nanoTime()));\n            row.put(\"thread\",capture.thread);row.put(\"returned_normally\",returned);\n            row.put(\"arguments\",capture.arguments);row.put(\"native_before\",capture.before);\n            row.put(\"native_after\",nativeState(vehicle,siding,car,deadline,cooldown,shift,x,y,z));\n            row.put(\"can_mount_returns\",capture.canMountCalls);row.put(\"can_mount_captured\",capture.canMount!=null);\n            if(capture.canMount!=null){row.put(\"can_mount_vehicle\",capture.canMountVehicle);row.put(\"original_can_mount_result\",capture.canMount);}\n            row.put(\"box_contains_returns\",capture.boxCalls);row.put(\"box_contains_true\",capture.boxMatches);\n            row.put(\"first_box_call\",capture.firstBox);row.put(\"first_matching_box_call\",capture.firstMatchingBox);\n            Map<String,Object> snapshot=Map.copyOf(row);\n            synchronized(LOCK){\n                if(closed||session==null||session.id!=capture.session)return;\n                Starts calls=STARTS.get(capture.context);\n                if(calls==null){\n                    if(STARTS.size()==START_CONTEXT_LIMIT){STARTS.remove(STARTS.keySet().iterator().next());startContextsDropped++;}\n                    calls=new Starts(capture.context,capture.session);STARTS.put(capture.context,calls);\n                }\n                startReturnsObserved++;calls.returns++;if(!returned)calls.exceptions++;\n                calls.canMountReturns+=capture.canMountCalls;if(Boolean.TRUE.equals(capture.canMount))calls.canMountTrue++;\n                calls.boxReturns+=capture.boxCalls;calls.boxTrue+=capture.boxMatches;\n                if(calls.first.isEmpty())calls.first=snapshot;calls.latest=snapshot;\n                if(capture.boxMatches>0&&calls.firstFloorMatch.isEmpty())calls.firstFloorMatch=snapshot;\n            }\n        }catch(Throwable ignored){error();}\n    }\n\n    /** Separate retention keeps repeated local start attempts out of the protocol event ring. */\n    private static void addFerryStartSnapshot(Map<String,Object> out){\n        if(!FERRY_ENABLED)return;\n        List<Map<String,Object>> rows=new ArrayList<>();\n        for(Starts calls:STARTS.values()){\n            Map<Long,Map<String,Object>> retained=new LinkedHashMap<>();\n            for(var row:List.of(calls.first,calls.latest,calls.firstFloorMatch))\n                if(!row.isEmpty())retained.put(((Number)row.get(\"start_call\")).longValue(),row);\n            Map<String,Object> row=new LinkedHashMap<>();row.put(\"context\",calls.context);row.put(\"session\",calls.session);\n            row.put(\"returns_observed\",calls.returns);row.put(\"exceptional_returns\",calls.exceptions);\n            row.put(\"can_mount_returns\",calls.canMountReturns);row.put(\"can_mount_true_calls\",calls.canMountTrue);\n            row.put(\"box_contains_returns\",calls.boxReturns);row.put(\"box_contains_true\",calls.boxTrue);\n            row.put(\"first_call\",calls.first.get(\"start_call\"));row.put(\"latest_call\",calls.latest.get(\"start_call\"));\n            row.put(\"first_floor_match_call\",calls.firstFloorMatch.isEmpty()?\"not_observed\":calls.firstFloorMatch.get(\"start_call\"));\n            row.put(\"retained_calls\",List.copyOf(retained.values()));\n            row.put(\"intermediate_call_details_omitted\",calls.returns-retained.size());rows.add(Map.copyOf(row));\n        }\n        out.put(\"observation_profile\",\"FERRY\");out.put(\"local_start_context_limit\",START_CONTEXT_LIMIT);\n        out.put(\"local_start_calls_total\",startCallsCreated);out.put(\"local_start_returns_observed\",startReturnsObserved);\n        out.put(\"local_start_contexts_dropped\",startContextsDropped);out.put(\"local_start_observations\",List.copyOf(rows));\n        out.put(\"local_start_scope\",\"Actual startRiding calls for the armed actor and selected vehicle/car only. First/latest/first floor-match return per retained context; first/first matching original box calls within each. Counts include other observed returns, not unevaluated predicates. Native field snapshots are not an authority acknowledgement. In-flight or omitted calls cannot prove absence.\");\n    }\n\n    /** Two distinct actual zero-write instructions; neither predicate is re-evaluated here. */\n    public static void nativeClear(int site,long originalVehicle,long vehicle,long siding,int car,long deadline,\n            int cooldown,float shift,double x,double y,double z){\n        String kind=!FERRY_ENABLED?\"native_move_player_clear_after_original_write\":\n                site==0?\"native_move_player_gangway_clear_after_original_write\":\"native_move_player_empty_clamp_clear_after_original_write\";\n        nativeWrite(kind,originalVehicle,vehicle,siding,car,deadline,cooldown,shift,x,y,z);\n    }\n\n    private record Packet(long vehicle,long siding,int car,String player,Map<String,Object> facts){}"
+        },
+        {
+          "label": "current snapshot includes separate ferry buffer",
+          "index": 36713,
+          "before": "                out.put(\"snapshot_kind\",\"current_retained_nonterminal_state\");\n                out.put(\"snapshot_is_terminal\",false);",
+          "after": "                addFerryStartSnapshot(out);\n                out.put(\"snapshot_kind\",\"current_retained_nonterminal_state\");\n                out.put(\"snapshot_is_terminal\",false);"
+        },
+        {
+          "label": "terminal snapshot retains then clears ferry summaries",
+          "index": 42001,
+          "before": "                for(Context context:CONTEXTS){context.session.clientActor=null;context.session.serverActor=null;}\n                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();GUIDES.clear();",
+          "after": "                addFerryStartSnapshot(out);\n                for(Context context:CONTEXTS){context.session.clientActor=null;context.session.serverActor=null;}\n                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();GUIDES.clear();STARTS.clear();"
+        }
+      ]
+    },
+    {
+      "key": "controller",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "base": {
+        "size_bytes": 124638,
+        "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+        "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+      },
+      "candidate": {
+        "size_bytes": 125008,
+        "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+        "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+      },
+      "edits": [
+        {
+          "label": "ferry explicit context at existing controller observation",
+          "index": 35356,
+          "before": "            RailPassengerProtocolObservation.select(rail,mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,",
+          "after": "            RailPassengerProtocolObservation.select(rail||RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals(\"FERRY\"),\n                    mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,"
+        },
+        {
+          "label": "arm held ferry selection before unchanged ordinary input",
+          "index": 47260,
+          "before": "        leg.door=Map.of(\"native_model\",selected.model,\"car\",selected.car,\"native_door_box\",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),\"world_target\",point(selected.target),\"native_platform_validation\",true);\n        if(airMode(ride)){",
+          "after": "        leg.door=Map.of(\"native_model\",selected.model,\"car\",selected.car,\"native_door_box\",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),\"world_target\",point(selected.target),\"native_platform_validation\",true);\n        if(RailPassengerProtocolObservation.ferryEnabled()&&ride.filter.equals(\"FERRY\"))\n            RailPassengerProtocolObservation.select(true,mc.player,ride.ticket,ride.name,ride.legs.indexOf(leg)+1,\n                    selected.vehicle,selected.car,selected.model);\n        if(airMode(ride)){"
+        }
+      ]
+    },
+    {
+      "key": "RailNativeProtocolObservationMixin.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "base": {
+        "size_bytes": 5003,
+        "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+        "git_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+      },
+      "candidate": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      },
+      "edits": [
+        {
+          "label": "original operation wrapper and AABB types",
+          "index": 186,
+          "before": "import com.llamalad7.mixinextras.injector.wrapoperation.Operation;",
+          "after": "import com.llamalad7.mixinextras.injector.wrapoperation.Operation;\nimport com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;\nimport net.minecraft.world.phys.AABB;"
+        },
+        {
+          "label": "actual local start scope",
+          "index": 815,
+          "before": "/** Reads fields only at actual send/stop/timer-arm/clear operations, not on every client tick. */",
+          "after": "/** Reads original calls/fields at actual local start/send/stop/timer-arm/clear operations. */"
+        },
+        {
+          "label": "three exact original-call hooks",
+          "index": 1501,
+          "before": "    @WrapMethod(method=\"sendUpdate(Z)V\",require=1)",
+          "after": "    @WrapMethod(method=\"startRiding(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;JJJIDDDD)V\",require=1)\n    private static void huntersgates$start(ObjectArrayList<?> floors,long depot,long siding,long vehicle,int car,\n            double x,double y,double z,double yaw,Operation<Void> original){\n        var call=RailPassengerProtocolObservation.beginStart(depot,siding,vehicle,car,x,y,z,yaw,\n                ridingVehicleId,ridingSidingId,ridingVehicleCarNumber,sendPositionUpdateTime,\n                ridingVehicleCooldown,shiftHoldingTicks,ridingVehicleX,ridingVehicleY,ridingVehicleZ);\n        boolean returned=false;\n        try{original.call(floors,depot,siding,vehicle,car,x,y,z,yaw);returned=true;}\n        finally{RailPassengerProtocolObservation.endStart(call,returned,ridingVehicleId,ridingSidingId,\n                ridingVehicleCarNumber,sendPositionUpdateTime,ridingVehicleCooldown,shiftHoldingTicks,\n                ridingVehicleX,ridingVehicleY,ridingVehicleZ);}\n    }\n\n    @WrapOperation(method=\"startRiding(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;JJJIDDDD)V\",\n            at=@At(value=\"INVOKE\",target=\"Lorg/mtr/client/VehicleRidingMovement;canMountOn(J)Z\"),require=1,allow=1)\n    private static boolean huntersgates$canMount(long vehicle,Operation<Boolean> original){\n        boolean result=original.call(vehicle);\n        RailPassengerProtocolObservation.startCanMount(vehicle,result);return result;\n    }\n\n    @WrapOperation(method=\"startRiding(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;JJJIDDDD)V\",\n            at=@At(value=\"INVOKE\",target=\"Lorg/mtr/render/RenderVehicleHelper;boxContains(Lnet/minecraft/world/phys/AABB;DDD)Z\"),require=1,allow=1)\n    private static boolean huntersgates$boxContains(AABB box,double x,double y,double z,Operation<Boolean> original){\n        boolean result=original.call(box,x,y,z);\n        RailPassengerProtocolObservation.startBoxContains(box,x,y,z,result);return result;\n    }\n\n    @WrapMethod(method=\"sendUpdate(Z)V\",require=1)"
+        },
+        {
+          "label": "distinguish both pinned original zero-write sites",
+          "index": 6063,
+          "before": "    @Inject(method=\"movePlayer(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V\",\n            at=@At(value=\"FIELD\",target=\"Lorg/mtr/client/VehicleRidingMovement;ridingVehicleId:J\",\n                    opcode=Opcodes.PUTSTATIC,shift=At.Shift.AFTER),require=2,allow=2)\n    private static void huntersgates$directClear(long elapsed,long vehicle,int car,ObjectArrayList<?> floors,\n            GangwayMovementPositions front,GangwayMovementPositions back,GangwayMovementPositions connection,\n            PositionAndRotation pose,CallbackInfo callback){\n        RailPassengerProtocolObservation.nativeWrite(\"native_move_player_clear_after_original_write\",vehicle,ridingVehicleId,\n                ridingSidingId,ridingVehicleCarNumber,sendPositionUpdateTime,ridingVehicleCooldown,shiftHoldingTicks,\n                ridingVehicleX,ridingVehicleY,ridingVehicleZ);\n    }",
+          "after": "    @Inject(method=\"movePlayer(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V\",\n            at=@At(value=\"FIELD\",target=\"Lorg/mtr/client/VehicleRidingMovement;ridingVehicleId:J\",\n                    opcode=Opcodes.PUTSTATIC,ordinal=0,shift=At.Shift.AFTER),require=1,allow=1)\n    private static void huntersgates$gangwayClear(long elapsed,long vehicle,int car,ObjectArrayList<?> floors,\n            GangwayMovementPositions front,GangwayMovementPositions back,GangwayMovementPositions connection,\n            PositionAndRotation pose,CallbackInfo callback){\n        RailPassengerProtocolObservation.nativeClear(0,vehicle,ridingVehicleId,\n                ridingSidingId,ridingVehicleCarNumber,sendPositionUpdateTime,ridingVehicleCooldown,shiftHoldingTicks,\n                ridingVehicleX,ridingVehicleY,ridingVehicleZ);\n    }\n\n    @Inject(method=\"movePlayer(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V\",\n            at=@At(value=\"FIELD\",target=\"Lorg/mtr/client/VehicleRidingMovement;ridingVehicleId:J\",\n                    opcode=Opcodes.PUTSTATIC,ordinal=1,shift=At.Shift.AFTER),require=1,allow=1)\n    private static void huntersgates$emptyClampClear(long elapsed,long vehicle,int car,ObjectArrayList<?> floors,\n            GangwayMovementPositions front,GangwayMovementPositions back,GangwayMovementPositions connection,\n            PositionAndRotation pose,CallbackInfo callback){\n        RailPassengerProtocolObservation.nativeClear(1,vehicle,ridingVehicleId,\n                ridingSidingId,ridingVehicleCarNumber,sendPositionUpdateTime,ridingVehicleCooldown,shiftHoldingTicks,\n                ridingVehicleX,ridingVehicleY,ridingVehicleZ);\n    }"
+        }
+      ]
+    },
+    {
+      "key": "RailProtocolObservationPlugin.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "base": {
+        "size_bytes": 2584,
+        "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+        "git_blob": "862c667595f2e89c161df91696290dd648de69e0"
+      },
+      "candidate": {
+        "size_bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      "edits": [
+        {
+          "label": "only explicit rail or ferry native profiles",
+          "index": 331,
+          "before": "/** Explicit opt-in for the pinned complete-journey diagnostic only. */",
+          "after": "/** Explicit opt-in for the pinned complete-journey or complete-ferry diagnostic. */"
+        },
+        {
+          "label": "preserve existing rail gate and add dedicated ferry gate",
+          "index": 1224,
+          "before": "        if(!Boolean.getBoolean(\"huntersgates.railProtocolObservation\")\n                ||!Boolean.getBoolean(\"huntersgates.modernSmoke\")\n                ||Boolean.getBoolean(\"huntersgates.modernFerrySmoke\")\n                ||!System.getProperty(\"huntersgates.modernOrder\",\"\").isEmpty())return;",
+          "after": "        boolean ferry=Boolean.getBoolean(\"huntersgates.modernFerrySmoke\");\n        boolean selected=ferry?Boolean.getBoolean(\"huntersgates.ferryProtocolObservation\"):\n                Boolean.getBoolean(\"huntersgates.railProtocolObservation\");\n        if(!selected||!Boolean.getBoolean(\"huntersgates.modernSmoke\")\n                ||!System.getProperty(\"huntersgates.modernOrder\",\"\").isEmpty())return;"
+        }
+      ]
+    }
+  ]
+}

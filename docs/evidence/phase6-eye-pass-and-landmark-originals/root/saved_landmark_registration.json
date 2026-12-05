@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "exact_saved_copy_reader_run_registration",
+  "commit": "af6ec5026db0099ffa4a0de3378b1aecfaac9db5",
+  "tree": "4eb1e7e214cf0c56f9d72e2cd149a209373677a2",
+  "branch": "diagnostic/phase6-saved-modern-landmark-inspection-20261204",
+  "path": ".github/workflows/phase6-saved-modern-landmark-inspection.yml",
+  "event": "push",
+  "run_id": 47448660878,
+  "attempt": 1,
+  "job_id": 145444513896,
+  "job_name": "inspect-saved-modern-landmark",
+  "owner": "/root",
+  "original_helper_log_request_budget": 1,
+  "original_helper_log_requests": 0,
+  "retained_copy_artifact": 15898779197,
+  "forbidden_spent_original_artifact": 15894166469,
+  "launch_intent": "5ab77d5d08722d2ace1ffb13a1d4403238137728",
+  "launch_readback": "fad337176d8c5366c4436fb5ba12aa538329f0b3",
+  "state": "queued"
+}

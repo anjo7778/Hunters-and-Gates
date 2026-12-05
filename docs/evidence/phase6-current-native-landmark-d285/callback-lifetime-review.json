@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "landmark_failure_future_callback_lifetime_and_separate_signal_review",
+  "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "original_snapshot": "19d7b7141793c962fa7162d307b501f4468dffb5",
+  "prior_actual_analysis": "2f2078d65fea296cef99affd200687f5b7a97d87",
+  "scope": "Read-only evaluation of root's proposed exact-existing-future callbacks; no implementation, workflow, ref, native run, original endpoint or source recovery.",
+  "landmark": {
+    "existing_future": "The current observer reads each visible holder's existing getFullChunkFuture() once at holder()446; the original record reports all25 pending. It also separately reads existing generation futures. A proposed callback must bind the same saved future reference and must not substitute a later holder lookup or future.",
+    "failure_order": "WithinOriginalBound is frozen false; the failure-only observer runs; the original assertion executes in finally. The fixture's testFailed listener then calls Scope.close(). Exact scheduling latency between assertion and listener is not captured by19d7.",
+    "ordinary_cleanup": [
+      "Idempotently marks the scope closed.",
+      "Clears its listener and only matching pending raising/raisingAt fields.",
+      "Invokes the native release(level,at).",
+      "Forgets/restores the native saved kind position and restores original checked/ACTIVE state.",
+      "Only if the existing held region is ready, removes the fixture's small originally-air Farwatch volume."
+    ],
+    "effect_on_interpretation": "The fixture stops owning the pending build and its ticket at failure cleanup. A callback may still observe completion of the exact existing future; it cannot restore or prove the counterfactual lifetime of the cleared native job.",
+    "bounded_callback_meaning": [
+      {
+        "case": "Success after bound but before cleanup begins, with both timestamps actually captured",
+        "meaning": "Positive evidence that this existing FULL future completed during failure handling after the original acceptance predicate had already failed. No original acceptance changes."
+      },
+      {
+        "case": "Success after cleanup begins or ticket release is invoked",
+        "meaning": "Positive post-cleanup completion of that exact future. It does not prove ordinary completion with the original ticket/job still owned, nor that the native builder would have run."
+      },
+      {
+        "case": "Completed unavailable, cancellation or exception after cleanup",
+        "meaning": "Actual future outcome only. Current source does not isolate ordinary release/demotion effects from a pre-existing generation/IO defect."
+      },
+      {
+        "case": "No callback retained before process/report termination",
+        "meaning": "Unobserved completion, not proof of a lost future, deadlock or permanent cancellation."
+      }
+    ],
+    "constraints_for_any_later_authoring": [
+      "No extended ticket/job lifetime or delayed cleanup.",
+      "No chunk request, wait, join, world query or actor reference retained by the callback.",
+      "At most the exact25 already-read FULL futures; scalar/value context only.",
+      "Separate registration, failure and cleanup times; outcomes retain thread/time and explicit future/result scope.",
+      "No invented later process lifetime or guaranteed output after native shutdown.",
+      "Future cancellation/unavailability must not be classified as pre-failure fault solely from post-cleanup observation."
+    ]
+  },
+  "signal": {
+    "source": "74088fa5c6efdd6afbac3fda48e0ae1256c4a9b7",
+    "actual_test": "coldFullSignalHeadsStayGeneratedUntilNativeEntityTickingThenCycleNormally",
+    "initial_boundary": "The fixture asserts no existing forced chunk, adds a real radius0 COLD_FULL ticket, explicitly loads the target chunk, constructs real heads and checks that the FULL chunk is outside entity simulation.",
+    "phase0": "Every callback asserts getChunkNow remains present and entity ticking remains false. After ticks>CYCLE_TICKS (600), the fixture records the cold-phase pass and invokes ordinary setChunkForced(true), then moves to phase1.",
+    "phase1": "The original short-circuit predicate is !isPositionEntityTicking(vehicle) || !areEntitiesLoaded(chunkKey). A nonready callback increments readyWait; >=4000 triggers the original failure. The original data does not identify which operand failed or whether the second was evaluated.",
+    "cleanup": "The onEachTick catch runs cleanup synchronously on RuntimeException/Error: restore RoadFurnitureServer state, setChunkForced(false), remove the COLD_FULL ticket. The success path uses the same cleanup.",
+    "future_scope": "No future reference is currently retained by this fixture. The chunk is already FULL during the comparison; FULL completion cannot establish the separate entity-ticking/entities-loaded conjunction. Entity-ticking and entity-data readiness also must not be conflated.",
+    "separate_failure": true
+  },
+  "decision": {
+    "behavior_correction_supported": false,
+    "callback_observation_safely_possible_in_principle": true,
+    "requested_distinction_not_fully_resolved": "Immediate ordinary ownership cleanup makes negative/post-release outcomes noncausal for the state before failure. Callbacks could supply narrowly labelled positive completion evidence, but not reliably distinguish normal pending work from a lost/cancelled pre-failure producer.",
+    "implementation_status": "Not authored; this receipt identifies the lifetime blocker and the exact one-sided evidence such a follow-up could provide without changing original contracts.",
+    "no_new_scheduler_source_needed": true,
+    "no_cause_transferred_between_fixtures": true
+  }
+}

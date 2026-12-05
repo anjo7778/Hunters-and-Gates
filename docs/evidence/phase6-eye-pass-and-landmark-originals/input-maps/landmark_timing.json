@@ -1,0 +1,34 @@
+[
+  {
+    "path": "docs/evidence/phase6-0dba-landmark-timing/source-and-original-selection.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "580c5955b89a28f3df5ee6c5a3d6852050ff47ee",
+    "bytes": 23516,
+    "sha256": "aa855ae14686c44c0f0d2f6fe49ad36868e284d5e3d3a13b0473790a83843668"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-landmark-timing/timing-scope.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0183e866309eac5397c8dab3a9e08a57ccdc92e6",
+    "bytes": 5117,
+    "sha256": "35d35ce979d64713f3482d757bdef72dc785a4ccb862fd5afd41d9157aec9aa1"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-landmark-timing/native-member-availability.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "54f5353f5624e5647fc32380d3732d84f6f3c45f",
+    "bytes": 3655,
+    "sha256": "d449661dfbc2ea7c3d58ed74b4a0ce7e6273b624cc037e91708f359f30711ee5"
+  },
+  {
+    "path": "docs/evidence/phase6-0dba-landmark-timing/historical-scheduler-context.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1376806b25dafa3463fe83675f3ce34f8189108c",
+    "bytes": 6455,
+    "sha256": "9d551b4bc7356d1cb0401caebac8f8714e87472db86669e09b6418a8498fc1f5"
+  }
+]

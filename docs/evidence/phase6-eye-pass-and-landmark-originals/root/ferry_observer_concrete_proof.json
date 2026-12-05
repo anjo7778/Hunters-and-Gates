@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_ferry_observation_candidate_tree_proof",
+  "candidate_commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+  "candidate_tree": "70f98a7b50db6543219a99447c195f5e8e400b89",
+  "ordered_parents": [
+    "a6b42e2a63462857a99d275f15708bdb5a57675f"
+  ],
+  "base_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "trees": {
+    "base": {
+      "leaves": 7505,
+      "directories_including_root": 941,
+      "root": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+      "all_api_and_plan_tuples_exact": true,
+      "all_directories_reencoded": true
+    },
+    "candidate": {
+      "leaves": 7506,
+      "directories_including_root": 941,
+      "root": "70f98a7b50db6543219a99447c195f5e8e400b89",
+      "all_api_and_plan_tuples_exact": true,
+      "all_directories_reencoded": true
+    }
+  },
+  "preserved_prior_leaves": 7501,
+  "clientTest_replacements": 4,
+  "added_workflows": 1,
+  "removals": 0,
+  "unchanged_production_leaves": 2654,
+  "unchanged_prior_workflows": 20,
+  "source_map": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc",
+  "source_manifest": "5d3a8efc5f75c295b4873adb5d474811615896ee",
+  "wrapper": {
+    "path": ".github/workflows/phase6-ferry-protocol-observation.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+  },
+  "source_peer": "87ec833d2cc7af778097938b8cbd0335cc117442",
+  "wrapper_peer": "77f6440397f6807edf473d0a6ba785bb223a118a",
+  "scope": "Complete immutable Git metadata and tree encoding; exact already-reviewed source/wrapper tuples. No original or native/ref/launch operation.",
+  "plan": {
+    "size_bytes": 2637111,
+    "sha256": "7ac00962aa595b006556fec9c69b081a9c1ddc97a4ae1a80b7991b35442f3c5e",
+    "git_blob": "593595c4974022084577f853eeef1e2519029e77"
+  },
+  "encoder": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "metadata_scope": "Candidate commit/recursive tree freshly fetched. The exact immutable a6b42 commit and complete recursive parent-tree response were retained from this same review session's preceding source/wrapper audit; no original evidence endpoints."
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "complete_ferry_observation_wrapper_preservation",
+  "baseline": {
+    "size_bytes": 2634,
+    "sha256": "0cb0c1758c88e1c3a37e38659f64f312ceec0a3ef4dd4bcedfbb317b4c5d5dbb",
+    "git_blob": "15b56c27214cbf29422b76db056f6e30f3aeb1d5"
+  },
+  "candidate": {
+    "size_bytes": 2734,
+    "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+    "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+  },
+  "canonical_workflow": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "whole_canonical_job": {
+    "size_bytes": 2371,
+    "sha256": "866222480169c0a4d6e5c54d7ae378f9f7f2b86e84cef4184a2eabb8045fc3e2",
+    "git_blob": "5cee0aaf89641a0206e88e7c66eb187b0bf4bd4e"
+  },
+  "edits": 4,
+  "full_forward_exact": true,
+  "full_reverse_exact": true,
+  "complete_nine_step_job_after_runtime_env_removal_exact": true,
+  "source_scope": "Only standalone name/branch/concurrency and the sole original runtime-step JAVA_TOOL_OPTIONS mapping differ. No command, action pin, timer, seed, country geometry, strict verifier, pause/reopen, collector or artifact retention change.",
+  "execution_scope": "Pure V8 source-byte checks only; no YAML/Python/native workflow, original request or ref action."
+}

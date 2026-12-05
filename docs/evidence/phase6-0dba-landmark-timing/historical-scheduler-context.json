@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "landmark_scheduler_historical_context_addendum",
+  "reviewer": "merge_client_acceptance",
+  "current_timing_review": "0183e866309eac5397c8dab3a9e08a57ccdc92e6",
+  "current_original_snapshot": "19d7b7141793c962fa7162d307b501f4468dffb5",
+  "member_availability_review": "54f5353f5624e5647fc32380d3732d84f6f3c45f",
+  "historical_review": {
+    "size_bytes": 18464,
+    "sha256": "e23fd253ab7daff0b37ad011a114d473f9e2d908259f0abe1ff1c9d19125ad90",
+    "git_blob": "40d433c2a36508fad768ef294797a60502381932"
+  },
+  "historical_source_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "historical_native_archive": {
+    "path": "/workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "actual_archive_sha256_independently_checked": true
+  },
+  "selected_historical_findings": [
+    {
+      "id": "native_launcher",
+      "finding": "The project uses the normal gameTestServer run type. Pinned Minecraft Main selects GameTestServer.create for the NeoForge gametest mode; no separate paced dedicated-server implementation is used by this route.",
+      "sources": [
+        "addon/build.gradle:237-245",
+        "net/minecraft/server/Main.java:188-198",
+        "net/neoforged/neoforge/gametest/GameTestHooks.java:32-37"
+      ]
+    },
+    {
+      "id": "unpaced_test_wait",
+      "finding": "GameTestServer.waitUntilNextTick invokes runAllTasks and omits the base MinecraftServer managedBlock wait for the wall deadline. The outer loop still increments native ticks, and runAllTasks returns when polling finds no currently runnable task. This path provides no 50-millisecond-per-test-tick promise.",
+      "sources": [
+        "net/minecraft/gametest/framework/GameTestServer.java:209-212",
+        "net/minecraft/server/MinecraftServer.java:680-712,802-866",
+        "net/minecraft/util/thread/BlockableEventLoop.java:110-143"
+      ]
+    },
+    {
+      "id": "real_tick_clock",
+      "finding": "ServerLevel increments game time by one on each normal tick. MinecraftServer runs level Pre/tick/Post, then the GameTest ticker. GameTestInfo derives its counter from level gameTime minus its startTick. These are actual native server/test ticks, not a fixture loop that fabricates time.",
+      "sources": [
+        "net/minecraft/server/level/ServerLevel.java:333-361,441-449",
+        "net/minecraft/server/MinecraftServer.java:1024-1056",
+        "net/minecraft/gametest/framework/GameTestInfo.java:62-65,95-155"
+      ]
+    },
+    {
+      "id": "one_observe_per_tick",
+      "finding": "The fixture has a single thenWaitUntil admission event followed by thenExecuteFor(2301,observe). On the admission tick the sequence proceeds immediately to the observation event; that event executes once and throws its continuation exception, stopping further events until the next test tick. There is no second observe call or repeated driver in the reviewed path. Thus original count2300 at game_test_tick2299 is source-coherent.",
+      "sources": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java:33-43,69-95",
+        "net/minecraft/gametest/framework/GameTestSequence.java:18-20,49-55,73-77,88-116",
+        "net/minecraft/gametest/framework/GameTestTicker.java:37-41"
+      ]
+    },
+    {
+      "id": "original_failure_bound",
+      "finding": "The decisive assertion is the fixture observation bound at2300, reached at test tick2299. The2400 GameTest maximum is not the observed failure trigger, and the2301 sequence length is not a wall deadline. All three original limits remain unchanged.",
+      "sources": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java:30-42,89-96",
+        "net/minecraft/gametest/framework/GameTestInfo.java:142-152"
+      ]
+    },
+    {
+      "id": "normal_chunk_pumping_present",
+      "finding": "The unpaced loop still polls native chunk sources. ServerChunkCache.tick and its main-thread poll run distance-manager updates and enqueue pending generation; poll also schedules native light updates. The source does not support saying that chunk work is never pumped.",
+      "sources": [
+        "net/minecraft/server/MinecraftServer.java:854-866",
+        "net/minecraft/server/level/ServerChunkCache.java:274-287,312-328,563-569"
+      ]
+    },
+    {
+      "id": "worker_futures",
+      "finding": "ChunkMap schedules generation into its worldgen worker mailbox. ChunkGenerationTask advances layers until an existing future is unfinished; ChunkMap resumes that task with a future completion callback. ProcessorMailbox schedules work on its executor. The server tick count has no fixed lower bound on completed worker layers, queue service time, or CPU share.",
+      "sources": [
+        "net/minecraft/server/level/ChunkMap.java:178-190,650-668",
+        "net/minecraft/server/level/ChunkGenerationTask.java:40-69,113-167",
+        "net/minecraft/util/thread/ProcessorMailbox.java:87-120"
+      ]
+    }
+  ],
+  "provenance": "The complete historical review was fetched and independently rehashed now. Its embedded native body hashes and line references record the earlier direct pinned-source inspection. The referenced complete native bodies were not recovered by the current six member reads and are not quoted or claimed newly verified.",
+  "current_interpretation": [
+    "The historical review explains a source-supported mechanism by which real GameTest/native ticks may advance rapidly without a50ms-per-tick promise: the native test-server wait drains runnable tasks and omits the base wall-deadline blocking wait.",
+    "It also records once-per-test-tick observation scheduling and continued native task pumping, so a rapid test-tick count should not be re-described as a fabricated fixture busy loop or proof that chunk workers are never serviced.",
+    "These are historical source-reviewed findings, distinct from the actual0dba measured0.32438805s and pending-build failure. They do not establish which asynchronous dependency/worker prevented current completion.",
+    "No alternate native version, new archive download, source-body reconstruction, runtime execution or bound/clock/ticket/preload change was performed or recommended."
+  ],
+  "previous_limits_preserved": true
+}

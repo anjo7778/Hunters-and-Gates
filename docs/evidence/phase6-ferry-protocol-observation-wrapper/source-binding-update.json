@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "ferry_wrapper_pending_source_binding_only",
+  "before": {
+    "size_bytes": 2757,
+    "sha256": "d52fd824b573943bcc9b0513163ee6d247f6cb6f7a91f5de0343742de5ecbe3c",
+    "git_blob": "4ca07c6f5ada99dd44e6560453797b859db315cc"
+  },
+  "after": {
+    "size_bytes": 3113,
+    "sha256": "897c741251ed68396ff322a8e4fed4c6988d60cea5246efc711697eec104cbe7",
+    "git_blob": "5676085f2430c2b00936ada6988196bc5ab48f37"
+  },
+  "changed_fields": [
+    "observer_source_map",
+    "observer_source_manifest",
+    "source_peer_receipt",
+    "client_source_peer_receipt",
+    "client_prior_source_peer_receipt",
+    "scope[1]"
+  ],
+  "workflow_bytes_unchanged": {
+    "size_bytes": 2734,
+    "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+    "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+  },
+  "ready": false,
+  "candidate_and_runtime_fields_pending": true,
+  "scope": "Metadata-only binding of final source and independent source peers. No workflow source, command, native option, limits or runtime state changed."
+}

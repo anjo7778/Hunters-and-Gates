@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "kind": "fixed_current_original_journey_reader_frozen_evidence_map",
+  "independent_peer_pending": false,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88a8c25ad9d9fed4e6e6c9d5a6f6c414bb964620",
+      "bytes": 25704,
+      "sha256": "b5580c01ba2b656770e0d4d9b4f218780d9a1e3b38d8a80abf7e155b83599860"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/workflow.unlaunched.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd35fee42ea352944fee39ba7b96d4cfcbe36238",
+      "bytes": 33522,
+      "sha256": "e29a95af33b9ecee27e7b122cd5586d254a2ce7c76a110b1a23f171e1384df37"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/fixed-original-spec.ready-false.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "561c4fe6222860b7acacaf5d299d7d1cc89bcded",
+      "bytes": 1544,
+      "sha256": "9085a34529a6ab86ace7b8fe1d2e327b9033edc67dbbf572d8d2ec7e48f4ab22"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/decode-current-journey.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d330fa129fba75889f57f582c6b840a2f5ba1ef2",
+      "bytes": 40668,
+      "sha256": "5836a711bf93b1192dcb3351ce54c6721044b98351e768955ce1c9a9eec387e5"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/complete-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d35bac789865a0e7d6788974e6dec84d7a16317",
+      "bytes": 90323,
+      "sha256": "d00d0ea946b3d1fa773fd1762e59e39065c8454e9b3120a6df8407e1b7a8e0f1"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/static-preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44c84ac510e34a3c7feb46ebba381d4a7013fb60",
+      "bytes": 11830,
+      "sha256": "b84db02c7834b8e7c2b2044d94b2e0c40ad206befbc69779fc556a827049c82c"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f80fc07d26bcdffb6faefad8481c2f05e543468",
+      "bytes": 6178,
+      "sha256": "359a76d298faef39331491d25db8a26430d561a4ef1f39987538afc2eb64388c"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d57f63b1ed88f737db526b0753bb1b8282ab9186",
+      "bytes": 4823,
+      "sha256": "bd8dab39712c8320e63beba4846da86e24661abfee0652157a7675361053d794"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/independent-native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ad27e0081907696161bc4ab3c23c4c3fbd8d2e6",
+      "bytes": 6095,
+      "sha256": "d018cfa8d1c505691bbe7f5a8214838fc35f31a7e71b42fe0cd6ce749e5c412c"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/independent-native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0fc5c6d75f56623a445d0793bc95b198e72937f",
+      "bytes": 10850,
+      "sha256": "e7b92d979f7aa9de578736fd66f6c3e100cc054f5649211cf999ef70765fd493"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/independent-native-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0520b0ca6b77faf02eb844a44b65743bc6f87a0e",
+      "bytes": 5129,
+      "sha256": "565261971b5d72eae074a6dc90a612b22cc98e844d5997d662a67c5fc0cf7579"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88a8c25ad9d9fed4e6e6c9d5a6f6c414bb964620"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/workflow.unlaunched.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd35fee42ea352944fee39ba7b96d4cfcbe36238"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/fixed-original-spec.ready-false.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "561c4fe6222860b7acacaf5d299d7d1cc89bcded"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/decode-current-journey.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d330fa129fba75889f57f582c6b840a2f5ba1ef2"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/complete-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d35bac789865a0e7d6788974e6dec84d7a16317"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/static-preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44c84ac510e34a3c7feb46ebba381d4a7013fb60"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f80fc07d26bcdffb6faefad8481c2f05e543468"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d57f63b1ed88f737db526b0753bb1b8282ab9186"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/independent-native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ad27e0081907696161bc4ab3c23c4c3fbd8d2e6"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/independent-native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0fc5c6d75f56623a445d0793bc95b198e72937f"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/independent-native-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0520b0ca6b77faf02eb844a44b65743bc6f87a0e"
+    }
+  ],
+  "future_helper_commit": null,
+  "future_helper_run": null,
+  "future_helper_job": null,
+  "scope": "Evidence-only copies. The executable candidate adds only the reviewed filled workflow to sole actual executed D285, after independent source/full-tree approval; this map does not create or launch that candidate.",
+  "all_eleven_bytes_uploaded_and_hash_verified": true,
+  "independent_peer": "3ad27e0081907696161bc4ab3c23c4c3fbd8d2e6"
+}

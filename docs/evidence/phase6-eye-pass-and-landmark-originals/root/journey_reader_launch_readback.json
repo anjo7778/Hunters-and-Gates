@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "atomic_original_journey_reader_branch_creation_readback",
+  "intent": "24cbcbdb4d4cad33b25ca643b709c9d207d443a9",
+  "filled_contract": "d3a4d70b1c19ba4cf26c94a0be0e18edbe597da9",
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-0dba-journey-originals-20261204",
+    "node_id": "REF_kwDOWB8r6NoAPHJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtMGRiYS1qb3VybmV5LW9yaWdpbmFscy0yMDI2MTIwNA",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-0dba-journey-originals-20261204",
+    "object": {
+      "sha": "c53a43a1faedceb896eb6db092303a2284d92d98",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/c53a43a1faedceb896eb6db092303a2284d92d98"
+    }
+  },
+  "commit": "c53a43a1faedceb896eb6db092303a2284d92d98",
+  "tree": "8d874f869d298c617abe53e7b755754e10a592a3",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "complete": true
+}

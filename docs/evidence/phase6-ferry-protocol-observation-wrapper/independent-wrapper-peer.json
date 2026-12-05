@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_ferry_observation_wrapper_peer",
+  "status": "CLEAR_STATIC_COPY_AND_PLUMBING",
+  "candidate": {
+    "size_bytes": 2734,
+    "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+    "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+  },
+  "baseline": {
+    "size_bytes": 2634,
+    "sha256": "0cb0c1758c88e1c3a37e38659f64f312ceec0a3ef4dd4bcedfbb317b4c5d5dbb",
+    "git_blob": "15b56c27214cbf29422b76db056f6e30f3aeb1d5"
+  },
+  "canonical_workflow": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "canonical_job": {
+    "size_bytes": 2371,
+    "sha256": "866222480169c0a4d6e5c54d7ae378f9f7f2b86e84cef4184a2eabb8045fc3e2",
+    "git_blob": "5cee0aaf89641a0206e88e7c66eb187b0bf4bd4e"
+  },
+  "derivation": {
+    "size_bytes": 1879,
+    "sha256": "9d535e26807a93d2f49ba815ae60c9ef6cd6f105043470db84e8c5864554adca",
+    "git_blob": "4f5c721a0d4c580d8b1886f3b37d5cbe706f55de"
+  },
+  "contract": {
+    "size_bytes": 2757,
+    "sha256": "d52fd824b573943bcc9b0513163ee6d247f6cb6f7a91f5de0343742de5ecbe3c",
+    "git_blob": "4ca07c6f5ada99dd44e6560453797b859db315cc"
+  },
+  "proof": {
+    "size_bytes": 1744,
+    "sha256": "ad140ab8fca3dcd5d9a23519f5ad8cd863b645adede985d90311fdfbf986a946",
+    "git_blob": "b1c860104c8ed750354c3fd425d0dfcd216c5cad"
+  },
+  "checker": {
+    "size_bytes": 2993,
+    "sha256": "06802f312f633e07c98e59c34093ac05bea192544a91aa4c58751ec9d3406752",
+    "git_blob": "b32e826ee01e3672369dd2e86b0b950a355c94fd"
+  },
+  "checks": [
+    "Exactly four indexed changes reproduce the complete candidate and reverse to the complete prior passenger-view wrapper.",
+    "Removing only the runtime-step JAVA_TOOL_OPTIONS observer mapping recovers the exact 2,371-byte canonical rendered-coastal-ferry job, including its original inter-job separator; all nine declared steps are retained.",
+    "Checkout remains the original push-SHA default; every command, action pin, dependency preparation, seed70/country-size4096/profile, original native pause/reopen path, strict verification and bounded collector is unchanged.",
+    "The original 45-minute job, 35-minute native command, 30-second TERM-to-kill margin, 14-day evidence retention and always-run collector/upload remain exact.",
+    "The distinct property reaches only the original native runtime step; it does not change Gradle arguments, initial placement, inputs, routes, clocks or acceptance thresholds.",
+    "Contents permission is read-only, branch exact and concurrency noncancelling. Ready=false is external pending metadata, not an executable workflow gate.",
+    "The contract correctly leaves source map/manifest/peer, concrete candidate/tree/full-tree peer and actual run/job/log/artifact identities null. Those must be bound before root launch."
+  ],
+  "separate_source_peer": "de50904970b3f42bfcdd613a64c2a6390950a04c",
+  "limits": [
+    "This receipt is source-byte review only, with no YAML/native execution or original endpoint.",
+    "The observer source has its own scoped reviews; this wrapper does not establish compiled ABI, complete candidate-tree correctness or runtime sufficiency.",
+    "No ref, workflow run, original log or archive was requested by this review."
+  ]
+}

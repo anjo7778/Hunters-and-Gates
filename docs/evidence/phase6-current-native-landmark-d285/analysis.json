@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "current_native_landmark_failure_source_and_original_analysis",
+  "scope": "Read-only diagnosis of the recovered original without-Society landmark snapshot. No source, timer, actor, chunk, ticket or acceptance change; no original endpoint, archive, Java or native execution.",
+  "source": {
+    "event_head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tested_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "fixture": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+    "production_ready": "4c60973e20236762a46971b275fe17c2f550739c",
+    "production_mixin": "a90a6992b0d8f41df17d4a9dea2f136f27890b81",
+    "failure_observer": "76945f869378d096109fae6f1a0b21c89fe42b10"
+  },
+  "original": {
+    "size_bytes": 86529,
+    "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+    "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5",
+    "recovery_proof": "095f5ec1d9f439da78026465ef3682d706d2e00e",
+    "first_inspection": "215367795f52bb8b41e29e130068bd7f590d5db9",
+    "retained_original_zip": "9ebdad07ad85483219e84769242f64de397102dd",
+    "saved_copy_artifact": 15898779197,
+    "original_artifact": 15894166469,
+    "original_acquisition_not_repeated": true
+  },
+  "conclusion": "The original fixture failed its unchanged observation bound while the exact native landmark job and matching ticket were still present and all 25 held-region FULL futures were pending. The completed-region readiness check therefore has a legitimate reason to defer. Actual workers were waiting in native old-chunk data futures, but this single failure snapshot does not identify those futures' I/O producer, their earlier progress, or the exact landmark-to-worker relationship. No production or fixture behavior correction is established.",
+  "findings": [
+    {
+      "id": "actual_bound",
+      "fact": "Exactly one failure-only snapshot at observation2300, GameTest tick2299, builds0. The original test2400, sequence2301 and observation2300 limits are unchanged. The observer executes only after withinOriginalBound is frozen false, and the assertion runs in finally.",
+      "source": "NativeTransportLandmarkGameTests.java:26-43,91-101"
+    },
+    {
+      "id": "elapsed_scope",
+      "fact": "324,388,050 ns (0.32438805 s) measures original raiseTick return to failure capture start. It excludes the original admission-call work, the ensuing9,623,308ns snapshot reads, serialization and output. Setup before capture start is not separately subtracted. Absolute game/server372087 is not an admission-to-failure tick delta.",
+      "source": "fixture80-81; observer141-153; original snapshot",
+      "timing_peer": "0183e866309eac5397c8dab3a9e08a57ccdc92e6"
+    },
+    {
+      "id": "pending_owner",
+      "fact": "Expected/pending/saved FARWATCH position(6100008,96,6100008) and firstUnraised agree. One exact native type/key ticket exists at center(381250,381250), level31, timeout0, force_ticks=false. Identity at admission was not captured, so object continuity is not proved.",
+      "source": "original native_ticket and pending fields"
+    },
+    {
+      "id": "incomplete_region",
+      "fact": "All25 getChunkNow reads are false, full futures pending, latest/persisted statuses structure_references. Ticket-derived targets16FULL/8BLOCK_TICKING/1ENTITY_TICKING are not completions. All25 updating holders matched visible holders and each captured generation task matched its later read.",
+      "source": "original held_region_chunks; NativeLandmarkChunks"
+    },
+    {
+      "id": "dependency_scope",
+      "fact": "The exact existing center task cache is23x23=529 cells, all scanned with0readerrors. Latest statuses480structure_starts+49structure_references. Existing future states1107success+5167absent+74pending;49cells have pending/unsuccessful futures. Onlyfirst16examples retained,33omitted. The first example at381247,381247 reports started_work=biomes despite biomes future absent; a pending future alone does not name an executing stage.",
+      "source": "original center_existing_dependency_cache; observer231-278"
+    },
+    {
+      "id": "queue_pool_distinction",
+      "fact": "The shared pool's estimates were quiescent with0active/running/queued tasks in both boundary reads. Separately, the native worldgen mailbox was scheduled and its priority queue had48chunk keys (8at32,16at33,24at34). Pool counters do not establish absence of native queued work.",
+      "source": "original native_queues and work_boundary_before/after"
+    },
+    {
+      "id": "actual_workers",
+      "fact": "All3matched workers were retained. Worker-Main-3 waits at IOWorker.createOldDataForRegion lambda149 through CompletableFuture.join; worldgen waits at IOWorker.isOldChunkAround93 through ChunkStorage,WorldGenRegion,Blender.of and generateBiomes; the other worker waits in ForkJoinPool.awaitWork. Two12-frame traces may be truncated. Pool membership is exact; no captured field binds either wait future or worker to the exact landmark dependency/region.",
+      "source": "original actual_worldgen_pool_workers; observer352-386"
+    },
+    {
+      "id": "short_failure_boundary",
+      "fact": "Center task/status/layer and pool steal counter are unchanged across two immediate failure-boundary reads8,712,100ns apart. This is diagnostic-time state, not pre-failure throughput, eventual completion, a115-second stall or deadlock.",
+      "source": "original work_boundary_before/after; observer281-297"
+    },
+    {
+      "id": "production_boundary",
+      "fact": "Current ready() only checks the existing25 getChunkNow values. Modern pending raiseTick is deferred until those are ready; each reached finish wrapper calls the original once inside try/finally with release afterward. No snapshot evidence supports a prematurely released ticket or a completed region wrongly refused. builds0 means the matching native builder HEAD was not observed, not that a completed builder returnedfalse.",
+      "source": "NativeLandmarkChunkMixin; NativeLandmarkBuildObservation/Mixin; fixture86-108"
+    }
+  ],
+  "constraint_conflict": "The cold, asynchronously generated native region is required to finish within a fixed number of unpaced native test callbacks. That count has no demonstrated minimum wall duration or background I/O service. Retaining the existing cold admission, exact2300/2301/2400 limits and no explicit wait/preload means there is no justified deterministic timing repair solely from this snapshot. This is a measurement/contract tension, not proof that a guard or scheduler is defective.",
+  "concrete_next_option": {
+    "status": "Reviewable diagnostic direction only; not authored, launched or an acceptance change",
+    "purpose": "Identify the actual existing old-data query future and producer rather than re-observe the already-understood unpaced counter.",
+    "design": "After binding exact pinned IOWorker method bodies, retain a fixed few first/last actual query/producer entry-return records for the fixture level's existing storage worker, including native region/call identity and existing future state. Forward every actual call exactly once, perform no new storage query/cache computation/join/request, and attach the records to the existing failure output without changing original boundaries.",
+    "required_primary_input": "Exact IOWorker.isOldChunkAround/createOldDataForRegion and the actually used I/O completion path are not present as recoverable member bodies in the current saved input. Their receivers/fields and safe scoping must be reviewed before any hook is written.",
+    "why_current_snapshot_cannot_replace_it": "The snapshot has no I/O worker queue/producer or wait-future identity and no pre-bound progress timeline. Longer stack depth alone would not establish region or completion ownership.",
+    "no_authorized_behavior_fix": true
+  },
+  "provenance_limits": {
+    "current_source": "All six exact current source files are available and rehashed; this review does not independently disassemble their compiled runtime classes.",
+    "historical_scheduler_review": "40d433c2a36508fad768ef294797a60502381932 is an actually preserved prior direct-source review: GameTestServer.waitUntilNextTick uses runAllTasks without the base wall-deadline wait. It is context, not a newly recovered full scheduler body or a current controlled comparison.",
+    "native_inventory": "9802633f7589a5c25e6c204ed46d1a2194202cfb preserves historical archive/member hashes. Several listed member bodies were unavailable through Git; ProcessorMailbox c0f9dd4aecd93d4339650071ed071129015894d5 explicitly returned404. No IOWorker member is listed. Do not equate computed member IDs with available bytes.",
+    "races": "All observer scans can race. Shared-pool workers are not individually assigned to this fixture by the retained record. Fixedexample/layer/frame caps remain explicit.",
+    "separate_signal": "The absence signal-readiness failure is a different fixture and compound predicate. No cause or fix is transferred to it.",
+    "prior_passes": "Historical/full-profile successful runs do not disprove this failure or establish that Society absence caused it."
+  },
+  "unchanged_acceptance": true,
+  "actions": {
+    "source_edits": false,
+    "ref_changes": false,
+    "original_requests": false,
+    "archive_requests": false,
+    "native_runtime": false,
+    "synthetic_behavior_tests": false
+  }
+}

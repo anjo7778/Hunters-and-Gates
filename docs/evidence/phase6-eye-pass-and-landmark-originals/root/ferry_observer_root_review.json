@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "root_ferry_passive_actual_call_observation_source_and_wrapper_review",
+  "base_commit": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "base_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "manifest": "5d3a8efc5f75c295b4873adb5d474811615896ee",
+  "source_map": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc",
+  "patch": "3dfcd747d28491682d074c1799f3cc381448f09a",
+  "checks": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "hunks": 6,
+      "base": {
+        "size_bytes": 32725,
+        "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+        "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      "candidate": {
+        "size_bytes": 42965,
+        "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+        "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      },
+      "whole_forward_and_reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "hunks": 2,
+      "base": {
+        "size_bytes": 124638,
+        "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+        "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+      },
+      "candidate": {
+        "size_bytes": 125008,
+        "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+        "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+      },
+      "whole_forward_and_reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "hunks": 4,
+      "base": {
+        "size_bytes": 5003,
+        "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+        "git_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+      },
+      "candidate": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      },
+      "whole_forward_and_reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "hunks": 2,
+      "base": {
+        "size_bytes": 2584,
+        "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+        "git_blob": "862c667595f2e89c161df91696290dd648de69e0"
+      },
+      "candidate": {
+        "size_bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      },
+      "whole_forward_and_reverse_exact": true
+    }
+  ],
+  "source_peers": [
+    "87ec833d2cc7af778097938b8cbd0335cc117442",
+    "4d4d06e243d4aededc8e947a914f32c642a72c0b"
+  ],
+  "wrapper_peer": "77f6440397f6807edf473d0a6ba785bb223a118a",
+  "workflow": "9b8a6f34bc890bb306acdef27892d7a396cfe91f",
+  "canonical_complete_job": {
+    "size_bytes": 2371,
+    "sha256": "866222480169c0a4d6e5c54d7ae378f9f7f2b86e84cef4184a2eabb8045fc3e2",
+    "git_blob": "5cee0aaf89641a0206e88e7c66eb187b0bf4bd4e"
+  },
+  "whole_job_preserved_except_observer_environment": true,
+  "base_leaves": 7505,
+  "all941base_directory_hashes_checked": true,
+  "scope": [
+    "Only actual original start/operand returns and native zero-write sites observed; every native call/argument/result/exception forwarded, no authority reevaluation.",
+    "First/latest/first floor-match summaries bounded separately from original protocol ring; existing128KiB output cap remains.",
+    "Only FERRY explicit property enables new records; original RAIL gate/controller/gameplay/clock/ticket/input/geometry remain exact.",
+    "Selected floor match does not establish server admission; absent or omitted observations remain unknown.",
+    "Complete native9-step job retains35-minute command45-minute job, native24-second pause/reopen, strict checks, collector and artifacts."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "independent_current_journey_original_reader_peer",
+  "reviewer": "merge_native_systems",
+  "result": "CLEAR_FOR_STATIC_SOURCE_CUSTODY_AND_TRANSPORT_SCOPE",
+  "candidate": {
+    "producer": {
+      "size_bytes": 25704,
+      "sha256": "b5580c01ba2b656770e0d4d9b4f218780d9a1e3b38d8a80abf7e155b83599860",
+      "git_blob": "88a8c25ad9d9fed4e6e6c9d5a6f6c414bb964620"
+    },
+    "workflow": {
+      "size_bytes": 33522,
+      "sha256": "e29a95af33b9ecee27e7b122cd5586d254a2ce7c76a110b1a23f171e1384df37",
+      "git_blob": "dd35fee42ea352944fee39ba7b96d4cfcbe36238"
+    },
+    "spec": {
+      "size_bytes": 1544,
+      "sha256": "9085a34529a6ab86ace7b8fe1d2e327b9033edc67dbbf572d8d2ec7e48f4ab22",
+      "git_blob": "561c4fe6222860b7acacaf5d299d7d1cc89bcded"
+    },
+    "decoder": {
+      "size_bytes": 40668,
+      "sha256": "5836a711bf93b1192dcb3351ce54c6721044b98351e768955ce1c9a9eec387e5",
+      "git_blob": "d330fa129fba75889f57f582c6b840a2f5ba1ef2"
+    }
+  },
+  "baseline": {
+    "producer": {
+      "size_bytes": 25052,
+      "sha256": "e3aac930c4fcc9044daaed4e48a6738d65254d260ace3fec67133f06bf235962",
+      "git_blob": "c79061effdd3ae34aa8d8bfec74bc8789cda593a"
+    },
+    "workflow": {
+      "size_bytes": 32652,
+      "sha256": "dc4e638315f5452654da69e954e1b715641fd82d2c53de968b43888a9229b6fc",
+      "git_blob": "10226585d1bf7352f9ef70ea114eb194656717cf"
+    },
+    "decoder": {
+      "size_bytes": 36300,
+      "sha256": "2e1201d81ef552ea2fea3f1a9ec8d3bf7ef279afb29a0e394f3d3c58d7a2ed7c",
+      "git_blob": "b57d52013ec1b093131186fb05b4357ebe69bc29"
+    }
+  },
+  "derivation": {
+    "size_bytes": 90323,
+    "sha256": "d00d0ea946b3d1fa773fd1762e59e39065c8454e9b3120a6df8407e1b7a8e0f1",
+    "git_blob": "6d35bac789865a0e7d6788974e6dec84d7a16317"
+  },
+  "independent_checker": {
+    "size_bytes": 5129,
+    "sha256": "565261971b5d72eae074a6dc90a612b22cc98e844d5997d662a67c5fc0cf7579",
+    "git_blob": "0520b0ca6b77faf02eb844a44b65743bc6f87a0e"
+  },
+  "independent_proof": {
+    "size_bytes": 10850,
+    "sha256": "e7b92d979f7aa9de578736fd66f6c3e100cc054f5649211cf999ef70765fd493",
+    "git_blob": "f0fc5c6d75f56623a445d0793bc95b198e72937f"
+  },
+  "checks": [
+    "Independently applied all 8 producer, 7 workflow and 24 decoder indexed edits forward and backward, comparing the entire reconstructed files and actual fetched Git/SHA256/byte identities.",
+    "All 16 complete shared Python functions and 17 complete JavaScript functions, plus the full hashing primitive prefix, remain byte-identical to the reviewed baseline. Complete embedded Python and fixed workflow/decoder spec match the standalone frozen sources.",
+    "Actual tested source is PR merge d285f20293a1d60d08a8604749ab5467f4c59d6c, ordered parents 86bfb6838065cc5703cf5fb989d1bc70b76e7c15 and event head 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b, same tree 86a2c743b6e956c8dd612bd84610eecc2d14b7ae. The producer requires its future helper to be a sole child of that tested merge.",
+    "Saved immutable metadata bb69b1d69e26d1d6f6a5f99c89b434b5743b03f3 matches run 47420134157 attempt 1, pull_request, terminal failure, event head, and artifact 15899196582 name/14,491,003-byte size/SHA256. The producer validates the exact failed original job and retains its original steps; the decoder separately requires native step 7 failure and strict step 8 skipped.",
+    "One API artifact download retains the complete original ZIP before parsing, with token limited to the API and clean storage redirect, unchanged safe names/all-member CRC/hash/postchecks. No full original log request or verifier/native replay is added.",
+    "Only original report parse/export capacity rises to the existing 16 MiB member bound. ZIP 128 MiB, member 16 MiB, expansion 512 MiB, 512 members, collector 8 MiB, watchdog 128 KiB, sections 1 MiB, and portable payload aggregate 4 MiB remain explicit and finite.",
+    "Report and collector gzip payload identities remain distinct from exact decompressed original identities. Oversized compressed payloads are retained in the inspection artifact with explicit compressed_export_bound omission; aggregate omissions require a declared payload that would exceed remaining budget. Missing and individual-bound omissions stay explicit.",
+    "The decoder validates report original length <=16 MiB before invoking the supplied reviewed gzip32 callback, then verifies exact original length/Git/SHA256 again. Raw original bytes remain obtainable even if strict UTF-8/JSON parsing refuses them; unsafe numbers are not permissively converted.",
+    "The decoder derives conditional export order from the verified inspection receipt using the same insert-at-min(2,length) rule as the producer. It accounts for every declared frame or explicit aggregate omission; truncated, duplicate or out-of-order frames are rejected.",
+    "Collector decompression and exact excerpt slice verification remain separately pending until independently decoded bytes are supplied. Derived sections are compared to the entire original report only when strict raw-report parsing succeeds.",
+    "Ready remains false. The original failure and no-native-acceptance/no-strict-replay scope are unchanged; future actual helper commit/run/job and complete helper-log identity remain externally supplied bindings."
+  ],
+  "limits": [
+    "This is source-only review and V8 text reconstruction. No Python/YAML/native workflow, gzip decoder, real or synthetic hosted log, original archive, original log endpoint, or verifier was executed.",
+    "The required gzip callback must be the reviewed f4d735e47f3e25dec637b6d16be7045d6c1aac3a implementation using pinned pako 1a98d5055b5c8a0c21914c063dfada51e235115f. A callback signature alone does not establish its implementation.",
+    "Hosted ZIP verification is represented by the future reader receipt; this peer and the portable decoder do not duplicate ZIP acquisition.",
+    "Complete raw transport does not guarantee semantic JSON availability under unchanged strict depth/node/integer limits, and no original journey cause or acceptance is inferred."
+  ]
+}

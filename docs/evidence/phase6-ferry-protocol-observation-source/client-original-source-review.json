@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "kind": "independent_ferry_observer_controller_gating_composition_retention_review",
+  "status": "CLEAR_FOR_SCOPED_STATIC_REVIEW",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "declared_parent": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "declared_parent_tree": "eafe1d4addeb8996501a2e5364d3bed31dedbbef",
+  "manifest": {
+    "size_bytes": 6851,
+    "sha256": "f4fb69c1d3862ef26eb1a09952163f3b2dd02a1109dfb2c31a95ba5874a24bac",
+    "git_blob": "30e5ff1f70abc510fbb776931fba0d3a98a043fe"
+  },
+  "patch": {
+    "size_bytes": 25011,
+    "sha256": "9a7b61819a14540dc0b9ebb9da18edd44427378dab677f588cde44658dc27eba",
+    "git_blob": "d4479b1c6989854c3cc5011c1cc124476b548394"
+  },
+  "source_map": {
+    "size_bytes": 875,
+    "sha256": "916cfb8bed7efb3a8e4d669dfe0058bbed2fff24b89f19522bbc4577b7007ac5",
+    "git_blob": "77ebe766ec44405852365f1a7cbd1c4cf22b2a0e"
+  },
+  "proof": {
+    "size_bytes": 3685,
+    "sha256": "f47d6f83989e19b93f88e1e4f6ea851bc03489b64cb1ef2468787580aed1b0bb",
+    "git_blob": "68d7d4985604b4a7c2f5738956ecfb1dc3e6ac82"
+  },
+  "checker": {
+    "size_bytes": 5316,
+    "sha256": "340e3d411f68fc677174247092ffa6ccfed24948f64786fd6b83e0bc7a25689c",
+    "git_blob": "66e42aaedb6fbe58c62cffa604bde46b42671662"
+  },
+  "candidate_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "base": {
+        "size_bytes": 32725,
+        "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+        "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      },
+      "candidate": {
+        "size_bytes": 42833,
+        "sha256": "aa0df95079af0e3aa43a9ee749bc5a089d1fb558d952e5384738ad2d4f59c3a3",
+        "git_blob": "26dcb9c383d729cf064c365afa53590ce1569813"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "base": {
+        "size_bytes": 124638,
+        "sha256": "7c2297172026722f6655794e3473e138246541ef6387904be2dac8785dc5a7d5",
+        "git_blob": "b69168a474e6515d86a83573c27d42175ff4fd41"
+      },
+      "candidate": {
+        "size_bytes": 125008,
+        "sha256": "88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314",
+        "git_blob": "b8d399dc173ea37414ffce3f4c9c44796b6d6e2a"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "base": {
+        "size_bytes": 5003,
+        "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+        "git_blob": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+      },
+      "candidate": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "base": {
+        "size_bytes": 2584,
+        "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+        "git_blob": "862c667595f2e89c161df91696290dd648de69e0"
+      },
+      "candidate": {
+        "size_bytes": 2703,
+        "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+        "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+      }
+    }
+  ],
+  "checks": [
+    "All four fetched base/candidate blobs independently rehash to their exact size/SHA256/Git identities. Every indexed edit and all fourteen unified-diff hunks apply and reverse to the complete original files without omitted surroundings.",
+    "The original RAIL/METRO mode calculation is exact. The controller adds only observer arming: the existing selection gate admits FERRY when the new ferry observer property is active; after the ordinary eligible-door selection, the same held player/ticket/journey/leg/native vehicle/car/model values are supplied before the unchanged input path.",
+    "No new controller movement, player pose, camera, input, boarding, geometry, native identity assignment, ticket, clock, deadline, admission or acceptance operation appears. The camera policy from b691 and the entire gameplay controller are recovered byte-for-byte when the two observation-only edits are removed.",
+    "The original rail activation expression is byte-identical under RAIL_ENABLED. FERRY_ENABLED requires its distinct property, modernSmoke=true, modernFerrySmoke=true and empty modernOrder. The plugin selects the corresponding property for the actual ferry mode and preserves exact MTR 4.1.0-beta.2 enforcement and the five-target allowlist.",
+    "Existing clientTest-only TOML/config remain source-bound: requiredMods=[mtr], unchanged Java21 mixin list, plugin and target classes. This peer does not change or independently launch any canonical workflow.",
+    "beginStart obtains scope through the existing exact current LocalPlayer reference and selected native vehicle/car. It stores only primitive/string/value snapshots, never the supplied floor list or actor. An unscoped nested call installs an empty capture so original inner calls cannot borrow an outer context.",
+    "Original canMountOn and boxContains results are recorded only after their actual calls return. Captured box coordinates come from the already-supplied AABB and supplied coordinates. No native authority, floor list, route, world or readiness query is repeated.",
+    "endStart restores/removes the matching ThreadLocal capture before deciding whether to retain evidence; exceptional returns remain distinct. Retention requires the still-current session. The finally observer contains failures and does not replace the original return or exception.",
+    "At most three start contexts retain the first, latest and first actual floor-match return, deduplicated by start_call. Each retained call stores at most its first and first matching returned box test; other returned operations contribute counts. These rows do not enter or evict the existing first16/last80 protocol event ring.",
+    "Running snapshots copy these retained values under the existing lock and encode after release, at the unchanged existing 15-second report cadence. Terminal publication closes observation, releases original actor references through the original lifecycle, and clears the new STARTS map alongside the original buffers. In-flight ThreadLocal captures are restored by their own finally path and hold no actor or floor references.",
+    "The existing 128KiB output gate remains exact and can return an explicit output-cap/snapshot-unavailable summary. Finite retention bounds are not a claim that every native call will fit in a transported report.",
+    "The existing rail clear event label is retained outside FERRY. Ferry-specific site labels are emitted after the two original field writes without recreating their predicates; exact native descriptor/ordinal and call-target interpretation remains the separately assigned native ABI peer's scope."
+  ],
+  "primary_bindings": {
+    "unchanged_mod_toml": {
+      "size_bytes": 857,
+      "sha256": "8726414fc1b1fdbc2717bb3c430e404403fc03f5d6b9011ffb0aa3474c52b2b4",
+      "git_blob": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc"
+    },
+    "unchanged_mixin_config": {
+      "size_bytes": 456,
+      "sha256": "f50c858d3b15f3f16e7bba7bc4dcce2d2cd8318f8e64a942b820fb25c38b3792",
+      "git_blob": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+    },
+    "unchanged_report_producer": {
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    "report_cadence_lines": [
+      535,
+      537
+    ],
+    "terminal_snapshot_lines": [
+      585,
+      586,
+      598
+    ]
+  },
+  "limits": [
+    "Static source, full-file reconstruction, controller and retention review only; no Java compilation, Mixin application, native operation or original endpoint was executed.",
+    "Actual native-call ABI/cardinality is a separate peer. This review does not invent a native collision caller, boat-floor geometry, admission cause or explanation for the prior drowned passenger.",
+    "Scopes can be absent, in flight, evicted, late, overwritten or capped; their absence is not proof that a native operation did not occur.",
+    "The complete diagnostic candidate tree and runtime native/strict results remain separate gates. The source manifest's declared parent is recorded here; root's eventual full-tree check must bind these exact tuples to the actual candidate."
+  ]
+}

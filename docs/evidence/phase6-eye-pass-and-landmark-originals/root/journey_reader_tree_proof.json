@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "root_complete_current_journey_reader_tree_proof",
+  "base_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "base_tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+  "candidate_commit": "c53a43a1faedceb896eb6db092303a2284d92d98",
+  "candidate_tree": "8d874f869d298c617abe53e7b755754e10a592a3",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "plan": "f835f421bb55d411f01fb131f9b7be00c940e4b8",
+  "base_leaf_count": 7504,
+  "candidate_leaf_count": 7505,
+  "directories_including_root": 941,
+  "all_actual_API_leaf_tuples_exact": true,
+  "all_directory_hashes_reencoded": true,
+  "preserved_leaves": 7504,
+  "only_addition": {
+    "path": ".github/workflows/phase6-0dba-journey-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "104dd43fdedc758e80fa818a3b508f338fe179b3"
+  },
+  "production_preserved": 2654,
+  "existing_workflows_preserved": 19,
+  "replacements": 0,
+  "removals": 0,
+  "no_ref_or_original_request": true
+}

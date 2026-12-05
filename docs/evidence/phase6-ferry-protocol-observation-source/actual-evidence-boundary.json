@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "ferry_passive_observer_actual_evidence_boundary",
+  "original_report": {
+    "size_bytes": 210571,
+    "sha256": "7711c3d0ac2bf90b81bd4df8535b0b35ef974c9315d1e70bc52bfb26f8927402",
+    "git_blob": "4ea03044c4c22122d060dd94ae017052bb430ae6"
+  },
+  "root_recovery": {
+    "size_bytes": 35869,
+    "sha256": "ba1e17a453daedc6118982f8c8e406629ba06a7a55195b199764e9ee7bf2e0a9",
+    "git_blob": "9acf480c892fee5d8003b602fb43328f816541aa"
+  },
+  "source": "a6b42e2a63462857a99d275f15708bdb5a57675f",
+  "status": "failed",
+  "current_step": "walk through the actual native open doors for return_ferry leg 1",
+  "error": "java.lang.IllegalStateException: The disposable native passenger died during boarding",
+  "retained_return_ferry_progress": {
+    "count": 69,
+    "first": {
+      "server_tick": 5292,
+      "riding_native_vehicle": "",
+      "wall_elapsed_millis": 0,
+      "native_millis": 1796423809107
+    },
+    "last": {
+      "server_tick": 8081,
+      "riding_native_vehicle": "",
+      "wall_elapsed_millis": 139428,
+      "native_millis": 1796423948557
+    },
+    "all_riding_native_vehicle_empty": true,
+    "deadline_native_millis": 1796424386357,
+    "remaining_native_millis_at_last_progress": 437800
+  },
+  "old_recording_scope": "The a6b42 controller selects rail=false for FERRY and the prior plugin/helper exclude modernFerrySmoke, so the actual return-ferry report cannot establish native local start, admission, Exit delivery or native clear-site history. The ordinary selector, movement and native wait remain original.",
+  "new_observation_questions": [
+    "Did original startRiding execute for the currently armed exact actor and selected vehicle/car, and what did its actual canMountOn and looped boxContains calls return?",
+    "What existing native fields were visible at that original call's entry and exit?",
+    "Did the existing native sender schedule a packet and invoke original per-segment transport consumers?",
+    "What did the original first-party admission call return, with its actual already-evaluated operands?",
+    "Did original rejection, server disembark, client Exit, native stop or one of the two exact native clear instructions occur?"
+  ],
+  "limits": [
+    "These are separate observations. There is no packet transaction ID or promised one-to-one transport/admission correspondence.",
+    "A sampled empty server rider value does not prove absence of intervening admission or identify a rejection/geometry/Exit cause.",
+    "No cause or behavior fix is inferred for the prior drowned passenger. Old geometry and all deadlines/guards/input remain untouched."
+  ]
+}

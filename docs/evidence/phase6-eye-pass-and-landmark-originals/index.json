@@ -1,0 +1,1605 @@
+{
+  "schema": 1,
+  "kind": "additive_phase6_isolated_eye_and_current_observation_checkpoint",
+  "frozen_at_utc": "2026-12-05 00:04:08 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "ff6c71b9cec41708ea57d224af2cf82b7a2f263f",
+  "base_tree": "39fffc6e097eba4fcfe6546189f0a65e361852c2",
+  "source_qualification": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "tested_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "tree": "86a2c743b6e956c8dd612bd84610eecc2d14b7ae",
+    "terminal_registry": "a45357e71e3ef730a79acb64b44a68c4346240aa",
+    "success": 16,
+    "failure": 5,
+    "qualified": false,
+    "original_log_requests": 21,
+    "preserved_original_logs": 18,
+    "permanent_original_retrieval_failures": 3
+  },
+  "isolated_eye": {
+    "commit": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+    "run": 47444323469,
+    "job": 145429779637,
+    "conclusion": "success",
+    "native_checks": 5687,
+    "screenshots_reported": 653,
+    "strict_verifiers": [
+      "client",
+      "appearance",
+      "history"
+    ],
+    "analysis": "2603ed340db3361af8e9ae7f2451fc1bcdd1b33f",
+    "manual_images_reviewed": false,
+    "original_gap_cause": "unresolved",
+    "whole21_qualification": false
+  },
+  "windows_target_observation": {
+    "commit": "5578e3c3c7d8ad6d4ba66fddd10977c80bb74b9f",
+    "run": 47446692535,
+    "job": 145437841874,
+    "conclusion": "failure",
+    "first_target": "slrdungeons:unnamed_thing / DungeonMobEntity",
+    "first_target_not_held_original_actors": true,
+    "first_and_last_actual_target_alive_guard": true,
+    "intermediate_predicates_unknown": true,
+    "initial_selection_origin_and_role_unknown": true,
+    "complete_log": "8f5070e0f7c6d64439e35fc17a980f063c603b52",
+    "literal": "4216f3e67ebeed54b126107a1f6e69d62320dcc3"
+  },
+  "landmark_original": {
+    "helper": "af6ec5026db0099ffa4a0de3378b1aecfaac9db5",
+    "run": 47448660878,
+    "job": 145444513896,
+    "helper_conclusion": "success",
+    "recovery": "095f5ec1d9f439da78026465ef3682d706d2e00e",
+    "original_snapshot": "19d7b7141793c962fa7162d307b501f4468dffb5",
+    "retained_copy_artifact": 15898779197,
+    "original_artifact15894166469_never_rerequested": true,
+    "original_observations": 2300,
+    "elapsed_nanos_after_native_admission_return": 324388050,
+    "held_FULL_futures_pending": 25,
+    "original_ticket_still_present": true,
+    "permanent_deadlock_or_production_defect_proven": false,
+    "callbacks_after_cleanup_are_confounded": true,
+    "signal_failure_has_distinct_entity_readiness_scope": true
+  },
+  "running_and_queued": {
+    "ferry": {
+      "commit": "d17238bbd54c6a75834b05249d135f6175f77d0e",
+      "run": 47449385212,
+      "job": 145446965519,
+      "state": "in_progress",
+      "native_step": 7,
+      "original_full_job_log_request_consumed": false
+    },
+    "journey_reader": {
+      "commit": "c53a43a1faedceb896eb6db092303a2284d92d98",
+      "sole_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "run": 47449311193,
+      "job": 145446718519,
+      "state": "queued",
+      "original_artifact": 15899196582,
+      "artifact_budget_consumed_before_launch": true,
+      "helper_original_full_job_log_request_consumed": false
+    }
+  },
+  "root_custody_snapshot": "2ee944ddc0f3b0f7e19c36d33f28764ab6fc2ce1",
+  "root_original_job_logs_consumed": [
+    145154767211,
+    145218502961,
+    145230029245,
+    145259458288,
+    145281471086,
+    145323835593,
+    145295798475,
+    145262329976,
+    145381558117,
+    145392029623,
+    145404958148,
+    145417253364,
+    145418923096,
+    145420051090,
+    145431515539,
+    145429779637,
+    145437841874,
+    145444513896
+  ],
+  "root_original_artifact_ZIPs_consumed": [
+    15863950227,
+    15856377223,
+    15872616582,
+    15891426291,
+    15890779731,
+    15893564932,
+    15894166469,
+    15897865907,
+    15899196582
+  ],
+  "retained_copy_artifact_ZIPs_consumed": [
+    15898779197
+  ],
+  "verification": {
+    "mapped_input_maps": 7,
+    "mapped_paths": 61,
+    "unique_mapped_text_blobs_rehashed": 61,
+    "all_prior8569leaves_preserved": true,
+    "replacements": 0,
+    "removals": 0,
+    "all_added_paths_under_docs_evidence": true
+  },
+  "boundary": "The historical evidence branch retains47 inherited non-evidence differences relative to integration. None are added or replaced here, and this branch must never be merged as production source. New source/workflow copies here are evidence payloads only.",
+  "not_included": [
+    "Future Windows attack/damage observer preparation and runtime",
+    "Future pinned native I/O source recovery",
+    "Future journey reader output",
+    "Future ferry native outcome",
+    "Any qualified combined21/release/activation result"
+  ],
+  "files": [
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "828b65677d5fae8e436314b735a0737f55019116",
+      "identity": {
+        "size_bytes": 2348859,
+        "sha256": "556e65679589cef986060c799b76f9b513219e0fa1efc8a1ec23b297e75b5710",
+        "git_blob": "828b65677d5fae8e436314b735a0737f55019116"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01d4e0ee7a379e1fda3c4898fc1eae5afd818243",
+      "identity": {
+        "size_bytes": 19333,
+        "sha256": "84c75427dc2f414201d712e639e5c78990d7f18b3e35ee77f5af7bfa3ac45573",
+        "git_blob": "01d4e0ee7a379e1fda3c4898fc1eae5afd818243"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/original-log-custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32d689f26b36c86dabdb676f572bfe042e7cef4e",
+      "identity": {
+        "size_bytes": 729,
+        "sha256": "013987aa73c4639e64dc6fcbe5642790eb82cd88834ee566fe9568c77a9e987e",
+        "git_blob": "32d689f26b36c86dabdb676f572bfe042e7cef4e"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/literal-log-excerpts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13f14587f6a52cd05d663aa238b8bdc36a8e255f",
+      "identity": {
+        "size_bytes": 41504,
+        "sha256": "350bdb5c231bbbfcf5e6d8ee27648e006ab7dff6dc15b0f9495c04c625ed3580",
+        "git_blob": "13f14587f6a52cd05d663aa238b8bdc36a8e255f"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/acceptance-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cd08321bdf2268d8bc67778523b097903049440",
+      "identity": {
+        "size_bytes": 48292,
+        "sha256": "049f2bc699568166ce32a73f82dcd25226036a87c0765079544694c2a89be25c",
+        "git_blob": "9cd08321bdf2268d8bc67778523b097903049440"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2603ed340db3361af8e9ae7f2451fc1bcdd1b33f",
+      "identity": {
+        "size_bytes": 14205,
+        "sha256": "6913d1722324d725604a09a1127ee70f3a7e2a9496fdbbcab25ec1d40d1cfa63",
+        "git_blob": "2603ed340db3361af8e9ae7f2451fc1bcdd1b33f"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-client-eye-handoff-fffa432e-outcome/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5697e973653304f631797084bf9ea7c3e43232dd",
+      "identity": {
+        "size_bytes": 4810,
+        "sha256": "e471ac62979bfb74e608e41690866ce3c5c2024d09d47ca70cd16e90b9abad25",
+        "git_blob": "5697e973653304f631797084bf9ea7c3e43232dd"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-landmark-timing/source-and-original-selection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "580c5955b89a28f3df5ee6c5a3d6852050ff47ee",
+      "identity": {
+        "size_bytes": 23516,
+        "sha256": "aa855ae14686c44c0f0d2f6fe49ad36868e284d5e3d3a13b0473790a83843668",
+        "git_blob": "580c5955b89a28f3df5ee6c5a3d6852050ff47ee"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-landmark-timing/timing-scope.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0183e866309eac5397c8dab3a9e08a57ccdc92e6",
+      "identity": {
+        "size_bytes": 5117,
+        "sha256": "35d35ce979d64713f3482d757bdef72dc785a4ccb862fd5afd41d9157aec9aa1",
+        "git_blob": "0183e866309eac5397c8dab3a9e08a57ccdc92e6"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-landmark-timing/native-member-availability.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54f5353f5624e5647fc32380d3732d84f6f3c45f",
+      "identity": {
+        "size_bytes": 3655,
+        "sha256": "d449661dfbc2ea7c3d58ed74b4a0ce7e6273b624cc037e91708f359f30711ee5",
+        "git_blob": "54f5353f5624e5647fc32380d3732d84f6f3c45f"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-landmark-timing/historical-scheduler-context.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1376806b25dafa3463fe83675f3ce34f8189108c",
+      "identity": {
+        "size_bytes": 6455,
+        "sha256": "9d551b4bc7356d1cb0401caebac8f8714e87472db86669e09b6418a8498fc1f5",
+        "git_blob": "1376806b25dafa3463fe83675f3ce34f8189108c"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/without-society-landmark-failure-observation.original.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19d7b7141793c962fa7162d307b501f4468dffb5",
+      "identity": {
+        "size_bytes": 86529,
+        "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+        "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f2078d65fea296cef99affd200687f5b7a97d87",
+      "identity": {
+        "size_bytes": 9457,
+        "sha256": "b5177a5997d33d08e7d66e3a2806dab29f842140abedfd31098a6e4a785aefa3",
+        "git_blob": "2f2078d65fea296cef99affd200687f5b7a97d87"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/actual-original-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c51ea29e627b8e7bc5781961bc2146451457bde5",
+      "identity": {
+        "size_bytes": 34688,
+        "sha256": "aa1f89e0b1677e3bf774a6dbde33ea77564c20a239fe7bc7c257d4fe2dbbca2f",
+        "git_blob": "c51ea29e627b8e7bc5781961bc2146451457bde5"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/current-source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f3605e87bea4cf64764339f3077d6ed487b13d5",
+      "identity": {
+        "size_bytes": 48879,
+        "sha256": "876aa2a5a2904891ff2abc03005aa4ea5de79728e8947a89b35951e00563303d",
+        "git_blob": "2f3605e87bea4cf64764339f3077d6ed487b13d5"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/derived-original-facts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6edb9df654c13c75bb270c3818db1d3b035316e7",
+      "identity": {
+        "size_bytes": 2244,
+        "sha256": "9c84580c645e5085d31d44c472e0ae8c6cc51f00fec71404f9284826b9104718",
+        "git_blob": "6edb9df654c13c75bb270c3818db1d3b035316e7"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/callback-lifetime-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c3bcd93588cefc30b3861ce9d646a73011d4149",
+      "identity": {
+        "size_bytes": 5748,
+        "sha256": "ca253d7d8384cce6c6800b0372e6cbc9df9227ae6ec55714033a0408b7553d85",
+        "git_blob": "5c3bcd93588cefc30b3861ce9d646a73011d4149"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-current-native-landmark-d285/exact-lifetime-source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e721e2591807d8285f1432fd692a9724838406db",
+      "identity": {
+        "size_bytes": 13305,
+        "sha256": "b077a2113547b70dca48fa2c4be97d8c58b0e55c7053875002f31d0c6f34d9e3",
+        "git_blob": "e721e2591807d8285f1432fd692a9724838406db"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6708be9b3bc5d471a35db6bc8d1a345b9423bec2",
+      "identity": {
+        "size_bytes": 4118,
+        "sha256": "4f969a84deeaafbf2e7a2e3703524744782894cdaa345f5c2617958a5fe9fefc",
+        "git_blob": "6708be9b3bc5d471a35db6bc8d1a345b9423bec2"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d3a8efc5f75c295b4873adb5d474811615896ee",
+      "identity": {
+        "size_bytes": 7050,
+        "sha256": "434c9d11db6128d6e13ddcd580e0e942e15af5c90fc0ef61d244621a26f92f08",
+        "git_blob": "5d3a8efc5f75c295b4873adb5d474811615896ee"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/source-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc",
+      "identity": {
+        "size_bytes": 875,
+        "sha256": "2ac1baa7aa20ec6dcd3c51980f4cb2d6213efe018f7f79ac81da78f3d811170e",
+        "git_blob": "2786e1e986f5bc3d08090f89cc6512ff20c0d4dc"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dfcd747d28491682d074c1799f3cc381448f09a",
+      "identity": {
+        "size_bytes": 25145,
+        "sha256": "ab38250d5279546ec27668739c1e453f333354b4f01b29b309756aa583e3ae91",
+        "git_blob": "3dfcd747d28491682d074c1799f3cc381448f09a"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/exact-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "329832549f67f5b5865e67a82fb95106ccdd47b2",
+      "identity": {
+        "size_bytes": 24991,
+        "sha256": "38b3ac83c4878c8b56897df30c21b958283b315b339b7985942b0243b3b04970",
+        "git_blob": "329832549f67f5b5865e67a82fb95106ccdd47b2"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/check-source.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6abe8dbad3b015a415daca88377db9c4c371772",
+      "identity": {
+        "size_bytes": 12636,
+        "sha256": "2a44648a73123ebfab52ce41fbdd38c7979295ac4128806318eb9c5fc1711f4f",
+        "git_blob": "f6abe8dbad3b015a415daca88377db9c4c371772"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3277e5365a4b614678343469407dbc959249617",
+      "identity": {
+        "size_bytes": 4283,
+        "sha256": "f71915295f7a37018b6aebe0ffe28a2b14b4b284eb468b8cc672e9a2dfdc59d7",
+        "git_blob": "e3277e5365a4b614678343469407dbc959249617"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/checker-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69867f7b623edef17dd9cfd5ab87fe1151e3d82f",
+      "identity": {
+        "size_bytes": 3909,
+        "sha256": "4911363df817b9ab1bddd2ed6719c0d5e63fdb00a183d7e1dd04162b628a5658",
+        "git_blob": "69867f7b623edef17dd9cfd5ab87fe1151e3d82f"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/allocation-refinement.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8304abe78f11f2ef858105015ff6e9ce4f2076e6",
+      "identity": {
+        "size_bytes": 1383,
+        "sha256": "570c4f34855c8bb9748546e114269e58c52d1ca921c5a6c4cbc1e0fd64b73c27",
+        "git_blob": "8304abe78f11f2ef858105015ff6e9ce4f2076e6"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35e5945f9de1bca931f2ecf61d6c808208fe0e46",
+      "identity": {
+        "size_bytes": 6464,
+        "sha256": "f2b628167ec3c11e4e5263307e1f34c9fc75dd58628bae91329e33c59d3bdb7b",
+        "git_blob": "35e5945f9de1bca931f2ecf61d6c808208fe0e46"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/actual-evidence-boundary.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cb164b29fd0e32c5e700f52d3283d6c7af3255b",
+      "identity": {
+        "size_bytes": 2640,
+        "sha256": "9407b3d8e09d9e1b2a42046114ebcea32c2915204ae41fb2bbfd6c469850d91a",
+        "git_blob": "4cb164b29fd0e32c5e700f52d3283d6c7af3255b"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/client-original-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de50904970b3f42bfcdd613a64c2a6390950a04c",
+      "identity": {
+        "size_bytes": 8658,
+        "sha256": "60bbc4aa2cef48ada9f5a43104d7bf9350458ebdb72f291dcf3123d880576fb2",
+        "git_blob": "de50904970b3f42bfcdd613a64c2a6390950a04c"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/client-original-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68d7d4985604b4a7c2f5738956ecfb1dc3e6ac82",
+      "identity": {
+        "size_bytes": 3685,
+        "sha256": "f47d6f83989e19b93f88e1e4f6ea851bc03489b64cb1ef2468787580aed1b0bb",
+        "git_blob": "68d7d4985604b4a7c2f5738956ecfb1dc3e6ac82"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/client-final-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d4d06e243d4aededc8e947a914f32c642a72c0b",
+      "identity": {
+        "size_bytes": 3491,
+        "sha256": "c4000b16a0309bfac6bb1a8b9e9c7ed90947e49671ebb379821b9a41d11b0638",
+        "git_blob": "4d4d06e243d4aededc8e947a914f32c642a72c0b"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/client-final-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f47bb908461130f7ef86fa8111aee2b0617bc9a5",
+      "identity": {
+        "size_bytes": 5044,
+        "sha256": "6f79e02ebd8a2f2adee40fabd3e401893bb2488e8cd9d020d44946f0845516d2",
+        "git_blob": "f47bb908461130f7ef86fa8111aee2b0617bc9a5"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/client-final-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f93ad7bfc6fd3dfc01547e5bb2277da414cf9db7",
+      "identity": {
+        "size_bytes": 5316,
+        "sha256": "b4abb41a03ce2baf6c1db6419e14dc2a62bcfa13bdae0a14d273e6b8b7c47625",
+        "git_blob": "f93ad7bfc6fd3dfc01547e5bb2277da414cf9db7"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/native-site-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "652e9aebea03dc50cefea47affa948cb775a8787",
+      "identity": {
+        "size_bytes": 6963,
+        "sha256": "4ec052d5f6b04ae0f7cfa9eaae32c8f894d957f67c73ecfc6214f9f10cc1fcc3",
+        "git_blob": "652e9aebea03dc50cefea47affa948cb775a8787"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/native-method-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "760f5089fa807a5b3ffe28e09603b559d86e26f0",
+      "identity": {
+        "size_bytes": 33481,
+        "sha256": "0ead7dd8ccd53397b894150e2405f91679e02d9d3666912de7976489b169efc3",
+        "git_blob": "760f5089fa807a5b3ffe28e09603b559d86e26f0"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/native-final-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87ec833d2cc7af778097938b8cbd0335cc117442",
+      "identity": {
+        "size_bytes": 8940,
+        "sha256": "d6f883670d2056ae07ef34967530aee6823c0336ef693b710e95e5856d16fa19",
+        "git_blob": "87ec833d2cc7af778097938b8cbd0335cc117442"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/native-final-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecfc2c4a71b5418abd4ddd40cc48c8fec74cf065",
+      "identity": {
+        "size_bytes": 4637,
+        "sha256": "961ed7481e15da6790a6a6fade1cd2699329030a13eb8ad9173a1f548fa3c444",
+        "git_blob": "ecfc2c4a71b5418abd4ddd40cc48c8fec74cf065"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-source/native-final-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0d634f3cbd0931c2a9ca77508c8c16084e395f0",
+      "identity": {
+        "size_bytes": 5260,
+        "sha256": "4ca71cd4ef23550ef00d9fd066e86c0d873bb262efff4bce1cf5a84f90652b4a",
+        "git_blob": "f0d634f3cbd0931c2a9ca77508c8c16084e395f0"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/workflow-template.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b8a6f34bc890bb306acdef27892d7a396cfe91f",
+      "identity": {
+        "size_bytes": 2734,
+        "sha256": "c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9",
+        "git_blob": "9b8a6f34bc890bb306acdef27892d7a396cfe91f"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/canonical-rendered-coastal-ferry-job.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cee0aaf89641a0206e88e7c66eb187b0bf4bd4e",
+      "identity": {
+        "size_bytes": 2371,
+        "sha256": "866222480169c0a4d6e5c54d7ae378f9f7f2b86e84cef4184a2eabb8045fc3e2",
+        "git_blob": "5cee0aaf89641a0206e88e7c66eb187b0bf4bd4e"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f5c721a0d4c580d8b1886f3b37d5cbe706f55de",
+      "identity": {
+        "size_bytes": 1879,
+        "sha256": "9d535e26807a93d2f49ba815ae60c9ef6cd6f105043470db84e8c5864554adca",
+        "git_blob": "4f5c721a0d4c580d8b1886f3b37d5cbe706f55de"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d12079b698fbfb8b7e9dcfbd8d2d2d43ac871d55",
+      "identity": {
+        "size_bytes": 1363,
+        "sha256": "9d6a5b3ffd146849b72d2fad351b3cd2c503551db6591acad55355d8ae3154b1",
+        "git_blob": "d12079b698fbfb8b7e9dcfbd8d2d2d43ac871d55"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/preservation-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57c28f876dc1cc6d6a381b709a7ab2db455b78d9",
+      "identity": {
+        "size_bytes": 3069,
+        "sha256": "cc478023848106afec3be62da51c9a971d8d7285df64a2f52f3ef16cda5e0e7f",
+        "git_blob": "57c28f876dc1cc6d6a381b709a7ab2db455b78d9"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/pending-contract.initial.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ca07c6f5ada99dd44e6560453797b859db315cc",
+      "identity": {
+        "size_bytes": 2757,
+        "sha256": "d52fd824b573943bcc9b0513163ee6d247f6cb6f7a91f5de0343742de5ecbe3c",
+        "git_blob": "4ca07c6f5ada99dd44e6560453797b859db315cc"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/source-bound-pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5676085f2430c2b00936ada6988196bc5ab48f37",
+      "identity": {
+        "size_bytes": 3113,
+        "sha256": "897c741251ed68396ff322a8e4fed4c6988d60cea5246efc711697eec104cbe7",
+        "git_blob": "5676085f2430c2b00936ada6988196bc5ab48f37"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/source-binding-update.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "923b18529dd706d2691afa686a321e0382c3d654",
+      "identity": {
+        "size_bytes": 1069,
+        "sha256": "43d97863a34f6f3294e475957e58597b91c9454f3fa7d81975e68b0a907a6f57",
+        "git_blob": "923b18529dd706d2691afa686a321e0382c3d654"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d83d8350083bc1a216c61bf8c376efb1a68a630b",
+      "identity": {
+        "size_bytes": 3747,
+        "sha256": "11d1f8d635219c50780e04e25bc9d248f2d0d21894857d294fb653eb8327e0cb",
+        "git_blob": "d83d8350083bc1a216c61bf8c376efb1a68a630b"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/independent-wrapper-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77f6440397f6807edf473d0a6ba785bb223a118a",
+      "identity": {
+        "size_bytes": 3358,
+        "sha256": "09c546f01f94fb6e21667cebf6eb15f80d333f1f0312214432901c19ce4a14bf",
+        "git_blob": "77f6440397f6807edf473d0a6ba785bb223a118a"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-protocol-observation-wrapper/independent-wrapper-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1c860104c8ed750354c3fd425d0dfcd216c5cad",
+      "identity": {
+        "size_bytes": 1744,
+        "sha256": "ad140ab8fca3dcd5d9a23519f5ad8cd863b645adede985d90311fdfbf986a946",
+        "git_blob": "b1c860104c8ed750354c3fd425d0dfcd216c5cad"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88a8c25ad9d9fed4e6e6c9d5a6f6c414bb964620",
+      "identity": {
+        "size_bytes": 25704,
+        "sha256": "b5580c01ba2b656770e0d4d9b4f218780d9a1e3b38d8a80abf7e155b83599860",
+        "git_blob": "88a8c25ad9d9fed4e6e6c9d5a6f6c414bb964620"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/workflow.unlaunched.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd35fee42ea352944fee39ba7b96d4cfcbe36238",
+      "identity": {
+        "size_bytes": 33522,
+        "sha256": "e29a95af33b9ecee27e7b122cd5586d254a2ce7c76a110b1a23f171e1384df37",
+        "git_blob": "dd35fee42ea352944fee39ba7b96d4cfcbe36238"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/fixed-original-spec.ready-false.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "561c4fe6222860b7acacaf5d299d7d1cc89bcded",
+      "identity": {
+        "size_bytes": 1544,
+        "sha256": "9085a34529a6ab86ace7b8fe1d2e327b9033edc67dbbf572d8d2ec7e48f4ab22",
+        "git_blob": "561c4fe6222860b7acacaf5d299d7d1cc89bcded"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/decode-current-journey.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d330fa129fba75889f57f582c6b840a2f5ba1ef2",
+      "identity": {
+        "size_bytes": 40668,
+        "sha256": "5836a711bf93b1192dcb3351ce54c6721044b98351e768955ce1c9a9eec387e5",
+        "git_blob": "d330fa129fba75889f57f582c6b840a2f5ba1ef2"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/complete-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d35bac789865a0e7d6788974e6dec84d7a16317",
+      "identity": {
+        "size_bytes": 90323,
+        "sha256": "d00d0ea946b3d1fa773fd1762e59e39065c8454e9b3120a6df8407e1b7a8e0f1",
+        "git_blob": "6d35bac789865a0e7d6788974e6dec84d7a16317"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/static-preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44c84ac510e34a3c7feb46ebba381d4a7013fb60",
+      "identity": {
+        "size_bytes": 11830,
+        "sha256": "b84db02c7834b8e7c2b2044d94b2e0c40ad206befbc69779fc556a827049c82c",
+        "git_blob": "44c84ac510e34a3c7feb46ebba381d4a7013fb60"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f80fc07d26bcdffb6faefad8481c2f05e543468",
+      "identity": {
+        "size_bytes": 6178,
+        "sha256": "359a76d298faef39331491d25db8a26430d561a4ef1f39987538afc2eb64388c",
+        "git_blob": "4f80fc07d26bcdffb6faefad8481c2f05e543468"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d57f63b1ed88f737db526b0753bb1b8282ab9186",
+      "identity": {
+        "size_bytes": 4823,
+        "sha256": "bd8dab39712c8320e63beba4846da86e24661abfee0652157a7675361053d794",
+        "git_blob": "d57f63b1ed88f737db526b0753bb1b8282ab9186"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/independent-native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ad27e0081907696161bc4ab3c23c4c3fbd8d2e6",
+      "identity": {
+        "size_bytes": 6095,
+        "sha256": "d018cfa8d1c505691bbe7f5a8214838fc35f31a7e71b42fe0cd6ce749e5c412c",
+        "git_blob": "3ad27e0081907696161bc4ab3c23c4c3fbd8d2e6"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/independent-native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0fc5c6d75f56623a445d0793bc95b198e72937f",
+      "identity": {
+        "size_bytes": 10850,
+        "sha256": "e7b92d979f7aa9de578736fd66f6c3e100cc054f5649211cf999ef70765fd493",
+        "git_blob": "f0fc5c6d75f56623a445d0793bc95b198e72937f"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-0dba-journey-original-reader/independent-native-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0520b0ca6b77faf02eb844a44b65743bc6f87a0e",
+      "identity": {
+        "size_bytes": 5129,
+        "sha256": "565261971b5d72eae074a6dc90a612b22cc98e844d5997d662a67c5fc0cf7579",
+        "git_blob": "0520b0ca6b77faf02eb844a44b65743bc6f87a0e"
+      },
+      "kind": "independently_rehashed_mapped_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/input-maps/eye_success.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32bb4ab800b8735dafa065cce4fd834819429276",
+      "identity": {
+        "size_bytes": 2106,
+        "sha256": "813b6bade0114ec650577d9dc78847e9c8a9601b44015b784ba56fe8b66e067e",
+        "git_blob": "32bb4ab800b8735dafa065cce4fd834819429276"
+      },
+      "kind": "source_evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/input-maps/landmark_timing.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44886f1ea0c6c8c7bac37cef8203b111b1262999",
+      "identity": {
+        "size_bytes": 1175,
+        "sha256": "254d43f94e0d3bb11043cff5c0bafb66f47048cdbed1b0f7554517300729c2bb",
+        "git_blob": "44886f1ea0c6c8c7bac37cef8203b111b1262999"
+      },
+      "kind": "source_evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/input-maps/landmark_failure_analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "037abedcb6b33586f4902819c0cf23392bc2c80b",
+      "identity": {
+        "size_bytes": 1806,
+        "sha256": "17fec812c3c3503bd22ab0ea656a7f491b0b5a2955360b16a674ee218ae09b63",
+        "git_blob": "037abedcb6b33586f4902819c0cf23392bc2c80b"
+      },
+      "kind": "source_evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/input-maps/landmark_callback_scope.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6edf0cc9a2defca4f99e9bd56338f6e8e89bb7d7",
+      "identity": {
+        "size_bytes": 724,
+        "sha256": "0a1a73b5ac91e85022f20c0935d1928f1696af12a72e5474afbfbca63ba042de",
+        "git_blob": "6edf0cc9a2defca4f99e9bd56338f6e8e89bb7d7"
+      },
+      "kind": "source_evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/input-maps/ferry_observer_source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "034a9e63b85627ab0859776c11af4b2bcb83fdf4",
+      "identity": {
+        "size_bytes": 4212,
+        "sha256": "646d432c997bb01d2f496a7755e48144d27db7901399c158684f6fad831e072a",
+        "git_blob": "034a9e63b85627ab0859776c11af4b2bcb83fdf4"
+      },
+      "kind": "source_evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/input-maps/ferry_observer_wrapper.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dbeb9e4fddb8ef35c256bc58d30121e99587e8e",
+      "identity": {
+        "size_bytes": 2246,
+        "sha256": "ea9975f69495beb070027a19aaffc04f3c73a4fa812af851b7a605fd279a0241",
+        "git_blob": "5dbeb9e4fddb8ef35c256bc58d30121e99587e8e"
+      },
+      "kind": "source_evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/input-maps/journey_reader_package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2de28c55de61f959c2338c9d73352c2253f47e41",
+      "identity": {
+        "size_bytes": 6338,
+        "sha256": "b71b4648b0c95159652e0459547d080b8445fc10d8e3fdd2a5f4996afd1c744f",
+        "git_blob": "2de28c55de61f959c2338c9d73352c2253f47e41"
+      },
+      "kind": "source_evidence_map"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/eye_native_terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01d4e0ee7a379e1fda3c4898fc1eae5afd818243",
+      "identity": {
+        "size_bytes": 19333,
+        "sha256": "84c75427dc2f414201d712e639e5c78990d7f18b3e35ee77f5af7bfa3ac45573",
+        "git_blob": "01d4e0ee7a379e1fda3c4898fc1eae5afd818243"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/eye_native_log_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32d689f26b36c86dabdb676f572bfe042e7cef4e",
+      "identity": {
+        "size_bytes": 729,
+        "sha256": "013987aa73c4639e64dc6fcbe5642790eb82cd88834ee566fe9568c77a9e987e",
+        "git_blob": "32d689f26b36c86dabdb676f572bfe042e7cef4e"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/eye_native_original_log.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "828b65677d5fae8e436314b735a0737f55019116",
+      "identity": {
+        "size_bytes": 2348859,
+        "sha256": "556e65679589cef986060c799b76f9b513219e0fa1efc8a1ec23b297e75b5710",
+        "git_blob": "828b65677d5fae8e436314b735a0737f55019116"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/windows_observer_terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e79a5218246b71ea371a3792224446d1f4febb52",
+      "identity": {
+        "size_bytes": 18398,
+        "sha256": "3d2ea4fb09e8fc2f2cc0482b55c05cbae2e73b5e6260548c51178141eb70ca17",
+        "git_blob": "e79a5218246b71ea371a3792224446d1f4febb52"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/windows_observer_log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f0bf9f4bf6f32b4c7deca98344e14801579f508",
+      "identity": {
+        "size_bytes": 406,
+        "sha256": "a5563c36b291f34bbceb06e634d8169c0958dbaf3d8a1f7d324bc0acfe396717",
+        "git_blob": "2f0bf9f4bf6f32b4c7deca98344e14801579f508"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/windows_observer_log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "343a9cb3bbe222be93e4cbd316e7f1ab22f30adb",
+      "identity": {
+        "size_bytes": 414,
+        "sha256": "1d515f9725d200c20d00cedbcd47352d78ca711287fd1d3ae85001a6b65d270d",
+        "git_blob": "343a9cb3bbe222be93e4cbd316e7f1ab22f30adb"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/windows_observer_log_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d182d14c38373e9d6da64dcd6fbb992876b6977b",
+      "identity": {
+        "size_bytes": 728,
+        "sha256": "18cfe8f63ac6f418cccf380322a565ed7991b6e58feb3e616fc65cf6f14a2b5c",
+        "git_blob": "d182d14c38373e9d6da64dcd6fbb992876b6977b"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/windows_observer_original_log.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f5070e0f7c6d64439e35fc17a980f063c603b52",
+      "identity": {
+        "size_bytes": 607365,
+        "sha256": "8066f40d19c94f51416a423cf0512fff2394812725a6265094aa3bffc2917463",
+        "git_blob": "8f5070e0f7c6d64439e35fc17a980f063c603b52"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b13e6d0b92a8ca491c01ccb3b388c9761f20b33",
+      "identity": {
+        "size_bytes": 807,
+        "sha256": "100e153a026dbb2c4fdea7d26c431b6bcbad8c4b30a5adfba358fadea7194ebb",
+        "git_blob": "6b13e6d0b92a8ca491c01ccb3b388c9761f20b33"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05151a043e8041918c285e702232b9de52fb362b",
+      "identity": {
+        "size_bytes": 16689,
+        "sha256": "8c5e53127798604adc3cd0b1d087aee2fdebb4f9f5d1b7ac116c8a5e3a604713",
+        "git_blob": "05151a043e8041918c285e702232b9de52fb362b"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5477f166d0e60b85fafde8b4f3ee07da1c40068",
+      "identity": {
+        "size_bytes": 377,
+        "sha256": "c79da0e2b10a59436cb39b8e711fe40c2971bd478a1910be70c6465a2b919c13",
+        "git_blob": "e5477f166d0e60b85fafde8b4f3ee07da1c40068"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0fbc551bf20612326f48e96547b01042f0208ef",
+      "identity": {
+        "size_bytes": 312,
+        "sha256": "ea5bc9ed79cd5a63b06154d8172bbf0e710e0b4ca2eee197fba78f4ac830383d",
+        "git_blob": "c0fbc551bf20612326f48e96547b01042f0208ef"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_log_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99148c5a75885360fb03071cf9e764d1e77b84bd",
+      "identity": {
+        "size_bytes": 720,
+        "sha256": "9350a4c34c833b706e6421be098b9bef0cc0ffd4ead7203fef89c76d9c82d6a1",
+        "git_blob": "99148c5a75885360fb03071cf9e764d1e77b84bd"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_original_log.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e30d53efb9e18f27e7fb90c8688e6be9e1a1812",
+      "identity": {
+        "size_bytes": 209497,
+        "sha256": "e63c0ade724b691ffe9b07bb1891207de7981324b6fcf84d13feccee60e04ea7",
+        "git_blob": "3e30d53efb9e18f27e7fb90c8688e6be9e1a1812"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_recovery_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "095f5ec1d9f439da78026465ef3682d706d2e00e",
+      "identity": {
+        "size_bytes": 25327,
+        "sha256": "42916aae483db4a4d683b3272fdaa4afbd412b13e651cc2b6d9b79e9435e847f",
+        "git_blob": "095f5ec1d9f439da78026465ef3682d706d2e00e"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ab77d5d08722d2ace1ffb13a1d4403238137728",
+      "identity": {
+        "size_bytes": 4734,
+        "sha256": "78d04a653c8497d4b8b35acbcf3474b1f9b60fed3480308c2a7b0c084bed449d",
+        "git_blob": "5ab77d5d08722d2ace1ffb13a1d4403238137728"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fad337176d8c5366c4436fb5ba12aa538329f0b3",
+      "identity": {
+        "size_bytes": 1040,
+        "sha256": "1e3c105caad54fa0e872be3a69810712f473e84db99dbcbfe5d287acce4dd5ff",
+        "git_blob": "fad337176d8c5366c4436fb5ba12aa538329f0b3"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/saved_landmark_filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "543de37bbbf9ed9cace68456bd958a84ee706234",
+      "identity": {
+        "size_bytes": 4351,
+        "sha256": "334aa3c07fb619c6b41e0e41e17bc8374a29e9f44060f5073830a729b240b257",
+        "git_blob": "543de37bbbf9ed9cace68456bd958a84ee706234"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_ready_spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "850dab356d3904a5c2fdb8ffad5d3765c2423c04",
+      "identity": {
+        "size_bytes": 1543,
+        "sha256": "cc2fd9d9e0f733706f4fbab5af80d6fa365a3249d74b4d6f980cc55780907ec6",
+        "git_blob": "850dab356d3904a5c2fdb8ffad5d3765c2423c04"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_ready_workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "104dd43fdedc758e80fa818a3b508f338fe179b3",
+      "identity": {
+        "size_bytes": 33521,
+        "sha256": "b6d74f0d204a680057a20ba2b4ccea3ff3d2c063460970eb21ca9461b44bcbfa",
+        "git_blob": "104dd43fdedc758e80fa818a3b508f338fe179b3"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_root_fill_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76c8635ab9880123c7af7a6e10173cf4691bc044",
+      "identity": {
+        "size_bytes": 1980,
+        "sha256": "8beeb2cd260d45cf003fde26fc1de89c36fca5ec0000522ac352f10815f965d2",
+        "git_blob": "76c8635ab9880123c7af7a6e10173cf4691bc044"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f835f421bb55d411f01fb131f9b7be00c940e4b8",
+      "identity": {
+        "size_bytes": 2636070,
+        "sha256": "499adb5bc7b081bf960cc202e9e7e6a79e5a584333e40113bdf420058c76def1",
+        "git_blob": "f835f421bb55d411f01fb131f9b7be00c940e4b8"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f378e699c81dc6872c77f9fe3368ab44c9ea48da",
+      "identity": {
+        "size_bytes": 1003,
+        "sha256": "396115fec97ad8436cbbd899bf7ea5d0f87a465797ebe9db8a397f0ca9ed14e6",
+        "git_blob": "f378e699c81dc6872c77f9fe3368ab44c9ea48da"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c4cc2b213e5c078dec11c5f4f9c6087595e6640",
+      "identity": {
+        "size_bytes": 3093,
+        "sha256": "0cd4743e7f6ced0f7569a1b4b47f10ece615ef60f57ba275c7afa813872e1613",
+        "git_blob": "0c4cc2b213e5c078dec11c5f4f9c6087595e6640"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_concrete_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9b686b8de2fb07eebe77f1d0ec13d0b71a8a0c9",
+      "identity": {
+        "size_bytes": 2463,
+        "sha256": "82fe9490bfe5988a2637b423cbcf314f45c52cef898a013308670ce6f32ca482",
+        "git_blob": "d9b686b8de2fb07eebe77f1d0ec13d0b71a8a0c9"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3a4d70b1c19ba4cf26c94a0be0e18edbe597da9",
+      "identity": {
+        "size_bytes": 6790,
+        "sha256": "de8411546137a40019a1a2d21f1332bafbaa6c528775dfc351abeacd72c8e93d",
+        "git_blob": "d3a4d70b1c19ba4cf26c94a0be0e18edbe597da9"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24cbcbdb4d4cad33b25ca643b709c9d207d443a9",
+      "identity": {
+        "size_bytes": 4518,
+        "sha256": "2530d5fb7fe136c079f10c406509398ef562a06f040b14c6111e7d9a15acab1e",
+        "git_blob": "24cbcbdb4d4cad33b25ca643b709c9d207d443a9"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0fdbbd4c5a395c155471d5d39379c29d3418018",
+      "identity": {
+        "size_bytes": 990,
+        "sha256": "91b315388856919ddb5eb5091d0864c11de546b5bba56547cd0299adf6cc2b87",
+        "git_blob": "b0fdbbd4c5a395c155471d5d39379c29d3418018"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/journey_reader_registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "858406166714ec2c2e9405120a3c8c03f8ec7a9a",
+      "identity": {
+        "size_bytes": 889,
+        "sha256": "f6bb84dfb462cc6d56b7a4da28dea949fa4d2a2be014e1fe6fb6fda24925011f",
+        "git_blob": "858406166714ec2c2e9405120a3c8c03f8ec7a9a"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/ferry_observer_root_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd160bed4667cef187d7ee8ba24bab4288e222a1",
+      "identity": {
+        "size_bytes": 4100,
+        "sha256": "e24170e454fb3f890b9720a4944b5dcb39dcd768f694c7e92a4ad6034feabcb6",
+        "git_blob": "bd160bed4667cef187d7ee8ba24bab4288e222a1"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/ferry_observer_full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "593595c4974022084577f853eeef1e2519029e77",
+      "identity": {
+        "size_bytes": 2637111,
+        "sha256": "7ac00962aa595b006556fec9c69b081a9c1ddc97a4ae1a80b7991b35442f3c5e",
+        "git_blob": "593595c4974022084577f853eeef1e2519029e77"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/ferry_observer_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "326768d84b1c6261211e284a123aac5f52f137f3",
+      "identity": {
+        "size_bytes": 1982,
+        "sha256": "8a19d0bddb057f1c81497d32271f41915de58413877be960464e4ec545ee8f8e",
+        "git_blob": "326768d84b1c6261211e284a123aac5f52f137f3"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/ferry_observer_concrete_peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43d7547341a5eb565cc57049960142132c5f778c",
+      "identity": {
+        "size_bytes": 2739,
+        "sha256": "8b747adf2c81a24bd7ecbd82514c4b3758a4ba4847cd78d5d6b87afb0e95e882",
+        "git_blob": "43d7547341a5eb565cc57049960142132c5f778c"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/ferry_observer_concrete_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d73432eb65af6fec01d0c787d79a57c32db5ca02",
+      "identity": {
+        "size_bytes": 2103,
+        "sha256": "1befe94c62425d1bda6252c3baaa82548990a8d76c83c7068cb2eb33ac7c1d2b",
+        "git_blob": "d73432eb65af6fec01d0c787d79a57c32db5ca02"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/ferry_observer_filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06eaf0987e7dd18fd23bed60b14010058758c01b",
+      "identity": {
+        "size_bytes": 3774,
+        "sha256": "77f50213065750fb44e53c485d74bdb1d02b1bfdffa39ddb1f59106f8763ea82",
+        "git_blob": "06eaf0987e7dd18fd23bed60b14010058758c01b"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/ferry_observer_launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfd6a638d04fceb0e95773e5009f63ed098cb113",
+      "identity": {
+        "size_bytes": 870,
+        "sha256": "4a4634f2ac1ad31328193f1b3da68f3877054ce7df4926964df7d9b1e52db75b",
+        "git_blob": "dfd6a638d04fceb0e95773e5009f63ed098cb113"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/ferry_observer_launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ce5f55f8c9df3464900fd7cd43cd363a2b4412a",
+      "identity": {
+        "size_bytes": 994,
+        "sha256": "7c0de2ed14a0b5293356d2967cb28500e732fa535e72fec12563e8596f270372",
+        "git_blob": "1ce5f55f8c9df3464900fd7cd43cd363a2b4412a"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/ferry_observer_registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f5126db97aeee79ae1d5be9505a2c3fdc191587",
+      "identity": {
+        "size_bytes": 847,
+        "sha256": "93034f8b95c7e123003088deddaf30c162069d429fdd9502d4b32f1338dce011",
+        "git_blob": "4f5126db97aeee79ae1d5be9505a2c3fdc191587"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/current_pr_progress_body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "810fe0a72b9c13bf28b3cded639d7da326bf5d67",
+      "identity": {
+        "size_bytes": 26076,
+        "sha256": "99008f195e06bba99d035fe0234b2538561669d513c9a7e35384a626b60f3434",
+        "git_blob": "810fe0a72b9c13bf28b3cded639d7da326bf5d67"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/current_pr_progress_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d274bedc0da9cc203792ed9f9c0e81220e783d4",
+      "identity": {
+        "size_bytes": 873,
+        "sha256": "21e8d9f5ab0e48f9fdbee40be7ba33d2cc70a603e0c67252aaa32ca1d3a76546",
+        "git_blob": "8d274bedc0da9cc203792ed9f9c0e81220e783d4"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/current_pr_progress_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfaf84c58d86ea3086605fec8f790ad0ffa03b30",
+      "identity": {
+        "size_bytes": 619,
+        "sha256": "2357ecda5badec345cb9a4bc894cbb8279f83b64e2191aea3e8da9450e68495d",
+        "git_blob": "cfaf84c58d86ea3086605fec8f790ad0ffa03b30"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/root/compact_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ee944ddc0f3b0f7e19c36d33f28764ab6fc2ce1",
+      "identity": {
+        "size_bytes": 37805,
+        "sha256": "0667cca9be79769dd313d84bc4a7c3b5f1ef2760375b4487a466984866c92305",
+        "git_blob": "2ee944ddc0f3b0f7e19c36d33f28764ab6fc2ce1"
+      },
+      "kind": "root_readback_verified_text"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/windows-target-original-selection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4216f3e67ebeed54b126107a1f6e69d62320dcc3",
+      "identity": {
+        "size_bytes": 64151,
+        "sha256": "85265bcae922023ab2196a69fd56ef0098294f2e723c2a0fe892ad0ae17c1fc9",
+        "git_blob": "4216f3e67ebeed54b126107a1f6e69d62320dcc3"
+      },
+      "kind": "root_rehashed_exact_original_selection"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d9826e3435851eb5cae5462be49b6d3b65fc237",
+      "identity": {
+        "size_bytes": 19282,
+        "sha256": "c59d35d3a4dcdf3a339ceec3412418ef4eb56e2105965d499871531233de8650",
+        "git_blob": "5d9826e3435851eb5cae5462be49b6d3b65fc237"
+      },
+      "kind": "complete_text_original_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-first-inspection.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cde7b43fea0eed0b1db772dda22ca5854496d7df",
+      "identity": {
+        "size_bytes": 5355,
+        "sha256": "85a94707ade96510b71443840f860853be1231f80d4391c7a88deb7514065c05",
+        "git_blob": "cde7b43fea0eed0b1db772dda22ca5854496d7df"
+      },
+      "kind": "exact_binary_create_with_lossless_base64_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-first-inspection.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f80de4f7aa9e3bc817dd156250419b3bda883d54",
+      "identity": {
+        "size_bytes": 7141,
+        "sha256": "1378560b476559e3cc7bd1e14cf579012554dbe26777edf87fb1289754942922",
+        "git_blob": "f80de4f7aa9e3bc817dd156250419b3bda883d54"
+      },
+      "kind": "lossless_binary_base64_copy_readback_and_decoded"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-first-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "215367795f52bb8b41e29e130068bd7f590d5db9",
+      "identity": {
+        "size_bytes": 21093,
+        "sha256": "6d006c734771dc53006a025097ccb2db70b351396d3d6ecf64e1085a513f013f",
+        "git_blob": "215367795f52bb8b41e29e130068bd7f590d5db9"
+      },
+      "kind": "complete_text_original_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-native-modern.zip.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33058849001fcf29b2682de50791c9c5f3860c45",
+      "identity": {
+        "size_bytes": 54715,
+        "sha256": "1f0318ed968ce7314b0953f4b686a51f72be51c8d6653eb718940c3b4a320af9",
+        "git_blob": "33058849001fcf29b2682de50791c9c5f3860c45"
+      },
+      "kind": "exact_binary_create_with_lossless_base64_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-native-modern.zip.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "485ef4f0b8ffee7c0745adf1b3b629450b9228f7",
+      "identity": {
+        "size_bytes": 72957,
+        "sha256": "6a80a15786d059927269bb29e06c699e407ba568ad8d481731cd37e68ceae1cd",
+        "git_blob": "485ef4f0b8ffee7c0745adf1b3b629450b9228f7"
+      },
+      "kind": "lossless_binary_base64_copy_readback_and_decoded"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-native-modern.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ebdad07ad85483219e84769242f64de397102dd",
+      "identity": {
+        "size_bytes": 55515,
+        "sha256": "7f023e003f976bb77cc685044e0deb3611debc731afe9028894cb4f25a79f57b",
+        "git_blob": "9ebdad07ad85483219e84769242f64de397102dd"
+      },
+      "kind": "exact_binary_create_with_lossless_base64_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-native-modern.zip.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f6cf0129c2839ea90d54543e663a8362e2c779a",
+      "identity": {
+        "size_bytes": 74021,
+        "sha256": "bee7906e0b29ec150a8b579b231bf12b06a05d643ff34d252976e9d03308851e",
+        "git_blob": "2f6cf0129c2839ea90d54543e663a8362e2c779a"
+      },
+      "kind": "lossless_binary_base64_copy_readback_and_decoded"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-landmark-failure-observation.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cde9149a4cb8bf1aa5b029cb4f97ba75180c96f0",
+      "identity": {
+        "size_bytes": 4892,
+        "sha256": "833d20c85a083a48c6428903a8957eb0f8af0589ebebc9ce9d065e3b4cccd065",
+        "git_blob": "cde9149a4cb8bf1aa5b029cb4f97ba75180c96f0"
+      },
+      "kind": "exact_binary_create_with_lossless_base64_readback"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-landmark-failure-observation.json.gz.base64.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e48b631335c5bb724120f8ef6d5a2c845b50d028",
+      "identity": {
+        "size_bytes": 6525,
+        "sha256": "a70ad4e80794e15f3e3bd425dd22b648a526f5e645fd4f3bdeec2ef7f4b2e18b",
+        "git_blob": "e48b631335c5bb724120f8ef6d5a2c845b50d028"
+      },
+      "kind": "lossless_binary_base64_copy_readback_and_decoded"
+    },
+    {
+      "path": "docs/evidence/phase6-eye-pass-and-landmark-originals/landmark-originals/original-landmark-failure-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19d7b7141793c962fa7162d307b501f4468dffb5",
+      "identity": {
+        "size_bytes": 86529,
+        "sha256": "70506d3af8da7bde5e92175763c6a3289aad49c594842c435037a5fe078cf180",
+        "git_blob": "19d7b7141793c962fa7162d307b501f4468dffb5"
+      },
+      "kind": "complete_text_original_readback"
+    }
+  ]
+}

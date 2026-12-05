@@ -187,6 +187,7 @@ sourceSets {
             java.exclude '**/NativeSociety*GameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
+            java.exclude '**/NativeTransportDriverVisibilityGameTests.java'
             java.exclude '**/NativeTransportNpcMtrGameTests.java'
             java.exclude '**/NativeTransportDispatchGameTests.java'
             java.exclude '**/NativeTransportWorldEventGameTests.java'

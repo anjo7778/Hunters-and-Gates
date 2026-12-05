@@ -390,6 +390,38 @@ jobs:
         run: |
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction :runCityProviderNative
           python ../tools/verify_city_construction_native.py build/city-provider-native-construction/city-construction-reopen-result.json --world build/city-provider-native-construction/world --source "$GITHUB_SHA" --reopen --original ../work/evidence/native-construction-fresh/city-construction-native-result.json
+      - name: Drive a real bus and the same NPC over normally generated roads
+        working-directory: addon
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,os
+          root=Path.cwd().resolve();source=(root/'build/city-provider-native-construction/tellus/cache').resolve()
+          target=root/'build/city-provider-native-construction-traffic/tellus/cache'
+          assert source.is_dir() and source.is_relative_to(root/'build') and not target.exists()
+          target.parent.mkdir(parents=True);os.symlink(source,target,target_is_directory=True)
+          Path('../work/evidence/native-traffic-public-cache.json').write_text(json.dumps({'native_public_cache':str(source),'fresh_independent_world':True,'world_or_saved_owner_data_copied':False,'cold_performance_claim':False},indent=2)+'\n')
+          PY
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionTrafficProof=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-traffic :runCityProviderNative
+          python ../tools/verify_city_construction_native.py build/city-provider-native-construction-traffic/city-construction-native-result.json --world build/city-provider-native-construction-traffic/world --source "$GITHUB_SHA" --traffic
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          source=Path('build/city-provider-native-construction-traffic');out=Path('../work/evidence/native-traffic-fresh');(out/'world/data').mkdir(parents=True)
+          shutil.copy2(source/'city-construction-native-result.json',out/'city-construction-native-result.json');shutil.copy2(source/'world/level.dat',out/'world/level.dat')
+          for p in (source/'world/data').glob('huntersgates_*.dat'):shutil.copy2(p,out/'world/data'/p.name)
+          for p in Path('build/moddev').glob('cityProviderNative*.txt'):shutil.copy2(p,out/p.name)
+          (out/'EVIDENCE_ONLY.txt').write_text('Original saved-byte and runtime-input evidence; never used as a replacement native world.\n')
+          PY
+      - name: Repeat the native drive after real save and new-server reopen
+        working-directory: addon
+        shell: bash
+        run: |
+          ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionTrafficProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-traffic :runCityProviderNative
+          python ../tools/verify_city_construction_native.py build/city-provider-native-construction-traffic/city-construction-reopen-result.json --world build/city-provider-native-construction-traffic/world --source "$GITHUB_SHA" --reopen --original ../work/evidence/native-traffic-fresh/city-construction-native-result.json --traffic
+          mkdir -p ../work/evidence/native-traffic-reopen-runtime-inputs
+          cp build/moddev/cityProviderNative*.txt ../work/evidence/native-traffic-reopen-runtime-inputs/
       - name: Exercise actual creation Apply and capture native construction cities
         working-directory: addon
         run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityPreviewTerrain=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-rendered :runCityProviderPreview
@@ -405,6 +437,17 @@ jobs:
             work/vendor-build/native-construction/hg-terrain-build.json
             work/vendor-build/native-construction/hg-terrain-build*.log
             work/evidence/native-construction-fresh/
+            work/evidence/native-traffic-fresh/
+            work/evidence/native-traffic-reopen-runtime-inputs/
+            work/evidence/native-traffic-public-cache.json
+            addon/build/city-provider-native-construction-traffic/*result.json
+            addon/build/city-provider-native-construction-traffic/logs/
+            addon/build/city-provider-native-construction-traffic/crash-reports/
+            addon/build/city-provider-native-construction-traffic/world/level.dat
+            addon/build/city-provider-native-construction-traffic/world/data/huntersgates_*.dat
+            addon/build/city-provider-native-construction-traffic/world/entities/
+            addon/build/moddev/cityProviderNative*Args.txt
+            addon/build/moddev/cityProviderNative*Classpath.txt
             addon/build/test-results/
             addon/build/city-provider-native-construction/*result.json
             addon/build/city-provider-native-construction/logs/

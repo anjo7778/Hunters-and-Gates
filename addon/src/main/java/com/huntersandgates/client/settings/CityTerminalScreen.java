@@ -56,6 +56,9 @@ public final class CityTerminalScreen extends Screen {
             SocietyClient.openAtFacility(this,snapshot.facility(),snapshot.title(),Page.valueOf(target),
                     Arrays.stream(value.split(",")).map(Page::valueOf).toList());return;
         }
+        if(verb.equals("market_open")){
+            SocietyClient.open(this,Page.MARKET,com.huntersandgates.society.network.SocietyDirectory.Section.WAREHOUSE);return;
+        }
         awaiting=REQUESTS.incrementAndGet();
         PacketDistributor.sendToServer(new Request(awaiting,snapshot.facility(),section,offset,verb,target,value,snapshot.revision()));rebuildWidgets();
     }

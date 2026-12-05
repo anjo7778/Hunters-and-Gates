@@ -53,6 +53,11 @@ public final class SocietyScreen extends Screen {
     public SocietyScreen(Screen parent, Page initialPage) {
         this(parent,initialPage,"","",List.of(Page.values()));
     }
+    public SocietyScreen(Screen parent,Page initialPage,Section initialSection) {
+        this(parent,initialPage);
+        if(!initialSection.belongsTo(initialPage))throw new IllegalArgumentException("Section does not belong to this society page");
+        this.section=initialSection;
+    }
     public SocietyScreen(Screen parent,Page initialPage,String facility,String title,List<Page> pages) {
         super(Component.literal(facility.isEmpty()?"Hunter society":title));this.parent=parent;this.page=initialPage;
         this.facility=facility;this.facilityTitle=title;this.availablePages=List.copyOf(pages);

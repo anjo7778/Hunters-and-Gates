@@ -1459,6 +1459,13 @@ integration rather than introduce competing gate owners.
 
 ### Civilian life, property and private training facilities â€” planned
 
+The modern-city development lane adds a [workshop equipment terminal](modern-city-overhaul/WORKSHOP_EQUIPMENT_TERMINAL.md)
+for the existing staffed consignment counter. It exposes original local Hunter
+stock, quoted purchases and the native Market collection workflow, while
+removing workshop retail buttons that the purchase owner rejects. This does
+not commission new buildings or complete autonomous production and city
+acceptance.
+
 Civilian society must exist independently of Hunter society. Provide apartments,
 houses, hotels, employment, shops, restaurants, supermarkets, schools,
 universities, gyms, cinemas, parks, clinics, hospitals, government services and

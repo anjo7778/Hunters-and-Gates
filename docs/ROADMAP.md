@@ -1473,6 +1473,13 @@ fare caps, parcel collection directions and valid cancellation actions through
 the terminal. Native carrier movement and combined acceptance remain separate
 requirements.
 
+The [training terminal continuation](modern-city-overhaul/TRAINING_TERMINAL_CONTROLS.md)
+keeps the original session's Stop control usable after arena entry, including
+starts from later pages. Only that live participant's Training reads and stop
+request receive the narrow range exception. Unanswered terminal actions
+require a fresh authoritative read before another mutation; ordinary service
+admission, training cleanup and combined acceptance remain with their owners.
+
 Civilian society must exist independently of Hunter society. Provide apartments,
 houses, hotels, employment, shops, restaurants, supermarkets, schools,
 universities, gyms, cinemas, parks, clinics, hospitals, government services and

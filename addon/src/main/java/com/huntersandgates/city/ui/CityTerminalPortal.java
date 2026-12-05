@@ -162,7 +162,8 @@ public final class CityTerminalPortal {
     }
     private static List<Row> training(ServerPlayer player,InfrastructurePlan.Facility f,Property p){
         if(!f.kind().training())return List.of(row("Training facilities",List.of("Use the city directory to find a training center or academy.")));
-        List<Row> rows=new ArrayList<>();if(TrainingService.active(player))rows.add(new Row("Active session",List.of("The emergency stop safely removes simulation targets and restores your session state."),List.of(new Action("Stop session","stop_training","",""))));
+        if(TrainingService.activeAt(player,f.id()))return List.of(new Row("Active session",List.of("The emergency stop safely removes simulation targets and restores your session state."),List.of(new Action("Stop session","stop_training","",""))));
+        List<Row> rows=new ArrayList<>();
         for(Equipment equipment:Equipment.values()){
             boolean installed=p.equipment().contains(equipment);List<Action> installation=new ArrayList<>();
             if(p.mayManage(player.getUUID())){Grade upgrade=installed?Grade.values()[Math.min(Grade.values().length-1,p.grade().ordinal()+1)]:p.grade();installation.add(new Action(installed?"Upgrade containment":"Install system","install",equipment.name(),upgrade.name()));}

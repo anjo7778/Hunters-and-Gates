@@ -205,4 +205,83 @@ public final class FoodCompatibilityGameTests {
         }
         helper.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void koreanPresserRebuildPublishesOneStableNativeGeneration(GameTestHelper helper) throws Exception {
+        if (!ModList.get().isLoaded("korean_food")) {
+            helper.assertTrue(NativeKoreanPresser.plans().isEmpty(), "Absent Korean runtime stays optional");
+            helper.succeed();
+            return;
+        }
+        var type = Class.forName("club.someoneice.koreanfood.common.PresserRecipe");
+        var init = type.getMethod("init");
+        var field = type.getField("RECIPES");
+        init.invoke(null);
+        Object identity = field.get(null);
+        helper.assertTrue(identity instanceof com.huntersandgates.food.compat.PresserRecipeTable<?>,
+                "The actual optional donor uses the stable generation table");
+        var table = (java.util.List<?>) identity;
+        var before = java.util.List.copyOf(table);
+        var signatures = presserSignatures(type, before);
+        var plans = NativeKoreanPresser.plans();
+        helper.assertTrue(before.size() == 5 && !plans.isEmpty(), "The pinned native five-recipe table is initialized");
+        // Deterministic reproduction of the old iterator invalidation, even
+        // without depending on a scheduler race in the hosted environment.
+        var retained = table.iterator();
+        init.invoke(null);
+        helper.assertTrue(field.get(null) == identity, "The public native list keeps its identity across rebuilds");
+        for (var recipe : before) {
+            helper.assertTrue(retained.hasNext() && retained.next() == recipe,
+                    "An existing native reader finishes its original complete generation");
+        }
+        helper.assertTrue(!retained.hasNext() && presserSignatures(type, java.util.List.copyOf(table)).equals(signatures),
+                "Rebuilding preserves all native recipe positions, inputs, outputs and times");
+        var start = new java.util.concurrent.CountDownLatch(1);
+        var worker = new java.util.concurrent.FutureTask<Void>(() -> {
+            if (!start.await(5, java.util.concurrent.TimeUnit.SECONDS)) throw new IllegalStateException("Presser reader never started");
+            for (int i = 0; i < 32; i++) {
+                init.invoke(null);
+                if (field.get(null) != identity || !presserSignatures(type, java.util.List.copyOf(table)).equals(signatures))
+                    throw new IllegalStateException("Native concurrent writer observed an incomplete or reordered generation");
+            }
+            return null;
+        });
+        var thread = Thread.ofPlatform().daemon().start(worker);
+        try {
+            start.countDown();
+            for (int i = 0; i < 32; i++) {
+                init.invoke(null);
+                helper.assertTrue(field.get(null) == identity
+                                && presserSignatures(type, java.util.List.copyOf(table)).equals(signatures)
+                                && NativeKoreanPresser.plans().equals(plans),
+                        "Native concurrent rebuild keeps complete recipes and actual first-party matcher results");
+            }
+            worker.get(5, java.util.concurrent.TimeUnit.SECONDS);
+        } finally {
+            worker.cancel(true);
+            thread.join(1000);
+        }
+        helper.assertTrue(!thread.isAlive(), "Native concurrency control terminated");
+        helper.succeed();
+    }
+
+    private static java.util.List<String> presserSignatures(Class<?> type, java.util.List<?> recipes) throws Exception {
+        var output = type.getField("output");
+        var duration = type.getField("processTime");
+        var ingredients = type.getField("ingredients");
+        var signatures = new java.util.ArrayList<String>();
+        for (var recipe : recipes) {
+            var result = (ItemStack) output.get(recipe);
+            var inputs = new java.util.ArrayList<java.util.List<String>>();
+            for (Object raw : (java.util.List<?>) ingredients.get(recipe)) {
+                var ingredient = (net.minecraft.world.item.crafting.Ingredient) raw;
+                inputs.add(java.util.Arrays.stream(ingredient.getItems())
+                        .map(stack -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())
+                        .sorted().toList());
+            }
+            signatures.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(result.getItem())
+                    + ":" + result.getCount() + ":" + duration.getInt(recipe) + ":" + inputs);
+        }
+        return java.util.List.copyOf(signatures);
+    }
 }

@@ -32,9 +32,12 @@ public final class NativeKoreanPresser {
             // The native block entity initializes this exact public table on first construction.
             // Initialize only an empty table; do not reset recipes registered by native code.
             if (recipes.isEmpty()) type.getMethod("init").invoke(null);
-            if (recipes.isEmpty() || recipes.size() > 64) return List.of();
+            // Hold one complete generation across the native matcher and all
+            // of our recipe/ingredient reads, even during another native init.
+            var snapshot = List.copyOf(recipes);
+            if (snapshot.isEmpty() || snapshot.size() > 64) return List.of();
             var result = new LinkedHashMap<String,FoodCatalog.Recipe>();
-            for (Object nativeRecipe : recipes) {
+            for (Object nativeRecipe : snapshot) {
                 Object raw = type.getField("ingredients").get(nativeRecipe);
                 if (!(raw instanceof List<?> ingredients) || ingredients.isEmpty() || ingredients.size() > 3) continue;
                 var chosen = new ArrayList<ItemStack>();

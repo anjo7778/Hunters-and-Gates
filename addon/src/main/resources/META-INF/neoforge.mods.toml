@@ -22,6 +22,10 @@ config="huntersgates.client.mixins.json"
 [[mixins]]
 config="huntersgates.food.mixins.json"
 
+[[mixins]]
+config="huntersgates.korean_presser.mixins.json"
+requiredMods=["korean_food"]
+
 [[dependencies.huntersgates]]
 modId="hunter_society"
 type="optional"

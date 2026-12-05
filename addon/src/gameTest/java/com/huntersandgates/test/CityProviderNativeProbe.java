@@ -268,16 +268,17 @@ public final class CityProviderNativeProbe {
         var route=new ArrayList<BlockPos>();for(int i=0;i<path.getNodeCount();i++){var at=path.getNode(i);route.add(new BlockPos(at.x,at.y,at.z));}
         walkRoute=List.copyOf(route);walker.getNavigation().stop();driveNativeWalkInput();
     }
-    /** Same ordinary Brain walk-input pattern as the native layered-road fixture.
-     * The caller supplies nearby nodes from the exact native path; no body motion,
-     * flags, activity lists, native path budget or elapsed clock is changed. */
+    /** A directed native Brain task receives the complete destination for this leg.
+     * Keep the exact original route as observations, while native navigation and
+     * door behavior retain the full path context. No body motion, flags, activity
+     * lists, native path budget or elapsed clock is changed. */
     private static void driveNativeWalkInput(){
         if(walker==null||walkRoute.isEmpty())return;
         int before=walkCursor;
         for(int i=walkCursor;i<=Math.min(walkCursor+6,walkRoute.size()-1);i++)
             if(walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkRoute.get(i)))<=1.5625)walkCursor=i;
         if(before!=walkCursor||walkTicks-lastWalkInputTick>=10){
-            var next=walkRoute.get(Math.min(walkCursor+3,walkRoute.size()-1));
+            var next=walkGoal;
             lastIssuedWalkTarget=next;walker.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,new net.minecraft.world.entity.ai.memory.WalkTarget(next,1.0F,0));
             lastWalkInputTick=walkTicks;
         }

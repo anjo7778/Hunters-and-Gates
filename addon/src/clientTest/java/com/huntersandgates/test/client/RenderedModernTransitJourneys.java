@@ -59,6 +59,7 @@ public final class RenderedModernTransitJourneys {
     private final RenderedModernRoadJourneys.Harness h;
     private final RenderedModernRoadJourneys ui;
     private final Minecraft mc;
+    private final NativeRailObserverTrace railTrace;
     private final Queue<ChunkPos> exploration=new ArrayDeque<>();
     private EndpointRequest pendingEndpoint;
     private final List<Ride> completed=new ArrayList<>();
@@ -161,7 +162,7 @@ public final class RenderedModernTransitJourneys {
 
     public RenderedModernTransitJourneys(RenderedModernRoadJourneys.Harness harness,RenderedModernRoadJourneys terminal,
             boolean observeAirGeometry){
-        h=harness;ui=terminal;mc=h.mc();
+        h=harness;ui=terminal;mc=h.mc();railTrace=new NativeRailObserverTrace(mc);
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event)->{
             if(event.getLevel() instanceof ServerLevel level&&pendingEndpoint!=null
                     &&pendingEndpoint.level()==level)releaseEndpoint();
@@ -474,6 +475,7 @@ public final class RenderedModernTransitJourneys {
 
     /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
     void abandonEndpointExploration(){
+        railTrace.failure("original_modern_fixture_failure");
         stopWalking();
         var server=mc.getSingleplayerServer();
         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
@@ -483,20 +485,28 @@ public final class RenderedModernTransitJourneys {
      * calls startRiding or constructs replacement boarding geometry. */
     private boolean walkIntoVehicle(Ride ride,Leg leg){
         boolean rail=ride.filter.equals("RAIL")||ride.filter.equals("METRO");
+        if(rail)railTrace.arm(leg,ride.name+"/leg_"+(ride.legs.indexOf(leg)+1));
         if(rail){observeRailBoarding(ride,leg);if(leg.railWaitHeightLost)return false;}
         require(mc.player==null||mc.player.isAlive(),"The disposable native passenger died during boarding");
         boolean bounded=boundedNativeWait(ride);
         if(bounded&&!nativeWait(ride,leg))return false;
         if(leg.vehicle!=0&&VehicleRidingMovement.isRiding(leg.vehicle)){
+            if(rail)railTrace.sample(leg,"native_riding_before_stop",null,Map.of("vehicle",Long.toString(leg.vehicle)));
             stopWalking();
-            return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
+            boolean complete=!bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
+            if(rail&&complete)railTrace.disarm();
+            return complete;
         }
-        if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
+        if(mc.player==null||mc.level==null||mc.screen!=null){
+            if(rail)railTrace.sample(leg,"screen_or_client_unavailable_before_stop",null,Map.of());
+            stopWalking();return false;
+        }
         long now=System.nanoTime();
         // Keep a bounded recent window throughout the existing finite wait.
         // A one-time first-four-minutes sample misses later native door stops.
         boolean diagnostic=leg.diagnosticAt==0||now-leg.diagnosticAt>=BOARDING_DECISION_NANOS;
         List<Map<String,Object>> fleetFacts=new ArrayList<>(),doorFacts=new ArrayList<>();
+        List<Map<String,Object>> railDoorStates=new ArrayList<>();
         int[] counts=new int[6];
         List<Door> doors=new ArrayList<>();
         for(VehicleExtension vehicle:MinecraftClientData.getInstance().vehicles){
@@ -506,6 +516,9 @@ public final class RenderedModernTransitJourneys {
             boolean destination=extra.getNextPlatformId()==leg.destinationPlatform;
             boolean route=extra.getThisRouteId()==leg.nativeRoute||extra.getNextRouteId()==leg.nativeRoute;
             boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();
+            if(rail&&railDoorStates.size()<4&&(origin||route))railDoorStates.add(Map.of(
+                    "vehicle",Long.toString(vehicle.getId()),"at_origin",origin,"destination",destination,"route",route,
+                    "door_multiplier",extra.getDoorMultiplier(),"native_open_stopped",open));
             if(origin)counts[1]++;
             if(origin&&destination&&route)counts[2]++;
             if(diagnostic&&fleetFacts.size()<6&&(origin||route)){
@@ -546,6 +559,9 @@ public final class RenderedModernTransitJourneys {
             }
         }
         Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);
+        if(rail)railTrace.sample(leg,selected==null?"waiting_before_keys":"selected_door_before_keys",
+                selected==null?null:selected.target,Map.of("selected",selected==null?"none":Long.toString(selected.vehicle),
+                        "counts",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]),"fleet_limit",4,"fleet",railDoorStates));
         if(diagnostic){
             leg.diagnosticAt=now;leg.diagnosticSamples++;
             Map<String,Object> facts=new LinkedHashMap<>();facts.put("journey",ride.name);facts.put("sample",leg.diagnosticSamples);
@@ -748,6 +764,7 @@ public final class RenderedModernTransitJourneys {
         var trigger=leg.railForcedClient;leg.railForcedReason=null;leg.railForcedClient=Map.of();
         leg.railPending=server.submit(()->{
             var player=server.getPlayerList().getPlayer(playerId);require(player!=null,"Native rail observer left the server");
+            railTrace.bindServer(leg,player);
             if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);
             return new RailBoardingObservation(leg.railObserver.read(player,leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger);
         });
@@ -852,6 +869,8 @@ public final class RenderedModernTransitJourneys {
             }
             leg.nativeWait=Map.copyOf(facts);h.nativeWaitEvidence(ride.name,leg.nativeWait);
             if(leg.nativeProgress.size()==1)LOG.info("Native passenger frozen timetable {}",new com.google.gson.Gson().toJson(leg.nativeWait));
+            if(ride.filter.equals("RAIL")||ride.filter.equals("METRO"))railTrace.sample(leg,
+                    "before_native_wait_progress",null,Map.of("vehicle",Long.toString(leg.vehicle)));
             if(!h.nativeWaitProgress(leg.boardingStep,reading.bound().entryMillis(),reading.bound().deadlineMillis(),reading.nativeMillis(),reading.observedAtNanos())){stopWalking();return false;}
         }
         // The first authoritative riding read closes the native wait. Keep the

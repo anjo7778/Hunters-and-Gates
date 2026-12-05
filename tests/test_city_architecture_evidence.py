@@ -12,26 +12,34 @@ class CityArchitectureEvidenceTests(unittest.TestCase):
         checks=[{"name":"unselected_native_generator_not_adopted"},
             {"name":"native_planning_without_chunk_generation","lot":"test/lot/-131/227","district":"test/district/-14/22"},
             {"name":"native_full_road_blocks_and_clearance","paved_columns":220,"clear_columns":150,"materials":{"roads:asphalt":320}},
-            {"name":"native_architecture_material_library_identity","provider":"7.3.1/adapter-4-architecture-2-roads-2.0.0","configuration":"a"*64}]
+            {"name":"native_architecture_material_library_identity","provider":"7.3.1/adapter-5-architecture-3-roads-2.0.0","configuration":"a"*64}]
         initial=[[0,64,0],[1,64,0],[2,65,0],[3,66,0],[4,67,0],[5,68,0],[6,69,0],[7,69,0]]
         room=[[7,69,0],[8,69,1],[9,69,2],[10,69,3],[10,69,4],[10,69,5],[10,69,6],[10,69,7],[10,69,8],[10,69,9],[10,69,10]]
-        for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01"):
+        for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01","hg_market_lane_homes_01"):
             checks+=[{"name":"native_original_building_blocks_and_access_path_"+name,"schematic":name,"materials":{"minecraft:polished_andesite_stairs":20,"minecraft:light_blue_bed":12,"minecraft:barrel":6},"native_path_nodes":len(initial)+len(room),"native_initial_path":initial,"native_room_path":room,"landing_goal":[7,69,0],"goal":[10,69,10],"native_path_end":[10,69,10]},
                      {"name":"native_villager_enters_and_reaches_upper_home_"+name,"server_ticks":100,"actor_ticks":98,"no_ai":False,"native_visitor":{"profession":"minecraft:nitwit","adult":True},"landing_on_ground":True,"landing_arrival":[7.5,69,.5],"start":[0.5,64,0.5],"end":[10.5,69,10.5],"goal":[10,69,10]}]
         return {"schema":1,"status":"passed","source":"expected","checks":checks}
     def verify(self,data,architecture=True):
         self.path.write_text(json.dumps(data),encoding="utf-8")
         return verifier.verify(self.path,"expected",architecture)
-    def test_four_attributed_native_buildings_are_required(self):
-        self.assertEqual(12,len(self.verify(self.sample())["checks"]))
+    def test_five_attributed_native_buildings_are_required(self):
+        self.assertEqual(14,len(self.verify(self.sample())["checks"]))
         data=self.sample();data["checks"].pop()
         with self.assertRaises(ValueError):self.verify(data)
     def test_earlier_two_building_receipt_cannot_certify_the_expanded_library(self):
         data=self.sample();data["checks"]=data["checks"][:8]
         with self.assertRaises(ValueError):self.verify(data)
 
+    def test_previous_four_building_receipt_cannot_certify_fifth_layout(self):
+        data=self.sample();data["checks"]=data["checks"][:12]
+        with self.assertRaises(ValueError):self.verify(data)
+
+    def test_prior_architecture_version_cannot_certify_expanded_library(self):
+        data=self.sample();data["checks"][3]["provider"]="7.3.1/adapter-4-architecture-2-roads-2.0.0"
+        with self.assertRaises(ValueError):self.verify(data)
+
     def test_new_buildings_require_their_own_actual_upstairs_arrival(self):
-        for index in (9,11):
+        for index in (9,11,13):
             data=self.sample();data["checks"][index]["end"]=[.5,64,.5]
             with self.assertRaises(ValueError):self.verify(data)
 

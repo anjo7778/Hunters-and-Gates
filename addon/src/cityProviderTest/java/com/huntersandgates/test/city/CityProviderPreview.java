@@ -65,7 +65,7 @@ public final class CityProviderPreview {
     private final boolean architecture=net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture");
     private final boolean furnishings=Boolean.getBoolean("huntersgates.cityPreviewFurnishings");
     private final boolean originalResidence=architecture&&!furnishings;
-    private static final java.util.Set<String> ORIGINAL_BUILDINGS=java.util.Set.of("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01");
+    private static final java.util.Set<String> ORIGINAL_BUILDINGS=java.util.Set.of("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01","hg_market_lane_homes_01");
     private final String requestedBuilding=System.getProperty("huntersgates.cityPreviewSchematic","");
     private final boolean tellus=Boolean.getBoolean("huntersgates.cityPreviewTerrain");
     private final boolean civilization=Boolean.getBoolean("huntersgates.cityPreviewCivilization");
@@ -880,7 +880,7 @@ public final class CityProviderPreview {
     private synchronized void report(String status,Throwable error){
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
-            data.put("requested_architecture_building",requestedBuilding);data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",furnishings?"native_furnishings_1":architecture?"original_2":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
+            data.put("requested_architecture_building",requestedBuilding);data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",furnishings?"native_furnishings_1":architecture?"original_3":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("civilization_mode",civilization?"native_construction_2":"none");
             data.put("diagnostic_reopen",!diagnosticWorld.isEmpty());
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);

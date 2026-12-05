@@ -198,25 +198,102 @@ def arcade_homes():
     return b
 
 
+def market_lane_homes():
+    b=Building()
+    b.fill(0,31,0,0,0,31,'smooth_stone')
+    def west(x,z,top=False):return 3<=x<=16 and (11 if top else 7)<=z<=27
+    def east(x,z):return 21<=x<=28 and 11<=z<=27
+    def mass(x,z,y):return (3<=x<=28 and 4<=z<=27) if y<=5 else west(x,z,y>=11) or east(x,z)
+    for y in range(1,16):
+     for z in range(32):
+      for x in range(32):
+       slab=(y==5 and 3<=x<=28 and 4<=z<=27) or (y==10 and (west(x,z) or east(x,z) or 16<=x<=21 and 17<=z<=20))
+       if slab:b.put(x,y,z,'smooth_stone');continue
+       if not mass(x,z,y):continue
+       if y==15:b.put(x,y,z,'blackstone');continue
+       outer=any(not mass(x+dx,z+dz,y) for dx,dz in [(1,0),(-1,0),(0,1),(0,-1)])
+       if outer:
+        material='glass' if y%5 in (2,3) and (x+z)%6 in (1,2,3,4) else 'white_concrete'
+        if y in (4,9,14):material='black_concrete'
+        b.put(x,y,z,material)
+    # Independent storefronts and a separate street-accessible apartment lobby.
+    for x in [7,15,21,26]:
+     b.door(x,1,4);b.fill(x-1,x+1,0,0,0,4,'polished_andesite')
+    b.door(28,1,18,'east');b.fill(28,31,0,0,17,19,'polished_andesite')
+    for x in [11,19,24]:b.fill(x,x,1,3,5,26,'white_concrete')
+    b.fill(4,23,1,3,18,18,'white_concrete')
+    for x in [7,15,21]:b.door(x,1,18)
+    for x in [11,19,24]:b.door(x,1,22,'east')
+    for lo,hi,color in [(4,10,'green_terracotta'),(12,18,'blue_terracotta'),(20,23,'red_terracotta')]:
+     b.fill(lo,hi,1,3,4,4,'glass');b.fill(lo,hi,4,4,2,3,color)
+    for x in [7,15,21]:b.door(x,1,4)
+    # Empty native storage, food-preparation blocks and a public clear aisle.
+    for x in [4,10]:
+     for z in [8,11,14]:
+      b.put(x,1,z,'barrel[facing=east,open=false]');b.put(x,2,z,'bookshelf')
+    b.fill(5,9,1,1,16,16,'polished_andesite');b.put(5,1,22,'barrel[facing=north,open=false]')
+    for x,z in [(13,9),(17,12)]:
+     b.put(x,1,z,'oak_fence');b.put(x,2,z,'oak_pressure_plate[powered=false]')
+     for dz,facing in [(-1,'south'),(1,'north')]:
+      b.put(x,1,z+dz,'birch_stairs[facing='+facing+',half=bottom,shape=straight,waterlogged=false]')
+    for x,state in [(12,'furnace[facing=north,lit=false]'),(13,'water_cauldron[level=3]'),(14,'crafting_table')]:b.put(x,1,16,state)
+    b.put(16,1,23,'barrel[facing=north,open=false]');b.put(17,1,23,'bookshelf')
+    b.put(21,1,12,'crafting_table');b.put(22,1,12,'barrel[facing=north,open=false]');b.put(22,1,15,'bookshelf')
+    # Two tested-style native stair flights, public landing and open-air connecting bridges.
+    for base in [0,5]:residential_flight(b,26,base)
+    for floor in [6,11]:
+     for z in [17,20]:b.fill(17,20,floor,floor, z,z,'iron_bars[north=false,east=true,south=false,west=true,waterlogged=false]')
+     b.door(16,floor,18,'east');b.door(21,floor,18,'east')
+     b.fill(13,13,floor,floor+3,8 if floor==6 else 12,26,'white_terracotta')
+     b.fill(4,12,floor,floor+3,18,18,'white_terracotta')
+     for z in [12,22]:b.door(13,floor,z,'east')
+     b.fill(25,25,floor,floor+3,12,17,'white_terracotta');b.door(25,floor,16,'east')
+     b.fill(22,24,floor,floor+3,17,17,'white_terracotta')
+     b.fill(25,25,floor,floor+3,18,19,'air')
+     # Four sleeping places per occupied upper level; service owners remain external.
+     for x,z in [(6,14),(10,14),(6,23),(23,16)]:
+      b.bed(x,floor,z)
+      if x!=23:b.put(x,floor,z+2,'barrel[facing=north,open=false]')
+     b.put(22,floor,12,'barrel[facing=north,open=false]');b.put(24,floor,12,'bookshelf')
+     b.put(22,floor,24,'water_cauldron[level=3]');b.put(23,floor,25,'barrel[facing=north,open=false]')
+     for x,z in [(4,16),(4,25),(22,14)]:
+      b.put(x,floor,z,'furnace[facing=south,lit=false]');b.put(x+1,floor,z,'water_cauldron[level=3]');b.put(x+2,floor,z,'crafting_table')
+     b.door(26,floor,11,'north')
+     for x,z in [(7,12),(7,22),(23,17),(26,18)]:b.put(x,floor+3,z,'sea_lantern')
+    # Real upper setback, balcony door and rails; no decorative fake elevator or energy source.
+    b.fill(3,16,11,14,7,10,'air');b.fill(3,16,15,15,7,10,'air');b.fill(3,16,11,11,7,7,'glass')
+    b.fill(3,3,11,11,8,10,'glass');b.fill(16,16,11,11,8,10,'glass');b.door(7,11,11)
+    for x,z in [(6,6),(15,6),(21,7),(26,9),(6,24),(16,22)]:b.put(x,4,z,'sea_lantern')
+    # Street-level glazing, vertical timber accents and real supported roof-deck planting.
+    for x in [3,11,19,24,28]:b.fill(x,x,1,3,4,4,'stripped_dark_oak_log[axis=y]')
+    for x in [7,15,21,26]:b.door(x,1,4)
+    for x in [4,20,27]:
+     b.put(x,6,6,'flower_pot');b.put(x,5,6,'oak_planks')
+    for x in range(3,29):b.put(x,6,4,'glass')
+    for x,z in [(4,9),(15,9)]:b.put(x,11,z,'flower_pot')
+    return b
+
+
 ARCHITECTURE = (
     ("corner","hg_corner_apartments_01","Corner House and Cafe","north 9-11, north 24-26, east 15-17"),
     ("courtyard","hg_courtyard_apartments_01","Courtyard Apartments","north 9-11, north 24-26, east 15-17"),
     ("terraced","hg_terraced_row_homes_01","Terraced Row Homes","north 7-9, north 21-23, east 15-17"),
     ("arcade","hg_arcade_terrace_homes_01","Arcade Terrace Homes","north 6-8, east 17-19"),
+    ("market_lane","hg_market_lane_homes_01","Market Lane Shops and Homes","north 6-8, north 14-16, north 20-22, north 25-27, east 17-19"),
 )
 
 
 def outputs():
     result={};entries=[]
     for kind,name,title,driveway in ARCHITECTURE:
-        building = terrace_pair() if kind == 'terraced' else arcade_homes() if kind == 'arcade' else build(kind)
+        building = market_lane_homes() if kind == 'market_lane' else terrace_pair() if kind == 'terraced' else arcade_homes() if kind == 'arcade' else build(kind)
         data=building.encoded()
         sidecar=(f'GroundLevelY: 0\nFlipableX: false\nFlipableZ: false\nOddsOfAppearance: 0.35\nDecayable: false\nPristineChance: 1.0\nKeepAir: true\nTitle: {title}\nDriveway: {driveway}\n').encode()
         for family in ('Lowrise','Midrise','Neighborhood'):
             for suffix,value in [('.nbt',data),('.nbt.yml',sidecar)]:
                 path=family+'/'+name+suffix
                 result[path]=value;entries.append({'path':path,'sha256':hashlib.sha256(value).hexdigest(),'size':len(value)})
-    manifest={'schema':1,'policy':'hg_city_architecture_2','provenance':'Original Hunters & Gates architecture; reproducible from tools/build_city_architecture.py. No donor schematic/artwork.','acceptance':'Native generation, access, rendering and save/rejoin must be verified separately. No property/business/NPC owner is granted by this library.','files':entries}
+    manifest={'schema':1,'policy':'hg_city_architecture_3','provenance':'Original Hunters & Gates architecture; reproducible from tools/build_city_architecture.py. No donor schematic/artwork.','acceptance':'Native generation, access, rendering and save/rejoin must be verified separately. No property/business/NPC owner is granted by this library.','files':entries}
     result['manifest.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     return result
 

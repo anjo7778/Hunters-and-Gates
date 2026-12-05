@@ -44,7 +44,7 @@ public final class CityWorldProvider implements CityGenerationProvider {
     }
     public CityWorldProvider(){CityGenerationProviders.register(this);}
     @Override public ResourceLocation id(){return ResourceLocation.fromNamespaceAndPath("huntersgates","cityworld");}
-    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+(architectureEnabled()?"/adapter-4-architecture-2-roads-2.0.0":"/adapter-2-roads-2.0.0");}
+    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+(architectureEnabled()?"/adapter-5-architecture-3-roads-2.0.0":"/adapter-2-roads-2.0.0");}
     @Override public boolean supports(ServerLevel level){return level.getChunkSource().getGenerator() instanceof CityWorldChunkGenerator;}
     @Override public String configurationHash(ServerLevel level){
         if(!supports(level))throw new IllegalArgumentException("Not a CityWorld level");

@@ -166,15 +166,15 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
     if len(hashes)!=len(names):
         raise ValueError("Repeated frame substituted for different scenes")
     mode=result.get("architecture_mode","legacy")
-    if mode not in ("legacy","original_2","native_furnishings_1"):
+    if mode not in ("legacy","original_3","native_furnishings_1"):
         raise ValueError("Unknown native architecture mode")
     if furnishings != (mode=="native_furnishings_1"):
         raise ValueError("Native furnishings must use their explicit separate preview contract")
     if mode=="native_furnishings_1":
         verify_native_furnishings(result)
-    if architecture and mode not in ("original_2","native_furnishings_1"):
+    if architecture and mode not in ("original_3","native_furnishings_1"):
         raise ValueError("Original architecture was not loaded")
-    if mode=="original_2":
+    if mode=="original_3":
         observations=[x for x in result.get("checks",[]) if x.get("step")=="observed original HG architecture"]
         if len(observations)!=1:
             raise ValueError("Missing/duplicate original native architecture observation")
@@ -191,8 +191,8 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
                     raise ValueError("Invalid named native architecture discovery position")
             if any(abs(origins[0]["center"][axis]-origins[0]["search_origin"][axis])>4112 for axis in (0,2)):
                 raise ValueError("Named native architecture exceeds the original discovery envelope")
-        if (observed.get("schematic") not in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01")
-                or "adapter-4-architecture-2" not in observed.get("provider","")
+        if (observed.get("schematic") not in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01","hg_market_lane_homes_01")
+                or "adapter-5-architecture-3" not in observed.get("provider","")
                 or result.get("requested_architecture_building","") not in ("",observed.get("schematic"))
                 or type(observed.get("blocks",{}).get("minecraft:light_blue_bed")) is not int
                 or observed["blocks"]["minecraft:light_blue_bed"]<12):

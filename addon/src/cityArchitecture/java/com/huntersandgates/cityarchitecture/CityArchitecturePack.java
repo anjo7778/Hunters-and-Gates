@@ -15,7 +15,7 @@ public final class CityArchitecturePack {
     public CityArchitecturePack(){
         try{
             var manifest=JsonParser.parseString(new String(read("manifest.json"),StandardCharsets.UTF_8)).getAsJsonObject();
-            if(manifest.get("schema").getAsInt()!=1||!manifest.get("policy").getAsString().equals("hg_city_architecture_2"))
+            if(manifest.get("schema").getAsInt()!=1||!manifest.get("policy").getAsString().equals("hg_city_architecture_3"))
                 throw new IllegalArgumentException("Unsupported original architecture library");
             var files=new LinkedHashMap<String,byte[]>();
             for(var value:manifest.getAsJsonArray("files")){

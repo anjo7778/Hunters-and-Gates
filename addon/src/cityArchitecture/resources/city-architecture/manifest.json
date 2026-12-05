@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "policy": "hg_city_architecture_2",
+  "policy": "hg_city_architecture_3",
   "provenance": "Original Hunters & Gates architecture; reproducible from tools/build_city_architecture.py. No donor schematic/artwork.",
   "acceptance": "Native generation, access, rendering and save/rejoin must be verified separately. No property/business/NPC owner is granted by this library.",
   "files": [
@@ -123,6 +123,36 @@
       "path": "Neighborhood/hg_arcade_terrace_homes_01.nbt.yml",
       "sha256": "93475e81c7c7d854c2961b0ab9f1203cfbd1adacf6386f5754d247f1923e5712",
       "size": 184
+    },
+    {
+      "path": "Lowrise/hg_market_lane_homes_01.nbt",
+      "sha256": "f8c6d191f25ac4b213e1f51ad20a7ac60bf46d84a6a09daf6a9e386375ec4c4a",
+      "size": 47916
+    },
+    {
+      "path": "Lowrise/hg_market_lane_homes_01.nbt.yml",
+      "sha256": "6f2f266403776d86a973655e7078e7515b4fdf51b466ac6f6a298a996cef7091",
+      "size": 230
+    },
+    {
+      "path": "Midrise/hg_market_lane_homes_01.nbt",
+      "sha256": "f8c6d191f25ac4b213e1f51ad20a7ac60bf46d84a6a09daf6a9e386375ec4c4a",
+      "size": 47916
+    },
+    {
+      "path": "Midrise/hg_market_lane_homes_01.nbt.yml",
+      "sha256": "6f2f266403776d86a973655e7078e7515b4fdf51b466ac6f6a298a996cef7091",
+      "size": 230
+    },
+    {
+      "path": "Neighborhood/hg_market_lane_homes_01.nbt",
+      "sha256": "f8c6d191f25ac4b213e1f51ad20a7ac60bf46d84a6a09daf6a9e386375ec4c4a",
+      "size": 47916
+    },
+    {
+      "path": "Neighborhood/hg_market_lane_homes_01.nbt.yml",
+      "sha256": "6f2f266403776d86a973655e7078e7515b4fdf51b466ac6f6a298a996cef7091",
+      "size": 230
     }
   ]
 }

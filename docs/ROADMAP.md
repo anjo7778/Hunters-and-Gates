@@ -1480,6 +1480,14 @@ request receive the narrow range exception. Unanswered terminal actions
 require a fresh authoritative read before another mutation; ordinary service
 admission, training cleanup and combined acceptance remain with their owners.
 
+The [garage terminal continuation](modern-city-overhaul/GARAGE_TERMINAL_SERVICES.md)
+displays original aircraft repair quotes and submits them to the quoted native
+transaction, with the registered personal or guild payer identified. Aircraft
+storage visibility follows the original native-body admission query. Expired
+vehicle rentals retain a restricted return control at their registered garage,
+and returning the original registration reopens the rental catalogue. Native
+owner authorization, cargo preservation and combined acceptance remain required.
+
 Civilian society must exist independently of Hunter society. Provide apartments,
 houses, hotels, employment, shops, restaurants, supermarkets, schools,
 universities, gyms, cinemas, parks, clinics, hospitals, government services and

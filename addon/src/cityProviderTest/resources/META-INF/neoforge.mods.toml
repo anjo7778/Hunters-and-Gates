@@ -9,7 +9,7 @@ description="Isolated furnished-city preview; not production/full-world acceptan
 [[dependencies.huntersgates_city_preview]]
 modId="cityworld"
 type="required"
-versionRange="[7.3.1],[7.3.1+hg.terrain.1]"
+versionRange="[7.3.1],[7.3.1+hg.terrain.1],[7.3.1+hg.civilization.2]"
 ordering="AFTER"
 side="BOTH"
 

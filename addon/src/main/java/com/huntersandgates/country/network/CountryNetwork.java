@@ -195,7 +195,7 @@ public final class CountryNetwork {
         long revision = nonnegative(buffer.readVarLong(), "revision");
         boolean healthy = buffer.readBoolean(), editable = buffer.readBoolean();
         CountryConfig config;
-        try { config = new CountryConfig(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(),buffer.readEnum(CountryConfig.SettlementLayout.class)); }
+        try { config = new CountryConfig(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(),readSettlementLayout(buffer)); }
         catch (IllegalArgumentException invalid) { throw new DecoderException("Invalid country configuration", invalid); }
         int count = count(buffer, 32);
         var ids = new HashSet<Integer>();
@@ -244,6 +244,11 @@ public final class CountryNetwork {
         int pending = nonnegative(buffer.readVarInt(), "pending work");
         return new Snapshot(revision, healthy, editable, config, List.copyOf(countries), List.copyOf(relations), player,
                 completed, pending, buffer.readUtf(2048));
+    }
+
+    private static CountryConfig.SettlementLayout readSettlementLayout(RegistryFriendlyByteBuf buffer) {
+        var values=CountryConfig.SettlementLayout.values();
+        return values[bounded(buffer.readVarInt(),0,values.length-1,"settlement layout")];
     }
 
     private static <T> T enumValue(RegistryFriendlyByteBuf buffer, T[] values) {

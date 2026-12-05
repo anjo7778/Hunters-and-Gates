@@ -92,6 +92,9 @@ class ConstructionEvidenceTests(unittest.TestCase):
         terrain['actual_save_reopen']=True;terrain['protected_hospital_jobs']=0
         for key in ['original_city_token','original_reference_token','original_protected_road_token']:terrain[key]=0
         self.verify(True,original)
+        terrain['samples'][0][1]+=1
+        with self.assertRaises(ValueError):self.verify(True,original)
+        terrain['samples'][0][1]-=1
         terrain['support_sha256']=terrain['reference_sha256']='9'*64
         with self.assertRaises(ValueError):self.verify(True,original)
 if __name__=='__main__':unittest.main()

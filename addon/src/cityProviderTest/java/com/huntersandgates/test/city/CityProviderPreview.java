@@ -365,6 +365,14 @@ public final class CityProviderPreview {
     }
     /** Optional transport-bearing types load only in the admitted full construction diagnostic. */
     private static final class ConstructionSpaceDiagnostics {
+        private static boolean wilderness(ServerLevel level,net.minecraft.world.level.ChunkPos chunk){
+            if(!(level.getChunkSource().getGenerator() instanceof me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator generator))return false;
+            if(generator.getContext(level).citySites.influencing(chunk.x,chunk.z)!=null)return false;
+            var roads=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElseThrow();
+            var facilities=com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).orElseThrow();
+            var rail=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow();
+            return !roads.reservesChunk(chunk.x,chunk.z)&&!facilities.reservesChunk(chunk.x,chunk.z)&&!rail.reservesChunk(chunk.x,chunk.z);
+        }
         private static Map<String,Object> observe(ServerLevel level,BlockPos center){
             var geometry=com.huntersandgates.worldgen.WorldCityServer.planFor(level).orElseThrow();
             var site=geometry.sites().stream().min(java.util.Comparator.comparingDouble(s->Math.hypot(s.centerX()-center.getX(),s.centerZ()-center.getZ()))).orElseThrow();
@@ -388,7 +396,7 @@ public final class CityProviderPreview {
         if(ruralStage==0){
             var level=player().serverLevel();
             operation=CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(level,level.getSharedSpawnPos(),
-                    lot->!lot.isRoad()&&lot.naturePercent()>.95,1536,6,60_000L));
+                    lot->!lot.isRoad()&&lot.naturePercent()>.95&&(!civilization||ConstructionSpaceDiagnostics.wilderness(level,lot.chunk())),1536,6,60_000L));
             ruralStage=1;phase("find actual native rural terrain");return;
         }
         if(!operation.isDone())return;
@@ -403,7 +411,9 @@ public final class CityProviderPreview {
     private void positionAtRural(List<LotInfo> candidates){
         var level=player().serverLevel();
         for(var lot:candidates){
-            var chunk=lot.chunk();level.getChunk(chunk.x,chunk.z);
+            var chunk=lot.chunk();
+            if(civilization&&!ConstructionSpaceDiagnostics.wilderness(level,chunk))throw new IllegalStateException("Rural sample entered an existing city/infrastructure reservation");
+            level.getChunk(chunk.x,chunk.z);
             int supported=0;var samples=new ArrayList<Map<String,Object>>();
             for(int dz:new int[]{2,6,10,14})for(int dx:new int[]{2,6,10,14}){
                 int x=chunk.getMinBlockX()+dx,z=chunk.getMinBlockZ()+dz;
@@ -416,7 +426,7 @@ public final class CityProviderPreview {
             if(supported<8)continue;
             int x=chunk.getMinBlockX()+8,z=chunk.getMinBlockZ()+8;
             int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
-            checks.add(Map.of("step","observed native geographic ground","chunk",List.of(chunk.x,chunk.z),"supported_columns",supported,"samples",samples));
+            checks.add(Map.of("step","observed native geographic ground","chunk",List.of(chunk.x,chunk.z),"supported_columns",supported,"samples",samples,"outside_city_and_infrastructure",civilization));
             setView(new Vec3(x+.5,Math.min(y+35,level.getMaxBuildHeight()-8),z+.5),new Vec3(x+48.5,y+8,z+48.5));
             return;
         }
@@ -506,17 +516,26 @@ public final class CityProviderPreview {
         }
         return result;
     }
+    private static int loadedRoof(ServerLevel level,int x,int z){
+        var chunk=level.getChunk(Math.floorDiv(x,16),Math.floorDiv(z,16));
+        if(chunk.getPersistedStatus()!=net.minecraft.world.level.chunk.status.ChunkStatus.FULL)
+            throw new IllegalStateException("Skyline roof sample must come from an actual FULL chunk");
+        int height=chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x&15,z&15)+1;
+        if(height<=level.getMinBuildHeight()||height>=level.getMaxBuildHeight())
+            throw new IllegalStateException("Observed skyline roof sample has no bounded actual support");
+        return height;
+    }
     private void positionDowntown(LotInfo road){
         var ground=clearRoadPositions(road).stream().min(java.util.Comparator.comparingDouble(at->at.distanceToSqr(Vec3.atCenterOf(road.chunk().getMiddleBlockPosition(road.streetLevel()))))).orElseThrow(()->new IllegalStateException("No real clear Roads column for downtown"));
         if(civilization){
             var level=player().serverLevel();
             double x=ground.x-64,z=ground.z-64;
-            int roof=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,net.minecraft.util.Mth.floor(x),net.minecraft.util.Mth.floor(z));
+            int roof=loadedRoof(level,net.minecraft.util.Mth.floor(x),net.minecraft.util.Mth.floor(z));
             int skylineRoof=roof;
             for(int dz=-32;dz<=32;dz+=16)for(int dx=-32;dx<=32;dx+=16)
-                skylineRoof=Math.max(skylineRoof,level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,city.getX()+dx,city.getZ()+dz));
+                skylineRoof=Math.max(skylineRoof,loadedRoof(level,city.getX()+dx,city.getZ()+dz));
             double y=Math.min(level.getMaxBuildHeight()-8,Math.max(ground.y+96,skylineRoof+32));
-            checks.add(Map.of("step","observed native skyline camera clearance","pavement_y",ground.y,"camera_column_roof_y",roof,"max_observed_city_roof_y",skylineRoof,"roof_columns",25,"camera_y",y));
+            checks.add(Map.of("step","observed native skyline camera clearance","pavement_y",ground.y,"camera_column_roof_y",roof,"max_observed_city_roof_y",skylineRoof,"roof_columns",25,"all_roof_columns_full",true,"camera_y",y));
             setView(new Vec3(x,y,z),new Vec3(city.getX()+.5,ground.y+24,city.getZ()+.5));
             return;
         }

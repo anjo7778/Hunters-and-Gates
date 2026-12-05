@@ -28,7 +28,8 @@ final class NativeTellusTerrainPair implements AutoCloseable {
     private boolean closed;
     private static void require(boolean ok,String text){if(!ok)throw new IllegalStateException(text);}
     private NativeTellusTerrainPair(ServerLevel city,ServerLevel reference,EarthChunkGenerator cityOwner,
-            EarthChunkGenerator referenceOwner,ChunkPos natural,ChunkPos road,boolean reopen){
+            EarthChunkGenerator referenceOwner,ChunkPos natural,ChunkPos road,com.google.gson.JsonObject previous){
+        boolean reopen=previous!=null;
         this.city=city;this.reference=reference;this.cityOwner=cityOwner;this.referenceOwner=referenceOwner;
         this.cityState=(NativeTellusRefinementStateAccess)(Object)cityOwner;this.referenceState=(NativeTellusRefinementStateAccess)(Object)referenceOwner;
         this.natural=natural;this.road=road;
@@ -46,8 +47,17 @@ final class NativeTellusTerrainPair implements AutoCloseable {
             require(cityState.hg$nativeRefinementPending(natural)&&referenceState.hg$nativeRefinementPending(natural)
                     &&cityState.hg$nativeRefinementPending(road),"All three observed chunks need genuine native queued jobs before any server callback");
         }
-        // Same exact native base column, not a height query over unloaded chunks or a decoration-dependent treetop.
-        for(int z=2;z<16;z+=4)for(int x=2;x<16;x+=4){
+        // Reopen compares the immutable actually observed positions. Re-querying raw terrain
+        // heights can select other blocks after asynchronous native input caches settle.
+        if(reopen){
+            for(var row:terrainCheck(previous).getAsJsonArray("samples")){
+                var at=row.getAsJsonArray();require(at.size()==3,"Invalid original native sample coordinate");
+                var pos=new BlockPos(at.get(0).getAsInt(),at.get(1).getAsInt(),at.get(2).getAsInt());
+                require(new ChunkPos(pos).equals(natural)&&pos.getY()>=city.getMinBuildHeight()+2&&pos.getY()<city.getMaxBuildHeight()-1,
+                        "Original native sample must remain in the same FULL chunk and build bounds");samples.add(pos);
+            }
+            require(samples.size()==16&&new HashSet<>(samples).size()==16,"Original actual native sample set is incomplete");
+        }else for(int z=2;z<16;z+=4)for(int x=2;x<16;x+=4){
             int worldX=natural.getMinBlockX()+x,worldZ=natural.getMinBlockZ()+z;
             int y=referenceOwner.getBaseHeight(worldX,worldZ,Heightmap.Types.OCEAN_FLOOR_WG,reference,reference.getChunkSource().randomState())-1;
             require(y>=reference.getMinBuildHeight()+2&&y<reference.getMaxBuildHeight()-1,"Native reference support column outside supported build bounds");
@@ -83,7 +93,7 @@ final class NativeTellusTerrainPair implements AutoCloseable {
             }
         }
         require(natural!=null,"No actual unreserved native wilderness chunk within the bounded survey");
-        return new NativeTellusTerrainPair(city,reference,cityOwner,original,natural,new ChunkPos(actualRoad),previous!=null);
+        return new NativeTellusTerrainPair(city,reference,cityOwner,original,natural,new ChunkPos(actualRoad),previous);
     }
     private static long token(NativeTellusRefinementStateAccess owner,ChunkPos pos){
         Long value=owner.hg$nativeRefinementStamps().get(pos.toLong());
@@ -110,7 +120,7 @@ final class NativeTellusTerrainPair implements AutoCloseable {
         var cityTicks=NativeTellusDeferredObservation.snapshot(city);var referenceTicks=NativeTellusDeferredObservation.snapshot(reference);
         for(var sample:List.of(cityTicks,referenceTicks))require((int)sample.get("calls")>=2&&(int)sample.get("duplicates")==0
                 &&(int)sample.get("wrong_owner")==0,"The original native terrain callback must run with its exact owner at most once per real server tick");
-        if(previous!=null){var old=terrainCheck(previous);require(old.get("support_sha256").getAsString().equals(actual),"Actual refined support blocks changed across native save/new-server reopen");}
+        if(previous!=null){var old=terrainCheck(previous);require(old.get("support_sha256").getAsString().equals(actual),"Actual refined support blocks changed at the original positions across native save/new-server reopen: "+actual+" versus "+old.get("support_sha256").getAsString());}
         var out=new LinkedHashMap<String,Object>();out.put("name","original_native_deferred_terrain_completed_and_owned_blocks_preserved");
         out.put("profile","supported_native_deferred_stress_only");out.put("policy",CityWorldTellusLifecycle.POLICY);
         out.put("chunk",List.of(natural.x,natural.z));out.put("road_chunk",List.of(road.x,road.z));

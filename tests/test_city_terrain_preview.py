@@ -62,7 +62,10 @@ class TerrainPreviewContractTest(unittest.TestCase):
         data = self.evidence()
         data["civilization_mode"] = "native_construction_2"
         data["checks"][0].update(codec="cityworld:hg_civilization", provider_version="7.3.1+hg.civilization.2/adapter-2")
+        data["checks"][1].update(outside_city_and_infrastructure=True,chunk=[0,0])
         data["checks"].extend([
+            {"step":"observed native skyline camera clearance","all_roof_columns_full":True,"roof_columns":25,
+             "camera_column_roof_y":72,"max_observed_city_roof_y":180,"camera_y":212},
             {"step": "applied actual native creation controls", "preset": "huntersgates:modern_civilization",
              "countries": 4, "physical_cities": True, "city_toggle_editable": False},
             {"step": "native creation handoff reached saved authoritative owners", "countries": 4,
@@ -88,6 +91,17 @@ class TerrainPreviewContractTest(unittest.TestCase):
         data["checks"].pop()
         with self.assertRaisesRegex(ValueError, "Missing/duplicate"):
             verifier.verify_creation(data)
+
+    def test_construction_countryside_cannot_be_reserved_or_use_another_chunk(self):
+        for key,value in [('outside_city_and_infrastructure',False),('chunk',[1,1])]:
+            data=self.construction();data['checks'][1][key]=value
+            with self.assertRaisesRegex(ValueError,'countryside'):verifier.verify_terrain(data)
+    def test_construction_roof_survey_cannot_use_unloaded_columns_or_crop_towers(self):
+        for key,value in [('all_roof_columns_full',False),('roof_columns',0),('camera_column_roof_y',-64),('camera_y',190)]:
+            data=self.construction();roof=next(x for x in data['checks'] if x['step']=='observed native skyline camera clearance');roof[key]=value
+            with self.assertRaisesRegex(ValueError,'skyline'):verifier.verify_creation(data)
+        data=self.construction();data['checks']=[x for x in data['checks'] if x['step']!='observed native skyline camera clearance']
+        with self.assertRaisesRegex(ValueError,'roof'):verifier.verify_creation(data)
 
     def test_preview_profile_cannot_silently_fall_back(self):
         for mode, terrain in (("unknown", "tellus"), ("native_construction_2", "vanilla")):

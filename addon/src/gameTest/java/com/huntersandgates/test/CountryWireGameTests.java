@@ -75,7 +75,7 @@ public final class CountryWireGameTests {
         try {
             count.writeVarLong(0); count.writeBoolean(true); count.writeBoolean(false);
             count.writeVarInt(8); count.writeVarInt(4096); count.writeVarInt(3);
-            count.writeVarInt(468000); count.writeVarInt(-148000); count.writeVarInt(33);
+            count.writeVarInt(468000); count.writeVarInt(-148000); count.writeEnum(CountryConfig.SettlementLayout.LEGACY); count.writeVarInt(33);
             expectFailure(helper, () -> CountryNetwork.readSnapshot(count), "Excess country counts fail before record allocation");
         } finally { count.release(); }
         var enumBuffer = buffer(helper);
@@ -89,6 +89,31 @@ public final class CountryWireGameTests {
             revision.writeVarLong(5); revision.writeVarLong(-1);
             expectFailure(helper, () -> CountryNetwork.Migrate.CODEC.decode(revision), "Negative policy revisions are not valid migration requests");
         } finally { revision.release(); }
+        helper.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=40)
+    public static void countrySnapshotLayoutRoundTripsAndRejectsInvalidVarIntOrdinals(GameTestHelper helper) {
+        for(var layout:CountryConfig.SettlementLayout.values()){
+            var config=new CountryConfig(8,4096,3,468000,-148000,layout);
+            var snapshot=new Snapshot(0,false,false,config,List.of(),List.of(),null,-1,0,"Native layout codec probe.");
+            var encoded=buffer(helper);
+            try {
+                CountryNetwork.writeSnapshot(encoded,snapshot);
+                helper.assertTrue(snapshot.equals(CountryNetwork.readSnapshot(encoded))&&encoded.readableBytes()==0,
+                        "Every supported settlement layout must survive the actual native payload codec");
+            }finally{encoded.release();}
+        }
+        for(int ordinal:new int[]{-1,CountryConfig.SettlementLayout.values().length,Integer.MAX_VALUE}){
+            var invalid=buffer(helper);
+            try {
+                invalid.writeVarLong(0);invalid.writeBoolean(false);invalid.writeBoolean(false);
+                invalid.writeVarInt(8);invalid.writeVarInt(4096);invalid.writeVarInt(3);
+                invalid.writeVarInt(468000);invalid.writeVarInt(-148000);invalid.writeVarInt(ordinal);
+                expectFailure(helper,()->CountryNetwork.readSnapshot(invalid),"Invalid layout VarInt is rejected before allocating country records");
+                helper.assertTrue(invalid.readableBytes()==0,"The rejected layout consumes its complete native VarInt field");
+            }finally{invalid.release();}
+        }
         helper.succeed();
     }
 

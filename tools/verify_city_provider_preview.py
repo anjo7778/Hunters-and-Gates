@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from verify_city_smoke import png_measurements
@@ -45,6 +46,13 @@ def verify_terrain(result):
     if (type(rural.get("supported_columns")) is not int or not 8 <= rural["supported_columns"] <= 16
             or not isinstance(rural.get("samples"), list) or len(rural["samples"]) != 16):
         raise ValueError("Missing actual supported rural columns")
+    if construction:
+        chunk=rural.get("chunk")
+        if (rural.get("outside_city_and_infrastructure") is not True or not isinstance(chunk,list) or len(chunk)!=2
+                or any(type(v) is not int or abs(v)>125000 for v in chunk)):
+            raise ValueError("Native countryside must be outside existing city/infrastructure reservations")
+        if any([p.get("x",0)//16,p.get("z",0)//16]!=chunk for p in rural["samples"]):
+            raise ValueError("Native countryside sample does not belong to its actual FULL chunk")
     for sample in rural["samples"]:
         if (any(type(sample.get(key)) is not int for key in ("x", "y", "z"))
                 or not -64 <= sample["y"] <= 320 or not isinstance(sample.get("block"), str)
@@ -67,6 +75,16 @@ def verify_creation(result):
             or s.get("infrastructure") is not True or s.get("settlement_layout") != "CITIES"
             or s.get("capital_radius") != 512 or s.get("regional_radius") != 320):
         raise ValueError("Selected native creation settings disagree with the saved authoritative world")
+    roofs=[x for x in checks if x.get("step")=="observed native skyline camera clearance"]
+    if len(roofs)!=1:
+        raise ValueError("Missing/duplicate actual FULL-chunk skyline roof survey")
+    roof=roofs[0]
+    if (roof.get("all_roof_columns_full") is not True or type(roof.get("roof_columns")) is not int or roof['roof_columns']!=25
+            or any(type(roof.get(k)) is not int or not -64<roof[k]<320 for k in ['camera_column_roof_y','max_observed_city_roof_y'])
+            or roof['max_observed_city_roof_y']<roof['camera_column_roof_y']
+            or type(roof.get('camera_y')) not in (int,float) or not math.isfinite(roof['camera_y'])
+            or not roof['max_observed_city_roof_y']+16<=roof['camera_y']<=312):
+        raise ValueError("Native skyline camera must clear actual loaded roof columns")
 
 
 def verify_native_city_frame(frame):

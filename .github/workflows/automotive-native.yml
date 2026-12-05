@@ -46,7 +46,7 @@ jobs:
         run: >-
           ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
           -PautomotiveRuntime=${{ matrix.cohort }}
-          '-PgameTestFilter=actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats|nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill|nativeModernFleetAcceleratesTurnsBothWaysAndBrakes|nativeSedanFitsProductionCornersForBothTrafficSides|nativeBusFitsProductionCornersForBothTrafficSides|nativeVanFitsProductionCornersForBothTrafficSides|nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle|nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds|publicBusProcurementConsumesOneOriginalAndFiniteCityFunds|nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses|actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload|fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints|countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput'
+          '-PgameTestFilter=actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats|nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill|nativeModernFleetAcceleratesTurnsBothWaysAndBrakes|nativePrivateCarFitsProductionCornersForBothTrafficSides|nativeBusFitsProductionCornersForBothTrafficSides|nativeVanFitsProductionCornersForBothTrafficSides|nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle|nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds|publicBusProcurementConsumesOneOriginalAndFiniteCityFunds|nativePublicBusCompletesPaidRoundTripWithItsOriginalPassengerAndCustody|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses|actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload|fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints|countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput'
           :runGameTestServer
       - name: Require actual passing cases and cohort discovery
         shell: python
@@ -76,7 +76,7 @@ jobs:
               'nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats',
               'nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill',
               'nativeModernFleetAcceleratesTurnsBothWaysAndBrakes',
-              'nativeSedanFitsProductionCornersForBothTrafficSides',
+              'nativePrivateCarFitsProductionCornersForBothTrafficSides',
               'nativeBusFitsProductionCornersForBothTrafficSides',
               'nativeVanFitsProductionCornersForBothTrafficSides',
               'nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle',
@@ -93,8 +93,8 @@ jobs:
                       or report['vehicle_variant_count'] < 1 or report.get('cohort_isolation_verified') is not True):
                   raise RuntimeError('Native registry receipt does not describe this exact source/cohort.')
               for filename in ('mts-native-handling.json', 'mts-native-fleet-handling.json',
-                      'mts-native-corners-hyundai_grandeur_gn7.json', 'mts-native-corners-hyundai_new_county.json',
-                      'mts-native-corners-hyundai_grand_starex_cargo.json', 'mts-native-road-roundtrip.json'):
+                      'mts-native-corners-kia_ray.json', 'mts-native-corners-hyundai_new_county.json',
+                      'mts-native-corners-trin_econobox_van_paneled_root.json', 'mts-native-road-roundtrip.json'):
                   json.loads((folder / filename).read_text())
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

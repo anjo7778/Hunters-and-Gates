@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "engine": {
+    "filename": "Immersive-Vehicles-1.21.1-24.0.0.jar",
+    "size": 6131756,
+    "sha256": "1d2f7512604636265703b29fdf13d7f8ef2323694b6435f4392973da6e78d251"
+  },
+  "pack": {
+    "filename": "blueseoul_narae_v6.0_1.21.1.jar",
+    "sha256": "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0"
+  },
+  "inspection": "Exact pinned native bytecode plus packaged JSON, no overridden definitions",
+  "definitions": {
+    "hyundai_f_engine": {
+      "source": "assets/blue_seoul_vehicles/jsondefs/parts/engines/cars/hyundai_f_engine.json",
+      "type": "normal",
+      "fuel_type": "diesel",
+      "fuel_consumption": 6.5,
+      "supercharger_fuel_consumption": -6.2,
+      "native_total": 0.2999999999999998
+    },
+    "hyundai_kappa_engine": {
+      "source": "assets/blue_seoul_vehicles/jsondefs/parts/engines/cars/hyundai_kappa_engine.json",
+      "type": "normal",
+      "fuel_type": "gasoline",
+      "fuel_consumption": 2.0,
+      "supercharger_fuel_consumption": -1.0,
+      "native_total": 1.0
+    },
+    "hyundai_lambda_engine": {
+      "source": "assets/blue_seoul_vehicles/jsondefs/parts/engines/cars/hyundai_lambda_engine.json",
+      "type": "normal",
+      "fuel_type": "gasoline",
+      "fuel_consumption": 2.0,
+      "supercharger_fuel_consumption": -3.0,
+      "native_total": -1.0
+    },
+    "hyundai_theta2_engine": {
+      "source": "assets/blue_seoul_vehicles/jsondefs/parts/engines/cars/hyundai_theta2_engine.json",
+      "type": "normal",
+      "fuel_type": "gasoline",
+      "fuel_consumption": 2.0,
+      "supercharger_fuel_consumption": -3.0,
+      "native_total": -1.0
+    }
+  },
+  "get_total_fuel_consumption_bytecode": "public double getTotalFuelConsumption();\n    Code:\n       0: aload_0\n       1: getfield      #358                // Field fuelConsumptionVar:Lminecrafttransportsimulator/baseclasses/ComputedVariable;\n       4: getfield      #408                // Field minecrafttransportsimulator/baseclasses/ComputedVariable.currentValue:D\n       7: aload_0\n       8: getfield      #370                // Field superchargerFuelConsumptionVar:Lminecrafttransportsimulator/baseclasses/ComputedVariable;\n      11: getfield      #408                // Field minecrafttransportsimulator/baseclasses/ComputedVariable.currentValue:D\n      14: dadd\n      15: dreturn",
+  "drain_bytecode": "public double drain(java.lang.String, java.lang.String, double, boolean);\n    Code:\n       0: aload_0\n       1: getfield      #39                 // Field currentFluid:Ljava/lang/String;\n       4: invokevirtual #88                 // Method java/lang/String.isEmpty:()Z\n       7: ifne          128\n      10: aload_0\n      11: getfield      #39                 // Field currentFluid:Ljava/lang/String;\n      14: aload_1\n      15: invokevirtual #92                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z\n      18: ifeq          41\n      21: aload_0\n      22: getfield      #42                 // Field currentFluidMod:Ljava/lang/String;\n      25: aload_2\n      26: invokevirtual #92                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z\n      29: ifne          48\n      32: aload_2\n      33: ldc           #17                 // String wildcard\n      35: invokevirtual #92                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z\n      38: ifne          48\n      41: aload_1\n      42: invokevirtual #88                 // Method java/lang/String.isEmpty:()Z\n      45: ifeq          128\n      48: dload_3\n      49: aload_0\n      50: getfield      #49                 // Field fluidLevel:D\n      53: dcmpl\n      54: iflt          62\n      57: aload_0\n      58: getfield      #49                 // Field fluidLevel:D\n      61: dstore_3\n      62: iload         5\n      64: ifeq          126\n      67: aload_0\n      68: getfield      #96                 // Field world:Lminecrafttransportsimulator/mcinterface/AWrapperWorld;\n      71: invokevirtual #99                 // Method minecrafttransportsimulator/mcinterface/AWrapperWorld.isClient:()Z\n      74: ifne          95\n      77: getstatic     #105                // Field minecrafttransportsimulator/mcinterface/InterfaceManager.packetInterface:Lminecrafttransportsimulator/mcinterface/IInterfacePacket;\n      80: new           #107                // class minecrafttransportsimulator/packets/instances/PacketFluidTankChange\n      83: dup\n      84: aload_0\n      85: dload_3\n      86: dneg\n      87: invokespecial #110                // Method minecrafttransportsimulator/packets/instances/PacketFluidTankChange.\"<init>\":(Lminecrafttransportsimulator/entities/instances/EntityFluidTank;D)V\n      90: invokeinterface #116,  2          // InterfaceMethod minecrafttransportsimulator/mcinterface/IInterfacePacket.sendToAllClients:(Lminecrafttransportsimulator/packets/components/APacketBase;)V\n      95: aload_0\n      96: dup\n      97: getfield      #49                 // Field fluidLevel:D\n     100: dload_3\n     101: dsub\n     102: putfield      #49                 // Field fluidLevel:D\n     105: aload_0\n     106: getfield      #49                 // Field fluidLevel:D\n     109: dconst_0\n     110: dcmpl\n     111: ifne          126\n     114: aload_0\n     115: ldc           #53                 // String\n     117: putfield      #39                 // Field currentFluid:Ljava/lang/String;\n     120: aload_0\n     121: ldc           #53                 // String\n     123: putfield      #42                 // Field currentFluidMod:Ljava/lang/String;\n     126: dload_3\n     127: dreturn\n     128: dconst_0\n     129: dreturn\n\n  public double drain(double, boolean);\n    Code:\n       0: aload_0\n       1: aload_0\n       2: getfield      #39                 // Field currentFluid:Ljava/lang/String;\n       5: aload_0\n       6: getfield      #42                 // Field currentFluidMod:Ljava/lang/String;\n       9: dload_1\n      10: iload_3\n      11: invokevirtual #126                // Method drain:(Ljava/lang/String;Ljava/lang/String;DZ)D\n      14: dreturn",
+  "running_engine_update_excerpt": "    2283: aload_0\n    2284: dup\n    2285: getfield      #656                // Field fuelFlow:D\n    2288: aload_0\n    2289: getfield      #416                // Field vehicleOn:Lminecrafttransportsimulator/entities/instances/EntityVehicleF_Physics;\n    2292: getfield      #430                // Field minecrafttransportsimulator/entities/instances/EntityVehicleF_Physics.fuelTank:Lminecrafttransportsimulator/entities/instances/EntityFluidTank;\n    2295: aload_0\n    2296: invokevirtual #867                // Method getTotalFuelConsumption:()D\n    2299: getstatic     #463                // Field minecrafttransportsimulator/systems/ConfigSystem.settings:Lminecrafttransportsimulator/jsondefs/JSONConfigSettings;\n    2302: getfield      #604                // Field minecrafttransportsimulator/jsondefs/JSONConfigSettings.general:Lminecrafttransportsimulator/jsondefs/JSONConfigSettings$ConfigGeneral;\n    2305: getfield      #870                // Field minecrafttransportsimulator/jsondefs/JSONConfigSettings$ConfigGeneral.fuelUsageFactor:Lminecrafttransportsimulator/jsondefs/JSONConfigEntry;\n    2308: getfield      #614                // Field minecrafttransportsimulator/jsondefs/JSONConfigEntry.value:Ljava/lang/Object;\n    2311: checkcast     #170                // class java/lang/Double\n    2314: invokevirtual #618                // Method java/lang/Double.doubleValue:()D\n    2317: dmul\n    2318: aload_1\n    2319: invokevirtual #618                // Method java/lang/Double.doubleValue:()D\n    2322: ddiv\n    2323: aload_0\n    2324: getfield      #220                // Field rpm:D\n    2327: dmul\n    2328: aload_0\n    2329: getfield      #322                // Field maxRPMVar:Lminecrafttransportsimulator/baseclasses/ComputedVariable;\n    2332: getfield      #408                // Field minecrafttransportsimulator/baseclasses/ComputedVariable.currentValue:D\n    2335: ddiv\n    2336: aload_0\n    2337: getfield      #675                // Field world:Lminecrafttransportsimulator/mcinterface/AWrapperWorld;\n    2340: invokevirtual #680                // Method minecrafttransportsimulator/mcinterface/AWrapperWorld.isClient:()Z\n    2343: ifne          2350\n    2346: iconst_1\n    2347: goto          2351\n    2350: iconst_0\n    2351: invokevirtual #874                // Method minecrafttransportsimulator/entities/instances/EntityFluidTank.drain:(DZ)D\n    2354: dadd\n    2355: putfield      #656                // Field fuelFlow:D",
+  "interpretation": {
+    "normal_engine": "Native update drains getTotalFuelConsumption * positive config multiplier / fuel potency * rpm / maxRPM. A negative native total passes unchanged into tank.drain.",
+    "tank": "drain subtracts its signed amount without a non-negative clamp, so a negative drain adds fuel.",
+    "stock_profiles": "Grandeur Lambda and Starex Theta II stock totals are -1; New County F stock total is positive ~0.3. Native part replacement, if supported, must consume an actual supplied original part and receive separate handling qualification."
+  },
+  "runtime_observation": {
+    "run": "automotive-native-final-all-run5",
+    "assertion": "Native motion consumes the original item's finite publisher-supplied fuel",
+    "status": "failed after physical flat turns, braking, slab ascent/descent and final ground contact; old failure lacked model/fuel diagnostics, so before/after quantities are not asserted here"
+  },
+  "production_mutation": "None: this evidence does not patch the upstream formula, replace supplied parts, or grant fuel.",
+  "corroborating_actual_native_saves": [
+    {
+      "run": "automotive-native-final-all-run3",
+      "model": "hyundai_grandeur_gn7",
+      "artifact": "mts-native-corners-hyundai_grandeur_gn7-before.snbt",
+      "artifact_sha256": "570d73a965670e736edac74a4ee515e0802e9d19bc5fc5638aa87533a0cd9357",
+      "original_factory_fuel": 3500,
+      "observed_after_physical_corners": 3603.5886808005407,
+      "difference": 103.58868080054071
+    },
+    {
+      "run": "automotive-native-final-all-run3",
+      "model": "hyundai_grand_starex_cargo",
+      "artifact": "mts-native-corners-hyundai_grand_starex_cargo-before.snbt",
+      "artifact_sha256": "dda9de2342a4f1cb4e6c34c8ff6590162d522cc1d177cd799cbc2368e5d31c9f",
+      "original_factory_fuel": 3500,
+      "observed_after_physical_corners": 3603.7751805045687,
+      "difference": 103.77518050456865
+    },
+    {
+      "run": "automotive-native-final-all-run3",
+      "model": "hyundai_new_county",
+      "artifact": "mts-native-corners-hyundai_new_county-before.snbt",
+      "artifact_sha256": "8afdd6903371d8b66c23b6e92d9ebae79f19159454ac0f44ab69bafed9ef904a",
+      "original_factory_fuel": 7500,
+      "observed_after_physical_corners": 7413.335802271702,
+      "difference": -86.66419772829795
+    }
+  ],
+  "eligibility": "Autonomous qualification now rejects non-normal, non-finite, zero or negative native fuel-consumption totals and unreviewed fuel-coefficient modifiers. It does not alter publisher definitions or supplied original parts."
+}

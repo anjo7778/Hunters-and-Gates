@@ -282,7 +282,7 @@ public final class MtsRoadBackend implements RoadVehicleBackend<BuilderEntityExi
                     requireImportedParts(staged.original.data(), actual);
                     if (!sameCustody(staged.original.data().getCompound("fuelTank"), actual.getCompound("fuelTank")))
                         throw new IllegalStateException("Native original import changed stored fuel");
-                } else if (!MtsVehicleItems.loadoutReady(modelId(body), actual)) {
+                } else if (!MtsVehicleItems.factoryLoadoutIntact(modelId(body), actual)) {
                     throw new IllegalStateException("Native original factory loadout did not assemble completely");
                 }
                 if (body.getPersistentData().getBoolean(AUTO_TAG) && !MtsVehicleItems.autonomousReady(modelId(body), actual))

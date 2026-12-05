@@ -3,6 +3,7 @@ package com.huntersandgates.test;
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
+import com.huntersandgates.city.infrastructure.ModernGenerationQuarantine;
 import com.huntersandgates.city.infrastructure.ModernWorldServer;
 import com.huntersandgates.country.CountryModel.RoadPolicy;
 import com.huntersandgates.country.CountryModel.SupplyRegion;
@@ -411,10 +412,12 @@ public final class NativeMtsAcquisitionGameTests {
         try {
             h.assertTrue(BACKEND.publish(seed), "The disposable native original van publishes with its real factory loadout");
             var nativeBody = MtsRoadBackend.nativeVehicle(seed);
-            AItemPack<?> box = PackParser.getItem(RoadVehicleCatalog.PACK, "box", "");
-            h.assertTrue(box != null, "The exact content pack contains its real cargo box");
-            nativeBody.addPartFromStack(box.getNewStack(null), null, 11, false, true);
+            AItemPack<?> box = PackParser.getItem("iv_tpp", "trin_crate1", "");
+            h.assertTrue(box != null, "The exact Trin Parts pack contains its real metal cargo crate");
+            nativeBody.addPartFromStack(box.getNewStack(null), null, 19, false, true);
             var storage = storage(seed);
+            h.assertTrue(storage.inventory.getSize() == 27,
+                    "The original van accepts its actual metal crate in native cargo slot 19");
             storage.inventory.setStack(InterfaceManager.coreInterface.getStackForProperties("minecraft:diamond", 0, 7), 0);
             fuel = nativeBody.fuelTank.getFluidLevel();
             original = MtsVehicleItems.copyNativeStack(nativeBody.getStack());
@@ -471,7 +474,7 @@ public final class NativeMtsAcquisitionGameTests {
         var state = TransportService.state(f.city.level.getServer());
         h.assertTrue(RoadTrafficServer.store(f.owner.player, id).ok(), "The empty original cargo box remains installed in stored custody");
         f.atDealer(f.owner.player);
-        h.assertTrue(MtsVehicleItems.snapshotCargoSlots(TagParser.parseTag(state.vehicle(id).nativeData())) == 9
+        h.assertTrue(MtsVehicleItems.snapshotCargoSlots(TagParser.parseTag(state.vehicle(id).nativeData())) == 27
                         && VehicleOwnershipService.buybackQuote(f.owner.player, f.dealer.id(), id) > 0,
                 "Installed empty cargo capacity remains saleable; it is distinct from nonempty native cargo");
     }
@@ -523,6 +526,10 @@ public final class NativeMtsAcquisitionGameTests {
         Fixture(GameTestHelper helper) throws Exception {
             city = new NativeSocietyCityLifeGameTests.Fixture(helper, true,
                     FacilityKind.DEALERSHIP, FacilityKind.PARKING, FacilityKind.BUS_TERMINAL);
+            // The phone uses real modern-world admission below. Its native
+            // asynchronous chunk workers must keep the same initialized
+            // failure boundary as an actual modern-world activation.
+            ModernGenerationQuarantine.initialize(city.level);
             city.state.density(0);
             owner = TestHunters.unawakened(helper); buyer = TestHunters.unawakened(helper);
             city.registerPlayer(owner.player); city.registerPlayer(buyer.player);

@@ -113,7 +113,7 @@ public final class NativeVehicleAcquisition {
         ItemStack source = player.getOffhandItem();
         String model = model(source);
         var entry = RoadVehicleCatalog.nativeEntry(model);
-        if (entry == null || !MtsVehicleItems.exactRuntime()) return fail("The original vehicle requires its exact supported native content pack.");
+        if (entry == null || !MtsVehicleItems.exactRuntime(model)) return fail("The original vehicle requires its exact supported native content and parts packs.");
         var state = TransportService.state(player.server);
         var storage = InfrastructureServer.facility(player.serverLevel(), garage).orElseThrow();
         UUID id = UUID.randomUUID();

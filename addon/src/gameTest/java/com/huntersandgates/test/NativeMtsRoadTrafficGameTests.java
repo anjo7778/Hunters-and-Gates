@@ -107,7 +107,7 @@ public final class NativeMtsRoadTrafficGameTests {
         Vec3 previous;
         double travelled, maximumLegProgress, startingFuel, previousFuel;
         double wallet;
-        long revenue;
+        long publicFunds, publicBalanceStart, revenueStart;
         int ticks, leg, legStarted, samples;
         boolean acquired, finished;
         String failure = "";
@@ -164,15 +164,19 @@ public final class NativeMtsRoadTrafficGameTests {
                     "The arrival snapshot retains the original native UUID, parts, tank and qualified loadout: "
                             + MtsVehicleItems.loadoutIssue(stored.model(), saved));
             helper.assertTrue(fuel > 0 && fuel < previousFuel, "Physical service consumes finite original fuel without a parking refill");
-            helper.assertTrue(state.revenue(0) == revenue + (leg + 1) * fixture.routes.getFirst().fare()
-                            && fixture.rider.state().golds == wallet - (leg + 1) * fixture.routes.getFirst().fare(),
-                    "Each completed real leg settles its one original paid fare exactly once");
+            // Ordinary service ticks transfer earned transport revenue into
+            // the public treasury. Both accounts own the same finite fare.
+            long earned = (leg + 1) * fixture.routes.getFirst().fare();
+            helper.assertTrue(fixture.city.state.publicBalance(0) + state.revenue(0) == publicFunds + earned
+                            && fixture.rider.state().golds == wallet - earned && ticket.refundable() == 0,
+                    "Each completed real leg settles its one original paid fare exactly once: " + accounting());
             helper.assertFalse(RoadTrafficServer.board(fixture.rider.player, state, ticket).ok(),
                     "A completed ticket cannot republish or board its stored original");
             helper.assertTrue(state.vehicles().size() == 1 && state.vehicle(registration).nativeData().equals(stored.nativeData()),
                     "Completed-ticket replay preserves original custody");
             arrivals.add(Map.of("leg", leg, "ticks", ticks - legStarted, "distance", travelled,
-                    "progress", maximumLegProgress, "fuel", fuel, "stored_at", stored.garage(), "odometer", stored.odometer()));
+                    "progress", maximumLegProgress, "fuel", fuel, "stored_at", stored.garage(), "odometer", stored.odometer(),
+                    "accounting", accounting()));
             previousFuel = fuel;
             helper.assertTrue(fixture.level.getEntitiesOfClass(ItemEntity.class, fixture.scene).isEmpty(),
                     "No original, component or cargo item drops during departure or arrival custody");
@@ -198,7 +202,9 @@ public final class NativeMtsRoadTrafficGameTests {
                     "Finite public funds acquire restartable original custody before any world body exists");
             helper.assertFalse(NativeVehicleAcquisition.supplyFleet(fixture.rider.player, fixture.stops.getFirst().id(), quote).ok(),
                     "The consumed original cannot be supplied twice");
-            wallet = fixture.rider.state().golds; revenue = state.revenue(0); acquired = true;
+            wallet = fixture.rider.state().golds;
+            publicBalanceStart = fixture.city.state.publicBalance(0); revenueStart = state.revenue(0);
+            publicFunds = publicBalanceStart + revenueStart; acquired = true;
         }
 
         void bookAndBoard() {
@@ -238,7 +244,19 @@ public final class NativeMtsRoadTrafficGameTests {
         void record() {
             if (++samples > 400) return;
             observations.add(Map.of("tick", ticks, "leg", leg, "travelled", travelled,
-                    "native", RoadTrafficServer.diagnostics(fixture.level, registration)));
+                    "native", RoadTrafficServer.diagnostics(fixture.level, registration), "accounting", accounting()));
+        }
+        Map<String, Object> accounting() {
+            var state = TransportService.state(fixture.level.getServer());
+            var ticket = trip == null ? null : state.trip(trip);
+            var result = new LinkedHashMap<String, Object>();
+            result.put("public_balance", fixture.city.state.publicBalance(0));
+            result.put("transport_revenue_buffer", state.revenue(0));
+            result.put("combined_public_funds", fixture.city.state.publicBalance(0) + state.revenue(0));
+            result.put("rider_gold", fixture.rider.state().golds);
+            result.put("ticket_refundable", ticket == null ? null : ticket.refundable());
+            result.put("ticket_status", ticket == null ? null : ticket.status());
+            return result;
         }
         String describe() {
             return "leg=" + leg + ", registration=" + registration + ", progress=" + maximumLegProgress
@@ -256,6 +274,9 @@ public final class NativeMtsRoadTrafficGameTests {
                 report.put("native_key", RoadVehicleCatalog.BUS.nativeKey()); report.put("registration", registration);
                 report.put("body_uuid", entityId); report.put("native_uuid", nativeId); report.put("native_identities", nativeIdentities);
                 report.put("fuel_start", startingFuel); report.put("fuel_end", previousFuel); report.put("arrivals", arrivals);
+                report.put("accounting_start", Map.of("public_balance", publicBalanceStart,
+                        "transport_revenue_buffer", revenueStart, "combined_public_funds", publicFunds, "rider_gold", wallet));
+                report.put("accounting_end", accounting());
                 report.put("observations", observations);
                 Files.writeString(fixture.level.getServer().getServerDirectory().resolve("mts-native-road-roundtrip.json"),
                         new GsonBuilder().setPrettyPrinting().create().toJson(report) + "\n");

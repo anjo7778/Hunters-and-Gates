@@ -27,6 +27,7 @@ import minecrafttransportsimulator.entities.instances.PartGroundDevice;
 import minecrafttransportsimulator.entities.instances.PartInteractable;
 import minecrafttransportsimulator.entities.instances.PartSeat;
 import minecrafttransportsimulator.items.components.AItemPack;
+import minecrafttransportsimulator.items.components.AItemPart;
 import minecrafttransportsimulator.mcinterface.InterfaceManager;
 import minecrafttransportsimulator.packloading.PackParser;
 import net.minecraft.core.BlockPos;
@@ -48,7 +49,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Real pinned sedan, bus and van trials. Fixture originals are native game items. */
+/** Real pinned private car, bus and van trials. Fixture originals are native game items. */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeMtsFleetGameTests {
@@ -64,7 +65,12 @@ public final class NativeMtsFleetGameTests {
     public static void nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats(GameTestHelper helper) {
         var level = helper.getLevel();
         var position = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2, 4, 2)));
-        helper.assertTrue(MtsVehicleItems.exactRuntime(), "Actual loaded engine and native-parser-selected Blue Seoul bytes match both pins");
+        helper.assertTrue(MtsVehicleItems.exactRuntime(), "The loaded engine and every selected native vehicle/part source match their exact pins");
+        for (String rejectedEngine : List.of("hyundai_lambda_engine", "hyundai_theta2_engine")) {
+            AItemPack<?> nativeItem = PackParser.getItem("blue_seoul_vehicles", rejectedEngine, "");
+            helper.assertTrue(nativeItem instanceof AItemPart part && !MtsVehicleItems.finiteFuelEngine(part.definition),
+                    "The actual publisher engine that generates fuel remains ineligible: " + rejectedEngine);
+        }
         for (var entry : RoadVehicleCatalog.NATIVE) {
             var item = original(entry);
             item.set(DataComponents.CUSTOM_NAME, Component.literal("Original " + entry.name()));
@@ -114,13 +120,17 @@ public final class NativeMtsFleetGameTests {
                                 && MtsVehicleItems.loadoutReady(entry.model(), BACKEND.capture(body)),
                         "Every real factory engine, wheel, controller and passenger seat matches the exact qualified slot profile");
                 first.setNoAi(true); second.setNoAi(true); first.setPos(position); second.setPos(position);
-                helper.assertTrue(level.addFreshEntity(first) && level.addFreshEntity(second)
-                                && BACKEND.board(body, first) && BACKEND.board(body, second),
-                        "Autonomous road transport boards two distinct original NPCs on native passenger seats");
-                helper.assertTrue(first.getVehicle() != second.getVehicle() && BACKEND.occupants(body).size() == 2
-                                && seats.stream().filter(s -> s.placementDefinition.isController).allMatch(s -> s.rider == null),
-                        "Separate native passenger seats preserve the vacant controller seat");
-                BACKEND.dismount(body, first);
+                helper.assertTrue(level.addFreshEntity(first) && level.addFreshEntity(second) && BACKEND.board(body, second),
+                        "Autonomous road transport boards an original NPC on its actual native passenger seat");
+                if (entry.passengerSeats() >= 2) {
+                    helper.assertTrue(BACKEND.board(body, first) && first.getVehicle() != second.getVehicle()
+                                    && BACKEND.occupants(body).size() == 2,
+                            "Models with two passenger seats retain two distinct original NPCs");
+                    BACKEND.dismount(body, first);
+                } else helper.assertTrue(!BACKEND.board(body, first) && !first.isPassenger() && BACKEND.occupants(body).size() == 1,
+                        "A full one-passenger van refuses another passenger without borrowing its controller seat");
+                helper.assertTrue(seats.stream().filter(s -> s.placementDefinition.isController).allMatch(s -> s.rider == null),
+                        "Ordinary native passenger boarding preserves the vacant controller seat");
                 helper.assertTrue(!first.isPassenger() && BACKEND.hasOccupant(body, second), "Releasing one passenger preserves the other passenger");
                 helper.assertTrue(!BACKEND.boardDriver(body, second), "A passenger cannot silently switch into the private driver seat");
                 helper.assertTrue(BACKEND.boardDriver(body, first)
@@ -160,13 +170,13 @@ public final class NativeMtsFleetGameTests {
         try {
             helper.assertTrue(BACKEND.publish(first), "The actual cargo van original publishes");
             var vehicle = MtsRoadBackend.nativeVehicle(first);
-            AItemPack<?> box = PackParser.getItem("blue_seoul_vehicles", "box", "");
-            helper.assertTrue(box != null, "The actual Blue Seoul box item is registered");
-            var storage = (PartInteractable) vehicle.addPartFromStack(box.getNewStack(null), null, 11, false, true);
-            helper.assertTrue(storage != null && storage.inventory != null && storage.inventory.getSize() == 9,
+            AItemPack<?> box = PackParser.getItem("iv_tpp", "trin_crate1", "");
+            helper.assertTrue(box != null, "The actual Trin metal crate item is registered");
+            var storage = (PartInteractable) vehicle.addPartFromStack(box.getNewStack(null), null, 19, false, true);
+            helper.assertTrue(storage != null && storage.inventory != null && storage.inventory.getSize() == 27,
                     "A real native-compatible supplied box installs at the tested crate slot");
             var empty = BACKEND.capture(first);
-            helper.assertTrue(!MtsVehicleItems.snapshotCargo(empty) && MtsVehicleItems.snapshotCargoSlots(empty) == 9,
+            helper.assertTrue(!MtsVehicleItems.snapshotCargo(empty) && MtsVehicleItems.snapshotCargoSlots(empty) == 27,
                     "An empty installed container provides capacity without counting as cargo contents");
             storage.inventory.setStack(InterfaceManager.coreInterface.getStackForProperties("minecraft:diamond", 0, 7), 0);
             String fuel = vehicle.fuelTank.getFluid();
@@ -177,7 +187,7 @@ public final class NativeMtsFleetGameTests {
             var world = WrapperWorld.getWrapperFor(level);
             var entitiesBefore = new HashSet<>(world.allEntities);
             var malformed = packed.copy(); var malformedTag = malformed.get(DataComponents.CUSTOM_DATA).copyTag();
-            malformedTag.getCompound("part_11").putString("systemName", "missing_original_cargo_box");
+            malformedTag.getCompound("part_19").putString("systemName", "missing_original_cargo_box");
             malformed.set(DataComponents.CUSTOM_DATA, CustomData.of(malformedTag));
             boolean rejected = false;
             try { MtsVehicleItems.stageOriginal(level, UUID.randomUUID(), malformed, position, 0, false); }
@@ -186,7 +196,7 @@ public final class NativeMtsFleetGameTests {
                     "A missing source part fails before any original consumption or native world construction");
             for (int corruption = 0; corruption < 3; corruption++) {
                 var invalidScalar = packed.copy(); var invalidData = invalidScalar.get(DataComponents.CUSTOM_DATA).copyTag();
-                var engineData = invalidData.getCompound("part_0");
+                var engineData = invalidData.getCompound("part_7");
                 if (corruption == 0) engineData.putString("part_active", "true");
                 else if (corruption == 1) engineData.putDouble("part_active", 2);
                 else engineData.putDouble("part_unrecognized", 1);
@@ -199,13 +209,13 @@ public final class NativeMtsFleetGameTests {
             BACKEND.discard(first);
             var stage = MtsVehicleItems.stageOriginal(level, UUID.randomUUID(), packed, position, 0, false);
             var savedStage = BACKEND.capture(stage); UUID id = stage.getUUID(); BACKEND.discard(stage);
-            helper.assertTrue(MtsVehicleItems.snapshotCargo(savedStage) && MtsVehicleItems.snapshotCargoSlots(savedStage) == 9
+            helper.assertTrue(MtsVehicleItems.snapshotCargo(savedStage) && MtsVehicleItems.snapshotCargoSlots(savedStage) == 27
                             && MtsVehicleItems.autonomousReady(entry.model(), savedStage),
                     "The staged packed original exposes its actual cargo, capacity and supported fueled loadout");
             imported = BACKEND.restore(level, id, savedStage, position);
             helper.assertTrue(BACKEND.publish(imported), "Restarted packed-item custody imports once through the native loader");
             var after = MtsRoadBackend.nativeVehicle(imported);
-            var importedBox = (PartInteractable) after.partsInSlots.get(11);
+            var importedBox = (PartInteractable) after.partsInSlots.get(19);
             helper.assertTrue(after.fuelTank.getFluidLevel() == 137.5 && after.fuelTank.getFluid().equals(fuel)
                             && importedBox.inventory.getStack(0).getSize() == 7
                             && InterfaceManager.coreInterface.getStackItemName(importedBox.inventory.getStack(0)).equals("minecraft:diamond"),
@@ -277,17 +287,29 @@ public final class NativeMtsFleetGameTests {
                 if (ticks[0] >= 2550 && trials.stream().anyMatch(t -> t.phase < 5))
                     helper.fail("Modern native fleet trial incomplete: " + trials.stream().map(Trial::status).toList());
                 if (trials.stream().allMatch(t -> t.phase == 5)) {
-                    Map<String, Object> report = new LinkedHashMap<>();
-                    report.put("schema", 1); report.put("scope", "exact original-item fleet; native flat turns, braking and 1:8 ascent/descent");
-                    report.put("engine_sha256", RoadVehicleCatalog.ENGINE_SHA); report.put("pack_sha256", RoadVehicleCatalog.PACK_SHA);
-                    report.put("ticks", ticks[0]); report.put("models", trials.stream().map(Trial::report).toList());
-                    Files.writeString(level.getServer().getServerDirectory().resolve("mts-native-fleet-handling.json"),
-                            new GsonBuilder().setPrettyPrinting().create().toJson(report) + "\n");
+                    writeFleetReport(helper, ticks[0], trials, "passed", "");
                     finished[0] = true; cleanup.run(); helper.succeed();
                 }
-            } catch (RuntimeException | Error failure) { finished[0] = true; cleanup.run(); throw failure; }
-            catch (java.io.IOException failure) { finished[0] = true; cleanup.run(); throw new IllegalStateException(failure); }
+            } catch (RuntimeException | Error failure) {
+                writeFleetReport(helper, ticks[0], trials, "failed", failure.getMessage());
+                finished[0] = true; cleanup.run(); throw failure;
+            }
         });
+    }
+
+    private static void writeFleetReport(GameTestHelper helper, int ticks, List<Trial> trials, String result, String failure) {
+        Map<String, Object> report = new LinkedHashMap<>();
+        report.put("schema", 2); report.put("result", result); report.put("failure", failure);
+        report.put("scope", "exact original-item fleet; native flat turns, braking and 1:8 ascent/descent");
+        report.put("engine_sha256", RoadVehicleCatalog.ENGINE_SHA);
+        report.put("source_packs", RoadVehicleCatalog.NATIVE.stream().flatMap(entry -> entry.sourcePacks().stream()).distinct().toList());
+        report.put("ticks", ticks); report.put("models", trials.stream().map(Trial::report).toList());
+        try {
+            Files.writeString(helper.getLevel().getServer().getServerDirectory().resolve("mts-native-fleet-handling.json"),
+                    new GsonBuilder().setPrettyPrinting().create().toJson(report) + "\n");
+        } catch (java.io.IOException diagnosticFailure) {
+            com.mojang.logging.LogUtils.getLogger().error("Could not preserve native fleet diagnostics", diagnosticFailure);
+        }
     }
 
     private static final class Trial {
@@ -353,25 +375,31 @@ public final class NativeMtsFleetGameTests {
                             "Actual native wheels climb and descend the 1:8 slab road and stop on level ground for " + entry.name());
                     helper.assertTrue(!vehicle.isCreative && fuelStart > vehicle.fuelTank.getFluidLevel()
                                     && vehicle.fuelTank.getFluidLevel() > 0,
-                            "Native motion consumes the original item's finite publisher-supplied fuel");
+                            "Native motion consumes the original item's finite publisher-supplied fuel: " + status());
                     phase = 5;
                 }
             }
             minRudder = Math.min(minRudder, vehicle.rudderInputVar.currentValue);
             maxRudder = Math.max(maxRudder, vehicle.rudderInputVar.currentValue);
-            if (tick % 10 == 0) trace.add(List.of((double) tick, body.getX(), body.getY(), body.getZ(), BACKEND.speed(body), vehicle.rudderInputVar.currentValue));
+            if (tick % 10 == 0) trace.add(List.of((double) tick, body.getX(), body.getY(), body.getZ(), BACKEND.speed(body),
+                    vehicle.rudderInputVar.currentValue, vehicle.fuelTank.getFluidLevel()));
         }
         String status() {
             return entry.name() + " phase=" + phase + " pos=" + body.position() + " speed=" + BACKEND.speed(body)
                     + " nativeTicks=" + vehicle.ticksExisted + " grounded=" + BACKEND.grounded(body)
                     + " groundDevices=" + vehicle.allParts.stream().filter(PartGroundDevice.class::isInstance)
                         .map(PartGroundDevice.class::cast).map(p -> p.position + "/contact=" + p.contactThisTick).toList()
-                    + " fuel=" + vehicle.fuelTank.getFluidLevel() + " engines=" + vehicle.engines.stream()
-                    .map(e -> "running=" + e.running + ",rpm=" + e.rpm + ",gear=" + e.currentGearVar.currentValue).toList();
+                    + " creative=" + vehicle.isCreative + " fuelStart=" + fuelStart + " fuel=" + vehicle.fuelTank.getFluidLevel()
+                    + " engines=" + vehicle.engines.stream().map(e -> e.definition.systemName + "/running=" + e.running
+                            + ",rpm=" + e.rpm + ",gear=" + e.currentGearVar.currentValue
+                            + ",totalFuelConsumption=" + e.getTotalFuelConsumption()).toList();
         }
         Map<String, Object> report() {
             Map<String, Object> report = new LinkedHashMap<>();
-            report.put("native_key", entry.nativeKey()); report.put("dimensions", dimensions);
+            report.put("native_key", entry.nativeKey()); report.put("source_packs", entry.sourcePacks()); report.put("dimensions", dimensions);
+            report.put("phase", phase); report.put("is_creative", vehicle.isCreative);
+            report.put("engines", vehicle.engines.stream().map(e -> Map.of("system_name", e.definition.systemName,
+                    "running", e.running, "rpm", e.rpm, "total_fuel_consumption", e.getTotalFuelConsumption())).toList());
             report.put("observed_airborne_before_ground_contact", observedAirborne);
             report.put("max_speed", maxSpeed); report.put("fuel_start", fuelStart); report.put("fuel_end", vehicle.fuelTank.getFluidLevel());
             report.put("max_ascent", maxY - baseY); report.put("grade_basis_points", 1250); report.put("trace", trace);
@@ -380,7 +408,7 @@ public final class NativeMtsFleetGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH, timeoutTicks = 3500)
-    public static void nativeSedanFitsProductionCornersForBothTrafficSides(GameTestHelper helper) {
+    public static void nativePrivateCarFitsProductionCornersForBothTrafficSides(GameTestHelper helper) {
         cornerTrial(helper, 1_400_000, RoadVehicleCatalog.SEDAN);
     }
 
@@ -496,7 +524,7 @@ public final class NativeMtsFleetGameTests {
                         Files.writeString(level.getServer().getServerDirectory().resolve("mts-native-corners-" + nativeBody.definition.systemName + ".json"),
                                 new GsonBuilder().setPrettyPrinting().create().toJson(Map.of("schema", 1, "native_key", entry.nativeKey(),
                                         "scope", "Actual native physics on the production road kernel and lane sampler; disposable handling fixture",
-                                        "engine_sha256", RoadVehicleCatalog.ENGINE_SHA, "pack_sha256", RoadVehicleCatalog.PACK_SHA, "runs", runs)) + "\n");
+                                        "engine_sha256", RoadVehicleCatalog.ENGINE_SHA, "source_packs", entry.sourcePacks(), "runs", runs)) + "\n");
                         done[0] = true; cleanup.run(); helper.succeed();
                     }
                 }

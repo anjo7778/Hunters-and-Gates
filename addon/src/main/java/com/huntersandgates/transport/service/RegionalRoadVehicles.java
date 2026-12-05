@@ -48,7 +48,7 @@ public final class RegionalRoadVehicles {
     }
     public static boolean ready(Vehicle vehicle) {
         var saved = payload(vehicle);
-        return nativeModel(vehicle) && RoadVehicleBackends.mtsAvailable() && MtsVehicleItems.exactRuntime()
+        return nativeModel(vehicle) && RoadVehicleBackends.mtsAvailable() && MtsVehicleItems.exactRuntime(vehicle.model())
                 && saved != null && MtsVehicleItems.autonomousReady(vehicle.model(), saved);
     }
     public static boolean routeReady(ServerLevel level, Vehicle vehicle, Route route, RoadVehicleRoute.Path path) {
@@ -57,7 +57,7 @@ public final class RegionalRoadVehicles {
         if (entry == null || countries == null || path == null || !ready(vehicle)) return false;
         var policy = countries.country(route.country()).policy().road();
         return policy.trafficSide() != CountryModel.TrafficSide.UNSPECIFIED
-                && allowed(policy).contains(RoadVehicleCatalog.PACK)
+                && allowed(policy).contains(entry.packId())
                 && nativeCountriesPermit(level,path,policy.trafficSide())
                 && Double.isFinite(lane(level, path, route.country()))
                 && grade(path) <= entry.maximumGradeBasisPoints();
@@ -121,20 +121,24 @@ public final class RegionalRoadVehicles {
     }
     private static Set<String> preferred(CountryModel.RoadPolicy policy) {
         return switch (policy.supplyRegion()) {
-            case GLOBAL -> Set.of(RoadVehicleCatalog.PACK);
+            case GLOBAL -> qualifiedPacks();
             case EAST_ASIA -> Set.of(RoadVehicleCatalog.PACK, "iv_tcp_v3_civil");
-            case NORTH_AMERICA -> Set.of("unucivil", "mtsofficialpack");
-            case EUROPE -> Set.of("gtcraft", "hypermotors");
+            case NORTH_AMERICA -> Set.of("unucivil", "mtsofficialpack", "iv_tcp_v3_civil");
+            case EUROPE -> Set.of("gtcraft", "hypermotors", "iv_tcp_v3_civil");
         };
     }
+    private static Set<String> qualifiedPacks(){
+        return RoadVehicleCatalog.NATIVE.stream().map(RoadVehicleCatalog.Entry::packId)
+                .collect(java.util.stream.Collectors.toUnmodifiableSet());
+    }
     private static Set<String> allowed(CountryModel.RoadPolicy policy) {
-        return policy.importsAllowed() ? Set.of(RoadVehicleCatalog.PACK) : preferred(policy);
+        return policy.importsAllowed() ? qualifiedPacks() : preferred(policy);
     }
     public static Vehicle select(MinecraftServer server, int country, UUID selection,
                                  RegionalVehicleSelector.Role role, int seats, int cargo,
                                  int requiredGrade, List<Vehicle> originals) {
         var countries = CountryServer.state(server);
-        if (countries == null || !RoadVehicleBackends.mtsAvailable() || !MtsVehicleItems.exactRuntime()) return null;
+        if (countries == null || !RoadVehicleBackends.mtsAvailable()) return null;
         var policy = countries.country(country).policy().road();
         if (policy.trafficSide() == CountryModel.TrafficSide.UNSPECIFIED || requiredGrade > 10_000) return null;
         var usable = originals.stream().filter(v -> v.status() == VehicleStatus.STORED && v.renter() == null
@@ -147,7 +151,7 @@ public final class RegionalRoadVehicles {
         for (var entry : RoadVehicleCatalog.NATIVE) {
             int slots = usable.stream().filter(v -> v.model().equals(entry.model()))
                     .mapToInt(v -> MtsVehicleItems.snapshotCargoSlots(payload(v))).max().orElse(0);
-            models.add(new RegionalVehicleSelector.Model(entry.model(), RoadVehicleCatalog.PACK, entry.nativeKey(), entry.roles(),
+            models.add(new RegionalVehicleSelector.Model(entry.model(), entry.packId(), entry.nativeKey(), entry.roles(),
                     Set.of(RegionalVehicleSelector.TrafficSide.LEFT, RegionalVehicleSelector.TrafficSide.RIGHT),
                     entry.passengerSeats(), slots, entry.widthMilliblocks(), entry.maximumGradeBasisPoints(),
                     RoadVehicleCatalog.PROFILE, true, true));

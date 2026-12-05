@@ -13,29 +13,38 @@ public final class RoadVehicleCatalog {
     public static final String PACK = "blue_seoul_vehicles";
     public static final String ENGINE_SHA = "1d2f7512604636265703b29fdf13d7f8ef2323694b6435f4392973da6e78d251";
     public static final String PACK_SHA = "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0";
-    public static final String PROFILE = digest("huntersgates:blue-seoul-road:1\n" + ENGINE_SHA + "\n" + PACK_SHA);
-    public record Entry(String model, String nativeKey, String name, long price,
+    public record PackPin(String packId, long size, String sha256) {}
+    public static final PackPin BLUE_SEOUL = new PackPin(PACK, 33_787_815, PACK_SHA);
+    public static final PackPin TRIN_CIVIL = new PackPin("iv_tcp_v3_civil", 60_476_429,
+            "3b846c25f691c41ebd47dbfbf961f0b5fbe0d0680b26e9ef44272f48ca1b2898");
+    public static final PackPin TRIN_PARTS = new PackPin("iv_tpp", 9_989_131,
+            "adfd5f9a822b1068bd8114aef8f9fc34cfd712fa4559e465f9d7f344fd8c0565");
+    public static final String PROFILE = digest("huntersgates:native-road:2\n" + ENGINE_SHA + "\n" + PACK_SHA
+            + "\n" + TRIN_CIVIL.sha256() + "\n" + TRIN_PARTS.sha256()
+            + "\nkia_ray:_white\nhyundai_new_county:\ntrin_econobox_van_paneled_root:_purewhite_g");
+    public record Entry(String model, String nativeKey, String packId, List<PackPin> sourcePacks, String name, long price,
                         int passengerSeats, Set<RegionalVehicleSelector.Role> roles,
                         int widthMilliblocks, int maximumGradeBasisPoints) {
-        public Entry { roles = Set.copyOf(roles); }
+        public Entry { sourcePacks = List.copyOf(sourcePacks); roles = Set.copyOf(roles); }
         public TransportService.Offer display() {
             return new TransportService.Offer(model, name, price, passengerSeats + 1);
         }
     }
-    public static final Entry SEDAN = entry("hyundai_grandeur_gn7", "Hyundai Grandeur GN7", 1200, 4,
+    public static final Entry SEDAN = entry(BLUE_SEOUL, List.of(BLUE_SEOUL), "kia_ray", "_white", "Kia Ray", 1200, 3,
             Set.of(RegionalVehicleSelector.Role.PRIVATE_CAR, RegionalVehicleSelector.Role.TAXI), 3000);
-    public static final Entry BUS = entry("hyundai_new_county", "Hyundai New County", 6400, 19,
+    public static final Entry BUS = entry(BLUE_SEOUL, List.of(BLUE_SEOUL), "hyundai_new_county", "", "Hyundai New County", 6400, 19,
             Set.of(RegionalVehicleSelector.Role.BUS), 3500);
-    public static final Entry VAN = entry("hyundai_grand_starex_cargo", "Hyundai Grand Starex Cargo", 2400, 2,
+    public static final Entry VAN = entry(TRIN_CIVIL, List.of(TRIN_CIVIL, TRIN_PARTS), "trin_econobox_van_paneled_root", "_purewhite_g",
+            "Trin Econobox Panel Van", 2400, 1,
             Set.of(RegionalVehicleSelector.Role.PRIVATE_CAR, RegionalVehicleSelector.Role.DELIVERY_VAN), 3000);
     public static final List<Entry> NATIVE = List.of(SEDAN, BUS, VAN);
     private RoadVehicleCatalog() {}
-    private static Entry entry(String system, String name, long price, int seats,
+    private static Entry entry(PackPin primary, List<PackPin> sources, String system, String variant, String name, long price, int seats,
                                Set<RegionalVehicleSelector.Role> roles, int width) {
-        String key = "[\"" + PACK + "\",\"" + system + "\",\"\"]";
+        String key = "[\"" + primary.packId() + "\",\"" + system + "\",\"" + variant + "\"]";
         // Native grade acceptance starts at flat roads. A route with a rise
         // must wait for its own actual handling qualification.
-        return new Entry(RoadModelBinding.mtsModelId(key), key, name, price, seats, roles, width, 0);
+        return new Entry(RoadModelBinding.mtsModelId(key), key, primary.packId(), sources, name, price, seats, roles, width, 0);
     }
     public static Entry nativeEntry(String model) {
         return NATIVE.stream().filter(entry -> entry.model().equals(model)).findFirst().orElse(null);

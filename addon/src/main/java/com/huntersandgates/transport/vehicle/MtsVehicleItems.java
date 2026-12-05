@@ -8,6 +8,7 @@ import java.security.MessageDigest;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -45,10 +46,12 @@ public final class MtsVehicleItems {
     static final String ORIGINAL_YAW = "huntersgates_mts_original_yaw";
     static final int MAX_PAYLOAD = 131_072;
     private static final int MAX_PARTS = 256;
-    private static Boolean verifiedRuntime;
+    private static Boolean verifiedEngine;
+    private record VerifiedPack(Path source, boolean matches) {}
+    private static final Map<String, VerifiedPack> VERIFIED_PACKS = new LinkedHashMap<>();
 
     record Original(ItemStack stack, ItemVehicle item, CompoundTag data) {}
-    private record Profile(Map<Integer, String> defaults, int wheels, int passengers) {}
+    private record Profile(Map<Integer, String> defaults, int wheels, int passengers, int cargoSlot, String cargoPart) {}
     private static final Map<String, Profile> PROFILES = profiles();
 
     private MtsVehicleItems() {}
@@ -88,10 +91,12 @@ public final class MtsVehicleItems {
     }
 
     static Original inspectOriginal(ItemStack source) {
-        if (source == null || source.getCount() != 1 || !exactRuntime())
+        if (source == null || source.getCount() != 1)
             throw new IllegalArgumentException("One original vehicle from the exact qualified runtime is required");
         String key = nativeKey(source);
         if (key == null) throw new IllegalArgumentException("This original is not a supported native road vehicle");
+        if (!exactRuntime(RoadModelBinding.mtsModelId(key)))
+            throw new IllegalArgumentException("The original vehicle's exact native content sources are unavailable");
         ItemVehicle item = MtsRoadBackend.resolveModel(key);
         ItemStack copy = source.copy();
         CompoundTag data = copy.get(DataComponents.CUSTOM_DATA) == null ? null : copy.get(DataComponents.CUSTOM_DATA).copyTag();
@@ -173,16 +178,26 @@ public final class MtsVehicleItems {
         return loadoutIssue(model, saved).isEmpty();
     }
 
+    /** Manual original custody verifies the native factory assembly without
+     * granting that loadout autonomous fuel or handling qualification. */
+    static boolean factoryLoadoutIntact(String model, CompoundTag saved) {
+        return loadoutIssue(model, saved, false).isEmpty();
+    }
+
     /** Read-only bounded diagnostic for the same strict qualification predicate. */
     public static String loadoutIssue(String model, CompoundTag saved) {
+        return loadoutIssue(model, saved, true);
+    }
+
+    private static String loadoutIssue(String model, CompoundTag saved, boolean finiteFuel) {
         try {
-            if (!exactRuntime()) return "The exact native runtime is unavailable";
+            if (!exactRuntime(model)) return "The exact native runtime is unavailable";
             String key = snapshotKey(model, saved);
             var item = MtsRoadBackend.resolveModel(key);
             var profile = PROFILES.get(key);
             if (profile == null || !road(item)) return "The model has no qualified road profile";
             CompoundTag data = snapshotData(saved);
-            if (data == null) { requireFactory(item, profile); return ""; }
+            if (data == null) { requireFactory(item, profile); if (finiteFuel) requireFiniteFuel(profile); return ""; }
             requireBounded(data);
             validateParts(item.definition, item.subDefinition, data, new int[] {0}, 0);
             for (var expected : profile.defaults().entrySet()) {
@@ -196,10 +211,11 @@ public final class MtsVehicleItems {
             for (String name : data.getAllKeys()) if (name.matches("part_[0-9]+")) {
                 int slot = Integer.parseInt(name.substring(5));
                 if (!profile.defaults().containsKey(slot)
-                        && !(item.definition.systemName.equals("hyundai_grand_starex_cargo") && slot == 11
-                        && partIdentity(data.getCompound(name)).equals("blue_seoul_vehicles:box:"))) return "Untested native slot " + name;
+                        && !(slot == profile.cargoSlot()
+                        && partIdentity(data.getCompound(name)).equals(profile.cargoPart()))) return "Untested native slot " + name;
                 if (hasInstalledChildren(data.getCompound(name))) return "Untested nested native parts in " + name;
             }
+            if (finiteFuel) requireFiniteFuel(profile);
             return "";
         } catch (RuntimeException invalid) { return invalid.getClass().getSimpleName() + ": " + invalid.getMessage(); }
     }
@@ -208,27 +224,64 @@ public final class MtsVehicleItems {
         return loadoutReady(model, saved) && fuelAvailable(saved);
     }
 
+    /** MTS 24 adds these two coefficients before draining its tank. Negative
+     * totals add fuel, and zero totals provide free driving. Such originals
+     * remain native custody objects but cannot qualify for autonomous work. */
+    public static boolean finiteFuelEngine(JSONPart part) {
+        if (part == null || part.engine == null || part.engine.type != JSONPart.EngineType.NORMAL
+                || part.engine.maxRPM <= 0) return false;
+        double total = (double) part.engine.fuelConsumption + part.engine.superchargerFuelConsumption;
+        return Double.isFinite(total) && total > 0 && (part.variableModifiers == null
+                || part.variableModifiers.stream().noneMatch(modifier -> Set.of(
+                        "fuelConsumption", "superchargerFuelConsumption", "maxRPM").contains(modifier.variable)));
+    }
+
+    private static void requireFiniteFuel(Profile profile) {
+        double factor = ConfigSystem.settings.general.fuelUsageFactor.value;
+        if (!Double.isFinite(factor) || factor <= 0)
+            throw new IllegalArgumentException("Native finite-fuel use is disabled or invalid");
+        int engines = 0;
+        for (String identity : profile.defaults().values()) {
+            var part = resolvePart(identity);
+            if (part.definition.engine == null) continue;
+            engines++;
+            if (!finiteFuelEngine(part.definition))
+                throw new IllegalArgumentException("Native engine does not have strictly positive qualified fuel consumption: " + identity);
+        }
+        if (engines == 0) throw new IllegalArgumentException("Native road loadout has no finite-fuel engine");
+    }
+
+    private static List<AItemPart> profileEngines(Profile profile) {
+        return profile.defaults().values().stream().map(MtsVehicleItems::resolvePart)
+                .filter(part -> part.definition.engine != null).toList();
+    }
+
     public static boolean fuelAvailable(CompoundTag saved) {
         try {
             String key = snapshotKey(saved.getCompound("NeoForgeData").getString(MtsRoadBackend.MODEL_TAG), saved);
             ItemVehicle item = MtsRoadBackend.resolveModel(key);
             CompoundTag data = snapshotData(saved);
+            var engines = profileEngines(PROFILES.get(key));
+            if (engines.isEmpty()) return false;
             if (data == null) {
                 if (item.definition.motorized.defaultFuelQty <= 0) return false;
-                String engineId = PROFILES.get(key).defaults().get(0);
-                var engine = resolvePart(engineId);
-                var fluids = ConfigSystem.settings.fuel.fuels.get(engine.definition.engine.fuelType);
-                return fluids != null && fluids.keySet().stream().anyMatch(InterfaceManager.coreInterface::isFluidValid);
+                var fluids = ConfigSystem.settings.fuel.fuels.get(engines.getFirst().definition.engine.fuelType);
+                return fluids != null && fluids.keySet().stream().anyMatch(fluid -> InterfaceManager.coreInterface.isFluidValid(fluid)
+                        && engines.stream().allMatch(engine -> acceptsFuel(engine, fluid)));
             }
             if (!data.contains("fuelTank", Tag.TAG_COMPOUND)) return false;
             var tank = data.getCompound("fuelTank");
             validateFuel(tank, item.definition.motorized.fuelCapacity);
             String fluid = tank.getString("currentFluid");
             if (tank.getDouble("fluidLevel") <= 0 || !InterfaceManager.coreInterface.isFluidValid(fluid)) return false;
-            var engine = resolvePart(PROFILES.get(key).defaults().get(0));
-            var valid = ConfigSystem.settings.fuel.fuels.get(engine.definition.engine.fuelType);
-            return valid != null && valid.containsKey(fluid) && valid.get(fluid) > 0;
+            return engines.stream().allMatch(engine -> acceptsFuel(engine, fluid));
         } catch (RuntimeException invalid) { return false; }
+    }
+
+    private static boolean acceptsFuel(AItemPart engine, String fluid) {
+        var valid = ConfigSystem.settings.fuel.fuels.get(engine.definition.engine.fuelType);
+        Double potency = valid == null ? null : valid.get(fluid);
+        return potency != null && Double.isFinite(potency) && potency > 0;
     }
 
     /** True for stored contents, not an empty installed crate or an unused mount. Invalid custody fails closed. */
@@ -412,14 +465,22 @@ public final class MtsVehicleItems {
 
     private static String defaultIdentity(String value) {
         if (value == null) return "";
-        return value.chars().filter(c -> c == ':').count() == 1 ? value + ":" : value;
+        String[] tuple = value.split(":", -1);
+        if (tuple.length < 2 || tuple.length > 3) throw new IllegalArgumentException("Invalid native factory part identity");
+        // Native default strings use the concatenated item registry key;
+        // saved parts retain systemName and subName as distinct identities.
+        AItemPack<?> item = PackParser.getItem(tuple[0], tuple[1], tuple.length == 3 ? tuple[2] : "");
+        if (!(item instanceof AItemPart part)) throw new IllegalArgumentException("The native factory part is unavailable");
+        return part.definition.packID + ":" + part.definition.systemName + ":" + part.subDefinition.subName;
     }
 
     private static AItemPart resolvePart(String identity) {
         String[] tuple = identity.split(":", -1);
         if (tuple.length != 3) throw new IllegalArgumentException("Invalid native part tuple");
         AItemPack<?> item = PackParser.getItem(tuple[0], tuple[1], tuple[2]);
-        if (!(item instanceof AItemPart part)) throw new IllegalArgumentException("The original part is unavailable");
+        if (!(item instanceof AItemPart part) || !part.definition.packID.equals(tuple[0])
+                || !part.definition.systemName.equals(tuple[1]) || !part.subDefinition.subName.equals(tuple[2]))
+            throw new IllegalArgumentException("The original part or its exact native variant is unavailable");
         return part;
     }
 
@@ -454,17 +515,35 @@ public final class MtsVehicleItems {
         } else if (tag instanceof ListTag list) for (Tag value : list) validateTree(value, depth + 1, count);
     }
 
-    /** Engine code source and native-parser-selected pack source are both pinned. */
+    /** Diagnostic for the whole reviewed fleet; production checks its selected model. */
     public static synchronized boolean exactRuntime() {
-        if (verifiedRuntime != null) return verifiedRuntime;
+        return RoadVehicleCatalog.NATIVE.stream().allMatch(entry -> exactRuntime(entry.model()));
+    }
+
+    /** The actual native parser source of each vehicle and its factory/cargo
+     * parts is pinned independently. An unavailable unrelated pack does not
+     * disable a model whose complete native sources are present. */
+    public static synchronized boolean exactRuntime(String model) {
+        var entry = RoadVehicleCatalog.nativeEntry(model);
+        if (entry == null) return false;
         try {
             var engine = ModList.get().getModContainerById("mts").orElse(null);
-            var pack = MtsPackParserAccess.hg$packJars().get(RoadVehicleCatalog.PACK);
-            if (engine == null || pack == null) return false; // Do not cache before native parsing finishes.
-            verifiedRuntime = engine.getModInfo().getVersion().toString().equals("24.0.0")
-                    && matchesFile(engine.getModInfo().getOwningFile().getFile().getFilePath(), 6_131_756, RoadVehicleCatalog.ENGINE_SHA)
-                    && matchesFile(pack.toPath(), 33_787_815, RoadVehicleCatalog.PACK_SHA);
-            return verifiedRuntime;
+            if (engine == null) return false;
+            if (verifiedEngine == null) verifiedEngine = engine.getModInfo().getVersion().toString().equals("24.0.0")
+                    && matchesFile(engine.getModInfo().getOwningFile().getFile().getFilePath(), 6_131_756, RoadVehicleCatalog.ENGINE_SHA);
+            if (!verifiedEngine) return false;
+            for (var pin : entry.sourcePacks()) {
+                var source = MtsPackParserAccess.hg$packJars().get(pin.packId());
+                if (source == null) return false; // Do not cache before native parsing finishes.
+                Path path = source.toPath();
+                var previous = VERIFIED_PACKS.get(pin.packId());
+                if (previous == null || !previous.source().equals(path)) {
+                    previous = new VerifiedPack(path, matchesFile(path, pin.size(), pin.sha256()));
+                    VERIFIED_PACKS.put(pin.packId(), previous);
+                }
+                if (!previous.matches()) return false;
+            }
+            return true;
         } catch (Exception | LinkageError unavailable) { return false; }
     }
 
@@ -481,24 +560,24 @@ public final class MtsVehicleItems {
     private static Map<String, Profile> profiles() {
         Map<String, Profile> result = new LinkedHashMap<>();
         Map<Integer, String> sedan = new LinkedHashMap<>();
-        sedan.put(0, "blue_seoul_vehicles:hyundai_lambda_engine:");
-        putSlots(sedan, 1, 4, "blue_seoul_vehicles:15_inch_wheel:");
-        putSlots(sedan, 5, 9, "blue_seoul_vehicles:default_seat:");
-        putSlots(sedan, 10, 11, "blue_seoul_vehicles:license_plate_euro_new:");
-        result.put(RoadVehicleCatalog.SEDAN.nativeKey(), new Profile(Map.copyOf(sedan), 4, 4));
+        sedan.put(0, "blue_seoul_vehicles:hyundai_kappa_engine:");
+        putSlots(sedan, 1, 4, "blue_seoul_vehicles:14_inch_wheel:");
+        putSlots(sedan, 5, 8, "blue_seoul_vehicles:default_seat:");
+        putSlots(sedan, 9, 10, "blue_seoul_vehicles:license_plate_euro:");
+        result.put(RoadVehicleCatalog.SEDAN.nativeKey(), new Profile(Map.copyOf(sedan), 4, 3, -1, ""));
         Map<Integer, String> bus = new LinkedHashMap<>();
         bus.put(0, "blue_seoul_vehicles:hyundai_f_engine:");
         putSlots(bus, 1, 6, "blue_seoul_vehicles:17_5_inch_wheel:");
         bus.put(7, "blue_seoul_vehicles:default_seat:");
         putSlots(bus, 8, 26, "blue_seoul_vehicles:passenger_seat:");
         putSlots(bus, 27, 28, "blue_seoul_vehicles:license_plate_us_private:");
-        result.put(RoadVehicleCatalog.BUS.nativeKey(), new Profile(Map.copyOf(bus), 6, 19));
+        result.put(RoadVehicleCatalog.BUS.nativeKey(), new Profile(Map.copyOf(bus), 6, 19, -1, ""));
         Map<Integer, String> van = new LinkedHashMap<>();
-        van.put(0, "blue_seoul_vehicles:hyundai_theta2_engine:");
-        putSlots(van, 1, 4, "blue_seoul_vehicles:15_inch_wheel:");
-        van.put(5, "blue_seoul_vehicles:default_seat:"); van.put(6, "mts:invisible_seat:"); van.put(7, "blue_seoul_vehicles:default_seat:");
-        putSlots(van, 8, 9, "blue_seoul_vehicles:license_plate_euro:");
-        result.put(RoadVehicleCatalog.VAN.nativeKey(), new Profile(Map.copyOf(van), 4, 2));
+        putSlots(van, 0, 3, "iv_tpp:wheel_classic_4d14:_0_steel");
+        putSlots(van, 4, 5, "iv_tpp:trin_seat_1:_gray");
+        van.put(7, "iv_tpp:engine_i4_gasoline_normal_aut:");
+        putSlots(van, 8, 9, "iv_tpp:plate_gramados:");
+        result.put(RoadVehicleCatalog.VAN.nativeKey(), new Profile(Map.copyOf(van), 4, 1, 19, "iv_tpp:trin_crate1:"));
         return Map.copyOf(result);
     }
 

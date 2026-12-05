@@ -21,7 +21,8 @@ final class RailBoardingControllerObservation {
     private static final int MAX_BYTES=65536,MAX_LINE=512,TEXT_LIMIT=48,MODEL_LIMIT=128;
     private static final int FRAGMENT_UNITS=256,MAX_FRAGMENTS=32;
     private final Object owner=new Object();
-    private final long clientThread=Thread.currentThread().getId();
+    // Bind once from an accepted client tick step, not mod construction.
+    private long clientThread=-1;
     private final Gson gson=new GsonBuilder().serializeNulls().setPrettyPrinting().create();
     private final Gson compact=new GsonBuilder().serializeNulls().create();
     private final CityFixtureWatchdog.RailControllerPublication publication;
@@ -38,6 +39,7 @@ final class RailBoardingControllerObservation {
         final Row[] roles=new Row[MAX_ROWS];
         long points,captured,capOmissions,postureReturned,postureOmitted;
         boolean localTrue;
+        RiderPrefix riderPrefix;
         Context(String journey,String ticket,int leg){this.journey=journey;this.ticket=ticket;this.leg=leg;}
     }
     private static final class Row {
@@ -62,10 +64,39 @@ final class RailBoardingControllerObservation {
         final long id,at,requested;
         final String point;
         final boolean evaluated,result,hasApproach;
-        boolean identityComplete=true,numericComplete=true;
+        boolean identityComplete=true,numericComplete=true,completed;
         Frame(Scope scope,long id,String point,boolean evaluated,long requested,boolean result,boolean hasApproach){
             this.scope=scope;this.id=id;this.point=point;this.evaluated=evaluated;this.requested=requested;
             this.result=result;this.hasApproach=hasApproach;at=System.nanoTime();
+        }
+    }
+
+    /** Aggregate only until the first original forward request; no extra role/history. */
+    private static final class RiderPrefix {
+        final long row;
+        long firstEntry,firstFinite,firstForward,lastPoint;
+        int entries,abrupt,omitted,incomplete;
+        final int[] returns=new int[13],nullRequests=new int[3];
+        final int[][] stages=new int[8][3];
+        List<Object> last;
+        boolean frozen;
+        RiderPrefix(long row){this.row=row;}
+    }
+    /** Transient primitive call token; never retains the returned native pair/vector. */
+    static final class RiderTrace {
+        final RailBoardingControllerObservation observation;
+        final Scope scope;
+        final RiderPrefix prefix;
+        final int entry;
+        final long priorRequested;
+        long requested;
+        boolean requestedObserved;
+        int reason,attempted,normal,truth,car,numbers;
+        final double[] xyz=new double[3];
+        long finiteAt;
+        boolean carObserved,omitted,committed;
+        RiderTrace(RailBoardingControllerObservation observation,Scope scope,RiderPrefix prefix,long priorRequested){
+            this.observation=observation;this.scope=scope;this.prefix=prefix;entry=prefix.entries;this.priorRequested=priorRequested;
         }
     }
 
@@ -87,9 +118,14 @@ final class RailBoardingControllerObservation {
         if(observation==null)return;
         synchronized(observation){try{
             if(observation.closed)return;
+            long currentThread=Thread.currentThread().getId();
+            if(observation.clientThread!=-1&&observation.clientThread!=currentThread){
+                observation.wrongThread=observation.inc(observation.wrongThread);return;
+            }
             observation.stepContext=null;observation.step=sequence;
             Object next=new Object();
             if(!observation.publication.bind(observation.owner,next,sequence))return;
+            if(observation.clientThread==-1)observation.clientThread=currentThread;
             observation.stepContext=next;
             observation.changed();
         }catch(Throwable error){observation.error(error);}}
@@ -163,9 +199,130 @@ final class RailBoardingControllerObservation {
                 if(context.localTrue&&context.roles[3]==null)context.roles[3]=row;
                 context.roles[5]=row;
             }
+            frame.completed=true;
             observation.changed();
         }catch(Throwable error){observation.error(error);}}
     }
+    static RiderTrace riderBegin(RailBoardingControllerObservation observation,Frame frame){
+        if(observation==null||frame==null)return null;
+        try{synchronized(observation){
+            if(!frame.completed||!"local_check".equals(frame.point)||!frame.evaluated||!frame.result)return null;
+            Context context=observation.accepts(frame.scope);
+            if(context==null||context.roles[1]==null)return null;
+            RiderPrefix prefix=context.riderPrefix;
+            if(prefix==null){prefix=new RiderPrefix(context.roles[1].id);context.riderPrefix=prefix;}
+            if(prefix.frozen)return null;
+            if(prefix.entries>=MAX_CAPTURE||prefix.incomplete!=0){
+                if(prefix.omitted<MAX_CAPTURE)prefix.omitted++;
+                observation.changed();return null;
+            }
+            prefix.entries++;prefix.incomplete++;
+            prefix.lastPoint=System.nanoTime();if(prefix.firstEntry==0)prefix.firstEntry=prefix.lastPoint;
+            prefix.last=immutable(Arrays.asList(Integer.toString(prefix.entries),"pending","0","0","0",false,null,null,null,null,null,false));
+            RiderTrace trace=new RiderTrace(observation,frame.scope,prefix,frame.requested);
+            observation.changed();return trace;
+        }}catch(Throwable error){try{observation.error(error);}catch(Throwable ignored){}return null;}
+    }
+    /** These taps always return the original primitive and never call native code. */
+    static boolean riderAttempt(RiderTrace trace,int site){
+        try{if(trace!=null)trace.attempted|=1<<site;}catch(Throwable ignored){}
+        return true;
+    }
+    static boolean riderTest(RiderTrace trace,int site,boolean value){
+        try{if(trace!=null){trace.normal|=1<<site;if(value)trace.truth|=1<<site;}}catch(Throwable ignored){}
+        return value;
+    }
+    static long riderRequested(RiderTrace trace,long value){
+        try{if(trace!=null){trace.requested=value;trace.requestedObserved=true;}}catch(Throwable ignored){}
+        return value;
+    }
+    static int riderCar(RiderTrace trace,int value){
+        try{if(trace!=null){trace.car=value;trace.carObserved=true;}}catch(Throwable ignored){}
+        return value;
+    }
+    static double riderNumber(RiderTrace trace,int axis,double value){
+        try{if(trace!=null){trace.xyz[axis]=value;trace.numbers|=1<<axis;}}catch(Throwable ignored){
+            try{if(trace!=null)trace.omitted=true;}catch(Throwable unused){}
+        }
+        return value;
+    }
+    static void riderFinite(RiderTrace trace){
+        try{if(trace!=null&&trace.finiteAt==0)trace.finiteAt=System.nanoTime();}catch(Throwable ignored){}
+    }
+    static boolean riderReturn(RiderTrace trace,int site){
+        try{if(trace!=null)trace.reason=site;}catch(Throwable ignored){}
+        return true;
+    }
+    static void riderForward(RiderTrace trace){riderFinish(trace,false,true);}
+    static void riderEnd(RiderTrace trace,boolean returned){riderFinish(trace,returned,false);}
+    private static void riderFinish(RiderTrace trace,boolean returned,boolean forward){
+        if(trace==null)return;
+        RailBoardingControllerObservation observation=trace.observation;
+        try{synchronized(observation){
+            if(trace.committed)return;
+            Context context=observation.accepts(trace.scope);
+            if(context==null||context.riderPrefix!=trace.prefix)return;
+            RiderPrefix prefix=trace.prefix;
+            if(prefix.frozen)return;
+            trace.committed=true;prefix.lastPoint=System.nanoTime();
+            if(trace.finiteAt!=0&&prefix.firstFinite==0)prefix.firstFinite=trace.finiteAt;
+            for(int site=0;site<8;site++){
+                int mask=1<<site;
+                if((trace.attempted&mask)!=0)prefix.stages[site][0]++;
+                if((trace.normal&mask)!=0)prefix.stages[site][1]++;
+                if((trace.truth&mask)!=0)prefix.stages[site][2]++;
+            }
+            if((trace.normal&1)!=0&&(trace.truth&1)!=0&&trace.requestedObserved)
+                prefix.nullRequests[trace.requested==0?0:trace.requested==trace.priorRequested?1:2]++;
+            if(forward){prefix.frozen=true;prefix.firstForward=prefix.lastPoint;}
+            else{
+                prefix.incomplete--;
+                if(!returned)prefix.abrupt++;
+                else if(trace.reason>=1&&trace.reason<=13)prefix.returns[trace.reason-1]++;
+                else if(prefix.omitted<MAX_CAPTURE)prefix.omitted++;
+            }
+            if(trace.omitted&&prefix.omitted<MAX_CAPTURE)prefix.omitted++;
+            prefix.last=immutable(Arrays.asList(Integer.toString(trace.entry),
+                    forward?"first_forward":!returned?"abrupt":Integer.toString(trace.reason),
+                    Integer.toString(trace.attempted),Integer.toString(trace.normal),Integer.toString(trace.truth),
+                    trace.requestedObserved,trace.requestedObserved?Long.toString(trace.requested):null,
+                    trace.carObserved?Integer.toString(trace.car):null,
+                    (trace.numbers&1)!=0?riderNumberText(trace.xyz[0]):null,
+                    (trace.numbers&2)!=0?riderNumberText(trace.xyz[1]):null,
+                    (trace.numbers&4)!=0?riderNumberText(trace.xyz[2]):null,trace.omitted));
+            observation.changed();
+        }}catch(Throwable error){try{observation.error(error);}catch(Throwable ignored){}}
+    }
+    private static String riderNumberText(double value){
+        return Double.isFinite(value)?Double.toString(value):
+                Double.isNaN(value)?"nonfinite:NaN":value>0?"nonfinite:+Infinity":"nonfinite:-Infinity";
+    }
+    private static String riderCounts(int[] values){
+        StringBuilder out=new StringBuilder();
+        for(int value:values){if(!out.isEmpty())out.append('|');out.append(value);}
+        return out.toString();
+    }
+    /**
+     * counts: entries/abrupt/omitted/incomplete/frozen; times: first entry,
+     * first finite-offset point, first forward point, latest prefix point.
+     * Null-request categories partition normally returned null offsets:
+     * zero, nonzero equal to this call's earlier local-query argument,
+     * nonzero different. Missing argument capture is not classified as zero.
+     * last: entry/reason/attempted mask/normal mask/true mask/argument evaluated/
+     * argument/car/x/y/z/omitted. Stages commit at return or forward, not entry.
+     * Forward freezes an incomplete invocation before its later receipt/return.
+     */
+    private List<String> riderPrefix(RiderPrefix prefix){
+        if(prefix==null)return null;
+        StringBuilder stages=new StringBuilder();
+        for(int[] values:prefix.stages){if(!stages.isEmpty())stages.append(';');stages.append(riderCounts(values));}
+        String times=prefix.firstEntry+"|"+(prefix.firstFinite==0?"":prefix.firstFinite)+"|"
+                +(prefix.firstForward==0?"":prefix.firstForward)+"|"+prefix.lastPoint;
+        return fragments(compact.toJson(Arrays.asList(Long.toString(prefix.row),
+                riderCounts(new int[]{prefix.entries,prefix.abrupt,prefix.omitted,prefix.incomplete,prefix.frozen?1:0}),
+                times,riderCounts(prefix.returns),stages.toString(),prefix.last,riderCounts(prefix.nullRequests))));
+    }
+
     static void failed(RailBoardingControllerObservation observation,Throwable error){
         if(observation==null)return;
         synchronized(observation){observation.error(error);}
@@ -318,6 +475,10 @@ final class RailBoardingControllerObservation {
         out.put("posture_copy_scope","At most 1536 parent bytes per copy in the original eight-history/three-first-reason receipt; those copies are separate from this scalar-history cap");
         out.put("roles",List.of("first_local","first_local_true","first_null_with_approach","first_null_after_local_true","latest_captured_local","latest_captured_null"));
         out.put("small_columns",List.of("selected:vehicle/model","same_current_player:approach/released","rider:done/requests","wait:height_lost/drift/posture"));
+        out.put("rider_prefix_schema",1);
+        out.put("rider_prefix_encoding","JSON fragments: [row,counts,times,returns,stages,last,null_requests].");
+        out.put("rider_return_sites","actor|door|offset|finite|done|motion|bound|crouch|fleet|car|model|target|delta");
+        out.put("rider_stage_sites","offset_null|car_mismatch|right_null|left_null|local_null|finite_x|finite_y|finite_z");
         var all=new ArrayList<Object>();
         for(Context context:contexts){
             var data=new LinkedHashMap<String,Object>();data.put("key",List.of(context.journey,context.ticket,Integer.toString(context.leg)));
@@ -325,7 +486,7 @@ final class RailBoardingControllerObservation {
                     Long.toString(context.postureReturned),Long.toString(context.postureOmitted)));
             var roleIds=new ArrayList<Object>();var rows=new ArrayList<Object>();var seen=new java.util.HashSet<Long>();
             for(Row row:context.roles){roleIds.add(row==null?null:Long.toString(row.id));if(row!=null&&seen.add(row.id))rows.add(List.of(Long.toString(row.id),row.fragments));}
-            data.put("role_ids",roleIds);data.put("rows",rows);all.add(data);
+            data.put("role_ids",roleIds);data.put("rows",rows);data.put("rider_input_prefix",riderPrefix(context.riderPrefix));all.add(data);
         }
         out.put("context_count_columns",List.of("normal_points","captured_points","cap_omissions","posture_return_copies","posture_copy_omissions"));
         out.put("contexts",all);

@@ -565,11 +565,12 @@ public final class RenderedModernTransitJourneys {
         long controllerRequested=0;
         boolean controllerEvaluated=leg.vehicle!=0;
         boolean controllerLocal=controllerEvaluated&&VehicleRidingMovement.isRiding(controllerRequested=leg.vehicle);
-        if(rail)observeRailController(ride,leg,"local_check",controllerEvaluated,controllerRequested,controllerLocal);
+        RailBoardingControllerObservation.Frame controllerFrame=null;
+        if(rail)controllerFrame=observeRailController(ride,leg,"local_check",controllerEvaluated,controllerRequested,controllerLocal);
         if(controllerLocal){
             if(ferry)resetFerryPreparation(ride,leg,"native_local_attachment_observed");
             if(rail&&bounded&&(leg.nativeReading==null||!leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle)))){
-                continueRailRiderInput(ride,leg);return false;
+                continueRailRiderInput(ride,leg,controllerFrame);return false;
             }
             if(rail&&!leg.railRiderInputEvents.isEmpty())recordRailRiderInput(ride,leg,"server_riding_acknowledged",null,null);
             stopWalking();
@@ -1033,36 +1034,48 @@ public final class RenderedModernTransitJourneys {
     /** Native client entry can precede its ordinary position packet. Finish a
      * small real walking input inside that same car, then wait for the original
      * authoritative rider check. No packet, rider or timer state is assigned. */
-    private void continueRailRiderInput(Ride ride,Leg leg){
+    private void continueRailRiderInput(Ride ride,Leg leg,RailBoardingControllerObservation.Frame frame){
+        var trace=RailBoardingControllerObservation.riderBegin(railControllerObservation,frame);
+        boolean returned=false;
+        try{
         stopWalking();
         var door=leg.railApproachDoor;
         if(mc.player==null||mc.level==null||mc.screen!=null||door==null||door.vehicle!=leg.vehicle
-                ||leg.railApproachPlayer!=mc.player)return;
+                ||leg.railApproachPlayer!=mc.player){returned=RailBoardingControllerObservation.riderReturn(trace,1);return;}
         if(leg.railRiderInputDoor==null){leg.railRiderInputDoor=door;leg.railRiderInputPlayer=mc.player;}
-        if(leg.railRiderInputPlayer!=mc.player||!sameRailDoor(leg.railRiderInputDoor,door))return;
-        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(leg.vehicle);
-        if(riding==null||riding.leftInt()!=door.car||riding.right()==null||riding.right().left()==null)return;
+        if(leg.railRiderInputPlayer!=mc.player||!sameRailDoor(leg.railRiderInputDoor,door)){returned=RailBoardingControllerObservation.riderReturn(trace,2);return;}
+        RailBoardingControllerObservation.riderAttempt(trace,0);
+        var riding=VehicleRidingMovement.getRidingVehicleCarNumberAndOffset(RailBoardingControllerObservation.riderRequested(trace,leg.vehicle));
+        RailBoardingControllerObservation.riderTest(trace,0,riding==null);
+        if(riding==null||(RailBoardingControllerObservation.riderAttempt(trace,1)&&RailBoardingControllerObservation.riderTest(trace,1,RailBoardingControllerObservation.riderCar(trace,riding.leftInt())!=door.car))
+                ||(RailBoardingControllerObservation.riderAttempt(trace,2)&&RailBoardingControllerObservation.riderTest(trace,2,riding.right()==null))
+                ||(RailBoardingControllerObservation.riderAttempt(trace,3)&&RailBoardingControllerObservation.riderTest(trace,3,riding.right().left()==null))){returned=RailBoardingControllerObservation.riderReturn(trace,3);return;}
+        RailBoardingControllerObservation.riderAttempt(trace,4);
         Vec3 local=riding.right().left();
-        if(!Double.isFinite(local.x)||!Double.isFinite(local.y)||!Double.isFinite(local.z))return;
+        RailBoardingControllerObservation.riderTest(trace,4,local==null);
+        if((RailBoardingControllerObservation.riderAttempt(trace,5)&&!RailBoardingControllerObservation.riderTest(trace,5,Double.isFinite(RailBoardingControllerObservation.riderNumber(trace,0,local.x))))
+                ||(RailBoardingControllerObservation.riderAttempt(trace,6)&&!RailBoardingControllerObservation.riderTest(trace,6,Double.isFinite(RailBoardingControllerObservation.riderNumber(trace,1,local.y))))
+                ||(RailBoardingControllerObservation.riderAttempt(trace,7)&&!RailBoardingControllerObservation.riderTest(trace,7,Double.isFinite(RailBoardingControllerObservation.riderNumber(trace,2,local.z))))){returned=RailBoardingControllerObservation.riderReturn(trace,4);return;}
+        RailBoardingControllerObservation.riderFinite(trace);
         recordRailRiderInput(ride,leg,"client_riding_unacknowledged",local,null);
-        if(leg.railRiderInputDone)return;
+        if(leg.railRiderInputDone){returned=RailBoardingControllerObservation.riderReturn(trace,5);return;}
         if(leg.railRiderInputStart!=null&&Math.abs(mc.player.zza)>.5
                 &&local.subtract(leg.railRiderInputStart).horizontalDistanceSqr()>1e-8){
             leg.railRiderInputDone=true;
-            recordRailRiderInput(ride,leg,"native_relative_motion_observed",local,null);return;
+            recordRailRiderInput(ride,leg,"native_relative_motion_observed",local,null);{returned=RailBoardingControllerObservation.riderReturn(trace,6);return;}
         }
         if(leg.railRiderInputRequests>=32){
             leg.railRiderInputDone=true;
-            recordRailRiderInput(ride,leg,"ordinary_input_bound_reached",local,null);return;
+            recordRailRiderInput(ride,leg,"ordinary_input_bound_reached",local,null);{returned=RailBoardingControllerObservation.riderReturn(trace,7);return;}
         }
         setRailWaitingCrouch(false);
-        if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return;
+        if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown()){returned=RailBoardingControllerObservation.riderReturn(trace,8);return;}
         var bodies=MinecraftClientData.getInstance().vehicles.stream().filter(v->v.getId()==leg.vehicle).limit(2).toList();
-        if(bodies.size()!=1)return;
+        if(bodies.size()!=1){returned=RailBoardingControllerObservation.riderReturn(trace,9);return;}
         var vehicle=bodies.getFirst();var cars=vehicle.getVehicleCarsAndPositions();
-        if(door.car<0||door.car>=cars.size()||cars.size()>32)return;
+        if(door.car<0||door.car>=cars.size()||cars.size()>32){returned=RailBoardingControllerObservation.riderReturn(trace,10);return;}
         var pair=cars.get(door.car);
-        if(!pair.left().getVehicleId().equals(door.model))return;
+        if(!pair.left().getVehicleId().equals(door.model)){returned=RailBoardingControllerObservation.riderReturn(trace,11);return;}
         var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
         for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();
             poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}
@@ -1088,16 +1101,19 @@ public final class RenderedModernTransitJourneys {
         });
         var target=targets.stream().min(Comparator.comparingDouble((Vec3 v)->v.distanceToSqr(local))
                 .thenComparingDouble(Vec3::x).thenComparingDouble(Vec3::z)).orElse(null);
-        if(target==null)return;
+        if(target==null){returned=RailBoardingControllerObservation.riderReturn(trace,12);return;}
         var worldTarget=pose.transformForwards(target,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
         var worldLocal=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);
         var delta=worldTarget.subtract(worldLocal);
         if(!Double.isFinite(delta.x)||!Double.isFinite(delta.z)||delta.horizontalDistanceSqr()<1e-8
-                ||delta.horizontalDistanceSqr()>.5*.5+1e-8)return;
+                ||delta.horizontalDistanceSqr()>.5*.5+1e-8){returned=RailBoardingControllerObservation.riderReturn(trace,13);return;}
         if(leg.railRiderInputStart==null)leg.railRiderInputStart=local;
         mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(false);leg.railRiderInputRequests++;
+        RailBoardingControllerObservation.riderForward(trace);
         recordRailRiderInput(ride,leg,"ordinary_native_rider_input_requested",local,target);
+        returned=true;
+        }finally{RailBoardingControllerObservation.riderEnd(trace,returned);}
     }
     /** Native entry may leave the center on a narrow doorway floor. The goal
      * keeps the original full-body inset, while the center must cross only the
@@ -1499,14 +1515,14 @@ public final class RenderedModernTransitJourneys {
         return false;
     }
     /** Contained scalar copies only; these values never feed controller decisions. */
-    private void observeRailController(Ride ride,Leg leg,String point,boolean evaluated,long requested,boolean result){
-        if(railControllerObservation==null)return;
+    private RailBoardingControllerObservation.Frame observeRailController(Ride ride,Leg leg,String point,boolean evaluated,long requested,boolean result){
+        if(railControllerObservation==null)return null;
         try{
             boolean hasApproach=!leg.railApproachPath.isEmpty()||leg.railApproachFrom!=null
                     ||leg.railApproachDoor!=null||leg.railReleasedDoor!=null||leg.railRecovery!=null||leg.railPreparedWindow!=null;
             var frame=RailBoardingControllerObservation.begin(railControllerObservation,ride.name,ride.ticket,
                     ride.legs.indexOf(leg)+1,point,evaluated,requested,result,hasApproach);
-            if(frame==null)return;
+            if(frame==null)return null;
             var path=leg.railApproachPath;int index=leg.railApproachPoint,size=path.size();
             var player=mc.player;var prepared=leg.railPreparedWindow;var reading=leg.nativeReading;
             var state=java.util.Arrays.<Object>asList(
@@ -1529,7 +1545,9 @@ public final class RenderedModernTransitJourneys {
                     reading==null?null:java.util.Arrays.asList(Long.toString(reading.serverTick()),Long.toString(reading.nativeMillis()),
                             Long.toString(reading.observedAtNanos()),RailBoardingControllerObservation.text(frame,reading.ridingVehicle(),false)));
             RailBoardingControllerObservation.complete(railControllerObservation,frame,state);
+            return frame;
         }catch(Throwable error){try{RailBoardingControllerObservation.failed(railControllerObservation,error);}catch(Throwable ignored){}}
+        return null;
     }
     private static Object controllerPoint(RailBoardingControllerObservation.Frame frame,Vec3 point){
         return point==null?null:List.of(RailBoardingControllerObservation.number(frame,point.x),

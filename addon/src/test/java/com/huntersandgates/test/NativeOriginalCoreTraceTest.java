@@ -76,6 +76,17 @@ class NativeOriginalCoreTraceTest {
         assertFalse(lines.getFirst().contains("\n"));assertFalse(lines.getFirst().contains("\r"));
     }
 
+    @Test void unicodeValuesFitTheOriginalByteLimitEvenWhenTheirCharacterCountFits(){
+        var original=new Object();var lines=new ArrayList<String>();
+        var trace=new NativeOriginalCoreTrace(original,ID,lines::add);
+        trace.observe(original,"leave",Map.of("caller","漢".repeat(350)));
+        String payload=lines.getFirst().substring(NativeOriginalCoreTrace.PREFIX.length());
+        assertTrue(payload.getBytes(java.nio.charset.StandardCharsets.UTF_8).length<=NativeOriginalCoreTrace.MAX_PAYLOAD);
+        assertTrue(row(lines.getFirst()).get("truncated").getAsBoolean());
+        String envelope="[04Dec2026 23:40:13.653] [Server thread/INFO] [com.huntersandgates.test.NativeOriginalCoreTrace/]: ";
+        assertTrue((envelope+lines.getFirst()).getBytes(java.nio.charset.StandardCharsets.UTF_8).length<1024);
+    }
+
     @Test void fieldNamesCannotDefeatTheIndependentPayloadBound(){
         var original=new Object();var lines=new ArrayList<String>();
         var trace=new NativeOriginalCoreTrace(original,ID,lines::add);

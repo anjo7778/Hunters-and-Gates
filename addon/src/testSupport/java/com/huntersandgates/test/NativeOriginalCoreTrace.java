@@ -2,6 +2,7 @@ package com.huntersandgates.test;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -48,7 +49,7 @@ final class NativeOriginalCoreTrace implements AutoCloseable {
             row.addProperty("field",field.substring(0,Math.min(field.length(),48)));row.add("value",JSON.toJsonTree(fact.getValue()));
             if(field.length()>48)row.addProperty("field_truncated",true);
             String line=JSON.toJson(row);
-            if(line.length()>MAX_PAYLOAD){
+            if(line.getBytes(StandardCharsets.UTF_8).length>MAX_PAYLOAD){
                 String summary=JSON.toJson(row.remove("value"));
                 row.addProperty("truncated",true);
                 do{
@@ -56,7 +57,7 @@ final class NativeOriginalCoreTrace implements AutoCloseable {
                     if(!summary.isEmpty()&&Character.isHighSurrogate(summary.charAt(summary.length()-1)))
                         summary=summary.substring(0,summary.length()-1);
                     row.addProperty("value",summary);line=JSON.toJson(row);
-                }while(line.length()>MAX_PAYLOAD&&!summary.isEmpty());
+                }while(line.getBytes(StandardCharsets.UTF_8).length>MAX_PAYLOAD&&!summary.isEmpty());
             }
             // Observations cannot interrupt native event delivery if a logging sink fails.
             try{sink.accept(PREFIX+line);}catch(RuntimeException ignored){}

@@ -72,9 +72,63 @@ one actual client tick, stopping before capture. It preserves the twenty-one
 inputs, twenty-nine frames, native callbacks, expected motions and 1,200-tick
 pending-step limit. Source review and scoped compilation passed; fresh rendered
 qualification has not run for this correction. It is not part of published
-head `203744e6`. Bus-lifecycle work and the failure-only prerequisite diagnostic
-must retain their own source and observed validation before a successor is
-published. No merge, release, definition publication or activation is qualified.
+head `203744e6`. The successor’s native bus proof and failure-only prerequisite
+observation are recorded below. No merge, release, definition publication or
+activation is qualified by the earlier blocked run or these focused controls.
+
+## Native road driver visibility — local regression proof
+
+Investigation of the published bus failure identified two reproducible native
+lifecycle defects. Minecraft can
+stop tracking a vehicle while keeping that exact body registered in a HIDDEN
+section. The leave callback removed its driver, but native re-tracking does not
+post another join event. A second publication could also miss the HIDDEN UUID
+and change the shared bus's saved generation and another ticket before native
+duplicate admission rejected the new body.
+
+Both defects were reproduced against unchanged production: the four lifecycle
+controls failed their intended assertions at `26785a2f`, and the separate real
+`begin` control failed its final ledger invariant at `87899bbe`. That fifth case
+first passed actual publication, restored constructed-road readiness, native
+body/hitbox hiding, the original boarding window and open public departure
+clearance. It did not pass merely because an earlier road or collision guard
+refused the second attempt.
+
+Local commit `ec877b840d1feb0dae2d752b06a9140f6c062d81` retains a strong
+reference to the exact original body and accepted generation inside the existing
+driver owner, with confirmed native registration and cached saved-data validation.
+HIDDEN originals halt and retain their original trip; genuine observed removals
+use the existing capture/destruction accounting once. Rejected provisional adds
+and duplicate objects cannot replace that owner. A fail-closed native known-UUID
+check precedes new publication's construction and ledger writes, while existing
+visible shared-bus boarding remains available. Visible pending owners retain the
+original bounded retry policy.
+
+All **five unchanged native controls passed** in a fresh local execution. The
+publication case retained generation **1**, with **three actual native hitboxes**
+in **one hidden owned chunk** and verified public departure clearance. The final
+XML SHA256 is
+`e90593e7e90ae49f23ccd03c2bc5cec67a38b6e2280c91651a9fed01174005e0`.
+
+An initially HIDDEN saved-source addition removed before any exact registration
+observation cannot be distinguished from a rejected provisional add. That provisional
+driver entry is retired without fabricated destruction settlement; `begin`
+can confirm its own successful native registration. These local controls prove
+lifecycle and publication behavior, not a completed paid trip. Fresh original
+rendered-journey and transport qualification remain required for the successor;
+the failed published journey and blocked Powers receipt remain unchanged.
+
+### Exhausted native prerequisite observation
+
+The successor also preserves the existing dependent-action readiness short
+circuit and records each original predicate result once. Only its already-failing
+120-tick exhaustion appends a bounded passive observation: the cached native and
+tactical results, actual after-predicate clocks, actor, original target and one
+current-target reference. The tactical predicate is never repeated for diagnosis.
+The original retries, six-tick waits, cleanup, resources, target state and native
+cadence remain unchanged. Scoped native preparation compiled the diagnostic; its
+failure path was not exercised by the bus-only replay. The provider-present cause
+remains unresolved pending the fresh original qualification.
 
 ## Previous hosted checkpoint — December 5, 2026
 

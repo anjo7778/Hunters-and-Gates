@@ -141,6 +141,7 @@ public final class RenderedModernTransitJourneys {
         Map<String,Object> railForcedClient=Map.of();
         final Map<String,Map<String,Object>> railWaitingEvidence=new LinkedHashMap<>();
         boolean railWaitPostureRecorded,railWaitDriftRecorded,railWaitHeightLost;
+        boolean railReturningToWaitingPad;
         CompletableFuture<NativeAirArrivalPreview.Reading> approachPending;
         NativeAirArrivalPreview.Reading approachReading;
         long approachRequestedAt, approachPlannedAt;
@@ -682,12 +683,14 @@ public final class RenderedModernTransitJourneys {
                     leg.railWaitPostureRecorded=true;leg.railForcedReason="client_wait_crouch_observed";
                     leg.railForcedClient=railClientPosture();
                 }
+                if(!heightLost)returnToRailWaitingPad(ride,leg);
                 return false;
             }
             if(!airMode(ride)||!guideAirApproach(ride,leg,null))stopWalking();
             return false;
         }
         if(rail){
+            if(returnToRailWaitingPad(ride,leg))return false;
             setRailWaitingCrouch(false);
             // Let the genuine input/posture update release crouch before the
             // ordinary forward key can intersect an actual native doorway.
@@ -843,6 +846,47 @@ public final class RenderedModernTransitJourneys {
             if(leg.railObserver==null)leg.railObserver=new NativeTimetableObservation(player,leg.originPlatform,leg.destinationPlatform,leg.nativeRoute,org.mtr.core.data.TransportMode.TRAIN);
             return new RailBoardingObservation(leg.railObserver.read(player,leg.vehicle),railServerPosture(player,!trigger.isEmpty()),reason,trigger);
         });
+    }
+    /** A crouched waiting passenger can have its centre beyond the supporting
+     * block while its body still overlaps that block. Releasing crouch there
+     * can drop the observer before ordinary door entry. Return to the original
+     * pad by ordinary crouched input, not by repositioning or changing physics.
+     * The original height-loss diagnostic and every boarding deadline remain.
+     */
+    private boolean returnToRailWaitingPad(Ride ride,Leg leg){
+        if(!railWaitingCrouch&&!leg.railReturningToWaitingPad)return false;
+        Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());
+        Vec3 feet=mc.player.position();
+        boolean supported=BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,feet,
+                mc.player.getBbWidth(),mc.player.getBbHeight());
+        if(!leg.railReturningToWaitingPad&&supported)return false;
+        if(!leg.railReturningToWaitingPad){
+            leg.railReturningToWaitingPad=true;
+            LOG.info("Native rail waiting pad return {} from={} anchor={}",ride.name,feet,anchor);
+        }
+        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
+        if(feet.y<anchor.y-.65){
+            leg.railWaitHeightLost=true;leg.railWaitDriftRecorded=true;
+            leg.railForcedReason="platform_height_lost";
+            var trigger=new LinkedHashMap<>(railClientPosture());trigger.put("validated_platform",point(anchor));
+            leg.railForcedClient=Map.copyOf(trigger);
+            return true;
+        }
+        // Do not guide towards an unloaded, obstructed or unsupported pad.
+        if(!mc.player.onGround()||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,anchor,
+                mc.player.getBbWidth(),mc.player.getBbHeight()))return true;
+        if(feet.distanceToSqr(anchor)<=.25*.25&&supported){
+            if(mc.player.getDeltaMovement().horizontalDistanceSqr()>.0025)return true;
+            leg.railReturningToWaitingPad=false;
+            LOG.info("Native rail waiting pad return settled {} at={}",ride.name,feet);
+            return false;
+        }
+        Vec3 delta=anchor.subtract(feet);
+        if(delta.horizontalDistanceSqr()<=64*64&&Math.abs(delta.y)<.65){
+            mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
+            mc.options.keyUp.setDown(true);
+        }
+        return true;
     }
     /** Native key input only. The observer retains survival, gravity and every
      * original collision; neither player position nor velocity is assigned. */

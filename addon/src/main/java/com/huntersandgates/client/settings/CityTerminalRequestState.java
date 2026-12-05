@@ -12,6 +12,7 @@ final class CityTerminalRequestState {
 
     private long lastStarted=-1;
     private long pending=-1;
+    private long awaitingReply=-1;
     private long startedNanos;
     private Kind pendingKind;
     private boolean refreshRequired;
@@ -20,14 +21,14 @@ final class CityTerminalRequestState {
         Objects.requireNonNull(kind);
         expire(nowNanos);
         if(requestId<=lastStarted||pending>=0||kind==Kind.MUTATION&&refreshRequired)return false;
-        lastStarted=requestId;pending=requestId;pendingKind=kind;startedNanos=nowNanos;
+        lastStarted=requestId;pending=requestId;awaitingReply=requestId;pendingKind=kind;startedNanos=nowNanos;
         return true;
     }
 
     /** The caller must check the reply's facility before presenting it here. */
     boolean acceptReply(long requestId,long nowNanos) {
         expire(nowNanos);
-        if(pending<0||requestId!=pending)return false;
+        if(awaitingReply<0||requestId!=awaitingReply)return false;
         if(pendingKind==Kind.READ)refreshRequired=false;
         clearPending();
         return true;
@@ -36,7 +37,9 @@ final class CityTerminalRequestState {
     boolean expire(long nowNanos) {
         // Subtract timestamps rather than comparing an absolute deadline: nanoTime can wrap.
         if(pending<0||nowNanos-startedNanos<TIMEOUT_NANOS)return false;
-        clearPending();refreshRequired=true;
+        // The wait expiring does not invalidate the latest authoritative reply.
+        // A successful newer begin supersedes it; accepting it consumes it once.
+        pending=-1;refreshRequired=true;
         return true;
     }
 
@@ -45,5 +48,5 @@ final class CityTerminalRequestState {
     boolean canAct(){return pending<0&&!refreshRequired;}
     boolean refreshRequired(){return refreshRequired;}
 
-    private void clearPending(){pending=-1;pendingKind=null;}
+    private void clearPending(){pending=-1;awaitingReply=-1;pendingKind=null;}
 }

@@ -170,19 +170,25 @@ public final class MtsVehicleItems {
     }
 
     public static boolean loadoutReady(String model, CompoundTag saved) {
+        return loadoutIssue(model, saved).isEmpty();
+    }
+
+    /** Read-only bounded diagnostic for the same strict qualification predicate. */
+    public static String loadoutIssue(String model, CompoundTag saved) {
         try {
-            if (!exactRuntime()) return false;
+            if (!exactRuntime()) return "The exact native runtime is unavailable";
             String key = snapshotKey(model, saved);
             var item = MtsRoadBackend.resolveModel(key);
             var profile = PROFILES.get(key);
-            if (profile == null || !road(item)) return false;
+            if (profile == null || !road(item)) return "The model has no qualified road profile";
             CompoundTag data = snapshotData(saved);
-            if (data == null) { requireFactory(item, profile); return true; }
+            if (data == null) { requireFactory(item, profile); return ""; }
             requireBounded(data);
             validateParts(item.definition, item.subDefinition, data, new int[] {0}, 0);
             for (var expected : profile.defaults().entrySet()) {
                 String name = "part_" + expected.getKey();
-                if (!data.contains(name, Tag.TAG_COMPOUND) || !partIdentity(data.getCompound(name)).equals(expected.getValue())) return false;
+                if (!data.contains(name, Tag.TAG_COMPOUND) || !partIdentity(data.getCompound(name)).equals(expected.getValue()))
+                    return "Expected native slot " + name + "=" + expected.getValue() + ", found " + partIdentity(data.getCompound(name));
             }
             // The handled payload is deliberately bounded to the tested stock
             // loadout and one real cargo box. Other valid originals remain
@@ -191,11 +197,11 @@ public final class MtsVehicleItems {
                 int slot = Integer.parseInt(name.substring(5));
                 if (!profile.defaults().containsKey(slot)
                         && !(item.definition.systemName.equals("hyundai_grand_starex_cargo") && slot == 11
-                        && partIdentity(data.getCompound(name)).equals("blue_seoul_vehicles:box:"))) return false;
-                if (hasInstalledChildren(data.getCompound(name))) return false;
+                        && partIdentity(data.getCompound(name)).equals("blue_seoul_vehicles:box:"))) return "Untested native slot " + name;
+                if (hasInstalledChildren(data.getCompound(name))) return "Untested nested native parts in " + name;
             }
-            return true;
-        } catch (RuntimeException invalid) { return false; }
+            return "";
+        } catch (RuntimeException invalid) { return invalid.getClass().getSimpleName() + ": " + invalid.getMessage(); }
     }
 
     public static boolean autonomousReady(String model, CompoundTag saved) {

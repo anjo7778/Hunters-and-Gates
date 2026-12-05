@@ -468,7 +468,7 @@ public final class MtsRoadBackend implements RoadVehicleBackend<BuilderEntityExi
         if (hasOccupant(body, actor)) return true;
         if (actor == null || actor.isRemoved() || actor.isPassenger() || actor.level() != body.level() || !ready(body)) return false;
         var vehicle = nativeVehicle(body);
-        boolean passengerOnly = body.getPersistentData().getBoolean(AUTO_TAG) && actor instanceof ServerPlayer;
+        boolean passengerOnly = body.getPersistentData().getBoolean(AUTO_TAG);
         var seats = vehicle.allParts.stream().filter(PartSeat.class::isInstance).map(PartSeat.class::cast)
                 .sorted(java.util.Comparator.comparingInt(seat -> actor instanceof ServerPlayer && !passengerOnly
                         && seat.placementDefinition.isController ? 0 : 1)).toList();
@@ -476,6 +476,19 @@ public final class MtsRoadBackend implements RoadVehicleBackend<BuilderEntityExi
                 && seat.isValid && !seat.isSpare && (!passengerOnly || !seat.placementDefinition.isController)) {
             if (seat.setRider(WrapperEntity.getWrapperFor(actor), true) && hasOccupant(body, actor)) return true;
         }
+        return false;
+    }
+
+    @Override public boolean boardDriver(BuilderEntityExisting body, Entity actor) {
+        if (actor == null || actor.isRemoved() || actor.level() != body.level() || !ready(body)) return false;
+        if (hasOccupant(body, actor)) {
+            var riding = WrapperEntity.getWrapperFor(actor).getEntityRiding();
+            return riding instanceof PartSeat seat && seat.placementDefinition.isController;
+        }
+        if (actor.isPassenger()) return false;
+        for (var part : nativeVehicle(body).allParts) if (part instanceof PartSeat seat
+                && seat.placementDefinition.isController && seat.rider == null && seat.isValid && !seat.isSpare)
+            return seat.setRider(WrapperEntity.getWrapperFor(actor), true) && hasOccupant(body, actor);
         return false;
     }
 

@@ -124,6 +124,7 @@ public final class RoadVehicleBackends implements RoadVehicleBackend<Entity> {
     @Override public boolean hasOccupant(Entity entity, Entity actor) { return require(entity).hasOccupant(entity, actor); }
     @Override public Entity controllingOccupant(Entity entity) { return require(entity).controllingOccupant(entity); }
     @Override public boolean board(Entity entity, Entity actor) { return ready(entity) && require(entity).board(entity, actor); }
+    @Override public boolean boardDriver(Entity entity, Entity actor) { return ready(entity) && require(entity).boardDriver(entity, actor); }
     @Override public void dismount(Entity entity, Entity actor) { require(entity).dismount(entity, actor); }
     @Override public boolean clear(ServerLevel level, Vec3 position, double width, double height) {
         return RoadVehicleClearance.clear(level, position, width, height);

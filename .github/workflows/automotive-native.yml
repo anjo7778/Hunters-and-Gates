@@ -46,7 +46,7 @@ jobs:
         run: >-
           ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
           -PautomotiveRuntime=${{ matrix.cohort }}
-          '-PgameTestFilter=actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats|nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill|nativeModernFleetAcceleratesTurnsBothWaysAndBrakes|nativeSedanFitsProductionCornersForBothTrafficSides|nativeBusFitsProductionCornersForBothTrafficSides|nativeVanFitsProductionCornersForBothTrafficSides|nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle|nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds|publicBusProcurementConsumesOneOriginalAndFiniteCityFunds|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses|fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints|countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput'
+          '-PgameTestFilter=actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeOriginalFleetItemsPreserveStagingPartsAndPassengerSeats|nativeCargoItemImportPreservesFuelAndContentsWithoutDefaultRefill|nativeModernFleetAcceleratesTurnsBothWaysAndBrakes|nativeSedanFitsProductionCornersForBothTrafficSides|nativeBusFitsProductionCornersForBothTrafficSides|nativeVanFitsProductionCornersForBothTrafficSides|nativeOriginalItemRegistersOnceAndResaleTransfersTheSameVehicle|nativeCargoInOriginalVehicleBlocksResaleWithoutChangingCustodyOrFunds|publicBusProcurementConsumesOneOriginalAndFiniteCityFunds|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses|actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload|fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints|countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput'
           :runGameTestServer
       - name: Require actual passing cases and cohort discovery
         shell: python
@@ -64,6 +64,7 @@ jobs:
               raise RuntimeError('Native automotive cases must execute and pass; skipped or empty suites are not evidence.')
           names = {case.get('name', '').lower() for case in cases}
           required = ['nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle',
+              'actualCivilianTripBoardsItsExistingViewAndSurvivesTheRoutineAndNativeReload',
               'fullCountrySnapshotFitsNativeWireAndPreservesInitialCheckpoints',
               'countryMutationPayloadsPreserveRevisionAndRejectUnboundedInput']
           required += ['missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses'] if cohort == 'none' else [
@@ -106,5 +107,7 @@ jobs:
             addon/build/gametest-world*/mts-native-handling.json
             addon/build/gametest-world*/mts-native-fleet-handling.json
             addon/build/gametest-world*/mts-native-corners-*.json
+            addon/build/gametest-world*/mts-native-*.snbt
             addon/build/gametest-world*/logs/latest.log
+            addon/build/gametest-world*/crash-reports/*.txt
             addon/build/reports/problems/problems-report.html

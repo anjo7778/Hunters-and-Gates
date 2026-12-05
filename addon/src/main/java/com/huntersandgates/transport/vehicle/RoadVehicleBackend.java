@@ -35,6 +35,10 @@ public interface RoadVehicleBackend<E extends Entity> extends VehicleSeats<E> {
     E restore(ServerLevel level, UUID entityId, CompoundTag saved, Vec3 position);
     E restoreAutonomous(ServerLevel level, UUID entityId, CompoundTag saved, Vec3 position);
 
+    /** Board the explicitly authorized private driver. Ordinary autonomous
+     * boarding remains passenger-only; the trip owner selects this operation. */
+    default boolean boardDriver(E entity, Entity actor) { return board(entity, actor); }
+
     /** Publish only after the authoritative registration has accepted custody. */
     default boolean publish(E entity) { return entity.level().addFreshEntity(entity); }
 

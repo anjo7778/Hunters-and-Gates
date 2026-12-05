@@ -122,6 +122,14 @@ public final class NativeMtsFleetGameTests {
                         "Separate native passenger seats preserve the vacant controller seat");
                 BACKEND.dismount(body, first);
                 helper.assertTrue(!first.isPassenger() && BACKEND.hasOccupant(body, second), "Releasing one passenger preserves the other passenger");
+                helper.assertTrue(!BACKEND.boardDriver(body, second), "A passenger cannot silently switch into the private driver seat");
+                helper.assertTrue(BACKEND.boardDriver(body, first)
+                                && BACKEND.controllingOccupant(body) == first
+                                && seats.stream().filter(s -> s.placementDefinition.isController)
+                                    .anyMatch(s -> s.rider != null && s.rider.getID().equals(first.getUUID()))
+                                && BACKEND.hasOccupant(body, second),
+                        "Only the explicit private-driver operation boards the native controller while retaining the passenger");
+                BACKEND.dismount(body, first);
                 BACKEND.dismount(body, second);
                 double supplied = vehicle.fuelTank.getFluidLevel();
                 helper.assertTrue(supplied == vehicle.definition.motorized.defaultFuelQty && supplied > 0 && !vehicle.isCreative,
@@ -224,13 +232,11 @@ public final class NativeMtsFleetGameTests {
             for (int x = x0 - 10; x <= x0 + 154; x++) for (int zz = z - 16; zz <= z + 16; zz++) {
                 int halfSteps = x < x0 + 64 ? 0 : x < x0 + 96 ? (x - x0 - 64) / 4 + 1
                         : x < x0 + 104 ? 8 : x < x0 + 136 ? 8 - (x - x0 - 104) / 4 - 1 : 0;
-                for (int yy = y; yy <= y + halfSteps / 2; yy++) level.setBlock(new BlockPos(x, yy, zz), Blocks.SMOOTH_STONE.defaultBlockState(), 2);
-                if (halfSteps % 2 != 0) level.setBlock(new BlockPos(x, y + halfSteps / 2 + 1, zz), Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), 2);
+                for (int yy = y; yy <= y + 12; yy++) level.setBlock(new BlockPos(x, yy, zz),
+                        yy <= y + halfSteps / 2 ? Blocks.SMOOTH_STONE.defaultBlockState()
+                        : halfSteps % 2 != 0 && yy == y + halfSteps / 2 + 1 ? Blocks.SMOOTH_STONE_SLAB.defaultBlockState()
+                        : Blocks.AIR.defaultBlockState(), 2);
             }
-            var entry = RoadVehicleCatalog.NATIVE.get(n);
-            var body = MtsVehicleItems.stageOriginal(level, UUID.randomUUID(), original(entry), new Vec3(x0 + .5, y + 2, z + .5), -90, true);
-            helper.assertTrue(BACKEND.publish(body), "The exact modern original publishes for its real physics trial");
-            trials.add(new Trial(entry, body, x0, z));
         }
         int[] ticks = {0}; boolean[] finished = {false};
         Runnable cleanup = () -> {
@@ -241,6 +247,20 @@ public final class NativeMtsFleetGameTests {
             if (finished[0]) return;
             try {
                 ticks[0]++;
+                if (trials.isEmpty()) {
+                    if (forced.stream().anyMatch(chunk -> !level.areEntitiesLoaded(chunk)
+                            || !level.isPositionEntityTicking(new net.minecraft.world.level.ChunkPos(chunk).getMiddleBlockPosition(y)))) {
+                        helper.assertTrue(ticks[0] < 400, "The disposable native runways become entity-ticking before publication");
+                        return;
+                    }
+                    for (int n = 0; n < RoadVehicleCatalog.NATIVE.size(); n++) {
+                        var entry = RoadVehicleCatalog.NATIVE.get(n); int z = z0 + n * 160;
+                        var body = MtsVehicleItems.stageOriginal(level, UUID.randomUUID(), original(entry), new Vec3(x0 + .5, y + 2, z + .5), -90, true);
+                        helper.assertTrue(BACKEND.publish(body), "The exact modern original publishes for its real physics trial");
+                        trials.add(new Trial(entry, body, x0, z));
+                    }
+                    return;
+                }
                 for (var trial : trials) trial.tick(helper, ticks[0], y);
                 if (ticks[0] >= 2550 && trials.stream().anyMatch(t -> t.phase < 5))
                     helper.fail("Modern native fleet trial incomplete: " + trials.stream().map(Trial::status).toList());
@@ -265,7 +285,8 @@ public final class NativeMtsFleetGameTests {
         final int x0, z0;
         final double fuelStart;
         final List<List<Double>> trace = new ArrayList<>();
-        int phase, brakingTicks;
+        int phase, brakingTicks, groundedTicks;
+        boolean settled;
         double maxSpeed, minRudder, maxRudder, highestZ, lowestAfterTurn, maxY, baseY;
         Map<String, Double> dimensions = Map.of();
         Trial(RoadVehicleCatalog.Entry entry, BuilderEntityExisting body, int x, int z) {
@@ -275,12 +296,16 @@ public final class NativeMtsFleetGameTests {
         void tick(GameTestHelper helper, int tick, int y) {
             if (phase == 5) return;
             helper.assertTrue(!body.isRemoved() && BACKEND.ready(body), "The native fleet body remains valid throughout physical motion");
-            if (tick <= 30) {
+            if (!settled) {
                 BACKEND.halt(body);
-                if (tick == 30) {
-                    helper.assertTrue(BACKEND.grounded(body), "Real native wheels settle onto the test road");
+                groundedTicks = BACKEND.grounded(body) ? groundedTicks + 1 : 0;
+                helper.assertTrue(vehicle.ticksExisted < 250 && tick < 650,
+                        "Real native wheels must settle onto the test road: " + status());
+                if (vehicle.ticksExisted >= 20 && groundedTicks >= 5) {
+                    settled = true;
                     baseY = body.getY(); dimensions = footprint(body, vehicle);
-                    helper.assertTrue(dimensions.get("width") * 1000 <= entry.widthMilliblocks(), "The measured native width fits the declared road reservation");
+                    helper.assertTrue(dimensions.get("width") * 1000 <= entry.widthMilliblocks(),
+                            "The measured native width fits the declared road reservation: " + entry.name() + " " + dimensions);
                 }
                 return;
             }
@@ -324,6 +349,9 @@ public final class NativeMtsFleetGameTests {
         }
         String status() {
             return entry.name() + " phase=" + phase + " pos=" + body.position() + " speed=" + BACKEND.speed(body)
+                    + " nativeTicks=" + vehicle.ticksExisted + " grounded=" + BACKEND.grounded(body)
+                    + " groundDevices=" + vehicle.allParts.stream().filter(PartGroundDevice.class::isInstance)
+                        .map(PartGroundDevice.class::cast).map(p -> p.position + "/contact=" + p.contactThisTick).toList()
                     + " fuel=" + vehicle.fuelTank.getFluidLevel() + " engines=" + vehicle.engines.stream()
                     .map(e -> "running=" + e.running + ",rpm=" + e.rpm + ",gear=" + e.currentGearVar.currentValue).toList();
         }
@@ -433,9 +461,17 @@ public final class NativeMtsFleetGameTests {
                     var position = current.position(); UUID id = current.getUUID(); BACKEND.discard(current);
                     var restored = BACKEND.restore(level, id, saved, position);
                     try {
-                        helper.assertTrue(BACKEND.publish(restored) && MtsRoadBackend.nativeVehicle(restored).fuelTank.getFluidLevel() == fuel
-                                        && MtsVehicleItems.loadoutReady(entry.model(), BACKEND.capture(restored)),
-                                "Parked native model, installed parts and finite fuel survive real save restoration after both corners");
+                        helper.assertTrue(BACKEND.publish(restored), "The actual parked native body republishes after both corners");
+                        double restoredFuel = MtsRoadBackend.nativeVehicle(restored).fuelTank.getFluidLevel();
+                        helper.assertTrue(restoredFuel == fuel, "Parked native fuel survives both corners: before=" + fuel + ", after=" + restoredFuel);
+                        var restoredSave = BACKEND.capture(restored);
+                        String issue = MtsVehicleItems.loadoutIssue(entry.model(), restoredSave);
+                        if (!issue.isEmpty()) {
+                            String stem = "mts-native-corners-" + nativeBody.definition.systemName;
+                            Files.writeString(level.getServer().getServerDirectory().resolve(stem + "-before.snbt"), saved.toString());
+                            Files.writeString(level.getServer().getServerDirectory().resolve(stem + "-after.snbt"), restoredSave.toString());
+                        }
+                        helper.assertTrue(issue.isEmpty(), "Parked native installed loadout stays qualified after both corners: " + issue);
                     } finally { BACKEND.discard(restored); }
                     runs.add(Map.of("lane_offset", lane[0], "ticks", ticks[0], "route_distance", path.distance(), "trace", List.copyOf(trace)));
                     if (lane[0] == 2) {

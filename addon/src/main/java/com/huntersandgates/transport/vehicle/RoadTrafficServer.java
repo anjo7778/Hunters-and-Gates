@@ -166,7 +166,7 @@ public final class RoadTrafficServer {
             for(Trip passenger:state.passengers(registration.id())){
                 // An expired assignment cannot stall other passengers or return a privately owned car to its origin.
                 if(passenger.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.assignmentActive(level.getServer(),passenger.id()))continue;
-                if(passenger.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.materializePassenger(level,passenger.actor().id(),passenger.id(),auto,ROAD_BACKEND))boarded=false;
+                if(passenger.actor().kind()==ActorKind.HUNTER&&!com.huntersandgates.citylife.TransportHunterBridge.materializePassenger(level,passenger.actor().id(),passenger.id(),auto,seatsForTrip(level,passenger,auto)))boarded=false;
                 if(passenger.actor().kind()==ActorKind.CIVILIAN&&!materializeCivilian(level,passenger,auto))boarded=false;
             }
             if(!boarded||level.getGameTime()<auto.getPersistentData().getLong(BOARD_UNTIL)){ROAD_BACKEND.halt(auto);continue;}
@@ -236,7 +236,7 @@ public final class RoadTrafficServer {
                     if(!joining)budget--;boardingBudget--;
                     if(freight)continue;
                     if(trip.actor().kind()==ActorKind.HUNTER){
-                        if(!com.huntersandgates.citylife.TransportHunterBridge.materializePassenger(level,trip.actor().id(),trip.id(),auto,ROAD_BACKEND))ROAD_BACKEND.halt(auto);
+                        if(!com.huntersandgates.citylife.TransportHunterBridge.materializePassenger(level,trip.actor().id(),trip.id(),auto,seatsForTrip(level,trip,auto)))ROAD_BACKEND.halt(auto);
                         continue;
                     }
                     if(!materializeCivilian(level,trip,auto))ROAD_BACKEND.halt(auto);
@@ -399,20 +399,44 @@ public final class RoadTrafficServer {
 
     /** Reuses the authoritative visible civilian instead of creating a second passenger. */
     private static boolean materializeCivilian(ServerLevel level,Trip trip,Entity auto){
+        var seats=seatsForTrip(level,trip,auto);
         Entity existing=level.getEntity(trip.actor().id());
         if(existing!=null){
             if(!(existing instanceof Villager civilian)||!civilian.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)||!civilian.isAlive())return false;
-            if(ROAD_BACKEND.hasOccupant(auto,civilian))return true;
+            if(seats.hasOccupant(auto,civilian))return true;
             if(civilian.isPassenger())return false;
             civilian.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
             if(civilian.distanceToSqr(auto)>16){civilian.setNoAi(false);civilian.getNavigation().moveTo(auto,1.0);return false;}
-            civilian.getNavigation().stop();civilian.setNoAi(true);return ROAD_BACKEND.board(auto,civilian);
+            civilian.getNavigation().stop();civilian.setNoAi(true);return seats.board(auto,civilian);
         }
         if(!CityLifeService.mayPublishView(level,trip.actor().id(),auto.blockPosition()))return false;
         Villager passenger=EntityType.VILLAGER.create(level);if(passenger==null)return false;
         passenger.setUUID(trip.actor().id());passenger.setPos(auto.position());passenger.setNoAi(true);passenger.setPersistenceRequired();
         passenger.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);passenger.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,trip.id());
-        return level.addFreshEntity(passenger)&&ROAD_BACKEND.board(auto,passenger);
+        return level.addFreshEntity(passenger)&&seats.board(auto,passenger);
+    }
+
+    /** Only the actor holding the existing private CAR reservation is a driver.
+     * Public-service passengers, including NPCs, use passenger seats. */
+    private static VehicleSeats<Entity> seatsForTrip(ServerLevel level,Trip trip,Entity body){
+        var state=TransportService.state(level.getServer());
+        var vehicle=state==null||trip==null?null:state.vehicle(trip.vehicle());
+        var route=state==null||trip==null?null:state.route(trip.currentRoute());
+        if(route==null||route.mode()!=Mode.CAR||!NpcVehicleTrips.isReserved(state,trip,vehicle)
+                ||!vehicle.entityId().equals(body.getUUID())
+                ||trip.actor().kind()!=ActorKind.CIVILIAN&&trip.actor().kind()!=ActorKind.HUNTER)return ROAD_BACKEND;
+        return new VehicleSeats<>(){
+            @Override public List<Entity> occupants(Entity value){return ROAD_BACKEND.occupants(value);}
+            @Override public boolean hasOccupant(Entity value,Entity actor){
+                return value==body&&actor!=null&&actor.getUUID().equals(trip.actor().id())
+                        &&ROAD_BACKEND.hasOccupant(value,actor)&&ROAD_BACKEND.controllingOccupant(value)==actor;
+            }
+            @Override public Entity controllingOccupant(Entity value){return ROAD_BACKEND.controllingOccupant(value);}
+            @Override public boolean board(Entity value,Entity actor){
+                return value==body&&actor!=null&&actor.getUUID().equals(trip.actor().id())&&ROAD_BACKEND.boardDriver(value,actor);
+            }
+            @Override public void dismount(Entity value,Entity actor){ROAD_BACKEND.dismount(value,actor);}
+        };
     }
 
     /** Only the real empty outbound body can acknowledge cancellation; the native tick retires it at rest. */
@@ -827,12 +851,16 @@ public final class RoadTrafficServer {
     }
     private static double vehicleWidth(Entity body) {
         if (RoadVehicleBackends.forEntity(body).providerId().equals("automobility")) return body.getBbWidth();
-        double half=body.getBbWidth()/2.0;
+        var boxes=ROAD_BACKEND.collisionBoxes(body);
+        if(boxes.isEmpty())return body.getBbWidth();
         var forward=ROAD_BACKEND.forward(body);
-        for(var box:ROAD_BACKEND.collisionBoxes(body))
+        double horizontal=Math.hypot(forward.x,forward.z);
+        if(!Double.isFinite(horizontal)||horizontal<1e-6)return body.getBbWidth();
+        double half=0;
+        for(var box:boxes)
             for(double x:new double[]{box.minX,box.maxX})for(double z:new double[]{box.minZ,box.maxZ})
                 half=Math.max(half,Math.abs((x-body.getX())*forward.z-(z-body.getZ())*forward.x));
-        return half*2;
+        return half*2/horizontal;
     }
     private static double vehicleHeight(Entity body) {
         if (RoadVehicleBackends.forEntity(body).providerId().equals("automobility")) return body.getBbHeight();

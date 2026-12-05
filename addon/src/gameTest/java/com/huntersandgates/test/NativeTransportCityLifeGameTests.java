@@ -58,7 +58,7 @@ public final class NativeTransportCityLifeGameTests {
             helper.assertTrue(transport.materialize(tripId,vehicleId,com.huntersandgates.transport.service.TransportService.clock(server)),"The real transport owner reserves the exact civilian ticket");
             var bus=com.huntersandgates.transport.vehicle.AutomobilityAdapter.create(fixture.level,entityId,"huntersgates:city_bus",Vec3.atBottomCenterOf(origin).add(2,0,0),0,true);fixture.level.addFreshEntity(bus);
             try{
-                var board=com.huntersandgates.transport.vehicle.RoadTrafficServer.class.getDeclaredMethod("materializeCivilian",ServerLevel.class,TransportState.Trip.class,io.github.foundationgames.automobility.entity.AutomobileEntity.class);board.setAccessible(true);
+                var board=com.huntersandgates.transport.vehicle.RoadTrafficServer.class.getDeclaredMethod("materializeCivilian",ServerLevel.class,TransportState.Trip.class,net.minecraft.world.entity.Entity.class);board.setAccessible(true);
                 helper.assertTrue((boolean)board.invoke(null,fixture.level,transport.trip(tripId),bus)&&original.getVehicle()==bus,
                         "The production RoadTraffic materializer boards the same actual villager into the native bus");
                 routine.invoke(null,server,fixture.state,person,InfrastructureServer.planFor(fixture.level).orElseThrow());

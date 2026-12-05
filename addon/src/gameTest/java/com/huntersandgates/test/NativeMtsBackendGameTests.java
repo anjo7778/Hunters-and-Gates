@@ -49,8 +49,8 @@ public final class NativeMtsBackendGameTests {
         var world = WrapperWorld.getWrapperFor(level);
         var before = new HashSet<>(world.allEntities);
         String key = MtsRoadBackend.nativeKey(vehicle("quad", "_white"));
-        var first = BACKEND.create(level, UUID.randomUUID(), key, position, 0, true);
-        var second = BACKEND.create(level, UUID.randomUUID(), key, position.add(8, 0, 0), 0, true);
+        var first = BACKEND.create(level, UUID.randomUUID(), key, position, 0, false);
+        var second = BACKEND.create(level, UUID.randomUUID(), key, position.add(8, 0, 0), 0, false);
         var actor = EntityType.VILLAGER.create(level);
         helper.assertTrue(actor != null, "An actual native rider can be created");
         try {
@@ -88,7 +88,7 @@ public final class NativeMtsBackendGameTests {
             BACKEND.dismount(second, actor);
             helper.assertTrue(!BACKEND.capture(first).contains("Passengers"), "Vehicle custody cannot duplicate independent actors");
             BACKEND.discard(first);
-            var restoredEmpty = BACKEND.restore(level, first.getUUID(), occupiedSave, position);
+            var restoredEmpty = BACKEND.restoreAutonomous(level, first.getUUID(), occupiedSave, position);
             restoredEmpty.setYRot(-90);
             try {
                 helper.assertTrue(BACKEND.publish(restoredEmpty) && BACKEND.occupants(restoredEmpty).isEmpty()

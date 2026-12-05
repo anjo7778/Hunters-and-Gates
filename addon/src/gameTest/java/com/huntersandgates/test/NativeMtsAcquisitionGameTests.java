@@ -10,6 +10,7 @@ import com.huntersandgates.country.CountryModel.TrafficSide;
 import com.huntersandgates.country.CountrySavedData;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.country.CountryState;
+import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.phone.PhoneTravel;
 import com.huntersandgates.phone.PhoneVehicleService;
 import com.huntersandgates.transport.service.NativeVehicleAcquisition;
@@ -40,6 +41,7 @@ import minecrafttransportsimulator.packloading.PackParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.network.chat.Component;
@@ -51,6 +53,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -95,7 +98,9 @@ public final class NativeMtsAcquisitionGameTests {
                 done[0] = true; fixture.close(); helper.succeed();
             } catch (Exception | Error failure) {
                 done[0] = true; fixture.close();
+                if (failure instanceof AssertionError) throw new GameTestAssertException(failure.toString());
                 if (failure instanceof Error error) throw error;
+                if (failure instanceof RuntimeException runtime) throw runtime;
                 throw new RuntimeException(failure);
             }
         });
@@ -117,9 +122,11 @@ public final class NativeMtsAcquisitionGameTests {
     }
 
     private static PhoneVehicleService.Offer offer(ServerPlayer player, PhoneTravel.Action action, UUID registration) {
-        return PhoneVehicleService.offers(player).stream()
+        var offers = PhoneVehicleService.offers(player);
+        return offers.stream()
                 .filter(o -> o.choice().action() == action && java.util.Objects.equals(registration, o.choice().registration()))
-                .findFirst().orElseThrow(() -> new AssertionError("Missing actual phone offer: " + action));
+                .findFirst().orElseThrow(() -> new GameTestAssertException("Missing actual phone offer: " + action
+                        + "; available actions: " + offers.stream().map(o -> o.choice().action()).toList()));
     }
 
     private static void originalAndResale(GameTestHelper h, Fixture f) throws Exception {
@@ -309,6 +316,18 @@ public final class NativeMtsAcquisitionGameTests {
                 "An empty treasury cannot mint seller gold or consume the original bus");
         before.assertUnchanged(h, f, "Unfunded public procurement");
         h.assertTrue(f.city.state.creditPublic(country, available), "The disposable treasury is explicitly restored for the funded trial");
+        h.assertTrue(expected.equals(NativeVehicleAcquisition.fleetQuote(f.owner.player, f.terminal.id())),
+                "Restoring the finite public balance restores the same actual native bus service quote");
+        h.assertTrue(f.owner.player.isAlive() && !f.owner.player.isRemoved() && !f.owner.player.isSpectator()
+                        && !f.owner.player.isPassenger() && f.owner.player.level().dimension().equals(Level.OVERWORLD)
+                        && ModernWorldServer.enabled(f.city.level) && RoadVehicleBackends.available()
+                        && InfrastructureServer.planFor(f.city.level).orElseThrow().fingerprint()
+                            .equals(CityLifeService.state(server).infrastructureFingerprint()),
+                "The actual phone context has an active caller, enabled modern world and matching infrastructure receipt");
+        h.assertTrue(f.city.level.hasChunkAt(f.terminal.entrance()) && f.city.level.hasChunkAt(f.terminal.terminal())
+                        && f.owner.player.distanceToSqr(Vec3.atCenterOf(f.terminal.entrance())) <= 24 * 24
+                        && f.owner.player.distanceToSqr(Vec3.atCenterOf(f.terminal.terminal())) <= 24 * 24,
+                "The supplier is within the phone's loaded public-terminal interaction area");
         var phone = offer(f.owner.player, PhoneTravel.Action.SUPPLY_PUBLIC_BUS, null);
         h.assertTrue(phone.row().fare() == 3840 && phone.sourceItem().equals(expected.original())
                         && phone.choice().garage().equals(f.terminal.id()),
@@ -487,6 +506,16 @@ public final class NativeMtsAcquisitionGameTests {
                     var chunk = new ChunkPos(x, z);
                     if (!city.level.getForcedChunks().contains(chunk.toLong())) {
                         city.level.setChunkForced(x, z, true); forced.add(chunk);
+                    }
+                }
+            // These disconnected test players have no client view-distance
+            // tickets. Keep both real interaction points loaded during their
+            // synchronous dealership/garage/public-terminal transactions.
+            for (var facility : List.of(dealer, parking, terminal))
+                for (var position : List.of(facility.entrance(), facility.terminal())) {
+                    var chunk = new ChunkPos(position);
+                    if (!city.level.getForcedChunks().contains(chunk.toLong())) {
+                        city.level.setChunkForced(chunk.x, chunk.z, true); forced.add(chunk);
                     }
                 }
             atDealer(owner.player); atDealer(buyer.player);

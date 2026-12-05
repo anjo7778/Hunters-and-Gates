@@ -13,9 +13,11 @@ public final class ClientTestEntrypoint {
         boolean modern = Boolean.getBoolean("huntersgates.modernSmoke");
         boolean calendar = Boolean.getBoolean("huntersgates.calendarClient");
         boolean clash = Boolean.getBoolean("huntersgates.clashFeedbackClient");
-        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) + (calendar ? 1 : 0) + (clash ? 1 : 0) != 1)
+        boolean talent = Boolean.getBoolean("huntersgates.talentClient");
+        if ((powers ? 1 : 0) + (cities ? 1 : 0) + (terrain ? 1 : 0) + (modern ? 1 : 0) + (calendar ? 1 : 0) + (clash ? 1 : 0) + (talent ? 1 : 0) != 1)
             throw new IllegalStateException("Select exactly one isolated client test profile.");
-        if (clash) new RenderedClashFeedbackClient();
+        if (talent) new RenderedTalentClient();
+        else if (clash) new RenderedClashFeedbackClient();
         else if (calendar) new RenderedCalendarClient();
         else if (modern) new RenderedModernWorldSmoke();
         else if (terrain) new RenderedCityTerrainAudit();

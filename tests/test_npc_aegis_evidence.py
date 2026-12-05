@@ -43,6 +43,10 @@ def original_evidence():
              "instance", "boss", "original_source_gate", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
     row.update({name: str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/" + name)) for name in names})
     row.update(discovery_finder=row["npc_profile"], final_owner=row["native_player_participant"])
+    row["native_party_class_preparation"] = {
+        "policy": "eight_native_s_profiles_with_diverse_class_inputs", "count": 8,
+        "classes": ["Fighter"] * 5 + ["Mage", "Ranger", "Assassin"], "finder_class": "Fighter",
+    }
     helpers = [{"body": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/helper-body/" + str(index))),
                 "profile": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/helper-profile/" + str(index))),
                 "profile_created_by_fixture": True,
@@ -65,10 +69,15 @@ def original_evidence():
         "lair_min": [4240, 96, 4080], "lair_max": [4270, 109, 4110], "moves": [],
     }
     row["core_player_assistance"] = {
-        "policy": "stationary_original_player_melee_current_committed_nonboss",
+        "policy": "stationary_original_player_melee_current_rooted_native_nonboss",
         "attack_limit": 200, "minimum_interval_ticks": 20, "custody_tick_limit": 4000,
         "attempts": 0, "attack_events": 0, "canceled_inputs": 0, "damage_events": 0,
         "attributed_damage": 0.0, "target_deaths": 0, "records": [],
+        "native_ability_origins": {
+            "policy": "exact_successful_native_spawn_parent_lineage", "root_limit": 64, "edge_limit": 128,
+            "depth_limit": 32, "call_limit": 256, "rooted_calls": 0, "completed_calls": 0, "successful_calls": 0,
+            "failed_calls": 0, "pending_calls": 0, "overflow": False, "fault": "none", "roots": [], "calls": [], "edges": [],
+        },
         "committed_origin": {
             "policy": "original_boss_death_before_native_completion", "witness_limit": 64,
             "encounter_scan_limit": 64, "tracked_scan_limit": 256, "captures": 1, "captured_elapsed_ticks": 699,
@@ -77,6 +86,11 @@ def original_evidence():
             "same_final_death_event": True, "instance_incomplete_at_capture": True, "keep_floor_at_capture": True,
             "encounters_checked": 1, "tracked_bodies_checked": 0, "overflow": False, "witnesses": [],
         },
+    }
+    row["core_player_approach"] = {
+        "policy": "bounded_player_approach_to_exact_current_rooted_target", "directions": 8, "radii": [1.5, 3.0],
+        "floor_levels": 14, "candidate_limit": 224, "move_limit": 256, "search_limit": 4000, "custody_tick_limit": 4000,
+        "searches": 0, "unavailable": 0, "deferred": 0, "max_candidates_checked": 0, "observer_only_steps": 0, "moves": [],
     }
     return row
 
@@ -89,7 +103,7 @@ def observed_core_observer_retreat():
         x, y, z = position
         return [x - radius, y, z - radius, x + radius, y + height, z + radius]
 
-    def move(tick, ordinal, navigation, before, after, core_position, column, depth, age):
+    def move(tick, ordinal, navigation, observer_step, before, after, core_position, column, depth, age):
         npc = {"position": [4249.0, 98.0, 4090.0], "velocity": [.05, -.08, .01],
                "bounds": box([4249.0, 98.0, 4090.0], .3, 1.8),
                "target": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/live-custody-target")),
@@ -98,7 +112,8 @@ def observed_core_observer_retreat():
         core = {"position": core_position, "velocity": [-.01, -.08, .02], "bounds": box(core_position, .125, .25),
                 "age": age, "ticks": age, "pickup_delay": 10 - age, "count": 1, "stack_matches_original": True}
         return {"elapsed_ticks": tick, "custody_elapsed_ticks": tick - 700, "search_ordinal": ordinal,
-                "navigation_step": navigation, "player": row["native_player_participant"], "npc_body": row["npc_raid_body"],
+                "navigation_step": navigation, "observer_step": observer_step,
+                "player": row["native_player_participant"], "npc_body": row["npc_raid_body"],
                 "core": row["original_core_drop"], "instance": row["instance"],
                 "player_before": before, "player_after": after,
                 "player_box_before": box(before, .3, 1.8), "player_box_after": box(after, .3, 1.8),
@@ -111,8 +126,8 @@ def observed_core_observer_retreat():
 
     row["core_observer_retreat"].update(
         searches=5, unavailable=1, deferred=2, max_candidates_checked=112, observer_only_steps=2,
-        moves=[move(702, 2, 20, [4250.0, 98.0, 4092.0], [4253.0, 98.0, 4092.3], [4250.0, 99.2, 4092.3], 0, 1, 5),
-               move(705, 5, 21, [4253.0, 98.0, 4092.6], [4250.2, 98.0, 4095.4], [4250.2, 98.8, 4092.4], 2, 0, 8)])
+        moves=[move(702, 2, 20, 1, [4250.0, 98.0, 4092.0], [4253.0, 98.0, 4092.3], [4250.0, 99.2, 4092.3], 0, 1, 5),
+               move(705, 5, 21, 2, [4253.0, 98.0, 4092.6], [4250.2, 98.0, 4095.4], [4250.2, 98.8, 4092.4], 2, 0, 8)])
     return row
 
 
@@ -157,7 +172,7 @@ def observed_core_player_assistance():
             "boss_death_and_drops_verified", "helper_ai_restored", "original_live_core_and_party",
             "committed_nonboss_target", "matching_marker", "exact_current_target", "inside_original_lair", "supported",
             "collision_free", "loaded_sight", "line_of_sight", "column_clear", "separate_from_npc",
-            "held_originals_before", "held_originals_after", "original_core_preserved")}
+            "held_originals_before", "held_originals_after", "original_core_preserved", "eligible_native_target")}
         guards.update(pending_track=False, ability_add=False, allied=False)
         records.append({
             "ordinal": index+1, "elapsed_ticks": tick, "custody_elapsed_ticks": tick-700,
@@ -165,6 +180,7 @@ def observed_core_player_assistance():
             "original_boss": row["boss"], "core": row["original_core_drop"], "instance": row["instance"],
             "target": target, "target_type": "slrdungeons:first_draft", "encounter": "r10:lair_adds:lair_adds_wave",
             "marker": "lair_1_1", "guards": guards, "original_player_stats": copy.deepcopy(stats),
+            "provenance_kind": "committed", "ability_witness": {},
             "player_before": player, "player_after": player_after, "npc_before": npc, "npc_after": npc_after,
             "core_before": core, "core_after": copy.deepcopy(core), "target_before": hostile, "target_after": hostile_after,
             "navigation_steps_before": 20, "navigation_steps_after": 20, "eye_to_target_box_distance_squared": .25,
@@ -187,6 +203,114 @@ def observed_core_player_assistance():
         "same_loaded_body_at_capture": True, "native_spawned_at_capture": True, "pending_track_at_capture": False,
         "ability_add_at_capture": False, "inside_original_lair_at_capture": True,
     }])
+    return row
+
+
+def observed_native_ability_assistance():
+    """Synthetic parser controls for early, recursive and refused native spawns."""
+    row = observed_core_player_assistance()
+    assistance = row["core_player_assistance"]
+    floor = assistance["committed_origin"]["witnesses"][0]
+    roots = []
+    for ordinal, boss in enumerate((True, False), 1):
+        roots.append({
+            "ordinal": ordinal, "target": row["boss"] if boss else floor["target"],
+            "target_type": "slrdungeons:absolute_being" if boss else floor["target_type"], "instance": row["instance"],
+            "encounter": row["encounter"] if boss else floor["encounter"], "marker": row["marker"] if boss else floor["marker"],
+            "captured_elapsed_ticks": 200 if boss else 701, "authority": "live_tracked" if boss else "completed_keep_floor",
+            "committed_witness": 0 if boss else 1, "boss": boss, "registered_before": True, "alive_before": True,
+            "instance_incomplete": boss, "encounter_activated": True, "encounter_completed": not boss,
+            "tracked_before": boss, "unique_marker": True, "native_spawned": True, "pending_track": False,
+            "ability_add": False, "inside_original_lair": True, "keep_floor": True, "same_original_boss": boss,
+        })
+    child_ids = [str(uuid.uuid5(uuid.NAMESPACE_URL, f"huntersgates:npc-evidence/native-child/{index}")) for index in range(3)]
+    calls, edges = [], []
+    for index, success in enumerate((True, True, False)):
+        root = roots[1 if index == 2 else 0]
+        call = {
+            "ordinal": index + 1, "elapsed_ticks": root["captured_elapsed_ticks"], "root": root["ordinal"],
+            "parent_edge": 1 if index == 1 else 0, "depth": 2 if index == 1 else 1,
+            "owner": child_ids[0] if index == 1 else root["target"],
+            "owner_type": "slrdungeons:first_draft" if index == 1 else root["target_type"],
+            "child": child_ids[index], "child_type": "slrdungeons:first_draft",
+            "callsite": "RallyAbility.onExecute" if index == 2 else "SummonAbility.onExecute",
+            "ability_id": ("world_devourer", "spawn_split", "last_stand")[index],
+            "owner_authority": "native_child" if index == 1 else root["authority"],
+            "committed_witness": root["committed_witness"], "owner_registered_before": True, "owner_alive_before": True,
+            "owner_tags_unchanged": True, "same_level": True, "child_registered_before": False, "paired": True,
+            "native_result": success, "registered_after": success, "child_identity_unchanged": True,
+            "child_tags_unchanged": True, "child_ability_add": True, "child_pending_track": False,
+            "edge": index + 1 if success else 0,
+        }
+        calls.append(call)
+        if success:
+            edges.append({"ordinal": index + 1, "call": index + 1, **{key: call[key] for key in
+                ("root", "parent_edge", "depth", "owner", "child", "child_type", "elapsed_ticks")}})
+    assistance["native_ability_origins"].update(rooted_calls=3, completed_calls=3, successful_calls=2, failed_calls=1,
+                                                roots=roots, calls=calls, edges=edges)
+    target = child_ids[1]
+    for record in assistance["records"]:
+        record.update(target=target, provenance_kind="ability", encounter="", marker="", origin_witness={},
+                      ability_witness={"edge": 2, "root": 1, "same_body_object": True, "origin_tags_unchanged": True,
+                                       "root_authority_preserved": True, "same_loaded_body": True})
+        record["guards"].update(committed_nonboss_target=False, matching_marker=False, ability_add=True)
+        record["npc_before"]["target"] = record["npc_after"]["target"] = target
+        record["attack_event"]["target"] = target
+        for damage in record["damage_records"]:
+            damage["target"] = target
+    return row
+
+
+def observed_core_player_approach():
+    """Synthetic full movement records, followed on later ticks by native inputs."""
+    row = observed_core_player_assistance()
+    template = row["core_player_assistance"]["records"][0]
+
+    def translated(state, delta):
+        result = copy.deepcopy(state)
+        for key in ("position", "eye"):
+            if key in result:
+                result[key] = [value + change for value, change in zip(result[key], delta)]
+        result["bounds"] = [value + delta[index % 3] for index, value in enumerate(result["bounds"])]
+        return result
+
+    target = translated(template["target_before"], [7.0, 0.0, 0.0])
+    moves = []
+    for index, tick in enumerate((701, 703)):
+        before = {key: copy.deepcopy(template["player_before"][key]) for key in ("position", "eye", "bounds")}
+        before = translated(before, [3.0 * index, 0.0, 0.0])
+        after = translated(before, [3.0, 0.0, 0.0])
+        core = copy.deepcopy(template["core_before"])
+        core.update(age=tick-700, ticks=tick-700, pickup_delay=10-(tick-700))
+        distances = [sum(max(target["bounds"][axis] - player["eye"][axis], 0,
+                             player["eye"][axis] - target["bounds"][axis + 3]) ** 2 for axis in range(3))
+                     for player in (before, after)]
+        moves.append({
+            "ordinal": index + 1, "elapsed_ticks": tick, "custody_elapsed_ticks": tick-700, "search_ordinal": tick-700,
+            "navigation_step": 21+index, "observer_step": index+1,
+            **{key: copy.deepcopy(template[key]) for key in ("player", "npc_body", "core", "instance", "target", "target_type",
+               "provenance_kind", "origin_witness", "ability_witness", "encounter", "marker")},
+            "direction": 0, "radius_index": 1, "floor_depth": 2, "candidates_checked": 224,
+            "reachable_candidate_found": index == 1, "selected_reachable": index == 1,
+            "player_before": before, "player_after": after, "native_range": 3.0,
+            "npc_before": copy.deepcopy(template["npc_before"]), "npc_after": copy.deepcopy(template["npc_before"]),
+            "core_before": core, "core_after": copy.deepcopy(core),
+            "target_before": copy.deepcopy(target), "target_after": copy.deepcopy(target),
+            "before_eye_to_box_distance_squared": distances[0], "after_eye_to_box_distance_squared": distances[1],
+            **{key: True for key in ("same_loaded_originals", "npc_path_reference_unchanged", "core_metadata_unchanged",
+                "target_metadata_unchanged", "exact_current_target", "supported", "collision_free", "loaded_footprint",
+                "loaded_sight", "line_of_sight", "column_clear", "separate_from_npc", "inside_original_lair")},
+        })
+    row["core_player_approach"].update(searches=3, unavailable=1, max_candidates_checked=224, observer_only_steps=2, moves=moves)
+    row["core_observer_retreat"]["observer_only_steps"] = 2
+    for record in row["core_player_assistance"]["records"]:
+        record["elapsed_ticks"] += 2
+        record["custody_elapsed_ticks"] += 2
+        record.update(navigation_steps_before=22, navigation_steps_after=22, eye_to_target_box_distance_squared=2.25)
+        for key in ("player_before", "player_after"):
+            record[key] = translated(record[key], [6.0, 0.0, 0.0])
+        for key in ("target_before", "target_after"):
+            record[key] = translated(record[key], [7.0, 0.0, 0.0])
     return row
 
 
@@ -271,6 +395,11 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             prefix+'society/mixin/AegisNativePartyWitnessMixin.java',
             'addon/src/main/resources/huntersgates.society.mixins.json',
             'addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/NativeNpcAbilitySpawnObservation.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeNpcSummonSpawnObservationMixin.java',
+            'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeNpcRallySpawnObservationMixin.java',
+            'addon/src/gameTest/resources/huntersgates.game_test.npc_spawn.mixins.json',
+            'addon/src/gameTest/resources/META-INF/neoforge.mods.toml',
         }
         compiled_prefix='addon/build/classes/java/gameTest-'+profile+'/com/huntersandgates/test/'
         compiled={
@@ -278,6 +407,12 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             'addon/build/classes/java/main/com/huntersandgates/society/mixin/AegisNativePartyWitnessMixin.class',
             compiled_prefix+'NativeSocietyGodAcquisitionGameTests.class',
             compiled_prefix+'NativeSocietyNpcAegisAcquisitionGameTests.class',
+            compiled_prefix+'NativeNpcAbilitySpawnObservation.class',
+            compiled_prefix+'NativeNpcAbilitySpawnObservation$Listener.class',
+            compiled_prefix+'NativeNpcAbilitySpawnObservation$Scope.class',
+            compiled_prefix+'NativeNpcAbilitySpawnObservation$Call.class',
+            compiled_prefix+'mixin/NativeNpcSummonSpawnObservationMixin.class',
+            compiled_prefix+'mixin/NativeNpcRallySpawnObservationMixin.class',
             compiled_prefix+'mixin/DiagnosticGameTestFilterMixin.class',
         }
         manifest={'schema':1,'fresh_world_run':row['fresh_world_run'],'runtime_profile':profile,
@@ -290,6 +425,345 @@ class NpcAegisEvidenceTests(unittest.TestCase):
     def test_complete_native_journey_accepts(self):
         row = original_evidence()
         self.assertEqual(verify_evidence(row), row)
+
+    def test_native_party_preparation_requires_complete_closed_receipt(self):
+        row = original_evidence(); del row["native_party_class_preparation"]
+        with self.assertRaises(ValueError): verify_evidence(row)
+        for invalid in (None, [], "eight native profiles"):
+            with self.subTest(invalid=invalid):
+                row = original_evidence(); row["native_party_class_preparation"] = invalid
+                with self.assertRaises(ValueError): verify_evidence(row)
+        for key in original_evidence()["native_party_class_preparation"]:
+            with self.subTest(missing=key):
+                row = original_evidence(); del row["native_party_class_preparation"][key]
+                with self.assertRaises(ValueError): verify_evidence(row)
+        row = original_evidence(); row["native_party_class_preparation"]["selected_party_classes"] = ["Fighter"] * 8
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_party_preparation_keeps_exact_eight_class_inputs_and_order(self):
+        expected = ["Fighter"] * 5 + ["Mage", "Ranger", "Assassin"]
+        for invalid in (7, 9, 8.0, "8", True):
+            with self.subTest(count=invalid):
+                row = original_evidence(); row["native_party_class_preparation"]["count"] = invalid
+                with self.assertRaises(ValueError): verify_evidence(row)
+        for invalid in (None, "Fighter", expected[:-1], expected + ["Fighter"], ["Fighter"] * 8,
+                        ["Fighter"] * 6 + ["Mage", "Ranger"], ["Fighter"] * 5 + ["Ranger", "Mage", "Assassin"],
+                        ["Fighter"] * 5 + ["mage", "Ranger", "Assassin"], ["Fighter"] * 5 + [None, "Ranger", "Assassin"]):
+            with self.subTest(classes=invalid):
+                row = original_evidence(); row["native_party_class_preparation"]["classes"] = invalid
+                with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_party_preparation_requires_declared_policy_and_actual_fighter_finder(self):
+        for invalid in (None, "eight_native_s_profiles", "all_fighter_inputs", True):
+            with self.subTest(policy=invalid):
+                row = original_evidence(); row["native_party_class_preparation"]["policy"] = invalid
+                with self.assertRaises(ValueError): verify_evidence(row)
+        for invalid in (None, "Mage", "Ranger", "Assassin", "fighter", ["Fighter"], True):
+            with self.subTest(finder_class=invalid):
+                row = original_evidence(); row["native_party_class_preparation"]["finder_class"] = invalid
+                with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_party_preparation_does_not_invent_native_selected_classes(self):
+        row = original_evidence()
+        row["nonwinning_helper_ai"]["records"][0]["profile_created_by_fixture"] = False
+        self.assertEqual(verify_evidence(row), row)
+        self.assertEqual(row["native_party_class_preparation"]["classes"],
+                         ["Fighter"] * 5 + ["Mage", "Ranger", "Assassin"])
+
+    def test_native_ability_lineage_accepts_early_recursive_and_refused_calls(self):
+        row = observed_native_ability_assistance(); verify_evidence(row)
+        graph = row["core_player_assistance"]["native_ability_origins"]
+        self.assertEqual((graph["rooted_calls"], graph["successful_calls"], graph["failed_calls"]), (3, 2, 1))
+        graph["roots"][0]["captured_elapsed_ticks"] = 50
+        for record in graph["calls"][:2] + graph["edges"]: record["elapsed_ticks"] = 50
+        # Earlier live native ownership does not depend on the later death
+        # capture, and actual parent/child calls can share a native tick.
+        verify_evidence(row)
+        graph["calls"][-1].update(registered_after=True, child_identity_unchanged=False, child_tags_unchanged=False,
+                                  child_ability_add=False, child_pending_track=True)
+        verify_evidence(row)  # False native returns never create authority.
+
+    def test_native_ability_zero_case_requires_explicit_healthy_complete_observation(self):
+        for key in original_evidence()["core_player_assistance"]["native_ability_origins"]:
+            row = original_evidence(); del row["core_player_assistance"]["native_ability_origins"][key]
+            with self.subTest(missing=key), self.assertRaises(ValueError): verify_evidence(row)
+        for change in ({"overflow": True}, {"fault": "scope_missing"}, {"pending_calls": 1}, {"rooted_calls": 1},
+                       {"completed_calls": 1}, {"successful_calls": 1}, {"failed_calls": 1}, {"fault": None}):
+            row = original_evidence(); row["core_player_assistance"]["native_ability_origins"].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_ability_limits_and_all_call_edge_accounting_are_mandatory(self):
+        for change in ({"root_limit": 65}, {"edge_limit": 129}, {"depth_limit": 33}, {"call_limit": 257},
+                       {"rooted_calls": 2}, {"completed_calls": 2}, {"successful_calls": 1}, {"failed_calls": 0},
+                       {"pending_calls": 1}, {"overflow": True}, {"fault": "unproved_successful_native_child"},
+                       {"policy": "ability_tag_is_authority"}):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["native_ability_origins"].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        for group in ("roots", "calls", "edges"):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["native_ability_origins"][group].pop()
+            with self.subTest(group=group), self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_native_ability_assistance()
+        row["core_player_assistance"]["native_ability_origins"]["calls"][2]["edge"] = 2
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_roots_preserve_exact_live_and_completed_authority(self):
+        for key in ("registered_before", "alive_before", "instance_incomplete", "encounter_activated", "tracked_before",
+                    "unique_marker", "native_spawned", "inside_original_lair", "keep_floor", "same_original_boss"):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["native_ability_origins"]["roots"][0][key] = False
+            with self.subTest(key=key), self.assertRaises(ValueError): verify_evidence(row)
+        for change in ({"pending_track": True}, {"ability_add": True}, {"encounter_completed": True}, {"committed_witness": 1},
+                       {"boss": False}, {"authority": "tags"}, {"captured_elapsed_ticks": 201}, {"marker": "different_marker"}):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["native_ability_origins"]["roots"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        for change in ({"committed_witness": 0}, {"instance_incomplete": True}, {"encounter_completed": False},
+                       {"target": str(uuid.uuid4())}, {"marker": "copied_marker"}, {"captured_elapsed_ticks": 698}):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["native_ability_origins"]["roots"][1].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_native_ability_assistance()
+        row["core_player_assistance"]["native_ability_origins"]["roots"][1].update(tracked_before=True, encounter_activated=False)
+        verify_evidence(row)  # Historical active tracking is already captured.
+
+    def test_native_calls_need_new_registered_children_and_exact_caster_pairing(self):
+        for key in ("owner_registered_before", "owner_alive_before", "owner_tags_unchanged", "same_level", "paired",
+                    "registered_after", "child_identity_unchanged", "child_tags_unchanged", "child_ability_add"):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["native_ability_origins"]["calls"][0][key] = False
+            with self.subTest(key=key), self.assertRaises(ValueError): verify_evidence(row)
+        for change in ({"child_registered_before": True}, {"child_pending_track": True}, {"native_result": False},
+                       {"owner": str(uuid.uuid4())}, {"owner_type": "slrdungeons:wrong_caster"}, {"callsite": "Fixture.spawn"},
+                       {"ability_id": ""}, {"ability_id": "x" * 161}, {"owner_authority": "native_child"}, {"depth": 2}):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["native_ability_origins"]["calls"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        for group in ("roots", "calls", "edges"):
+            for key in observed_native_ability_assistance()["core_player_assistance"]["native_ability_origins"][group][0]:
+                row = observed_native_ability_assistance(); del row["core_player_assistance"]["native_ability_origins"][group][0][key]
+                with self.subTest(group=group, missing=key), self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_recursive_edges_reject_cycles_wrong_parents_and_identity_reuse(self):
+        for change in ({"parent_edge": 2}, {"parent_edge": 0}, {"root": 2}, {"depth": 1}, {"depth": 33},
+                       {"owner": str(uuid.uuid4())}, {"owner_authority": "live_tracked"}, {"elapsed_ticks": 199},
+                       {"committed_witness": 1}):
+            row = observed_native_ability_assistance(); graph = row["core_player_assistance"]["native_ability_origins"]
+            graph["calls"][1].update(change)
+            for key in change.keys() & graph["edges"][1].keys(): graph["edges"][1][key] = change[key]
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        for replacement in ("boss", "npc_raid_body", "original_core_drop", "root", "previous_child"):
+            row = observed_native_ability_assistance(); graph = row["core_player_assistance"]["native_ability_origins"]
+            value = (graph["roots"][1]["target"] if replacement == "root" else graph["edges"][0]["child"]
+                     if replacement == "previous_child" else row[replacement])
+            graph["calls"][1]["child"] = graph["edges"][1]["child"] = value
+            with self.subTest(replacement=replacement), self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_ability_inputs_cannot_replace_exact_children_with_tags_or_other_edges(self):
+        for change in ({"edge": 1}, {"root": 2}, {"same_body_object": False}, {"origin_tags_unchanged": False},
+                       {"root_authority_preserved": False}, {"same_loaded_body": False}):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["records"][0]["ability_witness"].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        for change in ({"provenance_kind": "ability_tag"}, {"ability_witness": {}},
+                       {"origin_witness": observed_core_player_assistance()["core_player_assistance"]["records"][0]["origin_witness"]}):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["records"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        for key, value in (("committed_nonboss_target", True), ("matching_marker", True), ("ability_add", False),
+                           ("eligible_native_target", False)):
+            row = observed_native_ability_assistance(); row["core_player_assistance"]["records"][0]["guards"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_native_ability_assistance(); graph = row["core_player_assistance"]["native_ability_origins"]
+        graph["roots"][1]["captured_elapsed_ticks"] = 704
+        graph["calls"][1]["elapsed_ticks"] = graph["edges"][1]["elapsed_ticks"] = 703
+        graph["calls"][2]["elapsed_ticks"] = 704
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_graph_clocks_preserve_original_completion_and_pickup_boundaries(self):
+        row = observed_native_ability_assistance(); graph = row["core_player_assistance"]["native_ability_origins"]
+        capture = row["core_player_assistance"]["committed_origin"]["captured_elapsed_ticks"]
+        graph["roots"][0]["captured_elapsed_ticks"] = capture
+        for record in graph["calls"][:2] + graph["edges"]: record["elapsed_ticks"] = capture
+        graph["roots"][1]["captured_elapsed_ticks"] = graph["calls"][2]["elapsed_ticks"] = row["core_pickup_elapsed_ticks"]
+        verify_evidence(row)  # Both original boundaries legitimately share a tick.
+        for boundary in ("live_after_completion", "completed_before_capture", "after_pickup"):
+            bad = copy.deepcopy(row); g = bad["core_player_assistance"]["native_ability_origins"]
+            if boundary == "live_after_completion":
+                g["roots"][0]["captured_elapsed_ticks"] = capture + 1
+                for record in g["calls"][:2] + g["edges"]: record["elapsed_ticks"] = capture + 1
+            else:
+                tick = capture - 1 if boundary == "completed_before_capture" else row["core_pickup_elapsed_ticks"] + 1
+                g["roots"][1]["captured_elapsed_ticks"] = g["calls"][2]["elapsed_ticks"] = tick
+            with self.subTest(boundary=boundary), self.assertRaises(ValueError): verify_evidence(bad)
+        row = observed_native_ability_assistance(); graph = row["core_player_assistance"]["native_ability_origins"]
+        call = copy.deepcopy(graph["calls"][0]); call.update(ordinal=4, elapsed_ticks=702, child=str(uuid.uuid4()),
+            native_result=False, registered_after=False, edge=0)
+        graph["calls"].append(call); graph.update(rooted_calls=4, completed_calls=4, failed_calls=2)
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_roots_are_created_by_their_first_observed_call_without_orphans(self):
+        row = observed_native_ability_assistance(); graph = row["core_player_assistance"]["native_ability_origins"]
+        orphan = copy.deepcopy(graph["roots"][0]); orphan.update(ordinal=3, target=str(uuid.uuid4()), boss=False,
+            same_original_boss=False, encounter="r11:lair_adds:lair_adds_wave", marker="lair_2_2")
+        graph["roots"].append(orphan)
+        with self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_native_ability_assistance(); graph = row["core_player_assistance"]["native_ability_origins"]
+        graph["roots"][1].update(captured_elapsed_ticks=600, authority="live_tracked", committed_witness=0,
+                                  instance_incomplete=True, encounter_completed=False, tracked_before=True)
+        with self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_native_ability_assistance(); graph = row["core_player_assistance"]["native_ability_origins"]
+        graph["roots"].reverse()
+        for index, root in enumerate(graph["roots"], 1): root["ordinal"] = index
+        for record in graph["calls"] + graph["edges"]: record["root"] = 3 - record["root"]
+        for record in row["core_player_assistance"]["records"]: record["ability_witness"]["root"] = 2
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_lineage_accepts_exact_depth_edge_and_call_limits_without_expansion(self):
+        for edge_count, recursive in ((32, True), (128, False)):
+            row = observed_native_ability_assistance(); graph = row["core_player_assistance"]["native_ability_origins"]
+            first, refused = copy.deepcopy(graph["calls"][0]), copy.deepcopy(graph["calls"][-1])
+            calls, edges = [], []
+            for index in range(edge_count):
+                call = copy.deepcopy(first)
+                call.update(ordinal=index+1, edge=index+1, child=str(uuid.uuid5(uuid.NAMESPACE_URL, f"native-bound/{index}")),
+                            parent_edge=index if recursive else 0, depth=index+1 if recursive else 1)
+                if recursive and index:
+                    call.update(owner=calls[-1]["child"], owner_type="slrdungeons:first_draft", owner_authority="native_child")
+                calls.append(call)
+                edges.append({"ordinal": index+1, "call": index+1, **{key: call[key] for key in
+                    ("root", "parent_edge", "depth", "owner", "child", "child_type", "elapsed_ticks")}})
+            while len(calls) < 256:
+                failed = copy.deepcopy(refused)
+                failed.update(ordinal=len(calls)+1, child=str(uuid.uuid5(uuid.NAMESPACE_URL, f"native-failed/{len(calls)}")))
+                calls.append(failed)
+            graph.update(rooted_calls=256, completed_calls=256, successful_calls=edge_count, failed_calls=256-edge_count,
+                         calls=calls, edges=edges)
+            for record in row["core_player_assistance"]["records"]:
+                record["target"] = calls[edge_count-1]["child"]
+                record["ability_witness"]["edge"] = edge_count
+                record["npc_before"]["target"] = record["npc_after"]["target"] = record["target"]
+                record["attack_event"]["target"] = record["target"]
+                for event in record["damage_records"]: event["target"] = record["target"]
+            with self.subTest(edge_count=edge_count, recursive=recursive): verify_evidence(row)
+            extra = copy.deepcopy(calls[-1]); extra["ordinal"] = 257
+            graph["calls"].append(extra); graph.update(rooted_calls=257, completed_calls=257, failed_calls=257-edge_count)
+            with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_lineage_accepts_sixty_four_real_roots_but_rejects_a_sixty_fifth(self):
+        row = original_evidence(); example = observed_native_ability_assistance()["core_player_assistance"]["native_ability_origins"]
+        roots, calls = [], []
+        for index in range(64):
+            root = copy.deepcopy(example["roots"][0]); root["ordinal"] = index+1
+            if index:
+                root.update(target=str(uuid.uuid5(uuid.NAMESPACE_URL, f"native-root/{index}")), boss=False, same_original_boss=False,
+                            encounter=f"r{index}:lair_adds:lair_adds_wave", marker=f"lair_{index}")
+            roots.append(root)
+            call = copy.deepcopy(example["calls"][0])
+            call.update(ordinal=index+1, root=index+1, owner=root["target"], child=str(uuid.uuid5(uuid.NAMESPACE_URL, f"root-child/{index}")),
+                        native_result=False, registered_after=False, edge=0)
+            calls.append(call)
+        graph = row["core_player_assistance"]["native_ability_origins"]
+        graph.update(rooted_calls=64, completed_calls=64, failed_calls=64, roots=roots, calls=calls)
+        verify_evidence(row)
+        extra = copy.deepcopy(roots[-1]); extra.update(ordinal=65, target=str(uuid.uuid4()))
+        graph["roots"].append(extra)
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_player_approach_accepts_fallback_and_reachable_moves_then_later_inputs(self):
+        row = observed_core_player_approach(); verify_evidence(row)
+        first, second = row["core_player_approach"]["moves"]
+        self.assertFalse(first["selected_reachable"]); self.assertTrue(second["selected_reachable"])
+        self.assertLess(second["elapsed_ticks"], row["core_player_assistance"]["records"][0]["elapsed_ticks"])
+        first["line_of_sight"] = False
+        verify_evidence(row)
+        first["native_range"] = 0.0
+        verify_evidence(row)
+
+    def test_player_approach_zero_receipt_and_all_fixed_limits_are_mandatory(self):
+        for key in original_evidence()["core_player_approach"]:
+            row = original_evidence(); del row["core_player_approach"][key]
+            with self.subTest(missing=key), self.assertRaises(ValueError): verify_evidence(row)
+        for change in ({"policy": "teleport_to_core"}, {"directions": 9}, {"radii": [1.5, 4.0]}, {"floor_levels": 15},
+                       {"candidate_limit": 225}, {"move_limit": 257}, {"search_limit": 4001}, {"custody_tick_limit": 4001},
+                       {"searches": 1}, {"unavailable": 1}, {"deferred": 1}, {"max_candidates_checked": 224},
+                       {"observer_only_steps": 1}):
+            row = original_evidence(); row["core_player_approach"].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        row = original_evidence(); row["core_player_approach"].update(searches=3, unavailable=1, deferred=2, max_candidates_checked=224)
+        verify_evidence(row)
+
+    def test_player_approach_searches_and_moves_cannot_escape_original_custody(self):
+        for change in ({"searches": 2}, {"unavailable": 2}, {"deferred": 1}, {"observer_only_steps": 1},
+                       {"max_candidates_checked": 223}):
+            row = observed_core_player_approach(); row["core_player_approach"].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        for change in ({"ordinal": 2}, {"elapsed_ticks": 700, "custody_elapsed_ticks": 0},
+                       {"elapsed_ticks": 800, "custody_elapsed_ticks": 100}, {"custody_elapsed_ticks": 2},
+                       {"search_ordinal": 2}, {"navigation_step": 0}, {"observer_step": 2}):
+            row = observed_core_player_approach(); row["core_player_approach"]["moves"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_core_player_approach()
+        row["core_player_approach"].update(searches=99, unavailable=97)
+        row["core_observer_retreat"].update(searches=1, unavailable=1, max_candidates_checked=112)
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_player_approach_geometry_and_search_selection_are_recomputed(self):
+        for change in ({"direction": 1}, {"direction": 8}, {"radius_index": 0}, {"floor_depth": 3},
+                       {"candidates_checked": 223}, {"before_eye_to_box_distance_squared": 0},
+                       {"after_eye_to_box_distance_squared": 0}, {"selected_reachable": True},
+                       {"reachable_candidate_found": True}, {"native_range": 64.01}, {"loaded_sight": False}):
+            row = observed_core_player_approach(); row["core_player_approach"]["moves"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        for key in ("player_before", "player_after"):
+            row = observed_core_player_approach(); row["core_player_approach"]["moves"][0][key]["bounds"][3] += .1
+            with self.subTest(key=key), self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_core_player_approach(); row["maximum_player_navigation_step"] = 2.9
+        with self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_core_player_approach(); row["core_player_approach"]["moves"][1]["line_of_sight"] = False
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_player_approach_preserves_original_native_bodies_and_delayed_core(self):
+        for key in ("player", "npc_body", "core", "instance", "target"):
+            row = observed_core_player_approach(); row["core_player_approach"]["moves"][0][key] = str(uuid.uuid4())
+            with self.subTest(key=key), self.assertRaises(ValueError): verify_evidence(row)
+        for state, key, value in (("npc_after", "health", 201), ("npc_after", "path_next_node", 3),
+                                  ("npc_after", "no_ai", True), ("core_after", "age", 2),
+                                  ("core_after", "pickup_delay", 0), ("target_after", "health", 999)):
+            row = observed_core_player_approach(); row["core_player_approach"]["moves"][0][state][key] = value
+            with self.subTest(state=state, key=key), self.assertRaises(ValueError): verify_evidence(row)
+        for key in ("same_loaded_originals", "npc_path_reference_unchanged", "core_metadata_unchanged", "target_metadata_unchanged",
+                    "exact_current_target", "supported", "collision_free", "loaded_footprint", "column_clear",
+                    "separate_from_npc", "inside_original_lair"):
+            row = observed_core_player_approach(); row["core_player_approach"]["moves"][0][key] = False
+            with self.subTest(key=key), self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_player_approach_and_attack_cannot_share_ticks_hide_steps_or_reuse_dead_targets(self):
+        for change in ({"navigation_steps_before": 21, "navigation_steps_after": 21},
+                       {"elapsed_ticks": 703, "custody_elapsed_ticks": 3}):
+            row = observed_core_player_approach(); row["core_player_assistance"]["records"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_core_player_approach(); row["core_observer_retreat"]["observer_only_steps"] = 0
+        with self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_core_player_approach(); first = row["core_player_assistance"]["records"][0]
+        first.update(elapsed_ticks=702, custody_elapsed_ticks=2, navigation_steps_before=21, navigation_steps_after=21)
+        first["target_after"].update(alive=False, health=0)
+        row["core_player_assistance"].update(attempts=1, attack_events=1, canceled_inputs=0, damage_events=1,
+                                             attributed_damage=50.0, target_deaths=1, records=[first])
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_retreat_approach_and_inputs_share_contiguous_observer_steps_and_exclusive_ticks(self):
+        row = observed_core_player_approach()
+        retreat = copy.deepcopy(observed_core_observer_retreat()["core_observer_retreat"]["moves"][1])
+        retreat.update(search_ordinal=1, navigation_step=23, observer_step=3)
+        row["core_observer_retreat"].update(searches=1, unavailable=0, deferred=0, max_candidates_checked=112,
+                                             observer_only_steps=3, moves=[retreat])
+        for record in row["core_player_assistance"]["records"][1:]:
+            record.update(navigation_steps_before=23, navigation_steps_after=23)
+        verify_evidence(row)
+        for counter in ("observer_step", "navigation_step"):
+            bad = copy.deepcopy(row); bad["core_observer_retreat"]["moves"][0][counter] = 1
+            with self.subTest(counter=counter), self.assertRaises(ValueError): verify_evidence(bad)
+        # Each individual search sequence fits five ticks, but claiming both
+        # sequences before the same deadline would require extra native ticks.
+        row["core_observer_retreat"].update(searches=5, unavailable=4)
+        row["core_observer_retreat"]["moves"][0]["search_ordinal"] = 5
+        with self.assertRaises(ValueError): verify_evidence(row)
+        row = observed_core_player_approach()
+        row["core_player_approach"].update(searches=95, unavailable=93)
+        with self.assertRaises(ValueError): verify_evidence(row)
 
     def test_stationary_assistance_accepts_actual_canceled_zero_and_overkill_outcomes(self):
         row = observed_core_player_assistance()
@@ -1174,6 +1648,39 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                     with self.assertRaises(ValueError):verify_run(directory)
             target.write_text(json.dumps(manifest))
             self.assertEqual(verify_run(directory)[0]['passed'],1)
+
+    def test_native_ability_observation_sources_config_and_compiled_wrappers_are_required(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary) / WORLD
+            manifest = self.complete_receipt(directory)
+            target = directory / 'npc-aegis-acquisition-source.json'
+            source_paths = (
+                'addon/src/gameTest/java/com/huntersandgates/test/NativeNpcAbilitySpawnObservation.java',
+                'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeNpcSummonSpawnObservationMixin.java',
+                'addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeNpcRallySpawnObservationMixin.java',
+                'addon/src/gameTest/resources/huntersgates.game_test.npc_spawn.mixins.json',
+                'addon/src/gameTest/resources/META-INF/neoforge.mods.toml',
+            )
+            compiled_prefix = ('addon/build/classes/java/gameTest-' + manifest['runtime_profile']
+                               + '/com/huntersandgates/test/')
+            compiled_paths = tuple(compiled_prefix + name for name in (
+                'NativeNpcAbilitySpawnObservation.class',
+                'NativeNpcAbilitySpawnObservation$Listener.class',
+                'NativeNpcAbilitySpawnObservation$Scope.class',
+                'NativeNpcAbilitySpawnObservation$Call.class',
+                'mixin/NativeNpcSummonSpawnObservationMixin.class',
+                'mixin/NativeNpcRallySpawnObservationMixin.class',
+            ))
+            for group, paths in (('source_files', source_paths), ('compiled_files', compiled_paths)):
+                for path in paths:
+                    with self.subTest(group=group, path=path):
+                        missing = copy.deepcopy(manifest)
+                        missing[group].pop(path)
+                        target.write_text(json.dumps(missing))
+                        with self.assertRaises(ValueError):
+                            verify_run(directory)
+            target.write_text(json.dumps(manifest))
+            self.assertEqual(verify_run(directory)[0]['passed'], 1)
 
     def test_npc_source_gate_rejects_old_and_other_runtime_profiles(self):
         with tempfile.TemporaryDirectory() as temporary:

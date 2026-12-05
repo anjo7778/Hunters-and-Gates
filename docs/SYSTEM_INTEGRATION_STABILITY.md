@@ -123,20 +123,45 @@ the existing owners:
   recorded continuing native attacks and all six surviving companions rejoining
   within 200 ticks. The remaining real enemies outlasted the original custody
   deadline; that failed run does not establish an AI or ownership defect.
-  The fixture therefore explicitly adds stationary assistance by the existing
-  admitted player after verified NPC-attributed boss death. Only the finder's
-  exact live, committed nonboss target can receive an ordinary native attack,
-  with an immutable witness captured from actual native encounter tracking
-  during that boss's death event, before native completion clears the tracking
-  sets. Native `slrKeepFloorAfterBoss` deliberately preserves these creatures;
-  each later input must retain the witnessed body and original instance,
-  encounter and marker identities under that same enabled rule.
-  Assistance comes from the current supported, core-clear position within actual reach,
-  line of sight and full cooldown. Each input is recorded, with at least twenty
-  native ticks between inputs and at most two hundred inside the unchanged
-  4,000-tick custody window. This is player-assisted post-boss custody; original
-  NPC discovery, physical collection and the full funded ownership route still
-  require their separate native proof.
+  The published `3f146242` stationary-assistance checkpoint still failed all
+  three hosted NPC custody gates. Its real native attacks worked, but the finder
+  spent substantial time fighting excluded ability summons and sometimes moved
+  beyond the fixed player's reach. Native FirstDraft creatures can themselves
+  summon further FirstDrafts; their ability flag does not prove ownership.
+  The successor fixture therefore records actual native parent-to-child spawn
+  calls rooted in the original boss or committed lair bodies, and adds a bounded
+  approach by the existing admitted player to the finder's current eligible
+  target. Successful native registration and exact body/owner references are
+  mandatory; copied tags cannot create a witness. Separate movement receipts
+  preserve the original finder, its path and the original core, while ordinary
+  attacks retain their actual native callback effects. Each input is recorded,
+  with at least twenty native ticks between attacks and at most two hundred
+  inside the unchanged 4,000-tick custody window. Original four-block movement,
+  sixteen-ticket, 240-second wall and two-MiB evidence limits remain in force.
+  This is player-assisted post-boss custody; NPC discovery, physical collection
+  and the full funded ownership route still require fresh separate native proof.
+  The first complete local replay of this successor, `152a174f`, also failed
+  the original custody deadline. Its 200 real inputs attributed 25,823.0310
+  damage, and its 15 approaches and 19 native child edges passed their actual
+  producer guards. One original Mage companion stayed loaded and AI-enabled
+  while its native tick counter stopped advancing, although five Fighter
+  companions continued normally. Bounded passive scheduling observations are
+  being used to distinguish that body's exact chunk/tick eligibility from an
+  ordinary combat or ability cooldown. No native acquisition pass is claimed.
+  The subsequent `c920b5c3` diagnostic failed the same custody bound with all
+  six surviving helpers advancing normally and all sampled native scheduling
+  predicates satisfied. This rules out a ticket correction as a supported
+  remedy for that failed journey; native descendants continued reproducing
+  even after both original FirstDraft roots died.
+  Native public matching also selected lower-level population Mage, Ranger and
+  Assassin profiles from the original all-Fighter candidate pool. The fixture
+  now offers five Fighters and one each of those three native classes among
+  the same eight S-licensed, naturally capped prepared profiles. Matchmaking,
+  random native loadouts, the original Fighter finder and lifetime negative
+  controls remain explicit. Native class-derived attributes may differ; no
+  direct attribute bonus or extra helper is introduced. The actual pre-entry
+  class inputs have their own receipt, and the changed source still requires
+  fresh native acceptance.
 - The paid-weapon fixture separates its original auction principal from an
   independently witnessed native salary. Exact paired native market callbacks
   must retain the original canonical profile, owner, cycle, tick, economics and

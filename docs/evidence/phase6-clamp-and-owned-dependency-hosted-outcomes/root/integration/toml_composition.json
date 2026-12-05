@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "reviewable_combined_gameTest_descriptor_append_candidate",
+  "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+  "baseline_commit": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "baseline": {
+    "size_bytes": 1035,
+    "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+    "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+  },
+  "windows_source": "4857e45f1824ae548264d21e647fef83b61490f2",
+  "windows": {
+    "size_bytes": 1166,
+    "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+    "git_blob": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+  },
+  "modern_source": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "modern": {
+    "size_bytes": 1107,
+    "sha256": "badce2247fa4cf81a80f5edb3106a6064e291ff409323b58fc3fa2eda9df734c",
+    "git_blob": "a3eb0f69db23be0e835abec913ba980749c06288"
+  },
+  "result": {
+    "size_bytes": 1238,
+    "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+    "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+  },
+  "exact_original_prefix_retained": true,
+  "appends": [
+    {
+      "role": "Windows existing conditional observation registration",
+      "text": "\n[[mixins]]\nconfig=\"huntersgates.game_test.npc_core_damage_observation.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrdungeons\"]\n"
+    },
+    {
+      "role": "Modern existing async observation registration",
+      "text": "\n[[mixins]]\nconfig=\"huntersgates.game_test.async_readiness.mixins.json\"\n"
+    }
+  ],
+  "reverses_to_each_input_by_removing_only_other_exact_append": true,
+  "changes_to_preexisting_registrations": 0,
+  "flags_or_workflow_changes": 0,
+  "source_commit_created": false,
+  "ref_actions": 0,
+  "combined_native_acceptance": false,
+  "status": "Prepared source bytes only. Independent final composition review and exact-source qualification remain required.",
+  "scope": "Resolves the known descriptor overlap without overwriting either tested source prefix or enabling either observer flag. This is not a standalone overwrite of current main; baseline is tested0dba/D285 source."
+}

@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_f174_clamp_candidate_tree_proof",
+  "passed": true,
+  "checks_passed": 51,
+  "checks": [
+    "one complete authenticated plan body",
+    "exact candidate commit",
+    "exact candidate root",
+    "exact source parent",
+    "exact source root",
+    "ordered sole candidate parent",
+    "ordered sole source parent",
+    "complete actual base API",
+    "complete actual candidate API",
+    "all unique supported leaf tuples base",
+    "all unique supported leaf tuples candidate",
+    "all actual base tuples equal full plan",
+    "frozen source map",
+    "frozen final manifest",
+    "exact source ancestry",
+    "two reviewed source replacements",
+    "fixed workflow",
+    "all three planned changes exact",
+    "wrapper absent from original source",
+    "all actual candidate tuples equal independent composition",
+    "all full-plan candidate tuples equal independent composition",
+    "exact7509 to7510 counts",
+    "full plan counts exact",
+    "source candidate full bytes 0",
+    "source baseline full bytes 0",
+    "actual exact source candidate leaf 0",
+    "actual exact source parent leaf 0",
+    "two source files within clientTest only 0",
+    "source candidate full bytes 1",
+    "source baseline full bytes 1",
+    "actual exact source candidate leaf 1",
+    "actual exact source parent leaf 1",
+    "two source files within clientTest only 1",
+    "all directory paths base",
+    "all941 actual planned reconstructed directories base",
+    "root tree hash base",
+    "all directory paths candidate",
+    "all941 actual planned reconstructed directories candidate",
+    "root tree hash candidate",
+    "all prior tuples unchanged addon/src/main/",
+    "all prior tuples unchanged addon/src/gameTest/",
+    "all prior tuples unchanged .github/workflows/",
+    "2654 production leaves unchanged",
+    "308 gameTest leaves unchanged",
+    "24 existing workflows unchanged",
+    "all remaining original clientTest and config preserved",
+    "one exact jobs marker",
+    "whole2466-byte9stepjob preserved",
+    "frozen branch and workflow role",
+    "source peer bindings",
+    "no prior acceptance/ref/original claim"
+  ],
+  "candidate": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "candidate_tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+  "ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "base": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "base_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "base_ordered_parents": [
+    "dbee10d4715adaaa6a0a4ddc2216bedafd3a2d7c"
+  ],
+  "full_plan": {
+    "size_bytes": 3282548,
+    "sha256": "1370cb187ca6a3d9427b4ebe0daa0bd7d496c876fa818fe978110b7994a81c80",
+    "git_blob": "44449a7803b3173087dfcc42447359ca292088d2"
+  },
+  "full_plan_fetch_count": 1,
+  "full_plan_body_independently_rehashed": true,
+  "counts": {
+    "base_leaves": 7509,
+    "candidate_leaves": 7510,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7507,
+    "replacements": 2,
+    "additions": 1,
+    "deletions": 0
+  },
+  "exact_replacements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+      }
+    }
+  ],
+  "exact_additions": [
+    {
+      "path": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+    }
+  ],
+  "protected_areas": {
+    "addon/src/main/": 2654,
+    "addon/src/gameTest/": 308,
+    ".github/workflows/": 24
+  },
+  "source_map": {
+    "size_bytes": 1018,
+    "sha256": "6e314f0581896bf3a4533a16c0a94c5119676aabeea5bbf4bb163489de7e3326",
+    "git_blob": "aef84574f3cba59efebbf64a0b92155fd7488dbe"
+  },
+  "manifest": {
+    "size_bytes": 4615,
+    "sha256": "bb62498888de92edfe14e39a53783ba994c163f1ce3e83ece7dd0f1ca545ba49",
+    "git_blob": "3b53b0d358f0a14675678f4722cedcd93794edce"
+  },
+  "workflow": {
+    "size_bytes": 2757,
+    "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+    "git_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+  },
+  "whole_jobs": {
+    "size_bytes": 2466,
+    "sha256": "0d03e0213b69f76ef71496fff4ee5b37a8712577cdc36241f48a3bc09b36b62d",
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8"
+  },
+  "fresh_api_json_identities": {
+    "base_commit": {
+      "size_bytes": 1220,
+      "sha256": "6cdb2dd38286353faa87751a431b2d2f53eb1554f77b00004f36efc8bd361ac6",
+      "git_blob": "e0bc90405e4e5cad5820500f64b1477c181567d0"
+    },
+    "candidate_commit": {
+      "size_bytes": 1236,
+      "sha256": "bae13a570bac6f0b97985ca746c1ef1edaaaf668aed0db16ed8af01e2568b015",
+      "git_blob": "87315ac10adcd3d3afccd0733a30d3f218a96132"
+    },
+    "base_tree": {
+      "size_bytes": 2422224,
+      "sha256": "fba0d869401f4c2a39ff6c8baadac013ed49e5cec020908bf2348c8b66c118b6",
+      "git_blob": "b473282b6005329a3e218542a03c5b53d671e635"
+    },
+    "candidate_tree": {
+      "size_bytes": 2422508,
+      "sha256": "1a007b4a939ccebbcf43d37ae828b08d1a459d3fa039713fd0d1b4e2e33286d8",
+      "git_blob": "123643b9585791ea775418c40340be1995bab87a"
+    }
+  },
+  "api_scope": "Fresh full recursive API bodies were completely parsed and compared. Their JSON hashes identify observed texts, not separately uploaded API blobs. The full authenticated plan retains all leaf/directory tuples. Every directory was independently reencoded using40000 tree mode, UTF8 Git ordering and raw20-byte object IDs.",
+  "limits": "Complete source/tree/parent composition only. Source and native-API peers remain separate; no compile/Mixin/native/cause/acceptance claim, original endpoint, ref or launch."
+}

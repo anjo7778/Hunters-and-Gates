@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "kind": "root_ferry_actual_clamp_observer_filled_launch_contract",
+  "ready": true,
+  "at_utc": "2026-12-05 07:21:18 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+  "workflow_path": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+  "candidate_commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "candidate_tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+  "ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "author_ready_false_contract": {
+    "size_bytes": 2786,
+    "sha256": "dd1be070486124f5df0538d2f20249ae9c48971bc463b61c470becbd91901858",
+    "git_blob": "b1525d8b8932ef3ed547c1bc914f5e0f1538d7b7"
+  },
+  "source_map": {
+    "size_bytes": 1018,
+    "sha256": "6e314f0581896bf3a4533a16c0a94c5119676aabeea5bbf4bb163489de7e3326",
+    "git_blob": "aef84574f3cba59efebbf64a0b92155fd7488dbe"
+  },
+  "source_manifest": {
+    "size_bytes": 4615,
+    "sha256": "bb62498888de92edfe14e39a53783ba994c163f1ce3e83ece7dd0f1ca545ba49",
+    "git_blob": "3b53b0d358f0a14675678f4722cedcd93794edce"
+  },
+  "source_binding": {
+    "size_bytes": 43954,
+    "sha256": "8aea68de241eaf77508b0a6f0cca1f94fe24d278843363efa732acff931c9795",
+    "git_blob": "644d725b8d78ff542fb7b9fad47a87fe8344e174"
+  },
+  "source_author_proof": {
+    "size_bytes": 64977,
+    "sha256": "411eced101365715077f0c97a9f5b7e2d0a47460e4e7b75198032a011797c7e0",
+    "git_blob": "fcdc9469f9d68e004ebba7a4ffa49d2ee976c347"
+  },
+  "root_source_review": {
+    "size_bytes": 3711,
+    "sha256": "4fa9a714103b7431dd0c47d92db68fc60b3339400029d17c91ba39ef0ba32751",
+    "git_blob": "a83af9acba08e2a785d1b15b6773f19a6c9e3d7e"
+  },
+  "root_static_proof": {
+    "size_bytes": 65683,
+    "sha256": "fca6f0c6ecb66c320ddc0b47aa218ce352ba8747678eac9c0124d051623101e9",
+    "git_blob": "dd9db37775f72a80cce9158ee0c78560e6b508c0"
+  },
+  "native_source_peer": {
+    "size_bytes": 6997,
+    "sha256": "5ed766e7ee91ca276a35f3a91ddd303211ef6af9ee91d034d6f507ea57eb1c4e",
+    "git_blob": "6a31b95515c4b15efd764bece4aa93255f595a3e"
+  },
+  "lifecycle_peer": {
+    "size_bytes": 6302,
+    "sha256": "897149be0977da2c9587f6ae7a590861e441a0eb3ac5412709c70c3fccae5d09",
+    "git_blob": "d119aa1d54dfb8f4bf06c639714c0932e76ecbf5"
+  },
+  "workflow": {
+    "size_bytes": 2757,
+    "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+    "git_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+  },
+  "wrapper_peer": {
+    "size_bytes": 3125,
+    "sha256": "43a142e31ad1dd94bc035d0700ad27e519ca935c513923e474d71dfe0c7642ff",
+    "git_blob": "f29f7448d48705dddd65b130784ac38a8d16ab7f"
+  },
+  "whole_jobs": {
+    "bytes": 2466,
+    "git_blob": "0daf7b3b1bea5ad3c656ea30c1afe463d9a3b1d8",
+    "steps": 9,
+    "unchanged": true
+  },
+  "full_plan": {
+    "size_bytes": 3282548,
+    "sha256": "1370cb187ca6a3d9427b4ebe0daa0bd7d496c876fa818fe978110b7994a81c80",
+    "git_blob": "44449a7803b3173087dfcc42447359ca292088d2"
+  },
+  "root_tree_proof": {
+    "size_bytes": 2237,
+    "sha256": "f8870090c2f3e9faa61851f315f8011c12a0e1b0bbe5eb2b682adae7475ffa7a",
+    "git_blob": "d7f634a456744beac1723ccc9286b6d923e4a8cc"
+  },
+  "concrete_peer": {
+    "size_bytes": 3248,
+    "sha256": "d59625a77f3a563bbd5d37a7c341cc153593d9e47c2938f86552a049a295c3af",
+    "git_blob": "619a6169897fde9f298fa42a14c96cda5001cf4a"
+  },
+  "concrete_peer_proof": {
+    "size_bytes": 6830,
+    "sha256": "33461a16e4bc3b8147d0c6e79a57efea4ecbd716d6c62931ff3dbbe8aea99c8f",
+    "git_blob": "03c45b9f8cda8b648acd781401cf9e60777c6bf1"
+  },
+  "source_delta": {
+    "replacements": 2,
+    "workflow_additions": 1,
+    "deletions": 0
+  },
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_zip_budget": 0,
+  "run_id": null,
+  "job_id": null,
+  "native_acceptance": false,
+  "scope": "Passive FERRY actual original clamp operands/results and clear-site observation in the full unchanged job. No controller/production/input/pose/authority/timer/deadline/health/geometry/ticket change or behavior repair. Native compilation/application/scenario/strict outcomes remain unknown."
+}

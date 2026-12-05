@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "kind": "independent_combined_gameTest_descriptor_append_only_peer",
+  "passed": true,
+  "checks": 22,
+  "assertions": [
+    "full base identity",
+    "full windows identity",
+    "full modern identity",
+    "full candidate identity",
+    "entire1035-byte base",
+    "exact Windows131-byte suffix",
+    "exact Modern72-byte suffix",
+    "entire combined1238-byte source",
+    "reverse Modern suffix returns exact Windows",
+    "reverse only Windows suffix returns exact Modern",
+    "remove both returns exact0dba base",
+    "all existing registration order exact",
+    "two unique registrations appended",
+    "no runtime option is set",
+    "Windows optional dependency gates exact",
+    "fresh exact actual leaf base_head",
+    "fresh exact actual leaf tested_merge",
+    "fresh exact actual leaf windows",
+    "fresh exact actual leaf modern",
+    "0dba andD285 same tested base",
+    "root input/result identities independently confirmed",
+    "root append literals exact"
+  ],
+  "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+  "identities": {
+    "base": {
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "git_blob": "d77935f0d686ff0f1598fc3884906e591ee06212"
+    },
+    "windows": {
+      "size_bytes": 1166,
+      "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+      "git_blob": "7e4609bbd2c69f2168d57a42613038d75c277a75"
+    },
+    "modern": {
+      "size_bytes": 1107,
+      "sha256": "badce2247fa4cf81a80f5edb3106a6064e291ff409323b58fc3fa2eda9df734c",
+      "git_blob": "a3eb0f69db23be0e835abec913ba980749c06288"
+    },
+    "candidate": {
+      "size_bytes": 1238,
+      "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+      "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+    }
+  },
+  "actual_source_leaf_bindings": [
+    {
+      "role": "base_head",
+      "ref": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+      "entry": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "type": "file",
+        "sha": "d77935f0d686ff0f1598fc3884906e591ee06212",
+        "size": 1035
+      },
+      "api_response_computed_identity": {
+        "size_bytes": 1264,
+        "sha256": "fd743b4c63f5d365ab8e4d309e764f4ff1478d5d39a7c0512d051f7364ad3e6e",
+        "git_blob": "b35ab2a53b702da32698bbdd2d0d0adee712e2d3"
+      }
+    },
+    {
+      "role": "tested_merge",
+      "ref": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+      "entry": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "type": "file",
+        "sha": "d77935f0d686ff0f1598fc3884906e591ee06212",
+        "size": 1035
+      },
+      "api_response_computed_identity": {
+        "size_bytes": 1264,
+        "sha256": "0fff1ca02b4d92d3f2d5ed57e3fc59b58b2f60082e9309c392dfb5fd44b1c4c3",
+        "git_blob": "ca1f74a1ef562c45c07b1bb7b320e8b666bc0341"
+      }
+    },
+    {
+      "role": "windows",
+      "ref": "4857e45f1824ae548264d21e647fef83b61490f2",
+      "entry": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "type": "file",
+        "sha": "7e4609bbd2c69f2168d57a42613038d75c277a75",
+        "size": 1166
+      },
+      "api_response_computed_identity": {
+        "size_bytes": 1264,
+        "sha256": "3c603f0b255d4f52969a9a511af49d7d7ea977e6abf9c9c26690bb9b07b73420",
+        "git_blob": "391ac788c1dec689bd4d9f304eaa63fa000c0cdb"
+      }
+    },
+    {
+      "role": "modern",
+      "ref": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "entry": {
+        "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "type": "file",
+        "sha": "a3eb0f69db23be0e835abec913ba980749c06288",
+        "size": 1107
+      },
+      "api_response_computed_identity": {
+        "size_bytes": 1264,
+        "sha256": "edc88605292d4b4d4cd277c433f8f18d5d4319f0214252152a35cf098dae3e01",
+        "git_blob": "c4a440aa1daef7692659b9672cfb844af5d3cbe2"
+      }
+    }
+  ],
+  "base_complete_bytes": "modLoader=\"javafml\"\nloaderVersion=\"[4,)\"\nlicense=\"All Rights Reserved\"\n\n[[mods]]\nmodId=\"huntersgates_test\"\nversion=\"${version}\"\ndisplayName=\"Hunters and Gates Game Tests\"\ndescription='''Development-only tests. This mod is excluded from the production addon JAR.'''\n\n[[mixins]]\nconfig=\"huntersgates.game_test.city.mixins.json\"\n\n[[mixins]]\nconfig=\"huntersgates.game_test.diagnostic.mixins.json\"\n\n[[dependencies.huntersgates_test]]\nmodId=\"huntersgates\"\ntype=\"required\"\nversionRange=\"[0.2.0-alpha.1,)\"\nordering=\"AFTER\"\nside=\"BOTH\"\n\n[[mixins]]\nconfig=\"huntersgates.game_test.landmark.mixins.json\"\nrequiredMods=[\"slrdungeons\"]\n\n[[mixins]]\nconfig=\"huntersgates.game_test.workshop_restart.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrforge\"]\n\n[[mixins]]\nconfig=\"huntersgates.judgment-tests.mixins.json\"\n\n[[mixins]]\nconfig=\"huntersgates.game_test.npc_core_observation.mixins.json\"\nrequiredMods=[\"hunter_society\"]\n\n[[mixins]]\nconfig=\"huntersgates.game_test.original_lair_retention.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrdungeons\"]\n",
+  "exact_appends": [
+    {
+      "role": "existing Windows conditional observation registration",
+      "bytes": 131,
+      "text": "\n[[mixins]]\nconfig=\"huntersgates.game_test.npc_core_damage_observation.mixins.json\"\nrequiredMods=[\"hunter_society\", \"slrdungeons\"]\n"
+    },
+    {
+      "role": "existing Modern async observation registration",
+      "bytes": 72,
+      "text": "\n[[mixins]]\nconfig=\"huntersgates.game_test.async_readiness.mixins.json\"\n"
+    }
+  ],
+  "existing_config_count": 7,
+  "combined_config_count": 9,
+  "root_proof": {
+    "size_bytes": 2155,
+    "sha256": "dbbf6e17691511bcb7a7a936a7561dd57d47803445294a3706f862760b8b6577",
+    "git_blob": "282a128179ae2a1d0c6594d67fa990fc851fe3ff"
+  },
+  "no_ref_runtime_original_or_behavior_change": true,
+  "limits": [
+    "Preparation-only source composition on0dba/D285 baseline, not an overwrite of current main or an integration commit.",
+    "No option/property is enabled by these TOML entries. Existing config/plugin semantics remain their separately reviewed source; combined hosted qualification remains pending.",
+    "Fresh narrow leaf identities bind both inherited test sources; no full-tree or original endpoint request occurred."
+  ]
+}

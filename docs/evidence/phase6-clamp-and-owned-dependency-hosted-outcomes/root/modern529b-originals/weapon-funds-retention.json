@@ -1,0 +1,44 @@
+{
+  "kind": "bounded_native_weapon_funds_log_retention_v1",
+  "scope": "Observability only; native test, ownership and gold assertions remain authoritative",
+  "profiles": {
+    "full": {
+      "source": "addon/build/gametest-world/logs/latest.log",
+      "source_present": true,
+      "limits": {
+        "scan_bytes": 134217728,
+        "line_bytes": 32768,
+        "retained_bytes": 262144,
+        "retained_lines": 64
+      },
+      "source_bytes": 26759287,
+      "scanned_bytes": 26759287,
+      "matched_lines": 21,
+      "retained_lines": 21,
+      "retained_bytes": 65219,
+      "oversized_matches_dropped": 0,
+      "capacity_matches_dropped": 0,
+      "partial_line_dropped": false,
+      "scan_limit_reached": false
+    },
+    "without-society": {
+      "source": "addon/build/gametest-without-society/logs/latest.log",
+      "source_present": false,
+      "limits": {
+        "scan_bytes": 134217728,
+        "line_bytes": 32768,
+        "retained_bytes": 262144,
+        "retained_lines": 64
+      },
+      "source_bytes": 0,
+      "scanned_bytes": 0,
+      "matched_lines": 0,
+      "retained_lines": 0,
+      "retained_bytes": 0,
+      "oversized_matches_dropped": 0,
+      "capacity_matches_dropped": 0,
+      "partial_line_dropped": false,
+      "scan_limit_reached": false
+    }
+  }
+}

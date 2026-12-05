@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "kind": "f174_passive_native_clamp_final_source_evidence_map",
+  "source_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "source_map": "aef84574f3cba59efebbf64a0b92155fd7488dbe",
+  "source_manifest": "3b53b0d358f0a14675678f4722cedcd93794edce",
+  "source_status": "frozen_and_both_independent_source_peers_clear",
+  "runtime_status": "pending_root_owned_concrete_composition_and_native_run",
+  "count": 22,
+  "total_bytes": 534485,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82befc2dcc658bed7f300a4f5a72642295687cb1",
+      "size_bytes": 59216,
+      "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+      "size_bytes": 10289,
+      "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aef84574f3cba59efebbf64a0b92155fd7488dbe",
+      "size_bytes": 1018,
+      "sha256": "6e314f0581896bf3a4533a16c0a94c5119676aabeea5bbf4bb163489de7e3326"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b53b0d358f0a14675678f4722cedcd93794edce",
+      "size_bytes": 4615,
+      "sha256": "bb62498888de92edfe14e39a53783ba994c163f1ce3e83ece7dd0f1ca545ba49"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52e544cb7f971438b3c9b3fd4acd4a03cd598114",
+      "size_bytes": 23183,
+      "sha256": "a5a1891b89ecd6f591cab37f65777df5f77b4cfe6b08e8132b39d50c12b118a0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73f6f9be89bd37d67a91d7ca24ebeb5cc6b1f336",
+      "size_bytes": 23264,
+      "sha256": "0fc1e60f3caa0144bb3b005ec1f50234fe4b3ee5ad5ae9177bdb8f546184f903"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb3bc3d0ddadc3ac709c73d27d616ab103d0174c",
+      "size_bytes": 16427,
+      "sha256": "c3ff44e79df41bdf427aad0db0c587b4fa2af512deb7fc0255e481faffff48e5"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcdc9469f9d68e004ebba7a4ffa49d2ee976c347",
+      "size_bytes": 64977,
+      "sha256": "411eced101365715077f0c97a9f5b7e2d0a47460e4e7b75198032a011797c7e0"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/source-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "644d725b8d78ff542fb7b9fad47a87fe8344e174",
+      "size_bytes": 43954,
+      "sha256": "8aea68de241eaf77508b0a6f0cca1f94fe24d278843363efa732acff931c9795"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/complete-output-projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "682d479165de83a05df5e95e5f17f8f49c187859",
+      "size_bytes": 120291,
+      "sha256": "ac2629df10eb6e236b72054535b34114dcccd1f19f7fd99b05674396c40d0e1f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/output-projection-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "772624d05dba4c136f8b4e252ccf6c5dadc76c7c",
+      "size_bytes": 2049,
+      "sha256": "3fdda0f36283070cdb85df0d9a1dc71ff4b6186e0f236a98d940e28c9ad250ec"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5791c2498b0021673ccd20a4fcdf67ee77f1939f",
+      "size_bytes": 5053,
+      "sha256": "b334f5a8e36f8932e485c10de9e521645e93e7761e2a49d827cd1529ba919748"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b74170d310b3e47d687b0f780d343e15be76a276",
+      "size_bytes": 6241,
+      "sha256": "041a8004a56ef92e7d9a77095cb1f1764cca8c3ca72eab373971daadd62a4efe"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/supporting-upstream-VehicleRidingMovement.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14e4e5f1a7cdc69b7c094ac0a30cde84576356e3",
+      "size_bytes": 20941,
+      "sha256": "f128d2535050f801d7aca84c892d1633148ed35663488665ee565cb37d9adbd1"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a31b95515c4b15efd764bece4aa93255f595a3e",
+      "size_bytes": 6997,
+      "sha256": "5ed766e7ee91ca276a35f3a91ddd303211ef6af9ee91d034d6f507ea57eb1c4e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7de7243ca2833ac15ccd1c811ee352ee5882a97",
+      "size_bytes": 20795,
+      "sha256": "9bfb42031e3ebae793ef032d3810d273016a69d92d903479ed0c613542eacfef"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1413ea0043bd75a65bf442f7a6c26fc7fc86b2a4",
+      "size_bytes": 19346,
+      "sha256": "702092a1a8349f279eda426b4cc8a19742caa5aa09c80c37f47ab1a531ebf0e2"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-native-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3acc13e26a1300ba2194db574683312e52ce7994",
+      "size_bytes": 37380,
+      "sha256": "61683eb317af75e5effebf71c1a1425463d6bf94c317c22d41e15dc99d5f06e2"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d119aa1d54dfb8f4bf06c639714c0932e76ecbf5",
+      "size_bytes": 6302,
+      "sha256": "897149be0977da2c9587f6ae7a590861e441a0eb3ac5412709c70c3fccae5d09"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cfc34693e04d5d04bc3592d232979bbe41c14aa",
+      "size_bytes": 20526,
+      "sha256": "25eee1580cdb4b07155b3d8e205452c982ba23f4c383f7d1bddbb351430a6f6c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/peer-lifecycle-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ba015b67145bdaac215f5caadd7f5978c3a3293",
+      "size_bytes": 18835,
+      "sha256": "9a3ae672a21ba76d96cc207762608319c8bde9e25d53dcd08ccc3aa7a388e14d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-native-floor-clamp-observation/ready-false-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1525d8b8932ef3ed547c1bc914f5e0f1538d7b7",
+      "size_bytes": 2786,
+      "sha256": "dd1be070486124f5df0538d2f20249ae9c48971bc463b61c470becbd91901858"
+    }
+  ]
+}

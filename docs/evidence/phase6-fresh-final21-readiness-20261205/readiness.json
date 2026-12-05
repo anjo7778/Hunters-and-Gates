@@ -1,0 +1,883 @@
+{
+  "schema": 1,
+  "kind": "fresh_final21_readiness_template",
+  "ready": false,
+  "prepared_only": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 206,
+  "scope": "Read-only preparation for a future combined-source qualification. Not an executable reader or workflow, acquisition allocation, launch, source edit, acceptance or reuse of old outcomes.",
+  "reviewed_basis": {
+    "terminal_registry": "a45357e71e3ef730a79acb64b44a68c4346240aa",
+    "initial_registration": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+    "source_binding": "5a720f92bd5f5e2dd89919490c4e7ae6f88350b9",
+    "historical_ready_false_spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+    "historical_fill_contract": "c30f0b58ff930b7712cea81c9cd7c7ca0fd7976d",
+    "optional_preparation_map_unavailable_after_one_read": "970b5acc07025f956e78f2deed153128b21f974e"
+  },
+  "observed_current_PR": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "head_ref": "integration/phase6-native-closeout-20261204",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "base_ref": "main",
+    "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "state": "open",
+    "draft": false,
+    "scope": "This is the still-current old source, not the future combined source."
+  },
+  "historical_qualification": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "required_jobs": 21,
+    "terminal": 21,
+    "success": 16,
+    "failure": 5,
+    "original_log_budgets": "All 21 permanently spent per root's closed custody instruction; preserve existing present/retrieval_failed receipts. Initial queued/unconsumed registration fields remain historical only.",
+    "artifact_budgets": "Existing root ledgers remain authoritative; this template does not reset or grant any old ZIP acquisition.",
+    "original_log_budget_scope": {
+      "source_registry": "add302ed1819ede5f85766d1ca69187e4eb357ed",
+      "applies_to": "Every one of its 21 original (run_id,job_id) pairs",
+      "state": "spent_final_no_retry",
+      "registration_states_are_historical_only": true,
+      "new_budget_granted": false
+    }
+  },
+  "future_source": {
+    "head": {
+      "commit": null,
+      "tree": null,
+      "ref": null
+    },
+    "base": {
+      "commit": null,
+      "tree": null,
+      "ref": "main"
+    },
+    "test_merge": {
+      "commit": null,
+      "tree": null,
+      "ordered_parents": null
+    },
+    "fresh_pr_metadata_blob": null,
+    "complete_source_tree_and_parent_review_blob": null,
+    "accepted_source_inventory_blob": null,
+    "canonical_workflow_equality_review_blob": null,
+    "case_inventory_review_blob": null,
+    "merge_tree_equals_head_proof": null
+  },
+  "canonical_workflows": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "role": "top_level_PR_workflow",
+      "current_head_leaf": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "current_test_merge_leaf": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    {
+      "path": ".github/workflows/wukong-staff-port.yml",
+      "size_bytes": 7715,
+      "sha256": "461937b66b1dac0780e3efd754816191bc8d9625cdb5837ee1791565d18b12e8",
+      "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "role": "reusable_called_from_powers",
+      "current_head_leaf": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "current_test_merge_leaf": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "size_bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "role": "reusable_called_from_powers",
+      "current_head_leaf": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "current_test_merge_leaf": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+    },
+    {
+      "path": ".github/workflows/city-client.yml",
+      "size_bytes": 7185,
+      "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "role": "reusable_called_from_powers",
+      "current_head_leaf": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "current_test_merge_leaf": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "role": "reusable_called_from_powers",
+      "current_head_leaf": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "current_test_merge_leaf": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "size_bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "role": "top_level_PR_workflow",
+      "current_head_leaf": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "current_test_merge_leaf": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "size_bytes": 3442,
+      "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db",
+      "git_blob": "25074473744e00f55d64fafc54136238db8408f6",
+      "role": "top_level_PR_workflow",
+      "current_head_leaf": "25074473744e00f55d64fafc54136238db8408f6",
+      "current_test_merge_leaf": "25074473744e00f55d64fafc54136238db8408f6"
+    },
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "size_bytes": 2311,
+      "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e",
+      "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "role": "top_level_PR_workflow",
+      "current_head_leaf": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "current_test_merge_leaf": "d60ee61124a1914326b87b836acc55a21f88d374"
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "size_bytes": 1592,
+      "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+      "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "role": "top_level_PR_workflow",
+      "current_head_leaf": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "current_test_merge_leaf": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "size_bytes": 3293,
+      "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+      "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "role": "top_level_PR_workflow",
+      "current_head_leaf": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "current_test_merge_leaf": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "size_bytes": 6967,
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "role": "top_level_PR_workflow",
+      "current_head_leaf": "124576414498e24cf13942f2387e35ca65e62f61",
+      "current_test_merge_leaf": "124576414498e24cf13942f2387e35ca65e62f61"
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "size_bytes": 2769,
+      "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+      "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "role": "top_level_PR_workflow",
+      "current_head_leaf": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "current_test_merge_leaf": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+    }
+  ],
+  "current_all19_workflow_leaves": [
+    {
+      "path": ".github/workflows/city-client.yml",
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "size_bytes": 7185
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "size_bytes": 4561
+    },
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "size_bytes": 2311
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "size_bytes": 2769
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "size_bytes": 1592
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+      "size_bytes": 6967
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "size_bytes": 3293
+    },
+    {
+      "path": ".github/workflows/manhwa-native-trial.yml",
+      "git_blob": "e8839442935bb27c4f5cfeed859b8ea0d1a7102c",
+      "size_bytes": 4964
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "size_bytes": 14277
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "size_bytes": 17435
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "git_blob": "25074473744e00f55d64fafc54136238db8408f6",
+      "size_bytes": 3442
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "size_bytes": 12714
+    },
+    {
+      "path": ".github/workflows/shader-audit.yml",
+      "git_blob": "0b643f43b6f25e940d708de1c1e4e1803928c431",
+      "size_bytes": 1585
+    },
+    {
+      "path": ".github/workflows/shader-client.yml",
+      "git_blob": "f5963808c0cf08c84e90f715d5e028906b321b2c",
+      "size_bytes": 3276
+    },
+    {
+      "path": ".github/workflows/shader-toggle-preflight.yml",
+      "git_blob": "ea52ff7fd0f0073475257049162716aa0bbb1286",
+      "size_bytes": 734
+    },
+    {
+      "path": ".github/workflows/society-bootstrap-audit.yml",
+      "git_blob": "109fe2fe762297703c65ba68ae934353f3213581",
+      "size_bytes": 1408
+    },
+    {
+      "path": ".github/workflows/standalone-environment-visuals.yml",
+      "git_blob": "3201e755be858279aa3dc1e9c5f984b0007660d9",
+      "size_bytes": 1826
+    },
+    {
+      "path": ".github/workflows/visuals.yml",
+      "git_blob": "1c6c4e77a2780c613d56716a4fec2e22631a40b4",
+      "size_bytes": 3546
+    },
+    {
+      "path": ".github/workflows/wukong-staff-port.yml",
+      "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606",
+      "size_bytes": 7715
+    }
+  ],
+  "required_run_groups": [
+    {
+      "key": "powers",
+      "workflow": ".github/workflows/powers.yml",
+      "expected_event": "pull_request",
+      "expected_first_attempt": 1,
+      "expected_required_jobs": 12,
+      "current_PR_path_filter_count": 49,
+      "trigger_source": "Complete on.pull_request block in the bound canonical workflow; no filter alteration.",
+      "job_gate": null,
+      "fresh_binding": null
+    },
+    {
+      "key": "preflight",
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "expected_event": "pull_request",
+      "expected_first_attempt": 1,
+      "expected_required_jobs": 2,
+      "current_PR_path_filter_count": 11,
+      "trigger_source": "Complete on.pull_request block in the bound canonical workflow; no filter alteration.",
+      "job_gate": "same repository and head ref starts integration/phase6-",
+      "fresh_binding": null
+    },
+    {
+      "key": "restart",
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "expected_event": "pull_request",
+      "expected_first_attempt": 1,
+      "expected_required_jobs": 2,
+      "current_PR_path_filter_count": 5,
+      "trigger_source": "Complete on.pull_request block in the bound canonical workflow; no filter alteration.",
+      "job_gate": "same repository and head ref starts integration/phase6-",
+      "fresh_binding": null
+    },
+    {
+      "key": "compatibility",
+      "workflow": ".github/workflows/compatibility.yml",
+      "expected_event": "pull_request",
+      "expected_first_attempt": 1,
+      "expected_required_jobs": 1,
+      "current_PR_path_filter_count": 0,
+      "trigger_source": "Complete on.pull_request block in the bound canonical workflow; no filter alteration.",
+      "job_gate": null,
+      "fresh_binding": null
+    },
+    {
+      "key": "currency",
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "expected_event": "pull_request",
+      "expected_first_attempt": 1,
+      "expected_required_jobs": 1,
+      "current_PR_path_filter_count": 4,
+      "trigger_source": "Complete on.pull_request block in the bound canonical workflow; no filter alteration.",
+      "job_gate": null,
+      "fresh_binding": null
+    },
+    {
+      "key": "history",
+      "workflow": ".github/workflows/history-rules.yml",
+      "expected_event": "pull_request",
+      "expected_first_attempt": 1,
+      "expected_required_jobs": 1,
+      "current_PR_path_filter_count": 4,
+      "trigger_source": "Complete on.pull_request block in the bound canonical workflow; no filter alteration.",
+      "job_gate": null,
+      "fresh_binding": null
+    },
+    {
+      "key": "delivery",
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "expected_event": "pull_request",
+      "expected_first_attempt": 1,
+      "expected_required_jobs": 1,
+      "current_PR_path_filter_count": 8,
+      "trigger_source": "Complete on.pull_request block in the bound canonical workflow; no filter alteration.",
+      "job_gate": null,
+      "fresh_binding": null
+    },
+    {
+      "key": "curios",
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "expected_event": "pull_request",
+      "expected_first_attempt": 1,
+      "expected_required_jobs": 1,
+      "current_PR_path_filter_count": 2,
+      "trigger_source": "Complete on.pull_request block in the bound canonical workflow; no filter alteration.",
+      "job_gate": null,
+      "fresh_binding": null
+    }
+  ],
+  "required_jobs": [
+    {
+      "lane": "core",
+      "run_group": "powers",
+      "job_name": "build-and-test",
+      "reusable_workflow": null,
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-test-results-{test_merge}"
+        },
+        {
+          "role": "candidate-package",
+          "name_template": "huntersgates-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "core"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "staff",
+      "run_group": "powers",
+      "job_name": "native-staff / native-staff-candidate",
+      "reusable_workflow": ".github/workflows/wukong-staff-port.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "wukong-native-staff-diagnostics"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "staff"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "client",
+      "run_group": "powers",
+      "job_name": "client-smoke / rendered-client",
+      "reusable_workflow": ".github/workflows/client.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-rendered-client-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "client"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "city",
+      "run_group": "powers",
+      "job_name": "city-smoke / rendered-cities",
+      "reusable_workflow": ".github/workflows/city-client.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-rendered-cities-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "city"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "journey",
+      "run_group": "powers",
+      "job_name": "modern-smoke / rendered-journeys",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-journeys-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "journey"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "ferry",
+      "run_group": "powers",
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-coastal-ferry-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "ferry"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "city-order-3",
+      "run_group": "powers",
+      "job_name": "city-smoke / independent-city-orders (3)",
+      "reusable_workflow": ".github/workflows/city-client.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-city-order-3-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "city-order-3"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "city-order-23",
+      "run_group": "powers",
+      "job_name": "city-smoke / independent-city-orders (23)",
+      "reusable_workflow": ".github/workflows/city-client.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-city-order-23-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "city-order-23"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "modern-order-24",
+      "run_group": "powers",
+      "job_name": "modern-smoke / independent-modern-orders (24)",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-order-24-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "modern-order-24"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "modern-order-29",
+      "run_group": "powers",
+      "job_name": "modern-smoke / independent-modern-orders (29)",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-order-29-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "modern-order-29"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "city-disabled",
+      "run_group": "powers",
+      "job_name": "city-smoke / city-disabled-order-control",
+      "reusable_workflow": ".github/workflows/city-client.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-city-disabled-order-control-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "city-disabled"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "native-modern",
+      "run_group": "powers",
+      "job_name": "modern-smoke / native-modern",
+      "reusable_workflow": ".github/workflows/modern-world.yml",
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "huntersgates-modern-native-{test_merge}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "native-modern"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "preflight-linux",
+      "run_group": "preflight",
+      "job_name": "exact-workshop-preflight",
+      "reusable_workflow": null,
+      "checkout_role": "head",
+      "expected_checkout_source": "future_source.head.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "phase6-workshop-diagnostic-{head}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "preflight-linux"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "preflight-windows",
+      "run_group": "preflight",
+      "job_name": "windows-workshop-qualification",
+      "reusable_workflow": null,
+      "checkout_role": "head",
+      "expected_checkout_source": "future_source.head.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "phase6-workshop-windows-{head}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "preflight-windows"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "restart-linux",
+      "run_group": "restart",
+      "job_name": "native-process-restart (ubuntu-latest, Linux)",
+      "reusable_workflow": null,
+      "checkout_role": "head",
+      "expected_checkout_source": "future_source.head.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "phase6-workshop-restart-Linux-{head}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "restart-linux"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "restart-windows",
+      "run_group": "restart",
+      "job_name": "native-process-restart (windows-latest, Windows)",
+      "reusable_workflow": null,
+      "checkout_role": "head",
+      "expected_checkout_source": "future_source.head.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "phase6-workshop-restart-Windows-{head}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "restart-windows"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "compatibility",
+      "run_group": "compatibility",
+      "job_name": "compatibility",
+      "reusable_workflow": null,
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [
+        {
+          "role": "evidence",
+          "name_template": "neoforge-1.21.1-results-{run_id}"
+        }
+      ],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "compatibility"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "currency",
+      "run_group": "currency",
+      "job_name": "currency-trial",
+      "reusable_workflow": null,
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "currency"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "history",
+      "run_group": "history",
+      "job_name": "history-rules",
+      "reusable_workflow": null,
+      "checkout_role": "merge",
+      "expected_checkout_source": "future_source.test_merge.commit",
+      "required_artifacts": [],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "history"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "delivery",
+      "run_group": "delivery",
+      "job_name": "upgrade",
+      "reusable_workflow": null,
+      "checkout_role": "head_and_base",
+      "expected_checkout_source": "future_source.head.commit and future_source.base.commit",
+      "required_artifacts": [],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "delivery"
+      },
+      "fresh_binding": null
+    },
+    {
+      "lane": "curios",
+      "run_group": "curios",
+      "job_name": "audit",
+      "reusable_workflow": null,
+      "checkout_role": "no_checkout",
+      "expected_checkout_source": null,
+      "required_artifacts": [],
+      "bounds_source": {
+        "spec": "b714cbc19d98585f8da5529c114a0c9da3b493f8",
+        "lane": "curios"
+      },
+      "fresh_binding": null
+    }
+  ],
+  "expected_totals": {
+    "required_jobs": 21,
+    "PR_runs": 8,
+    "workflow_bodies": 12,
+    "roles": {
+      "merge": 15,
+      "head": 4,
+      "head_and_base": 1,
+      "no_checkout": 1
+    },
+    "artifact_slots": 18,
+    "artifact_producing_lanes": 17,
+    "log_only_lanes": 4
+  },
+  "unchanged_reader_limits": {
+    "portable_payload_bytes": 4194304,
+    "portable_png_total_bytes": 2097152,
+    "portable_png_member_bytes": 4000000,
+    "original_logs_max_bytes": 16777216,
+    "selected_text_member_bytes": 33554432,
+    "replay_seconds_per_lane": 300
+  },
+  "readiness_rules": [
+    "Keep ready=false. No new combined source, run, job, original budget or reader identity is filled by this preparation.",
+    "Freshly bind both head and base, actual generated test-merge commit and ordered parents [base,head], and each relevant complete tree. Preserve current main content; do not substitute a standalone diagnostic source or its helper parent.",
+    "Recheck the twelve canonical workflow bodies at the eventual head and test merge; preserve all required jobs, matrices, commands, time limits, strict verifiers, providers, collectors and artifact bounds.",
+    "Verify matching PR trigger paths and same-repository integration/phase6- job gates, then bind eight distinct fresh PR run identities and exactly the twenty-one named qualifying jobs. Do not count four reusable workflows as separate run groups.",
+    "Current powers publish-prerelease is push/release-only and outside the twenty-one PR qualification jobs. Independently dispatched or diagnostic push runs do not replace a missing required PR job.",
+    "Require new run attempt 1, exact head SHA, PR/base association, workflow path and job membership; do not reuse old IDs or qualify a source solely by a familiar artifact name.",
+    "Root must allocate any new one-shot originals separately. Terminal metadata and consumed intent must precede the one authorized original call; preserve the complete decoded UTF-8 including BOM and exact Git readback before interpretation. A failed call stays final.",
+    "Four log-only lanes require an explicit original-log outcome. For all eighteen canonical artifact slots, fill exact metadata or proven absence from the complete source-bound listing; original ZIP IDs and reader custody copies are distinct.",
+    "Reuse only reviewed fixed processing limits. The historical reader additionally requires merge tree equals head tree: prove this for the new source or stop for a separately reviewed contract; never silently disable that gate.",
+    "A new current-source case inventory review and new final reader source/parent/spec/whole-tree review remain required. The retained fill contract's helper-parent role is the qualified head; fill that role with the new head only after review. Do not fill or revive the old 0dba/D285 failed-head reader.",
+    "Success on an earlier isolated Eye, Windows, Ferry, Modern or Journey source is carry-forward evidence only, not fresh combined-source qualification."
+  ],
+  "concrete_trigger_risks": [
+    {
+      "workflows": [
+        "currency-candidate.yml",
+        "history-rules.yml",
+        "delivery-smoke.yml",
+        "curios-dependency-audit.yml"
+      ],
+      "common_existing_path": "docs/evidence/phase6-native-closeout-source-review/**",
+      "finding": "An addon-only path does not itself match these four filters. Verify the actual eventual PR changed paths and actual run set; no automatic trigger or artificial file edit is prescribed."
+    },
+    {
+      "workflows": [
+        "phase6-workshop-preflight.yml",
+        "phase6-workshop-restart.yml"
+      ],
+      "finding": "Both require a same-repository PR and head-ref prefix integration/phase6-. A diagnostic push branch cannot satisfy those existing job predicates."
+    },
+    {
+      "workflows": [
+        "powers.yml",
+        "compatibility.yml",
+        "history-rules.yml",
+        "delivery-smoke.yml",
+        "phase6-workshop-preflight.yml",
+        "phase6-workshop-restart.yml"
+      ],
+      "finding": "Current concurrency can cancel an in-progress run for the same ref/PR; source updates must not be mistaken for terminal qualification of the intended final head."
+    },
+    {
+      "workflows": [
+        "powers.yml",
+        "wukong-staff-port.yml",
+        "client.yml",
+        "city-client.yml",
+        "modern-world.yml",
+        "phase6-workshop-preflight.yml",
+        "phase6-workshop-restart.yml",
+        "compatibility.yml",
+        "currency-candidate.yml",
+        "history-rules.yml",
+        "delivery-smoke.yml",
+        "curios-dependency-audit.yml"
+      ],
+      "finding": "No literal old head/base/test-merge SHA or diagnostic opt-in JAVA_TOOL_OPTIONS is present in the twelve current workflow bodies. Stale source risk lies in reusing old registration/spec/run/artifact identities or substituting isolated diagnostic wrappers."
+    }
+  ],
+  "future_final_reader": {
+    "source_parent": null,
+    "branch": null,
+    "filled_spec_blob": null,
+    "producer_blob": null,
+    "workflow_blob": null,
+    "decoder_blob": null,
+    "source_content_peer_blob": null,
+    "complete_tree_peer_blob": null,
+    "candidate_commit": null,
+    "candidate_tree": null,
+    "root_allocation_receipt": null,
+    "run_id": null,
+    "job_id": null
+  },
+  "actions_taken": {
+    "source_or_workflow_changes": false,
+    "refs": false,
+    "launch": false,
+    "rerun": false,
+    "cancel": false,
+    "original_log_request": false,
+    "ZIP_request": false,
+    "native_execution": false,
+    "decoder_execution": false
+  },
+  "fresh_run_binding_fields": {
+    "run_id": null,
+    "attempt": null,
+    "event": null,
+    "head_sha": null,
+    "head_branch": null,
+    "pull_request_binding": null,
+    "terminal_status": null,
+    "terminal_conclusion": null,
+    "complete_metadata_blob": null,
+    "trigger_eligibility_review_blob": null
+  },
+  "fresh_job_binding_fields": {
+    "run_id": null,
+    "attempt": null,
+    "job_id": null,
+    "status": null,
+    "conclusion": null,
+    "terminal_metadata_blob": null,
+    "checkout_binding_blob": null,
+    "original_log_owner": null,
+    "original_log_allocation_receipt": null,
+    "original_log_outcome": null,
+    "artifact_metadata_bindings": null
+  }
+}

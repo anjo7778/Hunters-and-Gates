@@ -1,0 +1,850 @@
+{
+  "schema": 1,
+  "kind": "independent_modern529b_decoder_pairing_and_preservation_proof",
+  "passed": true,
+  "check_count": 131,
+  "checks": [
+    {
+      "label": "complete immutable input decoder",
+      "ok": true
+    },
+    {
+      "label": "complete immutable input base_decoder",
+      "ok": true
+    },
+    {
+      "label": "complete immutable input producer",
+      "ok": true
+    },
+    {
+      "label": "complete immutable input workflow",
+      "ok": true
+    },
+    {
+      "label": "complete immutable input spec",
+      "ok": true
+    },
+    {
+      "label": "complete immutable input derivation",
+      "ok": true
+    },
+    {
+      "label": "complete immutable input source_map",
+      "ok": true
+    },
+    {
+      "label": "complete immutable input terminal",
+      "ok": true
+    },
+    {
+      "label": "complete immutable input spent_log",
+      "ok": true
+    },
+    {
+      "label": "candidate full identity spec",
+      "ok": true
+    },
+    {
+      "label": "reverse span spec:0",
+      "ok": true
+    },
+    {
+      "label": "full reconstructed baseline identity spec",
+      "ok": true
+    },
+    {
+      "label": "forward span spec:0",
+      "ok": true
+    },
+    {
+      "label": "full forward exact spec",
+      "ok": true
+    },
+    {
+      "label": "candidate full identity producer",
+      "ok": true
+    },
+    {
+      "label": "reverse span producer:4",
+      "ok": true
+    },
+    {
+      "label": "reverse span producer:3",
+      "ok": true
+    },
+    {
+      "label": "reverse span producer:2",
+      "ok": true
+    },
+    {
+      "label": "reverse span producer:1",
+      "ok": true
+    },
+    {
+      "label": "reverse span producer:0",
+      "ok": true
+    },
+    {
+      "label": "full reconstructed baseline identity producer",
+      "ok": true
+    },
+    {
+      "label": "forward span producer:0",
+      "ok": true
+    },
+    {
+      "label": "forward span producer:1",
+      "ok": true
+    },
+    {
+      "label": "forward span producer:2",
+      "ok": true
+    },
+    {
+      "label": "forward span producer:3",
+      "ok": true
+    },
+    {
+      "label": "forward span producer:4",
+      "ok": true
+    },
+    {
+      "label": "full forward exact producer",
+      "ok": true
+    },
+    {
+      "label": "candidate full identity decoder",
+      "ok": true
+    },
+    {
+      "label": "reverse span decoder:2",
+      "ok": true
+    },
+    {
+      "label": "reverse span decoder:1",
+      "ok": true
+    },
+    {
+      "label": "reverse span decoder:0",
+      "ok": true
+    },
+    {
+      "label": "full reconstructed baseline identity decoder",
+      "ok": true
+    },
+    {
+      "label": "independently fetched decoder baseline exact",
+      "ok": true
+    },
+    {
+      "label": "forward span decoder:0",
+      "ok": true
+    },
+    {
+      "label": "forward span decoder:1",
+      "ok": true
+    },
+    {
+      "label": "forward span decoder:2",
+      "ok": true
+    },
+    {
+      "label": "full forward exact decoder",
+      "ok": true
+    },
+    {
+      "label": "candidate full identity workflow",
+      "ok": true
+    },
+    {
+      "label": "reverse span workflow:4",
+      "ok": true
+    },
+    {
+      "label": "reverse span workflow:3",
+      "ok": true
+    },
+    {
+      "label": "reverse span workflow:2",
+      "ok": true
+    },
+    {
+      "label": "reverse span workflow:1",
+      "ok": true
+    },
+    {
+      "label": "reverse span workflow:0",
+      "ok": true
+    },
+    {
+      "label": "full reconstructed baseline identity workflow",
+      "ok": true
+    },
+    {
+      "label": "forward span workflow:0",
+      "ok": true
+    },
+    {
+      "label": "forward span workflow:1",
+      "ok": true
+    },
+    {
+      "label": "forward span workflow:2",
+      "ok": true
+    },
+    {
+      "label": "forward span workflow:3",
+      "ok": true
+    },
+    {
+      "label": "forward span workflow:4",
+      "ok": true
+    },
+    {
+      "label": "full forward exact workflow",
+      "ok": true
+    },
+    {
+      "label": "four exact artifacts/fourteen spans",
+      "ok": true
+    },
+    {
+      "label": "decoder three metadata/comment spans",
+      "ok": true
+    },
+    {
+      "label": "full selected-through-footer preservation",
+      "ok": true
+    },
+    {
+      "label": "complete preserved tail byte size",
+      "ok": true
+    },
+    {
+      "label": "fifteen inherited whole top-level functions",
+      "ok": true
+    },
+    {
+      "label": "decoder exact ready-false spec",
+      "ok": true
+    },
+    {
+      "label": "nineteen full source pins",
+      "ok": true
+    },
+    {
+      "label": "producer and decoder source path vector",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity .github/workflows/modern-world.yml",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical .github/workflows/modern-world.yml",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity .github/workflows/powers.yml",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical .github/workflows/powers.yml",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/build.gradle",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/build.gradle",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity tools/fetch_addon_dependencies.py",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical tools/fetch_addon_dependencies.py",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity .github/workflows/phase6-native-owned-dependency-observation.yml",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical .github/workflows/phase6-native-owned-dependency-observation.yml",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "ok": true
+    },
+    {
+      "label": "producer source Git identity addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "ok": true
+    },
+    {
+      "label": "independently rehashed full canonical addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "ok": true
+    },
+    {
+      "label": "final four-source map binding addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "ok": true
+    },
+    {
+      "label": "final four-source map binding addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "final four-source map binding addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "ok": true
+    },
+    {
+      "label": "final four-source map binding addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "ok": true
+    },
+    {
+      "label": "canonical selection-only delta counts",
+      "ok": true
+    },
+    {
+      "label": "sixteen original selectors unchanged",
+      "ok": true
+    },
+    {
+      "label": "workflow exact spec embedding",
+      "ok": true
+    },
+    {
+      "label": "complete producer block delimiters",
+      "ok": true
+    },
+    {
+      "label": "complete executable producer embedding",
+      "ok": true
+    },
+    {
+      "label": "producer FIXED matches whole pending spec",
+      "ok": true
+    },
+    {
+      "label": "same unchanged runtime limits literal",
+      "ok": true
+    },
+    {
+      "label": "unchanged utility/cap utility_blob:\"7852e040beff662ebf95dbcabb83d4003375c934\"",
+      "ok": true
+    },
+    {
+      "label": "unchanged utility/cap gzip_wrapper_blob:\"f4d735e47f3e25dec637b6d16be7045d6c1aac3a\"",
+      "ok": true
+    },
+    {
+      "label": "unchanged utility/cap logBytes:16*1024*1024",
+      "ok": true
+    },
+    {
+      "label": "unchanged utility/cap payloadTotal:4*1024*1024",
+      "ok": true
+    },
+    {
+      "label": "unchanged utility/cap memberBytes:32*1024*1024",
+      "ok": true
+    },
+    {
+      "label": "unchanged utility/cap zipBytes:128*1024*1024",
+      "ok": true
+    },
+    {
+      "label": "unchanged utility/cap expandedBytes:512*1024*1024",
+      "ok": true
+    },
+    {
+      "label": "unchanged utility/cap members:1024",
+      "ok": true
+    },
+    {
+      "label": "strict expected filled spec required",
+      "ok": true
+    },
+    {
+      "label": "full source ancestry asserted",
+      "ok": true
+    },
+    {
+      "label": "native acceptance prohibited",
+      "ok": true
+    },
+    {
+      "label": "exact required numbered-step metadata enforcement",
+      "ok": true
+    },
+    {
+      "label": "original log permanently unavailable in spec",
+      "ok": true
+    },
+    {
+      "label": "corrected receipt confirms no original log",
+      "ok": true
+    },
+    {
+      "label": "saved terminal run/source bindings",
+      "ok": true
+    },
+    {
+      "label": "saved terminal source tree/ordered parent",
+      "ok": true
+    },
+    {
+      "label": "saved terminal selected job",
+      "ok": true
+    },
+    {
+      "label": "saved exact job step 6",
+      "ok": true
+    },
+    {
+      "label": "saved exact job step 7",
+      "ok": true
+    },
+    {
+      "label": "saved exact job step 8",
+      "ok": true
+    },
+    {
+      "label": "saved exact job step 9",
+      "ok": true
+    },
+    {
+      "label": "saved exact job step 10",
+      "ok": true
+    },
+    {
+      "label": "saved exact job step 11",
+      "ok": true
+    },
+    {
+      "label": "original artifact and helper roles are fixed",
+      "ok": true
+    }
+  ],
+  "input_identities": {
+    "decoder": {
+      "size_bytes": 26059,
+      "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+      "git_blob": "e99e735bf318b61d19b876e76715b316e467e796"
+    },
+    "base_decoder": {
+      "size_bytes": 25618,
+      "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+      "git_blob": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+    },
+    "producer": {
+      "size_bytes": 29147,
+      "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+      "git_blob": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+    },
+    "workflow": {
+      "size_bytes": 38716,
+      "sha256": "80e909761b6c720b8801d2467a6b16f76b8bb07e2bff0aeda0a75793f3812333",
+      "git_blob": "974476edbad506bf5660adfd7ff35b74f14556bc"
+    },
+    "spec": {
+      "size_bytes": 3119,
+      "sha256": "382dc28ff21ff5ae1ce1bb9d1d577bf52c8742eeaa0bb70db99c9b65fe412bcf",
+      "git_blob": "77bc51a96da8a9ab3e2bc8940952653bd0578f70"
+    },
+    "derivation": {
+      "size_bytes": 114026,
+      "sha256": "39cf4c810be9a8aae07d0e062aeede32ec867324a7db5b1c37f2afe89e3efeb0",
+      "git_blob": "a601a81bae607f94b2c3048a20d6a438b93c3fe0"
+    },
+    "source_map": {
+      "size_bytes": 2533,
+      "sha256": "167da4f4edda91504e519051e8f5cc6d97fdfe20c80e3bce351ec6fb6030a95e",
+      "git_blob": "f390297dd423b7f314c8742b3185c4b17dd2081d"
+    },
+    "terminal": {
+      "size_bytes": 19900,
+      "sha256": "62f9cac7b946ee7ec7faa36cc3dd2a8204cc830105f921c5aa012be8ec18fb03",
+      "git_blob": "6bd285168bf9f0e0a26046171f516b4f1f28f3eb"
+    },
+    "spent_log": {
+      "size_bytes": 1363,
+      "sha256": "4c66d059e30a9555d2816dfa3e769871713247eddbc85aa180f6880373a985f1",
+      "git_blob": "7361635afe798fe49494c10153fe6ba89a3496c8"
+    }
+  },
+  "reconstructed_artifacts": [
+    {
+      "key": "spec",
+      "spans": 1,
+      "baseline": {
+        "size_bytes": 2940,
+        "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+        "git_blob": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+      },
+      "candidate": {
+        "size_bytes": 3119,
+        "sha256": "382dc28ff21ff5ae1ce1bb9d1d577bf52c8742eeaa0bb70db99c9b65fe412bcf",
+        "git_blob": "77bc51a96da8a9ab3e2bc8940952653bd0578f70"
+      }
+    },
+    {
+      "key": "producer",
+      "spans": 5,
+      "baseline": {
+        "size_bytes": 28802,
+        "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+        "git_blob": "b9986cad540290428010816872ecb997fa1be5d9"
+      },
+      "candidate": {
+        "size_bytes": 29147,
+        "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+        "git_blob": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+      }
+    },
+    {
+      "key": "decoder",
+      "spans": 3,
+      "baseline": {
+        "size_bytes": 25618,
+        "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+        "git_blob": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+      },
+      "candidate": {
+        "size_bytes": 26059,
+        "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+        "git_blob": "e99e735bf318b61d19b876e76715b316e467e796"
+      }
+    },
+    {
+      "key": "workflow",
+      "spans": 5,
+      "baseline": {
+        "size_bytes": 38160,
+        "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+        "git_blob": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+      },
+      "candidate": {
+        "size_bytes": 38716,
+        "sha256": "80e909761b6c720b8801d2467a6b16f76b8bb07e2bff0aeda0a75793f3812333",
+        "git_blob": "974476edbad506bf5660adfd7ff35b74f14556bc"
+      }
+    }
+  ],
+  "whole_preserved_decoder_tail": {
+    "size_bytes": 18456,
+    "sha256": "3952bc10e2f4284c1d2ddc0fdd3187f7da4a96185745c9374bb05a87f3a68239",
+    "git_blob": "4893689ed8434b082c08d5e5259a4a96327a757d"
+  },
+  "inherited_function_names": [
+    "fail",
+    "need",
+    "obj",
+    "keys",
+    "int",
+    "same",
+    "checkId",
+    "rawFrame",
+    "validateExpected",
+    "headerCheck",
+    "selectedBytesFromFrame",
+    "validateReceipt",
+    "parseHostedLog",
+    "originalBytes",
+    "originalText"
+  ],
+  "canonical_selection_delta": {
+    "unchanged": [
+      ".github/workflows/modern-world.yml",
+      ".github/workflows/powers.yml",
+      "addon/build.gradle",
+      "tools/fetch_addon_dependencies.py",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java"
+    ],
+    "changed": [
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json"
+    ],
+    "added": [
+      ".github/workflows/phase6-native-owned-dependency-observation.yml",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java"
+    ],
+    "removed": [
+      ".github/workflows/phase6-native-async-readiness-observation.yml"
+    ]
+  },
+  "canonical_rehash": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "identity": {
+        "size_bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      }
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "identity": {
+        "size_bytes": 12714,
+        "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      }
+    },
+    {
+      "path": "addon/build.gradle",
+      "identity": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      }
+    },
+    {
+      "path": "tools/fetch_addon_dependencies.py",
+      "identity": {
+        "size_bytes": 3247,
+        "sha256": "32ac60c6ba7143a170efa8e74b369da05aa7f2b89c42ead9e4680522afffebdf",
+        "git_blob": "33684b91aefb377c85268b5c0960a96a8ef04549"
+      }
+    },
+    {
+      "path": ".github/workflows/phase6-native-owned-dependency-observation.yml",
+      "identity": {
+        "size_bytes": 7549,
+        "sha256": "086c755ff5767eefc2d5b310c15e8b9a9055b34ef4cd6fbf64a2f6311eabb0d4",
+        "git_blob": "d606262bfb9b1c91e249c0d800a72b11dd1ae3f7"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "identity": {
+        "size_bytes": 10880,
+        "sha256": "ac7fc5a5f35e214fefd1eea427f92143eed0aa08f4ffd628a9eba89315f4f1f4",
+        "git_blob": "803a89f0ccf33341666dafa799b0b8ef805581c7"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/RoadFurnitureGameTests.java",
+      "identity": {
+        "size_bytes": 16120,
+        "sha256": "5520420e42d9f64510604906060121e02c1e73866f3000a3a2f4b28987824b4e",
+        "git_blob": "b2c5790fe3d7250d5582f113ce040fb7e1121d7e"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "identity": {
+        "size_bytes": 1107,
+        "sha256": "badce2247fa4cf81a80f5edb3106a6064e291ff409323b58fc3fa2eda9df734c",
+        "git_blob": "a3eb0f69db23be0e835abec913ba980749c06288"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeAsyncReadinessObservation.java",
+      "identity": {
+        "size_bytes": 42643,
+        "sha256": "3202d1ab2e1539ce1687fd07888cbe48867b904b0b4b440c7ada05bec909304d",
+        "git_blob": "419f10b24c478b08056392b79614a76c10df41c4"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncReadinessPlugin.java",
+      "identity": {
+        "size_bytes": 961,
+        "sha256": "35c1c4c2b4da347a648227d73cebf127f14c7932ef7a77d4d6e619c26c0544bb",
+        "git_blob": "3196bea1fd08c80e896fac3e9113c67c9b9a14e3"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncIoObservationMixin.java",
+      "identity": {
+        "size_bytes": 3740,
+        "sha256": "de1fe73c59d2374c101dfa0c89ecb85ac362e894d4e8f21072259e4922afb024",
+        "git_blob": "83fedfaf89216647143e41d13b3dd7f277d553a1"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncMailboxObservationMixin.java",
+      "identity": {
+        "size_bytes": 828,
+        "sha256": "413aae43b270d17a71a311f42c75d1aad496a5c11538dec336e4e5f4b89a962a",
+        "git_blob": "46aef4d5c887f1e9ee82d1b4e83dae22845f0cd7"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityObservationMixin.java",
+      "identity": {
+        "size_bytes": 1256,
+        "sha256": "2e3a1ccf69ea7ed0ed8f29c62a539b66ddffd2d3d81aa00400d12824c2191df1",
+        "git_blob": "a44a90c6169682fe1cfcb3d2e52e393c18072497"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncEntityLoadObservationMixin.java",
+      "identity": {
+        "size_bytes": 1208,
+        "sha256": "4f67fd562994cb23db85ce6a0068283d8d3725648aed268653e092102372ef42",
+        "git_blob": "a47148f4ed632f888073a31084cc15a34b665c95"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncTickingObservationMixin.java",
+      "identity": {
+        "size_bytes": 2053,
+        "sha256": "1d2dbd36e943a083584a9ffbdf1fedca13b3c20fc29ad8c2e725e609c9413c7e",
+        "git_blob": "c0ff34ed6c38b6d8e0635a563d45695d4b2f6bd6"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncOwnedDependencyObservationMixin.java",
+      "identity": {
+        "size_bytes": 1353,
+        "sha256": "d5a6784e15b55a382bceb3c3f1e45017bba2d43a91be2bceed1706d7dbcb81fb",
+        "git_blob": "394a8e826c907358a592bf35f45dbc555b2d4857"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeAsyncLandmarkObservationMixin.java",
+      "identity": {
+        "size_bytes": 944,
+        "sha256": "24afbe5a6d0d595eebff3de56b2c534b938177ffba89d0a9234ed838e9a8f39c",
+        "git_blob": "6b65cbac8e56f25abab8e5cfc58b9a29f7fe786e"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.async_readiness.mixins.json",
+      "identity": {
+        "size_bytes": 565,
+        "sha256": "df364f025acb5e10806f20b16a4194b4be95ba3cb1c880076cdda5b07ebf350a",
+        "git_blob": "1be6f9ab75ba10a2a7e3bf0b40971eccf9b70a56"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "identity": {
+        "size_bytes": 30661,
+        "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+        "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+      }
+    }
+  ],
+  "scope": [
+    "Independent static complete decoder read, exact three-span reversal and whole18,456-byte retained SELECTED-through-footer preservation; no decoder factory or actual/synthetic accepted log executed.",
+    "Producer/archive implementation is a separate peer scope. This proof verifies its complete embedding/FIXED/source pairing and fourteen-artifact-span preservation only.",
+    "All nineteen saved source bodies were independently rehashed; concrete actual candidate tree/ref/source-path readback remains root's separate gate.",
+    "Original full job-log request is consumed and yielded only a114-byte tool error. No original log bytes are claimed or reacquired. Saved terminal metadata binds the failure/skipped/custody step vector.",
+    "No artifact or original endpoint acquisition, native work, source modification, refs or acceptance inference."
+  ]
+}

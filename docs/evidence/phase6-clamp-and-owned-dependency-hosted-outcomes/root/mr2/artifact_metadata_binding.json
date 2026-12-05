@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "retained_reader_copy_artifact_metadata_only",
+  "observed_at_utc": "2026-12-05 07:27:57 UTC",
+  "reader_run_id": 47493475432,
+  "reader_commit": "757477580e0cab7cd7aa7d35a85bb9526d4ea55a",
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 15920834309,
+        "name": "phase6-original-modern-async-47493475432",
+        "size_in_bytes": 97399,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15920834309",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15920834309/zip",
+        "expired": false,
+        "created_at": "2026-12-05T07:26:24Z",
+        "expires_at": "2027-03-05T07:19:44Z",
+        "updated_at": "2026-12-05T07:26:24Z",
+        "digest": "sha256:a52b803304931a4ef840067c3c54902bb8cc138b31029ab83d975257e1f181fa",
+        "workflow_run": {
+          "id": 47493475432,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205",
+          "head_sha": "757477580e0cab7cd7aa7d35a85bb9526d4ea55a"
+        }
+      }
+    ]
+  },
+  "body_requested": false,
+  "retained_copy_budget_consumed": false,
+  "scope": "Metadata only; distinct retained-copy custody, not a second original ZIP request."
+}

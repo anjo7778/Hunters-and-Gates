@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "actual_saved_response_transport_classification_regression_proof",
+  "guard": {
+    "size_bytes": 965,
+    "sha256": "d44b576f11eb3fd132dd210bc83887e9c3b21dfd675fc43611c809db338ecce1",
+    "git_blob": "6bd0074dee492c0b95f5f98aab49c0882bf8b438"
+  },
+  "checks": [
+    {
+      "key": "mo.original_transport_error_response",
+      "identity": {
+        "size_bytes": 114,
+        "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+        "git_blob": "2f782bfb971579da3526777e7554adc7c339d860"
+      },
+      "result": {
+        "kind": "tool_error_text_not_a_job_log",
+        "original_log_available": false,
+        "reason": "Transport closed"
+      }
+    },
+    {
+      "key": "fv.original_log",
+      "identity": {
+        "size_bytes": 127049,
+        "sha256": "027c5cc3c3a4426c7acfe98a4da0fd478f29c96a6e8d4aa01cff8541785a37a1",
+        "git_blob": "4d66b663155b2af88f90f602d13baf02190473c2"
+      },
+      "result": {
+        "kind": "candidate_original_timestamped_job_log",
+        "original_log_available": true,
+        "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+      },
+      "original_bytes_unchanged": true,
+      "bom_preserved": true
+    },
+    {
+      "key": "mr.original_log",
+      "identity": {
+        "size_bytes": 187035,
+        "sha256": "87d8b9ebba8864baeccd70632ec2b02a30a9fa853dc1fbb63b9f675ba40923d3",
+        "git_blob": "e99fde3feb892a62b402c7c0fff2c98c19ab41ec"
+      },
+      "result": {
+        "kind": "candidate_original_timestamped_job_log",
+        "original_log_available": true,
+        "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+      },
+      "original_bytes_unchanged": true,
+      "bom_preserved": true
+    },
+    {
+      "key": "jr.original_log",
+      "identity": {
+        "size_bytes": 170225,
+        "sha256": "91633faf51031d518876b1db7b85e5e08db43328030b984ee0074ad4e1807aa3",
+        "git_blob": "669e942163d11756877f944aa66c12ab6a03e0b7"
+      },
+      "result": {
+        "kind": "candidate_original_timestamped_job_log",
+        "original_log_available": true,
+        "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+      },
+      "original_bytes_unchanged": true,
+      "bom_preserved": true
+    },
+    {
+      "key": "fc.original_log",
+      "identity": {
+        "size_bytes": 824431,
+        "sha256": "17edff9c04a24697717ffc0b151e428fabdb8e5869d3558251e2b08623b1f625",
+        "git_blob": "cfccceaa47ad0fe06899d497d98eba7e0d9c7003"
+      },
+      "result": {
+        "kind": "candidate_original_timestamped_job_log",
+        "original_log_available": true,
+        "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+      },
+      "original_bytes_unchanged": true,
+      "bom_preserved": true
+    },
+    {
+      "key": "lc.original_log",
+      "identity": {
+        "size_bytes": 583053,
+        "sha256": "37ef6e9183fb6bc11109cf9115a76aed3151108a449d57192f321a5290dc595e",
+        "git_blob": "ecc46ec258e4c1b9ea8ae928dd9038a146d86ad3"
+      },
+      "result": {
+        "kind": "candidate_original_timestamped_job_log",
+        "original_log_available": true,
+        "reason": "Transport classification only. Full unmodified body save/readback and separate source/run binding are required before native analysis."
+      },
+      "original_bytes_unchanged": true,
+      "bom_preserved": true
+    }
+  ],
+  "uses_actual_prior_saved_bodies_only": true,
+  "superseded_pre_execution_syntax_draft": {
+    "size_bytes": 971,
+    "sha256": "9375b3987dcaa890e210dfc54c69027e1ee1649e34f39e963589503011069869",
+    "git_blob": "e54d04ac6e7575a78b14ebb1672a27ab57c12d09"
+  },
+  "syntax_correction": "Removed default parameter initializer to allow the strict function directive; optional undefined remains falsy. No endpoint or native log analysis ran from the draft.",
+  "scope": "Pure response classification of actual failed error and five whole saved original logs. No new original request, accepted-log fabrication, native execution or native acceptance inference. Original bytes unchanged. Unknown response shapes remain unclassified under the existing spent once-only budget.",
+  "original_requests": 0
+}

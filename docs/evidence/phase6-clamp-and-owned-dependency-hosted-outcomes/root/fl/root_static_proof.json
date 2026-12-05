@@ -1,0 +1,2957 @@
+{
+  "schema": 1,
+  "kind": "f174_passive_clamp_exact_source_static_proof",
+  "passed": true,
+  "check_count": 608,
+  "checks": [
+    {
+      "label": "frozen full input baseHelper",
+      "ok": true
+    },
+    {
+      "label": "frozen full input baseMixin",
+      "ok": true
+    },
+    {
+      "label": "frozen full input helper",
+      "ok": true
+    },
+    {
+      "label": "frozen full input mixin",
+      "ok": true
+    },
+    {
+      "label": "frozen full input derivation",
+      "ok": true
+    },
+    {
+      "label": "frozen full input patch",
+      "ok": true
+    },
+    {
+      "label": "frozen full input manifest",
+      "ok": true
+    },
+    {
+      "label": "frozen full input map",
+      "ok": true
+    },
+    {
+      "label": "frozen full input installed",
+      "ok": true
+    },
+    {
+      "label": "frozen full input installedBinding",
+      "ok": true
+    },
+    {
+      "label": "frozen full input plugin",
+      "ok": true
+    },
+    {
+      "label": "frozen full input upstreamRiding",
+      "ok": true
+    },
+    {
+      "label": "frozen full input actualReport",
+      "ok": true
+    },
+    {
+      "label": "exact two replacement source files",
+      "ok": true
+    },
+    {
+      "label": "base identity 0",
+      "ok": true
+    },
+    {
+      "label": "result identity 0",
+      "ok": true
+    },
+    {
+      "label": "map/result tuple 0",
+      "ok": true
+    },
+    {
+      "label": "indexed before 0:0",
+      "ok": true
+    },
+    {
+      "label": "indexed before 0:1",
+      "ok": true
+    },
+    {
+      "label": "indexed before 0:2",
+      "ok": true
+    },
+    {
+      "label": "indexed before 0:3",
+      "ok": true
+    },
+    {
+      "label": "indexed before 0:4",
+      "ok": true
+    },
+    {
+      "label": "indexed before 0:5",
+      "ok": true
+    },
+    {
+      "label": "indexed before 0:6",
+      "ok": true
+    },
+    {
+      "label": "whole indexed forward 0",
+      "ok": true
+    },
+    {
+      "label": "indexed after 0:6",
+      "ok": true
+    },
+    {
+      "label": "indexed after 0:5",
+      "ok": true
+    },
+    {
+      "label": "indexed after 0:4",
+      "ok": true
+    },
+    {
+      "label": "indexed after 0:3",
+      "ok": true
+    },
+    {
+      "label": "indexed after 0:2",
+      "ok": true
+    },
+    {
+      "label": "indexed after 0:1",
+      "ok": true
+    },
+    {
+      "label": "indexed after 0:0",
+      "ok": true
+    },
+    {
+      "label": "whole indexed reverse 0",
+      "ok": true
+    },
+    {
+      "label": "fresh exact parent leaf 0",
+      "ok": true
+    },
+    {
+      "label": "base identity 1",
+      "ok": true
+    },
+    {
+      "label": "result identity 1",
+      "ok": true
+    },
+    {
+      "label": "map/result tuple 1",
+      "ok": true
+    },
+    {
+      "label": "indexed before 1:0",
+      "ok": true
+    },
+    {
+      "label": "whole indexed forward 1",
+      "ok": true
+    },
+    {
+      "label": "indexed after 1:0",
+      "ok": true
+    },
+    {
+      "label": "whole indexed reverse 1",
+      "ok": true
+    },
+    {
+      "label": "fresh exact parent leaf 1",
+      "ok": true
+    },
+    {
+      "label": "eight complete indexed edits",
+      "ok": true
+    },
+    {
+      "label": "two unified file patches",
+      "ok": true
+    },
+    {
+      "label": "unified paths 0",
+      "ok": true
+    },
+    {
+      "label": "patch base final LF",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:5",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 1",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:5",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 2",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:5",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 3",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:5",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:6",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:7",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:8",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:9",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:10",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 4",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:5",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:6",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 5",
+      "ok": true
+    },
+    {
+      "label": "patch base final LF",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:5",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:6",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:7",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 1",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:5",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:6",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:7",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:8",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:9",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 2:10",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 2",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:5",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:6",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:7",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:8",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:9",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:10",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:11",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:12",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:13",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:14",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:15",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:16",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:17",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:18",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:19",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:20",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:21",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:22",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:23",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:24",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 3:25",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 3",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:5",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:6",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:7",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:8",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:9",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:10",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:11",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:12",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:13",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:14",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:15",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:16",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:17",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:18",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:19",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:20",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:21",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:22",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:23",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:24",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:25",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:26",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:27",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:28",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:29",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:30",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:31",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:32",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:33",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:34",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:35",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:36",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:37",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:38",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:39",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:40",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:41",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:42",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:43",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:44",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:45",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:46",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:47",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:48",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:49",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:50",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:51",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:52",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:53",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:54",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:55",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:56",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:57",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:58",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:59",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:60",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:61",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:62",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:63",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:64",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:65",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:66",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:67",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:68",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:69",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:70",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:71",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:72",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:73",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:74",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:75",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:76",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:77",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:78",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:79",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:80",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:81",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:82",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:83",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:84",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:85",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:86",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:87",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:88",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:89",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:90",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:91",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:92",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:93",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:94",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:95",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:96",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:97",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:98",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:99",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:100",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:101",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:102",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:103",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:104",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:105",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:106",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:107",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:108",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:109",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:110",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:111",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:112",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:113",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:114",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:115",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:116",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:117",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:118",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:119",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:120",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:121",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:122",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:123",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:124",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:125",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:126",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:127",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:128",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:129",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:130",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:131",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:132",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:133",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:134",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:135",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:136",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:137",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:138",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:139",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:140",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:141",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:142",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:143",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:144",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:145",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:146",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:147",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:148",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:149",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:150",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:151",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:152",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:153",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:154",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:155",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:156",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:157",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:158",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:159",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:160",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:161",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:162",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:163",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:164",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:165",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:166",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:167",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:168",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:169",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:170",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:171",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:172",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:173",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:174",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:175",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:176",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:177",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:178",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:179",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:180",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:181",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:182",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:183",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:184",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:185",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:186",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:187",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:188",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:189",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:190",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:191",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:192",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:193",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:194",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:195",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:196",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:197",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:198",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:199",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:200",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:201",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:202",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:203",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:204",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:205",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:206",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 4:207",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 4",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:5",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 5:6",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 5",
+      "ok": true
+    },
+    {
+      "label": "whole unified forward 0",
+      "ok": true
+    },
+    {
+      "label": "whole unified reverse 0",
+      "ok": true
+    },
+    {
+      "label": "unified paths 1",
+      "ok": true
+    },
+    {
+      "label": "patch base final LF",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:5",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 1",
+      "ok": true
+    },
+    {
+      "label": "patch base final LF",
+      "ok": true
+    },
+    {
+      "label": "patch ordered start 0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:0",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:1",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:2",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:3",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:4",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:5",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:6",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:7",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:8",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:9",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:10",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:11",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:12",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:13",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:14",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:15",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:16",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:17",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:18",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:19",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:20",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:21",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:22",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:23",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:24",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:25",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:26",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:27",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:28",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:29",
+      "ok": true
+    },
+    {
+      "label": "patch literal line 1:30",
+      "ok": true
+    },
+    {
+      "label": "patch declared counts 1",
+      "ok": true
+    },
+    {
+      "label": "whole unified forward 1",
+      "ok": true
+    },
+    {
+      "label": "whole unified reverse 1",
+      "ok": true
+    },
+    {
+      "label": "six complete unified hunks",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition RailPassengerProtocolObservation",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition Context",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition Call",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition enabled",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition ferryEnabled",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition select",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition client",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition server",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition nativeState",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition beginNative",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition endNative",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition nativeWrite",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition beginStart",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition startCanMount",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition startBoxContains",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition endStart",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition Packet",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition packet",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition beginPacket",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition observeDispatch",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition beginDispatch",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition beginAdmission",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition beginRejection",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition openAdmission",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition admissionOperand",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition endAdmission",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition guide",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition point",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition guideSnapshots",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition beginDisembark",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition beginClientExit",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition begin",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition begin",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition end",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition append",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition shortText",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition finite",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition error",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition unavailable",
+      "ok": true
+    },
+    {
+      "label": "protected helper definition currentSnapshot",
+      "ok": true
+    },
+    {
+      "label": "protected mixin definition huntersgates$start",
+      "ok": true
+    },
+    {
+      "label": "protected mixin definition huntersgates$canMount",
+      "ok": true
+    },
+    {
+      "label": "protected mixin definition huntersgates$boxContains",
+      "ok": true
+    },
+    {
+      "label": "protected mixin definition huntersgates$send",
+      "ok": true
+    },
+    {
+      "label": "protected mixin definition huntersgates$stop",
+      "ok": true
+    },
+    {
+      "label": "protected mixin definition huntersgates$timerArmed",
+      "ok": true
+    },
+    {
+      "label": "protected mixin definition huntersgates$gangwayClear",
+      "ok": true
+    },
+    {
+      "label": "protected mixin definition huntersgates$emptyClampClear",
+      "ok": true
+    },
+    {
+      "label": "snapshot bridge only",
+      "ok": true
+    },
+    {
+      "label": "actual clear bridge only",
+      "ok": true
+    },
+    {
+      "label": "terminal retained-map cleanup only",
+      "ok": true
+    },
+    {
+      "label": "move original once",
+      "ok": true
+    },
+    {
+      "label": "clamp original once",
+      "ok": true
+    },
+    {
+      "label": "move original finally",
+      "ok": true
+    },
+    {
+      "label": "clamp original finally",
+      "ok": true
+    },
+    {
+      "label": "new native original exceptions not caught",
+      "ok": true
+    },
+    {
+      "label": "four static sites require and allow",
+      "ok": true
+    },
+    {
+      "label": "exact pinned move code",
+      "ok": true
+    },
+    {
+      "label": "exact installed four call offsets",
+      "ok": true
+    },
+    {
+      "label": "original aggregate/clear 826 invokevirtual",
+      "ok": true
+    },
+    {
+      "label": "original aggregate/clear 833 invokestatic",
+      "ok": true
+    },
+    {
+      "label": "original aggregate/clear 845 putstatic",
+      "ok": true
+    },
+    {
+      "label": "original aggregate/clear org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList.isEmpty:()Z",
+      "ok": true
+    },
+    {
+      "label": "private installed clamp body unavailable",
+      "ok": true
+    },
+    {
+      "label": "saved operand accessor list size",
+      "ok": true
+    },
+    {
+      "label": "saved operand accessor list get",
+      "ok": true
+    },
+    {
+      "label": "saved operand accessor Vec3 x",
+      "ok": true
+    },
+    {
+      "label": "saved operand accessor Vec3 y",
+      "ok": true
+    },
+    {
+      "label": "saved operand accessor Vec3 z",
+      "ok": true
+    },
+    {
+      "label": "existing observed AABB field minX",
+      "ok": true
+    },
+    {
+      "label": "existing observed AABB field minY",
+      "ok": true
+    },
+    {
+      "label": "existing observed AABB field minZ",
+      "ok": true
+    },
+    {
+      "label": "existing observed AABB field maxX",
+      "ok": true
+    },
+    {
+      "label": "existing observed AABB field maxY",
+      "ok": true
+    },
+    {
+      "label": "existing observed AABB field maxZ",
+      "ok": true
+    },
+    {
+      "label": "upstream supporting pair ObjectBooleanImmutablePair<AABB>",
+      "ok": true
+    },
+    {
+      "label": "upstream supporting pair floorOrDoorway.left()",
+      "ok": true
+    },
+    {
+      "label": "upstream supporting pair floorOrDoorway.rightBoolean()",
+      "ok": true
+    },
+    {
+      "label": "unchanged plugin gate \"mtr\".equals(mod.getModId())",
+      "ok": true
+    },
+    {
+      "label": "unchanged plugin gate \"4.1.0-beta.2\".equals",
+      "ok": true
+    },
+    {
+      "label": "unchanged plugin gate Boolean.getBoolean(\"huntersgates.ferryProtocolObservation\")",
+      "ok": true
+    },
+    {
+      "label": "unchanged plugin gate if(!enabled)return false;",
+      "ok": true
+    },
+    {
+      "label": "exact move arming gate if(!FERRY_ENABLED||closed)return null;",
+      "ok": true
+    },
+    {
+      "label": "exact move arming gate if(previous!=null){capture=new Move(previous);MOVE.set(capture);}",
+      "ok": true
+    },
+    {
+      "label": "exact move arming gate if(vehicle==0||beforeVehicle!=vehicle||beforeCar!=car)return capture;",
+      "ok": true
+    },
+    {
+      "label": "exact move arming gate car!=scope.selectedCar",
+      "ok": true
+    },
+    {
+      "label": "exact move arming gate closed||scope!=active||session==null||scope.session!=session",
+      "ok": true
+    },
+    {
+      "label": "nested masking before current scope lookup",
+      "ok": true
+    },
+    {
+      "label": "unscoped top-level allocates no frame before gate",
+      "ok": true
+    },
+    {
+      "label": "actual clear original vehicle binding",
+      "ok": true
+    },
+    {
+      "label": "no re-evaluated clear predicate",
+      "ok": true
+    },
+    {
+      "label": "finally clears both original supplied refs",
+      "ok": true
+    },
+    {
+      "label": "finally token restore and closed return",
+      "ok": true
+    },
+    {
+      "label": "post-close capture not retained",
+      "ok": true
+    },
+    {
+      "label": "same current move token on return",
+      "ok": true
+    },
+    {
+      "label": "live payload snapshots no raw refs",
+      "ok": true
+    },
+    {
+      "label": "unchanged or new finite bound MOVE_CONTEXT_LIMIT=2",
+      "ok": true
+    },
+    {
+      "label": "unchanged or new finite bound CLAMP_CALL_LIMIT=4",
+      "ok": true
+    },
+    {
+      "label": "unchanged or new finite bound CLAMP_FLOOR_LIMIT=16",
+      "ok": true
+    },
+    {
+      "label": "unchanged or new finite bound CLAMP_FLOOR_SNAPSHOT_LIMIT=1",
+      "ok": true
+    },
+    {
+      "label": "unchanged or new finite bound CLAMP_OFFSET_LIMIT=4",
+      "ok": true
+    },
+    {
+      "label": "unchanged or new finite bound OUTPUT_BYTES=128*1024",
+      "ok": true
+    },
+    {
+      "label": "floor capture bounded before get",
+      "ok": true
+    },
+    {
+      "label": "offset capture bounded",
+      "ok": true
+    },
+    {
+      "label": "clamp details bounded before list inspection",
+      "ok": true
+    },
+    {
+      "label": "changed prefix retention omission explicit",
+      "ok": true
+    },
+    {
+      "label": "first/latest/actual-empty only",
+      "ok": true
+    },
+    {
+      "label": "existing starts/context/event limits preserved",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation getChunk(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation getBlockState(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation boxContains(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation bestPosition(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation isSprinting(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation getYRot(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation setDeltaMovement(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation teleportTo(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation setTarget(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation setInvulnerable(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation setReturnValue(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation System.currentTimeMillis(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation Thread.sleep(",
+      "ok": true
+    },
+    {
+      "label": "no new forbidden operation .join(",
+      "ok": true
+    },
+    {
+      "label": "runtime observer catch path preserved",
+      "ok": true
+    },
+    {
+      "label": "serialized finite scalar preserves round-trip text",
+      "ok": true
+    },
+    {
+      "label": "prefix scope preserves explicit unknown type",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key schema",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key kind",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key contexts",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key contexts_total",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key contexts_dropped",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key context_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key calls_total",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key sessions_total",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key different_server_object_calls_omitted",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key server_reference_scope",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key already_zero_native_calls_omitted",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key observation_closed",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key events_total",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key events_dropped",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key first_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key last_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key observer_errors",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key first_events",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key last_events",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key guide_context_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key guide_contexts_dropped",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key guide_first_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key guide_last_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key guide_plan_node_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key guide_observations",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key guide_scope",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key admission_operand_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key output_bytes_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key scope",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key limits",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key observation_profile",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key local_start_context_limit",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key local_start_calls_total",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key local_start_returns_observed",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key local_start_contexts_dropped",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key local_start_observations",
+      "ok": true
+    },
+    {
+      "label": "projection preserves complete old key local_start_scope",
+      "ok": true
+    },
+    {
+      "label": "projection two contexts",
+      "ok": true
+    },
+    {
+      "label": "projection three distinct details 0",
+      "ok": true
+    },
+    {
+      "label": "projection full call/floor bounds 0:0",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:0:0",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:0:1",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:0:2",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:0:3",
+      "ok": true
+    },
+    {
+      "label": "projection full call/floor bounds 0:1",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:1:0",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:1:1",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:1:2",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:1:3",
+      "ok": true
+    },
+    {
+      "label": "projection full call/floor bounds 0:2",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:2:0",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:2:1",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:2:2",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 0:2:3",
+      "ok": true
+    },
+    {
+      "label": "projection three distinct details 1",
+      "ok": true
+    },
+    {
+      "label": "projection full call/floor bounds 1:0",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:0:0",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:0:1",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:0:2",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:0:3",
+      "ok": true
+    },
+    {
+      "label": "projection full call/floor bounds 1:1",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:1:0",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:1:1",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:1:2",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:1:3",
+      "ok": true
+    },
+    {
+      "label": "projection full call/floor bounds 1:2",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:2:0",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:2:1",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:2:2",
+      "ok": true
+    },
+    {
+      "label": "projection full offset bounds 1:2:3",
+      "ok": true
+    },
+    {
+      "label": "typed ASCII field-union with complete actual old value below unchanged cap",
+      "ok": true,
+      "detail": {
+        "projection_bytes": 120291,
+        "limit": 131072
+      }
+    }
+  ],
+  "base_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "input_identities": {
+    "baseHelper": {
+      "size_bytes": 42965,
+      "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+      "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+    },
+    "baseMixin": {
+      "size_bytes": 8083,
+      "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+      "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+    },
+    "helper": {
+      "size_bytes": 59216,
+      "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+      "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+    },
+    "mixin": {
+      "size_bytes": 10289,
+      "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+      "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+    },
+    "derivation": {
+      "size_bytes": 23183,
+      "sha256": "a5a1891b89ecd6f591cab37f65777df5f77b4cfe6b08e8132b39d50c12b118a0",
+      "git_blob": "52e544cb7f971438b3c9b3fd4acd4a03cd598114"
+    },
+    "patch": {
+      "size_bytes": 23264,
+      "sha256": "0fc1e60f3caa0144bb3b005ec1f50234fe4b3ee5ad5ae9177bdb8f546184f903",
+      "git_blob": "73f6f9be89bd37d67a91d7ca24ebeb5cc6b1f336"
+    },
+    "manifest": {
+      "size_bytes": 4615,
+      "sha256": "bb62498888de92edfe14e39a53783ba994c163f1ce3e83ece7dd0f1ca545ba49",
+      "git_blob": "3b53b0d358f0a14675678f4722cedcd93794edce"
+    },
+    "map": {
+      "size_bytes": 1018,
+      "sha256": "6e314f0581896bf3a4533a16c0a94c5119676aabeea5bbf4bb163489de7e3326",
+      "git_blob": "aef84574f3cba59efebbf64a0b92155fd7488dbe"
+    },
+    "installed": {
+      "size_bytes": 159786,
+      "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+      "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+    },
+    "installedBinding": {
+      "size_bytes": 24752,
+      "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+      "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+    },
+    "plugin": {
+      "size_bytes": 2703,
+      "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+      "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+    },
+    "upstreamRiding": {
+      "size_bytes": 20941,
+      "sha256": "f128d2535050f801d7aca84c892d1633148ed35663488665ee565cb37d9adbd1",
+      "git_blob": "14e4e5f1a7cdc69b7c094ac0a30cde84576356e3"
+    },
+    "actualReport": {
+      "size_bytes": 149933,
+      "sha256": "cd7ff65bc6c7549e3e86d2764eb1c22dd5e42cc8bda4047dfb07cebeffe4d64c",
+      "git_blob": "59e4085e331b98b06654fafa7490084fcaccd381"
+    }
+  },
+  "source_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "base": {
+        "size_bytes": 42965,
+        "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+        "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      },
+      "result": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "base": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      },
+      "result": {
+        "size_bytes": 10289,
+        "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+        "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+      }
+    }
+  ],
+  "indexed_edits": 8,
+  "unified_hunks": 6,
+  "protected_definitions": [
+    {
+      "name": "RailPassengerProtocolObservation",
+      "identity": {
+        "size_bytes": 48,
+        "sha256": "fe8315916f5f0d585e97be9fadc1ad66c8bf7816343639085031604769ec9384",
+        "git_blob": "f4d95a839bb8bd7621fd95429a69121dbd053ca4"
+      }
+    },
+    {
+      "name": "Context",
+      "identity": {
+        "size_bytes": 182,
+        "sha256": "316d2f2cd572edb6ab372e994e6599969eda9b4503b4d96cbb9bc34a7e82ed9a",
+        "git_blob": "d1c36f4d408d563c9634ea8c6575e1a2635610ad"
+      }
+    },
+    {
+      "name": "Call",
+      "identity": {
+        "size_bytes": 71,
+        "sha256": "e9ef1eaf07237975f1cb40d1e5f01c969cf231311b87cb8c0e7847c8323f9df2",
+        "git_blob": "1a6fb0cfc902258c6202ec5d142b41e36938ae70"
+      }
+    },
+    {
+      "name": "enabled",
+      "identity": {
+        "size_bytes": 52,
+        "sha256": "45875e698ad4c9537e47bbc5b8233d88b432eb44df0de1e413fbf2cb9a9c32dd",
+        "git_blob": "0f7db92bbc620aec32ef909822ac317ea49a471b"
+      }
+    },
+    {
+      "name": "ferryEnabled",
+      "identity": {
+        "size_bytes": 63,
+        "sha256": "b1d39d31d4321e0535e6dfc0884c761b035876f4a671ee59adeab50edce9aec2",
+        "git_blob": "dc041c4c0c10e941b217050638447cf8fc935439"
+      }
+    },
+    {
+      "name": "select",
+      "identity": {
+        "size_bytes": 1350,
+        "sha256": "c32efd54a2c971f1cb2a5fc6b42c3a892a5128cea55ae2dcf945d8d66844d7c8",
+        "git_blob": "1f36233fbc332dd1e470900ae59fe8a170e53505"
+      }
+    },
+    {
+      "name": "client",
+      "identity": {
+        "size_bytes": 640,
+        "sha256": "619ec5469bc1cda07bc4eeac2c6c343ec964df69dcca120da29efb9023a549ba",
+        "git_blob": "629b17866727ff815e7e41cbfdf5e02b912be120"
+      }
+    },
+    {
+      "name": "server",
+      "identity": {
+        "size_bytes": 909,
+        "sha256": "9162ad913361212b36f7eaf88648e3541ff1dc3eab3cfa4fb2d673b47aa3d779",
+        "git_blob": "37223deb2ebe51e6c9f8c33e298cf689cca08c7f"
+      }
+    },
+    {
+      "name": "nativeState",
+      "identity": {
+        "size_bytes": 613,
+        "sha256": "483817cf63bff0cf1d36096682d5d378a7e4b53f8c282bd53218a8d38e3a6592",
+        "git_blob": "90fd076e5838fb46e376a8138f62430de7d19fd2"
+      }
+    },
+    {
+      "name": "beginNative",
+      "identity": {
+        "size_bytes": 622,
+        "sha256": "60733c27c6786e2ced9a4fc321c13d9cb8e2bd5d94e746265595708b028b8feb",
+        "git_blob": "f859b4ba88cde152c3886e3cd0bc3d73ff54ccfe"
+      }
+    },
+    {
+      "name": "endNative",
+      "identity": {
+        "size_bytes": 489,
+        "sha256": "681a30e14862d7b36b9edf9bbe1b928a0fb685da4daaa85b0b14097bfabf0f1f",
+        "git_blob": "1a6e459190f25c4141ab08bcfc9b6cf9c9338af8"
+      }
+    },
+    {
+      "name": "nativeWrite",
+      "identity": {
+        "size_bytes": 579,
+        "sha256": "621fd068b03f6deba53a5b3abf216e85b8131f57faadd941d8e9d722d315b160",
+        "git_blob": "6f6f1501f80690f610fb06a325a9b4108b96c167"
+      }
+    },
+    {
+      "name": "beginStart",
+      "identity": {
+        "size_bytes": 1479,
+        "sha256": "b4c34afd4df20e0e32a6db19134984aed608712818424e555e1968833c813aba",
+        "git_blob": "f8211fec81679abc1d07196bc8ddb82d14a77608"
+      }
+    },
+    {
+      "name": "startCanMount",
+      "identity": {
+        "size_bytes": 362,
+        "sha256": "50f6646cab0b4c5a11fdc4678094e3589082aad9de710e44d7434f6977f7beef",
+        "git_blob": "e64c57cf4918b1400c0fd14a0a6834f458812085"
+      }
+    },
+    {
+      "name": "startBoxContains",
+      "identity": {
+        "size_bytes": 946,
+        "sha256": "e6a2dbaf8be04e9a558ca1069804706e71116f871d7620b90942e2d522ca4bcb",
+        "git_blob": "f86c709a942d3072a85c816fbf5b08c2950e5112"
+      }
+    },
+    {
+      "name": "endStart",
+      "identity": {
+        "size_bytes": 2644,
+        "sha256": "e9a53e3986ca4885f9096700ec74d99520a8a5dbe36f92c41f2f79212369fd02",
+        "git_blob": "1112b66f57e5e06ffa28ed715d20032f1caebab1"
+      }
+    },
+    {
+      "name": "Packet",
+      "identity": {
+        "size_bytes": 100,
+        "sha256": "d7cf2c844cdfab0eeefa948d7772be740bb70f5d5ed509d40d5a560af731aecf",
+        "git_blob": "e5f7b43d0504c2f4dbe9b940a8271e70613f5cd6"
+      }
+    },
+    {
+      "name": "packet",
+      "identity": {
+        "size_bytes": 1071,
+        "sha256": "b977987238eaa78b0600df65d91a6b5e71e25dde89c21cd8acf902ab4bc727c6",
+        "git_blob": "9bcb33e1e0f21737f83da80ad627a8df92788b09"
+      }
+    },
+    {
+      "name": "beginPacket",
+      "identity": {
+        "size_bytes": 551,
+        "sha256": "e34dad83d08674fe7cd52eb0f7db2efd9474e03969e8f83e1595fd7693ee483a",
+        "git_blob": "159ea8d98f84117786ccaf95d66c2b67ff160f9c"
+      }
+    },
+    {
+      "name": "observeDispatch",
+      "identity": {
+        "size_bytes": 450,
+        "sha256": "646f59cdd06abdbb8ebc1040e9b80ea6c4c9b51538250393318c7ee9b9f5ac3a",
+        "git_blob": "8567a05f0dfa31616a852573c071ac6b0c3da8b1"
+      }
+    },
+    {
+      "name": "beginDispatch",
+      "identity": {
+        "size_bytes": 471,
+        "sha256": "b012dd24fd37ee009d44c9c7ad8abfbe50328d6a0f714251e1f242eccb69497b",
+        "git_blob": "c2a6035050a53aa21c72c28a1b13a7c368e1e386"
+      }
+    },
+    {
+      "name": "beginAdmission",
+      "identity": {
+        "size_bytes": 810,
+        "sha256": "fc78a80cead69d71503ded48e62eb1a3afe35fe13525f7de760dae810e0e20c9",
+        "git_blob": "0bc468b5ace3bcb13b20f491cc04f50a11037716"
+      }
+    },
+    {
+      "name": "beginRejection",
+      "identity": {
+        "size_bytes": 492,
+        "sha256": "a15eef7f6c0b5a07b325a33993b9a1a7ec1daf2ce65940d241bdd670dfd0208c",
+        "git_blob": "236ec1eb03e422d831c8b5dc7a509d9553d6f39b"
+      }
+    },
+    {
+      "name": "openAdmission",
+      "identity": {
+        "size_bytes": 255,
+        "sha256": "12ab1e3e8efa1c7fdf4c40440a2352635fe047105c89f9f1e66914d6d4db0fb8",
+        "git_blob": "504b776835433f53f429bfec98a1a74f99fec68d"
+      }
+    },
+    {
+      "name": "admissionOperand",
+      "identity": {
+        "size_bytes": 431,
+        "sha256": "48b7e3f9fcb1109da1df8ebbb55dd22f6a56c78f39bd9028bc84fc896066ed1b",
+        "git_blob": "7af547e452e5f36deb07c2bf8858063ff045ce9f"
+      }
+    },
+    {
+      "name": "endAdmission",
+      "identity": {
+        "size_bytes": 1183,
+        "sha256": "35495b648701a173d7034f90f51a3ce86a60b3bdb2de368410432801498eaa3c",
+        "git_blob": "03d1d9184fa1ebb38f0606f76f56fb1458f69572"
+      }
+    },
+    {
+      "name": "guide",
+      "identity": {
+        "size_bytes": 3096,
+        "sha256": "394852bf10f08e1541d6c634d10dda289096baa711f4c75bcf5159a2dd5c06b2",
+        "git_blob": "c67bd7c0806879ce5f6df52731ed069f99737a69"
+      }
+    },
+    {
+      "name": "point",
+      "identity": {
+        "size_bytes": 117,
+        "sha256": "9eac54873bb27d751b0270c213e8c3edd7a882d6a03882f8ae40635774b82012",
+        "git_blob": "160bd3bc9e3c1021c6af028755c9a33a594f56e2"
+      }
+    },
+    {
+      "name": "guideSnapshots",
+      "identity": {
+        "size_bytes": 900,
+        "sha256": "e368218b58e374a207a86ce404daa27f6bf2c17e3d1daaae92668420c0f8a2ff",
+        "git_blob": "78cbe9eeae5dddb9b3409ea9316529cba46a672b"
+      }
+    },
+    {
+      "name": "beginDisembark",
+      "identity": {
+        "size_bytes": 496,
+        "sha256": "df9c2102b6bcd43c0bc4402752cd147b612c139c154530e9c036843eb1295456",
+        "git_blob": "dd26de7a3308cf6e5c2f051dc618b7522432a770"
+      }
+    },
+    {
+      "name": "beginClientExit",
+      "identity": {
+        "size_bytes": 389,
+        "sha256": "1623fca47e37b981583534c1c8872d6d97d13cfb76160bee734665bf1e6c9e14",
+        "git_blob": "ff64ec0405a572818273ff59fc441856828036b3"
+      }
+    },
+    {
+      "name": "begin",
+      "identity": {
+        "size_bytes": 184,
+        "sha256": "0cdc81dc7629fe0503fc130ff3db87405b61e8c19338f13f7abbb2fb49194082",
+        "git_blob": "92e73443eeca6bba729f4d99670fcd01c4fe33a6"
+      }
+    },
+    {
+      "name": "begin",
+      "identity": {
+        "size_bytes": 325,
+        "sha256": "aec36cc371ca5e7d053fe45a6614c485e53aefcc45ab3466d520f393715bf625",
+        "git_blob": "2f6df6fa0fd47f3227de2824c3095107609b5fb4"
+      }
+    },
+    {
+      "name": "end",
+      "identity": {
+        "size_bytes": 427,
+        "sha256": "9cabdae12ccad43fda837effd57ef06d66d53edb683c4ceaa6334473f4eddc9d",
+        "git_blob": "b2b262118008c783c1dac0ba078557c491b0e462"
+      }
+    },
+    {
+      "name": "append",
+      "identity": {
+        "size_bytes": 818,
+        "sha256": "71a14e08a6518ce2d8396f856f19afe52f11071cf953a9191a44285c93f79f4d",
+        "git_blob": "61e31c1f86a09d0aebb2e8889c5fec989f81d589"
+      }
+    },
+    {
+      "name": "shortText",
+      "identity": {
+        "size_bytes": 117,
+        "sha256": "a801faf6e4ff5a7c9c07f266d21dbfbf0bceecd21648bc743f2361b92b5fbe80",
+        "git_blob": "2700b4ad98eed6023d9e01f6d965b30ea7a02c2b"
+      }
+    },
+    {
+      "name": "finite",
+      "identity": {
+        "size_bytes": 96,
+        "sha256": "92f48863788b226e7d7ef9c68bd3f8e2bd470027c899f8f0e5f470e2019495cf",
+        "git_blob": "eb686e36720ddb666fe4db52a972e855e07c071b"
+      }
+    },
+    {
+      "name": "error",
+      "identity": {
+        "size_bytes": 101,
+        "sha256": "56a22f9d3420e3fa54225c5c7869a2b2a421a3d63bdbdf98e6ebeb362e152c15",
+        "git_blob": "6c8133dc52a5e193af6210cc7b6f0e4d4be3944e"
+      }
+    },
+    {
+      "name": "unavailable",
+      "identity": {
+        "size_bytes": 46,
+        "sha256": "fc19eecdd48e9026e7cb602c1baed8fd675e1bbfefb59cac01e4e56f474d4944",
+        "git_blob": "a5b0dc51435f98d9c9b8334542118f917fc11992"
+      }
+    },
+    {
+      "name": "currentSnapshot",
+      "identity": {
+        "size_bytes": 5422,
+        "sha256": "5cd64e76bf0fe4ce4e097b2273cc7d30b3646a0e3dc569b8dfea3a926389d12c",
+        "git_blob": "b7c00e9ecf1efc63432080b141ff1b31d9f0aa89"
+      }
+    },
+    {
+      "name": "huntersgates$start",
+      "identity": {
+        "size_bytes": 878,
+        "sha256": "8dda2b3fb8bc38077e808bc732a335e040dd1b554388cd62d4f94dda2fd124e9",
+        "git_blob": "d212fafbadb2f86ba14aea80da2c7afb546795d7"
+      }
+    },
+    {
+      "name": "huntersgates$canMount",
+      "identity": {
+        "size_bytes": 230,
+        "sha256": "302654ea360c59d8182074dea083c2b5b6daffe2dc3b4cc2a887bd3028fbe7f1",
+        "git_blob": "ae70634e4e80f0ca3f70b4f0408ac7c0dcbbabf5"
+      }
+    },
+    {
+      "name": "huntersgates$boxContains",
+      "identity": {
+        "size_bytes": 263,
+        "sha256": "a7f0248c7e7bc2ad99195811ab3b0b61a9ea1f2dfb81a7334c9bb3decb243385",
+        "git_blob": "8445a5c5f5b1d8ec527fcc0589170e48e108e611"
+      }
+    },
+    {
+      "name": "huntersgates$send",
+      "identity": {
+        "size_bytes": 716,
+        "sha256": "e683cf5ea14282936466b91043aca4485ec565443516a49e74ac1f38e174027a",
+        "git_blob": "4c7125bef8c3081c6992e0e9ce25cd7805e24499"
+      }
+    },
+    {
+      "name": "huntersgates$stop",
+      "identity": {
+        "size_bytes": 699,
+        "sha256": "eb839d833707171d743b7dabf06f40c73399b9c03076333478036b7d4deb5d93",
+        "git_blob": "104551e50c410b2ed3e06ae57d6fe596b9710d55"
+      }
+    },
+    {
+      "name": "huntersgates$timerArmed",
+      "identity": {
+        "size_bytes": 586,
+        "sha256": "4a12a5d0e8e0e855be893b76502a7a19e021b197a7a3e153c5fdcbb9ea176c81",
+        "git_blob": "ffa971fc20d4c06a04613247b37fe07af8ef78fd"
+      }
+    },
+    {
+      "name": "huntersgates$gangwayClear",
+      "identity": {
+        "size_bytes": 548,
+        "sha256": "55e1b68d63f7aeee0b03a16338af78d825dc4227357d3037eef78648906d5d66",
+        "git_blob": "dd659eedb500edbd0a7984dfe702b9030f7575d5"
+      }
+    },
+    {
+      "name": "huntersgates$emptyClampClear",
+      "identity": {
+        "size_bytes": 551,
+        "sha256": "4ec565b9ef5c50af10529534630b7da47695c4570a60c5384fca4b7aefbf0b4e",
+        "git_blob": "034ccd27c828769992f0fb7bd2836b2675ada259"
+      }
+    }
+  ],
+  "installed_move_span": {
+    "size_bytes": 28940,
+    "sha256": "53e145ea29e0afbe8034449fa5f97993e9595892ddf818c2b62fd2d2b22f50a3",
+    "git_blob": "0b2f0168f213767a622c652dbb38cf1583207196"
+  },
+  "projection_identity": {
+    "size_bytes": 120291,
+    "sha256": "ac2629df10eb6e236b72054535b34114dcccd1f19f7fd99b05674396c40d0e1f",
+    "git_blob": "682d479165de83a05df5e95e5f17f8f49c187859"
+  },
+  "limitations": [
+    "Static text/hash/source review only; no Java compilation, Mixin application, native operation, fake/synthetic accepted log or original endpoint.",
+    "Projection is a pure-V8 typed ASCII field union plus the complete saved actual F174 protocol value; it is not a universal Gson/Unicode/arbitrary-old-record size bound. Original runtime 131072-byte refusal remains authoritative.",
+    "Tuple text preserves finite double representations; all nonfinite values use the explicit marker. Prefix equality compares retained serialized representations, not exact nonfinite identity, object identity or unretained suffixes.",
+    "The private installed clamp method body and installed resource identity remain unavailable. Public shaded pair accessor use is supported by immutable upstream source, not installed declarations; hosted compile/application and observed actual types remain gates.",
+    "Same currently armed context is checked at original move entry; separately recorded controller visit timestamps/identities supply visit correlation. No independent native or authority query is added."
+  ],
+  "root_reproduction": {
+    "checker": {
+      "size_bytes": 16427,
+      "sha256": "c3ff44e79df41bdf427aad0db0c587b4fa2af512deb7fc0255e481faffff48e5",
+      "git_blob": "eb3bc3d0ddadc3ac709c73d27d616ab103d0174c"
+    },
+    "whole_inputs_rehashed": true,
+    "upstream_body": "Complete embedded body at primary_sources[1].text in017dcb4cf103a5c989505bc1a1c03abe95860e0f; independently rehashed to14e4. Standalone direct-fetch did not return matching full content, so no standalone readback claim.",
+    "actual_parent_path_rows": "Author narrow rows reproduced; root actual whole parent/candidate tree comparison is a separate launch gate.",
+    "original_requests": 0,
+    "native_execution": false
+  }
+}

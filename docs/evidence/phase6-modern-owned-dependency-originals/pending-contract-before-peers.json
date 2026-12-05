@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "kind": "modern529_original_artifact_reader_pending_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "source_tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+  "ordered_source_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "helper_parent": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "helper_branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205",
+  "workflow_path": ".github/workflows/phase6-modern-owned-dependency-originals.yml",
+  "producer": {
+    "size_bytes": 29147,
+    "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+    "git_blob": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+  },
+  "workflow": {
+    "size_bytes": 38716,
+    "sha256": "80e909761b6c720b8801d2467a6b16f76b8bb07e2bff0aeda0a75793f3812333",
+    "git_blob": "974476edbad506bf5660adfd7ff35b74f14556bc"
+  },
+  "spec": {
+    "size_bytes": 3119,
+    "sha256": "382dc28ff21ff5ae1ce1bb9d1d577bf52c8742eeaa0bb70db99c9b65fe412bcf",
+    "git_blob": "77bc51a96da8a9ab3e2bc8940952653bd0578f70"
+  },
+  "decoder": {
+    "size_bytes": 26059,
+    "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+    "git_blob": "e99e735bf318b61d19b876e76715b316e467e796"
+  },
+  "derivation": {
+    "size_bytes": 114026,
+    "sha256": "39cf4c810be9a8aae07d0e062aeede32ec867324a7db5b1c37f2afe89e3efeb0",
+    "git_blob": "a601a81bae607f94b2c3048a20d6a438b93c3fe0"
+  },
+  "unified_patch": {
+    "size_bytes": 50972,
+    "sha256": "c072934d46f383934c7746d7b4072f33190909450378fd3c7f2c44ab289382ca",
+    "git_blob": "e5da5fe7f1d15d07ee2d65170ebbca15c6d32431"
+  },
+  "checker": {
+    "size_bytes": 15226,
+    "sha256": "692b91ae756f18a846a5ee127ecafc71415e12ce14cec775e1745782c527ac88",
+    "git_blob": "e931a271b258510f5a4346d8203162f5846e5aaf"
+  },
+  "proof": {
+    "size_bytes": 66397,
+    "sha256": "3ec4b5fc678241c8df259f02ef07ca50cf32c9d77ca1bf7f47c41b5ffcbc9c6c",
+    "git_blob": "48611a623600d86aa90212bbf9005117fe21d6a9"
+  },
+  "source_binding": {
+    "size_bytes": 36470,
+    "sha256": "025a0ba151537e7b01ee7bf75f3297ba4a60591468595f6cc3d4c6327d47b719",
+    "git_blob": "213c252808ad481851356a04dca7e497969d1402"
+  },
+  "source_pin_count": 19,
+  "original_selectors": 16,
+  "metadata": {
+    "terminal": {
+      "size_bytes": 19900,
+      "sha256": "62f9cac7b946ee7ec7faa36cc3dd2a8204cc830105f921c5aa012be8ec18fb03",
+      "git_blob": "6bd285168bf9f0e0a26046171f516b4f1f28f3eb"
+    },
+    "artifact": {
+      "size_bytes": 1256,
+      "sha256": "bb0fbd2d01ac0d069c2308013c4efe0673b2c081c30e40de8ca880e4e3d6344b",
+      "git_blob": "1768886d112fdbf31ea532903346985d32cdb71b"
+    },
+    "root_source_tree_binding": {
+      "size_bytes": 718,
+      "sha256": "a65285799826701ccd08bb6d2b4de3e72f5e4d0c1b2de64a79dd67017a55f8f7",
+      "git_blob": "c587901cf10012ee69257e7d8043c4e4cbec0f6c"
+    },
+    "corrected_log_retrieval_failure": {
+      "size_bytes": 1363,
+      "sha256": "4c66d059e30a9555d2816dfa3e769871713247eddbc85aa180f6880373a985f1",
+      "git_blob": "7361635afe798fe49494c10153fe6ba89a3496c8"
+    },
+    "received_error_body": {
+      "size_bytes": 114,
+      "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+      "git_blob": "2f782bfb971579da3526777e7554adc7c339d860"
+    }
+  },
+  "original": {
+    "run_id": 47488706602,
+    "job_id": 145576254814,
+    "attempt": 1,
+    "event": "push",
+    "artifact_id": 15919424039,
+    "artifact_name": "huntersgates-modern-native-529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+    "artifact_bytes": 42612,
+    "artifact_sha256": "bc1dbdf950294b7b49f959c8e2e60f055744d7bb5f1a10e799e6461ed808e605",
+    "artifact_body_requested_by_author": false,
+    "original_log_available": false,
+    "original_log_budget_spent": true,
+    "original_log_blob": null,
+    "original_log_error_body": {
+      "size_bytes": 114,
+      "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+      "git_blob": "2f782bfb971579da3526777e7554adc7c339d860"
+    },
+    "original_log_correction": {
+      "size_bytes": 1363,
+      "sha256": "4c66d059e30a9555d2816dfa3e769871713247eddbc85aa180f6880373a985f1",
+      "git_blob": "7361635afe798fe49494c10153fe6ba89a3496c8"
+    }
+  },
+  "unchanged_bounds": {
+    "zip_bytes": 134217728,
+    "member_bytes": 33554432,
+    "expanded_bytes": 536870912,
+    "members": 1024,
+    "portable_total_bytes": 4194304,
+    "receipt_bytes": 1048576,
+    "helper_log_bytes": 16777216,
+    "helper_log_lines": 150000,
+    "header_characters": 16384,
+    "retention_days": 90,
+    "helper_job_minutes": 15
+  },
+  "dependency_bindings": {
+    "strict_utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "gzip32": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "pako": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "changed": false
+  },
+  "pending": {
+    "producer_peer": null,
+    "decoder_peer": null,
+    "candidate_commit": null,
+    "candidate_tree": null,
+    "full_tree_peer": null,
+    "run_id": null,
+    "job_id": null,
+    "helper_terminal": null,
+    "helper_log": null,
+    "zip_acquisition": null
+  },
+  "custody_owner": {
+    "original_zip": "/root",
+    "future_original_helper_log": "/root",
+    "max_original_zip_attempts": 1,
+    "retry": false,
+    "original_native_job_log_requests_by_reader": 0
+  },
+  "release_scope": "Root alone performs any ready-only fill, concrete tree/peer, original budget allocation, branch launch and one original acquisition. This external contract and embedded spec stay ready=false here.",
+  "acceptance_scope": "Custody and complete original-byte export only. No failure cause, pending-future relationship, native pass, verifier replay, final qualification or original missing-member reconstruction."
+}

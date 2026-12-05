@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "kind": "modern529b_fixed_original_artifact_reader_author_review",
+  "status": "frozen_with_two_independent_static_peers",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "source_tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+  "ordered_source_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "proposed_helper": {
+    "sole_parent": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+    "branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-modern-owned-dependency-originals.yml"
+  },
+  "code": {
+    "producer": {
+      "size_bytes": 29147,
+      "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+      "git_blob": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+    },
+    "workflow": {
+      "size_bytes": 38716,
+      "sha256": "80e909761b6c720b8801d2467a6b16f76b8bb07e2bff0aeda0a75793f3812333",
+      "git_blob": "974476edbad506bf5660adfd7ff35b74f14556bc"
+    },
+    "spec": {
+      "size_bytes": 3119,
+      "sha256": "382dc28ff21ff5ae1ce1bb9d1d577bf52c8742eeaa0bb70db99c9b65fe412bcf",
+      "git_blob": "77bc51a96da8a9ab3e2bc8940952653bd0578f70"
+    },
+    "decoder": {
+      "size_bytes": 26059,
+      "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+      "git_blob": "e99e735bf318b61d19b876e76715b316e467e796"
+    }
+  },
+  "predecessor": {
+    "producer": {
+      "size_bytes": 28802,
+      "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+      "git_blob": "b9986cad540290428010816872ecb997fa1be5d9"
+    },
+    "workflow": {
+      "size_bytes": 38160,
+      "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+      "git_blob": "c187a6f94c61a8fad18f4161ea6cc08980b026bb"
+    },
+    "spec": {
+      "size_bytes": 2940,
+      "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+      "git_blob": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5"
+    },
+    "decoder": {
+      "size_bytes": 25618,
+      "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+      "git_blob": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+    }
+  },
+  "static": {
+    "checker": {
+      "size_bytes": 15226,
+      "sha256": "692b91ae756f18a846a5ee127ecafc71415e12ce14cec775e1745782c527ac88",
+      "git_blob": "e931a271b258510f5a4346d8203162f5846e5aaf"
+    },
+    "proof": {
+      "size_bytes": 66397,
+      "sha256": "3ec4b5fc678241c8df259f02ef07ca50cf32c9d77ca1bf7f47c41b5ffcbc9c6c",
+      "git_blob": "48611a623600d86aa90212bbf9005117fe21d6a9"
+    },
+    "checks": 1352,
+    "indexed_spans": 14,
+    "unified_hunks": 19,
+    "source_binding": {
+      "size_bytes": 36470,
+      "sha256": "025a0ba151537e7b01ee7bf75f3297ba4a60591468595f6cc3d4c6327d47b719",
+      "git_blob": "213c252808ad481851356a04dca7e497969d1402"
+    },
+    "complete_python_functions_preserved": 15,
+    "complete_python_classes_preserved": 2,
+    "main_preserved_after_two_episode_prose_reversals": true,
+    "decoder_metadata_spans": 3,
+    "decoder_complete_selected_through_footer": {
+      "size_bytes": 18456,
+      "sha256": "3952bc10e2f4284c1d2ddc0fdd3187f7da4a96185745c9374bb05a87f3a68239",
+      "git_blob": "4893689ed8434b082c08d5e5259a4a96327a757d"
+    },
+    "decoder_inherited_functions": 15,
+    "source_pins": 19,
+    "full_source_bytes_rehashed": 223366,
+    "unchanged_original_selectors": 16,
+    "execution": "Pure V8 text/hash/metadata preservation only; decoder syntax compile without factory invocation, no Python/JVM/native/log parsing."
+  },
+  "final_contract": {
+    "size_bytes": 7321,
+    "sha256": "f9eb2fa58e9ba3ef7694a227fce4983f52917361f31b804ab12c3ea2d88c72f4",
+    "git_blob": "c3798636a181d231e0b077c1a9f51a3036bf5055"
+  },
+  "prior_pending_contract": {
+    "size_bytes": 5883,
+    "sha256": "5804dcd1524b832d6a398a2b71b633534db4769db281dd85a3d4b4739ffdc6c1",
+    "git_blob": "e5a54f667b27c122f418063cba3cc05e63f3b71a"
+  },
+  "contract_change": "Only pending.producer_peer and pending.decoder_peer filled; deleting these two peer objects exactly reconstructs the prior contract. Ready and all actual helper fields remain false/null.",
+  "peers": {
+    "producer": {
+      "review": {
+        "size_bytes": 6186,
+        "sha256": "63ea4ca60c543f963f2ad9918f885ecb42b946b7f59dfd7d7b076fc5ecb0356c",
+        "git_blob": "e69838095da658d2cdf86963b326b3689213de42"
+      },
+      "proof": {
+        "size_bytes": 20457,
+        "sha256": "0f249e7591c493cc2de5a55d704b7a87f5671235306b70b9bf7007fbc1e2870e",
+        "git_blob": "d8b3a8cb64d9dc933fd297f2c0dfdd140f55cbbe"
+      },
+      "checker": {
+        "size_bytes": 14002,
+        "sha256": "30718124687bd1e4f7f97009f8c77c65783132639b87c40dd00ff12dc3cc2af1",
+        "git_blob": "25493c6cc3773773ce668883029632f1d07c3cab"
+      },
+      "binding": {
+        "size_bytes": 65523,
+        "sha256": "466c7cc6e0b06bc1abc2c070a261a8ccfffcb8396a25d93f81a113ee2290f193",
+        "git_blob": "77999221bd433112edf8365da359da9c02c22cfa"
+      }
+    },
+    "decoder": {
+      "review": {
+        "size_bytes": 4545,
+        "sha256": "3961fad0548d732cb265ea6cc2e6bd33922ac7c702c2ac823d3f822e094f82f5",
+        "git_blob": "49fa7a668483fd1c8d1b5fcd33b4094ce125891f"
+      },
+      "proof": {
+        "size_bytes": 26744,
+        "sha256": "8896d13e09e8c81642808eec983082dfbe5e9761c98ddc85cf15fe8d32be99e3",
+        "git_blob": "14350aff4d5983ee3ea01712132f19e6d0ff27ca"
+      },
+      "checker": {
+        "size_bytes": 10080,
+        "sha256": "b4473c26c9408d0a93257e7a246de462f0cb46504a6644ec1eda517d162162f3",
+        "git_blob": "9fd7de4eda6e2b34c6b8b31feeb5577c90a48562"
+      }
+    }
+  },
+  "original": {
+    "run_id": 47488706602,
+    "job_id": 145576254814,
+    "attempt": 1,
+    "event": "push",
+    "artifact_id": 15919424039,
+    "artifact_name": "huntersgates-modern-native-529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+    "artifact_bytes": 42612,
+    "artifact_sha256": "bc1dbdf950294b7b49f959c8e2e60f055744d7bb5f1a10e799e6461ed808e605",
+    "artifact_body_requested_by_author": false,
+    "original_log_available": false,
+    "original_log_budget_spent": true,
+    "original_log_blob": null,
+    "original_log_error_body": {
+      "size_bytes": 114,
+      "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+      "git_blob": "2f782bfb971579da3526777e7554adc7c339d860"
+    },
+    "original_log_correction": {
+      "size_bytes": 1363,
+      "sha256": "4c66d059e30a9555d2816dfa3e769871713247eddbc85aa180f6880373a985f1",
+      "git_blob": "7361635afe798fe49494c10153fe6ba89a3496c8"
+    }
+  },
+  "unchanged_bounds": {
+    "zip_bytes": 134217728,
+    "member_bytes": 33554432,
+    "expanded_bytes": 536870912,
+    "members": 1024,
+    "portable_total_bytes": 4194304,
+    "receipt_bytes": 1048576,
+    "helper_log_bytes": 16777216,
+    "helper_log_lines": 150000,
+    "header_characters": 16384,
+    "retention_days": 90,
+    "helper_job_minutes": 15
+  },
+  "source_roles": [
+    "The original event is diagnostic PUSH of exact529b, whose sole parent is D216. The future helper must be a sole child of529b.",
+    "Current source verification used actual commit and seven narrow directory reads plus nineteen complete immutable source bodies; no full-tree or installed-class claim.",
+    "Nineteen current source pins reflect the three replaced dependency-observation leaves, new owned mixin, and executed workflow-path replacement; fourteen prior source pins remain exact.",
+    "The existing sixteen archive selectors are unchanged. Writer and collector source establish names and conditional roles; actual membership awaits the one original archive.",
+    "Original full job-log retrieval failed. The114-byte saved body is a connector error, not native-log text; corrected receipt supersedes the initial misclassification."
+  ],
+  "custody_scope": [
+    "Root is sole owner of the unrequested original ZIP15919424039 and future one original helper log.",
+    "No original job-log request, alternative log endpoint, native task, verifier replay or behavior change is introduced.",
+    "Full original XML/JSON/log bytes remain authoritative. The producer does not parse or normalize them before lossless gzip export.",
+    "Explicit missing, unselected, individual/compressed/aggregate omissions remain. A skipped absence run is not synthesized.",
+    "Always-upload90-day wholeZIP custody remains subject to actual hosted outcome; no acquisition or existence claim is made here.",
+    "Root ready-only fill, fresh metadata/budget allocation, concrete tree peer, ref/launch and actual saved-log decoding are separate."
+  ],
+  "acceptance": {
+    "native_failure_cause": null,
+    "actual_export_inventory": null,
+    "artifact_acquisition": null,
+    "decoder_factory_executed": false,
+    "actual_or_synthetic_accepted_log_parsed": false,
+    "native_executed": false,
+    "verifier_replayed": false,
+    "qualification_granted": false
+  }
+}

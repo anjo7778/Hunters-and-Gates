@@ -1,0 +1,4 @@
+tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`
+
+Caused by:
+    Transport closed

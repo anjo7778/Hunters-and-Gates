@@ -1,0 +1,1049 @@
+{
+  "schema": 1,
+  "kind": "phase6_checkpoint10_frozen_root_inventory",
+  "frozen_at_utc": "2026-12-05 07:39:03 UTC",
+  "base_evidence_head": "f3eedea4032c66d25ece204d203d94562146e706",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "535f7f0b84f27a76a0fe26c513cdd026bac2a4f9",
+      "size_bytes": 86934,
+      "sha256": "4585418c442b2468d2295e0439d5fdc9f6cc6f24e1f61f0f08614054f151a9b1",
+      "role": "ev10.frozen_custody",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev10/frozen_state.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fba0c66c6cdf3e1fceeea8a5d53c7d9fe623eea5",
+      "size_bytes": 9227,
+      "sha256": "01e429e70bdf45a1a6920ba42700b4fbeebafe922c3759d72444b7900da8e6f7",
+      "role": "ev10.frozen_state",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b87d8c38696b76cee16783e3018694ae42717b5f",
+      "size_bytes": 1810,
+      "sha256": "f7bf0dee8919df0518fffa308a2436c57c4bee3ada4102b8c02b58e12e4a87f2",
+      "role": "ev9.cas_intent",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/cas_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04d2b248214424a57de8cda1677b0b5aa88713ef",
+      "size_bytes": 1282,
+      "sha256": "dc79f6f6db582652339e5cefee36635d2250abcc5436f858c244d5f7c8c50276",
+      "role": "ev9.cas_readback",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dee9ac786e1e9bf48f8177c8673f5e35a882f78a",
+      "size_bytes": 6203,
+      "sha256": "7ac8ebf018e257ad4327fd119e0603091071e7a21d0bf7d5cab45286a5fd52f8",
+      "role": "ev9.composition_checker",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "358860976c079f29c64838ab553dfe23c28afbb9",
+      "size_bytes": 5660,
+      "sha256": "7d4bcd9076c2f9aad358b48cfb7dccdb6f32e113a93a658fe1133deec645aa7f",
+      "role": "ev9.composition_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c307b88d6040b1aa8805aa369bd70964a6117fe2",
+      "size_bytes": 8667,
+      "sha256": "1cd9454dd662dbcdb59478f2b5befb25bd5ef77af5b3f81869dcdd4d476a4ca9",
+      "role": "ev9.concrete_peer_checker",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c6e82f863e90be378dcb237edf46ee480976332",
+      "size_bytes": 5574,
+      "sha256": "25f12373a32e963c7471ff01b0b43b8e9d2e1f62cf68c7ff6bf60dc93cbb4730",
+      "role": "ev9.concrete_peer_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/concrete_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d3ced3e83133bea03a20220b78acdacc18e4c78",
+      "size_bytes": 3821,
+      "sha256": "eb2047affc7f567d863937b8d218d8647fde73833da632b401c74d014f56e2e3",
+      "role": "ev9.concrete_peer",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/final_additions_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48294e6ed0a42b6a47cc5011eb12283b3d349a90",
+      "size_bytes": 386096,
+      "sha256": "b5bff990985fa9bd4e3e0155bca9859259402198e01fee1030b05f72a6300467",
+      "role": "ev9.final_additions_map",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4416345f24007f1bff12de8ea2b1d4644beeffe1",
+      "size_bytes": 4568655,
+      "sha256": "b422d01f7efcc89e97cd938e6e454eb2451f92738c3b46141d5231e675a579f3",
+      "role": "ev9.full_plan",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/ev9/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51df2dce3c025a49c659f356dd9c896532f1a2f7",
+      "size_bytes": 1781,
+      "sha256": "e1b80eb8ee0b3846e0fe842411fdf20528791acfb2574bc3cc5e8524acb3f20e",
+      "role": "ev9.root_tree_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/absence_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb82ffb11fd2f025d6dbca6b6f7d5bfb678ff66f",
+      "size_bytes": 691,
+      "sha256": "4fe32d9b0c03415e9650cbadb85133d59e322bd5fbd922a32baa1ebfa6e8cff6",
+      "role": "fl.absence_receipt",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5afafb847acebe531ccba678a1ebee709dc1a52",
+      "size_bytes": 10064,
+      "sha256": "c0374ddfcf3033e1f02221c7947f4c9d98e08a60cc2e0c148fd5d0ef833f349c",
+      "role": "fl.concrete_peer_checker",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03c45b9f8cda8b648acd781401cf9e60777c6bf1",
+      "size_bytes": 6830,
+      "sha256": "33461a16e4bc3b8147d0c6e79a57efea4ecbd716d6c62931ff3dbbe8aea99c8f",
+      "role": "fl.concrete_peer_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/concrete_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "619a6169897fde9f298fa42a14c96cda5001cf4a",
+      "size_bytes": 3248,
+      "sha256": "d59625a77f3a563bbd5d37a7c341cc153593d9e47c2938f86552a049a295c3af",
+      "role": "fl.concrete_peer",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3258d29b6371be4ffd7a7035671aeec8805b3029",
+      "size_bytes": 4160,
+      "sha256": "6cc0692d410fc12988938628bf904c1688dc7da2d67c0df6a7395c2414fbccc7",
+      "role": "fl.filled_contract",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_evidence_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edb7f5b574dd019c6833c74a27ad7f9d860b26f3",
+      "size_bytes": 7658,
+      "sha256": "febdc3c81f14126bf7e0a8b77a272d2cf802a8b9813ddb1491a487eec9100c15",
+      "role": "fl.final_evidence_map",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_handoff.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dafcb0713ce089ab80b772b0b0d39b6c08bb174b",
+      "size_bytes": 5677,
+      "sha256": "702e6727df97f54366d796d7fa7faf2c63ab2299662b903fea8e831330eef302",
+      "role": "fl.final_handoff",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/final_pending_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1525d8b8932ef3ed547c1bc914f5e0f1538d7b7",
+      "size_bytes": 2786,
+      "sha256": "dd1be070486124f5df0538d2f20249ae9c48971bc463b61c470becbd91901858",
+      "role": "fl.final_pending_contract",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44449a7803b3173087dfcc42447359ca292088d2",
+      "size_bytes": 3282548,
+      "sha256": "1370cb187ca6a3d9427b4ebe0daa0bd7d496c876fa818fe978110b7994a81c80",
+      "role": "fl.full_plan",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "764f03cece1507ac9560ee5477399c1144463661",
+      "size_bytes": 988,
+      "sha256": "a22149ab9a5cb5fc8bc0e112559365feafe422f8dee679f6f797915a99bf503a",
+      "role": "fl.launch_intent",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f53412f14bb7a937649889f9cc3074bbfcfebe89",
+      "size_bytes": 1797,
+      "sha256": "8bdb510160876af74fbc84bc6194deaf06ed48a777e86bad68c1fb7cd50ccb15",
+      "role": "fl.launch_readback",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58da8a617a6fd6b9b6a32782dacf2e8dd2885588",
+      "size_bytes": 16154,
+      "sha256": "8e345f4a97d122bf9291079ef6996a0f48d3a881cfdc3cd3a3450d518da128c6",
+      "role": "fl.registration",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_source_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a83af9acba08e2a785d1b15b6773f19a6c9e3d7e",
+      "size_bytes": 3711,
+      "sha256": "4fa9a714103b7431dd0c47d92db68fc60b3339400029d17c91ba39ef0ba32751",
+      "role": "fl.root_source_review",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_static_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd9db37775f72a80cce9158ee0c78560e6b508c0",
+      "size_bytes": 65683,
+      "sha256": "fca6f0c6ecb66c320ddc0b47aa218ce352ba8747678eac9c0124d051623101e9",
+      "role": "fl.root_static_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/fl/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7f634a456744beac1723ccc9286b6d923e4a8cc",
+      "size_bytes": 2237,
+      "sha256": "f8870090c2f3e9faa61851f315f8011c12a0e1b0bbe5eb2b682adae7475ffa7a",
+      "role": "fl.root_tree_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_base.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d77935f0d686ff0f1598fc3884906e591ee06212",
+      "size_bytes": 1035,
+      "sha256": "a9a6b98df657c56184c74fcd3beee18ba7207cf939acfe5b04cd27d2a5d0c4b0",
+      "role": "integration.toml_base",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_combined_candidate.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b",
+      "size_bytes": 1238,
+      "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+      "role": "integration.toml_combined_candidate",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_composition.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "282a128179ae2a1d0c6594d67fa990fc851fe3ff",
+      "size_bytes": 2155,
+      "sha256": "dbbf6e17691511bcb7a7a936a7561dd57d47803445294a3706f862760b8b6577",
+      "role": "integration.toml_composition",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_modern.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3eb0f69db23be0e835abec913ba980749c06288",
+      "size_bytes": 1107,
+      "sha256": "badce2247fa4cf81a80f5edb3106a6064e291ff409323b58fc3fa2eda9df734c",
+      "role": "integration.toml_modern",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eca4c7b8ecf7bbc743df51122e36bf873283c77d",
+      "size_bytes": 4200,
+      "sha256": "25e40d0668bf9c0829135956c48d569dbf5cc2a9a0cb545eeb742de028e065c6",
+      "role": "integration.toml_peer_checker",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4a78f5f2078af696981ca40c8917652095fff7e",
+      "size_bytes": 6407,
+      "sha256": "e5392cb01225f6362c0a7575b19d408f4edd2960cd5112f08d43bc7d3bd2be6c",
+      "role": "integration.toml_peer_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f986db94f4c1f53f7f7bab143fc96b139f14b119",
+      "size_bytes": 1658,
+      "sha256": "5af6e99b4e7c74beec609cd7761d711184671bc45b18b882c39f606bf23250cb",
+      "role": "integration.toml_peer",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/integration/toml_windows.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e4609bbd2c69f2168d57a42613038d75c277a75",
+      "size_bytes": 1166,
+      "sha256": "c6a571d04f6ec5e3c17bbdb9bd9f91f64a7400bb8ba097d95a9f6912f340fc92",
+      "role": "integration.toml_windows",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/jr2/prereview_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "830567ae6ae95b862fe7785263da4630c299289b",
+      "size_bytes": 1836,
+      "sha256": "7d363181bf95eb57319dc288753f77b14d16c1ffb29689d4d82e7af95a0407ea",
+      "role": "jr2.prereview_map",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f88dab503b2b722e254d1c2163a1c333349a3355",
+      "size_bytes": 1069,
+      "sha256": "b6ac9c9a6172e49acd8539d16534b21d66cf1c5e1f85838304eda9d5bfab8cf6",
+      "role": "mr2.payload.full-coarse-survey-cost.json",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-cold_signal-async-readiness.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00cf281a0b5414dd810e00b3b15abae1b44a0a36",
+      "size_bytes": 8342,
+      "sha256": "3454027c1def20def36fc60a0406cae3b824c5a9dbe22b0e04b9df68b7c28e68",
+      "role": "mr2.payload.full-cold_signal-async-readiness.json",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-async-readiness.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a85851b8c6ef09fb138aa7b72b56ddcc67cc748a",
+      "size_bytes": 14766,
+      "sha256": "99e67a132785b485d7582aa26e739e0cbd5295a5e0cc5653bd182b0871355148",
+      "role": "mr2.payload.full-landmark-async-readiness.json",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-landmark-failure-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f954124f05872a750cb4d628bd7af6a902387446",
+      "size_bytes": 86658,
+      "sha256": "b221c3003927c829c86894b4e91c58a423a9d21bceccb8b55cd7f8640a4a2416",
+      "role": "mr2.payload.full-landmark-failure-observation.json",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10c728e219d0c77ec5209e7aabd75ae3417697f2",
+      "size_bytes": 133479,
+      "sha256": "842d762753987c1aea94a609c780ab7ca540ab21cab727d8b2a7c3ac2c0fcefc",
+      "role": "mr2.payload.full-native.xml",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a45324930c92944722962d384dfb2641376c51cb",
+      "size_bytes": 301,
+      "sha256": "f11c1f7269b983284b16e8e49699680c1d1874be915c9fefa005b73691b7085c",
+      "role": "mr2.payload.full-terrain-cost.json",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/full-weapon-funds-observations.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4952927fb7dc55bb15cb923111d11b12378e7321",
+      "size_bytes": 65219,
+      "sha256": "e2f72f97788c86423ea76f80f6660cd5bd72ba7ee9238f49461a06b98d2ddc24",
+      "role": "mr2.payload.full-weapon-funds-observations.log",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7f6fc4baba6b6e47e8b52dda0dcee43058c70fd",
+      "size_bytes": 29176,
+      "sha256": "b09c5d4b0c9c3c6cc2e8a865ece9b19b87582037512a5327e19a238d5b8e262a",
+      "role": "mr2.payload.inspection.json",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fba3ba625e6955767780991072a4792dbbde1f31",
+      "size_bytes": 167,
+      "sha256": "565532f63ccd69ef8206bcc888a707e829d152576792ef09d79c890fee90355a",
+      "role": "mr2.payload.source.json",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2c6d9291221b38ac97b46ce1e6d67b415bf0d76",
+      "size_bytes": 449,
+      "sha256": "89dd77aa282f52c4e617ccfdbd48922585575dffc584503960b5670477293d4f",
+      "role": "Original compressed export transport",
+      "identity_verification": "Binary creation SHA plus complete base64-text readback and strict re-decode/rehash. No direct binary Git readback.",
+      "base64_copy_blob": "3cf457b4cfc63e76cde2efcc2a784cfd8939ac9a"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-coarse-survey-cost.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cf457b4cfc63e76cde2efcc2a784cfd8939ac9a",
+      "size_bytes": 600,
+      "sha256": "7f1e979f5a1714b441417e81fba4e6f46a763436b8dd6c7e8f39e72718ffaeb9",
+      "role": "mr2.base64.original-full-coarse-survey-cost.json.gz",
+      "identity_verification": "Complete base64 text saved/read back exactly; strict decode matches compressed-byte identity."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a66adf08b82c945dda08c7f4d7ff21a813306b4",
+      "size_bytes": 2096,
+      "sha256": "ed38fd6aed6ca9cf39b8ae787857a1103701b68c1152a77603bda943bd98145a",
+      "role": "Original compressed export transport",
+      "identity_verification": "Binary creation SHA plus complete base64-text readback and strict re-decode/rehash. No direct binary Git readback.",
+      "base64_copy_blob": "f618beebbb26da7cfeec66d342c244a8a18e047e"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-cold_signal-async-readiness.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f618beebbb26da7cfeec66d342c244a8a18e047e",
+      "size_bytes": 2796,
+      "sha256": "f44cff410a762f77c37efd0375886a49ce74dd70d379c9a70fd75ac0f644ec28",
+      "role": "mr2.base64.original-full-cold_signal-async-readiness.json.gz",
+      "identity_verification": "Complete base64 text saved/read back exactly; strict decode matches compressed-byte identity."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38b8520f5b88f0aae024f7e8a4345ca8808edd0f",
+      "size_bytes": 2961,
+      "sha256": "2b51cd422e8de3913008d0996bd4debeaa7a86bbc867e39a8a59fb2b9475fc17",
+      "role": "Original compressed export transport",
+      "identity_verification": "Binary creation SHA plus complete base64-text readback and strict re-decode/rehash. No direct binary Git readback.",
+      "base64_copy_blob": "84aca03c3578c94cdd33d0620ff1b575de8b9a12"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-async-readiness.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84aca03c3578c94cdd33d0620ff1b575de8b9a12",
+      "size_bytes": 3948,
+      "sha256": "d51c3d45f98e939805e6f31d0ce8d3b80da2a1e5d447bdf514e7eb70e36f1514",
+      "role": "mr2.base64.original-full-landmark-async-readiness.json.gz",
+      "identity_verification": "Complete base64 text saved/read back exactly; strict decode matches compressed-byte identity."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1002b00176fca0b2e08da117cab63331c560fe4f",
+      "size_bytes": 5013,
+      "sha256": "587ef87bd5384ab5d00d5dbdfac5ed4cb68a2be4791672424cef92d8d791bde6",
+      "role": "Original compressed export transport",
+      "identity_verification": "Binary creation SHA plus complete base64-text readback and strict re-decode/rehash. No direct binary Git readback.",
+      "base64_copy_blob": "2c0abf4e084f1c9c1410f38843d7f6ea559a9149"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-landmark-failure-observation.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c0abf4e084f1c9c1410f38843d7f6ea559a9149",
+      "size_bytes": 6684,
+      "sha256": "07493510e25038c4e4f95834b74f286ec17bea3881f26ff2c82d84d213939aff",
+      "role": "mr2.base64.original-full-landmark-failure-observation.json.gz",
+      "identity_verification": "Complete base64 text saved/read back exactly; strict decode matches compressed-byte identity."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c90abf81a31dda67a559e491de4793a7a7377b6",
+      "size_bytes": 27648,
+      "sha256": "5144968543426f3a5ce4a656672526cb6e84c353b1511563f64bbc5617cca049",
+      "role": "Original compressed export transport",
+      "identity_verification": "Binary creation SHA plus complete base64-text readback and strict re-decode/rehash. No direct binary Git readback.",
+      "base64_copy_blob": "56e1aaa7bed2600f49a5ca4f5422f095adce0897"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-native.xml.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56e1aaa7bed2600f49a5ca4f5422f095adce0897",
+      "size_bytes": 36864,
+      "sha256": "397cba65f3972e7ef1cf7a8fb82b0fe501a77374a2eced4d0af461852ecd83df",
+      "role": "mr2.base64.original-full-native.xml.gz",
+      "identity_verification": "Complete base64 text saved/read back exactly; strict decode matches compressed-byte identity."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd803d05a84e8492cf6eedffb83d6cba67ec6f07",
+      "size_bytes": 230,
+      "sha256": "7cae526355fc8446f8d8731ba24e613eaa651ee6efcfb2fd45733d7f974a2c27",
+      "role": "Original compressed export transport",
+      "identity_verification": "Binary creation SHA plus complete base64-text readback and strict re-decode/rehash. No direct binary Git readback.",
+      "base64_copy_blob": "213b02172fcad00332e138439083b4e1f3b226cf"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-terrain-cost.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "213b02172fcad00332e138439083b4e1f3b226cf",
+      "size_bytes": 308,
+      "sha256": "5d1b70d38f4183e129661a588ce057797427ea785f345892bd2406277e7d5120",
+      "role": "mr2.base64.original-full-terrain-cost.json.gz",
+      "identity_verification": "Complete base64 text saved/read back exactly; strict decode matches compressed-byte identity."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bb9e4b639a680550de8513fc20cda6544867536",
+      "size_bytes": 1974,
+      "sha256": "ddfb554928f081c6aec76f127f60be25f1b8b4b359f8689c7bc6cc4b870a8df0",
+      "role": "Original compressed export transport",
+      "identity_verification": "Binary creation SHA plus complete base64-text readback and strict re-decode/rehash. No direct binary Git readback.",
+      "base64_copy_blob": "afa5bcbb44c4abe0d3dfb71ca495699723a21b89"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-full-weapon-funds-observations.log.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afa5bcbb44c4abe0d3dfb71ca495699723a21b89",
+      "size_bytes": 2632,
+      "sha256": "d2845f3afb546607e3e4d024244e56df284450ef7f28a8aee9153ef975b850b5",
+      "role": "mr2.base64.original-full-weapon-funds-observations.log.gz",
+      "identity_verification": "Complete base64 text saved/read back exactly; strict decode matches compressed-byte identity."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d62cb69f3aea1dcd6b88cc83a011a88bed5e09d4",
+      "size_bytes": 153,
+      "sha256": "a9f2b8c769d65c2473087c6dc0045445883fab7f76c7b48949db28e3455ca2b2",
+      "role": "Original compressed export transport",
+      "identity_verification": "Binary creation SHA plus complete base64-text readback and strict re-decode/rehash. No direct binary Git readback.",
+      "base64_copy_blob": "9a0fbdee6cbab0919d49d460a4bd73c0a5bf7ce6"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-source.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a0fbdee6cbab0919d49d460a4bd73c0a5bf7ce6",
+      "size_bytes": 204,
+      "sha256": "fbffc510bccc5349383c8b74d7b2eae03ece64b4915252b47fd771740da238ba",
+      "role": "mr2.base64.original-source.json.gz",
+      "identity_verification": "Complete base64 text saved/read back exactly; strict decode matches compressed-byte identity."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e8e1998449b222d04b61dfa1d2b696b95c9a7f7",
+      "size_bytes": 409,
+      "sha256": "d8bfae69b31783d8060dc07ebfe496aa6bee93b2670c00beb66de9336fa00c61",
+      "role": "Original compressed export transport",
+      "identity_verification": "Binary creation SHA plus complete base64-text readback and strict re-decode/rehash. No direct binary Git readback.",
+      "base64_copy_blob": "3a28382f7db871ec308298e2f0809f9d1e3d40a5"
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/transport/original-weapon-funds-retention.json.gz.base64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a28382f7db871ec308298e2f0809f9d1e3d40a5",
+      "size_bytes": 548,
+      "sha256": "1b23ac9a9825654fe04634042d5ad14359721cd3e03fb6b721598225c3f3a036",
+      "role": "mr2.base64.original-weapon-funds-retention.json.gz",
+      "identity_verification": "Complete base64 text saved/read back exactly; strict decode matches compressed-byte identity."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/modern529b-originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d8640dcdee7b909e419344dd6cb04101ffbda5f",
+      "size_bytes": 1305,
+      "sha256": "69a64d268e040e7ff04c57c197e7c45742b7039424d4d8801bebf68591415bfb",
+      "role": "mr2.payload.weapon-funds-retention.json",
+      "identity_verification": "Complete original or hosted inspection UTF-8 saved and full Git readback before analysis."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/absence_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfe1c91ff8ea50624b57d0207010bc98f35dd4d1",
+      "size_bytes": 681,
+      "sha256": "6208f386c28867e6d1433d7b61cc42b5555f5b4f9844e2143227048232ae36a2",
+      "role": "mr2.absence_receipt",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e4df45054158098509842b7ce3e89e45f5b590c",
+      "size_bytes": 531,
+      "sha256": "b48a7d068ba07e169b29c5cbc6afc4a65ce87ccccdd020c97785df969c589baa",
+      "role": "mr2.artifact_consumed",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/artifact_metadata_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81e594db7bc298daf7345268c81272cc05c9bba1",
+      "size_bytes": 1353,
+      "sha256": "09b473e799c0ae24ec6ee90620404428474f6991b8335bc64d14dfd56694e3a4",
+      "role": "mr2.artifact_metadata_binding",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/composition_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1509d9ecba3fa7246fe00429bec76c90f842b636",
+      "size_bytes": 13308,
+      "sha256": "9c24d577ee47d3d582b5483e0d7993e3b5aa5001a233af9efda6ed682697023f",
+      "role": "mr2.composition_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db7bf6e08909b5feffb82c7fdfafdd426b5167cf",
+      "size_bytes": 9422,
+      "sha256": "0c6ef9f95eeb4f7391625f3fe13c6d4f3783eaba68819c37138e1910b7bb14ba",
+      "role": "mr2.concrete_peer_checker",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebab10010758e502cd99547d025cf26689a89d94",
+      "size_bytes": 17711,
+      "sha256": "716ac8e805f5a4aa890950ece0feb8111ec7336532fd92e44faf5650091982d9",
+      "role": "mr2.concrete_peer_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/concrete_peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51f3d5e8352cdfc9857aba6165cf7996bc033d18",
+      "size_bytes": 5038,
+      "sha256": "6b41d43fbf5fe5173ae343a03a3672db52467550c4816dca50ecc8562e6eebf8",
+      "role": "mr2.concrete_peer",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/decoder_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d7738b883cffcdd84dcfcd989fc7bc14a6cfc7f",
+      "size_bytes": 5264,
+      "sha256": "97da1c047121c82f304cb3907caa8ff0a2026b6de91fb243cecd269365c8dffd",
+      "role": "mr2.decoder_binding",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/filled_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eec2fc4bfccc146679995e429605ef7ac40e1eff",
+      "size_bytes": 4621,
+      "sha256": "52a45a1b7dd592872238d244d47e8138a6804070492d5afff2901d4dc56ecb28",
+      "role": "mr2.filled_contract",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_evidence_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec68a443dfb5c92bee6ad1c8343a23ad96bbcf33",
+      "size_bytes": 12479,
+      "sha256": "4be109f9d57544bb5dc2b09151b75bf259b52d572609eb8422c8328324c3de88",
+      "role": "mr2.final_evidence_map",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8840e878e20482b092ebd7aa8c61e806e6e085ac",
+      "size_bytes": 6469,
+      "sha256": "c7336c304986e7a2132429f50b68c70dbe6166c85b3c944728bd3575068daf7c",
+      "role": "mr2.final_handoff",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/final_pending_contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3798636a181d231e0b077c1a9f51a3036bf5055",
+      "size_bytes": 7321,
+      "sha256": "f9eb2fa58e9ba3ef7694a227fce4983f52917361f31b804ab12c3ea2d88c72f4",
+      "role": "mr2.final_pending_contract",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/fresh_original_metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc37f1fe9382c400728fc9284055ae5e81bacb27",
+      "size_bytes": 19912,
+      "sha256": "491451b6e047a66023d3d355a75c27bd0801d0a28c08ca3e0b989f8aff6ce9c5",
+      "role": "mr2.fresh_original_metadata",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/full_plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62fd6992a4b8d7417260f40a8269839568ff7b21",
+      "size_bytes": 3285800,
+      "sha256": "88e42b9f7830fa3b225eeb25658e94bca3c72f7bb46e74a9251bda560f31e873",
+      "role": "mr2.full_plan",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/independent_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffb6733c19d35e774ddfd93f07ef3ff8b77fecec",
+      "size_bytes": 1570,
+      "sha256": "c61ef27379b5dc9833e291c3b9b6ff27f5d5db40622434f3ec71560935a9782f",
+      "role": "mr2.independent_map",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c1ac34041a61061fdbc99d4caefa7def9b58ff4",
+      "size_bytes": 1195,
+      "sha256": "395b2da1fbd984d1ab8d07ff6f46cc4c7ef73106b614d0ba91956fb11f5f7a5c",
+      "role": "mr2.launch_intent",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/launch_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73c7071feaca3ffde32336de8482555e1ac3b066",
+      "size_bytes": 1978,
+      "sha256": "0aab5fab403ca0a1fb462f07cdc76fb921a04762c9fc0664b8b4f61aad1e596c",
+      "role": "mr2.launch_readback",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_consumed.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b9d6cdefc7f0022bba9e3a6b84ca6b9a59b5cb2",
+      "size_bytes": 308,
+      "sha256": "0842ae45bc06490127ff82b20608b0ac871c04a9c4e320281e855780e7b2e35c",
+      "role": "mr2.log_consumed",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/log_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6e2f0abc739190737a2bc5f70e0c695548883b4",
+      "size_bytes": 851,
+      "sha256": "58deef1ffe85a3728315c0d3cb2da6f945ac919ea6ba74a70de56b04a0ebc793",
+      "role": "mr2.log_intent",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_custody.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46daad00106dfedb9eefa41f326b873edf266acc",
+      "size_bytes": 780,
+      "sha256": "3c0b98d86c7f5266f045a80624fd3b39913d014e029171f19d2d213c6393eefe",
+      "role": "mr2.original_custody",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/original_log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b963d696425e5f4b1ef24cd936d342ac86086b0",
+      "size_bytes": 188784,
+      "sha256": "d03f0d86259e541380d45afbe9fc2310f23d6649444697ea4a4afb2707d88ae2",
+      "role": "mr2.original_log",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_fill.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af304dc4294ea460dd6fadc799b23825fa3c3b4c",
+      "size_bytes": 2441,
+      "sha256": "8aebeb1540a7c686ca8a57be3767e8f083a05ddadb1d3095ae32db1f5cc8067f",
+      "role": "mr2.ready_fill",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93676a320ac6c84eb4b840358b5a8ec60a7bcaf1",
+      "size_bytes": 3118,
+      "sha256": "8b6605896a2ee60b86ef546ad5d5bb238a7d291a826a953740f4b80069fd7f23",
+      "role": "mr2.ready_spec",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/ready_workflow.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eab2e32f88d2a575e98bd142d932c61e38eb802d",
+      "size_bytes": 38715,
+      "sha256": "cd7307ea5e62be2f2916f155edf784cf90bef1ac3f109c6fec94b8aff5073ca1",
+      "role": "mr2.ready_workflow",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/recovery.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1604ad9330453fe2867b932164d65f386c04c5e",
+      "size_bytes": 17045,
+      "sha256": "c3f4792d4a498c7caf3ec044d27439b63895901705126254d8af455918e5f3bf",
+      "role": "mr2.recovery",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/registration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5c92a950621b14a85509c2c5594c368e4df95e9",
+      "size_bytes": 16216,
+      "sha256": "15057a76ff6efd7109739e812d3a7cfe97b29807093bbaa90cd0f19c99a0a137",
+      "role": "mr2.registration",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_actual_source_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7d0a54e436f339ba3a126de19d1df7dc3faa1ad",
+      "size_bytes": 10600,
+      "sha256": "53bd6fd13cf1614a893e992a5b9395a69843e9f03fc0bfb6d758aadeaa9d75cd",
+      "role": "mr2.root_actual_source_binding",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_outcome.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6211d0c753ab8cffe62c8fffc67bc1a5254fea77",
+      "size_bytes": 5819,
+      "sha256": "121d2579f53f88abc8ca2eba90a61a6faba670056c7173cb2a6709204aa0cfa9",
+      "role": "mr2.root_outcome",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_source_review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f4ea357472e7020fd4d3273bb50a839df7e4cd9",
+      "size_bytes": 3120,
+      "sha256": "4aae2a6e2824059f948989bf116aa07a7c594163a787029f49a2961f87b6ce47",
+      "role": "mr2.root_source_review",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_static_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2378887c19e106a8814912d8e4fde665544898c",
+      "size_bytes": 66857,
+      "sha256": "5c39e3c879e6c541b83d30252909ed5d33d6d7d3d0f4fd9ece4371d4d162b005",
+      "role": "mr2.root_static_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/root_tree_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96ef2ce84a5fab5bd9e84ee2f2d264a2c18cd2c7",
+      "size_bytes": 1672,
+      "sha256": "10150c3e34059f438c36387667ffec12f9a27dbc2d28c7120745ffa3a2b6a458",
+      "role": "mr2.root_tree_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal_tree_binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d7af611c807afea5b68054b20e900033975b93e",
+      "size_bytes": 700,
+      "sha256": "7772d1e0af1b99411b68bdb6929b77d43e2a6948c5a278a51d2b592cd015922c",
+      "role": "mr2.terminal_tree_binding",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/mr2/terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67f9dc9e3e1f6164bea8719f6c927afa498801c4",
+      "size_bytes": 17255,
+      "sha256": "db11a6160998a37d6bb5530a10dd621920166adc57c3bd4e4ebf1df522cb8a1e",
+      "role": "mr2.terminal",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_guard.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bd0074dee492c0b95f5f98aab49c0882bf8b438",
+      "size_bytes": 965,
+      "sha256": "d44b576f11eb3fd132dd210bc83887e9c3b21dfd675fc43611c809db338ecce1",
+      "role": "p6.original_log_classification_guard",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/original_log_classification_proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bf22c3ea1701a2218adcfc310250a85e696b834",
+      "size_bytes": 4519,
+      "sha256": "141d80c0fdf62f203c1db6e7c095b88c61af7437852a9229fa2b7d2197848169",
+      "role": "p6.original_log_classification_proof",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_body.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "314e2fb096bf54cb6c75e6ec2f7c5e549b2a045a",
+      "size_bytes": 20700,
+      "sha256": "35b73148bc2f7523d84dc94989af34a9809089fa1b226497e5485b44ec3b121b",
+      "role": "p6.pr_progress12_body",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_intent.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7756bc0468ea3c1d79e7573df7d20b1d353b1bce",
+      "size_bytes": 995,
+      "sha256": "272bf52a8949f15f8f9ae751fe127801478b42a4642904bce04708a3298200fb",
+      "role": "p6.pr_progress12_intent",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/p6/pr_progress12_readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3999088bb2a07cff886e3a8ae14cae7c96b77e03",
+      "size_bytes": 926,
+      "sha256": "04a459a228d1f6052f8373805f548068d638d6a726ba312977c1ace8142eb969",
+      "role": "p6.pr_progress12_readback",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    },
+    {
+      "path": "docs/evidence/phase6-clamp-and-owned-dependency-hosted-outcomes/root/q21/map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28b428042b26682a10c37f5ed1ab2091dd052fb4",
+      "size_bytes": 1301,
+      "sha256": "90446dee43fbe4e2b6b47aae0a12230a86a37eb6607fad315587f4f165f7b250",
+      "role": "q21.map",
+      "identity_verification": "Complete saved Git UTF-8 body and exact whole root readback."
+    }
+  ],
+  "scope": "Exact durable root preparation/launch/custody/recovery evidence. Historical snapshots and no-acceptance boundaries preserved; binary readback limitations explicit.",
+  "native_acceptance": false
+}

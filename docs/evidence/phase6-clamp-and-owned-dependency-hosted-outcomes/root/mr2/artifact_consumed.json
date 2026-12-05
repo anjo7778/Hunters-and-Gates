@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "original_artifact_budget_consumed_before_hosted_reader_launch",
+  "owner": "/root",
+  "artifact_id": 15919424039,
+  "source_run_id": 47488706602,
+  "source_job_id": 145576254814,
+  "maximum": 1,
+  "budget_consumed_before_ref_launch": true,
+  "physical_acquisition": "Not yet observed; fixed hosted reader alone may request exactly once.",
+  "no_retry_or_alternate_original": true,
+  "launch_intent": "5c1ac34041a61061fdbc99d4caefa7def9b58ff4",
+  "contract": "eec2fc4bfccc146679995e429605ef7ac40e1eff"
+}

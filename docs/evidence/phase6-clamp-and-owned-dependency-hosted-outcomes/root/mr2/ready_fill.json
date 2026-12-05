@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "root_ready_only_modern529b_reader_fill",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "original_artifact_id": 15919424039,
+  "pending_spec": {
+    "size_bytes": 3119,
+    "sha256": "382dc28ff21ff5ae1ce1bb9d1d577bf52c8742eeaa0bb70db99c9b65fe412bcf",
+    "git_blob": "77bc51a96da8a9ab3e2bc8940952653bd0578f70"
+  },
+  "ready_spec": {
+    "size_bytes": 3118,
+    "sha256": "8b6605896a2ee60b86ef546ad5d5bb238a7d291a826a953740f4b80069fd7f23",
+    "git_blob": "93676a320ac6c84eb4b840358b5a8ec60a7bcaf1"
+  },
+  "pending_workflow": {
+    "size_bytes": 38716,
+    "sha256": "80e909761b6c720b8801d2467a6b16f76b8bb07e2bff0aeda0a75793f3812333",
+    "git_blob": "974476edbad506bf5660adfd7ff35b74f14556bc"
+  },
+  "ready_workflow": {
+    "size_bytes": 38715,
+    "sha256": "cd7307ea5e62be2f2916f155edf784cf90bef1ac3f109c6fec94b8aff5073ca1",
+    "git_blob": "eab2e32f88d2a575e98bd142d932c61e38eb802d"
+  },
+  "only_json_leaf_changed": "ready:false -> true in external and embedded fixed spec",
+  "workflow_reverses_to_full_pending_bytes": true,
+  "whole_producer_unchanged": {
+    "size_bytes": 29147,
+    "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+    "git_blob": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+  },
+  "decoder_unchanged": {
+    "size_bytes": 26059,
+    "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+    "git_blob": "e99e735bf318b61d19b876e76715b316e467e796"
+  },
+  "root_source_review": {
+    "size_bytes": 3120,
+    "sha256": "4aae2a6e2824059f948989bf116aa07a7c594163a787029f49a2961f87b6ce47",
+    "git_blob": "9f4ea357472e7020fd4d3273bb50a839df7e4cd9"
+  },
+  "root_static_proof": {
+    "size_bytes": 66857,
+    "sha256": "5c39e3c879e6c541b83d30252909ed5d33d6d7d3d0f4fd9ece4371d4d162b005",
+    "git_blob": "f2378887c19e106a8814912d8e4fde665544898c"
+  },
+  "producer_peer": {
+    "size_bytes": 6186,
+    "sha256": "63ea4ca60c543f963f2ad9918f885ecb42b946b7f59dfd7d7b076fc5ecb0356c",
+    "git_blob": "e69838095da658d2cdf86963b326b3689213de42"
+  },
+  "decoder_peer": {
+    "size_bytes": 4545,
+    "sha256": "3961fad0548d732cb265ea6cc2e6bd33922ac7c702c2ac823d3f822e094f82f5",
+    "git_blob": "49fa7a668483fd1c8d1b5fcd33b4094ce125891f"
+  },
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "concrete_peer": null,
+  "original_budget_allocated": false,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false
+}

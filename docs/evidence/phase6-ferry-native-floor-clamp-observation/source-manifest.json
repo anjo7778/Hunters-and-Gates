@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "kind": "f174_test_only_original_move_and_clamp_observation_candidate",
+  "base_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "base_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "source_map_identity": {
+    "size_bytes": 1018,
+    "sha256": "6e314f0581896bf3a4533a16c0a94c5119676aabeea5bbf4bb163489de7e3326",
+    "git_blob": "aef84574f3cba59efebbf64a0b92155fd7488dbe"
+  },
+  "source_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "base": {
+        "size_bytes": 42965,
+        "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+        "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      },
+      "result": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "base": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      },
+      "result": {
+        "size_bytes": 10289,
+        "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+        "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+      }
+    }
+  ],
+  "actual_base_entries": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "sha": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+      "type": "file",
+      "size": 42965,
+      "ref": "f17427ed6250b529999c92a4d1f3759df0da42cc"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "sha": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+      "type": "file",
+      "size": 8083,
+      "ref": "f17427ed6250b529999c92a4d1f3759df0da42cc"
+    }
+  ],
+  "change_counts": {
+    "replacements": 2,
+    "additions": 0,
+    "deletions": 0,
+    "indexed_spans": 8,
+    "unified_hunks": 6
+  },
+  "property": "huntersgates.ferryProtocolObservation",
+  "new_native_operations": {
+    "whole_move_original_forwards": 1,
+    "clamp_static_sites": 4,
+    "each_clamp_original_forwards": 1,
+    "return_type": "void",
+    "exception_forwarding": "try/finally; original exception is neither caught nor replaced; observer exceptions are separately caught"
+  },
+  "limits": {
+    "new_move_contexts": 2,
+    "per_context_retention": [
+      "first",
+      "latest",
+      "first_actual_empty_clear"
+    ],
+    "clamps_per_move": 4,
+    "floor_values_per_call": 16,
+    "retained_distinct_floor_snapshots_per_move": 1,
+    "offset_values_before_and_after_per_call": 4,
+    "existing_whole_output_bytes": 131072
+  },
+  "source_scope": [
+    "No Transit controller, ordinary input, native guard, support/path geometry, deadline, ticket, actor or native resource change.",
+    "Existing methods remain byte-identical except one snapshot addition, one clear-witness bridge and one retained-map cleanup addition.",
+    "Only currently armed FERRY context with matching attached native vehicle/car enters the new move scope; legacy historical-context behavior is unchanged.",
+    "The first retained floor prefix is reused only when actual supplied value snapshots compare equal. A changed retained prefix after that is explicitly omitted; this is not equality of an unretained suffix.",
+    "No new native containment, clamp, bestPosition, model, world, authority, timer, callback or future query.",
+    "Public shaded pair accessor declarations and installed private clamp body/resource equivalence are not contained in selected bytecode. Hosted compile/Mixin application and actual operand types remain pending."
+  ],
+  "evidence": {
+    "actual_episode_analysis": "23b49837b0f5b24c8afd8dbd3a1b83a3b78553ca",
+    "actual_episode_map": "24494607759eff499c42c02e9e1d95c8634c8c79",
+    "installed_selected_bytecode": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5",
+    "installed_binding": "a997bff08227a2f61d37b54ad8710eca0ba5a935",
+    "supporting_upstream_full_sources": "017dcb4cf103a5c989505bc1a1c03abe95860e0f",
+    "native_prebinding": "e93a3257e4c0266a181b5423c69ec0841b26d69f",
+    "root_wrapper": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+  },
+  "runtime_claims": {
+    "compiled": false,
+    "mixin_applied": false,
+    "native_executed": false,
+    "accepted": false
+  }
+}

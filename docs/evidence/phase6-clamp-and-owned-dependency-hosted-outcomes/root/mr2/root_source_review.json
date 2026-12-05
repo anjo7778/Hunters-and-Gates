@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "root_modern529b_original_artifact_reader_source_review",
+  "reviewer": "/root",
+  "status": "clear_with_producer_peer_and_concrete_launch_gates_pending",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "source_tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+  "source_parent": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "producer": {
+    "size_bytes": 29147,
+    "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+    "git_blob": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+  },
+  "workflow": {
+    "size_bytes": 38716,
+    "sha256": "80e909761b6c720b8801d2467a6b16f76b8bb07e2bff0aeda0a75793f3812333",
+    "git_blob": "974476edbad506bf5660adfd7ff35b74f14556bc"
+  },
+  "spec": {
+    "size_bytes": 3119,
+    "sha256": "382dc28ff21ff5ae1ce1bb9d1d577bf52c8742eeaa0bb70db99c9b65fe412bcf",
+    "git_blob": "77bc51a96da8a9ab3e2bc8940952653bd0578f70"
+  },
+  "decoder": {
+    "size_bytes": 26059,
+    "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+    "git_blob": "e99e735bf318b61d19b876e76715b316e467e796"
+  },
+  "checker": {
+    "size_bytes": 15226,
+    "sha256": "692b91ae756f18a846a5ee127ecafc71415e12ce14cec775e1745782c527ac88",
+    "git_blob": "e931a271b258510f5a4346d8203162f5846e5aaf"
+  },
+  "root_reproduction": {
+    "size_bytes": 66857,
+    "sha256": "5c39e3c879e6c541b83d30252909ed5d33d6d7d3d0f4fd9ece4371d4d162b005",
+    "git_blob": "f2378887c19e106a8814912d8e4fde665544898c"
+  },
+  "decoder_peer": {
+    "size_bytes": 4545,
+    "sha256": "3961fad0548d732cb265ea6cc2e6bd33922ac7c702c2ac823d3f822e094f82f5",
+    "git_blob": "49fa7a668483fd1c8d1b5fcd33b4094ce125891f"
+  },
+  "verified": [
+    "All1352 source checks reproduced;14 indexed spans and19 unified hunks reverse/reconstruct the complete four artifacts.",
+    "Fifteen shared complete Python functions and NoRedirect remain exact. Main executable logic is exact after reversing two truthful source-scope sentences.",
+    "Entire18456B SELECTED-through-footer decoder suffix and15 functions are byte-identical; only comment/FIXED_SPEC/CANONICAL changed.",
+    "Nineteen full canonical source bodies hash to the fixed529b source map and workflow identities; complete source tree to be independently verified in helper composition.",
+    "Sixteen original selectors, complete XML, original absence semantics, strict UTF8/base64/gzip/header/member accounting and every byte/entry/retention limit unchanged.",
+    "Original native log permanently unavailable:114B saved response is Transport-closed tool error, correction736163 authoritative, incorrectd19b receipt explicitly superseded. No log re-acquisition path."
+  ],
+  "launch_scope": "Root owns ready-only fill, exact parent/candidate tree proof and independent concrete peer, fresh artifact/run/job metadata, consumed-before-launch original ZIP budget, fresh absent ref and one helper original log. No budget consumed by preparation.",
+  "original_artifact_id": 15919424039,
+  "ready": false,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "native_execution": false,
+  "native_acceptance": false
+}

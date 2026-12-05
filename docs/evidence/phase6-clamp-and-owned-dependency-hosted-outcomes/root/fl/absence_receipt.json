@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+  "observed_at_utc": "2026-12-05 07:21:20 UTC",
+  "absence_response": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "expected_absent": true,
+  "atomic_creation_sha": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "launch_intent": "764f03cece1507ac9560ee5477399c1144463661"
+}

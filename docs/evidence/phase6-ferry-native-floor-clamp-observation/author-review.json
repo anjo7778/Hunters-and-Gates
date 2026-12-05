@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "kind": "f174_passive_native_clamp_author_review",
+  "author": "/root/phase6_ci_audit",
+  "source_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "source_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "source_map": {
+    "size_bytes": 1018,
+    "sha256": "6e314f0581896bf3a4533a16c0a94c5119676aabeea5bbf4bb163489de7e3326",
+    "git_blob": "aef84574f3cba59efebbf64a0b92155fd7488dbe"
+  },
+  "manifest": {
+    "size_bytes": 4615,
+    "sha256": "bb62498888de92edfe14e39a53783ba994c163f1ce3e83ece7dd0f1ca545ba49",
+    "git_blob": "3b53b0d358f0a14675678f4722cedcd93794edce"
+  },
+  "source_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "base": {
+        "size_bytes": 42965,
+        "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+        "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c"
+      },
+      "result": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "base": {
+        "size_bytes": 8083,
+        "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+        "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db"
+      },
+      "result": {
+        "size_bytes": 10289,
+        "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+        "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+      }
+    }
+  ],
+  "indexed_derivation": {
+    "size_bytes": 23183,
+    "sha256": "a5a1891b89ecd6f591cab37f65777df5f77b4cfe6b08e8132b39d50c12b118a0",
+    "git_blob": "52e544cb7f971438b3c9b3fd4acd4a03cd598114"
+  },
+  "unified_patch": {
+    "size_bytes": 23264,
+    "sha256": "0fc1e60f3caa0144bb3b005ec1f50234fe4b3ee5ad5ae9177bdb8f546184f903",
+    "git_blob": "73f6f9be89bd37d67a91d7ca24ebeb5cc6b1f336"
+  },
+  "checker": {
+    "size_bytes": 16427,
+    "sha256": "c3ff44e79df41bdf427aad0db0c587b4fa2af512deb7fc0255e481faffff48e5",
+    "git_blob": "eb3bc3d0ddadc3ac709c73d27d616ab103d0174c"
+  },
+  "proof": {
+    "size_bytes": 64977,
+    "sha256": "411eced101365715077f0c97a9f5b7e2d0a47460e4e7b75198032a011797c7e0",
+    "git_blob": "fcdc9469f9d68e004ebba7a4ffa49d2ee976c347"
+  },
+  "api": {
+    "size_bytes": 43954,
+    "sha256": "8aea68de241eaf77508b0a6f0cca1f94fe24d278843363efa732acff931c9795",
+    "git_blob": "644d725b8d78ff542fb7b9fad47a87fe8344e174"
+  },
+  "complete_output_projection": {
+    "size_bytes": 120291,
+    "sha256": "ac2629df10eb6e236b72054535b34114dcccd1f19f7fd99b05674396c40d0e1f",
+    "git_blob": "682d479165de83a05df5e95e5f17f8f49c187859"
+  },
+  "projection_receipt": {
+    "size_bytes": 2049,
+    "sha256": "3fdda0f36283070cdb85df0d9a1dc71ff4b6186e0f236a98d940e28c9ad250ec",
+    "git_blob": "772624d05dba4c136f8b4e252ccf6c5dadc76c7c"
+  },
+  "rationale": {
+    "size_bytes": 5053,
+    "sha256": "b334f5a8e36f8932e485c10de9e521645e93e7761e2a49d827cd1529ba919748",
+    "git_blob": "5791c2498b0021673ccd20a4fcdf67ee77f1939f"
+  },
+  "author_outcome": "Static source package complete; runtime and concrete composition remain separate root-owned gates.",
+  "exact_preservation": {
+    "indexed_spans": 8,
+    "unified_hunks": 6,
+    "protected_definitions": 48,
+    "pure_text_hash_checks": 608,
+    "original_move_forwards": 1,
+    "clamp_sites": 4,
+    "each_original_clamp_forwards": 1,
+    "only_old_method_bridges": [
+      "addFerryStartSnapshot: add new retained-values snapshot",
+      "nativeClear: mark same original vehicle/current move actual clear site",
+      "finishAndSnapshot: clear new scalar-only retained map"
+    ],
+    "unchanged": [
+      "all remaining original helper/mixin methods",
+      "controller/source9c032",
+      "native guard and boarding rules",
+      "geometry/support/path/input",
+      "clock/deadline/pause/route/ticket/actor/custody",
+      "existing output caps/refusal",
+      "existing configuration/plugin/property gates"
+    ]
+  },
+  "metadata_revision": {
+    "superseded_manifest": "2dce23db7dfce57f6e603d2709c508a2712a01e4",
+    "final_manifest": "3b53b0d358f0a14675678f4722cedcd93794edce",
+    "change": "Corrected one accidental extra digit in root-wrapper hash only; all executable sources, map, indexed derivation and patch unchanged."
+  },
+  "upstream_custody": {
+    "original_whole_bundle": "017dcb4cf103a5c989505bc1a1c03abe95860e0f",
+    "standalone_riding_source": {
+      "size_bytes": 20941,
+      "sha256": "f128d2535050f801d7aca84c892d1633148ed35663488665ee565cb37d9adbd1",
+      "git_blob": "14e4e5f1a7cdc69b7c094ac0a30cde84576356e3"
+    },
+    "scope": "The standalone source blob was saved additively after the complete upstream bundle. It has the same full-body hash, but no installed private-method/resource equivalence is asserted."
+  },
+  "interpretation_limits": [
+    "Complete F174 report establishes first actual local match then empty-clamp clear before later server rejection; it does not expose the prior missing movement operands.",
+    "Snapshot scope is current armed context at original move entry, not independent current-visit native authority. Exact timestamps/context link to separately retained controller records.",
+    "Copied finite scalar tuple strings preserve Double.toString values; nonfinite markers and unsupported types are explicit. Prefix comparison is representation equality only.",
+    "Bounds retain two contexts and first/latest/first actual empty-clear values, four clamp details, one distinct sixteen-value floor prefix and four before/after result values. Intermediate calls and later changed/unretained prefixes are omitted explicitly.",
+    "The complete typed-ASCII projection includes all original F174 fields but does not prove universal Gson/Unicode/arbitrary-old-record fit. The original131072-byte refusal remains authoritative.",
+    "Hosted compile/application/actual observed pair types and outcome remain unproved. Observation overhead remains unmeasured. No native work, original request or ref action was performed."
+  ]
+}

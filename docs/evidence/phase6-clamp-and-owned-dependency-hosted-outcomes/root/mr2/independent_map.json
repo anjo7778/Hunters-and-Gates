@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "independent_modern529b_actual_episode_evidence_map",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "source_run": 47488706602,
+  "source_job": 145576254814,
+  "recovery": "f1604ad9330453fe2867b932164d65f386c04c5e",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-actual-independent/analysis.md",
+      "size_bytes": 11797,
+      "sha256": "07a4cc11c8d02863b755d9f96572547dfd5e453344f255164274abfcd957170a",
+      "git_blob": "405150a7e8aa7d084e5ce6dc5c7de0d3b844a845"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-actual-independent/literal-and-source-spans.json",
+      "size_bytes": 220886,
+      "sha256": "008405f6ed68709c02d5d5752e7f39494929d33bf2a0e7bd03d5f5e0f9a2b2e9",
+      "git_blob": "23d698a868e93749ef41d80215ee09bee785eec0"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-actual-independent/proof.json",
+      "size_bytes": 26088,
+      "sha256": "cc73d8bd94f6a1b4c3d69669dc70a9bf11afd6db635be26f0cb60101776b4728",
+      "git_blob": "8a35f0d0b519b172b28e7d93aab62fc9edcc9c2f"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-actual-independent/checker.js",
+      "size_bytes": 20795,
+      "sha256": "f8fa6d58dcc026695d85857af428b03761de1e4ffb3b2d9a02ef8891abfcbd3d",
+      "git_blob": "efa6ab11ae07861baca453c37272a43669abc8ab"
+    }
+  ],
+  "acceptance": false,
+  "scope": "Complete saved original interpretation and exact source proof only; no source edits, original endpoints or native execution."
+}

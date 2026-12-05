@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "f174_passive_native_clamp_source_map",
+  "base_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "base_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "elements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82befc2dcc658bed7f300a4f5a72642295687cb1",
+      "base_sha": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+      "size_bytes": 59216,
+      "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87b2b8dc610abf87df364d934b1272f2353c27ba",
+      "base_sha": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+      "size_bytes": 10289,
+      "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976"
+    }
+  ]
+}

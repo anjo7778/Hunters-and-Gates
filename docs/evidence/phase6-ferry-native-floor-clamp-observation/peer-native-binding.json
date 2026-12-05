@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "kind": "independent_f174_clamp_exact_source_and_operand_binding",
+  "base_commit": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "base_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "frozen": {
+    "manifest": {
+      "size_bytes": 4615,
+      "sha256": "bb62498888de92edfe14e39a53783ba994c163f1ce3e83ece7dd0f1ca545ba49",
+      "git_blob": "3b53b0d358f0a14675678f4722cedcd93794edce"
+    },
+    "source_map": {
+      "size_bytes": 1018,
+      "sha256": "6e314f0581896bf3a4533a16c0a94c5119676aabeea5bbf4bb163489de7e3326",
+      "git_blob": "aef84574f3cba59efebbf64a0b92155fd7488dbe"
+    },
+    "indexed": {
+      "size_bytes": 23183,
+      "sha256": "a5a1891b89ecd6f591cab37f65777df5f77b4cfe6b08e8132b39d50c12b118a0",
+      "git_blob": "52e544cb7f971438b3c9b3fd4acd4a03cd598114"
+    },
+    "patch": {
+      "size_bytes": 23264,
+      "sha256": "0fc1e60f3caa0144bb3b005ec1f50234fe4b3ee5ad5ae9177bdb8f546184f903",
+      "git_blob": "73f6f9be89bd37d67a91d7ca24ebeb5cc6b1f336"
+    },
+    "checker": {
+      "size_bytes": 19346,
+      "sha256": "702092a1a8349f279eda426b4cc8a19742caa5aa09c80c37f47ab1a531ebf0e2",
+      "git_blob": "1413ea0043bd75a65bf442f7a6c26fc7fc86b2a4"
+    },
+    "proof": {
+      "size_bytes": 20795,
+      "sha256": "9bfb42031e3ebae793ef032d3810d273016a69d92d903479ed0c613542eacfef",
+      "git_blob": "b7de7243ca2833ac15ccd1c811ee352ee5882a97"
+    }
+  },
+  "actual_parent_leaves": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "sha": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+      "type": "file",
+      "size": 42965
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "sha": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+      "type": "file",
+      "size": 8083
+    }
+  ],
+  "candidate_sources": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "identity": {
+        "size_bytes": 59216,
+        "sha256": "90bb857a21ea58824c4323e4d515fe911516c1c1b1d047df9003d040d05e5571",
+        "git_blob": "82befc2dcc658bed7f300a4f5a72642295687cb1"
+      },
+      "selected_complete_definitions": [
+        {
+          "name": "beginMove",
+          "line_start": 323,
+          "line_end": 345,
+          "utf8_start": 20465,
+          "utf8_end": 22061,
+          "identity": {
+            "size_bytes": 1596,
+            "sha256": "402323442f31059d1f45bb76a5c0677a0f2b353b81a0b226149f9ccbaa765773",
+            "git_blob": "bb8789173c2eb0dd8d119de9430eccbacdb54a9b"
+          },
+          "text": "    public static Move beginMove(long elapsed,long vehicle,int car,Object floors,Object pose,\n            long beforeVehicle,long beforeSiding,int beforeCar,long deadline,int cooldown,float shift,\n            double beforeX,double beforeY,double beforeZ){\n        if(!FERRY_ENABLED||closed)return null;\n        Move capture=null;\n        try{\n            Move previous=MOVE.get();\n            if(previous!=null){capture=new Move(previous);MOVE.set(capture);}\n            if(vehicle==0||beforeVehicle!=vehicle||beforeCar!=car)return capture;\n            Context scope=client(vehicle,false);if(scope==null||car!=scope.selectedCar)return capture;\n            synchronized(LOCK){\n                if(closed||scope!=active||session==null||scope.session!=session)return capture;\n                if(capture==null){capture=new Move(null);MOVE.set(capture);}\n                capture.id=++moveCallsCreated;capture.context=scope.id;capture.session=scope.session.id;capture.originalVehicle=vehicle;\n            }\n            capture.began=System.nanoTime();capture.thread=shortText(Thread.currentThread().getName());\n            capture.suppliedFloors=floors;\n            capture.arguments=Map.of(\"elapsed_millis\",Long.toString(elapsed),\"vehicle\",Long.toString(vehicle),\n                    \"car\",car,\"supplied_floor_list_identity\",identity(floors),\"supplied_pose_identity\",identity(pose));\n            capture.before=nativeState(beforeVehicle,beforeSiding,beforeCar,deadline,cooldown,shift,beforeX,beforeY,beforeZ);\n            return capture;\n        }catch(Throwable ignored){error();return capture;}\n    }"
+        },
+        {
+          "name": "identity",
+          "line_start": 347,
+          "line_end": 347,
+          "utf8_start": 22063,
+          "utf8_end": 22188,
+          "identity": {
+            "size_bytes": 125,
+            "sha256": "06d41b6645ffb693be2c97fb8f1284c0c58a77fc0c96d9fabfe0694e208996d7",
+            "git_blob": "378543f5793f9dbb9c3736db7fe2bc3de64f122f"
+          },
+          "text": "    private static String identity(Object value){return value==null?\"null\":Integer.toString(System.identityHashCode(value));}"
+        },
+        {
+          "name": "runtimeType",
+          "line_start": 348,
+          "line_end": 348,
+          "utf8_start": 22189,
+          "utf8_end": 22306,
+          "identity": {
+            "size_bytes": 117,
+            "sha256": "d1c1b591d21d43c808eec22a3a24d650cbc19d519e5150f3cb9757c843ed5777",
+            "git_blob": "ba9fd307615040dcd1474fe72e9cf5015f6349a9"
+          },
+          "text": "    private static String runtimeType(Object value){return value==null?\"null\":shortText(value.getClass().getName());}"
+        },
+        {
+          "name": "scalar",
+          "line_start": 349,
+          "line_end": 349,
+          "utf8_start": 22307,
+          "utf8_end": 22420,
+          "identity": {
+            "size_bytes": 113,
+            "sha256": "8d8227779fae2dc8a07e478778a40650129b3b64fa60bfce6cd82d274f15854e",
+            "git_blob": "2fa44a7ec56379d3f1fe25ffd7fabefbc7e8d030"
+          },
+          "text": "    private static String scalar(double value){return Double.isFinite(value)?Double.toString(value):\"nonfinite\";}"
+        },
+        {
+          "name": "floorOperands",
+          "line_start": 352,
+          "line_end": 366,
+          "utf8_start": 22536,
+          "utf8_end": 23531,
+          "identity": {
+            "size_bytes": 995,
+            "sha256": "1d83d1157e626906876bc1ea8b9cbe6528d73c7dc8e809ff48f5eabeb29cbe5f",
+            "git_blob": "5dbeb3a64d9b59b1a359bad7ef4e4670e437a305"
+          },
+          "text": "    private static Map<String,Object> floorOperands(ObjectArrayList<?> floors){\n        if(floors==null)return Map.of(\"available\",false,\"reason\",\"null_original_list\");\n        int size=floors.size(),retained=Math.min(size,CLAMP_FLOOR_LIMIT);\n        List<String> rows=new ArrayList<>();\n        for(int i=0;i<retained;i++){\n            Object value=floors.get(i);\n            if(value instanceof ObjectBooleanImmutablePair<?> pair){\n                Object left=pair.left();boolean tag=pair.rightBoolean();\n                if(left instanceof AABB box)rows.add(i+\"|\"+tag+\"|\"+scalar(box.minX)+\",\"+scalar(box.minY)+\",\"+scalar(box.minZ)\n                        +\",\"+scalar(box.maxX)+\",\"+scalar(box.maxY)+\",\"+scalar(box.maxZ));\n                else rows.add(i+\"|unsupported_pair_left|\"+tag+\"|\"+runtimeType(left));\n            }else rows.add(i+\"|unsupported_pair_type|\"+runtimeType(value));\n        }\n        return Map.of(\"list_size\",size,\"omitted_count\",size-retained,\"rows\",List.copyOf(rows));\n    }"
+        },
+        {
+          "name": "offsetOperands",
+          "line_start": 369,
+          "line_end": 379,
+          "utf8_start": 23631,
+          "utf8_end": 24374,
+          "identity": {
+            "size_bytes": 743,
+            "sha256": "c3ee2568a5019c4a2edc6586d731e93cbb956f7ce369ca19a524f8a2eb3b65ca",
+            "git_blob": "973864017b98325d5ad66290ec95f45c2887f208"
+          },
+          "text": "    private static Map<String,Object> offsetOperands(ObjectArrayList<?> offsets){\n        if(offsets==null)return Map.of(\"available\",false,\"reason\",\"null_original_list\");\n        int size=offsets.size(),retained=Math.min(size,CLAMP_OFFSET_LIMIT);\n        List<String> rows=new ArrayList<>();int unsupported=0;\n        for(int i=0;i<retained;i++){\n            Object value=offsets.get(i);\n            if(value instanceof Vec3 offset)rows.add(i+\"|\"+scalar(offset.x)+\",\"+scalar(offset.y)+\",\"+scalar(offset.z));\n            else{rows.add(i+\"|unsupported_offset_type|\"+runtimeType(value));unsupported++;}\n        }\n        return Map.of(\"list_size\",size,\"omitted_count\",size-retained,\"unsupported_count\",unsupported,\"rows\",List.copyOf(rows));\n    }"
+        },
+        {
+          "name": "beginClamp",
+          "line_start": 382,
+          "line_end": 407,
+          "utf8_start": 24481,
+          "utf8_end": 26305,
+          "identity": {
+            "size_bytes": 1824,
+            "sha256": "36ceed38312e7da99a555b8a1d9e2d665e7bf70b0ff9fcded9c36f195e4b3748",
+            "git_blob": "b99ca3226da0e7463d1bc8b7ba0fc5c1b09e716d"
+          },
+          "text": "    public static Clamp beginClamp(ObjectArrayList<?> floors,double x,double z,ObjectArrayList<?> offsets,\n            double nativeY){\n        if(!FERRY_ENABLED||closed)return null;\n        try{\n            Move capture=MOVE.get();if(capture==null||capture.context==0)return null;\n            long index=++capture.clampCalls;\n            if(index>CLAMP_CALL_LIMIT){capture.clampDetailsOmitted++;return new Clamp(capture,index,null);}\n            Map<String,Object> values=floorOperands(floors);int floorIndex=capture.floorSnapshots.indexOf(values);\n            if(floorIndex<0&&capture.floorSnapshots.size()<CLAMP_FLOOR_SNAPSHOT_LIMIT){\n                floorIndex=capture.floorSnapshots.size();capture.floorSnapshots.add(values);\n            }\n            if(capture.firstOffsets==null)capture.firstOffsets=offsets;\n            Map<String,Object> row=new LinkedHashMap<>();\n            row.put(\"clamp_call_index\",index);row.put(\"begin_nanos\",Long.toString(System.nanoTime()));\n            row.put(\"original_xz_arguments\",List.of(finite(x),finite(z)));\n            row.put(\"native_y_before\",finite(nativeY));row.put(\"floor_list_is_move_argument\",floors==capture.suppliedFloors);\n            if(floors!=capture.suppliedFloors)row.put(\"different_floor_list_identity\",identity(floors));\n            row.put(\"floor_snapshot_index\",floorIndex);\n            row.put(\"floor_snapshot_omitted\",floorIndex<0);\n            row.put(\"floor_list_size\",floors==null?-1:floors.size());\n            row.put(\"offset_list_is_first\",offsets==capture.firstOffsets);\n            if(offsets!=capture.firstOffsets)row.put(\"different_offset_list_identity\",identity(offsets));\n            row.put(\"offsets_before\",offsetOperands(offsets));\n            return new Clamp(capture,index,row);\n        }catch(Throwable ignored){error();return null;}\n    }"
+        },
+        {
+          "name": "endClamp",
+          "line_start": 410,
+          "line_end": 427,
+          "utf8_start": 26408,
+          "utf8_end": 27519,
+          "identity": {
+            "size_bytes": 1111,
+            "sha256": "70944fd2aa0908e6e2ccc13ac49e0b7b70c97c1c56d9876f1f64087a19b947b3",
+            "git_blob": "8f492af2cdae14b8d7db52e6ba18a0dfecfefcae"
+          },
+          "text": "    public static void endClamp(Clamp call,boolean returned,ObjectArrayList<?> offsets){\n        if(call==null)return;\n        try{\n            Move capture=call.move;\n            if(MOVE.get()!=capture){error();return;}\n            if(closed)return;\n            capture.clampReturns++;if(!returned)capture.clampThrows++;\n            if(call.facts==null)return;\n            call.facts.put(\"returned_normally\",returned);call.facts.put(\"return_nanos\",Long.toString(System.nanoTime()));\n            Map<String,Object> after=offsetOperands(offsets);call.facts.put(\"offsets_after\",after);\n            @SuppressWarnings(\"unchecked\")\n            Map<String,Object> before=(Map<String,Object>)call.facts.get(\"offsets_before\");\n            if(before.get(\"list_size\") instanceof Number b&&after.get(\"list_size\") instanceof Number a)\n                call.facts.put(\"offset_size_delta\",a.intValue()-b.intValue());\n            call.facts.put(\"retained_before_prefix_values_equal\",offsetPrefixComparison(before,after));\n            capture.clamps.add(Map.copyOf(call.facts));\n        }catch(Throwable ignored){error();}\n    }"
+        },
+        {
+          "name": "offsetPrefixComparison",
+          "line_start": 429,
+          "line_end": 435,
+          "utf8_start": 27521,
+          "utf8_end": 28051,
+          "identity": {
+            "size_bytes": 530,
+            "sha256": "61a32a494bd87fa13f9c5373776ceb2c355b29a61c9cff9883afb783a30fd692",
+            "git_blob": "5177aea81dc0299e808318e16a43018dcd273095"
+          },
+          "text": "    private static Object offsetPrefixComparison(Map<String,Object> before,Map<String,Object> after){\n        if(!Integer.valueOf(0).equals(before.get(\"unsupported_count\"))||!Integer.valueOf(0).equals(after.get(\"unsupported_count\")))\n            return \"unsupported_or_unavailable\";\n        if(before.get(\"rows\") instanceof List<?> left&&after.get(\"rows\") instanceof List<?> right)\n            return right.size()<left.size()?\"shorter_retained_prefix\":left.equals(right.subList(0,left.size()));\n        return \"unavailable\";\n    }"
+        },
+        {
+          "name": "moveClear",
+          "line_start": 438,
+          "line_end": 446,
+          "utf8_start": 28154,
+          "utf8_end": 28664,
+          "identity": {
+            "size_bytes": 510,
+            "sha256": "d8ba0a7eb3224143bdc5f7b4b01f09cacf2bb4ad827ae44149ac3cdd7c524b83",
+            "git_blob": "eef0f6832d0557c8305822218e7b26834903c810"
+          },
+          "text": "    private static void moveClear(int site,long originalVehicle){\n        if(!FERRY_ENABLED||closed)return;\n        try{\n            Move capture=MOVE.get();if(capture==null||capture.context==0||capture.originalVehicle!=originalVehicle)return;\n            capture.clearSites|=site==0?1:2;\n            if(capture.clears.size()<2)capture.clears.add(Map.of(\"actual_zero_write_site\",site,\n                    \"observation_nanos\",Long.toString(System.nanoTime())));\n        }catch(Throwable ignored){error();}\n    }"
+        },
+        {
+          "name": "endMove",
+          "line_start": 448,
+          "line_end": 484,
+          "utf8_start": 28666,
+          "utf8_end": 31512,
+          "identity": {
+            "size_bytes": 2846,
+            "sha256": "d97f9b2fcb40b7bb233e016b828aa210b4903911e265493b71ce0722ebf540d0",
+            "git_blob": "4151aaf4d5f56b3de7fa06b735445f8e3b4e93de"
+          },
+          "text": "    public static void endMove(Move capture,boolean returned,long vehicle,long siding,int car,long deadline,\n            int cooldown,float shift,double x,double y,double z){\n        try{\n            if(capture!=null){\n                if(MOVE.get()!=capture){error();MOVE.remove();}\n                else if(capture.previous==null)MOVE.remove();else MOVE.set(capture.previous);\n            }\n            if(capture==null||capture.context==0||closed||capture.arguments.isEmpty()||capture.before.isEmpty())return;\n            Map<String,Object> row=new LinkedHashMap<>();\n            row.put(\"move_call\",capture.id);row.put(\"context\",capture.context);row.put(\"session\",capture.session);\n            row.put(\"begin_nanos\",Long.toString(capture.began));row.put(\"return_nanos\",Long.toString(System.nanoTime()));\n            row.put(\"thread\",capture.thread);row.put(\"returned_normally\",returned);\n            row.put(\"arguments\",capture.arguments);row.put(\"native_before\",capture.before);\n            row.put(\"native_after\",nativeState(vehicle,siding,car,deadline,cooldown,shift,x,y,z));\n            row.put(\"first_offset_list_identity\",identity(capture.firstOffsets));\n            row.put(\"clamp_calls_observed\",capture.clampCalls);row.put(\"clamp_returns_observed\",capture.clampReturns);\n            row.put(\"clamp_exceptional_returns\",capture.clampThrows);row.put(\"clamp_details_omitted\",capture.clampDetailsOmitted);\n            row.put(\"floor_snapshots\",List.copyOf(capture.floorSnapshots));row.put(\"clamps\",List.copyOf(capture.clamps));\n            row.put(\"actual_clear_sites\",List.copyOf(capture.clears));\n            synchronized(LOCK){\n                if(closed||session==null||session.id!=capture.session)return;\n                row.put(\"context_current_at_return\",active!=null&&active.id==capture.context);\n                Map<String,Object> snapshot=Map.copyOf(row);\n                Moves calls=MOVES.get(capture.context);\n                if(calls==null){\n                    if(MOVES.size()==MOVE_CONTEXT_LIMIT){MOVES.remove(MOVES.keySet().iterator().next());moveContextsDropped++;}\n                    calls=new Moves(capture.context,capture.session);MOVES.put(capture.context,calls);\n                }\n                moveReturnsObserved++;calls.returns++;if(!returned)calls.exceptions++;\n                calls.clampCalls+=capture.clampCalls;calls.clampReturns+=capture.clampReturns;calls.clampThrows+=capture.clampThrows;\n                if((capture.clearSites&2)!=0)calls.emptyClears++;\n                if(calls.first.isEmpty())calls.first=snapshot;calls.latest=snapshot;\n                if((capture.clearSites&2)!=0&&calls.firstEmptyClear.isEmpty())calls.firstEmptyClear=snapshot;\n            }\n        }catch(Throwable ignored){error();}\n        finally{if(capture!=null){capture.suppliedFloors=null;capture.firstOffsets=null;}}\n    }"
+        },
+        {
+          "name": "addFerryMoveSnapshot",
+          "line_start": 487,
+          "line_end": 513,
+          "utf8_start": 31621,
+          "utf8_end": 34724,
+          "identity": {
+            "size_bytes": 3103,
+            "sha256": "492f1ff7044dfff218e4be7357972733d3f3d32994077359338cf00d6b713804",
+            "git_blob": "2e53753b26e21abb0ae3e788615a6990ab08a03b"
+          },
+          "text": "    private static void addFerryMoveSnapshot(Map<String,Object> out){\n        if(!FERRY_ENABLED)return;\n        List<Map<String,Object>> rows=new ArrayList<>();\n        for(Moves calls:MOVES.values()){\n            Map<Long,Map<String,Object>> retained=new LinkedHashMap<>();\n            for(var row:List.of(calls.first,calls.latest,calls.firstEmptyClear))\n                if(!row.isEmpty())retained.put(((Number)row.get(\"move_call\")).longValue(),row);\n            Map<String,Object> row=new LinkedHashMap<>();\n            row.put(\"context\",calls.context);row.put(\"session\",calls.session);row.put(\"returns_observed\",calls.returns);\n            row.put(\"exceptional_returns\",calls.exceptions);row.put(\"clamp_calls_observed\",calls.clampCalls);\n            row.put(\"clamp_returns_observed\",calls.clampReturns);row.put(\"clamp_exceptional_returns\",calls.clampThrows);\n            row.put(\"actual_empty_clear_returns\",calls.emptyClears);\n            row.put(\"first_call\",calls.first.get(\"move_call\"));row.put(\"latest_call\",calls.latest.get(\"move_call\"));\n            row.put(\"first_empty_clear_call\",calls.firstEmptyClear.isEmpty()?\"not_observed\":calls.firstEmptyClear.get(\"move_call\"));\n            row.put(\"retained_calls\",List.copyOf(retained.values()));\n            row.put(\"intermediate_call_details_omitted\",calls.returns-retained.size());rows.add(Map.copyOf(row));\n        }\n        out.put(\"local_move_context_limit\",MOVE_CONTEXT_LIMIT);out.put(\"local_move_calls_total\",moveCallsCreated);\n        out.put(\"local_move_returns_observed\",moveReturnsObserved);out.put(\"local_move_contexts_dropped\",moveContextsDropped);\n        out.put(\"local_move_observations\",List.copyOf(rows));out.put(\"clamp_call_limit\",CLAMP_CALL_LIMIT);\n        out.put(\"clamp_floor_limit\",CLAMP_FLOOR_LIMIT);out.put(\"clamp_floor_snapshot_limit\",CLAMP_FLOOR_SNAPSHOT_LIMIT);\n        out.put(\"clamp_offset_limit\",CLAMP_OFFSET_LIMIT);\n        out.put(\"clamp_floor_row_format\",\"index|original_boolean_tag|min_x,min_y,min_z,max_x,max_y,max_z\");\n        out.put(\"clamp_offset_row_format\",\"index|x,y,z\");\n        out.put(\"clamp_scalar_format\",\"Finite doubles use Java Double.toString round-trip text; nonfinite values are explicitly marked. Unsupported rows name their unavailable type; they are not coordinate tuples. Prefix equality compares only retained Vec3 values, not object identity or unretained suffixes.\");\n        out.put(\"local_move_scope\",\"Current armed FERRY actor/vehicle/car and already-attached native fields at original move entry. No independent current-visit/door authority query. Supplied list snapshots are taken at each observed original clamp call, deduplicated by retained values; truncation is explicit. Unsupported pair/offset types stay unclassified. No private bestPosition/containment replay, installed-resource identity or appended-only semantics inferred. First/latest/first actual empty-clear return per retained context; in-flight and omitted calls remain unknown. Context/times correlate with separately retained controller visit records. Whole output can refuse under the original 128 KiB cap.\");\n    }"
+        },
+        {
+          "name": "nativeClear",
+          "line_start": 516,
+          "line_end": 522,
+          "utf8_start": 34822,
+          "utf8_end": 35364,
+          "identity": {
+            "size_bytes": 542,
+            "sha256": "8457861d0a8b29d75b4082930c7db7e64061081515a6fe8afcabb02b839af571",
+            "git_blob": "507afac3ee0f0ba9ddc53c465f76c6bf2f0de0e6"
+          },
+          "text": "    public static void nativeClear(int site,long originalVehicle,long vehicle,long siding,int car,long deadline,\n            int cooldown,float shift,double x,double y,double z){\n        moveClear(site,originalVehicle);\n        String kind=!FERRY_ENABLED?\"native_move_player_clear_after_original_write\":\n                site==0?\"native_move_player_gangway_clear_after_original_write\":\"native_move_player_empty_clamp_clear_after_original_write\";\n        nativeWrite(kind,originalVehicle,vehicle,siding,car,deadline,cooldown,shift,x,y,z);\n    }"
+        },
+        {
+          "name": "finishAndSnapshot",
+          "line_start": 794,
+          "line_end": 837,
+          "utf8_start": 54598,
+          "utf8_end": 59213,
+          "identity": {
+            "size_bytes": 4615,
+            "sha256": "7e2995756ed0d5a04630e7535bd02b85cbc9406042dae7cea7a158c1ba6c783d",
+            "git_blob": "7d573657776935747624daa6f8adefee6be4e371"
+          },
+          "text": "    public static Map<String,Object> finishAndSnapshot(){\n        if(!ENABLED)return Map.of();\n        try{\n            synchronized(LOCK){\n                closed=true;active=null;\n                List<Map<String,Object>> contexts=new ArrayList<>();\n                for(Context context:CONTEXTS){\n                    Map<String,Object> row=new LinkedHashMap<>();row.put(\"id\",context.id);row.put(\"player\",context.player);\n                    row.put(\"session\",context.session.id);row.put(\"actual_client_object_identity\",context.session.clientIdentity);\n                    row.put(\"first_actual_server_object_identity\",context.session.serverIdentity);\n                    row.put(\"ticket\",context.ticket);row.put(\"journey\",context.journey);row.put(\"leg\",context.leg);\n                    row.put(\"selected_vehicle\",Long.toString(context.selectedVehicle));row.put(\"selected_car\",context.selectedCar);\n                    row.put(\"selected_model\",context.model);contexts.add(row);\n                }\n                Map<String,Object> out=new LinkedHashMap<>();out.put(\"schema\",1);\n                out.put(\"kind\",\"bounded_original_rail_protocol_observation_v1\");out.put(\"contexts\",contexts);\n                out.put(\"contexts_total\",contextsCreated);out.put(\"contexts_dropped\",contextsDropped);\n                out.put(\"context_limit\",CONTEXT_LIMIT);out.put(\"calls_total\",callsCreated);\n                out.put(\"sessions_total\",sessionsCreated);out.put(\"different_server_object_calls_omitted\",differentServerActors);\n                out.put(\"server_reference_scope\",\"First actual ServerPlayer argument matching the armed client UUID; subsequent observations require that same object. This is not another authority validation.\");\n                out.put(\"already_zero_native_calls_omitted\",zeroNativeNoops);out.put(\"observation_closed\",true);\n                out.put(\"events_total\",eventsObserved);out.put(\"events_dropped\",eventsDropped);\n                out.put(\"first_limit\",FIRST_LIMIT);out.put(\"last_limit\",LAST_LIMIT);out.put(\"observer_errors\",observerErrors);\n                out.put(\"first_events\",List.copyOf(FIRST));out.put(\"last_events\",List.copyOf(LAST));\n                out.put(\"guide_context_limit\",GUIDE_CONTEXT_LIMIT);out.put(\"guide_contexts_dropped\",guideContextsDropped);\n                out.put(\"guide_first_limit\",GUIDE_FIRST_LIMIT);out.put(\"guide_last_limit\",GUIDE_LAST_LIMIT);\n                out.put(\"guide_plan_node_limit\",GUIDE_PATH_LIMIT);out.put(\"guide_observations\",guideSnapshots());\n                out.put(\"guide_scope\",\"Original returned path and actual guide branches only; compound branch labels do not identify an unrecorded operand. Same-phase/waypoint inputs coalesce. Latest nonnull-body row is retained separately with its own observed time/phase; it is not a new sample at a later bodyless invalidation. No additional support/world/authority query.\");\n                out.put(\"admission_operand_limit\",OPERAND_LIMIT);\n                out.put(\"output_bytes_limit\",OUTPUT_BYTES);\n                out.put(\"scope\",\"Actual original-call sequence only; scheduling, per-segment transport invocation, authority result and exit delivery are distinct. No packet receipt or native admission is inferred from motion or a scheduling return.\");\n                out.put(\"limits\",\"Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.\");\n                addFerryStartSnapshot(out);\n                for(Context context:CONTEXTS){context.session.clientActor=null;context.session.serverActor=null;}\n                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();GUIDES.clear();STARTS.clear();MOVES.clear();\n                byte[] encoded=new GsonBuilder().serializeNulls().setPrettyPrinting().create()\n                        .toJson(Map.of(\"native_rail_protocol_observation\",out)).getBytes(StandardCharsets.UTF_8);\n                if(encoded.length>OUTPUT_BYTES)return Map.of(\"schema\",1,\"kind\",\"bounded_original_rail_protocol_observation_v1\",\n                        \"output_cap_exceeded\",true,\"attempted_bytes\",encoded.length,\"output_bytes_limit\",OUTPUT_BYTES,\n                        \"events_total\",eventsObserved,\"observer_errors\",observerErrors);\n                return out;\n            }\n        }catch(Throwable ignored){error();return Map.of(\"schema\",1,\"observer_snapshot_unavailable\",true);}\n    }"
+        }
+      ]
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "identity": {
+        "size_bytes": 10289,
+        "sha256": "418b0fbe121c97d813d0e0178c60c7598214a37794cd5d17c21e07c6fe53c976",
+        "git_blob": "87b2b8dc610abf87df364d934b1272f2353c27ba"
+      },
+      "selected_complete_definitions": [
+        {
+          "name": "huntersgates$move",
+          "line_start": 60,
+          "line_end": 71,
+          "utf8_start": 3778,
+          "utf8_end": 4749,
+          "identity": {
+            "size_bytes": 971,
+            "sha256": "4f39df8ac4551c2982501034fb75428c23c240154e5acc8cddb39a60ae6ce315",
+            "git_blob": "df6b1205803758e90f06691f9200bd27b369ba8c"
+          },
+          "text": "    private static void huntersgates$move(long elapsed,long vehicle,int car,ObjectArrayList<?> floors,\n            GangwayMovementPositions front,GangwayMovementPositions back,GangwayMovementPositions connection,\n            PositionAndRotation pose,Operation<Void> original){\n        var call=RailPassengerProtocolObservation.beginMove(elapsed,vehicle,car,floors,pose,\n                ridingVehicleId,ridingSidingId,ridingVehicleCarNumber,sendPositionUpdateTime,\n                ridingVehicleCooldown,shiftHoldingTicks,ridingVehicleX,ridingVehicleY,ridingVehicleZ);\n        boolean returned=false;\n        try{original.call(elapsed,vehicle,car,floors,front,back,connection,pose);returned=true;}\n        finally{RailPassengerProtocolObservation.endMove(call,returned,ridingVehicleId,ridingSidingId,\n                ridingVehicleCarNumber,sendPositionUpdateTime,ridingVehicleCooldown,shiftHoldingTicks,\n                ridingVehicleX,ridingVehicleY,ridingVehicleZ);}\n    }"
+        },
+        {
+          "name": "huntersgates$clamp",
+          "line_start": 75,
+          "line_end": 81,
+          "utf8_start": 5271,
+          "utf8_end": 5704,
+          "identity": {
+            "size_bytes": 433,
+            "sha256": "12618b59209ecb345389cbfa188c497cdeb2c7b16225f8b250a8bdc097aee9ca",
+            "git_blob": "e9cd849679a4a1ca64059ed1c9913784ba6ec70f"
+          },
+          "text": "    private static void huntersgates$clamp(ObjectArrayList<?> floors,double x,double z,ObjectArrayList<?> offsets,\n            Operation<Void> original){\n        var call=RailPassengerProtocolObservation.beginClamp(floors,x,z,offsets,ridingVehicleY);\n        boolean returned=false;\n        try{original.call(floors,x,z,offsets);returned=true;}\n        finally{RailPassengerProtocolObservation.endClamp(call,returned,offsets);}\n    }"
+        }
+      ]
+    }
+  ],
+  "installed_selected_bytecode": {
+    "size_bytes": 159786,
+    "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+    "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+  },
+  "installed_bytecode_binding": {
+    "size_bytes": 24752,
+    "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+    "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+  },
+  "preexisting_independent_literal_operand_map": "e93a3257e4c0266a181b5423c69ec0841b26d69f",
+  "pinned_call_facts": {
+    "move_code_sha256": "65722038ea66f52d2bc9e54aaaf5f1e9d7be485a8713c14ec4a61e05e3ea5f26",
+    "move_code_bytes": 1123,
+    "static_clamp_offsets": [
+      740,
+      767,
+      794,
+      821
+    ],
+    "shared_result_list_local": 19,
+    "empty_test_offset": 826,
+    "nonempty_branch_offset": 829,
+    "empty_send_offset": 833,
+    "empty_zero_write_offset": 845,
+    "earlier_gangway_zero_write_offset": 240
+  },
+  "supporting_upstream": {
+    "bundle": {
+      "size_bytes": 225210,
+      "sha256": "22638008ff583936dabab08e8f6b7819d9ee0bf8bf85932d3a90e5762de3185e",
+      "git_blob": "017dcb4cf103a5c989505bc1a1c03abe95860e0f"
+    },
+    "commit": "f05d99efab6f27b3868913438fce2da381e5798f",
+    "installed_equivalence": false,
+    "model_registration_equivalence": false,
+    "files": [
+      {
+        "key": "properties",
+        "identity": {
+          "size_bytes": 749,
+          "sha256": "25abb877befb1b08820efbb9e7349d30751ed5e27a3354cc1cb1ef8a6d32a3fa",
+          "git_blob": "b3a9abae262ac81f91137ff4b564356b060e16ab"
+        }
+      },
+      {
+        "key": "riding",
+        "identity": {
+          "size_bytes": 20941,
+          "sha256": "f128d2535050f801d7aca84c892d1633148ed35663488665ee565cb37d9adbd1",
+          "git_blob": "14e4e5f1a7cdc69b7c094ac0a30cde84576356e3"
+        }
+      },
+      {
+        "key": "render_vehicles",
+        "identity": {
+          "size_bytes": 39077,
+          "sha256": "d4dd795ea47e4a31d85e07001d59bcfc9bb24eab5bece436c91dc561d4f5cd1d",
+          "git_blob": "0b8b3efd2815fb094729c1d2d1b60ffeec754fec"
+        }
+      },
+      {
+        "key": "render_helper",
+        "identity": {
+          "size_bytes": 8499,
+          "sha256": "ba1cfb14fb620220f732091c8afaa54eade8c9e21ed4ade9c2ce88184c273b28",
+          "git_blob": "2c71d30243f0e40d10a40a5239e5635929d273f5"
+        }
+      },
+      {
+        "key": "boat_properties",
+        "identity": {
+          "size_bytes": 1357,
+          "sha256": "1cc68ca1bbfe1b54139339de589de2d2da7644578811a108f825c5241eb44f52",
+          "git_blob": "d0b9724ef6016306b2e33075b619c3ea45dd031b"
+        }
+      },
+      {
+        "key": "boat_model",
+        "identity": {
+          "size_bytes": 64084,
+          "sha256": "ecc74913462b86965bacf3c4739b7b46ab64e287beda4b022152bbce0a0473f1",
+          "git_blob": "a525ae11015945d06ca3f8a77dc891bbb90ac7aa"
+        }
+      },
+      {
+        "key": "boat_definition",
+        "identity": {
+          "size_bytes": 149,
+          "sha256": "f49e59a274de798897147970e55e4686e8c180a0563303450e71b5205cd073e9",
+          "git_blob": "a1fcced6a8523712ea04a74fd5b8ca8c8406ac49"
+        }
+      },
+      {
+        "key": "loader",
+        "identity": {
+          "size_bytes": 18595,
+          "sha256": "9f0da19e6ea04c6a780565e7ffed92e07f95c76f823ba12a6e5d5924192198d8",
+          "git_blob": "b9ecbb2e0ebaf7b2b898ffa99edf22128058002e"
+        }
+      },
+      {
+        "key": "vehicle_cache",
+        "identity": {
+          "size_bytes": 2808,
+          "sha256": "bf2c655ceb3f4065bcd9a21de7617e0164081cafc748eaaa1e27223b058ef1a5",
+          "git_blob": "ea7c140532ef089726269d561e1fa0c03dbb3fef"
+        }
+      },
+      {
+        "key": "vehicle_resource",
+        "identity": {
+          "size_bytes": 16217,
+          "sha256": "15c5fa8624473770dba324eac103a52e258deb2648a6924e5f1093cb41db4303",
+          "git_blob": "a2fca9c7d8c449f61309603dcd9ad2d52a45c47e"
+        }
+      },
+      {
+        "key": "model_properties_part",
+        "identity": {
+          "size_bytes": 25381,
+          "sha256": "0d73447ce49faaafc338a6aed272b94d83d21d62805a23dc624b788dc3603a41",
+          "git_blob": "4379b687bfba29b738296e3a8adac3521c9485ae"
+        }
+      }
+    ]
+  },
+  "unchanged_plugin": {
+    "size_bytes": 2703,
+    "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+    "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31"
+  },
+  "author_api": {
+    "size_bytes": 43954,
+    "sha256": "8aea68de241eaf77508b0a6f0cca1f94fe24d278843363efa732acff931c9795",
+    "git_blob": "644d725b8d78ff542fb7b9fad47a87fe8344e174"
+  },
+  "author_proof": {
+    "size_bytes": 64977,
+    "sha256": "411eced101365715077f0c97a9f5b7e2d0a47460e4e7b75198032a011797c7e0",
+    "git_blob": "fcdc9469f9d68e004ebba7a4ffa49d2ee976c347"
+  },
+  "complete_static_projection": {
+    "identity": {
+      "size_bytes": 120291,
+      "sha256": "ac2629df10eb6e236b72054535b34114dcccd1f19f7fd99b05674396c40d0e1f",
+      "git_blob": "682d479165de83a05df5e95e5f17f8f49c187859"
+    },
+    "receipt": {
+      "size_bytes": 2049,
+      "sha256": "3fdda0f36283070cdb85df0d9a1dc71ff4b6186e0f236a98d940e28c9ad250ec",
+      "git_blob": "772624d05dba4c136f8b4e252ccf6c5dadc76c7c"
+    },
+    "actual_old_report": {
+      "size_bytes": 149933,
+      "sha256": "cd7ff65bc6c7549e3e86d2764eb1c22dd5e42cc8bda4047dfb07cebeffe4d64c",
+      "git_blob": "59e4085e331b98b06654fafa7490084fcaccd381"
+    },
+    "old_field_count": 37,
+    "new_top_level_field_count": 13,
+    "retained_contexts": 2,
+    "distinct_retained_calls_per_context": 3,
+    "clamps_per_call": 4,
+    "floor_snapshots_per_call": 1,
+    "floor_rows_per_snapshot": 16,
+    "offset_rows_before_and_after": 4,
+    "full_byte_count": 120291,
+    "original_limit": 131072,
+    "static_margin": 10781,
+    "scope": "Complete saved F174 protocol plus a typed-ASCII branch-field union, pure V8 serialization only; not a universal Java/Gson/Unicode/future-legacy-record bound and not a realizable or accepted native episode."
+  },
+  "limitations": [
+    "Installed private clampPosition/bestPosition method bodies and installed model/resource registration bytes were not recovered by this peer.",
+    "The list and Vec3 scalar ABI is present in retained installed selected bytecode. All AABB fields are used in the unchanged prior observer. Pair left()/rightBoolean() is supported by immutable upstream usage only; installed declarations/hosted linkage remain unverified.",
+    "The original full move arguments and actual clamp arguments are observed without additional native predicate/world/authority reads. Four static targets do not establish four reached calls for every move.",
+    "Matching context at entry does not establish a fresh door visit or a native authority result. Existing controller visit records supply separate correlation.",
+    "The projection is full old actual F174 protocol plus a static field union. It does not model or accept a runtime episode, run Java/Gson, or guarantee all future strings and legacy growth fit.",
+    "Serialized finite tuple text is round-trip; nonfinite marker combines NaN and infinities. Equality compares only retained serialized prefixes."
+  ],
+  "no_original_runtime_or_ref_actions": true
+}

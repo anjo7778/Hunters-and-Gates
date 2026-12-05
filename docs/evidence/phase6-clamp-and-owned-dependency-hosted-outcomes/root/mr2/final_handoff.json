@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "modern529b_original_artifact_reader_final_author_handoff",
+  "ready": false,
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "source_tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+  "ordered_source_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "proposed_helper": {
+    "parent": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+    "branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205",
+    "workflow_path": ".github/workflows/phase6-modern-owned-dependency-originals.yml"
+  },
+  "original": {
+    "run_id": 47488706602,
+    "job_id": 145576254814,
+    "attempt": 1,
+    "event": "push",
+    "artifact_id": 15919424039,
+    "artifact_bytes": 42612,
+    "artifact_sha256": "bc1dbdf950294b7b49f959c8e2e60f055744d7bb5f1a10e799e6461ed808e605",
+    "job_log_available": false,
+    "job_log_endpoint_consumed": true,
+    "received_error_is_not_native_log": true
+  },
+  "frozen": {
+    "producer": {
+      "size_bytes": 29147,
+      "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+      "git_blob": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+    },
+    "workflow": {
+      "size_bytes": 38716,
+      "sha256": "80e909761b6c720b8801d2467a6b16f76b8bb07e2bff0aeda0a75793f3812333",
+      "git_blob": "974476edbad506bf5660adfd7ff35b74f14556bc"
+    },
+    "spec": {
+      "size_bytes": 3119,
+      "sha256": "382dc28ff21ff5ae1ce1bb9d1d577bf52c8742eeaa0bb70db99c9b65fe412bcf",
+      "git_blob": "77bc51a96da8a9ab3e2bc8940952653bd0578f70"
+    },
+    "decoder": {
+      "size_bytes": 26059,
+      "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+      "git_blob": "e99e735bf318b61d19b876e76715b316e467e796"
+    },
+    "derivation": {
+      "size_bytes": 114026,
+      "sha256": "39cf4c810be9a8aae07d0e062aeede32ec867324a7db5b1c37f2afe89e3efeb0",
+      "git_blob": "a601a81bae607f94b2c3048a20d6a438b93c3fe0"
+    },
+    "patch": {
+      "size_bytes": 50972,
+      "sha256": "c072934d46f383934c7746d7b4072f33190909450378fd3c7f2c44ab289382ca",
+      "git_blob": "e5da5fe7f1d15d07ee2d65170ebbca15c6d32431"
+    },
+    "checker": {
+      "size_bytes": 15226,
+      "sha256": "692b91ae756f18a846a5ee127ecafc71415e12ce14cec775e1745782c527ac88",
+      "git_blob": "e931a271b258510f5a4346d8203162f5846e5aaf"
+    },
+    "proof": {
+      "size_bytes": 66397,
+      "sha256": "3ec4b5fc678241c8df259f02ef07ca50cf32c9d77ca1bf7f47c41b5ffcbc9c6c",
+      "git_blob": "48611a623600d86aa90212bbf9005117fe21d6a9"
+    },
+    "sourceBinding": {
+      "size_bytes": 36470,
+      "sha256": "025a0ba151537e7b01ee7bf75f3297ba4a60591468595f6cc3d4c6327d47b719",
+      "git_blob": "213c252808ad481851356a04dca7e497969d1402"
+    },
+    "finalContract": {
+      "size_bytes": 7321,
+      "sha256": "f9eb2fa58e9ba3ef7694a227fce4983f52917361f31b804ab12c3ea2d88c72f4",
+      "git_blob": "c3798636a181d231e0b077c1a9f51a3036bf5055"
+    },
+    "authorReview": {
+      "size_bytes": 8980,
+      "sha256": "f2fa6e2ecb28bbefacd03212f0edd70d02b44a3bf33466735b77667253ede612",
+      "git_blob": "6b6cbdc332d5d15121919187f151f1abd76a2bc5"
+    },
+    "readme": {
+      "size_bytes": 3865,
+      "sha256": "f48122813b287a6fa2a6bdb43c765ee6104c382a44135b9cafeab1dd4cb6a164",
+      "git_blob": "67186a37b5a562610ed797c90e7dd553fedde5d3"
+    },
+    "compositionProof": {
+      "size_bytes": 13308,
+      "sha256": "9c24d577ee47d3d582b5483e0d7993e3b5aa5001a233af9efda6ed682697023f",
+      "git_blob": "1509d9ecba3fa7246fe00429bec76c90f842b636"
+    }
+  },
+  "independent_peers": {
+    "producer": {
+      "review": {
+        "size_bytes": 6186,
+        "sha256": "63ea4ca60c543f963f2ad9918f885ecb42b946b7f59dfd7d7b076fc5ecb0356c",
+        "git_blob": "e69838095da658d2cdf86963b326b3689213de42"
+      },
+      "proof": {
+        "size_bytes": 20457,
+        "sha256": "0f249e7591c493cc2de5a55d704b7a87f5671235306b70b9bf7007fbc1e2870e",
+        "git_blob": "d8b3a8cb64d9dc933fd297f2c0dfdd140f55cbbe"
+      },
+      "checker": {
+        "size_bytes": 14002,
+        "sha256": "30718124687bd1e4f7f97009f8c77c65783132639b87c40dd00ff12dc3cc2af1",
+        "git_blob": "25493c6cc3773773ce668883029632f1d07c3cab"
+      },
+      "binding": {
+        "size_bytes": 65523,
+        "sha256": "466c7cc6e0b06bc1abc2c070a261a8ccfffcb8396a25d93f81a113ee2290f193",
+        "git_blob": "77999221bd433112edf8365da359da9c02c22cfa"
+      }
+    },
+    "decoder": {
+      "review": {
+        "size_bytes": 4545,
+        "sha256": "3961fad0548d732cb265ea6cc2e6bd33922ac7c702c2ac823d3f822e094f82f5",
+        "git_blob": "49fa7a668483fd1c8d1b5fcd33b4094ce125891f"
+      },
+      "proof": {
+        "size_bytes": 26744,
+        "sha256": "8896d13e09e8c81642808eec983082dfbe5e9761c98ddc85cf15fe8d32be99e3",
+        "git_blob": "14350aff4d5983ee3ea01712132f19e6d0ff27ca"
+      },
+      "checker": {
+        "size_bytes": 10080,
+        "sha256": "b4473c26c9408d0a93257e7a246de462f0cb46504a6644ec1eda517d162162f3",
+        "git_blob": "9fd7de4eda6e2b34c6b8b31feeb5577c90a48562"
+      }
+    }
+  },
+  "preservation": {
+    "author_checks": 1352,
+    "indexed_spans": 14,
+    "unified_hunks": 19,
+    "source_pins": 19,
+    "complete_pinned_source_bytes": 223366,
+    "selectors": 16,
+    "decoder_executable_suffix_bytes": 18456,
+    "code_changed_after_peers": false
+  },
+  "root_handoff": "Root owns ready-only fill, exact candidate composition and full-tree peer, original budget allocation, branch/launch, one original ZIP and one helper log. The author's embedded spec/external contract remain ready=false; no future helper identity or outcome is filled.",
+  "custody_and_limits": "Original raw XML/JSON/log bytes, full archive CRC/hash/postchecks, explicit missing/omitted states, unchanged128MiB ZIP/32MiB member/512MiB expanded/1024members/1MiB receipt/4MiB portable/16MiB helperlog/90day custody. No failed-job-log retry or alternate endpoint, no native/verifier/collector task.",
+  "scope": "Static source and saved-metadata preparation only. Native failure cause, actual members/exports/acquisition and runtime/parser success remain unknown. No source behavior change or qualification.",
+  "evidence_map_policy": "The final map contains30 fully identified prior payloads plus composition proof and this handoff. The map excludes itself to avoid circularity. Referenced nineteen canonical source bodies are fixed in source bindings and the immutable original tree, not duplicated as new runtime or evidence leaves."
+}

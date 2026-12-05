@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "kind": "phase6_checkpoint10_frozen_launch_and_recovered_original_observations",
+  "frozen_at_utc": "2026-12-05 07:39:03 UTC",
+  "phase6_complete": false,
+  "base_evidence_head": "f3eedea4032c66d25ece204d203d94562146e706",
+  "base_evidence_tree": "f3bfd51b266c64313ba1faf6712b4c624fa1f4a4",
+  "prior_checkpoint_frozen_at_utc": "2026-12-05 07:01:17 UTC",
+  "qualification": {
+    "PR": 206,
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "success": 16,
+    "failure": 5,
+    "new_combined_source": false,
+    "new_acceptance": false,
+    "old_final21_original_logs_all_spent": true
+  },
+  "isolated_passes": {
+    "windows": "4857e45f1824ae548264d21e647fef83b61490f2",
+    "eye": "fffa432e3c01ecfe94c1ce3fc42331c6193a864b",
+    "windows_collection_actual": true,
+    "windows_player_pickup_guard_exercised": false,
+    "combined_qualification": false
+  },
+  "modern529b": {
+    "source": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+    "native_run": 47488706602,
+    "native_job": 145576254814,
+    "native_status": "failure",
+    "native_original_log": "Spent/unavailable after Transport-closed request; correction736163 remains authoritative.",
+    "reader": {
+      "commit": "757477580e0cab7cd7aa7d35a85bb9526d4ea55a",
+      "tree": "f88c8981587ed4604b66087d232c6c2810534f0e",
+      "sole_parent": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+      "run": 47493475432,
+      "job": 145591235441,
+      "status": "success",
+      "original_full_helper_log": {
+        "size_bytes": 188784,
+        "sha256": "d03f0d86259e541380d45afbe9fc2310f23d6649444697ea4a4afb2707d88ae2",
+        "git_blob": "5b963d696425e5f4b1ef24cd936d342ac86086b0"
+      },
+      "custody": {
+        "size_bytes": 780,
+        "sha256": "3c0b98d86c7f5266f045a80624fd3b39913d014e029171f19d2d213c6393eefe",
+        "git_blob": "46daad00106dfedb9eefa41f326b873edf266acc"
+      },
+      "recovery": {
+        "size_bytes": 17045,
+        "sha256": "c3f4792d4a498c7caf3ec044d27439b63895901705126254d8af455918e5f3bf",
+        "git_blob": "f1604ad9330453fe2867b932164d65f386c04c5e"
+      },
+      "original_ZIP": 15919424039,
+      "original_ZIP_acquired_once_by_hosted_reader": true,
+      "whole_ZIP_downloaded_by_root": false,
+      "complete_selected_originals": 9,
+      "missing_selected_original_paths": 7,
+      "transport_omissions": 0,
+      "retained_copy_artifact": 15920834309,
+      "retained_copy_requested": false
+    },
+    "actual_outcome": {
+      "size_bytes": 5819,
+      "sha256": "121d2579f53f88abc8ca2eba90a61a6faba670056c7173cb2a6709204aa0cfa9",
+      "git_blob": "6211d0c753ab8cffe62c8fffc67bc1a5254fea77"
+    },
+    "independent_analysis": {
+      "size_bytes": 11797,
+      "sha256": "07a4cc11c8d02863b755d9f96572547dfd5e453344f255164274abfcd957170a",
+      "git_blob": "405150a7e8aa7d084e5ce6dc5c7de0d3b844a845"
+    },
+    "XML": {
+      "records": 1111,
+      "unique_class_name_pairs": 1102,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "failed_cases": [
+        "native_landmark_waits_and_finishes_with_its_original_ticket",
+        "usedcartransfersoriginalpartsandfinitegoldtonativeguildwithoutcargoduplication"
+      ],
+      "cold_signal": "passed"
+    },
+    "landmark": {
+      "observations": 2300,
+      "native_tick_delta": 2299,
+      "admission_return_to_terminal_nanoseconds": 714683907,
+      "owned_center_FULL_tasks": 1,
+      "owned_BIOMES_dependency_entries": 1,
+      "owned_BIOMES_dependency_returns": 0,
+      "owned_old_checks": 1,
+      "original_region_joins": 4,
+      "original_region_join_returns": 3,
+      "original_region_join_throws": 0,
+      "pending_region": [
+        11914,
+        11914
+      ],
+      "pending_region_relation": "Actual held center-task to original dependency-holder to original old-check to returned original region future is observed.",
+      "cause_limit": "Continuing shared mixed-priority I/O work and a finite pending future do not establish a deadlock, lost work, or a justified behavior repair. Exact async scan/mailbox request service remains unobserved."
+    },
+    "used_car": "Distinct unchanged fixture failed native entity-I/O/ticking readiness before transactions; failed operand/chunk not identified by XML.",
+    "next_action": "Primary exact-source fixture/scheduling audit underway; no correction or new diagnostic selected at freeze."
+  },
+  "ferry_clamp": {
+    "commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+    "tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+    "sole_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+    "run": 47493625394,
+    "job": 145591691133,
+    "job_name": "rendered-coastal-ferry",
+    "status": "in_progress",
+    "last_observed_at_utc": "2026-12-05 07:36:00 UTC",
+    "native_step": 7,
+    "original_log": "Pending terminal; unrequested; root max1",
+    "original_ZIP_budget": 0,
+    "source_scope": "Two passive clientTest replacements and one whole-job diagnostic wrapper; no production/controller/clock/bound/actor/geometry behavior repair.",
+    "contract": {
+      "size_bytes": 4160,
+      "sha256": "6cc0692d410fc12988938628bf904c1688dc7da2d67c0df6a7395c2414fbccc7",
+      "git_blob": "3258d29b6371be4ffd7a7035671aeec8805b3029"
+    },
+    "launch_readback": {
+      "size_bytes": 1797,
+      "sha256": "8bdb510160876af74fbc84bc6194deaf06ed48a777e86bad68c1fb7cd50ccb15",
+      "git_blob": "f53412f14bb7a937649889f9cc3074bbfcfebe89"
+    }
+  },
+  "journey_vehicle": {
+    "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+    "run": 47490471534,
+    "job": 145581813559,
+    "status": "in_progress",
+    "last_observed_at_utc": "2026-12-05 07:36:00 UTC",
+    "native_step": 7,
+    "original_log": "Pending terminal; unrequested; root max1",
+    "future_report_reader_prereview": {
+      "size_bytes": 4785,
+      "sha256": "0b1be1fc548eeeaa2c5164527757081939ae46fc471338d0844dfdcdf1e42d15",
+      "git_blob": "e5ff4cb15fa0356f3daaf319bcce9097f7161e4f"
+    },
+    "reader_scope": "Current21-source closure and whole movement-value recursive extraction preserve vehicle_ticking. No future artifact spec, original request, launch or outcome was invented."
+  },
+  "combined_descriptor": {
+    "candidate": {
+      "size_bytes": 1238,
+      "sha256": "9565b3080419db17eeefabee324ef0e36653462b471207637eaed35e9b018677",
+      "git_blob": "37c2d3769b1c4aaf84cbd14974fd9f57039f778b"
+    },
+    "proof": {
+      "size_bytes": 2155,
+      "sha256": "dbbf6e17691511bcb7a7a936a7561dd57d47803445294a3706f862760b8b6577",
+      "git_blob": "282a128179ae2a1d0c6594d67fa990fc851fe3ff"
+    },
+    "independent_peer": {
+      "size_bytes": 1658,
+      "sha256": "5af6e99b4e7c74beec609cd7761d711184671bc45b18b882c39f606bf23250cb",
+      "git_blob": "f986db94f4c1f53f7f7bab143fc96b139f14b119"
+    },
+    "scope": "Prepared exact1035B baseline plus131B Windows suffix plus72B Modern suffix;1238B total. No flag enabled, integration commit or acceptance."
+  },
+  "fresh_final21_preparation": {
+    "template": {
+      "size_bytes": 32551,
+      "sha256": "37e6bcc5dcac1f83a2dfd1caf2c8d88614a2ec83f9e0de67ef9cc62c1b34bc20",
+      "git_blob": "9252b5256bcbe4c3960099f1707e06cd69aa8975"
+    },
+    "ready": false,
+    "expected_jobs": 21,
+    "expected_run_groups": 8,
+    "source_roles": {
+      "test_merge": 15,
+      "explicit_head": 4,
+      "head_and_base": 1,
+      "no_checkout": 1
+    },
+    "all_future_source_run_job_reader_fields": null,
+    "trigger_scope": "Four narrow workflow path filters include docs/evidence/phase6-native-closeout-source-review/**; preflight/restart require same-repository integration/phase6- head. Eventual real closeout inventory and actual changed paths/runs must be checked.",
+    "old_readers": "Retired, not repointed; original21 logs stay spent.",
+    "merge_tree_equality": "Must be freshly proved; existing reader gate not relaxed."
+  },
+  "custody": {
+    "root_original_job_logs_consumed": 45,
+    "root_pending_original_logs": [
+      {
+        "job_id": 145581813559,
+        "run_id": 47490471534,
+        "owner": "/root",
+        "scope": "journey_vehicle_ticking",
+        "maximum": 1,
+        "commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4"
+      },
+      {
+        "job_id": 145591691133,
+        "run_id": 47493625394,
+        "owner": "/root",
+        "scope": "ferry_native_floor_clamp",
+        "maximum": 1,
+        "commit": "fbb9308de9db38fe532d00929ce31304e0123bad"
+      }
+    ],
+    "original_ZIPs_consumed": 18,
+    "retained_copy_ZIPs_consumed": 2,
+    "all_originals_no_retry": true
+  },
+  "remaining": [
+    "Evidence-supported remaining corrections.",
+    "Exact combined source and fresh21 qualification; ordinary merge.",
+    "Twelve release prerequisites plus publisher on exact release source; public immutable alpha.2 JAR.",
+    "Separate16-archive/schema3 activation; released-pack native server and Windows five operations.",
+    "Truthful final docs from actual receipts."
+  ],
+  "scope": "Immutable evidence only. Historical preparation pending states remain frozen; root launch and later custody are separate additive records. This branch retains inherited non-document differences and must not be merged as production."
+}

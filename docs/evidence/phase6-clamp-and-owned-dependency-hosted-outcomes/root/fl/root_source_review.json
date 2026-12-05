@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "root_f174_passive_clamp_source_review",
+  "reviewer": "/root",
+  "status": "clear_for_static_source_scope_pending_concrete_tree_and_hosted_execution",
+  "source_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "source_map": {
+    "size_bytes": 1018,
+    "sha256": "6e314f0581896bf3a4533a16c0a94c5119676aabeea5bbf4bb163489de7e3326",
+    "git_blob": "aef84574f3cba59efebbf64a0b92155fd7488dbe"
+  },
+  "manifest": {
+    "size_bytes": 4615,
+    "sha256": "bb62498888de92edfe14e39a53783ba994c163f1ce3e83ece7dd0f1ca545ba49",
+    "git_blob": "3b53b0d358f0a14675678f4722cedcd93794edce"
+  },
+  "source_checker": {
+    "size_bytes": 16427,
+    "sha256": "c3ff44e79df41bdf427aad0db0c587b4fa2af512deb7fc0255e481faffff48e5",
+    "git_blob": "eb3bc3d0ddadc3ac709c73d27d616ab103d0174c"
+  },
+  "root_reproduced_proof": {
+    "size_bytes": 65683,
+    "sha256": "fca6f0c6ecb66c320ddc0b47aa218ce352ba8747678eac9c0124d051623101e9",
+    "git_blob": "dd9db37775f72a80cce9158ee0c78560e6b508c0"
+  },
+  "independent_native_peer": {
+    "size_bytes": 6997,
+    "sha256": "5ed766e7ee91ca276a35f3a91ddd303211ef6af9ee91d034d6f507ea57eb1c4e",
+    "git_blob": "6a31b95515c4b15efd764bece4aa93255f595a3e"
+  },
+  "wrapper": {
+    "size_bytes": 2757,
+    "sha256": "30950c86cdea30f737716a1eac1f15e70321b52d800495d8c4a99465373caba7",
+    "git_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc"
+  },
+  "wrapper_peer": {
+    "size_bytes": 3125,
+    "sha256": "43a142e31ad1dd94bc035d0700ad27e519ca935c513923e474d71dfe0c7642ff",
+    "git_blob": "f29f7448d48705dddd65b130784ac38a8d16ab7f"
+  },
+  "checks": [
+    "Complete eight-span indexed and six-hunk unified reconstruction/reversal reproduced across both full source files;608 author checks pass.",
+    "Original whole move and each of four exact static clamp sites forward their actual arguments once. Original return/exception flows through try/finally without cancellation or substitute predicate.",
+    "New capture requires the existing exact client actor/current armed session/active context/selected car and native attached vehicle/car at actual move entry; legacy context lookup remains unchanged.",
+    "Nested unqualified moves mask the outer token. Finally restores the previous token and clears actual list references; retained records contain copied scalar/text values only.",
+    "Actual existing zero-write callbacks associate empty clear by matching original vehicle; list emptiness alone does not manufacture a clear.",
+    "Two retained contexts; first/latest/first actual empty-clear completion; four clamp details, one16-floor prefix snapshot, four before/after offset values per clamp. Changed prefixes and unsupported types stay explicit.",
+    "Whole original output guard131072B retained; complete old F174 protocol plus typed-ASCII new field union is120291B. This is a static projection and does not guarantee arbitrary Gson/Unicode/old-record size."
+  ],
+  "boundaries": [
+    "Installed exact move and clamp call descriptors are in saved bytecode. Immutable upstream private method/pair-accessor sources support design only; installed private algorithm, pair declarations and resource equivalence remain unproven.",
+    "No controller, native boarding guard, authority, support/path geometry, actor, clock/deadline, timer write, funds/ticket, production source or acceptance condition changed.",
+    "No world/predicate/resource/future requery, selection replay, reflection, wait, pacing, force or native simulation introduced.",
+    "Hosted compilation/Mixin application/observed actual operand types/native outcome remain pending."
+  ],
+  "source_changes": 2,
+  "original_requests": 0,
+  "ref_actions": 0,
+  "native_acceptance": false
+}

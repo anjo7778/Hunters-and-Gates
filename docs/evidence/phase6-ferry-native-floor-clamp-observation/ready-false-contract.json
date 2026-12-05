@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "f174_passive_native_clamp_author_handoff_contract",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "intended_sole_parent": "f17427ed6250b529999c92a4d1f3759df0da42cc",
+  "parent_tree": "98981e0c4dbefb08c1ad7bbca6f33783a4abe552",
+  "branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+  "workflow_path": ".github/workflows/phase6-ferry-native-floor-clamp-observation.yml",
+  "workflow_blob": "5edc59260b60c10c67cfd71adde8630f5ed07acc",
+  "workflow_owner": "/root",
+  "workflow_ready_false_parent_contract": "9f2d97ed505512e4260e605f238d42da6748ad13",
+  "workflow_peer": "f29f7448d48705dddd65b130784ac38a8d16ab7f",
+  "workflow_peer_proof": "9fe950620b62ab9ba855d003ed420aaa08d14fef",
+  "source_map": "aef84574f3cba59efebbf64a0b92155fd7488dbe",
+  "source_manifest": "3b53b0d358f0a14675678f4722cedcd93794edce",
+  "source_indexed_derivation": "52e544cb7f971438b3c9b3fd4acd4a03cd598114",
+  "source_patch": "73f6f9be89bd37d67a91d7ca24ebeb5cc6b1f336",
+  "source_author_review": "b74170d310b3e47d687b0f780d343e15be76a276",
+  "source_author_proof": "fcdc9469f9d68e004ebba7a4ffa49d2ee976c347",
+  "source_api_binding": "644d725b8d78ff542fb7b9fad47a87fe8344e174",
+  "source_peers": {
+    "native": {
+      "review": "6a31b95515c4b15efd764bece4aa93255f595a3e",
+      "proof": "b7de7243ca2833ac15ccd1c811ee352ee5882a97",
+      "checker": "1413ea0043bd75a65bf442f7a6c26fc7fc86b2a4",
+      "binding": "3acc13e26a1300ba2194db574683312e52ce7994",
+      "status": "clear_static_scope"
+    },
+    "lifecycle": {
+      "review": "d119aa1d54dfb8f4bf06c639714c0932e76ecbf5",
+      "proof": "4cfc34693e04d5d04bc3592d232979bbe41c14aa",
+      "checker": "1ba015b67145bdaac215f5caadd7f5978c3a3293",
+      "status": "clear_static_scope"
+    }
+  },
+  "candidate_commit": null,
+  "candidate_tree": null,
+  "actual_full_tree_peer": null,
+  "fresh_branch_readback": null,
+  "run_id": null,
+  "job_id": null,
+  "native_status": "not_launched_by_author",
+  "root_owned_next_gates": [
+    "Concrete complete tree/ordered parent/readback, preserving all unrelated source/workflow leaves.",
+    "Fresh branch and source metadata, then root-owned launch if its gates pass.",
+    "Original hosted compile and Mixin application, full original scenario/strict verifier, root-owned single terminal-log and artifact custody."
+  ],
+  "acceptance_scope": "This is passive diagnostic collection within the complete unchanged original Ferry job. Process completion alone is not scenario acceptance. No gameplay repair, private installed-model equivalence, native pass or historical cause is claimed.",
+  "scope": "Ready-false author contract only. All refs, launch, original endpoints and native execution remain root-owned; no action performed by this author."
+}

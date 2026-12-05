@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "checkpoint9_expected_head_CAS_intent",
+  "at_utc": "2026-12-05 07:15:23 UTC",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_old_sha": "4716ba728a5fce0fd4668962c9a415020f6e5856",
+  "candidate": "f3eedea4032c66d25ece204d203d94562146e706",
+  "tree": "f3bfd51b266c64313ba1faf6712b4c624fa1f4a4",
+  "ordered_parents": [
+    "4716ba728a5fce0fd4668962c9a415020f6e5856"
+  ],
+  "fresh_ref": "refs/heads/diagnostic/phase6-source-evidence-20261204",
+  "fresh_actual_commit_verified": true,
+  "full_plan": {
+    "size_bytes": 4568655,
+    "sha256": "b422d01f7efcc89e97cd938e6e454eb2451f92738c3b46141d5231e675a579f3",
+    "git_blob": "4416345f24007f1bff12de8ea2b1d4644beeffe1"
+  },
+  "root_tree_proof": {
+    "size_bytes": 1781,
+    "sha256": "e1b80eb8ee0b3846e0fe842411fdf20528791acfb2574bc3cc5e8524acb3f20e",
+    "git_blob": "51df2dce3c025a49c659f356dd9c896532f1a2f7"
+  },
+  "peer": {
+    "size_bytes": 3821,
+    "sha256": "eb2047affc7f567d863937b8d218d8647fde73833da632b401c74d014f56e2e3",
+    "git_blob": "2d3ced3e83133bea03a20220b78acdacc18e4c78"
+  },
+  "peer_proof": {
+    "size_bytes": 5574,
+    "sha256": "25f12373a32e963c7471ff01b0b43b8e9d2e1f62cf68c7ff6bf60dc93cbb4730",
+    "git_blob": "5c6e82f863e90be378dcb237edf46ee480976332"
+  },
+  "peer_scope": "Complete actual trees plus exact308-addition map. Peer's one full-plan fetch returned Transport closed, so no independent full-plan body/hash claim.",
+  "composition_proof": {
+    "size_bytes": 5660,
+    "sha256": "7d4bcd9076c2f9aad358b48cfb7dccdb6f32e113a93a658fe1133deec645aa7f",
+    "git_blob": "358860976c079f29c64838ab553dfe23c28afbb9"
+  },
+  "force": false,
+  "source_changes": 0,
+  "additions": 308,
+  "phase6_complete": false,
+  "scope": "Evidence branch only; no main/release/PR-head ref mutation."
+}

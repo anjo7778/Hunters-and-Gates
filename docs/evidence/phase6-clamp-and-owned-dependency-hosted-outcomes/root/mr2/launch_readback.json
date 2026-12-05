@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "actual_modern529b_reader_branch_launch_readback",
+  "observed_at_utc": "2026-12-05 07:19:43 UTC",
+  "branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205",
+  "commit": "757477580e0cab7cd7aa7d35a85bb9526d4ea55a",
+  "tree": "f88c8981587ed4604b66087d232c6c2810534f0e",
+  "ordered_parents": [
+    "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc"
+  ],
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-modern-owned-dependency-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAR3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtbW9kZXJuLW93bmVkLWRlcGVuZGVuY3ktb3JpZ2luYWxzLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-modern-owned-dependency-originals-20261205",
+    "object": {
+      "sha": "757477580e0cab7cd7aa7d35a85bb9526d4ea55a",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/757477580e0cab7cd7aa7d35a85bb9526d4ea55a"
+    }
+  },
+  "create_response": {
+    "branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205"
+  },
+  "contract": {
+    "size_bytes": 4621,
+    "sha256": "52a45a1b7dd592872238d244d47e8138a6804070492d5afff2901d4dc56ecb28",
+    "git_blob": "eec2fc4bfccc146679995e429605ef7ac40e1eff"
+  },
+  "launch_intent": {
+    "size_bytes": 1195,
+    "sha256": "395b2da1fbd984d1ab8d07ff6f46cc4c7ef73106b614d0ba91956fb11f5f7a5c",
+    "git_blob": "5c1ac34041a61061fdbc99d4caefa7def9b58ff4"
+  },
+  "artifact_budget_consumed": {
+    "size_bytes": 531,
+    "sha256": "b48a7d068ba07e169b29c5cbc6afc4a65ce87ccccdd020c97785df969c589baa",
+    "git_blob": "0e4df45054158098509842b7ce3e89e45f5b590c"
+  },
+  "fresh_absence": {
+    "size_bytes": 681,
+    "sha256": "6208f386c28867e6d1433d7b61cc42b5555f5b4f9844e2143227048232ae36a2",
+    "git_blob": "cfe1c91ff8ea50624b57d0207010bc98f35dd4d1"
+  },
+  "ref_exact": true,
+  "status": "awaiting_actual_workflow_registration",
+  "native_acceptance": false
+}

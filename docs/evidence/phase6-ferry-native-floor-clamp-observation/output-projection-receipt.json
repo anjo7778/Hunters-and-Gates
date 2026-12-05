@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "f174_passive_clamp_complete_output_static_projection",
+  "candidate_source_map": "aef84574f3cba59efebbf64a0b92155fd7488dbe",
+  "projection": {
+    "size_bytes": 120291,
+    "sha256": "ac2629df10eb6e236b72054535b34114dcccd1f19f7fd99b05674396c40d0e1f",
+    "git_blob": "682d479165de83a05df5e95e5f17f8f49c187859"
+  },
+  "source_actual_report": {
+    "size_bytes": 149933,
+    "sha256": "cd7ff65bc6c7549e3e86d2764eb1c22dd5e42cc8bda4047dfb07cebeffe4d64c",
+    "git_blob": "59e4085e331b98b06654fafa7490084fcaccd381"
+  },
+  "preserves_all_existing_actual_protocol_fields": true,
+  "new_field_union": {
+    "contexts": 2,
+    "distinct_returns_per_context": 3,
+    "four_clamp_details_per_return": 4,
+    "distinct_retained_floor_snapshots_per_return": 1,
+    "typed_floor_values": 16,
+    "typed_result_values_each_before_and_after": 4,
+    "branch_field_union": "Includes both different-list identity labels, omissions, exceptional counters and prefix-unavailable text in a synthetic static field union, without claiming a realizable/accepted native episode."
+  },
+  "serialization": "Pure V8 JSON.stringify with two-space indentation and trailing LF; original runtime Gson serialization is not executed. Finite representative scalar spellings and full160-character ASCII thread labels were chosen to exercise large typed rows.",
+  "whole_projection_bytes": 120291,
+  "original_whole_cap": 131072,
+  "margin": 10781,
+  "scope": [
+    "This includes the entire saved actual F174 protocol value, not only the newly added move section.",
+    "The projection is static bookkeeping, not a synthetic accepted log or executed observer. It does not assert every possible future baseline field combination, Unicode encoding or unsupported-type label fits.",
+    "Runtime128KiB current/terminal refusal remains exact and authoritative; larger output retains its original explicit cap-exceeded state.",
+    "The checker verifies all complete old report fields, new record counts, full retained array lengths and exact source caps."
+  ]
+}

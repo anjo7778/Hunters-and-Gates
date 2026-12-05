@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "independent_modern529b_decoder_source_pairing_review",
+  "reviewer": "/root/phase6_ci_audit",
+  "conclusion": "CLEAR within static decoder pairing and preservation scope",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "source_tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+  "source_parent": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "candidate": {
+    "decoder": {
+      "size_bytes": 26059,
+      "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+      "git_blob": "e99e735bf318b61d19b876e76715b316e467e796"
+    },
+    "producer": {
+      "size_bytes": 29147,
+      "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+      "git_blob": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+    },
+    "workflow": {
+      "size_bytes": 38716,
+      "sha256": "80e909761b6c720b8801d2467a6b16f76b8bb07e2bff0aeda0a75793f3812333",
+      "git_blob": "974476edbad506bf5660adfd7ff35b74f14556bc"
+    },
+    "pending_spec": {
+      "size_bytes": 3119,
+      "sha256": "382dc28ff21ff5ae1ce1bb9d1d577bf52c8742eeaa0bb70db99c9b65fe412bcf",
+      "git_blob": "77bc51a96da8a9ab3e2bc8940952653bd0578f70"
+    },
+    "derivation": {
+      "size_bytes": 114026,
+      "sha256": "39cf4c810be9a8aae07d0e062aeede32ec867324a7db5b1c37f2afe89e3efeb0",
+      "git_blob": "a601a81bae607f94b2c3048a20d6a438b93c3fe0"
+    }
+  },
+  "baseline_decoder": {
+    "size_bytes": 25618,
+    "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+    "git_blob": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe"
+  },
+  "checked": {
+    "pure_static_checks": 131,
+    "decoder_changes": "Exactly three spans: episode comment, complete FIXED_SPEC and complete nineteen-pin CANONICAL table.",
+    "full_selected_through_footer": {
+      "size_bytes": 18456,
+      "sha256": "3952bc10e2f4284c1d2ddc0fdd3187f7da4a96185745c9374bb05a87f3a68239",
+      "git_blob": "4893689ed8434b082c08d5e5259a4a96327a757d"
+    },
+    "inherited_functions": [
+      "fail",
+      "need",
+      "obj",
+      "keys",
+      "int",
+      "same",
+      "checkId",
+      "rawFrame",
+      "validateExpected",
+      "headerCheck",
+      "selectedBytesFromFrame",
+      "validateReceipt",
+      "parseHostedLog",
+      "originalBytes",
+      "originalText"
+    ],
+    "all_four_artifacts": "Fourteen full indexed spans reverse to the exact pinned baseline identities and reconstruct the current complete artifacts.",
+    "canonical_source_pins": "All nineteen complete saved source bodies independently rehashed (223,366 bytes); current four-source map f390 and producer mapping agree.",
+    "workflow_embedding": "The entire executable producer and external JSON spec match; producer FIXED equals the pending spec with only ready removed.",
+    "transport": "Sixteen exact original selectors and all byte/base64/strict-UTF8/JSON/gzip/header/BOM/framing/complete-export/member-accounting logic remain byte-identical.",
+    "limits": "Original16MiB log,4MiB aggregate payload,32MiB member,128MiB ZIP,512MiB expansion,1024-member and individual selected caps are unchanged.",
+    "metadata": "Saved terminal6bd285 and corrected consumed-log736163 match the actual failure/skipped/custody steps. The114-byte received response is an error body; no original log bytes exist in this custody receipt."
+  },
+  "limitations": [
+    "This review does not execute the decoder factory, parse an actual or synthetic accepted log, request an artifact/Actions-log endpoint or run native code.",
+    "Native agent independently peers producer/archive custody. Root owns ready fill, concrete full-tree/ref gate, one original artifact acquisition and actual helper-log custody.",
+    "Canonical byte identities were rehashed from immutable saved blobs; a new actual full source tree was not fetched as part of this narrow peer.",
+    "Full-profile step6 failed, absence steps7–9 were skipped and custody steps10–11 succeeded. No case, native failure cause, pending-future causality, behavior fix or acceptance is inferred.",
+    "The original log endpoint remains permanently consumed. Ready remains false. No source change is requested."
+  ],
+  "proof": {
+    "size_bytes": 26744,
+    "sha256": "8896d13e09e8c81642808eec983082dfbe5e9761c98ddc85cf15fe8d32be99e3",
+    "git_blob": "14350aff4d5983ee3ea01712132f19e6d0ff27ca"
+  },
+  "checker": {
+    "size_bytes": 10080,
+    "sha256": "b4473c26c9408d0a93257e7a246de462f0cb46504a6644ec1eda517d162162f3",
+    "git_blob": "9fd7de4eda6e2b34c6b8b31feeb5577c90a48562"
+  }
+}

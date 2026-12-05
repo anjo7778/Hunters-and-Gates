@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "kind": "modern529b_original_artifact_reader_evidence_map",
+  "base_source": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "ready": false,
+  "path_prefix": "docs/evidence/phase6-modern-owned-dependency-originals/",
+  "files_count": 32,
+  "total_utf8_bytes": 694899,
+  "self_excluded": true,
+  "scope": "Additive docs/evidence only; no runtime source, workflow ref, original acquisition or qualification is performed by this map.",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67186a37b5a562610ed797c90e7dd553fedde5d3",
+      "size_bytes": 3865,
+      "sha256": "f48122813b287a6fa2a6bdb43c765ee6104c382a44135b9cafeab1dd4cb6a164",
+      "role": "complete package scope"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/artifact-lineage.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5da5fe7f1d15d07ee2d65170ebbca15c6d32431",
+      "size_bytes": 50972,
+      "sha256": "c072934d46f383934c7746d7b4072f33190909450378fd3c7f2c44ab289382ca",
+      "role": "full four-artifact textual lineage; not canonical repository patch"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b6cbdc332d5d15121919187f151f1abd76a2bc5",
+      "size_bytes": 8980,
+      "sha256": "f2fa6e2ecb28bbefacd03212f0edd70d02b44a3bf33466735b77667253ede612",
+      "role": "frozen author source and custody scope"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/baseline/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42dbf4fcbbd9ec234f1cfdbd48aaef8d12b94abe",
+      "size_bytes": 25618,
+      "sha256": "8855df53f6fc2ba5e63178954fd974c83e259b183fb0d71978a6f7af307fdf92",
+      "role": "reviewed D216 predecessor"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/baseline/fixed-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a283539a9d169da0f93e1f3fc91cc4cbd57e0ab5",
+      "size_bytes": 2940,
+      "sha256": "38f29813ebdaa9f9100ac155d76a40ed2fd68ba523c913da2e5cfc909e0afd69",
+      "role": "reviewed D216 predecessor"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c187a6f94c61a8fad18f4161ea6cc08980b026bb",
+      "size_bytes": 38160,
+      "sha256": "5945ccb195f8c3582066db7fda836585cae29717a30b7a35083ee7dbafdf5384",
+      "role": "reviewed D216 predecessor"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/baseline/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9986cad540290428010816872ecb997fa1be5d9",
+      "size_bytes": 28802,
+      "sha256": "7b2d82d7554cd0da229b950edb1c6651b2d5227243b66e7552e1fcd1181f6c1f",
+      "role": "reviewed D216 predecessor"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/composition-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1509d9ecba3fa7246fe00429bec76c90f842b636",
+      "size_bytes": 13308,
+      "sha256": "9c24d577ee47d3d582b5483e0d7993e3b5aa5001a233af9efda6ed682697023f",
+      "role": "all thirty input bodies and peer-only contract reversal"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fd7de4eda6e2b34c6b8b31feeb5577c90a48562",
+      "size_bytes": 10080,
+      "sha256": "b4473c26c9408d0a93257e7a246de462f0cb46504a6644ec1eda517d162162f3",
+      "role": "independent decoder checker"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14350aff4d5983ee3ea01712132f19e6d0ff27ca",
+      "size_bytes": 26744,
+      "sha256": "8896d13e09e8c81642808eec983082dfbe5e9761c98ddc85cf15fe8d32be99e3",
+      "role": "independent decoder preservation proof"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/decoder-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49fa7a668483fd1c8d1b5fcd33b4094ce125891f",
+      "size_bytes": 4545,
+      "sha256": "3961fad0548d732cb265ea6cc2e6bd33922ac7c702c2ac823d3f822e094f82f5",
+      "role": "independent decoder pairing receipt"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e99e735bf318b61d19b876e76715b316e467e796",
+      "size_bytes": 26059,
+      "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+      "role": "paired pure V8 decoder"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/fixed-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77bc51a96da8a9ab3e2bc8940952653bd0578f70",
+      "size_bytes": 3119,
+      "sha256": "382dc28ff21ff5ae1ce1bb9d1d577bf52c8742eeaa0bb70db99c9b65fe412bcf",
+      "role": "author ready-false fixed spec"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8840e878e20482b092ebd7aa8c61e806e6e085ac",
+      "size_bytes": 6469,
+      "sha256": "c7336c304986e7a2132429f50b68c70dbe6166c85b3c944728bd3575068daf7c",
+      "role": "final frozen author handoff"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a601a81bae607f94b2c3048a20d6a438b93c3fe0",
+      "size_bytes": 114026,
+      "sha256": "39cf4c810be9a8aae07d0e062aeede32ec867324a7db5b1c37f2afe89e3efeb0",
+      "role": "full sequential forward/reverse derivation"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/artifact-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1768886d112fdbf31ea532903346985d32cdb71b",
+      "size_bytes": 1256,
+      "sha256": "bb0fbd2d01ac0d069c2308013c4efe0673b2c081c30e40de8ca880e4e3d6344b",
+      "role": "saved artifact metadata only"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/corrected-log-retrieval-failure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7361635afe798fe49494c10153fe6ba89a3496c8",
+      "size_bytes": 1363,
+      "sha256": "4c66d059e30a9555d2816dfa3e769871713247eddbc85aa180f6880373a985f1",
+      "role": "authoritative corrected consumed endpoint receipt"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/received-connector-error.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f782bfb971579da3526777e7554adc7c339d860",
+      "size_bytes": 114,
+      "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+      "role": "114-byte connector error, not native log"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/root-source-tree-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c587901cf10012ee69257e7d8043c4e4cbec0f6c",
+      "size_bytes": 718,
+      "sha256": "a65285799826701ccd08bb6d2b4de3e72f5e4d0c1b2de64a79dd67017a55f8f7",
+      "role": "root source identity receipt"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/original/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bd285168bf9f0e0a26046171f516b4f1f28f3eb",
+      "size_bytes": 19900,
+      "sha256": "62f9cac7b946ee7ec7faa36cc3dd2a8204cc830105f921c5aa012be8ec18fb03",
+      "role": "saved terminal metadata only"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/pending-contract-before-peers.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5a54f667b27c122f418063cba3cc05e63f3b71a",
+      "size_bytes": 5883,
+      "sha256": "5804dcd1524b832d6a398a2b71b633534db4769db281dd85a3d4b4739ffdc6c1",
+      "role": "superseded only in peer fields"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3798636a181d231e0b077c1a9f51a3036bf5055",
+      "size_bytes": 7321,
+      "sha256": "f9eb2fa58e9ba3ef7694a227fce4983f52917361f31b804ab12c3ea2d88c72f4",
+      "role": "final peer-bound contract; ready false"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25493c6cc3773773ce668883029632f1d07c3cab",
+      "size_bytes": 14002,
+      "sha256": "30718124687bd1e4f7f97009f8c77c65783132639b87c40dd00ff12dc3cc2af1",
+      "role": "independent producer checker"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8b3a8cb64d9dc933fd297f2c0dfdd140f55cbbe",
+      "size_bytes": 20457,
+      "sha256": "0f249e7591c493cc2de5a55d704b7a87f5671235306b70b9bf7007fbc1e2870e",
+      "role": "independent producer preservation proof"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69838095da658d2cdf86963b326b3689213de42",
+      "size_bytes": 6186,
+      "sha256": "63ea4ca60c543f963f2ad9918f885ecb42b946b7f59dfd7d7b076fc5ecb0356c",
+      "role": "independent producer and archive receipt"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/producer-peer/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77999221bd433112edf8365da359da9c02c22cfa",
+      "size_bytes": 65523,
+      "sha256": "466c7cc6e0b06bc1abc2c070a261a8ccfffcb8396a25d93f81a113ee2290f193",
+      "role": "independent current source and metadata binding"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/reader-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "974476edbad506bf5660adfd7ff35b74f14556bc",
+      "size_bytes": 38716,
+      "sha256": "80e909761b6c720b8801d2467a6b16f76b8bb07e2bff0aeda0a75793f3812333",
+      "role": "author ready-false workflow"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1",
+      "size_bytes": 29147,
+      "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+      "role": "frozen producer"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/review-inputs/current-owned-dependency-source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f390297dd423b7f314c8742b3185c4b17dd2081d",
+      "size_bytes": 2533,
+      "sha256": "167da4f4edda91504e519051e8f5cc6d97fdfe20c80e3bce351ec6fb6030a95e",
+      "role": "exact current four-source map, not reader source edits"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/source-and-metadata-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "213c252808ad481851356a04dca7e497969d1402",
+      "size_bytes": 36470,
+      "sha256": "025a0ba151537e7b01ee7bf75f3297ba4a60591468595f6cc3d4c6327d47b719",
+      "role": "exact current source and original identity bindings"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e931a271b258510f5a4346d8203162f5846e5aaf",
+      "size_bytes": 15226,
+      "sha256": "692b91ae756f18a846a5ee127ecafc71415e12ce14cec775e1745782c527ac88",
+      "role": "pure static author checker"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-owned-dependency-originals/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48611a623600d86aa90212bbf9005117fe21d6a9",
+      "size_bytes": 66397,
+      "sha256": "3ec4b5fc678241c8df259f02ef07ca50cf32c9d77ca1bf7f47c41b5ffcbc9c6c",
+      "role": "executed author text/hash proof"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "root_checkpoint9_actual_complete_tree_proof",
+  "candidate_commit": "f3eedea4032c66d25ece204d203d94562146e706",
+  "candidate_tree": "f3bfd51b266c64313ba1faf6712b4c624fa1f4a4",
+  "ordered_parents": [
+    "4716ba728a5fce0fd4668962c9a415020f6e5856"
+  ],
+  "base_commit": "4716ba728a5fce0fd4668962c9a415020f6e5856",
+  "base_tree": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4",
+  "base_ordered_parents": [
+    "82e82c48fc3a4d2327e47e342f221b470e407f54"
+  ],
+  "full_plan": {
+    "size_bytes": 4568655,
+    "sha256": "b422d01f7efcc89e97cd938e6e454eb2451f92738c3b46141d5231e675a579f3",
+    "git_blob": "4416345f24007f1bff12de8ea2b1d4644beeffe1"
+  },
+  "actual_recursive_apis_complete": true,
+  "parent_leaves": 9894,
+  "candidate_leaves": 10202,
+  "parent_directories_including_root": 1322,
+  "candidate_directories_including_root": 1378,
+  "all_parent_and_candidate_actual_leaf_tuples_verified": true,
+  "every_parent_and_candidate_directory_and_root_reencoded": true,
+  "all_parent_leaves_preserved": true,
+  "additions": 308,
+  "replacements": 0,
+  "deletions": 0,
+  "all_additions_under_docs_evidence": true,
+  "source_changes": 0,
+  "ref_actions": 0,
+  "native_acceptance": false,
+  "frozen_state": {
+    "size_bytes": 7997,
+    "sha256": "9781f0992bdfc839f2135b2758c0831407f42d5799dadd0f46cfc7c2dabb6f5a",
+    "git_blob": "48c591682a62d40ac9bba5c0d9717b2c3d5bc5b2"
+  },
+  "frozen_custody": {
+    "size_bytes": 82445,
+    "sha256": "63ba611bbc0d21301bac0c7c549f8e396b39b03d077f8c78ab6261658f0d0887",
+    "git_blob": "efcf95d35dd41ebc3f0c9988f3913783b11eb276"
+  },
+  "scope": "Only308 additive docs/evidence leaves; every9894 parent leaf retained. Inherited non-document differences remain, and this evidence branch must not be merged as production code."
+}

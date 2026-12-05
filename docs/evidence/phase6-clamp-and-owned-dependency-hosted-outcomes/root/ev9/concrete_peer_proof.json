@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "independent_checkpoint9_actual_complete_tree_composition_peer",
+  "passed": true,
+  "checks": 108345,
+  "groups": {
+    "identity": 3,
+    "scope": 7,
+    "complete_api": 91178,
+    "counts": 4,
+    "tree_encoding": 5400,
+    "additions": 1542,
+    "preservation": 9895,
+    "composition": 4,
+    "inventory": 312
+  },
+  "base_commit": "4716ba728a5fce0fd4668962c9a415020f6e5856",
+  "base_tree": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4",
+  "candidate_commit": "f3eedea4032c66d25ece204d203d94562146e706",
+  "candidate_tree": "f3bfd51b266c64313ba1faf6712b4c624fa1f4a4",
+  "ordered_candidate_parents": [
+    "4716ba728a5fce0fd4668962c9a415020f6e5856"
+  ],
+  "actual_trees": [
+    {
+      "role": "base",
+      "root": "c4ca1e5d4643731b688a44aa26ae943f89a4a1a4",
+      "leaves": 9894,
+      "directories_including_root": 1322,
+      "complete_recursive_response": {
+        "size_bytes": 3252989,
+        "sha256": "9e406220a6380b93dd78fa3a5e8a64ebcdbf06c8ce96ce6e9d5ba9c06b7b35b8",
+        "git_blob": "90132b3afb4d85caea31580b6fbc9f694b9e5873"
+      },
+      "canonical_leaf_tuple_identity": {
+        "size_bytes": 1647074,
+        "sha256": "e7252e4649031aeace3e189bf0f9ad676d0aa3cbf4bf5a142acd137177104c1c",
+        "git_blob": "2ebd379a99525958e7c53f394ed7750084b3d5b7"
+      },
+      "canonical_directory_identity": {
+        "size_bytes": 139761,
+        "sha256": "d0e2714e90eb28837b8fd321c8b0a0bc408ab4cbcec8a062b36f461fa26ea3fb",
+        "git_blob": "bc07e45d94862cfe1236689c37395f5e2a73b3c4"
+      }
+    },
+    {
+      "role": "candidate",
+      "root": "f3bfd51b266c64313ba1faf6712b4c624fa1f4a4",
+      "leaves": 10202,
+      "directories_including_root": 1378,
+      "complete_recursive_response": {
+        "size_bytes": 3367086,
+        "sha256": "c04160f33fcda11cdf122f61e68983c8e4ba431acaea6481eb505fef20aa07c0",
+        "git_blob": "937b82786a55ecb44e376fb47f04231122806327"
+      },
+      "canonical_leaf_tuple_identity": {
+        "size_bytes": 1705856,
+        "sha256": "18cac82cedc89d638dc0a26fc3218f42a13f3a035da777a6ed920822e7660838",
+        "git_blob": "5dcb717b0d3fd2a2a20ca46c55c3fa6b7e7a9242"
+      },
+      "canonical_directory_identity": {
+        "size_bytes": 147018,
+        "sha256": "085ff0efe7a694baabb0440effb567b9f971459e73da532d7aae20e0ad30acd9",
+        "git_blob": "6590029d7c20f4a9ab750555f3367f62a05119a6"
+      }
+    }
+  ],
+  "change_counts": {
+    "preserved": 9894,
+    "replacements": 0,
+    "deletions": 0,
+    "additions": 308
+  },
+  "all_additions_under": "docs/evidence/",
+  "full_plan_scope": {
+    "requested_blob": "4416345f24007f1bff12de8ea2b1d4644beeffe1",
+    "requests": 1,
+    "verified_full_body": false,
+    "full_body_identity_claim": false,
+    "retry": false,
+    "interpretation": "The single planned Git-blob read did not yield a verified full body. Proceed only with the explicitly authorized actual complete parent/candidate tree APIs plus the independently verified addition map.",
+    "observed_error": "Transport closed"
+  },
+  "alternative_basis": "Explicit root-authorized complete actual immutable parent/candidate recursive API responses plus independently fetched/rehashed exact308-addition map; no full-plan body hash is claimed.",
+  "inputs": {
+    "additions": {
+      "size_bytes": 386096,
+      "sha256": "b5bff990985fa9bd4e3e0155bca9859259402198e01fee1030b05f72a6300467",
+      "git_blob": "48294e6ed0a42b6a47cc5011eb12283b3d349a90"
+    },
+    "index": {
+      "size_bytes": 322554,
+      "sha256": "de056584dc84b3c1326c814a3e969eb95fcaf589c44e78680e356b4f3e76e667",
+      "git_blob": "d12bc1fc4945c466ce6bf9ed3b2c495f136161f2"
+    },
+    "readme": {
+      "size_bytes": 8633,
+      "sha256": "2479fc58217c961caef0289056a1ce9f863eac42286c6744b221600d45555743",
+      "git_blob": "21f2ad62b73ad56d272a94936525874cb315420a"
+    },
+    "base_commit_response": {
+      "size_bytes": 1236,
+      "sha256": "806082bb5833b2da093cc7e541149489e6bf922e66d0e492abcb97f1bf360e2d",
+      "git_blob": "74b2d0ac20e81f860eccf04336d132306d6879d5"
+    },
+    "candidate_commit_response": {
+      "size_bytes": 1233,
+      "sha256": "f449fc2af44ac74e85752f7562450efefa638df5f586d0d9ba0d96e87104ef2f",
+      "git_blob": "b1943c9107bf997ad9336f604c64f8860fc267f0"
+    }
+  },
+  "document_counts": {
+    "payload": 306,
+    "readme": 1,
+    "index": 1,
+    "total": 308,
+    "unique_blob_count": 294,
+    "total_bytes": 23666327,
+    "frozen_at_utc": "2026-12-05 07:01:17 UTC"
+  },
+  "limits": [
+    "Complete tree composition and identity review only; underlying native/evidence meanings are not rerun or independently requalified here.",
+    "All old source/workflow/runtime leaves are preserved. Inherited non-document differences remain and this evidence branch is not a production integration branch.",
+    "All308 added Git blob IDs and sizes are bound to the actual candidate and exact addition/INDEX metadata. This reviewer did not freshly reread every payload body or assert every supplied payload SHA256 from independent body reads.",
+    "Full-plan request returned Transport closed; no retry, full-plan body comparison or inferred full-plan hash verification.",
+    "No original log/artifact/JAR, native operation, execution or ref change."
+  ],
+  "api_and_canonical_digest_storage": "Large recursive responses and derived canonical arrays were used completely, then cleared. Their identities are computed integrity receipts, not separately uploaded Git-blob availability claims. The checker can be rerun from immutable actual commit/tree APIs and the saved addition map."
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "root_one_shot_modern529b_original_reader_launch_intent",
+  "at_utc": "2026-12-05 07:19:37 UTC",
+  "branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205",
+  "candidate": "757477580e0cab7cd7aa7d35a85bb9526d4ea55a",
+  "tree": "f88c8981587ed4604b66087d232c6c2810534f0e",
+  "sole_parent": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "contract": {
+    "size_bytes": 4621,
+    "sha256": "52a45a1b7dd592872238d244d47e8138a6804070492d5afff2901d4dc56ecb28",
+    "git_blob": "eec2fc4bfccc146679995e429605ef7ac40e1eff"
+  },
+  "fresh_original_metadata": {
+    "size_bytes": 19912,
+    "sha256": "491451b6e047a66023d3d355a75c27bd0801d0a28c08ca3e0b989f8aff6ce9c5",
+    "git_blob": "bc37f1fe9382c400728fc9284055ae5e81bacb27"
+  },
+  "original_artifact_id": 15919424039,
+  "original_ZIP_requests_before": 0,
+  "maximum_original_ZIP_attempts": 1,
+  "required_order": "durable consumed budget; fresh absence; atomic branch create; exact ref/source readback; original helper log only after terminal and separate durable log-budget consumption",
+  "original_owner": "/root",
+  "retry_allowed": false,
+  "main_or_release_mutation": false,
+  "native_acceptance": false
+}

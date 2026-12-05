@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "actual_ferry_clamp_diagnostic_branch_launch_readback",
+  "observed_at_utc": "2026-12-05 07:21:23 UTC",
+  "branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+  "commit": "fbb9308de9db38fe532d00929ce31304e0123bad",
+  "tree": "38fdc7ce988efdb282c933ab0b5924b55cf6601f",
+  "ordered_parents": [
+    "f17427ed6250b529999c92a4d1f3759df0da42cc"
+  ],
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+    "node_id": "REF_kwDOWB8r6NoASnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmVycnktbmF0aXZlLWZsb29yLWNsYW1wLW9ic2VydmF0aW9uLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ferry-native-floor-clamp-observation-20261205",
+    "object": {
+      "sha": "fbb9308de9db38fe532d00929ce31304e0123bad",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/fbb9308de9db38fe532d00929ce31304e0123bad"
+    }
+  },
+  "create_response": {
+    "branch": "diagnostic/phase6-ferry-native-floor-clamp-observation-20261205"
+  },
+  "contract": {
+    "size_bytes": 4160,
+    "sha256": "6cc0692d410fc12988938628bf904c1688dc7da2d67c0df6a7395c2414fbccc7",
+    "git_blob": "3258d29b6371be4ffd7a7035671aeec8805b3029"
+  },
+  "launch_intent": {
+    "size_bytes": 988,
+    "sha256": "a22149ab9a5cb5fc8bc0e112559365feafe422f8dee679f6f797915a99bf503a",
+    "git_blob": "764f03cece1507ac9560ee5477399c1144463661"
+  },
+  "fresh_absence": {
+    "size_bytes": 691,
+    "sha256": "4fe32d9b0c03415e9650cbadb85133d59e322bd5fbd922a32baa1ebfa6e8cff6",
+    "git_blob": "eb82ffb11fd2f025d6dbca6b6f7d5bfb678ff66f"
+  },
+  "ref_exact": true,
+  "status": "awaiting_actual_workflow_registration",
+  "native_acceptance": false
+}

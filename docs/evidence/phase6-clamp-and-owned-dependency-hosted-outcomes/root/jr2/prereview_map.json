@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "ed600_reader_source_preflight_evidence_map",
+  "source_commit": "ed600a3db3aa4094b83d755060bef2c96b2bcdf4",
+  "future_spec_authored": false,
+  "files_count": 5,
+  "total_utf8_bytes": 89197,
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-closure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b359d22684d118b39baa04b1d89cef6308fb0311",
+      "size_bytes": 22815,
+      "sha256": "206e2d5d7467056fd264dba46dcc208655e83513111e51946231f3bd300feddf"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/source-selections.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19291a117423d6ec320f90aa3c23d876fc0edcc0",
+      "size_bytes": 44564,
+      "sha256": "0e41baa7551bb6c896ba0ce2f2aae9607ded9f3ba01bbed09d6aece084443f1b"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dcf159e6a76f7a32e49abfb4a4119d914befef11",
+      "size_bytes": 7192,
+      "sha256": "eaaf6e0820429103ab06933c93d10086dc00159042e2ff64056a9cf8c3e6f30c"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47bcc0f270bda8e289f7ceea3799b194956a9785",
+      "size_bytes": 9841,
+      "sha256": "d9d64e7bea57ccfaa0612000c7197115ed7d16c099e8fae1d52943184a80d616"
+    },
+    {
+      "path": "docs/evidence/phase6-journey-vehicle-ticking-reader-preflight/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ff4cb15fa0356f3daaf319bcce9097f7161e4f",
+      "size_bytes": 4785,
+      "sha256": "0b1be1fc548eeeaa2c5164527757081939ae46fc471338d0844dfdcdf1e42d15"
+    }
+  ]
+}

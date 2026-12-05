@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "terminal_original_helper_log_exact_source_tree_binding",
+  "observed_at_utc": "2026-12-05 07:27:57 UTC",
+  "commit": "757477580e0cab7cd7aa7d35a85bb9526d4ea55a",
+  "tree": "f88c8981587ed4604b66087d232c6c2810534f0e",
+  "ordered_parents": [
+    "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc"
+  ],
+  "full_plan": {
+    "size_bytes": 3285800,
+    "sha256": "88e42b9f7830fa3b225eeb25658e94bca3c72f7bb46e74a9251bda560f31e873",
+    "git_blob": "62fd6992a4b8d7417260f40a8269839568ff7b21"
+  },
+  "actual_API_complete": true,
+  "all_leaf_tuples_verified": 7517,
+  "all_directories_including_root_verified": 941,
+  "whole_root_reencoded": true,
+  "original_log_endpoint_invoked": false
+}

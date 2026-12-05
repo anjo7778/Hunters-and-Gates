@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "source_tree": "4056a1cca7e8ade5fcc6bb9b302c625c4da26484",
+  "event_head": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "base_commit": "d21626fbcd48edea0596330955e480b6d56af0f5",
+  "source_event": "push",
+  "source_branch": "diagnostic/phase6-native-owned-dependency-observation-20261205",
+  "source_workflow": ".github/workflows/phase6-native-owned-dependency-observation.yml",
+  "run_id": 47488706602,
+  "run_attempt": 1,
+  "run_terminal_required": true,
+  "job_id": 145576254814,
+  "job_name": "native-modern",
+  "job_conclusion": "failure",
+  "artifact_id": 15919424039,
+  "artifact_name": "huntersgates-modern-native-529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "artifact_bytes": 42612,
+  "artifact_sha256": "bc1dbdf950294b7b49f959c8e2e60f055744d7bb5f1a10e799e6461ed808e605",
+  "helper_branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205",
+  "helper_parent": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "original_full_job_log": {
+    "state": "retrieval_failed",
+    "git_blob": null,
+    "bytes": null,
+    "sha256": null,
+    "original_request_count": 1,
+    "endpoint_consumed": true,
+    "retry_allowed": false,
+    "retrieval_receipt_blob": "7361635afe798fe49494c10153fe6ba89a3496c8",
+    "scope": "Root's sole original full-job-log request returned Transport closed and is consumed. The received 114-byte error body is not an original job log; the initial classification is explicitly superseded by the corrected retrieval receipt. No original log bytes were recovered. This inspector never requests that log or an alternate endpoint.",
+    "consumed_receipt_blob": "b2155a2c99c391f66149cd25753422c4bab64745"
+  },
+  "source_parents": [
+    "d21626fbcd48edea0596330955e480b6d56af0f5"
+  ],
+  "source_checkout_role": "diagnostic_push_head",
+  "run_conclusion": "failure",
+  "required_job_steps": [
+    {
+      "number": 6,
+      "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "number": 7,
+      "name": "Reject stale transport test holders when switching to the city-only runtime",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 8,
+      "name": "Verify optional Society absence with city and transport engines installed",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 9,
+      "name": "Restore the full test profile without inheriting absence-run outputs",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "number": 10,
+      "name": "Preserve exact-source native acceptance records",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "terminal_metadata_blob": "6bd285168bf9f0e0a26046171f516b4f1f28f3eb"
+}

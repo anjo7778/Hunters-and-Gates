@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kind": "root_modern529b_reader_filled_launch_contract",
+  "ready": true,
+  "at_utc": "2026-12-05 07:19:37 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205",
+  "workflow_path": ".github/workflows/phase6-modern-owned-dependency-originals.yml",
+  "candidate_commit": "757477580e0cab7cd7aa7d35a85bb9526d4ea55a",
+  "candidate_tree": "f88c8981587ed4604b66087d232c6c2810534f0e",
+  "ordered_parents": [
+    "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc"
+  ],
+  "author_ready_false_contract": {
+    "size_bytes": 7321,
+    "sha256": "f9eb2fa58e9ba3ef7694a227fce4983f52917361f31b804ab12c3ea2d88c72f4",
+    "git_blob": "c3798636a181d231e0b077c1a9f51a3036bf5055"
+  },
+  "producer": {
+    "size_bytes": 29147,
+    "sha256": "d5086c96bae67fddf9f541daa21bcbcae705860d3fdf9f862e6116e5bc6b4c6e",
+    "git_blob": "57f18da563926eb7acc5fb3e2f556d0dfbc078b1"
+  },
+  "ready_workflow": {
+    "size_bytes": 38715,
+    "sha256": "cd7307ea5e62be2f2916f155edf784cf90bef1ac3f109c6fec94b8aff5073ca1",
+    "git_blob": "eab2e32f88d2a575e98bd142d932c61e38eb802d"
+  },
+  "ready_spec": {
+    "size_bytes": 3118,
+    "sha256": "8b6605896a2ee60b86ef546ad5d5bb238a7d291a826a953740f4b80069fd7f23",
+    "git_blob": "93676a320ac6c84eb4b840358b5a8ec60a7bcaf1"
+  },
+  "ready_only_fill": {
+    "size_bytes": 2441,
+    "sha256": "8aebeb1540a7c686ca8a57be3767e8f083a05ddadb1d3095ae32db1f5cc8067f",
+    "git_blob": "af304dc4294ea460dd6fadc799b23825fa3c3b4c"
+  },
+  "decoder": {
+    "size_bytes": 26059,
+    "sha256": "187e4f14bf8be52dd3b17ea50aaa41ba23a876417266f79ffbf1d263d5b804d0",
+    "git_blob": "e99e735bf318b61d19b876e76715b316e467e796"
+  },
+  "root_source_review": {
+    "size_bytes": 3120,
+    "sha256": "4aae2a6e2824059f948989bf116aa07a7c594163a787029f49a2961f87b6ce47",
+    "git_blob": "9f4ea357472e7020fd4d3273bb50a839df7e4cd9"
+  },
+  "root_static_proof": {
+    "size_bytes": 66857,
+    "sha256": "5c39e3c879e6c541b83d30252909ed5d33d6d7d3d0f4fd9ece4371d4d162b005",
+    "git_blob": "f2378887c19e106a8814912d8e4fde665544898c"
+  },
+  "actual19_source_pins": {
+    "size_bytes": 10600,
+    "sha256": "53bd6fd13cf1614a893e992a5b9395a69843e9f03fc0bfb6d758aadeaa9d75cd",
+    "git_blob": "b7d0a54e436f339ba3a126de19d1df7dc3faa1ad"
+  },
+  "producer_peer": {
+    "size_bytes": 6186,
+    "sha256": "63ea4ca60c543f963f2ad9918f885ecb42b946b7f59dfd7d7b076fc5ecb0356c",
+    "git_blob": "e69838095da658d2cdf86963b326b3689213de42"
+  },
+  "decoder_peer": {
+    "size_bytes": 4545,
+    "sha256": "3961fad0548d732cb265ea6cc2e6bd33922ac7c702c2ac823d3f822e094f82f5",
+    "git_blob": "49fa7a668483fd1c8d1b5fcd33b4094ce125891f"
+  },
+  "full_plan": {
+    "size_bytes": 3285800,
+    "sha256": "88e42b9f7830fa3b225eeb25658e94bca3c72f7bb46e74a9251bda560f31e873",
+    "git_blob": "62fd6992a4b8d7417260f40a8269839568ff7b21"
+  },
+  "root_tree_proof": {
+    "size_bytes": 1672,
+    "sha256": "10150c3e34059f438c36387667ffec12f9a27dbc2d28c7120745ffa3a2b6a458",
+    "git_blob": "96ef2ce84a5fab5bd9e84ee2f2d264a2c18cd2c7"
+  },
+  "concrete_peer": {
+    "size_bytes": 5038,
+    "sha256": "6b41d43fbf5fe5173ae343a03a3672db52467550c4816dca50ecc8562e6eebf8",
+    "git_blob": "51f3d5e8352cdfc9857aba6165cf7996bc033d18"
+  },
+  "concrete_peer_proof": {
+    "size_bytes": 17711,
+    "sha256": "716ac8e805f5a4aa890950ece0feb8111ec7336532fd92e44faf5650091982d9",
+    "git_blob": "ebab10010758e502cd99547d025cf26689a89d94"
+  },
+  "fresh_original_metadata": {
+    "size_bytes": 19912,
+    "sha256": "491451b6e047a66023d3d355a75c27bd0801d0a28c08ca3e0b989f8aff6ce9c5",
+    "git_blob": "bc37f1fe9382c400728fc9284055ae5e81bacb27"
+  },
+  "original_artifact": {
+    "run_id": 47488706602,
+    "job_id": 145576254814,
+    "id": 15919424039,
+    "name": "huntersgates-modern-native-529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+    "bytes": 42612,
+    "sha256": "bc1dbdf950294b7b49f959c8e2e60f055744d7bb5f1a10e799e6461ed808e605",
+    "owner": "/root",
+    "max_attempts": 1,
+    "retry": false
+  },
+  "helper_original_job_log": {
+    "owner": "/root",
+    "max_attempts": 1,
+    "status": "pending_registration_then_terminal"
+  },
+  "original_native_job_log": "Permanently spent/unavailable; no reader call or retry.",
+  "limits": {
+    "zip_bytes": 134217728,
+    "member_bytes": 33554432,
+    "expanded_bytes": 536870912,
+    "members": 1024,
+    "portable_total_bytes": 4194304,
+    "receipt_bytes": 1048576,
+    "helper_log_bytes": 16777216,
+    "helper_log_lines": 150000,
+    "header_characters": 16384,
+    "retention_days": 90,
+    "helper_job_minutes": 15
+  },
+  "ref_actions": 0,
+  "native_acceptance": false
+}

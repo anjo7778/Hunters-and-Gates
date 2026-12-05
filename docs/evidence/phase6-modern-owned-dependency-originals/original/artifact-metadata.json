@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-05 06:46:49 UTC",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "run_id": 47488706602,
+  "job_id": 145576254814,
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 15919424039,
+        "name": "huntersgates-modern-native-529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+        "size_in_bytes": 42612,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15919424039",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15919424039/zip",
+        "expired": false,
+        "created_at": "2026-12-05T06:41:15Z",
+        "expires_at": "2026-12-19T06:41:14Z",
+        "updated_at": "2026-12-05T06:41:15Z",
+        "digest": "sha256:bc1dbdf950294b7b49f959c8e2e60f055744d7bb5f1a10e799e6461ed808e605",
+        "workflow_run": {
+          "id": 47488706602,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-native-owned-dependency-observation-20261205",
+          "head_sha": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc"
+        }
+      }
+    ]
+  },
+  "artifact_body_requested": false,
+  "original_zip_budget_consumed": false
+}

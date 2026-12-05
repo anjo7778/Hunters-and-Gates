@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "branch": "diagnostic/phase6-modern-owned-dependency-originals-20261205",
+  "observed_at_utc": "2026-12-05 07:19:41 UTC",
+  "absence_response": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "expected_absent": true,
+  "atomic_creation_sha": "757477580e0cab7cd7aa7d35a85bb9526d4ea55a",
+  "intent": "5c1ac34041a61061fdbc99d4caefa7def9b58ff4"
+}

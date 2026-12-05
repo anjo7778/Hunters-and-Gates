@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "status": "diagnostic_only",
+  "kind": "cold_signal",
+  "trigger": "original_signal_cleanup",
+  "source_commit": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "chunk_x": 93828,
+  "chunk_z": 93739,
+  "armed_nano": "965461806121",
+  "admission_return_nano": "965464514417",
+  "admission_counters": {
+    "builds": 0,
+    "nano": "965464516760",
+    "ready_wait": 0,
+    "phase": 1,
+    "fixture_ticks": 601,
+    "game_test_tick": 600,
+    "game_time": 371167
+  },
+  "terminal": {
+    "nano": "966411673681",
+    "game_time": 372293,
+    "game_test_tick": 1726,
+    "fixture_ticks": 1727,
+    "builds": 0,
+    "phase": 2,
+    "ready_wait": 525
+  },
+  "binding_failure": "",
+  "errors": 0,
+  "wrong_thread": 0,
+  "shared_hook_errors_since_arm": 0,
+  "first_native_ticket_text": "",
+  "last_native_ticket_text": "",
+  "matching_landmark_ready_returns": 0,
+  "first_landmark_ready": {},
+  "latest_landmark_ready": {},
+  "signal_first_operand_returns": 1126,
+  "first_signal_operands": {
+    "fixture_ticks": 602,
+    "entities_loaded": "not_called_by_short_circuit",
+    "ready_wait": 0,
+    "phase": 1,
+    "game_time": 371168,
+    "builds": 0,
+    "game_test_tick": 601,
+    "entity_ticking": false,
+    "sequence": 1,
+    "nano": "965467323336"
+  },
+  "latest_signal_operands": {
+    "fixture_ticks": 1727,
+    "entities_loaded": true,
+    "builds": 0,
+    "phase": 2,
+    "game_time": 372293,
+    "ready_wait": 525,
+    "game_test_tick": 1726,
+    "sequence": 1126,
+    "entity_ticking": true,
+    "nano": "966411100838"
+  },
+  "entity_state_put_calls": 0,
+  "first_entity_state_put": {},
+  "latest_entity_state_put": {},
+  "original_calls": {
+    "scan_chunk": {
+      "unretained_new_keys": 0,
+      "original_returns": 2048,
+      "original_throws_before_return": 0,
+      "original_entries": 2048
+    },
+    "load_async": {
+      "unretained_new_keys": 0,
+      "original_returns": 0,
+      "original_throws_before_return": 0,
+      "original_entries": 0
+    },
+    "old_region": {
+      "unretained_new_keys": 0,
+      "original_returns": 0,
+      "original_throws_before_return": 0,
+      "original_entries": 0
+    },
+    "entity_load": {
+      "unretained_new_keys": 0,
+      "original_returns": 0,
+      "original_throws_before_return": 0,
+      "original_entries": 0
+    },
+    "entity_ticking": {
+      "unretained_new_keys": 0,
+      "original_returns": 1,
+      "original_throws_before_return": 0,
+      "original_entries": 1
+    }
+  },
+  "near_fixture_old_checks": 0,
+  "outside_old_checks": 80,
+  "owned_dependency_context": {
+    "original_center_full_task_returns": 0,
+    "task_replacements": 0,
+    "first_task_return": {},
+    "latest_task_return": {},
+    "dependency_entries": 0,
+    "dependency_returns": 0,
+    "dependency_throws": 0,
+    "owned_old_checks": 0,
+    "admitted_old_checks": 0,
+    "coverage": "Actual normal center FULL-task returns after arm, exact task/holder call context; pre-arm or unobserved tasks are unknown. No asynchronous context propagation."
+  },
+  "old_check_returns": 0,
+  "old_check_throws": 0,
+  "first_old_check_entry": {},
+  "latest_old_check_entry_or_completion": {},
+  "original_region_join_calls": 0,
+  "original_region_join_returns": 0,
+  "original_region_join_throws": 0,
+  "original_region_join_identity_unobserved": 0,
+  "first_unretained_request": {},
+  "replaced_futures": {
+    "pending_at_replacement": 0,
+    "cancelled_at_replacement": 0,
+    "done_normally_at_replacement": 2047,
+    "exceptional_at_replacement": 0
+  },
+  "future_limit": 8,
+  "current_latest_original_futures": [
+    {
+      "kind": "entity_ticking",
+      "caller_id": 45,
+      "caller_name": "Server thread",
+      "first_return_on_key": {
+        "z": 93739,
+        "x": 93828,
+        "sequence": 1,
+        "nano": "965466597485",
+        "state": "pending_at_read",
+        "role": "entity_ticking"
+      },
+      "current_sequence": 1,
+      "current_x": 93828,
+      "current_z": 93739,
+      "current_first_return_nano": "965466597485",
+      "latest_return_nano": "965466597485",
+      "current_first_return_state": "pending_at_read",
+      "latest_return_state": "pending_at_read",
+      "coordinate_unit": "chunk",
+      "terminal_future_state": "completed_normally_at_read",
+      "current_first_completion_observed_nano": "966411758958",
+      "completion_time_scope": "First observed complete state only; no callback or exact completion-time claim",
+      "key_replacements": 0,
+      "parent_old_call_sequence": 0,
+      "parent_dependency_context": {},
+      "joins_active_at_snapshot": 0,
+      "joins_started": 0,
+      "joins_returned": 0,
+      "joins_threw": 0,
+      "relation": "actual held owner and exact fixture chunk"
+    },
+    {
+      "kind": "scan_chunk",
+      "caller_id": 121,
+      "caller_name": "Worker-Main-5",
+      "first_return_on_key": {
+        "z": 93696,
+        "x": 93792,
+        "sequence": 2,
+        "nano": "965509066879",
+        "state": "pending_at_read",
+        "role": "chunk"
+      },
+      "current_sequence": 2049,
+      "current_x": 93855,
+      "current_z": 93727,
+      "current_first_return_nano": "965652636513",
+      "latest_return_nano": "965652636513",
+      "current_first_return_state": "pending_at_read",
+      "latest_return_state": "pending_at_read",
+      "coordinate_unit": "chunk",
+      "terminal_future_state": "completed_normally_at_read",
+      "current_first_completion_observed_nano": "966411767919",
+      "completion_time_scope": "First observed complete state only; no callback or exact completion-time claim",
+      "key_replacements": 2047,
+      "parent_old_call_sequence": 0,
+      "parent_dependency_context": {},
+      "joins_active_at_snapshot": 0,
+      "joins_started": 0,
+      "joins_returned": 0,
+      "joins_threw": 0,
+      "relation": "same held storage worker; parent old-region future membership not observed"
+    }
+  ],
+  "future_retention": "Current/latest per actual owner/caller/kind; replaces earlier values on that same key. Additional distinct keys are counted as omitted. An omitted blocking identity is unknown.",
+  "workers": [
+    {
+      "role": "chunk",
+      "mailbox_name": "IOWorker-chunk",
+      "dispatcher_class": "java.util.concurrent.ThreadPoolExecutor",
+      "admission": {
+        "nano": "965464109639",
+        "shutdown_requested": false,
+        "mailbox_status": 2,
+        "closed_bit": false,
+        "scheduled_bit": true,
+        "atomic_queue_size": 1598
+      },
+      "terminal": {
+        "nano": "966411771511",
+        "shutdown_requested": false,
+        "mailbox_status": 0,
+        "closed_bit": false,
+        "scheduled_bit": false,
+        "atomic_queue_size": 0
+      },
+      "run_entries": 6447,
+      "run_exits": 6447,
+      "run_throws": 0,
+      "run_wrappers_outstanding": 0,
+      "overlapping_wrapper_entries": 732,
+      "last_run_entry_nano": "965895743807",
+      "last_run_exit_nano": "965895745410",
+      "scope": "Same held native worker; shared activity alone is not a dependency or lost-work proof"
+    },
+    {
+      "role": "entity",
+      "mailbox_name": "IOWorker-entities",
+      "dispatcher_class": "java.util.concurrent.ThreadPoolExecutor",
+      "admission": {
+        "nano": "965464213395",
+        "shutdown_requested": false,
+        "mailbox_status": 0,
+        "closed_bit": false,
+        "scheduled_bit": false,
+        "atomic_queue_size": 0
+      },
+      "terminal": {
+        "nano": "966411779991",
+        "shutdown_requested": false,
+        "mailbox_status": 0,
+        "closed_bit": false,
+        "scheduled_bit": false,
+        "atomic_queue_size": 0
+      },
+      "run_entries": 46,
+      "run_exits": 46,
+      "run_throws": 0,
+      "run_wrappers_outstanding": 0,
+      "overlapping_wrapper_entries": 5,
+      "last_run_entry_nano": "966313102898",
+      "last_run_exit_nano": "966313107348",
+      "scope": "Same held native worker; shared activity alone is not a dependency or lost-work proof"
+    }
+  ],
+  "active_io_runner_snapshots": [
+    {
+      "state": "no_active_runner_observed"
+    },
+    {
+      "state": "no_active_runner_observed"
+    }
+  ],
+  "limits": "Two scopes, two held I/O workers, eight current future keys, one 12-frame terminal stack per observed active worker; no callbacks, new requests, future payload reads, awaits, timing controls or per-tick output."
+}

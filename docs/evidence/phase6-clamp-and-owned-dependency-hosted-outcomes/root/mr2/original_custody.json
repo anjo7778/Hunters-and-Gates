@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "run_id": 47493475432,
+  "job_id": 145591235441,
+  "original_requests": 1,
+  "retry_allowed": false,
+  "log": {
+    "size_bytes": 188784,
+    "sha256": "d03f0d86259e541380d45afbe9fc2310f23d6649444697ea4a4afb2707d88ae2",
+    "git_blob": "5b963d696425e5f4b1ef24cd936d342ac86086b0"
+  },
+  "complete_utf8_saved": true,
+  "boms_preserved": true,
+  "exact_full_git_readback": true,
+  "terminal": "67f9dc9e3e1f6164bea8719f6c927afa498801c4",
+  "source_tree_binding": "7d7af611c807afea5b68054b20e900033975b93e",
+  "consumed_receipt": "9b9d6cdefc7f0022bba9e3a6b84ca6b9a59b5cb2",
+  "transport_classification": "candidate_original_timestamped_job_log",
+  "classification_guard": "6bd0074dee492c0b95f5f98aab49c0882bf8b438",
+  "analysis_started": false
+}

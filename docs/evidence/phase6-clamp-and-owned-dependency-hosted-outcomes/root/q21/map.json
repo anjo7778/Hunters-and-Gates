@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "fresh_final21_readiness_evidence_map",
+  "ready": false,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-fresh-final21-readiness-20261205/readiness.json",
+      "size_bytes": 32551,
+      "sha256": "37e6bcc5dcac1f83a2dfd1caf2c8d88614a2ec83f9e0de67ef9cc62c1b34bc20",
+      "git_blob": "9252b5256bcbe4c3960099f1707e06cd69aa8975",
+      "exact_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-fresh-final21-readiness-20261205/check-readiness.js",
+      "size_bytes": 13048,
+      "sha256": "3276d8478fe93babc1c8bdad0d8fcf284954862692270b24ef02497f9a3758ee",
+      "git_blob": "e5396b9673a7b09d6d8a05d1ce02f11fa47cc413",
+      "exact_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-fresh-final21-readiness-20261205/proof.json",
+      "size_bytes": 31646,
+      "sha256": "2b5986c93f6e523c22aa926033a86686c1e9b96d8aab25dc578db63302df8f91",
+      "git_blob": "12d669237ce2c88186c4a1c24445cd082065ebe8",
+      "exact_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-fresh-final21-readiness-20261205/README.md",
+      "size_bytes": 3886,
+      "sha256": "043bf43f3e44581b4f13dd030e6af3b4ac6f3a2821d3085a6e8ff3fbe7016fc0",
+      "git_blob": "cd6e22d8b4e3be133a56d18d4211ea5f137e2a2d",
+      "exact_readback": true
+    }
+  ]
+}

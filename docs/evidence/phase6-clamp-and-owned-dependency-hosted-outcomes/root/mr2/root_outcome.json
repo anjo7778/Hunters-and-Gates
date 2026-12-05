@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "kind": "root_modern529b_original_recovery_initial_actual_findings",
+  "source": "529b11b3e4fd2d70f8f87a6478fd77a8bd696ffc",
+  "recovery": {
+    "size_bytes": 17045,
+    "sha256": "c3f4792d4a498c7caf3ec044d27439b63895901705126254d8af455918e5f3bf",
+    "git_blob": "f1604ad9330453fe2867b932164d65f386c04c5e"
+  },
+  "xml": {
+    "size_bytes": 133479,
+    "sha256": "842d762753987c1aea94a609c780ab7ca540ab21cab727d8b2a7c3ac2c0fcefc",
+    "git_blob": "10c728e219d0c77ec5209e7aabd75ae3417697f2"
+  },
+  "xml_summary": {
+    "records": 1111,
+    "unique": 1102,
+    "failures": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "usedcartransfersoriginalpartsandfinitegoldtonativeguildwithoutcargoduplication",
+        "time": "0.714",
+        "failure": true,
+        "error": false,
+        "skipped": false,
+        "failureMessage": "Owned-vehicle fixture finishes native entity IO and enters ticking status"
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+        "time": "0.746",
+        "failure": true,
+        "error": false,
+        "skipped": false,
+        "failureMessage": "Native landmark must eventually finish, rather than being deferred forever"
+      }
+    ],
+    "errors": [],
+    "skipped": [],
+    "cold": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "coldfullsignalheadsstaygenerateduntilnativeentitytickingthencyclenormally",
+        "time": "1.36",
+        "failure": false,
+        "error": false,
+        "skipped": false
+      }
+    ]
+  },
+  "landmark_observation": {
+    "size_bytes": 14766,
+    "sha256": "99e67a132785b485d7582aa26e739e0cbd5295a5e0cc5653bd182b0871355148",
+    "git_blob": "a85851b8c6ef09fb138aa7b72b56ddcc67cc748a"
+  },
+  "landmark": {
+    "original_bound": 2300,
+    "fixture_ticks": 2300,
+    "game_test_ticks": 2299,
+    "game_time_delta": 2299,
+    "arm_to_terminal_seconds": 0.714980444,
+    "admission_return_to_terminal_seconds": 0.714683544,
+    "owned_dependency_context": {
+      "original_center_full_task_returns": 1,
+      "task_replacements": 0,
+      "first_task_return": {
+        "nano": "989626729103",
+        "scope_thread": true,
+        "z": 381250,
+        "caller_id": 45,
+        "x": 381250,
+        "sequence": 1,
+        "task_identity_hint": 1849992858
+      },
+      "latest_task_return": {
+        "nano": "989626729103",
+        "scope_thread": true,
+        "z": 381250,
+        "caller_id": 45,
+        "x": 381250,
+        "sequence": 1,
+        "task_identity_hint": 1849992858
+      },
+      "dependency_entries": 1,
+      "dependency_returns": 0,
+      "dependency_throws": 0,
+      "owned_old_checks": 1,
+      "admitted_old_checks": 1,
+      "coverage": "Actual normal center FULL-task returns after arm, exact task/holder call context; pre-arm or unobserved tasks are unknown. No asynchronous context propagation."
+    },
+    "first_old_check_entry": {
+      "dependency_context": {
+        "origin": "actual_owned_center_task_dependency",
+        "holder_identity_hint": 1158389778,
+        "phase": "biomes",
+        "task_sequence": 1,
+        "dependency_sequence": 1,
+        "task_identity_hint": 1849992858
+      },
+      "z": 381247,
+      "entry_nano": "989660227211",
+      "x": 381247,
+      "sequence": 1,
+      "return_state": "not_observed",
+      "radius": 7
+    },
+    "original_region_joins": {
+      "calls": 4,
+      "returns": 3,
+      "throws": 0,
+      "identity_unobserved": 0
+    },
+    "original_center_entity_ticking_future": "pending_at_read",
+    "owned_old_region_current": [
+      {
+        "x": 11914,
+        "z": 11914,
+        "state": "pending_at_read",
+        "parent_old_call_sequence": 1,
+        "parent_dependency_context": {
+          "origin": "actual_owned_center_task_dependency",
+          "holder_identity_hint": 1158389778,
+          "phase": "biomes",
+          "task_sequence": 1,
+          "dependency_sequence": 1,
+          "task_identity_hint": 1849992858
+        },
+        "joins_active_at_snapshot": 1
+      }
+    ],
+    "errors": 0,
+    "binding_failure": ""
+  },
+  "cold_observation": {
+    "size_bytes": 8342,
+    "sha256": "3454027c1def20def36fc60a0406cae3b824c5a9dbe22b0e04b9df68b7c28e68",
+    "git_blob": "00cf281a0b5414dd810e00b3b15abae1b44a0a36"
+  },
+  "cold": {
+    "xml_pass": true,
+    "trigger": "original_signal_cleanup",
+    "phase": 2,
+    "ready_wait": 525,
+    "entity_ticking_future": "completed_normally_at_read",
+    "owned_context": {
+      "original_center_full_task_returns": 0,
+      "task_replacements": 0,
+      "first_task_return": {},
+      "latest_task_return": {},
+      "dependency_entries": 0,
+      "dependency_returns": 0,
+      "dependency_throws": 0,
+      "owned_old_checks": 0,
+      "admitted_old_checks": 0,
+      "coverage": "Actual normal center FULL-task returns after arm, exact task/holder call context; pre-arm or unobserved tasks are unknown. No asynchronous context propagation."
+    }
+  },
+  "limits": [
+    "Two current failures, not D216's one failure. Used-car precondition failure does not establish a transaction/cargo/price defect.",
+    "The actual owned dependency/join linkage is now observed; an incomplete call/future remains incomplete at the recorded snapshot.",
+    "Shared IO mailbox continues executing; its all-priority queue size is not owned per-request service latency or deadlock/lost-work evidence.",
+    "Native original log remains unavailable/spent. Missing absence outputs follow skipped native steps; no absence results invented.",
+    "No production or fixture repair, new combined acceptance, release or activation is claimed by these observations. Independent complete source-bound analyses pending."
+  ],
+  "native_acceptance": false
+}

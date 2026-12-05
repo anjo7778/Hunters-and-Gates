@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "modern529b_original_job_log_unavailable_transport_error",
+  "owner": "/root",
+  "run_id": 47488706602,
+  "job_id": 145576254814,
+  "requests": 1,
+  "budget_spent": true,
+  "retry_allowed": false,
+  "original_log_available": false,
+  "received_response": {
+    "size_bytes": 114,
+    "sha256": "638662db8c5347c77a12603f4be7a9cd9456cd77d44923cbd06bc5addd59ae2a",
+    "git_blob": "2f782bfb971579da3526777e7554adc7c339d860"
+  },
+  "response_kind": "tool_error_text_not_a_job_log",
+  "complete_received_error_text_saved_and_read_back": true,
+  "error": "Transport closed",
+  "consumed": "b2155a2c99c391f66149cd25753422c4bab64745",
+  "terminal": "6bd285168bf9f0e0a26046171f516b4f1f28f3eb",
+  "source_tree_binding": "c587901cf10012ee69257e7d8043c4e4cbec0f6c",
+  "supersedes_incorrect_log_classification": "d19b214fa886faa039601a2007614d54be696dd4",
+  "correction": "The 114-byte received UTF-8 body is a connector transport error, not the original Actions job log. The initial custody classification is invalid for log completeness and is superseded. No original job-log bytes were recovered or analyzed.",
+  "original_artifact_id": 15919424039,
+  "original_artifact_body_requested": false,
+  "next_scope": "A separately frozen and reviewed one-shot original-artifact reader may recover retained evidence; no second job-log endpoint call."
+}

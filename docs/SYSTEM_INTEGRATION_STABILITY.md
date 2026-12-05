@@ -15,7 +15,68 @@ final receipts must bind the actual reviewed source and artifact bytes; previous
 alpha.3 candidate results remain historical. Active pack pins still select the
 published alpha.1 release. No existing release or tag is replaced by this change.
 
-## Terminal hosted checkpoint — December 5, 2026
+## Latest completed hosted checkpoint — December 5, 2026
+
+Published PR #218 head `203744e609b914f1c5f1d496b1dcdf5bfd0c4a91`
+ran as synthetic merge `669d37bb9c879d9fdd83770fc89f0d87bf9a7c4f`,
+tree `e463b624cc2be4d9cfb6d44eaaf299353964d209`, with ordered parents
+`86bfb6838065cc5703cf5fb989d1bc70b76e7c15` and that head. Original
+[Powers run 47513479502, attempt 1](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47513479502)
+completed all twenty-three execution leaves: seventeen passed and six failed.
+All one hundred mandatory critical steps are present: eighty-five passed,
+nine failed and six were skipped. The original acceptance collector failed,
+publication was skipped, and the candidate remains blocked.
+
+The complete ordinary native System report passed **1,061/1,061 cases**, with
+no failures, errors or skips. All six paid-repair cases, three ambient-terrain
+regressions and five shared dungeon-entry cases passed. The full hidden-annex
+objective ran after both Blood Catacombs journeys on its separate retained site;
+the cancelled entry consumed its own site. This completes the ordinary System
+scope for this exact published tree, without qualifying the failed leaves below.
+
+- All three dedicated NPC acquisitions failed the unchanged 4,000-tick custody
+  deadline. The original core was still outside NPC custody during live combat.
+  These failures account for main build and the Linux and Windows workshop leaves.
+- Staff passed its five native cases and earlier stance comparisons, then failed
+  the original rendered Pillar combo 5 capture. Its strict framebuffer verifier
+  rejected the result.
+- The modern journey failed its original four-minute first-bus-movement deadline.
+  The paid ticket and native passenger/body were valid; forty-eight retained
+  samples show native ticks but no driver-registry entry and no movement. Flight
+  and later phases were not reached, so the earlier flight slowdown is not proved
+  resolved by this run.
+- The Society-present native-city profile completed **1,134 native cases with
+  exactly one failure**: `managedhunterpaysforpreparationanddependentactionwithoutresettingcadence`.
+  Its dependent `arsenal_recall` readiness exhausted the original 120-tick retry
+  window before the action was attempted. The actor remained alive, present and
+  managed. The retained diagnostic does not distinguish native clock readiness
+  from the existing controlled-target readiness callback. The same case passed
+  in the ordinary System profile. All 1,256 JVM unit cases and the provider's
+  native component result passed, but both downstream independent native
+  verifiers were skipped. No cooldown, target-death or provider cause is inferred.
+
+The authentic blocked Powers artifact is 15930363268, SHA256
+`7f58c16da960fdd1ebec1438146a53c86c9e7d13255f99c068872aed86b01c25`.
+Its twenty-six receipt errors match the terminal attempt API and original needs.
+[Independent compatibility 47513479463](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47513479463)
+passed for the exact same tuple. The original source-pinned matcher evaluated
+those two original receipts once and returned `powers: receipt did not pass`.
+[Packaged qualification 47513479467](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47513479467)
+passed its repeated paired builds and four actual native JVM phases; original
+artifact digests and complete source/class/resource inventories were checked.
+These component successes cannot replace the failed Powers receipt.
+
+Local staff commit `9537525b1f4d100f429f04ba29333bd9829470d5` coalesces only
+the two existing combo-readiness steps and their original single input within
+one actual client tick, stopping before capture. It preserves the twenty-one
+inputs, twenty-nine frames, native callbacks, expected motions and 1,200-tick
+pending-step limit. Source review and scoped compilation passed; fresh rendered
+qualification has not run for this correction. It is not part of published
+head `203744e6`. Bus-lifecycle work and the failure-only prerequisite diagnostic
+must retain their own source and observed validation before a successor is
+published. No merge, release, definition publication or activation is qualified.
+
+## Previous hosted checkpoint — December 5, 2026
 
 Published PR #218 head `e7096be9450914a9e47f325f9e781ff5a36e64b6`
 ran as the actual synthetic merge `4f8ce902bef3b38766a60a6ffefd45bba71e37b4`,

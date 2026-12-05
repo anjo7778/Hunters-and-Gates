@@ -56,5 +56,41 @@ class TerrainPreviewContractTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "disagree"):
             verifier.verify_terrain(data)
 
+    def construction(self):
+        data = self.evidence()
+        data["civilization_mode"] = "native_construction_2"
+        data["checks"][0].update(codec="cityworld:hg_civilization", provider_version="7.3.1+hg.civilization.2/adapter-2")
+        data["checks"].extend([
+            {"step": "applied actual native creation controls", "preset": "huntersgates:modern_civilization",
+             "countries": 4, "physical_cities": True, "city_toggle_editable": False},
+            {"step": "native creation handoff reached saved authoritative owners", "countries": 4,
+             "size": 4096, "regional_cities": 3, "infrastructure": True}])
+        return data
+
+    def test_construction_requires_creation_frame_and_matching_native_codec(self):
+        data = self.construction()
+        self.assertEqual(5, len(verifier.required_frame_names(data)))
+        self.assertIn("creation-settings", verifier.required_frame_names(data))
+        verifier.verify_terrain(data)
+        verifier.verify_creation(data)
+        data["checks"][0]["codec"] = "cityworld:hg_terrain"
+        with self.assertRaisesRegex(ValueError, "do not agree"):
+            verifier.verify_terrain(data)
+
+    def test_creation_must_reach_actual_saved_country_owner(self):
+        data = self.construction()
+        data["checks"][-1]["countries"] = 8
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            verifier.verify_creation(data)
+        data = self.construction()
+        data["checks"].pop()
+        with self.assertRaisesRegex(ValueError, "Missing/duplicate"):
+            verifier.verify_creation(data)
+
+    def test_preview_profile_cannot_silently_fall_back(self):
+        for mode, terrain in (("unknown", "tellus"), ("native_construction_2", "vanilla")):
+            with self.assertRaises(ValueError):
+                verifier.required_frame_names({"civilization_mode": mode, "terrain_mode": terrain})
+
 if __name__ == "__main__":
     unittest.main()

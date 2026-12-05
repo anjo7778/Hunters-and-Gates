@@ -10,8 +10,17 @@ def required_frame_names(result):
     mode = result.get("terrain_mode", "vanilla")
     if mode not in ("vanilla", "tellus"):
         raise ValueError("Unknown native terrain preview mode")
+    profile = result.get("civilization_mode", "none")
+    if profile not in ("none", "native_construction_2"):
+        raise ValueError("Unknown native civilization preview mode")
+    if profile != "none" and mode != "tellus":
+        raise ValueError("Native construction preview requires actual Tellus terrain")
     frames = {"downtown", "residential-interior", "residential-street"}
-    return frames | {"rural-terrain"} if mode == "tellus" else frames
+    if mode == "tellus":
+        frames.add("rural-terrain")
+    if profile != "none":
+        frames.add("creation-settings")
+    return frames
 
 
 def verify_terrain(result):
@@ -22,8 +31,11 @@ def verify_terrain(result):
         raise ValueError("Missing/duplicate native geographic origin or physical rural proof")
     origin = origins[0]
     coords, spawn = origin.get("origin"), origin.get("spawn")
-    if (origin.get("codec") != "cityworld:hg_terrain" or origin.get("terrain_delegate") != "tellus:earth"
-            or "hg.terrain.1" not in origin.get("provider_version", "")
+    construction = result.get("civilization_mode", "none") == "native_construction_2"
+    codec = "cityworld:hg_civilization" if construction else "cityworld:hg_terrain"
+    version = "hg.civilization.2" if construction else "hg.terrain.1"
+    if (origin.get("codec") != codec or origin.get("terrain_delegate") != "tellus:earth"
+            or version not in origin.get("provider_version", "")
             or not isinstance(coords, list) or len(coords) != 2
             or not isinstance(spawn, list) or len(spawn) != 3
             or not all(type(x) is int for x in coords + spawn)
@@ -42,7 +54,21 @@ def verify_terrain(result):
         raise ValueError("Actual rural column observations disagree with supported count")
 
 
-def verify(root, source=None, seed=None, terrain=None, architecture=False):
+def verify_creation(result):
+    checks = result.get("checks", [])
+    applied = [x for x in checks if x.get("step") == "applied actual native creation controls"]
+    saved = [x for x in checks if x.get("step") == "native creation handoff reached saved authoritative owners"]
+    if len(applied) != 1 or len(saved) != 1:
+        raise ValueError("Missing/duplicate actual country creation Apply or saved handoff")
+    a, s = applied[0], saved[0]
+    if (a.get("preset") != "huntersgates:modern_civilization" or a.get("countries") != 4
+            or a.get("physical_cities") is not True or a.get("city_toggle_editable") is not False
+            or s.get("countries") != 4 or s.get("size") != 4096 or s.get("regional_cities") != 3
+            or s.get("infrastructure") is not True):
+        raise ValueError("Selected native creation settings disagree with the saved authoritative world")
+
+
+def verify(root, source=None, seed=None, terrain=None, architecture=False, civilization=False):
     root=Path(root).resolve()
     result=json.loads((root/"result.json").read_text(encoding="utf-8"))
     if result.get("schema")!=2:
@@ -54,6 +80,10 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False):
     if seed is not None and result.get("seed")!=seed:
         raise ValueError("Preview seed does not match requested seed")
     names=required_frame_names(result)
+    if civilization and result.get("civilization_mode") != "native_construction_2":
+        raise ValueError("Native construction was not loaded")
+    if result.get("civilization_mode") == "native_construction_2":
+        verify_creation(result)
     if terrain is not None and result.get("terrain_mode", "vanilla") != terrain:
         raise ValueError("Native terrain mode does not match requested preview")
     if result.get("terrain_mode") == "tellus":
@@ -100,7 +130,7 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False):
     return result
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");a=p.parse_args()
-    result=verify(a.evidence,a.source,a.seed,a.terrain,a.architecture)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");p.add_argument("--civilization",action="store_true");a=p.parse_args()
+    result=verify(a.evidence,a.source,a.seed,a.terrain,a.architecture,a.civilization)
     print("Verified generator PREVIEW ONLY:",len(result["frames"]),"native frames; final integration/visual acceptance still separate")
 if __name__=="__main__":main()

@@ -324,7 +324,7 @@ jobs:
   native-construction:
     needs: native-country-sites
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -380,6 +380,11 @@ jobs:
         run: |
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityConstructionProof=true -PcityConstructionReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction :runCityProviderNative
           python ../tools/verify_city_construction_native.py build/city-provider-native-construction/city-construction-reopen-result.json --world build/city-provider-native-construction/world --source "$GITHUB_SHA" --reopen --original ../work/evidence/native-construction-fresh/city-construction-native-result.json
+      - name: Exercise actual creation Apply and capture native construction cities
+        working-directory: addon
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityConstruction=true -PcityPreviewTerrain=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=construction-rendered :runCityProviderPreview
+      - name: Independently verify all five native creation and city frames
+        run: python tools/verify_city_provider_preview.py addon/build/city-provider-preview-construction-rendered/provider-evidence --source "$GITHUB_SHA" --seed 9 --terrain tellus --civilization
       - name: Preserve native construction source and actual successful or failed evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -396,4 +401,7 @@ jobs:
             addon/build/city-provider-native-construction/crash-reports/
             addon/build/city-provider-native-construction/world/level.dat
             addon/build/city-provider-native-construction/world/data/huntersgates_*.dat
+            addon/build/city-provider-preview-construction-rendered/provider-evidence/
+            addon/build/city-provider-preview-construction-rendered/logs/
+            addon/build/city-provider-preview-construction-rendered/crash-reports/
           retention-days: 14

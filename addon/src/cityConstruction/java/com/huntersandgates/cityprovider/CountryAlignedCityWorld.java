@@ -34,7 +34,7 @@ public final class CountryAlignedCityWorld implements CityPlanningIntegration {
                 ? Optional.of(new CountryAlignedCityWorld(city.externalConstruction())) : Optional.empty());
         });
     }
-    @Override public String policy(){return "huntersgates:country-aligned-cityworld/v2/native-7.3.1+hg.civilization.2/"+(construction?"infrastructure/"+com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY+"/generation_region_biomes_v1":"cities");}
+    @Override public String policy(){return "huntersgates:country-aligned-cityworld/v2/native-7.3.1+hg.civilization.2/"+(construction?"infrastructure/"+com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY+"/generation_region_biomes_v1/"+CityWorldTellusLifecycle.POLICY:"cities");}
     @Override public boolean fullInfrastructure(ServerLevel level){return construction;}
     @Override public com.huntersandgates.transport.roads.RoadSurfacePalette roadSurfacePalette(ServerLevel level){
         if(!construction)throw new IllegalStateException("Native geometry-only profiles do not admit road construction");

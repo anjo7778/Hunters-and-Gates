@@ -6,7 +6,10 @@
   "mixins": [
     "CityWorldConstructionMixin",
     "CityWorldRegionBiomeMixin",
-    "CityWorldOvergrowthBiomeMixin"
+    "CityWorldOvergrowthBiomeMixin",
+    "TellusNativeLifecycleMixin",
+    "TellusRefinementStampAccess",
+    "TellusOwnedChunkGuardMixin"
   ],
   "injectors": {
     "defaultRequire": 1

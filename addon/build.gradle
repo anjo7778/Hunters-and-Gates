@@ -265,6 +265,13 @@ sourceSets {
     }
 }
 
+// These construction-only native cases invoke the actual optional adapter.
+// Keep both compilation and isolated linkage scoped to the selected profile.
+if (cityConstructionEnabled) {
+    sourceSets.gameTest.compileClasspath += sourceSets.cityProvider.output
+    sourceSets.gameTest.runtimeClasspath += sourceSets.cityProvider.output
+}
+
 configurations {
     localRuntime
     cityArchitectureImplementation.extendsFrom implementation

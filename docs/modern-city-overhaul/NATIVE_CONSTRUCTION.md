@@ -68,6 +68,18 @@ The `0eb56dc8` retry completes the native creation, all five captures, original 
 
 Manual image review confirms contemporary native facades, an original furnished room and readable real asphalt. The skyline still clips its tallest roof, so the camera now measures 25 actual city roof columns before choosing its height. The largely stony rural image still needs native terrain-context review; no final landscape/architectural quality claim follows. Current-source native retry remains required.
 
+## Source-matched full-view and larger construction checkpoint
+
+Exact `8e623619` passes the stronger five-frame native preview and the frozen independent reader rerun: every actual 3D scene records all 257 visible chunks ready at eight-chunk view distance, exact pre-readback renderer admission, original furnished architecture and real save/fresh-server rejoin. The native process exits zero in 465.9 seconds. Proof is `work/evidence/native-city-8e623619-full-view-pass/receipt.json`; no full architectural or landscape quality claim follows.
+
+The same source passes six native fresh-construction checks and seven actual same-world new-server reopen checks, with final owner bytes independently verified. Its 32 political sites yield 12 admitted physical sites and 210 planned facilities; these are not completed cities/facilities. One hospital actually has six FULL chunks, 24 beds, six doors and two clear rooms. Its block hash is `cb25aea4fab1f0bd311cbf14b265f45a34c0b88450a113a404e8046aa3154dfc` and remains unchanged after the real reopen. The existing original-water-column check passes, but this fixture has zero waterway probes/connections and proves no maritime service. Fresh native time is 688.4 seconds; reopen is 43.0 seconds. Evidence is `work/evidence/native-construction-city-8e623619-pair/`.
+
+## Guarded Tellus native lifecycle candidate
+
+The pinned Tellus 0.8.4 callbacks in `TellusCommon` test only a direct `EarthChunkGenerator`; they skip the actual CityWorld wrapper. The candidate redirects only those existing tick/unload callback generator lookups to the same admitted typed delegate. It introduces no scheduler, queue, block writer, clock or OSM road/building owner. Ordinary/foreign generators remain unchanged.
+
+The native deferred refinement can repaint a loaded chunk using its original generation token, so forwarding alone is unsafe. Required guards decline native late refinement/detail in admitted city influence and existing road/facility/rail reservations, retiring only the exact claimed native refinement token. The policy identity changes explicitly; no older experimental saved policy is silently repainted. Bootstrap/denial tests are being added. Actual wilderness processing, exact callback cadence, protected construction bytes, cleanup and real save/reopen remain required before acceptance. This source is unverified and no terrain fix or Dev006 readiness is claimed yet.
+
 ## Remaining gates
 
 Full native rendered city/residence/rural/rejoin checks and actual larger-core native/save/reopen acceptance remain pending on this profile. Physical connected transport, full air/maritime requirements, NPC boarding/cargo, architectural quality, utilities/growth/reconstruction and workload/balance/performance acceptance remain required. The earlier f64 city CI run passes its city-specific jobs but its broader present-Society regression job retains two failures: native aircraft real entity-chunk IO readiness and an NPC night-vision wallet observation. No full overhaul or integration/main merge is claimed.

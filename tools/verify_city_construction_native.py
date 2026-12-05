@@ -18,7 +18,7 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
     expected={'existing_owners_and_final_native_grades_active','facility_is_not_ready_from_metadata','actual_original_hospital_constructed_and_ready','original_native_water_columns_retained','native_fleet_assignments_reject_disconnected_country_hubs','actual_native_roads_surface_constructed'}
     if data['schema']==3:expected.add('original_native_deferred_terrain_completed_and_owned_blocks_preserved')
     if corners and not traffic:raise ValueError('Corner proof requires explicit traffic mode')
-    if bool(data.get('traffic_corners',False))!=corners:raise ValueError('Wrong explicit native handling profile')
+    if type(data.get('traffic_corners',False)) is not bool or data.get('traffic_corners',False)!=corners:raise ValueError('Wrong explicit native handling profile')
     if traffic:
         if data.get('traffic_mode') is not True:raise ValueError('Missing explicit generated-road traffic mode')
         expected.add('actual_native_bus_and_same_npc_traverse_generated_road')

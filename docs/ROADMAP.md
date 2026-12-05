@@ -1400,6 +1400,13 @@ impossible rail routes.
 
 ### Other public transportation and passenger services
 
+The modern-city development lane now adds [passenger-ticket continuation](modern-city-overhaul/PASSENGER_TICKET_CONTINUATION.md)
+to the existing terminal: current-leg departure details, saved transfer
+continuation, conditional boarding/cancellation actions and recent personal
+outcomes. It reads the original transport records and preserves their owners.
+This scoped implementation does not establish full native journey, world-rejoin
+or final combined city acceptance; those gates remain required below.
+
 Provide public travel without private vehicle ownership: city buses and
 scheduled bus routes, on-demand taxis, metro, intercity/international trains,
 coastal ferries and scheduled flights between appropriate airport hubs.

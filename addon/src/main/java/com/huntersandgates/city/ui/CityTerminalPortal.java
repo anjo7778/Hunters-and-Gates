@@ -7,6 +7,7 @@ import com.huntersandgates.city.ui.CityTerminalNetwork.*;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
+import com.huntersandgates.transport.service.TravelBorder;
 import com.huntersandgates.transport.service.PrivateAirService;
 import com.huntersandgates.transport.service.PrivateAircraftService;
 import com.huntersandgates.transport.service.VehicleOwnershipService;
@@ -172,7 +173,8 @@ public final class CityTerminalPortal {
     private static List<Row> travel(ServerPlayer player,InfrastructurePlan.Facility f,InfrastructurePlan plan,int offset){
         List<Row> rows=new ArrayList<>();var state=TransportService.state(player.server);
         if(state!=null)for(var trip:state.trips())if(trip.actor().equals(new Actor(ActorKind.PLAYER,player.getUUID()))&&!trip.terminal()){
-            rows.add(new Row("Your ticket · "+label(trip.status().name()),List.of("Destination "+plan.facility(trip.destination()).map(v->v.kind().label()+" · city "+v.cityId()).orElse(trip.destination()),"Paid "+trip.paid()+" gold · unused fare "+trip.refundable()),List.of(new Action("Board service","board",trip.id().toString(),""),new Action("Cancel ticket","cancel_ticket",trip.id().toString(),""))));
+            if(trip.purpose()==Purpose.PERSONAL)rows.add(personalTicketRow(player,f,plan,state,trip));
+            else rows.add(new Row("Your ticket · "+label(trip.status().name()),List.of("Destination "+plan.facility(trip.destination()).map(v->v.kind().label()+" · city "+v.cityId()).orElse(trip.destination()),"Paid "+trip.paid()+" gold · unused fare "+trip.refundable()),List.of(new Action("Board service","board",trip.id().toString(),""),new Action("Cancel ticket","cancel_ticket",trip.id().toString(),""))));
             long aircraft=PrivateAirService.charteredAircraft(state.route(trip.currentRoute()));
             var reserved=aircraft==0?null:state.vehicle(PrivateAirService.recordId(player.serverLevel(),aircraft));
             if(reserved!=null&&player.getUUID().equals(reserved.renter()))for(var guest:player.server.getPlayerList().getPlayers())if(!guest.getUUID().equals(player.getUUID())){
@@ -185,9 +187,13 @@ public final class CityTerminalPortal {
             List<Action> choices=new ArrayList<>();for(int i=first;i<Math.min(first+3,TravelChoice.values().length);i++){var choice=TravelChoice.values()[i];choices.add(new Action((choice==selected?"Selected: ":"")+choice.label,"travel_mode","",choice.name()));}
             rows.add(new Row(first==0?"Choose your transport":"More transport choices",List.of(first==0?"Showing "+selected.label.toLowerCase(Locale.ROOT)+" · fares use your gold account.":"Services open when their routes and departure stops are ready."),choices));
         }
-        // One row per relevant destination; the network sends only a five-row page.
-        for(var destination:plan.facilities())if(!destination.id().equals(f.id())&&selected.destination(destination.kind())){
-            if(rows.size()<offset||rows.size()>=offset+CityTerminalNetwork.PAGE_SIZE){rows.add(row(destination.kind().label(),List.of()));continue;}
+        if(state!=null)CityPassengerTicketRows.recent(state,new Actor(ActorKind.PLAYER,player.getUUID()))
+                .forEach(t->rows.add(CityPassengerTicketRows.outcome(t,plan.facility(t.destination()).map(InfrastructurePlan.Facility::address).orElse(t.destination()))));
+        // Clamp against the actual filtered list before evaluating any quotes.
+        var destinations=plan.facilities().stream().filter(d->!d.id().equals(f.id())&&selected.destination(d.kind())).toList();
+        int pageStart=CityPassengerTicketRows.pageStart(offset,rows.size()+destinations.size());
+        for(var destination:destinations){
+            if(rows.size()<pageStart||rows.size()>=pageStart+CityTerminalNetwork.PAGE_SIZE){rows.add(row(destination.kind().label(),List.of()));continue;}
             if(selected==TravelChoice.CHARTER){
                 var offer=PrivateAirService.offer(player,f.id(),destination.id());
                 rows.add(new Row("Private flight · country "+destination.countryId()+", city "+destination.cityId(),
@@ -204,6 +210,27 @@ public final class CityTerminalPortal {
                     actions));
         }
         return rows.isEmpty()?List.of(row("Departures",List.of("No passenger destinations are registered yet."))):rows;
+    }
+    private static Row personalTicketRow(ServerPlayer player,InfrastructurePlan.Facility terminal,InfrastructurePlan plan,TransportState state,Trip trip){
+        var route=state.route(trip.currentRoute());
+        long now=TransportService.clock(player.server);
+        if(route==null)return CityPassengerTicketRows.active(trip,null,terminal.id(),"","","",false,false,now,"");
+        var origin=plan.facility(route.origin()).orElse(null);
+        var destination=plan.facility(route.destination()).orElse(null);
+        var level=player.serverLevel();
+        boolean admitted=trip.materialized()||TravelBorder.permitsNewBoarding(player,state,trip);
+        boolean ready=origin!=null&&InfrastructureServer.isReady(level,route.origin())&&admitted;
+        String point=origin==null?"":coordinates(origin.entrance());
+        if(TransportService.nativeMode(route.mode())){
+            var stop=net.neoforged.fml.ModList.get().isLoaded("mtr")
+                    ?com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).flatMap(p->p.stop(route.origin())).orElse(null):null;
+            point=stop==null||stop.depot()?"":coordinates(stop.boarding());
+            ready=ready&&stop!=null&&!stop.depot()&&com.huntersandgates.transport.service.RailInfrastructureServer.nativeReady(level);
+        }else ready=ready&&net.neoforged.fml.ModList.get().isLoaded("automobility");
+        boolean directions=origin!=null&&origin.kind()!=FacilityKind.ISLAND_ESTATE&&terminal.kind()!=FacilityKind.ISLAND_ESTATE;
+        return CityPassengerTicketRows.active(trip,route,terminal.id(),origin==null?route.origin():origin.address(),
+                destination==null?route.destination():destination.address(),point,ready&&state.available(route),directions,now,
+                admitted?"":TravelBorder.denial());
     }
     private static UUID vehicleOwner(ServerPlayer player){
         UUID guild=VEHICLE_OWNERS.get(player);if(guild!=null&&!VehicleOwnershipService.managedGuilds(player).contains(guild)){VEHICLE_OWNERS.remove(player);guild=null;}return guild;

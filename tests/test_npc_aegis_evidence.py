@@ -45,7 +45,7 @@ def original_evidence():
     row.update(discovery_finder=row["npc_profile"], final_owner=row["native_player_participant"])
     row["native_party_class_preparation"] = {
         "policy": "eight_native_s_profiles_with_diverse_class_inputs", "count": 8,
-        "classes": ["Fighter"] * 5 + ["Mage", "Ranger", "Assassin"], "finder_class": "Fighter",
+        "classes": ["Fighter"] * 3 + ["Mage", "Ranger", "Assassin", "Healer", "Tanker"], "finder_class": "Fighter",
     }
     helpers = [{"body": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/helper-body/" + str(index))),
                 "profile": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/helper-profile/" + str(index))),
@@ -441,14 +441,19 @@ class NpcAegisEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError): verify_evidence(row)
 
     def test_native_party_preparation_keeps_exact_eight_class_inputs_and_order(self):
-        expected = ["Fighter"] * 5 + ["Mage", "Ranger", "Assassin"]
+        expected = ["Fighter"] * 3 + ["Mage", "Ranger", "Assassin", "Healer", "Tanker"]
         for invalid in (7, 9, 8.0, "8", True):
             with self.subTest(count=invalid):
                 row = original_evidence(); row["native_party_class_preparation"]["count"] = invalid
                 with self.assertRaises(ValueError): verify_evidence(row)
         for invalid in (None, "Fighter", expected[:-1], expected + ["Fighter"], ["Fighter"] * 8,
                         ["Fighter"] * 6 + ["Mage", "Ranger"], ["Fighter"] * 5 + ["Ranger", "Mage", "Assassin"],
-                        ["Fighter"] * 5 + ["mage", "Ranger", "Assassin"], ["Fighter"] * 5 + [None, "Ranger", "Assassin"]):
+                        ["Fighter"] * 5 + ["mage", "Ranger", "Assassin"], ["Fighter"] * 5 + [None, "Ranger", "Assassin"],
+                        ["Fighter"] * 5 + ["Mage", "Ranger", "Assassin"],
+                        ["Fighter"] * 3 + ["Mage", "Ranger", "Assassin", "Tanker", "Healer"],
+                        ["Fighter"] * 3 + ["Mage", "Ranger", "Assassin", "Healer", "Healer"],
+                        ["Fighter"] * 3 + ["mage", "Ranger", "Assassin", "Healer", "Tanker"],
+                        ["Fighter"] * 3 + [None, "Ranger", "Assassin", "Healer", "Tanker"]):
             with self.subTest(classes=invalid):
                 row = original_evidence(); row["native_party_class_preparation"]["classes"] = invalid
                 with self.assertRaises(ValueError): verify_evidence(row)
@@ -468,7 +473,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
         row["nonwinning_helper_ai"]["records"][0]["profile_created_by_fixture"] = False
         self.assertEqual(verify_evidence(row), row)
         self.assertEqual(row["native_party_class_preparation"]["classes"],
-                         ["Fighter"] * 5 + ["Mage", "Ranger", "Assassin"])
+                         ["Fighter"] * 3 + ["Mage", "Ranger", "Assassin", "Healer", "Tanker"])
 
     def test_native_ability_lineage_accepts_early_recursive_and_refused_calls(self):
         row = observed_native_ability_assistance(); verify_evidence(row)

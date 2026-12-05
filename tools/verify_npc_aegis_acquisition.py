@@ -175,8 +175,8 @@ def verify_native_party_class_preparation(row: dict) -> None:
             "Native class preparation must retain the declared eight-profile input policy")
     shared.integer(observed, "count", 8, 8)
     require(type(observed["classes"]) is list
-            and observed["classes"] == ["Fighter"] * 5 + ["Mage", "Ranger", "Assassin"],
-            "Provisioning order must retain exactly five Fighters, one Mage, one Ranger and one Assassin")
+            and observed["classes"] == ["Fighter"] * 3 + ["Mage", "Ranger", "Assassin", "Healer", "Tanker"],
+            "Provisioning order must retain exactly three Fighters, one Mage, one Ranger, one Assassin, one Healer and one Tanker")
     require(observed["finder_class"] == "Fighter",
             "The actual admitted controlled native finder must be a Fighter")
 

@@ -154,14 +154,47 @@ the existing owners:
   remedy for that failed journey; native descendants continued reproducing
   even after both original FirstDraft roots died.
   Native public matching also selected lower-level population Mage, Ranger and
-  Assassin profiles from the original all-Fighter candidate pool. The fixture
-  now offers five Fighters and one each of those three native classes among
-  the same eight S-licensed, naturally capped prepared profiles. Matchmaking,
+  Assassin profiles from the original all-Fighter candidate pool. The published
+  `e7096be9` successor supplied five Fighters and those three classes, but its
+  original build, Linux and Windows NPC cases still failed the 4,000-tick bound
+  in Powers run `47501572639`, attempt one. Their complete Linux and Windows
+  traces show 199 and 200 full-charge, uncanceled, positive player inputs; all
+  surviving Linux helpers advanced normally. Native selection admitted three
+  Fighters plus Mage, Ranger, Assassin, Healer and Tanker. Its preference for
+  an unused Healer and Tanker explains why the two extra prepared Fighters
+  could not fill those roles. The fixture now offers three Fighters and one of
+  each other native class among the same eight S-licensed, naturally capped
+  prepared profiles. Bounded passive diagnostics bind their actual identities
+  and numerical inputs for later failure analysis. Matchmaking,
   random native loadouts, the original Fighter finder and lifetime negative
   controls remain explicit. Native class-derived attributes may differ; no
   direct attribute bonus or extra helper is introduced. The actual pre-entry
   class inputs have their own receipt, and the changed source still requires
   fresh native acceptance.
+  The complete-class local replay `957013a9` then admitted all eight exact
+  prepared profiles but still failed custody. Its new observations identified
+  two original Fighters that stopped receiving native ticks immediately after
+  walking into an already-loaded neighboring entry chunk. Exact registration,
+  public lookup, tick-list membership and AI state remained valid; native
+  entity-ticking range was false. The fixture now retains the current loaded
+  chunks of its exact original admitted helpers after AI restoration, including
+  those chunks in every navigation release. Existing native identity/roster
+  guards, prior-force ownership, sixteen-ticket ceiling, counters and cleanup
+  remain authoritative. No body is moved or manually ticked, and no private
+  Aegis witness is recreated. The next original replay at `be37ac69` still
+  failed the 4,000-tick custody deadline after 50.187 seconds. All eight exact
+  prepared profiles were admitted, and the finder plus six surviving helpers
+  advanced 3,999 ticks with healthy sampled dispatch predicates. That layout
+  required no new helper tickets, so it does not demonstrate recovery from the
+  earlier entry-chunk boundary. All 200 player inputs again produced positive
+  directly attributed damage, totaling 19,093.410181, while 16 native children
+  were born. Twelve births preceded boss death during the unchanged original
+  controller; no extra wait or geometry failure was observed. The remaining
+  live enemy still prevented physical collection. Native decision timestamps
+  and health changes alone do not attribute damage to each supporting helper;
+  bounded passive observations are being extended within the existing snapshot
+  limits to distinguish actual combat contribution from ticking and decisions.
+  No completed custody or hosted qualification is claimed.
 - The paid-weapon fixture separates its original auction principal from an
   independently witnessed native salary. Exact paired native market callbacks
   must retain the original canonical profile, owner, cycle, tick, economics and
@@ -174,6 +207,17 @@ the existing owners:
   window, opacity thresholds and uninterrupted-cast assertions are unchanged.
   This prevents a preceding render frame from contaminating a later state's
   complete observation window.
+- The original staff comparison in that same hosted attempt failed after
+  sampling Focus across separate client/server steps. Native staff updates can
+  decay the temporary fraction above three retained points during that interval;
+  the failed receipt did not retain the exact comparison pair. The fixture now
+  awaits actual retained Focus and completion of pending native actions within
+  its existing readiness step before sampling. Its actual key inputs, strict
+  `0.01` comparison, 1,200-tick step cap, 29 frames and native charge to four
+  Focus followed by expenditure are unchanged. Bounded failure diagnostics
+  retain both sampled values and server ticks. Exact fractional and timer
+  handoff remains covered by the unchanged synchronous native tests. This is
+  a reviewed fixture correction that still requires fresh rendered acceptance.
 - A used-vehicle payment's definite recipient refusal retains the entire
   debited price through the existing transport refund owner before attempting
   the ordinary refund. Capacity and revision checks precede debit. Ambiguous

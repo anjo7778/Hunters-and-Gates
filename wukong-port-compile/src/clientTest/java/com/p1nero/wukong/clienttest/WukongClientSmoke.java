@@ -8,6 +8,7 @@ import com.p1nero.wukong.epicfight.WukongSkillSlots;
 import com.p1nero.wukong.epicfight.skill.WukongSkills;
 import com.p1nero.wukong.epicfight.skill.WukongSkillDataKeys;
 import com.p1nero.wukong.epicfight.skill.custom.wukong.StaffPassive;
+import com.p1nero.wukong.epicfight.skill.custom.wukong.UpdateWeaponInnatePacket;
 import com.p1nero.wukong.item.StaffItemState;
 import com.p1nero.wukong.item.WukongItems;
 import java.nio.file.*;
@@ -62,6 +63,7 @@ public final class WukongClientSmoke {
     private final Map<String,Object> captures=new LinkedHashMap<>(),stanceProof=new LinkedHashMap<>(),attackProof=new LinkedHashMap<>();
     private volatile Map<String,Object> dodgeProof=Map.of(),heavyProof=Map.of();
     private volatile Map<String,Object> nativeDiagnostic=Map.of();
+    private volatile Map<String,Object> focusComparison=Map.of();
     private final Set<String> checks=new java.util.concurrent.ConcurrentSkipListSet<>();
     private record Step(String name,BooleanSupplier ready){}
     private int index,ticks,started,frame;private boolean done;
@@ -72,6 +74,7 @@ public final class WukongClientSmoke {
     private List<String> neutral=List.of();
     private volatile double maximumEarnedFocus;private volatile float minimumTargetHealth=10000;
     private double focusBefore,focusAfter,heavyFocusBefore;private float staminaBefore;private Vec3 dodgeStart;
+    private int focusBeforeServerTick;
     private boolean heavyWasFull,holdHeavy;
     private CompletableFuture<Boolean> serverPending;
 
@@ -185,13 +188,18 @@ public final class WukongClientSmoke {
     private void planStance(int style){
         String name=new String[]{"smash","thrust","pillar","greatsage"}[style];
         MyKeyMapping key=new MyKeyMapping[]{WukongKeyMappings.SMASH_STYLE,WukongKeyMappings.THRUST_STYLE,WukongKeyMappings.PILLAR_STYLE,WukongKeyMappings.GREATSAGE_STYLE}[style];
-        serverReady("native stance change safe "+name,p->!EpicFightCapabilities.getServerPlayerPatch(p).getEntityState().inaction());
-        server("record native Focus before "+name,p->{focusBefore=focus(p);p.teleportTo(.5,81,.5);p.setYRot(0);p.setXRot(0);p.setYHeadRot(0);return true;});
+        serverReady("native stance change safe "+name,p->!EpicFightCapabilities.getServerPlayerPatch(p).getEntityState().inaction()&&nativeFocusSettled(p));
+        server("record native Focus before "+name,p->{focusBefore=focus(p);focusBeforeServerTick=p.getServer().getTickCount();
+            focusComparison=Map.of("stance",name,"focus_before",focusBefore,"server_tick_before",focusBeforeServerTick);
+            p.teleportTo(.5,81,.5);p.setYRot(0);p.setXRot(0);p.setYHeadRot(0);return true;});
         action("press real stance mapping "+name,()->key.setDown(true));
         action("release real stance mapping "+name,()->key.setDown(false));
         serverReady("server accepts native stance "+name,p->EpicFightCapabilities.getServerPlayerPatch(p).getSkill(SkillSlots.WEAPON_INNATE).getSkill().getRegistryName().getPath().equals(name+"_heavy_attack"));
         await("client receives native stance "+name,()->EpicFightCapabilities.getLocalPlayerPatch(mc.player).getSkill(SkillSlots.WEAPON_INNATE).getSkill().getRegistryName().getPath().equals(name+"_heavy_attack"));
-        server("native Focus preserved by stance "+name,p->{focusAfter=focus(p);check(Math.abs(focusAfter-focusBefore)<.01,"Native Focus retained across "+name+" stance input");return true;});
+        server("native Focus preserved by stance "+name,p->{focusAfter=focus(p);
+            focusComparison=Map.of("stance",name,"focus_before",focusBefore,"focus_after",focusAfter,
+                    "server_tick_before",focusBeforeServerTick,"server_tick_after",p.getServer().getTickCount());
+            check(Math.abs(focusAfter-focusBefore)<.01,"Native Focus retained across "+name+" stance input");return true;});
         action("read original native combo mapping "+name,()->{
             var patch=EpicFightCapabilities.getLocalPlayerPatch(mc.player);var cap=EpicFightCapabilities.getItemStackCapability(mc.player.getMainHandItem());
             var motions=cap.getAutoAttackMotion(patch);neutral=motions.subList(0,motions.size()-2).stream().map(a->a.registryName().toString()).toList();
@@ -215,6 +223,36 @@ public final class WukongClientSmoke {
                         "request","native client combo skill request"));return true;
             });
         }
+    }
+    private static boolean nativeFocusSettled(ServerPlayer p){
+        var patch=EpicFightCapabilities.getServerPlayerPatch(p);var innate=patch.getSkill(SkillSlots.WEAPON_INNATE);
+        if(innate==null||innate.isDisabled()||!UpdateWeaponInnatePacket.staffInnate(innate.getSkill())
+                ||patch.getEntityState().attacking())return false;
+        var data=innate.getDataManager();
+        for(var key:List.of(WukongSkillDataKeys.IS_CHARGING,WukongSkillDataKeys.Thrust_IS_CHARGING,
+                WukongSkillDataKeys.KEY_PRESSING,WukongSkillDataKeys.Thrust_KEY_PRESSING,WukongSkillDataKeys.IS_ATTACK_KEY_DOWN,
+                WukongSkillDataKeys.ADD_BEANS,WukongSkillDataKeys.PILLAR_FASHU_STACK,WukongSkillDataKeys.THRUST_FASHU_STACK))
+            if(data.hasData(key)&&Boolean.TRUE.equals(data.getDataValue(key)))return false;
+        if(innate.getSkill()==WukongSkills.THRUST_HEAVY_ATTACK
+                &&data.getDataValue(WukongSkillDataKeys.CAN_SECOND_TIMER)>0)return false;
+        int stack=innate.getStack();float resource=innate.getResource(),maximum=innate.getMaxResource();
+        float decay=StaffPassive.custodyChargingSpeed(patch)/5.0F;
+        var timerKey=innate.getSkill()==WukongSkills.THRUST_HEAVY_ATTACK
+                ?WukongSkillDataKeys.Thrust_CHARGED4_TIMER:WukongSkillDataKeys.CHARGED4_TIMER;
+        Integer timer=data.getDataValue(timerKey);
+        if(stack<0||stack>3||!Float.isFinite(resource)||resource<0||!Float.isFinite(maximum)||maximum<=0
+                ||resource>maximum||!Float.isFinite(decay)||decay<=0||timer==null||timer!=0)return false;
+        // The original native update promotes the first three points, then lets
+        // the temporary fourth-point fraction decay to its retained floor.
+        // Await both native numeric variants before sampling across client and
+        // server ticks; never clear a timer or manufacture retained Focus.
+        return switch(stack){
+            case 0->resource<=Math.min(maximum*.3,(double)(maximum*.3F));
+            case 1->resource<=Math.min(maximum*.5,(double)(maximum*.5F));
+            case 2->resource<=Math.min(maximum*.7,(double)(maximum*.7F));
+            case 3->resource<=Math.min(decay+.1,(double)(decay+.1F));
+            default->false;
+        };
     }
     private static double focus(ServerPlayer p){var c=EpicFightCapabilities.getServerPlayerPatch(p).getSkill(SkillSlots.WEAPON_INNATE);return c.getStack()+c.getResource()/Math.max(1,c.getMaxResource());}
     private void serverTick(ServerTickEvent.Post event){
@@ -295,7 +333,7 @@ public final class WukongClientSmoke {
     private void check(boolean value,String reason){if(!value)throw new IllegalStateException(reason);checks.add(reason);}
     private void fail(Throwable failure){if(done)return;done=true;failure.printStackTrace();
         // Preserve the actual failed input state before releasing test input.
-        try{report("failed",failure.toString());}
+        try{report("failed",failure.toString()+(focusComparison.isEmpty()?"":"; last_stance_focus_comparison="+focusComparison));}
         finally{holdHeavy=false;EpicFightKeyMappings.WEAPON_INNATE_SKILL.setDown(false);mc.stop();}
     }
     private void report(String status,String error){try{

@@ -55,6 +55,9 @@ def verify_architecture(checks):
         if (walk.get("no_ai") is not False or walk.get("landing_on_ground") is not True or type(walk.get("server_ticks")) is not int or not 1<=walk["server_ticks"]<=400
                 or type(walk.get("actor_ticks")) is not int or not 10<=walk["actor_ticks"]<=1000):
             raise ValueError("Native walker did not tick with ordinary AI")
+        visitor=walk.get("native_visitor",{})
+        if visitor.get("profession")!="minecraft:nitwit" or visitor.get("adult") is not True:
+            raise ValueError("Missing genuine adult nonworking native visitor context")
         for field in ("start","end","goal"):
             values=walk.get(field)
             if not isinstance(values,list) or len(values)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in values):

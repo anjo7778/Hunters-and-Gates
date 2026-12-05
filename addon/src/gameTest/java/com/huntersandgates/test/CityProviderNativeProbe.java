@@ -139,7 +139,7 @@ public final class CityProviderNativeProbe {
                 if(walker.onGround()&&walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkGoal))<2.25&&walker.getY()>=walkGoal.getY()-.1){
                     if(walkLeg==0){landingArrival=walker.position();landingOnGround=walker.onGround();startRoomPath();walkLeg=1;report("running",null);return;}
                     require(walker.tickCount>=10&&walker.position().distanceToSqr(walkStart)>=25,"Actual native body movement/ticks are required");
-                    CHECKS.add(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"landing_on_ground",landingOnGround,"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
+                    CHECKS.add(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"native_visitor",Map.of("profession",BuiltInRegistries.VILLAGER_PROFESSION.getKey(walker.getVillagerData().getProfession()).toString(),"adult",!walker.isBaby()),"landing_on_ground",landingOnGround,"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
                     clearArchitectureWalk();
                     if(++architectureVariant<ARCHITECTURE.size()){
                         pending=findOriginalArchitecture();phase=3;report("running",null);
@@ -189,6 +189,10 @@ public final class CityProviderNativeProbe {
             architectureObserver=TestHunters.observerInLevel(city,start);
             walker.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(start));
             walker.finalizeSpawn(city,city.getCurrentDifficultyAt(start),net.minecraft.world.entity.MobSpawnType.COMMAND,null);walker.setPersistenceRequired();
+            // A directed visitor has no job assignment. Use vanilla's nonworking
+            // adult profession so job-site acquisition cannot replace its visit.
+            // Ordinary brain, body, gravity, door handling and tick budgets remain.
+            walker.setVillagerData(walker.getVillagerData().withProfession(net.minecraft.world.entity.npc.VillagerProfession.NITWIT));
             require(city.addFreshEntity(walker),"Actual native walker world admission failed");
             walkStart=walker.position();walkCandidates=List.copyOf(beds);
             architectureObservation=Map.of("schematic",lot.schematicName(),"materials",census,"entrance",List.of(door.getX(),door.getY(),door.getZ()));

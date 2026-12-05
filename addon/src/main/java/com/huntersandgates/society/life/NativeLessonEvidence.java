@@ -66,13 +66,12 @@ public final class NativeLessonEvidence {
                     || owner != HunterSocietySavedData.get(server.overworld()) || owner.getSimulationCycle() != cycle
                     || owner.getHunterProfile(pupil.hunterId) != pupil || owner.getHunterProfile(teacher.hunterId) != teacher
                     || pupilLife == null || teacherLife == null || life.person(pupil.hunterId) != pupilLife
-                    || life.person(teacher.hunterId) != teacherLife || !pupilLife.active() || !teacherLife.active()
+                    || life.person(teacher.hunterId) != teacherLife || !pupilLife.active()
                     || !teacher.hunterId.equals(pupilLife.mentor()) || teacherLife.career() != LifeState.Career.INSTRUCTOR
                     || pupilLife.specialty() != teacherLife.specialty() || country < 0
                     || pupilLife.country() != country || teacherLife.country() != country
-                    || pupil.status != HunterLifeStatus.ACTIVE || teacher.status != HunterLifeStatus.ACTIVE
-                    || pupil.retirementRequested || teacher.retirementRequested
-                    || pupil.injuryDaysRemaining > 0 || teacher.injuryDaysRemaining > 0) return false;
+                    || pupil.status != HunterLifeStatus.ACTIVE || pupil.retirementRequested
+                    || pupil.injuryDaysRemaining > 0 || !LifeService.instructorIdle(server, owner, life, teacher)) return false;
             var services = (SocietyServicesCarrier) (Object) owner;
             if (services.hg$getQuarantinedServices() != null || services.hg$getServices() == null
                     || services.hg$getServices().life() != life) return false;

@@ -78,6 +78,9 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "ownerInspectionReadsOnlyAdoptedTalentRatesAndPreservesPublicRegistration",
     "ownerDisciplineInspectionRoundTripsBoundedTypedRates",
     "actualWorkshopHoursDeferNewWorkButPreserveAcceptedNativeCustodyThroughClosing",
+    "retiredInstructorPaidLessonKeepsNativeCostsTalentAndRetirementThroughDisk",
+    "retiredInstructorAdmissionRejectsNativeCommitmentsAndPolicyChangesImmediately",
+    "retiredInstructionOwnerPhoneUsesCurrentRevisionAndIndependentDefault",
 ))
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
@@ -94,7 +97,7 @@ REQUIRED_UNIT = frozenset((
     "OfflineCalendarMonsterBatchOwnerTest", "OfflineCalendarGameplayStoreTest",
     "OfflineCalendarNativeMonsterOwnerTest", "OfflineCalendarTimeOwnersTest", "OfflineCalendarWorldProtectionTest",
     "FactionNativeCompatibilityPluginTest",
-    "AcademyQualificationsTest", "LifeStateTest", "FamilyStateTest",
+    "AcademyQualificationsTest", "LifeStateTest", "LifeStateRetiredTeachingTest", "FamilyStateTest",
     "CalendarPhoneFormTest", "CalendarInputsTest", "CalendarLocalTimeTest", "CalendarOpeningTest",
     "CalendarPreferencesSavedDataTest", "CalendarPreferencesTest",
     "AnnualTournamentScheduleTest", "TournamentStateTest",

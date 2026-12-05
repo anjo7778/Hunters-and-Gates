@@ -164,6 +164,7 @@ public final class LifeState {
     private int untrackedPopulation;
     private boolean autonomousCareers = true;
     private boolean relationshipsEnabled = true;
+    private Boolean retiredTeaching;
 
     public LifeState() {}
     /** Conservative UTF-8 bound for every simultaneously valid logical record; never allocates a maximum-sized save. */
@@ -293,6 +294,19 @@ public final class LifeState {
         return guardiansByRegion.getOrDefault(country, new LinkedHashSet<>()).stream().limit(32).toList();
     }
     public boolean autonomousCareers() { return autonomousCareers; }
+    public boolean retiredTeachingEnabled() { return Boolean.TRUE.equals(retiredTeaching); }
+    /** Explicit prospective adoption; original active/dead and career fields keep their meanings. */
+    public boolean retiredTeaching(boolean enabled) {
+        if (retiredTeachingEnabled() == enabled) return false;
+        retiredTeaching = enabled;
+        instructorsByRegion.clear();
+        people.values().forEach(this::indexInstructor);
+        changes++; return true;
+    }
+    private boolean mayInstruct(Person person) {
+        return person != null && !person.dead && person.career == Career.INSTRUCTOR
+                && (person.active || retiredTeachingEnabled());
+    }
     public long establishedCycle() { return establishedCycle; }
     public boolean relationshipsEnabled() { return relationshipsEnabled; }
     public void settings(boolean careers, boolean relationships) {
@@ -395,13 +409,22 @@ public final class LifeState {
         if (p.workDays < Integer.MAX_VALUE) p.workDays++;
         changes++; return true;
     }
+    /** The completed academy transaction alone may extend the existing work checkpoint into retirement. */
+    private boolean recordTeachingWork(UUID id, long cycle) {
+        if (canRecordProfessionalWork(id, cycle)) return recordProfessionalWork(id, cycle);
+        Person person = people.get(id);
+        if (!mayInstruct(person) || person.active || cycle < person.enrolledCycle || cycle <= person.lastWorkCycle) return false;
+        person.lastWorkCycle = cycle;
+        if (person.workDays < Integer.MAX_VALUE) person.workDays++;
+        changes++; return true;
+    }
     public boolean assignMentor(UUID student, UUID instructor, long cycle) {
         return assignMentor(student, instructor, cycle, false);
     }
     /** The native adapter alone supplies current, verified continued-study eligibility. Nothing is migrated here. */
     public boolean assignMentor(UUID student, UUID instructor, long cycle, boolean continuedStudy) {
         Person pupil = people.get(student), teacher = people.get(instructor);
-        if (pupil == null || teacher == null || !pupil.active || !teacher.active || student.equals(instructor)
+        if (pupil == null || teacher == null || !pupil.active || !mayInstruct(teacher) || student.equals(instructor)
                 || teacher.career != Career.INSTRUCTOR || pupil.specialty != teacher.specialty
                 || pupil.country < 0 || pupil.country != teacher.country || pupil.mentor != null
                 || !AcademyQualifications.acceptsLessons(pupil.credential, continuedStudy)
@@ -423,7 +446,7 @@ public final class LifeState {
     }
     public boolean canCompleteLesson(UUID student, UUID teacher, long cycle, boolean continuedStudy) {
         Person p = people.get(student), t = people.get(teacher);
-        return p != null && t != null && p.active && t.active && teacher.equals(p.mentor)
+        return p != null && t != null && p.active && mayInstruct(t) && teacher.equals(p.mentor)
                 && t.career == Career.INSTRUCTOR && p.country >= 0 && p.country == t.country
                 && p.specialty == t.specialty && AcademyQualifications.acceptsLessons(p.credential, continuedStudy)
                 && cycle > p.lessonCycle && cycle > p.nativeTrainingCycle;
@@ -442,7 +465,7 @@ public final class LifeState {
         Academy academy = academy(p.country);
         if (academy.completedLessons < Integer.MAX_VALUE) academy.completedLessons++;
         remember(p, cycle, "LESSON", teacher, "Completed a paid academy lesson.", true);
-        recordProfessionalWork(teacher, cycle);
+        recordTeachingWork(teacher, cycle);
         relationshipEvent(student, teacher, Activity.TRAINING, cycle, "academy:" + student, nativeTrainingCount);
         changes++; return true;
     }
@@ -454,7 +477,7 @@ public final class LifeState {
     public AcademyQualifications.Credential assessPaidLesson(UUID student, UUID teacher, long cycle,
             long nativeTraining, long nativeRaids, long nativeWins) {
         Person p = people.get(student), t = people.get(teacher);
-        if (p == null || t == null || !p.active || !t.active || p.mentor == null || !p.mentor.equals(teacher)
+        if (p == null || t == null || !p.active || !mayInstruct(t) || p.mentor == null || !p.mentor.equals(teacher)
                 || p.lessonCycle != cycle || cycle < p.enrolledCycle || p.observedTraining != nativeTraining
                 || nativeTraining < p.lessons || nativeRaids < p.observedRaids || nativeWins < 0 || nativeWins > nativeRaids
                 || p.country < 0 || p.country != t.country || t.career != Career.INSTRUCTOR || p.specialty != t.specialty
@@ -482,7 +505,7 @@ public final class LifeState {
     }
     public void registerInstructor(UUID id) {
         Person person = people.get(id);
-        if (person == null || !person.active || person.career != Career.INSTRUCTOR || person.country < 0) return;
+        if (!mayInstruct(person) || person.country < 0) return;
         Academy academy = academy(person.country);
         if (!academy.instructors.contains(id)) { academy.instructors.add(id); changes++; }
     }
@@ -589,10 +612,14 @@ public final class LifeState {
     }
     private long relationCount(UUID id) { return relationshipCounts.getOrDefault(id, 0); }
     private static String region(int country, Specialty specialty) { return country + ":" + specialty.name(); }
+    private void indexInstructor(Person person) {
+        if (person.country >= 0 && mayInstruct(person))
+            instructorsByRegion.computeIfAbsent(region(person.country, person.specialty), ignored -> new LinkedHashSet<>()).add(person.id);
+    }
     private void index(Person p) {
         if (p.country < 0) return;
         String key = region(p.country, p.specialty);
-        if (p.active && p.career == Career.INSTRUCTOR) instructorsByRegion.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(p.id);
+        indexInstructor(p);
         if (p.active && p.career == Career.ASSOCIATION) guardiansByRegion.computeIfAbsent(p.country, ignored -> new LinkedHashSet<>()).add(p.id);
         if (!p.active && !p.canonical && p.successor == null) predecessorsByRegion.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(p.id);
     }
@@ -626,8 +653,9 @@ public final class LifeState {
     }
 
     public String toJson() {
-        JsonObject root = new JsonObject(); root.addProperty("schema", civilAging == null ? 2 : 3);
+        JsonObject root = new JsonObject(); root.addProperty("schema", retiredTeaching != null ? 4 : civilAging == null ? 2 : 3);
         root.addProperty("autonomousCareers", autonomousCareers); root.addProperty("relationshipsEnabled", relationshipsEnabled);
+        if (retiredTeaching != null) root.addProperty("retiredTeaching", retiredTeaching);
         root.addProperty("workCycle", workCycle); root.addProperty("completedCycle", completedCycle); root.addProperty("cursor", cursor);
         root.addProperty("establishedCycle", establishedCycle);
         root.addProperty("untrackedPopulation", untrackedPopulation);
@@ -654,13 +682,17 @@ public final class LifeState {
     public static LifeState fromJson(String json) {
         if (json == null || json.getBytes(StandardCharsets.UTF_8).length > MAX_JSON_BYTES) throw new IllegalArgumentException("Life checkpoint too large");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        long schema=number(root,"schema",1,3);
+        long schema=number(root,"schema",1,4);
         if(schema==1&&root.has("playerAcademies"))throw new IllegalArgumentException("Academy records require life schema 2");
         if (schema < 3 && root.has("civilAging")) throw new IllegalArgumentException("Civil chronology cannot downgrade to legacy cycles");
+        if (schema < 4 && root.has("retiredTeaching")) throw new IllegalArgumentException("Retired teaching requires explicit life schema 4");
         if (schema == 3) CivilAgingCodec.keys(root, java.util.Set.of("schema", "autonomousCareers", "relationshipsEnabled", "workCycle", "completedCycle", "cursor", "establishedCycle",
                 "untrackedPopulation", "pending", "families", "civilAging", "people", "relationships", "academies", "playerAcademies"), java.util.Set.of());
+        if (schema == 4) CivilAgingCodec.keys(root, java.util.Set.of("schema", "autonomousCareers", "relationshipsEnabled", "workCycle", "completedCycle", "cursor", "establishedCycle",
+                "untrackedPopulation", "pending", "families", "people", "relationships", "academies", "playerAcademies", "retiredTeaching"), java.util.Set.of("civilAging"));
         LifeState state = new LifeState();
         state.autonomousCareers = bool(root, "autonomousCareers"); state.relationshipsEnabled = bool(root, "relationshipsEnabled");
+        if (schema == 4) state.retiredTeaching = bool(root, "retiredTeaching");
         state.workCycle = number(root, "workCycle", -1, Long.MAX_VALUE); state.completedCycle = number(root, "completedCycle", -1, state.workCycle);
         state.establishedCycle = number(root, "establishedCycle", -1, Long.MAX_VALUE);
         state.untrackedPopulation = (int) number(root, "untrackedPopulation", 0, Integer.MAX_VALUE);
@@ -755,7 +787,7 @@ public final class LifeState {
             if(state.playerAcademies.put(id,profile)!=null)throw new IllegalArgumentException("Duplicate player academy record");
         }
         if (root.has("families")) state.families = FamilyState.fromJson(root.get("families").toString());
-        if (schema == 3) {
+        if (root.has("civilAging")) {
             state.civilAging = CivilAgingCodec.read(CivilAgingCodec.object(root, "civilAging"));
             state.families.bindCivil(state.civilAging);
             var expected = new HashSet<>(state.people.keySet());

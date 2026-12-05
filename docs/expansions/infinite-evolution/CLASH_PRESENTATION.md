@@ -69,7 +69,23 @@ clash event; the denied scenarios received none, and the residual projectile's
 later native hit did not replay the event. The original payment, damage, domain,
 interruption and custody assertions remained in place.
 
-Actual rendered client capture and measured frame cost are still pending. A
-native outbound payload is not proof of a rendered camera or perimeter effect.
+At published `8328387`, the actual integrated client reached source-bound
+framebuffer completion for default-off, shake-only, impact-only and combined
+cases, then failed the next round while awaiting original aggression from its
+single connected attack. The final independent verifier did not run. The
+[retained source-specific evidence](RUNTIME_VERIFICATION_8328387.md) records that
+partial observation separately from acceptance.
+
+The later fixture waits for native position acknowledgement, reach, line of
+sight and full attack cooldown, then admits at most twelve ordinary connected
+attack inputs separated by at least twenty native ticks. It retains each input
+and native attack/damage observation and stops only when the original living
+opponent has sustained positive native damage and established hostility. It
+does not change combat modes, health, defenses, native timers or the one paid
+cast pair required in each round. The cause of the earlier missed attack is
+not established by this bounded input correction.
+
+All seven rendered cases, interruption/rejoin checks and the independent final
+framebuffer and frame-cost verification still require a fresh successful run.
 These results do not establish completed AV-01 acceptance, cinematic time
-effects, or supernatural sky/weather changes.
+effects or supernatural sky/weather changes.

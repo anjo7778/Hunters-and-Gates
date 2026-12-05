@@ -380,6 +380,18 @@ public final class SocietyPortal {
             state.life().settings(verb.equals("careers_toggle") ? !careers : careers, verb.equals("relations_toggle") ? !relations : relations);
             data.setDirty(); return new Outcome(true, "Society policy saved. Existing lives and memories are retained.");
         }
+        if (verb.equals("retired_teaching_toggle")) {
+            if (request.page() != Page.SETTINGS || !value.isEmpty()
+                    || !target.equals("retired-instructors:" + state.policyRevision()))
+                return new Outcome(false, "Review the current retired instruction policy before changing it.");
+            state.advancePolicyRevision();
+            boolean enabled = !state.life().retiredTeachingEnabled();
+            state.life().retiredTeaching(enabled);
+            data.setDirty();
+            return new Outcome(true, enabled
+                    ? "Available retired instructors may teach paid academy lessons. Tuition, fatigue and original experience requirements still apply."
+                    : "Retired instruction paused. Completed lessons and retirement records are retained.");
+        }
         if (verb.equals("career")) {
             LifeState.Career career;
             try { career = LifeState.Career.valueOf(value.toUpperCase(Locale.ROOT).replace(' ', '_')); }
@@ -997,6 +1009,12 @@ public final class SocietyPortal {
                 "Relationships and memories: " + on(state.life().relationshipsEnabled())), edit ? List.of(
                 action("careers_toggle", "Toggle careers", "Existing career decisions are retained."),
                 action("relations_toggle", "Toggle relationships", "Existing memories are retained.")) : List.of()));
+        result.add(row("retired-instructors:" + state.policyRevision(), "Retired instruction · optional", List.of(
+                "Paid lessons with available retired instructors: " + on(state.life().retiredTeachingEnabled()),
+                "Existing instructors retain their retirement and may teach compatible local pupils.",
+                "Original tuition, experience, fatigue and available work time are required."), edit ? List.of(
+                action("retired_teaching_toggle", state.life().retiredTeachingEnabled() ? "Pause retired instruction" : "Enable retired instruction",
+                        "Allow future paid academy lessons with available retired instructors. Completed work is retained.")) : List.of()));
         result.add(row("families", "Family continuity", List.of("Household adoption and care: " + on(state.life().families().enabled()),
                 state.life().families().cyclesPerYear() + " native Society cycles per legacy family year",
                 "Care, adoption waiting and household spacing retain their native-cycle policies.",

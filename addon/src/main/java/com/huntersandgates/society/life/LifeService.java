@@ -135,7 +135,12 @@ public final class LifeService {
         // Observe residency before choosing mentors. No birthplace/nationality or physical position is changed.
         state.observe(profile.hunterId, cycle, Math.max(0, profile.trainingSessions), Math.max(0, profile.raids),
                 active, dead, country, routine(profile, person));
-        if (!active) return;
+        if (!active) {
+            // Retirement remains inactive for every ordinary career and raid producer.
+            // Explicitly adopted retired instruction only publishes this existing instructor.
+            if (instructorCurrent(server, data, state, profile)) state.registerInstructor(profile.hunterId);
+            return;
+        }
         if (rawIdle(profile))
             com.huntersandgates.immersion.ProfessionDutyService.observeDaily(server, data, profile.hunterId, cycle);
         state.registerInstructor(profile.hunterId);
@@ -150,7 +155,7 @@ public final class LifeService {
             SocietyHunterProfile teacher = data.getHunterProfile(person.mentor());
             Person biography = state.person(person.mentor());
             int teacherCountry = teacher == null ? -1 : residence(server, teacher.hunterId);
-            if (teacher == null || biography == null || !alive(teacher) || biography.career() != Career.INSTRUCTOR
+            if (teacher == null || biography == null || !instructorCurrent(server, data, state, teacher)
                     || study.continued() && !mentorLevelGap(server, study, teacher)
                     || country >= 0 && teacherCountry >= 0 && teacherCountry != country) state.releaseMentor(profile.hunterId, cycle);
         }
@@ -159,7 +164,7 @@ public final class LifeService {
                 && profile.combatFatigue <= 75 && person.career() == Career.HUNTER) {
             for (UUID candidate : state.candidateMentors(country, person.specialty())) {
                 SocietyHunterProfile teacher = data.getHunterProfile(candidate);
-                if (teacher != null && mentorLevelGap(server, study, teacher) && rawIdle(teacher)
+                if (teacher != null && mentorLevelGap(server, study, teacher) && instructorIdle(server, data, state, teacher)
                         && country >= 0 && residence(server, candidate) == country
                         && state.assignMentor(profile.hunterId, candidate, cycle, study.continued())) break;
             }
@@ -192,7 +197,7 @@ public final class LifeService {
         if (profile.discipline>=75 && profile.level>=15) {
             long instructors=state.candidateMentors(country,person.specialty()).stream()
                     .map(data::getHunterProfile).filter(java.util.Objects::nonNull)
-                    .filter(teacher->alive(teacher)&&residence(server,teacher.hunterId)==country).count();
+                    .filter(teacher->instructorCurrent(server,data,state,teacher)&&residence(server,teacher.hunterId)==country).count();
             if(instructors<2)choice=Career.INSTRUCTOR;
         }
         if(choice==null && profile.morality>=80 && profile.careerSatisfaction<65)choice=Career.ASSOCIATION;
@@ -222,7 +227,7 @@ public final class LifeService {
         SocietyHunterProfile teacher = biography == null || biography.mentor() == null ? null : data.getHunterProfile(biography.mentor());
         int country = residence(server, pupil.hunterId);
         Study study = study(server, pupil);
-        if (teacher == null || !rawIdle(pupil) || !rawIdle(teacher) || pupil.combatFatigue > 75
+        if (teacher == null || !rawIdle(pupil) || !instructorIdle(server, data, state, teacher) || pupil.combatFatigue > 75
                 || teacher.combatFatigue > 85 || !mentorLevelGap(server, study, teacher)
                 || country < 0 || residence(server, teacher.hunterId) != country
                 || pupil.trainingSessions == Long.MAX_VALUE
@@ -348,7 +353,7 @@ public final class LifeService {
         requireThread(server); var services = SocietyServices.state(server); if (services == null) return false;
         var data = HunterSocietySavedData.get(server.overworld()); var pupil = data.getHunterProfile(pupilId); var teacher = data.getHunterProfile(teacherId);
         int country = residence(server, pupilId);
-        if (pupil == null || teacher == null || !rawIdle(pupil) || !rawIdle(teacher)
+        if (pupil == null || teacher == null || !rawIdle(pupil) || !instructorIdle(server, data, services.life(), teacher)
                 || country < 0 || residence(server, teacherId) != country) return false;
         Study study = study(server, pupil);
         if (!mentorLevelGap(server, study, teacher)) return false;
@@ -399,11 +404,11 @@ public final class LifeService {
     /** Only existing instructors are listed; registration concealment and current native residence are checked. */
     private static boolean publishedInstructor(MinecraftServer server,LifeState state,int country,UUID id){
         var person=state.person(id);var services=SocietyServices.state(server);
-        if(person==null||services==null||!person.active()||person.country()!=country||person.career()!=Career.INSTRUCTOR
+        if(person==null||services==null||person.country()!=country||person.career()!=Career.INSTRUCTOR
                 ||residence(server,id)!=country)return false;
         var registration=services.civic().registration(id);
-        var profile=HunterSocietySavedData.get(server.overworld()).getHunterProfile(id);
-        return profile!=null&&alive(profile)&&(registration==null||!registration.concealed());
+        var data=HunterSocietySavedData.get(server.overworld());var profile=data.getHunterProfile(id);
+        return instructorCurrent(server,data,state,profile)&&(registration==null||!registration.concealed());
     }
     public static boolean hasAvailablePlayerInstructor(MinecraftServer server,int country){
         requireThread(server);
@@ -417,11 +422,12 @@ public final class LifeService {
             var registration=services.civic().registration(id);
             // Native isAvailable() is combat eligibility: the career hook deliberately excludes instructors.
             // Teaching uses the same raw idle/fatigue checks as native academy lessons, without admitting raids.
-            return teacher!=null&&publishedInstructor(server,state,country,id)&&rawIdle(teacher)
+            return teacher!=null&&publishedInstructor(server,state,country,id)&&instructorIdle(server,data,state,teacher)
                     &&teacher.combatFatigue<=85&&!teacher.hasIndependentWorldActivity()
                     &&!teacher.hasActivePublicContractReservation(server.overworld().getGameTime())
-                    &&registration!=null&&registration.status()
-                    ==com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE;
+                    &&registration!=null&&(registration.status()==com.huntersandgates.society.civic.CivicState.LicenseStatus.ACTIVE
+                    ||teacher.status==HunterLifeStatus.RETIRED
+                    &&registration.status()==com.huntersandgates.society.civic.CivicState.LicenseStatus.RETIRED);
         });
     }
     public static SocietyView.AcademyPanel academyPanel(ServerPlayer viewer,int country,String region){
@@ -499,6 +505,29 @@ public final class LifeService {
     }
     private static boolean alive(SocietyHunterProfile p) {
         return p.status != HunterLifeStatus.DEAD && p.status != HunterLifeStatus.RETIRED && !p.retirementRequested;
+    }
+    /** Exact original owner and biography; inactive records alone never authenticate a retired teacher. */
+    private static boolean instructorCurrent(MinecraftServer server, HunterSocietySavedData data, LifeState state,
+                                             SocietyHunterProfile teacher) {
+        if (server == null || !server.isSameThread() || server.overworld() == null || teacher == null
+                || teacher.hunterId == null || data != HunterSocietySavedData.get(server.overworld())
+                || data.getHunterProfile(teacher.hunterId) != teacher) return false;
+        var carrier = (com.huntersandgates.society.SocietyServicesCarrier) (Object) data;
+        if (carrier.hg$getQuarantinedServices() != null || carrier.hg$getServices() == null
+                || carrier.hg$getServices().life() != state) return false;
+        Person biography = state.person(teacher.hunterId);
+        if (biography == null || biography.dead() || biography.career() != Career.INSTRUCTOR) return false;
+        if (teacher.status != HunterLifeStatus.RETIRED) return biography.active() && alive(teacher);
+        return state.retiredTeachingEnabled() && !biography.active() && teacher.injuryDaysRemaining <= 0
+                && teacher.operationalState == HunterOperationalState.IDLE
+                && !teacher.hasIndependentWorldActivity()
+                && !teacher.hasActivePublicContractReservation(server.overworld().getGameTime());
+    }
+    /** Package-owned paid-source guard shared by admission and the transient lesson capability. */
+    static boolean instructorIdle(MinecraftServer server, HunterSocietySavedData data, LifeState state,
+                                  SocietyHunterProfile teacher) {
+        return instructorCurrent(server, data, state, teacher)
+                && (teacher.status == HunterLifeStatus.RETIRED || rawIdle(teacher));
     }
     private static boolean rawIdle(SocietyHunterProfile p) {
         return alive(p) && p.status == HunterLifeStatus.ACTIVE && p.injuryDaysRemaining <= 0

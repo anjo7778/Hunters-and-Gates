@@ -95,6 +95,7 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         volatile boolean aggression, playerDamaged, playerDied;
         volatile Map<String, Object> aggressionObservation = Map.of();
         int attackEvents, canceledAttackEvents, incomingEvents, canceledIncomingEvents, damageEvents;
+        long lastNativeAttackTick = -1;
         float lastIncomingDamage, lastAppliedDamage;
         volatile long residualDamageTick = -1;
         PowerConstructEntity first, second;
@@ -193,6 +194,7 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         var facts = new LinkedHashMap<String, Object>();
         facts.put("round", r.name); facts.put("game_time", player.serverLevel().getGameTime());
         facts.put("attack_events", r.attackEvents); facts.put("canceled_attack_events", r.canceledAttackEvents);
+        facts.put("last_native_attack_tick", r.lastNativeAttackTick);
         facts.put("incoming_events", r.incomingEvents); facts.put("canceled_incoming_events", r.canceledIncomingEvents);
         facts.put("damage_events", r.damageEvents); facts.put("last_incoming_damage", r.lastIncomingDamage);
         facts.put("last_applied_damage", r.lastAppliedDamage); facts.put("positive_damage_observed", r.aggression);
@@ -212,8 +214,12 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         facts.put("player_attack_attribute", player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
         facts.put("native_aggressor", r.hunter.getPersistentData().getString("hs_last_aggressor"));
         r.aggressionObservation = Map.copyOf(facts);
-        return r.aggression && r.hunter.getHealth() < r.hunter.getMaxHealth() && hostile;
+        return r.aggression && r.hunter.isAlive() && !r.hunter.isRemoved()
+                && r.hunter.getHealth() < r.hunter.getMaxHealth() && hostile
+                && player.serverLevel().getEntity(r.hunter.getUUID()) == r.hunter
+                && HunterPresenceManager.profileFor(HunterSocietySavedData.get(player.server.overworld()), r.hunter) == r.profile;
     }
+    long lastNativeAttackTick(ServerPlayer player) { return round(player).lastNativeAttackTick; }
     boolean readyForAggression(ServerPlayer player) {
         var r = round(player); aggression(player); // Retain the actual native readiness inputs, including on failure.
         return !awaitingTeleport(player) && player.onGround() && r.hunter.isAlive() && !r.hunter.isRemoved()
@@ -235,6 +241,7 @@ public final class NativeClashFeedbackProbe implements AutoCloseable {
         var r = serverRound;
         if (r == null || event.getEntity() != r.player || event.getTarget() != r.hunter || r.source != null) return;
         r.attackEvents++; if (event.isCanceled()) r.canceledAttackEvents++;
+        r.lastNativeAttackTick = r.player.serverLevel().getGameTime();
     }
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
     public void nativeIncomingAttempt(LivingIncomingDamageEvent event) {

@@ -12,6 +12,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -49,6 +50,7 @@ final class RenderedClashFeedbackClient {
     private final Path output = mc.gameDirectory.toPath().resolve("clash-feedback-client-evidence");
     private final Queue<Step> steps = new ArrayDeque<>();
     private final List<String> passed = new ArrayList<>();
+    private final Map<String, List<Map<String, Object>>> attackInputs = new LinkedHashMap<>();
     private final NativeClashFeedbackProbe probe = new NativeClashFeedbackProbe();
     private final CityFixtureWatchdog watchdog;
     private Step current;
@@ -153,10 +155,7 @@ final class RenderedClashFeedbackClient {
         serverAction(label + " prepare original native opponent", p -> probe.prepareRound(p, label, lethal));
         waitFor(label + " actual opponent and attack position synchronize", () -> clientHunter() != null && at(.5, 6.5));
         serverAwait(label + " original server acknowledges attack position and readiness", probe::readyForAggression);
-        action(label + " ordinary connected player attack establishes native hostility", () -> {
-            check(mc.gameMode != null && clientHunter() != null, "Actual attack input requires the synchronized original body");
-            mc.gameMode.attack(mc.player, clientHunter()); mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-        });
+        connectedAggression(label);
         serverAwait(label + " native uncancelled aggression observed", probe::aggression);
         serverAction(label + " prepare original opposing launch positions", probe::lineup);
         waitFor(label + " actual native teleport acknowledgement", () -> at(.5, .5));
@@ -188,6 +187,70 @@ final class RenderedClashFeedbackClient {
         UUID id = probe.hunterId(); if (id == null || mc.level == null) return null;
         for (Entity entity : mc.level.entitiesForRendering()) if (entity.getUUID().equals(id)) return entity;
         return null;
+    }
+    /** Bounded ordinary client input; neither a damage producer nor a substitute for the native aggression proof. */
+    private void connectedAggression(String label) {
+        class Input implements BooleanSupplier {
+            private static final int MAX_INPUTS = 12;
+            private static final long NATIVE_SPACING = 20;
+            final List<Map<String, Object>> history = new ArrayList<>();
+            CompletableFuture<AggressionReadiness> pending;
+            UUID original;
+            long earliest = -1;
+            boolean sent;
+
+            @Override public boolean getAsBoolean() {
+                if (pending == null) {
+                    var server = mc.getSingleplayerServer(); check(server != null, "Original integrated server is required for bounded attack input");
+                    pending = server.submit(() -> {
+                        var player = server.getPlayerList().getPlayer(playerId);
+                        check(player != null, "Original connected attack owner is absent");
+                        boolean complete = probe.aggression(player);
+                        boolean ready = !complete && probe.readyForAggression(player);
+                        return new AggressionReadiness(probe.hunterId(), player.serverLevel().getGameTime(),
+                                probe.lastNativeAttackTick(player), complete, ready);
+                    });
+                    return false;
+                }
+                if (!pending.isDone()) return false;
+                var observed = pending.join(); pending = null;
+                if (original == null) original = observed.hunter();
+                check(original != null && original.equals(observed.hunter()), "A bounded input sequence cannot replace the original native opponent");
+                if (sent) {
+                    var prior = new LinkedHashMap<>(history.getLast());
+                    prior.put("observed_after_input_native_tick", observed.tick());
+                    prior.put("last_native_attack_tick", observed.lastAttackTick());
+                    prior.put("aggression_complete", observed.complete());
+                    history.set(history.size() - 1, Map.copyOf(prior));
+                    attackInputs.put(label, List.copyOf(history));
+                    // Begin the minimum interval after a fresh server observation of the sent input.
+                    earliest = Math.addExact(observed.tick(), NATIVE_SPACING); sent = false;
+                    report("running", null);
+                }
+                if (observed.complete()) return true;
+                if (observed.lastAttackTick() >= 0)
+                    earliest = Math.max(earliest, Math.addExact(observed.lastAttackTick(), NATIVE_SPACING));
+                if (observed.tick() < earliest) return false;
+                check(history.size() < MAX_INPUTS, "No original uncancelled aggression after twelve bounded connected attacks: " + label);
+                if (!observed.ready()) return false;
+                var target = clientHunter();
+                check(joined() && mc.gameMode != null && mc.player.getUUID().equals(playerId)
+                                && target != null && target.getUUID().equals(original),
+                        "Actual attack input requires the same synchronized original player and opponent");
+                var entry = new LinkedHashMap<String, Object>();
+                entry.put("attempt", history.size() + 1); entry.put("ready_native_tick", observed.tick());
+                entry.put("previous_native_attack_tick", observed.lastAttackTick()); entry.put("hunter", original.toString());
+                entry.put("minimum_native_spacing", NATIVE_SPACING); entry.put("server_readiness", true);
+                history.add(Map.copyOf(entry)); attackInputs.put(label, List.copyOf(history));
+                mc.gameMode.attack(mc.player, target); mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                sent = true;
+                LOG.info("HG_CLASH_CONNECTED_ATTACK round={} attempt={} nativeReadyTick={} priorNativeAttackTick={}",
+                        label, history.size(), observed.tick(), observed.lastAttackTick());
+                report("running", null);
+                return false;
+            }
+        }
+        waitFor(label + " bounded ordinary connected player attacks establish native hostility", new Input());
     }
     private boolean at(double x, double z) {
         return joined() && mc.player.onGround() && mc.player.position().distanceToSqr(new net.minecraft.world.phys.Vec3(x, 81, z)) < .04
@@ -280,6 +343,7 @@ final class RenderedClashFeedbackClient {
             result.put("default_file_absent", defaultAbsent); result.put("preferences_survive_native_rejoin", rejoinedPreferences);
             result.put("before_rejoin_game_time", beforeRejoin); result.put("after_rejoin_game_time", afterRejoin);
             result.put("rounds", probe.evidence()); result.put("current_observation", probe.observation()); result.put("checks", List.copyOf(passed));
+            result.put("ordinary_attack_inputs", Map.copyOf(attackInputs));
             result.put("current_step", current == null ? null : current.name()); result.put("human_visual_acceptance", "not_claimed");
             if (error != null) result.put("error", error);
             watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(result));
@@ -287,4 +351,5 @@ final class RenderedClashFeedbackClient {
     }
     private static void check(boolean valid, String message) { if (!valid) throw new IllegalStateException(message); }
     private record Step(String name, Runnable begin, BooleanSupplier done) {}
+    private record AggressionReadiness(UUID hunter, long tick, long lastAttackTick, boolean complete, boolean ready) {}
 }

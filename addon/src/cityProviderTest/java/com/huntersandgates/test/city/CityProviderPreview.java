@@ -580,8 +580,14 @@ public final class CityProviderPreview {
             String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
             if(furnishings?id.startsWith("mcwfurnitures:"):id.contains("bed")||id.contains("chest")||id.contains("barrel")||id.contains("furnace")||id.contains("crafting_table")||id.contains("bookshelf"))
                 {counts.merge(id,1,Integer::sum);furnishingPositions.add(pos.immutable());}
-            if(xx>=minX+3&&xx<=maxX-4&&zz>=minZ+3&&zz<=maxZ-4&&state.isAir()&&level.getBlockState(pos.above()).isAir()
-                    &&level.getBlockState(pos.below()).isSolidRender(level,pos.below()))eyes.add(pos.immutable());
+            // Compact native rooms may need a view beside an existing wall. Use
+            // the real player's collision box rather than an arbitrary three-block
+            // inset. The footprint, per-floor candidate cap, LOS, distances,
+            // 25-degree view and three-visible-type acceptance remain unchanged.
+            int inset=furnishings?1:3;
+            if(xx>=minX+inset&&xx<=maxX-inset-1&&zz>=minZ+inset&&zz<=maxZ-inset-1&&state.isAir()&&level.getBlockState(pos.above()).isAir()
+                    &&level.getBlockState(pos.below()).isSolidRender(level,pos.below())
+                    &&(!furnishings||level.noCollision(player(),player().getBoundingBox().move(Vec3.atBottomCenterOf(pos).subtract(player().position())))))eyes.add(pos.immutable());
         }
         eyes.sort(java.util.Comparator.<BlockPos>comparingInt(at->roomClearance(level,at)).reversed());
         if(!eyes.isEmpty())eye=eyes.getFirst();

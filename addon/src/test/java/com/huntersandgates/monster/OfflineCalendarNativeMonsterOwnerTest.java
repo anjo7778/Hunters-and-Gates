@@ -74,6 +74,23 @@ final class OfflineCalendarNativeMonsterOwnerTest {
         assertArrayEquals(changed, Files.readAllBytes(nativeFile()));
     }
 
+    @Test void nativeAtomicInstallationCannotReinterpretTheSelectedEssencePolicy() throws Exception {
+        var initial = new MonsterSocietyState(SEED, 10);
+        assertTrue(initial.selectEssenceGrowth(0, true, 10)); var before = owner(initial); put(before);
+        var nativeOwner = OfflineCalendarNativeMonsterOwner.beforeLevelLoad(world, SEED, () -> true);
+        byte[] original = Files.readAllBytes(nativeFile());
+        var changed = MonsterSocietyState.decode(initial.encode());
+        assertTrue(changed.selectEssenceGrowth(1, false, 10));
+        assertThrows(IOException.class, () -> nativeOwner.install(BATCH, before, owner(changed)));
+        assertArrayEquals(original, Files.readAllBytes(nativeFile()));
+        var next = MonsterSocietyState.decode(initial.encode()); next.advance(11, 1, true);
+        nativeOwner.install(BATCH, before, owner(next));
+        assertEquals(owner(next), nativeOwner.readDurable());
+        assertEquals(initial.essenceGrowth().policy(), MonsterSocietyState.decode(nativeOwner.readDurable().getByteArray("state")).essenceGrowth().policy());
+        byte[] completed = Files.readAllBytes(nativeFile()); nativeOwner.install(BATCH, before, owner(next));
+        assertArrayEquals(completed, Files.readAllBytes(nativeFile()));
+    }
+
     @Test void exclusiveBarrierMustStillHoldImmediatelyBeforeAtomicReplacement() throws Exception {
         var before = owner(10); put(before); byte[] original = Files.readAllBytes(nativeFile());
         var checks = new AtomicInteger();

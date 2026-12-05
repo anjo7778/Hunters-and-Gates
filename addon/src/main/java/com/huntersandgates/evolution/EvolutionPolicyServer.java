@@ -58,6 +58,17 @@ public final class EvolutionPolicyServer {
     public static boolean npcTalentsEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_TALENTS); }
     public static boolean npcDivineEvolutionEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_DIVINE_EVOLUTION); }
     public static boolean playerPhysicalEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.PLAYER_PHYSICAL); }
+    public static boolean npcLogisticsEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_LOGISTICS); }
+    public record LogisticsView(boolean healthy, boolean adopted, boolean enabled, long revision) {}
+    /** Never creates settings, enrolls actors or replays professional work. */
+    public static LogisticsView logistics(MinecraftServer server) {
+        if (server == null || !server.isSameThread() || server.overworld() == null)
+            return new LogisticsView(false, false, false, 0);
+        var saved = data(server, false);
+        if (saved == null) return new LogisticsView(true, false, false, 0);
+        if (!saved.healthy()) return new LogisticsView(false, false, false, 0);
+        return new LogisticsView(true, saved.logisticsConfigured(), saved.policy().npcLogistics(), saved.policy().revision());
+    }
     public static boolean npcCompleteAuthorityEnabled(MinecraftServer server) {
         return npcPartialAuthorityEnabled(server) && enabled(server, EvolutionPolicy.Feature.NPC_COMPLETE_AUTHORITY);
     }
@@ -97,6 +108,7 @@ public final class EvolutionPolicyServer {
                 case NPC_TALENTS -> "npc_talents";
                 case NPC_DIVINE_EVOLUTION -> "npc_divine";
                 case PLAYER_PHYSICAL -> "player_physical";
+                case NPC_LOGISTICS -> "npc_logistics";
             };
             root.then(Commands.literal(name).requires(EvolutionPolicyServer::owner)
                     .then(Commands.literal("enable").executes(ctx -> change(ctx.getSource(), feature, true)))
@@ -119,6 +131,9 @@ public final class EvolutionPolicyServer {
                 + ", NPC discipline talents " + state(policy.npcTalents())
                 + ", earned Divine NPC qualification " + state(policy.npcDivineEvolution())
                 + ", player physical continuation " + state(policy.playerPhysical())
+                + ", local porter learning " + (logistics(source.getServer()).adopted()
+                    ? policy.npcLogistics() ? "enabled for new local deliveries" : "paused; new work is consumed without XP"
+                    : "not adopted")
                 + ". Use /hunterclock offline status for the separate offline policy."), false);
         return 1;
     }

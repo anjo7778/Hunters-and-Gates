@@ -249,7 +249,76 @@ The first focused native XML SHA-256 is
 Its complete original world was archived and every file checked on readback;
 archive SHA-256 is
 `2403f85da5b5c3c3a090665649b5237886d9e89793f14409b971d3d518221d7f`.
-The installed-range durability correction is source-only at this handoff and
-still requires compilation and fresh native execution. The optional-provider
-profile and a completed combined native gate also remain pending. No rendered
-client or continued Epic Fight output acceptance is claimed.
+The installed-range correction subsequently compiled and reached actual native
+execution. Six of the seven cases passed. In the remaining case, raw/native
+health was 2,000,000/1,000,000; the real attributed input was 10,000, the native
+Pre damage was 195.3125, the continued settled damage was 97.65625, and original
+float HP became 999902.375. The factor-two comparison and exact positive,
+nonlethal HP subtraction both passed. The later independent environmental
+control, still `player.hurt(player.damageSources().generic(), 8)`, had no observed
+Pre event, so its unchanged requirement of one actual settled native hit failed.
+The subsequent unsupported-Strength assertion was not reached. The complete
+third world was retained and verified on archive readback, SHA-256
+`e1adce9af428023d6f0cefcd224583ce5d779aa8f58710f180e003f4e4610ce8`;
+its original XML SHA-256 is
+`c19bd323efb22cedd83dcdfb041168840dc3a344dd29a2cc31f3b9808471a27a`.
+
+That missing event is not evidence of a physical-continuation failure or of
+successful environmental settlement. The pinned native player damage method
+posts Pre even when its post-mitigation value is zero. A bounded read-only
+fixture trace now surrounds the one unchanged generic-8 call: it retains the
+actual original invulnerability-check and incoming-event objects until the call
+returns, records their final dispatch values, the native return, actual source
+tags, lifecycle flags, original cooldown/spawn counters and HP before/after.
+It neither posts damage events nor changes admission, the input, the source or
+the positive settlement assertion.
+
+That actual diagnostic run established the cause. The third player's original
+`tickCount` was zero and `spawnInvulnerableTime` remained 60, despite the fixture
+having observed 70 connection-loop player updates. It was canonical, alive,
+in normal difficulty, outside dimension transfer, and without either native
+invulnerable flag. The actual original invulnerability event returned false;
+`ServerPlayer.hurt` then returned false before Incoming or Pre. The pinned
+`ServerPlayer.tick` decrements spawn protection in the world entity loop.
+The connection's separate `ServerPlayer.doTick` produces the player events the
+fixture had counted, but does not expire that protection. The fixture had not
+established entity-ticking readiness for its farthest actor. The complete diagnostic
+world archive is retained with SHA-256
+`883fa2eee98972eadb78b6cb7fdf940d251dbb3f222caf90a3cf74cc9e545b20`;
+the exact original durability proof is
+`96e39f9a3042292b4ef48128a7bcaf73b82b1072529c65d2e8204e16637feb27`.
+
+The fixture correction now holds each actual actor's chunk through the original
+forced-chunk owner and normal chunk load. It preserves preexisting forced
+states and removes only its own tickets after restoring actors and blocks.
+Verification waits for the original position to be entity-ticking, a positive
+original entity tick counter, naturally expired original spawn protection, and
+the existing 70 connection-loop observations. It does not invoke player ticks
+or reset any protection, cooldown, movement or time field. Readiness and ticket
+ownership are retained with the unchanged generic-8 admission trace.
+
+The subsequent focused native run passed all seven cases on unchanged captured
+source. The third actor now had 70 original entity ticks and naturally expired
+spawn protection. The unchanged generic-8 call returned true, produced one real
+Incoming and one Pre event, retained damage 8 before and after normalization,
+and changed original health from 1,000,000 to 999,992. The unsupported original
+Strength value remained preserved and its ordinary strike retained native
+damage without an unsupported continuation. The positive attributed durability
+comparison also retained the original 195.3125/97.65625 damage pair and exact
+999902.375 float health result.
+
+That passing XML has SHA-256
+`c9991061c4525a73fd20f62baea4260f6f05d75e9083fbd203bd1eaa0a2a9760`;
+the original durability NBT has SHA-256
+`0413a6b8018b7bab69238c815abe6fe1f1eaaa8de21b1a9b6efb06d25ffe2479`.
+Every original world file was checked after archival; the archive SHA-256 is
+`b4a320e1ad9d86f7350a1ebb02dc2a2353a513793f9ae8e06e10a7ad2a9ca5c2`.
+The earlier failed observations remain separate.
+
+Published `a014329833cd3543e6a42cc2b2db99f71edbb358` independently passed all
+815 unit cases and 97 native checkpoint cases in its hosted full profile,
+including its seven physical cases. That earlier fixture source and the later
+focused prerequisite correction retain distinct source manifests. The current
+logistics/essence integration passes 856 units in 110 suites with production,
+native-test and client-test compilation. A no-provider physical run, rendered
+physical comparison and continued Epic Fight output remain separate gates.

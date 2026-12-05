@@ -265,6 +265,37 @@ public final class NativeSocietyGrowthBridge {
         }
     }
 
+    /** Actual local custody and the original Life work checkpoint own this prospective completion. */
+    public static void localLogisticsCompleted(com.huntersandgates.immersion.NativeMiningWork.LocalCompletion completion) {
+        if (completion == null) return;
+        var receipt = completion.consume();
+        if (receipt == null) return;
+        var server = completion.server();
+        var owner = completion.owner();
+        var profile = completion.hunter();
+        if (server == null || !server.isSameThread() || profile == null
+                || owner != HunterSocietySavedData.get(server.overworld())
+                || owner.getHunterProfile(receipt.hunter()) != profile) return;
+        var carrier = carrier(profile);
+        var state = carrier.hg$getGrowth();
+        if (carrier.hg$getQuarantinedGrowth() != null || state == null
+                || state != completion.baseline() || state.evolution() == null) return;
+        try {
+            var next = state.localLogistics(receipt, completion.mayLearn() && evolutionGrowthActive(server, profile));
+            if (next == state) return;
+            carrier.hg$setGrowth(next);
+            restoreContinuation(profile, next);
+            NativeSocietyPowerBridge.observeMastery(profile);
+            HunterProgressionRules.recalculatePower(profile);
+            owner.setDirty();
+            if (!next.evolution().progress().level().equals(state.evolution().progress().level()))
+                refreshMainPresence(server, profile);
+        } catch (RuntimeException invalid) {
+            quarantine(profile, NativeGrowthCodec.write(state), invalid);
+            owner.setDirty();
+        }
+    }
+
     /** Dedicated original-source settlement. Native training/raid checkpoint admission remains unchanged. */
     public static void systemQuestCompleted(NativeNpcSystemBridge.CompletedQuest completion) {
         if (completion == null) return;

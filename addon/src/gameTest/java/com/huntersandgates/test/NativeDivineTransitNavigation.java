@@ -27,7 +27,7 @@ import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
 
 /** Controlled entry navigation through original generated volumes, with actual native path/collision observations. */
 final class NativeDivineTransitNavigation {
-    private static final int MAX_VOLUMES = 128, MAX_STEPS = 1800, MAX_PATHS = 128, MAX_PATH_NODES = 512;
+    private static final int MAX_VOLUMES = 128, MAX_STEPS = 1800, MAX_PATHS = 128, MAX_PATH_NODES = 512, MAX_CANDIDATES = 4;
     private final NativeSocietyDivineReachabilityGameTests.Fixture fixture;
     private final UUID instance;
     private final List<DungeonInstanceSavedData.PlacedRoom> rooms;
@@ -39,6 +39,7 @@ final class NativeDivineTransitNavigation {
     private final List<Map<String, Object>> paths = new ArrayList<>();
     private final List<Map<String, Object>> collisionObservations = new ArrayList<>();
     private final List<Map<String, Object>> readinessObservations = new ArrayList<>();
+    private final List<Map<String, Object>> candidateObservations = new ArrayList<>();
     private final Map<String, Map<String, Object>> firstRefusals = new LinkedHashMap<>();
     private final int connectionCells, connectionOnlyCells;
     private final Object capturedAttempt;
@@ -47,13 +48,14 @@ final class NativeDivineTransitNavigation {
     private Vec3 selectedFeet;
     private Map<String, Object> selectedMotion = Map.of();
     private Map<String, Object> selectedReadiness = Map.of();
+    private Map<String, Object> selectedSearch = Map.of();
     private List<Vec3> observedNodes = List.of();
     private Vec3 observedWaypoint;
     private Vec3 retainedTarget, retainedLookahead;
     private int pathCursor, observedPath = -1, selectedNode = -1;
     private boolean entryCompleted, observationsWritten;
     private boolean reachableConnectionOnly, corridorExclusive;
-    private int collisionObservationCount, readinessObservationCount;
+    private int collisionObservationCount, readinessObservationCount, candidateObservationCount;
     private String waiting = "none";
     private long corridorAt = -1;
     private Vec3 corridorPosition;
@@ -129,15 +131,45 @@ final class NativeDivineTransitNavigation {
         // would turn ordinary body/player drift into repeated "progress" toward an already consumed node.
         advanceOccupiedNodes(from);
         if (pathCursor >= observedNodes.size()) { waiting = "native_path_exhausted_before_waypoint"; return null; }
-        if (pendingNode != null && from.distanceToSqr(pendingNode) >= .01) return readyNode(from, pendingNode);
-        int next = pendingNode == null ? pathCursor : Math.max(pathCursor, selectedNode + 1);
-        pendingNode = null;
-        // The original controlled movement owner does nothing for zero player displacement, even
-        // if its helper has drifted. Select a genuine later node without consuming either index yet.
-        while (next < observedNodes.size() && from.distanceToSqr(observedNodes.get(next)) < .01) next++;
-        if (next >= observedNodes.size()) { selectedNode = -1; waiting = "native_path_no_distinct_player_node"; return null; }
-        selectedNode = next;
-        return readyNode(from, observedNodes.get(selectedNode));
+        return chooseNode(from);
+    }
+
+    /** Query at most four consecutive actual nodes. Only measured placement consumes a chosen candidate. */
+    private Vec3 chooseNode(Vec3 from) throws ReflectiveOperationException {
+        int first = pathCursor;
+        var candidates = new ArrayList<Map<String, Object>>();
+        pendingNode = null; selectedSearch = Map.of();
+        for (int index = first; index < Math.min(observedNodes.size(), first + MAX_CANDIDATES); index++) {
+            selectedNode = index; var point = observedNodes.get(index);
+            var candidate = new LinkedHashMap<String, Object>(); candidate.put("node", index);
+            candidate.put("coarse_node", coordinates(point)); candidate.put("player", coordinates(from));
+            candidate.put("body", coordinates(fixture.raidBody.position()));
+            Vec3 result = null;
+            // The existing controlled owner cannot move the helper alone. Do not record a fake
+            // player step, consume this index, or invent a position between actual native nodes.
+            if (from.distanceToSqr(point) < .01) waiting = "native_node_occupied_by_player";
+            else result = readyNode(from, point, candidate);
+            candidate.put("reason", waiting);
+            // The chosen step already retains these exact observations; avoid duplicating them.
+            if (result != null) { candidate.remove("motion"); candidate.remove("node_readiness"); }
+            candidates.add(Map.copyOf(candidate));
+            if (result != null) {
+                rememberCandidates(first, index, candidates);
+                return result;
+            }
+        }
+        pendingNode = null; selectedNode = -1;
+        rememberCandidates(first, -1, candidates);
+        return null;
+    }
+
+    private void rememberCandidates(int first, int chosen, List<Map<String, Object>> candidates) {
+        var observation = Map.<String, Object>of("tick", fixture.home.getGameTime(), "path", observedPath,
+                "cursor", first, "selected", chosen, "candidates", List.copyOf(candidates));
+        if (chosen >= 0) selectedSearch = observation;
+        candidateObservationCount++;
+        if (candidateObservations.size() == 64) candidateObservations.remove(16);
+        candidateObservations.add(observation);
     }
 
     private boolean observePath(Vec3 from, Vec3 waypoint) {
@@ -210,7 +242,7 @@ final class NativeDivineTransitNavigation {
 
     private void clearObservedPath() {
         pendingNode = null; observedNodes = List.of(); observedWaypoint = null; pathCursor = 0; selectedNode = -1; observedPath = -1;
-        selectedFeet = null; selectedMotion = Map.of(); selectedReadiness = Map.of();
+        selectedFeet = null; selectedMotion = Map.of(); selectedReadiness = Map.of(); selectedSearch = Map.of();
         retireTickets();
     }
 
@@ -252,14 +284,17 @@ final class NativeDivineTransitNavigation {
         }
     }
 
-    private Vec3 readyNode(Vec3 from, Vec3 point) throws ReflectiveOperationException {
-        if (from.distanceToSqr(point) > 16 || !segment(from, point)) {
+    private Vec3 readyNode(Vec3 from, Vec3 point, Map<String, Object> candidate) throws ReflectiveOperationException {
+        var bodyFrom = fixture.raidBody.position();
+        if (from.distanceToSqr(point) > 16 || bodyFrom.distanceToSqr(point) > 16
+                || !segment(from, point) || !segment(bodyFrom, point)) {
             waiting = "native_path_outside_original_leg";
             rememberRefusal(waiting, Map.of("coarse_node", coordinates(point))); return null;
         }
         pendingNode = point; var foot = BlockPos.containing(point); var chunk = new ChunkPos(foot);
         fixture.force(chunk.x, chunk.z);
         var nodeReadiness = readiness(point); rememberReadiness("movement_node", nodeReadiness);
+        candidate.put("node_readiness", nodeReadiness);
         if (!nodeReadiness.get("block_loaded").equals(true) || !nodeReadiness.get("entities_loaded").equals(true)
                 || !nodeReadiness.get("position_ticking").equals(true)) {
             waiting = "native_node_chunk";
@@ -268,6 +303,7 @@ final class NativeDivineTransitNavigation {
             return null;
         }
         var motion = NativeDivineTransitMotion.inspect(fixture, point);
+        candidate.put("motion", motion.observation());
         var observation = new LinkedHashMap<String, Object>(); observation.put("tick", fixture.home.getGameTime());
         observation.put("path", observedPath); observation.put("node", selectedNode);
         observation.put("floor", block(foot.below())); observation.put("feet", block(foot)); observation.put("head", block(foot.above()));
@@ -285,8 +321,12 @@ final class NativeDivineTransitNavigation {
         if (!inRoom(resolved) && inConnection(resolved)) reachableConnectionOnly = true;
         selectedFeet = resolved; selectedMotion = motion.observation(); selectedReadiness = nodeReadiness;
         if (from.distanceToSqr(resolved) < .01 && fixture.raidBody.position().distanceToSqr(resolved) < .01) {
-            pathCursor = selectedNode + 1; selectedNode = -1; pendingNode = null;
+            pendingNode = null;
             waiting = "native_resolved_node_already_occupied"; return null;
+        }
+        if (from.distanceToSqr(resolved) < .01) {
+            pendingNode = null; waiting = "native_resolved_player_position";
+            rememberRefusal(waiting, observation); return null;
         }
         waiting = "none"; return resolved;
     }
@@ -305,15 +345,18 @@ final class NativeDivineTransitNavigation {
         }
         fixture.helper.assertTrue(steps.size() < MAX_STEPS && segment(from, to) && from.distanceToSqr(to) <= 16.000001
                         && fixture.raidBody.position().distanceToSqr(to) < 1.0e-8 && selectedNode >= pathCursor
-                        && selectedNode >= 0 && selectedFeet != null && selectedFeet.distanceToSqr(to) < 1.0e-8,
+                        && selectedNode >= 0 && selectedFeet != null && selectedFeet.distanceToSqr(to) < 1.0e-8
+                        && !selectedSearch.isEmpty(),
                 "Each measured entry step retains both exact native bodies inside original rooms/connections");
         var foot = BlockPos.containing(to);
         var row = new LinkedHashMap<String, Object>(); row.put("tick", fixture.home.getGameTime());
         row.put("from", coordinates(from)); row.put("to", coordinates(to));
         row.put("floor", block(foot.below())); row.put("feet", block(foot)); row.put("head", block(foot.above()));
-        row.put("native_path_selected", true); row.put("native_collision_clear", true); row.put("native_sturdy_floor", true);
+        row.put("native_path_selected", true); row.put("native_collision_clear", true); row.put("native_supported", true);
+        row.put("native_sturdy_floor", selectedMotion.get("original_sturdy_floor"));
         row.put("coarse_node", coordinates(observedNodes.get(selectedNode))); row.put("motion", selectedMotion);
         row.put("node_readiness", selectedReadiness);
+        row.put("candidate_search", selectedSearch);
         row.put("retained_route_chunks", retainedReadiness()); row.put("ticket_count", fixture.tickets.size());
         row.put("path", observedPath); row.put("node", selectedNode);
         steps.add(Map.copyOf(row));
@@ -339,7 +382,7 @@ final class NativeDivineTransitNavigation {
     }
 
     private Map<String, Object> snapshot() {
-        var value = new LinkedHashMap<String, Object>(); value.put("schema", 5); value.put("instance", instance.toString());
+        var value = new LinkedHashMap<String, Object>(); value.put("schema", 7); value.put("instance", instance.toString());
         value.put("player", fixture.hunter.player.getStringUUID());
         value.put("body", fixture.raidBody.getStringUUID()); value.put("rooms", rooms.stream().map(r -> Map.of("room", r.roomId(),
                 "structure", r.structureId().toString(), "bounds", bounds(volume(r.bounds())))).toList());
@@ -365,6 +408,7 @@ final class NativeDivineTransitNavigation {
         row.put("path", observedPath); row.put("cursor", pathCursor); row.put("selected_node", selectedNode);
         row.put("collision_observation_count", collisionObservationCount); row.put("collision_observations", List.copyOf(collisionObservations));
         row.put("readiness_observation_count", readinessObservationCount); row.put("readiness_observations", List.copyOf(readinessObservations));
+        row.put("candidate_observation_count", candidateObservationCount); row.put("candidate_observations", List.copyOf(candidateObservations));
         row.put("first_refusals", List.copyOf(firstRefusals.values()));
         row.put("status_detail", status()); row.put("remaining_waypoints", route.stream().map(NativeDivineTransitNavigation::coordinates).toList());
         row.put("native_transit", snapshot());

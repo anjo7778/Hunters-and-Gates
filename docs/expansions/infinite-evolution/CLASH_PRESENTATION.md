@@ -85,7 +85,11 @@ does not change combat modes, health, defenses, native timers or the one paid
 cast pair required in each round. The cause of the earlier missed attack is
 not established by this bounded input correction.
 
-All seven rendered cases, interruption/rejoin checks and the independent final
-framebuffer and frame-cost verification still require a fresh successful run.
-These results do not establish completed AV-01 acceptance, cinematic time
-effects or supernatural sky/weather changes.
+Published `a014329` passed all seven actual rendered cases, native lifecycle
+interruptions, original preference save/rejoin and the independent source and
+paired-framebuffer verification. The downloaded originals passed that verifier
+again: seven native pairs, fourteen paid casts, fifty-six PNGs and ten positive
+perimeter frames. The [rendered evidence and its limits](CLASH_RENDERED_ACCEPTANCE.md)
+retain the earlier failed sources separately. Whole-client frame-time cost,
+crowd performance, cinematic time effects and supernatural sky/weather changes
+remain outside this qualified presentation slice.

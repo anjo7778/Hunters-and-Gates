@@ -107,6 +107,9 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "originalEpicFightAttackRetainsItsCustomSourceAndDamageCalculator",
     "nativePrimarySessionInvalidationCannotReviveInTheLaterSweep",
     "rejectedNativeNestedAttackRetiresItsObservedInvalidSession",
+    "realPaidLocalPorterWorkUsesOneNativeXpOwnerAndFileReceipt",
+    "pausedLocalPorterWorkStaysConsumedBeforeAFreshPaidBatch",
+    "localPorterEvidenceRejectsReplacedOwnersAndPublicTransfer",
 ))
 REQUIRED_WITHOUT_SOCIETY = frozenset({
     "actualmanualpracticewithoutsocietykeepspaidcastcostsandreturnswithoutmastery",
@@ -147,6 +150,8 @@ REQUIRED_UNIT = frozenset((
     "NativeNpcMiningStorageTest", "NativeNpcMiningPolicyTest", "NativeNpcMiningBytecodeTest",
     "NativePlayerLevelArithmeticTest", "RetainedDefenseJournalTest",
     "NativePlayerPhysicalMathTest", "PlayerPhysicalPolicyTest",
+    "NativeLocalLogisticsReceiptTest", "NativeLocalLogisticsCodecTest", "NpcLogisticsPolicyTest",
+    "MonsterEssenceGrowthTest",
 ))
 
 

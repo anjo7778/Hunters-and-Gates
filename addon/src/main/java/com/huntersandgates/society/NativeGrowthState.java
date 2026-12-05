@@ -46,6 +46,9 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         if (evolution != null && evolution.medicalSupport() != null
                 && !hunterId.equals(evolution.medicalSupport().hunter()))
             throw new IllegalArgumentException("Medical support belongs to another native Hunter");
+        if (evolution != null && evolution.localLogistics() != null
+                && !hunterId.equals(evolution.localLogistics().hunter()))
+            throw new IllegalArgumentException("Local delivery belongs to another native Hunter");
         if (evolution != null && evolution.talents() != null) {
             if (!hunterId.equals(evolution.talents().hunter()))
                 throw new IllegalArgumentException("Discipline talents belong to another native Hunter");
@@ -288,6 +291,17 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
         if (next == evolution) return this;
         return new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling,
                 nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle, sequence, next);
+    }
+
+    /** No counter scan or enrollment: only a privately authenticated completed local delivery. */
+    public NativeGrowthState localLogistics(NativeLocalLogisticsReceipt receipt, boolean mayGrow) {
+        Objects.requireNonNull(receipt);
+        if (!hunterId.equals(receipt.hunter())) throw new IllegalArgumentException("Foreign local delivery");
+        if (evolution == null) return this;
+        var next = evolution.localLogistics(receipt, mayGrow);
+        return next == evolution ? this : new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower,
+                basePowerCeiling, nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle,
+                sequence, next);
     }
 
     /** Package-private settlement arithmetic; the canonical runtime owner requires a completed-quest capability. */

@@ -18,6 +18,11 @@ public final class NativeGrowthCodec {
     private static final Set<String> MEDICAL_SUPPORT_FIELDS = Set.of("rule", "event", "hunter", "wound",
             "patient", "aggressor", "cycle", "restored_milli_health");
 
+    private static final Set<String> LOCAL_LOGISTICS_FIELDS = Set.of("rule", "event", "hunter", "body", "guild", "gate",
+            "claim_tick", "session_cycle", "last_mine_tick", "collected_tick", "cycle", "previous_work_cycle", "policy_revision",
+            "rank", "crystal", "offered", "delivered", "stored_before", "stored_after", "storage_before", "storage_after",
+            "reserve", "session_crystals", "treasury");
+
     private NativeGrowthCodec() {}
 
     public static CompoundTag write(NativeGrowthState state) {
@@ -59,7 +64,7 @@ public final class NativeGrowthCodec {
         if (schema == SCHEMA && tag.contains("evolution")) {
             throw new IllegalArgumentException("Continued progression cannot use the legacy schema");
         }
-        if (schema == EVOLUTION_SCHEMA && tag.getCompound("evolution").getInt("schema") == 3
+        if (schema == EVOLUTION_SCHEMA && tag.getCompound("evolution").getInt("schema") >= 3
                 && !tag.getAllKeys().equals(Set.of("schema", "hunter_id", "awakening", "current", "unlocked", "potential",
                 "registered", "training", "base_awakening_power", "base_power_ceiling", "native_mastery_potential",
                 "training_sessions", "raids", "wins", "last_evaluation_cycle", "sequence", "curve", "evolution")))
@@ -71,7 +76,7 @@ public final class NativeGrowthCodec {
                 rank(tag, "unlocked"), rank(tag, "potential"), rank(tag, "registered"), number(tag, "training"));
         require(tag, "curve", Tag.TAG_COMPOUND);
         var encodedCurve = tag.getCompound("curve");
-        if (schema == EVOLUTION_SCHEMA && tag.getCompound("evolution").getInt("schema") == 3
+        if (schema == EVOLUTION_SCHEMA && tag.getCompound("evolution").getInt("schema") >= 3
                 && !encodedCurve.getAllKeys().equals(Set.of("id", "max_award", "thresholds")))
             throw new IllegalArgumentException("Unknown or missing adopted discipline curve fields");
         String curveId = string(encodedCurve, "id");
@@ -93,7 +98,7 @@ public final class NativeGrowthCodec {
 
     private static CompoundTag writeEvolution(NativeEvolutionState state) {
         var tag = new CompoundTag();
-        tag.putInt("schema", state.talents() != null ? 3 : state.medicalSupport() == null ? 1 : 2);
+        tag.putInt("schema", state.localLogistics() != null ? 4 : state.talents() != null ? 3 : state.medicalSupport() == null ? 1 : 2);
         tag.putString("curve", "native-quadratic-continuation-v1");
         tag.putString("level", decimal(state.progress().level()));
         tag.putString("xp", decimal(state.progress().xp()));
@@ -105,6 +110,7 @@ public final class NativeGrowthCodec {
         tag.putLong("initial_combat_power", state.initialCombatPower());
         if (state.medicalSupport() != null) tag.put("medical_support", writeMedicalSupport(state.medicalSupport()));
         if (state.talents() != null) tag.put("talents", NativeDisciplineCodec.write(state.talents()));
+        if (state.localLogistics() != null) tag.put("local_logistics", writeLocalLogistics(state.localLogistics()));
         return tag;
     }
 
@@ -113,7 +119,7 @@ public final class NativeGrowthCodec {
         var tag = outer.getCompound("evolution");
         require(tag, "schema", Tag.TAG_INT);
         int schema = tag.getInt("schema");
-        if ((schema != 1 && schema != 2 && schema != 3)
+        if ((schema != 1 && schema != 2 && schema != 3 && schema != 4)
                 || !string(tag, "curve").equals("native-quadratic-continuation-v1")) {
             throw new IllegalArgumentException("Unknown native continuation rules");
         }
@@ -121,12 +127,17 @@ public final class NativeGrowthCodec {
             throw new IllegalArgumentException("Medical support requires its versioned continuation schema");
         if (schema < 3 && tag.contains("talents"))
             throw new IllegalArgumentException("Discipline talents require their versioned continuation schema");
-        if (schema == 3) {
+        if (schema < 4 && tag.contains("local_logistics"))
+            throw new IllegalArgumentException("Local deliveries require their versioned continuation schema");
+        if (schema >= 3) {
             var fields = new java.util.HashSet<>(Set.of("schema", "curve", "level", "xp", "fractional_xp", "efficiency_permille",
-                    "initial_native_level", "initial_awakening_power", "initial_power_ceiling", "initial_combat_power", "talents"));
+                    "initial_native_level", "initial_awakening_power", "initial_power_ceiling", "initial_combat_power"));
             if (tag.contains("medical_support")) fields.add("medical_support");
+            if (schema == 3 || tag.contains("talents")) fields.add("talents");
+            if (schema == 4) fields.add("local_logistics");
             if (!tag.getAllKeys().equals(fields)) throw new IllegalArgumentException("Unknown or missing adopted discipline continuation fields");
-            require(tag, "talents", Tag.TAG_COMPOUND);
+            if (schema == 3 || tag.contains("talents")) require(tag, "talents", Tag.TAG_COMPOUND);
+            if (schema == 4) require(tag, "local_logistics", Tag.TAG_COMPOUND);
         }
         require(tag, "fractional_xp", Tag.TAG_INT);
         require(tag, "efficiency_permille", Tag.TAG_INT);
@@ -135,8 +146,47 @@ public final class NativeGrowthCodec {
                 tag.getInt("fractional_xp")), tag.getInt("efficiency_permille"),
                 tag.getInt("initial_native_level"), number(tag, "initial_awakening_power"),
                 number(tag, "initial_power_ceiling"), number(tag, "initial_combat_power"),
-                schema == 2 || schema == 3 && tag.contains("medical_support") ? readMedicalSupport(tag) : null,
-                schema == 3 ? NativeDisciplineCodec.read(tag.getCompound("talents")) : null);
+                schema == 2 || schema >= 3 && tag.contains("medical_support") ? readMedicalSupport(tag) : null,
+                schema >= 3 && tag.contains("talents") ? NativeDisciplineCodec.read(tag.getCompound("talents")) : null,
+                schema == 4 ? readLocalLogistics(tag) : null);
+    }
+
+    private static CompoundTag writeLocalLogistics(NativeLocalLogisticsReceipt r) {
+        var tag = new CompoundTag();
+        tag.putString("rule", NativeLocalLogisticsReceipt.RULE); tag.putString("event", r.event().toString());
+        tag.putString("hunter", r.hunter().toString()); tag.putString("body", r.body().toString());
+        tag.putString("guild", r.guild().toString()); tag.putString("gate", r.gate().toString());
+        tag.putLong("claim_tick", r.claimTick()); tag.putLong("session_cycle", r.sessionCycle());
+        tag.putLong("last_mine_tick", r.lastMineTick()); tag.putLong("collected_tick", r.collectedTick());
+        tag.putLong("cycle", r.cycle()); tag.putLong("previous_work_cycle", r.previousWorkCycle());
+        tag.putLong("policy_revision", r.policyRevision()); tag.putInt("rank", r.rank()); tag.putString("crystal", r.crystal());
+        tag.putInt("offered", r.offered()); tag.putInt("delivered", r.delivered());
+        tag.putInt("stored_before", r.storedBefore()); tag.putInt("stored_after", r.storedAfter());
+        tag.putInt("storage_before", r.storageBefore()); tag.putInt("storage_after", r.storageAfter());
+        tag.putInt("reserve", r.reserve()); tag.putInt("session_crystals", r.sessionCrystals());
+        tag.putLong("treasury", r.treasury());
+        return tag;
+    }
+
+    private static NativeLocalLogisticsReceipt readLocalLogistics(CompoundTag evolution) {
+        require(evolution, "local_logistics", Tag.TAG_COMPOUND);
+        var tag = evolution.getCompound("local_logistics");
+        if (!tag.getAllKeys().equals(LOCAL_LOGISTICS_FIELDS)
+                || !string(tag, "rule").equals(NativeLocalLogisticsReceipt.RULE))
+            throw new IllegalArgumentException("Unknown or missing native local delivery fields or rules");
+        for (String field : Set.of("rank", "offered", "delivered", "stored_before", "stored_after", "storage_before",
+                "storage_after", "reserve", "session_crystals")) require(tag, field, Tag.TAG_INT);
+        require(tag, "session_cycle", Tag.TAG_LONG); require(tag, "previous_work_cycle", Tag.TAG_LONG);
+        var receipt = new NativeLocalLogisticsReceipt(identity(tag, "hunter"), identity(tag, "body"),
+                identity(tag, "guild"), identity(tag, "gate"), number(tag, "claim_tick"), tag.getLong("session_cycle"),
+                number(tag, "last_mine_tick"), number(tag, "collected_tick"), number(tag, "cycle"),
+                tag.getLong("previous_work_cycle"), number(tag, "policy_revision"), tag.getInt("rank"), string(tag, "crystal"),
+                tag.getInt("offered"), tag.getInt("delivered"), tag.getInt("stored_before"), tag.getInt("stored_after"),
+                tag.getInt("storage_before"), tag.getInt("storage_after"), tag.getInt("reserve"),
+                tag.getInt("session_crystals"), number(tag, "treasury"));
+        if (!identity(tag, "event").equals(receipt.event()))
+            throw new IllegalArgumentException("Native local delivery identity mismatch");
+        return receipt;
     }
 
     private static CompoundTag writeMedicalSupport(NativeMedicalSupportReceipt receipt) {

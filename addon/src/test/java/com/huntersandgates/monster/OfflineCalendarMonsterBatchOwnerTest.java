@@ -225,6 +225,46 @@ final class OfflineCalendarMonsterBatchOwnerTest {
                 new OfflineCalendarMonsterBatchOwner(backend, 606, journal, 63, true, true, cataclysmic).id());
     }
 
+    @Test void essencePreparedReplacementRecoversOnceAndBindsItsExactIndependentPolicy() throws IOException {
+        var state = ExceptionalObjectiveFixture.mature(SEED, HOME);
+        assertTrue(state.surveyHabitat(HOME, MonsterSocietyState.Habitat.BLIGHTED, 100, 63));
+        var lease = state.reservePresence(HOME).orElseThrow(); var id = state.presenceVitals(HOME).orElseThrow().individualId();
+        assertTrue(state.evolution().observe(state, lease, id, true)); assertTrue(state.settlePresence(HOME, lease.id(), true));
+        assertTrue(state.selectEssenceGrowth(0, true, 63)); var selected = state.essenceGrowth().policy();
+        var original = owner(state); var backend = new NativeFile(folder.resolve("essence.nbt")); backend.put(original);
+        var journal = admitted(18_000, 240);
+        var bridge = new OfflineCalendarMonsterBatchOwner(backend, SEED, journal, 63, true, true, state.difficulty(), selected);
+        assertNotEquals(bridge(backend, journal, 63, true).id(), bridge.id());
+        for (var wrong : List.of(MonsterEssenceGrowth.Policy.absent(), new MonsterEssenceGrowth.Policy(3, true, 63, 63),
+                new MonsterEssenceGrowth.Policy(2, false, 63, 63), new MonsterEssenceGrowth.Policy(1, true, 62, 63),
+                new MonsterEssenceGrowth.Policy(1, true, 62, 62))) {
+            var changed = new OfflineCalendarMonsterBatchOwner(backend, SEED, journal, 63, true, true, state.difficulty(), wrong);
+            assertNotEquals(bridge.id(), changed.id()); assertThrows(IOException.class, changed::readDurable);
+        }
+        var store = new OfflineCalendarBatchStore(folder.resolve("essence-batch.nbt"), SEED);
+        store.commit(null, OfflineCalendarBatch.start(journal, List.of(bridge.id())));
+        var coordinator = coordinator(store, bridge); coordinator.step(1, 4_800); coordinator.step(1, 4_800);
+        var partial = store.read().intent().owners().getFirst().after();
+        assertEquals(3, partial.getInt("version"));
+        assertEquals(selected, OfflineCalendarMonsterPlanner.Snapshot.fromTag(partial).request().essence());
+        assertEquals(original, backend.readDurable()); coordinator.step(1, 4_800); backend.interruptAfterWrite = true;
+        assertThrows(IOException.class, () -> coordinator.step(1, 4_800));
+        assertEquals(0, store.read().committedNativeTicks()); assertEquals(1, backend.installs);
+        var originalPaid = decode(backend.readDurable()).essenceGrowth().receipt(id).orElseThrow();
+        assertEquals(1, originalPaid.sessions()); assertEquals(2, originalPaid.essenceSpent());
+        var reopened = new OfflineCalendarMonsterBatchOwner(backend, SEED, store.read().journal(), 63, true, true,
+                state.difficulty(), selected);
+        assertEquals(bridge.id(), reopened.id()); var recovered = coordinator(store, reopened);
+        for (int n = 0; n < 8 && store.read().disposition() != OfflineCalendarBatch.Disposition.COMPLETED; n++) recovered.step(1, 4_800);
+        assertEquals(OfflineCalendarBatch.Disposition.COMPLETED, store.read().disposition());
+        assertEquals(4_800, store.read().committedNativeTicks()); assertEquals(1, backend.installs);
+        while (state.completedDay() < 64) state.advance(64, 32, true);
+        assertEquals(owner(state), backend.readDurable());
+        assertEquals(originalPaid, decode(backend.readDurable()).essenceGrowth().receipt(id).orElseThrow());
+        assertEquals(BigInteger.valueOf(45), decode(backend.readDurable()).evolution().individual(id).orElseThrow().progress().xp());
+        recovered.verifyTerminal(); assertEquals(0, recovered.step(1, 4_800).workUsed()); assertEquals(1, backend.installs);
+    }
+
     @Test void foreignSeedsSlicesAndTamperedPlanningRequestsCannotReachNativeInstallation() throws IOException {
         var state = ExceptionalObjectiveFixture.mature(SEED, HOME); var backend = new NativeFile(folder.resolve("native.nbt"));
         backend.put(owner(state)); var journal = admitted(18_000, 240); var bridge = bridge(backend, journal, 63, true);

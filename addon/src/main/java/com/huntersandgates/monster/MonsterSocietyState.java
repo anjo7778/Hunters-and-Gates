@@ -7,7 +7,7 @@ import java.util.*;
 /** Persistent first-party monster ecology. Native adapters retain entity, gate, reward and chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 4_000_000;
-    private static final int SCHEMA = 13, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 14, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -123,6 +123,7 @@ public final class MonsterSocietyState {
     public MonsterCampaigns campaigns() { return campaigns; }
     public EliteObjectives objectives() { return objectives; }
     public MonsterEvolution evolution() { return evolution; }
+    public MonsterEssenceGrowth essenceGrowth() { return evolution.essence(); }
     public MonsterAdaptation adaptation() { return adaptation; }
     public MonsterDifficultyPolicy difficulty() { return difficulty; }
     /** An explicit owner choice starts after the complete current day; old queued days retain their original policy. */
@@ -133,6 +134,14 @@ public final class MonsterSocietyState {
         var next = difficulty.select(mode, currentDay);
         if (next.equals(difficulty)) return false;
         difficulty = next; return true;
+    }
+    /** A separate explicit option, admitted only after all existing native days are complete. */
+    public boolean selectEssenceGrowth(long expectedRevision, boolean enabled, long currentDay) {
+        if (expectedRevision != essenceGrowth().policy().revision())
+            throw new IllegalArgumentException("Essence growth settings changed; inspect them again");
+        if (cursor != null || currentDay != completedDay || colonies.values().stream().anyMatch(c -> c.lastDay != currentDay))
+            throw new IllegalArgumentException("Finish the existing native ecology day and catch-up work before changing essence growth");
+        return essenceGrowth().select(enabled, currentDay);
     }
     public Optional<MonsterCampaigns.Plan> campaign(Region home) { return campaigns.plan(home); }
     public Optional<MonsterCampaigns.Settlement> settlement(Region home) { return campaigns.settlement(home); }
@@ -554,7 +563,8 @@ public final class MonsterSocietyState {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
                 // Untouched worlds keep their original schema-ten byte layout.
-                out.writeInt(difficulty.adopted() ? SCHEMA : adaptation.size() > 0 ? 12 : evolution.size() == 0 ? 10 : 11);
+                boolean essenceAdopted = essenceGrowth().policy().adopted();
+                out.writeInt(essenceAdopted ? SCHEMA : difficulty.adopted() ? 13 : adaptation.size() > 0 ? 12 : evolution.size() == 0 ? 10 : 11);
                 out.writeLong(seed); out.writeLong(completedDay); out.writeBoolean(cursor != null);
                 if (cursor != null) writeRegion(out, cursor);
                 out.writeInt(colonies.size());
@@ -582,9 +592,11 @@ public final class MonsterSocietyState {
                 campaigns.write(out);
                 disasters.write(out);
                 objectives.write(out);
-                if (evolution.size() > 0 || adaptation.size() > 0 || difficulty.adopted()) evolution.write(out);
-                if (adaptation.size() > 0 || difficulty.adopted()) adaptation.write(out);
+                if (evolution.size() > 0 || adaptation.size() > 0 || difficulty.adopted() || essenceAdopted) evolution.write(out);
+                if (adaptation.size() > 0 || difficulty.adopted() || essenceAdopted) adaptation.write(out);
+                if (essenceAdopted) out.writeBoolean(difficulty.adopted());
                 if (difficulty.adopted()) difficulty.write(out);
+                if (essenceAdopted) essenceGrowth().write(out);
             }
             byte[] result = bytes.toByteArray();
             if (result.length > MAX_BYTES) throw new IllegalStateException("Ecology checkpoint too large");
@@ -668,7 +680,12 @@ public final class MonsterSocietyState {
             if(schema>=10)state.objectives.read(in,state);
             if(schema>=11)state.evolution.read(in,state);
             if(schema>=12)state.adaptation.read(in,state,schema>=13);
-            if(schema>=13)state.difficulty = MonsterDifficultyPolicy.read(in,state.completedDay);
+            if(schema>=14) {
+                int adopted = in.readUnsignedByte();
+                if (adopted > 1) throw new IllegalArgumentException("Invalid difficulty adoption marker");
+                if (adopted == 1) state.difficulty = MonsterDifficultyPolicy.read(in,state.completedDay);
+                state.essenceGrowth().read(in,state);
+            } else if(schema>=13)state.difficulty = MonsterDifficultyPolicy.read(in,state.completedDay);
             for (Colony c : state.colonies.values()) {
                 Elite elite = state.elites.get(c.region);
                 if (elite != null && elite.alive() && c.guards == 0 && !state.campaigns.departedElite(c.region) && !state.projectedElite(c.region))

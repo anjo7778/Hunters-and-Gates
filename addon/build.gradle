@@ -145,6 +145,8 @@ sourceSets {
             // Entry observations and trial helpers share the actual Society
             // fixture owner, including the conditional observation mixins.
             java.exclude '**/NativeDivine*.java'
+            // This dedicated ecology fixture uses the original connected Society test actor.
+            java.exclude '**/NativeMonsterEssenceGameTests.java'
             java.exclude '**/NativeNpcAuthorityAcquisitionGameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
@@ -319,6 +321,15 @@ neoForge {
             systemProperty 'huntersgates.npcDivineJourney', 'true'
             systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_divine_earned_journey$'
             gameDirectory = layout.buildDirectory.dir('gametest-npc-divine-journey').get().asFile
+        }
+        monsterEssenceGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.monsterEssence', 'true'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:monster_essence_native_days$'
+            gameDirectory = layout.buildDirectory.dir('gametest-monster-essence').get().asFile
         }
         offlineCalendarRestart {
             // Normal dedicated startup/shutdown events own the audit journal.
@@ -915,6 +926,64 @@ tasks.named('runNpcAuthorityAcquisitionGameTest').configure {
     }
     tasks.named("runNpcDivine${namedTemplate}GameTest").configure { dependsOn prepareReachability }
 }
+
+tasks.register('prepareMonsterEssenceEnvironment') {
+    group = 'verification'
+    description = 'Prepares one fresh native ecology producer proof with exact original source and compiled classes.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+    doLast {
+        if (!fullPackRuntime || cityRuntime || transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Essence acceptance requires the pinned full Society profile without optional city/transport candidates.')
+        def directory = layout.buildDirectory.dir('gametest-monster-essence').get().asFile
+        // This named, disposable test world is the only path this preparation recreates.
+        delete directory
+        directory.mkdirs()
+        def run = UUID.randomUUID().toString()
+        new File(directory, 'fresh-world.marker').text = run + '\n'
+        new File(directory, 'server.properties').text =
+                'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+        lockedPack.overrides.each { name, expected ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid original pack override path.')
+            def source = file('../' + name)
+            def digest = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (digest != expected) throw new GradleException("Pack override changed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes the disposable essence world.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+        def repository = file('..').toPath().toAbsolutePath().normalize()
+        def hashes = { Collection<File> inputs ->
+            def result = new TreeMap<String, String>()
+            inputs.findAll { it.isFile() }.each { source ->
+                def absolute = source.toPath().toAbsolutePath().normalize()
+                if (!absolute.startsWith(repository)) throw new GradleException('Essence proof input escapes the repository.')
+                def digest = MessageDigest.getInstance('SHA-256')
+                source.withInputStream { stream ->
+                    byte[] buffer = new byte[65536]
+                    int count
+                    while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+                }
+                result[repository.relativize(absolute).toString().replace('\\', '/')] = digest.digest().encodeHex().toString()
+            }
+            result
+        }
+        def sources = new ArrayList<File>(sourceSets.main.allSource.files)
+        sources.addAll(sourceSets.gameTest.allSource.files)
+        sources.addAll([file('build.gradle'), file('gradle.properties'), file('dependencies.lock.json'), file('../pack.lock.json'),
+                file('../tools/verify_monster_essence.py'), file('../tests/test_monster_essence_evidence.py'),
+                file('../tools/verify_god_acquisition.py'), file('../tools/verify_offline_calendar_restart.py'),
+                file('../docs/expansions/infinite-evolution/MONSTER_ESSENCE_GROWTH.md')])
+        def compiled = new ArrayList<File>(fileTree(sourceSets.main.java.destinationDirectory.get().asFile).matching { include '**/*.class' }.files)
+        compiled.addAll(fileTree(sourceSets.gameTest.java.destinationDirectory.get().asFile).matching { include '**/*.class' }.files)
+        if (compiled.isEmpty()) throw new GradleException('Essence proof needs actual compiled production and test owners.')
+        def manifest = [schema: 1, fresh_world_run: run, runtime_profile: gameTestProfile,
+                        source_files: hashes(sources), compiled_files: hashes(compiled)]
+        new File(directory, 'monster-essence-source.json').text =
+                groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)) + '\n'
+    }
+}
+tasks.named('runMonsterEssenceGameTest').configure { dependsOn tasks.named('prepareMonsterEssenceEnvironment') }
 
 tasks.register('prepareOfflineCalendarRestartEnvironment') {
     group = 'verification'

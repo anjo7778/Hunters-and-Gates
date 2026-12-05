@@ -29,8 +29,14 @@ public final class MonsterEvolution {
         }
     }
     private final NavigableMap<UUID, Individual> individuals = new TreeMap<>();
+    private final MonsterEssenceGrowth essence = new MonsterEssenceGrowth();
     public Optional<Individual> individual(UUID id) { return Optional.ofNullable(individuals.get(id)); }
     public int size() { return individuals.size(); }
+    public MonsterEssenceGrowth essence() { return essence; }
+    /** Original paid practice contributes this exact nonnegative floor; objective rewards may add more. */
+    static BigInteger earnedPracticeXp(Individual individual) {
+        return BigInteger.valueOf(individual.practices()).multiply(BigInteger.valueOf(PRACTICE_XP));
+    }
 
     private static long settledSequence(MonsterSocietyState state, UUID id) {
         var current = state.objectives().current(id).orElse(null);
@@ -86,8 +92,12 @@ public final class MonsterEvolution {
         var active = state.presence(home).orElse(null);
         // Ordinary dead identities have no remaining gameplay owner. Exceptional
         // history already has its own finite generation bound and retains legends.
-        individuals.values().removeIf(p -> p.home().equals(home) && !p.exceptional()
-                && survivors.stream().noneMatch(v -> v.individualId().equals(p.id())));
+        individuals.values().removeIf(p -> {
+            boolean removed = p.home().equals(home) && !p.exceptional()
+                    && survivors.stream().noneMatch(v -> v.individualId().equals(p.id()));
+            if (removed) essence.retire(p.id());
+            return removed;
+        });
         for (var vitals : survivors) {
             var prior = individuals.get(vitals.individualId());
             if (prior == null) {
@@ -107,6 +117,7 @@ public final class MonsterEvolution {
                     Math.max(prior.objectiveSequence(), settledSequence(state, prior.id())),
                     prior.practices() + (paid ? 1 : 0), prior.victories());
             if (paid) state.adjustExpeditionRoster(home, 0, -1);
+            next = essence.visit(state, vitals, next, day, enabled);
             individuals.put(prior.id(), next);
         }
     }
@@ -114,7 +125,7 @@ public final class MonsterEvolution {
     /** Retire precisely the old ordinary identity; no successor inherits its XP. */
     void retire(UUID id) {
         var old = individuals.get(id);
-        if (old != null && !old.exceptional()) individuals.remove(id);
+        if (old != null && !old.exceptional()) { individuals.remove(id); essence.retire(id); }
     }
 
     /** Both output and durability grow from earned level; native attributes stay finite. */

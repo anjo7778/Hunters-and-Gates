@@ -2,8 +2,10 @@
 
 This isolated client profile exercises the original paid combat and rendering
 path. It is test-only source and is excluded from the production addon JAR.
-Its implementation and independent reader controls are ready for a native run;
-the rendered run is **not yet qualified** by this source handoff.
+Published `a014329833cd3543e6a42cc2b2db99f71edbb358` passed all seven actual
+rendered cases and the independent original-source/framebuffer verifier.
+The limits below remain explicit; this is not whole-client performance or
+human visual approval.
 
 ## Actual producer and observation path
 
@@ -111,8 +113,19 @@ positions, original movement state, bounded native caller stack and current
 projectile identities, flight scope, clash counts and remaining impacts. These
 diagnostics run before the existing residual-death assertion. They do not
 cancel damage, change health, suppress another native attack or supply a death
-receipt. This revised geometry remains unqualified until an original rendered
-run and the unchanged independent verifier both pass.
+receipt. This revised geometry passed in the later exact-source run recorded below.
+
+The actual `a014329` client passed all seven paid source pairs: fourteen native
+casts, their original mana/fatigue costs, fifty-six paired framebuffer PNGs,
+and ten positive perimeter frames. The actual menu, pause, paid residual death,
+normal expiry and original preference save/rejoin assertions passed. The
+unchanged independent verifier passed in
+[the exact hosted job](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47494936860/job/145595796547)
+and again against its downloaded originals. The original artifact ZIP has
+SHA-256 `3a0c7d9eab864db495676450f96f34d4908d8be6fb802193176de621e5e7cc85`.
+Five representative original frames were also visually inspected for the
+combined and interruption cases; that inspection neither measures performance
+nor substitutes for the exact paired-pixel checks on all fifty-six PNGs.
 
 ## Independent artifact checks
 

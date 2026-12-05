@@ -202,7 +202,7 @@ def verify_transit(row: dict):
     value = row.get("native_transit")
     exact(value, {"schema", "instance", "player", "body", "rooms", "connections", "steps", "corridor_checks", "native_path_steps", "paths",
                   "connection_cells", "connection_only_cells", "reachable_connection_only", "native_connection_only_proved"})
-    require(type(value["schema"]) is int and value["schema"] == 5 and value["instance"] == row["instance"]
+    require(type(value["schema"]) is int and value["schema"] == 7 and value["instance"] == row["instance"]
             and value["body"] == row["body"], "Transit belongs to another native admission")
     require(identity(value["player"]) != identity(value["body"]), "The actual player and helper bodies must differ")
 
@@ -281,21 +281,56 @@ def verify_transit(row: dict):
             point(box[:3]); point(box[3:])
             require(all(box[i] < box[i + 3] for i in range(3)), "Invalid native collision-shape box")
         return result
+    def supports(body, allowed, box):
+        support = body["support"]
+        base = {"owner", "entity", "context", "probe", "present", "intersects_probe"}
+        require(type(support) is dict and type(support.get("present")) is bool and type(support.get("intersects_probe")) is bool,
+                "Missing actual original support outcome")
+        exact(support, base | ({"block_position", "block", "block_state", "collision_shape"} if support["present"] else set()))
+        require(support["owner"] == "net.minecraft.world.level.CollisionGetter.findSupportingBlock"
+                and identity(support["entity"]) == body["id"]
+                and support["context"] == "net.minecraft.world.phys.shapes.CollisionContext.of(entity)",
+                "The original candidate supporting-block query found no actual support")
+        probe = shape_boxes([support["probe"]])[0]
+        moved = [box[index] + allowed[index % 3] for index in range(6)]
+        expected_probe = [moved[0], moved[1] - 1.0e-6, moved[2], moved[3], moved[1], moved[5]]
+        require(all(abs(probe[i] - expected_probe[i]) <= 1.0e-8 for i in range(6)),
+                "Supporting-block probe is not the original slab beneath the actual resolved box")
+        if not support["present"]:
+            require(not support["intersects_probe"], "Absent original support cannot intersect the feet slab")
+            return False
+        position = bounded_list(support["block_position"], 3, 3)
+        for coordinate in position: integer(coordinate, -30_000_000, 30_000_000)
+        block = support["block"]; state = support["block_state"]
+        require(type(block) is str and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", block)
+                and block not in ("minecraft:air", "minecraft:cave_air", "minecraft:void_air")
+                and type(state) is str and len(state) <= 512 and (state == "Block{" + block + "}"
+                    or state.startswith("Block{" + block + "}[") and state.endswith("]")),
+                "Missing actual original support block and state")
+        support_shapes = shape_boxes(support["collision_shape"])
+        intersects = any(all(probe[i] < shape[i + 3] and shape[i] < probe[i + 3] for i in range(3)) for shape in support_shapes)
+        require(support["intersects_probe"] is intersects,
+                "Recorded native support shape does not intersect the exact feet slab")
+        return intersects
+
     def motion(step):
         observed = step["motion"]
         exact(observed, {"owner", "coarse_node", "player", "body", "same_horizontal_node", "same_resolved_feet",
-                         "within_original_step", "original_sturdy_floor", "refusal"})
+                         "within_original_step", "original_sturdy_floor", "original_supported", "movement_scope", "refusal"})
         coarse = point(step["coarse_node"])
         require(observed["owner"] == "net.minecraft.world.entity.Entity.collide" and observed["coarse_node"] == coarse
+                and observed["movement_scope"] == "controlled_placement_after_native_collision"
+                and type(observed["original_sturdy_floor"]) is bool and observed["original_sturdy_floor"] is step["native_sturdy_floor"]
                 and observed["refusal"] == "none" and all(observed[key] is True for key in
-                    ("same_horizontal_node", "same_resolved_feet", "within_original_step", "original_sturdy_floor")),
+                    ("same_horizontal_node", "same_resolved_feet", "within_original_step", "original_supported")),
                 "Movement lacks an accepted original collision calculation")
         for key in ("player", "body"):
             body = observed[key]
             exact(body, {"id", "before", "box", "request", "on_ground", "max_up_step", "calculated", "allowed", "resolved",
                          "raw_block_shapes", "raw_entity_shapes", "resolved_block_shapes", "resolved_entity_shapes",
                          "sweep_block_shapes", "sweep_entity_shapes", "raw_no_collision", "resolved_no_collision",
-                         "raw_block_clear", "raw_entity_clear", "resolved_block_clear", "resolved_entity_clear", "read_only"})
+                         "raw_block_clear", "raw_entity_clear", "resolved_block_clear", "resolved_entity_clear", "read_only",
+                         "coarse_vertical_delta", "additional_step_height", "support"})
             require(identity(body["id"]) == value[key], "Native movement observation substituted another body")
             before, request, allowed, resolved = (point(body[name]) for name in ("before", "request", "allowed", "resolved"))
             if key == "player": require(before == step["from"], "Player collision input differs from the actual measured start")
@@ -309,6 +344,9 @@ def verify_transit(row: dict):
             require(abs(resolved[0] - coarse[0]) <= 1.0e-7 and abs(resolved[2] - coarse[2]) <= 1.0e-7
                     and -1.0e-7 <= resolved[1] - coarse[1] <= height + 1.0e-7,
                     "Resolved feet do not belong to the exact coarse node and actual step limit")
+            require(abs(finite(body["coarse_vertical_delta"], -4) - request[1]) <= 1.0e-7
+                    and abs(finite(body["additional_step_height"], -1.0e-7) - (resolved[1] - coarse[1])) <= 1.0e-7,
+                    "Coarse path elevation was confused with an extra native collision step")
             box = shape_boxes([body["box"]])[0]
             require(abs(box[1] - before[1]) <= 1.0e-7 and box[0] <= before[0] <= box[3] and box[2] <= before[2] <= box[5],
                     "Native collision box is detached from the actual body position")
@@ -325,12 +363,127 @@ def verify_transit(row: dict):
                     require(not shapes[position + "_block_shapes"] and not shapes[position + "_entity_shapes"],
                             "Original noCollision contradicts its actual local colliders")
             require(body["resolved_no_collision"] is True, "Resolved placement still collides under the original native owner")
+            require(supports(body, allowed, box), "The original candidate supporting-block query found no actual support")
             if allowed[1] > max(0.0, request[1]) + 1.0e-7:
                 require(height > 0 and (body["on_ground"] or request[1] < 0 and abs(allowed[1] - request[1]) > 1.0e-7),
                         "Step-up lacks the original grounded or actual clipped-downward prerequisite")
                 require(any(abs(shape[4] - resolved[1]) <= 1.0e-7 for shape in
                             shapes["sweep_block_shapes"] + shapes["sweep_entity_shapes"]),
                         "Raised feet have no corresponding observed native collision-shape surface")
+
+    def rejected_motion(observed, coarse, starts):
+        exact(observed, {"owner", "coarse_node", "player", "body", "same_horizontal_node", "same_resolved_feet",
+                         "within_original_step", "original_sturdy_floor", "original_supported", "movement_scope", "refusal"})
+        require(observed["owner"] == "net.minecraft.world.entity.Entity.collide" and observed["coarse_node"] == coarse
+                and observed["movement_scope"] == "controlled_placement_after_native_collision"
+                and type(observed["original_sturdy_floor"]) is bool, "Rejected candidate lost its actual collision owner")
+        data = {}
+        initial = {"id", "before", "box", "request", "on_ground", "max_up_step", "calculated"}
+        calculated = {"allowed", "resolved", "coarse_vertical_delta", "additional_step_height", "support", "read_only",
+                      "raw_block_shapes", "raw_entity_shapes", "resolved_block_shapes", "resolved_entity_shapes",
+                      "sweep_block_shapes", "sweep_entity_shapes", "raw_no_collision", "resolved_no_collision",
+                      "raw_block_clear", "raw_entity_clear", "resolved_block_clear", "resolved_entity_clear"}
+        for key in ("player", "body"):
+            body = observed[key]
+            require(type(body) is dict and type(body.get("calculated")) is bool, "Missing rejected native calculation outcome")
+            exact(body, initial | (calculated if body["calculated"] else set()))
+            require(identity(body["id"]) == value[key] and point(body["before"]) == starts[key]
+                    and type(body["on_ground"]) is bool, "Candidate search changed an original body between queries")
+            request = point(body["request"]); height = finite(body["max_up_step"])
+            require(equal(request, [coarse[i] - starts[key][i] for i in range(3)]), "Rejected candidate request names another original node")
+            require(body["calculated"] is (height <= 4 and sum(v * v for v in request) <= 16.000001),
+                    "Rejected candidate bypassed the original collision calculation bound")
+            box = shape_boxes([body["box"]])[0]
+            require(abs(box[1] - starts[key][1]) <= 1.0e-7 and box[0] <= starts[key][0] <= box[3]
+                    and box[2] <= starts[key][2] <= box[5], "Rejected candidate box is detached from its actual body")
+            if not body["calculated"]:
+                data[key] = dict(bounded=False, clear=False, supported=False, height=height); continue
+            allowed, resolved = point(body["allowed"]), point(body["resolved"])
+            require(body["read_only"] is True and equal(resolved, [starts[key][i] + allowed[i] for i in range(3)])
+                    and abs(finite(body["coarse_vertical_delta"], -4) - request[1]) <= 1.0e-7
+                    and abs(finite(body["additional_step_height"], -4) - (resolved[1] - coarse[1])) <= 1.0e-7,
+                    "Rejected candidate changed state or its actual native displacement")
+            shapes = {name: shape_boxes(body[name]) for name in
+                      ("raw_block_shapes", "raw_entity_shapes", "resolved_block_shapes", "resolved_entity_shapes",
+                       "sweep_block_shapes", "sweep_entity_shapes")}
+            for position in ("raw", "resolved"):
+                require(type(body[position + "_no_collision"]) is bool, "Missing rejected native collision decision")
+                for kind in ("block", "entity"):
+                    require(body[position + "_" + kind + "_clear"] is (not shapes[position + "_" + kind + "_shapes"]),
+                            "Rejected candidate collider predicates disagree with their observations")
+                if body[position + "_no_collision"]:
+                    require(not shapes[position + "_block_shapes"] and not shapes[position + "_entity_shapes"],
+                            "Rejected candidate noCollision contradicts its actual colliders")
+            data[key] = dict(bounded=sum(v * v for v in allowed) <= 16.000001, clear=body["resolved_no_collision"],
+                             supported=supports(body, allowed, box), height=height, resolved=resolved)
+        bounded = all(v["bounded"] for v in data.values())
+        horizontal = bounded and all(abs(v["resolved"][i] - coarse[i]) < 1.0e-7 for v in data.values() for i in (0, 2))
+        same = bounded and sum((data["player"]["resolved"][i] - data["body"]["resolved"][i]) ** 2 for i in range(3)) < 1.0e-14
+        within = bounded and all(v["resolved"][1] + 1.0e-7 >= coarse[1]
+                                 and v["resolved"][1] - coarse[1] <= v["height"] + 1.0e-7 for v in data.values())
+        supported = all(v["supported"] for v in data.values()); clear = all(v["clear"] for v in data.values())
+        expected = ("native_motion_bound" if not bounded else "native_motion_short_of_node" if not horizontal
+                    else "native_bodies_resolve_different_feet" if not same else "native_feet_exceed_original_step" if not within
+                    else "original_support_absent" if not supported else "resolved_native_collision" if not clear else "none")
+        require(all(observed[key] is actual for key, actual in (("same_horizontal_node", horizontal), ("same_resolved_feet", same),
+                    ("within_original_step", within), ("original_supported", supported)))
+                and observed["refusal"] == expected, "Rejected candidate reason contradicts its original native calculation")
+        return expected, data
+
+    def candidate_search(step, path, minimum_cursor):
+        search = step["candidate_search"]
+        exact(search, {"tick", "path", "cursor", "selected", "candidates"})
+        require(integer(search["tick"]) == step["tick"] and integer(search["path"]) == step["path"]
+                and integer(search["selected"]) == step["node"], "Candidate search belongs to another measured step")
+        cursor = integer(search["cursor"], minimum_cursor, step["node"])
+        starts = {"player": step["from"], "body": step["motion"]["body"]["before"]}
+        for skipped in path["nodes"][minimum_cursor:cursor]:
+            require(all(sum((point(skipped)[i] - start[i]) ** 2 for i in range(3)) < .01 for start in starts.values()),
+                    "Candidate search advanced past unconsumed original nodes without both bodies occupying them")
+        candidates = bounded_list(search["candidates"], 1, 4)
+        require(step["node"] - cursor < 4 and len(candidates) == step["node"] - cursor + 1,
+                "Candidate search exceeded four consecutive original nodes or omitted a refusal")
+        base = {"node", "coarse_node", "player", "body", "reason"}
+        for offset, candidate in enumerate(candidates):
+            require(type(candidate) is dict, "Missing actual native candidate record")
+            index = cursor + offset; coarse = path["nodes"][index]; reason = candidate.get("reason")
+            require(integer(candidate.get("node"), 0, len(path["nodes"]) - 1) == index and candidate.get("coarse_node") == coarse,
+                    "Candidate search substituted or reordered an actual captured node")
+            require(all(point(candidate.get(key)) == starts[key] for key in ("player", "body")),
+                    "Candidate search changed an original body between queries")
+            leg = all(sum((coarse[i] - start[i]) ** 2 for i in range(3)) <= 16 and inside(start, rooms + connections)
+                      and inside(coarse, rooms + connections) and covered(start, coarse) for start in starts.values())
+            if index == step["node"]:
+                exact(candidate, base)
+                require(reason == "none" and leg, "Chosen original node lacks the bounded collision-admitted candidate")
+                continue
+            if reason == "native_node_occupied_by_player":
+                exact(candidate, base)
+                require(sum((coarse[i] - starts["player"][i]) ** 2 for i in range(3)) < .01,
+                        "Candidate search fabricated an already occupied original node")
+                continue
+            if reason == "native_path_outside_original_leg":
+                exact(candidate, base); require(not leg, "Candidate search falsely rejected a bounded original leg"); continue
+            require(leg, "Queried candidate left the original four-block geometry bound")
+            if reason == "native_node_chunk":
+                exact(candidate, base | {"node_readiness"}); readiness(candidate["node_readiness"], coarse, step["tick"], loaded=False)
+                require(not all(candidate["node_readiness"][key] for key in ("block_loaded", "entities_loaded", "position_ticking")),
+                        "Candidate search fabricated an original chunk-readiness refusal")
+                continue
+            exact(candidate, base | {"node_readiness", "motion"}); readiness(candidate["node_readiness"], coarse, step["tick"], movement=True)
+            refusal, bodies = rejected_motion(candidate["motion"], coarse, starts)
+            if refusal != "none": require(reason == refusal, "Candidate search changed the actual collision refusal"); continue
+            resolved = bodies["player"]["resolved"]
+            if reason == "native_resolved_motion_outside_original_leg":
+                require(not covered(starts["player"], resolved) or not covered(starts["body"], resolved)
+                        or sum((starts["player"][i] - resolved[i]) ** 2 for i in range(3)) > 16.000001,
+                        "Candidate search fabricated a resolved geometry refusal")
+            elif reason in ("native_resolved_node_already_occupied", "native_resolved_player_position"):
+                player_here = sum((starts["player"][i] - resolved[i]) ** 2 for i in range(3)) < .01
+                body_here = sum((starts["body"][i] - resolved[i]) ** 2 for i in range(3)) < .01
+                require(player_here and body_here is (reason == "native_resolved_node_already_occupied"),
+                        "Candidate search fabricated an unmoving original placement")
+            else: require(False, "Unknown or successful candidate was silently skipped")
 
     paths = bounded_list(value["paths"], 1, 128); path_tick = -1
     for index, path in enumerate(paths):
@@ -363,8 +516,8 @@ def verify_transit(row: dict):
     selected_connection_only = False
     require(integer(value["native_path_steps"], 1, 1800) == len(steps), "Travel was not selected from actual native path nodes")
     for step in steps:
-        exact(step, {"tick", "from", "to", "floor", "feet", "head", "native_path_selected", "native_collision_clear", "native_sturdy_floor",
-                     "coarse_node", "motion", "node_readiness", "retained_route_chunks", "ticket_count", "path", "node"})
+        exact(step, {"tick", "from", "to", "floor", "feet", "head", "native_path_selected", "native_collision_clear", "native_sturdy_floor", "native_supported",
+                     "coarse_node", "motion", "node_readiness", "candidate_search", "retained_route_chunks", "ticket_count", "path", "node"})
         tick = integer(step["tick"]); require(tick > last, "More than one controlled entry step occurred in one native tick")
         last = tick; by_tick[tick] = step
         a, b = point(step["from"]), point(step["to"])
@@ -374,6 +527,7 @@ def verify_transit(row: dict):
                 "A consumed original path node was selected again")
         require(path["tick"] <= tick and point(step["coarse_node"]) == path["nodes"][node],
                 "Movement did not select the exact observed coarse native path point")
+        minimum_cursor = last_node + 1 if path_id == last_path else path["native_next_node"]
         last_path, last_node = path_id, node
         readiness(step["node_readiness"], step["coarse_node"], tick, movement=True)
         prefetched = path["chunk_readiness"]["prefetch"]
@@ -393,11 +547,11 @@ def verify_transit(row: dict):
         selected_connection_only |= inside(b, connections) and not inside(b, rooms)
         for key in ("floor", "feet", "head"):
             require(isinstance(step[key], str) and re.fullmatch(r"[a-z0-9_.-]+:[a-z0-9_./-]+", step[key]), "Missing original block state identity")
-        require(step["floor"] not in ("minecraft:air", "minecraft:cave_air", "minecraft:void_air")
-                and step["feet"] not in ("minecraft:bedrock", "minecraft:barrier")
+        require(step["feet"] not in ("minecraft:bedrock", "minecraft:barrier")
                 and step["head"] not in ("minecraft:bedrock", "minecraft:barrier"), "Solid shell was mislabeled as a walkable native path")
-        require(all(step[k] is True for k in ("native_path_selected", "native_collision_clear", "native_sturdy_floor")),
-                "Travel omitted actual native path, collision or floor observations")
+        require(all(step[k] is True for k in ("native_path_selected", "native_collision_clear", "native_supported")),
+                "Travel omitted actual native path, collision or support observations")
+        candidate_search(step, path, minimum_cursor)
     exclusive_checks = []; last_check = -1
     for check in bounded_list(value["corridor_checks"], 1, 2):
         exact(check, {"entered_tick", "checked_tick", "position", "player", "body", "same_attempt", "connection_only"})

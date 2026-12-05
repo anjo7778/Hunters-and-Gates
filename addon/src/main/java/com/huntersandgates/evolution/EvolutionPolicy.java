@@ -6,8 +6,17 @@ import java.util.Objects;
 public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
                               boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
                               boolean npcSystems, boolean npcTalents, boolean npcDivineEvolution,
-                              boolean playerPhysical) {
-    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS, NPC_TALENTS, NPC_DIVINE_EVOLUTION, PLAYER_PHYSICAL }
+                              boolean playerPhysical, boolean npcLogistics) {
+    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS, NPC_TALENTS, NPC_DIVINE_EVOLUTION, PLAYER_PHYSICAL, NPC_LOGISTICS }
+
+    /** Physical-only callers preserve the absent logistics option. */
+    public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
+                           boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
+                           boolean npcSystems, boolean npcTalents, boolean npcDivineEvolution,
+                           boolean playerPhysical) {
+        this(revision, npcGrowth, monsterGrowth, factions, supernaturalCombat, npcPartialAuthority, npcCompleteAuthority,
+                npcSystems, npcTalents, npcDivineEvolution, playerPhysical, false);
+    }
 
     public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
                            boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
@@ -56,6 +65,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
             case NPC_TALENTS -> npcTalents;
             case NPC_DIVINE_EVOLUTION -> npcDivineEvolution;
             case PLAYER_PHYSICAL -> playerPhysical;
+            case NPC_LOGISTICS -> npcLogistics;
         };
     }
 
@@ -74,6 +84,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
                 feature == Feature.NPC_SYSTEMS ? enabled : npcSystems,
                 feature == Feature.NPC_TALENTS ? enabled : npcTalents,
                 feature == Feature.NPC_DIVINE_EVOLUTION ? enabled : npcDivineEvolution,
-                feature == Feature.PLAYER_PHYSICAL ? enabled : playerPhysical);
+                feature == Feature.PLAYER_PHYSICAL ? enabled : playerPhysical,
+                feature == Feature.NPC_LOGISTICS ? enabled : npcLogistics);
     }
 }

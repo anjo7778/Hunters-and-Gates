@@ -131,6 +131,70 @@ final class OfflineCalendarMonsterPlannerTest {
         assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(wrongType));
     }
 
+    @Test void essenceUsesTheSameNativePaidVisitWithEitherLegacyOrAdoptedDifficultyAndNoReplay() {
+        for (boolean selectDifficulty : new boolean[]{false, true}) {
+            var nativeState = ExceptionalObjectiveFixture.mature(4, HOME);
+            var lease = nativeState.reservePresence(HOME).orElseThrow();
+            var id = nativeState.presenceVitals(HOME).orElseThrow().individualId();
+            assertTrue(nativeState.evolution().observe(nativeState, lease, id, true));
+            assertTrue(nativeState.settlePresence(HOME, lease.id(), true));
+            if (selectDifficulty) assertTrue(nativeState.selectDifficulty(0, MonsterDifficultyPolicy.Mode.NATURAL, 63));
+            assertTrue(nativeState.selectEssenceGrowth(0, true, 63));
+            var original = owner(nativeState); var preserved = original.copy(); var request = new Request(Mode.LIMITED, true, 63, 64, true,
+                    nativeState.difficulty(), nativeState.essenceGrowth().policy());
+            var first = OfflineCalendarMonsterPlanner.stage(original, request, 1);
+            assertFalse(first.ready()); assertEquals(3, first.snapshot().toTag().getInt("version"));
+            assertEquals(request, Snapshot.fromTag(first.snapshot().toTag()).request());
+            var paid = state(first.snapshot()).essenceGrowth().receipt(id).orElseThrow();
+            assertEquals(1, paid.sessions()); assertEquals(2, paid.essenceSpent());
+            var finished = finish(original, request, 1); var many = finish(original, request, 32);
+            while (nativeState.completedDay() < 64) nativeState.advance(64, 32, true);
+            assertArrayEquals(nativeState.encode(), finished.nativeOwner().getByteArray("state"));
+            assertEquals(finished.nativeOwner(), many.nativeOwner()); assertEquals(preserved, original);
+            assertEquals(BigInteger.valueOf(45), nativeState.evolution().individual(id).orElseThrow().progress().xp());
+            var repeated = OfflineCalendarMonsterPlanner.stage(Snapshot.fromTag(finished.toTag()), 32);
+            assertTrue(repeated.ready()); assertEquals(0, repeated.workUnits());
+            assertEquals(finished.nativeOwner(), repeated.snapshot().nativeOwner());
+            assertEquals(paid, state(repeated.snapshot()).essenceGrowth().receipt(id).orElseThrow());
+        }
+    }
+
+    @Test void essenceWrapperBindsEveryExactPolicyFieldAndCannotDowngradeItsNativeOwner() {
+        var nativeState = ExceptionalObjectiveFixture.mature(4, HOME);
+        assertTrue(nativeState.selectDifficulty(0, MonsterDifficultyPolicy.Mode.NATURAL, 63));
+        assertTrue(nativeState.selectEssenceGrowth(0, true, 63));
+        var request = new Request(Mode.LIMITED, true, 63, 64, true, nativeState.difficulty(), nativeState.essenceGrowth().policy());
+        var snapshot = OfflineCalendarMonsterPlanner.stage(owner(nativeState), request, 1).snapshot();
+        var wrapper = snapshot.toTag(); assertEquals(3, wrapper.getInt("version"));
+        var omitted = new Request(Mode.LIMITED, true, 63, 64, true, nativeState.difficulty());
+        assertEquals(Code.ESSENCE_POLICY_CHANGED, OfflineCalendarMonsterPlanner.stage(owner(nativeState), omitted, 1).check().code());
+        for (var changed : new MonsterEssenceGrowth.Policy[]{new MonsterEssenceGrowth.Policy(3, true, 63, 63),
+                new MonsterEssenceGrowth.Policy(2, false, 63, 63), new MonsterEssenceGrowth.Policy(1, true, 62, 63),
+                new MonsterEssenceGrowth.Policy(1, true, 62, 62)}) {
+            var altered = new Snapshot(new Request(Mode.LIMITED, true, 63, 64, true, nativeState.difficulty(), changed),
+                    snapshot.totalWorkUnits(), snapshot.nativeOwner());
+            var blocked = OfflineCalendarMonsterPlanner.stage(altered, 1);
+            assertEquals(Code.ESSENCE_POLICY_CHANGED, blocked.check().code());
+            assertEquals(snapshot.nativeOwner(), blocked.snapshot().nativeOwner()); assertEquals(0, blocked.workUnits());
+        }
+        for (String field : new String[]{"essenceProfile", "essenceRevision", "essenceEnabled", "essenceAdoptedAfterDay", "essenceSelectedAfterDay"}) {
+            var missing = wrapper.copy(); missing.remove(field);
+            assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(missing));
+        }
+        var unknown = wrapper.copy(); unknown.putString("essenceProfile", "essence_v2");
+        assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(unknown));
+        var malformed = wrapper.copy(); malformed.putByte("essenceEnabled", (byte) 2);
+        assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(malformed));
+        var wrongType = wrapper.copy(); wrongType.putInt("essenceRevision", 1);
+        assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(wrongType));
+        var future = wrapper.copy(); future.putLong("essenceSelectedAfterDay", 64);
+        assertThrows(IllegalArgumentException.class, () -> Snapshot.fromTag(future));
+        var downgraded = wrapper.copy(); downgraded.putInt("version", 2);
+        for (String field : new String[]{"essenceProfile", "essenceRevision", "essenceEnabled", "essenceAdoptedAfterDay", "essenceSelectedAfterDay"}) downgraded.remove(field);
+        var blocked = OfflineCalendarMonsterPlanner.stage(Snapshot.fromTag(downgraded), 1);
+        assertEquals(Code.ESSENCE_POLICY_CHANGED, blocked.check().code()); assertEquals(snapshot.nativeOwner(), blocked.snapshot().nativeOwner());
+    }
+
     @Test void firstObservationAndWoundsCannotReceiveSyntheticCatchupExperience() {
         var unseen = mature(); var firstLease = unseen.reservePresence(HOME).orElseThrow();
         UUID id = unseen.presenceVitals(HOME).orElseThrow().individualId();

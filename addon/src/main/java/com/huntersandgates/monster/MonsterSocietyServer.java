@@ -275,6 +275,7 @@ public final class MonsterSocietyServer {
         if (!saved.healthy(seed(server))) { source.sendFailure(Component.literal("Monster society checkpoint is read-only or belongs to another seed.")); return 0; }
         var state = saved.state(); var summary = state.summary();
         source.sendSuccess(() -> Component.literal(difficultyDescription(state.difficulty())), false);
+        source.sendSuccess(() -> Component.literal(essenceDescription(state.essenceGrowth().policy())), false);
         source.sendSuccess(() -> Component.literal("Monster ecology: " + summary.colonies() + " regions, " + summary.extinct() + " extinct, " + summary.population() + " monsters (" + state.travelingGuards() + " traveling guards, " + state.physicalGuards() + " physical guards), " + state.livingElites() + " living exceptional individuals, " + state.factionRelations() + " faction relations; day " + summary.completedDay() + (summary.pending() ? " (work pending)" : "")), false);
         source.sendSuccess(() -> Component.literal("Gate-backed crises=" + state.disasters().incidents().size()
                 + " · displaced survivors=" + state.dispersedSurvivors()), false);
@@ -323,6 +324,44 @@ public final class MonsterSocietyServer {
         }
         var policy = saved == null ? MonsterDifficultyPolicy.legacy() : saved.state().difficulty();
         source.sendSuccess(() -> Component.literal(difficultyDescription(policy)), false); return 1;
+    }
+    private static String essenceDescription(MonsterEssenceGrowth.Policy policy) {
+        return "Essence-supported growth: " + (policy.enabled() ? "enabled" : "disabled")
+                + " · revision " + policy.revision()
+                + (policy.adopted() ? " · selected after ecology day " + policy.selectedAfterDay() : " · no source adopted")
+                + ". Profile v1: a fully recovered, unprojected Undead or Demon in a Blighted habitat can spend two surplus essence"
+                + " for 15 XP in its existing progression once per native day. Natural development and monster growth must also be enabled."
+                + " No mana capacity, new identity or past reward is created.";
+    }
+    private static int essenceStatus(CommandSourceStack source) {
+        var saved = data(source.getServer(), false);
+        if (saved != null && !saved.healthy(seed(source.getServer()))) {
+            source.sendFailure(Component.literal("Monster society checkpoint is read-only or belongs to another seed.")); return 0;
+        }
+        var policy = saved == null ? MonsterEssenceGrowth.Policy.absent() : saved.state().essenceGrowth().policy();
+        source.sendSuccess(() -> Component.literal(essenceDescription(policy)), false); return 1;
+    }
+    /** Same original integrated owner permission; a separate source option never enables general growth. */
+    public static int selectEssenceGrowth(CommandSourceStack source, long expectedRevision, boolean enabled) {
+        if (!owner(source) || !(source.getEntity() instanceof ServerPlayer player) || player.level().dimension() != Level.OVERWORLD) {
+            source.sendFailure(Component.literal("Only the integrated world owner in the overworld can change essence growth.")); return 0;
+        }
+        var server = source.getServer(); long today = day(server); var existing = data(server, false);
+        if (today < 0 || existing != null && !existing.healthy(seed(server))) {
+            source.sendFailure(Component.literal("The original calendar and ecology must be healthy before changing essence growth.")); return 0;
+        }
+        if (expectedRevision != (existing == null ? 0 : existing.state().essenceGrowth().policy().revision())) {
+            source.sendFailure(Component.literal("Essence growth settings changed; inspect the current revision first.")); return 0;
+        }
+        if (existing == null && !enabled) {
+            source.sendSuccess(() -> Component.literal(essenceDescription(MonsterEssenceGrowth.Policy.absent())), false); return 1;
+        }
+        try {
+            var saved = existing == null ? data(server, true) : existing;
+            if (saved == null) throw new IllegalArgumentException("Native ecology is unavailable");
+            if (saved.state().selectEssenceGrowth(expectedRevision, enabled, today)) saved.setDirty();
+            source.sendSuccess(() -> Component.literal(essenceDescription(saved.state().essenceGrowth().policy())), false); return 1;
+        } catch (IllegalArgumentException invalid) { source.sendFailure(Component.literal(invalid.getMessage())); return 0; }
     }
     /** Same original integrated-owner permission as colony settings; inspection never creates an ecology. */
     public static int selectDifficulty(CommandSourceStack source, long expectedRevision, MonsterDifficultyPolicy.Mode selected) {
@@ -380,10 +419,15 @@ public final class MonsterSocietyServer {
             difficulty.then(Commands.literal(mode.command())
                     .then(Commands.argument("revision", com.mojang.brigadier.arguments.LongArgumentType.longArg(0))
                             .executes(ctx -> selectDifficulty(ctx.getSource(), com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "revision"), mode))));
+        LiteralArgumentBuilder<CommandSourceStack> essence = Commands.literal("essence").executes(ctx -> essenceStatus(ctx.getSource()));
+        for (boolean enabled : new boolean[]{true, false})
+            essence.then(Commands.literal(enabled ? "enable" : "disable")
+                    .then(Commands.argument("revision", com.mojang.brigadier.arguments.LongArgumentType.longArg(0))
+                            .executes(ctx -> selectEssenceGrowth(ctx.getSource(), com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "revision"), enabled))));
         event.getDispatcher().register(Commands.literal("hgmobs").requires(MonsterSocietyServer::owner)
                 .then(Commands.literal("status").executes(ctx -> status(ctx.getSource())))
                 .then(Commands.literal("project").executes(ctx -> project(ctx.getSource())))
-                .then(Commands.literal("core").executes(ctx -> projectCore(ctx.getSource()))).then(found).then(difficulty));
+                .then(Commands.literal("core").executes(ctx -> projectCore(ctx.getSource()))).then(found).then(difficulty).then(essence));
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         var server = event.getServer(); if (server.overworld() == null) return;

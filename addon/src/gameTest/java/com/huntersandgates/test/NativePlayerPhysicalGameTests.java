@@ -25,6 +25,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
 import net.minecraft.network.protocol.game.GameProtocols;
@@ -48,6 +49,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -55,6 +57,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
@@ -104,6 +107,7 @@ public final class NativePlayerPhysicalGameTests {
             try {
                 for (var actor : fixture.actors) fixture.acknowledgeTeleports(actor);
                 if (fixture.actors.stream().anyMatch(actor -> actor.nativeTicks < 70)) return;
+                if (!fixture.nativeDamageReady()) return;
                 if (kind == Kind.CRITICAL_SWEEP && !fixture.falling()) return;
                 fixture.verify(); fixture.save(); fixture.close(); helper.succeed();
             } catch (Throwable failure) {
@@ -152,6 +156,7 @@ public final class NativePlayerPhysicalGameTests {
         final Map<ServerPlayer, CriticalHitEvent> critical = new IdentityHashMap<>();
         final Map<ServerPlayer, SweepAttackEvent> sweeping = new IdentityHashMap<>();
         final Map<BlockPos, BlockState> blocks = new LinkedHashMap<>();
+        final Map<Long, Boolean> forcedChunks = new LinkedHashMap<>();
         final List<Runnable> restorations = new ArrayList<>();
         final CompoundTag evidence = new CompoundTag();
         final ListTag nativeMotion = new ListTag();
@@ -184,6 +189,13 @@ public final class NativePlayerPhysicalGameTests {
             hunter.player.connection.getConnection().setupInboundProtocol(GameProtocols.SERVERBOUND_TEMPLATE.bind(
                     RegistryFriendlyByteBuf.decorator(level.registryAccess(), hunter.player.connection.getConnectionType())), hunter.player.connection);
             var point = helper.absolutePos(new BlockPos(5 + index * 8, 2, 5));
+            var chunk = new ChunkPos(point);
+            if (!forcedChunks.containsKey(chunk.toLong())) {
+                boolean alreadyForced = level.getForcedChunks().contains(chunk.toLong());
+                forcedChunks.put(chunk.toLong(), alreadyForced);
+                if (!alreadyForced) level.setChunkForced(chunk.x, chunk.z, true);
+                level.getChunk(chunk.x, chunk.z);
+            }
             for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) for (int y = -1; y <= 4; y++) {
                 var pos = point.offset(x, y, z); blocks.putIfAbsent(pos, level.getBlockState(pos));
                 level.setBlock(pos, y == -1 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
@@ -203,6 +215,20 @@ public final class NativePlayerPhysicalGameTests {
             }
             if (kind != Kind.DURABILITY) modifiers(hunter.player);
             hunter.acknowledgeNativeTeleports(); hunter.observeNativePlayerTicks();
+        }
+        boolean nativeDamageReady() throws ReflectiveOperationException {
+            var spawn = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime"); spawn.setAccessible(true);
+            var rows = new ListTag(); boolean ready = true;
+            for (var actor : actors) {
+                var player = actor.player(); int protection = spawn.getInt(player);
+                boolean ticking = level.isPositionEntityTicking(player.blockPosition());
+                var row = new CompoundTag(); row.putUUID("player", player.getUUID());
+                row.putInt("connection_player_ticks", actor.nativeTicks); row.putInt("native_entity_ticks", player.tickCount);
+                row.putInt("spawn_invulnerable_time", protection); row.putBoolean("position_entity_ticking", ticking);
+                rows.add(row); ready &= ticking && player.tickCount > 0 && protection <= 0;
+            }
+            evidence.put("native_entity_readiness", rows);
+            return ready;
         }
         void modifiers(ServerPlayer player) {
             var attribute = player.getAttribute(Attributes.ATTACK_DAMAGE);
@@ -400,7 +426,7 @@ public final class NativePlayerPhysicalGameTests {
             near(only(changed).after, only(changed).before, "Observed disable/re-enable cannot revive an older attack's policy revision");
             evidence.putBoolean("distinct_native_containers", true); evidence.putBoolean("source_reuse_denied", true);
         }
-        void durability() {
+        void durability() throws ReflectiveOperationException {
             var legacy = actors.get(0); var adopted = actors.get(1); var environmental = actors.get(2);
             var attacker = target(legacy.player().position().add(0, 0, 2));
             legacy.player().hurt(legacy.player().damageSources().mobAttack(attacker), durabilityHit);
@@ -422,7 +448,7 @@ public final class NativePlayerPhysicalGameTests {
                             + " damage=" + hit.settled + " expected=" + expectedNativeHealth + " actual=" + adopted.player().getHealth());
             evidence.putFloat("native_health_before_hit", nativeHealth); evidence.putFloat("native_health_after_hit", adopted.player().getHealth());
             evidence.putFloat("expected_native_health_after_hit", expectedNativeHealth);
-            environmental.player().hurt(environmental.player().damageSources().generic(), 8);
+            observeEnvironmentDamage(environmental.player());
             near(only(environmental.player()).after, only(environmental.player()).before, "Environment damage does not acquire a fictional attacking identity or physical defense");
             var unsupported = adopted.hunter.state(); unsupported.Strength = Double.POSITIVE_INFINITY;
             StrengthUpdateProcedure.execute(level, adopted.player());
@@ -432,6 +458,47 @@ public final class NativePlayerPhysicalGameTests {
                     && NativePlayerPhysicalRuntime.status(adopted.player()).startsWith("Physical continuation is unavailable"),
                     "Invalid original stats stay unchanged with truthful bounded read-only status");
             evidence.putDouble("native_health_ratio", factor); evidence.putBoolean("unsupported_original_preserved", true);
+        }
+        void observeEnvironmentDamage(ServerPlayer player) throws ReflectiveOperationException {
+            var source = player.damageSources().generic();
+            var trace = new AdmissionObservation(player, source);
+            var row = new CompoundTag(); row.putUUID("player", player.getUUID()); row.putFloat("requested_damage", 8);
+            row.putString("source_class", source.getClass().getName()); row.putString("source_type", source.typeHolder().unwrapKey().orElseThrow().location().toString());
+            row.putString("source_scaling", source.type().scaling().name());
+            row.putBoolean("has_attacker", source.getEntity() != null); row.putBoolean("has_direct_entity", source.getDirectEntity() != null);
+            var tags = new ListTag(); source.typeHolder().tags().limit(64).forEach(tag -> tags.add(StringTag.valueOf(tag.location().toString())));
+            row.put("actual_source_tags", tags); row.put("before", originalDamageState(player));
+            evidence.put("environmental_admission", row);
+            NeoForge.EVENT_BUS.register(trace);
+            try {
+                row.putBoolean("native_hurt_called", true);
+                boolean accepted = player.hurt(source, 8);
+                row.putBoolean("native_hurt_returned", true); row.putBoolean("native_hurt_accepted", accepted);
+            } finally {
+                NeoForge.EVENT_BUS.unregister(trace);
+                row.put("actual_invulnerability_checks", trace.invulnerabilityResults());
+                row.put("actual_incoming_events", trace.incomingResults());
+                row.putBoolean("observation_limit_exceeded", trace.overflow);
+                row.put("after", originalDamageState(player));
+                row.putInt("actual_pre_rows", (int) hits.stream().filter(hit -> hit.target == player && hit.source == source).count());
+            }
+        }
+        CompoundTag originalDamageState(ServerPlayer player) throws ReflectiveOperationException {
+            var state = new CompoundTag(); state.putFloat("health", player.getHealth()); state.putFloat("absorption", player.getAbsorptionAmount());
+            state.putInt("native_tick", player.tickCount); state.putLong("game_time", player.level().getGameTime());
+            state.putString("dimension", player.level().dimension().location().toString()); state.putString("difficulty", player.level().getDifficulty().name());
+            state.putBoolean("canonical_session", player.server.getPlayerList().getPlayer(player.getUUID()) == player);
+            state.putBoolean("dead_or_dying", player.isDeadOrDying()); state.putBoolean("removed", player.isRemoved());
+            state.putBoolean("changing_dimension", player.isChangingDimension()); state.putBoolean("invulnerable_ability", player.getAbilities().invulnerable);
+            state.putBoolean("native_invulnerable_flag", player.isInvulnerable()); state.putInt("invulnerable_time", player.invulnerableTime);
+            state.putInt("hurt_time", player.hurtTime);
+            var spawn = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime"); spawn.setAccessible(true);
+            state.putInt("spawn_invulnerable_time", spawn.getInt(player));
+            var previous = LivingEntity.class.getDeclaredField("lastHurt"); previous.setAccessible(true);
+            state.putFloat("last_hurt", previous.getFloat(player));
+            var containers = LivingEntity.class.getDeclaredField("damageContainers"); containers.setAccessible(true);
+            state.putInt("damage_container_depth", ((java.util.Stack<?>) containers.get(player)).size());
+            return state;
         }
         void customSource() {
             var player = actors.getFirst().player(); policy.enabled(true);
@@ -573,6 +640,10 @@ public final class NativePlayerPhysicalGameTests {
         void save() throws Exception {
             if (proof == null) return;
             var root = evidence.copy(); root.putInt("schema", 1); root.putString("case", kind.name());
+            var tickets = new ListTag(); forcedChunks.forEach((key, original) -> {
+                var row = new CompoundTag(); row.putInt("chunk_x", ChunkPos.getX(key)); row.putInt("chunk_z", ChunkPos.getZ(key));
+                row.putBoolean("previously_forced", original); row.putBoolean("currently_forced", level.getForcedChunks().contains(key)); tickets.add(row);
+            }); root.put("original_chunk_tickets", tickets);
             if (kind == Kind.CRITICAL_SWEEP) {
                 root.putInt("jump_started_at_native_tick", jumpTick); root.put("native_motion_packets", nativeMotion.copy());
                 root.put("native_teleport_acknowledgements", teleportAcks.copy());
@@ -595,8 +666,47 @@ public final class NativePlayerPhysicalGameTests {
             for (var actor : actors) cleanups.add(actor.hunter::close);
             for (int i = restorations.size() - 1; i >= 0; i--) cleanups.add(restorations.get(i));
             blocks.forEach((pos, state) -> cleanups.add(() -> level.setBlock(pos, state, 3)));
+            forcedChunks.forEach((key, original) -> {
+                if (!original) cleanups.add(() -> level.setChunkForced(ChunkPos.getX(key), ChunkPos.getZ(key), false));
+            });
             if (policy != null) cleanups.add(policy::close);
             PvpBatchFixture.cleanupAll(cleanups.toArray(Runnable[]::new));
+        }
+    }
+
+    /** Read-only, bounded observation of the one unchanged native generic-damage call. */
+    private static final class AdmissionObservation {
+        final ServerPlayer player;
+        final DamageSource source;
+        final List<EntityInvulnerabilityCheckEvent> invulnerability = new ArrayList<>();
+        final List<LivingIncomingDamageEvent> incoming = new ArrayList<>();
+        boolean overflow;
+        AdmissionObservation(ServerPlayer player, DamageSource source) { this.player = player; this.source = source; }
+        @SubscribeEvent(priority = EventPriority.HIGHEST) public void invulnerability(EntityInvulnerabilityCheckEvent event) {
+            if (event.getEntity() == player && event.getSource() == source) {
+                if (invulnerability.size() < 8) invulnerability.add(event); else overflow = true;
+            }
+        }
+        @SubscribeEvent(priority = EventPriority.HIGHEST, receiveCanceled = true) public void incoming(LivingIncomingDamageEvent event) {
+            if (event.getEntity() == player && event.getSource() == source) {
+                if (incoming.size() < 8) incoming.add(event); else overflow = true;
+            }
+        }
+        ListTag invulnerabilityResults() {
+            var rows = new ListTag();
+            for (var event : invulnerability) {
+                var row = new CompoundTag(); row.putBoolean("original", event.getOriginalInvulnerability());
+                row.putBoolean("after_original_dispatch", event.isInvulnerable()); rows.add(row);
+            }
+            return rows;
+        }
+        ListTag incomingResults() {
+            var rows = new ListTag();
+            for (var event : incoming) {
+                var row = new CompoundTag(); row.putFloat("original_amount", event.getOriginalAmount());
+                row.putFloat("amount_after_native_hurt", event.getAmount()); row.putBoolean("canceled_after_original_dispatch", event.isCanceled()); rows.add(row);
+            }
+            return rows;
         }
     }
 

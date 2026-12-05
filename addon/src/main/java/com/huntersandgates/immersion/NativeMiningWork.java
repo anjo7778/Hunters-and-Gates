@@ -5,6 +5,11 @@ import com.huntersandgates.citylife.CityFreightService;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.society.SocietyServicesState;
+import com.huntersandgates.society.NativeGrowthCarrier;
+import com.huntersandgates.society.NativeGrowthState;
+import com.huntersandgates.society.NativeLocalLogisticsReceipt;
+import com.huntersandgates.society.NativeSocietyGrowthBridge;
+import com.huntersandgates.evolution.EvolutionPolicyServer;
 import com.huntersandgates.society.commerce.CommerceService;
 import com.huntersandgates.society.gate.GateAccessService;
 import com.huntersandgates.society.life.LifeState;
@@ -13,6 +18,7 @@ import com.nexshey.huntersociety.data.GateMiningOperation;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.data.HunterSocietySavedData;
 import com.nexshey.huntersociety.data.SocietyHunterProfile;
+import com.nexshey.huntersociety.data.SocietyGuildProfile;
 import com.nexshey.huntersociety.economy.GuildTreasuryManager;
 import com.nexshey.huntersociety.gate.GateEntryManager;
 import com.nexshey.huntersociety.gate.GateOperationsManager;
@@ -20,11 +26,14 @@ import com.nexshey.huntersociety.guild.GuildStorageManager;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.solocraft.entity.HunterEntity;
 import net.solocraft.guild.GuildData;
+import net.solocraft.guild.GuildHunter;
 import net.solocraft.guild.GuildGateHelper;
 import net.solocraft.guild.GuildSavedData;
 
@@ -154,8 +163,14 @@ public final class NativeMiningWork {
         if(measured==null)return;
         var op=data.getGateMiningOperation(measured.gate().getUUID());
         int dispatched=CityFreightService.tryDispatchNearby(server,guild,op,body,country);
-        if(dispatched<0&&transferStored(server,data,guild,op)>0
-                &&services.life().recordProfessionalWork(profile.hunterId,cycle))data.setDirty();
+        if(dispatched<0){
+            var learning=LocalWork.begin(server,data,services,profile,body,guild,op,country,cycle);
+            if(transferStored(server,data,guild,op,learning)>0
+                    &&services.life().recordProfessionalWork(profile.hunterId,cycle)){
+                data.setDirty();
+                if(learning!=null)learning.completed();
+            }
+        }
     }
 
     /** The native operation already owns these crystals. Debit exactly the measured native insertion.
@@ -169,6 +184,12 @@ public final class NativeMiningWork {
     }
 
     public static int transferStored(MinecraftServer server,HunterSocietySavedData data,GuildData guild,GateMiningOperation op){
+        // Public/manual callers have no authenticated professional-work completion.
+        return transferStored(server,data,guild,op,null);
+    }
+
+    private static int transferStored(MinecraftServer server,HunterSocietySavedData data,GuildData guild,
+                                      GateMiningOperation op,LocalWork learning){
         if(!validStoredOperation(server,data,guild,op))return 0;
         var crystal=GuildStorageManager.crystalForRank(op.gateRank);
         if(crystal==null||crystal==Items.AIR)return 0;
@@ -184,7 +205,149 @@ public final class NativeMiningWork {
         GuildStorageManager.insert(server,guild,stack);
         int after=GuildStorageManager.countCrystals(server,guild,op.gateRank);
         int delivered=MiningWorkPolicy.delivered(offered,before,after);
-        if(delivered>0){op.stored-=delivered;data.setDirty();GuildSavedData.get(server.overworld()).markDirty();}
+        if(delivered>0){
+            op.stored-=delivered;data.setDirty();GuildSavedData.get(server.overworld()).markDirty();
+            if(learning!=null)learning.transferred(offered,delivered,before,after,
+                    BuiltInRegistries.ITEM.getKey(crystal).toString());
+        }
         return delivered;
+    }
+
+    /** Ephemeral evidence around one synchronous original local transfer and work commit. */
+    private static final class LocalWork {
+        final MinecraftServer server;
+        final HunterSocietySavedData data;
+        final SocietyServicesState services;
+        final LifeState life;
+        final LifeState.Person person;
+        final SocietyHunterProfile profile;
+        final NativeGrowthState growth;
+        final HunterEntity body;
+        final GuildSavedData guilds;
+        final GuildData guild;
+        final GuildHunter member;
+        final SocietyGuildProfile account;
+        final GateMiningOperation operation;
+        final Entity gate;
+        final EvolutionPolicyServer.LogisticsView policy;
+        final int country,storedBefore,workDaysBefore,reserve,sessionCrystals,rank;
+        final long cycle,previousWorkCycle,tick,claimTick,sessionCycle,lastMineTick,treasury;
+        final CompoundTag beforeOperation;
+        CompoundTag expectedOperation;
+        NativeLocalLogisticsReceipt receipt;
+        boolean completed,invalidated;
+
+        private LocalWork(MinecraftServer server,HunterSocietySavedData data,SocietyServicesState services,
+                          SocietyHunterProfile profile,HunterEntity body,GuildData guild,GateMiningOperation operation,
+                          int country,long cycle,EvolutionPolicyServer.LogisticsView policy,NativeGrowthState growth){
+            this.server=server;this.data=data;this.services=services;this.life=services.life();
+            this.person=life.person(profile.hunterId);this.profile=profile;this.body=body;this.guild=guild;
+            this.guilds=GuildSavedData.get(server.overworld());this.member=guild.getHunter(profile.hunterId);
+            this.account=data.getProfile(guild.id);this.operation=operation;
+            this.gate=server.overworld().getEntity(operation.gateId);this.country=country;this.cycle=cycle;
+            this.policy=policy;this.growth=growth;this.tick=server.overworld().getGameTime();
+            this.previousWorkCycle=person.lastWorkCycle();this.workDaysBefore=person.workDays();
+            this.storedBefore=operation.stored;this.reserve=operation.reserve;this.sessionCrystals=operation.sessionCrystals;
+            this.rank=operation.gateRank;this.claimTick=operation.claimedAtTick;
+            this.sessionCycle=operation.startCycle;this.lastMineTick=operation.lastMineTick;
+            this.treasury=GuildTreasuryManager.balance(guild,data);this.beforeOperation=operation.save().copy();
+        }
+
+        static LocalWork begin(MinecraftServer server,HunterSocietySavedData data,SocietyServicesState services,
+                               SocietyHunterProfile profile,HunterEntity body,GuildData guild,GateMiningOperation operation,
+                               int country,long cycle){
+            var policy=EvolutionPolicyServer.logistics(server);
+            if(!policy.healthy()||!policy.adopted()||profile==null||operation==null)return null;
+            var carrier=(NativeGrowthCarrier)(Object)profile;
+            var growth=carrier.hg$getGrowth();
+            if(carrier.hg$getQuarantinedGrowth()!=null||growth==null||growth.evolution()==null
+                    ||!profile.hunterId.equals(growth.hunterId())||services.life().person(profile.hunterId)==null)return null;
+            var work=new LocalWork(server,data,services,profile,body,guild,operation,country,cycle,policy,growth);
+            if(!work.current(false)||work.account==null||work.gate==null||work.claimTick<0
+                    ||work.lastMineTick<work.claimTick||work.tick<work.lastMineTick
+                    ||work.sessionCycle< -1||work.sessionCycle>cycle||work.treasury<0
+                    ||work.reserve<0||work.sessionCrystals<0||work.rank<1||work.rank>6)return null;
+            return work;
+        }
+
+        /** Every failed observation is terminal; restoring an owner cannot revive this capability. */
+        boolean current(boolean committed){
+            if(invalidated)return false;
+            boolean valid=server.isSameThread()&&server.overworld()!=null
+                    &&data==SocietyServices.nativeData(server)&&ProfessionDutyService.existingServices(data)==services
+                    &&services.life()==life&&life.person(profile.hunterId)==person
+                    &&data.getSimulationCycle()==cycle&&server.overworld().getGameTime()==tick
+                    &&data.getHunterProfile(profile.hunterId)==profile&&!profile.canonical
+                    &&((NativeGrowthCarrier)(Object)profile).hg$getGrowth()==growth
+                    &&((NativeGrowthCarrier)(Object)profile).hg$getQuarantinedGrowth()==null
+                    &&GuildSavedData.get(server.overworld())==guilds&&guilds.getGuild(guild.id)==guild
+                    &&guild.getHunter(profile.hunterId)==member&&member!=null
+                    &&data.getProfile(guild.id)==account&&account!=null
+                    &&guild.id.equals(profile.slrGuildId)&&autonomousGuild(server,data,guild)
+                    &&ProfessionDutyService.publicDuty(services,profile.hunterId)==ProfessionDutyService.Duty.PORTER
+                    &&services.civic().registration(profile.hunterId).country()==country
+                    &&ProfessionDutyService.availableBody(server,data,profile,country)==body
+                    &&body.getLastDamageSource()==null&&!body.isOnFire()&&!body.isPassenger()
+                    &&!CommerceService.securityReserved(profile.hunterId)
+                    &&data.getGateMiningOperation(operation.gateId)==operation
+                    &&server.overworld().getEntity(operation.gateId)==gate&&gate!=null
+                    &&validStoredOperation(server,data,guild,operation)
+                    &&GuildTreasuryManager.balance(guild,data)==treasury
+                    &&(committed?person.lastWorkCycle()==cycle
+                        &&person.workDays()==Math.min((long)Integer.MAX_VALUE,(long)workDaysBefore+1)
+                        :person.lastWorkCycle()==previousWorkCycle&&life.canRecordProfessionalWork(profile.hunterId,cycle))
+                    &&(expectedOperation==null?beforeOperation:expectedOperation).equals(operation.save());
+            var journey=services.cityLife().hunterJourney(profile.hunterId);
+            valid=valid&&(journey==null||journey.terminal());
+            if(valid){
+                var countries=CountryServer.data(server);
+                // Storage insertion can invoke native container callbacks. Re-observe
+                // the exact original gate's range, sight and native rank at every
+                // consumption boundary; another nearby gate cannot replace it.
+                var measured=countries.healthy()?GateScannerService.forInspector(body,countries.state(),country,
+                        candidate -> candidate.gate()==gate&&candidate.threat()==rank):null;
+                valid=measured!=null;
+            }
+            if(!valid)invalidated=true;
+            return valid;
+        }
+
+        void transferred(int offered,int delivered,int storageBefore,int storageAfter,String item){
+            if(invalidated||receipt!=null)return;
+            expectedOperation=beforeOperation.copy();expectedOperation.putInt("stored",storedBefore-delivered);
+            if(!current(false))return;
+            try{
+                receipt=new NativeLocalLogisticsReceipt(profile.hunterId,body.getUUID(),guild.id,operation.gateId,
+                        claimTick,sessionCycle,lastMineTick,tick,cycle,previousWorkCycle,policy.revision(),rank,item,
+                        offered,delivered,storedBefore,operation.stored,storageBefore,storageAfter,reserve,sessionCrystals,treasury);
+            }catch(IllegalArgumentException invalid){invalidated=true;}
+        }
+
+        void completed(){
+            if(completed)return;
+            completed=true;
+            if(receipt!=null&&current(true))NativeSocietyGrowthBridge.localLogisticsCompleted(new LocalCompletion(this));
+        }
+    }
+
+    /** Only the measured, completed original local work transaction can construct this one-use capability. */
+    public static final class LocalCompletion {
+        private final LocalWork work;
+        private boolean consumed,mayLearn;
+        private LocalCompletion(LocalWork work){this.work=work;}
+        public MinecraftServer server(){return work.server;}
+        public HunterSocietySavedData owner(){return work.data;}
+        public SocietyHunterProfile hunter(){return work.profile;}
+        public NativeGrowthState baseline(){return work.growth;}
+        public boolean mayLearn(){return consumed&&mayLearn;}
+        public NativeLocalLogisticsReceipt consume(){
+            if(consumed)return null;
+            consumed=true;
+            if(!work.completed||work.receipt==null||!work.current(true))return null;
+            var current=EvolutionPolicyServer.logistics(work.server);
+            mayLearn=work.policy.enabled()&&current.healthy()&&current.adopted()&&current.enabled()
+                    &&current.revision()==work.policy.revision();
+            return work.receipt;
+        }
     }
 }

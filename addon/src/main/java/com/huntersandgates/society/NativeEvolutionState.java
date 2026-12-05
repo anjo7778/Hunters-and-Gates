@@ -8,7 +8,16 @@ public record NativeEvolutionState(EvolutionProgress progress, int efficiencyPer
                                    int initialNativeLevel, long initialAwakeningPower,
                                    long initialPowerCeiling, long initialCombatPower,
                                    NativeMedicalSupportReceipt medicalSupport,
-                                   NativeDisciplineTalents talents) {
+                                   NativeDisciplineTalents talents,
+                                   NativeLocalLogisticsReceipt localLogistics) {
+    /** Existing continuation callers acquire no logistics receipt merely by copying or loading. */
+    public NativeEvolutionState(EvolutionProgress progress, int efficiencyPermille,
+                                int initialNativeLevel, long initialAwakeningPower,
+                                long initialPowerCeiling, long initialCombatPower,
+                                NativeMedicalSupportReceipt medicalSupport, NativeDisciplineTalents talents) {
+        this(progress, efficiencyPermille, initialNativeLevel, initialAwakeningPower,
+                initialPowerCeiling, initialCombatPower, medicalSupport, talents, null);
+    }
     /** Existing actors retain the absent source receipt until an actual appointment commits. */
     public NativeEvolutionState(EvolutionProgress progress, int efficiencyPermille,
                                 int initialNativeLevel, long initialAwakeningPower,
@@ -47,7 +56,7 @@ public record NativeEvolutionState(EvolutionProgress progress, int efficiencyPer
 
     public NativeEvolutionState award(long rawAmount) {
         return new NativeEvolutionState(progress.award(rawAmount, efficiencyPermille), efficiencyPermille,
-                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower, medicalSupport, talents);
+                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower, medicalSupport, talents, localLogistics);
     }
 
     NativeEvolutionState awardLesson(long rawAmount, NativePaidLessonReceipt receipt, boolean useTalents) {
@@ -55,14 +64,14 @@ public record NativeEvolutionState(EvolutionProgress progress, int efficiencyPer
         var learning = talents == null ? NativeDisciplineTalents.enroll(receipt.hunter()) : talents;
         return new NativeEvolutionState(progress.award(rawAmount, learning.efficiency(efficiencyPermille, receipt.discipline())),
                 efficiencyPermille, initialNativeLevel, initialAwakeningPower, initialPowerCeiling,
-                initialCombatPower, medicalSupport, learning);
+                initialCombatPower, medicalSupport, learning, localLogistics);
     }
 
     NativeEvolutionState completedLesson(NativePaidLessonReceipt receipt, boolean mayImprove) {
         if (talents == null) return this;
         var learning = talents.completedLesson(receipt, mayImprove);
         return learning == talents ? this : new NativeEvolutionState(progress, efficiencyPermille,
-                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower, medicalSupport, learning);
+                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower, medicalSupport, learning, localLogistics);
     }
 
     /** Original professional-work cycles are monotonic; disabled appointments remain consumed. */
@@ -83,7 +92,19 @@ public record NativeEvolutionState(EvolutionProgress progress, int efficiencyPer
         if (learning != null) learning = learning.completedMedical(receipt, mayGrow && useTalents);
         return new NativeEvolutionState(nextProgress,
                 efficiencyPermille, initialNativeLevel, initialAwakeningPower, initialPowerCeiling,
-                initialCombatPower, receipt, learning);
+                initialCombatPower, receipt, learning, localLogistics);
+    }
+
+    /** Fresh committed local work only. Paused completions are terminal and never banked. */
+    NativeEvolutionState localLogistics(NativeLocalLogisticsReceipt receipt, boolean mayGrow) {
+        Objects.requireNonNull(receipt);
+        if (localLogistics != null && (receipt.cycle() <= localLogistics.cycle()
+                || receipt.previousWorkCycle() < localLogistics.cycle()
+                || receipt.collectedTick() < localLogistics.collectedTick()
+                || receipt.event().equals(localLogistics.event()))) return this;
+        var next = mayGrow ? progress.award(receipt.rawXp(), efficiencyPermille) : progress;
+        return new NativeEvolutionState(next, efficiencyPermille, initialNativeLevel, initialAwakeningPower,
+                initialPowerCeiling, initialCombatPower, medicalSupport, talents, receipt);
     }
 
     public BigInteger exactAwakeningPower() { return scale(initialAwakeningPower); }

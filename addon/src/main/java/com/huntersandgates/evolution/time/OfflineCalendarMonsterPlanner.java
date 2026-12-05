@@ -2,6 +2,7 @@ package com.huntersandgates.evolution.time;
 
 import com.huntersandgates.monster.MonsterDiplomacy;
 import com.huntersandgates.monster.MonsterDifficultyPolicy;
+import com.huntersandgates.monster.MonsterEssenceGrowth;
 import com.huntersandgates.monster.MonsterDisasters;
 import com.huntersandgates.monster.MonsterSocietyState;
 import java.util.Objects;
@@ -21,20 +22,24 @@ import net.minecraft.nbt.Tag;
  * hunters, guilds, economy and native gate owners need their own adapters.
  */
 public final class OfflineCalendarMonsterPlanner {
-    private static final int VERSION = 2;
+    private static final int VERSION = 3;
     private static final Set<String> OWNER_KEYS = Set.of("schema", "state");
     private static final Set<String> SNAPSHOT_KEYS = Set.of("version", "mode", "ecologySelected",
             "baseEcologyDay", "targetEcologyDay", "growthEnabled", "totalWorkUnits", "nativeOwner");
     private static final Set<String> POLICY_SNAPSHOT_KEYS = Set.of("version", "mode", "ecologySelected",
             "baseEcologyDay", "targetEcologyDay", "growthEnabled", "totalWorkUnits", "nativeOwner",
             "difficultyRevision", "difficultyMode", "difficultyAfterDay");
+    private static final Set<String> ESSENCE_SNAPSHOT_KEYS = Set.of("version", "mode", "ecologySelected",
+            "baseEcologyDay", "targetEcologyDay", "growthEnabled", "totalWorkUnits", "nativeOwner",
+            "difficultyRevision", "difficultyMode", "difficultyAfterDay", "essenceProfile", "essenceRevision",
+            "essenceEnabled", "essenceAdoptedAfterDay", "essenceSelectedAfterDay");
 
     public enum Code {
         CLEAR, POLICY_DISABLED, PASSIVE_KERNEL_UNSUPPORTED, DOMAIN_NOT_SELECTED,
         INVALID_NATIVE_SNAPSHOT, BASE_DAY_MISMATCH, NATIVE_WORK_PENDING,
         PHYSICAL_LEASE, ACTIVE_NATIVE_OBJECTIVE, UNRESOLVED_NATIVE_CRISIS,
         COLONY_CAPACITY, RELATION_CAPACITY, IDENTITY_CAPACITY,
-        SETTLEMENT_CAPACITY, COUNTER_CAPACITY, SNAPSHOT_CAPACITY, NATIVE_KERNEL_REJECTED, DIFFICULTY_CHANGED
+        SETTLEMENT_CAPACITY, COUNTER_CAPACITY, SNAPSHOT_CAPACITY, NATIVE_KERNEL_REJECTED, DIFFICULTY_CHANGED, ESSENCE_POLICY_CHANGED
     }
 
     public record Check(Code code, String reason) {
@@ -44,14 +49,20 @@ public final class OfflineCalendarMonsterPlanner {
 
     /** An ecology day is explicit; a solar date is never guessed to be a native ecology day. */
     public record Request(OfflineProgressionPolicy.Mode mode, boolean ecologySelected,
-            long baseEcologyDay, long targetEcologyDay, boolean growthEnabled, MonsterDifficultyPolicy difficulty) {
+            long baseEcologyDay, long targetEcologyDay, boolean growthEnabled, MonsterDifficultyPolicy difficulty,
+            MonsterEssenceGrowth.Policy essence) {
         public Request(OfflineProgressionPolicy.Mode mode, boolean ecologySelected,
                 long baseEcologyDay, long targetEcologyDay, boolean growthEnabled) {
             this(mode, ecologySelected, baseEcologyDay, targetEcologyDay, growthEnabled, MonsterDifficultyPolicy.legacy());
         }
+        public Request(OfflineProgressionPolicy.Mode mode, boolean ecologySelected,
+                long baseEcologyDay, long targetEcologyDay, boolean growthEnabled, MonsterDifficultyPolicy difficulty) {
+            this(mode, ecologySelected, baseEcologyDay, targetEcologyDay, growthEnabled, difficulty, MonsterEssenceGrowth.Policy.absent());
+        }
         public Request {
-            Objects.requireNonNull(mode); Objects.requireNonNull(difficulty);
-            if (baseEcologyDay < 0 || targetEcologyDay < baseEcologyDay || difficulty.selectedAfterDay() > baseEcologyDay)
+            Objects.requireNonNull(mode); Objects.requireNonNull(difficulty); Objects.requireNonNull(essence);
+            if (baseEcologyDay < 0 || targetEcologyDay < baseEcologyDay || difficulty.selectedAfterDay() > baseEcologyDay
+                    || essence.selectedAfterDay() > baseEcologyDay)
                 throw new IllegalArgumentException("Invalid offline ecology interval");
         }
     }
@@ -67,7 +78,7 @@ public final class OfflineCalendarMonsterPlanner {
 
         public CompoundTag toTag() {
             var tag = new CompoundTag();
-            tag.putInt("version", request.difficulty().adopted() ? VERSION : 1);
+            tag.putInt("version", request.essence().adopted() ? VERSION : request.difficulty().adopted() ? 2 : 1);
             tag.putString("mode", request.mode().name());
             tag.putBoolean("ecologySelected", request.ecologySelected());
             tag.putLong("baseEcologyDay", request.baseEcologyDay());
@@ -75,10 +86,17 @@ public final class OfflineCalendarMonsterPlanner {
             tag.putBoolean("growthEnabled", request.growthEnabled());
             tag.putLong("totalWorkUnits", totalWorkUnits);
             tag.put("nativeOwner", nativeOwner.copy());
-            if (request.difficulty().adopted()) {
+            if (request.difficulty().adopted() || request.essence().adopted()) {
                 tag.putLong("difficultyRevision", request.difficulty().revision());
                 tag.putString("difficultyMode", request.difficulty().mode().name());
                 tag.putLong("difficultyAfterDay", request.difficulty().selectedAfterDay());
+            }
+            if (request.essence().adopted()) {
+                tag.putString("essenceProfile", MonsterEssenceGrowth.PROFILE);
+                tag.putLong("essenceRevision", request.essence().revision());
+                tag.putBoolean("essenceEnabled", request.essence().enabled());
+                tag.putLong("essenceAdoptedAfterDay", request.essence().adoptedAfterDay());
+                tag.putLong("essenceSelectedAfterDay", request.essence().selectedAfterDay());
             }
             return tag;
         }
@@ -86,7 +104,8 @@ public final class OfflineCalendarMonsterPlanner {
         public static Snapshot fromTag(CompoundTag tag) {
             Objects.requireNonNull(tag);
             if (!tag.contains("version", Tag.TAG_INT) || tag.getInt("version") < 1 || tag.getInt("version") > VERSION
-                    || !tag.getAllKeys().equals(tag.getInt("version") == 1 ? SNAPSHOT_KEYS : POLICY_SNAPSHOT_KEYS)
+                    || !tag.getAllKeys().equals(tag.getInt("version") == 1 ? SNAPSHOT_KEYS
+                        : tag.getInt("version") == 2 ? POLICY_SNAPSHOT_KEYS : ESSENCE_SNAPSHOT_KEYS)
                     || !tag.contains("mode", Tag.TAG_STRING)
                     || !booleanField(tag, "ecologySelected") || !booleanField(tag, "growthEnabled")
                     || !tag.contains("baseEcologyDay", Tag.TAG_LONG)
@@ -96,17 +115,28 @@ public final class OfflineCalendarMonsterPlanner {
                     || tag.sizeInBytes() > MonsterSocietyState.MAX_BYTES + 4_096)
                 throw new IllegalArgumentException("Unreadable offline ecology wrapper");
             var difficulty = MonsterDifficultyPolicy.legacy();
-            if (tag.getInt("version") == VERSION) {
+            if (tag.getInt("version") >= 2) {
                 if (!tag.contains("difficultyRevision", Tag.TAG_LONG) || !tag.contains("difficultyAfterDay", Tag.TAG_LONG)
                         || !tag.contains("difficultyMode", Tag.TAG_STRING) || tag.getString("difficultyMode").length() > 16)
                     throw new IllegalArgumentException("Unreadable offline monster difficulty");
                 difficulty = new MonsterDifficultyPolicy(tag.getLong("difficultyRevision"),
                         MonsterDifficultyPolicy.Mode.valueOf(tag.getString("difficultyMode")), tag.getLong("difficultyAfterDay"));
-                if (!difficulty.adopted()) throw new IllegalArgumentException("Legacy difficulty requires the original version-one wrapper");
+                if (tag.getInt("version") == 2 && !difficulty.adopted())
+                    throw new IllegalArgumentException("Legacy difficulty requires the original version-one wrapper");
+            }
+            var essence = MonsterEssenceGrowth.Policy.absent();
+            if (tag.getInt("version") == 3) {
+                if (!tag.contains("essenceProfile", Tag.TAG_STRING) || !MonsterEssenceGrowth.PROFILE.equals(tag.getString("essenceProfile"))
+                        || !tag.contains("essenceRevision", Tag.TAG_LONG) || !booleanField(tag, "essenceEnabled")
+                        || !tag.contains("essenceAdoptedAfterDay", Tag.TAG_LONG) || !tag.contains("essenceSelectedAfterDay", Tag.TAG_LONG))
+                    throw new IllegalArgumentException("Unreadable offline essence growth policy");
+                essence = new MonsterEssenceGrowth.Policy(tag.getLong("essenceRevision"), tag.getBoolean("essenceEnabled"),
+                        tag.getLong("essenceAdoptedAfterDay"), tag.getLong("essenceSelectedAfterDay"));
+                if (!essence.adopted()) throw new IllegalArgumentException("Absent essence policy requires its original wrapper");
             }
             return new Snapshot(new Request(OfflineProgressionPolicy.Mode.valueOf(tag.getString("mode")),
                     tag.getBoolean("ecologySelected"), tag.getLong("baseEcologyDay"),
-                    tag.getLong("targetEcologyDay"), tag.getBoolean("growthEnabled"), difficulty),
+                    tag.getLong("targetEcologyDay"), tag.getBoolean("growthEnabled"), difficulty, essence),
                     tag.getLong("totalWorkUnits"), tag.getCompound("nativeOwner"));
         }
     }
@@ -152,6 +182,8 @@ public final class OfflineCalendarMonsterPlanner {
         long reached = state.completedDay();
         if (!state.difficulty().equals(request.difficulty()))
             return blocked(Code.DIFFICULTY_CHANGED, "Native monster difficulty differs from its frozen offline request", original, 0, reached);
+        if (!state.essenceGrowth().policy().equals(request.essence()))
+            return blocked(Code.ESSENCE_POLICY_CHANGED, "Native essence growth differs from its frozen offline request", original, 0, reached);
         if (reached < request.baseEcologyDay() || reached > request.targetEcologyDay()
                 || original.totalWorkUnits() == 0 && reached != request.baseEcologyDay()
                 || state.summary().pending() && reached == request.targetEcologyDay())

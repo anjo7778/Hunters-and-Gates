@@ -40,7 +40,8 @@ public final class MonsterSocietySavedData extends SavedData {
     }
     public static MonsterSocietySavedData load(CompoundTag tag, HolderLookup.Provider registries) {
         try {
-            if (!tag.contains("schema", Tag.TAG_INT) || tag.getInt("schema") != 1 || !tag.contains("state", Tag.TAG_BYTE_ARRAY))
+            if (!tag.getAllKeys().equals(NATIVE_PAYLOAD_KEYS) || !tag.contains("schema", Tag.TAG_INT)
+                    || tag.getInt("schema") != 1 || !tag.contains("state", Tag.TAG_BYTE_ARRAY))
                 throw new IllegalArgumentException("Unknown monster society schema");
             return new MonsterSocietySavedData(MonsterSocietyState.decode(tag.getByteArray("state")), null);
         } catch (RuntimeException invalid) {
@@ -86,6 +87,7 @@ public final class MonsterSocietySavedData extends SavedData {
         if (beforeState.summary().pending() || afterState.summary().pending()
                 || afterState.completedDay() < beforeState.completedDay()
                 || !beforeState.difficulty().equals(afterState.difficulty())
+                || !beforeState.essenceGrowth().policy().equals(afterState.essenceGrowth().policy())
                 || beforeState.physicalGuards() != 0 || afterState.physicalGuards() != 0)
             throw new IOException("Native ecology installation requires complete, forward, unleased snapshots");
         var original = readOfflineEnvelope(nativeFile, seed);

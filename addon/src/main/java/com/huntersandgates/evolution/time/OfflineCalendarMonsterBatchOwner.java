@@ -2,6 +2,7 @@ package com.huntersandgates.evolution.time;
 
 import com.huntersandgates.monster.MonsterSocietyState;
 import com.huntersandgates.monster.MonsterDifficultyPolicy;
+import com.huntersandgates.monster.MonsterEssenceGrowth;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -34,6 +35,7 @@ public final class OfflineCalendarMonsterBatchOwner implements OfflineCalendarBa
     private final EcologyDayAnchor ecologyAnchor;
     private final boolean ecologySelected, growthEnabled;
     private final MonsterDifficultyPolicy difficulty;
+    private final MonsterEssenceGrowth.Policy essence;
     private final String id;
 
     public OfflineCalendarMonsterBatchOwner(NativeSnapshotOwner nativeOwner, long expectedSeed,
@@ -43,6 +45,12 @@ public final class OfflineCalendarMonsterBatchOwner implements OfflineCalendarBa
     public OfflineCalendarMonsterBatchOwner(NativeSnapshotOwner nativeOwner, long expectedSeed,
             OfflineCalendarJournal admitted, long departureEcologyDay, boolean ecologySelected, boolean growthEnabled,
             MonsterDifficultyPolicy difficulty) {
+        this(nativeOwner, expectedSeed, admitted, departureEcologyDay, ecologySelected, growthEnabled,
+                difficulty, MonsterEssenceGrowth.Policy.absent());
+    }
+    public OfflineCalendarMonsterBatchOwner(NativeSnapshotOwner nativeOwner, long expectedSeed,
+            OfflineCalendarJournal admitted, long departureEcologyDay, boolean ecologySelected, boolean growthEnabled,
+            MonsterDifficultyPolicy difficulty, MonsterEssenceGrowth.Policy essence) {
         this.nativeOwner = Objects.requireNonNull(nativeOwner);
         this.journal = Objects.requireNonNull(admitted);
         if (!admitted.pending() || admitted.worldSeed() != expectedSeed)
@@ -51,13 +59,13 @@ public final class OfflineCalendarMonsterBatchOwner implements OfflineCalendarBa
         this.ecologyAnchor = new EcologyDayAnchor(departureEcologyDay, 0,
                 admitted.departure().position().civilDay(), true);
         this.ecologySelected = ecologySelected; this.growthEnabled = growthEnabled;
-        this.difficulty = Objects.requireNonNull(difficulty);
-        if (difficulty.selectedAfterDay() > departureEcologyDay)
-            throw new IllegalArgumentException("Monster difficulty was selected after the admitted departure");
+        this.difficulty = Objects.requireNonNull(difficulty); this.essence = Objects.requireNonNull(essence);
+        if (difficulty.selectedAfterDay() > departureEcologyDay || essence.selectedAfterDay() > departureEcologyDay)
+            throw new IllegalArgumentException("Monster development policy was selected after the admitted departure");
         // The coordinator freezes its roster durably. Binding all injected
         // policy there also detects a changed policy between batches, when no
         // partial-planning wrapper exists. A different binding must fail closed.
-        this.id = bindingId(admitted, departureEcologyDay, ecologySelected, growthEnabled, difficulty);
+        this.id = bindingId(admitted, departureEcologyDay, ecologySelected, growthEnabled, difficulty, essence);
     }
 
     @Override public String id() { return id; }
@@ -77,7 +85,7 @@ public final class OfflineCalendarMonsterBatchOwner implements OfflineCalendarBa
         OfflineCalendarMonsterPlanner.Snapshot snapshot;
         try {
             var request = new OfflineCalendarMonsterPlanner.Request(slice.departure().policy().mode(), ecologySelected,
-                    ecologyAnchor.day(0, slice.from().civilDay()), ecologyAnchor.day(0, slice.through().civilDay()), growthEnabled, difficulty);
+                    ecologyAnchor.day(0, slice.from().civilDay()), ecologyAnchor.day(0, slice.through().civilDay()), growthEnabled, difficulty, essence);
             if (staged.getAllKeys().equals(NATIVE_KEYS)) {
                 validateNative(staged);
                 snapshot = new OfflineCalendarMonsterPlanner.Snapshot(request, 0, staged);
@@ -119,6 +127,7 @@ public final class OfflineCalendarMonsterBatchOwner implements OfflineCalendarBa
             var state = MonsterSocietyState.decode(tag.getByteArray("state"));
             if (state.seed() != seed) throw new IllegalArgumentException("Foreign ecology seed");
             if (!state.difficulty().equals(difficulty)) throw new IllegalArgumentException("Frozen monster difficulty changed");
+            if (!state.essenceGrowth().policy().equals(essence)) throw new IllegalArgumentException("Frozen essence growth changed");
             return state;
         } catch (RuntimeException invalid) {
             throw new IOException("Native ecology snapshot preserved read-only", invalid);
@@ -129,7 +138,8 @@ public final class OfflineCalendarMonsterBatchOwner implements OfflineCalendarBa
         return new OfflineCalendarBatchCoordinator.Work(original, 0, false, reason);
     }
 
-    private static String bindingId(OfflineCalendarJournal journal, long day, boolean selected, boolean growth, MonsterDifficultyPolicy difficulty) {
+    private static String bindingId(OfflineCalendarJournal journal, long day, boolean selected, boolean growth,
+                                    MonsterDifficultyPolicy difficulty, MonsterEssenceGrowth.Policy essence) {
         // These are immutable records with canonical scalar components. Include
         // the admission version so a future representation change fails closed.
         // Preserve the original seven-component representation when the journal
@@ -138,9 +148,11 @@ public final class OfflineCalendarMonsterBatchOwner implements OfflineCalendarBa
         String originalJournal = "OfflineCalendarJournal[worldSeed=" + journal.worldSeed() + ", journalId=" + journal.journalId()
                 + ", sequence=" + journal.sequence() + ", priorSealedThrough=" + journal.priorSealedThrough()
                 + ", departure=" + journal.departure() + ", firstReturn=" + journal.firstReturn() + ", status=" + journal.status() + "]";
-        String binding = (difficulty.adopted() ? "ecology-owner-v2\n" : "ecology-owner-v1\n") + OfflineCalendarAdmission.VERSION + "\n" + originalJournal
+        String binding = (essence.adopted() ? "ecology-owner-v3\n" : difficulty.adopted() ? "ecology-owner-v2\n" : "ecology-owner-v1\n") + OfflineCalendarAdmission.VERSION + "\n" + originalJournal
                 + "\n" + day + "\n" + selected + "\n" + growth;
         if (difficulty.adopted()) binding += "\n" + difficulty.revision() + "\n" + difficulty.mode().name() + "\n" + difficulty.selectedAfterDay();
+        if (essence.adopted()) binding += "\n" + MonsterEssenceGrowth.PROFILE + "\n" + essence.revision() + "\n" + essence.enabled()
+                + "\n" + essence.adoptedAfterDay() + "\n" + essence.selectedAfterDay();
         try {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(binding.getBytes(StandardCharsets.UTF_8));
             return "monster_ecology_" + HexFormat.of().formatHex(digest, 0, 16);

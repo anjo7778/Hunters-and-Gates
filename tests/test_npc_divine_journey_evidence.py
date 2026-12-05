@@ -123,19 +123,34 @@ def motion_fixture(player, body, start, end, coarse=None):
     coarse = list(end if coarse is None else coarse)
     def observed(identity):
         x, y, z = start
+        ex, ey, ez = end
+        floor = math.floor(ey) if ey % 1 else int(ey) - 1
+        support = dict(owner="net.minecraft.world.level.CollisionGetter.findSupportingBlock", entity=identity,
+                       context="net.minecraft.world.phys.shapes.CollisionContext.of(entity)",
+                       probe=[ex - .3, ey - 1.0e-6, ez - .3, ex + .3, ey, ez + .3], present=True,
+                       block_position=[math.floor(ex), floor, math.floor(ez)], block="minecraft:stone", block_state="Block{minecraft:stone}",
+                       collision_shape=[[math.floor(ex), floor, math.floor(ez), math.floor(ex) + 1, ey, math.floor(ez) + 1]], intersects_probe=True)
         return dict(id=identity, before=list(start), box=[x - .3, y, z - .3, x + .3, y + 1.8, z + .3],
                     request=[coarse[i] - start[i] for i in range(3)], on_ground=True, max_up_step=.6,
                     calculated=True, allowed=[end[i] - start[i] for i in range(3)], resolved=list(end),
+                    coarse_vertical_delta=coarse[1] - start[1], additional_step_height=end[1] - coarse[1], support=support,
                     raw_block_shapes=[], raw_entity_shapes=[], resolved_block_shapes=[], resolved_entity_shapes=[],
                     sweep_block_shapes=[], sweep_entity_shapes=[], raw_no_collision=True, resolved_no_collision=True,
                     raw_block_clear=True, raw_entity_clear=True, resolved_block_clear=True, resolved_entity_clear=True, read_only=True)
     return dict(owner="net.minecraft.world.entity.Entity.collide", coarse_node=coarse, player=observed(player), body=observed(body),
-                same_horizontal_node=True, same_resolved_feet=True, within_original_step=True, original_sturdy_floor=True, refusal="none")
+                same_horizontal_node=True, same_resolved_feet=True, within_original_step=True, original_sturdy_floor=True,
+                original_supported=True, movement_scope="controlled_placement_after_native_collision", refusal="none")
 
 
 def readiness_fixture(target, tick, *, ticking=True):
     return dict(tick=tick, chunk=[math.floor(target[axis]) // 16 for axis in (0, 2)], block_loaded=True, forced=True,
                 entities_loaded=ticking, position_ticking=ticking)
+
+
+def candidate_fixture(step):
+    return dict(tick=step["tick"], path=step["path"], cursor=step["node"], selected=step["node"],
+                candidates=[dict(node=step["node"], coarse_node=list(step["coarse_node"]), player=list(step["from"]),
+                                 body=list(step["motion"]["body"]["before"]), reason="none")])
 
 
 def entry_fixture():
@@ -149,11 +164,13 @@ def entry_fixture():
     def transit(row, tick):
         player = new()
         def step(time, start, end, node):
-            return dict(tick=time, **{"from": start, "to": end}, floor="minecraft:stone", feet="minecraft:air", head="minecraft:air",
-                        native_path_selected=True, native_collision_clear=True, native_sturdy_floor=True, path=0, node=node,
+            value = dict(tick=time, **{"from": start, "to": end}, floor="minecraft:stone", feet="minecraft:air", head="minecraft:air",
+                        native_path_selected=True, native_collision_clear=True, native_sturdy_floor=True, native_supported=True, path=0, node=node,
                         coarse_node=list(end), motion=motion_fixture(player, row["body"], start, end), node_readiness=readiness_fixture(end, time),
                         retained_route_chunks=dict(target=readiness_fixture([8.5, 97, 2.5], time)), ticket_count=4)
-        return dict(schema=5, instance=row["instance"], player=player, body=row["body"], rooms=[
+            value["candidate_search"] = candidate_fixture(value)
+            return value
+        return dict(schema=7, instance=row["instance"], player=player, body=row["body"], rooms=[
             dict(room="slrdungeons:the_absolute_being_entrance", structure="slrdungeons:test_entrance", bounds=[0, 96, 0, 3, 101, 4]),
             dict(room="slrdungeons:the_absolute_being_lair", structure="slrdungeons:test_lair", bounds=[8, 96, 0, 11, 101, 4])],
             connections=[[3, 97, 1, 8, 99, 3]], native_path_steps=3,
@@ -268,6 +285,7 @@ class DivineEntryScopeRejections(unittest.TestCase):
         later["chunk_readiness"]["tick"] = later["tick"]
         transit["paths"].append(later)
         transit["steps"][1].update(path=1, node=0); transit["steps"][2].update(path=1, node=1)
+        for step in transit["steps"][1:]: step["candidate_search"] = candidate_fixture(step)
         verifier.verify_transit(row)
 
     def test_overlapping_native_connections_are_reported_without_an_exterior_claim(self):
@@ -304,8 +322,11 @@ class DivineEntryScopeRejections(unittest.TestCase):
         for key in ("player", "body"):
             step["motion"][key].update(raw_block_shapes=[surface.copy()], sweep_block_shapes=[surface.copy()],
                                        raw_no_collision=False, raw_block_clear=False)
+            step["motion"][key]["support"].update(block="minecraft:amethyst_cluster", block_state="Block{minecraft:amethyst_cluster}[facing=up,waterlogged=false]",
+                                                   collision_shape=[surface.copy()])
         following = transit["steps"][1]; following["from"] = list(step["to"])
         following["motion"] = motion_fixture(transit["player"], transit["body"], following["from"], following["to"])
+        for updated in (step, following): updated["candidate_search"] = candidate_fixture(updated)
         transit["corridor_checks"][0].update(position=list(step["to"]), player=list(step["to"]), body=list(step["to"]))
         return row
 
@@ -345,6 +366,179 @@ class DivineEntryScopeRejections(unittest.TestCase):
         row = self.stepped_fixture(); row["native_transit"]["steps"][0]["motion"]["body"]["resolved_no_collision"] = False
         with self.assertRaisesRegex(ValueError, "still collides"):
             verifier.verify_transit(row)
+
+    def thin_support_fixture(self):
+        row = deepcopy(self.primary); transit = row["native_transit"]; previous = [2.5, 97, 2.5]
+        for index, step in enumerate(transit["steps"]):
+            endpoint = [4.5 + index * 2, 98, 2.5]
+            step.update({"from": previous, "to": endpoint, "coarse_node": list(endpoint)})
+            step["motion"] = motion_fixture(transit["player"], transit["body"], previous, endpoint)
+            step["candidate_search"] = candidate_fixture(step)
+            previous = list(endpoint)
+        transit["paths"][0].update(nodes=[[2.5, 97, 2.5]] + [list(s["to"]) for s in transit["steps"]],
+                                    target=list(previous), native_target=[8, 98, 2])
+        step = transit["steps"][0]; step.update(floor="minecraft:iron_bars", native_sturdy_floor=False)
+        step["motion"]["original_sturdy_floor"] = False
+        shape = [4.4375, 97, 2.4375, 4.5625, 98, 2.5625]
+        for key in ("player", "body"):
+            step["motion"][key]["on_ground"] = False
+            step["motion"][key]["sweep_block_shapes"] = [shape.copy()]
+            step["motion"][key]["support"].update(block="minecraft:iron_bars",
+                    block_state="Block{minecraft:iron_bars}[east=false,north=false,south=false,waterlogged=false,west=false]",
+                    collision_shape=[shape.copy()])
+        transit["corridor_checks"][0].update(position=list(step["to"]), player=list(step["to"]), body=list(step["to"]))
+        return row
+
+    def test_thin_original_support_can_hold_both_bodies_without_a_full_face(self):
+        row = self.thin_support_fixture()
+        result = verifier.verify_transit(row)
+        self.assertFalse(row["native_transit"]["steps"][0]["native_sturdy_floor"])
+        self.assertEqual(3, result["measured_collide_steps"])
+
+    def test_candidate_support_must_exist_for_each_original_body(self):
+        row = self.thin_support_fixture(); support = row["native_transit"]["steps"][0]["motion"]["body"]["support"]
+        for key in ("block_position", "block", "block_state", "collision_shape"): support.pop(key)
+        support.update(present=False, intersects_probe=False)
+        with self.assertRaisesRegex(ValueError, "found no actual support"): verifier.verify_transit(row)
+
+    def test_a_support_shape_below_the_actual_feet_cannot_authorize_floating(self):
+        row = self.thin_support_fixture(); row["native_transit"]["steps"][0]["motion"]["body"]["support"]["collision_shape"][0][4] = 97.5
+        with self.assertRaisesRegex(ValueError, "does not intersect the exact feet slab"): verifier.verify_transit(row)
+
+    def test_candidate_support_query_uses_the_precise_original_slab(self):
+        row = self.thin_support_fixture(); row["native_transit"]["steps"][0]["motion"]["player"]["support"]["probe"][1] -= .01
+        with self.assertRaisesRegex(ValueError, "not the original slab"): verifier.verify_transit(row)
+
+    def test_support_cannot_substitute_another_body_context(self):
+        row = self.thin_support_fixture(); row["native_transit"]["steps"][0]["motion"]["body"]["support"]["entity"] = row["native_transit"]["player"]
+        with self.assertRaisesRegex(ValueError, "found no actual support"): verifier.verify_transit(row)
+
+    def test_air_is_not_a_supporting_native_block(self):
+        row = self.thin_support_fixture(); row["native_transit"]["steps"][0]["motion"]["player"]["support"].update(block="minecraft:air", block_state="Block{minecraft:air}")
+        with self.assertRaisesRegex(ValueError, "actual original support block"): verifier.verify_transit(row)
+
+    def test_sturdy_label_cannot_replace_the_actual_support_query(self):
+        row = deepcopy(self.primary); row["native_transit"]["steps"][0]["motion"]["player"]["support"]["intersects_probe"] = False
+        with self.assertRaisesRegex(ValueError, "support shape does not intersect"): verifier.verify_transit(row)
+
+    def test_coarse_native_elevation_is_distinct_from_the_extra_collision_step(self):
+        row = self.thin_support_fixture(); body = row["native_transit"]["steps"][0]["motion"]["body"]
+        self.assertEqual(1, body["coarse_vertical_delta"]); self.assertEqual(0, body["additional_step_height"])
+        self.assertLess(body["max_up_step"], body["coarse_vertical_delta"])
+        verifier.verify_transit(row)
+
+    def test_coarse_elevation_cannot_be_mislabeled_as_automatic_step_up(self):
+        row = self.thin_support_fixture(); row["native_transit"]["steps"][0]["motion"]["body"]["additional_step_height"] = 1
+        with self.assertRaisesRegex(ValueError, "confused with an extra native collision step"): verifier.verify_transit(row)
+
+    def test_disclosed_collision_placement_cannot_claim_a_native_jump(self):
+        row = self.thin_support_fixture(); row["native_transit"]["steps"][0]["motion"]["movement_scope"] = "native_jump"
+        with self.assertRaisesRegex(ValueError, "accepted original collision calculation"): verifier.verify_transit(row)
+
+    def later_supported_node_fixture(self, refusals=1):
+        # Reader-only control: a downward coarse request clips on the current bar,
+        # leaving an unsupported higher endpoint. A later captured node has support.
+        row = self.thin_support_fixture(); transit = row["native_transit"]; step = transit["steps"][1]
+        coarse = [5.5, 97, 2.5]
+        transit["paths"][0]["nodes"][2:2] = [coarse.copy() for _ in range(refusals)]
+        step["node"] = 2 + refusals; step["candidate_search"] = candidate_fixture(step)
+        rejected = []
+        for index in range(2, 2 + refusals):
+            observed = motion_fixture(transit["player"], transit["body"], step["from"], [5.5, 98, 2.5], coarse)
+            observed.update(within_original_step=False, original_supported=False, refusal="native_feet_exceed_original_step")
+            for key in ("player", "body"):
+                support = observed[key]["support"]
+                for field in ("block_position", "block", "block_state", "collision_shape"): support.pop(field)
+                support.update(present=False, intersects_probe=False)
+                observed[key]["sweep_block_shapes"] = [[4.4375, 97, 2.4375, 4.5625, 98, 2.5625]]
+            rejected.append(dict(node=index, coarse_node=coarse.copy(), player=list(step["from"]), body=list(step["from"]),
+                                 reason=observed["refusal"], motion=observed, node_readiness=readiness_fixture(coarse, step["tick"])))
+        step["candidate_search"]["cursor"] = 2
+        step["candidate_search"]["candidates"] = rejected + step["candidate_search"]["candidates"]
+        transit["steps"][2]["node"] = 3 + refusals
+        transit["steps"][2]["candidate_search"] = candidate_fixture(transit["steps"][2])
+        return row
+
+    def test_later_actual_node_retains_the_refused_downward_native_calculation(self):
+        row = self.later_supported_node_fixture(); result = verifier.verify_transit(row)
+        search = row["native_transit"]["steps"][1]["candidate_search"]
+        self.assertEqual([2, 3], [candidate["node"] for candidate in search["candidates"]])
+        self.assertEqual("native_feet_exceed_original_step", search["candidates"][0]["reason"])
+        self.assertEqual(3, result["measured_collide_steps"])
+
+    def test_four_consecutive_candidates_remain_inside_the_existing_movement_bound(self):
+        row = self.later_supported_node_fixture(3)
+        self.assertEqual(4, len(row["native_transit"]["steps"][1]["candidate_search"]["candidates"]))
+        verifier.verify_transit(row)
+
+    def test_a_fifth_candidate_is_rejected_even_with_a_valid_final_position(self):
+        with self.assertRaises(ValueError): verifier.verify_transit(self.later_supported_node_fixture(4))
+
+    def test_skipped_native_candidate_refusal_cannot_be_omitted(self):
+        row = self.later_supported_node_fixture(); row["native_transit"]["steps"][1]["candidate_search"]["candidates"].pop(0)
+        with self.assertRaisesRegex(ValueError, "omitted a refusal"): verifier.verify_transit(row)
+
+    def test_skipped_reason_must_match_the_actual_native_collision_result(self):
+        row = self.later_supported_node_fixture()
+        row["native_transit"]["steps"][1]["candidate_search"]["candidates"][0]["reason"] = "original_support_absent"
+        with self.assertRaisesRegex(ValueError, "changed the actual collision refusal"): verifier.verify_transit(row)
+
+    def test_candidate_cursor_cannot_hide_unconsumed_native_nodes(self):
+        row = self.later_supported_node_fixture(); search = row["native_transit"]["steps"][1]["candidate_search"]
+        search["cursor"] = 3; search["candidates"].pop(0)
+        with self.assertRaisesRegex(ValueError, "advanced past unconsumed original nodes"): verifier.verify_transit(row)
+
+    def test_candidate_search_cannot_replace_a_coarse_node_with_an_intermediate_coordinate(self):
+        row = self.later_supported_node_fixture()
+        row["native_transit"]["steps"][1]["candidate_search"]["candidates"][0]["coarse_node"][0] += .25
+        with self.assertRaisesRegex(ValueError, "substituted or reordered"): verifier.verify_transit(row)
+
+    def test_rejected_candidate_cannot_use_another_original_body(self):
+        row = self.later_supported_node_fixture(); transit = row["native_transit"]
+        transit["steps"][1]["candidate_search"]["candidates"][0]["motion"]["body"]["id"] = transit["player"]
+        with self.assertRaisesRegex(ValueError, "changed an original body"): verifier.verify_transit(row)
+
+    def test_rejected_candidate_cannot_borrow_earlier_chunk_readiness(self):
+        row = self.later_supported_node_fixture()
+        row["native_transit"]["steps"][1]["candidate_search"]["candidates"][0]["node_readiness"]["tick"] -= 1
+        with self.assertRaisesRegex(ValueError, "another position or tick"): verifier.verify_transit(row)
+
+    def test_a_successful_candidate_cannot_be_silently_skipped(self):
+        row = self.later_supported_node_fixture(); transit = row["native_transit"]; step = transit["steps"][1]
+        candidate = step["candidate_search"]["candidates"][0]
+        candidate["motion"] = motion_fixture(transit["player"], transit["body"], step["from"], candidate["coarse_node"])
+        candidate["reason"] = "none"
+        with self.assertRaisesRegex(ValueError, "successful candidate was silently skipped"): verifier.verify_transit(row)
+
+    def test_a_bounded_original_candidate_cannot_claim_to_be_outside_the_leg(self):
+        row = self.later_supported_node_fixture(); candidate = row["native_transit"]["steps"][1]["candidate_search"]["candidates"][0]
+        candidate.pop("motion"); candidate.pop("node_readiness"); candidate["reason"] = "native_path_outside_original_leg"
+        with self.assertRaisesRegex(ValueError, "falsely rejected a bounded original leg"): verifier.verify_transit(row)
+
+    def adjacent_support_fixture(self):
+        row = deepcopy(self.primary); transit = row["native_transit"]; first, second = transit["steps"][:2]
+        first["to"] = [4.95, 97, 2.5]; first["coarse_node"] = list(first["to"])
+        first.update(floor="minecraft:air", native_sturdy_floor=False)
+        first["motion"] = motion_fixture(transit["player"], transit["body"], first["from"], first["to"])
+        first["motion"]["original_sturdy_floor"] = False
+        for key in ("player", "body"):
+            first["motion"][key]["support"].update(block_position=[5, 96, 2], collision_shape=[[5, 96, 2, 6, 97, 3]])
+        second["from"] = list(first["to"])
+        second["motion"] = motion_fixture(transit["player"], transit["body"], second["from"], second["to"])
+        for step in (first, second): step["candidate_search"] = candidate_fixture(step)
+        transit["paths"][0]["nodes"][1] = list(first["to"])
+        transit["corridor_checks"][0].update(position=list(first["to"]), player=list(first["to"]), body=list(first["to"]))
+        return row
+
+    def test_actual_adjacent_support_can_intersect_the_body_while_the_center_floor_is_air(self):
+        row = self.adjacent_support_fixture()
+        self.assertEqual("minecraft:air", row["native_transit"]["steps"][0]["floor"])
+        verifier.verify_transit(row)
+
+    def test_neighbor_support_outside_the_actual_body_slab_cannot_authorize_floating(self):
+        row = self.adjacent_support_fixture()
+        row["native_transit"]["steps"][0]["motion"]["body"]["support"]["collision_shape"][0][0] = 5.3
+        with self.assertRaisesRegex(ValueError, "does not intersect the exact feet slab"): verifier.verify_transit(row)
 
     def test_collision_observation_cannot_use_a_different_native_body(self):
         self.reject(lambda rows: rows["settings"]["native_transit"]["steps"][0]["motion"]["body"].update(id=self.primary["body"]))

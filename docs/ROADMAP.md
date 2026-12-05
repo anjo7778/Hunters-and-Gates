@@ -1466,6 +1466,13 @@ removing workshop retail buttons that the purchase owner rejects. This does
 not commission new buildings or complete autonomous production and city
 acceptance.
 
+The [paid terminal services continuation](modern-city-overhaul/PAID_TERMINAL_SERVICES.md)
+restores rental offers after an existing lease expires, while preserving active
+tenants and the original property transaction. It also exposes existing freight
+fare caps, parcel collection directions and valid cancellation actions through
+the terminal. Native carrier movement and combined acceptance remain separate
+requirements.
+
 Civilian society must exist independently of Hunter society. Provide apartments,
 houses, hotels, employment, shops, restaurants, supermarkets, schools,
 universities, gyms, cinemas, parks, clinics, hospitals, government services and

@@ -3,6 +3,7 @@ package com.huntersandgates.client.settings;
 import com.huntersandgates.HuntersGates;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.society.network.SocietyNetwork;
+import com.huntersandgates.society.network.SocietyDirectory.Section;
 import com.huntersandgates.society.network.SocietyView.Page;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.List;
@@ -20,8 +21,11 @@ public final class SocietyClient {
     private SocietyClient() {}
     public static void open(Screen parent) { open(parent, Page.OVERVIEW); }
     public static void open(Screen parent, Page page) {
+        open(parent,page,Section.ALL);
+    }
+    public static void open(Screen parent, Page page, Section section) {
         bindReplies();
-        Minecraft.getInstance().setScreen(new SocietyScreen(parent,page));
+        Minecraft.getInstance().setScreen(new SocietyScreen(parent,page,section));
     }
     public static void openAtFacility(Screen parent,String facility,String title,Page page,List<Page> pages) {
         bindReplies();

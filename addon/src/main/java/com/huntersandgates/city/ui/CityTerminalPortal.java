@@ -84,6 +84,9 @@ public final class CityTerminalPortal {
             case "vehicle_guest" -> vehicleGuest(player,r);
             case "vehicle_repair" -> TransportService.repairVehicle(player,UUID.fromString(r.target())).message();
             case "shop_buy" -> CityLifeService.buyGoods(player,f.id(),r.target(),Integer.parseInt(r.value())).message();
+            case "equipment_buy" -> f.kind()==FacilityKind.WORKSHOP
+                    ?CityEquipmentCounter.purchase(player,UUID.fromString(r.target()),Integer.parseInt(r.value())).message()
+                    :"Use the staffed workshop counter for equipment purchases.";
             case "press_buy" -> com.huntersandgates.society.commerce.CityPressService.buy(player,f.id(),UUID.fromString(r.target())).message();
             case "medical_care" -> CityLifeService.medicalCare(player,f.id()).message();
             case "navigate" -> CityNavigationService.start(player,f.id(),r.target());
@@ -327,7 +330,9 @@ public final class CityTerminalPortal {
     private static List<Row> services(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
         List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
-        for(var offer:CityLifeService.shopOffers(player.server,f.id()))rows.add(new Row(offer.label(),List.of(offer.price()+" gold · "+offer.available()+" in stock"),offer.available()>0?List.of(new Action("Buy one","shop_buy",offer.id(),"1")):List.of()));
+        if(f.kind()==FacilityKind.WORKSHOP)rows.addAll(CityEquipmentTerminalRows.rows(CityEquipmentCounter.open(player,f.id())));
+        if(Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT).contains(f.kind()))
+            for(var offer:CityLifeService.shopOffers(player.server,f.id()))rows.add(new Row(offer.label(),List.of(offer.price()+" gold · "+offer.available()+" in stock"),offer.available()>0?List.of(new Action("Buy one","shop_buy",offer.id(),"1")):List.of()));
         if(f.kind()==FacilityKind.SHOP)for(var print:com.huntersandgates.society.commerce.CityPressService.offers(player,f.id()))
             rows.add(new Row(print.title(),List.of(print.price()+" gold · one original consigned print","Historical collectible; no power or membership bonus"),
                     List.of(new Action("Buy print","press_buy",print.id().toString(),""))));

@@ -10,7 +10,7 @@ import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.solocraft.entity.HunterEntity;
 
-/** Bounded, read-only evidence for the original paid Tanker mace case.
+/** Bounded, read-only evidence for the original paid Tanker mace and X-grade axe cases.
  * No wallet, payment, profile, body, service state, native clock or assertion
  * is changed here. Native systems continue to run during the original bound. */
 final class NativeWeaponFundsObservation {
@@ -39,7 +39,8 @@ final class NativeWeaponFundsObservation {
         this.profile = profile;
         this.item = item;
         this.role = role;
-        this.enabled = item.equals("argentite_mace") && role.equals("Tanker");
+        this.enabled = role.equals("Tanker")
+                && (item.equals("argentite_mace") || item.equals("primordium_worldsplitter"));
         this.selected = fixture.state;
     }
 

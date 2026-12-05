@@ -2,13 +2,26 @@ name: Modern world acceptance
 
 on:
   workflow_call:
+    inputs:
+      journeys_only:
+        description: 'Focused full-journey diagnostic; default keeps every acceptance job.'
+        type: boolean
+        required: false
+        default: false
   workflow_dispatch:
+    inputs:
+      journeys_only:
+        description: 'Run only the unchanged complete travel gate (not full Phase 4 acceptance).'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   native-modern:
+    if: ${{ !inputs.journeys_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -146,6 +159,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Prepare verified complete runtime
         run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile and resolve the exact journey runtime before its native process budget
+        working-directory: addon
+        timeout-minutes: 8
+        run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :classes :clientTestClasses :prepareModernClientSmokeRun :wukongProvider:jar
       - name: Exercise actual modern creation, paid journeys and same-world save/reopen
         working-directory: addon
         run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke
@@ -163,6 +180,7 @@ jobs:
           retention-days: 14
 
   rendered-coastal-ferry:
+    if: ${{ !inputs.journeys_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -202,6 +220,7 @@ jobs:
           retention-days: 14
 
   independent-modern-orders:
+    if: ${{ !inputs.journeys_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "root_scalar_only_npc_compile_correction",
+  "parent": "7c0a346224596cc393c461975fdf9851b160afb0",
+  "source": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+  "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+  "review": {
+    "blob": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+    "only_six_scalar_identifier_replacements": true,
+    "tree_check": {
+      "base": 5776,
+      "total": 5776,
+      "delta": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "prior": "6b3d28157d9fdfa2332980cd47e52e927c99d886",
+          "sha": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+          "mode": "100644",
+          "type": "blob"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "normal_fixture_blob": "af268e06088a9be5c582ed9eda4316647f378a2f",
+  "normal_fixture_metadata_operations": [
+    {
+      "label": "New route and older altar-navigation labels use the verified checkout source",
+      "before": "System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\")",
+      "after": "System.getenv().getOrDefault(\"EXACT_SOURCE\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"))",
+      "count": 2
+    },
+    {
+      "label": "Companion-restoration label uses the verified checkout source",
+      "before": "System.getenv(\"GITHUB_SHA\")==null?\"local\":System.getenv(\"GITHUB_SHA\")",
+      "after": "System.getenv().getOrDefault(\"EXACT_SOURCE\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"))",
+      "count": 1
+    }
+  ],
+  "limits": "Static text and tree review only. The preceding compile failure and fresh hosted qualification remain distinct."
+}

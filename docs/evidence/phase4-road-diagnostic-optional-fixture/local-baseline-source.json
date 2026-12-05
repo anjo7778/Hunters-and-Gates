@@ -1,0 +1,10 @@
+{
+  "local_source_commit": "12a5603fd99af7b52c559c2fe3a8708bedfcfd10",
+  "source_tree": "0b9489ad6fc1ed512626e9ddf9047eb37d6e5117",
+  "published_equal_tree_commit": "0b3eb68bc65d9c443d2d0dd9a432ff423516a4c6",
+  "published_branch": "proposal/phase4-native-rail-wait-20261202",
+  "started_at": "2026-12-02T16:50:19.727130+00:00",
+  "scope": "Complete local modern native gate and runtime profile transitions only; no rendered boarding policy execution or release acceptance.",
+  "original_worlds_absent": true,
+  "workflow_sha256": "d1bb28f356e3301fbf7befc9b7a51fec4838eb99bfe4fd729a762479d2503a51"
+}

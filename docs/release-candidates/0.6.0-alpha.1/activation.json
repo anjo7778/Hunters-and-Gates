@@ -2,20 +2,20 @@
   "schema": 1,
   "status": "inactive_draft_awaiting_exact_addon_release_and_final_acceptance",
   "version": "0.6.0-alpha.1",
-  "definition_base_commit": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
+  "definition_base_commit": "f9ada79fcfc17cae5a07e59608450c6aba79eae2",
   "live_definition_unchanged": {
-    "manifest.json": "1f86c574bba07152a9eda5b335d28fe4bedb067676292d1157db4716e63a2820",
-    "pack.lock.json": "e9b562231c2ea1a9f47cf3f4e244ad0ca9662441f5e71723b794c9691d383f14"
+    "manifest.json": "5fed515f00c0c4cde98803705ff477eb7924a77929386059a541de4efb103762",
+    "pack.lock.json": "1a968f1573b91b91daef401a26697d1e9ec35b94bc12762129acf7c4c38c2f26"
   },
   "template_first_party_pending_fields": [
     "first_party[0].size",
     "first_party[0].sha256"
   ],
   "planned_artifacts": {
-    "curseforge": 9,
+    "curseforge": 12,
     "external_runtime": 2,
     "first_party": 1,
-    "total": 12
+    "total": 15
   },
   "provenance": {
     "dependency_lock_sha256": "66ea0d707ac34550aa61af7342d27414627611a4a4d1d895db77d77b721861af",
@@ -121,10 +121,11 @@
     "Final acceptance review before merging live activation pins"
   ],
   "integration_baseline": {
-    "source_commit": "0ee7d04ae382e763f98d4ac86c9cdd319c1bb141",
-    "active_version": "0.5.0-alpha.5",
-    "source_addon_version": "0.5.0-alpha.5",
+    "source_commit": "f9ada79fcfc17cae5a07e59608450c6aba79eae2",
+    "active_version": "0.5.0-alpha.6",
+    "source_addon_version": "0.5.0-alpha.7",
     "combined_candidate_version": "0.6.0-alpha.1",
-    "reason": "Preserve the published and activated Phase 5 alpha.5 release, including its interface and monster-society changes, while completing Phase 4. The final combined source must pass their current acceptance gates too."
+    "reason": "Preserve the published and activated Phase 5 alpha.5 release, including its interface and monster-society changes, while completing Phase 4. The final combined source must pass their current acceptance gates too.",
+    "note": "Current main preserves its published alpha.6 pack; Phase4 source advances to0.6.0-alpha.1 with complete accepted Hunter Interface source."
   }
 }

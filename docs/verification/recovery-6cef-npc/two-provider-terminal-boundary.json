@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "kind": "focused-original-source-terminal-boundary",
+  "source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+  "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+  "run": 47374094694,
+  "attempt": 1,
+  "counts": {
+    "success": 0,
+    "failure": 2,
+    "cancelled": 0,
+    "queued": 0,
+    "running": 0
+  },
+  "jobs": [
+    {
+      "id": 145184462982,
+      "name": "npc-aegis-original (windows-latest)",
+      "head_sha": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-04T16:35:37Z",
+      "completed_at": "2026-12-04T16:41:35Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T16:35:37Z",
+          "completed_at": "2026-12-04T16:35:39Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T16:35:39Z",
+          "completed_at": "2026-12-04T16:35:50Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T16:35:50Z",
+          "completed_at": "2026-12-04T16:35:50Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T16:35:50Z",
+          "completed_at": "2026-12-04T16:35:50Z"
+        },
+        {
+          "name": "Require the exact pushed source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T16:35:50Z",
+          "completed_at": "2026-12-04T16:35:54Z"
+        },
+        {
+          "name": "Verify strict NPC evidence schema regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T16:35:54Z",
+          "completed_at": "2026-12-04T16:35:58Z"
+        },
+        {
+          "name": "Verify bounded supported ground-route evidence regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T16:35:58Z",
+          "completed_at": "2026-12-04T16:35:59Z"
+        },
+        {
+          "name": "Verify bounded original entrant-approach evidence regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T16:35:59Z",
+          "completed_at": "2026-12-04T16:35:59Z"
+        },
+        {
+          "name": "Verify bounded original entrant-detour evidence regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T16:35:59Z",
+          "completed_at": "2026-12-04T16:36:00Z"
+        },
+        {
+          "name": "Verify actual native entrant-cadence evidence controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T16:36:00Z",
+          "completed_at": "2026-12-04T16:36:00Z"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T16:36:00Z",
+          "completed_at": "2026-12-04T16:36:16Z"
+        },
+        {
+          "name": "Run only the original fresh-world NPC acquisition",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 12,
+          "started_at": "2026-12-04T16:36:16Z",
+          "completed_at": "2026-12-04T16:41:24Z"
+        },
+        {
+          "name": "Require the original single NPC acquisition and custody receipts",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 13,
+          "started_at": "2026-12-04T16:41:24Z",
+          "completed_at": "2026-12-04T16:41:25Z"
+        },
+        {
+          "name": "Require original-world supported ground-route evidence",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 14,
+          "started_at": "2026-12-04T16:41:25Z",
+          "completed_at": "2026-12-04T16:41:25Z"
+        },
+        {
+          "name": "Require original-world entrant approach diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-04T16:41:25Z",
+          "completed_at": "2026-12-04T16:41:25Z"
+        },
+        {
+          "name": "Require original-world supported entrant-detour evidence",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 16,
+          "started_at": "2026-12-04T16:41:25Z",
+          "completed_at": "2026-12-04T16:41:25Z"
+        },
+        {
+          "name": "Require bounded original target health and native damage observations",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 17,
+          "started_at": "2026-12-04T16:41:25Z",
+          "completed_at": "2026-12-04T16:41:25Z"
+        },
+        {
+          "name": "Require and retain exact original companion restoration observations",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 18,
+          "started_at": "2026-12-04T16:41:25Z",
+          "completed_at": "2026-12-04T16:41:25Z"
+        },
+        {
+          "name": "Require and retain original native spawn provenance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-04T16:41:25Z",
+          "completed_at": "2026-12-04T16:41:25Z"
+        },
+        {
+          "name": "Require and retain bounded original entrant combat observations",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 20,
+          "started_at": "2026-12-04T16:41:25Z",
+          "completed_at": "2026-12-04T16:41:25Z"
+        },
+        {
+          "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T16:41:25Z",
+          "completed_at": "2026-12-04T16:41:26Z"
+        },
+        {
+          "name": "Retain exact source, compiled bytes, cached pins and guarded upstream identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T16:41:26Z",
+          "completed_at": "2026-12-04T16:41:29Z"
+        },
+        {
+          "name": "Upload bounded NPC diagnostic evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T16:41:29Z",
+          "completed_at": "2026-12-04T16:41:31Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44,
+          "started_at": "2026-12-04T16:41:31Z",
+          "completed_at": "2026-12-04T16:41:31Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-12-04T16:41:31Z",
+          "completed_at": "2026-12-04T16:41:31Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-04T16:41:31Z",
+          "completed_at": "2026-12-04T16:41:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47,
+          "started_at": "2026-12-04T16:41:33Z",
+          "completed_at": "2026-12-04T16:41:33Z"
+        }
+      ]
+    },
+    {
+      "id": 145184463411,
+      "name": "npc-aegis-original (ubuntu-latest)",
+      "head_sha": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-04T16:58:18Z",
+      "completed_at": "2026-12-04T17:02:54Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T16:58:19Z",
+          "completed_at": "2026-12-04T16:58:21Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T16:58:21Z",
+          "completed_at": "2026-12-04T16:58:26Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T16:58:26Z",
+          "completed_at": "2026-12-04T16:58:26Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T16:58:26Z",
+          "completed_at": "2026-12-04T16:58:27Z"
+        },
+        {
+          "name": "Require the exact pushed source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T16:58:27Z",
+          "completed_at": "2026-12-04T16:58:27Z"
+        },
+        {
+          "name": "Verify strict NPC evidence schema regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T16:58:27Z",
+          "completed_at": "2026-12-04T16:58:27Z"
+        },
+        {
+          "name": "Verify bounded supported ground-route evidence regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T16:58:27Z",
+          "completed_at": "2026-12-04T16:58:27Z"
+        },
+        {
+          "name": "Verify bounded original entrant-approach evidence regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T16:58:27Z",
+          "completed_at": "2026-12-04T16:58:27Z"
+        },
+        {
+          "name": "Verify bounded original entrant-detour evidence regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T16:58:27Z",
+          "completed_at": "2026-12-04T16:58:27Z"
+        },
+        {
+          "name": "Verify actual native entrant-cadence evidence controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T16:58:27Z",
+          "completed_at": "2026-12-04T16:58:27Z"
+        },
+        {
+          "name": "Prepare verified native dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T16:58:27Z",
+          "completed_at": "2026-12-04T16:58:36Z"
+        },
+        {
+          "name": "Run only the original fresh-world NPC acquisition",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 12,
+          "started_at": "2026-12-04T16:58:36Z",
+          "completed_at": "2026-12-04T17:02:45Z"
+        },
+        {
+          "name": "Require the original single NPC acquisition and custody receipts",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 13,
+          "started_at": "2026-12-04T17:02:45Z",
+          "completed_at": "2026-12-04T17:02:45Z"
+        },
+        {
+          "name": "Require original-world supported ground-route evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-04T17:02:45Z",
+          "completed_at": "2026-12-04T17:02:45Z"
+        },
+        {
+          "name": "Require original-world entrant approach diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-04T17:02:45Z",
+          "completed_at": "2026-12-04T17:02:45Z"
+        },
+        {
+          "name": "Require original-world supported entrant-detour evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-04T17:02:45Z",
+          "completed_at": "2026-12-04T17:02:45Z"
+        },
+        {
+          "name": "Require bounded original target health and native damage observations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-04T17:02:45Z",
+          "completed_at": "2026-12-04T17:02:45Z"
+        },
+        {
+          "name": "Require and retain exact original companion restoration observations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-04T17:02:45Z",
+          "completed_at": "2026-12-04T17:02:45Z"
+        },
+        {
+          "name": "Require and retain original native spawn provenance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-04T17:02:45Z",
+          "completed_at": "2026-12-04T17:02:45Z"
+        },
+        {
+          "name": "Require and retain bounded original entrant combat observations",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T17:02:45Z",
+          "completed_at": "2026-12-04T17:02:46Z"
+        },
+        {
+          "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T17:02:46Z",
+          "completed_at": "2026-12-04T17:02:46Z"
+        },
+        {
+          "name": "Retain exact source, compiled bytes, cached pins and guarded upstream identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T17:02:46Z",
+          "completed_at": "2026-12-04T17:02:47Z"
+        },
+        {
+          "name": "Upload bounded NPC diagnostic evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T17:02:47Z",
+          "completed_at": "2026-12-04T17:02:49Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44,
+          "started_at": "2026-12-04T17:02:49Z",
+          "completed_at": "2026-12-04T17:02:49Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 45,
+          "started_at": "2026-12-04T17:02:49Z",
+          "completed_at": "2026-12-04T17:02:49Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-04T17:02:49Z",
+          "completed_at": "2026-12-04T17:02:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47,
+          "started_at": "2026-12-04T17:02:49Z",
+          "completed_at": "2026-12-04T17:02:49Z"
+        }
+      ]
+    }
+  ],
+  "windows_record": {
+    "git_blob": "a5e046b4fe9a95335ef990f7f27385a4ab6bd391",
+    "utf8_bytes": 112189,
+    "sha256": "454ed10182055d7949156f325a32c91470c193d520a85b6d5520e91b34f768ca"
+  },
+  "ubuntu_record": {
+    "git_blob": "674d9509b64923f85027ed47a14be990aad2810a",
+    "utf8_bytes": 327798,
+    "sha256": "583dc0e9d1916e0694f2ed1894af5f32fb826b951a16a018e02e6ebe8b7e896a"
+  },
+  "native_retries": 0,
+  "acceptance": false,
+  "source_frozen": true
+}

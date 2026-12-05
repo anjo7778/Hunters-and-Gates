@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "status": "review_only_not_executed",
+  "scope": "Authenticate the existing failed 6cef Ubuntu archive and expose its full bounded original entrant and spawn receipts. No native rerun, new gameplay, custody-success regeneration, compiled-class byte replay or full-source acceptance.",
+  "base_source": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+  "base_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+  "proposed_tree": "e39c716440cb982d8b296b6b9d4f225741d78845",
+  "proposed_branch": "diagnostic/food-credits-npc-cadence-artifact-audit-20261204",
+  "path": ".github/workflows/food-credits-npc-cadence-artifact-audit.yml",
+  "workflow": {
+    "git_blob": "0da4f7ab297f401ec2ddc74efb93a93c10c06bbd",
+    "bytes": 33063,
+    "sha256": "72fe87a02884d777d342bb84ba28995f2d39306443e3d7b4661960d564bd7709"
+  },
+  "python": {
+    "git_blob": "da93444d0b4b7581124f9435204f0c976e6b86cb",
+    "bytes": 29664,
+    "sha256": "985ec31329a7c46550a509adfadb806988ac704a53a651827341eff1f488f2b1"
+  },
+  "diff": {
+    "git_blob": "c2dadfb9c35f28962f82eb78eed182be7f9b8cc9",
+    "bytes": 5693,
+    "sha256": "5c8f1967d598f273eaf66ec641a3789528011d99889aaa88ec16198a3c47c2b5",
+    "added": 21,
+    "removed": 18
+  },
+  "semantic_operations_blob": "26870a092e3ce9a0f89669b55a957d93edbac69c",
+  "template": {
+    "commit": "5ffdf87f6734a476500bc1c95812f0ba360237b1",
+    "tree": "59f488db1c4945b4104307047665bba4255f7123",
+    "workflow_blob": "2c0695b36649248496ed93765b107acc7366e71b",
+    "program_blob": "0d86391ad40f26894ea766f5ffa969d5177cabed",
+    "program_reverses_byte_exact": true,
+    "workflow_normalizes_exact": true
+  },
+  "original_binding": {
+    "run": 47374094694,
+    "attempt": 1,
+    "job": 145184463411,
+    "target_os": "ubuntu-latest",
+    "artifact": {
+      "id": 15864044726,
+      "size": 664636,
+      "sha256": "9febea1104fe47af278418d9b2e2741a3d6f753db1c669f349dfeff56e4441e9"
+    },
+    "native": "failure",
+    "strict_custody": "failure",
+    "official_metadata_and_original_upload_match": true
+  },
+  "source_replay": {
+    "Require and retain original native spawn provenance": {
+      "git_blob": "e234d48524eaf573589978b693a6fb66f4c203ce",
+      "bytes": 5225,
+      "sha256": "8a9668f9d7a735bc1b61c9e5af549e9698e651fbb64c53c0142299261639bb0b"
+    },
+    "Require and retain bounded original entrant combat observations": {
+      "git_blob": "8b6d3e7264ae90c2294f873b09b86e6f2c2f4397",
+      "bytes": 9380,
+      "sha256": "f70727933ec14dedf4c740e6c1fb63edb2b74cd9b64cd69c315c58d8407c1c45"
+    }
+  },
+  "executed_import_pin": {
+    "path": "tools/verify_npc_entrant_cadence.py",
+    "blob": "c0ea149caf6eef0b269036a6e5102d95c5ab2a37"
+  },
+  "source_inventory_changes": [
+    "tools/verify_npc_entrant_detour.py",
+    "tests/test_npc_entrant_detour.py",
+    "tools/verify_npc_entrant_cadence.py",
+    "tests/test_npc_entrant_cadence.py"
+  ],
+  "bounds": {
+    "job_minutes": 8,
+    "zip_entries": 128,
+    "zip_download_bytes": 33554432,
+    "expanded_bytes": 67108864,
+    "summary_bytes": 32768,
+    "full_spawn_json_bytes": 65536,
+    "full_entrant_json_bytes": 32768
+  },
+  "exposed_original_fields": "Entire retained entrant/spawn objects, including wait_counts, first/last ineligible target guards, actual attack tick/charge aggregates, initial/final player, retained attack rows, spawn health/overflow/errors and actual ancestry; omissions are not reconstructed.",
+  "already_authenticated_core_drop_evidence": {
+    "record_blob": "674d9509b64923f85027ed47a14be990aad2810a",
+    "original_log_blob": "e06f263a3befd0f685e799343b1b43dcee242946",
+    "original_log_sha256": "0927c652d42381fbb5d91d39744a12fedd8ff55ac654ec6e9afd5bf8ec1c929d",
+    "scope": "Actual core/drop/target observations were separately authenticated from the original log. This audit does not replace or re-execute them."
+  },
+  "security_preservation": [
+    "Read-only actions/contents permissions; checkout exact original source with credentials not persisted.",
+    "Same bounded official metadata and ZIP digest authentication before extraction.",
+    "Same signed-redirect allowlist and no authorization forwarding.",
+    "Same canonical path, symlink, encryption, archive-entry and expanded-byte restrictions.",
+    "Only exact pinned original-source Python observer steps execute; artifact code never executes.",
+    "Same source/native inventory rehash, original upstream/pin-record checks, and absent-class-byte limitation.",
+    "Original native and custody failures must remain failure; no success regenerated."
+  ],
+  "tree_proof": {
+    "base_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "proposed_tree": "e39c716440cb982d8b296b6b9d4f225741d78845",
+    "base_non_tree": 5780,
+    "proposed_non_tree": 5781,
+    "unchanged": 5780,
+    "differences": [
+      {
+        "path": ".github/workflows/food-credits-npc-cadence-artifact-audit.yml",
+        "base": null,
+        "proposed": {
+          "path": ".github/workflows/food-credits-npc-cadence-artifact-audit.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0da4f7ab297f401ec2ddc74efb93a93c10c06bbd",
+          "size": 33063,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/0da4f7ab297f401ec2ddc74efb93a93c10c06bbd"
+        }
+      }
+    ]
+  },
+  "validation": {
+    "json_roundtrip": true,
+    "static_review": true,
+    "python_compile_or_runtime": false,
+    "reason": "Executor unavailable. Reversible exact-source rebind; hosted Python verification required."
+  }
+}

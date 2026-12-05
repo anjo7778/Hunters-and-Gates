@@ -31,18 +31,18 @@ class CuriosContractTests(unittest.TestCase):
         self.assertEqual(lock["minecraft"],"1.21.1")
         self.assertEqual(lock["neoforge"],"21.1.259")
         development=json.loads((root/"addon/dependencies.lock.json").read_text())
-        mods=[m for m in development["mods"] if m["projectID"]==309927]
+        mods=[m for m in development["mods"] if m.get("projectID")==309927]
         self.assertEqual(len(mods),1)
         self.assertEqual(mods[0],{"name":"Curios API","projectID":309927,"fileID":6529130,"filename":"curios-neoforge-9.5.1+1.21.1.jar","url":"https://edge.forgecdn.net/files/6529/130/curios-neoforge-9.5.1%2B1.21.1.jar","sha256":"a45df2125c26219974aba7507ffc9afe7b83acc941a386af3faacb1cc0056fde","size":410690,"side":"both","source":"https://www.curseforge.com/minecraft/mc-mods/curios/files/6529130"})
-        active=[m for m in lock["mods"] if m["projectID"]==309927]
+        active=[m for m in lock["mods"] if m.get("projectID")==309927]
         source_version=next(line.split("=",1)[1] for line in
             (root/"addon/gradle.properties").read_text().splitlines()
             if line.startswith("mod_version="))
-        # The source PR preserves the published alpha.7 pack. Once this Phase 6
+        # The source PR preserves the currently published pack. Once this Phase 6
         # addon is activated, the exact verified Curios pin is required with it.
         if any(item["version"]==source_version for item in lock.get("first_party",[])):
             self.assertEqual(active,mods)
         elif active:
             self.assertEqual(active,mods)
-        self.assertEqual([m for m in manifest["files"] if m["projectID"]==309927],
+        self.assertEqual([m for m in manifest["files"] if m.get("projectID")==309927],
             [{"projectID":309927,"fileID":6529130,"required":True}] if active else [])

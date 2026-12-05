@@ -296,22 +296,22 @@ public final class TournamentService {
     }
     private static Result fund(ServerPlayer player, TournamentState state, UUID id, long amount) {
         if (state.revision() == Long.MAX_VALUE) return no("The tournament record revision is exhausted; native funds were not moved.");
-        if (!state.canFund(id, player.getUUID(), amount)) return no("Only one sponsor may fund an open official event, up to " + TournamentState.MAX_PRIZE + " gold. Training has no prize pool.");
-        if (TournamentSocietyBridge.balance(player) < amount || !TournamentSocietyBridge.spend(player, amount)) return no("Your native wallet cannot fund that prize.");
+        if (!state.canFund(id, player.getUUID(), amount)) return no("Only one sponsor may fund an open official event, up to " + TournamentState.MAX_PRIZE + " Credits. Training has no prize pool.");
+        if (TournamentSocietyBridge.balance(player) < amount || !TournamentSocietyBridge.spend(player, amount)) return no("Your Credits account cannot fund that prize.");
         if (!state.fund(id, player.getUUID(), amount)) {
             if (!TournamentSocietyBridge.credit(player, amount)) throw new IllegalStateException("Native escrow refund failed.");
             return no("The event changed before funding was applied.");
         }
-        return ok(amount + " existing native gold placed in tournament prize escrow. Cancelled or unplayed events are refundable.");
+        return ok(amount + " existing Credits placed in tournament prize escrow. Cancelled or unplayed events are refundable.");
     }
     private static Result claim(ServerPlayer player, TournamentState state, UUID id) {
         if (state.revision() == Long.MAX_VALUE) return no("The tournament record revision is exhausted; escrow is preserved.");
         long prize = state.prizeEntitlement(id, player.getUUID()), refund = state.refundEntitlement(id, player.getUUID());
         long amount = Math.max(prize, refund); if (amount == 0) return no("There is no unclaimed funded prize or refund for you in this event.");
-        if (!TournamentSocietyBridge.credit(player, amount)) return no("Your native wallet cannot receive this payment yet; escrow is retained.");
+        if (!TournamentSocietyBridge.credit(player, amount)) return no("Your Credits account cannot receive this payment yet; escrow is retained.");
         long claimed = prize > 0 ? state.claimPrize(id, player.getUUID()) : state.claimRefund(id, player.getUUID());
         if (claimed != amount) throw new IllegalStateException("Tournament entitlement changed during a native payment.");
-        return ok("Received " + amount + " gold from the event's existing escrow. This entitlement is now settled.");
+        return ok("Received " + amount + " Credits from the event's existing escrow. This entitlement is now settled.");
     }
     private static boolean near(Entity actor, Arena arena, double range) {
         return actor != null && actor.level().dimension().location().toString().equals(arena.dimension())
@@ -761,7 +761,7 @@ public final class TournamentService {
                 if (event.entrant(player.getUUID()) == null) actions.add(button("enter", "Enter", "Register for this event with your verified identity and equipment."));
                 else actions.add(button("withdraw", "Withdraw", "Withdraw before the bracket starts."));
                 if (CountryServer.canEdit(player)) actions.add(button("start", "Start bracket", "Start when all entrants are present and the ring is clear."));
-                if (event.rules().official()) actions.add(button("fund", "Fund prize", "Enter an amount of existing native gold to escrow."));
+                if (event.rules().official()) actions.add(button("fund", "Fund prize", "Enter an amount of existing Credits to escrow."));
             }
             if (event.active()) actions.add(button("spectate", "Spectate", "Visit the venue, then join its protected gallery."));
             else if (state.prizeEntitlement(event.id(), player.getUUID()) > 0 || state.refundEntitlement(event.id(), player.getUUID()) > 0)
@@ -769,7 +769,7 @@ public final class TournamentService {
             rows.section(Section.EVENTS);
             rows.add(new SocietyView.Row(event.id().toString(), event.name(), List.of(title(event.status().name()) + " · " + title(event.rules().division().name()) + " · ceiling " + event.rules().cap(),
                     "Entrants " + event.entrants().size() + "/" + event.rules().capacity() + " · " + title(event.rules().format().name()) + " · country " + event.rules().country(),
-                    "Prize escrow: " + event.prizePool() + " gold · season " + (event.season() + 1),
+                    "Prize escrow: " + event.prizePool() + " Credits · season " + (event.season() + 1),
                     "Venue " + event.arena().x() + ", " + event.arena().y() + ", " + event.arena().z(),
                     event.champion() == null ? "No champion declared." : "Champion: " + publicName(player.server, event, event.champion())), actions).withCard(bracketView(player.server,event)));
             rows.section(Section.ORGANIZER);

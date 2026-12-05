@@ -5,6 +5,7 @@ import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -258,7 +259,7 @@ public final class VehicleRecoveryService {
         }
         SocietyServices.changed(level.getServer());
         if (RoadTrafficServer.retireForRecovery(level, vehicle.id()) && job.incident() != null) state.clearIncidentClosures(job.incident());
-        return new TransportService.TripResult(true, "Recovery accepted for " + job.paid() + " gold. Vehicle, installed parts and cargo remain together until collection at "
+        return new TransportService.TripResult(true, "Recovery accepted for " + job.paid() + " " + WorldCredits.unitLabel(level.getServer()) + ". Vehicle, installed parts and cargo remain together until collection at "
                 + prepared.destination().address() + ".", vehicle.id());
     }
 

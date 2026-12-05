@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "status": "partial_acceptance_native_fixture_failure",
+  "source_commit": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+  "source_tree": "70299c7f4c18653f1e0d38f1f034348f7f173d42",
+  "push_workflow_run": 46929313473,
+  "pr_workflow_run": 46932755847,
+  "pr_checkout": "060c622b7a264152aaa4f91997c744b046b3a0f9",
+  "pr_tree": "70299c7f4c18653f1e0d38f1f034348f7f173d42",
+  "scope": "Independent audit of the original e5c core/native and modern-generation lanes. This does not accept the failed native lane, normal passenger journeys, the combined corrected source, release, or pack activation. The separate fixture correction keeps its own actual-source evidence.",
+  "core": {
+    "java_unit": {
+      "tests": 385,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "core_native": {
+      "tests": 486,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "core_without_society": {
+      "tests": 310,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python_tests": 320,
+    "licensed_asset_records": 45,
+    "artifact_id": 15631713769,
+    "job_id": 143633088464,
+    "status": "passed"
+  },
+  "native_push": {
+    "job_id": 143633088906,
+    "full_native": {
+      "tests": 574,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": []
+    },
+    "without_society": {
+      "tests": 384,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": [
+        "actualroaddiagnosticretainsloadedobstaclewithoutloadingabsenttargetchunk"
+      ]
+    },
+    "status": "failed",
+    "retained_originals": "../phase4-road-diagnostic-optional-fixture/",
+    "city_only_isolation_holders": 71,
+    "full_profile_restoration": "skipped after failed absence; not accepted"
+  },
+  "native_pr": {
+    "source_commit": "060c622b7a264152aaa4f91997c744b046b3a0f9",
+    "source_tree": "70299c7f4c18653f1e0d38f1f034348f7f173d42",
+    "workflow_run": 46932755847,
+    "job_id": 143645946393,
+    "job_conclusion": "failure",
+    "artifact_id": 15635996079,
+    "artifact_name": "huntersgates-modern-native-060c622b7a264152aaa4f91997c744b046b3a0f9",
+    "artifact_sha256": "0d4db0b60cb08ff0e744c8d718712833e405e663304ec7114e3881acf9a8f36d",
+    "artifact_size": 24093,
+    "full_native": {
+      "tests": 574,
+      "unique_test_names": 574,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": []
+    },
+    "without_society": {
+      "tests": 384,
+      "unique_test_names": 384,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": [
+        "actualroaddiagnosticretainsloadedobstaclewithoutloadingabsenttargetchunk"
+      ]
+    },
+    "city_only_isolation_holders": 71,
+    "full_profile_restoration": "skipped after failed absence; not accepted",
+    "scope": "Original native XML and authenticated log excerpt. The complete remote log was inspected but only the explicitly named excerpt is retained here. The original native archive is retained byte-for-byte."
+  },
+  "fixture_review": {
+    "implementation_commit": "24e77a9ee055532c4b1b48898890b272454b14f0",
+    "validated_local_source": "ba68e80faf60a9fb4368423a8d71a97c004ad582",
+    "reviewed_correction": "Exact-signature MethodHandles lookup only; avoids unrelated optional-Society signature enumeration by Class.getDeclaredMethod.",
+    "production_sha256": "b7f3200f257c9d34dd566a13bdffaa7faeb9806e7ae5228c4164d984cd757504",
+    "corrected_fixture_sha256": "22792d0eae2853fc5be046c44a09be08e4a46ddd87c4fe0b10b1ab1c5755e166",
+    "production_byte_identical_across_e5_and_correction": true,
+    "all_19_retained_artifact_hashes_and_uncompressed_hashes_rechecked": true,
+    "complete_corrected_absence": {
+      "tests": 384,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "corrected_full_profile_focused_fixture": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "corrected_full_profile_was_filtered": true,
+    "restored_full_isolation_holders": 91,
+    "evidence": "../phase4-road-diagnostic-optional-fixture/record.json",
+    "acceptance": "Local correction validated; final combined-source hosted gates still required."
+  },
+  "modern_generation": [
+    {
+      "seed": 24,
+      "job_id": 143633089017,
+      "job_conclusion": "success",
+      "artifact_id": 15635220108,
+      "artifact_sha256": "0613e3340350fe6b5bba62fe3432fc284236468a5bf09d2181a4a29ef6f52d45",
+      "compared_chunks": 225,
+      "full_height_blocks_per_world": 22118400,
+      "differences": [],
+      "slowest_full_request_millis": {
+        "forward": 115392.638422,
+        "reverse": 96033.860808
+      },
+      "archive_all_entries_match_extracted": true,
+      "strict_verifier_rerun_exit_code": 0,
+      "creation_pngs_decoded_by_strict_verifier": 2,
+      "lifecycle_scope": "Separate fresh normal-noise saves/processes, opposite cold generation order, complete closed-world lifecycle; all original captures retained in archive."
+    },
+    {
+      "seed": 29,
+      "job_id": 143633089052,
+      "job_conclusion": "success",
+      "artifact_id": 15635355476,
+      "artifact_sha256": "c43740ee229272a8a894c41a06221154fe57ccd1e57a552fd75167b002c01868",
+      "compared_chunks": 238,
+      "full_height_blocks_per_world": 23396352,
+      "differences": [],
+      "slowest_full_request_millis": {
+        "forward": 80489.848433,
+        "reverse": 63468.975217
+      },
+      "archive_all_entries_match_extracted": true,
+      "strict_verifier_rerun_exit_code": 0,
+      "creation_pngs_decoded_by_strict_verifier": 2,
+      "lifecycle_scope": "Separate fresh normal-noise saves/processes, opposite cold generation order, complete closed-world lifecycle; all original captures retained in archive."
+    }
+  ],
+  "generation_verifier": {
+    "path": "tools/compare_modern_generation_order.py",
+    "sha256": "ab57908f3e91be01eda95d94708ba3adddd2677a8a5c9dad5a65c9bbdfa72080",
+    "byte_identical_to_expected_source": true,
+    "expected_source": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50"
+  },
+  "artifacts": {
+    "core/audit.json": {
+      "bytes": 1513,
+      "sha256": "58f888afc58b90c8e88dfc542542fe334535180c80a52a8675a8865819ef83f3"
+    },
+    "core/authenticated-job.log.gz": {
+      "bytes": 65852,
+      "sha256": "b1a73c121f78d74b36e0ba3d1591e771496cb7e8936c3415a602c2ad2fdb8b78",
+      "uncompressed_bytes": 769311,
+      "uncompressed_sha256": "853cbeb6ab54ff0db9d182c8812724b2167e798f08fa169ce62267b2a611bb25"
+    },
+    "core/original.zip": {
+      "bytes": 131241,
+      "sha256": "2bb953a7f50def5133ae3789599c6e17a0c049abc9cd151f5a5594b005e463c3"
+    },
+    "modern-order-24/archive-receipt.json": {
+      "bytes": 255,
+      "sha256": "0acbafb918a7624e3553359ce40b408cc093ab41ca51a8395522b2475d1d301e"
+    },
+    "modern-order-24/authenticated-job.log.gz": {
+      "bytes": 84833,
+      "sha256": "d08b3d57c41eab913f4aa5ce492689243c01b5c54de2f656c87a04e722eb1253",
+      "uncompressed_bytes": 649449,
+      "uncompressed_sha256": "aff1ccd5d84ecff0798b65406c874f3745bb53f7f7ec971e1df43acd8173fa9a"
+    },
+    "modern-order-24/independent-comparison.json": {
+      "bytes": 4519,
+      "sha256": "8c55101857d671fc9b5afb559eae5dec88e56884b9c776ebacb285bfe4c584f4"
+    },
+    "modern-order-24/metadata.json": {
+      "bytes": 3980,
+      "sha256": "743e9d422bd97a109719a70c481a7846bbded31887dc3e0ef2f7a82106ed35b6"
+    },
+    "modern-order-24/original.zip": {
+      "bytes": 182899,
+      "sha256": "0613e3340350fe6b5bba62fe3432fc284236468a5bf09d2181a4a29ef6f52d45"
+    },
+    "modern-order-29/archive-receipt.json": {
+      "bytes": 255,
+      "sha256": "3b0541092e274b285efafaebba30d71a7b4faf87b852d7632131bc9d4a2bb2d1"
+    },
+    "modern-order-29/authenticated-job.log.gz": {
+      "bytes": 87151,
+      "sha256": "52e4a4b24f984eeae28be65781989e8edb8f3f296b5f45c722f341010e1a38e9",
+      "uncompressed_bytes": 682952,
+      "uncompressed_sha256": "e41ea322edf09e33c44ef72745375055395d8645930281336257761459859cd8"
+    },
+    "modern-order-29/independent-comparison.json": {
+      "bytes": 4516,
+      "sha256": "05a262276859d0c776c2649c84988bbc36f0ad174e3093f7ab39d50c78293bc7"
+    },
+    "modern-order-29/metadata.json": {
+      "bytes": 3980,
+      "sha256": "4d1e373ce7516f2f210f1629bcce3110dc8935f46864039b5aaf6a5fe11ba834"
+    },
+    "modern-order-29/original.zip": {
+      "bytes": 192822,
+      "sha256": "c43740ee229272a8a894c41a06221154fe57ccd1e57a552fd75167b002c01868"
+    },
+    "pr-native/audit.json": {
+      "bytes": 1165,
+      "sha256": "fc20dc206b426935564ceed6f8c6ae70baa822ddce6bb315ae1f912fc7d6d44b"
+    },
+    "pr-native/authenticated-job-excerpt.log.gz": {
+      "bytes": 3647,
+      "sha256": "ff044ff1e7d4c60da9bf659ab11241cde5b816749e2391f36d4ef3e782b4f204",
+      "uncompressed_bytes": 14660,
+      "uncompressed_sha256": "09049160973c14755f918498bcbc20318d4b1fba3ddab82d7edc746609c33257"
+    },
+    "pr-native/checkout-commit.json": {
+      "bytes": 2906,
+      "sha256": "9c84169b2171dc2df4d6ab6e9f35ec7eaa24638930f9211e110ec8dbdc7959ab"
+    },
+    "pr-native/original.zip": {
+      "bytes": 24093,
+      "sha256": "0d4db0b60cb08ff0e744c8d718712833e405e663304ec7114e3881acf9a8f36d"
+    }
+  }
+}

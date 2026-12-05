@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "npc_centered_ground_columns_review_component",
+  "status": "review_only_unreferenced_no_execution",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base": {
+    "commit": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "fixture_blob": "8649392c2bfa904eaf32580fb385b7fd478b5adf"
+  },
+  "candidate_tree": "8925c45f3897ab1c3a13e1299cc1021abf395ae5",
+  "paths": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "blob": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+      "bytes": 215748,
+      "sha256": "fcc85472e91e5aa9581c847b88fb3a9f19b764f0c02411af5fbe593f3c69f74c",
+      "change": "Two unique column-enumeration/support-XZ replacements; every other source byte preserved."
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
+      "blob": "06caf975259cb992afe90432df4f5c830b2e01c6",
+      "bytes": 1767,
+      "sha256": "8c9400d50357c3352b6b030d6d037bcf15953363621ac7ace7e2aeea6168540c",
+      "change": "New pure-JDK coordinate proposal helper; no Minecraft/native calls."
+    }
+  ],
+  "patch": {
+    "blob": "b5249eb624fe707679d2cc9eca80fe2f7c013b0b",
+    "bytes": 4335,
+    "sha256": "b3d78f88f234eabd394a56aedc0ccd53fcd14212efa2b3296b40333d8c25ed2d"
+  },
+  "semantic_operations": {
+    "blob": "70aaf1272bdb52ceb767b0da7d377b0b590bb122",
+    "count": 2,
+    "reverse_reproduces_exact_base_blob": "8649392c2bfa904eaf32580fb385b7fd478b5adf"
+  },
+  "full_tree_proof": {
+    "base_files": 5780,
+    "candidate_files": 5781,
+    "changes": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "before": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+        "after": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+        "before_mode": "100644",
+        "after_mode": "100644"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
+        "before": null,
+        "after": "06caf975259cb992afe90432df4f5c830b2e01c6",
+        "before_mode": null,
+        "after_mode": "100644"
+      }
+    ]
+  },
+  "coordinate_policy": {
+    "explicit_change": "Replace integer-offset columns anchored to arbitrary starting fractions with actual nearby block-centered X/Z proposals in both the original altar search and post-boss entrant detour.",
+    "api": "public final NpcGroundColumns; public record Column(double x,double z); public static List<Column> neighbors(double x,double z)",
+    "selection": "floor(x)+0.5 and floor(z)+0.5 with integer offsets -1..1 in deterministic X-then-Z order, restricted by finite representable half-block centers and original horizontal bound.",
+    "maximum_candidate_columns": 9,
+    "lower_horizontal_metres": 0.001001,
+    "lower_bound_reason": "The unchanged original player mover returns without movement below0.001m. The original geometry epsilon1e-6 is added to keep center-alignment proposals clear of that no-motion boundary; adjacent centered proposals remain available.",
+    "upper_horizontal_metres": 1.414214562373095,
+    "geometry_epsilon": 0.000001,
+    "immutable_result": true,
+    "nonfinite_inputs": "Empty immutable list",
+    "unrepresentable_half_block_centers": "Excluded; no rounded integer is presented as a block center.",
+    "current_block_center": "Included only when a finite nonzero alignment is outside the original mover dead zone and within the original horizontal bound.",
+    "movement_or_snapping_in_helper": false
+  },
+  "unchanged": {
+    "stage4_support_range": "at.y-1 to at.y+min(actual maxUpStep,4)",
+    "stage5_support_range": "at.y to at.y",
+    "native_support_enumeration_and_room_readiness": true,
+    "full_body_and_segment_sweeps": true,
+    "original_core_exclusion_and_current_target_authority": true,
+    "actual_player_mover_and_npc_identity_guards": true,
+    "original_attack_charge_target_damage_and_pickup_calls": true,
+    "stage4_combat_bound_ticks": 10000,
+    "stage5_custody_bound_ticks": 4000,
+    "node_cap": 1024,
+    "edge_candidate_cap": 8192,
+    "support_probe_cap": 8192,
+    "waypoint_cap": 128,
+    "support_faces_per_probe": 128,
+    "support_levels_per_probe": 16,
+    "replan_ticks": 20,
+    "player_segment_metres": 4,
+    "edge_max_horizontal": 1.414214562373095,
+    "edge_count_site": "Still before seen-destination check; cap meaning is not silently redefined.",
+    "probe_count_site": "Still in the original support enumeration before its native query.",
+    "admission_counters_and_native_queries": "No other line changed; strict two-operation reversal restores8649392c.",
+    "existing_route_reader": "0681672585455b58218a6f464dc37d80cc7445ec already bounds probes independently at8192; it has no8-neighbors-per-node assumption.",
+    "production_pack_and_workflow_files": "Not touched by this two-file component."
+  },
+  "reason_and_limits": {
+    "independent_static_proof": "a8bf14c3bac19670fabe27ff9f8c49bb76b4f4f1",
+    "actual_failure_record": "a5e046b4fe9a95335ef990f7f27385a4ab6bd391",
+    "historical_failure": "Windows6cef failed original stage4 combat; stage5 detour and cadence were not executed.",
+    "proven_issue": "A fixed fractional X/Z grid cannot express some clear block-centered corridor routes under the actual player width.",
+    "not_proven": "The final failed6cef scene did not retain a specific valid missing corridor/frontier path. This correction is not a historical cause or counterfactual success claim.",
+    "additional_dead_zone_finding": "The first review-only EPS filter could have proposed a submillimetre alignment that original advanceAltarGroundTransition would retain after a no-motion mover return. Root explicitly approved matching the original mover threshold with an EPS margin; helper3ae1 is superseded by06caf."
+  },
+  "review_and_qualification": {
+    "original_independent_java_review": "Original independently approved06caf/286f after exact source reversal; durable review/package confirmation follows separately.",
+    "tests_owner": "currency_acceptance_watch",
+    "requested_actual_helper_controls": [
+      "compile and exercise this exact pure-JDK helper",
+      "fractional corridor and actual-width centered route",
+      "finite/deterministic/immutable centered proposals",
+      "negative coordinates and bound exclusion",
+      "0.0005m and original0.001m no-motion boundary rejection",
+      "valid larger alignment and adjacent proposals"
+    ],
+    "controls_and_workflow_wiring": "Prepared separately by Currency; not included in this two-file tree.",
+    "performed": "Read-only source comparison, static arithmetic and unreferenced Git object preparation.",
+    "not_performed": [
+      "Java compilation",
+      "Python test execution",
+      "Minecraft or Gradle execution",
+      "branch/ref mutation",
+      "fresh native qualification"
+    ],
+    "next_gate": "After independent controls/workflow review, root may lease-update the existing6cef diagnostic branch for the corrected two-provider qualification, superseding its still-queued Ubuntu predecessor through the existing concurrency setting. The completed Windows failure remains preserved; no previous result carries forward.",
+    "coordination_revision": "Root subsequently superseded the earlier instruction to await the still-queued predecessor Ubuntu result. No native run or ref action was performed by this reviewer."
+  },
+  "supersedes_metadata_only_manifest": "1b008c9c0e0a800a5208b670ab9f57a574ce9b59"
+}

@@ -69,6 +69,8 @@ public final class PowerSettingsClient {
         if (policy != null) NewWorldPolicyHandoff.stage(access.getLevelPath(LevelResource.ROOT),
                 Minecraft.getInstance().getGameProfile().getId(), policy);
         CountryClient.stageCreation(screen, access);
+        com.huntersandgates.food.client.FoodCreationClient.stage(screen, access);
+        com.huntersandgates.currency.client.CurrencyCreationClient.stage(screen, access);
         SocietyCreationClient.stage(screen, access);
     }
 
@@ -76,6 +78,8 @@ public final class PowerSettingsClient {
         CREATION.remove(screen);
         NewWorldPolicyHandoff.cancel();
         CountryClient.cancelCreation(screen);
+        com.huntersandgates.food.client.FoodCreationClient.cancel(screen);
+        com.huntersandgates.currency.client.CurrencyCreationClient.cancel(screen);
         SocietyCreationClient.cancel(screen);
     }
 

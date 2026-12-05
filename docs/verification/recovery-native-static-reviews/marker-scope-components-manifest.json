@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "kind": "npc_same_instance_origin_marker_fixture_correction",
+  "status": "frozen_independently_reviewed_prequalification",
+  "original_failed_source": {
+    "commit": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "run_id": 47374094694,
+    "job_id": 145184463411,
+    "artifact_id": 15864044726,
+    "artifact_bytes": 664636,
+    "artifact_sha256": "9febea1104fe47af278418d9b2e2741a3d6f753db1c669f349dfeff56e4441e9",
+    "native_result": "failed original 4000-tick post-boss custody bound"
+  },
+  "original_retained_evidence": {
+    "entrant_blob": "26f944f6cfecc3bb0986fb69ec0e53008f7bdb56",
+    "entrant_bytes": 30519,
+    "entrant_sha256": "aa6bb1d1d05c125b7c92ee2879af3ee43cdcac53d36c89eb33e88ae091ca087a",
+    "spawn_blob": "c465bcbfb0b91fe0dc296417f933cc2d3f146f7b",
+    "archive_source_world_binding_blob": "d25bed0027787aa6c3afd2c13bf538c20bbb8090",
+    "ineligible_observations": 3092,
+    "first_ineligible_game_time": 5318,
+    "last_ineligible_game_time": 8409,
+    "last_attack_game_time": 5317,
+    "first_and_last_reason": "original_marker_outside_lair",
+    "first_and_last_target": "32574121-44f4-44d4-9123-c6860ee33932",
+    "origin_kind": "native_runtime_spawn",
+    "origin_encounter": "r8:hall_pack:hall_pack_wave",
+    "origin_marker": "hall_0_0",
+    "origin_marker_in_original_lair": false,
+    "retained_current_target_guards": {
+      "instance_matches": true,
+      "origin_encounter_present": true,
+      "origin_marker_unique": true,
+      "current_finder_target": true,
+      "alive": true,
+      "exact_loaded": true,
+      "entity_ticking": true,
+      "same_lair": true,
+      "native_hostile": true,
+      "nonboss": true
+    },
+    "limit": "The aggregate and first/last snapshots are retained; no complete intermediate per-refusal history or missing target allocation is invented."
+  },
+  "correction": "Remove only the added fixture eligibility requirement that the original spawn marker lies inside the boss lair. Keep the actual marker-location boolean as diagnostic data. A unique original same-instance encounter marker can originate in a hallway while its exact live native hostile nonboss body is now the current finder target inside the lair.",
+  "preserved_native_contract": [
+    "Original NPC sole boss damage/kill and exact death/drop identity",
+    "Original private/public party and current finder authority",
+    "Exact native runtime-spawn origin or witnessed once-only original ability-add provenance",
+    "Same instance, existing original encounter and one unique origin marker",
+    "Original boss exclusion, exact loaded live current target, ticking readiness and current-lair/hostility guards",
+    "Original core/player clearance, hand/frame, native reach/LOS, actual fully-charged Player.attack and strictly later native game tick",
+    "Original 4000-tick custody and 10000-tick combat bounds, statistics, native AI and spawned population",
+    "Centered-column proposal helper and all original route/detour counters and bounds"
+  ],
+  "shared_reader": {
+    "path": "tools/verify_npc_aegis_acquisition.py",
+    "function": "verify_entrant_target_scope",
+    "blob": "532161c1befca742a83ae02de5db23774f4c7c0f",
+    "callsites": "Three original normal cadence steps plus the focused original entrant receipt reader",
+    "marker_location_rule": "An actual bool is mandatory; both true and false remain unmodified and valid. It is not an eligibility predicate.",
+    "original_focused_provenance": "All remaining native tag, encounter, witness-chain and parent insertion checks remain in the original reader after the shared scope call.",
+    "normal_reader_boundary": "The added normal check verifies retained target-scope rows; it does not claim a replay of all focused witness-chain checks or complete native custody."
+  },
+  "files": [
+    {
+      "scope": "normal",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base_blob": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a",
+      "git_blob": "35b56d46219af71522126dd272dac7201dea5858",
+      "sha256": "1673951851f83c9da3fcec05e516fa97be3e97698bb988168916c18d0ab9d89e",
+      "bytes": 216108
+    },
+    {
+      "scope": "focused",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base_blob": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+      "git_blob": "97ebe2e5784be4bee5f023b0e2b334be0e5586de",
+      "sha256": "8362878ff6f84ead65e591448115b96a118b708a349c6ba91f37bbc501bb58b4",
+      "bytes": 215992
+    },
+    {
+      "scope": "normal",
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "base_blob": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+      "git_blob": "532161c1befca742a83ae02de5db23774f4c7c0f",
+      "sha256": "55470abc6c9fdade9d953bb56c187e1f3425bbed87552d9774519dedb858f703",
+      "bytes": 39577
+    },
+    {
+      "scope": "normal",
+      "path": "tests/test_npc_aegis_evidence.py",
+      "base_blob": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+      "git_blob": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4",
+      "sha256": "2a66b1b45890f85835643e2dbd5f214243a56227a487ff1ae4f591ceeb0722c3",
+      "bytes": 44134
+    },
+    {
+      "scope": "normal",
+      "path": ".github/workflows/powers.yml",
+      "base_blob": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+      "git_blob": "bd1259e5923a590308853004a9dc48a02e197f9e",
+      "sha256": "5b571c86cd0733a539c3124182db1f95387cd6c65d0dec63629d7230ee8129f2",
+      "bytes": 23466
+    },
+    {
+      "scope": "normal",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "base_blob": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+      "git_blob": "a468a3cf0e6b5312adbae7e262f1e637b9575ee3",
+      "sha256": "53818984f7b3becf4cb0369c09aae5c9c5f7d394667aa2556ecc574f00b9af4c",
+      "bytes": 29300
+    },
+    {
+      "scope": "focused",
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "base_blob": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+      "git_blob": "ad35814cdf1fc11d7c70db28dd39678578f089f0",
+      "sha256": "bf456831956ac1543b267170a01e0b9387ba6d86c04bbd6b8a5e375ac37ae1e9",
+      "bytes": 35613
+    }
+  ],
+  "review_trees": [
+    {
+      "scope": "normal",
+      "base_tree": "44da677a3a5f00f2f25d05bd50b44f789cb9a57f",
+      "tree": "cb2f8e8f26af732562481e549fe1d25ca5720c2b",
+      "paths": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "base_blob": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a",
+          "git_blob": "35b56d46219af71522126dd272dac7201dea5858"
+        },
+        {
+          "path": "tools/verify_npc_aegis_acquisition.py",
+          "base_blob": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+          "git_blob": "532161c1befca742a83ae02de5db23774f4c7c0f"
+        },
+        {
+          "path": "tests/test_npc_aegis_evidence.py",
+          "base_blob": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+          "git_blob": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4"
+        },
+        {
+          "path": ".github/workflows/powers.yml",
+          "base_blob": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+          "git_blob": "bd1259e5923a590308853004a9dc48a02e197f9e"
+        },
+        {
+          "path": ".github/workflows/phase6-workshop-preflight.yml",
+          "base_blob": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+          "git_blob": "a468a3cf0e6b5312adbae7e262f1e637b9575ee3"
+        }
+      ]
+    },
+    {
+      "scope": "focused",
+      "base_tree": "89bc66adea304f4a37c72e3d84a31ea12f17bd0b",
+      "tree": "64cea3813b80f2ae492c37a3825ffa7c401d803f",
+      "paths": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "base_blob": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+          "git_blob": "97ebe2e5784be4bee5f023b0e2b334be0e5586de"
+        },
+        {
+          "path": ".github/workflows/food-credits-native-diagnostic.yml",
+          "base_blob": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+          "git_blob": "ad35814cdf1fc11d7c70db28dd39678578f089f0"
+        },
+        {
+          "path": "tools/verify_npc_aegis_acquisition.py",
+          "base_blob": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+          "git_blob": "532161c1befca742a83ae02de5db23774f4c7c0f"
+        },
+        {
+          "path": "tests/test_npc_aegis_evidence.py",
+          "base_blob": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+          "git_blob": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4"
+        }
+      ]
+    }
+  ],
+  "whole_tree_proof": [
+    {
+      "scope": "normal",
+      "base_tree": "44da677a3a5f00f2f25d05bd50b44f789cb9a57f",
+      "tree": "cb2f8e8f26af732562481e549fe1d25ca5720c2b",
+      "base_non_tree_paths": 5970,
+      "candidate_non_tree_paths": 5970,
+      "exact_changed_paths": [
+        ".github/workflows/phase6-workshop-preflight.yml",
+        ".github/workflows/powers.yml",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "tests/test_npc_aegis_evidence.py",
+        "tools/verify_npc_aegis_acquisition.py"
+      ],
+      "all_other_paths_identical": true
+    },
+    {
+      "scope": "focused",
+      "base_tree": "89bc66adea304f4a37c72e3d84a31ea12f17bd0b",
+      "tree": "64cea3813b80f2ae492c37a3825ffa7c401d803f",
+      "base_non_tree_paths": 5782,
+      "candidate_non_tree_paths": 5782,
+      "exact_changed_paths": [
+        ".github/workflows/food-credits-native-diagnostic.yml",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "tests/test_npc_aegis_evidence.py",
+        "tools/verify_npc_aegis_acquisition.py"
+      ],
+      "all_other_paths_identical": true
+    }
+  ],
+  "payloads": [
+    {
+      "path": "operations.json",
+      "git_blob": "997b7a2497eed8ea5ac225878829dfee81279eef",
+      "sha256": "d127fe56718ebf083ccbd89fb34dfc92059440a953963c055f6e106c5065503a",
+      "bytes": 28676
+    },
+    {
+      "path": "preservation-proof.json",
+      "git_blob": "d1c5ea380e24ef225d066bf3378033baec432303",
+      "sha256": "55e9fa6cf452248997aee0a8aae568904287689449fa48785eb41f3d0c66d4d2",
+      "bytes": 3300
+    }
+  ],
+  "static_validation": {
+    "schema": 1,
+    "scope": "static_marker_origin_policy_correction_review",
+    "changes": [
+      {
+        "scope": "normal",
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "exact_reverse": true,
+        "original_marker_location_read_and_output_unchanged": true
+      },
+      {
+        "scope": "focused",
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "exact_reverse": true,
+        "original_marker_location_read_and_output_unchanged": true
+      },
+      {
+        "scope": "normal",
+        "path": "tools/verify_npc_aegis_acquisition.py",
+        "exact_reverse": true,
+        "all_original_definitions_unchanged": true,
+        "added_definitions": [
+          "verify_entrant_target_scope"
+        ]
+      },
+      {
+        "scope": "normal",
+        "path": "tests/test_npc_aegis_evidence.py",
+        "exact_reverse": true,
+        "all_original_definitions_unchanged": true,
+        "added_definitions": [
+          "EntrantTargetScopeTests"
+        ],
+        "tests_before": 20,
+        "tests_after": 24
+      },
+      {
+        "scope": "normal",
+        "path": ".github/workflows/powers.yml",
+        "exact_reverse": true,
+        "changed_steps": [
+          [
+            [
+              "build-and-test",
+              26
+            ],
+            "Require actual native charged entrant cadence"
+          ]
+        ],
+        "unchanged_steps": 38,
+        "native_commands_job_properties_triggers_unchanged": true
+      },
+      {
+        "scope": "normal",
+        "path": ".github/workflows/phase6-workshop-preflight.yml",
+        "exact_reverse": true,
+        "changed_steps": [
+          [
+            [
+              "exact-workshop-preflight",
+              19
+            ],
+            "Require actual native charged entrant cadence"
+          ],
+          [
+            [
+              "windows-workshop-qualification",
+              17
+            ],
+            "Require actual native charged entrant cadence"
+          ]
+        ],
+        "unchanged_steps": 45,
+        "native_commands_job_properties_triggers_unchanged": true
+      },
+      {
+        "scope": "focused",
+        "path": ".github/workflows/food-credits-native-diagnostic.yml",
+        "exact_reverse": true,
+        "changed_steps": [
+          [
+            [
+              "npc-aegis-original",
+              19
+            ],
+            "Require and retain bounded original entrant combat observations"
+          ]
+        ],
+        "unchanged_steps": 22,
+        "native_commands_job_properties_triggers_unchanged": true
+      }
+    ],
+    "actual_evidence": {
+      "source_commit": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+      "receipt_git_blob": "26f944f6cfecc3bb0986fb69ec0e53008f7bdb56",
+      "bytes": 30519,
+      "sha256": "aa6bb1d1d05c125b7c92ee2879af3ee43cdcac53d36c89eb33e88ae091ca087a",
+      "ineligible_observations": 3092,
+      "first_game_time": 5318,
+      "last_game_time": 8409,
+      "last_attack_game_time": 5317,
+      "target": "32574121-44f4-44d4-9123-c6860ee33932",
+      "origin_encounter": "r8:hall_pack:hall_pack_wave",
+      "origin_marker": "hall_0_0",
+      "actual_origin_marker_in_lair": false,
+      "actual_current_body_same_lair": true
+    },
+    "native_run": false,
+    "python_tests": "owned by independent reviewer; not executed by this static check",
+    "future_custody_success_claimed": false
+  },
+  "python_controls": {
+    "module": "tests/test_npc_aegis_evidence.py",
+    "class": "EntrantTargetScopeTests",
+    "added": 4,
+    "reported_passed": 4,
+    "reported_failures": 0,
+    "reported_errors": 0,
+    "reported_skipped": 0,
+    "executed_by": "/root/currency_acceptance_watch",
+    "source_blobs": {
+      "reader": "532161c1befca742a83ae02de5db23774f4c7c0f",
+      "tests": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4"
+    },
+    "original_twenty_tests": "unchanged AST; not rerun by this proposal author",
+    "report_blob": "def8ddf44c7c7e8eee0d9de45fc168c7a7551ac1",
+    "stderr_blob": "b04e08f608e5c6eab8768eec95ade65bf93e3a52",
+    "validation_report_sha256": "d017bc298aa87737d7cbd8d070be21f857d6e1a3714712756d5a6880d530a48d"
+  },
+  "independent_reviews": {
+    "java": "354d854c31cdbd7b3ad9054705e0a3c896a0682c",
+    "reader_controls_callers": "a35fbed17cec61c16f9f591e0b98e0859edb4d8f",
+    "operation_reversal": "0af719bda98c02b17357d876c951b75007a426c7",
+    "whole_tree": "a440fa6227792106d7ce7bbc88035dd8eb28261a"
+  },
+  "native_qualification": "Not executed. Root retains control of any source/ref update and the next exact-source original two-provider qualification.",
+  "historical_failure_reclassified": false,
+  "production_changed": false,
+  "ref_or_branch_mutated": false,
+  "published_or_activated": false,
+  "prepared_root_commit": {
+    "commit": "2738da7d62fc8faf3896bda9e19185d1c2a7c458",
+    "parent": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "tree": "64cea3813b80f2ae492c37a3825ffa7c401d803f",
+    "source_of_creation": "parent agent; this proposal author made no commit/ref mutation",
+    "native_qualification_result": null
+  }
+}

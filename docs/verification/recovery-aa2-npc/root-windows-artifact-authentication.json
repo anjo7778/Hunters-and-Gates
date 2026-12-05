@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "root_original_retained_windows_combat_authentication",
+  "workflow_source": "5ffdf87f6734a476500bc1c95812f0ba360237b1",
+  "workflow_tree": "59f488db1c4945b4104307047665bba4255f7123",
+  "inspected_source": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+  "run": 47370062538,
+  "job": 145170227114,
+  "actual_log": {
+    "sha256": "ba9782682f3e19caeeea1e6f8abfd42e90aefc9336e9bac647b4ed627e5d0ac9",
+    "bytes": 125283
+  },
+  "records": [
+    {
+      "marker": "HG_NPC_WINDOWS_COMBAT_AUDIT",
+      "blob": "a900547fa693d3594f000aa355f0483705553fe6",
+      "actual_matches": true,
+      "exactOriginal": true,
+      "bytes": 5617,
+      "sha256": "29e3dcb7179db250ac7c0502bd0526e6e94008a23056dd1938385857949ca00f"
+    },
+    {
+      "marker": "HG_NPC_WINDOWS_NATIVE_SPAWN_RECEIPT",
+      "blob": "0ad0befe1c389c83d79e5b28b7c96cdf68060a37",
+      "actual_matches": true,
+      "exactOriginal": true,
+      "bytes": 19491,
+      "sha256": "d4fddb7bbce70a24bcc50f1497c065e3d50ec96afe842ae1cbf9a434a066e922"
+    },
+    {
+      "marker": "HG_NPC_WINDOWS_ENTRANT_RECEIPT",
+      "blob": "3e96fd3c94cf54fb77d77f3eac26c4eb3ab789db",
+      "actual_matches": true,
+      "exactOriginal": true,
+      "bytes": 30401,
+      "sha256": "731112506e757eb7803d7847a5ef5fe7e43b0c7fc7daadbd375646900c67c38c"
+    }
+  ],
+  "native_execution_performed": false,
+  "original_failed_custody_preserved": true,
+  "root_local_zip_replay": false
+}

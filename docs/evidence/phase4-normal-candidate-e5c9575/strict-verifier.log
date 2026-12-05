@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/f4bc16ae019d/phase4-journey-fix/tools/verify_modern_journeys.py", line 413, in <module>
+    main()
+  File "/workspace/scratch/f4bc16ae019d/phase4-journey-fix/tools/verify_modern_journeys.py", line 409, in main
+    print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f4bc16ae019d/phase4-journey-fix/tools/verify_modern_journeys.py", line 389, in verify
+    facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f4bc16ae019d/phase4-journey-fix/tools/verify_modern_smoke.py", line 201, in verify
+    facts = validate(mapping(result, "Modern-world report"), expected_source or os.environ.get("GITHUB_SHA"), expected_seed, expected_country_size)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f4bc16ae019d/phase4-journey-fix/tools/verify_modern_smoke.py", line 71, in validate
+    require(result.get("schema") == 1 and type(result.get("schema")) is int
+  File "/workspace/scratch/f4bc16ae019d/phase4-journey-fix/tools/verify_city_smoke.py", line 89, in require
+    raise ValueError(message)
+ValueError: The modern-world run did not finish successfully.

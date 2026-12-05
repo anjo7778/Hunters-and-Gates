@@ -6,6 +6,7 @@ import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.CityMedicalResponse;
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.society.SocietyServices;
 import com.huntersandgates.transport.RoadNetworkPlan.Point;
 import com.huntersandgates.transport.roads.RoadConstructionServer;
@@ -139,7 +140,7 @@ public final class TransportService {
         if(state.trip(id)!=null||!state.canBook(actor,quote.legs(),now)||!PlayerGuildFunds.spend(player,quote.fare()))
             return fail("Finish your existing journey or fund the exact fare.");
         state.book(id,actor,Purpose.PERSONAL,quote.legs(),now,"");SocietyServices.changed(player.server);
-        return new TripResult(true,"Ticket reserved for "+quote.fare()+" gold. "+quote.legs().size()+" leg(s); board each actual service in order. Unused fares are refundable.",id);
+        return new TripResult(true,"Ticket reserved for "+quote.fare()+" "+WorldCredits.unitLabel(player)+". "+quote.legs().size()+" leg(s); board each actual service in order. Unused fares are refundable.",id);
     }
 
     /** Preview an ordinary direct road route without registering services or constructing chunks. */
@@ -247,7 +248,7 @@ public final class TransportService {
             return fail("A medical ticket could not be funded. No additional fare taken.");
         state.book(id,actor,Purpose.EMERGENCY,List.of(route),cycle,"");
         SocietyServices.changed(player.server);
-        return new TripResult(true,"Ambulance ticket reserved for "+route.fare()+" gold. Reopen Travel to board at the departure entrance. Treatment costs 40 separately.",id);
+        return new TripResult(true,"Ambulance ticket reserved for "+route.fare()+" "+WorldCredits.unitLabel(player)+". Reopen Travel to board at the departure entrance. Treatment costs 40 "+WorldCredits.unitLabel(player)+" separately.",id);
     }
 
     public static TripResult requestTrip(MinecraftServer server, UUID actorId, ActorKind kind,
@@ -318,9 +319,9 @@ public final class TransportService {
                 return fail("Buy the ticket at the departure facility.");
             if(purpose==Purpose.PERSONAL&&quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
         }
-        if (!spend(server, actor, quote.fare())) return fail("The native gold account cannot pay that fare.");
+        if (!spend(server, actor, quote.fare())) return fail("The native " + WorldCredits.unitLabel(server) + " account cannot pay that fare.");
         UUID id = UUID.randomUUID(); state.book(id, actor, purpose, quote.legs(), cycle, cargo); data.setDirty();
-        return new TripResult(true, "Ticket reserved for " + quote.fare() + " gold; boarding eligibility in " + Math.max(0,quote.departure()-cycle) + " game seconds.", id);
+        return new TripResult(true, "Ticket reserved for " + quote.fare() + " " + WorldCredits.unitLabel(server) + "; boarding eligibility in " + Math.max(0,quote.departure()-cycle) + " game seconds.", id);
     }
 
     public static TripResult cancelTrip(MinecraftServer server, UUID actorId, UUID tripId) {
@@ -335,7 +336,10 @@ public final class TransportService {
         if (!state.cancel(trip.actor(), tripId, cycle)) return fail("Leave the vehicle before cancelling; an owned car already travelling must reach a safe stop first.");
         CityMedicalResponse.releaseDispatchCrew(server,trip,false);
         claimRefund(server, trip.actor()); SocietyServices.changed(server);
-        return new TripResult(true, "Unused travel refunded to its original account; completed legs remain paid.", tripId);
+        boolean pending = state.refund(trip.actor()) > 0;
+        return new TripResult(true, pending
+                ? "Travel cancelled. Its unused fare is retained for the original account until that account can receive it."
+                : "Unused travel refunded to its original account; completed legs remain paid.", tripId);
     }
 
     public static TripResult board(ServerPlayer player, UUID tripId) {
@@ -432,7 +436,7 @@ public final class TransportService {
                 || player.distanceToSqr(Vec3.atCenterOf(dealer.entrance())) > 24 * 24) return fail("Choose a completed dealership and nearby garage or parking facility.");
         if (state.vehicles.size() >= TransportState.MAX_VEHICLES || !ModList.get().isLoaded("automobility")) return fail("The native vehicle engine or registration capacity is unavailable.");
         if (!CityLifeService.canUseGarage(player,garage)) return fail("Choose public parking or a garage you own, rent, or have permission to use.");
-        if (state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " gold.");
+        if (state.changes() > Long.MAX_VALUE - 2 || state.revenue(dealer.countryId()) > TransportState.MAX_MONEY - offer.price || !PlayerGuildFunds.spend(player, offer.price)) return fail("This vehicle costs " + offer.price + " " + WorldCredits.unitLabel(player) + ".");
         UUID id = UUID.randomUUID();
         state.registerVehicle(new Vehicle(id, new Actor(ActorKind.PLAYER, player.getUUID()), model, garage,
                 VehicleStatus.STORED, UUID.nameUUIDFromBytes(("vehicle:" + id).getBytes(StandardCharsets.UTF_8)), null, null, -1,
@@ -467,8 +471,10 @@ public final class TransportService {
 
     public static boolean claimRefund(MinecraftServer server, Actor actor) {
         var state = state(server); if (state == null) return false;
-        long amount = state.refund(actor); if (amount <= 0 || !credit(server, actor, amount)) return false;
-        state.claimRefund(actor, amount); SocietyServices.changed(server); return true;
+        long amount = state.refund(actor);
+        if (!state.canClaimRefund(actor, amount) || !credit(server, actor, amount)) return false;
+        if (!state.claimRefund(actor, amount)) throw new IllegalStateException("A paid native refund changed during server-thread settlement");
+        SocietyServices.changed(server); return true;
     }
 
     public static RoadVehicleRoute.Path roadPath(ServerLevel level, Route route) {

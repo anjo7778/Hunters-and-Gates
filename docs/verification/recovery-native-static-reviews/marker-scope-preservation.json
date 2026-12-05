@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "scope": "static_marker_origin_policy_correction_review",
+  "changes": [
+    {
+      "scope": "normal",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "exact_reverse": true,
+      "original_marker_location_read_and_output_unchanged": true
+    },
+    {
+      "scope": "focused",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "exact_reverse": true,
+      "original_marker_location_read_and_output_unchanged": true
+    },
+    {
+      "scope": "normal",
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "exact_reverse": true,
+      "all_original_definitions_unchanged": true,
+      "added_definitions": [
+        "verify_entrant_target_scope"
+      ]
+    },
+    {
+      "scope": "normal",
+      "path": "tests/test_npc_aegis_evidence.py",
+      "exact_reverse": true,
+      "all_original_definitions_unchanged": true,
+      "added_definitions": [
+        "EntrantTargetScopeTests"
+      ],
+      "tests_before": 20,
+      "tests_after": 24
+    },
+    {
+      "scope": "normal",
+      "path": ".github/workflows/powers.yml",
+      "exact_reverse": true,
+      "changed_steps": [
+        [
+          [
+            "build-and-test",
+            26
+          ],
+          "Require actual native charged entrant cadence"
+        ]
+      ],
+      "unchanged_steps": 38,
+      "native_commands_job_properties_triggers_unchanged": true
+    },
+    {
+      "scope": "normal",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "exact_reverse": true,
+      "changed_steps": [
+        [
+          [
+            "exact-workshop-preflight",
+            19
+          ],
+          "Require actual native charged entrant cadence"
+        ],
+        [
+          [
+            "windows-workshop-qualification",
+            17
+          ],
+          "Require actual native charged entrant cadence"
+        ]
+      ],
+      "unchanged_steps": 45,
+      "native_commands_job_properties_triggers_unchanged": true
+    },
+    {
+      "scope": "focused",
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "exact_reverse": true,
+      "changed_steps": [
+        [
+          [
+            "npc-aegis-original",
+            19
+          ],
+          "Require and retain bounded original entrant combat observations"
+        ]
+      ],
+      "unchanged_steps": 22,
+      "native_commands_job_properties_triggers_unchanged": true
+    }
+  ],
+  "actual_evidence": {
+    "source_commit": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "receipt_git_blob": "26f944f6cfecc3bb0986fb69ec0e53008f7bdb56",
+    "bytes": 30519,
+    "sha256": "aa6bb1d1d05c125b7c92ee2879af3ee43cdcac53d36c89eb33e88ae091ca087a",
+    "ineligible_observations": 3092,
+    "first_game_time": 5318,
+    "last_game_time": 8409,
+    "last_attack_game_time": 5317,
+    "target": "32574121-44f4-44d4-9123-c6860ee33932",
+    "origin_encounter": "r8:hall_pack:hall_pack_wave",
+    "origin_marker": "hall_0_0",
+    "actual_origin_marker_in_lair": false,
+    "actual_current_body_same_lair": true
+  },
+  "native_run": false,
+  "python_tests": "owned by independent reviewer; not executed by this static check",
+  "future_custody_success_claimed": false
+}

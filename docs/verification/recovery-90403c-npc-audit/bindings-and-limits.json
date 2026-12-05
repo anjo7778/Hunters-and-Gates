@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "kind": "authenticated_904_retained_npc_audit_bindings",
+  "audit_source": {
+    "head": "eedf8ccf9b06ba1acccd91ec31231af541933ace",
+    "tree": "998a1b733e7a0f9bd5bf4a3be34180dbf79e6b67",
+    "parent": "90403c939215f639acfd0e14dda4e45c757682ab",
+    "run": 47352513433,
+    "attempt": 1,
+    "conclusion": "success",
+    "workflow": "ef1e38e0a5eeac2223283456e31ef99a958d759b"
+  },
+  "summaries": {
+    "windows": {
+      "original": {
+        "commit": "90403c939215f639acfd0e14dda4e45c757682ab",
+        "tree": "544a8141e382650fdbba1a9f823b786d05dac681",
+        "run": 47348898697,
+        "job": 145095804938,
+        "attempt": 1,
+        "branch": "diagnostic/food-credits-npc-floor-support-20261204",
+        "target_os": "windows-latest"
+      },
+      "original_artifact": {
+        "id": 15849307032,
+        "name": "food-credits-native-npc-windows-latest-90403c939215f639acfd0e14dda4e45c757682ab",
+        "bytes": 657583,
+        "official_digest": "sha256:5a3c74da2539da710996533c4bd383582c24dd794c96e491011b6a0429d767de",
+        "actual_sha256": "5a3c74da2539da710996533c4bd383582c24dd794c96e491011b6a0429d767de"
+      },
+      "audit_job": 145108362729,
+      "summary": {
+        "blob": "787d685fc1d647b6204fd5691118e9ed43bed8fe",
+        "bytes": 54714,
+        "sha256": "62d7e1e8c3b349d759b3774b0a84dc92e1a2b371f8d53b91781d1cf930c070ad",
+        "git_blob": "787d685fc1d647b6204fd5691118e9ed43bed8fe",
+        "sha1": "4d64654d7e222cf3063dc5225f906793f4782c02"
+      },
+      "decoded_completed_job_log": {
+        "bytes": 132692,
+        "sha256": "ecc768c47167910e9669df6ac9c26bc0c83f25b7874cd291be9dafd1eff94000",
+        "git_blob": "27b8eccf4f3e3e7d316e46623bdd3a5c70d68cd7",
+        "sha1": "72d3df6b11e256a24d076940f93f7ee4e813ed1f"
+      },
+      "native": {
+        "cases": 1,
+        "case_names": [
+          {
+            "classname": "huntersgates:empty",
+            "name": "huntersgates:npc_aegis_native_acquisition",
+            "time": "32.409"
+          }
+        ],
+        "issue_cases": 1,
+        "issues": [
+          {
+            "case": {
+              "classname": "huntersgates:empty",
+              "name": "huntersgates:npc_aegis_native_acquisition",
+              "time": "32.409"
+            },
+            "details": [
+              {
+                "tag": "failure",
+                "message": "(6298701, -60, 1347735) Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=59e81892-3944-4739-893f-d6de7f0a1723 boss=0.0/5672.8 attacks=99 hits=95 damage=5389.159698486328 attackEvents=0 canceledAttacks=0 incomingEvents=121 canceledIncoming=0 npcPhase=0 altarStrikes=100 helpers=8 altarGeometryUnavailable=57 altarGeometryRecoveries=10 raidBody=98d5f968-a83d-40f9-b760-93343cf4a173 health=616.37164 removed=null nativeBodyLoaded=true",
+                "text": ""
+              }
+            ]
+          }
+        ],
+        "issues_omitted": 0,
+        "sha256": "e7c9d5013bf4b81a1af7c64be112e4d1b2cf1e32328b6a18b227558e83066003",
+        "scope": "Raw original XML summary; unchanged receipt verifier remains authoritative."
+      },
+      "original_outcomes": {
+        "conclusion": "failure",
+        "started_at": "2026-12-04T13:57:34Z",
+        "completed_at": "2026-12-04T14:03:16Z",
+        "native_step": "failure",
+        "strict_cli_step": "failure",
+        "schema_step": "success",
+        "route_schema_step": "success",
+        "steps": {
+          "Verify strict NPC evidence schema regressions": "success",
+          "Verify bounded supported ground-route evidence regressions": "success",
+          "Run only the original fresh-world NPC acquisition": "failure",
+          "Require the original single NPC acquisition and custody receipts": "failure",
+          "Require original-world supported ground-route evidence": "success",
+          "Require bounded original target health and native damage observations": "success",
+          "Require and retain exact original companion restoration observations": "success",
+          "Require and retain original native spawn provenance": "success",
+          "Require and retain bounded original entrant combat observations": "success"
+        },
+        "scope": "Actual original hosted outcomes, independent of this read-only audit result."
+      },
+      "receipt_replay": {
+        "status": "rejected",
+        "type": "ValueError",
+        "message": "Native NPC acquisition did not pass",
+        "api": "unchanged verify_run(run_dir, None)",
+        "full_strict_cli_replayed": false
+      },
+      "provenance": {
+        "diagnostic_source_files_rehashed": 3668,
+        "native_selected_source_files_rehashed": 3054,
+        "diagnostic_manifest_sha256": "6aead0535a06fd5d92194fa9019fe60b214a0c22c16e25470995798af32596af",
+        "native_manifest_sha256": "c6fe2e68c5c078b3268348d3f2f6e96c631425eba73b3a0a3a4f2f54a99726a4",
+        "native_fresh_world_run": "9705b3e6-247f-4a84-b205-1ef690cfe645",
+        "native_fresh_marker_sha256": "5068211da34a4dd484f0d0e9ae0c8b1c6f33c7a86d122993b2705839cf2a4f43",
+        "cached_artifact_pin_records_verified": 25,
+        "loaded_runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+        "cached_artifact_scope": "Available fetched files, not a claim that all25 mods were loaded.",
+        "native_class_hash_records": 3394,
+        "diagnostic_class_hash_records": 3394,
+        "compiled_class_bytes_rehashed": false,
+        "class_scope": "Original hosted hash records agree; class bytes are absent from retained artifacts.",
+        "upstream": {
+          "present": true,
+          "head": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+          "tree": "68af5a5c8242a70b8ba4bd7381f39143b4d7b47a",
+          "clean": true
+        }
+      }
+    },
+    "ubuntu": {
+      "original": {
+        "commit": "90403c939215f639acfd0e14dda4e45c757682ab",
+        "tree": "544a8141e382650fdbba1a9f823b786d05dac681",
+        "run": 47348898697,
+        "job": 145095805213,
+        "attempt": 1,
+        "branch": "diagnostic/food-credits-npc-floor-support-20261204",
+        "target_os": "ubuntu-latest"
+      },
+      "original_artifact": {
+        "id": 15849072005,
+        "name": "food-credits-native-npc-ubuntu-latest-90403c939215f639acfd0e14dda4e45c757682ab",
+        "bytes": 637043,
+        "official_digest": "sha256:205c7666d9a759c5b12b3741a7f4d5625a783676dd728bbe9945cdf1e555995d",
+        "actual_sha256": "205c7666d9a759c5b12b3741a7f4d5625a783676dd728bbe9945cdf1e555995d"
+      },
+      "audit_job": 145108362086,
+      "summary": {
+        "blob": "0e5e35c15942e154bc59511d36634df5a9654974",
+        "bytes": 26590,
+        "sha256": "d998ed335517eac949b4da7545c6b62080bad19bcda3fa0628a7f0d871fa7980",
+        "git_blob": "0e5e35c15942e154bc59511d36634df5a9654974",
+        "sha1": "90079da1974b24d86c5282b8519db61d7fd4473c"
+      },
+      "decoded_completed_job_log": {
+        "bytes": 104566,
+        "sha256": "d157e6b422f9facc44c1fcccb5e56766eefa82d94de8393c4db483fa75952480",
+        "git_blob": "53a6ccdb9e62c167f2676a8a39a069ca2eed0628",
+        "sha1": "c15030c2c63a827d24d901904c9a1076b7b4bf2f"
+      },
+      "native": {
+        "cases": 1,
+        "case_names": [
+          {
+            "classname": "huntersgates:empty",
+            "name": "huntersgates:npc_aegis_native_acquisition",
+            "time": "33.413"
+          }
+        ],
+        "issue_cases": 1,
+        "issues": [
+          {
+            "case": {
+              "classname": "huntersgates:empty",
+              "name": "huntersgates:npc_aegis_native_acquisition",
+              "time": "33.413"
+            },
+            "details": [
+              {
+                "tag": "failure",
+                "message": "(12535844, -60, 4429056) Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=54515d45-f3f2-47b5-b571-7843a02bcbec boss=4253.923/5683.44 attacks=20 hits=22 damage=1250.356803894043 attackEvents=0 canceledAttacks=0 incomingEvents=43 canceledIncoming=0 npcPhase=0 altarStrikes=35 helpers=8 altarGeometryUnavailable=27 altarGeometryRecoveries=3 raidBody=cebbfbd1-4bbc-4b15-92e5-06e9a2238468 health=616.4774 removed=null nativeBodyLoaded=true",
+                "text": ""
+              }
+            ]
+          }
+        ],
+        "issues_omitted": 0,
+        "sha256": "e2135d570f7d224880a420e1b90ea1bcfcd93179a5f58ae819b6afb2b11b5ce1",
+        "scope": "Raw original XML summary; unchanged receipt verifier remains authoritative."
+      },
+      "original_outcomes": {
+        "conclusion": "failure",
+        "started_at": "2026-12-04T13:57:35Z",
+        "completed_at": "2026-12-04T14:01:37Z",
+        "native_step": "failure",
+        "strict_cli_step": "failure",
+        "schema_step": "success",
+        "route_schema_step": "success",
+        "steps": {
+          "Verify strict NPC evidence schema regressions": "success",
+          "Verify bounded supported ground-route evidence regressions": "success",
+          "Run only the original fresh-world NPC acquisition": "failure",
+          "Require the original single NPC acquisition and custody receipts": "failure",
+          "Require original-world supported ground-route evidence": "failure",
+          "Require bounded original target health and native damage observations": "failure",
+          "Require and retain exact original companion restoration observations": "failure",
+          "Require and retain original native spawn provenance": "success",
+          "Require and retain bounded original entrant combat observations": "failure"
+        },
+        "scope": "Actual original hosted outcomes, independent of this read-only audit result."
+      },
+      "receipt_replay": {
+        "status": "rejected",
+        "type": "ValueError",
+        "message": "Native NPC acquisition did not pass",
+        "api": "unchanged verify_run(run_dir, None)",
+        "full_strict_cli_replayed": false
+      },
+      "provenance": {
+        "diagnostic_source_files_rehashed": 3668,
+        "native_selected_source_files_rehashed": 3054,
+        "diagnostic_manifest_sha256": "4181d9b22208c12a05a68d2ce908f63edf52d5a950b9a6ad731a4d2b0772e145",
+        "native_manifest_sha256": "2ef3ffef537d860886f8478f6ea2f04499da4cb14b849c849cd64b3cf90766f2",
+        "native_fresh_world_run": "36e9a3b1-aefa-478a-9c09-9aa2f41fec33",
+        "native_fresh_marker_sha256": "f1f03342d054b080e61a0fbbade5d150a1c3ab7c82f2c41f6ead76756762116f",
+        "cached_artifact_pin_records_verified": 25,
+        "loaded_runtime_profile": "pack-cities-transport-society-no-food-mods-no-currency-mod-preserve-baseline-no-tacz",
+        "cached_artifact_scope": "Available fetched files, not a claim that all25 mods were loaded.",
+        "native_class_hash_records": 3394,
+        "diagnostic_class_hash_records": 3394,
+        "compiled_class_bytes_rehashed": false,
+        "class_scope": "Original hosted hash records agree; class bytes are absent from retained artifacts.",
+        "upstream": {
+          "present": true,
+          "head": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+          "tree": "68af5a5c8242a70b8ba4bd7381f39143b4d7b47a",
+          "clean": true
+        }
+      }
+    }
+  },
+  "audit_artifacts": [
+    {
+      "id": 15849918337,
+      "name": "retained-npc-audit-90403c-ubuntu-latest-47352513433",
+      "bytes": 645987,
+      "digest": "sha256:4be7f70befbe95d05e82717e66f2845257e6bde99b553459ba82c88acc7b5906",
+      "run": 47352513433,
+      "head": "eedf8ccf9b06ba1acccd91ec31231af541933ace"
+    },
+    {
+      "id": 15849409392,
+      "name": "retained-npc-audit-90403c-windows-latest-47352513433",
+      "bytes": 670089,
+      "digest": "sha256:41378dc0f7b86c493f9695788d0689654f915ba5fbb959fedd0232770236f05a",
+      "run": 47352513433,
+      "head": "eedf8ccf9b06ba1acccd91ec31231af541933ace"
+    }
+  ],
+  "windows_key_facts": {
+    "entrant": {
+      "original_deaths": 1,
+      "original_drops": 1,
+      "fresh_world_run": "9705b3e6-247f-4a84-b205-1ef690cfe645",
+      "finder_body": "98d5f968-a83d-40f9-b760-93343cf4a173",
+      "original_drop": "09266781-8118-4817-a2f3-222e1eb0a8c3",
+      "player": "14308b57-1986-4701-80d9-75d0844f3cf4",
+      "stage": 5,
+      "original_boss": "98a0fcb8-12b3-41e3-8fe6-33092bb94436",
+      "finder": "4e518bc0-73b6-4524-9f39-29e0cd9e3b7a",
+      "instance": "59e81892-3944-4739-893f-d6de7f0a1723",
+      "custody_tick_bound": 4000,
+      "schema": 1,
+      "scope": "original_native_entrant_post_boss_assistance",
+      "source_commit": "90403c939215f639acfd0e14dda4e45c757682ab",
+      "full_acceptance": false,
+      "autonomous_npc_raid_claim": false,
+      "byte_limit": 32768,
+      "row_limit": 16,
+      "minimum_attack_cadence": 20,
+      "attempts": 116,
+      "native_player_attack_post_events": 116,
+      "native_player_attack_damage": 3591.03501701355,
+      "player_incoming_events": 0,
+      "player_incoming_cancelled_observed": 0,
+      "player_damage_post_events": 0,
+      "player_damage": 0,
+      "player_only_steps": 14,
+      "maximum_player_only_step": 3.999999999999808,
+      "minimum_observed_attack_interval": 20,
+      "ineligible_current_target_observations": 0,
+      "observation_errors": 0,
+      "file_rows_dropped": 6,
+      "rows_omitted_by_cap": 106
+    },
+    "wait_counts": {
+      "no_safe_player_approach": 1767,
+      "original_attack_cooldown": 2115
+    },
+    "initial_player": {
+      "position": [
+        4012.368359705896,
+        97.375,
+        4160.2794138007985
+      ],
+      "health": 25.499998,
+      "maximum_health": 1580.8,
+      "invulnerable_ability": true,
+      "creative": false,
+      "spectator": false,
+      "attack_damage": 232.78,
+      "attack_speed": 4,
+      "interaction_range": 3,
+      "attack_strength": 1,
+      "main_hand": {
+        "item": "huntersgates:guardian_pendant",
+        "maximum_damage": 8,
+        "count": 1,
+        "damage": 0
+      },
+      "off_hand": {
+        "item": "huntersgates:aegis_frame",
+        "maximum_damage": 0,
+        "count": 1,
+        "damage": 0
+      }
+    },
+    "final_collector_sample": {
+      "native_tick": 6480,
+      "game_time": 6570,
+      "body_position": [
+        4021.1225624794592,
+        98.00133597911214,
+        4163.70612986074
+      ],
+      "drop_position": [
+        4013.5981496184118,
+        97,
+        4162.0557350469135
+      ],
+      "body_velocity": [
+        0.03717619806797678,
+        0.16477328182606651,
+        0.0055781842821386995
+      ],
+      "body_swinging": true,
+      "body_swing_time": -1,
+      "last_hurt_mob": "5e3adf49-34d2-4135-a30a-009094b43478",
+      "last_hurt_mob_timestamp": 6399,
+      "native_navigation": {
+        "done": true,
+        "stuck": false,
+        "has_path": false
+      },
+      "drop_age": 3991,
+      "drop_removed": false,
+      "managed_presence": false,
+      "raid_helper": true,
+      "support_helper": false,
+      "profile_tag": "4e518bc0-73b6-4524-9f39-29e0cd9e3b7a",
+      "calls": [
+        {
+          "call": "eligible",
+          "result": true
+        },
+        {
+          "call": "profileFor",
+          "result": "4e518bc0-73b6-4524-9f39-29e0cd9e3b7a"
+        },
+        {
+          "call": "identity",
+          "result": true
+        },
+        {
+          "call": "sessionParty.exact_body_row",
+          "result": true
+        },
+        {
+          "call": "npcParty.accepted",
+          "result": true
+        },
+        {
+          "call": "sessionParty.exact_body_row",
+          "result": true
+        },
+        {
+          "call": "npcParty.accepted",
+          "result": true
+        },
+        {
+          "call": "npcCoreOwner",
+          "result": "4e518bc0-73b6-4524-9f39-29e0cd9e3b7a"
+        },
+        {
+          "call": "admitted_drop_count",
+          "result": 1
+        },
+        {
+          "call": "getTarget",
+          "result": {
+            "id": "5e3adf49-34d2-4135-a30a-009094b43478",
+            "position": [
+              4020.0180490237876,
+              97.4375,
+              4168.518153548241
+            ],
+            "removed": false,
+            "alive": true,
+            "body_distance_squared": 24.69343295417266,
+            "maximum_health": 3969,
+            "type": "entity.slrdungeons.the_four_that_were_kept",
+            "invulnerable_ticks": 5,
+            "health": 2878.2678
+          }
+        },
+        {
+          "call": "getTarget",
+          "result": {
+            "id": "5e3adf49-34d2-4135-a30a-009094b43478",
+            "position": [
+              4020.0180490237876,
+              97.4375,
+              4168.518153548241
+            ],
+            "removed": false,
+            "alive": true,
+            "body_distance_squared": 24.69343295417266,
+            "maximum_health": 3969,
+            "type": "entity.slrdungeons.the_four_that_were_kept",
+            "invulnerable_ticks": 5,
+            "health": 2878.2678
+          }
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Both native acquisition and original strict custody gates remain failed; unchanged receipt replay rejected both.",
+    "The hosted auditor authenticated actual original ZIP bytes, source inventories and native receipt/NBT inputs. This agent independently checked exact workflow/run/job metadata and the unique bounded output in each completed hosted job log.",
+    "Compiled class-hash records agree but class bytes are absent; full strict CLI replay and native execution remain false.",
+    "No local executor, native rerun, behavior correction or source/ref mutation was performed.",
+    "Windows no_safe_player_approach count does not identify its individual rejected subpredicate. Original target remains alive at final retained sample; no unsupported cause is inferred."
+  ]
+}

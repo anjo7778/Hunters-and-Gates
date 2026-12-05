@@ -71,6 +71,7 @@ public final class JudgmentRoomReachabilityGameTests {
         long started,castAt=-1000,attackAt=-1000;boolean closed,observed;double mana;
         int boneCast,bossRoot;boolean colossusCommanded;long woundedAt=-1000;
         String lastReport="before admission";
+        FirstTrialArsenalObservation arsenalObservation;
         String lastDamage="none",lastActionWait="none";boolean damageWatching,readinessReported;
         long spaceFirstReady=-1;
         int roomDependencyChunks,spaceReadyTicks,spaceWaitTicks,spaceHazards,spacePaidCasts;
@@ -127,12 +128,14 @@ public final class JudgmentRoomReachabilityGameTests {
             // one room chunk can start AI while another awaits its first tick.
             // Readiness must not add an uncontrolled fight before the measured
             // native casts, guards, hostile wounds and real guardian defeats.
-            stageOpponents(session().enemies().values());
-            if(room()==3||room()==5)completeRoomChunkDependencies();
+            var originalOpponents=session().enemies().values();
+            stageOpponents(originalOpponents);
+            if(room()==1||room()==3||room()==5)completeRoomChunkDependencies();
             f.acknowledgeNativeTeleports();
             h.assertTrue(!p.isChangingDimension()&&!p.getAbilities().invulnerable,"Actual teleport acknowledgement ends native transition protection");
             h.assertTrue(HunterMana.current(p)==mana,"Room entry never adds native mana");
             started=p.level().getGameTime();
+            if(room()==1)arsenalObservation=FirstTrialArsenalObservation.start(h,p,originalOpponents,started,roomDependencyChunks);
             if(room()==8)LOGGER.info("JUDGMENT_VITALITY_NATIVE admission: health={}, maxHealth={}, position={}, fallDistance={}, velocity={}, readiness={}",
                     p.getHealth(),p.getMaxHealth(),p.position(),p.fallDistance,p.getDeltaMovement(),readiness());
             h.onEachTick(()->{if(!closed)guard(this::tick);});
@@ -175,7 +178,10 @@ public final class JudgmentRoomReachabilityGameTests {
                 if(s.hazard()!=null&&!spaceHazardPresent){spaceHazards++;traceSpace("hazard "+spaceHazards+" at "+s.hazard());}
                 spaceHazardPresent=s.hazard()!=null;
             }
-            if(!p.serverLevel().isPositionEntityTicking(p.blockPosition())||mobs.stream().anyMatch(m->m.tickCount==0)){
+            boolean ownerTicking=p.serverLevel().isPositionEntityTicking(p.blockPosition());
+            Boolean anyZeroTickMob=ownerTicking?mobs.stream().anyMatch(m->m.tickCount==0):null;
+            if(arsenalObservation!=null)arsenalObservation.readiness(ownerTicking,anyZeroTickMob,lastReport);
+            if(!ownerTicking||Boolean.TRUE.equals(anyZeroTickMob)){
                 if(room()==3)spaceWaitTicks++;
                 if(room()==5){colossusWaitTicks++;observeColossus(s,mobs);}
                 return;
@@ -212,9 +218,12 @@ public final class JudgmentRoomReachabilityGameTests {
                             h.assertTrue(p.getHealth()==hp&&patch.getStamina()<stamina,"Original native guard blocks actual health damage and spends stamina: health="+hp+"->"+p.getHealth()+", stamina="+stamina+"->"+patch.getStamina()+", dimension pending="+p.isChangingDimension());}
                     }else{
                         patch.resetHolding();
-                        if(OsteoforgeNativeSwitchWindow.ready(p)){
+                        boolean switchReady=OsteoforgeNativeSwitchWindow.ready(p);
+                        if(arsenalObservation!=null)arsenalObservation.switchWindow(target,patch,switchReady);
+                        if(switchReady){
                             patch.setAttackTarget(target);
-                            patch.getSkill(SkillSlots.COMBO_ATTACKS).requestCasting(patch,new CompoundTag());
+                            boolean requested=patch.getSkill(SkillSlots.COMBO_ATTACKS).requestCasting(patch,new CompoundTag());
+                            if(arsenalObservation!=null)arsenalObservation.comboRequest(target,patch,requested);
                         }
                     }
                 }
@@ -241,8 +250,8 @@ public final class JudgmentRoomReachabilityGameTests {
         boolean stateSystem(){return NativeHunterAccess.isSystemPlayer(f.player);}
         void stageOpponents(Collection<? extends Mob> mobs){for(var mob:mobs){mob.setNoAi(true);mob.setDeltaMovement(Vec3.ZERO);}}
         void completeRoomChunkDependencies(){
-            // The accelerated Space and Colossus fixtures cross room chunk edges
-            // at seals, blink destinations and actual warning-escape movement.
+            // The accelerated Arsenal, Space and Colossus fixtures cross room chunk
+            // edges during the original melee line, seals, blinks and warning escapes.
             // Complete their native radius-two FULL prerequisites before timed
             // callbacks; actual entity-ticking readiness is still required. The
             // existing Hall ticket owns this footprint; no custom ticket, entity tick,
@@ -258,7 +267,7 @@ public final class JudgmentRoomReachabilityGameTests {
                     net.minecraft.world.level.ChunkPos.getZ(key),net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
             roomDependencyChunks=required.size();
             LOGGER.info("{} completed {} native FULL dependencies for the authored room footprint",
-                    room()==3?"JUDGMENT_SPACE_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
+                    room()==1?"JUDGMENT_ARSENAL_NATIVE":room()==3?"JUDGMENT_SPACE_NATIVE":"JUDGMENT_COLOSSUS_NATIVE",roomDependencyChunks);
         }
         void traceSpace(String event){
             spaceTrace.addLast("+"+(f.player.level().getGameTime()-started)+": "+event);
@@ -500,6 +509,7 @@ public final class JudgmentRoomReachabilityGameTests {
         }}
         @Override public void close(){
             if(closed)return;closed=true;
+            if(arsenalObservation!=null)arsenalObservation.close(lastReport);
             if(room()==3)LOGGER.info("JUDGMENT_SPACE_NATIVE bounded cue/cast trace: {}",spaceTrace);
             if(room()==5){
                 var s=session();if(s!=null&&f.player.level().dimension().equals(JudgmentHall.DIMENSION))lastColossusDiagnostic=colossusDiagnostic(s);

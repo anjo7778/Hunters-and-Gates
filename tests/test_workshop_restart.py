@@ -1,6 +1,7 @@
 """Negative controls for the evidence gate, not simulated native recovery passes."""
 from copy import deepcopy
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -46,6 +47,82 @@ def pair(cut="staged_witness"):
 
 
 class WorkshopRestartEvidenceTest(unittest.TestCase):
+    def test_manifest_accepts_only_current_complete_baseline_profile(self):
+        # Synthetic gate input only; this does not claim native process evidence.
+        baseline = ("pack-cities-transport-society-no-food-mods"
+                    "-no-currency-mod-preserve-baseline-no-tacz")
+        sources = {f"addon/src/synthetic/Source{i}.java": "a" * 64 for i in range(100)}
+        for name in ("NativeSocietyWorkshopRestartGameTests.java", "WorkshopRestartServer.java",
+                     "WorkshopRestartProbe.java", "WorkshopRestartCheckpointMixin.java",
+                     "WorkshopScheduler.java", "WorkshopSaveCheckpoint.java", "AtomicSocietySave.java"):
+            sources["addon/src/synthetic/" + name] = "a" * 64
+        compiled = {f"addon/build/classes/synthetic/Class{i}.class": "b" * 64 for i in range(100)}
+        compiled["addon/build/classes/synthetic/NativeSocietyWorkshopRestartGameTests.class"] = "b" * 64
+        folders = "huntersgates%%/synthetic/main;huntersgates_test%%/synthetic/test"
+        manifest = {
+            "schema": 1, "runtime_profile": baseline,
+            "source_files": sources, "compiled_files": compiled,
+            "runtime_mods": [{"name": name, "sha256": "c" * 64}
+                             for name in ["SLR1.3.3.jar", "SLHS-1.0.11.jar"]
+                             + [f"synthetic-{i}.jar" for i in range(8)]],
+            "launch": {
+                "main_class": "net.neoforged.devlaunch.Main",
+                "classpath": [f"/synthetic/classpath/{i}" for i in range(10)],
+                "jvm_provider_arguments": ["-Dfml.modFolders=" + folders],
+                "mod_classes": folders,
+                "argument_files_sha256": {
+                    "addon/build/moddev/workshopRestartRunVmArgs.txt": "d" * 64,
+                    "addon/build/moddev/workshopRestartRunProgramArgs.txt": "e" * 64,
+                },
+            },
+        }
+        rejected = (
+            "pack-cities-transport-society-no-tacz",
+            baseline.replace("-no-food-mods", "-food-mods"),
+            baseline.replace("-no-currency-mod", "-currency-mod"),
+            baseline.replace("-preserve-", "-legacy-"),
+            baseline.replace("-preserve-", "-builtin-"),
+            baseline.replace("-preserve-", "-lightmanscurrency-"),
+            baseline.replace("-baseline-", "-food-tests-"),
+            baseline.replace("-baseline-", "-currency-tests-"),
+            baseline.replace("-cities-", "-no-cities-"),
+            baseline.replace("-transport-", "-no-transport-"),
+            baseline.replace("-society-", "-no-society-"),
+            baseline.replace("-no-tacz", "-tacz"),
+            baseline + "-extra",
+        )
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / "prepared-source.json"
+            path.write_text(json.dumps(manifest))
+            self.assertEqual(gate.verify_manifest(path)["native_jars"], 10)
+            for profile in rejected:
+                with self.subTest(profile=profile):
+                    manifest["runtime_profile"] = profile
+                    path.write_text(json.dumps(manifest))
+                    with self.assertRaisesRegex(ValueError, "Wrong compiled native restart profile"):
+                        gate.verify_manifest(path)
+            manifest["runtime_profile"] = baseline
+            for label, mutate, message in (
+                ("missing source hashes", lambda row: row.pop("source_files"), "Missing original owner hashes"),
+                ("invalid source hash", lambda row: row["source_files"].update({
+                    "addon/src/synthetic/Source0.java": ""}), "Invalid original hash"),
+                ("missing compiled native case", lambda row: row["compiled_files"].pop(
+                    "addon/build/classes/synthetic/NativeSocietyWorkshopRestartGameTests.class"),
+                    "Native scenario was not compiled"),
+                ("missing argument hash", lambda row: row["launch"]["argument_files_sha256"].pop(
+                    "addon/build/moddev/workshopRestartRunVmArgs.txt"), "Missing original owner hashes"),
+                ("missing classpath", lambda row: row["launch"].update(classpath=[]),
+                    "Missing canonical Gradle run classpath"),
+                ("missing mod folders", lambda row: row["launch"].update(jvm_provider_arguments=[]),
+                    "Wrong compiled native mod folders"),
+            ):
+                with self.subTest(control=label):
+                    changed = deepcopy(manifest)
+                    mutate(changed)
+                    path.write_text(json.dumps(changed))
+                    with self.assertRaisesRegex(ValueError, message):
+                        gate.verify_manifest(path)
+
     def test_all_six_distinct_expected_outcomes_are_required(self):
         for cut in gate.CUTS:
             with self.subTest(cut=cut):

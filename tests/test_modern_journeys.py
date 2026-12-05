@@ -198,6 +198,27 @@ def synthetic():
 
 
 class ModernJourneyGateTests(unittest.TestCase):
+    def test_completed_native_aircraft_may_retire_before_the_later_saved_fleet(self):
+        result = synthetic()
+        result["services"]["native_fleet_saved"] = ["123"]
+        self.assertEqual(gate.validate_journeys(result)["native_legs"], 6)
+
+    def test_air_retirement_cannot_replace_the_actual_boarding_fleet_or_alighting(self):
+        for change in (lambda leg: leg["native_wait"].update(final_fleet=[]),
+                       lambda leg: leg["alighting"].update(native_vehicle="999"),
+                       lambda leg: leg["native_wait"]["final_fleet"][0].update(vehicle="999")):
+            result = synthetic()
+            result["services"]["native_fleet_saved"] = ["123"]
+            change(result["journeys"]["passenger_flight_journey"]["legs"][0])
+            with self.assertRaises(ValueError):
+                gate.validate_journeys(result)
+
+    def test_air_retirement_does_not_relax_original_train_identity_persistence(self):
+        result = synthetic()
+        result["services"]["native_fleet_saved"] = ["999"]
+        with self.assertRaisesRegex(ValueError, "absent from the original saved fleet"):
+            gate.validate_journeys(result)
+
     def test_completed_public_or_charter_body_may_be_absent_from_later_saved_fleet(self):
         for retired in (("124",), ("125",), ("124", "125")):
             with self.subTest(retired=retired):

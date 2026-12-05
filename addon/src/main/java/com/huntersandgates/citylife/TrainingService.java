@@ -3,6 +3,7 @@ package com.huntersandgates.citylife;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
 import com.huntersandgates.citylife.CityLifeState.*;
+import com.huntersandgates.currency.WorldCredits;
 import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.platform.PowerCatalog;
 import com.huntersandgates.power.PowerCombat;
@@ -96,7 +97,7 @@ public final class TrainingService {
             return CityLifeService.fail("Recovery is limited to one paid treatment per society day and requires an actual injury.");
         long fee=property.mayManage(actor.getUUID())?0:20+grade.ordinal()*10L;
         if(state.publicBalance(property.country)>CityLifeState.MAX_MONEY-fee||state.externalInflow>CityLifeState.MAX_MONEY-fee
-                ||!PlayerGuildFunds.spend(actor,fee))return CityLifeService.fail("This supervised session costs "+fee+" native gold.");
+                ||!PlayerGuildFunds.spend(actor,fee))return CityLifeService.fail("This supervised session costs "+fee+" native "+WorldCredits.unitLabel(actor)+".");
         if(fee>0)state.creditPublic(property.country,fee);
         TrainingReservation reservation=new TrainingReservation(UUID.randomUUID(),actor.getUUID(),facilityId,scenario,grade,actor.level().getGameTime());
         Session session=new Session(reservation,arena.bounds().deflate(.25,0,.25),facility.entrance(),actor.serverLevel(),NativeHunterAccess.mana(actor),encounter);

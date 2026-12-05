@@ -52,4 +52,19 @@ class SingleTrackDispatchTest {
         assertFalse(dispatch.admit(component,10,100,150,idle));
         assertTrue(dispatch.admit(component,20,200,150,idle));
     }
+    @Test void twoParkedVehiclesPerSidingKeepCapacityButCannotClaimTheSameOccupiedService(){
+        var dispatch=plan();int component=dispatch.component("main");
+        var idle=List.of(new SingleTrackDispatch.Train(100,10,false,true),new SingleTrackDispatch.Train(101,10,false,true),
+                new SingleTrackDispatch.Train(200,20,false,true),new SingleTrackDispatch.Train(201,20,false,true));
+        assertTrue(dispatch.admit(component,10,100,50,idle));
+        assertFalse(dispatch.admit(component,10,101,50,idle));
+        assertFalse(dispatch.admit(component,20,200,50,idle));
+        dispatch.started(component,10,100,50);
+        var occupied=List.of(new SingleTrackDispatch.Train(100,10,true,true),new SingleTrackDispatch.Train(101,10,false,true),
+                new SingleTrackDispatch.Train(200,20,false,true),new SingleTrackDispatch.Train(201,20,false,true));
+        assertFalse(dispatch.admit(component,20,200,100,occupied));
+        assertFalse(dispatch.admit(component,10,101,100,occupied));
+        assertFalse(dispatch.admit(component,10,101,150,idle));
+        assertTrue(dispatch.admit(component,20,200,150,idle));
+    }
 }

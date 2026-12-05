@@ -43,6 +43,7 @@ LOST_CITIES_MIXIN_DEFINITION = {
     "injectors": {"defaultRequire": 1},
 }
 REVIEWED_MIXIN_DECLARATIONS = {
+    "huntersgates.food.mixins.json": {"config": "huntersgates.food.mixins.json"},
     "huntersgates.mixins.json": {"config": "huntersgates.mixins.json"},
     "huntersgates.society.mixins.json": {
         "config": "huntersgates.society.mixins.json", "requiredMods": ["hunter_society"]},
@@ -58,7 +59,9 @@ REVIEWED_MIXIN_DECLARATIONS = {
     SLS_MIXIN_CONFIG: {"config": SLS_MIXIN_CONFIG},
 }
 RECEIPT = "release.json"
-MAX_JAR = 20 * 1024 * 1024
+# The Phase 6 + food production archive exceeds 20 MiB; retain a bounded 21 MiB
+# limit and the independent expanded-size/content checks below.
+MAX_JAR = 21 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?")
@@ -167,6 +170,8 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                         raise ReleaseError("Expected Java 21 addon bytecode.")
                 elif name not in PROVIDER_FILES | {SLS_MIXIN_CONFIG, "META-INF/MANIFEST.MF", "META-INF/neoforge.mods.toml", "pack.mcmeta",
                                  "huntersgates.mixins.json",
+                                 "huntersgates.food.mixins.json",
+                                 "META-INF/licenses/Food-Original.txt",
                                  "huntersgates.society.mixins.json",
                                  "huntersgates.client.mixins.json",
                                  "huntersgates.lostcities.mixins.json",
@@ -276,6 +281,16 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                 if (config != LOST_CITIES_MIXIN_DEFINITION or config.get("required") is not True
                         or type(config["injectors"]["defaultRequire"]) is not int):
                     raise ReleaseError("Unexpected Lost Cities mixin configuration.")
+            if "huntersgates.food.mixins.json" in seen:
+                config = json.loads(jar.read("huntersgates.food.mixins.json"))
+                if config != {"required": True, "minVersion": "0.8", "package": "com.huntersandgates.food.mixin",
+                              "compatibilityLevel": "JAVA_21", "mixins": ["FoodExhaustionMixin"],
+                              "injectors": {"defaultRequire": 1}}:
+                    raise ReleaseError("Food mixin configuration does not match the bounded native hunger hook.")
+                if ("com/huntersandgates/food/mixin/foodexhaustionmixin.class" not in seen
+                        or sum(item.get("config") == "huntersgates.food.mixins.json"
+                               for item in metadata.get("mixins", [])) != 1):
+                    raise ReleaseError("Food mixin class and sole metadata declaration must accompany its configuration.")
     except (zipfile.BadZipFile, KeyError, UnicodeError, tomllib.TOMLDecodeError, json.JSONDecodeError) as error:
         raise ReleaseError("Invalid NeoForge addon archive or metadata.") from error
     mods = metadata.get("mods", [])

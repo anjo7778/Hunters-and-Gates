@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "scope": "Review-only actual-JDK centered-column helper regressions and additive workflow wiring",
+  "source_component": {
+    "focused_base_head": "6cef8686b6941021e3a6d3f0d0c28d046678d771",
+    "focused_base_tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+    "pack_source_tree": "8925c45f3897ab1c3a13e1299cc1021abf395ae5",
+    "helper": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
+      "bytes": 1767,
+      "sha256": "8c9400d50357c3352b6b030d6d037bcf15953363621ac7ace7e2aeea6168540c",
+      "git_blob": "06caf975259cb992afe90432df4f5c830b2e01c6",
+      "sha1": "d774d3f552279aaea115564d30f7a71c4898a065"
+    },
+    "focused_fixture_blob": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+    "root_normal_fixture_blob": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a"
+  },
+  "files": [
+    {
+      "path": "tests/test_npc_ground_columns.py",
+      "bytes": 14481,
+      "sha256": "a216dc7aef544f65ddee30fd483b16f634ef0c55f59026d6e23b0d6f01123c6c",
+      "git_blob": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+      "sha1": "61e17c34b54e33e47735f829b025954781563d3c"
+    },
+    {
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "base_blob": "5c726ad37712dddab4bac89747872b3c001822fd",
+      "bytes": 36018,
+      "sha256": "48649f660afbe23bea5e23401cad0ae9d1f11a96294ced66fe1e3ea48de640e2",
+      "git_blob": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+      "sha1": "f4c0090c2453c4b3ccc7c7dac85100cd1624e794"
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "base_blob": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+      "bytes": 23233,
+      "sha256": "3a1a8a4f06be169563c5bc04d9ed7301899b226aa1234469d615700ce3c19380",
+      "git_blob": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+      "sha1": "1ea4a72aa1d5d9c7a6cc500df68b19a2c12a6788"
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "base_blob": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+      "bytes": 28834,
+      "sha256": "34f6239d08536f1aa763fef13d50cdb2e1f5eb85799e1e0839e1579134afd405",
+      "git_blob": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+      "sha1": "7777de862623db6b3bb5cbb2fb4f17a13847dcdd"
+    }
+  ],
+  "review_trees": {
+    "focused": "89bc66adea304f4a37c72e3d84a31ea12f17bd0b",
+    "normal_wiring_only": "ec1d8bf9c82fb83af3545f0401aa3b0e83ba2f86",
+    "normal_component_warning": "The normal tree is a wiring-only component on6b0f, not the complete current candidate. Apply its exact-count semantic operations to the root-selected normal source with helper06caf and fixturea333; do not replace newer source with this historical base."
+  },
+  "changes": {
+    "workflow_operations": 6,
+    "focused_workflow_operations": 2,
+    "normal_workflow_operations": 4,
+    "existing_npc_controls_unchanged": 59,
+    "new_actual_helper_control_methods": 8,
+    "combined_declared_controls": 67,
+    "normal_original_named_step_blocks_byte_identical": 70,
+    "focused_original_step_blocks_byte_identical": 18,
+    "focused_original_source_manifest_step_only_adds_test_path": true,
+    "focused_branch_and_concurrency_unchanged": true,
+    "original_native_commands_profiles_strict_gates_time_budgets_permissions_and_retention_unchanged": true,
+    "no_normal_job_identity_changes": true,
+    "two_late_powers_collectors_byte_identical": true
+  },
+  "controls": [
+    "test_recorded_offset_reaches_a_full_block_one_wide_corridor",
+    "test_clear_endpoints_do_not_authorize_a_blocked_full_sweep",
+    "test_centered_eight_neighbor_topology_order_and_uniqueness",
+    "test_negative_coordinates_use_floor",
+    "test_original_mover_dead_zone_and_epsilon_margin",
+    "test_finite_centers_and_unchanged_movement_bound",
+    "test_nonfinite_or_unrepresentable_centers_fail_closed",
+    "test_actual_result_is_immutable"
+  ],
+  "independent_geometry": {
+    "world": "Synthetic complete unit-block floor and full-block walls; no historical world reconstruction or route claim.",
+    "recorded_start": [
+      4103.2359649806585,
+      97,
+      3932.7640350193415
+    ],
+    "recorded_width": 0.6000000238418579,
+    "record_sources": {
+      "failure_record": "a5e046b4fe9a95335ef990f7f27385a4ab6bd391",
+      "raw_log": "824a3e3edbf5dfd4126b5bca77efe34d8a6577e4",
+      "helper_counter_review": "ffac8dddc7183b203cc4471e6bb4a3699c8678a4"
+    },
+    "route_subject": "Actual compiled NpcGroundColumns.neighbors; no Python neighbor algorithm.",
+    "admission": "Independent supported full-player AABB and entire merged swept AABB against unit blocks.",
+    "bounds": "Original sqrt(2)+1e-6 maximum and .001+1e-6 mover-safe minimum.",
+    "scope_limit": "Exposes candidate geometry under synthetic support/collision; does not prove actual native marker, loaded-world, gameplay, or authority conditions."
+  },
+  "execution_contract": {
+    "javac_release": 21,
+    "javac_heap": "128m",
+    "javac_timeout_seconds": 45,
+    "probe_java_heap": "64m",
+    "each_probe_timeout_seconds": 15,
+    "probe_count": 8,
+    "dependencies": "Actual tracked pure-JDK helper plus an independent temporary Java probe; empty temporary classpath/source path.",
+    "missing_jdk": "Fails controls, never skips.",
+    "temporary_artifacts": "Outside repository, cleaned by unittest class cleanup.",
+    "compiled_log_record": "HG_NPC_GROUND_COLUMNS_JDK_COMPILED records actual source and two compiled helper hashes only after javac succeeds; individual unittest results remain authoritative."
+  },
+  "checks_performed": {
+    "git_blob_hashes": true,
+    "whole_tree_exact_changes": true,
+    "exact_operation_replay_and_reversal": true,
+    "all_original_named_step_bytes": true,
+    "static_source_review": true,
+    "workflow_discovery_java21_compatibility": true,
+    "python_execution": false,
+    "jdk_compile_or_execution": false,
+    "native_execution": false,
+    "ref_commit_or_pr_mutation": false
+  },
+  "broad_discovery_compatibility": {
+    "normal_workflow_tree": "6b0f8498fa50e886c551a46dabfa6142fdadf455",
+    "workflows_read": 23,
+    "broad_tests_discovery": [
+      {
+        "path": ".github/workflows/powers.yml",
+        "blob": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+        "java21_before_discovery": true
+      },
+      {
+        "path": ".github/workflows/compatibility.yml",
+        "blob": "d60ee61124a1914326b87b836acc55a21f88d374",
+        "java21_before_discovery": true
+      }
+    ],
+    "other_discovery_calls_exclude_new_module": true
+  },
+  "evidence": {
+    "operations_blob": "d33c5e42f150ce0de644bafb70d3bb85c9449ca5",
+    "preservation_proof_blob": "2e3ebe8b8be08a3126c8444cd9b5fd441a8269d0",
+    "patch_blob": "033cedd31fe981e7c653c6353042f6cfbee76be7",
+    "tree_verification_blob": "02a98feb4e3efd2cdc30c06141e50309198b789f"
+  },
+  "historical_boundary": "Both6cef provider native jobs are terminal failures. No pass carries forward, no unchanged retry is proposed, and root awaits separate Ubuntu guard recovery before any next original native pair."
+}

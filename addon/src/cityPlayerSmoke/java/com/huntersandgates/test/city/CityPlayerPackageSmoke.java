@@ -35,7 +35,13 @@ public final class CityPlayerPackageSmoke {
             var level=server.overworld();var provider=CityGenerationProviders.forWorld(level).orElseThrow();
             var binding=CityProviderServer.bindingFor(level).orElseThrow();
             binding.requireSame(new CityProviderBinding(provider.id().toString(),provider.version(),level.getSeed(),level.dimension().location().toString(),provider.configurationHash(level)));
-            if(level.getSeed()!=9||!provider.version().contains("hg.terrain.1")||!CountryServer.data(server).healthy())
+            String expectedVersion=System.getProperty("huntersgates.playerPackageExpectedProviderVersion","");
+            boolean healthy=CountryServer.data(server).healthy();
+            boolean selectedVersion=expectedVersion.isEmpty()?provider.version().contains("hg.terrain.1"):
+                    expectedVersion.equals("7.3.1+hg.civilization.2/adapter-5-architecture-3-roads-2.0.0")&&provider.version().equals(expectedVersion);
+            result.put("actual_provider_version",provider.version());result.put("expected_provider_version",expectedVersion);
+            result.put("actual_seed",level.getSeed());result.put("saved_country_healthy",healthy);
+            if(level.getSeed()!=9||!selectedVersion||!healthy)
                 throw new IllegalStateException("The actual player world lost its selected terrain or saved geography");
             var origin=provider.countryOrigin(level).orElseThrow();var spawn=level.getSharedSpawnPos();
             var country=CountryServer.data(server).state().config();

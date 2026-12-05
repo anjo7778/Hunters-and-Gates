@@ -106,10 +106,26 @@ jobs:
             addon/build/gametest-without-society/road-evidence/
           retention-days: 14
   rendered-preview:
+    name: rendered-preview (${{ matrix.variant == 'baseline' && matrix.seed || format('{0}-market', matrix.seed) }})
     strategy:
       fail-fast: false
       matrix:
-        seed: [9, 24]
+        include:
+          - seed: 9
+            variant: baseline
+            architecture: false
+            schematic: ''
+            artifact_suffix: ''
+          - seed: 24
+            variant: baseline
+            architecture: false
+            schematic: ''
+            artifact_suffix: ''
+          - seed: 9
+            variant: market-close-views
+            architecture: true
+            schematic: hg_market_lane_homes_01
+            artifact_suffix: -market-close-views
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -129,14 +145,21 @@ jobs:
           python tools/fetch_city_provider_dependencies.py
       - name: Generate actual finite cities and capture native interiors
         working-directory: addon
-        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=${{ matrix.seed }} :runCityProviderPreview
+        env:
+          JAVA_TOOL_OPTIONS: -Dhuntersgates.cityPreviewSchematic=${{ matrix.schematic }}
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=${{ matrix.architecture }} -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=${{ matrix.seed }} :runCityProviderPreview
       - name: Independently reject missing, failed or stale preview evidence
-        run: python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed ${{ matrix.seed }} --terrain vanilla
+        env:
+          EXPECT_ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          EXTRA=()
+          if [ "$EXPECT_ARCHITECTURE" = true ]; then EXTRA+=(--architecture); fi
+          python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed ${{ matrix.seed }} --terrain vanilla "${EXTRA[@]}"
       - name: Preserve native screenshots and failure diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: city-provider-preview-${{ matrix.seed }}-${{ github.sha }}
+          name: city-provider-preview-${{ matrix.seed }}${{ matrix.artifact_suffix }}-${{ github.sha }}
           path: |
             addon/build/city-provider-preview/provider-evidence/
             addon/build/city-provider-preview/logs/

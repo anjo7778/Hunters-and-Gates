@@ -330,6 +330,7 @@ public final class PhoneScreen extends Screen {
             case BOARD->"Board";case CANCEL->"Cancel ticket";
             case NAVIGATE->"Start GPS";case STOP_NAVIGATION->"Stop GPS";case NONE->"No action";
             case BUY_VEHICLE,BUY_USED_VEHICLE->"Review purchase";case SELL_VEHICLE->"Review sale";
+            case REGISTER_VEHICLE->"Review registration";case SUPPLY_PUBLIC_BUS->"Review bus supply";
             case RENT_VEHICLE->"Review rental";case COLLECT_VEHICLE->"Collect vehicle";case STORE_VEHICLE->"Store vehicle";
             case RETURN_RENTAL->"Return rental";case REPAIR_VEHICLE->"Review repair";
             case BUY_AIRCRAFT->"Review aircraft";case COLLECT_AIRCRAFT->"Collect aircraft";

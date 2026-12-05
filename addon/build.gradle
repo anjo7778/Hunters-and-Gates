@@ -1513,7 +1513,8 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
         directory.mkdirs()
         new File(directory,'city-provider-native.marker').text = 'ISOLATED NATIVE COMPONENT TEST; NOT A PLAYER WORLD\n'
         new File(directory,'eula.txt').text = 'eula=true\n'
-        new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
+        // Reproducible positive component fixture; original generator settings and bounded search stay unchanged.
+        new File(directory,'server.properties').text = 'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-seed=9\nlevel-type=minecraft:flat\nview-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n'
     }
 }
 tasks.named('runCityProviderNative').configure { dependsOn prepareCityProviderNative, verifyGameTestRuntimeIsolation }

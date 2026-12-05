@@ -42,6 +42,7 @@ public final class CityProviderNativeProbe {
     private static int phase;
     private static long started;
     private static boolean finished;
+    private static final long FIXTURE_SEED=9L;
     private static final ChunkPos COLD=new ChunkPos(-131,227);
     private CityProviderNativeProbe(){}
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
@@ -56,6 +57,8 @@ public final class CityProviderNativeProbe {
             CHECKS.add(Map.of("name","unselected_native_generator_not_adopted"));
             var key=ResourceKey.create(Registries.DIMENSION,ResourceLocation.fromNamespaceAndPath("huntersgates","city_provider_native_test"));
             city=server.getLevel(key);require(city!=null,"The ordinary native server must load its actual CityWorld dimension");
+            require(server.overworld().getSeed()==FIXTURE_SEED&&city.getSeed()==FIXTURE_SEED,
+                "The reproducible native component must retain its declared seed without changing its generator settings");
             provider=CityGenerationProviders.forWorld(city).orElseThrow();
             require(!city.hasChunk(COLD.x,COLD.z),"Metadata-only target starts unloaded");provider.peekLot(city,COLD);
             require(!city.hasChunk(COLD.x,COLD.z),"Nonblocking metadata must not request chunks");
@@ -111,6 +114,7 @@ public final class CityProviderNativeProbe {
     private static void report(String status,Throwable failure){
         try{
             var data=new java.util.LinkedHashMap<String,Object>();data.put("schema",1);data.put("status",status);data.put("scope","native provider component only; not whole-city/NPC/transport/performance acceptance");
+            data.put("fixture_seed",FIXTURE_SEED);data.put("native_seed",city==null?null:city.getSeed());
             data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("updated_utc",Instant.now().toString());data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);data.put("checks",List.copyOf(CHECKS));
             if(failure!=null)data.put("error",failure.toString());
             Files.writeString(FMLPaths.GAMEDIR.get().resolve("city-provider-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));

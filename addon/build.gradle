@@ -105,6 +105,12 @@ def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : 
 // run (or make that run silently inherit the previous classpath).
 def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
 def cityArchitectureEnabled = providers.gradleProperty('cityArchitecture').map { it.toBoolean() }.getOrElse(false)
+def cityFurnishingsEnabled = providers.gradleProperty('cityFurnishings').map { it.toBoolean() }.getOrElse(false)
+def cityFurnishingsProof = providers.gradleProperty('cityFurnishingsProof').map { it.toBoolean() }.getOrElse(false)
+def cityFurnishingsReopen = providers.gradleProperty('cityFurnishingsReopen').map { it.toBoolean() }.getOrElse(false)
+if (cityFurnishingsProof && !cityFurnishingsEnabled) throw new GradleException('Furniture native proof requires its explicitly selected dependency profile.')
+if (cityFurnishingsReopen && !cityFurnishingsProof) throw new GradleException('Furniture reopen requires its original native proof profile.')
+if (cityFurnishingsEnabled && !cityArchitectureEnabled) throw new GradleException('Native furniture requires the explicit original architecture/provider profile; no old world is silently adopted.')
 def cityFacilityProof = providers.gradleProperty('cityFacilityProof').map { it.toBoolean() }.getOrElse(false)
 def cityCivilizationReopen = providers.gradleProperty('cityCivilizationReopen').map { it.toBoolean() }.getOrElse(false)
 
@@ -124,6 +130,7 @@ def cityConstructionReopen = providers.gradleProperty('cityConstructionReopen').
 def cityCivilizationEnabled = cityConstructionEnabled || providers.gradleProperty('cityCivilization').map { it.toBoolean() }.getOrElse(false)
 if (cityConstructionEnabled && (!fullPackRuntime || !transportRuntime)) throw new GradleException('Native construction requires its full reviewed physical runtime profile.')
 if (cityConstructionProof && !cityConstructionEnabled) throw new GradleException('Construction proof requires the explicit construction source profile.')
+if (cityFurnishingsProof && (cityFacilityProof || cityCivilizationEnabled)) throw new GradleException('Furniture component proof uses its own isolated native world.')
 if (cityFacilityProof && cityCivilizationEnabled) throw new GradleException('Land-reservation and external-city fixtures must run in separate native worlds.')
 def cityTerrainCandidate = cityTerrainPath == null ? null : file(cityTerrainPath)
 if (cityCivilizationReopen && !cityCivilizationEnabled) throw new GradleException('Native city reopen requires the same explicit civilization profile.')
@@ -148,7 +155,7 @@ if (cityTerrainCandidate != null) {
 def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
-        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityCivilizationEnabled ? '-native-civilization' : '') + (cityConstructionEnabled ? '-native-construction' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+        (withoutSociety ? '-no-society' : '-society') + (cityProviderPreviewEnabled ? '-city-provider-preview' : '-legacy-city-provider') + (cityTerrainCandidate != null ? '-tellus-terrain' : '') + (cityCivilizationEnabled ? '-native-civilization' : '') + (cityConstructionEnabled ? '-native-construction' : '') + (cityArchitectureEnabled ? '-original-architecture' : '') + (cityFurnishingsEnabled ? '-native-furnishings' : '') + (cityFacilityProof ? '-facility-proof' : '') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -168,6 +175,18 @@ def transportMods = allMods.findAll { it.runtimeGroup == 'transport' }
 def lostCities = allMods.find { it.projectID == 269024 }
 // Isolated development profile. This does not change pack.lock.json or a user's world.
 def providerPins = new JsonSlurper().parse(file('modern-city-dependencies.lock.json')).mods
+if (cityFurnishingsEnabled) {
+    def furniture = new JsonSlurper().parse(file('modern-city-furnishings.lock.json'))
+    if (furniture.schema != 1 || furniture.minecraft != minecraft_version || furniture.neoforge != neo_version
+            || furniture.mods.size() != 1 || furniture.mods[0].modId != 'mcwfurnitures')
+        throw new GradleException('Native furniture requires its exact reviewed development identity.')
+    furniture.mods.each { pin ->
+        def artifact = file(".runtime-libs/${pin.filename}")
+        if (!artifact.isFile() || artifact.length() != pin.size || MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString() != pin.sha256)
+            throw new GradleException('Missing/changed native furniture; run tools/fetch_city_provider_dependencies.py --furnishings')
+    }
+    providerPins = providerPins + furniture.mods
+}
 
 def providerFiles = providerPins.collect { pin -> cityTerrainCandidate != null && pin.modId == 'cityworld' ? cityTerrainCandidate : file(".runtime-libs/${pin.filename}") }
 def cityPreviewRun = providers.gradleProperty('cityPreviewRun').getOrElse('')
@@ -393,6 +412,8 @@ neoForge {
             gameDirectory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
             systemProperty 'huntersgates.cityProviderNative', 'true'
             systemProperty 'huntersgates.cityArchitectureProof', cityArchitectureEnabled.toString()
+            systemProperty 'huntersgates.cityFurnishingsProof', cityFurnishingsProof.toString()
+            systemProperty 'huntersgates.cityFurnishingsReopen', cityFurnishingsReopen.toString()
             def streetProof = providers.gradleProperty('cityArchitectureStreetProof').getOrElse('false').toBoolean()
             if (streetProof && !cityArchitectureEnabled) throw new GradleException('Street-to-door proof requires original architecture.')
             systemProperty 'huntersgates.cityArchitectureStreetProof', streetProof.toString()
@@ -1376,6 +1397,15 @@ def prepareCityProviderNative = tasks.register('prepareCityProviderNative') {
         if (!cityProviderPreviewEnabled) throw new GradleException('Native provider proof requires the isolated city provider runtime.')
         def directory = layout.buildDirectory.dir('city-provider-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
         if (cityConstructionEnabled && (!cityConstructionProof || !file('src/cityConstructionTest/java/com/huntersandgates/test/CityConstructionNativeProbe.java').isFile())) throw new GradleException('Full construction native proof requires its implemented dedicated fixture; no unbounded ordinary server is launched.')
+        if (cityFurnishingsReopen) {
+            def original = new File(directory,'city-furniture-native-result.json')
+            if (!new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile() || !original.isFile())
+                throw new GradleException('Furniture reopen requires its actual original marked native world.')
+            def report = new JsonSlurper().parse(original)
+            if (report.status != 'passed' || report.native_stop_completed != true || report.mode != 'fresh')
+                throw new GradleException('Furniture reopen requires successful original native completion.')
+            return
+        }
         if (cityConstructionReopen) {
             if (!cityConstructionProof || !new File(directory,'city-provider-native.marker').isFile() || !new File(directory,'world/level.dat').isFile()
                     || !new File(directory,'city-construction-native-result.json').isFile()) throw new GradleException('Construction reopen requires its original completed marked native world.')
@@ -1432,5 +1462,13 @@ tasks.named('processCityProviderResources').configure {
     inputs.property('nativeConstructionProfile', cityConstructionEnabled)
     filesMatching('META-INF/neoforge.mods.toml') {
         filter { String line -> line == '# HG_NATIVE_CONSTRUCTION_MIXIN' ? (cityConstructionEnabled ? '[[mixins]]\nconfig="huntersgates-cityworld-construction.mixins.json"' : '') : line }
+    }
+}
+
+// Pinned native furniture is data for this optional module, not a new world/service owner.
+tasks.named('processCityArchitectureResources').configure {
+    from('modern-city-furnishings.lock.json') {
+        into 'data/huntersgates_city_architecture'
+        rename { 'furniture-lock.json' }
     }
 }

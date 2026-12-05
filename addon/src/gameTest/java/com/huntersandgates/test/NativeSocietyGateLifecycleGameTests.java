@@ -85,6 +85,11 @@ public final class NativeSocietyGateLifecycleGameTests {
     private static final ResourceLocation ANNEX = com.huntersandgates.society.gate.HiddenDungeonService.DUNGEON;
     private static final ResourceKey<Level> DESTINATION = ResourceKey.create(Registries.DIMENSION,
             ResourceLocation.parse("sololeveling:dungeon_dimension_d"));
+    // Disposable fresh-test-server scope only: a new server/JVM starts a new allocation sequence.
+    // This is not persistent ownership of a reopened world. Never release a slot while native terrain remains.
+    private static final Map<MinecraftServer, Integer> NEXT_DUNGEON_SITE = new WeakHashMap<>();
+    private static final List<Integer> DUNGEON_SITE_AXIS = List.of(24_000, 23_488, 24_512);
+    private static final int DUNGEON_SITE_LIMIT = 9, DUNGEON_SITE_HALF_SPAN = 160;
 
     @BeforeBatch(batch = DEADLINE)
     public static void prepareDeadlineRegion(ServerLevel level) { NativeSocietyGateRightsGameTests.loadTheActualCivicFixtureRegion(level); }
@@ -258,6 +263,8 @@ public final class NativeSocietyGateLifecycleGameTests {
         ResourceLocation selectedDungeon=DUNGEON;
         double lifetime;
         long tickStarted;
+        BlockPos dungeonSite;
+        int dungeonSiteOrdinal;
         int stage;
         boolean closed;
 
@@ -548,6 +555,7 @@ public final class NativeSocietyGateLifecycleGameTests {
         }
 
         void startDungeon(boolean hidden) throws Exception {
+            selectDungeonSite(); // Cancelled and failed native attempts retain their allocation too.
             this.hidden=hidden;selectedDungeon=hidden?ANNEX:DUNGEON;
             player();
             if(hidden)hunter.state().Player=true; // Native System unlock is fixture setup only.
@@ -573,9 +581,17 @@ public final class NativeSocietyGateLifecycleGameTests {
                     "The native owner validates and binds the actual selected D-rank dungeon");
             // Only choose a disposable fixture site; native entry owns planning,
             // structures, instance IDs, participants, encounters and the exit.
-            gate.getPersistentData().putDouble("tpx", 24_000);
+            gate.getPersistentData().putDouble("tpx", dungeonSite.getX());
             gate.getPersistentData().putDouble("tpy", 80);
-            gate.getPersistentData().putDouble("tpz", 24_000);
+            gate.getPersistentData().putDouble("tpz", dungeonSite.getZ());
+            new NativeFailureObservation(helper.testInfo.getTestName()+"/site/"+dungeonSiteOrdinal,
+                    line->org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(()->Map.of(
+                    "allocation",Map.of("ordinal",dungeonSiteOrdinal,"limit",DUNGEON_SITE_LIMIT,
+                            "origin",List.of(dungeonSite.getX(),dungeonSite.getY(),dungeonSite.getZ()),
+                            "horizontal_half_span",DUNGEON_SITE_HALF_SPAN,"shell_y_bounds",List.of(79,90),"scope","fresh_test_server_only"),
+                    "native_gate_input",Map.of("gate",gate.getStringUUID(),"dungeon",selectedDungeon.toString(),
+                            "target",List.of(gate.getPersistentData().getDouble("tpx"),gate.getPersistentData().getDouble("tpy"),
+                                    gate.getPersistentData().getDouble("tpz")))));
             helper.assertTrue(overworld.addFreshEntity(gate), "The native gate joins the actual capital entity lookup");
             civic.near(hunter.player, gate);
             nativeGate.mobInteract(hunter.player, InteractionHand.MAIN_HAND);
@@ -592,6 +608,14 @@ public final class NativeSocietyGateLifecycleGameTests {
             tickStarted = overworld.getGameTime();
         }
 
+        private void selectDungeonSite() {
+            helper.assertTrue(server.isSameThread(),"Native dungeon fixture allocation stays on its owning server thread");
+            int next=NEXT_DUNGEON_SITE.getOrDefault(server,0);
+            helper.assertTrue(next<DUNGEON_SITE_LIMIT,"The fresh test server refuses to reuse any of its nine native dungeon sites");
+            NEXT_DUNGEON_SITE.put(server,next+1);dungeonSiteOrdinal=next+1;
+            dungeonSite=new BlockPos(DUNGEON_SITE_AXIS.get(next%3),80,DUNGEON_SITE_AXIS.get(next/3));
+        }
+
         boolean tickDungeon() throws Exception {
             if (stage == 0) {
                 if (hunter.player.serverLevel() != dungeon) return false;
@@ -600,6 +624,18 @@ public final class NativeSocietyGateLifecycleGameTests {
                 instanceId = UUID.fromString(id);
                 var instance = DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).orElseThrow();
                 observedInstance = instance;
+                // Blood Catacombs has <=7 rooms of side <=21 with adjacent sockets: its shell fits -127..147 from the anchor.
+                // The annex preset shell fits -1..29 by -1..47. Both remain inside the selected site's +/-160 envelope.
+                helper.assertTrue(!instance.rooms().isEmpty()&&instance.rooms().size()<=7,"The actual native layout fits the reviewed seven-room fixture bound");
+                for(var room:instance.rooms()){
+                    var bounds=room.bounds();
+                    helper.assertTrue(bounds.min().getX()-1>=dungeonSite.getX()-DUNGEON_SITE_HALF_SPAN
+                                    &&bounds.max().getX()+1<=dungeonSite.getX()+DUNGEON_SITE_HALF_SPAN
+                                    &&bounds.min().getZ()-1>=dungeonSite.getZ()-DUNGEON_SITE_HALF_SPAN
+                                    &&bounds.max().getZ()+1<=dungeonSite.getZ()+DUNGEON_SITE_HALF_SPAN
+                                    &&bounds.min().getY()-1>=79&&bounds.max().getY()+1<=90,
+                            "Actual generated room and native protective shell stay inside this fixture's disjoint site; origin="+dungeonSite+", room="+bounds);
+                }
                 helper.assertTrue(hunter.state().dungeoning && instance.participants().contains(hunter.player.getUUID())
                                 && id.equals(gate.getPersistentData().getString("slr_datapack_gate_instance"))
                                 && instance.dungeonId().equals(selectedDungeon) && !instance.completed(),

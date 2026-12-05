@@ -15,6 +15,118 @@ final receipts must bind the actual reviewed source and artifact bytes; previous
 alpha.3 candidate results remain historical. Active pack pins still select the
 published alpha.1 release. No existing release or tag is replaced by this change.
 
+## Terminal hosted checkpoint — December 5, 2026
+
+Published PR #218 head `e7096be9450914a9e47f325f9e781ff5a36e64b6`
+ran as the actual synthetic merge `4f8ce902bef3b38766a60a6ffefd45bba71e37b4`,
+tree `3c572c54aa88c67f3795bf0521728de1105d0eed`, with ordered parents
+`86bfb6838065cc5703cf5fb989d1bc70b76e7c15` and that head. Original
+[Powers run 47501572639, attempt 1](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47501572639)
+completed with eighteen successful and five failed execution leaves. All one
+hundred mandatory critical steps are present: eighty-five successful, ten failed
+and five skipped. The failed leaves are main build, native staff, modern rendered
+journeys, Linux workshop preflight and Windows workshop qualification.
+
+The main build's failures include the original native System case
+`clearedpopulationstillwaitsfornativeincidentresolution`, as well as NPC custody.
+Its System XML contains 1,058 cases, exactly one failure and no skipped cases.
+Native clearance reached CLEARED, but the original assertion requiring the
+restored stone wall and native wallet balance nineteen failed. The retained
+evidence does not identify the remaining scheduler, physical or settlement cause.
+Required God execution and later optional-Society/package work were skipped;
+the required God and NPC evidence checks failed. This is not solely an NPC failure.
+
+The rendered journey exceeded its original 4,500,000-ms total deadline by one
+millisecond while waiting for a real empty charter aircraft with open doors.
+Only 3,324 ms had elapsed since actual native progress; 69 charter samples
+advanced 6,902 native ticks over 345,125 wall milliseconds. This proves cumulative
+budget exhaustion, not a stalled charter. Earlier retained passenger-flight
+stacks show synchronous chunk waits, including native ambient hunter dry-spawn
+probing and ordinary player movement. No watchdog or resource limit is relaxed.
+
+The original failed collector uploaded blocked artifact 15928426143, with all
+twenty-four errors matching the exact API inventory. Independent compatibility
+run 47501572572 passed for the same PR tuple. The unchanged original receipt
+matcher evaluated that authentic pair and returned `powers: receipt did not pass`.
+The publisher was skipped. Packaged four-JVM and complete rendered-eye proofs
+passed for this source only; they cannot qualify a changed successor. No merge,
+release, native definition publication or managed activation is established.
+
+### Available terrain for native ambient presence
+
+The successor guards only the native private ambient dry-spawn search. Before
+its height read or its fluid/support/collision predicate, the original candidate
+column must have an immediately available native chunk through `getChunkNow`.
+`hasChunk` alone can admit a pending FULL holder whose terrain read waits on a
+future. An unavailable height uses the native minimum-build-height fallback;
+the subsequent dry predicate rejects the unavailable column. Available terrain
+still invokes the original native operation and every original predicate.
+
+The native candidate attempts, RNG consumption, quotas and retry cadence remain
+unchanged. Explicit native anchoring and near-player materialization set
+`presenceAmbient=false` before their shared spawn path, so these ambient-only
+guards do not intercept those entry points. Three native regression cases cover
+absent terrain without new requests, a genuine incomplete FULL request without
+pumping it, and actual loaded support/fluid/collision rules. The pending fixture
+releases only its own exact UNKNOWN ticket. A focused local native diagnostic
+and fresh complete hosted journey remain required; removing one observed chunk
+wait does not prove the entire original seventy-five-minute route will pass.
+
+The paid-repair failure retains its original sixty-tick bound and assertion.
+One failure-only bounded observation records the actual wall, native wallet,
+exact journal entry/job, clearance, shared per-tick budget/cursor, pending work
+and loaded nearby blockers. It does not advance time, retry settlement, change
+policy, alter physical entities or replace the original failure. Its purpose is
+to identify a concrete cause before any scheduler or repair change is proposed.
+
+### Local native replay and dungeon-fixture isolation
+
+At local source `fb50fd89b2e7558a64044bbc05dad9d0f717f370`, tree
+`93910a2bafa3eeaa76f85df4ebf5d8c2c6688c5c`, the three actual ambient probes
+and all six original paid-repair cases passed together in a fresh native JVM.
+Its original XML contains exactly nine cases with no failures, errors or skips.
+Independent audits verified all 3,062 source files, 3,473 compiled classes and
+the prepared launch inputs. This is focused local evidence, not a full System,
+rendered-journey or hosted acceptance receipt.
+
+The subsequent full ordinary native replay at that same source is incomplete.
+Its native process ended with SIGKILL before XML publication, after 305.720
+seconds including preparation. The sampled host OOM counter increased from
+83 to 85 at termination; that host counter does not identify a victim. The
+original paid-repair batch completed and later batches ran without a repair
+failure observation, but there is no completed full-suite case inventory.
+
+Before termination, the original hidden-annex case reached its unchanged
+30,000-tick timeout. Its actual entry log first reported that the native
+protective shell would overwrite one block entity and that no shell blocks
+were changed. The original fixture reused `(24000,80,24000)` for every dungeon
+attempt. Its cleanup removes native instance records, mobs, portals and owned
+tickets, while intentionally retaining generated terrain. The preserved world
+contains a native blood-catacombs shrine chest at `(24020,81,24047)`, exactly
+on the later annex's positive-Z shell. A second shrine chest lies inside the
+annex footprint, explaining the native count of one protected shell block
+entity. The retained save does not identify which prior blood-catacombs
+invocation placed either chest, and chunk LastUpdate is not creation time.
+
+The fixture now allocates a bounded, nonreused destination for each actual
+native entry attempt. Nine possible sites use the X/Z coordinates 23488, 24000
+and 24512 at the original Y=80. A conservative horizontal half-span of 160
+contains the pinned maximum seven-room blood-catacombs layout, connections and
+one-block shell, as well as the single annex preset. Actual generated room and
+shell bounds are checked against that envelope. The 512-block spacing keeps
+sites disjoint within the original `23000..25000` exit search. All original
+assertions, native shell protection, entry/generation/exit owners, deadlines
+and the 64-ticket cap remain intact; no earlier terrain is cleared.
+
+Cancelled and failed attempts consume their selected site too. Cleanup never
+recycles it, and exhaustion fails before native generation. This is a weak
+per-server fixture association for fresh disposable test runs, not persistent
+world ownership: a new server/JVM resets the sequence. Reopening old test worlds
+does not receive a new ownership guarantee or bypass native shell refusal.
+The five original dungeon consumers provide focused same-world coverage;
+their actual execution order must be reported rather than inferred from XML.
+The separate God and NPC acquisition fixtures do not use this allocator.
+
 ## Combined development candidate — December 4, 2026
 
 The current isolated branch combines the original shared stability work from

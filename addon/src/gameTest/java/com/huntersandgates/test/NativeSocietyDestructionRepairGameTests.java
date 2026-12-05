@@ -9,7 +9,9 @@ import com.huntersandgates.destruction.DestructionService;
 import com.huntersandgates.monster.MonsterSocietyServer;
 import com.huntersandgates.monster.NativeMonsterGateBridge;
 import com.nexshey.huntersociety.market.PlayerGuildFunds;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
@@ -18,9 +20,16 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.AbortableIterationConsumer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -115,6 +124,7 @@ public final class NativeSocietyDestructionRepairGameTests {
             h.assertTrue(f.level.getBlockState(f.wall).isAir()&&PlayerGuildFunds.balance(f.hunter.player)==20,
                     "An unresolved known gate stays pending without a charge");
             f.clearGate();f.repairs();
+            f.observeFailedRepair();
             h.assertTrue(f.level.getBlockState(f.wall).is(Blocks.STONE)&&PlayerGuildFunds.balance(f.hunter.player)==19,
                     "The same paid job resumes after the actual native response marks the gate resolved");
         }
@@ -208,6 +218,94 @@ public final class NativeSocietyDestructionRepairGameTests {
             // Visit the finite journal without changing world time; every pass shares the server's per-tick hard budget.
             int passes=(saved.ledger().entries().size()+31)/32+1;
             for(int i=0;i<passes;i++)DestructionService.processRepairs(server);
+        }
+        void observeFailedRepair(){
+            var observation=new NativeFailureObservation("paid_repair_native_clearance",
+                    line->com.mojang.logging.LogUtils.getLogger().info(line));
+            try{
+                if(DestructionService.loaded(level,wall)&&level.getBlockState(wall).is(Blocks.STONE)
+                        &&PlayerGuildFunds.balance(hunter.player)==19)return;
+                observation.capture(()->{
+                    var facts=new LinkedHashMap<String,Object>();
+                    var ledger=saved.ledger();var policy=ledger.policy();var entries=ledger.entries();var jobs=ledger.jobs();
+                    var entry=ledger.entry(entryId).orElse(null);
+                    var job=jobs.stream().filter(j->j.incident().equals(incident)&&j.funder().equals(hunter.player.getUUID())).findFirst().orElse(null);
+                    boolean loaded=DestructionService.loaded(level,wall);
+                    facts.put("incident",incident.toString());facts.put("player",hunter.player.getUUID().toString());
+                    facts.put("wall",List.of(wall.getX(),wall.getY(),wall.getZ()));facts.put("dimension",level.dimension().location().toString());
+                    facts.put("wall_loaded",loaded);facts.put("wall_state",loaded?level.getBlockState(wall).toString():"unobserved_unloaded");
+                    facts.put("wallet",PlayerGuildFunds.balance(hunter.player));
+                    facts.put("player_registered",server.getPlayerList().getPlayer(hunter.player.getUUID())==hunter.player);
+                    facts.put("game_tick",level.getGameTime());facts.put("budget_game_tick",server.overworld().getGameTime());
+                    facts.put("clearance",DestructionCityBridge.clearance(server,incident).name());facts.put("known_gate",saved.isGateIncident(incident));
+                    facts.put("ledger_healthy",saved.healthy(server.overworld().getSeed()));
+                    facts.put("policy",Map.of("mutations",policy.perTickMutations(),"inspections",policy.perTickInspections(),
+                            "repair_delay",policy.repairDelayTicks(),"mode",policy.mode().name(),"automatic_public_repairs",policy.automaticPublicRepairs()));
+                    facts.put("journal",Map.of("entries",entries.size(),"jobs",jobs.size(),"entry_index",entry==null?-1:entries.indexOf(entry),
+                            "entry_limit",DestructionLedger.MAX_ENTRIES,"job_limit",DestructionLedger.MAX_JOBS));
+                    facts.put("entry_identity",entry==null?"missing":Map.of("id",entry.id(),"incident",entry.incident().toString(),
+                            "actor",entry.actor().toString(),"dimension",entry.key().dimension(),"position",entry.key().position()));
+                    facts.put("entry_state",entry==null?"missing":Map.of("status",entry.status().name(),"original",entry.original(),
+                            "damaged",entry.damaged(),"created_tick",entry.createdTick(),"last_damage_tick",entry.lastDamageTick()));
+                    facts.put("job",job==null?"missing":Map.of("id",job.id().toString(),"incident",job.incident().toString(),
+                            "funder",job.funder().toString(),"credited",job.credited(),"spent",job.spent(),"refunded",job.refunded(),
+                            "available",job.available(),"cursor",job.cursor(),"closed",job.closed()));
+                    var sections=saved.sections();
+                    facts.put("sections",Map.of("total",sections.size(),"limit",DestructionSavedData.MAX_SECTIONS,
+                            "matching_unfinished",sections.stream().filter(s->s.triggered&&!s.cancelled&&s.cursor<s.volume()&&incident.equals(s.incident)).count()));
+                    observeRepairSession(facts);observeRepairBlockers(facts);
+                    return facts;
+                });
+            }catch(RuntimeException failure){observation.capture(()->Map.of("observation_read_failure",failure.getClass().getName()));}
+        }
+        private void observeRepairSession(Map<String,Object> facts){
+            try{
+                var field=DestructionService.class.getDeclaredField("SESSIONS");field.setAccessible(true);
+                Object session=((Map<?,?>)field.get(null)).get(server);
+                if(session==null){facts.put("shared_session","missing");return;}
+                var state=new LinkedHashMap<String,Object>();
+                for(String name:List.of("tick","inspected","mutated","repairCursor","sectionCursor","refundCursor",
+                        "queued","repairing","observations","observationCursor","policyRevision"))state.put(name,readRepairField(session,name));
+                facts.put("shared_session",state);
+                var pending=(java.util.Collection<?>)readRepairField(session,"pending");int inspected=0,matching=0;
+                for(Object queued:pending){if(inspected>=128)break;inspected++;if(incident.equals(readRepairField(queued,"incident")))matching++;}
+                facts.put("pending_jobs",Map.of("total",pending.size(),"inspected",inspected,"inspection_limit",128,
+                        "matching_incident",matching,"complete",pending.size()<=128));
+            }catch(ReflectiveOperationException|RuntimeException failure){facts.put("session_read_failure",failure.getClass().getName());}
+        }
+        private static Object readRepairField(Object owner,String name)throws ReflectiveOperationException{
+            var field=owner.getClass().getDeclaredField(name);field.setAccessible(true);return field.get(owner);
+        }
+        private void observeRepairBlockers(Map<String,Object> facts){
+            // Only accessible sections are visited: at most 64 bodies, four detailed samples per predicate, and 40 total fields.
+            int[] counts={0,0,0};AABB cell=new AABB(wall);
+            try{
+                // NeoForge's public getter lazily creates this tag; inspect the existing field without allocating native state.
+                var tags=Entity.class.getDeclaredField("persistentData");tags.setAccessible(true);
+                level.getEntities().get(EntityTypeTest.forClass(Entity.class),cell.inflate(16),entity->{
+                    counts[0]++;
+                    CompoundTag tag;
+                    try{tag=(CompoundTag)tags.get(entity);}catch(IllegalAccessException failure){throw new IllegalStateException(failure);}
+                    boolean nearby=entity instanceof Mob mob&&mob.isAlive()&&(mob.getTarget()!=null
+                            ||mob.getType().getCategory()==MobCategory.MONSTER||tag!=null&&tag.hasUUID("hs_gate_break_id"));
+                    boolean occupant=cell.intersects(entity.getBoundingBox())&&(entity instanceof LivingEntity||entity.canBeCollidedWith());
+                    if(nearby&&++counts[1]<=4){facts.put("nearby_blocker_"+counts[1],repairBlocker(entity,tag));
+                        facts.put("nearby_blocker_"+counts[1]+"_type",EntityType.getKey(entity.getType()).toString());}
+                    if(occupant&&++counts[2]<=4){facts.put("cell_occupant_"+counts[2],repairBlocker(entity,tag));
+                        facts.put("cell_occupant_"+counts[2]+"_type",EntityType.getKey(entity.getType()).toString());}
+                    return counts[0]>=64?AbortableIterationConsumer.Continuation.ABORT:AbortableIterationConsumer.Continuation.CONTINUE;
+                });
+            }catch(ReflectiveOperationException|RuntimeException failure){facts.put("blocker_read_failure",failure.getClass().getName());}
+            facts.put("blocker_scan",Map.of("radius",16,"inspected",counts[0],"inspection_limit",64,"stopped_at_limit",counts[0]>=64,
+                    "nearby_observed",counts[1],"cell_occupants_observed",counts[2],"record_limit_per_predicate",4));
+        }
+        private Map<String,Object> repairBlocker(Entity body,CompoundTag tag){
+            var target=body instanceof Mob mob?mob.getTarget():null;var chunk=body.chunkPosition();
+            return Map.of("uuid",body.getUUID().toString(),"category",body.getType().getCategory().name(),
+                    "position",List.of(body.getX(),body.getY(),body.getZ()),"alive",body.isAlive(),"removed",body.isRemoved(),
+                    "target",target==null?"none":target.getUUID().toString(),
+                    "gate_incident",tag!=null&&tag.hasUUID("hs_gate_break_id")?tag.getUUID("hs_gate_break_id").toString():"none",
+                    "chunk_loaded",level.getChunkSource().getChunkNow(chunk.x,chunk.z)!=null,"public_same_body",level.getEntity(body.getUUID())==body);
         }
         @Override public void close(){
             if(closed)return;closed=true;

@@ -46,7 +46,7 @@ public final class CityProviderNativeProbe {
     private static net.minecraft.world.entity.npc.Villager walker;
     private static TestHunters architectureObserver;
     private static net.minecraft.world.phys.Vec3 walkStart;
-    private static BlockPos walkGoal,landingGoal;
+    private static BlockPos walkGoal,landingGoal,lastIssuedWalkTarget;
     private static net.minecraft.world.phys.Vec3 landingArrival;
     private static boolean landingOnGround;
     private static int walkLeg,walkCursor,lastWalkInputTick;
@@ -132,7 +132,7 @@ public final class CityProviderNativeProbe {
                 walkTicks++;driveNativeWalkInput();
                 if(walkTicks%20==1&&walker!=null){
                     var current=walker.getNavigation().getPath();
-                    walkTrace.add(Map.of("tick",walkTicks,"position",walker.position().toString(),"on_ground",walker.onGround(),"velocity",walker.getDeltaMovement().toString(),"wanted_y",walker.getMoveControl().getWantedY(),"brain_goal",walker.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).map(value->value.getTarget().currentBlockPosition().toString()).orElse("none"),"path",current==null?"none":current.canReach()+" index="+current.getNextNodeIndex()+"/"+current.getNodeCount()+" target="+current.getTarget()+" end="+current.getEndNode()));
+                    walkTrace.add(Map.of("tick",walkTicks,"issued_target",lastIssuedWalkTarget==null?"none":lastIssuedWalkTarget.toString(),"walk_cursor",walkCursor,"walk_leg",walkLeg,"position",walker.position().toString(),"on_ground",walker.onGround(),"velocity",walker.getDeltaMovement().toString(),"wanted_y",walker.getMoveControl().getWantedY(),"brain_goal",walker.getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET).map(value->value.getTarget().currentBlockPosition().toString()).orElse("none"),"path",current==null?"none":current.canReach()+" index="+current.getNextNodeIndex()+"/"+current.getNodeCount()+" target="+current.getTarget()+" end="+current.getEndNode()));
                 }
                 require(walker!=null&&walker.isAlive()&&!walker.isNoAi(),"Native building walker must remain alive with ordinary AI");
                 require(walkTicks<=400,"Directed native villager did not reach the upper home within 400 real server ticks: "+walker.position()+" goal="+walkGoal+" actorTicks="+walker.tickCount+" trace="+walkTrace);
@@ -224,7 +224,7 @@ public final class CityProviderNativeProbe {
             if(walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkRoute.get(i)))<=1.5625)walkCursor=i;
         if(before!=walkCursor||walkTicks-lastWalkInputTick>=10){
             var next=walkRoute.get(Math.min(walkCursor+3,walkRoute.size()-1));
-            walker.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,new net.minecraft.world.entity.ai.memory.WalkTarget(next,1.0F,0));
+            lastIssuedWalkTarget=next;walker.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,new net.minecraft.world.entity.ai.memory.WalkTarget(next,1.0F,0));
             lastWalkInputTick=walkTicks;
         }
     }
@@ -276,6 +276,7 @@ public final class CityProviderNativeProbe {
         try{
             var data=new java.util.LinkedHashMap<String,Object>();data.put("schema",1);data.put("status",status);data.put("scope","native provider component only; not whole-city/NPC/transport/performance acceptance");
             data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("updated_utc",Instant.now().toString());data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);data.put("checks",List.copyOf(CHECKS));
+            if(architectureObservation!=null)data.put("architecture_observation",architectureObservation);
             if(failure!=null)data.put("error",failure.toString());
             Files.writeString(FMLPaths.GAMEDIR.get().resolve("city-provider-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
         }catch(Exception writeFailure){throw new IllegalStateException("Cannot preserve native provider proof",writeFailure);}

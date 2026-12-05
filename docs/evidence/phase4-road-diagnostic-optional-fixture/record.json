@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "purpose": "Actual native no-load fixture must reach the unchanged private production sampler with optional Hunter Society absent.",
+  "corrected_source": {
+    "source_commit": "ba68e80faf60a9fb4368423a8d71a97c004ad582",
+    "source_tree": "ff6cf59b6fa3f2355e78603a6d779d1dd127a369",
+    "parent_source_commit": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+    "started_at": "2026-12-02T17:14:03.978080+00:00",
+    "fresh_world_directories_absent": true,
+    "change_scope": "Native test lookup only; exact production sampler, geometry and all diagnostic assertions unchanged."
+  },
+  "baseline_local": {
+    "source_commit": "12a5603fd99af7b52c559c2fe3a8708bedfcfd10",
+    "source_tree": "0b9489ad6fc1ed512626e9ddf9047eb37d6e5117",
+    "full_native": {
+      "tests": 574,
+      "unique_test_names": 574,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": []
+    },
+    "without_society": {
+      "tests": 384,
+      "unique_test_names": 384,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": [
+        "actualroaddiagnosticretainsloadedobstaclewithoutloadingabsenttargetchunk"
+      ]
+    },
+    "city_only_isolation_holders": 71,
+    "restored_full_isolation_holders": 91,
+    "exit_codes": {
+      "full_native": 0,
+      "city_only_isolation": 0,
+      "without_society": 1,
+      "restored_full_isolation": 0
+    },
+    "status": "failed complete gate: exactly one fixture reflection failure"
+  },
+  "baseline_hosted": {
+    "schema": 1,
+    "source_commit": "e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+    "source_tree": "70299c7f4c18653f1e0d38f1f034348f7f173d42",
+    "workflow_run": 46929313473,
+    "job_id": 143633088906,
+    "artifact_id": 15634613560,
+    "artifact_name": "huntersgates-modern-native-e5c9575f2b0721eecfd25c4be5f287c915ee7b50",
+    "job_conclusion": "failure",
+    "city_only_isolation": {
+      "status": "pass",
+      "linked_holders": 71
+    },
+    "full_profile_restoration": "skipped after absence failure; not accepted",
+    "scope": "Hosted native-modern lane only. Full native passes, but optional-Society fixture reflection fails; this lane is not accepted.",
+    "full_native": {
+      "tests": 574,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": []
+    },
+    "without_society": {
+      "tests": 384,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": [
+        "actualroaddiagnosticretainsloadedobstaclewithoutloadingabsenttargetchunk"
+      ]
+    },
+    "originals": {
+      "original.zip": {
+        "bytes": 24232,
+        "sha256": "3180774a03ef8e38297a5688fa1dcba9a12c48d263857784c94485c440881bde"
+      },
+      "authenticated-job-143633088906.log": {
+        "bytes": 2941770,
+        "sha256": "5c9e6e46dc49c6330b476dfacb60fe205b8548fa8e67f610e9d94de7ed75e3e8"
+      }
+    }
+  },
+  "corrected_native": {
+    "without_society_complete": {
+      "tests": 384,
+      "unique_test_names": 384,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": []
+    },
+    "full_profile_focused_fixture": {
+      "tests": 1,
+      "unique_test_names": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_names": []
+    },
+    "full_profile_registered_tests": 574,
+    "full_profile_filter": "actualRoadDiagnosticRetainsLoadedObstacleWithoutLoadingAbsentTargetChunk",
+    "absence_filter": "",
+    "actual_society_mod_present": {
+      "without_society": false,
+      "full_profile": true
+    },
+    "profile_holders": {
+      "without_society": 53,
+      "full_profile": 91,
+      "city_only_isolation": 71,
+      "restored_full_isolation": 91
+    },
+    "exit_codes": {
+      "without_society_complete": 0,
+      "full_profile_focused_fixture": 0,
+      "city_only_isolation": 0,
+      "restored_full_isolation": 0
+    }
+  },
+  "unchanged_contract": {
+    "production_file": "addon/src/main/java/com/huntersandgates/transport/vehicle/RoadTrafficServer.java",
+    "production_sha256": "b7f3200f257c9d34dd566a13bdffaa7faeb9806e7ae5228c4164d984cd757504",
+    "production_identical_to_parent": true,
+    "assertions": 7,
+    "repeated_partial_reads": 3,
+    "timeout_ticks": 200,
+    "fixture_file": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadDiagnosticsGameTests.java",
+    "baseline_fixture_sha256": "08a3dc1dee8b999f45b174d487295a43105ceec80cf79546f32e52ce49c02abc",
+    "corrected_fixture_sha256": "22792d0eae2853fc5be046c44a09be08e4a46ddd87c4fe0b10b1ab1c5755e166",
+    "geometry_obstacle_cleanup_and_forced_chunk_assertions": "unchanged",
+    "native_workflow": "unchanged",
+    "test_omitted_from_absence": false
+  },
+  "commands": {
+    "without_society_complete": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true runGameTestServer",
+    "full_profile_focused_fixture": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PgameTestFilter=actualRoadDiagnosticRetainsLoadedObstacleWithoutLoadingAbsentTargetChunk runGameTestServer",
+    "city_only_isolation": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true verifyGameTestRuntimeIsolation",
+    "restored_full_isolation": "./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true verifyGameTestRuntimeIsolation",
+    "local_execution": "Existing constrained Java21 launcher invoked these same project flags/tasks sequentially, with one shared JVM/cache slot."
+  },
+  "scope": "Corrected complete absence and focused full-profile fixture/native isolation only. Earlier complete full-profile passes retain their original source. Final combined source gates, rendered journeys, release and separate pack activation remain required.",
+  "artifacts": {
+    "baseline-test-source.java.gz": {
+      "bytes": 1529,
+      "sha256": "035c11ef2451adbed6ab7242c340faf1f9afd9acecc93da6f4a58c8d981d01a3",
+      "uncompressed_bytes": 4513,
+      "uncompressed_sha256": "08a3dc1dee8b999f45b174d487295a43105ceec80cf79546f32e52ce49c02abc"
+    },
+    "ci-e5c9575-native-audit.json": {
+      "bytes": 1287,
+      "sha256": "fd6802a7b75462aa601e20027fc9ff4fa1433baec9364c0962f4036044d70df7"
+    },
+    "ci-e5c9575-native-job.log.gz": {
+      "bytes": 115357,
+      "sha256": "a9d17a7aaa1de68aa34cd69e0801192d2b097a4169aefcdc40784c9956341e3a",
+      "uncompressed_bytes": 2941770,
+      "uncompressed_sha256": "5c9e6e46dc49c6330b476dfacb60fe205b8548fa8e67f610e9d94de7ed75e3e8"
+    },
+    "ci-e5c9575-native-original.zip": {
+      "bytes": 24232,
+      "sha256": "3180774a03ef8e38297a5688fa1dcba9a12c48d263857784c94485c440881bde"
+    },
+    "corrected-city-only-isolation.log.gz": {
+      "bytes": 637,
+      "sha256": "0985ab40137d9fedc09d1cba72937c46bcb622e10284f189f13fd6a40f9dfc5e",
+      "uncompressed_bytes": 1184,
+      "uncompressed_sha256": "fc322492bf27b04585350d56a31e0051007c0106db3b81b253e839e286bfa714"
+    },
+    "corrected-full-profile-fixture.log.gz": {
+      "bytes": 9706,
+      "sha256": "55f4b23f4dc0b4e671a136c9627c65dd71e0109397af57182b137cc649c8a968",
+      "uncompressed_bytes": 57518,
+      "uncompressed_sha256": "d320e760aa5abb4f6573155bd13ebbc48df5b9650868772f5c3021889a987133"
+    },
+    "corrected-full-profile-fixture.xml": {
+      "bytes": 292,
+      "sha256": "69f45cefcd01f809d9bb8f1b7ac21bf64f53e9e07ccfaa309f45a599b1a0ad49"
+    },
+    "corrected-full-without-society.log.gz": {
+      "bytes": 28714,
+      "sha256": "aa11b0a9ce2f1006ad74bde1237e9fe43ba71a6e865f7986d0ea9bd3db888708",
+      "uncompressed_bytes": 781063,
+      "uncompressed_sha256": "a29e576ea162182b1057b4846abd731709def3daba71310362034fa0337138fc"
+    },
+    "corrected-full-without-society.xml": {
+      "bytes": 42941,
+      "sha256": "497155cd6e080f4c70b47b8c605d976b6554128909c1e6bcbb703bfe0b9dd0b7"
+    },
+    "corrected-restored-full-isolation.log.gz": {
+      "bytes": 855,
+      "sha256": "523bbf395c3cc7e725cb639c90a83d5e84dfb19e1b60b240f77cef1a0c8be001",
+      "uncompressed_bytes": 1671,
+      "uncompressed_sha256": "82d05aa8b51ba8dd19d8ad585676d4c9fe83e2b87cae6619db3d6a08987e7c63"
+    },
+    "corrected-source.json": {
+      "bytes": 413,
+      "sha256": "3d66229113735c54dcc4e21ea079280fea0292b3b64f43b55d0904325a6d4210"
+    },
+    "corrected-test-source.java.gz": {
+      "bytes": 1646,
+      "sha256": "0a19f51266c2eb2c38861bb809dd7b006b370b14b919b0a4045ef20843954df9",
+      "uncompressed_bytes": 4844,
+      "uncompressed_sha256": "22792d0eae2853fc5be046c44a09be08e4a46ddd87c4fe0b10b1ab1c5755e166"
+    },
+    "local-baseline-city-only-isolation.log.gz": {
+      "bytes": 781,
+      "sha256": "c3245cb4e1650011cb0efdefea863dd5692eb4848159700814708b0c2ca9cf6a",
+      "uncompressed_bytes": 1421,
+      "uncompressed_sha256": "0f12eb00bf953f78207f03abf98da58409388e37bd2e5337cef8b45c1fd61760"
+    },
+    "local-baseline-full-restoration.log.gz": {
+      "bytes": 849,
+      "sha256": "d50aca383ec54ee8405b2b04e2309cd9cc645511e8ed32f3b2a9ccec8d7660f4",
+      "uncompressed_bytes": 1655,
+      "uncompressed_sha256": "716cf1309e12a9ac21c783466b3163e993d38d7300c82b73eb6555343d239881"
+    },
+    "local-baseline-full.log.gz": {
+      "bytes": 51217,
+      "sha256": "8c42d95319a5ba64ba86d2a0c5513fa560bfeda48c4bbb47cf8b7bb95bbdc90d",
+      "uncompressed_bytes": 2138753,
+      "uncompressed_sha256": "a7a8b4d81043663e048b550dfae8bacfcc6adbfa7edba69d2dbdc6e93d7001a8"
+    },
+    "local-baseline-full.xml": {
+      "bytes": 66305,
+      "sha256": "de56afe784b8ae8fe66d7d1eb0b7e3d2d1d969f251fba2b6f6d2398401ed01e6"
+    },
+    "local-baseline-source.json": {
+      "bytes": 599,
+      "sha256": "b15ef043a73a5f14df56d50646ee40ec27146c4f116afc871fde078afc3aa120"
+    },
+    "local-baseline-without-society.log.gz": {
+      "bytes": 29412,
+      "sha256": "f11af83b73e636f4379e6c2ce9964077aee1681db1125a4db59cf6adb00a6cb8",
+      "uncompressed_bytes": 789004,
+      "uncompressed_sha256": "8bb0da761c05215975e99a3febcf806e92a5d436f9f5d7dc14846cc688a674b9"
+    },
+    "local-baseline-without-society.xml": {
+      "bytes": 43072,
+      "sha256": "f1dd3f7504397e71282d136169956588794d65f8e68ff443fd595cf070e4445a"
+    }
+  }
+}

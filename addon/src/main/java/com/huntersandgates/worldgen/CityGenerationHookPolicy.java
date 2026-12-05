@@ -1,0 +1,16 @@
+package com.huntersandgates.worldgen;
+
+/** Only reviewed provider versions may reuse the existing vanilla lifecycle hooks. */
+public final class CityGenerationHookPolicy {
+    private static final String PREFIX="com.huntersandgates.worldgen.lostcities.mixin.";
+    private CityGenerationHookPolicy(){}
+    public static boolean providerLifecycle(String version,String target,String mixin){
+        if(!"7.3.1".equals(version)&&!"7.3.1+hg.terrain.1".equals(version))return false;
+        return switch(target){
+            case "net.minecraft.server.level.ChunkMap" -> (PREFIX+"ChunkMapCityGenerationMixin").equals(mixin);
+            case "net.minecraft.server.level.ServerChunkCache" -> (PREFIX+"ServerChunkCacheCityGenerationMixin").equals(mixin);
+            case "net.minecraft.server.MinecraftServer" -> (PREFIX+"MinecraftServerCityCleanupMixin").equals(mixin);
+            default -> false;
+        };
+    }
+}

@@ -169,10 +169,6 @@ public final class PowerEngine {
             boolean funded=com.huntersandgates.platform.extensions.FamilyModules.requiresFunding(ability);
             if(changed&&!funded&&!LEGACY.contains(ability.id())&&!ability.family().equals("sans"))FamilySounds.cast(caster,ability.family());
             if(changed&&!funded)com.huntersandgates.platform.extensions.FamilyModules.afterExecution(caster,ability);
-            // Funded/profile plans are inert until their native commit; that owner
-            // records their laboratory result only after the original payment succeeds.
-            if(changed&&!funded&&!NativeCastCommits.pendingProfile(caster,ability.id()).getAsBoolean())
-                com.huntersandgates.citylife.TrainingService.executed(caster,ability);
             return changed;
         }finally{if(previous==null)CURRENT.remove();else CURRENT.set(previous);}
     }

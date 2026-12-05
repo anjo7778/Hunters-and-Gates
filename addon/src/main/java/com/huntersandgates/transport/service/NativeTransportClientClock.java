@@ -29,6 +29,6 @@ public final class NativeTransportClientClock {
     public static NativeTransportClock.Snapshot snapshot(){
         observeWorld(Minecraft.getInstance().level);return CLOCK.snapshot();
     }
-    private static void observeWorld(ClientLevel next){if(world!=next){CLOCK.reset();world=next;}}
-    @SubscribeEvent public static void disconnected(ClientPlayerNetworkEvent.LoggingOut event){CLOCK.reset();world=null;}
+    private static void observeWorld(ClientLevel next){if(world!=next){CLOCK.reset();TransportPassengerClient.reset();world=next;}}
+    @SubscribeEvent public static void disconnected(ClientPlayerNetworkEvent.LoggingOut event){CLOCK.reset();TransportPassengerClient.reset();world=null;}
 }

@@ -125,6 +125,13 @@ public final class RenderedModernRoadJourneys {
 
     public RenderedModernRoadJourneys(Harness harness){h=harness;mc=h.mc();}
 
+    /** Diagnostic only; reuses the unmodified real route, terminal, payment and
+     * passenger journey. The root report cannot certify complete Phase4. */
+    public void appendTaxiDiagnostic(){
+        if(Boolean.getBoolean("huntersgates.modernTaxiBusPreparation"))appendJourney(bus,false);
+        appendJourney(taxi,true);
+    }
+
     /** Queue before the root harness's one common native save checkpoint. */
     public void appendJourneysAndGallery(){
         appendJourney(bus,false);
@@ -341,6 +348,9 @@ public final class RenderedModernRoadJourneys {
             observation.put("projected_progress",ride.progress);observation.put("observed_distance",ride.travelled);observation.put("road_distance",ride.path.distance());
             observation.put("fare",ride.paid);observation.put("gold_after_purchase",ride.goldAfter);observation.put("current_gold",PlayerGuildFunds.balance(p));
             observation.put("diagnostics",diagnostics);h.nativeJourneyEvidence(ride.name+"_road",Map.copyOf(observation));
+            if(Boolean.getBoolean("huntersgates.modernTaxiDiagnostic")&&"false".equals(diagnostics.get("pavementAhead"))
+                    &&Integer.parseInt(diagnostics.getOrDefault("stuckTicks","0"))>=200)
+                throw new IllegalStateException("TAXI_DIAGNOSTIC actual loaded road support refused: "+diagnostics.get("pavementFailureSamples"));
         }
         ride.countries.add(CountryServer.data(p.server).state().countryAt(auto.getX(),auto.getZ()));
         if(ride.samples.isEmpty()||ride.samples.size()<256&&(now-((Number)ride.samples.getLast().get("tick")).longValue()>=100))sample(p,ride);

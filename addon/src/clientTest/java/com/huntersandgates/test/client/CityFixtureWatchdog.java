@@ -16,6 +16,9 @@ import java.time.Instant;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.LockSupport;
 
@@ -36,13 +39,16 @@ final class CityFixtureWatchdog implements AutoCloseable {
     private static final int MAX_THREAD_CANDIDATES = 512;
     private static final int MAX_THREADS = 64;
     private static final int MAX_STACK_DEPTH = 48;
-    private static final int MAX_DUMP_CHARS = 131_072;
+    static final int MAX_DUMP_CHARS = 131_072;
     private static final long POLL_NANOS = 100_000_000L;
     private static final long DIAGNOSTIC_GRACE_NANOS = 10_000_000_000L;
     private final Fixture fixture;
     private final Path output;
     private final Deadlines deadlines;
     private final Thread monitor;
+    private final FlightSlowdownObservation flight = new FlightSlowdownObservation();
+    private final String flightSession = UUID.randomUUID().toString();
+    private final Thread flightMonitor;
     private final Object reportLock = new Object();
     // Only completed report publications are retained. No mutable fixture,
     // client, country or native planning data is traversed by the watchdog.
@@ -56,6 +62,9 @@ final class CityFixtureWatchdog implements AutoCloseable {
         deadlines = new Deadlines(startedAt, totalLimit, stepLimit);
         monitor = new Thread(this::monitor, "HuntersGates-city-fixture-watchdog");
         monitor.setDaemon(true);
+        flightMonitor = fixture == Fixture.MODERN ? new Thread(this::observeFlightSlowdowns,
+                "HuntersGates-flight-slowdown-observer") : null;
+        if (flightMonitor != null) { flightMonitor.setDaemon(true); flightMonitor.start(); }
         monitor.start();
     }
 
@@ -73,10 +82,69 @@ final class CityFixtureWatchdog implements AutoCloseable {
     }
     boolean active() { return deadlines.snapshot().phase() == Phase.ACTIVE; }
 
+    /** Existing tick hooks publish scalars; the background observer never receives a world. */
+    void serverProgress(long session, long completedTicks, long gameTick, long observedAt, boolean returned) {
+        if (flightMonitor == null || !active()) return;
+        flight.publish(new FlightSlowdownObservation.Progress(session, Thread.currentThread().threadId(),
+                completedTicks, gameTick, observedAt, returned ? FlightSlowdownObservation.TickPhase.RETURN
+                        : FlightSlowdownObservation.TickPhase.HEAD));
+    }
+
+    /** Consume the same completed paid-flight read already retained by the fixture. */
+    void flightContext(String name, Map<String, Object> evidence) {
+        if (flightMonitor == null || !active() || !name.equals("passenger_flight_leg1")) return;
+        try {
+            Object rows = evidence.get("observations");
+            if (!(rows instanceof List<?> list) || list.isEmpty() || list.size() > 32
+                    || !(list.getLast() instanceof Map<?, ?> last)
+                    || !"native_passenger_movement_observation_v1".equals(evidence.get("kind"))) {
+                flight.rejected(); return;
+            }
+            if (!"passenger_flight".equals(last.get("journey"))
+                    || !Boolean.TRUE.equals(last.get("native_riding"))
+                    || !"TRAVELLING".equals(last.get("ticket_status"))) {
+                flight.clearNativeContext(); return;
+            }
+            var tick = flight.progress();
+            if (tick == null || !(last.get("server_tick") instanceof Long gameTick)
+                    || !(last.get("native_millis") instanceof Long nativeMillis)
+                    || !(last.get("native_vehicle") instanceof String vehicle)
+                    || !(last.get("ticket") instanceof String ticket)
+                    || !flight.publish(new FlightSlowdownObservation.NativeContext(tick.session(),
+                    Thread.currentThread().threadId(), gameTick, nativeMillis, System.nanoTime(), vehicle, ticket)))
+                flight.rejected();
+        } catch (RuntimeException failure) { flight.error(); }
+    }
+
+    Map<String, Object> flightSummary() { return flight.summary(); }
+
+    /** Separate from the deadline monitor: MXBean/file stalls cannot postpone its decision. */
+    private void observeFlightSlowdowns() {
+        while (active()) {
+            try {
+                var capture = flight.poll(deadlines.snapshot(), System.nanoTime());
+                if (capture != null) {
+                    long stackStarted = System.nanoTime();
+                    String stacks = threadSnapshot(ManagementFactory.getThreadMXBean(), capture.progress().serverThread());
+                    long stackFinished = System.nanoTime();
+                    if (!active()) return;
+                    flight.retain(capture, Instant.now().toString(), stackStarted, stackFinished, stacks);
+                    writeAtomically(output.resolve(FlightSlowdownObservation.FILE), flight.report(
+                            System.getenv().getOrDefault("GITHUB_SHA", "unavailable"),
+                            ProcessHandle.current().pid(), flightSession));
+                }
+            } catch (Throwable failure) { flight.error(); }
+            LockSupport.parkNanos(1_000_000_000L);
+            Thread.interrupted();
+        }
+    }
+
     /** Close wins atomically against a pending timeout, before reporting success. */
     boolean finish() {
         boolean completed = deadlines.finish(System.nanoTime());
         monitor.interrupt();
+        flight.close();
+        if (flightMonitor != null) flightMonitor.interrupt();
         return completed;
     }
 
@@ -105,6 +173,8 @@ final class CityFixtureWatchdog implements AutoCloseable {
     }
 
     private void timedOut(Timeout timeout) {
+        flight.close();
+        if (flightMonitor != null) flightMonitor.interrupt();
         // A stuck logging system, filesystem or management bean must not defeat
         // the independent deadline. This backup exists only after expiry and
         // cannot keep the JVM alive. Neither path runs normal shutdown hooks.
@@ -164,21 +234,34 @@ final class CityFixtureWatchdog implements AutoCloseable {
                 + "\nscope=platform thread states, lock identities and Java symbols only; unknown thread names redacted; no locals, objects, paths, arguments or environment\n"
                 + "limits=candidates " + MAX_THREAD_CANDIDATES + ", threads " + MAX_THREADS + ", frames " + MAX_STACK_DEPTH
                 + ", characters " + MAX_DUMP_CHARS + "\n");
+        append(text, threadSnapshot(ManagementFactory.getThreadMXBean(), 0));
+        return text.toString();
+    }
+
+    /** Original bounds/redaction, with an optional exact observed server thread selected first. */
+    static String threadSnapshot(ThreadMXBean bean, long observedServerThread) {
+        StringBuilder text = new StringBuilder();
         try {
-            ThreadMXBean bean = ManagementFactory.getThreadMXBean();
             long[] ids = bean.getAllThreadIds();
             append(text, "observed_thread_count=" + ids.length + "\n");
             Arrays.sort(ids);
-            ThreadInfo[] candidates = bean.getThreadInfo(Arrays.copyOf(ids, Math.min(ids.length, MAX_THREAD_CANDIDATES)), 0);
+            long[] candidateIds = Arrays.copyOf(ids, Math.min(ids.length, MAX_THREAD_CANDIDATES));
+            if (observedServerThread > 0 && Arrays.stream(candidateIds).noneMatch(id -> id == observedServerThread)) {
+                if (candidateIds.length == 0) candidateIds = new long[]{observedServerThread};
+                else candidateIds[candidateIds.length - 1] = observedServerThread;
+            }
+            ThreadInfo[] candidates = bean.getThreadInfo(candidateIds, 0);
             var ordered = Arrays.stream(candidates).filter(info -> info != null)
-                    .sorted(Comparator.comparingInt(CityFixtureWatchdog::priority).thenComparingLong(ThreadInfo::getThreadId)).toList();
+                    .sorted(Comparator.comparingInt((ThreadInfo info) -> info.getThreadId() == observedServerThread
+                            ? -1 : priority(info)).thenComparingLong(ThreadInfo::getThreadId)).toList();
             var selected = new LinkedHashSet<Long>();
             // Include the owner of a core thread's awaited lock even when its
             // arbitrary thread name would otherwise place it later in the dump.
             for (ThreadInfo info : ordered) {
                 if (selected.size() >= MAX_THREADS) break;
                 selected.add(info.getThreadId());
-                if (priority(info) == 0 && info.getLockOwnerId() >= 0 && selected.size() < MAX_THREADS)
+                if ((info.getThreadId() == observedServerThread || priority(info) == 0)
+                        && info.getLockOwnerId() >= 0 && selected.size() < MAX_THREADS)
                     selected.add(info.getLockOwnerId());
             }
             ThreadInfo[] captured = bean.getThreadInfo(selected.stream().mapToLong(Long::longValue).toArray(),

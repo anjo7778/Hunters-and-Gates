@@ -1,6 +1,8 @@
 package com.huntersandgates.transport.service;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.integration.IntegrationPerformance;
+import com.huntersandgates.integration.IntegrationTickMetrics.Domain;
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,9 +27,17 @@ public final class TransportEvents {
     @SubscribeEvent public static void starting(ServerAboutToStartEvent event) { if (ModList.get().isLoaded("mtr")) MtrNativeAdapter.configure(event.getServer()); }
     @SubscribeEvent public static void tick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level && level.dimension().equals(Level.OVERWORLD)) {
-            com.huntersandgates.transport.roads.RoadFurnitureServer.tick(level);
-            if (enabled()) { RoadTrafficServer.tick(level); VehicleRecoveryService.tick(level); }
-            if (ModList.get().isLoaded("mtr")) { RailInfrastructureServer.tick(level); MtrJourneyServer.tick(level); }
+            var server = level.getServer();
+            IntegrationPerformance.measure(server, Domain.ROAD_FURNITURE,
+                    () -> com.huntersandgates.transport.roads.RoadFurnitureServer.tick(level));
+            if (enabled()) {
+                IntegrationPerformance.measure(server, Domain.ROAD_TRAFFIC, () -> RoadTrafficServer.tick(level));
+                IntegrationPerformance.measure(server, Domain.VEHICLE_RECOVERY, () -> VehicleRecoveryService.tick(level));
+            }
+            if (ModList.get().isLoaded("mtr")) {
+                IntegrationPerformance.measure(server, Domain.NATIVE_NETWORK, () -> RailInfrastructureServer.tick(level));
+                IntegrationPerformance.measure(server, Domain.NATIVE_JOURNEYS, () -> MtrJourneyServer.tick(level));
+            }
         }
     }
     @SubscribeEvent public static void join(EntityJoinLevelEvent event) {

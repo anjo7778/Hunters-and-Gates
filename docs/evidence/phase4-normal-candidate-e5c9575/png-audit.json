@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "original_pngs": 36,
+  "all_original_hashes_and_dimensions_match": true,
+  "images": [
+    {
+      "name": "international_train_leg1_arrival",
+      "filename": "international_train_leg1_arrival.png",
+      "sha256": "d9c150eee383785f4a75713d419fc9dc945f5e369d163eacefe58ef4a638e2cb",
+      "size": 205251,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "international_train_ticket",
+      "filename": "international_train_ticket.png",
+      "sha256": "4f864017d5a84a8ef5a4ded2ef6b105a8b08087cdf05c495083ecf91d7eadf6e",
+      "size": 116606,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "return_train_leg1_arrival",
+      "filename": "return_train_leg1_arrival.png",
+      "sha256": "d4e98cbe7c80f7129a0d7d2d47e722b10ff5aef097c89cdb89a6f50e9858b397",
+      "size": 223791,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_city_bus",
+      "filename": "vehicle_city_bus.png",
+      "sha256": "ce21b4e7c6c5b597bd009250f404b65ea7eaeb81c332b7c5f9d0c07a8f42274f",
+      "size": 611840,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "supermarket",
+      "filename": "supermarket.png",
+      "sha256": "93dc2085209e246f0af5819e3a9c6151699b33fdbacb12af4d920f6dc008bef7",
+      "size": 182222,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "metro_transfer_ticket",
+      "filename": "metro_transfer_ticket.png",
+      "sha256": "0eab89fe066efc2bf76958ab01f21be598e57dec4aa04d1c50bc40816ef5131a",
+      "size": 121626,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "penthouse",
+      "filename": "penthouse.png",
+      "sha256": "2d2eaea3848dc08cbcd8e58bec59b4e0d9b23c452169a082b8fbffcd90a2e203",
+      "size": 114223,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "return_train_ticket",
+      "filename": "return_train_ticket.png",
+      "sha256": "2e4a4a0ccd5c57ccd70e7c56a7fbdcc0e78d2f71fa25030241499caad1f3d7fa",
+      "size": 117842,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "hospital_treatment",
+      "filename": "hospital_treatment.png",
+      "sha256": "ca21876079279c571ae472455a2548778ac790f80aaee6f363524b5dff271ab8",
+      "size": 95600,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "shop_purchase",
+      "filename": "shop_purchase.png",
+      "sha256": "c6ed31d9e1208c43c91ea1ec6f9bd0205c686610a8f23f35ae80ccb00a3bdb19",
+      "size": 83432,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "creation",
+      "filename": "creation.png",
+      "sha256": "ad8e328f60de7cbb8066bec1341644e6fdfccf3c67f1b91f29feb068a1480e1d",
+      "size": 44984,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "border_taxi_paid_ticket",
+      "filename": "border_taxi_paid_ticket.png",
+      "sha256": "13b3d3e004b894893c1727bcc86ab04fb89cd253855b0d997b1254603ed73c01",
+      "size": 112775,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "border_taxi_moving",
+      "filename": "border_taxi_moving.png",
+      "sha256": "34d7a0ca20aa9a052cb140cdb92696ed4d669e4524c855769899ae7da369c672",
+      "size": 524816,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_city_car",
+      "filename": "vehicle_city_car.png",
+      "sha256": "9f61b18c5ac3c94fe04f0a98d5c33346e544f93deb3ed63f465529e87b446ae7",
+      "size": 619981,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "property_offer",
+      "filename": "property_offer.png",
+      "sha256": "76efbd66cfc79b8e68e232055a619dbb26f40b91f765b9f5f824162226554912",
+      "size": 79208,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_ambulance",
+      "filename": "vehicle_ambulance.png",
+      "sha256": "2c46818a8823b633216dff3687a2af56d3b5048c2656d4fd7096291ebabd06fb",
+      "size": 618315,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "bus_paid_ticket",
+      "filename": "bus_paid_ticket.png",
+      "sha256": "eb0e36225a30dd29adb84d955023a0c53b4eacf7c93b3d510a16c0d33ea2fcd3",
+      "size": 128695,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "return_train_leg1_moving",
+      "filename": "return_train_leg1_moving.png",
+      "sha256": "99cf84dc3d7552b2cba65325b7d0c8c40e9a3e2e5323fc47b3b35a9e314f1199",
+      "size": 348016,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "international_train_leg1_boarded",
+      "filename": "international_train_leg1_boarded.png",
+      "sha256": "83f816229e4226d4b01f552e81834650f0da678903eba38225674d3017e5bc96",
+      "size": 264848,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "return_train_leg1_boarded",
+      "filename": "return_train_leg1_boarded.png",
+      "sha256": "b4b446a64c7401bd0a57f1b3d8bf198e0b85bf01127b20ae1f1f5afe44243da4",
+      "size": 251940,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "road_directions_active",
+      "filename": "road_directions_active.png",
+      "sha256": "8ab23cc25df94baf9a562fd9b3c8004b39477880a1ed2206ab5c2f5b7068e21b",
+      "size": 129713,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "training_center",
+      "filename": "training_center.png",
+      "sha256": "a562f304157d256119cd0efb4950f883839d249bdf11a2e8c334ebaa36545507",
+      "size": 377390,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "training_systems",
+      "filename": "training_systems.png",
+      "sha256": "6e10fbc6567672badfd499c47d6bbad71a1ed36e3470fe2de5ec77fd042d1528",
+      "size": 72651,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_freight_truck",
+      "filename": "vehicle_freight_truck.png",
+      "sha256": "39c56b5d99ffd26a54edfd529b3a879078886b3676e0cd1c8839cb63805275a7",
+      "size": 617342,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "bus_moving",
+      "filename": "bus_moving.png",
+      "sha256": "88889c3b1500c32a570c5baac1c83ca098ce999b4e2715c84fdbb5fe8a681734",
+      "size": 413393,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "property_owned",
+      "filename": "property_owned.png",
+      "sha256": "75bca2b1b7ba9967f6bc7e7e264c26e936ae6773c0315f6f06d4fbdaac3fedb9",
+      "size": 104871,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "airport",
+      "filename": "airport.png",
+      "sha256": "956d4859a970c2d11453a6cd8a3958a741cb69ae9626d48f0571462214875d93",
+      "size": 622470,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_city_taxi",
+      "filename": "vehicle_city_taxi.png",
+      "sha256": "0aabe26aaa6a8079f7b874ab13cd721bafd605017c27be3639a6e4b19dad14ec",
+      "size": 621362,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "border_taxi_boarded",
+      "filename": "border_taxi_boarded.png",
+      "sha256": "04968911f63862551c4c26dbf4f953e21f3d40e806b10b4f1f84b7714495127d",
+      "size": 589530,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "parking",
+      "filename": "parking.png",
+      "sha256": "b61f4b83b02cef0d51631903a5d5db952a968c3211051f349e3f0b77d21ac4ca",
+      "size": 976549,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "rail_station",
+      "filename": "rail_station.png",
+      "sha256": "58443cad2caa11087fe1ec9a5792cb2418d613aedaed3a84dc9136d8d37d182f",
+      "size": 200505,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "international_train_leg1_moving",
+      "filename": "international_train_leg1_moving.png",
+      "sha256": "9865a596119f22001ada17b4e28ade8bc03d56b8b49f7b9e3a7220f7983098cc",
+      "size": 320549,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "vehicle_delivery_van",
+      "filename": "vehicle_delivery_van.png",
+      "sha256": "d6a7b7df6cea1d208875686ac28e2f674e2255dafbf20d31346e617440a8cd3e",
+      "size": 617935,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "bus_terminal",
+      "filename": "bus_terminal.png",
+      "sha256": "5995459fdb5e0fd15a214a82b74a5596256201fe13e546ec2a45039a7169b57a",
+      "size": 417959,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "hospital",
+      "filename": "hospital.png",
+      "sha256": "896ba6f5e885e344706262558b934e6fecde5a6b236a318640c6d26d7c1598ed",
+      "size": 92855,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "bus_boarded",
+      "filename": "bus_boarded.png",
+      "sha256": "0b34eb3917285aa38f76330ac1f62220996f2177af57266dd3850bf72ca380c2",
+      "size": 574361,
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+--- a/build.gradle
++++ b/build.gradle
+@@ -124,6 +124,8 @@
+ }
+ 
+ dependencies {
++    // Optional typed HG terrain trial. Never bundled into the GPL artifact.
++    compileOnly files(project.property("hgTellusCompileJar"))
+     // JourneyMap integration is a SOFT dependency: compile-only, and nothing outside
+     // me.daddychurchill.CityWorld.integration.journeymap may reference a journeymap.* type, so the
+     // classes are never loaded when JourneyMap is absent. JourneyMap finds our plugin itself by
+@@ -151,17 +153,12 @@
+         return null
+     }
+ }
+-var buildCommit = gitOut(projectDir, "git", "rev-parse", "--short=8", "HEAD") ?: "unknown"
+-var buildBranch = gitOut(projectDir, "git", "rev-parse", "--abbrev-ref", "HEAD") ?: "unknown"
+-var buildDirty  = gitOut(projectDir, "git", "status", "--porcelain")
+-if (buildDirty) buildCommit += "-dirty"   // built from uncommitted changes; say so
+-// The COMMIT's timestamp, not the wall clock. A wall-clock stamp changes on every Gradle invocation,
+-// so the generated resource changes, so processResources and jar are never up to date — measured
+-// below as a ~20-second tax on every no-op build. %ct (epoch) rather than %cI, because %cI carries
+-// the committer machine's UTC offset and the same commit would then stamp differently on two
+-// machines, which is a hole in the reproducibility this exists for. On a -dirty build the commit's
+-// time loses nothing: -dirty has already said the bytes are not the commit's.
+-var commitEpoch = gitOut(projectDir, "git", "show", "-s", "--format=%ct", "HEAD")
++// Exact upstream plus the applied patch, never an enclosing first-party repository stamp.
++var hgTerrainPatch = project.property('hgTerrainPatchSha').toString()
++if (!(hgTerrainPatch ==~ /[0-9a-f]{64}/)) throw new GradleException('HG terrain requires its complete source patch SHA-256.')
++var buildCommit = '96353dc12247ed15cefcc4385f59e9b03e29149c+hg-' + hgTerrainPatch
++var buildBranch = 'hg-terrain-trial'
++var commitEpoch = project.property('hgTerrainBuildEpoch').toString()
+ var buildTime = commitEpoch
+         ? new Date(commitEpoch.toLong() * 1000L).format("yyyy-MM-dd'T'HH:mm:ss'Z'", TimeZone.getTimeZone("UTC"))
+         : "unknown"
+@@ -198,6 +195,8 @@
+ // The same stamp on the jar's manifest, for reading a jar from a shell without loading it:
+ //   unzip -p build/libs/cityworld-*.jar META-INF/MANIFEST.MF | grep Build-
+ tasks.named('jar', Jar) {
++    preserveFileTimestamps = false
++    reproducibleFileOrder = true
+     manifest {
+         attributes([
+                 "Implementation-Title"  : mod_name,
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -20,7 +20,7 @@
+ # player on any 1.21.11 patch should be able to run this jar.
+ minecraft_version_range=[1.21.1,1.21.2)
+ # The Neo version must agree with the Minecraft version to get a valid artifact.
+-neo_version=21.1.251
++neo_version=21.1.259
+ # Any NeoForge for THIS Minecraft line. Bounded above on purpose — the old "[21.11.42,)" claimed
+ # compatibility with NeoForge 26.x, i.e. with Minecraft versions this jar cannot run on, so the
+ # wrong jar would load and fail confusingly instead of being refused.
+@@ -41,7 +41,7 @@
+ mod_id=cityworld
+ mod_name=CityWorld
+ mod_license=GPL-3.0-only
+-mod_version=7.3.1
++mod_version=7.3.1+hg.terrain.1
+ # Shown as the mod's home page in the in-game mod list. The issue tracker is set separately in
+ # the neoforge.mods.toml template and points at this fork's GitHub, never upstream's.
+ mod_homepage=https://www.curseforge.com/minecraft/mc-mods/cityworld-reforged
+--- a/src/main/java/me/daddychurchill/CityWorld/CityWorldServerEvents.java
++++ b/src/main/java/me/daddychurchill/CityWorld/CityWorldServerEvents.java
+@@ -125,6 +125,18 @@
+      */
+     @SubscribeEvent
+     public static void onCreateSpawn(net.neoforged.neoforge.event.level.LevelEvent.CreateSpawnPosition event) {
++        // Only the native once-only new-world spawn event. Never override saved /setworldspawn.
++        // This explicit terrain path must fail rather than silently fall back to the ocean at 0,0.
++        if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel level
++                && level.dimension() == net.minecraft.world.level.Level.OVERWORLD
++                && level.getChunkSource().getGenerator() instanceof me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator cw
++                && cw.terrainDelegate().isPresent()) {
++            var spawn = me.daddychurchill.CityWorld.worldgen.TellusTerrainBridge.initialSpawn(cw.terrainDelegate().orElseThrow(), level);
++            event.getSettings().setSpawn(spawn, 0.0F);
++            event.setCanceled(true);
++            CityWorldMod.LOGGER.info("CityWorld HG terrain: using native Tellus initial spawn {}", spawn);
++            return;
++        }
+         try {
+             if (!(event.getLevel() instanceof net.minecraft.server.level.ServerLevel level)
+                     || level.dimension() != net.minecraft.world.level.Level.OVERWORLD || !(level.getChunkSource()
+--- a/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldChunkGenerator.java
++++ b/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldChunkGenerator.java
+@@ -83,8 +83,15 @@
+                     net.minecraft.world.level.Level.RESOURCE_KEY_CODEC.optionalFieldOf("twin_of").forGetter(g -> g.twinOf),
+                     Codec.STRING.optionalFieldOf("environment").forGetter(g -> g.environment),
+                     Codec.STRING.optionalFieldOf("terrain").forGetter(g -> g.terrain),
+-                    Codec.INT.optionalFieldOf("made_with").forGetter(g -> g.madeWith)
++                    Codec.INT.optionalFieldOf("made_with").forGetter(g -> g.madeWith),
++                    ChunkGenerator.CODEC.optionalFieldOf("terrain_delegate").forGetter(g -> g.terrainDelegate)
+             ).apply(instance, CityWorldChunkGenerator::new));
++
++    public static final MapCodec<CityWorldChunkGenerator> HG_TERRAIN_CODEC = CODEC.flatXmap(
++            generator -> generator.terrainDelegate.isPresent() ? com.mojang.serialization.DataResult.success(generator)
++                    : com.mojang.serialization.DataResult.error(() -> "Explicit HG terrain requires its native delegate"),
++            com.mojang.serialization.DataResult::success);
++
+ 
+     /**
+      * The ceiling terrain scales against, at its 1.14 value so the ported {@code ShapeProvider}
+@@ -109,6 +116,10 @@
+      * a plain field. It cannot simply be built in the constructor because the codec does not carry
+      * the world seed; {@link #createState} is the only place vanilla hands it to us.
+      */
++    private final Optional<ChunkGenerator> terrainDelegate;
++
++    /** Explicit native terrain custody, never an alternative ownership or population system. */
++    public Optional<ChunkGenerator> terrainDelegate() { return terrainDelegate; }
+     private volatile CityWorldGenerator context;
+ 
+     /** Captured in {@link #createState}; see {@link #context}. */
+@@ -211,7 +222,7 @@
+      */
+     public CityWorldChunkGenerator restamped() {
+         return new CityWorldChunkGenerator(this.biomeSource, decayed, style, settings, twinOf, environment, terrain,
+-                Optional.of(MADE_WITH));
++                Optional.of(MADE_WITH), terrainDelegate);
+     }
+ 
+     /** Whether this world was made with 7.0 or later, so may have deep oceans and highways. */
+@@ -383,7 +394,22 @@
+             Optional<Holder<CityWorldSettingsData>> settings,
+             Optional<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> twinOf,
+             Optional<String> environment, Optional<String> terrain, Optional<Integer> madeWith) {
+-        super(biomeSource);
++        this(biomeSource, decayed, style, settings, twinOf, environment, terrain, madeWith, Optional.empty());
++    }
++
++    /** HG terrain interoperability experiment; preserves the original constructor/codec defaults. */
++    public CityWorldChunkGenerator(BiomeSource biomeSource, Optional<Boolean> decayed, Optional<String> style,
++            Optional<Holder<CityWorldSettingsData>> settings,
++            Optional<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> twinOf,
++            Optional<String> environment, Optional<String> terrain, Optional<Integer> madeWith,
++            Optional<ChunkGenerator> terrainDelegate) {
++        super(terrainDelegate.map(ChunkGenerator::getBiomeSource).orElse(biomeSource));
++        this.terrainDelegate = terrainDelegate;
++        if (terrainDelegate.filter(g -> g instanceof CityWorldChunkGenerator).isPresent()
++                || terrainDelegate.isPresent() && (!terrain.map(t -> t.equals("vanilla")).orElse(false)
++                || twinOf.isPresent() || parseEnvironment(environment) != me.daddychurchill.CityWorld.compat.Environment.NORMAL))
++            throw new IllegalArgumentException("A terrain delegate requires a non-nested overworld terrain profile");
++        terrainDelegate.ifPresent(TellusTerrainBridge::validate);
+         this.madeWith = madeWith;
+         this.terrain = terrain;
+         this.vanillaByField = terrain.map(t -> t.trim().equalsIgnoreCase("vanilla")).orElse(false);
+@@ -511,7 +537,7 @@
+ 
+     @Override
+     protected MapCodec<? extends ChunkGenerator> codec() {
+-        return CODEC;
++        return terrainDelegate.isPresent() ? HG_TERRAIN_CODEC : CODEC;
+     }
+ 
+     /**
+@@ -661,7 +687,7 @@
+     }
+ 
+     /** Vanilla's overworld generator for this world, built once; see {@link #vanillaEnd()} for the pattern. */
+-    private net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator vanillaOverworld() {
++    private ChunkGenerator vanillaOverworld() {
+         var local = vanillaOverworld;
+         if (local == null)
+             synchronized (this) {
+@@ -702,16 +728,21 @@
+                             : net.minecraft.world.level.biome.MultiNoiseBiomeSource.createFromPreset(
+                                     registries.lookupOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST).getOrThrow(
+                                             net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists.OVERWORLD));
+-                    var built = new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(inner, settings);
++                    ChunkGenerator built = terrainDelegate.isPresent() ? terrainDelegate.orElseThrow()
++                            : new net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator(inner, settings);
++                    if (terrainDelegate.isPresent() && (built.getMinY() != -64 || built.getGenDepth() != 384))
++                        throw new IllegalStateException("HG terrain trial requires standard -64..319 world height");
+                     // As TerraBlender would have done for a vanilla overworld stem (see TerraBlenderBridge.initializeOverworld),
+                     // before anything asks the source for biomes...
+                     Holder<net.minecraft.world.level.dimension.DimensionType> overworldType = registries
+                             .lookupOrThrow(Registries.DIMENSION_TYPE)
+                             .getOrThrow(net.minecraft.world.level.dimension.BuiltinDimensionTypes.OVERWORLD);
+-                    TerraBlenderBridge.initializeOverworld(registries, overworldType, built, levelSeed);
++                    if (built instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator noiseBuilt)
++                        TerraBlenderBridge.initializeOverworld(registries, overworldType, noiseBuilt, levelSeed);
+                     // ...and as Lithostitched (Regions Unexplored) would have: it may WRAP the source, so the source is
+                     // read back from the generator before anything binds to it
+-                    LithostitchedBridge.initializeOverworld(registries, overworldType, built, levelSeed);
++                    if (built instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator noiseBuilt)
++                        LithostitchedBridge.initializeOverworld(registries, overworldType, noiseBuilt, levelSeed);
+                     inner = built.getBiomeSource();
+                     if (this.biomeSource instanceof CityWorldVanillaBiomeSource wrapped)
+                         wrapped.bind(inner, random.sampler());
+@@ -724,14 +755,13 @@
+                                 this.biomeSource.getClass().getSimpleName());
+                     // ...and as Alex's Caves does for one at server start (see ModdedBiomeSources)
+                     ModdedBiomeSources.prepareOverworld(inner, registries, levelSeed);
+-                    LevelHeightAccessor bounds = LevelHeightAccessor.create(settings.value().noiseSettings().minY(),
+-                            settings.value().noiseSettings().height());
++                    LevelHeightAccessor bounds = LevelHeightAccessor.create(built.getMinY(), built.getGenDepth());
+                     vanillaOverworldRandom = random;
+                     // Vanilla's raw ground, the one thing a site is judged by: the top solid block, water not counted.
+                     BiomeSource land = inner;
+                     net.minecraft.world.level.biome.Climate.Sampler climate = random.sampler();
+-                    citySites = new CitySites(levelSeed, UPSTREAM_SEA_LEVEL + 1, settings.value().seaLevel(),
+-                            (x, z) -> built.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, bounds, random) - 1,
++                    citySites = new CitySites(levelSeed, UPSTREAM_SEA_LEVEL + 1, built.getSeaLevel(),
++                            (x, z) -> (terrainDelegate.isPresent() ? TellusTerrainBridge.baseHeight(built, x, z, Heightmap.Types.OCEAN_FLOOR_WG, bounds, random) : built.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, bounds, random)) - 1,
+                             (x, z) -> {
+                                 var found = land.getNoiseBiome(x >> 2, UPSTREAM_SEA_LEVEL >> 2, z >> 2, climate);
+                                 var key = found == null ? null : found.unwrapKey().orElse(null);
+@@ -744,13 +774,15 @@
+                     // (this line's router has no preliminarySurfaceLevel: the same estimate vanilla made then, the top of
+                     // initialDensityWithoutJaggedness found a cell at a time down the column)
+                     net.minecraft.world.level.levelgen.DensityFunction surface = random.router().initialDensityWithoutJaggedness();
+-                    var noise = built.generatorSettings().value().noiseSettings();
++                    var noise = settings.value().noiseSettings();
+                     int cell = noise.getCellHeight(), lowest = noise.minY(),
+                             highest = Math.floorDiv(noise.minY() + noise.height(), cell) * cell;
+                     // a world made before 7.0 has none: new chunks would meet a road that stops at the ones already made
+                     var roads = citiesConfig().highways();
+                     highways = roads.enabled() && oceansStamped() && !Boolean.getBoolean("cityworld.highways.off")
+                             ? new Highways(citySites, (x, z) -> {
++                                if (terrainDelegate.isPresent())
++                                    return TellusTerrainBridge.baseHeight(built, x, z, Heightmap.Types.OCEAN_FLOOR_WG, bounds, random) - 1;
+                                 for (int y = highest; y >= lowest; y -= cell)
+                                     if (surface.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, y, z)) > 0.390625)
+                                         return y;
+@@ -763,7 +795,7 @@
+         return local;
+     }
+ 
+-    private volatile net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator vanillaOverworld;
++    private volatile ChunkGenerator vanillaOverworld;
+     /** The overworld noise's own random state — the one MC hands us is a dummy for a non-noise generator. */
+     private volatile RandomState vanillaOverworldRandom;
+     /** Where the cities are; exists exactly when {@link #vanillaOverworld} does. */
+@@ -2953,7 +2985,7 @@
+         // street is the one thing vanilla's underground is not allowed to do to a city).
+         if (vanillaTerrain()) {
+             int chunkX = chunk.getPos().getMinBlockX() >> 4, chunkZ = chunk.getPos().getMinBlockZ() >> 4;
+-            boolean earth = TerrariumBridge.isEarth(vanillaOverworld().getBiomeSource());
++            boolean earth = terrainDelegate.isPresent() || TerrariumBridge.isEarth(vanillaOverworld().getBiomeSource());
+             // On Terrarium's Earth no chunk of a city's patch is carved, built or not: the mod ends this stage by
+             // refilling its lakes and rivers to the level of the ground it remembers, and where the city's patch has
+             // lowered that ground a whole chunk stood full of water on the hillside (the owner's Earth).
+@@ -3107,6 +3139,7 @@
+         }
+         this.levelSeed = seed;
+         this.levelSeedKnown = true;
++        terrainDelegate.ifPresent(delegate -> delegate.createState(lookup, randomState, seed));
+         // The End's biomes come from its noise, and structure placement asks for biomes before any chunk exists:
+         // a /locate (or the probe's) on a dimension nobody has visited found no end city in 87,000 candidate
+         // cells, because an unbound source answers "barrens" and barrens hold none. Bind now, not at first chunk.
+@@ -3362,7 +3395,8 @@
+             int chunkX = pos.getMinBlockX() >> 4, chunkZ = pos.getMinBlockZ() >> 4;
+             CitySites.Site site = citySites.influencing(chunkX, chunkZ);
+             if (site == null || !isBuiltLot(context, chunkX, chunkZ)) {
+-                super.applyBiomeDecoration(level, chunk, structureManager);
++                if (terrainDelegate.isPresent()) terrainDelegate.orElseThrow().applyBiomeDecoration(level, chunk, structureManager);
++                else super.applyBiomeDecoration(level, chunk, structureManager);
+                 if (highways != null)
+                     sweepHighways(context, level, chunk);
+                 return;
+@@ -4023,6 +4057,7 @@
+ 
+     @Override
+     public int getGenDepth() {
++        if (terrainDelegate.isPresent()) return terrainDelegate.orElseThrow().getGenDepth();
+         // The End is vanilla's 0..256, not the overworld's -64..319: these two feed structure placement and
+         // the heightmaps, so claiming overworld bounds in the End would have structures probe outside the world.
+         return parseEnvironment(environment) == me.daddychurchill.CityWorld.compat.Environment.THE_END ? 256 : 384;
+@@ -4043,6 +4078,7 @@
+      */
+     @Override
+     public int getSeaLevel() {
++        if (terrainDelegate.isPresent()) return terrainDelegate.orElseThrow().getSeaLevel();
+         if (vanillaTerrain())
+             return UPSTREAM_SEA_LEVEL; // vanilla's own number, for vanilla's own sea
+         return UPSTREAM_SEA_LEVEL + 1;
+@@ -4050,6 +4086,7 @@
+ 
+     @Override
+     public int getMinY() {
++        if (terrainDelegate.isPresent()) return terrainDelegate.orElseThrow().getMinY();
+         // The signature carries no level to ask, and this is consulted before one exists. It must
+         // agree with the dimension's own min_y (minecraft:overworld => -64, minecraft:the_end => 0).
+         return parseEnvironment(environment) == me.daddychurchill.CityWorld.compat.Environment.THE_END ? 0 : -64;
+@@ -4073,6 +4110,8 @@
+         if (isEnd())
+             return vanillaEnd().getBaseHeight(x, z, type, level, vanillaEndRandom);
+         // Raw vanilla terrain, city or not: structures are seated by it, and a city's patch starts none.
++        if (terrainDelegate.isPresent())
++            return TellusTerrainBridge.baseHeight(terrainDelegate.orElseThrow(), x, z, type, level, randomState);
+         if (vanillaTerrain())
+             return vanillaOverworld().getBaseHeight(x, z, type, level, vanillaOverworldRandom);
+         // The height straight from the shaper, by the same rules getBaseColumn fills its column with: the top
+--- a/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldRegistries.java
++++ b/src/main/java/me/daddychurchill/CityWorld/worldgen/CityWorldRegistries.java
+@@ -53,6 +53,7 @@
+ 
+     static {
+         CHUNK_GENERATORS.register("city", () -> CityWorldChunkGenerator.CODEC);
++        CHUNK_GENERATORS.register("hg_terrain", () -> CityWorldChunkGenerator.HG_TERRAIN_CODEC);
+         BIOME_SOURCES.register("terrain", () -> CityWorldBiomeSource.CODEC);   // CLASSIC — elevation only
+         BIOME_SOURCES.register("climate", () -> CityWorldClimateBiomeSource.CODEC); // MODERN — elevation × climate
+         BIOME_SOURCES.register("nether", () -> CityWorldNetherBiomeSource.CODEC); // ruined-city Nether — climate × #nether_pool
+--- /dev/null
++++ b/src/main/java/me/daddychurchill/CityWorld/worldgen/TellusTerrainBridge.java
+@@ -0,0 +1,39 @@
++// SPDX-License-Identifier: GPL-3.0-only
++package me.daddychurchill.CityWorld.worldgen;
++
++import com.yucareux.tellus.worldgen.EarthChunkGenerator;
++import net.minecraft.core.BlockPos;
++import net.minecraft.world.level.LevelHeightAccessor;
++import net.minecraft.world.level.chunk.ChunkGenerator;
++import net.minecraft.world.level.levelgen.Heightmap;
++import net.minecraft.world.level.levelgen.RandomState;
++
++/** Optional typed interoperability with the exact original Tellus terrain implementation. */
++public final class TellusTerrainBridge {
++    private TellusTerrainBridge() {}
++    public static void validate(ChunkGenerator generator) {
++        if (!(generator instanceof EarthChunkGenerator earth))
++            throw new IllegalArgumentException("HG terrain trial requires the actual Tellus Earth generator");
++        var settings = earth.settings();
++        if (earth.getMinY() != -64 || earth.getGenDepth() != 384 || settings.experimentalIncreaseHeight()
++                || settings.enableRoads() || settings.enableBuildings() || settings.realtimeTime() || settings.realtimeWeather())
++            throw new IllegalArgumentException("HG terrain requires standard height, terrain-only Tellus and native game time/weather");
++    }
++    public static BlockPos initialSpawn(ChunkGenerator generator, LevelHeightAccessor height) {
++        validate(generator);
++        return ((EarthChunkGenerator) generator).getInitialSpawnPosition(height);
++    }
++    /**
++     * Tellus's ordinary early height query deliberately returns its fast-spawn placeholder.
++     * Read its actual public native column instead, including water according to the requested
++     * native heightmap predicate. No chunk, placeholder terrain or private flag is manufactured.
++     */
++    public static int baseHeight(ChunkGenerator generator, int x, int z, Heightmap.Types type,
++            LevelHeightAccessor height, RandomState random) {
++        validate(generator);
++        var column = generator.getBaseColumn(x, z, height, random);
++        for (int y = height.getMaxBuildHeight() - 1; y >= height.getMinBuildHeight(); y--)
++            if (type.isOpaque().test(column.getBlock(y))) return y + 1;
++        return height.getMinBuildHeight();
++    }
++}
+--- a/src/main/templates/META-INF/neoforge.mods.toml
++++ b/src/main/templates/META-INF/neoforge.mods.toml
+@@ -75,3 +75,12 @@
+     versionRange="[0,)"
+     ordering="AFTER"
+     side="BOTH"
++
++
++# Optional typed dependency; the native classes are reached only by an explicit HG terrain codec.
++[[dependencies.cityworld]]
++modId="tellus"
++type="optional"
++versionRange="[0.8.4]"
++ordering="AFTER"
++side="BOTH"

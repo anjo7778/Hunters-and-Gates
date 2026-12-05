@@ -1,5 +1,8 @@
 package com.huntersandgates.families.sans;
 
+import com.huntersandgates.destruction.DestructionProfile;
+import com.huntersandgates.destruction.DestructionService;
+import java.nio.charset.StandardCharsets;
 import com.huntersandgates.appearance.AppearanceProfiles;
 import com.huntersandgates.appearance.SansAppearance;
 import com.huntersandgates.entity.PowerConstructEntity;
@@ -32,7 +35,7 @@ public final class SansGasterController extends LeasedFamilyController {
     private static final int STRIDE=12;
     private static final class Shot {
         final int index,start,charge,end,kind;final Vec3 origin;final UUID target;final FamilyExecution.Exposure exposure;
-        final double fraction;final Set<UUID> attempted=new HashSet<>();Vec3 direction;double length;boolean impulse;
+        final double fraction;final Set<UUID> attempted=new HashSet<>();Vec3 direction;double length;boolean impulse,terrainCommitted;
         SansBlasterPlacement.Mode placementMode=SansBlasterPlacement.Mode.PERSONAL;
         List<SansCorridorGeometry.Segment> rays=List.of();
         Shot(int index,int start,int charge,int fire,int kind,Vec3 origin,LivingEntity target,FamilyExecution.Exposure exposure,double fraction){
@@ -156,6 +159,7 @@ public final class SansGasterController extends LeasedFamilyController {
     private void simulate(FamilyExecution e,int age){
         var observed=SansBlasterProfiles.targets(e.actor(),acquisition(),16);
         var groups=new IdentityHashMap<FamilyExecution.Exposure,Map<LivingEntity,List<Shot>>>();
+        var terrainShots=new ArrayList<Shot>();
         for(var shot:shots){
             var target=target(e,shot.target);int local=age-shot.start;
             if(!clearShot(e,shot)){shot.length=0;shot.rays=List.of();continue;}
@@ -170,6 +174,7 @@ public final class SansGasterController extends LeasedFamilyController {
                 shot.rays=trace.segments();
             }
             if(local<shot.charge)continue;
+            if(!shot.terrainCommitted){shot.terrainCommitted=true;terrainShots.add(shot);}
             if(shot.kind==PowerConstructEntity.BLASTER)shot.length=shot.rays.isEmpty()?0:shot.rays.getFirst().length();
             for(var victim:observed){
                 if(shot.attempted.contains(victim.getUUID())||!SansBlasterProfiles.observed(e.actor(),victim,nodeRange(shot.index))
@@ -198,6 +203,20 @@ public final class SansGasterController extends LeasedFamilyController {
                 }
             }
         }
+        // Each paid node contributes its share once, after all native hit callbacks.
+        if(!isRemoved()&&e.valid())for(var shot:terrainShots){
+            double power=shot.exposure.nativeBudget()*shot.fraction;
+            if(shot.kind==PowerConstructEntity.BONE){
+                DestructionService.impact(e.actor(),terrainId(shot,0),shot.origin,DestructionProfile.FRAIL_BREACH,.6,power);
+            }else for(int i=0;i<shot.rays.size();i++){
+                var ray=shot.rays.get(i);
+                DestructionService.beam(e.actor(),terrainId(shot,i),ray.start(),ray.end(),
+                        DestructionProfile.BEAM,Math.max(.2,.18*profiles.width(shot.index)),power);
+            }
+        }
+    }
+    private UUID terrainId(Shot shot,int segment){
+        return UUID.nameUUIDFromBytes((getUUID()+":"+shot.start+":"+shot.index+":"+segment).getBytes(StandardCharsets.UTF_8));
     }
     private void publish(FamilyExecution e,int age){
         int[] packed=new int[mode.nodes*STRIDE];Arrays.fill(packed,0);

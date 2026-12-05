@@ -19,7 +19,13 @@ public final class CountryCodec {
         try {
             var root = JsonParser.parseString(json).getAsJsonObject();
             longs(root, "seed", "revision", "completedCycle", "workCycle", "responseFloor"); ints(root, "cursor");
-            ints(object(root, "config"), "countryCount", "countrySize", "regionalCities");
+            var config=object(root,"config");
+            ints(config, "countryCount", "countrySize", "regionalCities");
+            // Old checkpoints have neither origin field. Partial/malformed origins never become zero silently.
+            if(!config.has("originX")&&!config.has("originZ")){
+                config.addProperty("originX",0);config.addProperty("originZ",0);
+            }
+            ints(config,"originX","originZ");
             for (var raw : array(root, "countries", 32)) {
                 var country = raw.getAsJsonObject(); ints(country, "id"); strings(country, "name", "government", "association");
                 ints(object(country, "bounds"), "minX", "minZ", "maxX", "maxZ");

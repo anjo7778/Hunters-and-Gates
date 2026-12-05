@@ -1,0 +1,2067 @@
+{
+  "source_base": "99ecb067c0a97b97a584f575ce05d7f7e49fd158",
+  "status": "AUDITED; legacy dependency intentionally retained until replacement acceptance",
+  "scope": "Tracked text sources only; immutable archived evidence is classified, never rewritten",
+  "summary": {
+    "documentation_or_archived_evidence": {
+      "files": 37,
+      "references": 160
+    },
+    "dependency_and_saved_evidence_records": {
+      "files": 19,
+      "references": 304
+    },
+    "native_jvm_client_tests": {
+      "files": 24,
+      "references": 219
+    },
+    "production_callers_or_resources": {
+      "files": 16,
+      "references": 48
+    },
+    "legacy_native_adapter": {
+      "files": 21,
+      "references": 162
+    },
+    "tooling_ci_regression_contracts": {
+      "files": 9,
+      "references": 19
+    }
+  },
+  "groups": {
+    "documentation_or_archived_evidence": [
+      {
+        "path": "README.md",
+        "references": 1,
+        "sha256": "f8f811d08561c3eae9cc5823e4ad05676a43e73d1a0789d4b305f4a1510cd5d1",
+        "examples": [
+          {
+            "line": 120,
+            "text": "ParCool and Epic ParCool; city tests also load the pinned Lost Cities runtime."
+          }
+        ]
+      },
+      {
+        "path": "WORK_CONTINUATION.md",
+        "references": 1,
+        "sha256": "aab4ad623a6bedc03479be9a00162207cab6e4df179d0f233f9140367bfd69c1",
+        "examples": [
+          {
+            "line": 166,
+            "text": "change. Preserve the ten active CF archives, add reviewed Lost Cities, MTR"
+          }
+        ]
+      },
+      {
+        "path": "docs/CITY_GENERATION_POLICY.md",
+        "references": 5,
+        "sha256": "54b7bdf54c44e4a18451e6828561379accc77f6bcdd1ce68acad6ed9e2ddf300",
+        "examples": [
+          {
+            "line": 26,
+            "text": "Ordering only Lost Cities does not make complete chunks equal. Recorded natural"
+          },
+          {
+            "line": 34,
+            "text": "pinned Lost Cities `1.21-8.4.8`: `AVOID_STRUCTURES_SET` starts as an empty, non-null"
+          },
+          {
+            "line": 55,
+            "text": "direct section writes. Lost Cities' bulk driver writes its own chunk; its region"
+          }
+        ]
+      },
+      {
+        "path": "docs/CITY_TERRAIN_POLICY.md",
+        "references": 2,
+        "sha256": "779d431ff9fb5a6874b4f006727f00401f15299d51bcf0442fd26de97fe1739f",
+        "examples": [
+          {
+            "line": 294,
+            "text": "blocks. The recorded pipeline runs Lost Cities in decoration step 0 and rooted"
+          },
+          {
+            "line": 301,
+            "text": "explicit `cityAudit` run flag and the exact reviewed Lost Cities version:"
+          }
+        ]
+      },
+      {
+        "path": "docs/CITY_VISUALS.md",
+        "references": 2,
+        "sha256": "212bf0bfb2800fb505c8a1b4cf9bafedf10be71dda42df018a0cb818cff030a4",
+        "examples": [
+          {
+            "line": 82,
+            "text": "commercial interiors, utilities and NPCs. The Lost Cities and other"
+          },
+          {
+            "line": 134,
+            "text": "Neither run establishes Lost Cities/provider integration or shader support."
+          }
+        ]
+      },
+      {
+        "path": "docs/COUNTRIES_REGIONAL_SIMULATION.md",
+        "references": 2,
+        "sha256": "1b2f5e22025cc151f648c9af02b92d7299f791b6381e5308d6482d86d44253e1",
+        "examples": [
+          {
+            "line": 55,
+            "text": "With the pinned Lost Cities `1.21-8.4.8` development runtime present, the new-world"
+          },
+          {
+            "line": 70,
+            "text": "Lost Cities supplies native buildings and local streets within eligible chunks."
+          }
+        ]
+      },
+      {
+        "path": "docs/LOST_CITIES_ADAPTER.md",
+        "references": 16,
+        "sha256": "eb9199572a350ca9ad5cbf9a7e2801876b33a1c1bfffa29981ff4671f8a10d16",
+        "examples": [
+          {
+            "line": 3,
+            "text": "This adapter makes the existing saved country city sites eligible for native Lost Cities generation in a newly created world that explicitly opts in. It does not activate itself for an existing world."
+          },
+          {
+            "line": 10,
+            "text": "| Lost Cities version | `1.21-8.4.8` |"
+          },
+          {
+            "line": 12,
+            "text": "| Filename | `lostcities-1.21-8.4.8.jar` |"
+          }
+        ]
+      },
+      {
+        "path": "docs/MOD_INTEGRATION_PLAN.md",
+        "references": 4,
+        "sha256": "6f85d79edda091366daacb801131c0810c136cc25897fb1eec273c5c7aa1979f",
+        "examples": [
+          {
+            "line": 12,
+            "text": "version availability does not prove pack compatibility. Lost Cities now has the"
+          },
+          {
+            "line": 41,
+            "text": "Lost Cities `1.21-8.4.8` is now hash-pinned for the optional city runtime, used with"
+          },
+          {
+            "line": 77,
+            "text": "| The Lost Cities | [8.4.8, CurseForge file 9730707](https://www.curseforge.com/minecraft/mc-mods/the-lost-cities/files/9730707) | Optional Phase 4.1 country-city foundation; shutdown acceptance reope"
+          }
+        ]
+      },
+      {
+        "path": "docs/NATIVE_ENCOUNTER_BALANCE.md",
+        "references": 1,
+        "sha256": "549ac3c4b01d863af1b21c33dda4a154caae90ecfd3fa0456781f30153d023f9",
+        "examples": [
+          {
+            "line": 181,
+            "text": "Physical Lost Cities infrastructure, connected roads, rail/vehicle/public"
+          }
+        ]
+      },
+      {
+        "path": "docs/PACK_RUNTIME_DELIVERY.md",
+        "references": 2,
+        "sha256": "67a231c2ce7d69ead9d8287e67183cc1497d2d3cedcfc9e088fae698e5d55091",
+        "examples": [
+          {
+            "line": 10,
+            "text": "`mods` still contains only real CurseForge project/file pairs. The Lost Cities"
+          },
+          {
+            "line": 24,
+            "text": "The reviewed optional groups remain `cities` for The Lost Cities and `transport`"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE3_ACCEPTANCE.md",
+        "references": 1,
+        "sha256": "cc20bc8ce787e5b9ba1606ddedab3eb3053c8d71130e00947e0e1af828402c60",
+        "examples": [
+          {
+            "line": 91,
+            "text": "Physical Lost Cities generation, terrain-aware placement, roads, stations,"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE4_ACCEPTANCE.md",
+        "references": 1,
+        "sha256": "2ceb569b313bac6e2b237c8b0c01a4b904275358480d56a6586dff400652e51b",
+        "examples": [
+          {
+            "line": 13,
+            "text": "| 4.1 | Country-bound Lost Cities placement, frozen terrain decisions and first-generation protection | Existing city acceptance plus the combined infrastructure generation-order runs; save/reopen mus"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE4_CITY_ACCEPTANCE.md",
+        "references": 7,
+        "sha256": "8e1769ad22190e45051b3d96662594663aae98d9c6f6e2cf20ab6f5ce4246c00",
+        "examples": [
+          {
+            "line": 21,
+            "text": "`21.1.259`, Java 21 and Lost Cities `1.21-8.4.8`, with the other dependencies and"
+          },
+          {
+            "line": 41,
+            "text": "waits for `City.class`. The complete original Lost Cities stopping callback,"
+          },
+          {
+            "line": 80,
+            "text": "| Native integration with Lost Cities | 397 passed in each `rendered-cities` artifact; zero failures, errors or skips |"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE4_CITY_VERIFICATION.md",
+        "references": 3,
+        "sha256": "511fad5c816f208992b751fb8c044b28288d4b34e8f82920293346ff15d5b7cd",
+        "examples": [
+          {
+            "line": 22,
+            "text": "release is tracked separately. Lost Cities was not added to its manifest or"
+          },
+          {
+            "line": 54,
+            "text": "- **50 city-client checks and four screenshots**, with Lost Cities present."
+          },
+          {
+            "line": 59,
+            "text": "The fixture uses Minecraft 1.21.1, NeoForge 21.1.259 and the exact Lost Cities"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE4_MODERN_GENERATION_POLICY.md",
+        "references": 3,
+        "sha256": "5f64916ff9acec0293fa2c84d593fc0bd47649bc3555decb5190a05dfae93069",
+        "examples": [
+          {
+            "line": 288,
+            "text": "crop, snow or Lost Cities algorithm is skipped or reimplemented. In particular,"
+          },
+          {
+            "line": 353,
+            "text": "\"lostcities-1.21-8.4.8.jar\": {"
+          },
+          {
+            "line": 380,
+            "text": "bypass `ProtoChunk` and `LevelChunk` block getters. Lost Cities'"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE4_RELEASE_ACTIVATION_AUDIT_PENDING.md",
+        "references": 1,
+        "sha256": "d38ae1cf931e66e527a421cea04d59831c509ef4485f0406d56595f20a67d915",
+        "examples": [
+          {
+            "line": 154,
+            "text": "| Added CurseForge runtime pins | Lost Cities project 269024/file 9730707, `runtimeGroup: cities`; MTR project 266707/file 8371973, `runtimeGroup: transport` |"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE4_ROAD_NATIVE_AUDIT.md",
+        "references": 9,
+        "sha256": "74ae4d4ef05f9a48277e71d08bf77da10d7216fbc23ef440e2e248cbf8698c54",
+        "examples": [
+          {
+            "line": 14,
+            "text": "| Lost Cities | `1.21-8.4.8` |"
+          },
+          {
+            "line": 15,
+            "text": "| Filename | `lostcities-1.21-8.4.8.jar` |"
+          },
+          {
+            "line": 20,
+            "text": "| Road hint policy | `lostcities_1_21_8_4_8_anchor_hints_v1` |"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE4_ROAD_NETWORK.md",
+        "references": 2,
+        "sha256": "f792df788d65495436876b79c5643a7da4b4b8509f5b2c9d62552a105dac0760",
+        "examples": [
+          {
+            "line": 9,
+            "text": "unsurveyed.** Existing local Lost Cities streets still generate normally;"
+          },
+          {
+            "line": 40,
+            "text": "flow. Missing optional Lost Cities, disabled city generation, unreadable road"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE4_RUNTIME_COST_EVIDENCE.md",
+        "references": 2,
+        "sha256": "93c09d28f570b595a571339690939e710615713e3e171d2f538e2f6fa4220b34",
+        "examples": [
+          {
+            "line": 12,
+            "text": "| `LostCitiesRoadConstructionGameTests.measuresOneThousandRawRoadTerrainPairsWithoutRequestingChunks` | The pinned native noise generator answers 2,000 base-height queries for 1,000 coordinates; elaps"
+          },
+          {
+            "line": 13,
+            "text": "| `LostCitiesRoadConstructionGameTests.boundedCoarseSurveyCalibratesDefaultAndMaximumPhysicalPlansOnActualNoise` | The real coarse road survey, registered native local streets, physical topology, acce"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE5_TOURNAMENTS.md",
+        "references": 1,
+        "sha256": "5903a865b2c33cc34efc887a4bba9fa00468638cc48b4a4d400c10e821531091",
+        "examples": [
+          {
+            "line": 38,
+            "text": "city jobs: native tests with the optional Lost Cities runtime and rendered city"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE5_VERIFICATION.md",
+        "references": 1,
+        "sha256": "db9f57b45bfe4d67a660876f6da5236124aae3067532b7aa47937e57c75330aa",
+        "examples": [
+          {
+            "line": 35,
+            "text": "| City native/rendered save/rejoin | Passed in the exact-head and PR workflows with the optional Lost Cities runtime. |"
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE6_NPC_UNIQUE_ACQUISITION.md",
+        "references": 1,
+        "sha256": "811a87a0ea9c13f14af1adcac0a6dc44c001b649b48117b708cd4c9b617c5c1a",
+        "examples": [
+          {
+            "line": 57,
+            "text": "The core full-pack profile is sufficient for this dedicated case: real SLR, Hunter Society, Dungeon Expansion, Forgeworks and Curios remain present. Run 47167507695 additionally qualifies this case wi"
+          }
+        ]
+      },
+      {
+        "path": "docs/RELEASING.md",
+        "references": 3,
+        "sha256": "a7953453572147c8a643c43fd67c00f44a40a6131aacde1eb7ce826edab392b4",
+        "examples": [
+          {
+            "line": 18,
+            "text": "source commit. The city gate includes native tests with Lost Cities, rendered"
+          },
+          {
+            "line": 93,
+            "text": "(`requiredMods = [\"hunter_society\"]`), Lost Cities adapter and optional client-only"
+          },
+          {
+            "line": 94,
+            "text": "SLS icons. The Lost Cities and SLS configurations must match their approved"
+          }
+        ]
+      },
+      {
+        "path": "docs/ROADMAP.md",
+        "references": 12,
+        "sha256": "a795155c40a0c70fe62054b0b8b4d0fc329ff4531640028ebd71413c9fea5b4e",
+        "examples": [
+          {
+            "line": 23,
+            "text": "does not add Lost Cities to the managed pack."
+          },
+          {
+            "line": 420,
+            "text": "adapter uses these saved footprints for optional new-world Lost Cities generation."
+          },
+          {
+            "line": 676,
+            "text": "generic Lost Cities building as a working specialized facility. Phase 6 owns"
+          }
+        ]
+      },
+      {
+        "path": "docs/THIRD_PARTY_VISUALS.md",
+        "references": 1,
+        "sha256": "ee667fc870b28de5b8292ea45228f6fb5b831b8c317e1277bce392625b8f3ca5",
+        "examples": [
+          {
+            "line": 44,
+            "text": "Proposed Lost Cities, furniture, vehicle and other external mods are not"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase4-ci-eeb523/native-cost-log-excerpt.txt",
+        "references": 6,
+        "sha256": "9ee02903c772b031e0c58dc4a2521bfe9d40da8884c56b919f4c61c28066feb5",
+        "examples": [
+          {
+            "line": 1,
+            "text": "2026-12-02T07:20:14.7026706Z [07:20:14] [Server thread/INFO] [co.hu.te.LostCitiesRoadConstructionGameTests/]: Native road terrain benchmark: 1000 coordinates / 2000 exact height calls in 4961.594922 m"
+          },
+          {
+            "line": 2,
+            "text": "2026-12-02T07:20:21.1027518Z [07:20:21] [Server thread/INFO] [co.hu.te.LostCitiesRoadConstructionGameTests/]: Bounded native road plan calibration: {countries=8, countrySize=4096, cities=32, facilitie"
+          },
+          {
+            "line": 3,
+            "text": "2026-12-02T07:22:43.6026483Z [07:22:43] [Server thread/INFO] [co.hu.te.LostCitiesRoadConstructionGameTests/]: Bounded native road plan calibration: {countries=32, countrySize=65536, cities=288, facili"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-combined-native-aec2cf70/landmark-failure.original-excerpt.log.txt",
+        "references": 4,
+        "sha256": "10e15e5f354b0230e103ef10cab61f48432c289c3bfcad1c2bcf5fe51a8e70e1",
+        "examples": [
+          {
+            "line": 154,
+            "text": "2026-12-03T20:10:34.7043432Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransfo"
+          },
+          {
+            "line": 155,
+            "text": "2026-12-03T20:10:34.7044519Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransforme"
+          },
+          {
+            "line": 157,
+            "text": "2026-12-03T20:10:34.7046448Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-integration-trial-779595/modern-journeys/diagnostic-latest.log.txt",
+        "references": 4,
+        "sha256": "72fb92acc9d28497d31f443171b88546d1c8ed0b9943eb5a4e0dd00b49547578",
+        "examples": [
+          {
+            "line": 217,
+            "text": "Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/classes/java/clientTest:/home/runner/work/Hunters-and-Gates/Hunt"
+          },
+          {
+            "line": 301,
+            "text": "Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/classes/java/clientTest:/home/r"
+          },
+          {
+            "line": 393,
+            "text": "[03Dec2026 15:07:16.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[hunters-gates-modern-smoke]'/lostcities:lostcity"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-rail-701f13f/diagnostic-latest.log.txt",
+        "references": 1,
+        "sha256": "1565c4a58cfd0bb2b8aefa1a3dc647d88218cefe821a1656edb3df38b15bd15e",
+        "examples": [
+          {
+            "line": 44,
+            "text": "Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/addon/build/classes/java/clientTest:/home/r"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-rail-a9898336/README.md",
+        "references": 2,
+        "sha256": "a0c917ca844fe3374cca7657d88817f64fc7cc86da2cbf6f1a5f9eaaebd7392a",
+        "examples": [
+          {
+            "line": 41,
+            "text": "| LostCities heightmap \u2192 native base-height query | 1 |"
+          },
+          {
+            "line": 42,
+            "text": "| LostCities street planning during terrain generation | 1 |"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-rail-a9898336/derive_summary.py",
+        "references": 3,
+        "sha256": "b79aa43b876f3b3a5254c9e02522d5591a17d041c8819b3cfccad13a80e5c5b9",
+        "examples": [
+          {
+            "line": 37,
+            "text": "if \"LostCityTerrainFeature.generateHeightmap:\" in frames:"
+          },
+          {
+            "line": 38,
+            "text": "return \"LostCities native base-height query\""
+          },
+          {
+            "line": 40,
+            "text": "return \"LostCities street planning during terrain feature\""
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-rail-a9898336/diagnostic-native-flight-stalls.txt",
+        "references": 50,
+        "sha256": "8c095b965592e413c3fd02175d228ebb27d1e339ae23baad40d690b6eb1f539b",
+        "examples": [
+          {
+            "line": 1781,
+            "text": "at mcjty.lostcities.worldgen.LostCityTerrainFeature.generateHeightmap:936"
+          },
+          {
+            "line": 1782,
+            "text": "at mcjty.lostcities.worldgen.LostCityTerrainFeature.getHeightmap:882"
+          },
+          {
+            "line": 1783,
+            "text": "at mcjty.lostcities.worldgen.DefaultDimensionInfo.getHeightmap:183"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-sanctuary-rejoin-a009c70b/original/hosted-job.log.txt",
+        "references": 1,
+        "sha256": "eb0030aa817b6fd0d8c33c86a70c39266a5e122afced0a09436bbf0849485c88",
+        "examples": [
+          {
+            "line": 445,
+            "text": "2026-12-03T18:09:11.2548377Z Verified lostcities-1.21-8.4.8.jar (b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b)"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-sanctuary-signature-10b5bd0c/client/hosted-job.log.txt",
+        "references": 1,
+        "sha256": "1321cf0a9cbcb3c5bca9223bda7174a7bd534fa6b3aa5ee8110d94de6bea190f",
+        "examples": [
+          {
+            "line": 447,
+            "text": "2026-12-03T19:25:03.3581718Z Verified lostcities-1.21-8.4.8.jar (b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b)"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-sanctuary-signature-10b5bd0c/prior-client-v1/hosted-job.log.txt",
+        "references": 1,
+        "sha256": "1dff6f9a8b4452ede703673ad0e6e1d1b8dccec84d80e16ba2c900f2008a7783",
+        "examples": [
+          {
+            "line": 447,
+            "text": "2026-12-03T18:54:09.4614549Z Verified lostcities-1.21-8.4.8.jar (b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b)"
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-sanctuary-signature-10b5bd0c/prior-client-v2/hosted-job.log.txt",
+        "references": 1,
+        "sha256": "ff92d478088b3c7b998b00b268867e71b926473294c9bdd6eb1d18991c5094dc",
+        "examples": [
+          {
+            "line": 447,
+            "text": "2026-12-03T19:07:05.7128393Z Verified lostcities-1.21-8.4.8.jar (b7de5c873f1b78612c862a711a3ce19c44d057bf9da4b81b5506c84fbe627b5b)"
+          }
+        ]
+      },
+      {
+        "path": "docs/release-candidates/0.6.0-alpha.1/README.md",
+        "references": 2,
+        "sha256": "f1765b4a55b81d08f62a46e604ea155a646e62daa94fd5db51db6368d68c53c2",
+        "examples": [
+          {
+            "line": 16,
+            "text": "| `manifest.candidate.json` | Pack version `0.6.0-alpha.1`, the existing ten CurseForge entries, and the exact Lost Cities and MTR entries from the dependency lock |"
+          },
+          {
+            "line": 28,
+            "text": "| The Lost Cities | 1.21-8.4.8 | CurseForge project 269024, file 9730707 | `cities` |"
+          }
+        ]
+      }
+    ],
+    "dependency_and_saved_evidence_records": [
+      {
+        "path": "addon/build.gradle",
+        "references": 5,
+        "sha256": "8b8d85104be10fe398b72f7928d8a23f920e33b090f09002199d030c0877ceb4",
+        "examples": [
+          {
+            "line": 126,
+            "text": "def lostCities = allMods.find { it.projectID == 269024 }"
+          },
+          {
+            "line": 133,
+            "text": "if (slr == null || epicFight == null || hunterSociety == null || slrDungeons == null || lostCities == null || parCool == null || lockedPack.minecraft != minecraft_version || lockedPack.neoforge != neo"
+          },
+          {
+            "line": 156,
+            "text": "if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'"
+          }
+        ]
+      },
+      {
+        "path": "addon/dependencies.lock.json",
+        "references": 3,
+        "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+        "examples": [
+          {
+            "line": 28,
+            "text": "\"name\": \"The Lost Cities\","
+          },
+          {
+            "line": 31,
+            "text": "\"filename\": \"lostcities-1.21-8.4.8.jar\","
+          },
+          {
+            "line": 32,
+            "text": "\"url\": \"https://mediafilez.forgecdn.net/files/9730/707/lostcities-1.21-8.4.8.jar\","
+          }
+        ]
+      },
+      {
+        "path": "docs/PHASE4_NATIVE_LIGHTING_AUDIT.json",
+        "references": 3,
+        "sha256": "fd11a48deb6ff88d3b8c105be862ef239f3f98a206f9bf9017d2e246ba2300b2",
+        "examples": [
+          {
+            "line": 114,
+            "text": "\"jar\": \"lostcities-1.21-8.4.8.jar\","
+          },
+          {
+            "line": 119,
+            "text": "\"class\": \"mcjty/lostcities/worldgen/gen/Stuff.class\","
+          },
+          {
+            "line": 166,
+            "text": "\"mcjty/lostcities/worldgen/gen/Stuff\": \"FEATURES placement checks optional seesky settings through WorldGenLevel.canSeeSky.\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase4-native-full-1150c5e.json",
+        "references": 33,
+        "sha256": "54ba95dd140994816b6245c2108c3c20698b6208a58479710709dfa140e167e7",
+        "examples": [
+          {
+            "line": 80,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesConstructionProtectionGameTests.java\": \"3052c23685f711814e9dcf92cc286f3cf50adc2efebdb91d353c2e901895051e\","
+          },
+          {
+            "line": 81,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesFoundationGameTests.java\": \"a454124960c6481ecfd6a55af4345662bcec611a9f49081944380ed42e48d77b\","
+          },
+          {
+            "line": 82,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesGenerationCoordinatorGameTests.java\": \"562642d58811e0dd6d96a278d91097cc9b901d1b5983fdbd0214f97b996d2a14\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase4-native-without-society-05f5e35.json",
+        "references": 35,
+        "sha256": "f45ccea7e7e4f7119d4acc9668a78cfff660bfb893ebe6ce62e73bd86a9454e3",
+        "examples": [
+          {
+            "line": 78,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesConstructionProtectionGameTests.java\": \"3052c23685f711814e9dcf92cc286f3cf50adc2efebdb91d353c2e901895051e\","
+          },
+          {
+            "line": 79,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesFoundationGameTests.java\": \"a454124960c6481ecfd6a55af4345662bcec611a9f49081944380ed42e48d77b\","
+          },
+          {
+            "line": 80,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesGenerationCoordinatorGameTests.java\": \"562642d58811e0dd6d96a278d91097cc9b901d1b5983fdbd0214f97b996d2a14\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase4-observer-native-rail-49455e2.json",
+        "references": 33,
+        "sha256": "565e0348a8fadac34295d11211a06d64ac7c21e1ebcbf1771d396095e4fad642",
+        "examples": [
+          {
+            "line": 89,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesConstructionProtectionGameTests.java\": \"3052c23685f711814e9dcf92cc286f3cf50adc2efebdb91d353c2e901895051e\","
+          },
+          {
+            "line": 90,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesFoundationGameTests.java\": \"a454124960c6481ecfd6a55af4345662bcec611a9f49081944380ed42e48d77b\","
+          },
+          {
+            "line": 91,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesGenerationCoordinatorGameTests.java\": \"562642d58811e0dd6d96a278d91097cc9b901d1b5983fdbd0214f97b996d2a14\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-history-integration.json",
+        "references": 22,
+        "sha256": "26a94d07e9e58cdb13d8d8428cde955d3bd6ecdee2b87475cf5913eed6c5e1ae",
+        "examples": [
+          {
+            "line": 2372,
+            "text": "\"source\": \"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesConstructionProtectionGameTests.java\","
+          },
+          {
+            "line": 2374,
+            "text": "\"class\": \"com.huntersandgates.test.LostCitiesConstructionProtectionGameTests\","
+          },
+          {
+            "line": 2386,
+            "text": "\"source\": \"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesFoundationGameTests.java\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-main-activation-c5a29912/independent-review.json",
+        "references": 1,
+        "sha256": "cebad9cdbbd5262d05c9631aa785c4e8b0c733cdfb4bcd79e4ded6386ea818e0",
+        "examples": [
+          {
+            "line": 111,
+            "text": "\"name\": \"The Lost Cities\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-npc-4719a744/source-manifest.json",
+        "references": 50,
+        "sha256": "5d01176cdde9bdaf696b9bdd9c4d5f6c61b09581547b43bc55f64308567878c8",
+        "examples": [
+          {
+            "line": 913,
+            "text": "\"addon/src/main/java/com/huntersandgates/transport/roads/LostCitiesStreetReservations.java\": \"534bdffdedd288d72078e5b9b4d6c6008770806dbd69b6a4acefc6cfea52c52c\","
+          },
+          {
+            "line": 991,
+            "text": "\"addon/src/main/java/com/huntersandgates/worldgen/lostcities/LostCitiesCompatibility.java\": \"8b5db4076b3b141ac19154183c024d58e6fbac17242228e39fb81fd8aa2a75fa\","
+          },
+          {
+            "line": 992,
+            "text": "\"addon/src/main/java/com/huntersandgates/worldgen/lostcities/LostCitiesIntegration.java\": \"4afc92d7bc308abce66544b4bf54b960fd3516e24994249ba473393df0edcef6\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-npc-ec6a1507/originals/npc/source-manifest.json",
+        "references": 99,
+        "sha256": "b7190f293ff40cfb306b8f45ab4215dd2b53f285c63fb164ba61f3a4c7b3227a",
+        "examples": [
+          {
+            "line": 36,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesConstructionProtectionGameTests.java\": \"3052c23685f711814e9dcf92cc286f3cf50adc2efebdb91d353c2e901895051e\","
+          },
+          {
+            "line": 37,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesFoundationGameTests.java\": \"a454124960c6481ecfd6a55af4345662bcec611a9f49081944380ed42e48d77b\","
+          },
+          {
+            "line": 38,
+            "text": "\"addon/src/gameTest/java/com/huntersandgates/test/LostCitiesGenerationCoordinatorGameTests.java\": \"562642d58811e0dd6d96a278d91097cc9b901d1b5983fdbd0214f97b996d2a14\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-public-service-88275d79/receipt.original.json",
+        "references": 1,
+        "sha256": "a3292aac060e7b8add48509e8829015eeed01b8704ea359f857d6378a07a0b7f",
+        "examples": [
+          {
+            "line": 157,
+            "text": "\"path\": \"addon/.runtime-libs/lostcities-1.21-8.4.8.jar\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-rail-a9898336/receipt.json",
+        "references": 4,
+        "sha256": "93b30106aa7052f80625c9ba09809907c162323735fa239ecd5ae785b65c892c",
+        "examples": [
+          {
+            "line": 264,
+            "text": "\"LostCities native base-height query\": 1,"
+          },
+          {
+            "line": 265,
+            "text": "\"LostCities street planning during terrain feature\": 1"
+          },
+          {
+            "line": 654,
+            "text": "\"category\": \"LostCities native base-height query\","
+          }
+        ]
+      },
+      {
+        "path": "docs/evidence/phase6-rail-a9898336/source-binding.json",
+        "references": 2,
+        "sha256": "4f9a761f96e42c8449621190f5206788f9ff72a94e84d3f32c21f6ff60f3828d",
+        "examples": [
+          {
+            "line": 105,
+            "text": "\"path\": \"addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ChunkMapCityGenerationMixin.java\","
+          },
+          {
+            "line": 111,
+            "text": "\"path\": \"addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ServerChunkCacheCityGenerationMixin.java\","
+          }
+        ]
+      },
+      {
+        "path": "docs/release-candidates/0.6.0-alpha.1/activation.json",
+        "references": 2,
+        "sha256": "7cce570c4967c23e39b2506c1a24660578be70fd496b11b62a2c4859ae9a1115",
+        "examples": [
+          {
+            "line": 27,
+            "text": "\"name\": \"The Lost Cities\","
+          },
+          {
+            "line": 28,
+            "text": "\"filename\": \"lostcities-1.21-8.4.8.jar\","
+          }
+        ]
+      },
+      {
+        "path": "docs/release-candidates/0.6.0-alpha.1/pack.lock.template.json",
+        "references": 3,
+        "sha256": "df1322fec76a07d7fe04cd4b510fdc662d3abd04f42e19f65b73c4c2ceb4c3e1",
+        "examples": [
+          {
+            "line": 117,
+            "text": "\"name\": \"The Lost Cities\","
+          },
+          {
+            "line": 120,
+            "text": "\"filename\": \"lostcities-1.21-8.4.8.jar\","
+          },
+          {
+            "line": 121,
+            "text": "\"url\": \"https://mediafilez.forgecdn.net/files/9730/707/lostcities-1.21-8.4.8.jar\","
+          }
+        ]
+      },
+      {
+        "path": "docs/release-candidates/0.6.0-alpha.2/activation.json",
+        "references": 1,
+        "sha256": "c1af6ccf476cc3681aac6c2d6d347f575e68f29e8cdf6e97e236a2c878ce4cab",
+        "examples": [
+          {
+            "line": 18,
+            "text": "\"manifest_source\": \"Preserved active Sans alpha1, pinned Phase4 Lost Cities/MTR and current main reviewed Curios development dependency\","
+          }
+        ]
+      },
+      {
+        "path": "docs/release-candidates/0.6.0-alpha.2/pack.lock.template.json",
+        "references": 3,
+        "sha256": "c595e77724bcc3e7f4c8398867b54aeffab1bec4f10aba84a041ca65d6c79cc3",
+        "examples": [
+          {
+            "line": 117,
+            "text": "\"name\": \"The Lost Cities\","
+          },
+          {
+            "line": 120,
+            "text": "\"filename\": \"lostcities-1.21-8.4.8.jar\","
+          },
+          {
+            "line": 121,
+            "text": "\"url\": \"https://mediafilez.forgecdn.net/files/9730/707/lostcities-1.21-8.4.8.jar\","
+          }
+        ]
+      },
+      {
+        "path": "docs/release-candidates/0.6.0-alpha.3/activation.json",
+        "references": 1,
+        "sha256": "51f771b08054d2513aa37009d5ae6fb854e944f7ecdcd4c1aa692b056633944f",
+        "examples": [
+          {
+            "line": 18,
+            "text": "\"manifest_source\": \"Preserved active Sans alpha1, pinned Phase4 Lost Cities/MTR and current main reviewed Curios development dependency\","
+          }
+        ]
+      },
+      {
+        "path": "docs/release-candidates/0.6.0-alpha.3/pack.lock.template.json",
+        "references": 3,
+        "sha256": "256d058533599214b425ddc6f8376ed0f53f09957f96987e487671acc8c6a29b",
+        "examples": [
+          {
+            "line": 117,
+            "text": "\"name\": \"The Lost Cities\","
+          },
+          {
+            "line": 120,
+            "text": "\"filename\": \"lostcities-1.21-8.4.8.jar\","
+          },
+          {
+            "line": 121,
+            "text": "\"url\": \"https://mediafilez.forgecdn.net/files/9730/707/lostcities-1.21-8.4.8.jar\","
+          }
+        ]
+      }
+    ],
+    "native_jvm_client_tests": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityAuditNativeGenerationRecorder.java",
+        "references": 5,
+        "sha256": "6981d17f8bb8fabcf363fc409d53572d800b6556ef6dd04391d02b6659eb50e3",
+        "examples": [
+          {
+            "line": 10,
+            "text": "import mcjty.lostcities.api.ILostChunkInfo;"
+          },
+          {
+            "line": 11,
+            "text": "import mcjty.lostcities.setup.Config;"
+          },
+          {
+            "line": 12,
+            "text": "import mcjty.lostcities.varia.ChunkCoord;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityGenerationOrderProbe.java",
+        "references": 15,
+        "sha256": "ed48bd3bcf12fed1b15b83f3b09cfa44eb72f2a024b173c74c7d19c1581bebc3",
+        "examples": [
+          {
+            "line": 10,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 25,
+            "text": "import mcjty.lostcities.LostCities;"
+          },
+          {
+            "line": 26,
+            "text": "import mcjty.lostcities.LostCitiesImp;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityPhysicalAudit.java",
+        "references": 5,
+        "sha256": "daaec05b3903755ff6785e66f5820f7ffb7638a8ab81c57138f8c88d96000868",
+        "examples": [
+          {
+            "line": 8,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 19,
+            "text": "import mcjty.lostcities.varia.ChunkCoord;"
+          },
+          {
+            "line": 20,
+            "text": "import mcjty.lostcities.worldgen.IDimensionInfo;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedCitySmoke.java",
+        "references": 17,
+        "sha256": "4b21a3fde894bb4411b810ea66cf3faef3d8233f32048291a66fb518c9375179",
+        "examples": [
+          {
+            "line": 15,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 38,
+            "text": "import mcjty.lostcities.LostCities;"
+          },
+          {
+            "line": 39,
+            "text": "import mcjty.lostcities.api.ILostChunkInfo;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedCityTerrainAudit.java",
+        "references": 6,
+        "sha256": "3f1a601eef4c89df116eac007fed4ae376f7829cf40f727ee90b8ccc3238092a",
+        "examples": [
+          {
+            "line": 8,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 27,
+            "text": "import mcjty.lostcities.api.LostCityEvent;"
+          },
+          {
+            "line": 129,
+            "text": "public void cityGenerated(LostCityEvent.PostGenCityChunkEvent event) {"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/CityAuditMixinPlugin.java",
+        "references": 2,
+        "sha256": "bc206bb2dac2c7194eebc6fb16dd0c8f3a8b8e238892c7eac1920397f2a47458",
+        "examples": [
+          {
+            "line": 19,
+            "text": "\"lostcities\".equals(mod.getModId()) && \"1.21-8.4.8\".equals(mod.getVersion().toString()));"
+          },
+          {
+            "line": 23,
+            "text": "return supported && (\"mcjty.lostcities.worldgen.LostCityTerrainFeature\".equals(targetClassName)"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/NativeCityGenerationMixin.java",
+        "references": 5,
+        "sha256": "bf37d168b2ae5e04b398afceef03e7ba30731677320d7ecdda2ac3b2ddf7935f",
+        "examples": [
+          {
+            "line": 7,
+            "text": "import mcjty.lostcities.varia.ChunkCoord;"
+          },
+          {
+            "line": 8,
+            "text": "import mcjty.lostcities.worldgen.IDimensionInfo;"
+          },
+          {
+            "line": 9,
+            "text": "import mcjty.lostcities.worldgen.lost.BuildingInfo;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/CityGenerationOrderControl.java",
+        "references": 4,
+        "sha256": "67d11abc9c3da0febab7157f3174df0bf11044a0b865a6b7b18c9aaaa37bf7d9",
+        "examples": [
+          {
+            "line": 6,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 303,
+            "text": "check(LostCitiesIntegration.available(), \"The pinned optional Lost Cities runtime must remain installed for this control\");"
+          },
+          {
+            "line": 305,
+            "text": "nativeProfile = LostCitiesIntegration.selectedProfile(level);"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/CityGenerationQuarantineGameTests.java",
+        "references": 2,
+        "sha256": "346d6121a972b24252c75b9309e09cffc8a477acfee1c1600c5b5e17eaca728b",
+        "examples": [
+          {
+            "line": 50,
+            "text": "private static final String BATCH = \"huntersgates_lostcities_isolation\";"
+          },
+          {
+            "line": 204,
+            "text": "\"Saved schema-3 quarantine must abort level activation even when Lost Cities is absent\");"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesConstructionProtectionGameTests.java",
+        "references": 14,
+        "sha256": "3052c23685f711814e9dcf92cc286f3cf50adc2efebdb91d353c2e901895051e",
+        "examples": [
+          {
+            "line": 13,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 23,
+            "text": "import mcjty.lostcities.config.ProfileSetup;"
+          },
+          {
+            "line": 24,
+            "text": "import mcjty.lostcities.worldgen.ErrorLogger;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesFoundationGameTests.java",
+        "references": 3,
+        "sha256": "a454124960c6481ecfd6a55af4345662bcec611a9f49081944380ed42e48d77b",
+        "examples": [
+          {
+            "line": 42,
+            "text": "public final class LostCitiesFoundationGameTests {"
+          },
+          {
+            "line": 43,
+            "text": "private static final String BATCH = \"huntersgates_lostcities_isolation\";"
+          },
+          {
+            "line": 45,
+            "text": "private LostCitiesFoundationGameTests() {}"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesGenerationCoordinatorGameTests.java",
+        "references": 3,
+        "sha256": "562642d58811e0dd6d96a278d91097cc9b901d1b5983fdbd0214f97b996d2a14",
+        "examples": [
+          {
+            "line": 61,
+            "text": "public final class LostCitiesGenerationCoordinatorGameTests {"
+          },
+          {
+            "line": 64,
+            "text": "private LostCitiesGenerationCoordinatorGameTests() {}"
+          },
+          {
+            "line": 95,
+            "text": "@GameTest(template = \"empty\", timeoutTicks = 80, batch = \"huntersgates_lostcities_isolation\")"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesGenerationShutdownGameTests.java",
+        "references": 16,
+        "sha256": "a1b0e1908a438440978323c3bf209c8e42bcca1d9016225897f3a171fa3c791f",
+        "examples": [
+          {
+            "line": 20,
+            "text": "import mcjty.lostcities.setup.Config;"
+          },
+          {
+            "line": 21,
+            "text": "import mcjty.lostcities.setup.ForgeEventHandlers;"
+          },
+          {
+            "line": 22,
+            "text": "import mcjty.lostcities.varia.ChunkCoord;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesIsolationGameTests.java",
+        "references": 31,
+        "sha256": "806c2b85f6a728343680208004a18fda7c0f6a510e92b72e22852a95b5d2fab9",
+        "examples": [
+          {
+            "line": 6,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 9,
+            "text": "import mcjty.lostcities.config.LandscapeType;"
+          },
+          {
+            "line": 10,
+            "text": "import mcjty.lostcities.config.LostCityProfile;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadCandidatesGameTests.java",
+        "references": 30,
+        "sha256": "6f311eaf717cc27dd22f71e4b20f9fbb1439bdf2fc62803e2a1e890d456da3a9",
+        "examples": [
+          {
+            "line": 13,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 14,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;"
+          },
+          {
+            "line": 22,
+            "text": "import mcjty.lostcities.config.ProfileSetup;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesRoadConstructionGameTests.java",
+        "references": 20,
+        "sha256": "7d50ef4ef282499103fdba52680ab965c192f5a2a79543e177dfe25e9a843d54",
+        "examples": [
+          {
+            "line": 11,
+            "text": "import com.huntersandgates.transport.roads.LostCitiesStreetReservations;"
+          },
+          {
+            "line": 24,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 25,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesStructureAvoidanceGameTests.java",
+        "references": 7,
+        "sha256": "656f6e603f3c9ff3653f8f21e83da1be503a93994f78d50aa5e00b388346cbf3",
+        "examples": [
+          {
+            "line": 14,
+            "text": "import mcjty.lostcities.api.MultiPos;"
+          },
+          {
+            "line": 15,
+            "text": "import mcjty.lostcities.setup.Config;"
+          },
+          {
+            "line": 16,
+            "text": "import mcjty.lostcities.varia.ChunkCoord;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesStructureOracleGameTests.java",
+        "references": 16,
+        "sha256": "565c70b7d5e2f7fc31e05553547f8cae8089d85dbe31d42d64e614a41684b743",
+        "examples": [
+          {
+            "line": 13,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesStructureOracle;"
+          },
+          {
+            "line": 14,
+            "text": "import com.huntersandgates.worldgen.lostcities.mixin.LostCitiesConfigAccessor;"
+          },
+          {
+            "line": 24,
+            "text": "import mcjty.lostcities.api.MultiPos;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesTerrainSamplingGameTests.java",
+        "references": 3,
+        "sha256": "552aa34b4751cfcd2ec970f77b1a86a424a840d7a76383fb167f5cc248a827f7",
+        "examples": [
+          {
+            "line": 38,
+            "text": "public final class LostCitiesTerrainSamplingGameTests {"
+          },
+          {
+            "line": 39,
+            "text": "private static final String BATCH = \"huntersgates_lostcities_terrain\";"
+          },
+          {
+            "line": 46,
+            "text": "private LostCitiesTerrainSamplingGameTests() {}"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/LostCitiesUnloadDrainGameTests.java",
+        "references": 3,
+        "sha256": "efcb780e3ced8977912e31405576d704675b821a8aca619af2c49a394f7d518d",
+        "examples": [
+          {
+            "line": 47,
+            "text": "public final class LostCitiesUnloadDrainGameTests {"
+          },
+          {
+            "line": 48,
+            "text": "private static final String BATCH = \"huntersgates_lostcities_isolation\";"
+          },
+          {
+            "line": 51,
+            "text": "private LostCitiesUnloadDrainGameTests() {}"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/ModernFeatureLightGameTests.java",
+        "references": 1,
+        "sha256": "1fb4429350a57a8fac8e0100c7a4d6c747899686975e1ad6e781b525cc9478c5",
+        "examples": [
+          {
+            "line": 88,
+            "text": "\"Native uninitialized sky/block listeners supply the pre-LIGHT inputs, including canSeeSky used by LostCities\");"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/ModernTerrainCalibration.java",
+        "references": 5,
+        "sha256": "07fb3dc8826cf67920624792de58d7ba0b3a4543e549e8f37e6d18b15394663b",
+        "examples": [
+          {
+            "line": 11,
+            "text": "import com.huntersandgates.transport.roads.LostCitiesStreetReservations;"
+          },
+          {
+            "line": 16,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 17,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRoadPlanGameTests.java",
+        "references": 5,
+        "sha256": "d59c8f45b0df45ddc3119c2a4d9a30bdb2f7d517b2545c283917dc6be64745f2",
+        "examples": [
+          {
+            "line": 9,
+            "text": "import com.huntersandgates.transport.roads.LostCitiesStreetReservations;"
+          },
+          {
+            "line": 16,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 17,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/WorldCityPersistenceGameTests.java",
+        "references": 1,
+        "sha256": "806cfb272d15b50f084d69801641300e3ee9d84dd039c7afa2d411d194459fe4",
+        "examples": [
+          {
+            "line": 21,
+            "text": "/** Common checkpoint contracts; these also run without Lost Cities or Hunter Society. */"
+          }
+        ]
+      }
+    ],
+    "production_callers_or_resources": [
+      {
+        "path": "addon/src/main/java/com/huntersandgates/HuntersGates.java",
+        "references": 1,
+        "sha256": "92dee2aa5478cce5f98a50e561792d66d6e5dd9f79a0ff2e52e070d7ee3dc611",
+        "examples": [
+          {
+            "line": 74,
+            "text": "com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.init(modBus);"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java",
+        "references": 2,
+        "sha256": "ab7d0b876f8cdae2e5ac2a1f4c953c787ea176a3df9238c017f77e2c4be3be55",
+        "examples": [
+          {
+            "line": 46,
+            "text": "var streets=com.huntersandgates.transport.roads.LostCitiesStreetReservations.create(level.getSeed(),level.dimension().location().toString(),"
+          },
+          {
+            "line": 47,
+            "text": "com.huntersandgates.worldgen.lostcities.LostCitiesIntegration.PROFILE,cities,terrain,roads);"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/ModernWorldServer.java",
+        "references": 3,
+        "sha256": "2ea31db5ba0054f5ad9304be70b3d0d03ed8df25d5aa88010b8e4351302261e3",
+        "examples": [
+          {
+            "line": 8,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 34,
+            "text": "public static boolean available(){return LostCitiesIntegration.available()&&version(\"automobility\",\"0.5.0.b\")&&version(\"mtr\",\"4.1.0-beta.2\")&&ModList.get().isLoaded(\"hunter_society\");}"
+          },
+          {
+            "line": 54,
+            "text": "if(!available())throw new IllegalStateException(\"This full modern world requires its pinned Lost Cities, Automobility, MTR and Hunter Society runtimes. Existing construction is preserved.\");"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/city/infrastructure/mixin/ModernBulkSectionReadBoundsMixin.java",
+        "references": 1,
+        "sha256": "1c91f01c19cb26e1c9f999a9a535b6c7f0cfb64b1199bfae95606fd8029486a6",
+        "examples": [
+          {
+            "line": 15,
+            "text": "/** Native ore/air-exposure and Lost Cities bulk access bypass chunk block getters. */"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/client/settings/CountryClient.java",
+        "references": 5,
+        "sha256": "ca1e182a174284c2d56128610472a7361d270999d42b83b519e14483d3fcf4e1",
+        "examples": [
+          {
+            "line": 10,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 46,
+            "text": "boolean available = LostCitiesIntegration.available();"
+          },
+          {
+            "line": 54,
+            "text": "boolean cities = requestedCities && LostCitiesIntegration.available() && LostCitiesIntegration.selectForNewWorld();"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/client/settings/CountryScreen.java",
+        "references": 2,
+        "sha256": "b35fcd95ac6c07648efbff821b1e0e9d9a2f6858e3a9550278d20f009553c3b5",
+        "examples": [
+          {
+            "line": 8,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 88,
+            "text": "this.creationCitiesCommit = commit != null && citiesCommit != null && LostCitiesIntegration.available() ? citiesCommit : null;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/RoadNetworkServer.java",
+        "references": 6,
+        "sha256": "9a0a44474d9673cd872c4cb358ecab3a80559ec299e9f331900833db97709711",
+        "examples": [
+          {
+            "line": 6,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 7,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;"
+          },
+          {
+            "line": 69,
+            "text": "if (geometry.isEmpty() || !LostCitiesIntegration.available()) return;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/roads/LostCitiesStreetReservations.java",
+        "references": 9,
+        "sha256": "534bdffdedd288d72078e5b9b4d6c6008770806dbd69b6a4acefc6cfea52c52c",
+        "examples": [
+          {
+            "line": 8,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesRoadCandidates;"
+          },
+          {
+            "line": 16,
+            "text": "import mcjty.lostcities.config.ProfileSetup;"
+          },
+          {
+            "line": 17,
+            "text": "import mcjty.lostcities.worldgen.street.HierarchicalStreetPlanner;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/transport/roads/RoadConstructionServer.java",
+        "references": 4,
+        "sha256": "c9d5a6805d7c3c1796dda52a35ad708eefcb04b5ef460cc9649255b8a43a38d6",
+        "examples": [
+          {
+            "line": 9,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 53,
+            "text": "if (!Level.OVERWORLD.equals(level.dimension()) || !LostCitiesIntegration.available())"
+          },
+          {
+            "line": 63,
+            "text": "var streets = LostCitiesStreetReservations.create(level.getSeed(), level.dimension().location().toString(),"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/CityConstructionProtection.java",
+        "references": 1,
+        "sha256": "f7acc6be644fd3af932457b2cd772368969bf5c720505d1caae39e463444dfb6",
+        "examples": [
+          {
+            "line": 84,
+            "text": "* Native LostCityFeature catches Exceptions from its terrain generator. Keep"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/CitySitePlan.java",
+        "references": 1,
+        "sha256": "7d5c2941d54fdde228f86a91e83419853ecb7a9a8d1ff072521c1e2f9d7eb94e",
+        "examples": [
+          {
+            "line": 124,
+            "text": "/** A uniform interior factor lets all native Lost Cities decisions use the same footprint. */"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/CityStructureReferenceFacts.java",
+        "references": 1,
+        "sha256": "586d7d7cc8f19443b073d2eae2015c1bbeaa619cc62ff601bb52fe6ed33f4342",
+        "examples": [
+          {
+            "line": 17,
+            "text": "public static final String SOURCE = \"lostcities-1.21-8.4.8/complete-reference-oracle-v1\";"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/CityStructureReferenceOracle.java",
+        "references": 4,
+        "sha256": "d6b2c8f8c54bb86da8aed4963bf4951a1559c9558d7348f0f970c9395837343e",
+        "examples": [
+          {
+            "line": 7,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 8,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesStructureOracle;"
+          },
+          {
+            "line": 187,
+            "text": "if (!LostCitiesIntegration.available()) throw new IllegalStateException(\"Reviewed native city runtime is unavailable\");"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/CityTerrainSampler.java",
+        "references": 1,
+        "sha256": "c4db78d9d5a1efad5c9884fb49b3de3bda1224d29486849ee5c7c4912977f4e9",
+        "examples": [
+          {
+            "line": 16,
+            "text": "* chunks, inspect Lost Cities planning caches, or reconstruct a world's random"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/WorldCityServer.java",
+        "references": 5,
+        "sha256": "5075e39648e45f91cb39d2285fe5e012a4a0d286962052247fd9f2f4e9ba9712",
+        "examples": [
+          {
+            "line": 5,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 96,
+            "text": "if (!LostCitiesIntegration.available()) return;"
+          },
+          {
+            "line": 129,
+            "text": "if (!LostCitiesIntegration.bindNewWorldProfile(level)"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/resources/META-INF/neoforge.mods.toml",
+        "references": 2,
+        "sha256": "33aaa6dd864ad9dad6eea81ec48f2eb5d80847d39839fbc237f2e4a228dbbb19",
+        "examples": [
+          {
+            "line": 77,
+            "text": "config=\"huntersgates.lostcities.mixins.json\""
+          },
+          {
+            "line": 103,
+            "text": "modId=\"lostcities\""
+          }
+        ]
+      }
+    ],
+    "legacy_native_adapter": [
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/LostCitiesCompatibility.java",
+        "references": 4,
+        "sha256": "8b5db4076b3b141ac19154183c024d58e6fbac17242228e39fb81fd8aa2a75fa",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities;"
+          },
+          {
+            "line": 4,
+            "text": "public final class LostCitiesCompatibility {"
+          },
+          {
+            "line": 5,
+            "text": "public static final String MOD_ID = \"lostcities\";"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/LostCitiesIntegration.java",
+        "references": 14,
+        "sha256": "4afc92d7bc308abce66544b4bf54b960fd3516e24994249ba473393df0edcef6",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities;"
+          },
+          {
+            "line": 13,
+            "text": "* Common-safe entry points. Optional Lost Cities classes are only reached after"
+          },
+          {
+            "line": 16,
+            "text": "public final class LostCitiesIntegration {"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/LostCitiesNativeBridge.java",
+        "references": 18,
+        "sha256": "0061e30327798df2cdf55decf87744c2f04aafca55edc137f0d867387b9b9ebd",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities;"
+          },
+          {
+            "line": 4,
+            "text": "import mcjty.lostcities.api.ILostCities;"
+          },
+          {
+            "line": 5,
+            "text": "import mcjty.lostcities.config.HighwayGenerationMode;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/LostCitiesRoadCandidates.java",
+        "references": 14,
+        "sha256": "41e06210fb9fbc2e738505adc6783eaed0332c42fa9393c850700c857df9cbf3",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities;"
+          },
+          {
+            "line": 19,
+            "text": "import mcjty.lostcities.config.LostCityProfile;"
+          },
+          {
+            "line": 20,
+            "text": "import mcjty.lostcities.config.ProfileSetup;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/LostCitiesStructureOracle.java",
+        "references": 6,
+        "sha256": "843382ba63994c67d3e7c0b7b934fe8cdfc06581c117dd39266bf0caab31194b",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities;"
+          },
+          {
+            "line": 4,
+            "text": "import com.huntersandgates.worldgen.lostcities.mixin.LostCitiesConfigAccessor;"
+          },
+          {
+            "line": 10,
+            "text": "import mcjty.lostcities.setup.Config;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ChunkMapCityGenerationMixin.java",
+        "references": 1,
+        "sha256": "506a3a860f525e3cbcbd40c438af435089a82fcf568885202282136d38d135d0",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/CityConstructionVolumeMixin.java",
+        "references": 17,
+        "sha256": "305cc02031b3a593d6e855601f48cbd53716461041d6b953d9afbd3680b2674b",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 5,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 9,
+            "text": "import mcjty.lostcities.worldgen.ChunkHeightmap;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/CityFactorMixin.java",
+        "references": 9,
+        "sha256": "9aacdcf2ccac8bb8965c4fbb433b6fb9852ad467ecc39e90a23cb1ad5ccb8733",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 4,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesCompatibility;"
+          },
+          {
+            "line": 5,
+            "text": "import mcjty.lostcities.config.LostCityProfile;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/CityFeatureWriteProtectionMixin.java",
+        "references": 1,
+        "sha256": "108f250b4091940332373b01ba1714b6b68e7bb1c0bd225d1a924e129d17a5e4",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/CityPlacedFeatureMixin.java",
+        "references": 3,
+        "sha256": "61c62fec17de60af26682ed5c7e3a7894b55e0965fda7f666e10a5938dee3586",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 6,
+            "text": "import mcjty.lostcities.worldgen.LostCityFeature;"
+          },
+          {
+            "line": 25,
+            "text": "try (var scope = CityConstructionProtection.enter(context.getLevel(), feature.value().feature() instanceof LostCityFeature)) {"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/DisabledPlannedBridgeMixin.java",
+        "references": 8,
+        "sha256": "e4e871bfbb615cad73a257a546f45edb0e48358131abc45e6a14f31bba9a93c6",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 4,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesIntegration;"
+          },
+          {
+            "line": 5,
+            "text": "import mcjty.lostcities.worldgen.lost.BuildingInfo;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/GenerationChunkHolderCityGenerationMixin.java",
+        "references": 1,
+        "sha256": "e497644d376def03bb6200a43158c4f738b9bff7b74022dee28d2e393ff9293b",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/LostCitiesConfigAccessor.java",
+        "references": 4,
+        "sha256": "101e2c35bc729ced2d63393dc828bc75c1faa309edee0065067ee0241eb3a347",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 11,
+            "text": "@Mixin(targets = \"mcjty.lostcities.setup.Config\", remap = false)"
+          },
+          {
+            "line": 12,
+            "text": "public interface LostCitiesConfigAccessor {"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/LostCitiesMixinPlugin.java",
+        "references": 27,
+        "sha256": "6acdaed40066e1cf755f207f061872e496b0d603b6df0fbe916992e9671b152a",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 3,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesCompatibility;"
+          },
+          {
+            "line": 12,
+            "text": "/** Keeps both absent and unreviewed Lost Cities versions outside the adapter. */"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/LostCitiesServerStoppingMixin.java",
+        "references": 3,
+        "sha256": "3d6ceabe6eaa862536330a9b09d7d5df0a04e857b523556de246e5a12614adca",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 12,
+            "text": "@Mixin(targets = \"mcjty.lostcities.setup.ForgeEventHandlers\", remap = false)"
+          },
+          {
+            "line": 13,
+            "text": "public abstract class LostCitiesServerStoppingMixin {"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/MinecraftServerCityCleanupMixin.java",
+        "references": 1,
+        "sha256": "fdc20192f5ca586006eba69f7677446d0d474839ce3f72ff4d8b01d07725b035",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ModernRoadCityGradeMixin.java",
+        "references": 7,
+        "sha256": "101a02e005ebe1565f65ab9c10e22c0809b247a228b49e31546450c90453ef1d",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 5,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesCompatibility;"
+          },
+          {
+            "line": 6,
+            "text": "import mcjty.lostcities.varia.ChunkCoord;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ModernRoadCityReservationMixin.java",
+        "references": 9,
+        "sha256": "415d6ea82ec4997a4a69be93095f6af06be6153727dd1ec8087a109bcece7a2b",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 6,
+            "text": "import com.huntersandgates.worldgen.lostcities.LostCitiesCompatibility;"
+          },
+          {
+            "line": 7,
+            "text": "import mcjty.lostcities.config.LostCityProfile;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/ServerChunkCacheCityGenerationMixin.java",
+        "references": 1,
+        "sha256": "558a7d1656daa00aa9ca72cf37cbb0a9c44d73b14c18d662cf8659311bdec685",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/java/com/huntersandgates/worldgen/lostcities/mixin/StructureAvoidanceMixin.java",
+        "references": 10,
+        "sha256": "77052017e0168cdaf4b18ea43db2b285041cf6c19338c944cfd9979a5b4e1570",
+        "examples": [
+          {
+            "line": 1,
+            "text": "package com.huntersandgates.worldgen.lostcities.mixin;"
+          },
+          {
+            "line": 6,
+            "text": "import mcjty.lostcities.api.MultiPos;"
+          },
+          {
+            "line": 7,
+            "text": "import mcjty.lostcities.varia.ChunkCoord;"
+          }
+        ]
+      },
+      {
+        "path": "addon/src/main/resources/huntersgates.lostcities.mixins.json",
+        "references": 4,
+        "sha256": "85bd7e4bf3029a7d3d8e3c529211aa512768f325bb6d6beefc2322c611f56aa6",
+        "examples": [
+          {
+            "line": 4,
+            "text": "\"package\": \"com.huntersandgates.worldgen.lostcities.mixin\","
+          },
+          {
+            "line": 5,
+            "text": "\"plugin\": \"com.huntersandgates.worldgen.lostcities.mixin.LostCitiesMixinPlugin\","
+          },
+          {
+            "line": 19,
+            "text": "\"LostCitiesConfigAccessor\","
+          }
+        ]
+      }
+    ],
+    "tooling_ci_regression_contracts": [
+      {
+        "path": "tests/test_city_evidence.py",
+        "references": 2,
+        "sha256": "16339fe63e12bc240c58788a38ca224f8199a30a4a8c3071f8a2ebabeda64e9f",
+        "examples": [
+          {
+            "line": 242,
+            "text": "\"lostcities_version\": \"1.21-8.4.8\","
+          },
+          {
+            "line": 540,
+            "text": "self.reject(lambda report: report.__setitem__(\"lostcities_version\", \"1.21-8.4.9\"), \"pinned\")"
+          }
+        ]
+      },
+      {
+        "path": "tests/test_city_terrain_evidence.py",
+        "references": 1,
+        "sha256": "47948f331d5c52baa60cc29e0b17dc0977d0ed80f692f946cda2cae0cacc7351",
+        "examples": [
+          {
+            "line": 187,
+            "text": "\"configuration\": deepcopy(audit.CONFIG), \"lostcities_version\": \"1.21-8.4.8\","
+          }
+        ]
+      },
+      {
+        "path": "tests/test_compare_city_order_control.py",
+        "references": 1,
+        "sha256": "d34145da6fc12cc7de20dcf5637a7e4cb1984c56a0f02e3414dd10d151bf613f",
+        "examples": [
+          {
+            "line": 32,
+            "text": "\"lostcities\": \"1.21-8.4.8\", \"minecraft\": \"1.21.1\", \"neoforge\": \"21.1.259\"}"
+          }
+        ]
+      },
+      {
+        "path": "tests/test_power_release.py",
+        "references": 2,
+        "sha256": "4e66096c3dc2ab7714035b80927a62101803b8184c3c600ac9ccded2461b7f82",
+        "examples": [
+          {
+            "line": 304,
+            "text": "'config=\"huntersgates.lostcities.mixins.json\"\\nrequiredMods=[\"lostcities\"]',"
+          },
+          {
+            "line": 306,
+            "text": "'config=\"huntersgates.lostcities.mixins.json\"\\n[[mixins]]\\nconfig=\"huntersgates.lostcities.mixins.json\"',"
+          }
+        ]
+      },
+      {
+        "path": "tools/compare_city_order_control.py",
+        "references": 1,
+        "sha256": "cb8970b23b8a6f1bef11076a80cf1b50260e37a26d5039c6c4d99f544e57a00c",
+        "examples": [
+          {
+            "line": 82,
+            "text": "and result.get(\"lostcities\") == \"1.21-8.4.8\" and \"huntersgates\" in result and \"huntersgates_test\" in result,"
+          }
+        ]
+      },
+      {
+        "path": "tools/publish_power_release.py",
+        "references": 9,
+        "sha256": "6279b8923303221d6160fae0b8e909a3f4bf47fd6ab0f180e059066dfa99a10f",
+        "examples": [
+          {
+            "line": 31,
+            "text": "LOST_CITIES_MIXIN_CONFIG = \"huntersgates.lostcities.mixins.json\""
+          },
+          {
+            "line": 34,
+            "text": "\"package\": \"com.huntersandgates.worldgen.lostcities.mixin\","
+          },
+          {
+            "line": 35,
+            "text": "\"plugin\": \"com.huntersandgates.worldgen.lostcities.mixin.LostCitiesMixinPlugin\","
+          }
+        ]
+      },
+      {
+        "path": "tools/road_topology_evidence.py",
+        "references": 1,
+        "sha256": "2f7385684b92b14b87bf356c60cd587b4fecd61866ea48b2c0aebc9bbcb208ff",
+        "examples": [
+          {
+            "line": 18,
+            "text": "\"lostcities_1_21_8_4_8_anchor_hints_v1\\n1.21-8.4.8\\nhuntersgates_modern_v1\\n\""
+          }
+        ]
+      },
+      {
+        "path": "tools/verify_city_smoke.py",
+        "references": 1,
+        "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+        "examples": [
+          {
+            "line": 382,
+            "text": "require(result.get(\"lostcities_version\") == LOST_CITIES_VERSION, \"City runtime is not the pinned Lost Cities version.\")"
+          }
+        ]
+      },
+      {
+        "path": "tools/verify_city_terrain_audit.py",
+        "references": 1,
+        "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+        "examples": [
+          {
+            "line": 448,
+            "text": "require(result.get(\"lostcities_version\") == \"1.21-8.4.8\" and result.get(\"hash_scope\") == HASH_SCOPE, \"Wrong optional runtime or actual block hash scope.\")"
+          }
+        ]
+      }
+    ]
+  }
+}

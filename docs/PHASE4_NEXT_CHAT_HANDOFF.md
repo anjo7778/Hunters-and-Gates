@@ -1,5 +1,15 @@
 # Phase 4 — saved progress and next-chat handoff
 
+## Newer Codex takeover checkpoint
+
+The user subsequently requested that Codex handle the remaining work. Read
+[PHASE4_CODEX_HANDOFF.md](PHASE4_CODEX_HANDOFF.md) on
+`checkpoint/phase4-codex-handoff-20261202` first. It records the actual completed
+candidate run, optional-runtime fixture correction, unresolved metro boarding
+failure, retained originals, interrupted local diagnostic and delivery steps.
+The older history below is preserved; its pending-state descriptions are not
+the latest acceptance status.
+
 ## Resumption update
 
 The checkpoint was restored and authenticated on December 2, 2026. The three
@@ -24,7 +34,7 @@ The approved observer retains the 240-second native-clock stall guard and the
 45/48/60-minute fixture/process/job limits, but permits a progressing rail
 boarding wait longer than four minutes within its frozen native deadline.
 See [the explicit decision and retained validation](PHASE4_NATIVE_RAIL_WAIT_PROPOSAL.md).
-This is the only exception to the original no-timeout-weakening instruction.
+The later explicitly approved AIR-only exception is recorded in [its decision](PHASE4_NATIVE_AIR_WAIT_APPROVAL.md); neither exception changes other ordinary step limits.
 
 Coastal diagnostic
 [46917851087](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/46917851087)

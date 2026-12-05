@@ -27,6 +27,7 @@ public final class ModernRuntimeCostProbe {
     private static final Metrics[] WINDOWS = {new Metrics(), new Metrics(), new Metrics()};
     private static volatile Window window = Window.SETUP;
     private static volatile boolean armed;
+    private static volatile CityFixtureWatchdog tickObserver;
     private static long droppedSessions, unbalancedContexts, activeTicks, activePasses, observerErrors;
 
     private ModernRuntimeCostProbe() {}
@@ -42,9 +43,13 @@ public final class ModernRuntimeCostProbe {
 
     public static void window(Window value) { window = java.util.Objects.requireNonNull(value); }
 
+    /** One disposable fixture; no owner lookup or native event is added. */
+    static void observeTicks(CityFixtureWatchdog observer) { tickObserver = observer; }
+
     public static void beginTick(MinecraftServer server) {
         if (!armed || server.overworld() == null || !ModernWorldServer.enabled(server.overworld())) return;
         long began = System.nanoTime();
+        Tick tick;
         synchronized (LOCK) {
             if (TICK.get() != null) { unbalancedContexts++; TICK.remove(); activeTicks = Math.max(0, activeTicks - 1); }
             Session session = SERVERS.get(server);
@@ -52,9 +57,11 @@ public final class ModernRuntimeCostProbe {
                 if (SESSIONS.size() >= MAX_SESSIONS) { droppedSessions++; return; }
                 session = new Session(SESSIONS.size() + 1); SESSIONS.add(session); SERVERS.put(server, session);
             }
-            TICK.set(new Tick(server, session, WINDOWS[window.ordinal()], server.overworld().getGameTime(), began));
+            tick = new Tick(server, session, WINDOWS[window.ordinal()], server.overworld().getGameTime(), began);
+            TICK.set(tick);
             activeTicks++;
         }
+        publishTick(tick, began, false);
     }
 
     public static void endTick(MinecraftServer server) {
@@ -67,9 +74,17 @@ public final class ModernRuntimeCostProbe {
             tick.session.ticks++; tick.session.first = Math.min(tick.session.first, tick.gameTick); tick.session.last = tick.gameTick;
             TOTAL.tick(tick.gameTick, elapsed); tick.window.tick(tick.gameTick, elapsed);
         }
+        publishTick(tick, System.nanoTime(), true);
         // Counting takes place after the native tick's end timestamp. These
         // O(1) sizes do not enumerate holders/entities or join generation futures.
         if (tick.session.ticks % RESOURCE_INTERVAL == 0 || tick.window.resourceSamples == 0) sampleResources(tick);
+    }
+
+    private static void publishTick(Tick tick, long observedAt, boolean returned) {
+        var observer = tickObserver;
+        if (observer == null) return;
+        try { observer.serverProgress(tick.session.index, tick.session.ticks, tick.gameTick, observedAt, returned); }
+        catch (RuntimeException failure) { synchronized (LOCK) { observerErrors++; } }
     }
 
     public static void beginAdvance(MinecraftServer server, Object nativeData, int budget) {

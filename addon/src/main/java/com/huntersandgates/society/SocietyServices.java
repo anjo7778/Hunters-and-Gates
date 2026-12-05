@@ -1,6 +1,10 @@
 package com.huntersandgates.society;
 
 import com.huntersandgates.country.CountryServer;
+import com.huntersandgates.integration.WorldClockDomains;
+import com.huntersandgates.integration.IntegrationPerformance;
+import com.huntersandgates.integration.IntegrationTickMetrics.Domain;
+import com.huntersandgates.integration.SimulationWorkBudget;
 import com.huntersandgates.history.NativeChronicleRuntime;
 import com.huntersandgates.society.civic.CivicService;
 import com.huntersandgates.society.commerce.CommerceService;
@@ -11,13 +15,42 @@ import net.minecraft.server.MinecraftServer;
 
 /** Server-thread service coordination; the native world cycle remains the clock. */
 public final class SocietyServices {
-    public static final int DOMAIN_BUDGET = 8;
+    public static final int DOMAIN_BUDGET = SimulationWorkBudget.SOCIETY_DOMAIN_WORK;
+    private static final java.util.Map<MinecraftServer, HunterSocietySavedData> PUBLISHED = new java.util.WeakHashMap<>();
     private SocietyServices() {}
 
     public static HunterSocietySavedData nativeData(MinecraftServer server) {
         CountryServer.requireThread(server);
-        return HunterSocietySavedData.get(server.overworld());
+        var data = HunterSocietySavedData.get(server.overworld());
+        PUBLISHED.put(server, data);
+        return data;
     }
+
+    /** Only observes records already obtained by their normal owner. Never calls a SavedData getter. */
+    public static java.util.Optional<com.huntersandgates.transport.service.TransportDiagnostics.Summary>
+    publishedTransportDiagnostics(MinecraftServer server) {
+        CountryServer.requireThread(server);
+        var services = publishedServices(server);
+        return services == null ? java.util.Optional.empty() : java.util.Optional.of(
+                com.huntersandgates.transport.service.TransportDiagnostics.summarize(services.transport()));
+    }
+
+    public static java.util.Optional<com.huntersandgates.transport.service.TransportDiagnostics.TripView>
+    publishedTripDiagnostics(MinecraftServer server, java.util.UUID id) {
+        CountryServer.requireThread(server);
+        var services = publishedServices(server);
+        return services == null ? java.util.Optional.empty()
+                : com.huntersandgates.transport.service.TransportDiagnostics.trip(services.transport(), id);
+    }
+
+    private static SocietyServicesState publishedServices(MinecraftServer server) {
+        var data = PUBLISHED.get(server);
+        if (data == null) return null;
+        var carrier = (SocietyServicesCarrier) (Object) data;
+        return carrier.hg$getQuarantinedServices() == null ? carrier.hg$getServices() : null;
+    }
+
+    public static void stopPublication(MinecraftServer server) { PUBLISHED.remove(server); }
 
     /** Null means preserved, unreadable data; callers must not synthesize defaults. */
     public static SocietyServicesState state(MinecraftServer server) {
@@ -29,6 +62,7 @@ public final class SocietyServices {
             data.setDirty();
         }
         NativeChronicleRuntime.bind(server, data, carrier.hg$getServices().civic());
+        com.huntersandgates.destruction.DestructionService.prepareTransport(server, carrier.hg$getServices().transport());
         return carrier.hg$getServices();
     }
 
@@ -44,14 +78,14 @@ public final class SocietyServices {
         long commerceBefore = state.commerce().changes();
         long cityBefore = state.cityLife().changes();
         long transportBefore = state.transport().changes();
-        long cycle = Math.max(0, data.getSimulationCycle());
-        LifeService.advance(server, data, state.life(), cycle, DOMAIN_BUDGET);
-        CivicService.advance(server, data, state.civic(), cycle, DOMAIN_BUDGET);
-        CommerceService.advance(server, data, state.commerce(), cycle, DOMAIN_BUDGET);
-        com.huntersandgates.citylife.CityLifeService.advance(server,data,state.cityLife(),cycle,DOMAIN_BUDGET);
-        com.huntersandgates.transport.service.TransportService.advance(server,data,cycle,DOMAIN_BUDGET);
-        com.huntersandgates.society.commerce.WorkshopScheduler.tick(server,data,state.commerce(),cycle);
-        NativeChronicleRuntime.tick(server, data);
+        long cycle = WorldClockDomains.serviceCycle(data.getSimulationCycle());
+        IntegrationPerformance.measure(server, Domain.LIFE, () -> LifeService.advance(server, data, state.life(), cycle, DOMAIN_BUDGET));
+        IntegrationPerformance.measure(server, Domain.CIVIC, () -> CivicService.advance(server, data, state.civic(), cycle, DOMAIN_BUDGET));
+        IntegrationPerformance.measure(server, Domain.COMMERCE, () -> CommerceService.advance(server, data, state.commerce(), cycle, DOMAIN_BUDGET));
+        IntegrationPerformance.measure(server, Domain.CITY, () -> com.huntersandgates.citylife.CityLifeService.advance(server,data,state.cityLife(),cycle,DOMAIN_BUDGET));
+        IntegrationPerformance.measure(server, Domain.TRANSPORT_LEDGER, () -> com.huntersandgates.transport.service.TransportService.advance(server,data,cycle,DOMAIN_BUDGET));
+        IntegrationPerformance.measure(server, Domain.WORKSHOPS, () -> com.huntersandgates.society.commerce.WorkshopScheduler.tick(server,data,state.commerce(),cycle));
+        IntegrationPerformance.measure(server, Domain.HISTORY, () -> NativeChronicleRuntime.tick(server, data));
         if (lifeBefore != state.life().changes() || civicBefore != state.civic().changes()
                 || commerceBefore != state.commerce().changes() || cityBefore != state.cityLife().changes()
                 || transportBefore != state.transport().changes()) data.setDirty();

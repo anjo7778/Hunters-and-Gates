@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="huntersgates_city_preview"
+version="0.1.0"
+displayName="Hunters & Gates Generator Preview (DEVELOPMENT ONLY)"
+description="Isolated furnished-city preview; not production/full-world acceptance."
+[[dependencies.huntersgates_city_preview]]
+modId="cityworld"
+type="required"
+versionRange="[7.3.1],[7.3.1+hg.terrain.1]"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="huntersgates.city-preview-test.mixins.json"

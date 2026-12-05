@@ -1076,6 +1076,38 @@
       "provenance": "Original standalone skill artwork generated from the same vector primitives as the System icon atlas; no third-party art.",
       "purpose": "Standalone native skill texture: kinetic_release",
       "sha256": "5b69134f9d6e56e32082b606788d9467266642fda69dba32ff1f42abfae510ae"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/disaster_rubble.json",
+      "source_path": "visuals/resourcepack/assets/huntersgates/blockstates/disaster_rubble.json",
+      "source_commit": "688512179df661c22152470b04b9bf639e061397",
+      "provenance": "Original Hunters & Gates destruction block geometry and blockstate bindings; references built-in Minecraft textures by identifier without redistributing texture files.",
+      "purpose": "Static damage rubble blockstate mapping",
+      "sha256": "4bafc2a8901a34160dc3e4db3bed8a6d7c87b5a1aa8d443b967f50d63cce9ecd"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/disaster_rubble.json",
+      "source_path": "visuals/resourcepack/assets/huntersgates/models/block/disaster_rubble.json",
+      "source_commit": "688512179df661c22152470b04b9bf639e061397",
+      "provenance": "Original Hunters & Gates destruction block geometry and blockstate bindings; references built-in Minecraft textures by identifier without redistributing texture files.",
+      "purpose": "Static damage rubble block model",
+      "sha256": "736fcd019d8a7305bf1340fd1e7bf8f8546c92962719525c498f7fd85ceaf98d"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/blockstates/scorched_masonry.json",
+      "source_path": "visuals/resourcepack/assets/huntersgates/blockstates/scorched_masonry.json",
+      "source_commit": "688512179df661c22152470b04b9bf639e061397",
+      "provenance": "Original Hunters & Gates destruction block geometry and blockstate bindings; references built-in Minecraft textures by identifier without redistributing texture files.",
+      "purpose": "Persistent scorched masonry blockstate mapping",
+      "sha256": "4452aeb18da0e2aa1818950ff21c9b7b7d5d9d69a17ebcadc460923099d4f54a"
+    },
+    {
+      "path": "addon/src/main/resources/assets/huntersgates/models/block/scorched_masonry.json",
+      "source_path": "visuals/resourcepack/assets/huntersgates/models/block/scorched_masonry.json",
+      "source_commit": "688512179df661c22152470b04b9bf639e061397",
+      "provenance": "Original Hunters & Gates destruction block geometry and blockstate bindings; references built-in Minecraft textures by identifier without redistributing texture files.",
+      "purpose": "Persistent scorched masonry block model",
+      "sha256": "9878546711e4b5ef266818e14b6b67b4b8d85968e583f2fe125d42f231f42eb4"
     }
   ]
 }

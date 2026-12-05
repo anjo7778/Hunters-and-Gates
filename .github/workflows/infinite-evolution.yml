@@ -16,6 +16,10 @@ on:
       - 'docs/expansions/infinite-evolution/PUBLIC_TRANSPORT_CALENDAR.md'
       - 'tools/verify_native_mana_integrity.py'
       - 'tests/test_native_mana_integrity_evidence.py'
+      - 'tools/verify_native_sparring.py'
+      - 'tests/test_native_sparring_evidence.py'
+      - 'docs/NATIVE_ARCANE_SPARRING.md'
+      - 'docs/NATIVE_ARCANE_SPARRING_REGISTRATION.md'
       - 'tests/fixtures/native_mana_integrity/**'
       - 'tools/verify_suppression_gate.py'
       - 'tests/test_suppression_gate_evidence.py'
@@ -391,6 +395,80 @@ jobs:
             addon/build/talent-client-world/logs/latest.log
             addon/build/talent-client-world/crash-reports/
 
+  npc-physiology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXACT_SOURCE: ${{ github.sha }}
+      JAVA_TOOL_OPTIONS: '-Xmx3g -XX:ActiveProcessorCount=2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check original physiology evidence rejection controls
+        run: python -m unittest discover -s tests -p test_native_physiology_evidence.py -v
+      - name: Obtain the existing hash-pinned runtime
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Compile and link the exact native physiology profile
+        working-directory: addon
+        run: >-
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
+          '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
+          -PfullPackRuntime=true -PcityRuntime=false -PtransportRuntime=false
+          :classes :gameTestClasses :verifyGameTestRuntimeIsolation
+      - name: Bind the published physiology source and compiled inputs
+        id: physiology_inputs
+        run: >-
+          python tools/capture_infinite_evolution_checkpoint.py capture
+          --source "$EXACT_SOURCE"
+          --output test-results/infinite-evolution/physiology/source.json
+          --github-output "$GITHUB_OUTPUT"
+      - name: Execute actual elapsed-clock, condition and original-owner reopening
+        working-directory: addon
+        run: >-
+          timeout --signal=TERM --kill-after=30s 12m
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
+          '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
+          -PfullPackRuntime=true -PcityRuntime=false -PtransportRuntime=false
+          :runNpcPhysiologyGameTest
+      - name: Require unchanged published physiology execution inputs
+        id: physiology_unchanged
+        if: ${{ always() && steps.physiology_inputs.outcome == 'success' }}
+        run: >-
+          python tools/capture_infinite_evolution_checkpoint.py verify-unchanged
+          --source "$EXACT_SOURCE"
+          --manifest test-results/infinite-evolution/physiology/source.json
+          --expected-manifest-sha256 "${{ steps.physiology_inputs.outputs.manifest_sha256 }}"
+          --output test-results/infinite-evolution/physiology/unchanged.json
+      - name: Verify original saved age, wear, power, injury and body health
+        if: ${{ always() && steps.physiology_inputs.outcome == 'success' && steps.physiology_unchanged.outcome == 'success' }}
+        run: >-
+          python tools/verify_native_physiology.py
+          addon/build/gametest-npc-physiology/world/physiology-evidence
+          --xml addon/build/gametest-npc-physiology/gametest-results.xml
+          --output test-results/infinite-evolution/physiology/reader.json
+      - name: Retain the complete original physiology world and bound inputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: infinite-evolution-npc-physiology-${{ github.sha }}
+          if-no-files-found: warn
+          path: |
+            test-results/infinite-evolution/physiology/
+            addon/build/gametest-npc-physiology/
+            addon/build/classes/java/main/
+            addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/
+            addon/build/resources/main/
+            addon/build/resources/gameTest/
+
   checkpoint:
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -420,6 +498,7 @@ jobs:
           python -m unittest discover -s tests -p test_checkpoint_input_capture.py -v
           python -m unittest discover -s tests -p test_epic_physical_evidence.py -v
           python -m unittest discover -s tests -p test_native_mana_integrity_evidence.py -v
+          python -m unittest discover -s tests -p test_native_sparring_evidence.py -v
           python -m unittest discover -s tests -p test_suppression_gate_evidence.py -v
           python -m unittest discover -s tools -p test_verify_artifact_history.py -v
           python tools/family_content.py generate --check
@@ -441,6 +520,7 @@ jobs:
           --tests '*Authority*' --tests '*Supernatural*' --tests '*ManualWait*'
           --tests '*NativeSprintLease*' --tests '*NativeRest*' --tests '*StoryTimeProtection*' --tests '*SavedPlayerTimeProtection*'
           --tests '*AcademyQualificationsTest' --tests '*LifeStateTest' --tests '*LifeStateRetiredTeachingTest' --tests '*LifeStateRetiredManagementTest' --tests '*FamilyStateTest' --tests '*CivilAging*' --tests '*SocietyServices*'
+          --tests '*HunterPhysiology*'
           --tests '*AnnualTournamentScheduleTest' --tests '*TournamentStateTest'
           --tests '*NativeMedicalSupport*'
           --tests '*NpcSystem*'
@@ -449,6 +529,8 @@ jobs:
           --tests '*AdaptiveTrial*' --tests '*Divine*' --tests '*NativeNpcMining*' --tests '*NativePlayerLevelArithmeticTest' --tests '*RetainedDefenseJournalTest'
           --tests '*NativePlayerPhysicalMathTest' --tests '*PlayerPhysicalPolicyTest' --tests '*NativeEpicPhysicalMathTest'
           --tests '*NativeManaArithmeticTest' --tests '*NativePercentRulesTest'
+          --tests '*NativeSparringReceiptTest' --tests '*NativeSparringLearningTest'
+          --tests '*NpcResearchPolicyTest' --tests '*NpcFireResearchTest' --tests '*FireResearchDefinitionTest'
           --tests '*SuppressionGatePolicyTest' --tests '*SuppressionGateRuleTest' --tests '*SuppressionGateProfileTest'
           --tests '*NativeLocalLogistics*' --tests '*NpcLogisticsPolicyTest'
           --tests '*NativeGateSurvey*' --tests '*NpcScoutingPolicyTest'
@@ -470,7 +552,7 @@ jobs:
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
           '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
           -PfullPackRuntime=true -PfreshGameTestWorld=true
-          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus|originalDeepSleepKeeps|ordinaryNativeSprintCannotBeSilenced|nativeProjectileWoundsTeach|cancelledAbsorbedHiddenFriendly|nativeObstacleDetours|prospectiveClinicalQuest|disabledAndUnadoptedObjectives|acquiredSystemStores|originalPaidLessonsImprove|originalFundsFatigueCompatibility|changingOnlyAnAbsentPlayers|actualUsefulNativeTreatments|actualOwnerAdoptsIndependentComponents|concealmentRequiresEarnedMastery|realDamageAndPaidExpressions|actualSprintingAndNativeOwnerTicks|originalPaidSensingUses|paidConcealmentChangesOnly|originalManagedAiPaysFatigue|actualOwnerClockCarePause|adoptedLegacyAdultUses|ownerInspectionReadsOnlyAdoptedTalentRates|ownerDisciplineInspectionRoundTrips|actualWorkshopHoursDeferNewWork|retiredInstructor|retiredInstruction|retiredManager|retiredManagement|manualNativePracticeReopens|individualConsentAndObservedQueue|realPartyExitAndPlayerDeath|originalDungeonPositionReader|actualNativeMiningDeploymentAndHelperContracts|earnedManagedShadowPaysItsNativeSummon|ownerPolicyAdmitsOnlyFreshPaidOriginalClaims|observedOwnerReplacementCannotReviveNativePaymentScope|originalBillingDefaultsStayNativeOutsideAdmittedNpcClaims|nativeEarnedXpCrossesTheOverflowFrontierOnce|nativeUnsupportedBalancesPreserveXpAndReportOnce|nativeLargeEarnedDeltaKeepsWideRewardsAndFiniteCeiling|nativeWorldCapKeepsExcessXpAndExistingHigherLevels|nativeAdminGrammarPermissionsAndDecreaseRemainOriginal|retainedEpisodeWithdrawalUsesOriginalJournalAndNativeFile|retainedDefenseOwnerAndUnreadableHistoryStayFailClosed|nativePhysicalOptionKeepsLegacyDamageAndRestoresObservedModifiers|nativeCriticalAndSweepKeepTheirOriginalExtrasAndHealthOwner|nativeNestedCanceledAndReusedHitsCannotBorrowPhysicalContinuation|nativeVitalityProjectsOnlyRealCombatAndKeepsUnsupportedStats|originalEpicFightAttackRetainsItsCustomSourceAndDamageCalculator|nativePrimarySessionInvalidationCannotReviveInTheLaterSweep|rejectedNativeNestedAttackRetiresItsObservedInvalidSession|realPaidLocalPorterWorkUsesOneNativeXpOwnerAndFileReceipt|pausedLocalPorterWorkStaysConsumedBeforeAFreshPaidBatch|localPorterEvidenceRejectsReplacedOwnersAndPublicTransfer|actualComboEarnsTheSinglePaidInnateAndContinuesItsNativeDamage|originalCalculatorsSettersAndKnownExtrasKeepTheirOwnTerms|realInterveningWritesUnknownExtrasAndRestoredSessionsCannotBorrowContinuation|recoverableNativeUnderflowRejectsEvenAnIdenticalLaterZeroWrite|genuineDualCombosObserveTheOriginalOffhandSwapAndRestoreIt|originalPaidCustodyAndNativeFileReopenRetainOnlyPrivateHistory|pausedAndMalformedOptionalHistoryPreserveOriginalNativeCustody|artifactCapacityAndObservedOwnerReplacementCannotMintCompletedHistory|originalSoleAdultHeirSettlementHasExactPrivateArtifactHistory|actualLocalInspectorWorkRetainsDistinctPausedAndReloadedGateSurveys|actualNativeQuoteDebitReceiptAndFreePathsKeepTheirOriginalOwners|numericLimitsRefuseBeforeEffectsAndObservedInvalidityCannotRevive|originalPaidSoulChannelAndRealUpkeepRetainTheirExactPayment|actualPaidSiphonKeepsOriginalIeeeTransferAndItsDistinctIntegerPayment|originalAshglassCombatAwardsXpAndRestoresFireAfterNativeReturn|originalAshglassEscapeAndFileReopenKeepSuppressionUntilActualExit|unadoptedForeignAndDelayedAshglassAdmissionCannotSpendOrCreateARecord'
+          '-PgameTestFilter=n(?:ative(?:Evolution|Authority|ReplacementRevokes|WaitRejects|MedicalWork|ProjectileWoundsTeach|ObstacleDetours|EarnedXpCrossesTheOverflowFrontierOnce|UnsupportedBalancesPreserveXpAndReportOnce|LargeEarnedDeltaKeepsWideRewardsAndFiniteCeiling|WorldCapKeepsExcessXpAndExistingHigherLevels|AdminGrammarPermissionsAndDecreaseRemainOriginal|PhysicalOptionKeepsLegacyDamageAndRestoresObservedModifiers|CriticalAndSweepKeepTheirOriginalExtrasAndHealthOwner|NestedCanceledAndReusedHitsCannotBorrowPhysicalContinuation|VitalityProjectsOnlyRealCombatAndKeepsUnsupportedStats|PrimarySessionInvalidationCannotReviveInTheLaterSweep)|umericLimitsRefuseBeforeEffectsAndObservedInvalidityCannotRevive)|e(?:vol(?:ution(?:Settings|Commands)|vingExceptional)|xactPhysicalPair|xistingCriminalGuildLeader|arnedManagedShadowPaysItsNativeSummon)|independentOptIn|individualConsentAndObservedQueue|scheduledMotiveAware|re(?:al(?:GuildLeader|DamageAndPaidExpressions|PartyExitAndPlayerDeath|PaidLocalPorterWorkUsesOneNativeXpOwnerAndFileReceipt|InterveningWritesUnknownExtrasAndRestoredSessionsCannotBorrowContinuation)|t(?:ired(?:Instruct(?:or|ion)|Manage(?:r|ment))|ained(?:EpisodeWithdrawalUsesOriginalJournalAndNativeFile|DefenseOwnerAndUnreadableHistoryStayFailClosed))|jectedNativeNestedAttackRetiresItsObservedInvalidSession|coverableNativeUnderflowRejectsEvenAnIdenticalLaterZeroWrite)|c(?:lockCheckpoint|ontinuedLessons|ontinuedMentorship|ountryOffsetsAnnualNotices|losedCalendarCounter|ompletePhoneProjectionRoundTrips|ancelledAbsorbedHiddenFriendly|hangingOnlyAnAbsentPlayers|oncealmentRequiresEarnedMastery)|futureClockPayload|o(?:wner(?:CommandsDriveRealSlow|InspectionReadsOnlyAdoptedTalentRates|DisciplineInspectionRoundTrips|PolicyAdmitsOnlyFreshPaidOriginalClaims)|ptionalPressure|r(?:iginal(?:Managed(?:DecisionProves|AiPaysFatigue)|ReloadAndChangedEpoch|RaidFactsDrive|ReciprocalPaidFirePracticeImprovesLaterPaidArcaneLessonAndReopens|DeepSleepKeeps|DungeonPositionReader|Paid(?:LessonsImprove|SensingUses|CustodyAndNativeFileReopenRetainOnlyPrivateHistory|SoulChannelAndRealUpkeepRetainTheirExactPayment)|FundsFatigueCompatibility|BillingDefaultsStayNativeOutsideAdmittedNpcClaims|EpicFightAttackRetainsItsCustomSourceAndDamageCalculator|CalculatorsSettersAndKnownExtrasKeepTheirOwnTerms|SoleAdultHeirSettlementHasExactPrivateArtifactHistory|Ashglass(?:CombatAwardsXpAndRestoresFireAfterNativeReturn|EscapeAndFileReopenKeepSuppressionUntilActualExit))|dinaryNativeSprintCannotBeSilenced)|nlyUncancelledAttributedRecovery|versizedRisingComparisonStatus|bservedOwnerReplacementCannotReviveNativePaymentScope)|boundedCommerceCardTypesRoundTrip|a(?:uthorityArchiveRoundTrips|utomaticContinuedStudy|dulthoodHistoryOccursOnce|doptedLegacyAdultUses|c(?:tual(?:PhoneCalendar|PaidSiphonKeepsOriginalIeeeTransferAndItsDistinctIntegerPayment|Local(?:DateWaitsForNativeEntrants|InspectorWorkRetainsDistinctPausedAndReloadedGateSurveys)|UsefulNativeTreatments|Owner(?:AdoptsIndependentComponents|ClockCarePause)|SprintingAndNativeOwnerTicks|WorkshopHoursDeferNewWork|Native(?:MiningDeploymentAndHelperContracts|QuoteDebitReceiptAndFreePathsKeepTheirOriginalOwners)|ComboEarnsTheSinglePaidInnateAndContinuesItsNativeDamage|lyObservedReplacedOwnerCannotReviveButFreshNativeMatchCanLearn)|quiredSystemStores)|rtifactCapacityAndObservedOwnerReplacementCannotMintCompletedHistory)|lastReserveUses|localPorterEvidenceRejectsReplacedOwnersAndPublicTransfer|p(?:a(?:idOpposingProjectiles|idConcealmentChangesOnly|used(?:LocalPorterWorkStaysConsumedBeforeAFreshPaidBatch|AndMalformedOptionalHistoryPreserveOriginalNativeCustody|OriginalPracticeIsConsumedWithoutBankingOrTerminalReplay))|ublicTrendReads|rospectiveClinicalQuest)|twentyActualNativeSprint|unknownCalendarPreferences|unadoptedForeignAndDelayedAshglassAdmissionCannotSpendOrCreateARecord|disabledAnd(?:NeverAdoptedAppointments|UnadoptedObjectives)|manualNativePracticeReopens|genuineDualCombosObserveTheOriginalOffhandSwapAndRestoreIt'
           :runGameTestServer
       - name: Require unchanged published source and compiled inputs
         id: checkpoint_unchanged
@@ -504,6 +586,16 @@ jobs:
           --repository .
           --xml addon/build/gametest-world/gametest-results.xml
           --output test-results/infinite-evolution/native-mana-integrity.json
+      - name: Independently verify original reciprocal paid Fire practice and later learning
+        if: ${{ always() && steps.checkpoint_inputs.outcome == 'success' && steps.checkpoint_unchanged.outcome == 'success' }}
+        run: >-
+          python tools/verify_native_sparring.py
+          --proof-dir addon/build/gametest-world/native-sparring-proof
+          --source-manifest test-results/infinite-evolution/checkpoint-source.json
+          --expected-source-sha256 "${{ steps.checkpoint_inputs.outputs.manifest_sha256 }}"
+          --repository .
+          --xml addon/build/gametest-world/gametest-results.xml
+          --output test-results/infinite-evolution/native-sparring.json
       - name: Decode original Ashglass suppression, combat rewards and native return owners
         if: ${{ always() && steps.checkpoint_inputs.outcome == 'success' && steps.checkpoint_unchanged.outcome == 'success' }}
         run: >-
@@ -550,6 +642,7 @@ jobs:
             addon/build/gametest-world/native-epic-physical-proof/
             addon/build/gametest-world/native-epic-physical-diagnostics/
             addon/build/gametest-world/native-mana-integrity-proof/
+            addon/build/gametest-world/native-sparring-proof/
             addon/build/classes/java/main/
             addon/build/classes/java/gameTest-pack-no-cities-no-transport-society-no-tacz/
             addon/build/resources/main/
@@ -657,6 +750,7 @@ jobs:
             test-results/infinite-evolution/npc-authority-source/
             addon/build/gametest-npc-authority-acquisition/gametest-results.xml
             addon/build/gametest-npc-authority-acquisition/npc-authority-acquisition-evidence.json
+            addon/build/gametest-npc-authority-acquisition/npc-authority-drop-observations.json
             addon/build/gametest-npc-authority-acquisition/npc-authority-acquisition-source.json
             addon/build/gametest-npc-authority-acquisition/fresh-world.marker
             addon/build/gametest-npc-authority-acquisition/logs/latest.log

@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "feature": "IE-04 prospective native physiology condition",
+  "status": "qualified_actual_native_and_independent_original_file_readback",
+  "evidence_role": "summary_of_preserved_originals_not_a_replacement_for_the_strict_reader",
+  "source_manifest_sha256": "8bd381f31eff439abc5bce76c68e20823a26fff814f62eb892f74ecb0c88f2f8",
+  "published_source_claimed": false,
+  "native_task": "runNpcPhysiologyGameTest",
+  "native_case": "huntersgates:nativesocietyphysiologygametests.realelapsedconditionconsumespauseandreopensitsexactoriginalowner",
+  "native_process": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 46.1,
+    "xml_cases": 1,
+    "xml_sha256": "626c24be95b541b699d6490d43b9adce795aa4daa0a06c6f3fd53ac0a80be4fd",
+    "changed_sources": [],
+    "compiled_inputs_unchanged": true,
+    "processed_resources_unchanged": true,
+    "native_jars_unchanged": true,
+    "classpath_files_unchanged": true,
+    "argument_files_unchanged": true
+  },
+  "original_archive": {
+    "path": "build-support/physiology-standalone-fifth-native-world.tar.gz",
+    "sha256": "c951365091b2edc50fa6fc7c1d74dd173b04057510b9e65fa9f315a8e20bf9ba",
+    "bytes": 10201960,
+    "members": 93,
+    "member_bytes": 18020357,
+    "all_members_independently_hash_verified": true
+  },
+  "artifacts": {
+    "physiology-standalone-fifth-result.json": {
+      "path": "build-support/physiology-standalone-fifth-result.json",
+      "sha256": "7b1988fb93e4a03ecfe1d4170928980473fcc3ec6b0a2089cd1464cb0f45e5da",
+      "bytes": 2033
+    },
+    "physiology-standalone-fifth-source.json": {
+      "path": "build-support/physiology-standalone-fifth-source.json",
+      "sha256": "8bd381f31eff439abc5bce76c68e20823a26fff814f62eb892f74ecb0c88f2f8",
+      "bytes": 1736814
+    },
+    "physiology-standalone-fifth-native.log": {
+      "path": "build-support/physiology-standalone-fifth-native.log",
+      "sha256": "e619b4ee24a860a5fc656ad38f260f3042ba643e752f2a937c956f147e768482",
+      "bytes": 84547
+    },
+    "physiology-standalone-fifth-launch.json": {
+      "path": "build-support/physiology-standalone-fifth-launch.json",
+      "sha256": "3c07f0f21d3b5a808c9a9e2e4e5be765183681e35f396e7425277d2b1abdd592",
+      "bytes": 21771
+    },
+    "physiology-standalone-fifth-reader-reports.json": {
+      "path": "build-support/physiology-standalone-fifth-reader-reports.json",
+      "sha256": "912b83ea6e75585360e762febdc0bf9380cfc6c3ef748ff9bb63c9d8cb9098d0",
+      "bytes": 884
+    },
+    "physiology-standalone-fifth-native-world.json": {
+      "path": "build-support/physiology-standalone-fifth-native-world.json",
+      "sha256": "53d76b786dc44038a80efb700bc6b956f1e13feac8a95ffe47b209a06215149e",
+      "bytes": 15392
+    },
+    "physiology-standalone-fifth-reader-controls.log": {
+      "path": "build-support/physiology-standalone-fifth-reader-controls.log",
+      "sha256": "be0036596261548cfaa843f83a3f68d55d6c2743f1beab2a7c6710588fa9e30c",
+      "bytes": 8083
+    },
+    "physiology-fifth-independent-readback/qualification.json": {
+      "path": "build-support/physiology-fifth-independent-readback/qualification.json",
+      "sha256": "954bc0d4db36c2d99bd7515730fdd320798f074316e2c4ebaec6912bf8236aab",
+      "bytes": 3748
+    }
+  },
+  "strict_reader": {
+    "status": "pass",
+    "source_sha256": "5d4fb8df87c859dfc7b29acbba1fa4035d5252fa6d5d7050b7b0fe896365b651",
+    "original_reports_sha256": "912b83ea6e75585360e762febdc0bf9380cfc6c3ef748ff9bb63c9d8cb9098d0",
+    "independent_exit": 0,
+    "independent_output_sha256": "3469e736d1ac267ca015d29ba91ed804c782fb42b1f8fab9a0517a6753616bce",
+    "independent_matches_original": true,
+    "original_report_member": "world/physiology-evidence/result.json",
+    "original_report_sha256": "93f06b7083cd992553f87d98dc60521ea14e0a83e1a20f5a699ab9e65f8f0a67"
+  },
+  "observations": {
+    "older": "0e5a42a8-5c1a-470e-81db-10510677d19d",
+    "younger": "7b1ebac4-182d-4297-8db1-fb5562e25076",
+    "interval_ticks": 1200,
+    "measured_native_ticks": 3600,
+    "phase_count": 9,
+    "phases": {
+      "adopted": {
+        "game_time": 408,
+        "native_cycle": 1,
+        "older_condition": 1.0,
+        "younger_condition": 1.0,
+        "life_sha256": "0d7a601b82216ba0b76379280c9599715f71bf43579f99239da0caa197d46df8"
+      },
+      "first-paused": {
+        "game_time": 1608,
+        "native_cycle": 1,
+        "older_condition": 0.9999950263984019,
+        "younger_condition": 1.0,
+        "life_sha256": "607fe5de36705ff32a034e3f2f36fe5bc4e16a5f80b372d63b6d0f8a89542634"
+      },
+      "disabled-elapsed": {
+        "game_time": 2808,
+        "native_cycle": 1,
+        "older_condition": 0.9999950263984019,
+        "younger_condition": 1.0,
+        "life_sha256": "867a8517dd5317f2f906075cc0c1983ae9a2cb2d20c606ed000c23e165b24554"
+      },
+      "resumed": {
+        "game_time": 2808,
+        "native_cycle": 1,
+        "older_condition": 0.9999950263984019,
+        "younger_condition": 1.0,
+        "life_sha256": "5f569be819435f6f0b7b0821a3be2c6765bd0c82f8d07e8457edda4a3329bbd5"
+      },
+      "second-paused": {
+        "game_time": 4008,
+        "native_cycle": 1,
+        "older_condition": 0.9999908533105023,
+        "younger_condition": 1.0,
+        "life_sha256": "c68b7a6806398aeebbf4810e67da88cdb14695f8868f047715d0fec40ce9eb5c"
+      },
+      "file-reopened": {
+        "game_time": 4008,
+        "native_cycle": 1,
+        "older_condition": 0.9999908533105023,
+        "younger_condition": 1.0,
+        "life_sha256": "c68b7a6806398aeebbf4810e67da88cdb14695f8868f047715d0fec40ce9eb5c"
+      },
+      "same-tick-replay": {
+        "game_time": 4008,
+        "native_cycle": 1,
+        "older_condition": 0.9999908533105023,
+        "younger_condition": 1.0,
+        "life_sha256": "c68b7a6806398aeebbf4810e67da88cdb14695f8868f047715d0fec40ce9eb5c"
+      },
+      "before-physical": {
+        "game_time": 4048,
+        "native_cycle": 1,
+        "older_condition": 0.9999908533105023,
+        "younger_condition": 1.0,
+        "life_sha256": "209a105139853cbfd7b874bfbe687c4ecfb7ac14ee36d66c8ae7166ce3ce09de"
+      },
+      "original-injury": {
+        "game_time": 4048,
+        "native_cycle": 1,
+        "older_condition": 0.8399923167808219,
+        "younger_condition": 1.0,
+        "life_sha256": "209a105139853cbfd7b874bfbe687c4ecfb7ac14ee36d66c8ae7166ce3ce09de"
+      }
+    },
+    "first_wear": "6971/7008000",
+    "final_wear": "641/350400",
+    "native_rounding": [
+      {
+        "wear_denominator": "7008000",
+        "unconditioned_power": 972565,
+        "rounded_without_wear": 972565,
+        "wear_numerator": "6971",
+        "rounded_with_wear": 972560,
+        "tick": 1608,
+        "factor": 0.9999950263984019,
+        "actual_power": 972560
+      },
+      {
+        "wear_denominator": "7008000",
+        "unconditioned_power": 972565,
+        "rounded_without_wear": 972565,
+        "wear_numerator": "6971",
+        "rounded_with_wear": 972560,
+        "tick": 2808,
+        "factor": 0.9999950263984019,
+        "actual_power": 972560
+      },
+      {
+        "wear_denominator": "350400",
+        "unconditioned_power": 972565,
+        "rounded_without_wear": 972565,
+        "wear_numerator": "641",
+        "rounded_with_wear": 972556,
+        "tick": 4008,
+        "factor": 0.9999908533105023,
+        "actual_power": 972556
+      },
+      {
+        "wear_denominator": "350400",
+        "unconditioned_power": 972565,
+        "rounded_without_wear": 972565,
+        "wear_numerator": "641",
+        "rounded_with_wear": 972556,
+        "tick": 4008,
+        "factor": 0.9999908533105023,
+        "actual_power": 972556
+      }
+    ],
+    "adoption_checks": [
+      {
+        "same_legacy_growth": true,
+        "original_condition": true,
+        "changed_native_fields": [],
+        "growth_schema": 1,
+        "same_native_profile": true,
+        "zero_wear": true,
+        "growth_quarantine_absent": true,
+        "hunter": "0e5a42a8-5c1a-470e-81db-10510677d19d",
+        "continued_evolution_absent": true
+      },
+      {
+        "same_legacy_growth": true,
+        "original_condition": true,
+        "changed_native_fields": [],
+        "growth_schema": 1,
+        "same_native_profile": true,
+        "zero_wear": true,
+        "growth_quarantine_absent": true,
+        "hunter": "7b1ebac4-182d-4297-8db1-fb5562e25076",
+        "continued_evolution_absent": true
+      }
+    ],
+    "owner_reopen": {
+      "stale_condition": 1.0,
+      "distinct_profile": true,
+      "source_phase": "second-paused",
+      "current_condition": 0.9999908533105023,
+      "same_hunter": "0e5a42a8-5c1a-470e-81db-10510677d19d",
+      "factory": "HunterSocietySavedData.FACTORY",
+      "stale_unchanged": true,
+      "distinct_owner": true
+    },
+    "damage_source_prerequisites": {
+      "id": "adefcaba-d5f5-42b9-91e0-57d1f932b2df",
+      "position": [
+        -3072817.5,
+        -59.0,
+        10908957.5
+      ],
+      "exact_registry": true,
+      "tick": 4048,
+      "type": "minecraft:zombie",
+      "native_society_source": false,
+      "native_may_target": true,
+      "native_hostile": true,
+      "scope": "controlled_single_original_hurt_input_not_autonomous_attack"
+    },
+    "damage": {
+      "before_hp": 2129.65,
+      "requested": 1.0,
+      "accepted": true,
+      "observations": [
+        {
+          "health": 2129.551,
+          "attacker": "adefcaba-d5f5-42b9-91e0-57d1f932b2df",
+          "source": "minecraft:mob_attack",
+          "tick": 4048,
+          "target": "ed4c6786-c2d9-401b-8edc-da751a0aaad7",
+          "damage": 0.09876543
+        }
+      ],
+      "observation_overflow": false,
+      "after_hp": 2129.551
+    },
+    "injury": {
+      "native_base_condition": 0.84,
+      "days": 2,
+      "before_hp": 2129.551,
+      "api": "HunterStateManager.injure",
+      "after_hp": 2129.551,
+      "total_before": 0,
+      "severity": "MINOR",
+      "total_after": 1
+    }
+  },
+  "controls": {
+    "new_production_model_codec_maximum_shape": 31,
+    "isolated_model_and_life_civil_compatibility_passed": 111,
+    "independent_reader_corruption_controls": 47,
+    "controls_are_not_native_gameplay": true
+  },
+  "disclosed_prerequisites": [
+    "Two new original S/Fighter profiles: level 100, potential 60, awakening power 900000, ceiling 1200000; known initial ages 60 and 40.",
+    "Original dossier and starting loadout initialized before measurement and checked for idempotence. Existing schema-1 rank metadata is preserved; optional continued evolution remains absent.",
+    "Original supported one-minute solar phases and actual owner commands; no measured clock, cycle, civil-age or wear writes.",
+    "One controlled original mobAttack(Zombie),1 input with authenticated original hostility; not an autonomous attack.",
+    "Separate original two-day MINOR HunterStateManager.injure call; not inferred from the preceding damage."
+  ],
+  "scope": {
+    "prospective_condition": true,
+    "representable_original_power_change": true,
+    "disabled_interval_consumed_without_banking": true,
+    "same_process_original_factory_file_reopen": true,
+    "exact_current_and_stale_owner_behavior": true,
+    "original_damage_and_injury_owners": true,
+    "process_restart": false,
+    "lifespan": false,
+    "age_related_death": false,
+    "earned_longevity": false,
+    "immortality": false,
+    "historical_catch_up": false,
+    "full_ie04_complete": false
+  },
+  "prior_runs": [
+    {
+      "run": "first",
+      "archive": "build-support/physiology-standalone-first-native-world.tar.gz",
+      "archive_sha256": "9a66ee303e9fa8858385249db3f57c69b77e33d04a41b5719a6817b1e6a5ff3e",
+      "accepted": false,
+      "cause": "Fixture incorrectly required absent legacy native rank metadata.",
+      "scope": "Failed before any measured interval; production physiology unchanged."
+    },
+    {
+      "run": "second",
+      "archive": "build-support/physiology-standalone-second-native-world.tar.gz",
+      "archive_sha256": "795cef1d92ebbbd07055df1e3e15c590f1d9add78907941be7656a8923447e4a",
+      "accepted": false,
+      "cause": "Lazy original starting-loadout initialization changed the equipment bonus after the fixture baseline.",
+      "scope": "Adoption passed; exact equipment initializer event caller was not observed."
+    },
+    {
+      "run": "third",
+      "archive": "build-support/physiology-standalone-third-native-world.tar.gz",
+      "archive_sha256": "8d44b27294e839274daaab2b48e56e65b20a8abc89a80b3b06c897d81feda6b0",
+      "accepted": false,
+      "cause": "The peaceful Hunter peer was not an admitted hostile damage source.",
+      "scope": "All three elapsed intervals and same-process factory checks passed; damage acceptance did not."
+    },
+    {
+      "run": "fourth",
+      "archive": "build-support/physiology-standalone-fourth-native-world.tar.gz",
+      "archive_sha256": "19747d7e4017e8900dcc6e041b686fdeef79b8cd14b1ff84e08d648b4653642b",
+      "accepted": false,
+      "cause": "Completion outside the original GameTest tick left the original XML empty; a separate reader diagnostic also identified Java Float decimal versus exact NBT binary32 representation.",
+      "scope": "Native JVM and nine phase report completed, but strict final acceptance failed; no XML was fabricated."
+    }
+  ],
+  "retained_production_boundary": "The frozen 18-path physiology implementation is unchanged by all five native fixture/reader corrections."
+}

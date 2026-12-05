@@ -700,6 +700,8 @@ public final class SocietyPortal {
                             publicLife == null ? "" : "Current routine: " + display(publicLife.routine())));
                     if (edit && publicLife != null) {
                         details.add("Owner view · " + state.life().ageDescription(profile.hunterId, data.getSimulationCycle()));
+                        if (state.life().physiologyPolicy() != null)
+                            details.add("Owner view · " + state.life().physiologyDescription(profile.hunterId));
                         var household = com.huntersandgates.society.life.LifeFamilyService.householdViews(state.life(), profile.hunterId, data.getSimulationCycle());
                         if (!household.isEmpty()) details.add("Owner view · household: " + String.join(", ", household.stream()
                                 .map(child -> child.name() + " (" + state.life().ageDescription(child.id(), data.getSimulationCycle()) + ", " + display(child.stage()) + ")").toList()));

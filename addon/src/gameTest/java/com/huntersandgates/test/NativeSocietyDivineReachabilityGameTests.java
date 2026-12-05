@@ -144,8 +144,6 @@ public final class NativeSocietyDivineReachabilityGameTests {
         int requestedBeams;
         long realNativeDecisionReady;
         final List<Long> nativeKeepAliveReplies = new ArrayList<>();
-        int extendedAltarApproaches;
-        Map<String, Object> firstExtendedAltarApproach = Map.of();
 
         Fixture(GameTestHelper helper, String template) {
             super(helper); this.template = template;
@@ -178,7 +176,12 @@ public final class NativeSocietyDivineReachabilityGameTests {
                 if (stage == 3) {
                     helper.assertTrue(home.getGameTime() - stageTick < 400,
                             "Original hall sources must finish within the unchanged boss-activation deadline: " + status());
+                    boolean alreadyDrained = entryCombat.measurementReady();
                     if (!entryCombat.drained()) return false;
+                    // Keep every admitted hall runtime eligible until its real effects finish,
+                    // atDrain is captured and all observational watches have actually closed.
+                    if (!alreadyDrained) for (var body : nativeHelpers)
+                        if (!body.isRemoved() && body != raidBody) body.setNoAi(true);
                 }
             }
             return super.tick();
@@ -258,7 +261,7 @@ public final class NativeSocietyDivineReachabilityGameTests {
             }
             helper.assertTrue(raidBody != null && originalEntryChunks.size() <= 4,
                     "One exact original native helper is selected and retained within the existing entry ticket bound");
-            for (var body : nativeHelpers) if (body != raidBody) body.setNoAi(true);
+            if (!ordinaryEntryCombat()) for (var body : nativeHelpers) if (body != raidBody) body.setNoAi(true);
             var active = hunter.player.getPersistentData();
             // This read-only fixture tuple drives bounded navigation only. It is
             // never submitted as an Aegis witness or a progression capability.
@@ -395,55 +398,8 @@ public final class NativeSocietyDivineReachabilityGameTests {
             }
             return false;
         }
-        @Override Vec3 altarApproach(Entity altar, int altarIndex) {
-            var ordinary = super.altarApproach(altar, altarIndex);
-            if (ordinary != null || vigil()) return ordinary;
-            // Original altars are restored around the moving boss, without a
-            // room-edge clamp. Keep both fixture bodies inside the same actual
-            // boss room, but sample beyond the old +/-1.2-block offsets.
-            // Vanilla interaction reach uses eye-to-hitbox distance, not the
-            // Interaction entity's zero-height eye/feet point. The real native
-            // canInteractWithEntity and LOS are still asserted before attack.
-            var candidates = new ArrayList<Vec3>();
-            double range = hunter.player.entityInteractionRange();
-            int checked = 0;
-            for (double height : new double[]{0, .75, 1.5}) for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
-                checked++;
-                var point = altar.position().add(x, height, z);
-                var block = BlockPos.containing(point);
-                if (!lair.bounds().contains(block) || !dungeon.isPositionEntityTicking(block)) continue;
-                var box = hunter.player.getBoundingBox().move(point.subtract(hunter.player.position()));
-                if (box.minX < lair.bounds().min().getX() || box.maxX > lair.bounds().max().getX() + 1
-                        || box.minY < lair.bounds().min().getY() || box.maxY > lair.bounds().max().getY() + 1
-                        || box.minZ < lair.bounds().min().getZ() || box.maxZ > lair.bounds().max().getZ() + 1) continue;
-                var eyes = point.add(0, hunter.player.getEyeHeight(), 0);
-                if (altar.getBoundingBox().distanceToSqr(eyes) >= range * range || !dungeon.noCollision(hunter.player, box)) continue;
-                var sight = dungeon.clip(new net.minecraft.world.level.ClipContext(eyes, altar.getEyePosition(),
-                        net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, hunter.player));
-                if (sight.getType() == net.minecraft.world.phys.HitResult.Type.MISS) candidates.add(point);
-            }
-            helper.assertTrue(checked == 147, "The original in-room altar approach search has a fixed finite bound");
-            var point = candidates.stream().min(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(hunter.player.position()))).orElse(null);
-            if (point == null) return null;
-            extendedAltarApproaches++;
-            if (waitingForAltarGeometry) {
-                waitingForAltarGeometry = false; altarGeometryRecoveries++;
-                if (firstAltarGeometryRecovery < 0) firstAltarGeometryRecovery = home.getGameTime() - startedTick;
-            }
-            if (firstExtendedAltarApproach.isEmpty()) {
-                var facts = new LinkedHashMap<String, Object>();
-                facts.put("altar", altar.getStringUUID()); facts.put("altar_index", altarIndex);
-                facts.put("altar_position", coordinates(altar.position())); facts.put("player_approach", coordinates(point));
-                facts.put("native_interaction_range", range);
-                facts.put("eye_to_hitbox_distance_squared", altar.getBoundingBox().distanceToSqr(point.add(0, hunter.player.getEyeHeight(), 0)));
-                facts.put("inside_original_boss_room", true); facts.put("body_collision_free", true); facts.put("native_eye_ray_clear", true);
-                facts.put("checked_candidates", checked); facts.put("clear_candidates", candidates.size());
-                facts.put("elapsed_ticks", home.getGameTime() - startedTick);
-                firstExtendedAltarApproach = Map.copyOf(facts);
-                LogUtils.getLogger().info("HG_DIVINE_IN_ROOM_ALTAR_APPROACH {}", new GsonBuilder().create().toJson(facts));
-            }
-            return point;
-        }
+        @Override boolean allowExtendedAltarApproach(){return !vigil();}
+        @Override String extendedAltarObservationLabel(){return "HG_DIVINE_IN_ROOM_ALTAR_APPROACH";}
         @Override void fight(long now) throws Exception {
             helper.assertTrue(now - stageTick < 10_000 && attacks < 400 && requestedBeams < 24 && raidBody.isAlive(),
                     "Original native Divine reachability is finite: " + status());

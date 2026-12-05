@@ -284,7 +284,8 @@ public final class NativeSocietyDivineJourneyGameTests {
             }
             helper.assertTrue(raidBody != null && identity.equals(finderProfile.hunterId) && originalEntryChunks.size() <= 4,
                     "The native public match retains the same stable Hunter identity across all five distinct real entries");
-            for (var body : nativeHelpers) if (!body.isRemoved() && body != raidBody) body.setNoAi(true);
+            // Ordinary admitted companions keep their real AI/runtime through hall transit and residual drain.
+            // The inherited stage-three transition applies the existing isolation only after all watches close.
             var active = hunter.player.getPersistentData();
             admittedParty = new NativeAegisDiscovery.NpcParty(identity, hunter.player.getUUID(), gate.getUUID(),
                     active.getUUID("hs_active_gate_party_id"), instance.id(), raidBody.getUUID());

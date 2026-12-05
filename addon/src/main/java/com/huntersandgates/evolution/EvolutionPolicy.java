@@ -6,8 +6,17 @@ import java.util.Objects;
 public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
                               boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
                               boolean npcSystems, boolean npcTalents, boolean npcDivineEvolution,
-                              boolean playerPhysical, boolean npcLogistics, boolean npcScouting) {
-    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS, NPC_TALENTS, NPC_DIVINE_EVOLUTION, PLAYER_PHYSICAL, NPC_LOGISTICS, NPC_SCOUTING }
+                              boolean playerPhysical, boolean npcLogistics, boolean npcScouting, boolean npcResearch) {
+    public enum Feature { NPC_GROWTH, MONSTER_GROWTH, FACTIONS, SUPERNATURAL_COMBAT, NPC_PARTIAL_AUTHORITY, NPC_COMPLETE_AUTHORITY, NPC_SYSTEMS, NPC_TALENTS, NPC_DIVINE_EVOLUTION, PLAYER_PHYSICAL, NPC_LOGISTICS, NPC_SCOUTING, NPC_RESEARCH }
+
+    /** Previous choices never adopt prospective research by loading a new component. */
+    public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
+                           boolean supernaturalCombat, boolean npcPartialAuthority, boolean npcCompleteAuthority,
+                           boolean npcSystems, boolean npcTalents, boolean npcDivineEvolution,
+                           boolean playerPhysical, boolean npcLogistics, boolean npcScouting) {
+        this(revision, npcGrowth, monsterGrowth, factions, supernaturalCombat, npcPartialAuthority, npcCompleteAuthority,
+                npcSystems, npcTalents, npcDivineEvolution, playerPhysical, npcLogistics, npcScouting, false);
+    }
 
     /** Existing saved choices and callers acquire no survey option. */
     public EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterGrowth, boolean factions,
@@ -76,6 +85,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
             case PLAYER_PHYSICAL -> playerPhysical;
             case NPC_LOGISTICS -> npcLogistics;
             case NPC_SCOUTING -> npcScouting;
+            case NPC_RESEARCH -> npcResearch;
         };
     }
 
@@ -96,6 +106,7 @@ public record EvolutionPolicy(long revision, boolean npcGrowth, boolean monsterG
                 feature == Feature.NPC_DIVINE_EVOLUTION ? enabled : npcDivineEvolution,
                 feature == Feature.PLAYER_PHYSICAL ? enabled : playerPhysical,
                 feature == Feature.NPC_LOGISTICS ? enabled : npcLogistics,
-                feature == Feature.NPC_SCOUTING ? enabled : npcScouting);
+                feature == Feature.NPC_SCOUTING ? enabled : npcScouting,
+                feature == Feature.NPC_RESEARCH ? enabled : npcResearch);
     }
 }

@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -150,10 +151,16 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         int unavailableAltarObservations,altarGeometryRecoveries;
         long firstAltarGeometryRecovery=-1;
         boolean waitingForAltarGeometry;
+        int extendedAltarApproaches;
+        Map<String,Object> firstExtendedAltarApproach=Map.of();
         final Set<HunterEntity> nativeHelpers=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         final Set<Long> originalEntryChunks=new java.util.HashSet<>();
         Consumer<EntityJoinLevelEvent> helperObserver;
         Consumer<EntityLeaveLevelEvent> helperRemovalObserver;
+        final List<Map<String,Object>> navigationFootprintObservations=new ArrayList<>();
+        Set<Long> preparedNavigationFootprint=Set.of();
+        Throwable navigationObservationFailure;
+        int navigationReadinessWaits;
         Consumer<LivingIncomingDamageEvent> helperSurvivalControl;
         final Set<String> protectedDamageTypes=new java.util.TreeSet<>();
         SocietyHunterProfile finderProfile;
@@ -235,8 +242,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST,false,LivingIncomingDamageEvent.class,helperSurvivalControl);
             helperRemovalObserver=event->{
-                if(event.getEntity()==raidBody)LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_REMOVED {} caller={}",status(),
-                    StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
+                if(event.getEntity()==raidBody){
+                    observeNavigationFootprint("original_tracking_leave",null);
+                    LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_REMOVED {} caller={}",status(),
+                        StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
+                }
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,EntityLeaveLevelEvent.class,helperRemovalObserver);
         }
@@ -375,6 +385,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             LogUtils.getLogger().info("HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED gate={} body={} instance={} loaded=false forced=false removal={} negative_controls=passed",
                 gate.getUUID(),raidBody.getUUID(),instance.id(),gate.getRemovalReason());
         }
+        @Override boolean tick()throws Exception{
+            if(navigationObservationFailure!=null)
+                throw new IllegalStateException("Original helper footprint observation failed",navigationObservationFailure);
+            return super.tick();
+        }
         boolean moveWithinOriginalParty(Vec3 position)throws Exception{
             // Native entry transition tracking intentionally retires helpers
             // after a large player teleport. Exercise controlled navigation in
@@ -390,8 +405,20 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             long now=home.getGameTime();if(lastNavigationTick==now)return false;
             double step=Math.min(4,distance);
             Vec3 next=hunter.player.position().add(delta.scale(step/distance));
-            var chunk=new ChunkPos(BlockPos.containing(next));releaseOldNavigationTickets(chunk.toLong());force(chunk.x,chunk.z);
-            if(!dungeon.areEntitiesLoaded(chunk.toLong())||!dungeon.isPositionEntityTicking(BlockPos.containing(next)))return false;
+            // A loaded center alone does not cover the same helper's ordinary
+            // travel between fixture ticks. Prepare only its real current and
+            // next boxes plus the disclosed four-block horizontal margin.
+            var footprint=new java.util.HashSet<Long>();
+            addNavigationFootprint(footprint,raidBody.getBoundingBox());
+            addNavigationFootprint(footprint,raidBody.getBoundingBox().move(next.subtract(raidBody.position())));
+            preparedNavigationFootprint=Set.copyOf(footprint);
+            releaseOldNavigationTickets(footprint);
+            for(long key:footprint){var chunk=new ChunkPos(key);force(chunk.x,chunk.z);}
+            boolean ready=footprint.stream().allMatch(this::navigationChunkReady);
+            if(!ready){navigationReadinessWaits++;observeNavigationFootprint("await_original_entity_readiness",next);return false;}
+            observeNavigationFootprint("before_controlled_move",next);
+            if(navigationObservationFailure!=null)
+                throw new IllegalStateException("Original helper footprint observation failed",navigationObservationFailure);
             super.move(next);
             // Keep this exact original body in the prepared footprint, so its
             // ordinary FollowOwnerGoal never jumps into an untracked section.
@@ -401,14 +428,56 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             lastNavigationTick=now;navigationSteps++;largestNavigationStep=Math.max(largestNavigationStep,step);
             return distance<=4;
         }
+        private void addNavigationFootprint(Set<Long> result,net.minecraft.world.phys.AABB originalBox){
+            var box=originalBox.inflate(4,0,4);
+            for(int x=((int)Math.floor(box.minX))>>4;x<=((int)Math.floor(Math.nextDown(box.maxX)))>>4;x++)
+                for(int z=((int)Math.floor(box.minZ))>>4;z<=((int)Math.floor(Math.nextDown(box.maxZ)))>>4;z++)
+                    result.add(ChunkPos.asLong(x,z));
+        }
+        private boolean navigationChunkReady(long key){
+            var chunk=new ChunkPos(key);
+            return dungeon.getChunkSource().getChunkNow(chunk.x,chunk.z)!=null&&dungeon.areEntitiesLoaded(key)
+                &&dungeon.isPositionEntityTicking(new BlockPos(chunk.getMinBlockX()+8,raidBody.blockPosition().getY(),chunk.getMinBlockZ()+8));
+        }
+        private void observeNavigationFootprint(String phase,Vec3 next){
+            // Keep the first twelve route samples plus every bounded leave and
+            // final teardown sample; event callbacks never assert or prepare.
+            if(raidBody==null||navigationObservationFailure!=null||navigationFootprintObservations.size()>=16
+                ||navigationFootprintObservations.size()>=12&&!phase.equals("original_tracking_leave")&&!phase.equals("before_original_cleanup"))return;
+            try{
+                var row=new LinkedHashMap<String,Object>();row.put("phase",phase);row.put("native_tick",home.getGameTime());row.put("stage",stage);
+                row.put("body",raidBody.getStringUUID());row.put("body_object",System.identityHashCode(raidBody));
+                row.put("current_registry_exact",dungeon.getEntity(raidBody.getUUID())==raidBody);row.put("alive",raidBody.isAlive());
+                row.put("removed",raidBody.isRemoved());row.put("removal_reason",String.valueOf(raidBody.getRemovalReason()));
+                row.put("body_position",List.of(raidBody.getX(),raidBody.getY(),raidBody.getZ()));
+                row.put("body_motion",List.of(raidBody.getDeltaMovement().x,raidBody.getDeltaMovement().y,raidBody.getDeltaMovement().z));
+                row.put("player_position",List.of(hunter.player.getX(),hunter.player.getY(),hunter.player.getZ()));
+                if(next!=null)row.put("requested_position",List.of(next.x,next.y,next.z));
+                row.put("body_chunk",List.of(raidBody.chunkPosition().x,raidBody.chunkPosition().z));
+                row.put("body_chunk_ready",navigationChunkReady(raidBody.chunkPosition().toLong()));
+                row.put("ticket_count",tickets.size());row.put("readiness_waits",navigationReadinessWaits);
+                var chunks=new ArrayList<Map<String,Object>>();
+                for(long key:preparedNavigationFootprint.stream().sorted().toList()){
+                    var chunk=new ChunkPos(key);chunks.add(Map.of("x",chunk.x,"z",chunk.z,"forced",dungeon.getForcedChunks().contains(key),
+                        "fixture_ticket",tickets.containsKey(key),"entity_ready",navigationChunkReady(key)));
+                }
+                row.put("prepared_body_footprint",chunks);
+                row.put("callback_stack",StackWalker.getInstance().walk(frames->frames.limit(32).map(Object::toString).toList()));
+                navigationFootprintObservations.add(row);
+                LogUtils.getLogger().info("HG_NPC_ORIGINAL_HELPER_FOOTPRINT {}",new GsonBuilder().create().toJson(row));
+            }catch(RuntimeException|AssertionError failure){if(navigationObservationFailure==null)navigationObservationFailure=failure;}
+        }
         @Override void force(int x,int z){
             super.force(x,z);peakFixtureTickets=Math.max(peakFixtureTickets,tickets.size());
         }
         /** Optional bounded route preparation; ordinary acquisition fixtures retain their original empty behavior. */
         java.util.Set<Long> additionalNavigationTickets(){return java.util.Set.of();}
         void releaseOldNavigationTickets(long destination){
+            releaseOldNavigationTickets(Set.of(destination));
+        }
+        void releaseOldNavigationTickets(Set<Long> destinations){
             var retained=new java.util.HashSet<Long>(originalEntryChunks);
-            retained.add(destination);retained.add(hunter.player.chunkPosition().toLong());retained.add(raidBody.chunkPosition().toLong());
+            retained.addAll(destinations);retained.add(hunter.player.chunkPosition().toLong());retained.add(raidBody.chunkPosition().toLong());
             retained.addAll(additionalNavigationTickets());
             if(lair!=null)for(int x=lair.bounds().min().getX()>>4;x<=lair.bounds().max().getX()>>4;x++)
                 for(int z=lair.bounds().min().getZ()>>4;z<=lair.bounds().max().getZ()>>4;z++)retained.add(ChunkPos.asLong(x,z));
@@ -435,6 +504,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             }
             var selected=candidates.stream().min(java.util.Comparator.comparingDouble(position->position.distanceToSqr(hunter.player.position())))
                 .orElse(null);
+            if(selected==null && allowExtendedAltarApproach()) selected=extendedAltarApproach(altar,altarIndex);
             if(selected==null){
                 unavailableAltarObservations++;waitingForAltarGeometry=true;
                 if(firstUnavailableAltarGeometry.isEmpty()){
@@ -465,9 +535,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     LogUtils.getLogger().info("HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY {}",
                         new GsonBuilder().setPrettyPrinting().create().toJson(firstUnavailableAltarGeometry));
                 }
-                // Recheck original native altar geometry on a later ordinary tick,
-                // without moving or striking until the original geometry
-                // predicates pass. The original fight budgets still apply.
+                // Both bounded searches are unavailable. A recovery is only
+                // a later ordinary even-tick search, never this same call's
+                // successful alternative to the first 27 points.
                 return null;
             }
             if(waitingForAltarGeometry){
@@ -479,6 +549,51 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 }
             }
             return selected;
+        }
+        boolean allowExtendedAltarApproach(){return true;}
+        String extendedAltarObservationLabel(){return "HG_NPC_IN_ROOM_ALTAR_APPROACH";}
+        Vec3 extendedAltarApproach(Entity altar, int altarIndex) {
+            // Original altars are restored around the moving boss, without a
+            // room-edge clamp. Keep both fixture bodies inside the same actual
+            // boss room, but sample beyond the old +/-1.2-block offsets.
+            // Vanilla interaction reach uses eye-to-hitbox distance, not the
+            // Interaction entity's zero-height eye/feet point. The real native
+            // canInteractWithEntity and LOS are still asserted before attack.
+            var candidates = new ArrayList<Vec3>();
+            double range = hunter.player.entityInteractionRange();
+            int checked = 0;
+            for (double height : new double[]{0, .75, 1.5}) for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
+                checked++;
+                var point = altar.position().add(x, height, z);
+                var block = BlockPos.containing(point);
+                if (!lair.bounds().contains(block) || !dungeon.isPositionEntityTicking(block)) continue;
+                var box = hunter.player.getBoundingBox().move(point.subtract(hunter.player.position()));
+                if (box.minX < lair.bounds().min().getX() || box.maxX > lair.bounds().max().getX() + 1
+                        || box.minY < lair.bounds().min().getY() || box.maxY > lair.bounds().max().getY() + 1
+                        || box.minZ < lair.bounds().min().getZ() || box.maxZ > lair.bounds().max().getZ() + 1) continue;
+                var eyes = point.add(0, hunter.player.getEyeHeight(), 0);
+                if (altar.getBoundingBox().distanceToSqr(eyes) >= range * range || !dungeon.noCollision(hunter.player, box)) continue;
+                var sight = dungeon.clip(new net.minecraft.world.level.ClipContext(eyes, altar.getEyePosition(),
+                        net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, hunter.player));
+                if (sight.getType() == net.minecraft.world.phys.HitResult.Type.MISS) candidates.add(point);
+            }
+            helper.assertTrue(checked == 147, "The original in-room altar approach search has a fixed finite bound");
+            var point = candidates.stream().min(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(hunter.player.position()))).orElse(null);
+            if (point == null) return null;
+            extendedAltarApproaches++;
+            if (firstExtendedAltarApproach.isEmpty()) {
+                var facts = new LinkedHashMap<String, Object>();
+                facts.put("altar", altar.getStringUUID()); facts.put("altar_index", altarIndex);
+                facts.put("altar_position", coordinates(altar.position())); facts.put("player_approach", coordinates(point));
+                facts.put("native_interaction_range", range);
+                facts.put("eye_to_hitbox_distance_squared", altar.getBoundingBox().distanceToSqr(point.add(0, hunter.player.getEyeHeight(), 0)));
+                facts.put("inside_original_boss_room", true); facts.put("body_collision_free", true); facts.put("native_eye_ray_clear", true);
+                facts.put("checked_candidates", checked); facts.put("clear_candidates", candidates.size());
+                facts.put("elapsed_ticks", home.getGameTime() - startedTick);
+                firstExtendedAltarApproach = Map.copyOf(facts);
+                LogUtils.getLogger().info("{} {}", extendedAltarObservationLabel(), new GsonBuilder().create().toJson(facts));
+            }
+            return point;
         }
         record MeleeApproach(Vec3 npc,Vec3 player){}
         MeleeApproach npcMeleeApproach(){
@@ -932,6 +1047,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("fixture_loaded_chunks",tickets.size());
             row.put("peak_fixture_loaded_chunks",peakFixtureTickets);row.put("original_helper_entry_chunks",originalEntryChunks.size());
             row.put("navigation_tickets_released",navigationTicketsReleased);
+            row.put("navigation_body_footprint_margin",4);row.put("navigation_footprint_readiness_waits",navigationReadinessWaits);
+            row.put("navigation_footprint_observations",navigationFootprintObservations);
             row.put("original_helper_preserved_during_navigation",admittedParty.body().equals(raidBody.getUUID()));
             row.put("controlled_navigation_steps",navigationSteps);row.put("maximum_player_navigation_step",largestNavigationStep);
             row.put("npc_melee_geometry_policy","recheck_native_geometry_within_original_combat_budget");
@@ -940,6 +1057,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("npc_altar_geometry_policy","recheck_native_geometry_within_original_combat_budget");
             row.put("npc_altar_geometry_unavailable_observations",unavailableAltarObservations);row.put("npc_altar_geometry_recoveries",altarGeometryRecoveries);
             row.put("first_unavailable_altar_geometry",firstUnavailableAltarGeometry);row.put("first_altar_geometry_recovery_elapsed_ticks",firstAltarGeometryRecovery);
+            row.put("extended_in_room_altar_approaches",extendedAltarApproaches);
+            row.put("first_extended_in_room_altar_approach",firstExtendedAltarApproach);
+            row.put("native_keepalive_reply_ids",List.copyOf(acquisitionKeepAliveReplies));
             row.put("native_combat_tick_limit",10_000);row.put("native_npc_attack_limit",400);
             row.put("native_spawn_admission_witness",admittedParty!=null);row.put("original_source_gate",gate.getStringUUID());
             row.put("original_gate_chunk_unloaded",originalGateUnloaded);row.put("gate_unloaded_through_original_pickup",corePickupTick>gateUnloadTick);
@@ -990,12 +1110,15 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            observeNavigationFootprint("before_original_cleanup",null);
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
             if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);
             if(threat!=null&&!threat.isRemoved())threat.discard();
             for(var p:profiles){HunterPresenceManager.clearProfile(server,p);civic.data.allHunterProfiles().remove(p);}
             super.close();
+            if(navigationObservationFailure!=null)
+                throw new IllegalStateException("Original helper footprint observation failed",navigationObservationFailure);
         }
         private static String sha256(Path file)throws Exception{
             return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));

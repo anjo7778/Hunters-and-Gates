@@ -12,6 +12,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.hunter.HunterProgressionRules", remap = false)
 public abstract class HunterProgressionRulesMixin {
+    @Inject(method = "conditionFactor(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)D", at = @At("RETURN"), cancellable = true)
+    private static void huntersgates$prospectivePhysiology(SocietyHunterProfile profile, CallbackInfoReturnable<Double> callback) {
+        double original = callback.getReturnValueD();
+        double next = com.huntersandgates.society.life.NativePhysiologyBridge.conditionFactor(profile, original);
+        if (Double.compare(original, next) != 0) callback.setReturnValue(next);
+    }
+
     @Inject(
             method = "awardXp(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;J)I",
             at = @At("HEAD"), cancellable = true)

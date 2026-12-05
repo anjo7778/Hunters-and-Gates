@@ -281,6 +281,16 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                 basePowerCeiling, nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle, sequence, next);
     }
 
+    /** A private runtime completion authenticates the original paid match before reaching this value owner. */
+    NativeGrowthState completedSparring(NativeSparringReceipt receipt, boolean mayImprove) {
+        Objects.requireNonNull(receipt);
+        if (!hunterId.equals(receipt.hunter())) throw new IllegalArgumentException("Foreign native sparring completion");
+        if (evolution == null) return this;
+        var next = evolution.completedSparring(receipt, mayImprove);
+        return next == evolution ? this : new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower,
+                basePowerCeiling, nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle, sequence, next);
+    }
+
     /** The runtime adapter requires an actual committed treatment; this value never scans old work totals. */
     public NativeGrowthState medicalSupport(NativeMedicalSupportReceipt receipt, boolean mayGrow) {
         return medicalSupport(receipt, mayGrow, false);

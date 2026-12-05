@@ -57,6 +57,7 @@ public final class LifeService {
                 Person old = state.person(id);
                 if (old != null) state.observe(id, workCycle, old.observedTraining(), old.observedRaids(), false,
                         old.dead(), old.country(), old.dead() ? Routine.DECEASED : Routine.RETIRED);
+                NativePhysiologyBridge.observe(server, data, state, id, workCycle);
             } else {
                 Person person = enroll(state, profile, workCycle);
                 if (person != null) process(server, data, state, profile, person, workCycle);
@@ -135,6 +136,7 @@ public final class LifeService {
         // Observe residency before choosing mentors. No birthplace/nationality or physical position is changed.
         state.observe(profile.hunterId, cycle, Math.max(0, profile.trainingSessions), Math.max(0, profile.raids),
                 active, dead, country, routine(profile, person));
+        NativePhysiologyBridge.observe(server, data, state, profile.hunterId, cycle);
         if (!active) {
             // Retirement remains inactive for every ordinary career and raid producer.
             // Explicitly adopted retired instruction only publishes this existing instructor.

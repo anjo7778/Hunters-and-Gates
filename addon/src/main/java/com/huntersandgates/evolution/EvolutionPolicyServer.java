@@ -59,6 +59,7 @@ public final class EvolutionPolicyServer {
     public static boolean npcDivineEvolutionEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_DIVINE_EVOLUTION); }
     public static boolean playerPhysicalEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.PLAYER_PHYSICAL); }
     public static boolean npcLogisticsEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_LOGISTICS); }
+    public static boolean npcResearchEnabled(MinecraftServer server) { return enabled(server, EvolutionPolicy.Feature.NPC_RESEARCH); }
     public record ScoutingView(boolean healthy, boolean adopted, boolean enabled, long revision) {}
     /** Reading the survey choice never creates settings or enrolls an actor. */
     public static ScoutingView scouting(MinecraftServer server) {
@@ -120,6 +121,7 @@ public final class EvolutionPolicyServer {
                 case PLAYER_PHYSICAL -> "player_physical";
                 case NPC_LOGISTICS -> "npc_logistics";
                 case NPC_SCOUTING -> "npc_scouting";
+                case NPC_RESEARCH -> "npc_research";
             };
             root.then(Commands.literal(name).requires(EvolutionPolicyServer::owner)
                     .then(Commands.literal("enable").executes(ctx -> change(ctx.getSource(), feature, true)))
@@ -128,6 +130,10 @@ public final class EvolutionPolicyServer {
         root.then(Commands.literal("scoutingstatus").requires(EvolutionPolicyServer::owner)
                 .then(Commands.argument("hunter", com.mojang.brigadier.arguments.StringArgumentType.word())
                         .executes(ctx -> scoutingStatus(ctx.getSource(),
+                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "hunter")))));
+        root.then(Commands.literal("researchstatus").requires(EvolutionPolicyServer::owner)
+                .then(Commands.argument("hunter", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .executes(ctx -> researchStatus(ctx.getSource(),
                                 com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "hunter")))));
         event.getDispatcher().register(root);
     }
@@ -152,6 +158,7 @@ public final class EvolutionPolicyServer {
                 + ", Gate survey learning " + (scouting(source.getServer()).adopted()
                     ? policy.npcScouting() ? "enabled for first recorded local assessments" : "paused; new surveys are consumed without XP"
                     : "not adopted")
+                + ", NPC Fire field research " + state(policy.npcResearch())
                 + ". Use /hunterclock offline status for the separate offline policy."), false);
         return 1;
     }
@@ -165,6 +172,20 @@ public final class EvolutionPolicyServer {
             var id = java.util.UUID.fromString(rawId);
             if (!id.toString().equals(rawId)) throw new IllegalArgumentException("Use the current native Hunter UUID.");
             String message = com.huntersandgates.society.NativeSocietyGrowthBridge.gateSurveyStatus(source.getServer(), id);
+            source.sendSuccess(() -> Component.literal(message), false); return 1;
+        } catch (IllegalArgumentException | IllegalStateException invalid) {
+            source.sendFailure(Component.literal(invalid.getMessage())); return 0;
+        }
+    }
+    private static int researchStatus(CommandSourceStack source, String rawId) {
+        if (!owner(source)) { source.sendFailure(Component.literal("Only the world owner or server administrator can inspect NPC research.")); return 0; }
+        if (!net.neoforged.fml.ModList.get().isLoaded("hunter_society") || !net.neoforged.fml.ModList.get().isLoaded("slrdungeons")) {
+            source.sendFailure(Component.literal("NPC field research requires Hunter Society and SLR Dungeons.")); return 0;
+        }
+        try {
+            var id = java.util.UUID.fromString(rawId);
+            if (!id.toString().equals(rawId)) throw new IllegalArgumentException("Use the current native Hunter UUID.");
+            String message = com.huntersandgates.society.research.NativeFireResearchEvidence.status(source.getServer(), id);
             source.sendSuccess(() -> Component.literal(message), false); return 1;
         } catch (IllegalArgumentException | IllegalStateException invalid) {
             source.sendFailure(Component.literal(invalid.getMessage())); return 0;

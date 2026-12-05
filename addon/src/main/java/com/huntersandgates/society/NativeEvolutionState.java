@@ -84,6 +84,16 @@ public record NativeEvolutionState(EvolutionProgress progress, int efficiencyPer
                 initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower, medicalSupport, learning, localLogistics, scouting);
     }
 
+    /** The real bout improves future discipline learning only; it never issues an XP award. */
+    NativeEvolutionState completedSparring(NativeSparringReceipt receipt, boolean mayImprove) {
+        Objects.requireNonNull(receipt);
+        var learning = talents == null ? NativeDisciplineTalents.enroll(receipt.hunter()) : talents;
+        var next = learning.completedSparring(receipt, mayImprove);
+        return next == talents ? this : new NativeEvolutionState(progress, efficiencyPermille,
+                initialNativeLevel, initialAwakeningPower, initialPowerCeiling, initialCombatPower,
+                medicalSupport, next, localLogistics, scouting);
+    }
+
     /** Original professional-work cycles are monotonic; disabled appointments remain consumed. */
     NativeEvolutionState medicalSupport(NativeMedicalSupportReceipt receipt, boolean mayGrow) {
         return medicalSupport(receipt, mayGrow, false);

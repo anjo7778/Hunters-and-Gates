@@ -52,7 +52,8 @@ public final class PowerFieldEntity extends Entity implements com.huntersandgate
         if(field.centers.isEmpty())return false;field.roles=new int[field.centers.size()];field.wardUntil=new int[field.centers.size()];
         Arrays.fill(field.roles,field.mode().equals("firebreak")?WARD:EMBER);Arrays.fill(field.wardUntil,field.charge+field.duration);field.publish();
         if(!level.addFreshEntity(field)){field.discard();return false;}PowerCombat.trackField(actor,field);
-        var list=DEFENSES.computeIfAbsent(actor,k->new ArrayList<>());list.removeIf(Entity::isRemoved);list.add(field);return true;
+        var list=DEFENSES.computeIfAbsent(actor,k->new ArrayList<>());list.removeIf(Entity::isRemoved);list.add(field);
+        FireResearchAccess.fieldCreated(actor,field,field.lease);return true;
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder){builder.define(FRAME,new CompoundTag());builder.define(SOURCE,"");builder.define(FAMILY,"fire");builder.define(MODE,"pillar");}
     public String sourceAbility(){return entityData.get(SOURCE);}
@@ -62,6 +63,12 @@ public final class PowerFieldEntity extends Entity implements com.huntersandgate
     public int interceptions(){return interceptions;}
     public int pulses(){return pulses;}
     public int recycled(){return recycled;}
+    /** A research observer can authenticate only this exact original field/lease; it cannot alter geometry or payment. */
+    public boolean researchSource(LivingEntity actor,PowerEngine.StepLease expected){
+        return expected!=null&&lease==expected&&spec==expected.step()&&ownedBy(actor)&&level()==actor.level()
+                &&level()instanceof ServerLevel level&&level.getEntity(getUUID())==this&&isAddedToLevel()
+                &&sourceAbility().equals(expected.abilityId())&&!centers.isEmpty()&&valid(actor);
+    }
     public List<Cell> cells(){
         var frame=entityData.get(FRAME);if(frame==cached)return visual;cached=frame;int[] packed=frame.getIntArray("cells");
         if(packed.length>FieldLayout.MAXIMUM*STRIDE||packed.length%STRIDE!=0)return visual=List.of();var result=new ArrayList<Cell>();
@@ -86,13 +93,14 @@ public final class PowerFieldEntity extends Entity implements com.huntersandgate
                 pulses++;
                 for(var target:exposed){
                     if(mode().equals("primordial")&&!PowerMarks.has(actor,target,"fire"))PowerMarks.kindle(actor,target,lease,100);
-                    if(FormationCombatBudget.mayHit(actor,target.getUUID())&&PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",5)),spec,lease)){
+                    if(FormationCombatBudget.mayHit(actor,target.getUUID())&&FireResearchAccess.hit(actor,this,target,target,lease,
+                            ()->PowerTargets.hit(actor,target,PowerEngine.damage(actor,spec.number("damage",5)),spec,lease))){
                         FormationCombatBudget.hit(actor,target.getUUID());
                         if(PowerMarks.has(actor,target,"fire"))for(var secondary:targets){
                             if(secondary==target||secondary.fireImmune()||secondary.isInWaterRainOrBubble()||secondary.distanceToSqr(target)>9
                                     ||!FormationCombatBudget.mayHit(actor,secondary.getUUID())||!PowerCombat.hasLoadedLineOfSight(target,secondary))continue;
-                            if(PowerTargets.hit(actor,secondary,PowerEngine.damage(actor,2),spec,lease)){
-                                FormationCombatBudget.hit(actor,secondary.getUUID());PowerMarks.consume(actor,target,"fire");
+                            if(FireResearchAccess.hit(actor,this,target,secondary,lease,()->PowerTargets.hit(actor,secondary,PowerEngine.damage(actor,2),spec,lease))){
+                                FormationCombatBudget.hit(actor,secondary.getUUID());PowerMarks.consume(actor,target,"fire",secondary,lease);
                                 PowerEffectEntity.spawn(actor,sourceAbility(),PowerEffectEntity.ARC,target.getEyePosition(),secondary.getEyePosition(),.12f,12);break;
                             }
                         }
@@ -154,10 +162,10 @@ public final class PowerFieldEntity extends Entity implements com.huntersandgate
             packed[o+5]=roles[i]==EMBER&&mode().equals("primordial")&&FieldLayout.corridor(new FieldLayout.Point(p.x,0,p.z),new FieldLayout.Point(forward.x,0,forward.z),1.1)?3:roles[i];packed[o+6]=age-charge;}
         var frame=new CompoundTag();frame.putIntArray("cells",packed);entityData.set(FRAME,frame);
     }
-    public static void clear(LivingEntity actor){DEFENSES.remove(actor);PowerMarks.clear(actor);}
-    @SubscribeEvent public static void serverTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event){if(event.getServer().getTickCount()%20==0)PowerMarks.sweep();}
-    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){DEFENSES.clear();PowerMarks.clearAll();}
-    @Override public void remove(RemovalReason reason){if(level()instanceof ServerLevel level&&ownerId!=null&&level.getEntity(ownerId)instanceof LivingEntity owner)PowerMarks.release(owner,lease);super.remove(reason);}
+    public static void clear(LivingEntity actor){DEFENSES.remove(actor);PowerMarks.clear(actor);FireResearchAccess.clear(actor);}
+    @SubscribeEvent public static void serverTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event){if(event.getServer().getTickCount()%20==0){PowerMarks.sweep();FireResearchAccess.sweep(event.getServer());}}
+    @SubscribeEvent public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){DEFENSES.clear();PowerMarks.clearAll();FireResearchAccess.stopped(event.getServer());}
+    @Override public void remove(RemovalReason reason){FireResearchAccess.removed(this);if(level()instanceof ServerLevel level&&ownerId!=null&&level.getEntity(ownerId)instanceof LivingEntity owner)PowerMarks.release(owner,lease);super.remove(reason);}
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(32);}
     @Override public boolean shouldRenderAtSqrDistance(double distance){return distance<96*96;}
     @Override protected void readAdditionalSaveData(CompoundTag tag){ownerId=null;}

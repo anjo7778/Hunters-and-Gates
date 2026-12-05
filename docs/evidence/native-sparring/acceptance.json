@@ -1,0 +1,691 @@
+{
+  "accepted_source_manifest_sha256": "785b3a923c308bf8076fb144cc3b7dc6c2bba93c651e253af8dc12b73bb89e91",
+  "archive": {
+    "archive": "/workspace/scratch/af47a23e3dc5/build-support/native-sparring-standalone-first-native-world.tar.gz",
+    "archive_bytes": 5062443,
+    "archive_readback_all_hashes_verified": true,
+    "archive_sha256": "1d5a9b53fe54a3c8c609eaa0a6aef9a3c7b3c8e9821397fb944c6f005847cb32",
+    "original_bytes": 21096833
+  },
+  "checkout_head": "769e2816abcefd108dc9537444a6a5aa592491cc",
+  "ci_count_audit": {
+    "binding_document_count": 50,
+    "controls_command": "python -m unittest discover -s tests -p test_native_sparring_evidence.py -v",
+    "fixed_numeric_control_gate": false,
+    "initial_component_document_count_42_is_explicitly_historical": true,
+    "workflow": ".github/workflows/infinite-evolution.yml",
+    "workflow_sha256": "8b1cf58eeab9cc696252224176d1239f955b5400104c6a7ff9443694ae572990"
+  },
+  "complete_three_case_acceptance": true,
+  "component": "native-fire-sparring-v1",
+  "input_references": {
+    "native-sparring-observer-phase-increment/manifest.json": {
+      "bytes": 1053,
+      "sha256": "6178c9d1a82de69731321b8ca39cd724402bb592103e1d8f6afea0442cf3b5fc"
+    },
+    "native-sparring-second-correction/reader-final/result.json": {
+      "bytes": 648,
+      "sha256": "9273f88d9331adbd4313b256210a66550ceeacc91e9e1ad0daea7db82275f4eb"
+    },
+    "native-sparring-standalone-acceptance-readback/verification.json": {
+      "bytes": 2968,
+      "sha256": "fd1bd797db3b7788b93afa0287f9598f4edef32e87b1e0d85fa809db0214ddcd"
+    },
+    "native-sparring-standalone-first-command.json": {
+      "bytes": 942,
+      "sha256": "77c3e3e3e7fc1ce7e93f5f91a937949fdda7d1af94cd551fbc48d8b6d7678b86"
+    },
+    "native-sparring-standalone-first-launch.json": {
+      "bytes": 21722,
+      "sha256": "1d46b46781d1acd6a372cc97f7eaed7d0180298b52fc07e00740c86cdd207d16"
+    },
+    "native-sparring-standalone-first-native-world.json": {
+      "bytes": 15293,
+      "sha256": "f7eee67980b3d5e9415c1fa5d2830c61885b0218f1c19c5c72ab9c6fea856e48"
+    },
+    "native-sparring-standalone-first-reader-reports.json": {
+      "bytes": 37612,
+      "sha256": "ee9cbea6eb63fd05ebc989b123d6e9f7a1e8bee96e7906dc1ad3a93bea1a4407"
+    },
+    "native-sparring-standalone-first-result.json": {
+      "bytes": 40409,
+      "sha256": "54bd419d0462d5c2e4edcb749a60b6c4c5db12dbe0c39f834d5aae51690fcf30"
+    },
+    "native-sparring-standalone-first-source.json": {
+      "bytes": 1725946,
+      "sha256": "785b3a923c308bf8076fb144cc3b7dc6c2bba93c651e253af8dc12b73bb89e91"
+    }
+  },
+  "inputs": {
+    "all_current_inputs_unchanged": true,
+    "compiled_inputs": 3900,
+    "native_jar_inventory_count": 15,
+    "pinned_native_provider_sha256": {
+      "addon/.runtime-libs/SLHS-1.0.11.jar": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "addon/.runtime-libs/SLR1.3.3.jar": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+    },
+    "processed_resources": 1569
+  },
+  "journeys": [
+    {
+      "admissions": 1,
+      "journey": "EARNED",
+      "lesson": {
+        "actual_awarded_xp": 36,
+        "actual_fractional_xp": 584,
+        "cycle": 1,
+        "original_raw_xp": 34,
+        "previous_efficiency_permille": 1076,
+        "pupil": "aed47876-650e-4c2a-adc1-58d3b6fc1037",
+        "teacher": "04c46d49-1e8c-4bfd-a595-1ad19b4254af",
+        "tick": 2462,
+        "tuition": 45,
+        "without_practice_permille": 1075
+      },
+      "native_case": {
+        "name": "originalreciprocalpaidfirepracticeimproveslaterpaidarcanelessonandreopens",
+        "seconds": 2.867
+      },
+      "observed_actual_hp_writes": 4,
+      "observed_hit_invocations": 6,
+      "observed_owner_invalidity_then_fresh_match": false,
+      "original_files": {
+        "hunter_society.dat": {
+          "bytes": 959276,
+          "sha256": "82a71a4cc4b9c50fbec3a33459c089f9805b4f0a1a74bcdaca30952ad9a54af7"
+        },
+        "huntersgates_tournaments.dat": {
+          "bytes": 796,
+          "sha256": "f60a7fd3737b55d3fcae35143c3b1b27c3e0c378efde7ccbfdf0c68c43f513b8"
+        }
+      },
+      "original_terminal": {
+        "cycle": 1,
+        "event": "0ecc8b82-9793-473f-bbf6-1ebc8a70c070",
+        "match": "79348fc3-137b-35f5-822b-aa1d16ddd9d1",
+        "observed_tick": 2061,
+        "original_match": {
+          "contested": true,
+          "first": "aed47876-650e-4c2a-adc1-58d3b6fc1037",
+          "id": "79348fc3-137b-35f5-822b-aa1d16ddd9d1",
+          "outcome": "RING_OUT",
+          "resolvedTick": 2061,
+          "round": 0,
+          "second": "cb28af30-9960-4bff-945c-c1c15960c89a",
+          "slot": 0,
+          "winner": "cb28af30-9960-4bff-945c-c1c15960c89a"
+        },
+        "resolved_tick": 2061
+      },
+      "paid_amounts": [
+        {
+          "ability": "fire_1",
+          "cast": [
+            21233169,
+            -2071705853,
+            -1283249542,
+            1474567230
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 1921
+        },
+        {
+          "ability": "fire_1",
+          "cast": [
+            -298361374,
+            1238908929,
+            -1597680332,
+            72493731
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 1921
+        },
+        {
+          "ability": "fire_2",
+          "cast": [
+            -1515499548,
+            412239549,
+            -1701158497,
+            1204027380
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 2027
+        },
+        {
+          "ability": "fire_2",
+          "cast": [
+            -1141766830,
+            112476922,
+            -1373746001,
+            487922912
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 2027
+        }
+      ],
+      "paid_casts": 4,
+      "paused_consumed": false,
+      "phase_observations": [
+        {
+          "game_time": 1859,
+          "phase": "registration-0"
+        },
+        {
+          "game_time": 1921,
+          "phase": "started-0"
+        },
+        {
+          "game_time": 2062,
+          "phase": "terminal"
+        },
+        {
+          "game_time": 2462,
+          "phase": "lesson"
+        },
+        {
+          "game_time": 2462,
+          "phase": "reopened"
+        }
+      ],
+      "proof": {
+        "bytes": 23654,
+        "member": "native-sparring-proof/earned-3374ec1d-c952-468f-aabc-8fa16fdec582/proof.nbt",
+        "sha256": "6437ae92a682ff908d521fddefdcc84546e68f922b341f28be5a27768e067ff4"
+      },
+      "selected_reciprocal_hp_writes": 4,
+      "terminal_receipts": 2
+    },
+    {
+      "admissions": 2,
+      "journey": "OWNER",
+      "lesson": null,
+      "native_case": {
+        "name": "actuallyobservedreplacedownercannotrevivebutfreshnativematchcanlearn",
+        "seconds": 5.535
+      },
+      "observed_actual_hp_writes": 9,
+      "observed_hit_invocations": 15,
+      "observed_owner_invalidity_then_fresh_match": true,
+      "original_files": {
+        "hunter_society.dat": {
+          "bytes": 959209,
+          "sha256": "0a03f4b3d43be00dc2119b3be8960054591fb4a271b9fca698035c988f22aa54"
+        },
+        "huntersgates_tournaments.dat": {
+          "bytes": 924,
+          "sha256": "8a7b6e8e682a72ec8540dcc917a7cff28d8f48e2fca10418203cb27be05371c2"
+        }
+      },
+      "original_terminal": {
+        "cycle": 1,
+        "event": "21c475d5-b847-4b0c-88af-f86d9f7b8b93",
+        "match": "5f663d8b-bcf5-36cd-9d14-a3be166326ea",
+        "observed_tick": 1436,
+        "original_match": {
+          "contested": true,
+          "first": "c8e59752-dfad-43ec-b36e-77c91d6db300",
+          "id": "5f663d8b-bcf5-36cd-9d14-a3be166326ea",
+          "outcome": "RING_OUT",
+          "resolvedTick": 1436,
+          "round": 0,
+          "second": "c859c239-db63-49e6-85f3-38ced793b04a",
+          "slot": 0,
+          "winner": "c859c239-db63-49e6-85f3-38ced793b04a"
+        },
+        "resolved_tick": 1436
+      },
+      "paid_amounts": [
+        {
+          "ability": "fire_1",
+          "cast": [
+            1210078359,
+            1619806919,
+            -1322164114,
+            1419328216
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 941
+        },
+        {
+          "ability": "fire_1",
+          "cast": [
+            -2137018319,
+            -1006613292,
+            -1535717560,
+            126021946
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 941
+        },
+        {
+          "ability": "fire_firebreak",
+          "cast": [
+            406788496,
+            -620149359,
+            -1675057050,
+            -758595408
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 1221
+        },
+        {
+          "ability": "fire_firebreak",
+          "cast": [
+            1752290137,
+            -1085256779,
+            -1094907902,
+            -641796839
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 1221
+        },
+        {
+          "ability": "fire_2",
+          "cast": [
+            1155234465,
+            -866040287,
+            -1307088611,
+            -1633377831
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 1327
+        },
+        {
+          "ability": "fire_2",
+          "cast": [
+            -1519038461,
+            1737968025,
+            -1240274559,
+            1005864471
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 1327
+        },
+        {
+          "ability": "fire_1",
+          "cast": [
+            -231143107,
+            -935441652,
+            -1661919748,
+            446477199
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 1433
+        },
+        {
+          "ability": "fire_1",
+          "cast": [
+            -457132279,
+            -1031386255,
+            -1584789256,
+            -34608461
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 1433
+        }
+      ],
+      "paid_casts": 8,
+      "paused_consumed": false,
+      "phase_observations": [
+        {
+          "game_time": 864,
+          "phase": "registration-0"
+        },
+        {
+          "game_time": 941,
+          "phase": "started-0"
+        },
+        {
+          "game_time": 948,
+          "phase": "owner-retired"
+        },
+        {
+          "game_time": 1148,
+          "phase": "registration-1"
+        },
+        {
+          "game_time": 1221,
+          "phase": "started-1"
+        },
+        {
+          "game_time": 1437,
+          "phase": "terminal"
+        },
+        {
+          "game_time": 1837,
+          "phase": "reopened"
+        }
+      ],
+      "proof": {
+        "bytes": 27754,
+        "member": "native-sparring-proof/owner-96d5d7ed-e3d9-4b51-9d85-b3defcbd47cd/proof.nbt",
+        "sha256": "2ad4b469bd5041a5242d9518dbf4b9463a9341f09ef626c8e59f8a1cd0939c9c"
+      },
+      "selected_reciprocal_hp_writes": 4,
+      "terminal_receipts": 2
+    },
+    {
+      "admissions": 1,
+      "journey": "PAUSED",
+      "lesson": null,
+      "native_case": {
+        "name": "pausedoriginalpracticeisconsumedwithoutbankingorterminalreplay",
+        "seconds": 6.444
+      },
+      "observed_actual_hp_writes": 9,
+      "observed_hit_invocations": 17,
+      "observed_owner_invalidity_then_fresh_match": false,
+      "original_files": {
+        "hunter_society.dat": {
+          "bytes": 845583,
+          "sha256": "2cb59aaab51788807cb9dab1bf22862dcbae71203f8747202657a918ee6c0ae6"
+        },
+        "huntersgates_tournaments.dat": {
+          "bytes": 787,
+          "sha256": "bc663147a69c8e6ea63b1fb44805b48cc787274ceca774af1cf7d855e6200487"
+        }
+      },
+      "original_terminal": {
+        "cycle": 1,
+        "event": "c0044db4-c4f1-48de-ad21-7296050e3ad7",
+        "match": "c9473aa3-6c36-3e96-8615-a5d68719f18f",
+        "observed_tick": 441,
+        "original_match": {
+          "contested": true,
+          "first": "fc6086cb-6608-4b0a-aaca-3aba28890745",
+          "id": "c9473aa3-6c36-3e96-8615-a5d68719f18f",
+          "outcome": "RING_OUT",
+          "resolvedTick": 441,
+          "round": 0,
+          "second": "62229ebd-113c-45a9-a344-7fdd579a4277",
+          "slot": 0,
+          "winner": "fc6086cb-6608-4b0a-aaca-3aba28890745"
+        },
+        "resolved_tick": 441
+      },
+      "paid_amounts": [
+        {
+          "ability": "fire_1",
+          "cast": [
+            -1891753630,
+            -19643302,
+            -1531711192,
+            766242169
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 121
+        },
+        {
+          "ability": "fire_1",
+          "cast": [
+            2089722702,
+            -938588905,
+            -1908536615,
+            -1239880911
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 121
+        },
+        {
+          "ability": "fire_2",
+          "cast": [
+            1431565149,
+            -503885829,
+            -1480863608,
+            1455750172
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 227
+        },
+        {
+          "ability": "fire_2",
+          "cast": [
+            -548124493,
+            -517061718,
+            -2049523084,
+            -1791379550
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 227
+        },
+        {
+          "ability": "fire_1",
+          "cast": [
+            1570992674,
+            2093696386,
+            -1372726497,
+            281602815
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 333
+        },
+        {
+          "ability": "fire_1",
+          "cast": [
+            -212166958,
+            1049249683,
+            -1817643236,
+            -1156031518
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 333
+        },
+        {
+          "ability": "fire_1",
+          "cast": [
+            -88576781,
+            -1639364227,
+            -2047979365,
+            -1994462824
+          ],
+          "kind": "MANAGED_FATIGUE",
+          "paid": 19,
+          "tick": 439
+        }
+      ],
+      "paid_casts": 7,
+      "paused_consumed": true,
+      "phase_observations": [
+        {
+          "game_time": 47,
+          "phase": "registration-0"
+        },
+        {
+          "game_time": 121,
+          "phase": "started-0"
+        },
+        {
+          "game_time": 440,
+          "phase": "paused"
+        },
+        {
+          "game_time": 441,
+          "phase": "restored-option"
+        },
+        {
+          "game_time": 442,
+          "phase": "terminal"
+        },
+        {
+          "game_time": 842,
+          "phase": "reopened"
+        }
+      ],
+      "proof": {
+        "bytes": 26351,
+        "member": "native-sparring-proof/paused-623cbb96-57eb-46e7-a68e-02d12fb6423b/proof.nbt",
+        "sha256": "2d3dd3e2788514118518137b45ad0cc8a5b592a8f46d1d13013a624255c1a0a8"
+      },
+      "selected_reciprocal_hp_writes": 4,
+      "terminal_receipts": 2
+    }
+  ],
+  "limits": [
+    "Initial family, level, continued adoption, mentor and funds are disclosed prerequisites, not newly earned acquisition.",
+    "A collision-checked native ring-out input bounds termination; no movement/pathfinding learning is claimed.",
+    "Java object/holder/session identity is an in-process source-bound observation. Serialized NBT establishes values only.",
+    "Actual HP writes authenticate useful outcomes; this reader does not reconstruct every installed damage listener.",
+    "The original file factories reopen ordinary saved owners in one JVM; cross-file crash atomicity and second-JVM recovery are not claimed.",
+    "Only Fire ARCANE practice and its subsequent original lesson consumer are qualified, not research, other disciplines, variants or breakthroughs.",
+    "No cold restart or cross-file crash atomicity was exercised.",
+    "Existing CI retains the ordinary Gradle native task. This local low-memory standalone launch reused the exact prepared original task main class, classpath, JVM/program argument files, module folders and compiled outputs; it did not replace the native test implementation.",
+    "The 19 observed paid casts include ordinary casts that do not qualify for the 12 reciprocal useful source uses. Summed costs do not assert a net fatigue balance across native recovery ticks."
+  ],
+  "native_xml": {
+    "cases": {
+      "EARNED": {
+        "name": "originalreciprocalpaidfirepracticeimproveslaterpaidarcanelessonandreopens",
+        "seconds": 2.867
+      },
+      "OWNER": {
+        "name": "actuallyobservedreplacedownercannotrevivebutfreshnativematchcanlearn",
+        "seconds": 5.535
+      },
+      "PAUSED": {
+        "name": "pausedoriginalpracticeisconsumedwithoutbankingorterminalreplay",
+        "seconds": 6.444
+      }
+    },
+    "sha256": "f70565c3dfb15a4ea1bf6e2442bc48de69520e0373400849b0420920769754e5"
+  },
+  "observer_order": {
+    "condition": "Selected fixture input is admitted only when phase == 1, after the real payment observations are armed.",
+    "holder_sha256": "38dfd8f586a26ad260385955957526dd3b690550368c16cf1295073ae145b8ee",
+    "production_ai_unchanged": true
+  },
+  "prior_results_retained": [
+    {
+      "archive": {
+        "archive": "/workspace/scratch/af47a23e3dc5/build-support/native-sparring-integrated-first-native-world.tar.gz",
+        "archive_bytes": 1393714,
+        "archive_readback_all_hashes_verified": true,
+        "archive_sha256": "372ce3e37de44b90339ecea9fe14674ae6e076778bb1f0c2e611ce87c485f92b",
+        "original_bytes": 10857713
+      },
+      "cause": "All three native cases failed original venue survey before proof creation; exact capital chunk was not loaded before height query.",
+      "result_file": "native-sparring-integrated-first-result.json",
+      "result_sha256": "2d56b3f1478834d5a57b8d7f4c6185425f60459f0fe9325026515fc54efc24e6",
+      "source_manifest_sha256": "64fbf0cb2914010cc800bcd9b09ec9fa633d70af47816271d78e19ea880521bb"
+    },
+    {
+      "archive": {
+        "archive": "/workspace/scratch/af47a23e3dc5/build-support/native-sparring-integrated-second-native-world.tar.gz",
+        "archive_bytes": 4613663,
+        "archive_readback_all_hashes_verified": true,
+        "archive_sha256": "0fa7055394e6c3ff5f45be8c9bd8afb729dfca4e0ba8135b795bbf531b06c972",
+        "original_bytes": 27220425
+      },
+      "cause": "EARNED and OWNER passed; PAUSED reached original 2400-tick timeout without reciprocal useful Cinder damage. Original Fighter defense refused the actual hits.",
+      "result_file": "native-sparring-integrated-second-result.json",
+      "result_sha256": "a3f4f5e407d28fafd41c8aed933112623da4af26eb86d3ac1f1674742324f159",
+      "source_manifest_sha256": "3e713c48d16537badbc00e23ad54908c649c9753cfcea272ccb4d6e90e9a22ab"
+    },
+    {
+      "archive": {
+        "archive": "/workspace/scratch/af47a23e3dc5/build-support/native-sparring-integrated-third-native-world.tar.gz",
+        "archive_bytes": 21067,
+        "archive_readback_all_hashes_verified": true,
+        "archive_sha256": "89c800fb5e49199c5164528a88c6b1eaf045dc6a7f19ba37cf25eaa3ae775762",
+        "original_bytes": 81584
+      },
+      "cause": "Original native process exited 137; no complete native XML and no acceptance verdict. Original log, partial output and full archive retained.",
+      "phase": "native-sparring-integrated-third",
+      "result_file": "native-acquisition-sparring-first-result.json",
+      "result_sha256": "47c5a97aa5c7e442ae69dd0cf0d25d4859702f9fe303b6416c0e371b07939561",
+      "source_manifest_sha256": "1fae511ee27dcaca6356444494a6ce5dc6c53fc73bda9539829260cd9c5652a0"
+    },
+    {
+      "archive": {
+        "archive": "/workspace/scratch/af47a23e3dc5/build-support/native-sparring-integrated-fourth-native-world.tar.gz",
+        "archive_bytes": 1502303,
+        "archive_readback_all_hashes_verified": true,
+        "archive_sha256": "03642a8d3103b2c6a752dba2bb3a5f7abdc11552de02a7da6f1efcc9f1dcb6a9",
+        "original_bytes": 9532735
+      },
+      "cause": "Original native process exited 137; no complete native XML and no acceptance verdict. Original log, partial output and full archive retained.",
+      "phase": "native-sparring-integrated-fourth",
+      "result_file": "native-acquisition-sparring-second-result.json",
+      "result_sha256": "efcd4084eb6a5a229268d2a4a4f31db9c1f2e2ddb76ae69c93c95f65f200816c",
+      "source_manifest_sha256": "7db33878e34c9f5914d55697610639d272e4d1a4278c11d77ffbd94e967a5090"
+    }
+  ],
+  "process": {
+    "argument_files_unchanged": true,
+    "classpath_files_unchanged": true,
+    "exit": 0,
+    "native_cases": 3,
+    "native_failures": 0,
+    "native_server_reported_seconds": 16.74,
+    "native_skips": 0,
+    "source_drift": [],
+    "timed_out": false,
+    "whole_jvm_seconds": 58.72
+  },
+  "reader": {
+    "independent_report_matches_original_root_report": true,
+    "independent_report_sha256": "6d42b6036f441895172ef60c69113fa916504eba83c17792e2a886306dc13dfe",
+    "relative_source": "tools/verify_native_sparring.py",
+    "sha256": "4ef7e547503405ecec0a3661a6c11f3425c4dec40173607f866fa858173c22f5",
+    "source_bound_read_completed_before_main_was_released": true
+  },
+  "result": "PASS",
+  "retained_python_controls": {
+    "failures": 0,
+    "not_native_gameplay": true,
+    "result_file": "native-sparring-second-correction/reader-final/result.json",
+    "result_sha256": "9273f88d9331adbd4313b256210a66550ceeacc91e9e1ad0daea7db82275f4eb",
+    "skipped": 0,
+    "tests": 50
+  },
+  "retained_unit_gate": {
+    "compile_seconds": 49.02,
+    "errors": 0,
+    "failures": 0,
+    "not_a_second_unit_execution": true,
+    "original_unit_files": {
+      "addon/build/test-results/test/TEST-com.huntersandgates.society.NativeDisciplineCodecTest.xml": "d69d8b4f26e0a97b915ac6e7d2411f82818d17edd16a6e353b5f29a52fa8c4d2",
+      "addon/build/test-results/test/TEST-com.huntersandgates.society.NativeDisciplineTalentsTest.xml": "cefcd3b8a342e315b5073981973710b788caa93dee35ba9728a35a3d42ece78d",
+      "addon/build/test-results/test/TEST-com.huntersandgates.society.NativeEvolutionStateTest.xml": "71d8603f80894606477c4f97c1ba9b7f4c36e39ac52bbee6e93571406bc2419b",
+      "addon/build/test-results/test/TEST-com.huntersandgates.society.NativeGrowthStateTest.xml": "1112f2684f9018e7a57272558d31819daa43f5de809eb3615848b07fba9f0881",
+      "addon/build/test-results/test/TEST-com.huntersandgates.society.NativeSparringLearningTest.xml": "5fa4bed5380ef50b20dbb6294c5e8eb8816efc1e2c016827d36bfcd9f81de6e0",
+      "addon/build/test-results/test/TEST-com.huntersandgates.society.NativeSparringReceiptTest.xml": "81fef1f00587b20384fbec64a885a8a0bdd8671a9d4b6c80caba9c40a398bd88"
+    },
+    "result_file": "native-sparring-integrated-first-result.json",
+    "result_sha256": "2d56b3f1478834d5a57b8d7f4c6185425f60459f0fe9325026515fc54efc24e6",
+    "skipped": 0,
+    "suites": 6,
+    "tests": 61
+  },
+  "schema": 1,
+  "scope": "Local source-bound native Fire ARCANE practice and subsequent original paid lesson; working-tree diagnostic, not hosted acceptance.",
+  "source_mode": "working_tree_diagnostic",
+  "totals": {
+    "journeys": 3,
+    "observed_actual_hp_writes": 22,
+    "observed_hit_invocations": 38,
+    "paid_casts": 19,
+    "phase_observations": 18,
+    "selected_reciprocal_hp_writes": 12,
+    "terminal_receipts": 6,
+    "untouched_original_owner_files": 6,
+    "untouched_proof_nbt_files": 3
+  }
+}

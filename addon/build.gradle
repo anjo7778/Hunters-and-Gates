@@ -142,6 +142,8 @@ sourceSets {
         // This separate smoke exercises the real optional-dependency contract.
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
+            // Read-only sparring hooks share that optional native Society fixture owner.
+            java.exclude '**/NativeSparring*ObservationMixin.java'
             // Entry observations and trial helpers share the actual Society
             // fixture owner, including the conditional observation mixins.
             java.exclude '**/NativeDivine*.java'
@@ -323,6 +325,15 @@ neoForge {
             systemProperty 'huntersgates.npcDivineJourney', 'true'
             systemProperty 'huntersgates.gameTestFilter', '^huntersgates:npc_divine_earned_journey$'
             gameDirectory = layout.buildDirectory.dir('gametest-npc-divine-journey').get().asFile
+        }
+        npcPhysiologyGameTest {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gameTest
+            loadedMods = [mods.huntersgates, mods.huntersgates_test]
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
+            systemProperty 'huntersgates.npcPhysiology', 'true'
+            systemProperty 'huntersgates.gameTestFilter', '^huntersgates:nativesocietyphysiologygametests.realelapsedconditionconsumespauseandreopensitsexactoriginalowner$'
+            gameDirectory = layout.buildDirectory.dir('gametest-npc-physiology').get().asFile
         }
         monsterEssenceGameTest {
             type = 'gameTestServer'
@@ -937,6 +948,36 @@ tasks.named('runNpcAuthorityAcquisitionGameTest').configure {
     }
     tasks.named("runNpcDivine${namedTemplate}GameTest").configure { dependsOn prepareReachability }
 }
+
+tasks.register('prepareNpcPhysiologyEnvironment') {
+    group = 'verification'
+    description = 'Prepares a fresh, isolated original-clock and biography physiology proof.'
+    dependsOn tasks.named('compileGameTestJava'), tasks.named('processGameTestResources'), tasks.named('classes')
+    doLast {
+        if (!fullPackRuntime || cityRuntime || transportRuntime || withoutSociety || currencyCandidate || taczCandidate != null)
+            throw new GradleException('Physiology acceptance requires the pinned full Society profile without optional runtime candidates.')
+        def directory = layout.buildDirectory.dir('gametest-npc-physiology').get().asFile
+        if (new File(directory, 'world').exists() || new File(directory, 'gametest-results.xml').exists())
+            throw new GradleException('Preserve the preceding original physiology world before preparing another run.')
+        // Only previously prepared, non-world launcher inputs may be replaced here.
+        delete directory
+        directory.mkdirs()
+        new File(directory, 'fresh-world.marker').text = UUID.randomUUID().toString() + '\n'
+        new File(directory, 'server.properties').text =
+                'server-ip=127.0.0.1\nonline-mode=false\nenable-query=false\nenable-rcon=false\n'
+        lockedPack.overrides.each { name, expected ->
+            if (!name.startsWith('overrides/')) throw new GradleException('Invalid original pack override path.')
+            def source = file('../' + name)
+            def actual = MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString()
+            if (actual != expected) throw new GradleException("Pack override changed: ${name}")
+            def target = directory.toPath().resolve(name.substring('overrides/'.length())).normalize()
+            if (!target.startsWith(directory.toPath())) throw new GradleException('Pack override escapes the disposable physiology world.')
+            target.parent.toFile().mkdirs()
+            target.toFile().bytes = source.bytes
+        }
+    }
+}
+tasks.named('runNpcPhysiologyGameTest').configure { dependsOn tasks.named('prepareNpcPhysiologyEnvironment') }
 
 tasks.register('prepareMonsterEssenceEnvironment') {
     group = 'verification'

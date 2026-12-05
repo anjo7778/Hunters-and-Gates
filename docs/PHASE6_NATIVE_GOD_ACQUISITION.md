@@ -46,8 +46,14 @@ lineage in its own test world.
    marker metadata, tracked identity and full native health are checked before
    any attack. A passive join observer requires that exact object to originate
    from `DungeonMobLevelAdapter.spawnExact`. The native loaded-marker path may
-   legitimately activate before the fixture first reads the encounter; it
-   never calls an activation setter.
+   legitimately activate before the fixture first reads the encounter. At that
+   first uncanceled native spawn, the fixture retains the body's already
+   available original chunk through the same sixteen-chunk ticket/restoration
+   mechanism; it does not wait for later helper readiness to pin that chunk.
+   It never calls an activation setter or accepts a replacement file-loaded
+   body as the originally observed Java object. A nonblocking chunk-availability
+   check precedes the existing ticket helper, so this join observer does not
+   request an unavailable chunk from inside the native entity-add callback.
 5. One actual netherite `Player.attack` must first demonstrate the donor's
    existing God-dominion protection: an uncanceled attack event, no incoming
    damage event, unchanged boss health and no discovery. The fixture then
@@ -164,3 +170,54 @@ compiled-class hashes agree with the independent native-launch snapshot.
 The result explicitly makes no claim that subsequent Phase 4 source edits
 were part of this v11 run. Final combined-source acceptance uses the mandatory
 fresh run and clean-source verifier in the normal workflows.
+
+## Hosted first-spawn residency correction
+
+The retained `769e281` Authority run failed the exact-original-object check:
+its selected native boss was alive, at full 5,683.44 health, and carried the
+expected current instance, encounter and marker, but the selected object was
+not in the `spawnExact` observation set. Its original ZIP is retained with
+SHA-256 `7bb8e844574d03e8a0f347e9ab83ae99ecdcc8be4139910bde4efac586bf0235`.
+Those files contain neither an observed boss unload/rejoin nor the original
+observer's object inventory. They establish the failed assertion, not a
+specific unload as its observed cause.
+
+Source inspection found a concrete residency gap: the original marker can
+activate during generation, while the fixture formerly waited for helper
+readiness before retaining the boss room. Native entity unload and subsequent
+file loading preserve UUID/provenance but produce a different Java object and
+lack the original `spawnExact` call frame. Immediate first-spawn chunk
+retention closes that demonstrated gap. It is controlled fixture residency,
+not a change to native dungeon loading or spawn ownership. The existing exact
+object, native metadata, tracked encounter, full-health and later combat/drop
+assertions remain mandatory. No native rerun is claimed by this source change.
+
+At most 32 companion log rows now record matching native joins (including
+cancellation and `loadedFromDisk`), leaves, the selected candidate before its
+acceptance check, and observed originals before cleanup. Rows include the
+actual object/UUID relationship, removal reason, current level registration,
+chunk readiness/ticket state, original metadata and health. They do not supply
+provenance or replace any assertion; an explicit limit row identifies truncated
+diagnostics. Fixture ticket cleanup still restores each original forced state.
+
+## Native acquisition test-client liveness
+
+The headless acquisition entrant has a real registered game listener and
+embedded transport. It must therefore answer native keepalive packets like a
+client. The shared fixture now consumes only actually emitted challenge
+packets, verifies their exact current listener/connection/player and pending
+challenge identity, and sends each original response through
+`handleKeepAlive`. It records the original challenge IDs and limits replies to
+32 per fixture. It does not edit pending state, timers, connection state or
+Minecraft's 15-second challenge / subsequent 15-second unanswered timeout.
+The existing Divine subclass already performs that same client duty before
+calling the base tick; its reply path and evidence remain unchanged.
+
+This fixes a source-confirmed omission exposed by the separate hosted
+`769e281` artifact-acquisition failure. Its retained stack explicitly passes
+through `keepConnectionAlive`, disconnect, the native interrupted-session
+owner and original helper cleanup. The ordinary connected-player assertion
+then fails. The same run also records an earlier unavailable altar approach;
+answering challenges is not evidence that this separate geometric prerequisite
+is solved. Original encounter, combat, attack-count, native-tick and wall-clock
+limits remain unchanged. This source increment makes no new runtime claim.

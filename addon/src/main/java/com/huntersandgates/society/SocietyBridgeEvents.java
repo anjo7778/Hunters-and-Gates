@@ -18,6 +18,7 @@ public final class SocietyBridgeEvents {
     @SubscribeEvent
     public static void commands(RegisterCommandsEvent event) {
         if (ModList.get().isLoaded("hunter_society")) com.huntersandgates.society.life.CivilAgingServer.register(event.getDispatcher());
+        if (ModList.get().isLoaded("hunter_society")) com.huntersandgates.society.life.HunterPhysiologyServer.register(event.getDispatcher());
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

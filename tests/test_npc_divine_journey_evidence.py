@@ -2231,6 +2231,24 @@ class DivineHallSessionRejections(unittest.TestCase):
             actor["session_binding"]["original_state"] = deepcopy(actor["initial"])
         self.reject(change)
 
+    def test_nonselected_no_ai_revocation_before_hold_is_not_hall_acceptance(self):
+        actor = self.phase["actors"][1]
+        def change():
+            actor["at_hold"]["no_ai"] = True
+            actor["at_hold"]["runtime"]["eligible"] = False
+        with self.assertRaisesRegex(ValueError, "observed bound session lost"):
+            change()
+            self.verify()
+
+    def test_nonselected_no_ai_revocation_before_drain_is_not_hall_acceptance(self):
+        actor = self.phase["actors"][1]
+        def change():
+            actor["at_drain"]["no_ai"] = True
+            actor["at_drain"]["runtime"]["eligible"] = False
+        with self.assertRaisesRegex(ValueError, "observed bound session lost"):
+            change()
+            self.verify()
+
     def test_retiring_runtime_cannot_be_labeled_current(self):
         self.reject(lambda: self.phase["actors"][1]["at_drain"]["runtime"].update(retiring=True))
 
@@ -2502,5 +2520,40 @@ class DivineOriginalObstacleHopReaderControls(unittest.TestCase):
             frame["player_tick_distance"] = math.dist(self.step["from"], self.step["to"])
             frame["body_tick_distance"] = math.dist(self.step["from"], self.step["to"])
         self.reject(change, "not-yet-landed")
+
+class DivineExactPathQueryControls(unittest.TestCase):
+    def setUp(self):
+        self.row, _ = entry_fixture()
+        self.path = self.row["native_transit"]["paths"][0]
+
+    def test_original_query_target_uses_the_actual_block_of_fractional_waypoint(self):
+        self.path["target"] = [8.99, 97.25, 2.01]
+        self.assertEqual(3, verifier.verify_transit(self.row)["measured_collide_steps"])
+
+    def test_same_requested_target_does_not_require_a_claim_of_complete_native_path(self):
+        self.path["can_reach"] = False
+        self.assertEqual(3, verifier.verify_transit(self.row)["measured_collide_steps"])
+
+    def assert_foreign(self):
+        with self.assertRaisesRegex(ValueError, "different block from the actual requested waypoint"):
+            verifier.verify_transit(self.row)
+
+    def test_cached_combat_path_cannot_replace_the_actual_waypoint_with_same_chunk_target(self):
+        self.path["native_target"][0] = 9
+        self.assert_foreign()
+
+    def test_same_horizontal_target_cannot_silently_replace_the_original_requested_height(self):
+        self.path["native_target"][1] = 98
+        self.assert_foreign()
+
+    def test_changed_requested_waypoint_cannot_reuse_old_path_target(self):
+        self.path["target"][2] = 3.5
+        self.assert_foreign()
+
+    def test_negative_fractional_request_is_floored_instead_of_truncated(self):
+        self.path["target"][0] = -.25
+        self.path["native_target"][0] = 0
+        self.assert_foreign()
+
 
 if __name__ == "__main__": unittest.main()

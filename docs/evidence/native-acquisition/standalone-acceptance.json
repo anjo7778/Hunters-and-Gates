@@ -1,0 +1,577 @@
+{
+  "schema": 1,
+  "scope": "Two separate fresh native acquisition routes and their unchanged strict readers",
+  "source_mode": "working_tree_diagnostic",
+  "base_commit": "769e2816abcefd108dc9537444a6a5aa592491cc",
+  "published_source_claimed": false,
+  "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+  "independent_readback": {
+    "path": "build-support/acquisition-standalone-independent-readback/current-inputs-and-archives.json",
+    "sha256": "7afe6c2df69b7f9463edf860e00816f0be8b6dd5ec4e3c8707eff0775f206318",
+    "captured_utc": "2026-12-05T14:32:16.886722+00:00",
+    "java_invoked": false,
+    "native_rerun": false
+  },
+  "runs": {
+    "authority-standalone-first": {
+      "phase": "authority-standalone-first",
+      "source_manifest_sha256": "3473b4c5c48367f3a734627cc53884ac7892318093a0da3505dd4565c746e407",
+      "process_exit": 0,
+      "reader_status": "pass",
+      "current_input_counts": {
+        "source_files": 5168,
+        "compiled_files": 3915,
+        "processed_resources": 1569,
+        "all_local_native_jars": 15,
+        "classpath_files": 107,
+        "argument_files_sha256": 2
+      },
+      "current_input_differences": {
+        "source_files": [],
+        "compiled_files": [],
+        "processed_resources": [],
+        "all_local_native_jars": [],
+        "classpath_files": [],
+        "argument_files_sha256": []
+      },
+      "launch_sha256": "6da5a495117e60ddabbba7547cfa5546240139014e1a4fe8dd1d7d514d159649",
+      "classpath_argument_sha256": "b457aed49ab89c27cbac48542831617a73e64d467145c319598229b148c200e3",
+      "reader_reports_sha256": "eb527e828379d53f22e826ab6383af93a54bf9d33399e1db6d979ee6b449ed59",
+      "archive_sha256": "4209dd713c53872607d31d9094911dab39e5b3403c83200c7857359450e78d22",
+      "archive_files": 84,
+      "archive_original_bytes": 17394100,
+      "all_archive_file_bytes_and_hashes_verified": true,
+      "native_jvm_seconds": 66.26,
+      "result_sha256": "bc22fe8fbbdd5d037128ab74f07dcd679e870e91b36104ba2ba07db6c7aaa2b5",
+      "log_sha256": "4eebdc238cae9da78d6314d22648e7d04e2729495a0ba9d95f0b7ac67fef793a",
+      "original_archive": "build-support/authority-standalone-first-native-world.tar.gz",
+      "original_archive_bytes": 2397995,
+      "native_rerun_during_inspection": false
+    },
+    "artifact-history-standalone-second": {
+      "phase": "artifact-history-standalone-second",
+      "source_manifest_sha256": "0a1172593f46c5f1aa7b723910c170559dba7ffdd3ba7c7e7afe072c53b776aa",
+      "process_exit": 0,
+      "reader_status": "pass",
+      "current_input_counts": {
+        "source_files": 5168,
+        "compiled_files": 3915,
+        "processed_resources": 1569,
+        "all_local_native_jars": 15,
+        "classpath_files": 107,
+        "argument_files_sha256": 2
+      },
+      "current_input_differences": {
+        "source_files": [],
+        "compiled_files": [],
+        "processed_resources": [],
+        "all_local_native_jars": [],
+        "classpath_files": [],
+        "argument_files_sha256": []
+      },
+      "launch_sha256": "9ae08d1eb8327fc0dd9633c7e8c1dc7484c083f8de4345ae81c685ab834a8e97",
+      "classpath_argument_sha256": "b457aed49ab89c27cbac48542831617a73e64d467145c319598229b148c200e3",
+      "reader_reports_sha256": "89a35348667622811a873485772e351ad857335f06dcdb9a207b6c0cdda9f920",
+      "archive_sha256": "1707177bc72659e08ddbd6c1cb710e42d973e403d32c25d71894d23a270280d5",
+      "archive_files": 131,
+      "archive_original_bytes": 27313803,
+      "all_archive_file_bytes_and_hashes_verified": true,
+      "native_jvm_seconds": 79.08,
+      "result_sha256": "f416413f3b81c9cbed43effc44f3a2be30c91a47798ebae98a04a2336e55dc5c",
+      "log_sha256": "f9211470253849da02ff5563faad0036acde205e5e938f700c3a119645d1372b",
+      "original_archive": "build-support/artifact-history-standalone-second-native-world.tar.gz",
+      "original_archive_bytes": 11878477,
+      "native_rerun_during_inspection": false
+    }
+  },
+  "authority": {
+    "fresh_world_run": "5d63caa7-b5b1-4bc5-8c8e-d62a9bc022f9",
+    "native_hunter": "8ad7ce31-8e2f-4cfe-a90b-c3d848b015a8",
+    "instance": "d16486f5-22fa-4b5b-a308-c04491d3bcf0",
+    "encounter": "r10:boss:boss_wave",
+    "marker": "boss_spawn_0",
+    "fragment": "f0392019-46fb-43e4-add2-cd6d517ce72b",
+    "original_fragment_drop": "8cb04710-df14-42d0-a796-1b4047df01fd",
+    "native_attacks": 115,
+    "native_melee_hits": 93,
+    "native_damage": 5285.599216461182,
+    "real_deaths": 1,
+    "real_drops": 1,
+    "earned_authority": "NONE",
+    "post_attunement_trials_pending": true,
+    "save_load_round_trip": true,
+    "extended_in_room_altar_approaches": 0,
+    "original_members": {
+      "gametest-results.xml": "ec84a4ae4eb73c44725ea1bf55aefc1ed8f5a4f8f8ebb048e5b3bb407514ff64",
+      "npc-authority-acquisition-evidence.json": "deffa64d6a868335b45c09a812975610730f202295b587567e41314ec2cc7d7d",
+      "npc-authority-drop-observations.json": "be8f6a765feefa008b4bc8f2d35825676bfff7c753e0137dcfb72088ff52d6bc",
+      "world/data/huntersgates_world_powers.dat": "9464826451ee15f004ca186aeac6319dcc1c83e0cfc5d0589ca1525615fea48e"
+    },
+    "exact_drop_observations": [
+      {
+        "observation": "actual_native_drop",
+        "native_tick": 2903,
+        "drop_ticks": 0,
+        "drop_empty": false,
+        "current_custody": "GROUND",
+        "player_pickup_overlap": false,
+        "selected_player_fragment_count": 0,
+        "npc_lot_present": false
+      },
+      {
+        "observation": "first_fixture_drop",
+        "native_tick": 2904,
+        "drop_ticks": 1,
+        "drop_empty": false,
+        "current_custody": "GROUND",
+        "player_pickup_overlap": false,
+        "selected_player_fragment_count": 0,
+        "npc_lot_present": false
+      },
+      {
+        "observation": "observer_separated",
+        "native_tick": 2904,
+        "drop_ticks": 1,
+        "drop_empty": false,
+        "current_custody": "GROUND",
+        "player_pickup_overlap": false,
+        "selected_player_fragment_count": 0,
+        "npc_lot_present": false
+      },
+      {
+        "observation": "exact_drop_leave",
+        "native_tick": 2918,
+        "drop_ticks": 14,
+        "drop_empty": true,
+        "current_custody": "STORED",
+        "player_pickup_overlap": false,
+        "selected_player_fragment_count": 0,
+        "npc_lot_present": false
+      },
+      {
+        "observation": "before_original_cleanup",
+        "native_tick": 3033,
+        "drop_ticks": 14,
+        "drop_empty": true,
+        "current_custody": "CONSUMED",
+        "player_pickup_overlap": false,
+        "selected_player_fragment_count": 0,
+        "npc_lot_present": true
+      }
+    ],
+    "actual_removal_stack": [
+      "TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.discard(Entity.java:339)",
+      "TRANSFORMER/huntersgates@0.6.0-alpha.2/com.huntersandgates.society.commerce.NpcAuthorityEscrow.collect(NpcAuthorityEscrow.java:71)",
+      "TRANSFORMER/huntersgates@0.6.0-alpha.2/com.huntersandgates.society.commerce.NpcAuthorityEscrow.tick(NpcAuthorityEscrow.java:38)",
+      "TRANSFORMER/huntersgates@0.6.0-alpha.2/com.huntersandgates.equipment.NativeAegisDiscovery.npcTick(NativeAegisDiscovery.java:322)"
+    ],
+    "observer_separation": "already_outside_original_pickup_overlap",
+    "separation_movement_executed": false,
+    "native_saved_custody": "CONSUMED",
+    "native_saved_attuned_at": 3033,
+    "native_saved_certified_at": -1,
+    "native_saved_complete_grant_present": false,
+    "native_saved_file_readback": true,
+    "production_disk_reopen_claimed": false,
+    "fresh_jvm_resume_claimed": false,
+    "older_failed_drop_receiver_resolved": false
+  },
+  "aegis_and_history": {
+    "fresh_world_run": "e2ac6871-013a-4e44-adf7-6148d65d50fa",
+    "npc_profile": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b",
+    "npc_raid_body": "3755dba8-9fe8-41c9-82d6-0dea132f5134",
+    "native_player_participant": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d",
+    "native_npc_attacks": 112,
+    "native_npc_damage_hits": 92,
+    "native_npc_damage": 5218.9757080078125,
+    "actual_death_events": 1,
+    "actual_drop_events": 1,
+    "npc_first_owner": true,
+    "unique_identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+    "final_owner": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d",
+    "final_revision": 4,
+    "original_core_drop": "3ff6f230-bf23-4843-88f2-a4e88b17a697",
+    "original_core_and_frame_consumed": true,
+    "actual_funded_frame_price": 20,
+    "actual_npc_ward": true,
+    "cooldown_preserved": true,
+    "native_return": true,
+    "sole_final_original": true,
+    "production_ledger_reloaded_from_disk": true,
+    "inventory_reloaded_from_disk": true,
+    "funded_npc_escrow_reloaded": true,
+    "restored_npc_escrow_reloaded": true,
+    "npc_ledger_reloaded_before_use": true,
+    "original_event_replay_denied": true,
+    "native_elapsed_ticks": 2982,
+    "controlled_native_simulation_cycles": true,
+    "seven_elapsed_gameplay_days": false,
+    "native_resale_cycle_threshold": 7,
+    "native_cycle_before": 1,
+    "native_cycle_after": 18,
+    "cycle_control": "HunterSocietySavedData.nextSimulationCycle + existing CommerceService.advance",
+    "helper_survival_control": "exact_native_body_incoming_damage_cancellation",
+    "helper_survival_interventions": 489,
+    "helper_survival_damage_types": [
+      "inWall",
+      "mob"
+    ],
+    "maximum_player_navigation_step": 4.0,
+    "peak_fixture_loaded_chunks": 11,
+    "navigation_body_footprint_margin": 4,
+    "navigation_footprint_readiness_waits": 22,
+    "extended_in_room_altar_approaches": 0,
+    "npc_system_or_god_access_granted": false,
+    "original_members": {
+      "gametest-results.xml": "3c06a2dd62a47f92cd04fe1004b8f02cd62fa72f884b80c7268848b3ece2c7c9",
+      "npc-aegis-acquisition-evidence.json": "8bb5d9f8c1b37dcf4a5dfd6b07e98a5467e1f8c8bd28742611e2a5b5f422290b",
+      "artifact-history-evidence/acquired/result.json": "1ea2d76bcf0d2098f12543a0347968adf149d2b583a505b9c390256aa4505aba"
+    },
+    "same_process_original_file_factory_reopen": true,
+    "fresh_jvm_resume_claimed": false,
+    "cross_file_crash_atomicity_claimed": false,
+    "phases": [
+      {
+        "phase": "adopted",
+        "native_cycle": 1,
+        "native_tick": 39,
+        "original_files": {
+          "data/hunter_society.dat": "2f754d693ce811900d429b88340c7b2eb45af7e4a2057b8ec68c2d0e92b11e83",
+          "data/huntersgates_unique_aegis.dat": "8b839fe1015af8dd2cb1aa8b4cc364cb2a17de166fb5b4f6cb04f35816734282",
+          "data/huntersgates_countries.dat": "9576f8b08971f3ac3052c396528d5d63c306b4c27396287801fe4f6e3e288a32",
+          "playerdata/6c9f4736-5fd5-4aa8-8e0d-5a997275845d.dat": "00b3269ddbb835e327d56a1882580edd9afb6f61f2af0a97549c85dada3967a5"
+        },
+        "claim": null,
+        "completed_receipt_kinds": [],
+        "gap_kinds": []
+      },
+      {
+        "phase": "core-recovered",
+        "native_cycle": 1,
+        "native_tick": 2740,
+        "original_files": {
+          "data/hunter_society.dat": "caec0301c0476790db782259e8ec7af64001b07b37af451f915bffe82186c31e",
+          "data/huntersgates_unique_aegis.dat": "fbb9a70783ff1ee403c8a80f32a3e873329f8779847c459ab4e348071a1b7b50",
+          "data/huntersgates_countries.dat": "e46e65fee7b264282b554e16f696a0fe45256b9c5c0b7474c56f75ab2fce5378",
+          "playerdata/6c9f4736-5fd5-4aa8-8e0d-5a997275845d.dat": "0b144fffd8493ccceafa855b7751157e7fc970a682cbecc5aa45111c4a84f719"
+        },
+        "claim": null,
+        "completed_receipt_kinds": [
+          "CORE_RECOVERED"
+        ],
+        "gap_kinds": []
+      },
+      {
+        "phase": "restored",
+        "native_cycle": 8,
+        "native_tick": 2795,
+        "original_files": {
+          "data/hunter_society.dat": "635b542c3bf0b7b3276b32e6cd1501d8ca70573b1e6fb85960a7de2ac023ed0c",
+          "data/huntersgates_unique_aegis.dat": "5f3da6e38ba1e74b980b8ce5b7dfb7e054f3e49af57f8c1290aa2894b3c6edd0",
+          "data/huntersgates_countries.dat": "b823cf9eaef3dbdeaf0bfc6960c547d42079871218cacd6be8f2d403cfff9d94",
+          "playerdata/6c9f4736-5fd5-4aa8-8e0d-5a997275845d.dat": "e10c3f56df6ee8f09f05f4a147e7afeddb4c3f394d9b3b7ec06bd43012eb6587"
+        },
+        "claim": {
+          "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+          "owner": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b",
+          "token": "872172df-32e0-40a1-8739-9096fabea172",
+          "revision": 0,
+          "ready_at": 0
+        },
+        "completed_receipt_kinds": [
+          "CORE_RECOVERED",
+          "RESTORED"
+        ],
+        "gap_kinds": []
+      },
+      {
+        "phase": "funded",
+        "native_cycle": 15,
+        "native_tick": 3016,
+        "original_files": {
+          "data/hunter_society.dat": "513c9b17de601ca0b1356288704bad8c6f1d06dab7574bfc43893b99fd4f84b7",
+          "data/huntersgates_unique_aegis.dat": "4ca972da745f2de08628ea7adb462fcc84c09bbe481aa639a50053f7158a4e32",
+          "data/huntersgates_countries.dat": "bcec26b81fb1d393b7b548a4302ac59ed31d1d9d5a63b2919d9275cf3b4308b6",
+          "playerdata/6c9f4736-5fd5-4aa8-8e0d-5a997275845d.dat": "b2d6cb3fb12cfae636473e72a1fdabdb541bc34f6c0437033476480e5310cba9"
+        },
+        "claim": {
+          "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+          "owner": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b",
+          "token": "d28dc843-d9be-478f-adb9-d7bf4364a191",
+          "revision": 2,
+          "ready_at": 6395
+        },
+        "completed_receipt_kinds": [
+          "CORE_RECOVERED",
+          "RESTORED"
+        ],
+        "gap_kinds": []
+      },
+      {
+        "phase": "auction-settled",
+        "native_cycle": 18,
+        "native_tick": 3016,
+        "original_files": {
+          "data/hunter_society.dat": "961b5de2db22e70e767d165d1d786db20485684e9c0319a6fd6b302ffa5172e0",
+          "data/huntersgates_unique_aegis.dat": "a06d4e6afc32fbf7f255991686d7632f930556bd23156b0f50d57175dd2113a8",
+          "data/huntersgates_countries.dat": "bcec26b81fb1d393b7b548a4302ac59ed31d1d9d5a63b2919d9275cf3b4308b6",
+          "playerdata/6c9f4736-5fd5-4aa8-8e0d-5a997275845d.dat": "b2d6cb3fb12cfae636473e72a1fdabdb541bc34f6c0437033476480e5310cba9"
+        },
+        "claim": {
+          "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+          "owner": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d",
+          "token": "1d1202ca-b3d0-4030-9e15-7929c60f2b07",
+          "revision": 3,
+          "ready_at": 6395
+        },
+        "completed_receipt_kinds": [
+          "CORE_RECOVERED",
+          "RESTORED",
+          "AUCTION_SETTLED"
+        ],
+        "gap_kinds": []
+      },
+      {
+        "phase": "withdrawn",
+        "native_cycle": 18,
+        "native_tick": 3016,
+        "original_files": {
+          "data/hunter_society.dat": "04b726a389e87ac3107d20f761bfb32035a99b7d948ea25efe2b615189614092",
+          "data/huntersgates_unique_aegis.dat": "d3694f25dff6ac150cfb2a7fc049460b281d444b570fcd51cc4cf1f0ae66060d",
+          "data/huntersgates_countries.dat": "bcec26b81fb1d393b7b548a4302ac59ed31d1d9d5a63b2919d9275cf3b4308b6",
+          "playerdata/6c9f4736-5fd5-4aa8-8e0d-5a997275845d.dat": "25ccaba219bbe4d8bc12e99c089b4046b6da4122c2a824156c35b91900d76004"
+        },
+        "claim": {
+          "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+          "owner": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d",
+          "token": "b0e87d57-78ba-4292-b003-87c7ed7af444",
+          "revision": 4,
+          "ready_at": 6395
+        },
+        "completed_receipt_kinds": [
+          "CORE_RECOVERED",
+          "RESTORED",
+          "AUCTION_SETTLED",
+          "ESCROW_WITHDRAWN"
+        ],
+        "gap_kinds": []
+      },
+      {
+        "phase": "archived",
+        "native_cycle": 18,
+        "native_tick": 3021,
+        "original_files": {
+          "data/hunter_society.dat": "f94a49ff91b6bdc5b84c32d7d10941f78d077543fae6b83f3f5647e7049d90ea",
+          "data/huntersgates_unique_aegis.dat": "d3694f25dff6ac150cfb2a7fc049460b281d444b570fcd51cc4cf1f0ae66060d",
+          "data/huntersgates_countries.dat": "8e9abe1c9ce4ba414b79a35f9686cf23ee228a7f9d7fc281682eaf708e459571",
+          "playerdata/6c9f4736-5fd5-4aa8-8e0d-5a997275845d.dat": "f7a850298ee061b7a7a76c766163ff97442b3e3f50c0986f6fbedde880ae95fa"
+        },
+        "claim": {
+          "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+          "owner": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d",
+          "token": "b0e87d57-78ba-4292-b003-87c7ed7af444",
+          "revision": 4,
+          "ready_at": 6395
+        },
+        "completed_receipt_kinds": [
+          "CORE_RECOVERED",
+          "RESTORED",
+          "AUCTION_SETTLED",
+          "ESCROW_WITHDRAWN"
+        ],
+        "gap_kinds": []
+      }
+    ],
+    "private_receipts": [
+      {
+        "sequence": 0,
+        "event": "04a226ca-15d6-37fe-8c91-2159b13f6ac6",
+        "observation": {
+          "kind": "CORE_RECOVERED",
+          "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+          "from": {
+            "kind": "HUNTER",
+            "id": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b"
+          },
+          "to": {
+            "kind": "HUNTER",
+            "id": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b"
+          },
+          "before": null,
+          "after": null,
+          "instance": "1027d86e-6bc2-45a1-a0f0-18d174627d35",
+          "paid": 0,
+          "cycle": 1,
+          "tick": 2740,
+          "country": 0,
+          "originals": [
+            "3ff6f230-bf23-4843-88f2-a4e88b17a697"
+          ]
+        }
+      },
+      {
+        "sequence": 1,
+        "event": "9e2567df-0204-3386-a699-68cfba9c68a2",
+        "observation": {
+          "kind": "RESTORED",
+          "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+          "from": {
+            "kind": "HUNTER",
+            "id": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b"
+          },
+          "to": {
+            "kind": "HUNTER",
+            "id": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b"
+          },
+          "before": null,
+          "after": {
+            "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+            "owner": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b",
+            "token": "872172df-32e0-40a1-8739-9096fabea172",
+            "revision": 0,
+            "ready_at": 0
+          },
+          "instance": "1027d86e-6bc2-45a1-a0f0-18d174627d35",
+          "paid": 0,
+          "cycle": 8,
+          "tick": 2795,
+          "country": 0,
+          "originals": [
+            "3ff6f230-bf23-4843-88f2-a4e88b17a697",
+            "3da8a2e9-5a35-420c-bebc-fac9dc6464b1"
+          ]
+        }
+      },
+      {
+        "sequence": 2,
+        "event": "50189b1b-605f-3340-a564-c2468f06f7e0",
+        "observation": {
+          "kind": "AUCTION_SETTLED",
+          "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+          "from": {
+            "kind": "HUNTER",
+            "id": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b"
+          },
+          "to": {
+            "kind": "PLAYER",
+            "id": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d"
+          },
+          "before": {
+            "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+            "owner": "bd4e2b5f-a359-4507-ad6d-c18ed4508b6b",
+            "token": "d28dc843-d9be-478f-adb9-d7bf4364a191",
+            "revision": 2,
+            "ready_at": 6395
+          },
+          "after": {
+            "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+            "owner": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d",
+            "token": "1d1202ca-b3d0-4030-9e15-7929c60f2b07",
+            "revision": 3,
+            "ready_at": 6395
+          },
+          "instance": "1027d86e-6bc2-45a1-a0f0-18d174627d35",
+          "paid": 20,
+          "cycle": 18,
+          "tick": 3016,
+          "country": 0,
+          "originals": [
+            "3da8a2e9-5a35-420c-bebc-fac9dc6464b1",
+            "f8ffd4a2-8095-4a24-9671-7de7fd63c3bc"
+          ]
+        }
+      },
+      {
+        "sequence": 3,
+        "event": "639ed426-2f49-3789-8429-64c932b0ad5b",
+        "observation": {
+          "kind": "ESCROW_WITHDRAWN",
+          "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+          "from": {
+            "kind": "PLAYER",
+            "id": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d"
+          },
+          "to": {
+            "kind": "PLAYER",
+            "id": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d"
+          },
+          "before": {
+            "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+            "owner": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d",
+            "token": "1d1202ca-b3d0-4030-9e15-7929c60f2b07",
+            "revision": 3,
+            "ready_at": 6395
+          },
+          "after": {
+            "identity": "34dd43ed-9685-4896-92cb-7f78bf2cbf6a",
+            "owner": "6c9f4736-5fd5-4aa8-8e0d-5a997275845d",
+            "token": "b0e87d57-78ba-4292-b003-87c7ed7af444",
+            "revision": 4,
+            "ready_at": 6395
+          },
+          "instance": "1027d86e-6bc2-45a1-a0f0-18d174627d35",
+          "paid": 0,
+          "cycle": 18,
+          "tick": 3016,
+          "country": 0,
+          "originals": [
+            "3da8a2e9-5a35-420c-bebc-fac9dc6464b1"
+          ]
+        }
+      }
+    ],
+    "all_four_exact_receipts_archived_private_committed": true,
+    "scheduled_original_import": true,
+    "navigation_observations": 13,
+    "navigation_retained_current_body": true,
+    "observed_controlled_moves_waited_for_all_footprint_chunks": true,
+    "actual_return_cleanup_native_tick": 2754,
+    "actual_return_cleanup_stack": [
+      "TRANSFORMER/hunter_society@0.17.0.14/com.nexshey.huntersociety.gate.GateEntryManager.cleanupRaidHelpers(GateEntryManager.java:2345)",
+      "TRANSFORMER/hunter_society@0.17.0.14/com.nexshey.huntersociety.gate.GateEntryManager.finishRaid$mixinextras$wrapped$179(GateEntryManager.java:1531)",
+      "TRANSFORMER/hunter_society@0.17.0.14/com.nexshey.huntersociety.gate.GateEntryManager.mixinextras$bridge$finishRaid$mixinextras$wrapped$179$180(GateEntryManager.java)",
+      "TRANSFORMER/hunter_society@0.17.0.14/com.nexshey.huntersociety.gate.GateEntryManager.wrapMethod$zlp000$huntersgates$hg$retireOnlyAfterNativeSettlement(GateEntryManager.java:6219)",
+      "TRANSFORMER/hunter_society@0.17.0.14/com.nexshey.huntersociety.gate.GateEntryManager.finishRaid(GateEntryManager.java)",
+      "TRANSFORMER/hunter_society@0.17.0.14/com.nexshey.huntersociety.gate.GateEntryManager.tick(GateEntryManager.java:1210)"
+    ]
+  },
+  "retained_failures": [
+    {
+      "path": "build-support/authority-769e281.zip",
+      "sha256": "7bb8e844574d03e8a0f347e9ab83ae99ecdcc8be4139910bde4efac586bf0235",
+      "bounded_attribution": "Original spawn observer did not retain the later selected native body; no original unload telemetry proves its cause."
+    },
+    {
+      "path": "build-support/artifact-history-769e281.zip",
+      "sha256": "e33b5f64f4d464a10dbe8843cac8e61a8f9558e3d6f68caeb00a9d87dc339506",
+      "bounded_attribution": "Original connected client timed out; missing keepalive responder was source-closed, while late altar geometry remained a separate observed prerequisite."
+    },
+    {
+      "path": "build-support/authority-hosted-corrected-first-native-world.tar.gz",
+      "sha256": "8c9e1fc81fb8fec3bfcd9dffb2b525e9fa7a90cfa9bf0fed65e008ac482f25b1",
+      "bounded_attribution": "Exit137 before final XML; no completed gameplay verdict or proven process-kill cause."
+    },
+    {
+      "path": "build-support/authority-hosted-corrected-second-native-world.tar.gz",
+      "sha256": "25f11c47bb58c485c1f20d591295581de4e7bb33e21c091f91d8e25a2366febd",
+      "bounded_attribution": "Real death/drop succeeded, then exact removed nonempty GROUND fragment had no NPC lot; receiver/removal cause remains unattributed."
+    },
+    {
+      "path": "build-support/artifact-history-standalone-first-native-world.tar.gz",
+      "sha256": "e9ccf42c7b748a05bc996e2581d3d7b5797c0c6f4a488f7df87c288878e04fbd",
+      "bounded_attribution": "Actual canonical helper moved into a nontracking chunk before boss selection; original leave callback and saved body independently identify that prerequisite failure."
+    }
+  ],
+  "supporting_full_compile_unit_gate": {
+    "result_path": "build-support/post769-acquisition-physiology-compile-first-result.json",
+    "result_sha256": "94dbd4c2755ee3597b38e97c83742d8c77cdd7f94f64665469fb5af40f301af5",
+    "source_manifest_sha256": "d0813a149a680845d80cb1a2d006a4ab7bdc176069c3f4d79d8c86b3491e91f7",
+    "exit": 0,
+    "suite_count": 336,
+    "tests": 1825,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_changes_during_gate": []
+  }
+}

@@ -49,12 +49,16 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.entity.HunterEntity;
@@ -115,15 +119,24 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
         final boolean previousPartial;
         Consumer<LivingDropsEvent> fragmentObserver;
         Consumer<net.neoforged.neoforge.event.tick.EntityTickEvent.Post> pickupTickObserver;
+        Consumer<ItemEntityPickupEvent.Pre> fragmentPickupPre;
+        Consumer<ItemEntityPickupEvent.Post> fragmentPickupPost;
+        Consumer<EntityLeaveLevelEvent> fragmentLeave;
+        Consumer<EntityInvulnerabilityCheckEvent> fragmentDamageCheck;
+        final List<Map<String,Object>> fragmentObservations = new ArrayList<>();
+        final Map<String,Integer> fragmentObservationCounts = new LinkedHashMap<>();
+        Throwable fragmentObservationFailure;
+        int fragmentObservationBytes;
+        boolean fragmentObservationTruncated, separationConsidered, authorityClosed;
+        String observerSeparation = "not_observed";
+        BlockPos observerSupportingBlock;
         ItemEntity fragmentDrop;
         ItemStack originalFragment;
         AuthorityLedger.Fragment discovered;
         Lot fragmentLot;
         int authorityPhase;
-        int extendedAltarApproaches;
         int pickupNativeTicks, pickupNativeOpportunities, returnObservations;
         String lastReturnWait = "not_started", portalInteraction = "not_requested";
-        Map<String, Object> firstExtendedAltarApproach = Map.of();
         boolean controlsDone, copiedFragmentDenied, missingFragmentRosterDenied, pickupObserved, returnObserved, replayDenied, archiveRoundTrip;
 
         Fixture(GameTestHelper helper) {
@@ -152,59 +165,23 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
             }
             civic.data.setDirty();
         }
-        @Override Vec3 altarApproach(Entity altar, int altarIndex) {
-            var ordinary = super.altarApproach(altar, altarIndex);
-            if (ordinary != null) return ordinary;
-            // Original altars are restored around the moving boss, without a
-            // room-edge clamp. Keep both fixture bodies inside the same actual
-            // boss room, but sample beyond the old +/-1.2-block offsets.
-            // Vanilla interaction reach uses eye-to-hitbox distance, not the
-            // Interaction entity's zero-height eye/feet point. The real native
-            // canInteractWithEntity and LOS are still asserted before attack.
-            var candidates = new ArrayList<Vec3>();
-            double range = hunter.player.entityInteractionRange();
-            int checked = 0;
-            for (double height : new double[]{0, .75, 1.5}) for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
-                checked++;
-                var point = altar.position().add(x, height, z);
-                var block = BlockPos.containing(point);
-                if (!lair.bounds().contains(block) || !dungeon.isPositionEntityTicking(block)) continue;
-                var box = hunter.player.getBoundingBox().move(point.subtract(hunter.player.position()));
-                if (box.minX < lair.bounds().min().getX() || box.maxX > lair.bounds().max().getX() + 1
-                        || box.minY < lair.bounds().min().getY() || box.maxY > lair.bounds().max().getY() + 1
-                        || box.minZ < lair.bounds().min().getZ() || box.maxZ > lair.bounds().max().getZ() + 1) continue;
-                var eyes = point.add(0, hunter.player.getEyeHeight(), 0);
-                if (altar.getBoundingBox().distanceToSqr(eyes) >= range * range || !dungeon.noCollision(hunter.player, box)) continue;
-                var sight = dungeon.clip(new net.minecraft.world.level.ClipContext(eyes, altar.getEyePosition(),
-                        net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, hunter.player));
-                if (sight.getType() == net.minecraft.world.phys.HitResult.Type.MISS) candidates.add(point);
+        @Override String extendedAltarObservationLabel(){return "HG_AUTHORITY_IN_ROOM_ALTAR_APPROACH";}
+        @Override boolean tick() throws Exception {
+            if (fragmentObservationFailure != null)
+                throw new IllegalStateException("Exact native fragment observation failed", fragmentObservationFailure);
+            if (fragmentDrop != null && !separationConsidered && dungeon.getEntity(fragmentDrop.getUUID()) == fragmentDrop) {
+                observeFragment("first_fixture_drop", null, null);
+                if (fragmentObservationFailure != null)
+                    throw new IllegalStateException("Exact native fragment observation failed", fragmentObservationFailure);
+                separateControlledObserver();
             }
-            helper.assertTrue(checked == 147, "The original in-room altar approach search has a fixed finite bound");
-            var point = candidates.stream().min(java.util.Comparator.comparingDouble(p -> p.distanceToSqr(hunter.player.position()))).orElse(null);
-            if (point == null) return null;
-            extendedAltarApproaches++;
-            if (waitingForAltarGeometry) {
-                waitingForAltarGeometry = false; altarGeometryRecoveries++;
-                if (firstAltarGeometryRecovery < 0) firstAltarGeometryRecovery = home.getGameTime() - startedTick;
-            }
-            if (firstExtendedAltarApproach.isEmpty()) {
-                var facts = new LinkedHashMap<String, Object>();
-                facts.put("altar", altar.getStringUUID()); facts.put("altar_index", altarIndex);
-                facts.put("altar_position", coordinates(altar.position())); facts.put("player_approach", coordinates(point));
-                facts.put("native_interaction_range", range);
-                facts.put("eye_to_hitbox_distance_squared", altar.getBoundingBox().distanceToSqr(point.add(0, hunter.player.getEyeHeight(), 0)));
-                facts.put("inside_original_boss_room", true); facts.put("body_collision_free", true); facts.put("native_eye_ray_clear", true);
-                facts.put("checked_candidates", checked); facts.put("clear_candidates", candidates.size());
-                facts.put("elapsed_ticks", home.getGameTime() - startedTick);
-                firstExtendedAltarApproach = Map.copyOf(facts);
-                LogUtils.getLogger().info("HG_AUTHORITY_IN_ROOM_ALTAR_APPROACH {}", new GsonBuilder().create().toJson(facts));
-            }
-            return point;
+            return super.tick();
         }
         @Override void observe() {
             super.observe();
             fragmentObserver = event -> {
                 if (event.getEntity() != boss || event.getSource().getEntity() != raidBody) return;
+                try {
                 var found = event.getDrops().stream().filter(drop -> drop.getItem().is(ArtifactContent.AUTHORITY_FRAGMENT.get())).toList();
                 helper.assertTrue(found.size() == 1 && fragmentDrop == null, "Only the real native boss drop pipeline issues this fragment once");
                 fragmentDrop = found.getFirst(); originalFragment = fragmentDrop.getItem().copy();
@@ -214,8 +191,37 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
                                 && discovered.source().encounter().equals(encounter.key()) && discovered.source().marker().equals(marker.id())
                                 && discovered.owner().holder().equals(PowerHolder.nativeHunter(finder())) && discovered.owner().family().equals("gravity"),
                         "The fragment receipt binds its real native source, original physical drop and actual NPC owner");
+                observeFragment("actual_native_drop", null, null);
+                } catch (RuntimeException | AssertionError failure) { fragmentObservationFailed(failure); }
             };
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDropsEvent.class, fragmentObserver);
+            fragmentPickupPre = event -> {
+                if (event.getItemEntity() == fragmentDrop)
+                    observeFragment("player_pickup_pre_" + event.canPickup().name(), event.getPlayer(), null);
+            };
+            fragmentPickupPost = event -> {
+                if (event.getItemEntity() == fragmentDrop)
+                    observeFragment("player_pickup_post", event.getPlayer(), event.getOriginalStack());
+            };
+            fragmentLeave = event -> {
+                if (event.getEntity() == fragmentDrop) observeFragment("exact_drop_leave", null, null);
+            };
+            fragmentDamageCheck = event -> {
+                if (event.getEntity() != fragmentDrop) return;
+                try {
+                    var source = event.getSource(); var details = new LinkedHashMap<String,Object>();
+                    details.put("source_class", source.getClass().getName()); details.put("source_object", System.identityHashCode(source));
+                    details.put("source_type", source.typeHolder().unwrapKey().map(key -> key.location().toString()).orElse("unregistered"));
+                    details.put("direct_entity", source.getDirectEntity() == null ? "none" : source.getDirectEntity().getStringUUID());
+                    details.put("owner_entity", source.getEntity() == null ? "none" : source.getEntity().getStringUUID());
+                    details.put("original_invulnerable", event.getOriginalInvulnerability()); details.put("observed_invulnerable", event.isInvulnerable());
+                    observeFragment("native_invulnerability_check_only", null, null, details);
+                } catch (RuntimeException | AssertionError failure) { fragmentObservationFailed(failure); }
+            };
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, ItemEntityPickupEvent.Pre.class, fragmentPickupPre);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, ItemEntityPickupEvent.Post.class, fragmentPickupPost);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityLeaveLevelEvent.class, fragmentLeave);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, EntityInvulnerabilityCheckEvent.class, fragmentDamageCheck);
             pickupTickObserver = event -> {
                 if (stage != 5 || event.getEntity() != raidBody) return;
                 pickupNativeTicks++;
@@ -229,7 +235,7 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
                     net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class, pickupTickObserver);
         }
         @Override boolean afterDrops(long now) throws Exception {
-            if (now-stageTick >= 2400) observeReturn("original_tick_bound");
+            if (now-stageTick >= 2400) { observeReturn("original_tick_bound"); observeFragment("original_tick_bound", null, null); }
             helper.assertTrue(now-stageTick < 2400, "Original fragment pickup and return stay within the bounded native journey: " + status());
             helper.assertTrue(fragmentDrop != null && discovered != null && originalGateUnloaded,
                     "The fragment originates in the witnessed original God encounter even after its remote source gate unloads");
@@ -370,6 +376,145 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
                 LogUtils.getLogger().warn("HG_AUTHORITY_ORIGINAL_RETURN_OBSERVATION_UNAVAILABLE", observationFailure);
             }
         }
+        /** Disclosed player-only positioning. It grants no pickup and never moves the original drop or NPC. */
+        private void separateControlledObserver() throws Exception {
+            long now = home.getGameTime(); if (lastNavigationTick == now) return;
+            separationConsidered = true;
+            var player = hunter.player; var pickupBox = player.getBoundingBox().inflate(1, .5, 1);
+            if (!pickupBox.intersects(fragmentDrop.getBoundingBox()) && player.distanceToSqr(fragmentDrop) >= 9) {
+                observerSeparation = "already_outside_original_pickup_overlap"; observeFragment("observer_separated", null, null); return;
+            }
+            var originalBody = raidBody.position(); var originalBodyMotion = raidBody.getDeltaMovement();
+            var originalDropPosition = fragmentDrop.position(); var originalDropMotion = fragmentDrop.getDeltaMovement();
+            var originalStack = fragmentDrop.getItem().copy(); var from = player.position(); Vec3 selected = null;
+            // At most eight horizontal points and four actual native collision-shape tops.
+            // No load, ticket, terrain edit, hard-coded floor height or synthetic movement result.
+            for (double[] offset : new double[][]{{3,0},{-3,0},{0,3},{0,-3},{2.5,2.5},{2.5,-2.5},{-2.5,2.5},{-2.5,-2.5}}) {
+                double x = fragmentDrop.getX() + offset[0], z = fragmentDrop.getZ() + offset[1];
+                int bx = (int)Math.floor(x), bz = (int)Math.floor(z);
+                var chunk = new net.minecraft.world.level.ChunkPos(bx >> 4, bz >> 4);
+                if (dungeon.getChunkSource().getChunkNow(chunk.x, chunk.z) == null || !dungeon.areEntitiesLoaded(chunk.toLong())) continue;
+                for (int by = (int)Math.floor(from.y) - 2; by <= (int)Math.floor(from.y) + 1; by++) {
+                    var floor = new BlockPos(bx, by, bz); var shape = dungeon.getBlockState(floor).getCollisionShape(dungeon, floor);
+                    if (shape.isEmpty()) continue;
+                    var point = new Vec3(x, by + shape.max(net.minecraft.core.Direction.Axis.Y), z);
+                    var box = player.getBoundingBox().move(point.subtract(from));
+                    if (point.distanceToSqr(from) > 16 || point.distanceToSqr(fragmentDrop.position()) < 9
+                            || !dungeon.isPositionEntityTicking(BlockPos.containing(point))
+                            || !lair.bounds().contains(BlockPos.containing(box.minX, box.minY, box.minZ))
+                            || !lair.bounds().contains(BlockPos.containing(box.maxX - 1e-6, box.maxY - 1e-6, box.maxZ - 1e-6))
+                            || !dungeon.noCollision(player, box)
+                            || box.inflate(1, .5, 1).intersects(fragmentDrop.getBoundingBox())) continue;
+                    var supporting = originalTerrainSupport(box);
+                    if (supporting == null) continue;
+                    if (selected == null || point.distanceToSqr(from) < selected.distanceToSqr(from)) {
+                        selected = point; observerSupportingBlock = supporting;
+                    }
+                }
+            }
+            if (selected == null) {
+                observerSeparation = "no_safe_loaded_supported_position_observation_only";
+                observeFragment("observer_separation_unavailable", null, null); return;
+            }
+            // The existing fixture input performs the actual connection teleport and emitted-packet acknowledgement.
+            super.move(selected);
+            lastNavigationTick = now; navigationSteps++; largestNavigationStep = Math.max(largestNavigationStep, from.distanceTo(selected));
+            helper.assertTrue(player.position().distanceToSqr(selected) < 1e-10
+                            && server.getPlayerList().getPlayer(player.getUUID()) == player && player.connection.isAcceptingMessages()
+                            && !player.getBoundingBox().inflate(1, .5, 1).intersects(fragmentDrop.getBoundingBox())
+                            && originalTerrainSupport(player.getBoundingBox()) != null
+                            && raidBody.position().equals(originalBody) && raidBody.getDeltaMovement().equals(originalBodyMotion)
+                            && fragmentDrop.position().equals(originalDropPosition) && fragmentDrop.getDeltaMovement().equals(originalDropMotion)
+                            && dungeon.getEntity(fragmentDrop.getUUID()) == fragmentDrop && ItemStack.matches(originalStack, fragmentDrop.getItem())
+                            && admittedParty.equals(NativeAegisDiscovery.npcParty(raidBody, instance.id())),
+                    "A bounded original player input separates the observer while preserving the exact native NPC, drop and party");
+            observerSeparation = "actual_player_packet_move_within_four_metres";
+            observeFragment("observer_separated", null, null);
+        }
+
+        private BlockPos originalTerrainSupport(net.minecraft.world.phys.AABB box) {
+            // The same thin foot slab used by native Entity.checkSupportingBlock;
+            // an entity obstruction is never interpreted as supporting terrain.
+            var probe = new net.minecraft.world.phys.AABB(box.minX, box.minY - 1.0e-6, box.minZ, box.maxX, box.minY, box.maxZ);
+            var found = dungeon.findSupportingBlock(hunter.player, probe);
+            if (found.isEmpty()) return null;
+            var block = found.orElseThrow();
+            var shape = dungeon.getBlockState(block).getCollisionShape(dungeon, block,
+                    net.minecraft.world.phys.shapes.CollisionContext.of(hunter.player)).move(block.getX(), block.getY(), block.getZ());
+            return net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(shape, net.minecraft.world.phys.shapes.Shapes.create(probe),
+                    net.minecraft.world.phys.shapes.BooleanOp.AND) ? block : null;
+        }
+
+        private void fragmentObservationFailed(Throwable failure) {
+            if (fragmentObservationFailure == null) fragmentObservationFailure = failure;
+        }
+        /** Read-only exact object observations. Post reports its actual player and inventory, never a guessed receiver. */
+        private void observeFragment(String kind, Player eventPlayer, ItemStack originalPickup) {
+            observeFragment(kind, eventPlayer, originalPickup, Map.of());
+        }
+        private void observeFragment(String kind, Player eventPlayer, ItemStack originalPickup, Map<String,Object> details) {
+            if (fragmentDrop == null || fragmentObservationFailure != null) return;
+            try {
+                int count = fragmentObservationCounts.merge(kind, 1, Integer::sum);
+                if (count > (kind.startsWith("player_pickup_pre_") ? 12 : 3) || fragmentObservations.size() >= 32) {
+                    fragmentObservationTruncated = true; return;
+                }
+                var row = new LinkedHashMap<String,Object>(); row.put("observation", kind);
+                if (!details.isEmpty()) row.put("native_check", details);
+                row.put("native_tick", dungeon.getGameTime()); row.put("player_ticks", hunter.player.tickCount);
+                row.put("stage", stage); row.put("authority_phase", authorityPhase); row.put("observer_separation", observerSeparation);
+                if (observerSupportingBlock != null) row.put("observer_native_supporting_block", List.of(observerSupportingBlock.getX(),
+                        observerSupportingBlock.getY(), observerSupportingBlock.getZ()));
+                row.put("drop", fragmentDrop.getStringUUID()); row.put("drop_object", System.identityHashCode(fragmentDrop));
+                row.put("drop_ticks", fragmentDrop.tickCount); row.put("removed", fragmentDrop.isRemoved());
+                row.put("removal_reason", String.valueOf(fragmentDrop.getRemovalReason()));
+                row.put("live_registry_exact", dungeon.getEntity(fragmentDrop.getUUID()) == fragmentDrop);
+                row.put("live_registry_present", dungeon.getEntity(fragmentDrop.getUUID()) != null);
+                row.put("pickup_delay", fragmentDrop.hasPickUpDelay()); row.put("drop_empty", fragmentDrop.getItem().isEmpty());
+                row.put("drop_position", coordinates(fragmentDrop.position())); row.put("drop_motion", coordinates(fragmentDrop.getDeltaMovement()));
+                row.put("drop_native_nbt", boundedNative(fragmentDrop.saveWithoutId(new CompoundTag()).toString(), 8192));
+                row.put("player_position", coordinates(hunter.player.position()));
+                row.put("player_pickup_overlap", hunter.player.getBoundingBox().inflate(1, .5, 1).intersects(fragmentDrop.getBoundingBox()));
+                row.put("selected_player_fragment_count", hunter.player.getInventory().countItem(ArtifactContent.AUTHORITY_FRAGMENT.get()));
+                row.put("selected_player_fragment_slots", fragmentSlots(hunter.player));
+                row.put("event_player", eventPlayer == null ? "none" : eventPlayer.getStringUUID());
+                row.put("event_player_is_selected", eventPlayer == hunter.player);
+                if (eventPlayer != null && eventPlayer != hunter.player) row.put("event_player_fragment_slots", fragmentSlots(eventPlayer));
+                if (originalPickup != null) row.put("actual_pickup_original_stack", boundedNative(originalPickup.save(server.registryAccess()).toString(), 4096));
+                row.put("current_custody", discovered == null ? "unobserved" : PowerPolicyServer.authorityFragment(server, discovered.identity())
+                        .map(value -> value.custody().name()).orElse("absent"));
+                row.put("npc_lot_present", commerce.lot(fragmentDrop.getUUID()) != null);
+                var stack = Thread.currentThread().getStackTrace();
+                row.put("callback_stack", java.util.Arrays.stream(stack).skip(2).limit(48).map(StackTraceElement::toString).toList());
+                row.put("callback_stack_truncated", stack.length > 50);
+                String encoded = new GsonBuilder().create().toJson(row);
+                if (fragmentObservationBytes + encoded.length() > 240_000) { fragmentObservationTruncated = true; return; }
+                fragmentObservationBytes += encoded.length(); fragmentObservations.add(row);
+                LogUtils.getLogger().info("HG_AUTHORITY_EXACT_FRAGMENT_OBSERVATION {}", encoded);
+                saveFragmentObservations();
+            } catch (java.io.IOException | RuntimeException | AssertionError failure) { fragmentObservationFailed(failure); }
+        }
+        private List<Map<String,Object>> fragmentSlots(Player player) {
+            var rows = new ArrayList<Map<String,Object>>(); var inventory = player.getInventory();
+            for (int slot = 0; slot < inventory.getContainerSize() && rows.size() < 2; slot++) {
+                var stack = inventory.getItem(slot); if (!stack.is(ArtifactContent.AUTHORITY_FRAGMENT.get())) continue;
+                var row = new LinkedHashMap<String,Object>(); row.put("slot", slot); row.put("count", stack.getCount());
+                row.put("native_stack", boundedNative(stack.save(server.registryAccess()).toString(), 4096)); rows.add(row);
+            }
+            return rows;
+        }
+        private static Map<String,Object> boundedNative(String original, int limit) {
+            return Map.of("characters", original.length(), "truncated", original.length() > limit,
+                    "native", original.substring(0, Math.min(limit, original.length())));
+        }
+        private void saveFragmentObservations() throws java.io.IOException {
+            var row = new LinkedHashMap<String,Object>(); row.put("schema", 1); row.put("scope", "exact_native_authority_drop_diagnostics");
+            row.put("receiver_inferred", false); row.put("observer_separation", observerSeparation);
+            row.put("counts", fragmentObservationCounts); row.put("truncated", fragmentObservationTruncated);
+            row.put("first_failure", fragmentObservationFailure == null ? "none" : fragmentObservationFailure.toString());
+            row.put("observations", fragmentObservations);
+            Files.writeString(Path.of("npc-authority-drop-observations.json"), new GsonBuilder().setPrettyPrinting().create().toJson(row) + "\n");
+        }
         @Override String status() {
             return super.status()+" authorityPhase="+authorityPhase+" authorityWait="+lastReturnWait
                     +" authorityPickupObserved="+pickupObserved+" authorityNativeTicks="+pickupNativeTicks
@@ -403,9 +548,19 @@ public final class NativeNpcAuthorityAcquisitionGameTests {
                     EvolutionPolicy.Feature.NPC_PARTIAL_AUTHORITY, enabled);
         }
         @Override public void close() {
+            if (authorityClosed) return; authorityClosed = true;
+            observeFragment("before_original_cleanup", null, null);
+            if (fragmentDrop != null) try { saveFragmentObservations(); }
+            catch (java.io.IOException failure) { fragmentObservationFailed(failure); }
             if (fragmentObserver != null) NeoForge.EVENT_BUS.unregister(fragmentObserver);
             if (pickupTickObserver != null) NeoForge.EVENT_BUS.unregister(pickupTickObserver);
+            if (fragmentPickupPre != null) NeoForge.EVENT_BUS.unregister(fragmentPickupPre);
+            if (fragmentPickupPost != null) NeoForge.EVENT_BUS.unregister(fragmentPickupPost);
+            if (fragmentLeave != null) NeoForge.EVENT_BUS.unregister(fragmentLeave);
+            if (fragmentDamageCheck != null) NeoForge.EVENT_BUS.unregister(fragmentDamageCheck);
             try { super.close(); } finally { setPartial(previousPartial); }
+            if (fragmentObservationFailure != null)
+                throw new IllegalStateException("Exact native fragment observation failed", fragmentObservationFailure);
         }
     }
     private NativeNpcAuthorityAcquisitionGameTests() {}

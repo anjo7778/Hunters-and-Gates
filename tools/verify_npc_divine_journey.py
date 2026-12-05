@@ -1004,6 +1004,8 @@ def verify_transit(row: dict):
         path_tick = path["tick"]
         for key in ("player", "body", "target", "native_target"): point(path[key])
         for coordinate in path["native_target"]: integer(coordinate, -30_000_000, 30_000_000)
+        require(path["native_target"] == [math.floor(coordinate) for coordinate in path["target"]],
+                "An original path targets a different block from the actual requested waypoint")
         require(inside(path["target"], rooms + connections), "A requested route waypoint is outside the original footprint")
         requested = path["chunk_readiness"]
         readiness(requested, path["target"], path_tick, extra=("prefetch", "ticket_count"))

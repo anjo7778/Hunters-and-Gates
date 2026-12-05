@@ -1,0 +1,841 @@
+{
+  "catalogue_sha256": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+  "complete_three_case_acceptance": true,
+  "limits": [
+    "Initial family, level, continued adoption, mentor and funds are disclosed prerequisites, not newly earned acquisition.",
+    "A collision-checked native ring-out input bounds termination; no movement/pathfinding learning is claimed.",
+    "Java object/holder/session identity is an in-process source-bound observation. Serialized NBT establishes values only.",
+    "Actual HP writes authenticate useful outcomes; this reader does not reconstruct every installed damage listener.",
+    "The original file factories reopen ordinary saved owners in one JVM; cross-file crash atomicity and second-JVM recovery are not claimed.",
+    "Only Fire ARCANE practice and its subsequent original lesson consumer are qualified, not research, other disciplines, variants or breakthroughs."
+  ],
+  "native_xml": {
+    "cases": {
+      "EARNED": {
+        "name": "originalreciprocalpaidfirepracticeimproveslaterpaidarcanelessonandreopens",
+        "seconds": 2.867
+      },
+      "OWNER": {
+        "name": "actuallyobservedreplacedownercannotrevivebutfreshnativematchcanlearn",
+        "seconds": 5.535
+      },
+      "PAUSED": {
+        "name": "pausedoriginalpracticeisconsumedwithoutbankingorterminalreplay",
+        "seconds": 6.444
+      }
+    },
+    "sha256": "f70565c3dfb15a4ea1bf6e2442bc48de69520e0373400849b0420920769754e5"
+  },
+  "observations": [
+    {
+      "admissions": [
+        {
+          "arena": {
+            "dimension": "minecraft:overworld",
+            "radius": 8,
+            "x": -4127,
+            "y": -60,
+            "z": -4112
+          },
+          "cycle": 1,
+          "event": "0ecc8b82-9793-473f-bbf6-1ebc8a70c070",
+          "evolution_revision": 12,
+          "first": "aed47876-650e-4c2a-adc1-58d3b6fc1037",
+          "first_body": "ed6382e8-6685-4498-b684-f4ba2b5c2887",
+          "match": "79348fc3-137b-35f5-822b-aa1d16ddd9d1",
+          "observed_tick": 1920,
+          "round": 0,
+          "rules": {
+            "boutTicks": 2400,
+            "cap": "S",
+            "capacity": 8,
+            "country": 0,
+            "division": "OPEN_SUPPRESSED",
+            "format": "INDIVIDUAL",
+            "kind": "TRAINING",
+            "recoveryTicks": 400
+          },
+          "second": "cb28af30-9960-4bff-945c-c1c15960c89a",
+          "second_body": "14023bcf-c14e-4ea1-b633-a401d9b83bc9",
+          "started_tick": 1920
+        }
+      ],
+      "bytes": 23654,
+      "directory": "earned-3374ec1d-c952-468f-aabc-8fa16fdec582",
+      "hunters": [
+        "aed47876-650e-4c2a-adc1-58d3b6fc1037",
+        "cb28af30-9960-4bff-945c-c1c15960c89a"
+      ],
+      "instructor": "04c46d49-1e8c-4bfd-a595-1ad19b4254af",
+      "journey": "EARNED",
+      "lesson": {
+        "actual_awarded_xp": 36,
+        "actual_fractional_xp": 584,
+        "cycle": 1,
+        "original_raw_xp": 34,
+        "previous_efficiency_permille": 1076,
+        "pupil": "aed47876-650e-4c2a-adc1-58d3b6fc1037",
+        "teacher": "04c46d49-1e8c-4bfd-a595-1ad19b4254af",
+        "tick": 2462,
+        "tuition": 45,
+        "without_practice_permille": 1075
+      },
+      "original_files": {
+        "hunter_society.dat": {
+          "bytes": 959276,
+          "sha256": "82a71a4cc4b9c50fbec3a33459c089f9805b4f0a1a74bcdaca30952ad9a54af7"
+        },
+        "huntersgates_tournaments.dat": {
+          "bytes": 796,
+          "sha256": "f60a7fd3737b55d3fcae35143c3b1b27c3e0c378efde7ccbfdf0c68c43f513b8"
+        }
+      },
+      "original_terminal": {
+        "cycle": 1,
+        "event": "0ecc8b82-9793-473f-bbf6-1ebc8a70c070",
+        "match": "79348fc3-137b-35f5-822b-aa1d16ddd9d1",
+        "observed_tick": 2061,
+        "original_match": {
+          "contested": true,
+          "first": "aed47876-650e-4c2a-adc1-58d3b6fc1037",
+          "id": "79348fc3-137b-35f5-822b-aa1d16ddd9d1",
+          "outcome": "RING_OUT",
+          "resolvedTick": 2061,
+          "round": 0,
+          "second": "cb28af30-9960-4bff-945c-c1c15960c89a",
+          "slot": 0,
+          "winner": "cb28af30-9960-4bff-945c-c1c15960c89a"
+        },
+        "resolved_tick": 2061
+      },
+      "owner_invalidity_then_fresh": false,
+      "paid_events": [
+        "0143fe11-8484-4703-b383-2a7a57e41c3e",
+        "a5ab4fe4-1892-46bd-9a9a-619f47c3fff4",
+        "bbf20552-06b4-42fa-ae1e-4caf1d151ce0",
+        "ee375de2-49d8-4001-a0c5-553404522aa3"
+      ],
+      "paused_consumed": false,
+      "proof_sha256": "6437ae92a682ff908d521fddefdcc84546e68f922b341f28be5a27768e067ff4",
+      "terminal_sources": [
+        {
+          "body": "ed6382e8-6685-4498-b684-f4ba2b5c2887",
+          "catalogue_sha256": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+          "completed_tick": 2061,
+          "cycle": 1,
+          "event": "060d6776-d685-3466-8291-5ec0cfd12dea",
+          "evolution_revision": 12,
+          "hunter": "aed47876-650e-4c2a-adc1-58d3b6fc1037",
+          "match": "79348fc3-137b-35f5-822b-aa1d16ddd9d1",
+          "opponent": "cb28af30-9960-4bff-945c-c1c15960c89a",
+          "opponent_body": "14023bcf-c14e-4ea1-b633-a401d9b83bc9",
+          "opponent_session": "eb67684e-c9ce-4916-9dce-4206cc0135e0",
+          "opponent_uses": [
+            {
+              "ability": "fire_1",
+              "cast": "ee375de2-49d8-4001-a0c5-553404522aa3",
+              "fatigue": 19,
+              "health_after": 84.17842864990234,
+              "health_before": 89.69842529296875,
+              "hit_tick": 1928,
+              "paid_tick": 1921,
+              "power_revision": 6
+            },
+            {
+              "ability": "fire_2",
+              "cast": "bbf20552-06b4-42fa-ae1e-4caf1d151ce0",
+              "fatigue": 19,
+              "health_after": 82.83442687988281,
+              "health_before": 84.17842864990234,
+              "hit_tick": 2060,
+              "paid_tick": 2027,
+              "power_revision": 6
+            }
+          ],
+          "outcome": "RING_OUT",
+          "session": "13ad541a-4014-4e83-857e-47a476c7c0a2",
+          "started_tick": 1920,
+          "tournament": "0ecc8b82-9793-473f-bbf6-1ebc8a70c070",
+          "uses": [
+            {
+              "ability": "fire_1",
+              "cast": "0143fe11-8484-4703-b383-2a7a57e41c3e",
+              "fatigue": 19,
+              "health_after": 87.62842559814453,
+              "health_before": 93.14842224121094,
+              "hit_tick": 1928,
+              "paid_tick": 1921,
+              "power_revision": 6
+            },
+            {
+              "ability": "fire_2",
+              "cast": "a5ab4fe4-1892-46bd-9a9a-619f47c3fff4",
+              "fatigue": 19,
+              "health_after": 85.94842529296875,
+              "health_before": 87.62842559814453,
+              "hit_tick": 2040,
+              "paid_tick": 2027,
+              "power_revision": 6
+            }
+          ],
+          "winner": "cb28af30-9960-4bff-945c-c1c15960c89a"
+        },
+        {
+          "body": "14023bcf-c14e-4ea1-b633-a401d9b83bc9",
+          "catalogue_sha256": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+          "completed_tick": 2061,
+          "cycle": 1,
+          "event": "51bd11d8-9ad6-3644-8f19-4ca8bb3e71d1",
+          "evolution_revision": 12,
+          "hunter": "cb28af30-9960-4bff-945c-c1c15960c89a",
+          "match": "79348fc3-137b-35f5-822b-aa1d16ddd9d1",
+          "opponent": "aed47876-650e-4c2a-adc1-58d3b6fc1037",
+          "opponent_body": "ed6382e8-6685-4498-b684-f4ba2b5c2887",
+          "opponent_session": "13ad541a-4014-4e83-857e-47a476c7c0a2",
+          "opponent_uses": [
+            {
+              "ability": "fire_1",
+              "cast": "0143fe11-8484-4703-b383-2a7a57e41c3e",
+              "fatigue": 19,
+              "health_after": 87.62842559814453,
+              "health_before": 93.14842224121094,
+              "hit_tick": 1928,
+              "paid_tick": 1921,
+              "power_revision": 6
+            },
+            {
+              "ability": "fire_2",
+              "cast": "a5ab4fe4-1892-46bd-9a9a-619f47c3fff4",
+              "fatigue": 19,
+              "health_after": 85.94842529296875,
+              "health_before": 87.62842559814453,
+              "hit_tick": 2040,
+              "paid_tick": 2027,
+              "power_revision": 6
+            }
+          ],
+          "outcome": "RING_OUT",
+          "session": "eb67684e-c9ce-4916-9dce-4206cc0135e0",
+          "started_tick": 1920,
+          "tournament": "0ecc8b82-9793-473f-bbf6-1ebc8a70c070",
+          "uses": [
+            {
+              "ability": "fire_1",
+              "cast": "ee375de2-49d8-4001-a0c5-553404522aa3",
+              "fatigue": 19,
+              "health_after": 84.17842864990234,
+              "health_before": 89.69842529296875,
+              "hit_tick": 1928,
+              "paid_tick": 1921,
+              "power_revision": 6
+            },
+            {
+              "ability": "fire_2",
+              "cast": "bbf20552-06b4-42fa-ae1e-4caf1d151ce0",
+              "fatigue": 19,
+              "health_after": 82.83442687988281,
+              "health_before": 84.17842864990234,
+              "hit_tick": 2060,
+              "paid_tick": 2027,
+              "power_revision": 6
+            }
+          ],
+          "winner": "cb28af30-9960-4bff-945c-c1c15960c89a"
+        }
+      ],
+      "useful_paid_hp_writes": [
+        {
+          "ability": "fire_1",
+          "actual_hp_loss": 5.519996643066406,
+          "cast": "0143fe11-8484-4703-b383-2a7a57e41c3e",
+          "tick": 1928
+        },
+        {
+          "ability": "fire_2",
+          "actual_hp_loss": 1.6800003051757812,
+          "cast": "a5ab4fe4-1892-46bd-9a9a-619f47c3fff4",
+          "tick": 2040
+        },
+        {
+          "ability": "fire_1",
+          "actual_hp_loss": 5.519996643066406,
+          "cast": "ee375de2-49d8-4001-a0c5-553404522aa3",
+          "tick": 1928
+        },
+        {
+          "ability": "fire_2",
+          "actual_hp_loss": 1.3440017700195312,
+          "cast": "bbf20552-06b4-42fa-ae1e-4caf1d151ce0",
+          "tick": 2060
+        }
+      ]
+    },
+    {
+      "admissions": [
+        {
+          "arena": {
+            "dimension": "minecraft:overworld",
+            "radius": 8,
+            "x": -4127,
+            "y": -60,
+            "z": -4112
+          },
+          "cycle": 1,
+          "event": "482894b9-12dd-4c8d-8aa6-e4558517e43d",
+          "evolution_revision": 8,
+          "first": "c8e59752-dfad-43ec-b36e-77c91d6db300",
+          "first_body": "efdb2630-3554-4208-a706-0e32de0a4b86",
+          "match": "b05603fc-ac11-3e32-8596-0b213f8ae6b5",
+          "observed_tick": 940,
+          "round": 0,
+          "rules": {
+            "boutTicks": 2400,
+            "cap": "S",
+            "capacity": 8,
+            "country": 0,
+            "division": "OPEN_SUPPRESSED",
+            "format": "INDIVIDUAL",
+            "kind": "TRAINING",
+            "recoveryTicks": 400
+          },
+          "second": "c859c239-db63-49e6-85f3-38ced793b04a",
+          "second_body": "a2d2124b-0bbf-410b-8d23-55ad51674f99",
+          "started_tick": 940
+        },
+        {
+          "arena": {
+            "dimension": "minecraft:overworld",
+            "radius": 8,
+            "x": -4127,
+            "y": -60,
+            "z": -4112
+          },
+          "cycle": 1,
+          "event": "21c475d5-b847-4b0c-88af-f86d9f7b8b93",
+          "evolution_revision": 8,
+          "first": "c8e59752-dfad-43ec-b36e-77c91d6db300",
+          "first_body": "efdb2630-3554-4208-a706-0e32de0a4b86",
+          "match": "5f663d8b-bcf5-36cd-9d14-a3be166326ea",
+          "observed_tick": 1220,
+          "round": 1,
+          "rules": {
+            "boutTicks": 2400,
+            "cap": "S",
+            "capacity": 8,
+            "country": 0,
+            "division": "OPEN_SUPPRESSED",
+            "format": "INDIVIDUAL",
+            "kind": "TRAINING",
+            "recoveryTicks": 400
+          },
+          "second": "c859c239-db63-49e6-85f3-38ced793b04a",
+          "second_body": "a2d2124b-0bbf-410b-8d23-55ad51674f99",
+          "started_tick": 1220
+        }
+      ],
+      "bytes": 27754,
+      "directory": "owner-96d5d7ed-e3d9-4b51-9d85-b3defcbd47cd",
+      "hunters": [
+        "c8e59752-dfad-43ec-b36e-77c91d6db300",
+        "c859c239-db63-49e6-85f3-38ced793b04a"
+      ],
+      "instructor": "8ea47ff5-caf6-4b51-8169-4efeba9a08fb",
+      "journey": "OWNER",
+      "lesson": null,
+      "original_files": {
+        "hunter_society.dat": {
+          "bytes": 959209,
+          "sha256": "0a03f4b3d43be00dc2119b3be8960054591fb4a271b9fca698035c988f22aa54"
+        },
+        "huntersgates_tournaments.dat": {
+          "bytes": 924,
+          "sha256": "8a7b6e8e682a72ec8540dcc917a7cff28d8f48e2fca10418203cb27be05371c2"
+        }
+      },
+      "original_terminal": {
+        "cycle": 1,
+        "event": "21c475d5-b847-4b0c-88af-f86d9f7b8b93",
+        "match": "5f663d8b-bcf5-36cd-9d14-a3be166326ea",
+        "observed_tick": 1436,
+        "original_match": {
+          "contested": true,
+          "first": "c8e59752-dfad-43ec-b36e-77c91d6db300",
+          "id": "5f663d8b-bcf5-36cd-9d14-a3be166326ea",
+          "outcome": "RING_OUT",
+          "resolvedTick": 1436,
+          "round": 0,
+          "second": "c859c239-db63-49e6-85f3-38ced793b04a",
+          "slot": 0,
+          "winner": "c859c239-db63-49e6-85f3-38ced793b04a"
+        },
+        "resolved_tick": 1436
+      },
+      "owner_invalidity_then_fresh": true,
+      "paid_events": [
+        "183f1990-db09-4591-9c28-a866d2c8c0b0",
+        "44db7aa1-cc61-4621-b217-691d9ea4a1d9",
+        "48205497-608c-4ac7-b131-606e54993ad8",
+        "6871d359-bf50-4bb5-bebd-0802d9bef519",
+        "809fb031-c400-4cd4-a476-cf480782f13a",
+        "a5755003-6797-4999-b612-e9813bf44617",
+        "e4c0b709-c286-4b71-a18a-08f8fdefeab3",
+        "f239093d-c83e-4b0c-9cf1-1dfc1a9cb38f"
+      ],
+      "paused_consumed": false,
+      "proof_sha256": "2ad4b469bd5041a5242d9518dbf4b9463a9341f09ef626c8e59f8a1cd0939c9c",
+      "terminal_sources": [
+        {
+          "body": "efdb2630-3554-4208-a706-0e32de0a4b86",
+          "catalogue_sha256": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+          "completed_tick": 1436,
+          "cycle": 1,
+          "event": "4b15b44c-04aa-329b-b5c1-eb879f7bb781",
+          "evolution_revision": 8,
+          "hunter": "c8e59752-dfad-43ec-b36e-77c91d6db300",
+          "match": "5f663d8b-bcf5-36cd-9d14-a3be166326ea",
+          "opponent": "c859c239-db63-49e6-85f3-38ced793b04a",
+          "opponent_body": "a2d2124b-0bbf-410b-8d23-55ad51674f99",
+          "opponent_session": "197872f8-0235-46a2-945d-a7c173a84c16",
+          "opponent_uses": [
+            {
+              "ability": "fire_1",
+              "cast": "e4c0b709-c286-4b71-a18a-08f8fdefeab3",
+              "fatigue": 19,
+              "health_after": 78.55442810058594,
+              "health_before": 84.07442474365234,
+              "hit_tick": 1436,
+              "paid_tick": 1433,
+              "power_revision": 4
+            },
+            {
+              "ability": "fire_2",
+              "cast": "a5755003-6797-4999-b612-e9813bf44617",
+              "fatigue": 19,
+              "health_after": 87.09842681884766,
+              "health_before": 88.77842712402344,
+              "hit_tick": 1360,
+              "paid_tick": 1327,
+              "power_revision": 4
+            }
+          ],
+          "outcome": "RING_OUT",
+          "session": "c7e48647-d8ad-435b-984f-9ffe50a6033f",
+          "started_tick": 1220,
+          "tournament": "21c475d5-b847-4b0c-88af-f86d9f7b8b93",
+          "uses": [
+            {
+              "ability": "fire_1",
+              "cast": "f239093d-c83e-4b0c-9cf1-1dfc1a9cb38f",
+              "fatigue": 19,
+              "health_after": 90.1604232788086,
+              "health_before": 95.680419921875,
+              "hit_tick": 1436,
+              "paid_tick": 1433,
+              "power_revision": 4
+            },
+            {
+              "ability": "fire_2",
+              "cast": "44db7aa1-cc61-4621-b217-691d9ea4a1d9",
+              "fatigue": 19,
+              "health_after": 98.70442199707031,
+              "health_before": 100.04842376708984,
+              "hit_tick": 1360,
+              "paid_tick": 1327,
+              "power_revision": 4
+            }
+          ],
+          "winner": "c859c239-db63-49e6-85f3-38ced793b04a"
+        },
+        {
+          "body": "a2d2124b-0bbf-410b-8d23-55ad51674f99",
+          "catalogue_sha256": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+          "completed_tick": 1436,
+          "cycle": 1,
+          "event": "bdfd9c96-8c6f-3298-b54c-9ccf6576a5d7",
+          "evolution_revision": 8,
+          "hunter": "c859c239-db63-49e6-85f3-38ced793b04a",
+          "match": "5f663d8b-bcf5-36cd-9d14-a3be166326ea",
+          "opponent": "c8e59752-dfad-43ec-b36e-77c91d6db300",
+          "opponent_body": "efdb2630-3554-4208-a706-0e32de0a4b86",
+          "opponent_session": "c7e48647-d8ad-435b-984f-9ffe50a6033f",
+          "opponent_uses": [
+            {
+              "ability": "fire_1",
+              "cast": "f239093d-c83e-4b0c-9cf1-1dfc1a9cb38f",
+              "fatigue": 19,
+              "health_after": 90.1604232788086,
+              "health_before": 95.680419921875,
+              "hit_tick": 1436,
+              "paid_tick": 1433,
+              "power_revision": 4
+            },
+            {
+              "ability": "fire_2",
+              "cast": "44db7aa1-cc61-4621-b217-691d9ea4a1d9",
+              "fatigue": 19,
+              "health_after": 98.70442199707031,
+              "health_before": 100.04842376708984,
+              "hit_tick": 1360,
+              "paid_tick": 1327,
+              "power_revision": 4
+            }
+          ],
+          "outcome": "RING_OUT",
+          "session": "197872f8-0235-46a2-945d-a7c173a84c16",
+          "started_tick": 1220,
+          "tournament": "21c475d5-b847-4b0c-88af-f86d9f7b8b93",
+          "uses": [
+            {
+              "ability": "fire_1",
+              "cast": "e4c0b709-c286-4b71-a18a-08f8fdefeab3",
+              "fatigue": 19,
+              "health_after": 78.55442810058594,
+              "health_before": 84.07442474365234,
+              "hit_tick": 1436,
+              "paid_tick": 1433,
+              "power_revision": 4
+            },
+            {
+              "ability": "fire_2",
+              "cast": "a5755003-6797-4999-b612-e9813bf44617",
+              "fatigue": 19,
+              "health_after": 87.09842681884766,
+              "health_before": 88.77842712402344,
+              "hit_tick": 1360,
+              "paid_tick": 1327,
+              "power_revision": 4
+            }
+          ],
+          "winner": "c859c239-db63-49e6-85f3-38ced793b04a"
+        }
+      ],
+      "useful_paid_hp_writes": [
+        {
+          "ability": "fire_1",
+          "actual_hp_loss": 5.519996643066406,
+          "cast": "f239093d-c83e-4b0c-9cf1-1dfc1a9cb38f",
+          "tick": 1436
+        },
+        {
+          "ability": "fire_2",
+          "actual_hp_loss": 1.3440017700195312,
+          "cast": "44db7aa1-cc61-4621-b217-691d9ea4a1d9",
+          "tick": 1360
+        },
+        {
+          "ability": "fire_1",
+          "actual_hp_loss": 5.519996643066406,
+          "cast": "e4c0b709-c286-4b71-a18a-08f8fdefeab3",
+          "tick": 1436
+        },
+        {
+          "ability": "fire_2",
+          "actual_hp_loss": 1.6800003051757812,
+          "cast": "a5755003-6797-4999-b612-e9813bf44617",
+          "tick": 1360
+        }
+      ]
+    },
+    {
+      "admissions": [
+        {
+          "arena": {
+            "dimension": "minecraft:overworld",
+            "radius": 8,
+            "x": -4127,
+            "y": -60,
+            "z": -4112
+          },
+          "cycle": 1,
+          "event": "c0044db4-c4f1-48de-ad21-7296050e3ad7",
+          "evolution_revision": 2,
+          "first": "fc6086cb-6608-4b0a-aaca-3aba28890745",
+          "first_body": "67a40726-a658-474e-9001-cb1bbe1334c8",
+          "match": "c9473aa3-6c36-3e96-8615-a5d68719f18f",
+          "observed_tick": 120,
+          "round": 0,
+          "rules": {
+            "boutTicks": 2400,
+            "cap": "S",
+            "capacity": 8,
+            "country": 0,
+            "division": "OPEN_SUPPRESSED",
+            "format": "INDIVIDUAL",
+            "kind": "TRAINING",
+            "recoveryTicks": 400
+          },
+          "second": "62229ebd-113c-45a9-a344-7fdd579a4277",
+          "second_body": "e3a94f34-a4b4-4722-81c6-c4ce7f9d0af6",
+          "started_tick": 120
+        }
+      ],
+      "bytes": 26351,
+      "directory": "paused-623cbb96-57eb-46e7-a68e-02d12fb6423b",
+      "hunters": [
+        "62229ebd-113c-45a9-a344-7fdd579a4277",
+        "fc6086cb-6608-4b0a-aaca-3aba28890745"
+      ],
+      "instructor": "8d07d480-84ab-4491-aa21-b32f1f45892e",
+      "journey": "PAUSED",
+      "lesson": null,
+      "original_files": {
+        "hunter_society.dat": {
+          "bytes": 845583,
+          "sha256": "2cb59aaab51788807cb9dab1bf22862dcbae71203f8747202657a918ee6c0ae6"
+        },
+        "huntersgates_tournaments.dat": {
+          "bytes": 787,
+          "sha256": "bc663147a69c8e6ea63b1fb44805b48cc787274ceca774af1cf7d855e6200487"
+        }
+      },
+      "original_terminal": {
+        "cycle": 1,
+        "event": "c0044db4-c4f1-48de-ad21-7296050e3ad7",
+        "match": "c9473aa3-6c36-3e96-8615-a5d68719f18f",
+        "observed_tick": 441,
+        "original_match": {
+          "contested": true,
+          "first": "fc6086cb-6608-4b0a-aaca-3aba28890745",
+          "id": "c9473aa3-6c36-3e96-8615-a5d68719f18f",
+          "outcome": "RING_OUT",
+          "resolvedTick": 441,
+          "round": 0,
+          "second": "62229ebd-113c-45a9-a344-7fdd579a4277",
+          "slot": 0,
+          "winner": "fc6086cb-6608-4b0a-aaca-3aba28890745"
+        },
+        "resolved_tick": 441
+      },
+      "owner_invalidity_then_fresh": false,
+      "paid_events": [
+        "5553f35d-e1f7-4ffb-a7bb-d08856c4fc1c",
+        "5da37222-7ccb-4582-ae2d-db1f10c8eaff",
+        "7c8ea34e-c80e-4517-8e3e-0ad9b618eb31",
+        "8f3e2162-fed4-445a-a4b3-f1282dabed79",
+        "df5448b3-e12e-43aa-85d6-c2749539b7a2",
+        "f35a96d2-3e8a-4793-93a8-f71cbb185be2",
+        "fab86cf3-9e49-497d-85ee-509b891ee998"
+      ],
+      "paused_consumed": true,
+      "proof_sha256": "2d3dd3e2788514118518137b45ad0cc8a5b592a8f46d1d13013a624255c1a0a8",
+      "terminal_sources": [
+        {
+          "body": "e3a94f34-a4b4-4722-81c6-c4ce7f9d0af6",
+          "catalogue_sha256": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+          "completed_tick": 441,
+          "cycle": 1,
+          "event": "e2d546d2-a23b-3bec-8210-d7074d161d3f",
+          "evolution_revision": 2,
+          "hunter": "62229ebd-113c-45a9-a344-7fdd579a4277",
+          "match": "c9473aa3-6c36-3e96-8615-a5d68719f18f",
+          "opponent": "fc6086cb-6608-4b0a-aaca-3aba28890745",
+          "opponent_body": "67a40726-a658-474e-9001-cb1bbe1334c8",
+          "opponent_session": "49c7ff73-986a-4a13-8024-89273b4f2c79",
+          "opponent_uses": [
+            {
+              "ability": "fire_1",
+              "cast": "fab86cf3-9e49-497d-85ee-509b891ee998",
+              "fatigue": 19,
+              "health_after": 78.2391357421875,
+              "health_before": 83.7591323852539,
+              "hit_tick": 440,
+              "paid_tick": 439,
+              "power_revision": 2
+            },
+            {
+              "ability": "fire_2",
+              "cast": "df5448b3-e12e-43aa-85d6-c2749539b7a2",
+              "fatigue": 19,
+              "health_after": 88.12713623046875,
+              "health_before": 89.47113800048828,
+              "hit_tick": 260,
+              "paid_tick": 227,
+              "power_revision": 2
+            }
+          ],
+          "outcome": "RING_OUT",
+          "session": "743861a2-1cc2-4832-b5b4-c2b74ffa4bad",
+          "started_tick": 120,
+          "tournament": "c0044db4-c4f1-48de-ad21-7296050e3ad7",
+          "uses": [
+            {
+              "ability": "fire_1",
+              "cast": "5da37222-7ccb-4582-ae2d-db1f10c8eaff",
+              "fatigue": 19,
+              "health_after": 90.1604232788086,
+              "health_before": 95.680419921875,
+              "hit_tick": 337,
+              "paid_tick": 333,
+              "power_revision": 2
+            },
+            {
+              "ability": "fire_2",
+              "cast": "5553f35d-e1f7-4ffb-a7bb-d08856c4fc1c",
+              "fatigue": 19,
+              "health_after": 98.70442199707031,
+              "health_before": 100.04842376708984,
+              "hit_tick": 260,
+              "paid_tick": 227,
+              "power_revision": 2
+            }
+          ],
+          "winner": "fc6086cb-6608-4b0a-aaca-3aba28890745"
+        },
+        {
+          "body": "67a40726-a658-474e-9001-cb1bbe1334c8",
+          "catalogue_sha256": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+          "completed_tick": 441,
+          "cycle": 1,
+          "event": "e7b7ef3e-68b7-3f1b-ae67-c8fcd26d3201",
+          "evolution_revision": 2,
+          "hunter": "fc6086cb-6608-4b0a-aaca-3aba28890745",
+          "match": "c9473aa3-6c36-3e96-8615-a5d68719f18f",
+          "opponent": "62229ebd-113c-45a9-a344-7fdd579a4277",
+          "opponent_body": "e3a94f34-a4b4-4722-81c6-c4ce7f9d0af6",
+          "opponent_session": "743861a2-1cc2-4832-b5b4-c2b74ffa4bad",
+          "opponent_uses": [
+            {
+              "ability": "fire_1",
+              "cast": "5da37222-7ccb-4582-ae2d-db1f10c8eaff",
+              "fatigue": 19,
+              "health_after": 90.1604232788086,
+              "health_before": 95.680419921875,
+              "hit_tick": 337,
+              "paid_tick": 333,
+              "power_revision": 2
+            },
+            {
+              "ability": "fire_2",
+              "cast": "5553f35d-e1f7-4ffb-a7bb-d08856c4fc1c",
+              "fatigue": 19,
+              "health_after": 98.70442199707031,
+              "health_before": 100.04842376708984,
+              "hit_tick": 260,
+              "paid_tick": 227,
+              "power_revision": 2
+            }
+          ],
+          "outcome": "RING_OUT",
+          "session": "49c7ff73-986a-4a13-8024-89273b4f2c79",
+          "started_tick": 120,
+          "tournament": "c0044db4-c4f1-48de-ad21-7296050e3ad7",
+          "uses": [
+            {
+              "ability": "fire_1",
+              "cast": "fab86cf3-9e49-497d-85ee-509b891ee998",
+              "fatigue": 19,
+              "health_after": 78.2391357421875,
+              "health_before": 83.7591323852539,
+              "hit_tick": 440,
+              "paid_tick": 439,
+              "power_revision": 2
+            },
+            {
+              "ability": "fire_2",
+              "cast": "df5448b3-e12e-43aa-85d6-c2749539b7a2",
+              "fatigue": 19,
+              "health_after": 88.12713623046875,
+              "health_before": 89.47113800048828,
+              "hit_tick": 260,
+              "paid_tick": 227,
+              "power_revision": 2
+            }
+          ],
+          "winner": "fc6086cb-6608-4b0a-aaca-3aba28890745"
+        }
+      ],
+      "useful_paid_hp_writes": [
+        {
+          "ability": "fire_1",
+          "actual_hp_loss": 5.519996643066406,
+          "cast": "5da37222-7ccb-4582-ae2d-db1f10c8eaff",
+          "tick": 337
+        },
+        {
+          "ability": "fire_2",
+          "actual_hp_loss": 1.3440017700195312,
+          "cast": "5553f35d-e1f7-4ffb-a7bb-d08856c4fc1c",
+          "tick": 260
+        },
+        {
+          "ability": "fire_1",
+          "actual_hp_loss": 5.519996643066406,
+          "cast": "fab86cf3-9e49-497d-85ee-509b891ee998",
+          "tick": 440
+        },
+        {
+          "ability": "fire_2",
+          "actual_hp_loss": 1.3440017700195312,
+          "cast": "df5448b3-e12e-43aa-85d6-c2749539b7a2",
+          "tick": 260
+        }
+      ]
+    }
+  ],
+  "reader_sha256": "4ef7e547503405ecec0a3661a6c11f3425c4dec40173607f866fa858173c22f5",
+  "result": "PASS",
+  "schema": 1,
+  "source": {
+    "all_current_inputs_unchanged": true,
+    "compiled_inputs": 3900,
+    "head": "769e2816abcefd108dc9537444a6a5aa592491cc",
+    "manifest_sha256": "785b3a923c308bf8076fb144cc3b7dc6c2bba93c651e253af8dc12b73bb89e91",
+    "mode": "working_tree_diagnostic",
+    "native_jar_inventory_count": 15,
+    "pinned_native_provider_sha256": {
+      "addon/.runtime-libs/SLHS-1.0.11.jar": "f8613dc549bcf4f4f510ad1b6c824d23246eea3fb9c52d4736a79c1516978cdd",
+      "addon/.runtime-libs/SLR1.3.3.jar": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+    },
+    "processed_resources": 1569,
+    "required_original_sources": {
+      "addon/build.gradle": "c92bc8b7c9ee96f6c2c6829f5ce20e7ea3ce00c295626515aee681a4a0d6f4fd",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyLifeGameTests.java": "51622cf822874d3289bf61d5a7fbff1ade3e5c93fb7c8981131dd22510c9d23a",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietySparringGameTests.java": "38dfd8f586a26ad260385955957526dd3b690550368c16cf1295073ae145b8ee",
+      "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyTournamentGameTests.java": "05507ff99202fdba26bf4770fbb64a13e2e8a011241fa970b7f052c5d62ac3e1",
+      "addon/src/gameTest/java/com/huntersandgates/test/PvpBatchFixture.java": "adbb5e82c985f8c0288d7318efedfaf00568196dd9513c90da6ef58e6c66894e",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSparringBoutObservationMixin.java": "66760aaccb428ee707b399e5826cf0180405c41c13b18fd6586438484ca30ef2",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSparringCastObservationMixin.java": "a103dfceedcc9122aaf3dc4f1a9d5da8c3074e3b9866cec75760ca45a14ecdc3",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSparringHealthObservationMixin.java": "564454789b5e6a42846fe000a43cdf504b895f1ea9d48d89feb52034f807d225",
+      "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeSparringHitObservationMixin.java": "b8e1014749b9362b7a8810c7337b1fef93f205edf4fa1d844a155e50fac4f1c2",
+      "addon/src/gameTest/resources/META-INF/neoforge.mods.toml": "c48313ccdb85b6f386e8509c228dde99bbfa038741ceb04af15bdc230ad3a40b",
+      "addon/src/gameTest/resources/huntersgates.game_test.sparring.mixins.json": "d22c31f0bfbc0e6cd3f34a47d04cb8a6a9bbd6e9810b1a526e8a059707a13c5a",
+      "addon/src/main/java/com/huntersandgates/platform/PowerCatalog.java": "33e06d70d833ae6584e21edf64db656a507b6580201e2cb5f4f9918ad8a5923b",
+      "addon/src/main/java/com/huntersandgates/platform/PowerEngine.java": "1ca3deeb9196a743a4ebace8f8b03b1a628344621c23c0f6d69b28f78dde0c17",
+      "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java": "1faf48802ef6879e868cb629473ff0bdd46f1da76a7d94186db9d25bd98b782b",
+      "addon/src/main/java/com/huntersandgates/society/NativeDisciplineCodec.java": "1ae3f2ca675e8de0a898dc3895d30765ce883c24d21399c4d399d0bda8eeb1fb",
+      "addon/src/main/java/com/huntersandgates/society/NativeDisciplineTalents.java": "3c48d143da70660063f1b8621635485e05f6f57c8e543a886bf9e397bb41d998",
+      "addon/src/main/java/com/huntersandgates/society/NativeEvolutionState.java": "ba5a32f77723b846b47295ca9de3e23aed6ffd28d9a6466717a8d497bff73618",
+      "addon/src/main/java/com/huntersandgates/society/NativeGrowthCodec.java": "6c44ee6e2d66ec4bd3a845abb641a5af6df98f55049a1e4211b73b9de028cd75",
+      "addon/src/main/java/com/huntersandgates/society/NativeGrowthState.java": "5879c2041b72d3e91f628fc141b989fe0e4f94602aa346c81b46047547f60564",
+      "addon/src/main/java/com/huntersandgates/society/NativePaidLessonReceipt.java": "de4533148be103986483e5aff3ec9e7b2f6c1530ff6128e4c1bfd414f9bc912c",
+      "addon/src/main/java/com/huntersandgates/society/NativePowerCodec.java": "89d8f41036ea22a21658b85d92356c600ead9ce4df966d934888556eeb90d2e7",
+      "addon/src/main/java/com/huntersandgates/society/NativePowerState.java": "4d049e834ae5a02dc0bb738dd6e8df6aee9865f4007aa7dd8cedab2e413f4e6b",
+      "addon/src/main/java/com/huntersandgates/society/NativeSocietyGrowthBridge.java": "4306a5aaa3cbca067bdac68bc8517db78c54d66664281eacb8e80fc589e93cb7",
+      "addon/src/main/java/com/huntersandgates/society/NativeSocietyPowerBridge.java": "21e0c121cb001cf98c0b3bc76330135e130271678947cb1a353f05e83988c1e9",
+      "addon/src/main/java/com/huntersandgates/society/NativeSparringCodec.java": "5d9ecad18890cd4be180cf3e9af17ff4b46f4d631fe3f9e32266bb9e2f12645d",
+      "addon/src/main/java/com/huntersandgates/society/NativeSparringReceipt.java": "b2ce3de755870728147c7b69df9d387a74b8c196e6c9d86ebf31b9487fe195c8",
+      "addon/src/main/java/com/huntersandgates/society/NpcGrowthLedger.java": "8e210908eaf1500bc72329bebff71fefc7c7ca1cf005dfda19d6ff403fff90bb",
+      "addon/src/main/java/com/huntersandgates/society/NpcGrowthProfile.java": "095f7639eb3d70949abb99890832fad39c3ba34933a467428aeb4b5670c97448",
+      "addon/src/main/java/com/huntersandgates/society/SocietyServicesStorage.java": "3b6e6a84f914d6797d41bb28a39948b9fefc8003e5b90d80b32dd97ec088299b",
+      "addon/src/main/java/com/huntersandgates/society/life/LifeService.java": "82b9e9339954f4cc42cec18f1955ca63c789db73a86d9b5fb3d1677583e025c6",
+      "addon/src/main/java/com/huntersandgates/society/life/NativeLessonEvidence.java": "ab48eebfffa7421f21c67e4144e00f9415c17bd7e67350724a2d09094cb6ccf7",
+      "addon/src/main/java/com/huntersandgates/society/mixin/NativeSparringDamageMixin.java": "a8f12be262f345c562e5f12606dbed0241c378fc828da559a5adf1235cb0b186",
+      "addon/src/main/java/com/huntersandgates/society/mixin/NativeSparringHitMixin.java": "cca6005bf3eb57093602c7217d41d4c96a73e0dd4d8867a0d70c7febdaa68a62",
+      "addon/src/main/java/com/huntersandgates/tournament/NativeSparringEvidence.java": "8ec0e90a4dfc0c0619a29fa8b228aefc5e6e85f52b7a81793dd3182f1f434832",
+      "addon/src/main/java/com/huntersandgates/tournament/TournamentArena.java": "2f58e8ebcc8ea49bdf4289a5e869d7462e2f145946fca7aa64e989547f73bdfa",
+      "addon/src/main/java/com/huntersandgates/tournament/TournamentCodec.java": "6b0547d8d93f18976c29b8233866d1e92a8ea694716d76836ab98aba387a628b",
+      "addon/src/main/java/com/huntersandgates/tournament/TournamentSavedData.java": "84defe8d5d67da3c9f4c001e23160da138f4b636be404bcf910a63404f85c4c3",
+      "addon/src/main/java/com/huntersandgates/tournament/TournamentService.java": "c2d40a346b47fd96ace29034a1f3b4450f2f410d50a19baab4988540dbaa5dce",
+      "addon/src/main/java/com/huntersandgates/tournament/TournamentSocietyBridge.java": "dfdd038ccfb33d68d8474a672451f8da8dada0afb85f2b95ad1226bcb75fed9b",
+      "addon/src/main/java/com/huntersandgates/tournament/TournamentState.java": "5b43ef4c477560cafc168b4ad7b83ca333c5ffb1c196df5948555b93feeb961b",
+      "addon/src/main/resources/data/huntersgates/powers/catalog.json": "c860891f4dfb70836b0b6a27ee3a559f2cf23495ae45c2ded3cd4bf343872cf0",
+      "addon/src/main/resources/huntersgates.society.mixins.json": "1e7188df9af796c6b94fd21bc4528eccacb981fff854bd0c25ed7f089111b356",
+      "tests/test_native_sparring_evidence.py": "0a917d84a11def768f07be36203cabbd83c28574b539a68acbff4504397d569e",
+      "tools/capture_infinite_evolution_checkpoint.py": "6809538a38dbb32d70b4fdfd63ddfa0acf5887517f3694f7ce62326f9d202170",
+      "tools/verify_native_mana_integrity.py": "87a6c64680fd79d6ba50ee19d636dc653cc16ed6e6ab1265c30d4c0fb152afc6",
+      "tools/verify_native_sparring.py": "4ef7e547503405ecec0a3661a6c11f3425c4dec40173607f866fa858173c22f5",
+      "tools/verify_offline_calendar_restart.py": "4d0a3f25b7e56744c471988118e5d6b77f0d0f361d36ba821ee3ff2576b3fb90"
+    }
+  }
+}

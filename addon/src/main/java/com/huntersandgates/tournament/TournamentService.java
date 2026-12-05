@@ -539,6 +539,7 @@ public final class TournamentService {
         }
         move(first, TournamentArena.start(event.arena(), true)); move(second, TournamentArena.start(event.arena(), false));
         Bout bout = new Bout(event, match, first, second, tick); bouts(server).put(event.id(), bout);
+        if (society()) NativeSparringEvidence.admitted(server, event, match, first, second, tick);
         notify(first, "Bout started against " + publicName(server, event, match.second()) + ". Ceiling " + event.rules().cap() + "; knockout, surrender or ring-out.");
         notify(second, "Bout started against " + publicName(server, event, match.first()) + ". Ceiling " + event.rules().cap() + "; knockout, surrender or ring-out.");
         setOpponent(first, second); setOpponent(second, first); inviteAudience(server, event);
@@ -576,12 +577,16 @@ public final class TournamentService {
     }
     private static void finish(MinecraftServer server, Bout bout, UUID winner, Outcome outcome) {
         if (bouts(server).remove(bout.event) != bout) return;
-        var saved = data(server); if (!saved.healthy()) { cleanup(bout.first); cleanup(bout.second); return; }
+        var saved = data(server); if (!saved.healthy()) {
+            if (society()) NativeSparringEvidence.retired(server, bout.event);
+            cleanup(bout.first); cleanup(bout.second); return;
+        }
         var state = saved.state(); Event event = state.event(bout.event);
         boolean counted = bout.contested && outcome != Outcome.DISQUALIFICATION;
         if (state.resolve(bout.event, bout.match, winner, outcome, now(server), counted)) {
             saved.setDirty(); Event resolved = state.event(bout.event);
             Match match = resolved.matches().stream().filter(m -> m.id().equals(bout.match)).findFirst().orElseThrow();
+            if (society()) NativeSparringEvidence.resolved(server, resolved, match, bout.first, bout.second, bout.started);
             TournamentSocietyBridge.outcome(server, resolved, match);
             if (resolved.status() == Status.FINISHED && resolved.champion() != null) {
                 Entrant champion = resolved.entrant(resolved.champion());
@@ -589,6 +594,7 @@ public final class TournamentService {
                 if (state.revision() != Long.MAX_VALUE && !champion.player() && prize > 0 && TournamentSocietyBridge.creditNpc(server, champion.id(), prize)) state.claimPrize(resolved.id(), champion.id());
             }
         }
+        if (society()) NativeSparringEvidence.retired(server, bout.event);
         clearProjectiles(bout.first, bout.second, bout.arena);
         recover(bout.first, bout.arena, bout.firstHealth, event.rules().recoveryTicks(), -1);
         recover(bout.second, bout.arena, bout.secondHealth, event.rules().recoveryTicks(), 1);
@@ -609,6 +615,7 @@ public final class TournamentService {
         RECOVERY.put(actor, new Recovery(arena, now(actor.getServer()) + Math.max(200, duration), Math.min(ceiling, actor.getMaxHealth())));
     }
     public static void cancel(MinecraftServer server, UUID id) {
+        if (society()) NativeSparringEvidence.retired(server, id);
         Bout active = bouts(server).remove(id);
         if (active != null) { clearProjectiles(active.first, active.second, active.arena); cleanup(active.first); cleanup(active.second); restoreReturn(active.first); restoreReturn(active.second); }
         var saved = data(server); if (saved.healthy() && saved.state().cancel(id, now(server))) saved.setDirty();
@@ -662,6 +669,7 @@ public final class TournamentService {
     }
     public static void tick(MinecraftServer server) {
         if (!society()) return;
+        NativeSparringEvidence.observe(server);
         var saved = data(server); if (!saved.healthy()) return; long tick = now(server); var state = saved.state();
         for (Bout bout : new ArrayList<>(bouts(server).values())) {
             if (EntityDepartureCleanup.pending(bout.first) || EntityDepartureCleanup.pending(bout.second)) continue;
@@ -814,6 +822,7 @@ public final class TournamentService {
         }
     }
     public static void stopped(MinecraftServer server) {
+        if (society()) NativeSparringEvidence.stopped(server);
         for (Bout bout : new ArrayList<>(BOUTS.getOrDefault(server, Map.of()).values())) cancel(server, bout.event);
         for (LivingEntity actor : new ArrayList<>(RECOVERY.keySet())) if (actor.getServer() == server) { cleanup(actor); restoreReturn(actor); RECOVERY.remove(actor); }
         for (LivingEntity actor : new ArrayList<>(SPECTATORS.keySet())) if (actor.getServer() == server) { restoreReturn(actor); SPECTATORS.remove(actor); }

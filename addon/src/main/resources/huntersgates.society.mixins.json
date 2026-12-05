@@ -6,6 +6,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "SocietyHunterProfileMixin",
+    "HunterPhysiologyProfileMixin",
     "NativeDivineProfileMixin",
     "NativeDivineRegistryMixin",
     "HunterSocietySavedDataMixin",
@@ -93,7 +94,11 @@
     "NativeNpcMiningLifecycleMixin",
     "NativeNpcMiningCompatibilityMixin",
     "SuppressionNpcSkillsMixin",
-    "SuppressionSocietyGateMixin"
+    "SuppressionSocietyGateMixin",
+    "NativeSparringHitMixin",
+    "NativeSparringDamageMixin",
+    "NativeFireResearchPartyMixin",
+    "NativeFireResearchDamageMixin"
   ],
   "injectors": {
     "defaultRequire": 1

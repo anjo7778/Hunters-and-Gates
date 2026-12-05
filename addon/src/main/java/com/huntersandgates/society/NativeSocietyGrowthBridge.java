@@ -238,6 +238,27 @@ public final class NativeSocietyGrowthBridge {
         }
     }
 
+    /** Original completed bout only. This improves a future learning rate without issuing XP or changing counters. */
+    public static void sparringCompleted(com.huntersandgates.tournament.NativeSparringEvidence.Completion completion) {
+        if (completion == null) return;
+        var receipt = completion.consume(); if (receipt == null) return;
+        var server = completion.server(); var owner = completion.owner(); var profile = completion.hunter();
+        if (server == null || !server.isSameThread() || profile == null
+                || owner != HunterSocietySavedData.get(server.overworld())
+                || owner.getHunterProfile(receipt.hunter()) != profile) return;
+        var growthOwner = carrier(profile); var state = growthOwner.hg$getGrowth();
+        if (growthOwner.hg$getQuarantinedGrowth() != null || state == null || state != completion.baseline()
+                || state.evolution() == null) return;
+        try {
+            var next = state.completedSparring(receipt, completion.mayLearn()
+                    && EvolutionPolicyServer.npcTalentsEnabled(server) && evolutionGrowthActive(server, profile));
+            if (next == state) return;
+            growthOwner.hg$setGrowth(next); owner.setDirty();
+        } catch (RuntimeException invalid) {
+            quarantine(profile, NativeGrowthCodec.write(state), invalid); owner.setDirty();
+        }
+    }
+
     /** Only the original medical service can construct this completed native-health/work capability. */
     public static void medicalSupportCompleted(com.huntersandgates.immersion.MedicalSupportEvidence.Completion completion) {
         if (completion == null) return;

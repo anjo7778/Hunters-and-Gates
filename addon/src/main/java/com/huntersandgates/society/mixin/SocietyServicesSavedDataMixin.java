@@ -131,6 +131,7 @@ public abstract class SocietyServicesSavedDataMixin implements SocietyServicesCa
             // Original load has assigned simulationCycle before this RETURN seam.
             SocietyServicesStorage.read((SocietyServicesCarrier) loaded, tag, callback.getReturnValue().getSimulationCycle());
             ((SocietyGenerationCarrier) loaded).hg$restoreGenerationSnapshot(SocietyGenerationStorage.read(tag));
+            com.huntersandgates.society.life.NativePhysiologyBridge.loaded(callback.getReturnValue());
         }
     }
 }

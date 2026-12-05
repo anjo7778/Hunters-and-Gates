@@ -23,6 +23,7 @@ public final class PowerEvolution {
     }
     public static boolean canUse(LivingEntity actor,PowerCatalog.Ability ability){
         if(ability==null)return false;
+        if(!com.huntersandgates.families.fire.FireResearchAccess.permits(actor,ability.id()))return false;
         if(!com.huntersandgates.evolution.combat.SupernaturalCombatRuntime.techniqueAllowed(actor,ability))return false;
         if(com.huntersandgates.families.sans.SansRoadmapRules.contains(ability.id()))return actor instanceof ServerPlayer player
                 &&com.huntersandgates.families.sans.SansRoadmapRules.eligible(player,ability);

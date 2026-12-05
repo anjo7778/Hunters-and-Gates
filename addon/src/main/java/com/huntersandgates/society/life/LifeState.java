@@ -28,6 +28,10 @@ public final class LifeState {
     public static final int MAX_ACADEMIES = 64;
     public static final int MAX_PUPILS = 4;
     public static final int MAX_JSON_BYTES = 512 * 1024 * 1024;
+    // Field-by-field maximum-shape controls cover these compact UTF-8 records.
+    static final int MAX_PERSON_SCALAR_BYTES = 2_432;
+    static final int MAX_CIVIL_AGE_BYTES = 1_408;
+    static final int MAX_PHYSIOLOGY_BYTES = 1_536;
     private static final Gson JSON = new GsonBuilder().disableHtmlEscaping().create();
 
     public enum Career {
@@ -78,6 +82,8 @@ public final class LifeState {
         private AcademyQualifications.Credential credential;
         private int workDays;
         private long lastWorkCycle = -1;
+        // Custom codec below; absent old biographies gain no field or alternate persistence owner.
+        private transient HunterPhysiologyState physiology;
         private boolean active = true;
         private boolean dead;
         private Routine routine = Routine.AVAILABLE;
@@ -121,6 +127,7 @@ public final class LifeState {
         public UUID successor() { return successor; }
         public List<Memory> memories() { return List.copyOf(memories); }
         public long lastWorkCycle() { return lastWorkCycle; }
+        public HunterPhysiologyState physiology() { return physiology; }
         /** Read-only checkpoint of an accepted in-person conversation. */
         public long lastConversationWith(UUID player) { return playerConversations.getOrDefault(player, -1L); }
     }
@@ -155,6 +162,7 @@ public final class LifeState {
     private final Map<Integer, LinkedHashSet<UUID>> guardiansByRegion = new HashMap<>();
     private FamilyState families = new FamilyState();
     private CivilAgingState civilAging;
+    private HunterPhysiologyState.Policy physiologyPolicy;
     private List<UUID> pending = List.of();
     private int cursor;
     private long workCycle = -1;
@@ -171,9 +179,9 @@ public final class LifeState {
     /** Conservative UTF-8 bound for every simultaneously valid logical record; never allocates a maximum-sized save. */
     public static long maximumValidJsonBytes() {
         // Printable narrative text uses at most 3 UTF-8 bytes per UTF-16 character; metadata is ASCII.
-        // 3,072 bytes cover all biography scalar fields, the frozen academy evidence
+        // 2,432 bytes cover all biography scalar fields, the frozen academy evidence
         // and all sixteen player-conversation checkpoints.
-        long biographies = (long) MAX_PEOPLE * (3_072 + MAX_MEMORIES * 736L);
+        long biographies = (long) MAX_PEOPLE * (MAX_PERSON_SCALAR_BYTES + MAX_MEMORIES * 736L);
         long bonds = (long) MAX_RELATIONSHIPS * (256 + 12 * (96 + 32L));
         // A historical instructor may appear in every academy; do not assume each name is listed once.
         long schools = (long) MAX_ACADEMIES * (512 + MAX_PEOPLE * 40L);
@@ -181,14 +189,88 @@ public final class LifeState {
         // (never replace) original biography/family fields. Each maximal proof
         // fits 1,536 UTF-8 bytes with 280-bit admitted-day carry and native IDs.
         long lineage = (long) FamilyState.MAX_DEPENDENTS * (2_048 + 2 * 6 * 1_536);
-        long chronology = ((long) MAX_PEOPLE + FamilyState.MAX_DEPENDENTS) * 2_048;
+        long chronology = ((long) MAX_PEOPLE + FamilyState.MAX_DEPENDENTS) * MAX_CIVIL_AGE_BYTES;
+        // Every biography may carry its own compact physiological checkpoint.
+        // The exact solar phase remains only in the original civil owner.
+        long physiology = (long) MAX_PEOPLE * MAX_PHYSIOLOGY_BYTES;
         long work = ((long) MAX_PEOPLE + FamilyState.MAX_DEPENDENTS) * 40;
         long playerCourses = (long) PlayerAcademyProgress.MAX_STUDENTS * 2_048;
-        return biographies + bonds + schools + lineage + chronology + work + playerCourses + 65_536;
+        return biographies + bonds + schools + lineage + chronology + physiology + work + playerCourses + 65_536;
     }
     public long changes() { return changes + families.changes() + (civilAging == null ? 0 : civilAging.changes()); }
     public FamilyState families() { return families; }
     public CivilAgingState civilAging() { return civilAging; }
+    public HunterPhysiologyState.Policy physiologyPolicy() { return physiologyPolicy; }
+
+    /** Explicit, bounded owner transaction. Existing ages/condition are not rewritten. */
+    public boolean adoptPhysiology(UUID adoption, long cycle,
+            java.util.function.Function<UUID, HunterPhysiologyState.Availability> nativeStatus) {
+        if (physiologyPolicy != null) return false;
+        if (civilAging == null || !civilAging.enabled() || civilAging.exhausted() || !civilAging.continuous
+                || cycle < civilAging.checkpoint().nativeCycle())
+            throw new IllegalStateException("Healthy adopted civil chronology is required for physiology");
+        var candidate = new HunterPhysiologyState.Policy(adoption, civilAging.adoption(), civilAging.checkpoint(), cycle, true);
+        var records = new LinkedHashMap<Person, HunterPhysiologyState>();
+        for (Person p : people.values()) {
+            var point = physiologyPoint(p, cycle, Objects.requireNonNull(nativeStatus.apply(p.id)));
+            if (point != null && point.availability() == HunterPhysiologyState.Availability.PRESENT && point.clockVerified())
+                records.put(p, HunterPhysiologyState.adopt(candidate, point));
+        }
+        // No mutable state is exposed until every original record and exact boundary passes.
+        physiologyPolicy = candidate; records.forEach((person, value) -> person.physiology = value); changes++; return true;
+    }
+
+    /** Pause/resume consumes every existing person's boundary in the same explicit owner transaction. */
+    public boolean physiologyEnabled(boolean enabled, long cycle,
+            java.util.function.Function<UUID, HunterPhysiologyState.Availability> nativeStatus) {
+        if (physiologyPolicy == null || physiologyPolicy.enabled() == enabled) return false;
+        var candidate = physiologyPolicy.enabled(enabled);
+        var records = new LinkedHashMap<Person, HunterPhysiologyState>();
+        for (Person p : people.values()) {
+            var point = physiologyPoint(p, cycle, Objects.requireNonNull(nativeStatus.apply(p.id)));
+            HunterPhysiologyState value = p.physiology;
+            if (value != null) value = point == null ? value.suspend()
+                    : value.observe(physiologyPolicy, point).observe(candidate, point);
+            else if (enabled && point != null && point.availability() == HunterPhysiologyState.Availability.PRESENT && point.clockVerified())
+                value = HunterPhysiologyState.adopt(candidate, point);
+            records.put(p, value);
+        }
+        physiologyPolicy = candidate; records.forEach((person, value) -> person.physiology = value); changes++; return true;
+    }
+
+    /** Called by the existing bounded native-life work, never an elapsed-day replay loop. */
+    public boolean observePhysiology(UUID id, long cycle, HunterPhysiologyState.Availability availability) {
+        Person p = people.get(id);
+        if (p == null || physiologyPolicy == null) return false;
+        var point = physiologyPoint(p, cycle, availability);
+        HunterPhysiologyState previous = p.physiology, next = previous;
+        if (previous == null) {
+            if (physiologyPolicy.enabled() && point != null
+                    && point.availability() == HunterPhysiologyState.Availability.PRESENT && point.clockVerified())
+                next = HunterPhysiologyState.adopt(physiologyPolicy, point);
+        } else next = point == null ? previous.suspend() : previous.observe(physiologyPolicy, point);
+        if (Objects.equals(previous, next)) return false;
+        p.physiology = next; changes++; return true;
+    }
+
+    private HunterPhysiologyState.Observation physiologyPoint(Person person, long cycle,
+            HunterPhysiologyState.Availability nativeAvailability) {
+        if (civilAging == null || physiologyPolicy != null && !physiologyPolicy.civilAdoption().equals(civilAging.adoption())) return null;
+        var age = civilAging.age(person.id);
+        if (age == null || person.canonical || !age.known() || age.legacyCapped()) return null;
+        boolean verified = civilAging.enabled() && !civilAging.exhausted() && civilAging.continuous;
+        return new HunterPhysiologyState.Observation(person.id, civilAging.adoption(), civilAging.exactYears(person.id),
+                civilAging.checkpoint(), cycle, nativeAvailability, verified);
+    }
+
+    /** This text is exposed only inside the existing world-owner biography. */
+    public String physiologyDescription(UUID id) {
+        if (physiologyPolicy == null) return "Physiology not adopted; original condition and lifespan rules remain active.";
+        Person person = people.get(id); var record = person == null ? null : person.physiology;
+        if (record == null) return "Physiology is not enrolled for this identity. Unknown ages, original story characters and ages recorded at the old limit remain unchanged. Natural lifespan is unknown.";
+        return String.format(java.util.Locale.ROOT, "Prospective condition %.2f%% · %s · native injuries remain separate. Natural lifespan is unknown; no age immunity.",
+                record.conditionFactor() * 100.0, physiologyPolicy.enabled() ? "future aging enabled" : "future aging paused; existing condition retained");
+    }
     /** Called before exposing a loaded extension, with the fully loaded original Society cycle. */
     public void validateCivilNativeCycle(long nativeCycle) {
         if (civilAging == null) return; // Preserve untouched legacy load behavior.
@@ -200,6 +282,12 @@ public final class LifeState {
                 throw new IllegalArgumentException("Adopted biography exceeds its original native owner cycle");
         }
         families.validateCivilNativeCycle(nativeCycle);
+        if (physiologyPolicy != null) {
+            if (physiologyPolicy.adoptedCycle() > nativeCycle)
+                throw new IllegalArgumentException("Physiology adoption exceeds its original native owner cycle");
+            for (Person p : people.values()) if (p.physiology != null && p.physiology.observedCycle() > nativeCycle)
+                throw new IllegalArgumentException("Physiology exceeds its original native owner cycle");
+        }
     }
     /** Explicit owner adoption preflights the bounded roster and installs one original owner atomically. */
     public boolean adoptCivilAging(UUID adoption, CivilAgingState.Observation point) {
@@ -674,7 +762,7 @@ public final class LifeState {
     }
 
     public String toJson() {
-        JsonObject root = new JsonObject(); root.addProperty("schema", retiredManagement != null ? 5 : retiredTeaching != null ? 4 : civilAging == null ? 2 : 3);
+        JsonObject root = new JsonObject(); root.addProperty("schema", physiologyPolicy != null ? 6 : retiredManagement != null ? 5 : retiredTeaching != null ? 4 : civilAging == null ? 2 : 3);
         root.addProperty("autonomousCareers", autonomousCareers); root.addProperty("relationshipsEnabled", relationshipsEnabled);
         if (retiredTeaching != null) root.addProperty("retiredTeaching", retiredTeaching);
         if (retiredManagement != null) root.addProperty("retiredManagement", retiredManagement);
@@ -684,8 +772,13 @@ public final class LifeState {
         root.add("pending", JSON.toJsonTree(pending));
         root.add("families", JsonParser.parseString(families.toJson()));
         if (civilAging != null) root.add("civilAging", CivilAgingCodec.write(civilAging));
+        if (physiologyPolicy != null) root.add("physiology", HunterPhysiologyCodec.writePolicy(physiologyPolicy));
         JsonArray persons = new JsonArray();
-        people.values().forEach(p -> persons.add(JSON.toJsonTree(p))); root.add("people", persons);
+        people.values().forEach(p -> {
+            JsonObject row = JSON.toJsonTree(p).getAsJsonObject();
+            if (p.physiology != null) row.add("physiology", HunterPhysiologyCodec.write(p.physiology));
+            persons.add(row);
+        }); root.add("people", persons);
         JsonArray bonds = new JsonArray(); relationships.values().forEach(r -> bonds.add(JSON.toJsonTree(r))); root.add("relationships", bonds);
         JsonArray schools = new JsonArray(); academies.values().forEach(a -> schools.add(JSON.toJsonTree(a))); root.add("academies", schools);
         JsonArray courses=new JsonArray();
@@ -704,7 +797,8 @@ public final class LifeState {
     public static LifeState fromJson(String json) {
         if (json == null || json.getBytes(StandardCharsets.UTF_8).length > MAX_JSON_BYTES) throw new IllegalArgumentException("Life checkpoint too large");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        long schema=number(root,"schema",1,5);
+        long schema=number(root,"schema",1,6);
+        if (schema < 6 && root.has("physiology")) throw new IllegalArgumentException("Physiology requires explicit life schema 6");
         if(schema==1&&root.has("playerAcademies"))throw new IllegalArgumentException("Academy records require life schema 2");
         if (schema < 3 && root.has("civilAging")) throw new IllegalArgumentException("Civil chronology cannot downgrade to legacy cycles");
         if (schema < 4 && root.has("retiredTeaching")) throw new IllegalArgumentException("Retired teaching requires explicit life schema 4");
@@ -715,10 +809,13 @@ public final class LifeState {
                 "untrackedPopulation", "pending", "families", "people", "relationships", "academies", "playerAcademies", "retiredTeaching"), java.util.Set.of("civilAging"));
         if (schema == 5) CivilAgingCodec.keys(root, java.util.Set.of("schema", "autonomousCareers", "relationshipsEnabled", "workCycle", "completedCycle", "cursor", "establishedCycle",
                 "untrackedPopulation", "pending", "families", "people", "relationships", "academies", "playerAcademies", "retiredManagement"), java.util.Set.of("civilAging", "retiredTeaching"));
+        if (schema == 6) CivilAgingCodec.keys(root, java.util.Set.of("schema", "autonomousCareers", "relationshipsEnabled", "workCycle", "completedCycle", "cursor", "establishedCycle",
+                "untrackedPopulation", "pending", "families", "people", "relationships", "academies", "playerAcademies", "civilAging", "physiology"), java.util.Set.of("retiredTeaching", "retiredManagement"));
         LifeState state = new LifeState();
         state.autonomousCareers = bool(root, "autonomousCareers"); state.relationshipsEnabled = bool(root, "relationshipsEnabled");
         if (schema >= 4 && root.has("retiredTeaching")) state.retiredTeaching = bool(root, "retiredTeaching");
-        if (schema == 5) state.retiredManagement = bool(root, "retiredManagement");
+        if (schema >= 5 && root.has("retiredManagement")) state.retiredManagement = bool(root, "retiredManagement");
+        if (schema == 6) state.physiologyPolicy = HunterPhysiologyCodec.readPolicy(CivilAgingCodec.object(root, "physiology"));
         state.workCycle = number(root, "workCycle", -1, Long.MAX_VALUE); state.completedCycle = number(root, "completedCycle", -1, state.workCycle);
         state.establishedCycle = number(root, "establishedCycle", -1, Long.MAX_VALUE);
         state.untrackedPopulation = (int) number(root, "untrackedPopulation", 0, Integer.MAX_VALUE);
@@ -749,6 +846,10 @@ public final class LifeState {
                         number(c, "nativeWins", 0, Long.MAX_VALUE));
             }
             person.lastWorkCycle = number(p, "lastWorkCycle", -1, Long.MAX_VALUE);
+            if (p.has("physiology")) {
+                if (schema < 6) throw new IllegalArgumentException("A physiology record cannot downgrade its original owner");
+                person.physiology = HunterPhysiologyCodec.read(CivilAgingCodec.object(p, "physiology"));
+            }
             person.active = bool(p, "active"); person.dead = bool(p, "dead");
             if (person.active && person.dead) throw new IllegalArgumentException("Dead active biography");
             if (person.romanceOptIn && (person.canonical || person.adultAgeAtEnrollment < 18)) throw new IllegalArgumentException("Invalid romance policy");
@@ -833,6 +934,18 @@ public final class LifeState {
                     throw new IllegalArgumentException("Prospective biography age differs from original enrollment");
             }
         } else if (state.families.hasCivilRecords()) throw new IllegalArgumentException("Prospective family proofs require their original life owner");
+        if (state.physiologyPolicy != null) {
+            var policy = state.physiologyPolicy; var aging = state.civilAging;
+            if (aging == null || !policy.civilAdoption().equals(aging.adoption())
+                    || policy.adoptedCycle() < aging.adoptedAt().nativeCycle()
+                    || policy.adoptedAt().nativeCycle() < aging.adoptedAt().nativeCycle()
+                    || policy.adoptedAt().nativeCycle() > aging.checkpoint().nativeCycle()
+                    || policy.adoptedAt().gameTime() < aging.adoptedAt().gameTime()
+                    || policy.adoptedAt().gameTime() > aging.greatestGameTime)
+                throw new IllegalArgumentException("Physiology requires its exact original civil owner");
+            for (Person person : state.people.values()) if (person.physiology != null)
+                person.physiology.validate(policy, person, aging);
+        }
         state.families.validateReferences(state.people.keySet());
         for (Person p : state.people.values()) {
             state.index(p);

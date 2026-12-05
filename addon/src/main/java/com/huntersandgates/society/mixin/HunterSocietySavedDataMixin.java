@@ -35,6 +35,7 @@ public abstract class HunterSocietySavedDataMixin {
     private void huntersgates$queueProfile(SocietyHunterProfile profile, CallbackInfo callback) {
         if (profile != null) {
             NativeSocietyGrowthBridge.noteRegistered(profile);
+            com.huntersandgates.society.life.NativePhysiologyBridge.registered((HunterSocietySavedData) (Object) this, profile);
         }
     }
 }

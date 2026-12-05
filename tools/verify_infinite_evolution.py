@@ -127,6 +127,9 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "originalAshglassCombatAwardsXpAndRestoresFireAfterNativeReturn",
     "originalAshglassEscapeAndFileReopenKeepSuppressionUntilActualExit",
     "unadoptedForeignAndDelayedAshglassAdmissionCannotSpendOrCreateARecord",
+    "originalReciprocalPaidFirePracticeImprovesLaterPaidArcaneLessonAndReopens",
+    "pausedOriginalPracticeIsConsumedWithoutBankingOrTerminalReplay",
+    "actuallyObservedReplacedOwnerCannotReviveButFreshNativeMatchCanLearn",
 ))
 REQUIRED_WITHOUT_SOCIETY = frozenset({
     "actualmanualpracticewithoutsocietykeepspaidcastcostsandreturnswithoutmastery",
@@ -134,6 +137,9 @@ REQUIRED_WITHOUT_SOCIETY = frozenset({
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
     "NativeManaArithmeticTest", "NativePercentRulesTest",
+    "NativeSparringReceiptTest", "NativeSparringLearningTest",
+    "HunterPhysiologyStateTest", "HunterPhysiologyLifeTest", "HunterPhysiologyEncodingTest",
+    "NpcResearchPolicyTest", "NpcFireResearchTest", "FireResearchDefinitionTest",
     "SuppressionGatePolicyTest", "SuppressionGateRuleTest", "SuppressionGateProfileTest",
     "EvolutionCombatMathTest", "EvolutionPresentationTest", "MonsterEvolutionTest",
     "FactionDecisionRulesTest", "CalendarPositionTest", "LivingTimeStateTest",

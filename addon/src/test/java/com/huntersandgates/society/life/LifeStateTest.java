@@ -262,11 +262,11 @@ class LifeStateTest {
     @Test void allLogicalCapacityFitsTheCodecBudgetWithoutAllocatingAHugeWorld() {
         // Includes the incoming 4,096 player academy profiles at 2,048 bytes
         // each alongside Phase 6 biographies, lineage and native work history.
-        assertEquals(529_317_888L, maximumValidJsonBytes());
+        assertEquals(532_201_472L, maximumValidJsonBytes());
         assertTrue(maximumValidJsonBytes() < MAX_JSON_BYTES,
                 "All biographies, full histories, stream checkpoints, academies, lineage and work queues fit together");
         JsonObject person = JsonParser.parseString(people(1).toJson()).getAsJsonObject().getAsJsonArray("people").get(0).getAsJsonObject();
-        person.addProperty("ambition", "漢".repeat(80)); person.addProperty("career", "NATIVE_STAFF");
+        person.addProperty("ambition", "漢".repeat(80)); person.addProperty("career", "MATERIAL_COLLECTOR");
         person.addProperty("specialty", "PROTECTION"); person.addProperty("routine", "NATIVE_ACTIVITY");
         for (String field : List.of("enrolledCycle", "lastCycle", "observedTraining", "nativeTrainingCycle", "observedRaids",
                 "lessonCycle", "supportCycle", "lastWorkCycle", "partnershipCycle")) person.addProperty(field, Long.MAX_VALUE);
@@ -277,12 +277,13 @@ class LifeStateTest {
         for (int i = 0; i < 16; i++) conversations.addProperty(id(i + 100).toString(), Long.MAX_VALUE);
         person.add("playerConversations", conversations); person.add("memories", new JsonArray());
         var credential = new JsonObject();
-        credential.addProperty("tier", "ADVANCED"); credential.addProperty("instructor", id(2).toString());
+        credential.addProperty("tier", "FOUNDATIONS"); credential.addProperty("instructor", id(2).toString());
         credential.addProperty("cycle", Long.MAX_VALUE); credential.addProperty("country", 63);
         credential.addProperty("paidLessons", Integer.MAX_VALUE);
         for (String field : List.of("nativeTraining", "nativeRaids", "nativeWins")) credential.addProperty(field, Long.MAX_VALUE);
         person.add("credential", credential);
-        assertTrue(person.toString().getBytes(StandardCharsets.UTF_8).length <= 3_072, "Biography reserve includes academy evidence and every optional reference");
+        for (String field : List.of("canonical", "romanceOptIn", "active", "dead")) person.addProperty(field, false);
+        assertTrue(person.toString().getBytes(StandardCharsets.UTF_8).length + 1 <= MAX_PERSON_SCALAR_BYTES, "Biography reserve includes academy evidence, every optional reference and its array separator");
         var memory = new JsonObject(); memory.addProperty("cycle", Long.MAX_VALUE); memory.addProperty("kind", "K".repeat(32));
         memory.addProperty("other", id(2).toString()); memory.addProperty("text", "漢".repeat(180)); memory.addProperty("publicRecord", false);
         assertTrue(memory.toString().getBytes(StandardCharsets.UTF_8).length + 1 <= 736, "Full Unicode narrative plus metadata fits one memory allowance");

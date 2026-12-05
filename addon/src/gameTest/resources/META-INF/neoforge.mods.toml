@@ -38,3 +38,7 @@ config="huntersgates.game_test.offline_calendar.mixins.json"
 [[mixins]]
 config="huntersgates.game_test.divine_entry.mixins.json"
 requiredMods=["hunter_society", "slrdungeons"]
+
+[[mixins]]
+config="huntersgates.game_test.sparring.mixins.json"
+requiredMods=["hunter_society"]

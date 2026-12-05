@@ -36,9 +36,9 @@ The acceptance also discloses its time controls: it advances `HunterSocietySaved
 
 A successful native raid can independently assign a return injury even when physical helper survival was controlled. The fixture first requires the actual native successful return, then calls `IndependentHunterPopulation.advanceDay` only if that original independent profile is injured. It checks the exact native one-day decrement and stops when the same profile recovers, within the pinned successful-raid maximum of seven cycles. A healthy return receives zero recovery cycles. These conditional recovery cycles and their native owner are recorded separately from settlement and resale; no injury field, outcome roll or elapsed world time is overwritten. The same ordinary frame remains in the player's physical offhand from before entry until recovery completes, and only then enters its normal seven-cycle auction so that a legitimate injury cannot expire its offer before the owner can work.
 
-Controlled player navigation advances at most four blocks per game tick. Before each step, the destination chunk must be actively tracking entities, and the same original helper moves alongside the player. This prevents ordinary native following from jumping into an untracked fixture section. The native entry manager retires helper bodies after a large player teleport; the fixture respects that original transition policy without rewriting its samples or swapping to a replacement winner.
+Controlled player navigation advances at most four blocks per game tick. Before each step, all chunks intersecting the original helper's current and proposed collision boxes, each with a disclosed four-block horizontal margin, must have their original blocks and entities loaded and be entity-ticking. The same original helper then moves alongside the player. This prepares the native movement footprint between controlled inputs while retaining the sixteen-ticket cap. The native entry manager retires helper bodies after a large player teleport; the fixture respects that original transition policy without rewriting its samples or swapping to a replacement winner.
 
-Altar navigation chooses a collision-free point with a clear eye-level ray to the original interaction body, within the actual room and three-block eye distance. It checks a bounded set of positions around that altar and then applies the same four-block movement limit and actual player reach/line-of-sight assertions before striking. No altar, pillar, wall or native vulnerability timer is moved or changed.
+Altar navigation first retains its original 27-point collision-free, in-room, three-block eye-distance search. When those points are unavailable, the NPC route now shares the existing Authority/Absolute 147-point alternative search: three disclosed heights and offsets -3 through 3 on both horizontal axes. Every alternative keeps the whole player box inside the original room, requires an actually ticking native position and no collision, and checks the actual player interaction range against the native altar hitbox plus a clear original eye ray. The same four-block movement limit and actual player reach/line-of-sight assertions still apply before striking. No altar, pillar, wall, native vulnerability timer or combat budget is moved or changed. The shared algorithm preserves Authority/Divine diagnostic labels and their original evidence fields; the Vigil reachability case retains its prior no-alternative-search rule.
 
 NPC melee navigation likewise checks a finite set of positions using the original helper's actual collision box and eye height, its unchanged three-block reach and clear line of sight. It also checks the player's accompanying point against the same room and real player collision box. The same four-block player movement limit applies, and the fixture separately revalidates both bodies' room positions, actual helper line of sight, reach, original private admission and native protection immediately before each controlled melee attack. The original boss can move and use its ordinary AI throughout.
 
@@ -55,3 +55,122 @@ Two additional compressed native Society checkpoints exercise the production sav
 Both full-population checkpoints retain the eight-MiB compressed-file limit and use a finite 64-MiB NBT accounting budget. The fixture compares every read-back native tag, the complete native profile-ID set, native wallet, commerce and all service domains; it records actual compressed bytes, accounted bytes and profile count for each original file. The strict verifier also compares those recorded input sizes with the retained originals. This budget accommodates the measured complete native population rather than removing profiles or omitting services to fit the earlier 16-MiB accounting allowance. The independent one-MiB final inventory reader remains unchanged.
 
 The core full-pack profile is sufficient for this dedicated case: real SLR, Hunter Society, Dungeon Expansion, Forgeworks and Curios remain present. Run 47167507695 additionally qualifies this case with the full city and transport runtime enabled. Lost Cities and the transport engines retain their separate integration suites.
+
+## Hosted acquisition fixture prerequisites
+
+The retained `769e281` artifact run reached 100 actual NPC attacks and 86
+native damage hits, leaving the untouched boss at 113.6649 / 5,683.44 health.
+Its first unavailable altar row records all 27 original approach points
+outside the actual room: the native altar was at x=3952.5 while the room's
+maximum block x was 3949. The original Authority/Absolute alternative search
+already handles this room-edge case using native eye-to-hitbox reach. Sharing
+that exact search with the NPC acquisition route removes the duplicated
+algorithms and records the first selected alternative, exact original altar,
+actual range, squared hitbox distance, checked/clear counts and native elapsed
+time. A selected alternative is navigation evidence; the later original
+movement, actual interaction and native combat assertions remain independent.
+
+The same original run later lost its registered fixture player through the
+unchanged native unanswered-keepalive timeout. The shared acquisition client
+now answers only original emitted challenges using the current native handler,
+with one reply per original ID and a bound of 32. The NPC result retains those
+actual IDs. Neither correction changes the original 15-second challenge /
+subsequent 15-second unanswered timeout, native fight budgets, boss AI/health,
+altar state, required native death/drop or final custody/history acceptance.
+The original failure ZIP is retained as
+`e33b5f64f4d464a10dbe8843cac8e61a8f9558e3d6f68caeb00a9d87dc339506`.
+These source changes do not claim a new successful native acquisition.
+
+A successful 147-point alternative in the same call is recorded only as an
+extended approach. It does not increment an unavailable-search or recovery
+count. A search becomes unavailable only after both applicable bounded sets
+fail, and a recovery retains the original later-even-tick bookkeeping. The
+strict original reader therefore continues to require at least two native
+ticks between an actual unavailable search and its first recorded recovery;
+no reader tolerance or acceptance rule changes.
+
+### Original helper tracking prerequisite
+
+The retained standalone artifact run stopped at native tick119 before boss
+selection. Its exact selected helper left the tracking registry through
+`PersistentEntitySectionManager.Callback.onMove`, after ordinary
+`LivingEntity.travel` moved it from an accessible section to an inaccessible
+one. The native leave event retained no removal reason. The subsequent
+original save contains that same UUID exactly once at
+`[4176.430249120553,97,4126.188512082571]`, in entity chunk261/257, with its
+ordinary motion and ground state. This is evidence for this original seed's
+tracking failure; it is not a death, disconnect or replacement observation.
+The complete original archive remains
+`e9ccf42c7b748a05bc996e2581d3d7b5797c0c6f4a488f7df87c288878e04fbd`.
+
+The fixture previously prepared only the player's next center chunk. It now
+prepares and awaits the bounded current/next helper body footprints described
+above, retaining the original entry, boss and any already-authorized route
+footprints within the unchanged sixteen-ticket limit. It checks the original
+live body and registry identity **before** this preparation, so it cannot
+recover an already-untracked body, recreate a helper or continue with a
+replacement. The four-block margin is a disclosed fixture prerequisite, not
+a universal bound on native movement. No AI, ability cooldown, encounter,
+health, native tracking field or original authority is changed.
+
+At most sixteen diagnostic rows retain the first route/readiness samples and
+the exact original tracking-leave/teardown boundaries, including actual body
+position/motion, current registry identity, requested position and each
+prepared chunk's original readiness. Observation failures are latched for the
+next GameTest tick or cleanup rather than thrown through a native callback.
+The existing single-destination ticket method remains available with its
+original semantics for the separate Divine route. No native success is
+claimed by this source correction.
+
+### Exact Authority fragment observations
+
+The retained lower-heap Authority run defeated the original boss through 113
+controlled native attacks and 93 accepted hits. It then reached the unchanged
+2,400-native-tick pickup/return bound without an NPC lot. Its exact original
+fragment was present at drop age 2 and later absent from the live registry at
+age 10, with a nonempty removed stack and the original ledger still `GROUND`.
+The original archive is
+`25f11c47bb58c485c1f20d591295581de4e7bb33e21c091f91d8e25a2366febd`.
+That evidence does not identify a receiver or a removal producer. The native
+player pickup path restores the removed stack's original count after discard,
+so a removed nonempty stack cannot exclude ordinary player pickup. Original
+item damage can also discard a nonempty stack. Neither producer is asserted
+to have occurred in that retained run.
+
+A separate companion file, `npc-authority-drop-observations.json`, now follows
+only the exact actual fragment object. Read-only listeners retain original
+player pickup Pre/Post, item leave and invulnerability-query callbacks, plus
+first-drop, original timeout and pre-cleanup boundaries. They record native
+ticks, source and receiver identities where actually exposed, current physical
+stack/inventory NBT, position/motion, original custody, current registry and
+bounded callback stacks. An invulnerability query is explicitly labeled as a
+query, not accepted damage. A player Post identifies its actual native player;
+other rows do not infer a receiver. Up to 32 rows, at most 48 stack frames and
+240,000 compact serialized characters are retained, with explicit count and
+truncation flags. Failures are latched for the next fixture tick or cleanup.
+The unchanged strict acquisition evidence and reader remain authoritative;
+the companion file supplies diagnostics, and CI retains it even on failure.
+
+At the first fixture observation of the live actual drop, the controlled
+player may move once through the existing native connection teleport and
+actual emitted-packet acknowledgement to a currently supported, clear
+in-room position outside vanilla item-pickup overlap. The search checks at
+most eight horizontal candidates and four original collision-shape heights;
+it requires already-loaded/ticking terrain, actual full player-box collision
+and support, and the unchanged four-block per-tick movement budget. It does
+not load chunks or edit terrain. If no such point exists, the fixture records
+that fact and continues with observations only. A successful input asserts
+the exact NPC and drop position, motion, item and current party are unchanged.
+This is a disclosed prospective NPC-first custody opportunity, not attribution
+of the retained failure. It does not delay pickup, remove another receiver,
+move the drop or NPC, mint an item, alter combat, change the original timeout,
+or substitute a history/custody receipt. No successful rerun is claimed here.
+
+
+### Later fresh native qualification
+
+Both corrected original acquisition journeys subsequently pass their unchanged
+strict readers. [The standalone acceptance record](NATIVE_ACQUISITION_STANDALONE_ACCEPTANCE.md)
+retains exact original evidence and distinguishes exercised prerequisites from
+the unused player-separation and altar-fallback branches. Authority remains
+attuned with later trials pending; no full Authority or cold restart is claimed.

@@ -11,7 +11,7 @@ import net.minecraft.nbt.Tag;
 final class NativeDisciplineCodec {
     private NativeDisciplineCodec() {}
     static CompoundTag write(NativeDisciplineTalents value) {
-        var root = new CompoundTag(); root.putInt("schema", 1);
+        var root = new CompoundTag(); root.putInt("schema", value.lastSparring() == null ? 1 : 2);
         root.putString("rule", NativeDisciplineTalents.RULE); root.putString("hunter", value.hunter().toString());
         var entries = new CompoundTag();
         value.disciplines().forEach((discipline, aptitude) -> {
@@ -20,13 +20,16 @@ final class NativeDisciplineCodec {
         });
         root.put("disciplines", entries);
         if (value.lastLesson() != null) root.put("last_lesson", writeLesson(value.lastLesson()));
+        if (value.lastSparring() != null) root.put("last_sparring", NativeSparringCodec.write(value.lastSparring()));
         return root;
     }
     static NativeDisciplineTalents read(CompoundTag root) {
         var fields = new HashSet<>(Set.of("schema", "rule", "hunter", "disciplines"));
         if (root.contains("last_lesson")) fields.add("last_lesson");
-        exact(root, fields); require(root, "schema", Tag.TAG_INT);
-        if (root.getInt("schema") != 1 || !text(root, "rule").equals(NativeDisciplineTalents.RULE))
+        require(root, "schema", Tag.TAG_INT); int schema = root.getInt("schema");
+        if (schema == 2) fields.add("last_sparring");
+        exact(root, fields);
+        if ((schema != 1 && schema != 2) || !text(root, "rule").equals(NativeDisciplineTalents.RULE))
             throw new IllegalArgumentException("Unknown native discipline rules");
         require(root, "disciplines", Tag.TAG_COMPOUND);
         var entries = root.getCompound("disciplines");
@@ -41,8 +44,10 @@ final class NativeDisciplineCodec {
             values.put(discipline, new NativeDisciplineTalents.Aptitude(entry.getInt("initial_permille"), number(entry, "earned_permille")));
         }
         if (root.contains("last_lesson")) require(root, "last_lesson", Tag.TAG_COMPOUND);
+        if (schema == 2) require(root, "last_sparring", Tag.TAG_COMPOUND);
         return new NativeDisciplineTalents(identity(root, "hunter"), values,
-                root.contains("last_lesson") ? readLesson(root.getCompound("last_lesson")) : null);
+                root.contains("last_lesson") ? readLesson(root.getCompound("last_lesson")) : null,
+                schema == 2 ? NativeSparringCodec.read(root.getCompound("last_sparring")) : null);
     }
     private static CompoundTag writeLesson(NativePaidLessonReceipt value) {
         var root = new CompoundTag(); root.putString("rule", NativePaidLessonReceipt.RULE);

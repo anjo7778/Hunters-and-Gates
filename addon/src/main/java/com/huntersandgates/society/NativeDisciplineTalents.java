@@ -8,9 +8,14 @@ import java.util.UUID;
 
 /** Private prospective learning efficiencies inside the original native Hunter growth owner. */
 public record NativeDisciplineTalents(UUID hunter, Map<Discipline, Aptitude> disciplines,
-                                     NativePaidLessonReceipt lastLesson) {
+                                     NativePaidLessonReceipt lastLesson, NativeSparringReceipt lastSparring) {
     public static final String RULE = "native-discipline-learning-v1";
     public enum Discipline { PHYSICAL, WEAPON_TECHNIQUE, ARCANE, HEALING }
+
+    /** Existing source and schema-1 callers do not invent a historical training bout. */
+    public NativeDisciplineTalents(UUID hunter, Map<Discipline, Aptitude> disciplines, NativePaidLessonReceipt lastLesson) {
+        this(hunter, disciplines, lastLesson, null);
+    }
 
     /** Earned efficiency is not XP, a spendable resource, or a count of invented activities. */
     public record Aptitude(int initialPermille, long earnedPermille) {
@@ -36,6 +41,8 @@ public record NativeDisciplineTalents(UUID hunter, Map<Discipline, Aptitude> dis
         }
         if (lastLesson != null && !hunter.equals(lastLesson.hunter()))
             throw new IllegalArgumentException("Foreign native lesson checkpoint");
+        if (lastSparring != null && !hunter.equals(lastSparring.hunter()))
+            throw new IllegalArgumentException("Foreign native sparring checkpoint");
         disciplines = Collections.unmodifiableMap(copy);
     }
 
@@ -66,7 +73,7 @@ public record NativeDisciplineTalents(UUID hunter, Map<Discipline, Aptitude> dis
         if (lastLesson != null && (receipt.cycle() <= lastLesson.cycle()
                 || receipt.trainingSessions() <= lastLesson.trainingSessions())) return this;
         var values = improved(receipt.discipline(), mayImprove);
-        return new NativeDisciplineTalents(hunter, values, receipt);
+        return new NativeDisciplineTalents(hunter, values, receipt, lastSparring);
     }
 
     /** The enclosing original medical receipt owns replay protection; no second support counter is created. */
@@ -74,7 +81,17 @@ public record NativeDisciplineTalents(UUID hunter, Map<Discipline, Aptitude> dis
         if (!hunter.equals(receipt.hunter())) throw new IllegalArgumentException("Foreign native medical work");
         // A full useful health point is the disclosed provisional learning threshold.
         if (!mayImprove || receipt.restoredMilliHealth() < 1_000) return this;
-        return new NativeDisciplineTalents(hunter, improved(Discipline.HEALING, true), lastLesson);
+        return new NativeDisciplineTalents(hunter, improved(Discipline.HEALING, true), lastLesson, lastSparring);
+    }
+
+    /** Original native cycles limit repeated practice; a paused completed source remains consumed. */
+    NativeDisciplineTalents completedSparring(NativeSparringReceipt receipt, boolean mayImprove) {
+        Objects.requireNonNull(receipt);
+        if (!hunter.equals(receipt.hunter())) throw new IllegalArgumentException("Foreign completed native sparring");
+        if (lastSparring != null && (receipt.cycle() <= lastSparring.cycle()
+                || receipt.startedTick() <= lastSparring.completedTick()
+                || receipt.match().equals(lastSparring.match()))) return this;
+        return new NativeDisciplineTalents(hunter, improved(receipt.discipline(), mayImprove), lastLesson, receipt);
     }
 
     private Map<Discipline, Aptitude> improved(Discipline discipline, boolean allowed) {

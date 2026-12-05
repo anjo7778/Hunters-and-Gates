@@ -8103,6 +8103,35 @@
       ]
     },
     {
+      "id": "fire_forked_pillar",
+      "family": "fire",
+      "name": "Hunter Forked Flame Pillar",
+      "summary": "Forked Flame Pillar \u2014 earned Fire field research",
+      "detail": "An NPC Fire technique earned through three distinct original paid field experiments after the earned Intermediate and Advanced milestones. Request two narrower columns around an eligible visible hostile; native geometry may clip a node and shared exposure limits prevent overlapping cells multiplying a hit. Research must remain enabled. Original fatigue, cooldowns, targeting, terrain and fire defenses remain authoritative.",
+      "color": "GOLD",
+      "cost": "HIGH",
+      "cooldown_ticks": 220,
+      "tier": "mastery",
+      "npc_mastery": "advanced",
+      "operators": [
+        {
+          "type": "field",
+          "mode": "pillar",
+          "node_count": 2,
+          "formation": "pillar",
+          "range": 16,
+          "radius": 1.1,
+          "height": 5,
+          "damage": 6,
+          "fire_ticks": 60,
+          "capacity": 8,
+          "charge_ticks": 12,
+          "duration_ticks": 80,
+          "pulse_ticks": 20
+        }
+      ]
+    },
+    {
       "id": "gate_of_babylon_crossfire_treasury",
       "family": "gate_of_babylon",
       "name": "Hunter Crossfire Treasury",

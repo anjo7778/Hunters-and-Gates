@@ -190,10 +190,27 @@ final class NativeDivineTransitNavigation {
         // Original PathNavigationRegion reads getChunkNow, not remote entity-ticking state.
         // Let the original API own target/reach/stuck metadata; never assign its path or cursor.
         // Actual movement below still waits for its own native node to become entity-ticking.
-        var path = fixture.raidBody.getNavigation().createPath(BlockPos.containing(waypoint), 0);
+        var navigation = fixture.raidBody.getNavigation();
+        var requestedTarget = BlockPos.containing(waypoint);
+        var previousNativePath = navigation.getPath();
+        var path = navigation.createPath(requestedTarget, 0);
         if (path == null) { waiting = "native_path_absent"; return false; }
         fixture.helper.assertTrue(path.getNodeCount() <= MAX_PATH_NODES, "The original local path observation stays bounded");
         if (path.getNodeCount() == 0) { waiting = "native_path_empty"; return false; }
+        var nativeTarget = path.getTarget();
+        // Original createPath can return the existing AI path based on separate targetPos
+        // metadata. The fixture's preceding query can leave that metadata naming its own
+        // waypoint while ordinary combat replaces the actual path. Observe that mismatch;
+        // never follow another target or clear/replace native AI state to force a query.
+        var result = Map.<String, Object>of("tick", fixture.home.getGameTime(),
+                "requested_target", List.of(requestedTarget.getX(), requestedTarget.getY(), requestedTarget.getZ()),
+                "returned_target", nativeTarget == null ? List.of() : List.of(nativeTarget.getX(), nativeTarget.getY(), nativeTarget.getZ()),
+                "same_path_as_before_query", path == previousNativePath, "same_path_as_current_navigation", path == navigation.getPath(),
+                "node_count", path.getNodeCount(), "native_next_node", path.getNextNodeIndex(), "can_reach", path.canReach());
+        rememberReadiness("path_query_result", result);
+        if (!requestedTarget.equals(nativeTarget)) {
+            waiting = "native_path_target_mismatch"; rememberRefusal(waiting, result); return false;
+        }
         var points = new ArrayList<Vec3>();
         for (int index = 0; index < path.getNodeCount(); index++) points.add(path.getEntityPosAtNode(fixture.raidBody, index));
         int next = path.getNextNodeIndex();
@@ -208,7 +225,6 @@ final class NativeDivineTransitNavigation {
         row.put("chunk_readiness", Map.copyOf(query));
         row.put("player", coordinates(from)); row.put("body", coordinates(fixture.raidBody.position()));
         row.put("target", coordinates(waypoint)); row.put("native_next_node", next); row.put("can_reach", path.canReach());
-        var nativeTarget = path.getTarget();
         row.put("native_target", List.of(nativeTarget.getX(), nativeTarget.getY(), nativeTarget.getZ()));
         row.put("nodes", observedNodes.stream().map(NativeDivineTransitNavigation::coordinates).toList()); paths.add(Map.copyOf(row));
         return true;

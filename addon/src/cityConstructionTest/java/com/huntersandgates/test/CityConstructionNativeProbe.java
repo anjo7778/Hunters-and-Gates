@@ -35,6 +35,7 @@ public final class CityConstructionNativeProbe {
     private static final List<Map<String,Object>> CHECKS=new ArrayList<>();
     private static final List<net.minecraft.world.level.ChunkPos> chunks=new ArrayList<>();
     private static ServerLevel level;private static InfrastructurePlan.Facility hospital;
+    private static NativeTellusTerrainPair terrainPair;private static BlockPos roadSample;private static String firstHospitalHash;
     private static long began;private static int cursor,waiting;private static boolean started,finished;
     private CityConstructionNativeProbe(){}
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
@@ -89,8 +90,9 @@ public final class CityConstructionNativeProbe {
             var box=hospital.footprint();
             for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
             CHECKS.add(Map.of("name",REOPEN?"facility_ready_from_actual_previous_construction":"facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
+            if(NativeTellusTerrainPair.ENABLED)terrainPair=NativeTellusTerrainPair.begin(level,roadSample,REOPEN?previous:null);
             started=true;
-            var progress=new LinkedHashMap<String,Object>();progress.put("schema",2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
+            var progress=new LinkedHashMap<String,Object>();progress.put("schema",NativeTellusTerrainPair.ENABLED?3:2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
             progress.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));write(progress);
         }catch(Throwable failure){finish(event.getServer(),failure);}
     }
@@ -102,6 +104,7 @@ public final class CityConstructionNativeProbe {
                 var position=chunks.get(cursor);var chunk=level.getChunk(position.x,position.z,ChunkStatus.FULL,true);
                 require(chunk.hasData(InfrastructureServer.GENERATION_PROOF)&&chunk.getData(InfrastructureServer.GENERATION_PROOF).equals("committed"),"Native override did not commit exactly one original HG FEATURES transaction");
                 require(chunk.hasData(InfrastructureServer.CHUNK_PROOF)&&chunk.getData(InfrastructureServer.CHUNK_PROOF).equals(InfrastructureServer.planFor(level).orElseThrow().fingerprint()),"A FULL chunk lacks the actual original infrastructure construction receipt");
+                if(terrainPair!=null)terrainPair.observeHospitalChunk(position,REOPEN);
                 cursor++;return;
             }
             if(!InfrastructureServer.isReady(level,hospital.id())){require(++waiting<=100,"Actual chunk completion never reached the original facility-ready owner");return;}
@@ -120,7 +123,17 @@ public final class CityConstructionNativeProbe {
             require(surface.isPresent(),"The actual facility entrance is disconnected from the original road access plan");
             String physical=java.util.HexFormat.of().formatHex(digest.digest());
             if(REOPEN)for(var check:previous.getAsJsonArray("checks"))if(check.getAsJsonObject().get("name").getAsString().equals("actual_original_hospital_constructed_and_ready"))require(check.getAsJsonObject().get("block_sha256").getAsString().equals(physical),"Actual hospital blocks changed across save/new-server reopen");
-            CHECKS.add(Map.of("name","actual_original_hospital_constructed_and_ready","facility",hospital.id(),"full_chunks",chunks.size(),"beds",beds,"doors",doors,"rooms",hospital.rooms().size(),"block_sha256",physical));
+            if(firstHospitalHash==null){firstHospitalHash=physical;
+            CHECKS.add(Map.of("name","actual_original_hospital_constructed_and_ready","facility",hospital.id(),"full_chunks",chunks.size(),"beds",beds,"doors",doors,"rooms",hospital.rooms().size(),"block_sha256",physical));}
+            require(firstHospitalHash.equals(physical),"A late native callback changed the original hospital blocks");
+            if(terrainPair!=null){
+                if(!terrainPair.ready())return;
+                // Re-observe the original actual asphalt and hospital after the native deferred jobs.
+                var oldRoad=roadSample;int checksBefore=CHECKS.size();verifyActualRoadsSurface();
+                require(roadSample.equals(oldRoad),"Native terrain retirement changed the canonical road sample");CHECKS.remove(CHECKS.size()-1);
+                require(CHECKS.size()==checksBefore,"Road observation cannot replace another evidence check");
+                CHECKS.add(terrainPair.verify(REOPEN?previous:null));terrainPair.close();terrainPair=null;
+            }
             finish(event.getServer(),null);
         }catch(Throwable failure){finish(event.getServer(),failure);}
     }
@@ -145,6 +158,7 @@ public final class CityConstructionNativeProbe {
                     require(id.equals("roads:asphalt")&&property instanceof net.minecraft.world.level.block.state.properties.IntegerProperty layers
                             &&state.getValue(layers)==16,"Actual admitted road construction must use native full-layer Roads asphalt: "+at+" "+state);
                     require(level.getBlockState(at.above()).isAir()&&level.getBlockState(at.above(2)).isAir(),"Actual native driving lane retains full body clearance");
+                    roadSample=at;
                     CHECKS.add(Map.of("name","actual_native_roads_surface_constructed","sample",List.of(x,at.getY(),z),"block",id,"layers",16,
                             "head_clear",true,"policy",com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY));
                     return;
@@ -156,7 +170,8 @@ public final class CityConstructionNativeProbe {
     }
     private static void finish(MinecraftServer server,Throwable failure){
         if(finished)return;finished=true;
-        var data=new LinkedHashMap<String,Object>();data.put("schema",2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        if(terrainPair!=null){terrainPair.close();terrainPair=null;}
+        var data=new LinkedHashMap<String,Object>();data.put("schema",NativeTellusTerrainPair.ENABLED?3:2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
         data.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));
         if(REOPEN&&previousHash!=null)data.put("previous_result_sha256",previousHash);
         if(failure!=null){data.put("error",failure.toString());failure.printStackTrace();}

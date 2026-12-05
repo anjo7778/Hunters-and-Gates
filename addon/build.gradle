@@ -398,6 +398,14 @@ neoForge {
             systemProperty 'huntersgates.cityCivilizationNative', (cityCivilizationEnabled && !cityConstructionEnabled).toString()
             systemProperty 'huntersgates.cityConstructionNative', cityConstructionProof.toString()
             systemProperty 'huntersgates.cityConstructionReopen', cityConstructionReopen.toString()
+            def deferredProof = providers.gradleProperty('cityTellusDeferredProof').getOrElse('false').toBoolean()
+            if (deferredProof && !cityConstructionProof) throw new GradleException('Native deferred terrain proof requires explicit isolated full construction proof.')
+            systemProperty 'huntersgates.cityTellusDeferredProof', deferredProof.toString()
+            if (deferredProof) {
+                // Supported native stress mode only. Never change an ordinary player's terrain defaults.
+                systemProperty 'tellus.chunkgen.memoryOnlyTerrainCriticalPath', 'true'
+                systemProperty 'tellus.chunkgen.deferTerrainRefinement', 'true'
+            }
             systemProperty 'huntersgates.cityCivilizationReopen', cityCivilizationReopen.toString()
             systemProperty 'huntersgates.cityProviderNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
         }

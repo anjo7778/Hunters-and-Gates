@@ -83,3 +83,12 @@ The native deferred refinement can repaint a loaded chunk using its original gen
 ## Remaining gates
 
 Full native rendered city/residence/rural/rejoin checks and actual larger-core native/save/reopen acceptance remain pending on this profile. Physical connected transport, full air/maritime requirements, NPC boarding/cargo, architectural quality, utilities/growth/reconstruction and workload/balance/performance acceptance remain required. The earlier f64 city CI run passes its city-specific jobs but its broader present-Society regression job retains two failures: native aircraft real entity-chunk IO readiness and an NPC night-vision wallet observation. No full overhaul or integration/main merge is claimed.
+
+
+## Deferred Tellus ownership verification
+
+The optional `-PcityTellusDeferredProof=true` construction proof selects the original Tellus 0.8.4 supported memory-only/deferred terrain mode before native class loading. It requires `cityConstructionProof`; neither the production preset nor ordinary player defaults change. This is a warm-cache correctness stress profile, not a cold-generation performance result.
+
+The test uses actual FULL chunks and original queued generation tokens. Passive test-only mixins observe the native owner and actual Minecraft server tick at callback entry; they do not schedule or apply terrain. A direct Tellus reference dimension has the exact same serialized generator settings. The fresh check requires original wilderness and protected road/hospital jobs to retire, unchanged actual asphalt and hospital blocks, and equal actual support blocks in the wrapper/reference. Reopen must use the same saved regions, support digest and original owner records. A schema 3 reader rejects missing jobs, wrong or duplicate callbacks, different reference blocks and missing saved regions. Schema 2 baseline construction evidence remains separately scoped.
+
+The runtime callback adapter is still under component validation. Compiling the test or passing its parser fixtures does not establish successful deferred terrain, full city quality, physical air/maritime transport, or a new playable development build.

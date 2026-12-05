@@ -60,4 +60,38 @@ class ConstructionEvidenceTests(unittest.TestCase):
         road=next(x for x in self.data['checks'] if x['name']=='actual_native_roads_surface_constructed')
         road['sample'][0]+=1
         with self.assertRaises(ValueError):self.verify(True,original)
+    def terrain_fixture(self):
+        self.data['schema']=3
+        chunk=[29480,-9414]
+        for region in [self.world/'region',self.world/'dimensions/huntersgates/city_tellus_reference/region']:
+            region.mkdir(parents=True,exist_ok=True);(region/f'r.{chunk[0]//32}.{chunk[1]//32}.mca').write_bytes(b'parser fixture only')
+        sample=dict(calls=3,duplicates=0,wrong_owner=0,first_server_tick=10,last_server_tick=12)
+        terrain=dict(name='original_native_deferred_terrain_completed_and_owned_blocks_preserved',profile='supported_native_deferred_stress_only',policy='tellus_native_deferred_guard_v1',
+                     chunk=chunk,road_chunk=[471170//16,-150613//16],samples=[[chunk[0]*16+x,70,chunk[1]*16+z] for z in range(2,16,4) for x in range(2,16,4)],support_blocks=48,
+                     support_sha256='6'*64,reference_sha256='6'*64,before_city_sha256='7'*64,before_reference_sha256='8'*64,
+                     original_city_token=1,original_reference_token=2,original_protected_road_token=3,protected_hospital_jobs=9,
+                     pending_jobs_retired=True,tokens_retired=True,same_native_configuration=True,city_callback=dict(sample),reference_callback=dict(sample),actual_save_reopen=False)
+        self.data['checks'].append(terrain);return terrain
+    def test_actual_deferred_proof_requires_reference_and_real_callback_cadence(self):
+        terrain=self.terrain_fixture();self.verify()
+        for key,value in [('duplicates',1),('wrong_owner',1),('calls',4),('calls',True),('first_server_tick',-1)]:
+            old=terrain['city_callback'][key];terrain['city_callback'][key]=value
+            with self.assertRaises(ValueError):self.verify()
+            terrain['city_callback'][key]=old
+        reference=self.world/'dimensions/huntersgates/city_tellus_reference/region'
+        next(reference.iterdir()).unlink()
+        with self.assertRaises(ValueError):self.verify()
+    def test_actual_deferred_proof_rejects_unretired_jobs_or_other_chunks(self):
+        terrain=self.terrain_fixture()
+        for key,value in [('tokens_retired',False),('pending_jobs_retired',False),('original_city_token',0),('protected_hospital_jobs',0),('reference_sha256','9'*64),('road_chunk',[0,0]),('actual_save_reopen',True),('same_native_configuration',False),('profile','production_default')]:
+            old=terrain[key];terrain[key]=value
+            with self.assertRaises(ValueError):self.verify()
+            terrain[key]=old
+    def test_deferred_actual_reopen_requires_identical_native_support(self):
+        terrain=self.terrain_fixture();original=self.reopen_fixture()
+        terrain['actual_save_reopen']=True;terrain['protected_hospital_jobs']=0
+        for key in ['original_city_token','original_reference_token','original_protected_road_token']:terrain[key]=0
+        self.verify(True,original)
+        terrain['support_sha256']=terrain['reference_sha256']='9'*64
+        with self.assertRaises(ValueError):self.verify(True,original)
 if __name__=='__main__':unittest.main()

@@ -200,6 +200,13 @@ public final class CityProviderNativeProbe {
         // before the body is spawned; never reposition an admitted actor to force a path.
         int lowestStep=observedSteps.stream().mapToInt(BlockPos::getY).min().orElseThrow();
         doors.sort(java.util.Comparator.comparingDouble(door->observedSteps.stream().filter(at->at.getY()==lowestStep).mapToDouble(door::distSqr).min().orElseThrow()));
+        architectureObservation=new java.util.LinkedHashMap<>(Map.of("schematic",lot.schematicName(),"materials",census));
+        if(STREET_ACCESS){
+            architectureObservation.put("selected_native_chunk",List.of(chunk.x,chunk.z));
+            architectureObservation.put("observed_schematic_chunks",footprint.stream().map(ChunkPos::new).map(at->List.of(at.x,at.z)).sorted(java.util.Comparator.comparing(Object::toString)).toList());
+            architectureObservation.put("observed_ground_doors",doors.stream().map(at->Map.of("position",List.of(at.getX(),at.getY(),at.getZ()),"facing",city.getBlockState(at).getValue(net.minecraft.world.level.block.DoorBlock.FACING).toString())).toList());
+            architectureObservation.put("native_access_perimeter",observeNativeAccessPerimeter(footprint));
+        }
         walker=net.minecraft.world.entity.EntityType.VILLAGER.create(city);require(walker!=null,"Actual native villager factory is unavailable");
         for(var door:doors){
             var facing=city.getBlockState(door).getValue(net.minecraft.world.level.block.DoorBlock.FACING);
@@ -219,7 +226,7 @@ public final class CityProviderNativeProbe {
             walker.refreshBrain(city); // Vanilla reinitialization for the selected initial profession, before admission.
             require(city.addFreshEntity(walker),"Actual native walker world admission failed");
             walkStart=walker.position();walkCandidates=List.copyOf(beds);
-            architectureObservation=Map.of("schematic",lot.schematicName(),"materials",census,"entrance",List.of(door.getX(),door.getY(),door.getZ()));
+            architectureObservation.put("entrance",List.of(door.getX(),door.getY(),door.getZ()));
             return;
         }
         throw new IllegalStateException("No actual supported native sidewalk beside original entrance: "+lot.schematicName());
@@ -255,6 +262,20 @@ public final class CityProviderNativeProbe {
             lastIssuedWalkTarget=next;walker.getBrain().setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.WALK_TARGET,new net.minecraft.world.entity.ai.memory.WalkTarget(next,1.0F,0));
             lastWalkInputTick=walkTicks;
         }
+    }
+    /** Source-scoped metadata observation only: do not load or generate any perimeter chunk. */
+    private static List<Map<String,Object>> observeNativeAccessPerimeter(java.util.Set<Long> footprint){
+        var chunks=footprint.stream().map(ChunkPos::new).toList();require(!chunks.isEmpty(),"Observed original schematic cells are required");
+        int minX=chunks.stream().mapToInt(at->at.x).min().orElseThrow(),maxX=chunks.stream().mapToInt(at->at.x).max().orElseThrow();
+        int minZ=chunks.stream().mapToInt(at->at.z).min().orElseThrow(),maxZ=chunks.stream().mapToInt(at->at.z).max().orElseThrow();
+        require(maxX-minX<=2&&maxZ-minZ<=2,"Access observation must retain its original bounded footprint");
+        var rows=new ArrayList<Map<String,Object>>();
+        for(int z=minZ-1;z<=maxZ+1;z++)for(int x=minX-1;x<=maxX+1;x++){
+            var at=new ChunkPos(x,z);var metadata=provider.peekLot(city,at);var row=new java.util.LinkedHashMap<String,Object>();
+            row.put("chunk",List.of(x,z));row.put("already_loaded",city.hasChunk(x,z));row.put("observed_schematic",footprint.contains(at.toLong()));
+            row.put("planned",metadata.isPresent());metadata.ifPresent(value->{row.put("native_type",value.nativeType());row.put("native_road",value.road());row.put("native_id",value.id());});rows.add(row);
+        }
+        return List.copyOf(rows);
     }
     /** Read only the fixture's already FULL native chunks; metadata alone cannot supply pavement. */
     private static BlockPos nativeRoadStart(BlockPos door,ChunkPos center){

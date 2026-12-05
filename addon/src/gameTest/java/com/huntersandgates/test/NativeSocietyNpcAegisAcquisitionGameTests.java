@@ -1266,7 +1266,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         record MeleeApproach(Vec3 npc,Vec3 player){}
         MeleeApproach npcMeleeApproach(){
             var candidates=new ArrayList<MeleeApproach>();
-            int[] counts=new int[7];
+            int[] counts=new int[8];
             for(double height:new double[]{0,.75,1.5})for(var offset:List.of(
                     new Vec3(2.2,0,0),new Vec3(-2.2,0,0),new Vec3(0,0,2.2),new Vec3(0,0,-2.2),
                     new Vec3(1.55,0,1.55),new Vec3(-1.55,0,1.55),new Vec3(1.55,0,-1.55),new Vec3(-1.55,0,-1.55))){
@@ -1283,6 +1283,17 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     var player=npc.add(playerOffset);
                     if(!lair.bounds().contains(BlockPos.containing(player))){counts[5]++;continue;}
                     if(!dungeon.noCollision(hunter.player,hunter.player.getBoundingBox().move(player.subtract(hunter.player.position())))){counts[6]++;continue;}
+                    // The native block collision query alone can admit a point inside
+                    // a pickable boss or Interaction. Use the original altar body
+                    // clearance on the planned point and the actual bounded next point.
+                    // This is a stricter endpoint filter, not an exemption from the
+                    // existing ground-recovery sweep or any native combat guard.
+                    var delta=player.subtract(hunter.player.position());double distance=delta.length();
+                    var next=distance<.001?hunter.player.position():hunter.player.position().add(delta.scale(Math.min(4,distance)/distance));
+                    if(!clearAltarPlayerPoint(altarGroundBox(player),null)
+                            ||(distance>4&&!clearAltarPlayerPoint(altarGroundBox(next),null))){
+                        counts[6]++;counts[7]++;continue;
+                    }
                     candidates.add(new MeleeApproach(npc,player));
                 }
             }
@@ -1305,7 +1316,8 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     facts.put("native_protected",GodDominion.refuses((DungeonMobEntity)boss,raidBody.damageSources().mobAttack(raidBody)));
                     facts.put("candidates",java.util.Map.of("npc_positions",24,"npc_outside_room",counts[0],"npc_outside_reach",counts[1],
                         "npc_collision",counts[2],"npc_eye_ray_blocked",counts[3],"npc_positions_clear",counts[4],
-                        "player_outside_room",counts[5],"player_collision",counts[6],"candidate_pairs",0));
+                        "player_outside_room",counts[5],"player_collision",counts[6],"candidate_pairs",0,
+                        "player_endpoint_clearance_refused_within_collision",counts[7]));
                     firstUnavailableMeleeGeometry=java.util.Map.copyOf(facts);
                     LogUtils.getLogger().info("HG_NPC_FIRST_UNAVAILABLE_MELEE_GEOMETRY {}",
                         new GsonBuilder().setPrettyPrinting().create().toJson(firstUnavailableMeleeGeometry));
@@ -1336,6 +1348,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             if(approach==null)return false;
             if(!moveWithinOriginalParty(approach.player()))return false;
             raidBody.teleportTo(approach.npc().x,approach.npc().y,approach.npc().z);raidBody.setDeltaMovement(Vec3.ZERO);
+            if(!clearAltarPlayerPoint(hunter.player.getBoundingBox(),null))return false;
             String positions="npc="+raidBody.position()+" player="+hunter.player.position()+" boss="+boss.position()+" "+status();
             boolean inside=lair.bounds().contains(raidBody.blockPosition())&&lair.bounds().contains(hunter.player.blockPosition());
             boolean visible=raidBody.hasLineOfSight(boss),withinReach=raidBody.distanceToSqr(boss)<9;

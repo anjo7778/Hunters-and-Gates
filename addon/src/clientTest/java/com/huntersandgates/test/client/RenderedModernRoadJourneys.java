@@ -207,6 +207,7 @@ public final class RenderedModernRoadJourneys {
             require(vehicle.model().equals(expected)&&body.getFrame().model().modelId().equals(modelId(expected)),"Passenger service used an unexpected original vehicle model");
             ride.vehicle=vehicle.id();ride.entity=body.getUUID();ride.startTick=ride.lastTick=p.serverLevel().getGameTime();
             ride.previousPosition=body.position();riding=ride;sample(p,ride);
+            JourneyVehicleTickingObservation.held(p,body,ride.ticket,ride.vehicle,ride.entity,ride.startTick,true);
         });
         h.action("show the actual "+ride.name+" passenger vehicle",()->{mc.options.hideGui=true;mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);});
         h.waitFor(ride.name+" native client passenger synchronized",()->ridingScene(ride));
@@ -224,6 +225,7 @@ public final class RenderedModernRoadJourneys {
             require(ride.travelled>=Math.max(32,ride.path.distance()*.70),"The native vehicle did not visibly travel the surveyed route");
             require(!crossBorder||ride.countries.contains(ride.origin.countryId())&&ride.countries.contains(ride.destination.countryId()),"The taxi did not physically enter both countries");
             require(PlayerGuildFunds.balance(p)==ride.goldAfter,"A road journey charged native gold again after its ticket purchase");
+            JourneyVehicleTickingObservation.release(p,ride.ticket);
             riding=null;h.receipt(ride.name+"_journey",journeyReceipt(ride));return true;
         });
         h.action("restore the normal camera after "+ride.name,()->mc.options.setCameraType(CameraType.FIRST_PERSON));
@@ -323,6 +325,7 @@ public final class RenderedModernRoadJourneys {
         AutomobileEntity auto=(AutomobileEntity)p.getVehicle();
         require(auto.getUUID().equals(ride.entity)&&ticket.vehicle().equals(ride.vehicle),"A native passenger vehicle was replaced in the middle of a journey");
         long now=p.serverLevel().getGameTime(),elapsed=Math.max(0,now-ride.lastTick);
+        JourneyVehicleTickingObservation.held(p,auto,ride.ticket,ride.vehicle,ride.entity,now,false);
         double movement=auto.position().distanceTo(ride.previousPosition);
         require(movement<=4+2*elapsed,"In-journey displacement exceeds the native physics continuity bound: "+movement+" blocks in "+elapsed+" ticks");
         ride.travelled+=movement;ride.maxObservedStep=Math.max(ride.maxObservedStep,movement);

@@ -152,6 +152,7 @@ public final class JourneyMovementChunkObservation {
         try {
             if (watched != null || player == null) return;
             watched = new Watch(player);
+            JourneyVehicleTickingObservation.arm(player);
         } catch (Throwable ignored) { error(); }
     }
 
@@ -532,6 +533,7 @@ public final class JourneyMovementChunkObservation {
         List<Map<String,Object>> history = new ArrayList<>(); for (Request r : kept.values()) history.add(requestRow(r, w.closed ? w.closedNanos : now));
         out.put("retained_completed_requests", history);
         out.put("completed_requests_not_retained", Math.max(0, w.completed - kept.size()));
+        out.put("vehicle_ticking", JourneyVehicleTickingObservation.snapshot(w.step, w.stepNanos, now));
         return out;
     }
 
@@ -544,6 +546,7 @@ public final class JourneyMovementChunkObservation {
                 if (w.closed) return;
                 w.closed = true; w.closedNanos = System.nanoTime(); w.closeReason = reason;
                 for (Request r : w.activeRequests) { r.terminalState = "inflight_at_observer_close"; r.clearReferences(); }
+                JourneyVehicleTickingObservation.close(reason);
                 w.player = null; w.world = null; w.thread = null;
                 // An in-flight server wrapper removes its own ThreadLocal in its original finally.
                 if (CURRENT.get() != null && CURRENT.get().watch == w) CURRENT.remove();

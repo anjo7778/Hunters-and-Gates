@@ -8,7 +8,10 @@
     "JourneyMovementPacketMixin",
     "JourneyMovementEntityMixin",
     "JourneyMovementLevelMixin",
-    "JourneyMovementChunkCacheMixin"
+    "JourneyMovementChunkCacheMixin",
+    "JourneyVehicleTickMixin",
+    "JourneyVehicleLifecycleMixin",
+    "JourneyVehicleRoadLookupMixin"
   ],
   "injectors": {
     "defaultRequire": 1

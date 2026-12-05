@@ -36,6 +36,14 @@ New full native worlds now select an explicit persisted settlement layout throug
 
 Eight new pure contracts cover generation/footprint bounds, legacy save loading, modern native save roundtrip, no silent layout downgrade, exact owner/world handoff, actual packet-codec roundtrip, and requested native street inputs at existing maximum owner limits. All 994 JVM tests pass. New native/rendered acceptance of these larger cores remains pending. Full-construction screenshots now wait for the native visible-section renderer to finish as well as actual loaded chunks.
 
+## Generation-region biome correction under verification
+
+The larger-core `3b2f956d` preview genuinely saved CITIES/512/320 and selected HighriseContext with nature fraction 0.05 at the earlier sparse location. It failed the original downtown capture deadline before providing a world framebuffer. The retained worker stack shows `RealBlocks.getBiomeHolder` requesting `ServerLevel.getBiome`, then joining a live chunk during the same FEATURES operation. Its region already contains the native prepared biome data. Evidence is preserved under `work/evidence/native-layout-3b2-generation-biome-stall`; this is not a successful city preview.
+
+The full-construction adapter now wraps the four native RealBlocks biome lookups and the matching overgrowth helper to use their existing WorldGenRegion, including the native vertical city shift. The snow-height test uses the same actual world height. Calls outside a generation region retain the original method; ordinary/terrain-only profiles do not load these mixins. The frozen full-construction policy records this boundary so an older prototype cannot silently change its generation contract. Required injection counts fail startup if a pinned target is absent. Compilation passes, but actual native acceptance remains pending.
+
+The `4b180d44` CI regression also exposed four older native fixture helpers reflecting the previous road-owner constructor. The helpers now explicitly pass the existing legacy palette; no production constructor overload, assertion relaxation or material change is added. Their targeted native rerun remains pending. The prior CI failures remain separate.
+
 ## Remaining gates
 
 Full native rendered city/residence/rural/rejoin checks and actual larger-core native/save/reopen acceptance remain pending on this profile. Physical connected transport, full air/maritime requirements, NPC boarding/cargo, architectural quality, utilities/growth/reconstruction and workload/balance/performance acceptance remain required. The earlier f64 city CI run passes its city-specific jobs but its broader present-Society regression job retains two failures: native aircraft real entity-chunk IO readiness and an NPC night-vision wallet observation. No full overhaul or integration/main merge is claimed.

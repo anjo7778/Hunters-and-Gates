@@ -46,8 +46,8 @@ jobs:
         run: >-
           ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
           -PautomotiveRuntime=${{ matrix.cohort }}
-          '-PgameTestFilter=Native(Mts|AutomotiveAbsence|TransportSeat)'
-          runGameTestServer
+          '-PgameTestFilter=actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery|stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant|nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory|nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites|actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys|originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback|nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle|missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses'
+          :runGameTestServer
       - name: Require actual passing cases and cohort discovery
         shell: python
         env:

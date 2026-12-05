@@ -233,6 +233,23 @@ def verify_native_furnishings(result):
     if bounds['footprint_chunks']!=[before['chunk']]:raise ValueError('Native furniture census is not the observed native house footprint')
     frames=[x for x in result.get('frames',[]) if x.get('name')=='residential-interior']
     if len(frames)!=1 or not isinstance(frames[0].get('player_position'),list) or len(frames[0]['player_position'])!=3 or sum((a-b)**2 for a,b in zip(frames[0]['player_position'],before['camera_foot']))>.25:raise ValueError('Actual interior frame is not at the observed native furniture view')
+    frame=frames[0];views=frame.get('native_furniture_views');camera=frame.get('camera_position')
+    if (not isinstance(views,list) or len(views)<3 or views!=before.get('visible_items')
+            or len({x.get('block') for x in views if isinstance(x,dict)})<3
+            or not isinstance(camera,list) or len(camera)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in camera)
+            or any(type(frame.get(k)) not in (int,float) or not math.isfinite(frame[k]) for k in ['native_camera_yaw','native_camera_pitch','native_fov'])
+            or abs(frame['native_camera_pitch'])>25 or not 60<=frame['native_fov']<=110):raise ValueError('Missing actual wide client view of three native furniture types')
+    if abs(camera[0]-before['camera_foot'][0])>.1 or abs(camera[2]-before['camera_foot'][2])>.1 or not .5<=camera[1]-before['camera_foot'][1]<=3:raise ValueError('Native camera is not at the observed furniture viewpoint')
+    yaw,pitch=math.radians(frame['native_camera_yaw']),math.radians(frame['native_camera_pitch'])
+    direction=(-math.sin(yaw)*math.cos(pitch),-math.sin(pitch),math.cos(yaw)*math.cos(pitch));seen=set()
+    for row in views:
+        position=row.get('position') if isinstance(row,dict) else None
+        if (not isinstance(position,list) or len(position)!=3 or any(type(v) is not int for v in position)
+                or tuple(position) in seen or [position[0]//16,position[2]//16]!=before['chunk']
+                or row.get('block') not in before['blocks']):raise ValueError('Native client cannot substitute other, repeated or vanilla furniture')
+        seen.add(tuple(position));delta=[position[i]+.5-camera[i] for i in range(3)];distance=math.sqrt(sum(v*v for v in delta))
+        if not 2<=distance<=7 or sum(delta[i]*direction[i] for i in range(3))/distance<math.cos(math.radians(25))-.001:raise ValueError('Native furniture lies outside the actual rendered view')
+
 
 
 def verify_residence_bounds(result, schematic):

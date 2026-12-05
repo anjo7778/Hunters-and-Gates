@@ -104,6 +104,8 @@ public final class CityProviderPreview {
     private java.util.Set<Long> residenceFootprint=java.util.Set.of();
     private int residenceFloorY;
     private volatile Throwable asynchronousFailure;
+    private record FurniturePoint(BlockPos position,String block){}
+    private volatile List<FurniturePoint> interiorVisible=List.of();
 
     public CityProviderPreview() {
         if(!Boolean.getBoolean("huntersgates.cityProviderPreview"))
@@ -578,25 +580,40 @@ public final class CityProviderPreview {
         if(firstObservation)furniture=Map.copyOf(counts);
         else if(!furniture.equals(counts))throw new IllegalStateException("Actual residence furniture changed across save/rejoin");
         Vec3 chosen=Vec3.atBottomCenterOf(eye),look=null;double best=-1;
+        List<FurniturePoint> chosenVisible=List.of();
         var choices=new ArrayList<BlockPos>();
         for(int floor=scanMin;floor<=scanMax;floor++){
             final int floorY=floor;
-            choices.addAll(eyes.stream().filter(at->at.getY()==floorY).limit(4).toList());
+            choices.addAll(eyes.stream().filter(at->at.getY()==floorY).limit(furnishings?128:4).toList());
         }
         for(var at:choices)for(var furnitureAt:furnishingPositions){
             var foot=Vec3.atBottomCenterOf(at);var from=foot.add(0,player().getEyeHeight(),0);var target=Vec3.atCenterOf(furnitureAt);double distance=from.distanceTo(target);
             if(distance<2||distance>7||target.subtract(from).horizontalDistance()<2)continue;
+            if(furnishings&&(at.getY()!=furnitureAt.getY()||target.subtract(from).horizontalDistance()<3||Math.abs(target.y-from.y)>target.subtract(from).horizontalDistance()*Math.tan(Math.toRadians(25))))continue;
             var hit=level.clip(new ClipContext(from,target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
             if(hit.getType()!=HitResult.Type.BLOCK||!hit.getBlockPos().equals(furnitureAt))continue;
             String furnishing=BuiltInRegistries.BLOCK.getKey(level.getBlockState(furnitureAt).getBlock()).toString();
-            double score=roomClearance(level,at)+Math.min(distance,4)*2+(furnishing.endsWith("_bed")?24:furnishing.contains("bookshelf")?8:0);
-            if(score>best){best=score;chosen=foot;look=target;}
+            var visible=new ArrayList<FurniturePoint>();
+            if(furnishings){
+                Vec3 direction=target.subtract(from).normalize();
+                for(var point:furnishingPositions){
+                    if(point.getY()!=at.getY())continue;
+                    Vec3 delta=Vec3.atCenterOf(point).subtract(from);
+                    if(delta.lengthSqr()<4||delta.lengthSqr()>49||delta.normalize().dot(direction)<Math.cos(Math.toRadians(25)))continue;
+                    var seen=level.clip(new ClipContext(from,Vec3.atCenterOf(point),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
+                    if(seen.getType()==HitResult.Type.BLOCK&&seen.getBlockPos().equals(point))visible.add(new FurniturePoint(point.immutable(),BuiltInRegistries.BLOCK.getKey(level.getBlockState(point).getBlock()).toString()));
+                }
+                if(visible.stream().map(FurniturePoint::block).distinct().count()<3)continue;
+            }
+            double score=furnishings?visible.stream().map(FurniturePoint::block).distinct().count()*10000+visible.size()*100+roomClearance(level,at)-Math.abs(target.y-from.y):roomClearance(level,at)+Math.min(distance,4)*2+(furnishing.endsWith("_bed")?24:furnishing.contains("bookshelf")?8:0);
+            if(score>best){best=score;chosen=foot;look=target;chosenVisible=List.copyOf(visible);}
         }
         if(furnishings&&(counts.size()<3||look==null))throw new IllegalStateException("Native furniture preview requires actual multiple furnishings and a visible native furniture contact");
         if(look==null)look=chosen.add(3,player().getEyeHeight(),3);
         if(furnishings){
+            interiorVisible=chosenVisible;
             var target=BlockPos.containing(look);
-            checks.add(Map.of("step",firstObservation?"observed native furniture interior":"observed reopened native furniture interior","native_type",lot.lotClass(),"chunk",List.of(lot.chunk().x,lot.chunk().z),"blocks",counts,"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"visible_furniture",List.of(target.getX(),target.getY(),target.getZ()),"visible_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(target).getBlock()).toString()));
+            checks.add(Map.of("step",firstObservation?"observed native furniture interior":"observed reopened native furniture interior","native_type",lot.lotClass(),"chunk",List.of(lot.chunk().x,lot.chunk().z),"blocks",counts,"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"visible_furniture",List.of(target.getX(),target.getY(),target.getZ()),"visible_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(target).getBlock()).toString(),"visible_items",chosenVisible.stream().map(value->Map.of("position",List.of(value.position().getX(),value.position().getY(),value.position().getZ()),"block",value.block())).toList()));
         }
         if(firstObservation)checks.add(Map.of("step","observed original residence furniture","blocks",furniture,"lot",lot.toString(),"eye",BlockPos.containing(chosen).toShortString()));
         if(firstObservation&&originalResidence){
@@ -741,6 +758,22 @@ public final class CityProviderPreview {
         long loaded=required.stream().filter(at->mc.level.getChunkSource().hasChunk(at.x,at.z)).count();
         return Map.of("native_view_distance",mc.options.getEffectiveRenderDistance(),"required_view_chunk_count",required.size(),"loaded_view_chunk_count",loaded);
     }
+    private Map<String,Object> observeActualFurnitureFrame(){
+        var camera=mc.gameRenderer.getMainCamera();Vec3 from=camera.getPosition();
+        Vec3 direction=Vec3.directionFromRotation(camera.getXRot(),camera.getYRot());
+        if(mc.options.fov().get()<60||Math.abs(camera.getXRot())>25)throw new IllegalStateException("Native furniture view must retain a wide, level view");
+        var visible=new ArrayList<Map<String,Object>>();
+        for(var point:interiorVisible){
+            var id=BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(point.position()).getBlock()).toString();
+            if(!id.equals(point.block()))throw new IllegalStateException("Native client furniture block differs from the actual server plan: "+point.position()+" expected "+point.block()+" actual "+id);
+            var delta=Vec3.atCenterOf(point.position()).subtract(from);
+            var hit=mc.level.clip(new ClipContext(from,Vec3.atCenterOf(point.position()),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,mc.player));
+            if(delta.normalize().dot(direction)<Math.cos(Math.toRadians(25))||hit.getType()!=HitResult.Type.BLOCK||!hit.getBlockPos().equals(point.position()))throw new IllegalStateException("Native rendered camera cannot actually see its planned furnishing");
+            visible.add(Map.of("position",List.of(point.position().getX(),point.position().getY(),point.position().getZ()),"block",id));
+        }
+        if(visible.stream().map(value->value.get("block")).distinct().count()<3)throw new IllegalStateException("Fewer than three distinct actual native furnishings in the camera view");
+        return Map.of("native_furniture_views",visible,"native_camera_yaw",camera.getYRot(),"native_camera_pitch",camera.getXRot(),"native_fov",mc.options.fov().get());
+    }
     private void arm(String name){capture=name;captureAfter=worldFrames+60;}
     private void render(RenderLevelStageEvent event){
         if(event.getStage()!=RenderLevelStageEvent.Stage.AFTER_LEVEL)return;
@@ -760,6 +793,7 @@ public final class CityProviderPreview {
             // The screenshot is the just-rendered AFTER_LEVEL frame. Background
             // workers can queue the NEXT rebuild during GPU readback; retain the
             // exact readiness sample that admitted this frame, and expose both.
+            if(furnishings&&name.equals("residential-interior"))observation.putAll(observeActualFurnitureFrame());
             observation.put("readiness_sample","after_level_before_framebuffer_readback");
             observation.put("native_render_complete",renderCompleteAtCapture);
             observation.put("native_render_complete_after_readback",mc.levelRenderer.hasRenderedAllSections());

@@ -78,6 +78,16 @@ cases**; the bounded connected clash-input correction also compiles.
 [The exact evidence and limits](RUNTIME_VERIFICATION_8328387.md) distinguish
 these results from the remaining rendered and whole-expansion gates.
 
+Published `0ce470e` then passed its **607-unit/71-native checkpoint**, talent
+and calendar clients, original Authority source and all four offline jobs.
+Its Clash verifier correctly rejected the final native-death prerequisite
+after six rendered cases. Published `4a5a9e6` corrects that controlled stat
+prerequisite; fresh rendered acceptance remains pending. The next retired
+account-management integration passes **618 units in 84 suites and all 74
+native cases**, including original funded work, file reopen and exact refund.
+[The source-specific evidence](RUNTIME_VERIFICATION_0CE470E.md) retains the
+published failure and separates these local results from future hosted gates.
+
 ## Current integration
 
 | Component | Implemented behavior | Verification boundary |
@@ -86,6 +96,7 @@ these results from the remaining rendered and whole-expansion gates.
 | Offline recovery | Interrupted installation resumes without duplicate native practice or supply cost; explicit operation-bound resume/cancel conserves committed and cancelled time | Independent verifier recomputes all four departure digests and terminal owner digests from original files; process failure reports remain retained |
 | Continued paid mentorship | Canonical exact level comparisons beyond primitive limits; real tuition, fatigue, native training counters and XP continue after the original Advanced certificate | Three original native action cases passed, including 41 paid lessons, denial/replay controls and original Society save/load |
 | [Retired instruction](NATIVE_RETIRED_INSTRUCTION.md) | Explicit default-off owner policy permits compatible original paid lessons with current, healthy retired instructors; native retirement and original costs remain | Fifteen model cases and three native transaction/file/admission/phone cases pass within the 607-unit/71-native local gate |
+| [Retired account management](NATIVE_RETIRED_MANAGEMENT.md) | Independent default-off policy permits current retired Association workers, researchers and civilian managers to perform original paid account work; existing retainer, work and refund owners remain | Eleven new model cases and three native payment/reopened-owner/guard/phone cases pass within the 618-unit/74-native local gate |
 | Family history | First observed adulthood crossing is recorded once; later birthdays no longer invent a repeated milestone or independent career choice | Focused unit and original native lineage gates |
 | [Civil aging](NATIVE_CIVIL_AGING.md) | Explicit owner adoption preserves exact legacy fractions and same-identity family chronology; only admitted native clock progress ages living records | Both actual clock/care/file and original vacancy/reopen cases pass in the 68-case local gate; long historical simulation and physiology remain separate |
 | [Workshop shifts](WORKSHOP_CALENDAR_WINDOWS.md) | Original-country local windows defer new work and refueling while accepted machinery/custody settles | Actual paid stock, real closed/open/closed ticks, native machinery/output and original file/phone checks pass in the combined gate |
@@ -216,7 +227,7 @@ that depends on it.
 | PD-01 | Original System sanctuary, return route, plots, vault and practice are retained; family territories, visitors, summon storage and invasion ownership remain |
 | EQ-01 | Original funded custody, finite artifacts, unique Aegis/fragments and paid upgrades are retained; sentience, curses/removal, earned item evolution, sealed trials, soul binding and complete transfer histories remain |
 | DG-01 | Original Gate instances, rewards and annex stages are retained; authored suppression, survival/escape/infiltration, scoped time, labyrinths, conquest and towers remain |
-| LS-01 | Original property/deeds, funded managers, local guards, private practice, sponsorships and printed collections are retained; optional paid instruction by actual retired instructors now passes native/file/owner checks; celebrity activity, broader staff, original-item trophies and retired business remain |
+| LS-01 | Original property/deeds, funded managers, local guards, private practice, sponsorships and printed collections are retained; optional paid retired instruction and account management pass native/file/owner checks; celebrity activity, broader staff, original-item trophies and broader retired shop services remain |
 | AV-01 | Original bounded auras, eye effects and trails plus independent default-off paid-clash camera/perimeter controls are implemented; supernatural sky/weather, broader cinematic effects and measured rendered acceptance remain |
 | BG-01 | Continued general progression and selective fragment/trial NPC Authority implemented; both controlled native Divine template reachability cases pass, while production God qualification, Ascension and higher-dimensional routes remain |
 | LT-01 | Solar clock, exact local date/time, seasonal reference, original-country offsets, owner-authored holiday closures, selected prospective service hours including paid native workshop starts and annual tournament scheduling implemented; original accepted custody survives closing, while environmental seasons and additional native schedule consumers remain |

@@ -103,9 +103,12 @@ The successful native XML SHA-256 is
 The frozen source-manifest SHA-256 is
 `08aed36e13cd8312010a2a67d4d7241b01fd870e0492914538ba51969ec3cad0`.
 The paid source receipt is `51d3af20-64cd-3195-9c22-ec526886e62d`.
-These identify the local combined qualification; a fresh hosted run binds the
-published commit separately.
+These identify the local combined qualification. Published `0ce470e` also
+passed the exact-source 607-unit/71-native hosted checkpoint in
+[run 47474120316](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47474120316).
 
-This is the retired-instructor portion of LS-01. Choosing a new career after
-retirement, retired business services, broader staff, celebrity activities and
+This is the retired-instructor portion of LS-01. A separate default-off
+[retired-management policy](NATIVE_RETIRED_MANAGEMENT.md) extends paid account
+work through original manager contracts. Choosing a new career after retirement,
+broader retired shop services, additional staff, celebrity activities and
 original-item trophy collections remain separate work.

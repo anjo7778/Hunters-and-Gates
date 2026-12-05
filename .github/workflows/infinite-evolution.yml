@@ -227,7 +227,7 @@ jobs:
           --tests '*MonsterAdaptation*' --tests '*MonsterDifficulty*' --tests '*MonsterCataclysmic*'
           --tests '*Authority*' --tests '*Supernatural*' --tests '*ManualWait*'
           --tests '*NativeSprintLease*' --tests '*NativeRest*' --tests '*StoryTimeProtection*' --tests '*SavedPlayerTimeProtection*'
-          --tests '*AcademyQualificationsTest' --tests '*LifeStateTest' --tests '*LifeStateRetiredTeachingTest' --tests '*FamilyStateTest' --tests '*CivilAging*' --tests '*SocietyServices*'
+          --tests '*AcademyQualificationsTest' --tests '*LifeStateTest' --tests '*LifeStateRetiredTeachingTest' --tests '*LifeStateRetiredManagementTest' --tests '*FamilyStateTest' --tests '*CivilAging*' --tests '*SocietyServices*'
           --tests '*AnnualTournamentScheduleTest' --tests '*TournamentStateTest'
           --tests '*NativeMedicalSupport*'
           --tests '*NpcSystem*'
@@ -240,7 +240,7 @@ jobs:
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
           '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
           -PfullPackRuntime=true -PfreshGameTestWorld=true
-          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus|originalDeepSleepKeeps|ordinaryNativeSprintCannotBeSilenced|nativeProjectileWoundsTeach|cancelledAbsorbedHiddenFriendly|nativeObstacleDetours|prospectiveClinicalQuest|disabledAndUnadoptedObjectives|acquiredSystemStores|originalPaidLessonsImprove|originalFundsFatigueCompatibility|changingOnlyAnAbsentPlayers|actualUsefulNativeTreatments|actualOwnerAdoptsIndependentComponents|concealmentRequiresEarnedMastery|realDamageAndPaidExpressions|actualSprintingAndNativeOwnerTicks|originalPaidSensingUses|paidConcealmentChangesOnly|originalManagedAiPaysFatigue|actualOwnerClockCarePause|adoptedLegacyAdultUses|ownerInspectionReadsOnlyAdoptedTalentRates|ownerDisciplineInspectionRoundTrips|actualWorkshopHoursDeferNewWork|retiredInstructor|retiredInstruction'
+          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus|originalDeepSleepKeeps|ordinaryNativeSprintCannotBeSilenced|nativeProjectileWoundsTeach|cancelledAbsorbedHiddenFriendly|nativeObstacleDetours|prospectiveClinicalQuest|disabledAndUnadoptedObjectives|acquiredSystemStores|originalPaidLessonsImprove|originalFundsFatigueCompatibility|changingOnlyAnAbsentPlayers|actualUsefulNativeTreatments|actualOwnerAdoptsIndependentComponents|concealmentRequiresEarnedMastery|realDamageAndPaidExpressions|actualSprintingAndNativeOwnerTicks|originalPaidSensingUses|paidConcealmentChangesOnly|originalManagedAiPaysFatigue|actualOwnerClockCarePause|adoptedLegacyAdultUses|ownerInspectionReadsOnlyAdoptedTalentRates|ownerDisciplineInspectionRoundTrips|actualWorkshopHoursDeferNewWork|retiredInstructor|retiredInstruction|retiredManager|retiredManagement'
           :runGameTestServer
       - name: Require every named case at this exact commit
         run: python tools/verify_infinite_evolution.py --source "$EXACT_SOURCE"
@@ -255,6 +255,7 @@ jobs:
             addon/build/test-results/test/
             addon/build/gametest-world/gametest-results.xml
             addon/build/gametest-world/retired-teaching-evidence/
+            addon/build/gametest-world/retired-management-evidence/
             addon/build/gametest-world/logs/latest.log
 
   npc-authority-source:

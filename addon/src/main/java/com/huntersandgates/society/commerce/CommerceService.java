@@ -811,7 +811,11 @@ public final class CommerceService {
         return new Quote(true,"Native repair materials are required in addition to labor.",CommerceRules.workFee(nativeValue(item,data),1),1);
     }
     public static Quote quoteManager(MinecraftServer server,HunterSocietySavedData data,UUID specialistId,int days) {
-        var provider=data.getHunterProfile(specialistId);if(days<1||days>14||!canWork(server,provider)||!canManage(server,provider))return new Quote(false,"Manager unavailable.",0,0);
+        var provider=data.getHunterProfile(specialistId);
+        var services=SocietyServices.state(server);
+        if(days<1||days>14||provider==null||!canManage(server,provider)
+                ||!canWork(server,provider)&&!retiredManagerCurrent(server,data,services==null?null:services.commerce(),provider))
+            return new Quote(false,"Manager unavailable.",0,0);
         return new Quote(true,"Unused retainer is refundable; payment requires completed work.",managerRate(provider)*days,days);
     }
     public static Quote quoteSecurity(ServerPlayer player,HunterSocietySavedData data,UUID guardId,int days) {
@@ -847,7 +851,9 @@ public final class CommerceService {
 
     public static Result hireManager(ServerPlayer player, HunterSocietySavedData data, CommerceState state, UUID specialistId, int days) {
         thread(player.server); prune(state); SocietyHunterProfile specialist = data.getHunterProfile(specialistId);
-        if (!canWork(player.server, specialist) || !canManage(player.server, specialist)) return fail("Choose an available Association worker, researcher or civilian manager.");
+        if (specialist == null || !canManage(player.server, specialist)
+                || !canWork(player.server, specialist) && !retiredManagerCurrent(player.server, data, state, specialist))
+            return fail("Choose an available Association worker, researcher or civilian manager.");
         if (days < 1 || days > 14 || state.contracts.size() >= CommerceState.MAX_CONTRACTS) return fail("Choose 1–14 society days and leave room for the contract.");
         Owner customer = Owner.player(player.getUUID());
         if (state.contracts.values().stream().anyMatch(c -> c.customer.equals(customer) && c.kind == ContractKind.MANAGER && c.status == ContractStatus.ACTIVE)) return fail("You already have an active manager.");
@@ -1139,11 +1145,13 @@ public final class CommerceService {
         for (Order order : state.orders.values()) if (order.player.equals(player.getUUID()) && order.status != OrderStatus.CLAIMED)
             orders.add(new OrderView(order.id, order.description, order.status.name(), order.completedWork, order.requiredWork,
                     order.status == OrderStatus.READY || order.status == OrderStatus.CANCELLED));
-        List<SpecialistView> specialists = data.allHunterProfiles().stream().filter(p -> canWork(player.server, p))
+        List<SpecialistView> specialists = data.allHunterProfiles().stream()
+                .filter(p -> canWork(player.server, p) || retiredManagerCurrent(player.server, data, state, p))
                 .filter(p -> specialist(player.server,p) || canManage(player.server,p) || (p.slrGuildId==null&&!p.canonical&&nearbyGuard(player,p)!=null))
                 .sorted(Comparator.comparing((SocietyHunterProfile p)->profession(player.server,p)).thenComparing(CommerceService::safeName).thenComparing(p->p.hunterId))
-                .limit(CommerceState.MAX_ACTORS).map(p -> new SpecialistView(p.hunterId, safeName(p), profession(player.server,p), canRepair(player.server,p),
-                        specialist(player.server,p), canManage(player.server,p), specialist(player.server,p),p.slrGuildId==null&&!p.canonical&&nearbyGuard(player,p)!=null)).toList();
+                .limit(CommerceState.MAX_ACTORS).map(p -> new SpecialistView(p.hunterId, safeName(p), profession(player.server,p), canWork(player.server,p)&&canRepair(player.server,p),
+                        canWork(player.server,p)&&specialist(player.server,p), canManage(player.server,p), canWork(player.server,p)&&specialist(player.server,p),
+                        canWork(player.server,p)&&p.slrGuildId==null&&!p.canonical&&nearbyGuard(player,p)!=null)).toList();
         List<String> contracts = state.contracts.values().stream().filter(c -> c.customer.equals(viewer))
                 .map(c -> c.kind + " · " + c.status + " · ends day " + c.endsCycle).limit(CommerceState.MAX_CONTRACTS).toList();
         long pending = state.payments.values().stream().filter(p -> p.owner.equals(viewer)).mapToLong(p -> p.amount).sum();
@@ -1919,7 +1927,11 @@ public final class CommerceService {
                 payment(state, contract.sponsorGuild==null?Owner.hunter(contract.specialist):Owner.guild(contract.sponsorGuild), contract.escrow, "Unused sponsorship reserve"); contract.escrow = 0; contract.status = ContractStatus.EXPIRED;
             }
         } else if (contract.kind == ContractKind.MANAGER) {
-            if (!unavailable && canWork(server, provider) && contract.escrow > 0 && cycle <= contract.endsCycle) {
+            // A retired admission is current native work, never a caller-supplied historical or future cycle.
+            if (provider != null && provider.status == HunterLifeStatus.RETIRED && cycle != data.getSimulationCycle()) return;
+            boolean retired = retiredManagerCurrent(server, data, state, provider);
+            boolean managerUnavailable = unavailable && !retired;
+            if (!managerUnavailable && (canWork(server, provider) || retired) && contract.escrow > 0 && cycle <= contract.endsCycle) {
                 ServerPlayer player = loadedPlayer(server,contract.customer.id());
                 if (player != null) {
                     boolean collected=claimProceeds(player, data, state).ok();
@@ -1929,13 +1941,17 @@ public final class CommerceService {
                     contract.checkpoint=ready;
                     if(collected||reported){
                         long earned=Math.min(contract.rate,contract.escrow);payment(state,Owner.hunter(provider.hunterId),earned,"Completed account management work");contract.escrow-=earned;
-                        var services=SocietyServices.state(server);if(services!=null)services.life().recordProfessionalWork(provider.hunterId,cycle);
+                        var services=SocietyServices.state(server);
+                        if(services!=null) {
+                            if(retired)services.life().recordRetiredManagementWork(provider.hunterId,cycle);
+                            else services.life().recordProfessionalWork(provider.hunterId,cycle);
+                        }
                     }
                 }
             }
-            if (unavailable || cycle >= contract.endsCycle || contract.escrow == 0) {
+            if (managerUnavailable || cycle >= contract.endsCycle || contract.escrow == 0) {
                 if (contract.escrow > 0) payment(state, contract.customer, contract.escrow, "Unused manager retainer");
-                contract.escrow = 0; contract.status = unavailable ? ContractStatus.EXPIRED : ContractStatus.COMPLETED;
+                contract.escrow = 0; contract.status = managerUnavailable ? ContractStatus.EXPIRED : ContractStatus.COMPLETED;
             }
         } else if(contract.kind==ContractKind.SECURITY) {
             boolean onDuty=!unavailable&&provider.injuryDaysRemaining<=0&&provider.operationalState==HunterOperationalState.SUPPORTING;
@@ -2051,6 +2067,23 @@ public final class CommerceService {
     private static boolean specialist(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENCHANTER", "ALCHEMIST", "ENGINEER", "RESEARCHER").contains(profession(server,profile)); }
     static boolean canRepair(MinecraftServer server, SocietyHunterProfile profile) { return List.of("BLACKSMITH", "ENGINEER").contains(profession(server,profile)); }
     private static boolean canManage(MinecraftServer server, SocietyHunterProfile profile) { return List.of("ASSOCIATION", "CIVILIAN", "RESEARCHER").contains(profession(server,profile)); }
+    /** A retired biography alone never authenticates a current native account-management worker. */
+    private static boolean retiredManagerCurrent(MinecraftServer server, HunterSocietySavedData data, CommerceState state,
+                                                  SocietyHunterProfile profile) {
+        if (server == null || !server.isSameThread() || server.overworld() == null || data == null || profile == null
+                || profile.hunterId == null || data != HunterSocietySavedData.get(server.overworld())
+                || data.getHunterProfile(profile.hunterId) != profile || profile.status != HunterLifeStatus.RETIRED
+                || profile.injuryDaysRemaining > 0 || profile.operationalState != HunterOperationalState.IDLE
+                || profile.hasIndependentWorldActivity()
+                || profile.hasActivePublicContractReservation(server.overworld().getGameTime())) return false;
+        var carrier = (com.huntersandgates.society.SocietyServicesCarrier) (Object) data;
+        var services = carrier.hg$getServices();
+        if (carrier.hg$getQuarantinedServices() != null || services == null || services.commerce() != state) return false;
+        var registration = services.civic().registration(profile.hunterId);
+        return (registration == null || !registration.concealed())
+                && services.life().permitsRetiredManagement(profile.hunterId)
+                && activeOrders(state, profile.hunterId) == 0 && !WorkshopReservations.working(state, profile.hunterId);
+    }
     private static boolean professionAllows(MinecraftServer server, SocietyHunterProfile specialist, ItemStack output) {
         String career = profession(server,specialist);
         boolean equipment = weapon(output) || output.getItem() instanceof ArmorItem || output.getItem() instanceof ShieldItem || output.getItem() instanceof DiggerItem;

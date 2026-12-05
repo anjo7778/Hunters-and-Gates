@@ -392,6 +392,18 @@ public final class SocietyPortal {
                     ? "Available retired instructors may teach paid academy lessons. Tuition, fatigue and original experience requirements still apply."
                     : "Retired instruction paused. Completed lessons and retirement records are retained.");
         }
+        if (verb.equals("retired_management_toggle")) {
+            if (request.page() != Page.SETTINGS || !value.isEmpty()
+                    || !target.equals("retired-managers:" + state.policyRevision()))
+                return new Outcome(false, "Review the current retired management policy before changing it.");
+            state.advancePolicyRevision();
+            boolean enabled = !state.life().retiredManagementEnabled();
+            state.life().retiredManagement(enabled);
+            data.setDirty();
+            return new Outcome(true, enabled
+                    ? "Available retired managers may perform paid account work through original manager contracts. Payment requires completed work."
+                    : "Retired management paused. Unused manager retainers are returned through the original settlement; completed work is retained.");
+        }
         if (verb.equals("career")) {
             LifeState.Career career;
             try { career = LifeState.Career.valueOf(value.toUpperCase(Locale.ROOT).replace(' ', '_')); }
@@ -1015,6 +1027,12 @@ public final class SocietyPortal {
                 "Original tuition, experience, fatigue and available work time are required."), edit ? List.of(
                 action("retired_teaching_toggle", state.life().retiredTeachingEnabled() ? "Pause retired instruction" : "Enable retired instruction",
                         "Allow future paid academy lessons with available retired instructors. Completed work is retained.")) : List.of()));
+        result.add(row("retired-managers:" + state.policyRevision(), "Retired management · optional", List.of(
+                "Paid account work with available retired managers: " + on(state.life().retiredManagementEnabled()),
+                "Retired Association workers, researchers and civilian managers may collect proceeds and report completed commissions.",
+                "Existing contracts require a funded retainer and actual completed work; unused funds are refundable."), edit ? List.of(
+                action("retired_management_toggle", state.life().retiredManagementEnabled() ? "Pause retired management" : "Enable retired management",
+                        "Allow future account work by available retired managers. Their original retirement and completed work are retained.")) : List.of()));
         result.add(row("families", "Family continuity", List.of("Household adoption and care: " + on(state.life().families().enabled()),
                 state.life().families().cyclesPerYear() + " native Society cycles per legacy family year",
                 "Care, adoption waiting and household spacing retain their native-cycle policies.",

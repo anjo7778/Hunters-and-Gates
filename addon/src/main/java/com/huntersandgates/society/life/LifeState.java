@@ -165,6 +165,7 @@ public final class LifeState {
     private boolean autonomousCareers = true;
     private boolean relationshipsEnabled = true;
     private Boolean retiredTeaching;
+    private Boolean retiredManagement;
 
     public LifeState() {}
     /** Conservative UTF-8 bound for every simultaneously valid logical record; never allocates a maximum-sized save. */
@@ -303,6 +304,18 @@ public final class LifeState {
         people.values().forEach(this::indexInstructor);
         changes++; return true;
     }
+    public boolean retiredManagementEnabled() { return Boolean.TRUE.equals(retiredManagement); }
+    /** Independent prospective adoption; no native career, activity or wallet is changed. */
+    public boolean retiredManagement(boolean enabled) {
+        if (retiredManagementEnabled() == enabled) return false;
+        retiredManagement = enabled; changes++; return true;
+    }
+    /** Biography eligibility only; the native paid service must also authenticate the current retired owner. */
+    public boolean permitsRetiredManagement(UUID id) {
+        Person person = people.get(id);
+        return retiredManagementEnabled() && person != null && !person.active && !person.dead
+                && (person.career == Career.ASSOCIATION || person.career == Career.CIVILIAN || person.career == Career.RESEARCHER);
+    }
     private boolean mayInstruct(Person person) {
         return person != null && !person.dead && person.career == Career.INSTRUCTOR
                 && (person.active || retiredTeachingEnabled());
@@ -407,6 +420,14 @@ public final class LifeState {
         Person p = people.get(id);
         p.lastWorkCycle = cycle;
         if (p.workDays < Integer.MAX_VALUE) p.workDays++;
+        changes++; return true;
+    }
+    /** Called only after the original manager contract performs actual paid account work. */
+    public boolean recordRetiredManagementWork(UUID id, long cycle) {
+        Person person = people.get(id);
+        if (!permitsRetiredManagement(id) || cycle < person.enrolledCycle || cycle <= person.lastWorkCycle) return false;
+        person.lastWorkCycle = cycle;
+        if (person.workDays < Integer.MAX_VALUE) person.workDays++;
         changes++; return true;
     }
     /** The completed academy transaction alone may extend the existing work checkpoint into retirement. */
@@ -653,9 +674,10 @@ public final class LifeState {
     }
 
     public String toJson() {
-        JsonObject root = new JsonObject(); root.addProperty("schema", retiredTeaching != null ? 4 : civilAging == null ? 2 : 3);
+        JsonObject root = new JsonObject(); root.addProperty("schema", retiredManagement != null ? 5 : retiredTeaching != null ? 4 : civilAging == null ? 2 : 3);
         root.addProperty("autonomousCareers", autonomousCareers); root.addProperty("relationshipsEnabled", relationshipsEnabled);
         if (retiredTeaching != null) root.addProperty("retiredTeaching", retiredTeaching);
+        if (retiredManagement != null) root.addProperty("retiredManagement", retiredManagement);
         root.addProperty("workCycle", workCycle); root.addProperty("completedCycle", completedCycle); root.addProperty("cursor", cursor);
         root.addProperty("establishedCycle", establishedCycle);
         root.addProperty("untrackedPopulation", untrackedPopulation);
@@ -682,17 +704,21 @@ public final class LifeState {
     public static LifeState fromJson(String json) {
         if (json == null || json.getBytes(StandardCharsets.UTF_8).length > MAX_JSON_BYTES) throw new IllegalArgumentException("Life checkpoint too large");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        long schema=number(root,"schema",1,4);
+        long schema=number(root,"schema",1,5);
         if(schema==1&&root.has("playerAcademies"))throw new IllegalArgumentException("Academy records require life schema 2");
         if (schema < 3 && root.has("civilAging")) throw new IllegalArgumentException("Civil chronology cannot downgrade to legacy cycles");
         if (schema < 4 && root.has("retiredTeaching")) throw new IllegalArgumentException("Retired teaching requires explicit life schema 4");
+        if (schema < 5 && root.has("retiredManagement")) throw new IllegalArgumentException("Retired management requires explicit life schema 5");
         if (schema == 3) CivilAgingCodec.keys(root, java.util.Set.of("schema", "autonomousCareers", "relationshipsEnabled", "workCycle", "completedCycle", "cursor", "establishedCycle",
                 "untrackedPopulation", "pending", "families", "civilAging", "people", "relationships", "academies", "playerAcademies"), java.util.Set.of());
         if (schema == 4) CivilAgingCodec.keys(root, java.util.Set.of("schema", "autonomousCareers", "relationshipsEnabled", "workCycle", "completedCycle", "cursor", "establishedCycle",
                 "untrackedPopulation", "pending", "families", "people", "relationships", "academies", "playerAcademies", "retiredTeaching"), java.util.Set.of("civilAging"));
+        if (schema == 5) CivilAgingCodec.keys(root, java.util.Set.of("schema", "autonomousCareers", "relationshipsEnabled", "workCycle", "completedCycle", "cursor", "establishedCycle",
+                "untrackedPopulation", "pending", "families", "people", "relationships", "academies", "playerAcademies", "retiredManagement"), java.util.Set.of("civilAging", "retiredTeaching"));
         LifeState state = new LifeState();
         state.autonomousCareers = bool(root, "autonomousCareers"); state.relationshipsEnabled = bool(root, "relationshipsEnabled");
-        if (schema == 4) state.retiredTeaching = bool(root, "retiredTeaching");
+        if (schema >= 4 && root.has("retiredTeaching")) state.retiredTeaching = bool(root, "retiredTeaching");
+        if (schema == 5) state.retiredManagement = bool(root, "retiredManagement");
         state.workCycle = number(root, "workCycle", -1, Long.MAX_VALUE); state.completedCycle = number(root, "completedCycle", -1, state.workCycle);
         state.establishedCycle = number(root, "establishedCycle", -1, Long.MAX_VALUE);
         state.untrackedPopulation = (int) number(root, "untrackedPopulation", 0, Integer.MAX_VALUE);

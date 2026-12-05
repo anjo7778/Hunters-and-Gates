@@ -6,6 +6,12 @@
   "mixins": [
     "OfflineCalendarServerMixin",
     "NativeSprintManagerMixin",
+    "LivingTimeSleepMixin",
+    "NativeBedEntryMixin",
+    "NativeMorningWakeMixin",
+    "NativeFoodRecoveryMixin",
+    "NativeRestDamageMixin",
+    "NativeWaitCheckpointMixin",
     "SansSoulCleanseMixin",
     "SansNativeStaggerMixin",
     "SansNativeManaMixin",
@@ -41,7 +47,8 @@
     "TournamentSkillRegistryMixin",
     "CityFireObservationMixin",
     "TournamentProjectileOwnerAccess",
-    "NativeActionCastMixin"
+    "NativeActionCastMixin",
+    "MonsterAdaptationHealthMixin"
   ],
   "injectors": {
     "defaultRequire": 1

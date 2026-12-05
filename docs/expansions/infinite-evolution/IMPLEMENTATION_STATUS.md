@@ -27,21 +27,35 @@ the offline checker incorrectly reused the first operation's binding for the
 second, and the client checker omitted an existing addon dependency pin and
 needed to normalize wrapped chat whitespace. The [retained evidence and exact
 corrections](RUNTIME_VERIFICATION_2026_12_04.md) distinguish these failures from
-the passing runtime observations. A fresh committed-source run is required.
+the passing runtime observations.
+
+The following published source, `70471a9`, passed **446 unit cases**, both
+Windows/Linux offline sequences, the independent Authority source journey and
+the actual four-request integrated calendar client in
+[run 47451199847](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47451199847).
+Its checkpoint passed 41/44 native cases; the three remaining fixture failures
+were investigated and retained. The corrected local combined source below now
+passes **483 unit cases in 71 suites, all 52 native cases and 82 Python evidence
+rejection controls**. [The exact boundaries and retained artifacts](RUNTIME_VERIFICATION_70471A9.md)
+separate that local result from the required fresh committed-source CI and the
+new eight connected sleep/rest cases.
 
 ## Current integration
 
 | Component | Implemented behavior | Verification boundary |
 | --- | --- | --- |
-| [Limited offline ecology](OFFLINE_ECOLOGY.md) | Explicit finite cap, clean-stop capture, original solar/clock/ecology installation before world admission, durable owner acknowledgements, protected dependency fingerprints and terminal receipts | Original Linux/Windows processes reached all intended barriers; corrected per-operation verifier awaits a new exact-source gate |
+| [Limited offline ecology](OFFLINE_ECOLOGY.md) | Explicit finite cap, clean-stop capture, original solar/clock/ecology installation before world admission, durable owner acknowledgements, protected dependency fingerprints and terminal receipts | Published `70471a9` passed the complete original Linux/Windows process sequences and corrected independent per-operation verifier |
 | Offline recovery | Interrupted installation resumes without duplicate native practice or supply cost; explicit operation-bound resume/cancel conserves committed and cancelled time | Independent verifier recomputes all four departure digests and terminal owner digests from original files; process failure reports remain retained |
 | Continued paid mentorship | Canonical exact level comparisons beyond primitive limits; real tuition, fatigue, native training counters and XP continue after the original Advanced certificate | Three original native action cases passed, including 41 paid lessons, denial/replay controls and original Society save/load |
 | Family history | First observed adulthood crossing is recorded once; later birthdays no longer invent a repeated milestone or independent career choice | Focused unit and original native lineage gates |
 | [Calendar preferences](CALENDAR_PREFERENCES.md) | Existing phone/commands show exact local date/time, explicit presets, original-country offsets, annual notices, optional national holiday closures and prospective service hours | 24 focused cases pass; four native disk/phone/command/stock cases form the native acceptance gate |
-| Integrated native waiting | Actual singleplayer client exercises completion, owner cancellation, movement interruption, original save/rejoin and native chat rendering | 62 native checks passed and original screenshots were inspected; corrected lock/text verification awaits a new exact-source gate |
+| Integrated native waiting | Actual singleplayer client exercises completion, owner cancellation, movement interruption, original save/rejoin and native chat rendering | Published `70471a9` passed the actual client plus independent lock, original-file, tick and framebuffer verification; all three framebuffers were inspected |
 | [Annual tournaments](ANNUAL_TOURNAMENTS.md) | Optional original-venue local annual date, prospective admission, whole-date native eligibility retry, original events and finite sponsor escrow, bounded occurrence receipts | 32 unit cases and both native midnight/admission and disk save/refund/epoch cases passed locally; fresh exact-commit hosted qualification follows |
 | [Medical support XP](MEDICAL_SUPPORT_XP.md) | Original medic appointments award useful attributed hostile-wound recovery into the same native continued progression; exact health/work receipts prevent replay and preserve disabled periods | All three native producer-path cases and 68 affected unit cases passed locally; conditional optional-provider hooks and strict receipt persistence are included in the combined source |
 | [Rising Hunters](RISING_HUNTERS.md) | Public achievement momentum across equal completed Society-cycle windows, original archive provenance, current identity/disclosure checks and truthful availability in portal/phone | 19 units, two original raid/archive/disk/portal cases and two real phone wire cases passed locally; no hidden talent estimate or XP award |
+| [Native sleep and recovery](NATIVE_SLEEP_AND_RECOVERY.md) | Actual beds and original FoodData recovery use bounded native ticks, exact activity receipts, genuine wake/heal/damage observations and ownership-scoped quiet bursts | Both native server cases pass in the combined source; eight connected rendered activity cases and their independent original-player-file checks await fresh CI |
+| [Monster adaptation](MONSTER_ADAPTATION.md) | Meaningful real projectile wounds teach one bounded original navigation response; the same ecological individual retains memory through original disk/reprojection | All three native damage, navigation, obstacle/home restriction and save/reopen cases pass in the combined source; wider adaptation and balance remain |
+| [Clinical NPC System](NPC_SYSTEM_CLINICAL_TEMPLATE.md) | Explicit independent rare acquisition from useful original care, one prospective later-patient quest, canonical one-time XP and private custody of nine original commerce lots | All three native quest/policy/inventory cases and the coupled original medical cases pass in the combined source; the larger System catalogue remains |
 
 The local runtime without optional Hunter Society also passed its three selected
 portal, phone and policy checks. Two existing Society-dependent test cases were
@@ -106,7 +120,7 @@ not gain a System from adopting continued growth.
 
 `/hunterevolution status` and `/hunterclock status` report current choices.
 Owner/admin controls independently enable or disable `npcs`, `monsters`,
-`factions`, `combat`, `partial_authority` and `complete_authority` under
+`factions`, `combat`, `partial_authority`, `complete_authority` and `npc_systems` under
 `/hunterevolution`. Complete Authority also requires the Partial option.
 Clock controls are `/hunterclock enable`,
 `/hunterclock disable` and `/hunterclock durations <daylight> <night> <sunrise>
@@ -115,6 +129,8 @@ Clock controls are `/hunterclock enable`,
 Manual waits are `/hunterclock wait <minutes>` (1–105), `/hunterclock morning`,
 `/hunterclock cancel` and `/hunterclock waitstatus`. Admission requires the
 integrated owner alone with LAN sharing closed and the protection audit clear.
+Actual eligible bed use can request SLEEP through the same controller;
+`/hunterclock rest <minutes>` requests original food-based recovery on safe ground.
 The command explains the specific reason when a current activity prevents
 waiting. A request runs actual native ticks and can be interrupted; it does not
 set the date directly. Server restart preserves its receipt and interrupts it.
@@ -135,23 +151,33 @@ The [overview](../../INFINITE_EVOLUTION_EXPANSION.md) and three detailed contrac
 remain the full 25-group scope. A shared component does not complete every group
 that depends on it.
 
-| Groups | Status |
+| Group | Implemented boundary and remaining scope |
 | --- | --- |
-| IE-01 / IE-02 | Native continued level/XP and attributed medical-support rewards implemented; complete multidimensional development and additional reward sources remain |
-| IE-03 / IE-04 | Continued paid mentorship, truthful family milestones and disclosed rising-Hunter achievement trends added; existing careers, injury recovery, retirement and historical legends preserved; evolving discipline talents and physiology/longevity remain |
-| SU-01 | Rare NPC System ownership/services remain unimplemented and disabled |
-| ME-01 | Conserved individual growth implemented; authored forms, full adaptation and divine qualification remain |
-| ME-02 / ME-03 | Existing ecology/crises calendar-integrated; expanded realms and all difficulty presets remain |
-| RS-01 / RS-02 | Motive-aware crime/guild decisions implemented; all proposed archetypes/political structures remain |
-| RS-03 / RS-04 | Native criminal rival encounter and original evidence consequences integrated; broader wars/coups/prison breaks/divine conflicts remain |
-| SE-01 / SE-02 | Paid clash, pressure, contested Fire/Ice domains and Last Reserve implemented; full native/rendered acceptance and broader technique variations remain |
-| LE-01 / PD-01 | Existing exceptional encounters/sanctuary preserved; expanded legendary journeys and dimensions remain |
-| EQ-01 / DG-01 | Existing artifact/dungeon owners preserved; expanded histories and dungeon rules remain |
-| LS-01 / AV-01 | Existing lifestyle/presentation preserved; full expansion additions and rendering remain |
+| IE-01 | Native continued level/XP and real strength are implemented; multidimensional physical/mana/weapon/technique development and the shared player/NPC curve contract remain |
+| IE-02 | Original training/raid credit and attributed medical-support XP are implemented; shielding/control/scouting/logistics/discovery/breakthrough sources remain |
+| IE-03 | Real paid continued mentorship, specialties, careers and mastery are present; evolving discipline talents remain outside this combined source |
+| IE-04 | Original family history, injury recovery, retirement and public achievement trends are preserved; civil-year aging migration, physiology, longevity and immortality remain |
+| SU-01 | Independent rare clinical acquisition, one prospective earned quest and private original-item custody are implemented; larger template catalogue and authored stat/reward services remain |
+| ME-01 | Conserved growth and one real learned navigation response are implemented; species forms, mana absorption and divine qualification remain |
+| ME-02 | Original ecology, factions, expeditions and crises are preserved; higher realms, civilizations and causal dimensional routes remain |
+| ME-03 | Existing original ecological behavior and separate growth opt-in remain; explicit Static/Natural/Dynamic control, advertised Adaptive trials and calibrated Cataclysmic behavior remain outside this source |
+| RS-01 | Motive-aware crime and current public traits are implemented; broader evolving motives and decision producers remain |
+| RS-02 | Original cells, guilds, treasuries and succession are retained; the full proposed syndicate/cult/research/political structures remain |
+| RS-03 | Actual native criminal rival combat and consequences are implemented; wars, contracts, prison breaks, coups and divine conflicts remain |
+| RS-04 | Original evidence, investigations, funded response, relationships and reconstruction are retained; additional threat classes, revenge/sparing and reconciliation remain |
+| SE-01 | Paid clash, pressure, contested Fire/Ice domains and Last Reserve are implemented; two-client rendered cost/interruption acceptance and broader domains remain |
+| SE-02 | Original mana sensing, family techniques, resources and limited flight are retained; active concealment, variants, coordinated attacks and broader counter-learning remain |
+| LE-01 | Original exceptional local objectives and response classifications are retained; persistent regional journeys, clue-driven unique bosses and higher-being agreements remain |
+| PD-01 | Original System sanctuary, return route, plots, vault and practice are retained; family territories, visitors, summon storage and invasion ownership remain |
+| EQ-01 | Original funded custody, finite artifacts, unique Aegis/fragments and paid upgrades are retained; sentience, curses/removal, earned item evolution, sealed trials, soul binding and complete transfer histories remain |
+| DG-01 | Original Gate instances, rewards and annex stages are retained; authored suppression, survival/escape/infiltration, scoped time, labyrinths, conquest and towers remain |
+| LS-01 | Original property/deeds, funded managers, local guards, private practice, sponsorships, printed collections and instructor careers are retained; celebrity activity, broader staff, original-item trophies and actual retired-NPC teaching/business remain |
+| AV-01 | Original bounded auras, eye effects, trails and impact rendering are retained; independent intrusive-effect controls, supernatural sky/weather and measured rendered acceptance remain outside this source |
 | BG-01 | Continued general progression and selective fragment/trial NPC Authority implemented; God qualification, Ascension and higher-dimensional routes remain |
 | LT-01 | Solar clock, exact local date/time, seasonal reference, original-country offsets, owner-authored holiday closures, selected prospective service hours and annual tournament scheduling implemented; annual native cases pass locally, while environmental seasons and additional native schedule consumers remain |
-| LT-02 | Bounded actual-native manual wait and cancellation plus explicit Limited ecology offline integration implemented; integrated rendered qualification, other skip activities and Passive/Full cross-domain processing remain |
-| HS-01 / WS-01 | Original identities/history/budgeted ecology preserved; complete cross-domain long-time processing remains |
+| LT-02 | Native wait, bed sleep, food recovery and explicit Limited ecology offline processing are implemented; new sleep/rest rendering, training/travel/hospital/seclusion and Passive/Full cross-domain processing remain |
+| HS-01 | Original archives, privacy, chronology and observed generations are retained; long-lived records and full campaign availability across expanded domains remain |
+| WS-01 | Original identities, finite budgets and recoverable offline owners are preserved; general cross-domain and long-history integrated qualification remains |
 
 ## Verification
 

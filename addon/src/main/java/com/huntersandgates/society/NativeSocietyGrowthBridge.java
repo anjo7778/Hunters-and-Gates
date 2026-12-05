@@ -43,6 +43,10 @@ public final class NativeSocietyGrowthBridge {
     private static long nextSweep;
     private static final ArrayDeque<UUID> registrations = new ArrayDeque<>();
     private static final HashSet<UUID> queuedRegistrations = new HashSet<>();
+    // Only the synchronous original award for an unadopted completed quest.
+    // The generic return hook must not treat that source as migration admission.
+    private static final java.util.Set<SocietyHunterProfile> systemNativeAwards =
+            java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 
     private NativeSocietyGrowthBridge() {}
 
@@ -151,7 +155,7 @@ public final class NativeSocietyGrowthBridge {
 
     /** Observes committed native counters; never calls awardXp or changes its XP. */
     public static void onNativeAward(SocietyHunterProfile profile, long rawAmount) {
-        if (profile == null || rawAmount <= 0 || !onServerThread()) return;
+        if (profile == null || rawAmount <= 0 || !onServerThread() || systemNativeAwards.contains(profile)) return;
         // Only query the native save before observation when a growth extension
         // exists. Native bootstrap previews otherwise retain the old behavior.
         var server = ServerLifecycleHooks.getCurrentServer();
@@ -236,6 +240,61 @@ public final class NativeSocietyGrowthBridge {
         } catch (RuntimeException invalid) {
             quarantine(profile, NativeGrowthCodec.write(state), invalid);
             owner.setDirty();
+        }
+    }
+
+    /** Dedicated original-source settlement. Native training/raid checkpoint admission remains unchanged. */
+    public static void systemQuestCompleted(NativeNpcSystemBridge.CompletedQuest completion) {
+        if (completion == null) return;
+        var plan = completion.consume(); if (plan == null) return;
+        var profile = plan.profile(); var server = plan.server(); var owner = plan.owner();
+        var growthOwner = carrier(profile); var previous = growthOwner.hg$getGrowth();
+        var next = previous;
+        var result = NativeNpcSystemState.Settlement.DISABLED;
+        boolean nativeAward = false;
+        try {
+            if (growthOwner.hg$getQuarantinedGrowth() != null) result = NativeNpcSystemState.Settlement.QUARANTINED;
+            else if (EvolutionPolicyServer.npcSystemsEnabled(server) && mayGrow(profile)) {
+                if (previous != null && previous.evolution() != null) {
+                    if (evolutionGrowthActive(server, profile)) {
+                        next = previous.completedSystemQuest(); result = NativeNpcSystemState.Settlement.REWARDED;
+                    }
+                } else {
+                    var settings = originalSettings(owner, profile);
+                    boolean validNative = profile.level >= 1 && profile.level <= 100 && profile.potential >= 1 && profile.potential <= 100
+                            && profile.xp >= 0 && (profile.level == 100 ? profile.xp == 0
+                                : profile.xp < HunterProgressionRules.xpForNextLevel(profile.level));
+                    if (!validNative) result = NativeNpcSystemState.Settlement.QUARANTINED;
+                    else if (settings == null || settings.dynamicProgression()) {
+                        nativeAward = true; result = NativeNpcSystemState.Settlement.NATIVE_SETTLED;
+                    }
+                }
+            }
+            // Precompute both independent records before any assignment or native callback.
+            var terminal = plan.terminal(result);
+            if (!plan.current() || growthOwner.hg$getGrowth() != previous) return;
+            NativeNpcSystemStorage.carrier(profile).hg$setNpcSystem(terminal);
+            if (next != previous) {
+                growthOwner.hg$setGrowth(next); restoreContinuation(profile, next);
+            }
+            owner.setDirty();
+            if (nativeAward) {
+                if (!systemNativeAwards.add(profile)) throw new IllegalStateException("Native System award already active");
+                try { HunterProgressionRules.awardXp(profile, NativeNpcSystemState.QUEST_RAW_XP); }
+                finally { systemNativeAwards.remove(profile); }
+            }
+            else if (next != previous) {
+                NativeSocietyPowerBridge.observeMastery(profile); HunterProgressionRules.recalculatePower(profile);
+                if (!next.evolution().progress().level().equals(previous.evolution().progress().level())) refreshMainPresence(server, profile);
+            }
+        } catch (RuntimeException failure) {
+            // A rejected numeric preflight still consumes this prospective
+            // objective. Repairing progression later cannot bank the old work.
+            if (plan.current() && growthOwner.hg$getGrowth() == previous)
+                NativeNpcSystemStorage.carrier(profile).hg$setNpcSystem(plan.terminal(NativeNpcSystemState.Settlement.QUARANTINED));
+            // A native callback may already have changed progression. Retain the terminal receipt; never retry or refund blindly.
+            owner.setDirty();
+            LOGGER.error("Native NPC System quest settlement failed for {}; retaining original records", profile.hunterId, failure);
         }
     }
 
@@ -337,6 +396,7 @@ public final class NativeSocietyGrowthBridge {
         nextSweep = 0;
         registrations.clear();
         queuedRegistrations.clear();
+        systemNativeAwards.clear();
     }
 
     /** Bounded reconciliation only. Native society remains the activity scheduler. */

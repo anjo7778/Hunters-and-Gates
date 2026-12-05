@@ -282,8 +282,11 @@ public final class NativeSocietyFactionEvolutionGameTests {
             var otherWitness = f.hunter("Second actual nearby witness", 100, false);
             var criminalGuild = f.guild(leader, List.of(leader, accomplice));
             var victimGuild = f.guild(victim, List.of(victim, witness, otherWitness));
-            var actor = f.body(leader, 2); var target = f.body(victim, 3.5);
-            f.body(witness, 7); f.body(otherWitness, 9);
+            // This case observes moving native combat. A suspended NoGravity
+            // target stays above the floor after the attacker's real dash or
+            // flight skill restores gravity, invalidating the encounter setup.
+            var actor = f.body(leader, 2, true); var target = f.body(victim, 3.5, true);
+            f.body(witness, 7, true); f.body(otherWitness, 9, true);
             f.feud(leader, accomplice, victim);
             // Exercise a casualty after the Association has already observed
             // this native day. A confirmed native casualty must update the
@@ -381,11 +384,15 @@ public final class NativeSocietyFactionEvolutionGameTests {
                                            SocietyHunterProfile victimProfile, HunterEntity actor,
                                            HunterEntity target, int elapsed) {
         com.mojang.logging.LogUtils.getLogger().info(
-                "HG_NATIVE_FACTION_ENCOUNTER elapsed={} targets={}/{} opponents={} hostile={} actorAlive={} victimAlive={} actorStatus={} victimStatus={} actorHealth={} victimHealth={} actorPos={} victimPos={} actorPresent={} victimPresent={} actorOperation={} victimOperation={} actorTick={} victimTick={} fatigue={} skill={} cells={}",
+                "HG_NATIVE_FACTION_ENCOUNTER elapsed={} targets={}/{} opponents={} hostile={} actorAlive={} victimAlive={} actorStatus={} victimStatus={} actorHealth={} victimHealth={} actorPos={} victimPos={} actorGround={} victimGround={} actorNoGravity={} victimNoGravity={} distance={} sight={} actorReady={} victimReady={} actualDamage={} actorPresent={} victimPresent={} actorOperation={} victimOperation={} actorTick={} victimTick={} fatigue={} skill={} cells={}",
                 elapsed, actor.getTarget() == target, target.getTarget() == actor,
                 NativeFactionConflicts.opponents(actor, target), HunterThreatRules.isHostile(actor, target),
                 actor.isAlive(), target.isAlive(), actorProfile.status, victimProfile.status,
                 actor.getHealth(), target.getHealth(), actor.position(), target.position(),
+                actor.onGround(), target.onGround(), actor.isNoGravity(), target.isNoGravity(),
+                actor.distanceTo(target), actor.hasLineOfSight(target),
+                actor.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY),
+                target.getPersistentData().getLong(HunterCombatAIManager.TAG_GLOBAL_READY), f.observedNativeDamage,
                 actor.getUUID().equals(actorProfile.presenceEntityId), target.getUUID().equals(victimProfile.presenceEntityId),
                 actorProfile.operationalState, victimProfile.operationalState, actor.tickCount, target.tickCount,
                 actorProfile.combatFatigue, actor.getPersistentData().getString("hs_ai_last_skill"), f.civic.underground().cells());
@@ -490,10 +497,22 @@ public final class NativeSocietyFactionEvolutionGameTests {
             return profile;
         }
         HunterEntity body(SocietyHunterProfile profile, double x) {
+            return body(profile, x, false);
+        }
+        HunterEntity body(SocietyHunterProfile profile, double x, boolean grounded) {
             var entity = (HunterEntity) SololevelingModEntities.HUNTER.get().create(level);
             if (entity == null) throw new AssertionError("Pinned native Hunter entity is absent");
-            entity.setPos(origin.getX() + x, origin.getY() + 2, origin.getZ() + 2);
-            entity.setNoGravity(true); entity.setNoAi(false); entity.setPersistenceRequired();
+            double px = origin.getX() + x, pz = origin.getZ() + 2;
+            int y = grounded ? level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    net.minecraft.util.Mth.floor(px), net.minecraft.util.Mth.floor(pz)) : origin.getY() + 2;
+            entity.setPos(px, y, pz);
+            entity.setNoGravity(!grounded); entity.setNoAi(false); entity.setPersistenceRequired();
+            if (grounded) {
+                BlockPos floor = entity.blockPosition().below();
+                helper.assertTrue(!level.getBlockState(floor).getCollisionShape(level, floor).isEmpty()
+                                && level.noCollision(entity, entity.getBoundingBox()),
+                        "Moving native faction combat starts on real collision-supported ground with clear body space: " + entity.position());
+            }
             profile.presenceAnchored = true; profile.presenceAmbient = false; profile.presenceGroupId = UUID.randomUUID();
             profile.presenceEntityId = entity.getUUID(); profile.presenceExpiresTick = 0;
             profile.presenceX = entity.getX(); profile.presenceY = entity.getY(); profile.presenceZ = entity.getZ();

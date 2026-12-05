@@ -31,6 +31,12 @@ public final class MonsterEvolutionRuntime {
         boolean enabled = EvolutionPolicyServer.monsterGrowthEnabled(guard.level().getServer());
         if (saved.state().evolution().observe(saved.state(), guard.lease(), guard.individualId(), enabled)) saved.setDirty();
     }
+    /** Called at the original actuallyHurt health write; standalone event-bus reports cannot supply this source. */
+    public static void nativeWound(MonsterGuardEntity guard, net.minecraft.world.damagesource.DamageSource source,
+                                   float before, float after) {
+        if (Float.isFinite(before) && Float.isFinite(after) && before > after)
+            MonsterAdaptationRuntime.wounded(guard, source, before - after);
+    }
     static void completed(MonsterGuardEntity guard, LivingEntity victim) {
         var saved = MonsterGuardRuntime.exceptionalOwner(guard);
         if (saved == null || victim == null || victim.level() != guard.level() || !victim.isDeadOrDying()) return;

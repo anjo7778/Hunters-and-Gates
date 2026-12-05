@@ -95,6 +95,7 @@ public final class NpcArtifactUse {
             &&!lot.dutyArmament&&lot.dungeonMaterialSource==null&&lot.pressShop.isEmpty();
     }
     private static ItemStack decode(MinecraftServer server,Lot lot){return ItemStack.parseOptional(server.registryAccess(),lot.stack);}
+    static boolean systemInventoryCompatible(ItemStack stack) { return supported(stack) != null; }
     private static NpcDefinition supported(ItemStack stack){
         if(stack==null||stack.isEmpty()||OwnedArmor.hasViewToken(stack))return null;
         var definition=CatalogArtifactContent.find(stack).orElse(null);
@@ -225,7 +226,7 @@ public final class NpcArtifactUse {
         if(!useful)return false;
         var owner=Owner.hunter(profile.hunterId);var families=new java.util.HashSet<String>();
         for(var lot:state.lots.values()){
-            if(!stored(lot,owner))continue;
+            if(!stored(lot,owner)&&!NativeNpcSystemInventory.reservedForPurchase(state,lot,owner))continue;
             var current=supported(decode(server,lot));
             if(current==null)continue;
             if(current.key().equals(d.key()))return false;
@@ -267,7 +268,11 @@ public final class NpcArtifactUse {
             &&!PowerOperations.suppressed(hunter)&&!PowerOperations.phasing(hunter);
     }
     /** Called at most once per second by the existing native entity tick. */
-    public static boolean tick(HunterEntity hunter){return decide(hunter,false,false);}
+    public static boolean tick(HunterEntity hunter){
+        NativeNpcSystemInventory.beforeArtifactDecision(hunter);
+        try { return decide(hunter,false,false); }
+        finally { NativeNpcSystemInventory.stowIdleReserves(hunter); }
+    }
     /** Only the actual native ground-jump entry point calls this mode. */
     public static void beforeGroundJump(HunterEntity hunter){
         if(NpcArtifactMobility.jumpReady(hunter))decide(hunter,true,false);
@@ -311,7 +316,7 @@ public final class NpcArtifactUse {
             // One loaded search per distinct existing compass range per decision.
             var surveys=new java.util.HashMap<Double,java.util.Optional<ScoutReport>>();
             for(var lot:state.lots.values()){
-                if(!stored(lot,owner))continue;
+                if(!stored(lot,owner)&&(!lot.owner.equals(owner)||!NativeNpcSystemInventory.availableToArtifact(hunter,state,lot)))continue;
                 var stack=decode(server,lot);var definition=supported(stack);
                 if(definition==null||state.npcArtifactReadyAt(profile.hunterId,definition.key())>now
                         ||CommerceService.marketValue(stack,data)<=0)continue;
@@ -352,6 +357,7 @@ public final class NpcArtifactUse {
             }
             if(choice==null||!eligible(hunter))return false;
             var lot=choice.lot;var d=choice.definition;var expected=choice.stack;var recipient=choice.recipient;
+            if(lot.status==LotStatus.SYSTEM_STORED&&!NativeNpcSystemInventory.withdrawForArtifact(hunter,state,lot,expected))return false;
             if(!stored(lot,owner)||!ItemStack.matches(expected,decode(server,lot))
                     ||(mining?miningUrgency(hunter,d.effect())<=0:d.manaHeart()?NpcArtifactResource.urgency(hunter,profile,recipient)<=0
                         :d.effect().mode()==CatalogArtifactEffects.Mode.GATE_SCAN

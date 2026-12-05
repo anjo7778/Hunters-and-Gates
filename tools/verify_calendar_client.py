@@ -194,8 +194,10 @@ def verify(evidence: Path, source: str | None) -> dict:
         require(width == shot["width"] >= 640 and height == shot["height"] >= 360 and shot["sampled_colors"] > 32,
                 "Insufficient rendered framebuffer")
         visible_text(shot.get("visible_chat_lines"), name)
+    from verify_native_rest_client import verify_rest
+    rest = verify_rest(evidence, result)
     return {"status": "passed", "source": result["source_commit"], "native_requests": len(LABELS),
-            "completed_actual_ticks": values["completed"]["reached_ticks"], "screenshots": len(shots)}
+            "completed_actual_ticks": values["completed"]["reached_ticks"], "screenshots": len(shots), **rest}
 
 
 def main() -> None:

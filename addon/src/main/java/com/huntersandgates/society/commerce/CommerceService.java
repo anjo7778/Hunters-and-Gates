@@ -1042,6 +1042,10 @@ public final class CommerceService {
                 }
                 else if(lot.status==LotStatus.IN_TRANSIT)RegionalFreightService.advance(server,state,lot,cycle);
                 else if(lot.status==LotStatus.REFINING&&lot.refining!=null)NpcRefining.advance(server,data,state,lot,cycle);
+                else if(lot.status==LotStatus.SYSTEM_STORED) {
+                    if(NativeNpcSystemInventory.releaseTerminalOwner(server,data,state,lot))
+                        maintainOwnedLot(server,data,state,lot,cycle,market);
+                }
                 else if (lot.owner.kind() == Kind.HUNTER && lot.status == LotStatus.STORED && lot.lastActionCycle < cycle) maintainOwnedLot(server, data, state, lot, cycle,market);
                 else if(lot.owner.kind()==Kind.GUILD&&lot.status==LotStatus.STORED&&lot.lastActionCycle<cycle)
                     maintainGuildMaterial(server,data,state,lot,cycle);

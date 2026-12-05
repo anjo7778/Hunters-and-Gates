@@ -439,3 +439,15 @@ owner-selected local offsets, annual notices and optional national holiday
 closures. The initial admission hooks cover native shop and restaurant
 purchases plus player academy enrollment/examination. The document lists the
 remaining original-owner consumers and keeps their qualification separate.
+
+## 13. Scoped native sleep and recovery rest
+
+[Native sleep and recovery rest](NATIVE_SLEEP_AND_RECOVERY.md) extends the
+existing bounded manual-wait controller with actual bed admission and
+original FoodData recovery. It documents precise native wake provenance,
+food costs, conserved observed prefixes, schema-1 WAIT compatibility,
+interruptions, save/reopen and generation-scoped burst feedback. Hospital
+courses, training, travel and long seclusion still require their own actual
+owner prerequisites and completion proofs; this scoped adapter does not
+manufacture those outcomes. Its local unit evidence and pending native/
+rendered acceptance are reported separately.

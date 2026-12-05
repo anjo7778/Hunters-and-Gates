@@ -20,7 +20,9 @@ import com.huntersandgates.transport.service.TransportState;
 import com.nexshey.huntersociety.gate.GateEntryManager;
 import java.nio.file.Files;
 import java.util.Set;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -40,6 +42,9 @@ final class NativeWaitSafety {
     }
     private NativeWaitSafety() {}
     static Check inspect(ServerPlayer owner, Baseline baseline) {
+        return inspect(owner, baseline, ManualWaitActivity.waiting(), false);
+    }
+    static Check inspect(ServerPlayer owner, Baseline baseline, ManualWaitActivity activity, boolean observedMorningWake) {
         var server = owner.getServer();
         if (server == null || server.isDedicatedServer() || server.isPublished() || !LivingTimeServer.canEdit(owner)
                 || server.getPlayerList().getPlayerCount() != 1 || server.getPlayerList().getPlayer(owner.getUUID()) != owner)
@@ -51,17 +56,27 @@ final class NativeWaitSafety {
         var rate = server.tickRateManager();
         if (rate.tickrate() != 20 || rate.isFrozen() || rate.isSteppingForward())
             return deny("Waiting requires the ordinary unfrozen 20-tick native simulation.");
+        boolean sleep = activity.kind() == ManualWaitActivity.Kind.SLEEP;
+        if (observedMorningWake && !sleep) return deny("The native morning wake belongs to another activity.");
         if (!owner.isAlive() || owner.isRemoved() || owner.isSpectator() || owner.isCreative()
-                || owner.level().dimension() != Level.OVERWORLD || owner.isSleeping() || owner.isPassenger() || owner.isVehicle()
-                || owner.isFallFlying() || !owner.onGround() || owner.isInWaterOrBubble() || owner.isInLava()
+                || owner.level().dimension() != Level.OVERWORLD || owner.isSleeping() && !sleep || owner.isPassenger() || owner.isVehicle()
+                || owner.isFallFlying() || !owner.onGround() && !sleep || owner.isInWaterOrBubble() || owner.isInLava()
                 || owner.isOnFire() || owner.getAirSupply() < owner.getMaxAirSupply() || owner.isUsingItem()
                 || owner.containerMenu != owner.inventoryMenu || owner.getFoodData().getFoodLevel() <= 6)
             return deny("Wait on safe ground in survival/adventure, outside travel, sleep, open containers and immediate needs.");
+        if (sleep && (!validBed(owner, activity) || observedMorningWake == owner.isSleeping()
+                || !observedMorningWake && owner.getSleepingPos().filter(pos -> pos.asLong() == activity.bedPosition()).isEmpty()))
+            return deny("The original native bed or sleeping activity changed.");
+        if (activity.kind() == ManualWaitActivity.Kind.REST && (owner.getMaxHealth() != activity.healthTarget()
+                || owner.level().getDifficulty() == Difficulty.PEACEFUL
+                || !owner.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)
+                || owner.getFoodData().getFoodLevel() < 18))
+            return deny("Recovery rest requires the same health capacity, native food regeneration and at least 18 food outside Peaceful mode.");
         if (NativeHunterAccess.isInDungeon(owner) || NativeHunterAccess.isCombatMode(owner)
                 || owner.getLastHurtByMobTimestamp() > 0 && owner.tickCount - owner.getLastHurtByMobTimestamp() < 200
                 || owner.getLastHurtMobTimestamp() > 0 && owner.tickCount - owner.getLastHurtMobTimestamp() < 200)
             return deny("Finish native dungeon activity and leave combat before waiting.");
-        if (baseline != null && (owner.position().distanceToSqr(baseline.position()) > 0.0625
+        if (baseline != null && (owner.position().distanceToSqr(baseline.position()) > 0.0625 && !observedMorningWake
                 || owner.getHealth() < baseline.health() || owner.getLastHurtByMobTimestamp() != baseline.hurtBy()
                 || owner.getLastHurtMobTimestamp() != baseline.hurtOther()))
             return deny("Movement, damage or combat interrupted the wait.");
@@ -132,6 +147,11 @@ final class NativeWaitSafety {
             }
         }
         return new Check(true, "All supported native dependencies permit a bounded wait.");
+    }
+    static boolean validBed(ServerPlayer owner, ManualWaitActivity activity) {
+        if (activity.kind() != ManualWaitActivity.Kind.SLEEP) return false;
+        var position = BlockPos.of(activity.bedPosition());
+        return owner.level().hasChunkAt(position) && owner.level().getBlockState(position).isBed(owner.level(), position, owner);
     }
     private static Check deny(String message) { return new Check(false, message); }
 }

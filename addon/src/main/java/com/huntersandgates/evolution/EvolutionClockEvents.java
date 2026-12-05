@@ -39,7 +39,6 @@ public final class EvolutionClockEvents {
     @SubscribeEvent public static void after(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
             LivingTimeServer.afterTick(level.getServer());
-            ManualWaitServer.afterTick(level.getServer());
         }
     }
     @SubscribeEvent public static void started(ServerStartedEvent event) { OfflineCalendarAuditServer.started(event.getServer()); }

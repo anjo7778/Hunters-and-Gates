@@ -7,7 +7,7 @@ import java.util.*;
 /** Persistent first-party monster ecology. Native adapters retain entity, gate, reward and chunk ownership. */
 public final class MonsterSocietyState {
     public static final int REGION_SIZE = 256, MAX_COLONIES = 1024, MAX_VISITS = 32, MAX_BYTES = 4_000_000;
-    private static final int SCHEMA = 11, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
+    private static final int SCHEMA = 12, MAX_REGION = 117_188, MAX_DEVELOPMENT = 120;
     public enum Species {
         INSECTOID(256, 3, 64, 3, true), GOBLIN(128, 3, 32, 2, true),
         ORC(128, 4, 28, 1, true), UNDEAD(128, 2, 12, 0, false),
@@ -110,6 +110,7 @@ public final class MonsterSocietyState {
     private final MonsterCampaigns campaigns = new MonsterCampaigns();
     private final EliteObjectives objectives = new EliteObjectives();
     private final MonsterEvolution evolution = new MonsterEvolution();
+    private final MonsterAdaptation adaptation = new MonsterAdaptation();
     private MonsterDisasters disasters = new MonsterDisasters();
 
     public MonsterSocietyState(long seed, long completedDay) {
@@ -121,6 +122,7 @@ public final class MonsterSocietyState {
     public MonsterCampaigns campaigns() { return campaigns; }
     public EliteObjectives objectives() { return objectives; }
     public MonsterEvolution evolution() { return evolution; }
+    public MonsterAdaptation adaptation() { return adaptation; }
     public Optional<MonsterCampaigns.Plan> campaign(Region home) { return campaigns.plan(home); }
     public Optional<MonsterCampaigns.Settlement> settlement(Region home) { return campaigns.settlement(home); }
     public int dispersedSurvivors() { return campaigns.diaspora().stream().mapToInt(MonsterCampaigns.Diaspora::survivors).sum(); }
@@ -536,7 +538,8 @@ public final class MonsterSocietyState {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (DataOutputStream out = new DataOutputStream(bytes)) {
                 // Untouched worlds keep their original schema-ten byte layout.
-                out.writeInt(evolution.size() == 0 ? 10 : SCHEMA); out.writeLong(seed); out.writeLong(completedDay); out.writeBoolean(cursor != null);
+                out.writeInt(adaptation.size() > 0 ? SCHEMA : evolution.size() == 0 ? 10 : 11);
+                out.writeLong(seed); out.writeLong(completedDay); out.writeBoolean(cursor != null);
                 if (cursor != null) writeRegion(out, cursor);
                 out.writeInt(colonies.size());
                 for (Colony c : colonies.values()) {
@@ -563,7 +566,8 @@ public final class MonsterSocietyState {
                 campaigns.write(out);
                 disasters.write(out);
                 objectives.write(out);
-                if (evolution.size() > 0) evolution.write(out);
+                if (evolution.size() > 0 || adaptation.size() > 0) evolution.write(out);
+                if (adaptation.size() > 0) adaptation.write(out);
             }
             byte[] result = bytes.toByteArray();
             if (result.length > MAX_BYTES) throw new IllegalStateException("Ecology checkpoint too large");
@@ -646,6 +650,7 @@ public final class MonsterSocietyState {
             }
             if(schema>=10)state.objectives.read(in,state);
             if(schema>=11)state.evolution.read(in,state);
+            if(schema>=12)state.adaptation.read(in,state);
             for (Colony c : state.colonies.values()) {
                 Elite elite = state.elites.get(c.region);
                 if (elite != null && elite.alive() && c.guards == 0 && !state.campaigns.departedElite(c.region) && !state.projectedElite(c.region))

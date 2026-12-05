@@ -34,6 +34,7 @@ public final class MonsterGuardEntity extends Monster {
     private EliteTactics.Posture elitePosture=EliteTactics.Posture.DEFEND;
     private boolean personalRecovery;
     private boolean terrainSafe = true;
+    private boolean adaptingRoute;
     private long lastAbility = Long.MIN_VALUE / 2;
     public MonsterGuardEntity(EntityType<? extends Monster> type, Level level) { super(type, level); }
     public static AttributeSupplier.Builder attributes() {
@@ -87,6 +88,8 @@ public final class MonsterGuardEntity extends Monster {
             role()==MonsterPresences.Role.SCOUT?28:20);
     }
     public EliteTactics.Posture elitePosture(){return elitePosture;}
+    public boolean adaptingRoute(){return adaptingRoute;}
+    void adaptingRoute(boolean value){adaptingRoute=value;}
     void personalRecovery(boolean active){personalRecovery=active;}
     void elitePosture(EliteTactics.Posture next){
         if(role()!=MonsterPresences.Role.EXCEPTIONAL||next==null||elitePosture==next)return;
@@ -138,6 +141,7 @@ public final class MonsterGuardEntity extends Monster {
             @Override public boolean canContinueToUse() { return retreating() && super.canContinueToUse(); }
         });
         goalSelector.addGoal(2,new MoveTowardsRestrictionGoal(this,1.1));
+        goalSelector.addGoal(3,new MonsterAdaptationGoal(this));
         goalSelector.addGoal(3,new LeapAtTargetGoal(this,.35F) {
             @Override public boolean canUse() { return !retreating() && (species()==MonsterSocietyState.Species.INSECTOID || species()==MonsterSocietyState.Species.BEAST) && super.canUse(); }
         });

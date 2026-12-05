@@ -20,6 +20,8 @@ on:
       - 'tests/test_offline_calendar_gameplay_evidence.py'
       - 'tools/verify_calendar_client.py'
       - 'tests/test_calendar_client_evidence.py'
+      - 'tools/verify_native_rest_client.py'
+      - 'tests/test_native_rest_client_evidence.py'
       - '.github/workflows/infinite-evolution.yml'
   workflow_dispatch:
 
@@ -52,7 +54,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Check independent native evidence rejection controls
-        run: python -m unittest discover -s tests -p test_calendar_client_evidence.py -v
+        run: |
+          python -m unittest discover -s tests -p test_calendar_client_evidence.py -v
+          python -m unittest discover -s tests -p test_native_rest_client_evidence.py -v
       - name: Install virtual display and software OpenGL
         run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1
       - name: Obtain the existing hash-pinned runtime
@@ -117,11 +121,13 @@ jobs:
           --tests '*TimeSkipGuard*' --tests '*Faction*' --tests '*MonsterSociety*'
           --tests '*EliteObjectives*' --tests '*MonsterCampaign*'
           --tests '*MonsterCapacity*' --tests '*MonsterDisasters*'
+          --tests '*MonsterAdaptation*'
           --tests '*Authority*' --tests '*Supernatural*' --tests '*ManualWait*'
-          --tests '*NativeSprintLease*' --tests '*StoryTimeProtection*' --tests '*SavedPlayerTimeProtection*'
+          --tests '*NativeSprintLease*' --tests '*NativeRest*' --tests '*StoryTimeProtection*' --tests '*SavedPlayerTimeProtection*'
           --tests '*AcademyQualificationsTest' --tests '*LifeStateTest' --tests '*FamilyStateTest'
           --tests '*AnnualTournamentScheduleTest' --tests '*TournamentStateTest'
           --tests '*NativeMedicalSupport*'
+          --tests '*NpcSystem*'
           --tests '*RisingHunterTrendsTest' --tests '*PhonePublicTest'
           :compileGameTestJava
       - name: Execute native expansion cases in a disposable world
@@ -130,7 +136,7 @@ jobs:
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.parallel=false
           '-Dorg.gradle.jvmargs=-Xmx1g -XX:ActiveProcessorCount=2'
           -PfullPackRuntime=true -PfreshGameTestWorld=true
-          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus'
+          '-PgameTestFilter=nativeEvolution|evolutionSettings|evolutionCommands|independentOptIn|scheduledMotiveAware|realGuildLeader|exactPhysicalPair|existingCriminalGuildLeader|clockCheckpoint|futureClockPayload|ownerCommandsDriveRealSlow|evolvingExceptional|boundedCommerceCardTypesRoundTrip|nativeAuthority|authorityArchiveRoundTrips|optionalPressure|lastReserveUses|paidOpposingProjectiles|originalManagedDecisionProves|twentyActualNativeSprint|nativeReplacementRevokes|nativeWaitRejects|continuedLessons|continuedMentorship|automaticContinuedStudy|adulthoodHistoryOccursOnce|countryOffsetsAnnualNotices|unknownCalendarPreferences|actualPhoneCalendar|closedCalendarCounter|actualLocalDateWaitsForNativeEntrants|originalReloadAndChangedEpoch|nativeMedicalWork|disabledAndNeverAdoptedAppointments|onlyUncancelledAttributedRecovery|originalRaidFactsDrive|publicTrendReads|completePhoneProjectionRoundTrips|oversizedRisingComparisonStatus|originalDeepSleepKeeps|ordinaryNativeSprintCannotBeSilenced|nativeProjectileWoundsTeach|cancelledAbsorbedHiddenFriendly|nativeObstacleDetours|prospectiveClinicalQuest|disabledAndUnadoptedObjectives|acquiredSystemStores'
           :runGameTestServer
       - name: Require every named case at this exact commit
         run: python tools/verify_infinite_evolution.py --source "$EXACT_SOURCE"

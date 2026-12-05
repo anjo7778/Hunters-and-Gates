@@ -254,6 +254,14 @@ public record NativeGrowthState(UUID hunterId, NpcGrowthProfile growth, Curve cu
                 nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle, sequence, next);
     }
 
+    /** Package-private settlement arithmetic; the canonical runtime owner requires a completed-quest capability. */
+    NativeGrowthState completedSystemQuest() {
+        if (evolution == null) throw new IllegalStateException("A System quest cannot adopt continued growth");
+        return new NativeGrowthState(hunterId, growth, curve, baseAwakeningPower, basePowerCeiling,
+                nativeMasteryPotential, trainingSessions, raids, wins, lastEvaluationCycle, sequence,
+                evolution.award(NativeNpcSystemState.QUEST_RAW_XP));
+    }
+
     /** Native Hunter Society exposes E..S; our private extension retains higher ranks. */
     public String nativeRegisteredRank() {
         HumanRank registered = growth.registeredRank();

@@ -111,7 +111,7 @@ public final class MonsterPresences {
         Colony c = state.colony(home).orElseThrow();
         boolean exists=exceptional ? state.elite(home).filter(e->e.alive()&&e.id().equals(prior.individualId)).isPresent()
                 : c.guards()>state.castes(home).exceptional();
-        if (c.extinct() || !exists) { state.evolution().retire(prior.individualId); profiles.remove(home); return; }
+        if (c.extinct() || !exists) { state.evolution().retire(prior.individualId); state.adaptation().retire(prior.individualId); profiles.remove(home); return; }
         if (prior.healthFraction >= 1 || day <= prior.updatedDay || c.stock() < c.population() * 2 + 1) return;
         state.adjustExpeditionRoster(home, 0, -1);
         profiles.put(home, new Vitals(prior.individualId, home, prior.role, prior.firstSerial,
@@ -125,7 +125,7 @@ public final class MonsterPresences {
         if (c == null || c.extinct() || c.stock() < 1 || active.containsKey(home) || active.size() >= MAX_ACTIVE || serial == Long.MAX_VALUE) return Optional.empty();
         var roles = state.castes(home);
         if (roles.total()==0) {
-            Vitals old = vitals.remove(home); if (old != null) state.evolution().retire(old.individualId);
+            Vitals old = vitals.remove(home); if (old != null) { state.evolution().retire(old.individualId); state.adaptation().retire(old.individualId); }
             return Optional.empty();
         }
         boolean exceptional=roles.exceptional()>0 && (roles.total()==1 || serial%3==2);
@@ -167,6 +167,7 @@ public final class MonsterPresences {
         if (!survived && lease.role==Role.EXCEPTIONAL) state.physicalEliteDeath(home,profiles(lease.role).get(home).individualId,c.lastDay());
         if (!survived || c.extinct()) {
             state.evolution().retire(profiles(lease.role).get(home).individualId);
+            state.adaptation().retire(profiles(lease.role).get(home).individualId);
             profiles(lease.role).remove(home);
         }
         Sighting seen = observed.get(home);

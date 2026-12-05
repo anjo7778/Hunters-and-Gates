@@ -19,7 +19,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Stores the extension in the native character record, independent of its entity. */
 @Pseudo
 @Mixin(targets = "com.nexshey.huntersociety.data.SocietyHunterProfile", remap = false)
-public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, com.huntersandgates.monster.NativeWithdrawalCarrier {
+public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, com.huntersandgates.monster.NativeWithdrawalCarrier,
+        com.huntersandgates.society.NativeNpcSystemCarrier {
+    @Unique private com.huntersandgates.society.NativeNpcSystemState huntersgates$npcSystem;
+    @Unique private Tag huntersgates$quarantinedNpcSystem;
+    @Override public com.huntersandgates.society.NativeNpcSystemState hg$getNpcSystem() { return huntersgates$npcSystem; }
+    @Override public void hg$setNpcSystem(com.huntersandgates.society.NativeNpcSystemState value) { huntersgates$npcSystem = value; }
+    @Override public Tag hg$getQuarantinedNpcSystem() { return huntersgates$quarantinedNpcSystem; }
+    @Override public void hg$setQuarantinedNpcSystem(Tag original) { huntersgates$quarantinedNpcSystem = original; }
     @Unique private Tag huntersgates$withdrawal;
     @Override public Tag hg$getWithdrawal(){return huntersgates$withdrawal;}
     @Override public void hg$setWithdrawal(Tag value){huntersgates$withdrawal=value==null?null:value.copy();}
@@ -87,6 +94,7 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, 
         if (saved != null) {
             NativeSocietyGrowthBridge.writeProfile((SocietyHunterProfile) (Object) this, saved);
             NativePowerStorage.writeProfile((SocietyHunterProfile) (Object) this, saved);
+            com.huntersandgates.society.NativeNpcSystemStorage.writeProfile((SocietyHunterProfile) (Object) this, saved);
             if(huntersgates$withdrawal!=null)saved.put(com.huntersandgates.monster.NativeWithdrawalService.KEY,huntersgates$withdrawal.copy());
         }
     }
@@ -100,6 +108,7 @@ public abstract class SocietyHunterProfileMixin implements NativeGrowthCarrier, 
         if (profile != null && saved != null) {
             NativeSocietyGrowthBridge.readProfile(profile, saved);
             NativePowerStorage.readProfile(profile, saved);
+            com.huntersandgates.society.NativeNpcSystemStorage.readProfile(profile, saved);
             var carrier=(com.huntersandgates.monster.NativeWithdrawalCarrier)(Object)profile;
             carrier.hg$setWithdrawal(saved.get(com.huntersandgates.monster.NativeWithdrawalService.KEY));
         }

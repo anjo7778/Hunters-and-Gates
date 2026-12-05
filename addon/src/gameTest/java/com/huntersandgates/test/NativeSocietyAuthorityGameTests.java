@@ -136,7 +136,7 @@ public final class NativeSocietyAuthorityGameTests {
                                         && fixture.grant().partial().certifiedAt() == now
                                         && PowerEvolution.canUse(fixture.hunter, authority()),
                                 "The real paid family hit commits the last authored receipt and earns Partial Authority");
-                        PowerCombat.clear(fixture.hunter); fixture.hunter.setTarget(null);
+                        fixture.finishControlledEncounter();
                         phase[0] = 3; phaseTick[0] = now;
                     } else if (phase[0] == 3 && now > phaseTick[0]) {
                         second[0] = fixture.storedControlledFragment(now);
@@ -144,11 +144,18 @@ public final class NativeSocietyAuthorityGameTests {
                         helper.assertTrue(second[0].lot.status == LotStatus.STORED && fixture.grant().complete() == null,
                                 "Partial eligibility does not silently enable the independently disabled Complete route");
                         fixture.flag(EvolutionPolicy.Feature.NPC_COMPLETE_AUTHORITY, true);
+                        fixture.target();
+                        NpcAuthorityEscrow.tick(fixture.hunter);
+                        helper.assertTrue(second[0].lot.status == LotStatus.STORED && !second[0].lot.stack.isEmpty()
+                                        && fixture.grant().complete() == null,
+                                "Even enabled Complete attunement refuses an actual living combat target");
+                        fixture.finishControlledEncounter();
                         NpcAuthorityEscrow.tick(fixture.hunter);
                         helper.assertTrue(second[0].lot.status == LotStatus.CLAIMED && second[0].lot.stack.isEmpty()
                                         && fixture.grant().stage() == AuthorityLedger.Stage.PARTIAL
                                         && fixture.grant().complete() != null && !fixture.grant().complete().certified(),
-                                "A later distinct actual fragment is consumed before separate Complete trials begin");
+                                "A later distinct actual fragment is consumed before separate Complete trials begin; "
+                                        + fixture.attunementConditions(second[0]));
                         phase[0] = 4; phaseTick[0] = now;
                     } else if (phase[0] == 4 && now - phaseTick[0] >= 301) {
                         fixture.seedAllButLastUsefulOutcome(AuthorityLedger.Stage.COMPLETE, now - 300);
@@ -230,21 +237,23 @@ public final class NativeSocietyAuthorityGameTests {
             helper.assertTrue(original.getInt("schema") == 2 && restored.healthy()
                             && original.equals(restored.save(new CompoundTag(), fixture.server.registryAccess())),
                     "The existing world-power owner restores exact Authority provenance, custody and certification");
-            var mutations = new ArrayList<CompoundTag>();
-            var future = original.copy(); future.getCompound("authorities").putInt("schema", 99); mutations.add(future);
-            var downgraded = original.copy(); downgraded.putInt("schema", 1); mutations.add(downgraded);
+            var mutations = new LinkedHashMap<String, CompoundTag>();
+            var future = original.copy(); future.getCompound("authorities").putInt("schema", 99); mutations.put("future schema", future);
+            var downgraded = original.copy(); downgraded.putInt("schema", 1); mutations.put("downgraded archive", downgraded);
             var wrongOwner = original.copy();
-            wrongOwner.getCompound("authorities").getList("grants", Tag.TAG_COMPOUND).getCompound(0)
-                    .putString("holder", PowerHolder.player(fixture.profile.hunterId).key()); mutations.add(wrongOwner);
+            fixture.encodedGrant(wrongOwner).putString("holder", PowerHolder.player(fixture.profile.hunterId).key());
+            mutations.put("foreign holder", wrongOwner);
             var missingSource = original.copy();
-            missingSource.getCompound("authorities").getList("fragments", Tag.TAG_COMPOUND).remove(0); mutations.add(missingSource);
+            fixture.removeConsumedFragment(missingSource, fixture.grant().partial().fragment());
+            mutations.put("missing exact consumed source", missingSource);
             var early = original.copy();
-            var attunement = early.getCompound("authorities").getList("grants", Tag.TAG_COMPOUND).getCompound(0).getCompound("partial");
-            attunement.putLong("certified_at", attunement.getLong("attuned_at")); mutations.add(early);
-            for (var broken : mutations) {
+            var attunement = fixture.encodedGrant(early).getCompound("partial");
+            attunement.putLong("certified_at", attunement.getLong("attuned_at")); mutations.put("early certification", early);
+            for (var mutation : mutations.entrySet()) {
+                var broken = mutation.getValue();
                 var preserved = PowerPolicySavedData.load(broken, fixture.server.registryAccess());
                 helper.assertTrue(!preserved.healthy() && broken.equals(preserved.save(new CompoundTag(), fixture.server.registryAccess())),
-                        "Malformed, foreign, future or downgraded Authority data stays preserved and quarantined");
+                        "Malformed, foreign, future or downgraded Authority data stays preserved and quarantined: " + mutation.getKey());
             }
             helper.assertTrue(PowerPolicyServer.healthy(fixture.server) && fixture.grant().stage() == AuthorityLedger.Stage.COMPLETE,
                     "Testing rejected archives cannot replace the actual live owner");
@@ -321,6 +330,23 @@ public final class NativeSocietyAuthorityGameTests {
             if (target != null && target.isAlive()) { target.setPos(origin.add(3, 0, 0)); target.setDeltaMovement(Vec3.ZERO); }
         }
         void allowNativeDecision() { hunter.getPersistentData().putLong(HunterCombatAIManager.TAG_GLOBAL_READY, 0); }
+        void finishControlledEncounter() {
+            // Clearing a target pointer leaves the same living hostile available
+            // for the next original AI tick to reacquire. End only our fixture's
+            // completed encounter; later trials receive a distinct real target.
+            PowerCombat.clear(hunter);
+            if (target != null) { target.discard(); target = null; }
+            hunter.setTarget(null); hunter.getNavigation().stop();
+        }
+        String attunementConditions(Stored stored) {
+            return "target=" + hunter.getTarget() + ", alive=" + hunter.isAlive() + ", noAi=" + hunter.isNoAi()
+                    + ", canonical=" + hunter.getUUID().equals(profile.presenceEntityId)
+                    + ", operationallyIdle=" + profile.isOperationallyIdle() + ", injuryDays=" + profile.injuryDaysRemaining
+                    + ", retirement=" + profile.retirementRequested
+                    + ", completeEnabled=" + EvolutionPolicyServer.npcCompleteAuthorityEnabled(server)
+                    + ", lot=" + stored.lot.status + ", grant=" + grant()
+                    + ", fragment=" + PowerPolicyServer.authorityFragment(server, stored.fragment.identity()).orElse(null);
+        }
         void target() {
             if (target == null) {
                 target = helper.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 2, 2)); target.setNoGravity(true);
@@ -392,6 +418,32 @@ public final class NativeSocietyAuthorityGameTests {
         PowerPolicySavedData saved() {
             return server.overworld().getDataStorage().get(new SavedData.Factory<>(
                     () -> new PowerPolicySavedData(PowerPolicy.defaults(), false), PowerPolicySavedData::load, null), PowerPolicySavedData.NAME);
+        }
+        CompoundTag encodedGrant(CompoundTag archive) {
+            CompoundTag found = null;
+            for (var raw : archive.getCompound("authorities").getList("grants", Tag.TAG_COMPOUND)) {
+                var tag = (CompoundTag) raw;
+                if (!tag.getString("holder").equals(owner.holder().key()) || !tag.getString("family").equals(owner.family())) continue;
+                helper.assertTrue(found == null, "The exact fixture grant occurs once in the original archive");
+                found = tag;
+            }
+            helper.assertTrue(found != null, "The exact fixture grant is present in the original archive");
+            return found;
+        }
+        void removeConsumedFragment(CompoundTag archive, UUID identity) {
+            var fragments = archive.getCompound("authorities").getList("fragments", Tag.TAG_COMPOUND);
+            int found = -1;
+            for (int index = 0; index < fragments.size(); index++) {
+                var tag = fragments.getCompound(index);
+                if (!tag.getUUID("identity").equals(identity)) continue;
+                helper.assertTrue(found == -1 && tag.getString("custody").equals(AuthorityLedger.Custody.CONSUMED.name())
+                                && tag.getString("holder").equals(owner.holder().key()) && tag.getString("family").equals(owner.family()),
+                        "The removed source is this fixture's exact unique consumed fragment");
+                found = index;
+            }
+            helper.assertTrue(found >= 0 && encodedGrant(archive).getCompound("partial").getUUID("fragment").equals(identity),
+                    "The removed exact source is required by this fixture's retained Partial attunement");
+            fragments.remove(found);
         }
         @SuppressWarnings("unchecked") Map<UUID, Lot> lotMap() {
             try { var field = CommerceState.class.getDeclaredField("lots"); field.setAccessible(true); return (Map<UUID, Lot>) field.get(commerce); }

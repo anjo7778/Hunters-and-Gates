@@ -27,7 +27,7 @@ public final class CommerceState {
     public static final long MAX_PRICE = 1_000_000_000_000L;
 
     public enum Kind { PLAYER, HUNTER, GUILD, CIVILIAN }
-    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT, REFINING, WORKSHOP_RESERVED, WORKSHOP_SETTLED, FIXED_PRICE, WORKSHOP_FUEL }
+    public enum LotStatus { STORED, AUCTION, CLAIMED, IN_TRANSIT, REFINING, WORKSHOP_RESERVED, WORKSHOP_SETTLED, FIXED_PRICE, WORKSHOP_FUEL, SYSTEM_STORED }
     public enum OrderStatus { WORKING, READY, CANCELLED, CLAIMED }
     public enum ContractKind { MANAGER, SPONSORSHIP, INSURANCE, SECURITY }
     public enum ContractStatus { ACTIVE, COMPLETED, EXPIRED }
@@ -82,6 +82,7 @@ public final class CommerceState {
         /** Explicit ledger-backed unique custody; ordinary appraisal stays unavailable. */
         public boolean uniqueAegis;
         public long uniqueLastPaid;
+        NpcSystemInventoryRules.Custody systemInventory;
         public Lot(UUID id, Owner owner, CompoundTag stack, String title, long cycle) {
             this.id = Objects.requireNonNull(id); this.owner = Objects.requireNonNull(owner);
             this.stack = Objects.requireNonNull(stack).copy(); this.title = bounded(title, 160);
@@ -245,6 +246,7 @@ public final class CommerceState {
     long insuranceReserve;
     long changes;
 
+    boolean systemInventoryConfigured;
     public CommerceState() {}
     public static UUID materialLotId(UUID dropId) {
         return UUID.nameUUIDFromBytes(("dungeon-material:"+Objects.requireNonNull(dropId))
@@ -322,7 +324,8 @@ public final class CommerceState {
     void changed() { changes = changes == Long.MAX_VALUE ? 1 : changes + 1; }
 
     public CompoundTag toTag() {
-        CompoundTag root = new CompoundTag(); root.putInt("schema", 1);
+        NpcSystemInventoryRules.validate(lots.values());
+        CompoundTag root = new CompoundTag(); root.putInt("schema", systemInventoryConfigured ? 2 : 1);
         root.putLong("insurance_reserve", insuranceReserve); root.putLong("pending_cycle", pendingCycle);
         root.putInt("hunter_cursor", hunterCursor); root.putInt("lot_cursor", lotCursor);
         root.putInt("order_cursor", orderCursor); root.putInt("contract_cursor", contractCursor);
@@ -366,6 +369,7 @@ public final class CommerceState {
             tag.putLong("reserve", lot.reserve); tag.putLong("bid", lot.bid); tag.putInt("bids", lot.bids);
             if (lot.bidder != null) tag.put("bidder", ownerTag(lot.bidder));
             tag.putBoolean("equipped", lot.equipped); tag.putString("previous_weapon", lot.precedingWeapon);
+            if (lot.systemInventory != null) tag.put("system_inventory", NpcSystemInventoryRules.write(lot.systemInventory));
             if(!lot.pressShop.isEmpty())tag.putString("press_shop",lot.pressShop);
             if(lot.dutyArmament)tag.putBoolean("duty_armament",true);
             if(lot.dungeonMaterialSource!=null)tag.putUUID("dungeon_material_source",lot.dungeonMaterialSource);
@@ -445,8 +449,9 @@ public final class CommerceState {
 
     /** Invalid/future records must be quarantined by the enclosing native carrier. */
     public static CommerceState fromTag(CompoundTag root) {
-        if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") != 1) throw new IllegalArgumentException("Unknown commerce schema");
+        if (!root.contains("schema", Tag.TAG_INT) || root.getInt("schema") < 1 || root.getInt("schema") > 2) throw new IllegalArgumentException("Unknown commerce schema");
         CommerceState state = new CommerceState();
+        state.systemInventoryConfigured = root.getInt("schema") >= 2;
         if(root.contains("organizations"))state.organizations=OrganizationsState.fromTag(compound(root,"organizations"));
         state.insuranceReserve = number(root, "insurance_reserve", 0, MAX_PRICE);
         state.pendingCycle = number(root, "pending_cycle", -1, Long.MAX_VALUE);
@@ -494,6 +499,10 @@ public final class CommerceState {
             Lot lot = new Lot(uuid(tag, "id"), owner(tag, "owner"), compound(tag, "stack"),
                     string(tag, "title", 160), number(tag, "created", 0, Long.MAX_VALUE));
             lot.status = LotStatus.valueOf(string(tag, "status", 24));
+            if (tag.contains("system_inventory")) {
+                if (!state.systemInventoryConfigured) throw new IllegalArgumentException("Unversioned NPC System custody");
+                lot.systemInventory = NpcSystemInventoryRules.read(compound(tag, "system_inventory"));
+            }
             lot.dungeonMaterialSource=tag.contains("dungeon_material_source")?uuid(tag,"dungeon_material_source"):null;
             if(lot.owner.kind()==Kind.GUILD&&lot.dungeonMaterialSource==null)
                 throw new IllegalArgumentException("Unsupported unproven guild item owner");
@@ -610,6 +619,7 @@ public final class CommerceState {
             if (lot.status != LotStatus.CLAIMED && lot.stack.isEmpty()) throw new IllegalArgumentException("Live lot lost its item");
             uniquePut(state.lots, lot.id, lot);
         }
+        NpcSystemInventoryRules.validate(state.lots.values());
         var refiningOwners=new java.util.HashSet<Owner>();
         for(var lot:state.lots.values()){
             if(lot.refining!=null){

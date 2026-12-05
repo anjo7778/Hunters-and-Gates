@@ -54,6 +54,14 @@ REQUIRED_NATIVE = frozenset(name.lower() for name in (
     "publicTrendReadsPreserveAbsentQuarantinedAndGapHistory",
     "completePhoneProjectionRoundTripsWithNoOptionalLinkage",
     "oversizedRisingComparisonStatusFailsBeforeRecordAllocation",
+    "originalDeepSleepKeepsTheLivingTimeProviderAndRealElapsedTicks",
+    "ordinaryNativeSprintCannotBeSilencedWithFabricatedMatchingLeaseCounters",
+    "nativeProjectileWoundsTeachActualNavigationAndOriginalDiskReprojection",
+    "cancelledAbsorbedHiddenFriendlyCreativeAndForgedDamageCannotTeach",
+    "nativeObstacleDetoursAndChangedHomeRestrictionBoundEveryLearnedPathNode",
+    "prospectiveClinicalQuestPaysCanonicalXpAndSurvivesNativeReloadOnce",
+    "disabledAndUnadoptedObjectivesUseTheirOriginalOwnersWithoutBanking",
+    "acquiredSystemStoresAndUsesFundedOriginalLotsWithSafeDisableAndEstateRelease",
 ))
 REQUIRED_UNIT = frozenset((
     "EvolutionPolicyTest", "EvolutionProgressTest", "NativeEvolutionStateTest",
@@ -62,6 +70,7 @@ REQUIRED_UNIT = frozenset((
     "LivingTimeSavedDataTest", "EcologyDayAnchorTest", "TimeSkipGuardTest",
     "AuthorityLedgerTest", "NpcAuthorityTrialsTest", "SupernaturalCombatRulesTest",
     "ManualWaitSavedDataTest", "ManualWaitStateTest", "NativeSprintLeaseTest",
+    "NativeRestSavedDataTest", "NativeRestStateTest",
     "SavedPlayerTimeProtectionTest", "StoryTimeProtectionTest",
     "CivilCalendarTest", "OfflineCalendarAdmissionTest", "OfflineCalendarJournalTest",
     "OfflineCalendarAuditStoreTest", "OfflineCalendarBatchTest", "OfflineCalendarBatchProcessTest",
@@ -75,6 +84,9 @@ REQUIRED_UNIT = frozenset((
     "AnnualTournamentScheduleTest", "TournamentStateTest",
     "NativeMedicalSupportReceiptTest", "NativeMedicalSupportCodecTest",
     "RisingHunterTrendsTest", "PhonePublicTest",
+    "MonsterAdaptationTest",
+    "NpcSystemPolicyTest", "NativeNpcSystemStateTest", "NativeNpcSystemCodecTest",
+    "NpcSystemInventoryRulesTest",
 ))
 
 

@@ -26,6 +26,8 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.IOUtilities;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** Read-only observations of real integrated-world wait requests; excluded from the shipped addon. */
 public final class NativeWaitClientProbe {
@@ -33,9 +35,12 @@ public final class NativeWaitClientProbe {
     private final Map<UUID, Run> runs = new LinkedHashMap<>();
     private volatile Throwable failure;
     private String armed;
+    private Path armedOutput;
     private Run observing;
     private long preGameTime;
     private int prePlayerTicks;
+    private int completedPlayerTicks;
+    private ServerPlayer completedPlayer;
     private CalendarPosition prePosition;
     private UUID owner;
 
@@ -51,10 +56,16 @@ public final class NativeWaitClientProbe {
         final Vec3 startPosition;
         Vec3 lastPlayerPosition;
         CalendarPosition lastPosition;
-        Run(String label, ManualWaitState initial, CalendarPosition start, LivingTimeSettings settings, Vec3 playerPosition) {
+        final Map<String, Object> initialActor;
+        Map<String, Object> lastActor;
+        Map<String, Object> initialActorFile;
+        int nativeSleepingTicks;
+        float observedHealthIncrease;
+        Run(String label, ManualWaitState initial, CalendarPosition start, LivingTimeSettings settings, ServerPlayer player) {
             this.label = label; this.initial = initial; this.start = start; this.settings = settings;
             this.lastPosition = start;
-            this.startPosition = playerPosition; this.lastPlayerPosition = playerPosition;
+            this.startPosition = player.position(); this.lastPlayerPosition = player.position();
+            this.initialActor = actor(player); this.lastActor = initialActor;
         }
     }
 
@@ -102,6 +113,9 @@ public final class NativeWaitClientProbe {
         check(safe(player), blocker(player));
         owner = player.getUUID(); armed = label;
     }
+    public void armActivity(ServerPlayer player, String label, Path output) {
+        arm(player, label); armedOutput = output.resolve(label);
+    }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void before(LevelTickEvent.Pre event) {
@@ -120,12 +134,18 @@ public final class NativeWaitClientProbe {
                         "Did not observe the original zero-progress native request");
                 var initialPlayer = server.getPlayerList().getPlayer(owner);
                 check(initialPlayer != null, "Original request started without its connected owner");
-                run = new Run(armed, state, clock.position(), clock.settings(), initialPlayer.position());
+                run = new Run(armed, state, clock.position(), clock.settings(), initialPlayer);
+                if (state.activity().kind() != ManualWaitActivity.Kind.WAIT) {
+                    check(armedOutput != null, "Native activity evidence directory absent");
+                    run.initialActorFile = savePlayer(initialPlayer, armedOutput, "initial_player.dat");
+                }
                 runs.put(state.id(), run); armed = null;
+                armedOutput = null;
             }
             var player = server.getPlayerList().getPlayer(owner);
-            check(player != null || run.label.equals("shutdown"), "Actual connected owner absent while observing a wait");
+            check(player != null || shutdown(run.label), "Actual connected owner absent while observing a wait");
             preGameTime = level.getGameTime(); prePlayerTicks = player == null ? -1 : player.tickCount; prePosition = clock.position(); observing = run;
+            completedPlayerTicks = 0; completedPlayer = null;
             check(server.tickRateManager().tickrate() == 20 && !server.tickRateManager().isFrozen(), "Native tick rate changed");
             var control = (NativeSprintControl) server.tickRateManager();
             long generation = control.hg$sprintGeneration();
@@ -134,8 +154,20 @@ public final class NativeWaitClientProbe {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void after(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD || observing == null) return;
+    public void playerTick(PlayerTickEvent.Post event) {
+        if (observing == null || !(event.getEntity() instanceof ServerPlayer player) || !player.getUUID().equals(owner)) return;
+        try {
+            check(player.server.getPlayerList().getPlayer(owner) == player
+                    && player.server.overworld().getGameTime() == preGameTime + 1, "Original player callback has another owner or native tick");
+            completedPlayer = player;
+            check(++completedPlayerTicks == 1, "Original full player tick was executed more than once");
+        } catch (Throwable error) { failure = error; }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void after(ServerTickEvent.Post event) {
+        var level = event.getServer().overworld();
+        if (level == null || observing == null) return;
         try {
             Run run = observing;
             var state = ManualWaitServer.status(level.getServer()).state();
@@ -147,12 +179,18 @@ public final class NativeWaitClientProbe {
             check(clock.position().equals(run.start.advance(state.reachedTicks(), run.settings)), "Calendar diverged from original wait receipt");
             check(level.getDayTime() == clock.position().nativeDayTime()
                     && Float.floatToIntBits(level.getDayTimeFraction()) == Float.floatToIntBits(clock.position().nativeFraction()), "Original solar metadata diverged");
-            boolean playerTick = player != null && player.tickCount == prePlayerTicks + 1;
-            check(playerTick || run.label.equals("shutdown") && player == null && !state.running(),
+            boolean playerTick = completedPlayerTicks == 1 && completedPlayer != null && completedPlayer.tickCount == prePlayerTicks + 1;
+            check(playerTick || shutdown(run.label) && player == null && completedPlayerTicks == 0 && !state.running(),
                     "Native player did not execute its ordinary tick");
             check(run.ticks.size() < MAX_OBSERVATIONS, "Wait observation capacity exceeded");
             run.ticks.add(level.getGameTime()); run.lastPosition = clock.position();
-            if (playerTick) { run.playerTicks++; run.lastPlayerPosition = player.position(); }
+            if (playerTick) {
+                run.playerTicks++; run.lastPlayerPosition = completedPlayer.position();
+                float priorHealth = ((Number) run.lastActor.get("health")).floatValue();
+                if (completedPlayer.getHealth() > priorHealth) run.observedHealthIncrease += completedPlayer.getHealth() - priorHealth;
+                if (completedPlayer.isSleeping()) run.nativeSleepingTicks++;
+                run.lastActor = actor(completedPlayer);
+            }
             else { run.absentOwnerTerminalTicks++; check(run.absentOwnerTerminalTicks == 1, "Multiple absent-owner world ticks"); }
             check(run.ticks.size() == state.reachedTicks(), "Receipt does not conserve actual observed native ticks");
         } catch (Throwable error) { failure = error; }
@@ -189,7 +227,40 @@ public final class NativeWaitClientProbe {
         value.put("sprint_generations", List.copyOf(run.sprintGenerations)); value.put("native_tick_rate", player.server.tickRateManager().tickrate());
         value.put("start_position", position(run.start)); value.put("last_position", position(run.lastPosition));
         value.put("original_files", saveAndCopy(player, output.resolve(label)));
+        if (state.activity().kind() != ManualWaitActivity.Kind.WAIT) {
+            value.put("activity", state.activity().kind().name()); value.put("bed", state.activity().bedPosition());
+            value.put("health_target", state.activity().healthTarget()); value.put("native_food_healing", state.activity().nativeFoodHealing());
+            value.put("initial_actor", run.initialActor); value.put("terminal_actor", run.lastActor);
+            value.put("native_sleeping_ticks", run.nativeSleepingTicks); value.put("observed_health_increase", run.observedHealthIncrease);
+            value.put("initial_actor_file", run.initialActorFile);
+            value.put("saved_actor", actor(player));
+            value.put("terminal_actor_file", savePlayer(player, output.resolve(label), "terminal_player.dat"));
+        }
         return Map.copyOf(value);
+    }
+
+    private static boolean shutdown(String label) { return label.equals("shutdown") || label.equals("rest_shutdown"); }
+    private static Map<String, Object> actor(ServerPlayer player) {
+        var food = player.getFoodData();
+        return Map.of("health", player.getHealth(), "maximum_health", player.getMaxHealth(), "food", food.getFoodLevel(),
+                "saturation", food.getSaturationLevel(), "exhaustion", food.getExhaustionLevel(),
+                "sleeping", player.isSleeping(), "sleep_counter", player.getSleepTimer(),
+                "bed", player.getSleepingPos().map(net.minecraft.core.BlockPos::asLong).orElse(0L),
+                "game_time", player.serverLevel().getGameTime());
+    }
+    private static Map<String, Object> savePlayer(ServerPlayer player, Path output, String name) {
+        try {
+            player.server.getPlayerList().saveAll(); IOUtilities.waitUntilIOWorkerComplete();
+            var file = player.server.getWorldPath(LevelResource.PLAYER_DATA_DIR).resolve(player.getUUID() + ".dat");
+            var nativeTag = NbtIo.readCompressed(file, NbtAccounter.create(8_388_608));
+            check(Float.compare(nativeTag.getFloat("Health"), player.getHealth()) == 0
+                    && nativeTag.getInt("foodLevel") == player.getFoodData().getFoodLevel()
+                    && Float.compare(nativeTag.getFloat("foodSaturationLevel"), player.getFoodData().getSaturationLevel()) == 0
+                    && Float.compare(nativeTag.getFloat("foodExhaustionLevel"), player.getFoodData().getExhaustionLevel()) == 0,
+                    "Original player save differs from actual native health/food");
+            Files.createDirectories(output); byte[] bytes = Files.readAllBytes(file); Files.write(output.resolve(name), bytes);
+            return Map.of("filename", name, "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)), "bytes", bytes.length);
+        } catch (Exception error) { throw new IllegalStateException("Cannot retain original native actor save", error); }
     }
 
     public static Map<String, Object> saveAndCopy(ServerPlayer player, Path output) {

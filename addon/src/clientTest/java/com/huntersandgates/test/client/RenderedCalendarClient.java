@@ -56,7 +56,9 @@ final class RenderedCalendarClient {
     private final List<String> passed = new ArrayList<>();
     private final Map<String, Object> receipts = new LinkedHashMap<>();
     private final Map<String, Object> screenshots = new LinkedHashMap<>();
+    private final Map<String, Object> restScreenshots = new LinkedHashMap<>();
     private final NativeWaitClientProbe probe = new NativeWaitClientProbe();
+    private final NativeRestClientAcceptance rest;
     private final CityFixtureWatchdog watchdog;
     private Step current;
     private long stepToken;
@@ -71,9 +73,11 @@ final class RenderedCalendarClient {
     RenderedCalendarClient() {
         check(Boolean.getBoolean("huntersgates.calendarClient"), "Explicit isolated calendar client required");
         output = mc.gameDirectory.toPath().resolve("calendar-client-evidence");
+        rest = new NativeRestClientAcceptance(this, probe, output);
         watchdog = new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.CALENDAR, output, System.nanoTime(),
                 1_200_000_000_000L, 180_000_000_000L);
         NeoForge.EVENT_BUS.register(probe);
+        NeoForge.EVENT_BUS.register(rest);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::frame);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event) -> { if (mc.screen == null) mc.mouseHandler.releaseMouse(); });
@@ -166,6 +170,7 @@ final class RenderedCalendarClient {
         command("display persisted interruption", "hunterclock waitstatus");
         capture("calendar_rejoined");
         action("close final native chat", () -> mc.setScreen(null));
+        rest.plan();
         action("normal final integrated shutdown", this::disconnect);
         waitFor("final native save completed", () -> mc.getSingleplayerServer() == null && mc.level == null);
     }
@@ -175,14 +180,15 @@ final class RenderedCalendarClient {
         serverAction(label + " observe next original request", p -> probe.arm(p, label));
         command(label + " actual connected wait command", "hunterclock wait " + minutes);
     }
-    private boolean joined() { return mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null; }
-    private void disconnect() { if (mc.level != null) mc.level.disconnect(); mc.disconnect(new TitleScreen()); }
-    private void command(String name, String text) { action(name, () -> { check(mc.getConnection() != null, "Original client connection absent"); mc.getConnection().sendCommand(text); }); }
-    private void action(String name, Runnable begin) { steps.add(new Step(name, begin, () -> true)); }
-    private void waitFor(String name, BooleanSupplier done) { steps.add(new Step(name, () -> {}, done)); }
-    private void waitTicks(String name, int count) { int[] end = new int[1]; steps.add(new Step(name, () -> end[0] = tick + count, () -> tick >= end[0])); }
-    private void serverAction(String name, Consumer<ServerPlayer> begin) { serverAwait(name, p -> { begin.accept(p); return true; }); }
-    private void serverAwait(String name, Function<ServerPlayer, Boolean> condition) {
+    boolean joined() { return mc.player != null && mc.level != null && mc.getSingleplayerServer() != null && mc.screen == null; }
+    void disconnect() { if (mc.level != null) mc.level.disconnect(); mc.disconnect(new TitleScreen()); }
+    void reopen() { mc.createWorldOpenFlows().openWorld(folder, () -> fail(new IllegalStateException("Original integrated world could not reopen"))); }
+    void command(String name, String text) { action(name, () -> { check(mc.getConnection() != null, "Original client connection absent"); mc.getConnection().sendCommand(text); }); }
+    void action(String name, Runnable begin) { steps.add(new Step(name, begin, () -> true)); }
+    void waitFor(String name, BooleanSupplier done) { steps.add(new Step(name, () -> {}, done)); }
+    void waitTicks(String name, int count) { int[] end = new int[1]; steps.add(new Step(name, () -> end[0] = tick + count, () -> tick >= end[0])); }
+    void serverAction(String name, Consumer<ServerPlayer> begin) { serverAwait(name, p -> { begin.accept(p); return true; }); }
+    void serverAwait(String name, Function<ServerPlayer, Boolean> condition) {
         class Poll implements BooleanSupplier {
             CompletableFuture<Boolean> pending;
             public boolean getAsBoolean() {
@@ -198,11 +204,12 @@ final class RenderedCalendarClient {
         waitFor(name, new Poll());
     }
 
-    private void capture(String name) {
+    void capture(String name) {
         waitTicks("deliver actual command feedback for " + name, 4);
         action("open actual chat framebuffer for " + name, () -> { mc.setScreen(new ChatScreen("")); captureName = name; captureAfter = frames + 4; });
-        waitFor(name + " actual framebuffer saved", () -> screenshots.containsKey(name));
+        waitFor(name + " actual framebuffer saved", () -> shotMap(name).containsKey(name));
     }
+    private Map<String, Object> shotMap(String name) { return name.startsWith("sleep_") || name.startsWith("rest_") ? restScreenshots : screenshots; }
     private void frame(RenderFrameEvent.Post event) {
         frames++;
         if (finished || captureName == null || frames < captureAfter || !(mc.screen instanceof ChatScreen) || mc.level == null) return;
@@ -212,7 +219,7 @@ final class RenderedCalendarClient {
             for (int y = 0; y < image.getHeight(); y += 11) for (int x = 0; x < image.getWidth(); x += 11) colors.add(image.getPixelRGBA(x, y));
             Files.createDirectories(output); String filename = captureName + ".png"; Path file = output.resolve(filename); image.writeToFile(file);
             check(colors.size() > 32, "Calendar framebuffer lacks rendered world and chat detail");
-            screenshots.put(captureName, Map.of("filename", filename, "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))),
+            shotMap(captureName).put(captureName, Map.of("filename", filename, "sha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file))),
                     "width", image.getWidth(), "height", image.getHeight(), "sampled_colors", colors.size(), "frame", frames,
                     "screen", "native_chat", "visible_chat_lines", visibleChatLines()));
             captureName = null;
@@ -268,7 +275,7 @@ final class RenderedCalendarClient {
         var result = new ArrayList<AbstractWidget>(); for (var child : children) { if (child instanceof AbstractWidget widget) result.add(widget);
             if (child instanceof ContainerEventHandler container) result.addAll(widgets(container.children())); } return result;
     }
-    private void click(String label) {
+    void click(String label) {
         var screen = mc.screen; var widget = widgets(screen.children()).stream().filter(w -> w.active && w.visible && w.getMessage().getString().equals(label)).findFirst().orElseThrow();
         double x = widget.getX() + widget.getWidth() / 2.0, y = widget.getY() + widget.getHeight() / 2.0;
         check(screen.mouseClicked(x, y, 0), "Native widget rejected input: " + label); screen.mouseReleased(x, y, 0);
@@ -287,6 +294,8 @@ final class RenderedCalendarClient {
             value.put("gamerules", Map.of("doMobSpawning", false, "doDaylightCycle", true, "doWeatherCycle", false,
                     "soloGateSpawning", false, "soloDungeonBreak", false, "soloDailyQuest", false, "soloPunishment", false));
             value.put("receipt_evidence", Map.copyOf(receipts)); value.put("screenshots", Map.copyOf(screenshots)); value.put("checks", List.copyOf(passed));
+            value.put("rest_evidence", rest.evidence()); value.put("rest_screenshots", Map.copyOf(restScreenshots));
+            value.put("rest_observation", rest.observation());
             value.put("rejoin_observation", Map.of("before_game_time", rejoinedGameTime, "after_game_time", observedAfterRejoin));
             value.put("human_visual_acceptance", "not_claimed"); value.put("current_step", current == null ? null : current.name());
             if (error != null) value.put("error", error);

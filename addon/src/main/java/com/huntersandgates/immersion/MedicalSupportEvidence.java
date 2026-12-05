@@ -206,6 +206,7 @@ public final class MedicalSupportEvidence {
             if (milli < 1) return;
             var receipt = new NativeMedicalSupportReceipt(medic, wound.event(), wound.patient(), wound.aggressor(), cycle, milli);
             NativeSocietyGrowthBridge.medicalSupportCompleted(new Completion(this, receipt));
+            com.huntersandgates.society.NativeNpcSystemBridge.medicalSupportCompleted(new Completion(this, receipt));
         }
         @Override public void close() { state.appointments.remove(patient, this); }
     }
@@ -227,6 +228,13 @@ public final class MedicalSupportEvidence {
             return appointment.completed && !appointment.invalidated && appointment.currentOwner()
                     && appointment.services.life().person(receipt.hunter()).lastWorkCycle() == receipt.cycle()
                     ? receipt : null;
+        }
+        /** A completion cannot outlive this actual still-open original work transaction. */
+        public boolean current() {
+            return consumed && appointment.completed && !appointment.invalidated
+                    && appointment.state.appointments.get(appointment.patient) == appointment
+                    && appointment.currentOwner()
+                    && appointment.services.life().person(receipt.hunter()).lastWorkCycle() == receipt.cycle();
         }
     }
 

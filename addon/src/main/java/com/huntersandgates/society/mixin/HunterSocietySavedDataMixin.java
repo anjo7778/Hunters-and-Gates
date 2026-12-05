@@ -24,6 +24,7 @@ public abstract class HunterSocietySavedDataMixin {
             if (existing != null && existing != incoming) {
                 NativeSocietyGrowthBridge.preserveIdentity(existing, incoming);
                 NativePowerStorage.preserveIdentity(existing, incoming);
+                com.huntersandgates.society.NativeNpcSystemStorage.preserveIdentity(existing, incoming);
             }
         }
     }

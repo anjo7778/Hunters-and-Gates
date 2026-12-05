@@ -228,7 +228,9 @@ does not automatically qualify the new adapters.
 
 ## 8. Completion boundary for this branch checkpoint
 
-The accepted scope, detailed contracts, settings snapshot and future acceptance
-criteria are recorded. Runtime implementation, native integration and a playable
-release of this expansion are pending. Main, installed pack pins, saves, existing
-phase tests and the earlier expansion branch are outside this design commit.
+The accepted scope, detailed contracts, settings snapshot and acceptance criteria
+remain the complete expansion target. Runtime implementation and qualification
+are tracked in [the current implementation status](expansions/infinite-evolution/IMPLEMENTATION_STATUS.md).
+Several native components now pass their own checks; those results do not complete
+all 25 groups or authorize a release. Main, installed pack pins and user worlds
+remain outside this isolated implementation branch.

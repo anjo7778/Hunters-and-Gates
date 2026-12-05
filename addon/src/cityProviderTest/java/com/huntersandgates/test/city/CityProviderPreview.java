@@ -63,6 +63,8 @@ public final class CityProviderPreview {
     private final List<Map<String,Object>> checks=new java.util.concurrent.CopyOnWriteArrayList<>(), frames=new java.util.concurrent.CopyOnWriteArrayList<>();
     private final long started=System.nanoTime();
     private final boolean architecture=net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture");
+    private final boolean furnishings=Boolean.getBoolean("huntersgates.cityPreviewFurnishings");
+    private final boolean originalResidence=architecture&&!furnishings;
     private static final java.util.Set<String> ORIGINAL_BUILDINGS=java.util.Set.of("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01");
     private final String requestedBuilding=System.getProperty("huntersgates.cityPreviewSchematic","");
     private final boolean tellus=Boolean.getBoolean("huntersgates.cityPreviewTerrain");
@@ -106,6 +108,7 @@ public final class CityProviderPreview {
     public CityProviderPreview() {
         if(!Boolean.getBoolean("huntersgates.cityProviderPreview"))
             throw new IllegalStateException("The generator audition requires its isolated launch profile");
+        if(furnishings&&(!architecture||!net.neoforged.fml.ModList.get().isLoaded("mcwfurnitures")||!requestedBuilding.isEmpty()))throw new IllegalStateException("Native furniture preview requires its explicit original binary profile and native house selection");
         if(!requestedBuilding.isEmpty()&&(!architecture||!ORIGINAL_BUILDINGS.contains(requestedBuilding)))throw new IllegalStateException("Requested original building is not in the native preview library");
         if(civilization&&!tellus)throw new IllegalStateException("Native infrastructure preview requires its exact Tellus construction profile");
         if(!diagnosticWorld.isEmpty()&&(!civilization||!diagnosticWorld.matches("[A-Za-z0-9_-]{1,80}")))throw new IllegalStateException("Invalid isolated diagnostic world");
@@ -207,7 +210,7 @@ public final class CityProviderPreview {
                 if(!CityWorldAPI.isCityWorld(level))throw new IllegalStateException("Wrong actual chunk generator");
                 initialBinding=CityProviderServer.bindingFor(level).orElseThrow(()->new IllegalStateException("Native generator has no saved provider binding"));
                 if(!initialBinding.provider().equals("huntersgates:cityworld"))throw new IllegalStateException("Wrong selected provider");
-                operation=onServer(()->{if(tellus)validateGeographicOrigin(level,true);}).thenApplyAsync(ignored->{
+                operation=onServer(()->{if(tellus)validateGeographicOrigin(level,true);if(furnishings)observeFurnitureBinary(level);}).thenApplyAsync(ignored->{
                     BlockPos from=tellus?level.getSharedSpawnPos():BlockPos.ZERO,center;
                     if(requestedBuilding.isEmpty())center=CityWorldAPI.nearestCity(level,from,4096,120_000L).orElseThrow();
                     else{
@@ -235,7 +238,7 @@ public final class CityProviderPreview {
             }else if(stage==5&&capture==null){
                 var level=mc.getSingleplayerServer().overworld();
                 operation=CompletableFuture.supplyAsync(()->{
-                    var homes=CityWorldAPI.findLots(level,city,lot->architecture?lot.schematicName()!=null&&ORIGINAL_BUILDINGS.contains(lot.schematicName())&&(requestedBuilding.isEmpty()||requestedBuilding.equals(lot.schematicName())):lot.lotClass().contains("House")||lot.lotClass().contains("Apartment")||"Apartments".equals(lot.interior()),768,1,90_000L);
+                    var homes=CityWorldAPI.findLots(level,city,lot->furnishings?"HouseLot".equals(lot.lotClass()):originalResidence?lot.schematicName()!=null&&ORIGINAL_BUILDINGS.contains(lot.schematicName())&&(requestedBuilding.isEmpty()||requestedBuilding.equals(lot.schematicName())):lot.lotClass().contains("House")||lot.lotClass().contains("Apartment")||"Apartments".equals(lot.interior()),768,1,90_000L);
                     if(homes.isEmpty()){
                         if(civilization)checks.add(ConstructionSpaceDiagnostics.observe(level,city));
                         throw new IllegalStateException("No actual residence within the bounded preview area");
@@ -524,13 +527,24 @@ public final class CityProviderPreview {
     private CompletableFuture<Void> onServer(Runnable task){
         return CompletableFuture.runAsync(task,mc.getSingleplayerServer());
     }
+    private void observeFurnitureBinary(ServerLevel level){
+        try{
+            var info=net.neoforged.fml.ModList.get().getModContainerById("mcwfurnitures").orElseThrow().getModInfo();
+            var file=info.getOwningFile().getFile().getFilePath();
+            var binary=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
+            var pools=new java.util.TreeMap<String,Integer>();
+            BuiltInRegistries.BLOCK.getTags().forEach(pair->{var id=pair.getFirst().location();if(id.getNamespace().equals("cityworld")&&id.getPath().startsWith("furniture/"))pools.put(id.toString(),(int)pair.getSecond().stream().filter(v->BuiltInRegistries.BLOCK.getKey(v.value()).getNamespace().equals("mcwfurnitures")).count());});
+            pools.values().removeIf(n->n==0);
+            checks.add(Map.of("step","observed pinned native furniture preview profile","version",info.getVersion().toString(),"binary_sha256",binary,"pools",pools,"configuration",initialBinding.configurationHash()));
+        }catch(Exception error){throw new IllegalStateException("Cannot observe actual native furniture profile",error);}
+    }
     private void positionAtResidence(LotInfo lot){
         var level=player().serverLevel();int x=lot.chunk().getMinBlockX(),z=lot.chunk().getMinBlockZ(),y=streetLevel(lot);
-        int minX=architecture?x-16:x,maxX=architecture?x+32:x+16,minZ=architecture?z-16:z,maxZ=architecture?z+32:z+16;
+        int minX=originalResidence?x-16:x,maxX=originalResidence?x+32:x+16,minZ=originalResidence?z-16:z,maxZ=originalResidence?z+32:z+16;
         var footprint=new java.util.HashSet<Long>();
         int minimumSurface=level.getMaxBuildHeight(),maximumSurface=level.getMinBuildHeight();
         for(int cz=minZ>>4;cz<=(maxZ-1)>>4;cz++)for(int cx=minX>>4;cx<=(maxX-1)>>4;cx++){
-            if(architecture&&!CityWorldAPI.lotAtIfPlanned(level,new BlockPos(cx*16+8,y,cz*16+8)).map(value->lot.schematicName().equals(value.schematicName())).orElse(false))continue;
+            if(originalResidence&&!CityWorldAPI.lotAtIfPlanned(level,new BlockPos(cx*16+8,y,cz*16+8)).map(value->lot.schematicName().equals(value.schematicName())).orElse(false))continue;
             var chunk=level.getChunk(cx,cz,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);
             if(chunk.getPersistedStatus()!=net.minecraft.world.level.chunk.status.ChunkStatus.FULL)throw new IllegalStateException("Native residence footprint is not FULL");
             footprint.add(net.minecraft.world.level.ChunkPos.asLong(cx,cz));
@@ -544,7 +558,7 @@ public final class CityProviderPreview {
         int scanMin=Math.max(level.getMinBuildHeight(),Math.min(y+1,minimumSurface));
         int scanMax=Math.min(level.getMaxBuildHeight()-2,Math.max(y+17,maximumSurface));
         if(furniture.isEmpty())checks.add(Map.of("step","observed native residence bounds","schematic",lot.schematicName()==null?"":lot.schematicName(),"nominal_street_y",y,"minimum_surface_y",minimumSurface,"maximum_surface_y",maximumSurface,"scan_min_y",scanMin,"scan_max_y",scanMax,"full_footprint_chunks",footprint.size(),"footprint_columns",footprint.size()*256,"footprint_chunks",footprint.stream().sorted().map(key->{var at=new net.minecraft.world.level.ChunkPos(key);return List.of(at.x,at.z);}).toList()));
-        var counts=new LinkedHashMap<String,Integer>();var furnishings=new ArrayList<BlockPos>();var eyes=new ArrayList<BlockPos>();BlockPos eye=null;
+        var counts=new LinkedHashMap<String,Integer>();var furnishingPositions=new ArrayList<BlockPos>();var eyes=new ArrayList<BlockPos>();BlockPos eye=null;
         // Observe the original FULL footprint through its actual native heights.
         // Native terrain may lift its rooms above the nominal road street level.
         // No furnishing, carving, or block injection by this fixture.
@@ -552,8 +566,8 @@ public final class CityProviderPreview {
             if(!footprint.contains(net.minecraft.world.level.ChunkPos.asLong(xx>>4,zz>>4)))continue;
             var pos=new BlockPos(xx,yy,zz);var state=level.getBlockState(pos);
             String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
-            if(id.contains("bed")||id.contains("chest")||id.contains("barrel")||id.contains("furnace")||id.contains("crafting_table")||id.contains("bookshelf"))
-                {counts.merge(id,1,Integer::sum);furnishings.add(pos.immutable());}
+            if(furnishings?id.startsWith("mcwfurnitures:"):id.contains("bed")||id.contains("chest")||id.contains("barrel")||id.contains("furnace")||id.contains("crafting_table")||id.contains("bookshelf"))
+                {counts.merge(id,1,Integer::sum);furnishingPositions.add(pos.immutable());}
             if(xx>=minX+3&&xx<=maxX-4&&zz>=minZ+3&&zz<=maxZ-4&&state.isAir()&&level.getBlockState(pos.above()).isAir()
                     &&level.getBlockState(pos.below()).isSolidRender(level,pos.below()))eyes.add(pos.immutable());
         }
@@ -569,7 +583,7 @@ public final class CityProviderPreview {
             final int floorY=floor;
             choices.addAll(eyes.stream().filter(at->at.getY()==floorY).limit(4).toList());
         }
-        for(var at:choices)for(var furnitureAt:furnishings){
+        for(var at:choices)for(var furnitureAt:furnishingPositions){
             var foot=Vec3.atBottomCenterOf(at);var from=foot.add(0,player().getEyeHeight(),0);var target=Vec3.atCenterOf(furnitureAt);double distance=from.distanceTo(target);
             if(distance<2||distance>7||target.subtract(from).horizontalDistance()<2)continue;
             var hit=level.clip(new ClipContext(from,target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
@@ -578,9 +592,14 @@ public final class CityProviderPreview {
             double score=roomClearance(level,at)+Math.min(distance,4)*2+(furnishing.endsWith("_bed")?24:furnishing.contains("bookshelf")?8:0);
             if(score>best){best=score;chosen=foot;look=target;}
         }
+        if(furnishings&&(counts.size()<3||look==null))throw new IllegalStateException("Native furniture preview requires actual multiple furnishings and a visible native furniture contact");
         if(look==null)look=chosen.add(3,player().getEyeHeight(),3);
+        if(furnishings){
+            var target=BlockPos.containing(look);
+            checks.add(Map.of("step",firstObservation?"observed native furniture interior":"observed reopened native furniture interior","native_type",lot.lotClass(),"chunk",List.of(lot.chunk().x,lot.chunk().z),"blocks",counts,"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"visible_furniture",List.of(target.getX(),target.getY(),target.getZ()),"visible_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(target).getBlock()).toString()));
+        }
         if(firstObservation)checks.add(Map.of("step","observed original residence furniture","blocks",furniture,"lot",lot.toString(),"eye",BlockPos.containing(chosen).toShortString()));
-        if(firstObservation&&architecture){
+        if(firstObservation&&originalResidence){
             if(!ORIGINAL_BUILDINGS.contains(lot.schematicName())||furniture.getOrDefault("minecraft:light_blue_bed",0)<12)
                 throw new IllegalStateException("The architecture preview requires the actual original furnished building");
             checks.add(Map.of("step","observed original HG architecture","schematic",lot.schematicName(),"blocks",furniture,"provider",initialBinding.version(),"configuration",initialBinding.configurationHash()));
@@ -667,7 +686,7 @@ public final class CityProviderPreview {
                 firstHits.merge(BuiltInRegistries.BLOCK.getKey(level.getBlockState(contact).getBlock()).toString(),1,Integer::sum);
                 if(architecture){
                     if(!residenceFootprint.contains(net.minecraft.world.level.ChunkPos.asLong(contact.getX()>>4,contact.getZ()>>4))||contact.getY()<residenceFloorY
-                            ||!CityWorldAPI.lotAtIfPlanned(level,contact).map(value->house.schematicName().equals(value.schematicName())).orElse(false)
+                            ||(originalResidence&&!CityWorldAPI.lotAtIfPlanned(level,contact).map(value->house.schematicName().equals(value.schematicName())).orElse(false))
                             ||level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LEAVES)||level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LOGS))continue;
                 }else if(contact.getX()<house.chunk().getMinBlockX()-2||contact.getX()>house.chunk().getMaxBlockX()+2
                         ||contact.getZ()<house.chunk().getMinBlockZ()-2||contact.getZ()>house.chunk().getMaxBlockZ()+2)continue;
@@ -676,7 +695,7 @@ public final class CityProviderPreview {
             }
         }
         if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", first_hits="+firstHits+", lot="+house);
-        if(architecture)checks.add(Map.of("step",captureObservation?"observed native residential facade":"observed reopened native residence parking","schematic",house.schematicName(),"native_hit",List.of(observedHit.getX(),observedHit.getY(),observedHit.getZ()),"hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(observedHit).getBlock()).toString(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z)));
+        if(architecture)checks.add(Map.of("step",captureObservation?"observed native residential facade":"observed reopened native residence parking","schematic",house.schematicName()==null?"":house.schematicName(),"native_hit",List.of(observedHit.getX(),observedHit.getY(),observedHit.getZ()),"hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(observedHit).getBlock()).toString(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z)));
         setView(chosen,look);
     }
     private void prepareClientFlight(){
@@ -759,7 +778,7 @@ public final class CityProviderPreview {
     private synchronized void report(String status,Throwable error){
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
-            data.put("requested_architecture_building",requestedBuilding);data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",architecture?"original_2":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
+            data.put("requested_architecture_building",requestedBuilding);data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",furnishings?"native_furnishings_1":architecture?"original_2":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("civilization_mode",civilization?"native_construction_2":"none");
             data.put("diagnostic_reopen",!diagnosticWorld.isEmpty());
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);

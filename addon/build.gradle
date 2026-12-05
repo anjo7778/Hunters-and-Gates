@@ -387,6 +387,7 @@ neoForge {
                 throw new GradleException('Tellus city preview requires its source-verified terrain candidate.')
             systemProperty 'huntersgates.cityPreviewTerrain', providers.gradleProperty('cityPreviewTerrain').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewCivilization', cityConstructionEnabled.toString()
+            systemProperty 'huntersgates.cityPreviewFurnishings', cityFurnishingsEnabled.toString()
             systemProperty 'huntersgates.cityPreviewKeepOpen', providers.gradleProperty('cityPreviewKeepOpen').getOrElse('false')
             systemProperty 'huntersgates.cityPreviewSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             programArguments.addAll('--username', 'HG_City_Preview', '--width', '1280', '--height', '720')

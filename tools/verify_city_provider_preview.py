@@ -122,7 +122,7 @@ def verify_native_city_frame(frame):
         raise ValueError("Native city frame lacks its completed full visible chunk view")
 
 
-def verify(root, source=None, seed=None, terrain=None, architecture=False, civilization=False):
+def verify(root, source=None, seed=None, terrain=None, architecture=False, civilization=False, furnishings=False):
     root=Path(root).resolve()
     result=json.loads((root/"result.json").read_text(encoding="utf-8"))
     if result.get("diagnostic_reopen") is True:
@@ -166,9 +166,13 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
     if len(hashes)!=len(names):
         raise ValueError("Repeated frame substituted for different scenes")
     mode=result.get("architecture_mode","legacy")
-    if mode not in ("legacy","original_2"):
+    if mode not in ("legacy","original_2","native_furnishings_1"):
         raise ValueError("Unknown native architecture mode")
-    if architecture and mode!="original_2":
+    if furnishings != (mode=="native_furnishings_1"):
+        raise ValueError("Native furnishings must use their explicit separate preview contract")
+    if mode=="native_furnishings_1":
+        verify_native_furnishings(result)
+    if architecture and mode not in ("original_2","native_furnishings_1"):
         raise ValueError("Original architecture was not loaded")
     if mode=="original_2":
         observations=[x for x in result.get("checks",[]) if x.get("step")=="observed original HG architecture"]
@@ -199,6 +203,37 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
     if sum(x.get("step")=="same-provider real disk-save and fresh native server rejoin" for x in result.get("checks",[]))!=1:
         raise ValueError("Missing actual provider disk-save and fresh-server rejoin proof")
     return result
+
+def verify_native_furnishings(result):
+    checks=result.get('checks',[])
+    def one(step):
+        rows=[x for x in checks if x.get('step')==step]
+        if len(rows)!=1:raise ValueError('Missing/duplicate native furniture observation: '+step)
+        return rows[0]
+    profile=one('observed pinned native furniture preview profile')
+    if (profile.get('version')!='3.4.1' or profile.get('binary_sha256')!='819fda8059b210e9de8b9275c8b8e0d931054af5a5ad47771c72d9fd4ab85e88'
+            or not isinstance(profile.get('configuration'),str) or len(profile['configuration'])!=64
+            or any(c not in '0123456789abcdef' for c in profile['configuration'])):raise ValueError('Wrong native furniture binary or binding')
+    pools=profile.get('pools')
+    if not isinstance(pools,dict) or len(pools)<8 or any(not k.startswith('cityworld:furniture/') or type(v) is not int or v<=0 for k,v in pools.items()):raise ValueError('Missing actual resolved native furniture pools')
+    if result.get('requested_architecture_building',''):raise ValueError('Original schematic cannot substitute for a native furnished house')
+    before=one('observed native furniture interior');after=one('observed reopened native furniture interior')
+    for row in [before,after]:
+        chunk=row.get('chunk');blocks=row.get('blocks');point=row.get('visible_furniture')
+        if (row.get('native_type')!='HouseLot' or not isinstance(chunk,list) or len(chunk)!=2 or any(type(v) is not int for v in chunk)
+                or not isinstance(blocks,dict) or len(blocks)<3 or any(not k.startswith('mcwfurnitures:') or type(v) is not int or v<=0 for k,v in blocks.items())
+                or not isinstance(point,list) or len(point)!=3 or any(type(v) is not int for v in point) or [point[0]//16,point[2]//16]!=chunk
+                or not -64<=point[1]<=319 or row.get('visible_block') not in blocks):raise ValueError('No actual multi-furnished native house or visible furniture contact')
+        camera=row.get('camera_foot')
+        if (not isinstance(camera,list) or len(camera)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in camera)
+                or not 4<=sum((point[i]+.5-camera[i]-(1.62 if i==1 else 0))**2 for i in range(3))<=49):raise ValueError('Invalid actual native furniture camera')
+    for key in ['chunk','blocks','native_type']:
+        if before[key]!=after[key]:raise ValueError('Native furniture changed across actual reopen')
+    bounds=verify_residence_bounds(result,'');verify_residence_facade(result,'',bounds)
+    if bounds['footprint_chunks']!=[before['chunk']]:raise ValueError('Native furniture census is not the observed native house footprint')
+    frames=[x for x in result.get('frames',[]) if x.get('name')=='residential-interior']
+    if len(frames)!=1 or not isinstance(frames[0].get('player_position'),list) or len(frames[0]['player_position'])!=3 or sum((a-b)**2 for a,b in zip(frames[0]['player_position'],before['camera_foot']))>.25:raise ValueError('Actual interior frame is not at the observed native furniture view')
+
 
 def verify_residence_bounds(result, schematic):
     records=[x for x in result.get("checks",[]) if x.get("step")=="observed native residence bounds"]
@@ -243,7 +278,7 @@ def verify_residence_facade(result, schematic, bounds):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");p.add_argument("--civilization",action="store_true");a=p.parse_args()
-    result=verify(a.evidence,a.source,a.seed,a.terrain,a.architecture,a.civilization)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");p.add_argument("--civilization",action="store_true");p.add_argument("--furnishings",action="store_true");a=p.parse_args()
+    result=verify(a.evidence,a.source,a.seed,a.terrain,a.architecture,a.civilization,a.furnishings)
     print("Verified generator PREVIEW ONLY:",len(result["frames"]),"native frames; final integration/visual acceptance still separate")
 if __name__=="__main__":main()

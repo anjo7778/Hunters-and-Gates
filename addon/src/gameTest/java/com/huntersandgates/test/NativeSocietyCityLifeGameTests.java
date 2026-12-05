@@ -617,6 +617,10 @@ public final class NativeSocietyCityLifeGameTests {
     }
 
     @FunctionalInterface interface ResidenceAssertion { void check(Fixture fixture,TestHunters observer)throws Exception; }
+    static void whenResidenceReady(GameTestHelper helper,ResidenceAssertion assertion)throws Exception{
+        whenResidenceReady(helper,null,assertion);
+    }
+
     static void whenResidenceReady(GameTestHelper helper,NativeEntityPromotionObservation.Scope promotion,ResidenceAssertion assertion)throws Exception{
         var fixture=new Fixture(helper,true);var observer=TestHunters.unawakened(helper);
         var forced=new ArrayList<net.minecraft.world.level.ChunkPos>();boolean[] done={false};int[] ticks={0};

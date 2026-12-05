@@ -1,8 +1,8 @@
-name: Phase6 Modern original lifecycle and promotion diagnostic
+name: Phase6 Modern observer compatibility diagnostic
 
 on:
   push:
-    branches: [diagnostic/phase6-combined157af-modern-lifecycle-promotion-20261205]
+    branches: [diagnostic/phase6-combined157af-modern-observer-compatibility-20261205]
   workflow_dispatch:
 
 permissions:

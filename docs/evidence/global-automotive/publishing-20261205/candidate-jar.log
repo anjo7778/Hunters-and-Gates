@@ -1,0 +1,4 @@
+PASS: strict inspect_jar accepted the preserved actual candidate with require_provider=True
+jar_size=20910761
+jar_sha256=e8a433c05de0832c79251cfb39cf2196af52dda0d58497b4ca8da556fb66f61e
+inspection_return_type=dict

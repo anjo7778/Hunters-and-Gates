@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "base_published_commit": "6c21f4fe1d289a999011f5de42e70098d0223b90",
+  "scope": "Publisher-only exact archive filename and actual MTS TOML declaration; runtime TOML and MtsMixinPlugin unchanged.",
+  "validator": {
+    "path": "tools/publish_power_release.py",
+    "base_blob_sha": "593ef578c0d444dbd994600b6351d3a2efffde76",
+    "corrected_blob_sha": "a4e2926d6d0d28eec88e0d27ba32addc2912eaf4",
+    "sha256": "70ec1f4658cea0b9e58de2d53661beefa29a7b4fef7f9fd47a1548a98864105e",
+    "diff_sha256": "c5d7229ccc018ae83cf2ca8356ca13c897305d6283673eacf40362c90618e59f",
+    "diff_insertions": 2,
+    "diff_deletions": 0
+  },
+  "actual_reviewed_mts_declaration": {
+    "config": "huntersgates.mts.mixins.json"
+  },
+  "tests": {
+    "focused_release": {
+      "command": "python -m unittest discover -s tests -p test_power_release.py -v",
+      "cases": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.103,
+      "exit_code": 0,
+      "log": {
+        "path": "/workspace/scratch/5fdf7b73ca4f/automotive-release-gate-focused.log",
+        "size": 5627,
+        "sha256": "3726a0a5dfb2edc7e1775fb3b345dda4c3eeb646068926b5b1b3b0a8f4c35b4b",
+        "retained_path": "focused-tests.log"
+      }
+    },
+    "validate_pack_definition": {
+      "command": "python -m unittest discover -s tests -v",
+      "cases": 853,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 157.503,
+      "exit_code": 0,
+      "log": {
+        "path": "/workspace/scratch/5fdf7b73ca4f/automotive-release-gate-full.log",
+        "size": 148744,
+        "sha256": "6fc6ec5fa1fecfedeb91d82114129325f39e2545069accd48e7b1a8701731d01",
+        "retained_path": "pack-tests.log"
+      }
+    }
+  },
+  "actual_candidate_jar": {
+    "path": "/workspace/scratch/5fdf7b73ca4f/native-runs/automotive-native-final2-build/artifacts/huntersgates-0.6.0-alpha.2.jar",
+    "size": 20910761,
+    "sha256": "e8a433c05de0832c79251cfb39cf2196af52dda0d58497b4ca8da556fb66f61e",
+    "version": "0.6.0-alpha.2",
+    "require_provider": true,
+    "strict_inspection": "passed",
+    "log": {
+      "path": "/workspace/scratch/5fdf7b73ca4f/automotive-release-gate-actual-jar.log",
+      "size": 214,
+      "sha256": "a1b53af199f9734356c3e63eb6d98830f0a96377843b9b3951c534e24688bc97",
+      "retained_path": "candidate-jar.log"
+    }
+  },
+  "changed_tracked_paths": [
+    "tools/publish_power_release.py"
+  ]
+}

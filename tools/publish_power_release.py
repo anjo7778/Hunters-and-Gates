@@ -49,6 +49,7 @@ REVIEWED_MIXIN_DECLARATIONS = {
     "huntersgates.client.mixins.json": {"config": "huntersgates.client.mixins.json"},
     "huntersgates.modern.mixins.json": {"config": "huntersgates.modern.mixins.json"},
     "huntersgates.transport.mixins.json": {"config": "huntersgates.transport.mixins.json"},
+    "huntersgates.mts.mixins.json": {"config": "huntersgates.mts.mixins.json"},
     "huntersgates.aircraft.mixins.json": {"config": "huntersgates.aircraft.mixins.json"},
     "huntersgates.workshop.mixins.json": {
         "config": "huntersgates.workshop.mixins.json", "requiredMods": ["hunter_society", "slrforge"]},
@@ -192,6 +193,7 @@ def inspect_jar(data: bytes, version: str, *, require_provider: bool = False) ->
                                  "data/curios/tags/item/necklace.json",
                                  "data/curios/tags/item/back.json",
                                  "huntersgates.transport.mixins.json",
+                                 "huntersgates.mts.mixins.json",
                                  "huntersgates.aircraft.mixins.json",
                                  "huntersgates.modern.mixins.json",
                                  "huntersgates.dungeons.mixins.json",

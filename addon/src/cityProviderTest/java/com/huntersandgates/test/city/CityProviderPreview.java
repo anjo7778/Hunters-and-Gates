@@ -63,7 +63,8 @@ public final class CityProviderPreview {
     private final List<Map<String,Object>> checks=new java.util.concurrent.CopyOnWriteArrayList<>(), frames=new java.util.concurrent.CopyOnWriteArrayList<>();
     private final long started=System.nanoTime();
     private final boolean architecture=net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture");
-    private static final java.util.Set<String> ORIGINAL_BUILDINGS=java.util.Set.of("hg_corner_apartments_01","hg_courtyard_apartments_01");
+    private static final java.util.Set<String> ORIGINAL_BUILDINGS=java.util.Set.of("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01");
+    private final String requestedBuilding=System.getProperty("huntersgates.cityPreviewSchematic","");
     private final boolean tellus=Boolean.getBoolean("huntersgates.cityPreviewTerrain");
     private final boolean civilization=Boolean.getBoolean("huntersgates.cityPreviewCivilization");
     private final String diagnosticWorld=System.getProperty("huntersgates.cityPreviewExistingWorld","");
@@ -103,6 +104,7 @@ public final class CityProviderPreview {
     public CityProviderPreview() {
         if(!Boolean.getBoolean("huntersgates.cityProviderPreview"))
             throw new IllegalStateException("The generator audition requires its isolated launch profile");
+        if(!requestedBuilding.isEmpty()&&(!architecture||!ORIGINAL_BUILDINGS.contains(requestedBuilding)))throw new IllegalStateException("Requested original building is not in the native preview library");
         if(civilization&&!tellus)throw new IllegalStateException("Native infrastructure preview requires its exact Tellus construction profile");
         if(!diagnosticWorld.isEmpty()&&(!civilization||!diagnosticWorld.matches("[A-Za-z0-9_-]{1,80}")))throw new IllegalStateException("Invalid isolated diagnostic world");
         NeoForge.EVENT_BUS.addListener(this::tick);
@@ -221,7 +223,7 @@ public final class CityProviderPreview {
             }else if(stage==5&&capture==null){
                 var level=mc.getSingleplayerServer().overworld();
                 operation=CompletableFuture.supplyAsync(()->{
-                    var homes=CityWorldAPI.findLots(level,city,lot->architecture?lot.schematicName()!=null&&ORIGINAL_BUILDINGS.contains(lot.schematicName()):lot.lotClass().contains("House")||lot.lotClass().contains("Apartment")||"Apartments".equals(lot.interior()),768,1,90_000L);
+                    var homes=CityWorldAPI.findLots(level,city,lot->architecture?lot.schematicName()!=null&&ORIGINAL_BUILDINGS.contains(lot.schematicName())&&(requestedBuilding.isEmpty()||requestedBuilding.equals(lot.schematicName())):lot.lotClass().contains("House")||lot.lotClass().contains("Apartment")||"Apartments".equals(lot.interior()),768,1,90_000L);
                     if(homes.isEmpty()){
                         if(civilization)checks.add(ConstructionSpaceDiagnostics.observe(level,city));
                         throw new IllegalStateException("No actual residence within the bounded preview area");
@@ -378,7 +380,16 @@ public final class CityProviderPreview {
         }
         private static com.yucareux.tellus.worldgen.EarthChunkGenerator terrain(ServerLevel level){
             var city=(me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator)level.getChunkSource().getGenerator();
-            return (com.yucareux.tellus.worldgen.EarthChunkGenerator)city.terrainDelegate().orElseThrow();
+            // The shared preview also compiles against stock CityWorld, where this optional
+            // public API is absent. Resolve only its public method on the admitted custom
+            // generator; never construct another terrain generator or read private state.
+            if(!net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion().toString().equals("7.3.1+hg.civilization.2"))
+                throw new IllegalStateException("Native countryside requires the exact full-construction provider");
+            try{
+                Object value=city.getClass().getMethod("terrainDelegate").invoke(city);
+                if(value instanceof java.util.Optional<?> delegate&&delegate.orElse(null) instanceof com.yucareux.tellus.worldgen.EarthChunkGenerator terrain)return terrain;
+                throw new IllegalStateException("The actual native Tellus terrain delegate is absent");
+            }catch(ReflectiveOperationException failure){throw new IllegalStateException("The admitted provider's public terrain API is unavailable",failure);}
         }
         private static List<Integer> coverSamples(ServerLevel level,net.minecraft.world.level.ChunkPos chunk){
             var terrain=terrain(level);var values=new ArrayList<Integer>();
@@ -708,7 +719,7 @@ public final class CityProviderPreview {
     private synchronized void report(String status,Throwable error){
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
-            data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",architecture?"original_1":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
+            data.put("requested_architecture_building",requestedBuilding);data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",architecture?"original_2":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("civilization_mode",civilization?"native_construction_2":"none");
             data.put("diagnostic_reopen",!diagnosticWorld.isEmpty());
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);

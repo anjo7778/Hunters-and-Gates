@@ -166,17 +166,18 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
     if len(hashes)!=len(names):
         raise ValueError("Repeated frame substituted for different scenes")
     mode=result.get("architecture_mode","legacy")
-    if mode not in ("legacy","original_1"):
+    if mode not in ("legacy","original_2"):
         raise ValueError("Unknown native architecture mode")
-    if architecture and mode!="original_1":
+    if architecture and mode!="original_2":
         raise ValueError("Original architecture was not loaded")
-    if mode=="original_1":
+    if mode=="original_2":
         observations=[x for x in result.get("checks",[]) if x.get("step")=="observed original HG architecture"]
         if len(observations)!=1:
             raise ValueError("Missing/duplicate original native architecture observation")
         observed=observations[0]
-        if (observed.get("schematic") not in ("hg_corner_apartments_01","hg_courtyard_apartments_01")
-                or "adapter-3-architecture-1" not in observed.get("provider","")
+        if (observed.get("schematic") not in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01")
+                or "adapter-4-architecture-2" not in observed.get("provider","")
+                or result.get("requested_architecture_building","") not in ("",observed.get("schematic"))
                 or type(observed.get("blocks",{}).get("minecraft:light_blue_bed")) is not int
                 or observed["blocks"]["minecraft:light_blue_bed"]<12):
             raise ValueError("Original architecture preview lacks actual original beds or native identity")

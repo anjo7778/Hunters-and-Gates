@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "policy": "hg_city_architecture_1",
+  "policy": "hg_city_architecture_2",
   "provenance": "Original Hunters & Gates architecture; reproducible from tools/build_city_architecture.py. No donor schematic/artwork.",
   "acceptance": "Native generation, access, rendering and save/rejoin must be verified separately. No property/business/NPC owner is granted by this library.",
   "files": [
@@ -63,6 +63,66 @@
       "path": "Neighborhood/hg_courtyard_apartments_01.nbt.yml",
       "sha256": "a288ab9d10d12b1238b10b01d34cf8eaa1baa9b1f03232bd34cb41f1ebbef4fa",
       "size": 198
+    },
+    {
+      "path": "Lowrise/hg_terraced_row_homes_01.nbt",
+      "sha256": "a95112b6c0259414a9036396f2bb73985e2d9db425297d890e7ecf4469461338",
+      "size": 47865
+    },
+    {
+      "path": "Lowrise/hg_terraced_row_homes_01.nbt.yml",
+      "sha256": "6126c467bbb5649eacc7309a0676e85c8712abce7ffec4b2d38c9ef46eb87003",
+      "size": 195
+    },
+    {
+      "path": "Midrise/hg_terraced_row_homes_01.nbt",
+      "sha256": "a95112b6c0259414a9036396f2bb73985e2d9db425297d890e7ecf4469461338",
+      "size": 47865
+    },
+    {
+      "path": "Midrise/hg_terraced_row_homes_01.nbt.yml",
+      "sha256": "6126c467bbb5649eacc7309a0676e85c8712abce7ffec4b2d38c9ef46eb87003",
+      "size": 195
+    },
+    {
+      "path": "Neighborhood/hg_terraced_row_homes_01.nbt",
+      "sha256": "a95112b6c0259414a9036396f2bb73985e2d9db425297d890e7ecf4469461338",
+      "size": 47865
+    },
+    {
+      "path": "Neighborhood/hg_terraced_row_homes_01.nbt.yml",
+      "sha256": "6126c467bbb5649eacc7309a0676e85c8712abce7ffec4b2d38c9ef46eb87003",
+      "size": 195
+    },
+    {
+      "path": "Lowrise/hg_arcade_terrace_homes_01.nbt",
+      "sha256": "3b1e101042b7156bdda57d91807b17f4497b901d9d0eb840b7345e30e6106601",
+      "size": 47516
+    },
+    {
+      "path": "Lowrise/hg_arcade_terrace_homes_01.nbt.yml",
+      "sha256": "93475e81c7c7d854c2961b0ab9f1203cfbd1adacf6386f5754d247f1923e5712",
+      "size": 184
+    },
+    {
+      "path": "Midrise/hg_arcade_terrace_homes_01.nbt",
+      "sha256": "3b1e101042b7156bdda57d91807b17f4497b901d9d0eb840b7345e30e6106601",
+      "size": 47516
+    },
+    {
+      "path": "Midrise/hg_arcade_terrace_homes_01.nbt.yml",
+      "sha256": "93475e81c7c7d854c2961b0ab9f1203cfbd1adacf6386f5754d247f1923e5712",
+      "size": 184
+    },
+    {
+      "path": "Neighborhood/hg_arcade_terrace_homes_01.nbt",
+      "sha256": "3b1e101042b7156bdda57d91807b17f4497b901d9d0eb840b7345e30e6106601",
+      "size": 47516
+    },
+    {
+      "path": "Neighborhood/hg_arcade_terrace_homes_01.nbt.yml",
+      "sha256": "93475e81c7c7d854c2961b0ab9f1203cfbd1adacf6386f5754d247f1923e5712",
+      "size": 184
     }
   ]
 }

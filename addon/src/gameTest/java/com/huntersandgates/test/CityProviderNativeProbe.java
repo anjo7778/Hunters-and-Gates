@@ -56,7 +56,7 @@ public final class CityProviderNativeProbe {
     private static Map<String,Object> architectureObservation;
     private static int walkTicks,architectureVariant;
     private static final List<Map<String,Object>> walkTrace=new ArrayList<>();
-    private static final List<String> ARCHITECTURE=List.of("hg_corner_apartments_01","hg_courtyard_apartments_01");
+    private static final List<String> ARCHITECTURE=List.of("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01");
     private static final ChunkPos COLD=new ChunkPos(-131,227);
     private CityProviderNativeProbe(){}
     private static void require(boolean condition,String message){if(!condition)throw new IllegalStateException(message);}
@@ -111,7 +111,7 @@ public final class CityProviderNativeProbe {
                 if(Boolean.getBoolean("huntersgates.cityArchitectureProof")){
                     require(net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture"),"Original native architecture module is required");
                     var fingerprint=provider.configurationHash(city);
-                    require(provider.version().contains("adapter-3-architecture-1")&&fingerprint.matches("[0-9a-f]{64}"),"Actual native material/library identity is absent");
+                    require(provider.version().contains("adapter-4-architecture-2")&&fingerprint.matches("[0-9a-f]{64}"),"Actual native material/library identity is absent");
                     CHECKS.add(Map.of("name","native_architecture_material_library_identity","provider",provider.version(),"configuration",fingerprint));
                     pending=findOriginalArchitecture();
                     phase=3;report("running",null);

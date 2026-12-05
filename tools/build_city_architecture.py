@@ -125,16 +125,98 @@ def build(kind):
             if inside(x,z):b.put(x,y,z,'sea_lantern')
     return b
 
+def residential_shell(b,inside,wall,glass):
+    # Retain an authored complete support/approach slab across the native schematic footprint.
+    b.fill(0,31,0,0,0,31,'smooth_stone')
+    for y in range(16):
+        for z in range(32):
+            for x in range(32):
+                if not inside(x,z):continue
+                edge=any(not inside(x+dx,z+dz) for dx,dz in [(1,0),(-1,0),(0,1),(0,-1)])
+                if y in (0,5,10,15):b.put(x,y,z,'smooth_stone' if y<15 else 'gray_concrete')
+                elif edge:b.put(x,y,z,glass if y%5 in (2,3) and (x+z)%5 in (0,1,2) else wall)
+
+def residential_flight(b,x,base):
+    b.fill(x-1,x,base+1,base+4,20,25,'air')
+    b.fill(x-1,x,base+5,base+5,20,24,'air')
+    for step,z in enumerate((24,23,22,21,20),1):
+        for xx in (x-1,x):
+            b.put(xx,base+step-1,z,'smooth_stone')
+            b.put(xx,base+step,z,'polished_andesite_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]')
+    b.fill(x-1,x,base+5,base+5,18,19,'smooth_stone')
+
+def home_furniture(b,x,floor,bed_z=13):
+    b.bed(x,floor,bed_z);b.put(x+2,floor,bed_z,'barrel[facing=north,open=false]')
+    b.put(x+2,floor,bed_z-1,'bookshelf')
+    b.put(x,floor,8,'furnace[facing=south,lit=false]');b.put(x+1,floor,8,'water_cauldron[level=3]');b.put(x+2,floor,8,'crafting_table')
+    b.put(x,floor,17,'oak_fence');b.put(x,floor+1,17,'oak_pressure_plate[powered=false]')
+    b.put(x+1,floor,17,'birch_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]')
+    b.put(x+1,floor+3,13,'sea_lantern');b.put(x+1,floor+3,8,'sea_lantern')
+
+def terrace_pair():
+    b=Building();inside=lambda x,z:((3<=x<=14 or 17<=x<=28) and 3<=z<=27)
+    residential_shell(b,inside,'bricks','light_blue_stained_glass')
+    for left,door,stairs in [(3,8,13),(17,22,27)]:
+        b.door(door,1,3);b.fill(door-1,door+1,0,0,0,3,'polished_andesite')
+        b.fill(left,left+11,4,4,1,2,'green_terracotta')
+        for base in (0,5):residential_flight(b,stairs,base)
+        for floor in (1,6,11):
+            home_furniture(b,left+2,floor)
+            # A separate sleeping room, with an ordinary native door from the stair corridor.
+            b.fill(left+1,left+8,floor,floor+3,11,11,'white_terracotta')
+            b.fill(left+1,left+8,floor,floor+3,16,16,'white_terracotta')
+            b.fill(left+8,left+8,floor,floor+3,12,15,'white_terracotta')
+            b.door(left+8,floor,14,'east')
+        # Third-level terrace is a real setback, retaining the original supported floor.
+        b.fill(left,left+11,11,14,3,6,'air');b.fill(left,left+11,11,11,3,3,'glass')
+        b.fill(left,left+11,11,14,7,7,'glass');b.door(door,11,7,'north')
+        b.door(left+11,1,16,'east')
+    return b
+
+def arcade_homes():
+    b=Building();inside=lambda x,z:(3<=x<=10 and 4<=z<=27) or (11<=x<=28 and 16<=z<=27)
+    residential_shell(b,inside,'smooth_sandstone','cyan_stained_glass')
+    b.door(7,1,4);b.fill(6,8,0,0,0,4,'polished_andesite')
+    b.door(28,1,18,'east');b.fill(28,31,0,0,17,19,'polished_andesite')
+    for base in (0,5):residential_flight(b,26,base)
+    # An L-shaped perimeter and open street-facing court, not another rectangular shell.
+    b.fill(12,25,0,0,5,15,'smooth_stone')
+    # A supported street-facing arcade shelters the shared court without closing it.
+    b.fill(12,25,4,4,12,15,'smooth_sandstone')
+    for x in (12,18,25):b.fill(x,x,1,3,13,13,'cut_sandstone')
+    for x in (13,24):
+        b.put(x,1,7,'flower_pot');b.put(x,0,7,'oak_planks')
+        b.put(x,1,13,'oak_fence');b.put(x,2,13,'oak_pressure_plate[powered=false]')
+    for floor in (1,6,11):
+        b.bed(5,floor,14);b.put(8,floor,13,'bookshelf');b.put(8,floor,14,'barrel[facing=north,open=false]')
+        for x in (14,20):
+            b.bed(x,floor,24);b.put(x+2,floor,24,'barrel[facing=north,open=false]')
+            b.put(x+2,floor,23,'bookshelf')
+        for x in (14,20):
+            b.put(x,floor,17,'furnace[facing=south,lit=false]');b.put(x+1,floor,17,'water_cauldron[level=3]');b.put(x+2,floor,17,'crafting_table')
+        for x,z in ((7,8),(14,21),(23,18)):b.put(x,floor+3,z,'sea_lantern')
+    return b
+
+
+ARCHITECTURE = (
+    ("corner","hg_corner_apartments_01","Corner House and Cafe","north 9-11, north 24-26, east 15-17"),
+    ("courtyard","hg_courtyard_apartments_01","Courtyard Apartments","north 9-11, north 24-26, east 15-17"),
+    ("terraced","hg_terraced_row_homes_01","Terraced Row Homes","north 7-9, north 21-23, east 15-17"),
+    ("arcade","hg_arcade_terrace_homes_01","Arcade Terrace Homes","north 6-8, east 17-19"),
+)
+
+
 def outputs():
     result={};entries=[]
-    for kind,name,title in [('corner','hg_corner_apartments_01','Corner House and Cafe'),('courtyard','hg_courtyard_apartments_01','Courtyard Apartments')]:
-        data=build(kind).encoded()
-        sidecar=(f'GroundLevelY: 0\nFlipableX: false\nFlipableZ: false\nOddsOfAppearance: 0.35\nDecayable: false\nPristineChance: 1.0\nKeepAir: true\nTitle: {title}\nDriveway: north 9-11, north 24-26, east 15-17\n').encode()
+    for kind,name,title,driveway in ARCHITECTURE:
+        building = terrace_pair() if kind == 'terraced' else arcade_homes() if kind == 'arcade' else build(kind)
+        data=building.encoded()
+        sidecar=(f'GroundLevelY: 0\nFlipableX: false\nFlipableZ: false\nOddsOfAppearance: 0.35\nDecayable: false\nPristineChance: 1.0\nKeepAir: true\nTitle: {title}\nDriveway: {driveway}\n').encode()
         for family in ('Lowrise','Midrise','Neighborhood'):
             for suffix,value in [('.nbt',data),('.nbt.yml',sidecar)]:
                 path=family+'/'+name+suffix
                 result[path]=value;entries.append({'path':path,'sha256':hashlib.sha256(value).hexdigest(),'size':len(value)})
-    manifest={'schema':1,'policy':'hg_city_architecture_1','provenance':'Original Hunters & Gates architecture; reproducible from tools/build_city_architecture.py. No donor schematic/artwork.','acceptance':'Native generation, access, rendering and save/rejoin must be verified separately. No property/business/NPC owner is granted by this library.','files':entries}
+    manifest={'schema':1,'policy':'hg_city_architecture_2','provenance':'Original Hunters & Gates architecture; reproducible from tools/build_city_architecture.py. No donor schematic/artwork.','acceptance':'Native generation, access, rendering and save/rejoin must be verified separately. No property/business/NPC owner is granted by this library.','files':entries}
     result['manifest.json']=(json.dumps(manifest,indent=2)+'\n').encode()
     return result
 

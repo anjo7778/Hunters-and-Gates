@@ -15,7 +15,7 @@ def verify(path,source=None,architecture=False):
     wanted={"unselected_native_generator_not_adopted","native_planning_without_chunk_generation","native_full_road_blocks_and_clearance"}
     if architecture:
         wanted|={"native_architecture_material_library_identity"}
-        for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01"):
+        for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01"):
             wanted|={"native_original_building_blocks_and_access_path_"+name,"native_villager_enters_and_reaches_upper_home_"+name}
     if len(checks)!=len(wanted) or {x.get("name") for x in checks}!=wanted:
         raise ValueError("Missing/duplicate native provider checks")
@@ -35,9 +35,9 @@ def verify(path,source=None,architecture=False):
 def verify_architecture(checks):
     records={x["name"]:x for x in checks}
     identity=records["native_architecture_material_library_identity"]
-    if "adapter-3-architecture-1" not in identity.get("provider","") or not re.fullmatch(r"[0-9a-f]{64}",identity.get("configuration","")):
+    if "adapter-4-architecture-2" not in identity.get("provider","") or not re.fullmatch(r"[0-9a-f]{64}",identity.get("configuration","")):
         raise ValueError("Missing actual native architecture policy identity")
-    for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01"):
+    for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01"):
         building=records["native_original_building_blocks_and_access_path_"+name]
         if building.get("schematic") != name:
             raise ValueError("A different building cannot stand in for original HG architecture")

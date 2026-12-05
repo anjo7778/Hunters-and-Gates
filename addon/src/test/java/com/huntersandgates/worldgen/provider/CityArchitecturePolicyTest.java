@@ -42,7 +42,7 @@ final class CityArchitecturePolicyTest {
         assertThrows(IllegalArgumentException.class,()->OriginalArchitectureFiles.install(directory,Map.of("Lowrise/hg_empty.nbt",new byte[0])));
     }
     @Test void compressedBuildingsHavePairedNativeBedsDoorsAndRealStairBlocks()throws Exception{
-        for(String name:List.of("hg_corner_apartments_01","hg_courtyard_apartments_01")){
+        for(String name:List.of("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01")){
             var tag=NbtIo.readCompressed(Path.of("src/cityArchitecture/resources/city-architecture/Lowrise/"+name+".nbt"),NbtAccounter.create(8_388_608));
             var size=tag.getList("size",3);assertEquals(List.of(32,18,32),List.of(size.getInt(0),size.getInt(1),size.getInt(2)));
             assertEquals(3955,tag.getInt("DataVersion"));
@@ -61,7 +61,7 @@ final class CityArchitecturePolicyTest {
                 }
                 if(state.getString("Name").equals("minecraft:polished_andesite_stairs"))stairs++;
             }
-            assertEquals(6,beds,name);assertTrue(doors>=3,name);assertEquals(20,stairs,name);
+            assertEquals(name.equals("hg_arcade_terrace_homes_01")?9:6,beds,name);assertTrue(doors>=(name.equals("hg_arcade_terrace_homes_01")?2:3),name);assertEquals(name.equals("hg_terraced_row_homes_01")?40:20,stairs,name);
         }
     }
 }

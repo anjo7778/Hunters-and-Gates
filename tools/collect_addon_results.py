@@ -159,6 +159,34 @@ def collect(root: Path) -> dict:
             target = output / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(scrub(source.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+    # Failure-only passive observations are separate from native acceptance.
+    # Keep these two exact source-written files; never glob worlds or enlarge log bounds.
+    diagnostic_files = {}
+    for profile in ("full", "without-society"):
+        relative = Path("modern-native-evidence") / f"{profile}-tournament-return-failure-observation.json"
+        source = build / relative
+        record = {"status": "missing", "path": str(relative)}
+        try:
+            if source.is_file():
+                original_bytes = source.stat().st_size
+                record["original_bytes"] = original_bytes
+                if original_bytes > 8192:
+                    record.update(status="omitted", reason="original_diagnostic_bound")
+                else:
+                    clean = scrub(source.read_text(encoding="utf-8", errors="replace")).encode("utf-8")
+                    if len(clean) > 8192:
+                        record.update(status="omitted", reason="scrubbed_diagnostic_bound")
+                    else:
+                        target = output / relative
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(clean)
+                        record.update(status="copied_scrubbed", copied_bytes=len(clean))
+        except (OSError, UnicodeError) as error:
+            record.update(status="unavailable", error_type=type(error).__name__)
+        diagnostic_files[profile] = record
+    result["tournament_return_diagnostics"] = {
+        "scope": "diagnostic_only_not_acceptance", "member_limit_bytes": 8192, "files": diagnostic_files
+    }
     # Preserve the actual bounded population measurement as a small standalone
     # artifact as well as in its scrubbed native log. Never infer it from counts.
     native_log = build / "gametest-world" / "logs" / "latest.log"

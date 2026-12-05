@@ -12,7 +12,10 @@ public final class NativeCoreObservationPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String target,String mixin){
         return Boolean.getBoolean("huntersgates.npcAegisAcquisition")
             &&(!mixin.endsWith(".NativeSocietyCoreTargetObservationGameTests")
-                ||Boolean.getBoolean("huntersgates.npcCoreTargetAssignments"));
+                ||Boolean.getBoolean("huntersgates.npcCoreTargetAssignments"))
+            &&(!(mixin.endsWith(".NativeSocietyCoreDamageObservationGameTests")
+                    ||mixin.endsWith(".NativeSocietyCoreCombatObservationGameTests"))
+                ||Boolean.getBoolean("huntersgates.npcCoreDamageObservation"));
     }
     public String getRefMapperConfig(){return null;}
     public void acceptTargets(Set<String> mine,Set<String> others){}

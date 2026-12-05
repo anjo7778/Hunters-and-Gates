@@ -83,7 +83,7 @@ public final class NativeCoreCollectionObservation {
                 watch.observeTargetAssignments=Boolean.getBoolean(TARGET_ASSIGNMENTS);
                 watch.targetContextCaptured=true;
             }catch(Throwable unavailable){watch.targetErrors++;}
-            armed=watch;return watch;
+            armed=watch;NativeCoreDamageObservation.arm(watch);return watch;
         }catch(Throwable unavailable){return null;}
     }
     public static Call begin(HunterEntity body){
@@ -156,6 +156,7 @@ public final class NativeCoreCollectionObservation {
     });}
     public static void target(LivingEntity value){observe(call->{
         call.lastReturnedTarget=value;
+        if(call.ownerDepth==0)NativeCoreDamageObservation.escrowTarget(call.watch,value);
         fact(call,"target",value==null?"none":value.getUUID().toString());
     });}
     public static void targetAlive(LivingEntity value,boolean alive){observe(call->{
@@ -311,6 +312,7 @@ public final class NativeCoreCollectionObservation {
         try{
             if(watch.reported)return;watch.reported=true;
             reportFirstLiveTarget(watch,trigger);
+            NativeCoreDamageObservation.finish(watch,trigger);
             var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status","diagnostic_only");
             row.put("trigger",trigger);row.put("original_body",watch.body.getUUID().toString());
             row.put("original_drop",watch.drop.getUUID().toString());row.put("expected_party",watch.party);
@@ -334,7 +336,7 @@ public final class NativeCoreCollectionObservation {
     public static void close(Watch watch){
         if(watch==null)return;
         try{
-            watch.closed=true;if(armed==watch)armed=null;if(current.get()!=null&&current.get().watch==watch)current.remove();
+            watch.closed=true;NativeCoreDamageObservation.close(watch);if(armed==watch)armed=null;if(current.get()!=null&&current.get().watch==watch)current.remove();
             watch.originalBoss=null;watch.originalPlayer=null;watch.originalHelpers=List.of();watch.lastCapturedTargetSetter=null;
         }
         catch(Throwable ignored){}

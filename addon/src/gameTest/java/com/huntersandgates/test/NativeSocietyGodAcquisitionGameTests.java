@@ -439,11 +439,13 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 }
             };
             incomingListener = event -> {
+                NativeCoreDamageObservation.incoming(event);
                 if (event.getEntity() == boss && event.getSource().getEntity() == damageActor()) {
                     incomingEvents++; if (event.isCanceled()) canceledIncoming++;
                 }
             };
             damageListener = event -> {
+                NativeCoreDamageObservation.damagePost(event);
                 if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
                         || event.getSource().getDirectEntity() != damageActor() || !event.getSource().is(attackType())
                         || event.getNewDamage() <= 0) return;

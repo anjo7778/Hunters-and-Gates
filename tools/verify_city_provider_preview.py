@@ -247,7 +247,10 @@ def verify_native_furnishings(result):
         if (not isinstance(position,list) or len(position)!=3 or any(type(v) is not int for v in position)
                 or tuple(position) in seen or [position[0]//16,position[2]//16]!=before['chunk']
                 or row.get('block') not in before['blocks']):raise ValueError('Native client cannot substitute other, repeated or vanilla furniture')
-        seen.add(tuple(position));delta=[position[i]+.5-camera[i] for i in range(3)];distance=math.sqrt(sum(v*v for v in delta))
+        contact=row.get('contact')
+        if (not isinstance(contact,list) or len(contact)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in contact)
+                or any(not position[i]-1<=contact[i]<=position[i]+(3 if i==1 else 2) for i in range(3))):raise ValueError('Missing bounded native collision-shape contact')
+        seen.add(tuple(position));delta=[contact[i]-camera[i] for i in range(3)];distance=math.sqrt(sum(v*v for v in delta))
         if not 2<=distance<=7 or sum(delta[i]*direction[i] for i in range(3))/distance<math.cos(math.radians(25))-.001:raise ValueError('Native furniture lies outside the actual rendered view')
 
 

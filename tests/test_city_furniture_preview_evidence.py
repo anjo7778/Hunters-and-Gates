@@ -6,7 +6,7 @@ from verify_city_provider_preview import verify_native_furnishings
 class NativeFurniturePreviewControls(unittest.TestCase):
     def evidence(self):
         blocks={'mcwfurnitures:blue_couch':3,'mcwfurnitures:oak_chair':4,'mcwfurnitures:oak_drawer':1}
-        items=[{'position':[10,65,7],'block':'mcwfurnitures:blue_couch'},{'position':[11,65,7],'block':'mcwfurnitures:oak_chair'},{'position':[12,65,8],'block':'mcwfurnitures:oak_drawer'}]
+        items=[{'position':[10,65,7],'contact':[10.5,65.5,7.5],'block':'mcwfurnitures:blue_couch'},{'position':[11,65,7],'contact':[11.5,65.5,7.5],'block':'mcwfurnitures:oak_chair'},{'position':[12,65,8],'contact':[12.5,65.5,8.5],'block':'mcwfurnitures:oak_drawer'}]
         interior={'visible_items':items,'step':'observed native furniture interior','native_type':'HouseLot','chunk':[0,0],'blocks':blocks,'camera_foot':[7.5,65,7.5],'visible_furniture':[10,65,7],'visible_block':'mcwfurnitures:blue_couch'}
         reopen=copy.deepcopy(interior);reopen['step']='observed reopened native furniture interior'
         return {'checks':[
@@ -56,4 +56,8 @@ class NativeFurniturePreviewControls(unittest.TestCase):
         with self.assertRaises(ValueError):verify_native_furnishings(d)
         d=self.evidence();d['frames'][0]['native_furniture_views'][0]['position']=[11,65,7]
         with self.assertRaises(ValueError):verify_native_furnishings(d)
+    def test_missing_or_nonphysical_collision_contact_is_denied(self):
+        for value in [None,[float('nan'),65,7],[10.5,70,7.5],[5,65,7.5]]:
+            d=self.evidence();d['frames'][0]['native_furniture_views'][0]['contact']=value
+            with self.assertRaises(ValueError):verify_native_furnishings(d)
 if __name__=='__main__':unittest.main()

@@ -376,6 +376,10 @@ neoForge {
         }
         cityProviderNative {
             server()
+            if (cityConstructionEnabled) {
+                jvmArgument '-Xms512m'
+                jvmArgument '-Xmx6144m'
+            }
             sourceSet = sourceSets.gameTest
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             programArgument '--nogui'

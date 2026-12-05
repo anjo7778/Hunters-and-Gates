@@ -243,6 +243,110 @@ def presser_symbolic_facts(disassembly: str) -> list[str]:
     ordered = [row for _, rows in sorted(groups, key=priority) for row in rows]
     return ordered[:120] + (["[symbolic facts capped at 120]"] if len(ordered) > 120 else [])
 
+
+PRESSER_OWNER = "club/someoneice/koreanfood/common/PresserRecipe"
+PRESSER_CLASS_LIMIT = 64
+PRESSER_REFERENCE_LIMIT = 300
+
+
+def presser_reference_candidates(jar: zipfile.ZipFile) -> list[str]:
+    """Conservative byte-token prefilter; javap resolves actual references.
+
+    The JVM constant pool encodes these ASCII names literally. Include all
+    matching class entries, even alternate classfile versions. String
+    literals can cause false positives. No class is loaded or executed.
+    """
+    candidates = []
+    for entry in jar.infolist():
+        if not entry.filename.endswith(".class"):
+            continue
+        blob = jar.read(entry)
+        if (entry.filename.endswith(PRESSER_OWNER + ".class")
+                or PRESSER_OWNER.encode("ascii") in blob
+                and (b"RECIPES" in blob or b"init" in blob)):
+            candidates.append(entry.filename)
+    if len(set(candidates)) != len(candidates):
+        raise FoodFixtureError("Duplicate presser-reference class entry")
+    return sorted(candidates)
+
+
+def presser_reference_facts(disassembly: str, *, owner: bool) -> list[str]:
+    """Return direct owner-field/init caller groups, not donor method bodies."""
+    groups = []
+    current = None
+    for line in disassembly.splitlines():
+        if re.match(r"^  \S.*;$", line):
+            current = {"member": line.strip(), "descriptor": "", "direct": [], "related": []}
+            groups.append(current)
+            continue
+        if current is None:
+            continue
+        if line.strip().startswith("descriptor:"):
+            current["descriptor"] = line.strip()
+            continue
+        match = re.match(r"^\s+(\d+):\s+(getstatic|putstatic|invoke\w+)\s+.*//\s+(?:Field|Method|InterfaceMethod)\s+(.+)$", line)
+        if not match:
+            continue
+        offset, opcode, reference = match.groups()
+        qualified = reference.startswith(PRESSER_OWNER + ".")
+        member = reference.removeprefix(PRESSER_OWNER + ".")
+        direct = (qualified or owner and "/" not in reference.split(":", 1)[0]) and (
+            opcode in ("getstatic", "putstatic") and member.startswith("RECIPES:")
+            or opcode == "invokestatic" and member.startswith("init:"))
+        fact = f"{offset}: {opcode} {reference}"
+        if direct:
+            current["direct"].append(fact)
+        elif "java/util/" in reference or qualified:
+            current["related"].append(fact)
+    facts = []
+    for group in groups:
+        if group["direct"]:
+            facts.extend([group["member"], group["descriptor"],
+                          *group["direct"], *group["related"]])
+    return facts
+
+
+def inspect_presser_references(data: bytes) -> None:
+    """Enumerate the exact donor's direct owner references and init callers.
+
+    Does not prove absence of reflection, inherited owner references,
+    indirect aliases, method handles or readers in other mods. Failed or
+    capped scans are explicitly incomplete. Only symbolic member facts leave
+    the temporary classfile directory.
+    """
+    with zipfile.ZipFile(io.BytesIO(data)) as jar:
+        candidates = presser_reference_candidates(jar)
+        print(f"HG_PRESSER_REFERENCE_CANDIDATES {len(candidates)}")
+        if len(candidates) > PRESSER_CLASS_LIMIT or not any(
+                name.endswith(PRESSER_OWNER + ".class") for name in candidates):
+            print("HG_PRESSER_REFERENCE_INCOMPLETE candidate_count_or_owner")
+            return
+        complete = True
+        total = 0
+        with tempfile.TemporaryDirectory(prefix="hg-presser-symbols-") as tmp:
+            for name in candidates:
+                blob = jar.read(name)
+                classfile = Path(tmp) / "donor.class"
+                classfile.write_bytes(blob)
+                try:
+                    result = subprocess.run(["javap", "-p", "-s", "-c", str(classfile)],
+                                            capture_output=True, text=True, check=True, timeout=10)
+                except (OSError, subprocess.SubprocessError) as exc:
+                    print(f"HG_PRESSER_REFERENCE_INCOMPLETE {name}: {type(exc).__name__}")
+                    complete = False
+                    continue
+                facts = presser_reference_facts(result.stdout,
+                                                owner=name.endswith(PRESSER_OWNER + ".class"))
+                if total + len(facts) > PRESSER_REFERENCE_LIMIT:
+                    print("HG_PRESSER_REFERENCE_INCOMPLETE fact_limit")
+                    return
+                total += len(facts)
+                print(f"HG_PRESSER_REFERENCE_CLASS {name} sha256={hashlib.sha256(blob).hexdigest()} facts={len(facts)}")
+                for fact in facts:
+                    print(f"HG_PRESSER_REFERENCE {fact}")
+        print(f"HG_PRESSER_REFERENCE_COMPLETE {str(complete).lower()} candidates={len(candidates)} facts={total}")
+
+
 def inspect_presser(root: Path) -> None:
     """Inspect the exact verified donor in hosted CI without redistributing its JAR."""
     lock = json.loads((root / "addon/food-test.lock.json").read_text(encoding="utf-8"))
@@ -251,6 +355,7 @@ def inspect_presser(root: Path) -> None:
     data = path.read_bytes()
     verify_artifact(mod, data)
     print(f"HG_PRESSER_PIN {mod['filename']} size={len(data)} sha256={mod['sha256']}")
+    inspect_presser_references(data)
     with zipfile.ZipFile(io.BytesIO(data)) as jar:
         names = {name: hashlib.sha256(jar.read(name)).hexdigest() for name in jar.namelist()
                  if name in {"club/someoneice/koreanfood/common/PresserBlockEntity.class",

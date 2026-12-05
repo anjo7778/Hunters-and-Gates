@@ -37,6 +37,55 @@ class FoodFixtureTests(unittest.TestCase):
         unrelated = sample.replace("findActiveRecipe", "unrelated") * 100
         self.assertEqual("private void findActiveRecipe();", fixture.presser_symbolic_facts(unrelated + sample)[0])
 
+    def test_presser_reference_scan_includes_owner_and_all_direct_candidate_classes(self):
+        owner = fixture.PRESSER_OWNER
+        payload = io.BytesIO()
+        with zipfile.ZipFile(payload, "w") as jar:
+            jar.writestr(owner + ".class", b"RECIPES")
+            jar.writestr("client/Menu.class", owner.encode() + b"\x00RECIPES")
+            jar.writestr("common/Constructor.class", owner.encode() + b"\x00init")
+            jar.writestr("other/Unrelated.class", b"RECIPES")
+            jar.writestr("META-INF/versions/21/" + owner + ".class", b"RECIPES")
+        with zipfile.ZipFile(payload) as jar:
+            self.assertEqual(sorted([owner + ".class", "client/Menu.class",
+                                     "common/Constructor.class",
+                                     "META-INF/versions/21/" + owner + ".class"]),
+                             fixture.presser_reference_candidates(jar))
+
+    def test_presser_reference_facts_identify_exact_owner_and_initializers(self):
+        owner = fixture.PRESSER_OWNER
+        sample = f"""  public static void init();
+    descriptor: ()V
+    Code:
+       0: getstatic #7 // Field RECIPES:Ljava/util/List;
+       3: invokeinterface #8, 1 // InterfaceMethod java/util/List.clear:()V
+       8: ldc #9 // String omitted constant
+  public void caller();
+    descriptor: ()V
+    Code:
+       0: invokestatic #10 // Method {owner}.init:()V
+       3: getstatic #11 // Field {owner}.RECIPES:Ljava/util/List;
+       6: invokeinterface #12, 1 // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+  public void unrelated();
+    descriptor: ()V
+    Code:
+       0: getstatic #13 // Field other/Recipe.RECIPES:Ljava/util/List;
+       3: invokeinterface #14, 1 // InterfaceMethod java/util/List.clear:()V
+"""
+        direct = fixture.presser_reference_facts(sample, owner=False)
+        self.assertIn("public void caller();", direct)
+        self.assertIn(f"0: invokestatic {owner}.init:()V", direct)
+        self.assertIn(f"3: getstatic {owner}.RECIPES:Ljava/util/List;", direct)
+        self.assertIn("6: invokeinterface java/util/List.iterator:()Ljava/util/Iterator;", direct)
+        self.assertNotIn("public static void init();", direct)
+        self.assertNotIn("public void unrelated();", direct)
+        owning = fixture.presser_reference_facts(sample, owner=True)
+        self.assertIn("public static void init();", owning)
+        self.assertIn("0: getstatic RECIPES:Ljava/util/List;", owning)
+        self.assertIn("3: invokeinterface java/util/List.clear:()V", owning)
+        self.assertNotIn("omitted constant", "\n".join(owning))
+        self.assertNotIn("public void unrelated();", owning)
+
     def test_actual_lock_pins_all_external_mods_and_transitive_dependencies(self):
         mods = fixture.validate_lock(self.lock)
         self.assertEqual(9, len(mods))

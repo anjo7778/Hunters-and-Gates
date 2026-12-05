@@ -21,6 +21,10 @@ def required_frame_names(result):
         frames.add("rural-terrain")
     if profile != "none":
         frames.add("creation-settings")
+    market=result.get("market_front_mode","none")
+    if market not in ("none","native_three_close_fronts_v3"):
+        raise ValueError("Unknown native shop-front capture contract")
+    if market=="native_three_close_fronts_v3":frames|={"market-shop-blue","market-shop-green","market-shop-red"}
     return frames
 
 
@@ -181,7 +185,7 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
         observed=observations[0]
         bounds=verify_residence_bounds(result,observed.get("schematic"))
         verify_residence_facade(result,observed.get("schematic"),bounds)
-        if observed.get("schematic")=="hg_market_lane_homes_01":verify_primary_market_storefront(result,bounds)
+        if observed.get("schematic")=="hg_market_lane_homes_01":verify_market_shop_views(result,bounds)
         requested=result.get("requested_architecture_building","")
         if requested:
             origins=[x for x in result.get("checks",[]) if x.get("step")=="focused original native architecture origin"]
@@ -347,6 +351,48 @@ def verify_primary_market_storefront(result,bounds):
             raise ValueError("A required shop front lies outside the captured native view")
         doors.add(door);facings.add(facing)
     if len(facings)!=1:raise ValueError("Native primary shop doors disagree about their frontage")
+
+
+def verify_market_shop_views(result,bounds):
+    """Three separate genuine forecourt views, additional to all original city scenes."""
+    policy="native_three_close_fronts_v3"
+    if result.get("market_front_mode")!=policy:raise ValueError("The three actual storefront close views are required")
+    rows=[x for x in result.get("checks",[]) if x.get("step")=="observed native individual storefront"]
+    wanted={"market-shop-"+color:"minecraft:"+color+"_terracotta" for color in ("blue","green","red")}
+    if len(rows)!=3 or {x.get("frame_name") for x in rows}!=set(wanted):raise ValueError("Missing/duplicate individual native shop views")
+    cells={tuple(at) for at in bounds["footprint_chunks"]};directions={"north":(0,-1),"south":(0,1),"east":(1,0),"west":(-1,0)};doors=set()
+    def point(value,integer=False):
+        if not isinstance(value,list) or len(value)!=3 or any(type(v) not in ((int,) if integer else (int,float)) or not math.isfinite(v) for v in value):raise ValueError("Invalid native close-view coordinate")
+        return tuple(value)
+    def inside(at):return (math.floor(at[0])//16,math.floor(at[2])//16) in cells
+    for row in rows:
+        name=row["frame_name"];frames=[x for x in result.get("frames",[]) if x.get("name")==name]
+        if len(frames)!=1 or row.get("policy")!=policy or row.get("schematic")!="hg_market_lane_homes_01" or row.get("block")!=wanted[name] or row.get("native_hit_block")!=wanted[name]:raise ValueError("Each real shop must have its own correctly attributed native image")
+        frame=frames[0];foot=point(row.get("camera_foot"));actual=point(frame.get("player_position"));eye=point(frame.get("camera_position"));look=point(row.get("look"));door=point(row.get("door"),True);hit=point(row.get("native_hit"),True);door_hit=point(row.get("native_door_hit"),True)
+        if (not all(inside(at) for at in [foot,door,hit]) or not bounds["minimum_surface_y"]-1<=foot[1]<=bounds["minimum_surface_y"]+1
+                or not bounds["minimum_surface_y"]<=door[1]<=bounds["minimum_surface_y"]+2 or door in doors
+                or row.get("native_door_block")!="minecraft:birch_door" or door_hit!=door):raise ValueError("The actual distinct shop door and authored forecourt must be observed")
+        if (row.get("camera_surface")!="actual_original_paved_forecourt" or row.get("native_support") not in {"minecraft:smooth_stone","minecraft:polished_andesite"}
+                or row.get("native_sky_visible") is not True or row.get("native_body_collision_free") is not True):raise ValueError("A fabricated, indoor or unsupported close camera cannot pass")
+        if sum((a-b)**2 for a,b in zip(foot,actual))>.25 or sum((eye[i]-actual[i])**2 for i in (0,2))>.01 or not .5<=eye[1]-actual[1]<=3:raise ValueError("Close-view evidence is not from the captured native camera")
+        facing=row.get("facing");dx,dz=directions.get(facing,(0,0));distance=math.hypot(foot[0]-door[0]-.5,foot[2]-door[2]-.5)
+        if facing not in directions or not 2.5<=distance<=8 or ((foot[0]-door[0]-.5)*dx+(foot[2]-door[2]-.5)*dz)/distance<math.cos(math.radians(45))-1e-8:raise ValueError("A rear, distant or glancing camera cannot certify a clear close storefront")
+        if type(row.get("awning_block_count")) is not int or not 1<=row["awning_block_count"]<=128:raise ValueError("Missing actual bounded native awning")
+        forward=[look[i]-eye[i] for i in range(3)];length=math.sqrt(sum(v*v for v in forward))
+        if length<=0:raise ValueError("Invalid native close-view direction")
+        expected_yaw=math.degrees(math.atan2(-forward[0],forward[2]));expected_pitch=-math.degrees(math.atan2(forward[1],math.hypot(forward[0],forward[2])))
+        if (any(type(frame.get(k)) not in (int,float) or not math.isfinite(frame[k]) for k in ["yaw","pitch"])
+                or abs((frame["yaw"]-expected_yaw+180)%360-180)>2 or abs(frame["pitch"]-expected_pitch)>2):raise ValueError("Native close image does not face its observed real shop")
+        target=point(row.get("awning_target_block"),True);awning=point(row.get("awning_contact"));door_contact=point(row.get("door_contact"));box=row.get("native_door_box")
+        if not inside(target) or awning!=tuple(v+.5 for v in target):raise ValueError("The awning ray must end at its actual native target block")
+        if (not isinstance(box,list) or len(box)!=6 or any(type(v) not in (int,float) or not math.isfinite(v) for v in box)
+                or any(not door[i]<=box[i]<box[i+3]<=door[i]+1 for i in range(3))
+                or any(abs(door_contact[i]-(box[i]+box[i+3])/2)>1e-7 for i in range(3))):raise ValueError("The door ray must end on its actual bounded native collision surface")
+        for field in ["awning_contact","door_contact"]:
+            contact=point(row.get(field));vector=[contact[i]-eye[i] for i in range(3)];norm=math.sqrt(sum(v*v for v in vector))
+            if (not inside(contact) or not bounds["minimum_surface_y"]<=contact[1]<=bounds["maximum_surface_y"]+1 or norm<=0
+                    or sum(a*b for a,b in zip(vector,forward))/(norm*length)<math.cos(math.radians(40))-1e-8):raise ValueError("Both actual door and awning must lie within the native close frame")
+        doors.add(door)
 
 
 def main():

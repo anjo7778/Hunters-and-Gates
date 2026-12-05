@@ -48,12 +48,20 @@ facility admission now receive an empty, bounded reply with the same request
 ID and an explanation. They do not invoke a portal action. Original replay
 and rate-limit rejection remain in place.
 
-The client accepts only the exact pending request's reply for the displayed
-facility. After ten seconds without an accepted reply, reads and Refresh
-become available. Paid actions and other mutations remain disabled until a
-matching read response reloads the authoritative state. The client does not
-resend a timed-out action: its original payment or effect may already have
-completed. Late or unrelated replies cannot overwrite a newer request or
+The client accepts only the latest unacknowledged request's exact reply for
+the displayed facility, once. After ten seconds without an accepted reply,
+reads and Refresh become available. The timeout ends the blocking wait; it
+does not discard that request's eventual authoritative reply. Starting a
+newer request permanently supersedes the previous reply, including when the
+newer request also times out.
+
+Paid actions and other mutations remain disabled after a timeout until a
+matching read response reloads the authoritative state. An eventual reply to
+the latest mutation can update the displayed result, but still requires that
+read before another action. An eventual reply to the latest read satisfies
+the requirement directly. The client does not resend a timed-out action:
+its original payment or effect may already have completed. Unrelated,
+superseded and duplicate replies cannot overwrite the current state or
 remove the refresh requirement.
 
 This timeout is a client interaction deadline using elapsed monotonic time.
@@ -62,9 +70,12 @@ budgets, payment ownership or cooldowns. The packet layout is unchanged.
 
 ## Regression scope
 
-The request-state unit cases cover exact reply matching, one pending request,
-deadline boundaries, manual recovery, repeated read timeouts, late replies
-and signed monotonic timestamp wraparound.
+The eleven request-state unit cases cover exact reply matching, one pending
+request, deadline boundaries with and without a screen tick, manual recovery,
+repeated read timeouts, eventual authoritative replies, rejected mutations,
+permanent supersession, duplicate replies and signed monotonic timestamp
+wraparound. The added late-reply assertions fail against the preceding
+implementation, which cleared the only correlation ID at timeout.
 
 Native cases call the same `CityTerminalNetwork.handle` method used by the
 registered packet handler. They start original paid training from displayed

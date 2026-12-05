@@ -77,7 +77,7 @@ public final class CityTerminalScreen extends Screen {
         CivicTheme.line(graphics,font,snapshot.gold()+" gold",left+panelWidth-175,top+14,155,CivicTheme.GOLD);
         CivicTheme.line(graphics,font,snapshot.address(),left+16,top+31,panelWidth-32,CivicTheme.MUTED);
         String message=requests.phase()==CityTerminalRequestState.Phase.PENDING?"Updating services...":requests.refreshRequired()
-                ?"No response yet. Refresh to check the result before another action.":snapshot.message().isBlank()?label(snapshot.section().name())+" · "+snapshot.total()+" entries":snapshot.message();
+                ?"Refresh to check the latest state before another action.":snapshot.message().isBlank()?label(snapshot.section().name())+" · "+snapshot.total()+" entries":snapshot.message();
         CivicTheme.line(graphics,font,message,left+16,top+79,panelWidth-32,requests.refreshRequired()?CivicTheme.GOLD:snapshot.message().isBlank()?CivicTheme.MUTED:CivicTheme.GREEN);
         for(int i=0;i<visibleRows;i++){
             Row row=snapshot.rows().get(i);int y=rowsTop+i*rowHeight;CivicTheme.panel(graphics,left+12,y,panelWidth-24,rowHeight-4,false);

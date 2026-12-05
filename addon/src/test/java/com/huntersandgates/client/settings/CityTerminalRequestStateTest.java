@@ -64,7 +64,7 @@ final class CityTerminalRequestStateTest {
         assertTrue(state.begin(2,Kind.READ,TIMEOUT));assertTrue(state.refreshRequired());
         assertTrue(state.expire(2*TIMEOUT));
         assertEquals(Phase.REFRESH_REQUIRED,state.phase());assertTrue(state.canRead());assertFalse(state.canAct());
-        assertFalse(state.acceptReply(1,2*TIMEOUT+1));assertFalse(state.acceptReply(2,2*TIMEOUT+2));
+        assertFalse(state.acceptReply(1,2*TIMEOUT+1));
         assertFalse(state.begin(3,Kind.MUTATION,2*TIMEOUT+3));
         assertTrue(state.begin(3,Kind.READ,2*TIMEOUT+4));
         assertFalse(state.acceptReply(2,2*TIMEOUT+5));assertTrue(state.refreshRequired());
@@ -72,10 +72,52 @@ final class CityTerminalRequestStateTest {
         assertEquals(Phase.READY,state.phase());assertTrue(state.canAct());assertFalse(state.refreshRequired());
     }
 
-    @Test void replyAndNewRequestBothEnforceTheDeadlineWithoutDependingOnAScreenTick() {
-        var lateReply=new CityTerminalRequestState();assertTrue(lateReply.begin(1,Kind.READ,0));
-        assertFalse(lateReply.acceptReply(1,TIMEOUT),"A late response must not revive an expired request");
-        assertEquals(Phase.REFRESH_REQUIRED,lateReply.phase());assertTrue(lateReply.refreshRequired());
+    @Test void latestLateReadReplyIsAcceptedOnceWithoutDependingOnAScreenTick() {
+        var state=new CityTerminalRequestState();assertTrue(state.begin(1,Kind.READ,0));
+        assertTrue(state.acceptReply(1,TIMEOUT),"The exact latest reply remains authoritative after the wait expires");
+        assertEquals(Phase.READY,state.phase());assertFalse(state.refreshRequired());assertTrue(state.canAct());
+        assertFalse(state.acceptReply(1,TIMEOUT+1));assertFalse(state.expire(2*TIMEOUT));
+    }
+
+    @Test void latestLateReadReplyRecoversAfterAnExplicitTimeoutAndRejectedMutation() {
+        var state=new CityTerminalRequestState();assertTrue(state.begin(4,Kind.READ,100));
+        assertTrue(state.expire(100+TIMEOUT));
+        assertEquals(Phase.REFRESH_REQUIRED,state.phase());assertTrue(state.canRead());assertFalse(state.canAct());
+        assertFalse(state.acceptReply(3,101+TIMEOUT));assertFalse(state.acceptReply(5,102+TIMEOUT));
+        assertFalse(state.begin(5,Kind.MUTATION,103+TIMEOUT));
+        assertTrue(state.acceptReply(4,104+TIMEOUT),"A rejected action must not retire the outstanding read");
+        assertEquals(Phase.READY,state.phase());assertTrue(state.canAct());assertFalse(state.refreshRequired());
+        assertFalse(state.acceptReply(4,105+TIMEOUT));
+        assertTrue(state.begin(5,Kind.MUTATION,106+TIMEOUT));
+    }
+
+    @Test void latestLateMutationReplyIsDisplayedOnceButStillRequiresTheRecoveryRead() {
+        for(boolean screenExpiredFirst:new boolean[]{false,true}) {
+            var state=new CityTerminalRequestState();assertTrue(state.begin(10,Kind.MUTATION,0));
+            if(screenExpiredFirst)assertTrue(state.expire(TIMEOUT));
+            assertTrue(state.acceptReply(10,TIMEOUT+1));
+            assertEquals(Phase.REFRESH_REQUIRED,state.phase());assertTrue(state.refreshRequired());
+            assertTrue(state.canRead());assertFalse(state.canAct());
+            assertFalse(state.acceptReply(10,TIMEOUT+2));assertFalse(state.expire(2*TIMEOUT));
+            assertFalse(state.begin(11,Kind.MUTATION,2*TIMEOUT+1));
+            assertTrue(state.begin(11,Kind.READ,2*TIMEOUT+2));
+            assertFalse(state.acceptReply(10,2*TIMEOUT+3));
+            assertTrue(state.acceptReply(11,2*TIMEOUT+4));assertTrue(state.canAct());
+        }
+    }
+
+    @Test void newerReadPermanentlySupersedesExpiredReplyEvenAfterItAlsoTimesOut() {
+        var state=new CityTerminalRequestState();assertTrue(state.begin(1,Kind.READ,0));
+        assertTrue(state.begin(2,Kind.READ,TIMEOUT));
+        assertFalse(state.acceptReply(1,2*TIMEOUT));
+        assertEquals(Phase.REFRESH_REQUIRED,state.phase());assertTrue(state.canRead());assertFalse(state.canAct());
+        assertFalse(state.acceptReply(3,2*TIMEOUT+1));
+        assertTrue(state.acceptReply(2,2*TIMEOUT+2));
+        assertFalse(state.acceptReply(1,2*TIMEOUT+3));assertFalse(state.acceptReply(2,2*TIMEOUT+4));
+        assertEquals(Phase.READY,state.phase());assertTrue(state.canAct());
+    }
+
+    @Test void newRequestEnforcesTheDeadlineWithoutDependingOnAScreenTick() {
         var lateAction=new CityTerminalRequestState();assertTrue(lateAction.begin(1,Kind.MUTATION,0));
         assertFalse(lateAction.begin(2,Kind.MUTATION,TIMEOUT));
         assertEquals(Phase.REFRESH_REQUIRED,lateAction.phase());
@@ -89,6 +131,7 @@ final class CityTerminalRequestStateTest {
         assertTrue(start+TIMEOUT<0,"This fixture crosses the signed timestamp boundary");
         assertFalse(state.expire(start+TIMEOUT-1));assertEquals(Phase.PENDING,state.phase());
         assertTrue(state.expire(start+TIMEOUT));assertEquals(Phase.REFRESH_REQUIRED,state.phase());
+        assertTrue(state.acceptReply(1,start+TIMEOUT+1));assertEquals(Phase.READY,state.phase());
         assertTrue(state.begin(2,Kind.READ,start+TIMEOUT+1));
         assertTrue(state.acceptReply(2,start+TIMEOUT+2));assertEquals(Phase.READY,state.phase());
     }

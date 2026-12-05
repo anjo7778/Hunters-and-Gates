@@ -112,6 +112,15 @@ def verify_street_access(checks):
         start,end,goal,door=(entry[key] for key in ("start","end","goal","door"))
         if any(type(v) is not int for v in goal+door) or door[1]!=goal[1] or abs(door[0]-goal[0])+abs(door[2]-goal[2])!=1:
             raise ValueError("The goal must stand just inside the actual ground-floor door")
+        box=entry.get("body_box")
+        if (not isinstance(box,list) or len(box)!=6 or any(type(v) not in (int,float) or not math.isfinite(v) for v in box)
+                or any(box[axis]>=box[axis+3] for axis in range(3))
+                or abs((box[0]+box[3])/2-end[0])>1e-6 or abs(box[1]-end[1])>1e-6 or abs((box[2]+box[5])/2-end[2])>1e-6
+                or [math.floor(v) for v in end]!=goal):
+            raise ValueError("Missing actual complete-body arrival inside the doorway")
+        dx,dz=goal[0]-door[0],goal[2]-door[2]
+        crossed=(box[3]<=door[0] if dx<0 else box[0]>=door[0]+1 if dx>0 else box[5]<=door[2] if dz<0 else box[2]>=door[2]+1)
+        if not crossed:raise ValueError("The actual native body still intersects the doorway plane")
         source=f"/lot/{math.floor(start[0])//16}/{math.floor(start[2])//16}"
         if not isinstance(entry.get("native_road_id"),str) or not entry["native_road_id"].endswith(source):
             raise ValueError("The physical road source and native lot identity disagree")

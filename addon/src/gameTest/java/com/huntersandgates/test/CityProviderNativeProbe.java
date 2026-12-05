@@ -140,7 +140,8 @@ public final class CityProviderNativeProbe {
                 }
                 require(walker!=null&&walker.isAlive()&&!walker.isNoAi(),"Native building walker must remain alive with ordinary AI");
                 require(walkTicks<=400,"Directed native villager did not reach the upper home within 400 real server ticks: "+walker.position()+" goal="+walkGoal+" actorTicks="+walker.tickCount+" trace="+walkTrace);
-                if(walker.onGround()&&walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkGoal))<2.25&&walker.getY()>=walkGoal.getY()-.1){
+                if(walker.onGround()&&walker.position().distanceToSqr(net.minecraft.world.phys.Vec3.atBottomCenterOf(walkGoal))<2.25&&walker.getY()>=walkGoal.getY()-.1
+                        &&(walkLeg!=-1||insideGroundDoor())){
                     if(walkLeg==-1){
                         var entry=new java.util.LinkedHashMap<String,Object>();
                         entry.put("name","native_villager_reaches_original_door_from_native_road_"+ARCHITECTURE.get(architectureVariant));
@@ -152,6 +153,7 @@ public final class CityProviderNativeProbe {
                         require(sourceLot.road()&&sourceBlock.equals("roads:asphalt"),"The original physical street source changed during the visit");
                         entry.put("path",streetPath);entry.put("start_road_block",sourceBlock);entry.put("native_road_lot",sourceLot.road());entry.put("native_road_id",sourceLot.id());
                         entry.put("door_block",BuiltInRegistries.BLOCK.getKey(city.getBlockState(streetDoor).getBlock()).toString());
+                        var box=walker.getBoundingBox();entry.put("body_box",List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ));
                         entry.put("no_ai",walker.isNoAi());entry.put("no_gravity",walker.isNoGravity());entry.put("on_ground",walker.onGround());CHECKS.add(entry);
                         startArchitecturePath();report("running",null);return;
                     }
@@ -306,6 +308,12 @@ public final class CityProviderNativeProbe {
             }
         }
         return positions.stream().min(java.util.Comparator.comparingDouble(door::distSqr)).orElse(null);
+    }
+    private static boolean insideGroundDoor(){
+        if(!walker.blockPosition().equals(walkGoal))return false;
+        var box=walker.getBoundingBox();int dx=walkGoal.getX()-streetDoor.getX(),dz=walkGoal.getZ()-streetDoor.getZ();
+        if(dx<0)return box.maxX<=streetDoor.getX();if(dx>0)return box.minX>=streetDoor.getX()+1;
+        if(dz<0)return box.maxZ<=streetDoor.getZ();return dz>0&&box.minZ>=streetDoor.getZ()+1;
     }
     private static void startStreetPath(){
         var facing=city.getBlockState(streetDoor).getValue(net.minecraft.world.level.block.DoorBlock.FACING);

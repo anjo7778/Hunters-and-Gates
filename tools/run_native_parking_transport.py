@@ -18,9 +18,10 @@ import uuid
 from verify_native_parking_transport import ROOT, digest, exact_source, proof_directory, read, require, verify_files
 import verify_native_parking_transport as parking
 import verify_native_parking_commission as commissioning
+import native_parking_profiles as profiles
+import packaged_parking_runtime as packaged
 
-PROCESSES = (("prepared", ":runCityParkingPreparedCut"), ("economics", ":runCityParkingEconomicsCut"),
-             ("fresh", ":runCityParkingNative"), ("reopen", ":runCityParkingNativeReopen"))
+PROCESSES = tuple(zip(profiles.PHASES, profiles.TASKS[profiles.LOOSE]))
 
 
 def now() -> str:
@@ -54,8 +55,8 @@ def checkpoint_launch(directory: Path, source: str, phase: str) -> str:
     return digest(path)
 
 
-def checkpoint_reopen_launch(directory: Path, source: str) -> str:
-    manifest, fresh, stopped = parking.stopped_checkpoint(directory, source, live_boundary=True)
+def checkpoint_reopen_launch(directory: Path, source: str, *, runtime_profile: str = profiles.LOOSE) -> str:
+    manifest, fresh, stopped = parking.stopped_checkpoint(directory, source, live_boundary=True, runtime_profile=runtime_profile)
     receipt = {"schema": 1, "status": "verified", "phase": "reopen", "source": source,
                "run_id": manifest["run_id"], "world_relative": "world", "manifest": fresh["infrastructure"]["fingerprint"],
                "actor": fresh["custody"]["saved"]["actor"], "predecessor_sha256": digest(directory/"city-parking-fresh-stopped.json"),
@@ -66,7 +67,7 @@ def checkpoint_reopen_launch(directory: Path, source: str) -> str:
     with path.open("x", encoding="utf-8") as output:
         output.write(json.dumps(receipt, indent=2) + "\n")
         output.flush(); os.fsync(output.fileno())
-    parking.verify_reopen_launch(directory, source, live_boundary=True)
+    parking.verify_reopen_launch(directory, source, live_boundary=True, runtime_profile=runtime_profile)
     return digest(path)
 
 
@@ -97,28 +98,30 @@ def main() -> None:
     parser.add_argument("--source", required=True)
     parser.add_argument("--run-label", default="paid-" + uuid.uuid4().hex[:12])
     parser.add_argument("--gradle", type=Path, default=ROOT / "addon" / ("gradlew.bat" if os.name == "nt" else "gradlew"))
+    parser.add_argument("--runtime-profile", choices=tuple(profiles.TASKS), default=profiles.LOOSE)
     args = parser.parse_args()
     source_tree = exact_source(args.source)
-    directory = proof_directory(ROOT / "addon/build" / ("city-parking-native-" + args.run_label))
+    profile = profiles.selected(args.runtime_profile)
+    directory = proof_directory(ROOT / "addon/build" / (profiles.DIRECTORIES[profile] + "-" + args.run_label), profile)
     require(not directory.exists(), "Preserve every previous paid proof directory; choose a new run label")
     require(args.gradle.is_file() and not args.gradle.is_symlink(), "Use the actual pinned Gradle launcher")
     directory.mkdir(parents=True)
     host = {"schema": 1, "status": "running", "source": args.source, "source_tree": source_tree,
-            "started_utc": now(), "run_label": args.run_label, "processes": [],
+            "started_utc": now(), "run_label": args.run_label, "runtime_profile": profile, "processes": [],
             "scope": "Four actual dedicated processes: PREPARED cut, durable economic cut, recovered paid travel and normal stopped-world reopen"}
     report = directory / "city-parking-host.json"; write(report, host)
     environment = dict(os.environ); environment["GITHUB_SHA"] = args.source
     common = [str(args.gradle.resolve()), "--no-daemon", "--console=plain", "--max-workers=2",
-              "-PfullPackRuntime=true", "-PcityRuntime=true", "-PtransportRuntime=true", "-PcityProviderPreview=true",
+              "-PfullPackRuntime=true", "-PcityRuntime=true", "-PtransportRuntime=true", profiles.FLAGS[profile],
               "-PcityPreviewRun=" + args.run_label]
     try:
-        for phase, task in PROCESSES:
+        for phase, task in zip(profiles.PHASES, profiles.TASKS[profile]):
             require(exact_source(args.source) == source_tree, "Current source tree changed between native paid processes")
             launch_hash = None
             if phase in ("economics", "fresh"):
                 launch_hash = checkpoint_launch(directory, args.source, "economics" if phase == "economics" else "recovered")
             elif phase == "reopen":
-                launch_hash = checkpoint_reopen_launch(directory, args.source)
+                launch_hash = checkpoint_reopen_launch(directory, args.source, runtime_profile=profile)
             print(f"{phase}: launching exact native paid parking profile; retaining the original world", flush=True)
             row = {"phase": phase, **launch(common + [task], environment, directory / ("host-" + phase + ".log"), 1200)}
             if launch_hash is not None: row["launch_receipt_sha256"] = launch_hash
@@ -141,8 +144,10 @@ def main() -> None:
             row["native_process_id"] = native.get("process_id"); row["native_session"] = native.get("session")
             row["run_id"] = native.get("run_id")
             write(report, host)
+            if profile == profiles.PACKAGED:
+                packaged.verify_completed_prefix(directory, read(directory / "city-parking-source.json"), phase)
         host["status"] = "verifying"; write(report, host)
-        result = verify_files(directory, args.source, require_host_passed=False)
+        result = verify_files(directory, args.source, require_host_passed=False, runtime_profile=profile)
         write(directory / "city-parking-verified.json", result)
         require(result["status"] == "passed", "; ".join(result["errors"]))
         host["status"] = "passed"

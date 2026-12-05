@@ -18,6 +18,8 @@
     "NativePendingDungeonBiomeMixin",
     "NativeUnlimitedLevelDefaultMixin",
     "NativeSystemArchiveMixin",
+    "NativeEncounterRollbackMixin",
+    "NativePendingDungeonMobRemovalMixin",
     "SanctuaryBlockMixin",
     "GateOriginalOreMutationMixin",
     "ContributedCastCommitMixin",

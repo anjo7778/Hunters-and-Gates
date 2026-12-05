@@ -31,7 +31,7 @@ final class NativeOriginalCoreTrace implements AutoCloseable {
 
     boolean accepts(Object candidate,String event){
         if(!matches(candidate))return false;
-        int limit=switch(event){case "pickup_pre"->4;case "pickup_post","leave"->2;case "observed","read_failure"->1;default->0;};
+        int limit=switch(event){case "native_tick"->6;case "pickup_pre"->4;case "pickup_post","leave"->2;case "observed","read_failure"->1;default->0;};
         return observations.getOrDefault(event,0)<limit;
     }
 

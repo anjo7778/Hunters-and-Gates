@@ -345,6 +345,8 @@ public final class NativeParkingCommissionCutProbe {
 
     private record Context(ServerLevel level, Path directory, Path world, String source, String run) {}
     private static Context context(ServerLevel level) throws IOException {
+        try { NativeParkingPackagedRuntime.level(level); }
+        catch (Exception failure) { throw new IOException("Actual packaged runtime/generator was not established before owner recovery", failure); }
         CountryServer.requireThread(level.getServer());
         require(level == level.getServer().overworld() && level.getServer().isDedicatedServer()
                 && System.getProperty("huntersgates.cityParkingNativePhase", "").equals("fresh"),
@@ -376,6 +378,8 @@ public final class NativeParkingCommissionCutProbe {
         value.addProperty("day_time", context.level().getDayTime());
         value.addProperty("native_rate_bits", Float.floatToIntBits(context.level().getDayTimePerTick()));
         value.addProperty("native_fraction_bits", Float.floatToIntBits(context.level().getDayTimeFraction()));
+        try { NativeParkingPackagedRuntime.attach(value); }
+        catch (Exception failure) { throw new IllegalStateException("Cannot bind original cut to its actual packaged process", failure); }
         return value;
     }
     private static JsonObject start(Context context) throws IOException {

@@ -11,6 +11,7 @@ import com.huntersandgates.integration.WorldIntegrationEvent.IncidentRoadRelease
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import org.junit.jupiter.api.Test;
 import static com.huntersandgates.transport.service.DestructionRoadProjection.Surface.*;
 import static com.huntersandgates.transport.service.TransportState.*;
@@ -21,7 +22,7 @@ final class DestructionRoadProjectionTest {
     private static final UUID INCIDENT = new UUID(1, 1), ACTOR = new UUID(2, 1), FUNDER = new UUID(3, 1);
     private static final UUID REGION = new UUID(4, 1);
     private static final String ROAD = "{Name:\"minecraft:gray_concrete\"}", AIR = "{Name:\"minecraft:air\"}";
-    private static long position(int x, int y, int z) { return ((long)x & 0x3ffffff) << 38 | ((long)z & 0x3ffffff) << 12 | y & 0xfff; }
+    private static long position(int x, int y, int z) { return BlockPos.asLong(x,y,z); }
     private static Entry damage(DestructionLedger ledger, int x) {
         var entry = ledger.stageDamage(INCIDENT, ACTOR, new DestructionLedger.Key("minecraft:overworld", position(x,64,2)), ROAD, AIR, 5).orElseThrow();
         assertTrue(ledger.confirmDamage(entry.id())); return ledger.entry(entry.id()).orElseThrow();
@@ -33,6 +34,32 @@ final class DestructionRoadProjectionTest {
         assertTrue(ledger.spendRepair(job.id(), entry.id(), 1));
     }
     private static Route route() { return new Route("road","start","end",Mode.BUS,0,64,4,20,1,ServiceStatus.READY,"proof",List.of("cell/0/0")); }
+
+    @Test void journalCellsFollowNativePositionsAcrossSignedCellBoundaries() {
+        int[] coordinates={-30_000_000,-257,-256,-1,0,255,256,805_385,799_983,30_000_000};
+        for(int x:coordinates)for(int z:coordinates)for(int y:new int[]{-64,71,319}){
+            var ledger=new DestructionLedger();
+            var entry=ledger.stageDamage(INCIDENT,ACTOR,new DestructionLedger.Key("minecraft:overworld",position(x,y,z)),ROAD,AIR,5).orElseThrow();
+            assertEquals("cell/"+Math.floorDiv(x,256)+"/"+Math.floorDiv(z,256),DestructionRoadProjection.cell(entry));
+        }
+    }
+
+    @Test void replayCorrectsOnlyItsOwnProjectedCellWithoutRewritingTheJournalOrOtherClosures() {
+        var ledger=new DestructionLedger();
+        var entry=ledger.stageDamage(INCIDENT,ACTOR,new DestructionLedger.Key("minecraft:overworld",position(805_385,71,799_983)),ROAD,AIR,5).orElseThrow();
+        ledger.confirmDamage(entry.id());entry=ledger.entry(entry.id()).orElseThrow();
+        byte[] original=ledger.encode();var state=new TransportState();
+        String wrong="cell/-126007/43758",correct="cell/3146/3124";UUID source=DestructionRoadProjection.source(entry);
+        state.replaceDestructionClosure(source,Set.of(wrong));state.closeRoad(wrong,true);
+        IncidentRoadProjection.apply(state,new IncidentRoadClosure(INCIDENT,-32_257_792,11_202_048,0));
+        var independent=Set.copyOf(state.closedRoadEdges).stream().filter(key->!key.startsWith("destruction/"+source+"/")).collect(java.util.stream.Collectors.toSet());
+        DestructionRoadProjection.apply(state,event(ledger,entry.id()),AFFECTED,false);
+        assertFalse(state.closedRoadEdges.contains("destruction/"+source+"/"+wrong));
+        assertTrue(state.closedRoadEdges.contains("destruction/"+source+"/"+correct));
+        assertTrue(state.closedRoadEdges.containsAll(independent));assertArrayEquals(original,ledger.encode());
+        long revision=state.changes();DestructionRoadProjection.apply(state,event(ledger,entry.id()),AFFECTED,false);
+        assertEquals(revision,state.changes());
+    }
 
     @Test void combatResolutionCannotReopenJournalDamageAndPaidRepairPreservesEveryOtherSource() {
         var ledger = new DestructionLedger(); var first = damage(ledger,2); var second = damage(ledger,3);

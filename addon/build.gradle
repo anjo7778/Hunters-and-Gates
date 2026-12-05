@@ -104,6 +104,9 @@ def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : 
 // so a full-runtime compilation cannot leak stale holders into a later absence
 // run (or make that run silently inherit the previous classpath).
 def cityProviderPreviewEnabled = providers.gradleProperty('cityProviderPreview').map { it.toBoolean() }.getOrElse(false)
+def cityProviderPackaged = providers.gradleProperty('cityProviderPackaged').map { it.toBoolean() }.getOrElse(false)
+if (cityProviderPackaged && cityProviderPreviewEnabled)
+    throw new GradleException('Select the packaged or loose city provider profile explicitly; they cannot be combined.')
 
 // Explicit isolated GPL terrain candidate; never replaces the ordinary locked dependency.
 def cityTerrainPath = providers.gradleProperty('cityTerrainJar').getOrNull()
@@ -157,6 +160,9 @@ if (!(cityPreviewRun ==~ /[a-z0-9_-]{0,48}/)) throw new GradleException('Invalid
 def cityPreviewDirectory = 'city-provider-preview' + (cityPreviewRun ? '-' + cityPreviewRun : '')
 def cityParkingProfiles = [prepared: 'CityParkingPreparedCut', economics: 'CityParkingEconomicsCut',
                            recovered: 'CityParkingNative', reopen: 'CityParkingNativeReopen']
+def cityParkingPackagedProfile = 'pack-cities-transport-society-city-provider-packaged-no-tacz'
+def cityParkingPackagedProfiles = [prepared: 'CityParkingPackagedPreparedCut', economics: 'CityParkingPackagedEconomicsCut',
+                                  recovered: 'CityParkingPackagedNative', reopen: 'CityParkingPackagedNativeReopen']
 
 if (cityProviderPreviewEnabled) runtimeMods = runtimeMods.findAll { it.projectID != 269024 }
 
@@ -231,6 +237,12 @@ sourceSets {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
+    // The original fixture remains the only loose mod in this optional runtime.
+    // Production classes and the provider enter solely through their actual JARs.
+    cityParkingPackagedRuntime {
+        java.srcDirs = []
+        resources.srcDirs = []
+    }
     clientTest {
         java.srcDir 'src/testSupport/java'
         java.srcDir 'src/nativeTestSupport/java'
@@ -253,6 +265,8 @@ configurations {
     cityParkingTestImplementation.extendsFrom implementation
     cityParkingTestCompileOnly.extendsFrom compileOnly
     cityParkingTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
+    cityParkingPackagedRuntimeImplementation.extendsFrom implementation
+    cityParkingPackagedRuntimeRuntimeOnly.extendsFrom runtimeOnly
     runtimeClasspath.extendsFrom localRuntime
     gameTestImplementation.extendsFrom implementation
     gameTestCompileOnly.extendsFrom compileOnly
@@ -261,6 +275,8 @@ configurations {
     clientTestCompileOnly.extendsFrom compileOnly
     clientTestRuntimeOnly.extendsFrom runtimeOnly, localRuntime
 }
+sourceSets.cityParkingPackagedRuntime.runtimeClasspath = files(sourceSets.cityParkingTest.output) +
+        configurations.cityParkingPackagedRuntimeRuntimeClasspath
 
 tasks.named('processGameTestResources').configure { destinationDir = sourceSets.gameTest.output.resourcesDir }
 
@@ -298,6 +314,7 @@ neoForge {
     addModdingDependenciesTo sourceSets.cityProviderTest
     addModdingDependenciesTo sourceSets.cityRoadTest
     addModdingDependenciesTo sourceSets.cityParkingTest
+    addModdingDependenciesTo sourceSets.cityParkingPackagedRuntime
     addModdingDependenciesTo sourceSets.clientTest
     // Workshop persistence regressions use real Minecraft NBT and BlockPos.
     // Keep the ordinary JUnit runner; only add the pinned mapped dependencies.
@@ -386,6 +403,21 @@ neoForge {
                 gameDirectory = layout.buildDirectory.dir('city-parking-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
                 systemProperty 'huntersgates.cityParkingNativePhase', phase == 'reopen' ? 'reopen' : 'fresh'
                 systemProperty 'huntersgates.cityParkingCommissionPhase', phase == 'reopen' ? 'none' : phase
+                systemProperty 'huntersgates.cityParkingNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+            }
+        }
+        cityParkingPackagedProfiles.each { phase, suffix ->
+            register(suffix.uncapitalize()) {
+                server()
+                sourceSet = sourceSets.cityParkingPackagedRuntime
+                loadedMods = [mods.huntersgates_city_parking_test]
+                programArgument '--nogui'
+                jvmArgument '-Xms512m'
+                jvmArgument '-Xmx4096m'
+                gameDirectory = layout.buildDirectory.dir('city-parking-packaged-native' + (cityPreviewRun ? '-' + cityPreviewRun : '')).get().asFile
+                systemProperty 'huntersgates.cityParkingNativePhase', phase == 'reopen' ? 'reopen' : 'fresh'
+                systemProperty 'huntersgates.cityParkingCommissionPhase', phase == 'reopen' ? 'none' : phase
+                systemProperty 'huntersgates.cityParkingRuntimeProfile', cityParkingPackagedProfile
                 systemProperty 'huntersgates.cityParkingNativeSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
             }
         }
@@ -534,7 +566,7 @@ neoForge {
             }
         }
         configureEach {
-            if (cityProviderPreviewEnabled) loadedMods.add(mods.huntersgates_city_provider)
+            if (cityProviderPreviewEnabled && !name.startsWith('cityParkingPackaged')) loadedMods.add(mods.huntersgates_city_provider)
             logLevel = org.slf4j.event.Level.INFO
         }
     }
@@ -559,6 +591,10 @@ dependencies {
     if(currencyCandidate) localRuntime files(currencyFile)
     if (taczCandidate != null) gameTestRuntimeOnly files(taczCandidate)
     localRuntime files(wukongRuntimeJar.flatMap { it.archiveFile }).builtBy(wukongRuntimeJar)
+    // Deliberately independent of localRuntime: its external Wukong JAR must
+    // not compete with the original nested provider in the packaged core.
+    cityParkingPackagedRuntimeRuntimeOnly files(runtimeMods.findAll { it.projectID != 269024 }.collect { file(".runtime-libs/${it.filename}") })
+    cityParkingPackagedRuntimeRuntimeOnly files(providerPins.collect { file(".runtime-libs/${it.filename}") })
     shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -1330,6 +1366,121 @@ tasks.named('jar', Jar) {
     from('src/main/resources/META-INF/jarjar/metadata.json') { into 'META-INF/jarjar' }
     from(wukongRuntimeJar.flatMap { it.archiveFile }) { into 'META-INF/jarjar' }
     from(wukongSourcesJar.flatMap { it.archiveFile }) { into 'META-INF/sources' }
+}
+
+// Explicit optional artifact preparation only. The normal addon/assemble/check
+// graph, active pack pins and every existing preview/runtime profile are unchanged.
+def cityProviderPackageVersion = '0.1.0-parking-pilot.1'
+def cityProviderPackageMetadata = layout.buildDirectory.file('city-provider-package/META-INF/huntersgates-city-provider.json')
+def prepareCityProviderPackage = tasks.register('prepareCityProviderPackage', Exec) {
+    group = 'build setup'
+    description = 'Binds the optional stock-CityWorld package to clean source and actual pinned compiled inputs.'
+    dependsOn tasks.named('cityProviderClasses')
+    workingDir rootProject.projectDir.parentFile
+    // A new commit changes provenance even if these production sources did not.
+    outputs.file cityProviderPackageMetadata
+    outputs.upToDateWhen { false }
+    doFirst {
+        if (project.version.toString() != '0.6.0-alpha.3' || mod_id != 'huntersgates'
+                || minecraft_version != '1.21.1' || neo_version != '21.1.259')
+            throw new GradleException('The optional provider requires the exact reviewed addon, Minecraft and NeoForge build properties.')
+        if (cityTerrainCandidate != null || currencyCandidate || taczCandidate != null)
+            throw new GradleException('The parking package requires the original pinned stock CityWorld inputs; candidate runtime substitutions are not package inputs.')
+        commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                file('../tools/city_provider_package.py').absolutePath,
+                '--prepare', cityProviderPackageMetadata.get().asFile.absolutePath,
+                '--source-root', rootProject.projectDir.parentFile.absolutePath,
+                '--classes', layout.buildDirectory.dir('classes/java/cityProvider').get().asFile.absolutePath
+    }
+}
+def cityProviderJar = tasks.register('cityProviderJar', Jar) {
+    group = 'build'
+    description = 'Builds the separate optional parking provider; does not publish, install or activate it.'
+    dependsOn prepareCityProviderPackage
+    archiveBaseName = 'huntersgates-city-provider'
+    archiveVersion = cityProviderPackageVersion
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    includeEmptyDirs = false
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    from(sourceSets.cityProvider.output) { exclude 'META-INF/neoforge.mods.toml' }
+    from('src/cityProviderPackage/resources')
+    from(cityProviderPackageMetadata) { into 'META-INF' }
+}
+tasks.register('verifyCityProviderJar', Exec) {
+    group = 'verification'
+    description = 'Checks the optional provider closed inventory, original pins and exact parking preset; no native qualification.'
+    dependsOn cityProviderJar
+    workingDir rootProject.projectDir.parentFile
+    doFirst {
+        commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                file('../tools/city_provider_package.py').absolutePath,
+                '--jar', cityProviderJar.get().archiveFile.get().asFile.absolutePath,
+                '--source-root', rootProject.projectDir.parentFile.absolutePath,
+                '--classes', layout.buildDirectory.dir('classes/java/cityProvider').get().asFile.absolutePath,
+                '--report', layout.buildDirectory.file('reports/city-provider-package.json').get().asFile.absolutePath
+    }
+}
+
+dependencies {
+    cityParkingPackagedRuntimeRuntimeOnly files(tasks.named('jar', Jar).flatMap { it.archiveFile }).builtBy(tasks.named('jar'))
+    cityParkingPackagedRuntimeRuntimeOnly files(cityProviderJar.flatMap { it.archiveFile }).builtBy(cityProviderJar)
+}
+
+// Export the original ModDev-owned launches after all four argument files exist.
+// No native process is started by this preparation task.
+def prepareCityParkingPackagedEnvironment = tasks.register('prepareCityParkingPackagedEnvironment') {
+    group = 'verification'
+    dependsOn tasks.named('jar'), tasks.named('verifyCityProviderJar'), tasks.named('cityParkingTestClasses')
+    dependsOn cityParkingPackagedProfiles.values().collect { 'prepare' + it + 'Run' }
+    outputs.file layout.buildDirectory.file('city-parking-packaged-launch.json')
+    outputs.upToDateWhen { false }
+    doLast {
+        if (!cityProviderPackaged || cityProviderPreviewEnabled || !fullPackRuntime || !cityRuntime || !transportRuntime
+                || withoutSociety || cityTerrainCandidate != null || currencyCandidate || taczCandidate != null || !cityPreviewRun)
+            throw new GradleException('Packaged parking requires its explicit original full runtime, source-bound artifacts and fresh run label.')
+        def launches = new LinkedHashMap<String, Object>()
+        cityParkingPackagedProfiles.each { phase, suffix ->
+            def nativeRun = tasks.named('run' + suffix).get()
+            def classpath = new LinkedHashSet<File>(nativeRun.classpath.files)
+            classpath.addAll(nativeRun.classpathProvider.files)
+            def arguments = nativeRun.jvmArgumentProviders.collectMany { argument -> argument.asArguments().toList() }
+            def folders = arguments.findAll { it.startsWith('-Dfml.modFolders=') }
+            if (folders.size() != 1 || classpath.isEmpty()) throw new GradleException('Missing original packaged ModDev launch authority.')
+            def vm = layout.buildDirectory.file('moddev/' + suffix.uncapitalize() + 'RunVmArgs.txt').get().asFile
+            def program = layout.buildDirectory.file('moddev/' + suffix.uncapitalize() + 'RunProgramArgs.txt').get().asFile
+            def hashes = new TreeMap<String, String>()
+            [vm, program].each { input ->
+                if (!input.isFile()) throw new GradleException('Missing original generated packaged argument file.')
+                hashes[input.toPath().toAbsolutePath().normalize().toString()] =
+                        MessageDigest.getInstance('SHA-256').digest(input.bytes).encodeHex().toString()
+            }
+            launches[phase == 'recovered' ? 'fresh' : phase] = [task: ':run' + suffix, main_class: nativeRun.mainClass.get(),
+                    classpath: classpath.collect { it.toPath().toAbsolutePath().normalize().toString() },
+                    jvm_provider_arguments: arguments, mod_classes: folders.first().substring('-Dfml.modFolders='.length()),
+                    vm_file: vm.toPath().toAbsolutePath().normalize().toString(),
+                    program_file: program.toPath().toAbsolutePath().normalize().toString(), argument_files_sha256: hashes]
+        }
+        def output = layout.buildDirectory.file('city-parking-packaged-launch.json').get().asFile
+        output.parentFile.mkdirs()
+        output.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                schema: 1, runtime_profile: cityParkingPackagedProfile,
+                source_commit: providers.environmentVariable('GITHUB_SHA').getOrElse('local'), processes: launches])) + '\n'
+    }
+}
+
+cityParkingPackagedProfiles.each { phase, suffix ->
+    def prepare = tasks.register('prepare' + suffix, Exec) {
+        dependsOn prepareCityParkingPackagedEnvironment
+        doFirst {
+            commandLine providers.gradleProperty('cityPackPython').getOrElse('python'),
+                    file('../tools/verify_native_parking_transport.py').absolutePath,
+                    '--prepare', phase, '--runtime-profile', cityParkingPackagedProfile,
+                    '--directory', layout.buildDirectory.dir('city-parking-packaged-native-' + cityPreviewRun).get().asFile.absolutePath,
+                    '--expected-source', providers.environmentVariable('GITHUB_SHA').getOrElse('local')
+        }
+    }
+    tasks.named('run' + suffix).configure { dependsOn prepare }
 }
 
 // A rerun never removes a previously generated preview save or evidence.

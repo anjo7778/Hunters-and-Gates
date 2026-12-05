@@ -165,6 +165,60 @@ def verify_altar_geometry(row: dict) -> None:
         shared.integer(row, "first_altar_geometry_recovery_elapsed_ticks", -1, -1)
 
 
+def verify_helper_ai_restoration(row: dict) -> None:
+    require = shared.require
+    observed = row.get("nonwinning_helper_ai")
+    require(type(observed) is dict and observed.get("pause_scope") == "original_boss_combat"
+            and observed.get("restoration_policy") == "captured_original_state_after_attributed_death_and_authority_controls",
+            "Helper boss isolation and later captured-state restoration must have explicit separate scopes")
+    captured = shared.integer(observed, "captured_elapsed_ticks", 0, row["gate_unload_elapsed_ticks"])
+    death = shared.integer(observed, "verified_death_elapsed_ticks", max(captured + 1, row["gate_unload_elapsed_ticks"] + 1),
+                           row["core_pickup_elapsed_ticks"] - 1)
+    shared.integer(observed, "restored_elapsed_ticks", death + 1, min(death + 3_999, row["core_pickup_elapsed_ticks"]))
+    party = shared.exact_uuid(observed.get("original_party"), "original helper party")
+    require(party not in {row["instance"], row["native_player_participant"], row["original_source_gate"]},
+            "The unchanged original helper party must not substitute a player, gate or dungeon identity")
+    retired = shared.exact_uuid(observed.get("retired_control_body"), "retired original helper")
+    records = observed.get("records")
+    require(type(records) is list and len(records) == 7,
+            "All seven original nonwinning bodies need their captured and final AI observations")
+    bodies, profiles = set(), set()
+    other_identities = {row[key] for key in ("fresh_world_run", "native_player_participant", "npc_profile", "npc_raid_body",
+        "native_returning_presence", "instance", "boss", "original_source_gate", "original_core_drop", "original_frame_lot",
+        "actual_replacement_original", "unique_identity")}
+    restored = 0
+    for item in records:
+        require(type(item) is dict, "Invalid original helper AI observation")
+        body = shared.exact_uuid(item.get("body"), "original helper body")
+        profile = shared.exact_uuid(item.get("profile"), "original helper profile")
+        require(body not in bodies and profile not in profiles and body not in other_identities
+                and profile not in other_identities, "Restoration must exclude the finder, other original actors and duplicate identities")
+        bodies.add(body)
+        profiles.add(profile)
+        for key in ("profile_created_by_fixture", "prior_no_ai", "before_restore_no_ai", "after_restore_no_ai", "alive", "same_loaded_original",
+                    "canonical_profile", "original_party", "unique_original_roster_row"):
+            require(type(item.get(key)) is bool, "Missing actual original helper predicate: " + key)
+        expected = ("retired_original" if not item["alive"] else
+                    "original_unavailable" if not item["same_loaded_original"] else
+                    "canonical_identity_changed" if not all(item[key] for key in
+                        ("canonical_profile", "original_party", "unique_original_roster_row")) else
+                    "restored_original_state")
+        require(item.get("result") == expected, "Original helper restoration must follow its observed identity/lifetime guards")
+        require(not item["alive"] or item["before_restore_no_ai"],
+                "Surviving original helpers must retain boss isolation until its declared restoration boundary")
+        if expected == "restored_original_state":
+            restored += 1
+            require(item["after_restore_no_ai"] == item["prior_no_ai"],
+                    "Restoration must preserve the exact captured AI value, including an originally disabled helper")
+        else:
+            require(item["after_restore_no_ai"] == item["before_restore_no_ai"],
+                    "Removed, unloaded or identity-changed originals must receive no AI write")
+        require(body != retired or expected == "retired_original",
+                "The original lifetime-control body must remain retired, without restoration or replacement")
+    require(retired in bodies and bodies.isdisjoint(profiles) and party not in bodies | profiles and restored > 0,
+            "The seven-body observation must retain the discarded original and witness an actual surviving-state restoration")
+
+
 def verify_evidence(row: dict) -> dict:
     require = shared.require
     require(type(row) is dict and type(row.get("schema")) is int and row["schema"] == 1
@@ -234,6 +288,7 @@ def verify_evidence(row: dict) -> dict:
                   "instance", "boss", "original_source_gate", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
     values = [shared.exact_uuid(row.get(key), key) for key in identities]
     require(len(set(values)) == len(values), "Distinct native actors, originals and world identity were conflated")
+    verify_helper_ai_restoration(row)
     verify_melee_geometry(row)
     verify_altar_geometry(row)
     require(row.get("discovery_finder") == row["npc_profile"]

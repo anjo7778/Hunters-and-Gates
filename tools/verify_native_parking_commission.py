@@ -16,6 +16,8 @@ import re
 import struct
 import uuid
 
+import native_parking_profiles as parking_profiles
+
 PHASES = ("start", "prepared", "economics", "recovered")
 FILES = {phase: "city-parking-commission-" + phase + ".json" for phase in PHASES}
 LAUNCH_FILES = {phase: "city-parking-commission-launch-" + phase + ".json" for phase in ("economics", "recovered")}
@@ -521,16 +523,19 @@ def verify_files(directory, source, through="recovered", fresh=None, reopen=None
     return result
 
 
-def verify_host(directory, source, fresh, reopen, require_passed=True):
+def verify_host(directory, source, fresh, reopen, require_passed=True, *, runtime_profile=parking_profiles.LOOSE):
+    parking_profiles.selected(runtime_profile)
     host = read(directory/"city-parking-host.json")
     manifest = read(directory/"city-parking-source.json")
     statuses = ("passed",) if require_passed else ("running", "verifying", "passed")
     require(integer(host.get("schema"), 1, 1) and host.get("status") in statuses and "failure" not in host
-            and host.get("source") == source and host.get("source_tree") == manifest.get("source_tree"),
+            and host.get("source") == source and host.get("source_tree") == manifest.get("source_tree")
+            and host.get("runtime_profile", parking_profiles.LOOSE) == runtime_profile
+            and manifest.get("runtime_profile", parking_profiles.LOOSE) == runtime_profile,
             "Original four-process native parking host did not complete on the exact source")
     rows = host.get("processes")
     phases = ("prepared", "economics", "fresh", "reopen")
-    tasks = (":runCityParkingPreparedCut", ":runCityParkingEconomicsCut", ":runCityParkingNative", ":runCityParkingNativeReopen")
+    tasks = parking_profiles.TASKS[runtime_profile]
     require(type(rows) is list and len(rows) == 4 and all(type(row) is dict for row in rows)
             and [row.get("phase") for row in rows] == list(phases), "Every actual original parking process must run in the required order")
     native = [read(directory/FILES["prepared"]), read(directory/FILES["economics"]), fresh, reopen]
@@ -540,7 +545,8 @@ def verify_host(directory, source, fresh, reopen, require_passed=True):
         command = row.get("command")
         require(type(command) is list and len(command) >= 2 and all(type(value) is str for value in command)
                 and command[-1] == task and all(flag in command for flag in ("--no-daemon", "--console=plain", "--max-workers=2",
-                    "-PfullPackRuntime=true", "-PcityRuntime=true", "-PtransportRuntime=true", "-PcityProviderPreview=true"))
+                    "-PfullPackRuntime=true", "-PcityRuntime=true", "-PtransportRuntime=true", parking_profiles.FLAGS[runtime_profile]))
+                and all(flag not in command for profile, flag in parking_profiles.FLAGS.items() if profile != runtime_profile)
                 and "-PcityPreviewRun="+str(host.get("run_label")) in command,
                 "Host did not launch the original isolated native parking profile: " + phase)
         require(command_prefix is None or command[:-1] == command_prefix, "Native parking runtime flags or launcher changed between processes")

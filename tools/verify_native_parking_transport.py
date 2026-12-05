@@ -18,9 +18,11 @@ import subprocess
 import uuid
 
 import verify_native_parking_commission as commissioning
+import native_parking_profiles as profiles
+import packaged_parking_runtime as packaged
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE = "pack-cities-transport-society-city-provider-preview-no-tacz"
+PROFILE = profiles.LOOSE
 SOURCE_SETS = ("main", "cityProvider", "cityParkingTest")
 SHA = re.compile(r"[a-f0-9]{40}")
 DIGEST = re.compile(r"[a-f0-9]{64}")
@@ -105,8 +107,10 @@ def runtime_pins() -> tuple[dict, dict]:
 
 
 def source_manifest(source: str, profile: str) -> dict:
-    require(profile == PROFILE, "Wrong exact native parking runtime profile")
+    profiles.selected(profile)
     tree = exact_source(source)
+    if profile == profiles.PACKAGED:
+        return packaged.source_manifest(ROOT, source, tree, *runtime_pins())
     compiled = {}
     for kind in ("classes/java", "resources"):
         for name in SOURCE_SETS:
@@ -129,7 +133,7 @@ def source_manifest(source: str, profile: str) -> dict:
     inputs = [ROOT / p for p in ("addon/build.gradle", "addon/gradle.properties", "pack.lock.json",
               "addon/dependencies.lock.json", "addon/modern-city-dependencies.lock.json",
               "tools/verify_native_parking_transport.py", "tools/verify_native_parking_commission.py",
-              "tools/run_native_parking_transport.py")]
+              "tools/run_native_parking_transport.py", "tools/native_parking_profiles.py")]
     for name in SOURCE_SETS:
         inputs.extend(p for p in (ROOT / "addon/src" / name).rglob("*") if p.is_file())
     return {"schema": 1, "source_commit": source, "source_tree": tree, "runtime_profile": profile,
@@ -138,11 +142,14 @@ def source_manifest(source: str, profile: str) -> dict:
             "built_runtime_sha256": {BUILT_PROVIDER: digest(ROOT / BUILT_PROVIDER)}}
 
 
-def proof_directory(directory: Path) -> Path:
+def proof_directory(directory: Path, runtime_profile: str = PROFILE) -> Path:
+    profiles.selected(runtime_profile)
     root = (ROOT / "addon/build").resolve()
     resolved = directory.resolve()
-    require(resolved.parent == root and bool(re.fullmatch(r"city-parking-native(?:-[a-z0-9_-]{1,48})?", resolved.name)),
-            "Use an isolated addon/build/city-parking-native directory")
+    stem = profiles.DIRECTORIES[runtime_profile]
+    suffix = r"(?:-[a-z0-9_-]{1,48})?" if runtime_profile == PROFILE else r"-[a-z0-9_-]{1,48}"
+    require(resolved.parent == root and bool(re.fullmatch(re.escape(stem) + suffix, resolved.name)),
+            "Use the selected isolated addon/build/" + stem + " directory")
     require(not any(p.is_symlink() for p in (directory, *directory.parents)), "Native proof cannot follow linked directories")
     return resolved
 
@@ -157,12 +164,15 @@ def world_file(directory: Path, name: str) -> Path:
     return path
 
 
-def stopped_checkpoint(directory: Path, source: str, live_boundary: bool = False) -> tuple[dict, dict, dict]:
+def stopped_checkpoint(directory: Path, source: str, live_boundary: bool = False,
+                       *, runtime_profile: str = PROFILE) -> tuple[dict, dict, dict]:
     """Read the original successful fresh stop, optionally requiring all six live files."""
     manifest = read(directory / "city-parking-source.json")
     fresh = read(directory / "city-parking-fresh.json")
     stopped = read(directory / "city-parking-fresh-stopped.json")
-    require(manifest.get("source_commit") == source and identity(manifest.get("run_id")),
+    profiles.selected(runtime_profile)
+    require(manifest.get("source_commit") == source and identity(manifest.get("run_id"))
+            and manifest.get("runtime_profile") == runtime_profile,
             "Ordinary reopen requires the exact original source/run manifest")
     commissioning.verify_files(directory, source, fresh=fresh)
     for value in (fresh, stopped):
@@ -174,6 +184,8 @@ def stopped_checkpoint(directory: Path, source: str, live_boundary: bool = False
     require(stopped["session"] == fresh["session"] and stopped["process_id"] == fresh["process_id"]
             and stopped.get("report_sha256") == digest(directory / "city-parking-fresh.json"),
             "Original fresh report or process identity changed after the native stop")
+    if runtime_profile == profiles.PACKAGED:
+        packaged.verify_receipt_binding(directory, "fresh", fresh, stopped)
     actor = mapping(mapping(fresh.get("custody")).get("saved")).get("actor")
     infrastructure = mapping(fresh.get("infrastructure"))
     require(identity(actor) and actor == infrastructure.get("commissioner")
@@ -189,8 +201,9 @@ def stopped_checkpoint(directory: Path, source: str, live_boundary: bool = False
     return manifest, fresh, stopped
 
 
-def verify_reopen_launch(directory: Path, source: str, live_boundary: bool = False) -> dict:
-    manifest, fresh, stopped = stopped_checkpoint(directory, source, live_boundary)
+def verify_reopen_launch(directory: Path, source: str, live_boundary: bool = False,
+                         *, runtime_profile: str = PROFILE) -> dict:
+    manifest, fresh, stopped = stopped_checkpoint(directory, source, live_boundary, runtime_profile=runtime_profile)
     launch = commissioning.read(directory / REOPEN_LAUNCH)
     keys = set(("schema status phase source run_id world_relative manifest actor predecessor_sha256 "
                 "captured_utc host_process_id level_sha256 owners_sha256").split())
@@ -209,8 +222,9 @@ def verify_reopen_launch(directory: Path, source: str, live_boundary: bool = Fal
     return launch
 
 
-def verify_reopen_startup(directory: Path, source: str, fresh_stop: dict, reopen: dict, host: dict) -> None:
-    launch = verify_reopen_launch(directory, source)
+def verify_reopen_startup(directory: Path, source: str, fresh_stop: dict, reopen: dict, host: dict,
+                          *, runtime_profile: str = PROFILE) -> None:
+    launch = verify_reopen_launch(directory, source, runtime_profile=runtime_profile)
     startup = reopen.get("startup")
     require(type(startup) is dict and set(startup) == {"launch_sha256", "input_level_sha256", "startup_level_sha256", "captured_utc"}
             and startup.get("launch_sha256") == commissioning.digest(directory / REOPEN_LAUNCH)
@@ -235,7 +249,7 @@ def verify_reopen_startup(directory: Path, source: str, fresh_stop: dict, reopen
 
 
 def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
-    directory = proof_directory(directory)
+    directory = proof_directory(directory, profile)
     require(phase in ("prepared", "economics", "recovered", "reopen"), "Unknown native parking preparation phase")
     manifest = source_manifest(source, profile)
     if phase == "prepared":
@@ -247,6 +261,8 @@ def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
         manifest["run_id"] = str(uuid.uuid4())
         (directory / "city-parking-native.marker").write_text(manifest["run_id"] + "\n", encoding="utf-8")
         (directory / "city-parking-source.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        if profile == profiles.PACKAGED:
+            packaged.retain_artifacts(directory, ROOT, manifest)
         for name, expected in read(ROOT / "pack.lock.json")["overrides"].items():
             relative = Path(name)
             require(name.startswith("overrides/") and ".." not in relative.parts and digest(ROOT / name) == expected,
@@ -257,23 +273,29 @@ def prepare(directory: Path, source: str, phase: str, profile: str) -> None:
         (directory / "eula.txt").write_text("eula=true\n", encoding="utf-8")
         (directory / "server.properties").write_text(
             "server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nenable-query=false\nenable-rcon=false\n"
-            "level-name=world\nlevel-seed=9\nlevel-type=huntersgates_city_parking_test:native_parking\n"
+            "level-name=world\nlevel-seed=9\nlevel-type=" + profiles.PRESETS[profile] + "\n"
             "view-distance=3\nsimulation-distance=3\nmax-tick-time=180000\n", encoding="utf-8")
     else:
         saved = read(directory / "city-parking-source.json")
         manifest["run_id"] = saved.get("run_id")
         require(saved == manifest, "Source, classes or native runtime changed between paid processes")
+        if profile == profiles.PACKAGED:
+            packaged.verify_retained_artifacts(directory, manifest)
         require(identity(saved.get("run_id")) and (directory/"city-parking-native.marker").read_text().strip() == saved["run_id"],
                 "Original native commissioning world marker changed")
         if phase in ("economics", "recovered"):
             prior = "prepared" if phase == "economics" else "economics"
             commissioning.verify_files(directory, source, through=prior, live_boundary=True)
             commissioning.verify_launch(directory, source, phase, live_boundary=True)
+            if profile == profiles.PACKAGED:
+                packaged.verify_completed_prefix(directory, manifest, prior)
             require(not any((directory/name).exists() for name in (commissioning.FILES[phase], "city-parking-fresh-stopped.json",
                     "city-parking-reopen.json", "city-parking-reopen-stopped.json")),
                     "Cut recovery cannot replace later evidence or treat a normal stopped run as an interruption")
             return
-        verify_reopen_launch(directory, source, live_boundary=True)
+        verify_reopen_launch(directory, source, live_boundary=True, runtime_profile=profile)
+        if profile == profiles.PACKAGED:
+            packaged.verify_completed_prefix(directory, manifest, "fresh")
         stopped = read(directory / "city-parking-fresh-stopped.json")
         for name, checksum in {**stopped["owners_sha256"], "level.dat": stopped["level_file_sha256"]}.items():
             target = directory / "original-native-owners" / name
@@ -409,28 +431,42 @@ def validate_living_time(fresh: dict, fresh_stop: dict, reopen: dict, reopen_sto
 
 
 def validate(manifest: dict, fresh: dict, fresh_stop: dict, reopen: dict, reopen_stop: dict,
-             source: str, report_hashes: dict | None = None) -> list[str]:
+             source: str, report_hashes: dict | None = None, *, runtime_profile: str = PROFILE) -> list[str]:
     errors = []
     if any(type(row) is not dict for row in (manifest, fresh, fresh_stop, reopen, reopen_stop)):
         return ["Every original native manifest/report/stop must be a JSON object"]
     def check(condition, reason):
         if not condition: errors.append(reason)
-    check(type(source) is str and bool(SHA.fullmatch(source)) and integer(manifest.get("schema"), 1, 1) and manifest.get("source_commit") == source
-          and bool(SHA.fullmatch(str(manifest.get("source_tree", "")))) and manifest.get("runtime_profile") == PROFILE,
+    try: profiles.selected(runtime_profile)
+    except ValueError as failure: return [str(failure)]
+    schema = 2 if runtime_profile == profiles.PACKAGED else 1
+    check(type(source) is str and bool(SHA.fullmatch(source)) and integer(manifest.get("schema"), schema, schema) and manifest.get("source_commit") == source
+          and bool(SHA.fullmatch(str(manifest.get("source_tree", "")))) and manifest.get("runtime_profile") == runtime_profile,
           "Wrong exact committed native parking source/profile")
     check(identity(manifest.get("run_id")), "Missing original disposable world identity")
-    for field in ("source_sha256", "compiled_sha256", "runtime_sha256", "provider_sha256", "built_runtime_sha256"):
+    for field in ("source_sha256", "compiled_sha256", "runtime_sha256", "provider_sha256"):
         check(hash_inventory(manifest.get(field)), "Missing frozen original native inputs: " + field)
-    check(REQUIRED_COMPILED <= mapping(manifest.get("compiled_sha256")).keys(), "Missing actual paid fixture/production class outputs")
+    if runtime_profile == profiles.PACKAGED:
+        fixture = {name for name in REQUIRED_COMPILED if any(name.startswith(base + "/") for base in packaged.FIXTURE_ROOTS)}
+        fixture.add("addon/build/classes/java/cityParkingTest/com/huntersandgates/test/city/NativeParkingPackagedRuntime.class")
+        errors.extend(packaged.validate_manifest(manifest, fixture))
+    else:
+        check(hash_inventory(manifest.get("built_runtime_sha256")), "Missing frozen original native inputs: built_runtime_sha256")
+        check(REQUIRED_COMPILED <= mapping(manifest.get("compiled_sha256")).keys(), "Missing actual paid fixture/production class outputs")
+        check(set(mapping(manifest.get("built_runtime_sha256"))) == {BUILT_PROVIDER}, "Missing exact source-built native staff artifact")
     ordinary, provider = runtime_pins()
     check(manifest.get("runtime_sha256") == {k: v["sha256"] for k, v in ordinary.items()}, "Original full native runtime pins changed")
     check(manifest.get("provider_sha256") == {k: v["sha256"] for k, v in provider.items()}, "Original native provider pins changed")
-    check(set(mapping(manifest.get("built_runtime_sha256"))) == {BUILT_PROVIDER}, "Missing exact source-built native staff artifact")
     for phase, report, stop in (("fresh", fresh, fresh_stop), ("reopen", reopen, reopen_stop)):
         for kind, row in (("report", report), ("stop", stop)):
             check(integer(row.get("schema"), 1, 1) and row.get("status") == "passed" and row.get("failure") is None
                   and "error" not in row and row.get("phase") == phase and row.get("source") == source
                   and row.get("run_id") == manifest.get("run_id"), phase + " " + kind + " is not original passing evidence")
+            check(row.get("runtime_profile", PROFILE) == runtime_profile,
+                  phase + " " + kind + " belongs to a different native runtime profile")
+            if runtime_profile == profiles.PACKAGED:
+                check(all(commissioning.checksum(row.get(name)) for name in ("runtime_attestation_sha256", "generator_attestation_sha256")),
+                      phase + " " + kind + " lacks actual packaged process/generator binding")
             check(integer(row.get("process_id"), 1) and identity(row.get("session")), phase + " lacks real process/session identity")
         check(report.get("process_id") == stop.get("process_id") and report.get("session") == stop.get("session"),
               phase + " stop belongs to another native process")
@@ -571,24 +607,34 @@ def validate(manifest: dict, fresh: dict, fresh_stop: dict, reopen: dict, reopen
     return errors
 
 
-def verify_files(directory: Path, source: str, require_host_passed: bool = True) -> dict:
+def verify_files(directory: Path, source: str, require_host_passed: bool = True,
+                 *, runtime_profile: str = PROFILE) -> dict:
     manifest = read(directory / "city-parking-source.json")
     reports = [read(directory / f"city-parking-{name}.json") for name in ("fresh", "fresh-stopped", "reopen", "reopen-stopped")]
     errors = validate(manifest, *reports, source,
-                      {phase: digest(directory / f"city-parking-{phase}.json") for phase in ("fresh", "reopen")})
+                      {phase: digest(directory / f"city-parking-{phase}.json") for phase in ("fresh", "reopen")}, runtime_profile=runtime_profile)
     try:
-        current = source_manifest(source, PROFILE); current["run_id"] = manifest.get("run_id")
+        current = source_manifest(source, runtime_profile); current["run_id"] = manifest.get("run_id")
         require(current == manifest, "Source/classes/runtime changed during the native paid proof")
         commissioning.verify_files(directory, source, fresh=reports[0], reopen=reports[2])
-        host = commissioning.verify_host(directory, source, reports[0], reports[2], require_passed=require_host_passed)
-        verify_reopen_startup(directory, source, reports[1], reports[2], host)
+        host = commissioning.verify_host(directory, source, reports[0], reports[2], require_passed=require_host_passed,
+                                         runtime_profile=runtime_profile)
+        verify_reopen_startup(directory, source, reports[1], reports[2], host, runtime_profile=runtime_profile)
+        if runtime_profile == profiles.PACKAGED:
+            packaged.verify_retained_artifacts(directory, manifest)
+            native = [read(directory / commissioning.FILES[phase]) for phase in ("prepared", "economics")] + [reports[0], reports[2]]
+            packaged.verify_attestations(directory, manifest, native, host)
+            for phase, related in (("prepared", [read(directory / commissioning.FILES["start"])]),
+                                   ("fresh", [read(directory / commissioning.FILES["recovered"]), reports[1]]),
+                                   ("reopen", [reports[3]])):
+                packaged.verify_receipt_binding(directory, phase, *related)
         for phase, stop, folder in (("fresh", reports[1], "original-native-owners"), ("reopen", reports[3], "world")):
             for name, checksum in {**stop["owners_sha256"], "level.dat": stop["level_file_sha256"]}.items():
                 require(digest(directory / folder / name) == checksum, phase + " original native file differs: " + name)
     except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as failure:
         errors.append(str(failure))
     return {"schema": 1, "status": "blocked" if errors else "passed", "source": source,
-            "run_id": manifest.get("run_id"), "errors": errors,
+            "run_id": manifest.get("run_id"), "runtime_profile": runtime_profile, "errors": errors,
             "scope": "original native commissioning across two abrupt cuts, committed paid taxi/freight and strict stopped-world reopen"}
 
 
@@ -596,14 +642,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--expected-source", required=True)
-    parser.add_argument("--runtime-profile", default=PROFILE)
+    parser.add_argument("--runtime-profile", choices=tuple(profiles.TASKS), default=PROFILE)
     parser.add_argument("--prepare", choices=("prepared", "economics", "recovered", "reopen"))
     args = parser.parse_args()
     if args.prepare:
         prepare(args.directory, args.expected_source, args.prepare, args.runtime_profile)
         print(f"Prepared exact native paid parking {args.prepare} process for {args.expected_source}")
     else:
-        result = verify_files(args.directory, args.expected_source)
+        result = verify_files(args.directory, args.expected_source, runtime_profile=args.runtime_profile)
         print(json.dumps(result, indent=2))
         if result["status"] != "passed": raise SystemExit(1)
 

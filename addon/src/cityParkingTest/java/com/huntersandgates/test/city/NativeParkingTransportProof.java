@@ -103,6 +103,7 @@ public final class NativeParkingTransportProof {
             runId=Files.readString(directory.resolve("city-parking-native.marker")).trim();UUID.fromString(runId);
             var manifest=read(directory.resolve("city-parking-source.json"));
             require(source.equals(manifest.get("source_commit").getAsString())&&runId.equals(manifest.get("run_id").getAsString()),"Wrong exact compiled source/run manifest");
+            NativeParkingPackagedRuntime.start(directory,source,runId);
             if(phase.equals("reopen")){
                 prior=read(directory.resolve("city-parking-fresh.json"));priorStop=read(directory.resolve("city-parking-fresh-stopped.json"));
                 require(prior.get("status").getAsString().equals("passed")&&priorStop.get("status").getAsString().equals("passed"),"The original paid native process did not complete and stop");
@@ -191,6 +192,7 @@ public final class NativeParkingTransportProof {
     private void started(ServerStartedEvent event){
         level=event.getServer().overworld();
         try{
+            NativeParkingPackagedRuntime.level(level);
             require(server==event.getServer()&&server.isDedicatedServer()&&CityWorldAPI.isCityWorld(level),"Actual dedicated CityWorld Overworld required");
             var recovered=phase.equals("fresh")?NativeParkingCommissionCutProbe.recover(server):Optional.<NativeParkingCommissionCutProbe.Recovery>empty();
             binding=CityProviderServer.bindingFor(level).orElseThrow();provider=CityProviderServer.publishedProvider(level).orElseThrow();
@@ -586,6 +588,7 @@ public final class NativeParkingTransportProof {
             if(phase.equals("reopen"))record.put("startup",startup);
             record.put("stage",stage);record.put("candidate_count",candidates.size());record.put("endpoint_count",endpoints.size());record.put("observation_attempts",attempts);record.put("cursor",cursor);
             record.put("loaded_owner_sha256",loadedOwners);record.put("offscreen_hold",offscreen);record.put("failure",failure==null?null:failure.toString());
+            if(status.equals("passed"))NativeParkingPackagedRuntime.attach(record);
             Files.writeString(directory.resolve("city-parking-"+phase+".json"),JSON.toJson(record));
         }catch(Exception error){throw new IllegalStateException("Cannot preserve actual native parking evidence",error);}
     }
@@ -597,6 +600,7 @@ public final class NativeParkingTransportProof {
             result.put("owners_sha256",hashes);result.put("level_file_sha256",hash(world().resolve("level.dat")));result.put("report_sha256",hash(directory.resolve("city-parking-"+phase+".json")));
             var clock=LivingTimeSavedData.load(NbtIo.readCompressed(world().resolve("data/"+LivingTimeSavedData.NAME+".dat"),NbtAccounter.create(1_048_576)).getCompound("data"),level.registryAccess());
             require(clock.healthy(level.getSeed()),"Actual stopped Living Time save unavailable");result.put("living_time",clockData(level,clock.state()));
+            if(passed)NativeParkingPackagedRuntime.attach(result);
             Files.writeString(directory.resolve("city-parking-"+phase+"-stopped.json"),JSON.toJson(result));
         }catch(Exception failure){throw new IllegalStateException("Cannot prove actual paid-native process stop",failure);}
     }

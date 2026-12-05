@@ -64,6 +64,17 @@ class NativeOriginalCoreTraceTest {
         assertEquals(1,lines.size());
     }
 
+    @Test void nativeCadenceReadsAreFiniteAndCannotConsumePickupOrRemovalEvidence(){
+        var original=new Object();var lines=new ArrayList<String>();
+        var trace=new NativeOriginalCoreTrace(original,ID,lines::add);
+        for(int i=0;i<1000;i++)trace.observe(original,"native_tick",Map.of("tick",i));
+        assertEquals(6,lines.size());assertFalse(trace.accepts(original,"native_tick"));
+        trace.observe(original,"pickup_pre",Map.of("tick",1001));
+        trace.observe(original,"pickup_post",Map.of("tick",1001));
+        trace.observe(original,"leave",Map.of("reason","DISCARDED"));
+        assertEquals(9,lines.size());
+    }
+
     @Test void escapedAndLongValuesSurviveTheOriginalRawLogLineLimitWithAnExplicitTruncationMarker(){
         var original=new Object();var lines=new ArrayList<String>();
         var trace=new NativeOriginalCoreTrace(original,ID,lines::add);

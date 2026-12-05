@@ -16,6 +16,7 @@ import time
 import tomllib
 import uuid
 import zipfile
+import native_city_profile as native
 
 MAX_FILE = 128 * 1024 * 1024
 HEX = re.compile(r'[a-f0-9]{64}\Z')
@@ -28,7 +29,7 @@ FIRST_PARTY_MOD_ID = 'huntersgates'
 # External runtimes are a reviewed, closed set. Their project IDs identify the
 # same optional development dependencies; they are not invented CurseForge file
 # IDs and are never emitted into the CurseForge manifest.
-RUNTIME_GROUPS = {269024: 'cities', 266707: 'transport', 658286: 'transport', 388908: 'transport'}
+RUNTIME_GROUPS = {269024: 'cities', 266707: 'transport', 658286: 'transport', 388908: 'transport', 472521: 'currency'}
 REVIEWED_EXTERNAL_RUNTIME = {
     658286: {
         'name': 'Automobility', 'projectID': 658286,
@@ -56,7 +57,163 @@ REVIEWED_EXTERNAL_RUNTIME = {
         'sourceCommit': '3b1617cbdd6a88c645f9af6fb1ebad6714fbc798', 'license': 'LGPL-3.0',
         'modrinthProjectID': '74piZbBF', 'modrinthVersionID': 'tGW6Zlf9',
     },
+    472521: {
+        'name': "Lightman's Currency", 'projectID': 472521,
+        'filename': 'lightmanscurrency-1.21-2.3.0.6.jar',
+        'url': 'https://cdn.modrinth.com/data/wvMc8AJt/versions/XMHRtEIk/lightmanscurrency-1.21-2.3.0.6.jar',
+        'sha256': 'eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4',
+        'size': 8073221, 'side': 'both', 'runtimeGroup': 'currency',
+        'source': 'https://modrinth.com/mod/lightmans-currency/version/XMHRtEIk',
+        'sourceRepository': 'https://github.com/Lightman314/LightmansCurrency',
+        'sourceCommit': '4d9579a572d2238004f6be621b68845e730c3c11',
+        'license': 'Apache-2.0', 'modrinthProjectID': 'wvMc8AJt',
+        'modrinthVersionID': 'XMHRtEIk',
+    },
 }
+# These identities are actual Modrinth project IDs, with no invented CurseForge IDs.
+REVIEWED_FOOD_RUNTIME = {'R2OftAxM': {'name': "Farmer's Delight",
+              'modId': 'farmersdelight',
+              'modVersion': '1.3.4',
+              'filename': 'FarmersDelight-1.21.1-1.3.4.jar',
+              'url': 'https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar',
+              'sha256': '139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c',
+              'size': 3160490,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/farmers-delight/version/XTVZDOol',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'R2OftAxM',
+              'modrinthVersionID': 'XTVZDOol',
+              'projectSource': 'https://github.com/vectorwing/FarmersDelight',
+              'projectLicense': {'id': 'MIT', 'name': 'MIT License', 'url': None},
+              'artifactLicense': 'MIT License'},
+ '7RX5NJsV': {'name': 'korean-delight',
+              'modId': 'korean_food',
+              'modVersion': '2.0.0-b1',
+              'filename': 'KRdelight-neoforge-2.0.0-b1.jar',
+              'url': 'https://cdn.modrinth.com/data/7RX5NJsV/versions/9L2bKSjm/KRdelight-neoforge-2.0.0-b1.jar',
+              'sha256': 'a0b1e8532d857b3504badc5022669b5b43eb167bf30146fcf1f2833269eea633',
+              'size': 601255,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/korean-delight/version/9L2bKSjm',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': '7RX5NJsV',
+              'modrinthVersionID': '9L2bKSjm',
+              'projectSource': 'https://github.com/sacomo1357/korean-delight',
+              'projectLicense': {'id': 'MIT', 'name': 'MIT License', 'url': 'https://opensource.org/license/mit'},
+              'artifactLicense': 'All Rights Reserved'},
+ 'YttyNOFA': {'name': 'Cultural Delights',
+              'modId': 'culturaldelights',
+              'modVersion': '0.19.8',
+              'filename': 'culturaldelights-1.21.1-0.19.8.jar',
+              'url': 'https://cdn.modrinth.com/data/YttyNOFA/versions/LYCtSz7r/culturaldelights-1.21.1-0.19.8.jar',
+              'sha256': '3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc',
+              'size': 1004043,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/cultural-delights/version/LYCtSz7r',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'YttyNOFA',
+              'modrinthVersionID': 'LYCtSz7r',
+              'projectSource': 'https://github.com/Baisylia/Cultural-Delights-1.19.2',
+              'projectLicense': {'id': 'LicenseRef-All-Rights-Reserved', 'name': '', 'url': None},
+              'artifactLicense': 'All Rights Reserved'},
+ 'Ohy0TgO2': {'name': "Gensokyo Delight ~ Youkais' Feasts",
+              'modId': 'youkaisfeasts',
+              'modVersion': '1.1.3',
+              'filename': 'youkaisfeasts-1.1.3.jar',
+              'url': 'https://cdn.modrinth.com/data/Ohy0TgO2/versions/wO1Dq6PM/youkaisfeasts-1.1.3.jar',
+              'sha256': 'c4fbea8bea0ab8b2f412dc0cf98c1d36f9581e5c25d63d389c4759003ad0c747',
+              'size': 3964237,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/gensokyo-delight-youkais-feasts/version/wO1Dq6PM',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'Ohy0TgO2',
+              'modrinthVersionID': 'wO1Dq6PM',
+              'projectSource': 'https://github.com/Minecraft-LightLand/Youkai-Homecoming/tree/1.20/lite',
+              'projectLicense': {'id': 'LGPL-2.1-only',
+                                 'name': 'GNU Lesser General Public License v2.1 only',
+                                 'url': None},
+              'artifactLicense': 'LGPL-2.1'},
+ 'LBa22RMa': {'name': 'Roll Delight',
+              'modId': 'roll_delight',
+              'modVersion': '1.3.0',
+              'filename': '[1.21.1] Roll Delight-1.3.0-neoforge.jar',
+              'url': 'https://cdn.modrinth.com/data/LBa22RMa/versions/DvPAwojw/%5B1.21.1%5D%20Roll%20Delight-1.3.0-neoforge.jar',
+              'sha256': 'ac3a36ab3d214f6eb2cf1cdab5a656d2ac159b663c65cd1ab9dadcd8fca22f9a',
+              'size': 143358,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/roll-delight/version/DvPAwojw',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'LBa22RMa',
+              'modrinthVersionID': 'DvPAwojw',
+              'projectSource': None,
+              'projectLicense': {'id': 'LicenseRef-All-Rights-Reserved', 'name': '', 'url': None},
+              'artifactLicense': 'All Rights Reserved'},
+ 'oNB5jhlA': {'name': "[Let's Do] Bakery - Farm&Charm Compat",
+              'modId': 'bakery',
+              'modVersion': '2.1.12',
+              'filename': 'letsdo-bakery-neoforge-2.1.12.jar',
+              'url': 'https://cdn.modrinth.com/data/oNB5jhlA/versions/DCBD28KS/letsdo-bakery-neoforge-2.1.12.jar',
+              'sha256': 'd7d433ff15b8cd1d721d67d3c51f07b1b6ba9e366db75387573e14b1729b7231',
+              'size': 1087926,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/lets-do-bakery-farmcharm-compat/version/DCBD28KS',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'oNB5jhlA',
+              'modrinthVersionID': 'DCBD28KS',
+              'projectSource': 'https://github.com/Let-s-Do-Collection/Bakery',
+              'projectLicense': {'id': 'LicenseRef-Custom',
+                                 'name': '',
+                                 'url': 'https://github.com/satisfyu/Bakery/blob/1.20.1/License'},
+              'artifactLicense': 'Custom'},
+ 'lhGA9TYQ': {'name': 'Architectury API',
+              'modId': 'architectury',
+              'modVersion': '13.0.12',
+              'filename': 'architectury-13.0.12-neoforge.jar',
+              'url': 'https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar',
+              'sha256': 'aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0',
+              'size': 584731,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/architectury-api/version/xGfBrBzj',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'lhGA9TYQ',
+              'modrinthVersionID': 'xGfBrBzj',
+              'projectSource': 'https://github.com/architectury/architectury',
+              'projectLicense': {'id': 'LGPL-3.0-only',
+                                 'name': 'GNU Lesser General Public License v3.0 only',
+                                 'url': None},
+              'artifactLicense': 'GNU LGPLv3'},
+ 'HJetCzWo': {'name': "[Let's Do] Farm & Charm",
+              'modId': 'farm_and_charm',
+              'modVersion': '1.1.30',
+              'filename': 'letsdo-farm_and_charm-neoforge-1.1.30.jar',
+              'url': 'https://cdn.modrinth.com/data/HJetCzWo/versions/MHwqmUI6/letsdo-farm_and_charm-neoforge-1.1.30.jar',
+              'sha256': '4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd',
+              'size': 2875644,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/lets-do-farm-charm/version/MHwqmUI6',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'HJetCzWo',
+              'modrinthVersionID': 'MHwqmUI6',
+              'projectSource': 'https://github.com/Let-s-Do-Collection/FarmAndCharm',
+              'projectLicense': {'id': 'LicenseRef-Custom',
+                                 'name': '',
+                                 'url': 'https://github.com/satisfyu/FarmAndCharm/blob/main/License'},
+              'artifactLicense': 'Custom'},
+ 'fUmGbGfK': {'name': "[Let's Do] Foundation",
+              'modId': 'foundation',
+              'modVersion': '1.1.0',
+              'filename': 'letsdo-foundation-neoforge-1.1.0.jar',
+              'url': 'https://cdn.modrinth.com/data/fUmGbGfK/versions/eJNr3phb/letsdo-foundation-neoforge-1.1.0.jar',
+              'sha256': 'd791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1',
+              'size': 784047,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/lets-do-foundation/version/eJNr3phb',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'fUmGbGfK',
+              'modrinthVersionID': 'eJNr3phb',
+              'projectSource': 'https://github.com/Let-s-Do-Collection/Foundation',
+              'projectLicense': {'id': 'LicenseRef-All-Rights-Reserved', 'name': '', 'url': None},
+              'artifactLicense': 'Custom'}}
 # NeoForge can rewrite these exact loader files on startup. Pack overrides
 # supply initial defaults only; do not mistake normal runtime writes for
 # tampering or overwrite a user's loader settings during an upgrade.
@@ -64,6 +221,32 @@ RUNTIME_CONFIGS = frozenset({
     'config/fml.toml', 'config/neoforge-client.toml',
     'config/neoforge-common.toml', 'config/neoforge-server.toml',
 })
+NATIVE_TEXT_CONFIG_OVERRIDES = frozenset({
+    'overrides/config/lightmanscurrency-common.txt',
+    'overrides/config/lightmanscurrency-server.txt',
+})
+# ConfigFile.reload() in the exact reviewed Lightman source always rewrites its
+# .txt files, expanding defaults and using native comments/tabs/line endings.
+# These two files are therefore verified by their required economic settings
+# after launch. This is not the unrestricted loader-default exemption above.
+CURRENCY_TEXT_SETTINGS = {
+    'config/lightmanscurrency-common.txt': dict.fromkeys((
+        'crafting.coin_mint.canCraftCoinMint', 'crafting.coin_mint.canMint',
+        'crafting.coin_mint.canMelt', 'loot.entities.enabled',
+        'loot.entities.allowSpawnedDrops', 'loot.entities.allowFakePlayerDrops',
+        'loot.chests.enabled', 'events.chocolate', 'events.startingRewards',
+        'events.lootReplacements', 'villagers.piglinsBarterCoins',
+        'villagers.addCustomWanderingTrades', 'villagers.addBanker',
+        'villagers.addCashier', 'villagers.modification.changeVanillaTrades',
+        'villagers.modification.changeModdedTrades',
+        'villagers.modification.changeWanderingTrades', 'compat.impactorModule',
+    ), 'false'),
+    'config/lightmanscurrency-server.txt': {
+        'bank_accounts.interest': '0.0', 'bank_accounts.forceInterest': 'false',
+    },
+}
+CURRENCY_COIN_CONFIG = 'config/lightmanscurrency/MasterCoinList.json'
+CURRENCY_COIN_SHA256 = 'dec543d27e50012b0e3cbfd1640e22922a549b85dd178142c792203ee3a5c598'
 SEMVER = re.compile(
     r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)'
     r'(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)'
@@ -86,6 +269,73 @@ def file_hash(path):
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def read_native_json(path):
+    """Native profile metadata is bounded and has no duplicate/ambiguous keys."""
+    path = Path(path)
+    if not path.is_file() or path.stat().st_size > 2 * 1024 * 1024:
+        raise PackError('Missing or oversized native profile metadata.')
+    return _native_call(native.provider._json, path.read_bytes())
+
+
+def _currency_text_paths(record):
+    """Only the exact reviewed installed/runtime pin enables native text writes."""
+    reviewed = REVIEWED_EXTERNAL_RUNTIME[472521]
+    entries = record.get('external_runtime', [])
+    return frozenset(CURRENCY_TEXT_SETTINGS) if isinstance(entries, list) and reviewed in entries else frozenset()
+
+
+def _currency_receipt_paths(record):
+    """A mutable ownership receipt cannot authorize a different coin chain."""
+    paths = _currency_text_paths(record)
+    files = record.get('files')
+    if paths and (not isinstance(files, dict) or files.get(CURRENCY_COIN_CONFIG) != CURRENCY_COIN_SHA256):
+        raise PackError('Currency denomination chain receipt must retain its reviewed hash.')
+    return paths
+
+
+def _currency_text_settings(name, data):
+    """Accept native formatting/default expansion, while retaining money policy.
+
+    Match the pinned ConfigFile parser's section/option semantics. In particular,
+    spaces before '=' are not stripped from the option name: upstream would fail
+    to recognize that option and could fall back to an unsafe native default.
+    Duplicate assignments are rejected instead of accepting a later override.
+    """
+    if not isinstance(data, bytes) or not 0 < len(data) <= 2 * 1024 * 1024:
+        raise PackError('Missing or oversized native currency configuration: ' + name)
+    try:
+        text = data.decode('utf-8')
+    except UnicodeDecodeError as failure:
+        raise PackError('Native currency configuration must be UTF-8: ' + name) from failure
+    section, values = '', {}
+    for raw in text.replace('\r\n', '\n').replace('\r', '\n').split('\n'):
+        line = raw.lstrip(' \t\f')
+        if not line or line.startswith('#'):
+            continue
+        if re.fullmatch(r'\[[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\][ \t\f]*', line):
+            section = line.rstrip(' \t\f')[1:-1]
+            continue
+        option, separator, value = line.partition('=')
+        if not separator or not re.fullmatch(r'[A-Za-z0-9_]+', option):
+            raise PackError('Ambiguous native currency option or section: ' + name)
+        key = (section + '.' if section else '') + option
+        if key in values:
+            raise PackError('Duplicate native currency option: ' + key)
+        values[key] = value.strip(' \t\f')
+    for key, expected in CURRENCY_TEXT_SETTINGS[name].items():
+        if values.get(key) != expected:
+            raise PackError('Native currency issuance setting must remain ' + expected + ': ' + key)
+
+
+def _currency_file_matches(name, path, expected, native_paths):
+    if name in native_paths:
+        if not path.is_file() or not 0 < path.stat().st_size <= 2 * 1024 * 1024:
+            return False
+        _currency_text_settings(name, path.read_bytes())
+        return True
+    return path.is_file() and file_hash(path) == expected
 
 
 def linked(path):
@@ -173,7 +423,93 @@ def download(url, limit=MAX_FILE):
 
 def all_mods(lock):
     """All managed artifacts, while the CurseForge manifest retains only mods[]."""
-    return list(lock['mods']) + list(lock.get('external_runtime', [])) + list(lock.get('first_party', []))
+    result = list(lock['mods']) + list(lock.get('external_runtime', [])) + list(lock.get('first_party', []))
+    if lock.get('schema') == 4:
+        result += list(lock['native_runtime']) + [lock['city_provider']]
+    return result
+
+
+def _native_call(function, *args):
+    try:
+        return function(*args)
+    except (ValueError, KeyError, TypeError, AttributeError) as failure:
+        raise PackError(str(failure)) from failure
+
+
+def profile_root(root, profile=native.LEGACY, *, create=False):
+    """Bind new profile state without adopting legacy caches or transactions."""
+    _native_call(native.select, profile)
+    root = Path(root)
+    marker = inside(root, root/native.ROOT_MARKER)
+    if profile == native.LEGACY:
+        if marker.exists():
+            raise PackError('Native profile state cannot be used by the legacy profile.')
+        return
+    if marker.exists():
+        if not marker.is_file() or read_native_json(marker) != native.ROOT_IDENTITY:
+            raise PackError('Native profile root identity changed.')
+    elif create:
+        if any((root/name).exists() for name in ('cache', 'backups', 'pending.json', 'prism', 'shared-instance.json', 'native-instance.json')):
+            raise PackError('Existing legacy or unbound profile state will not be adopted.')
+        write_json(marker, native.ROOT_IDENTITY)
+    else:
+        raise PackError('Native profile root has not been explicitly initialized.')
+
+
+def _record_profile(record, profile):
+    if profile == native.PROFILE:
+        _native_call(native.receipt, record)
+    elif (not isinstance(record, dict) or record.get('schema', 1) != 1
+          or any(key in record for key in ('profile', 'native_identity', 'city_provider', 'native_runtime', 'definition_path'))):
+        raise PackError('Native or invalid ownership record cannot be used by the legacy profile.')
+
+
+def _journal_profile(journal, profile, pending=None):
+    if profile == native.PROFILE:
+        _native_call(native.journal, journal, pending)
+    elif any(key in value for value in (journal, pending or {})
+             for key in ('profile', 'definition_path', 'target_identity', 'pair_sha256')):
+        raise PackError('Native transaction cannot be restored into the legacy profile.')
+
+
+def verify_definition_identity(root, lock, commit):
+    """Recheck the exact selectively fetched native definition before using it."""
+    root = Path(root)
+    path = inside(root, root/'.mts-definition.json')
+    if not path.is_file() or path.stat().st_size > 512 * 1024:
+        raise PackError('Native definition is missing its immutable source receipt.')
+    receipt = read_native_json(path)
+    names = {'manifest.json', 'pack.lock.json', *lock['overrides']}
+    if (not isinstance(receipt, dict) or set(receipt) != {'schema', 'profile', 'definition_path', 'commit', 'files'}
+            or type(receipt['schema']) is not int or receipt['schema'] != 1
+            or receipt['profile'] != native.PROFILE or receipt['definition_path'] != native.DEFINITION_PATH
+            or receipt['commit'] != commit or not isinstance(receipt['files'], dict)
+            or set(receipt['files']) != names):
+        raise PackError('Native definition source/profile/path receipt changed.')
+    total = 0
+    for name, expected in receipt['files'].items():
+        relative(name)
+        file = inside(root, root/name)
+        if (not isinstance(expected, str) or not HEX.fullmatch(expected) or not file.is_file()
+                or file.stat().st_size > 2 * 1024 * 1024 or file_hash(file) != expected):
+            raise PackError('Native cached definition differs from its exact immutable source.')
+        total += file.stat().st_size
+    if total > 32 * 1024 * 1024:
+        raise PackError('Native definition exceeds its unchanged total size limit.')
+
+
+def _native_receipt_source(root, record):
+    """Bind installed/rollback pins to the independently retained definition."""
+    _native_call(native.receipt, record)
+    definition = inside(root, Path(root)/'sources'/native.PROFILE/record['commit'])
+    manifest, lock = validate(definition, profile=native.PROFILE)
+    verify_definition_identity(definition, lock, record['commit'])
+    expected = {'mods/'+pin['filename']:pin['sha256'] for pin in all_mods(lock) if pin['side'] != 'server'}
+    expected.update({name.removeprefix('overrides/'):sha for name,sha in lock['overrides'].items()})
+    if (record['native_identity'] != _native_call(native.identity, lock, record['commit'])
+            or record['files'] != expected or record.get('version') != manifest.get('version')
+            or record.get('external_runtime') != [pin for pin in lock['external_runtime'] if pin['side'] != 'server']):
+        raise PackError('Native ownership receipt differs from its independent immutable definition.')
 
 
 def _artifact(mod, filenames=None):
@@ -189,7 +525,7 @@ def _artifact(mod, filenames=None):
         raise PackError('Missing mod hash / size.')
     if not isinstance(mod.get('side'), str) or mod['side'] not in {'both', 'client', 'server'}:
         raise PackError('Unknown mod side.')
-    if 'runtimeGroup' in mod and (not isinstance(mod['runtimeGroup'], str) or mod['runtimeGroup'] not in {'cities', 'transport'}):
+    if 'runtimeGroup' in mod and (not isinstance(mod['runtimeGroup'], str) or mod['runtimeGroup'] not in {'cities', 'transport', 'currency', 'food'}):
         raise PackError('Unknown optional runtime group.')
 
 
@@ -209,7 +545,9 @@ def _curseforge(mod, filenames=None):
 def _external_runtime(mod, filenames=None):
     _artifact(mod, filenames)
     identity = mod.get('projectID')
-    reviewed = REVIEWED_EXTERNAL_RUNTIME.get(identity) if type(identity) is int else None
+    modrinth = mod.get('modrinthProjectID')
+    reviewed = (REVIEWED_EXTERNAL_RUNTIME.get(identity) if type(identity) is int else
+                REVIEWED_FOOD_RUNTIME.get(modrinth) if isinstance(modrinth, str) and 'projectID' not in mod else None)
     if reviewed is None or mod != reviewed:
         raise PackError('Unreviewed external runtime identity, artifact, or transformation.')
     source = mod.get('sourceArtifact')
@@ -220,16 +558,26 @@ def _external_runtime(mod, filenames=None):
     checked_url(mod['url'], FIRST_PARTY_HOSTS | MODRINTH_HOSTS)
 
 
+def dependency_identity(mod):
+    """Keep real CurseForge and Modrinth namespaces distinct during merges."""
+    if type(mod.get('projectID')) is int:
+        return ('curseforge', mod['projectID'])
+    if isinstance(mod.get('modrinthProjectID'), str):
+        return ('modrinth', mod['modrinthProjectID'])
+    raise PackError('A dependency needs its actual project identity.')
+
+
 def _external_runtime_list(entries, filenames=None, projects=None):
-    if not isinstance(entries, list) or len(entries) > len(REVIEWED_EXTERNAL_RUNTIME):
+    if not isinstance(entries, list) or len(entries) > len(REVIEWED_EXTERNAL_RUNTIME) + len(REVIEWED_FOOD_RUNTIME):
         raise PackError('Invalid external runtime list.')
-    projects = set() if projects is None else projects
+    projects = set() if projects is None else {('curseforge', project) for project in projects}
     filenames = set() if filenames is None else filenames
     for mod in entries:
         _external_runtime(mod, filenames)
-        if mod['projectID'] in projects:
+        identity = dependency_identity(mod)
+        if identity in projects:
             raise PackError('Duplicate external runtime project.')
-        projects.add(mod['projectID'])
+        projects.add(identity)
 
 
 def _first_party(mod, filenames=None):
@@ -247,10 +595,19 @@ def _first_party(mod, filenames=None):
     checked_url(mod['url'], FIRST_PARTY_HOSTS)
 
 
-def validate(root):
+def validate(root, *, profile=native.LEGACY):
     root = Path(root)
-    m, lock = read_json(root/'manifest.json'), read_json(root/'pack.lock.json')
-    if (type(lock.get('schema')) is not int or lock['schema'] not in {1, 2, 3}
+    _native_call(native.select, profile)
+    read = read_native_json if profile == native.PROFILE else read_json
+    m, lock = read(root/'manifest.json'), read(root/'pack.lock.json')
+    if not isinstance(m, dict) or not isinstance(lock, dict):
+        raise PackError('Invalid pack definition objects.')
+    if profile == native.PROFILE:
+        _native_call(native.lock_policy, lock)
+    elif any(key in lock for key in ('profile', 'definition_path', 'city_provider', 'native_runtime')):
+        raise PackError('Native profile fields require explicit native-city-parking selection.')
+    schemas = {4} if profile == native.PROFILE else {1, 2, 3}
+    if (type(lock.get('schema')) is not int or lock['schema'] not in schemas
         or m.get('manifestVersion') != 1 or m.get('manifestType') != 'minecraftModpack'
         or m.get('overrides') != 'overrides' or m.get('minecraft', {}).get('version') != '1.21.1'
         or lock.get('minecraft') != '1.21.1' or not re.fullmatch(r'21\.1\.[0-9]+', lock.get('neoforge', ''))
@@ -269,22 +626,40 @@ def validate(root):
         raise PackError('Invalid first-party mod list for this lock schema.')
     for mod in first_party: _first_party(mod, filenames)
     if (lock['schema'] < 3 and 'external_runtime' in lock
-            or lock['schema'] == 3 and 'external_runtime' not in lock):
+            or lock['schema'] >= 3 and 'external_runtime' not in lock):
         raise PackError('External runtimes require an explicit schema 3 list.')
     _external_runtime_list(lock.get('external_runtime', []), filenames, {pair[0] for pair in pairs})
+    if profile == native.PROFILE:
+        identities = {dependency_identity(mod) for mod in lock['mods'] + lock['external_runtime']}
+        for mod in lock['native_runtime']:
+            _artifact(mod, filenames)
+            identity = dependency_identity(mod)
+            if identity in identities:
+                raise PackError('Native runtime is duplicated in another dependency category.')
+            identities.add(identity)
+        _artifact(lock['city_provider'], filenames)
     if pairs != {(f['projectID'], f['fileID']) for f in m['files']} or len(m['files']) != len(pairs):
         raise PackError('Manifest and lock disagree.')
     configs = lock.get('overrides', {})
     if len(configs) > 2000: raise PackError('Too many overrides.')
     for name, sha in configs.items():
         p = relative(name)
-        if len(p.parts) < 3 or p.parts[:2] not in {('overrides', 'config'), ('overrides', 'defaultconfigs')} or p.suffix not in {'.json', '.toml', '.properties', '.cfg', '.snbt'}:
+        if len(p.parts) < 3 or p.parts[:2] not in {('overrides', 'config'), ('overrides', 'defaultconfigs')} or (p.suffix not in {'.json', '.toml', '.properties', '.cfg', '.snbt'} and name not in NATIVE_TEXT_CONFIG_OVERRIDES):
             raise PackError('Only configuration overrides are allowed.')
         f = inside(root, root.joinpath(*p.parts))
         if not HEX.fullmatch(sha) or not f.is_file() or f.stat().st_size > 2*1024*1024 or file_hash(f) != sha:
             raise PackError('Override hash mismatch.')
     actual = {p.relative_to(root).as_posix() for p in (root/'overrides').rglob('*') if p.is_file()}
     if actual != set(configs): raise PackError('Unlisted configuration file.')
+    currency_paths = _currency_text_paths(lock)
+    if currency_paths:
+        required = currency_paths | {CURRENCY_COIN_CONFIG}
+        if not {'overrides/' + name for name in required}.issubset(configs):
+            raise PackError('The pinned currency runtime requires every reviewed monetary configuration.')
+        for name in currency_paths:
+            _currency_text_settings(name, (root/'overrides'/name).read_bytes())
+        if configs['overrides/' + CURRENCY_COIN_CONFIG] != CURRENCY_COIN_SHA256:
+            raise PackError('The currency denomination chain must retain its reviewed hash.')
     return m, lock
 
 
@@ -312,12 +687,19 @@ def _first_party_metadata(data, mod):
         raise PackError('First-party JAR has invalid NeoForge metadata.') from e
 
 
-def mod_bytes(mod, cache, fetch=download):
-    first_party = 'repository' in mod or 'modId' in mod
+def mod_bytes(mod, cache, fetch=download, *, profile=native.LEGACY):
+    _native_call(native.select, profile)
+    city_provider = profile == native.PROFILE and mod.get('modId') == native.provider.MOD_ID
+    city_runtime = profile == native.PROFILE and mod.get('modId') in {'cityworld', 'roads', 'tellus'}
+    if city_provider: _native_call(native.provider_pin, mod)
+    if city_runtime: _native_call(native.dependency, mod)
+    first_party = not (city_provider or city_runtime) and ('repository' in mod or 'modId' in mod and 'modrinthProjectID' not in mod)
     if first_party: _first_party(mod)
-    external = (type(mod.get('projectID')) is int and mod['projectID'] in REVIEWED_EXTERNAL_RUNTIME
+    if first_party and profile == native.PROFILE: _native_call(native.core_pin, mod)
+    external = not (city_provider or city_runtime) and (type(mod.get('projectID')) is int and mod['projectID'] in REVIEWED_EXTERNAL_RUNTIME
                 or any(key in mod for key in ('sourceArtifact', 'compatibilityPatch', 'modrinthProjectID', 'modrinthVersionID')))
     if external: _external_runtime(mod)
+    food = external and mod.get('runtimeGroup') == 'food'
     if (not isinstance(mod.get('sha256'), str) or not HEX.fullmatch(mod['sha256'])
             or type(mod.get('size')) is not int or not 0 < mod['size'] <= MAX_FILE):
         raise PackError('Missing mod hash / size.')
@@ -329,6 +711,9 @@ def mod_bytes(mod, cache, fetch=download):
         if not zipfile.is_zipfile(io.BytesIO(data)):
             raise PackError('Cached mod failed ZIP validation: '+mod.get('name', mod['filename']))
         if first_party: _first_party_metadata(data, mod)
+        if city_provider: _native_call(native.provider.inspect_provider, data, mod['provenance'])
+        if city_runtime: _first_party_metadata(data, mod)
+        if food: _food_runtime_metadata(data, mod)
         return data
     if external and 'compatibilityPatch' in mod:
         # The source and transformed output have separate content-addressed
@@ -348,8 +733,18 @@ def mod_bytes(mod, cache, fetch=download):
     if not isinstance(data, bytes) or len(data) != mod['size'] or digest(data) != mod['sha256'] or not zipfile.is_zipfile(io.BytesIO(data)):
         raise PackError('Mod download failed SHA-256 / size / ZIP validation: '+mod.get('name', mod['filename']))
     if first_party: _first_party_metadata(data, mod)
+    if city_provider: _native_call(native.provider.inspect_provider, data, mod['provenance'])
+    if city_runtime: _first_party_metadata(data, mod)
+    if food: _food_runtime_metadata(data, mod)
     atomic(path, data)
     return data
+
+
+def _food_runtime_metadata(data, mod):
+    try:
+        _first_party_metadata(data, {'modId': mod['modId'], 'version': mod['modVersion']})
+    except PackError as failure:
+        raise PackError('Reviewed food runtime has invalid native mod identity/version: ' + mod['name']) from failure
 
 
 @contextmanager
@@ -386,46 +781,78 @@ def game_running(instance):
     k.CloseHandle(ctypes.c_void_p(handle)); return False
 
 
-def managed_instance(root, instance=None):
+def managed_instance(root, instance=None, *, profile=native.LEGACY):
     """The caller may select an approved Prism parent, never a different profile."""
+    _native_call(native.select, profile)
+    identifier = native.INSTANCE if profile == native.PROFILE else 'MTS-Hunters-and-Gates'
     if instance is None:
-        return inside(root, Path(root)/'prism/instances/MTS-Hunters-and-Gates')
+        return inside(root, Path(root)/'prism/instances'/identifier)
     target = Path(instance).absolute()
-    if target.name != 'MTS-Hunters-and-Gates':
+    if target.name != identifier:
         raise PackError('Invalid managed Hunters & Gates instance ID.')
     return inside(target.parent, target)
 
 
-def sync(root, definition, commit, fetch=download, *, instance=None):
+def native_instance_binding(root, instance, *, create=False):
+    """One approved absolute native instance per transaction root; no adoption."""
+    root = Path(root)
+    target = managed_instance(root, instance, profile=native.PROFILE)
+    path = inside(root, root/'native-instance.json')
+    expected = {'schema':1, 'profile':native.PROFILE, 'definition_path':native.DEFINITION_PATH,
+                'path':str(target.absolute())}
+    if path.exists():
+        if read_native_json(path) != expected:
+            raise PackError('Native transaction root belongs to a different approved instance.')
+    elif create:
+        write_json(path, expected)
+    else:
+        raise PackError('Native transaction root lacks its original instance binding.')
+
+
+def sync(root, definition, commit, fetch=download, *, instance=None, profile=native.LEGACY):
     """One fixed profile; caches, transactions and backups remain in root."""
     root = Path(root).absolute()
     if not re.fullmatch(r'[a-f0-9]{40}', commit): raise PackError('A full pinned commit is required.')
     inside(root, root)
     with exclusive(root):
-        return _sync(root, Path(definition), commit, fetch, instance=instance)
+        profile_root(root, profile, create=True)
+        return _sync(root, Path(definition), commit, fetch, instance=instance, profile=profile)
 
 
-def _sync(root, definition, commit, fetch, *, instance=None):
-    m, lock = validate(definition)
-    inst = managed_instance(root, instance)
+def _sync(root, definition, commit, fetch, *, instance=None, profile=native.LEGACY):
+    m, lock = validate(definition, profile=profile)
+    if profile == native.PROFILE: verify_definition_identity(definition, lock, commit)
+    inst = managed_instance(root, instance, profile=profile)
+    if profile == native.PROFILE: native_instance_binding(root, inst, create=True)
     if game_running(inst): raise PackError('Hunters & Gates is running; sync will retry after it closes.')
-    recover(root, instance=inst)
+    recover(root, instance=inst, profile=profile)
     game = inst/'.minecraft'
     meta = inside(inst, inst/'.mts-pack.json')
-    old = read_json(meta) if meta.is_file() else {'files': {}, 'commit': None}
-    if old.get('schema', 1) != 1 or not isinstance(old.get('files'), dict): raise PackError('Invalid pack ownership record.')
+    read = read_native_json if profile == native.PROFILE else read_json
+    old = read(meta) if meta.is_file() else {'files': {}, 'commit': None}
+    if meta.is_file(): _record_profile(old, profile)
+    if meta.is_file() and profile == native.PROFILE: _native_receipt_source(root, old)
+    if meta.is_file() and profile == native.PROFILE: _native_call(native.immutable_pair, old, lock)
+    if not isinstance(old.get('files'), dict): raise PackError('Invalid pack ownership record.')
+    old_currency_paths = _currency_receipt_paths(old)
+    currency_paths = _currency_text_paths(lock)
     if (inst/'instance.cfg').exists() and not meta.exists(): raise PackError('Existing unmanaged instance will not be changed.')
     # Validate ownership and detect manual changes before downloading or overwriting anything.
     for name, sha in old['files'].items():
         p = relative(name)
         if p.parts[0] not in {'mods', 'config', 'defaultconfigs'}: raise PackError('Unsafe ownership record.')
         f = inside(inst, game.joinpath(*p.parts))
-        if name not in RUNTIME_CONFIGS and f.exists() and file_hash(f) != sha: raise PackError('Local file changed; resolve it before sync: '+name)
+        if name not in RUNTIME_CONFIGS and f.exists() and not _currency_file_matches(name, f, sha, old_currency_paths):
+            raise PackError('Local file changed; resolve it before sync: '+name)
     for f in (game/'mods').glob('*.jar'):
         if 'mods/'+f.name not in old['files']: raise PackError('Unmanaged mod in dedicated profile: '+f.name)
     desired = {}
+    cache = inside(root, root/'cache')
+    native_identity = _native_call(native.identity, lock, commit) if profile == native.PROFILE else None
+    if native_identity is not None:
+        cache = inside(root, cache/native.PROFILE/native_identity['pair_sha256'])
     for mod in all_mods(lock):
-        if mod['side'] != 'server': desired['mods/'+mod['filename']] = mod_bytes(mod, inside(root, root/'cache'), fetch)
+        if mod['side'] != 'server': desired['mods/'+mod['filename']] = mod_bytes(mod, cache, fetch, profile=profile)
     for name in lock['overrides']:
         desired[name.removeprefix('overrides/')] = (definition/name).read_bytes()
     for name in desired:
@@ -437,6 +864,7 @@ def _sync(root, definition, commit, fetch, *, instance=None):
     external_runtime = [mod.copy() for mod in lock.get('external_runtime', []) if mod['side'] != 'server']
     if (old.get('commit') == commit and old['files'] == hashes
             and old.get('first_party', []) == first_party and old.get('external_runtime', []) == external_runtime
+            and (profile != native.PROFILE or old.get('native_identity') == native_identity)
             and all((game/n).is_file() for n in hashes)):
         return old
     tx = inside(root, root/'backups'/uuid.uuid4().hex)
@@ -454,19 +882,26 @@ def _sync(root, definition, commit, fetch, *, instance=None):
     backup_hashes = {name:digest(data) for name,data in before.items() if data is not None}
     if previous_meta is not None:backup_hashes['previous-meta.json']=digest(previous_meta)
     if previous_loader is not None:backup_hashes['mmc-pack.json']=digest(previous_loader)
-    write_json(tx/'transaction.json', {'commit': commit, 'previous': old, 'files': {k: v is not None for k,v in before.items()},
+    journal = {'commit': commit, 'previous': old, 'files': {k: v is not None for k,v in before.items()},
                                       'had_meta':previous_meta is not None,'had_config':(inst/'instance.cfg').is_file(),
-                                      'had_loader':previous_loader is not None,'backup_hashes':backup_hashes})
-    write_json(inside(root,root/'pending.json'),{'backup':tx.name})
+                                      'had_loader':previous_loader is not None,'backup_hashes':backup_hashes}
+    if profile == native.PROFILE: journal.update(_native_call(native.journal_fields, lock, commit))
+    write_json(tx/'transaction.json', journal)
+    pending = {'backup': tx.name}
+    if profile == native.PROFILE: pending.update(native.pending_fields(journal))
+    write_json(inside(root,root/'pending.json'), pending)
     try:
         for name in names:
             path = inside(inst, game/name)
             if name in RUNTIME_CONFIGS and (path.exists() or name not in desired):
                 continue  # Seed absent runtime configs; never replace or delete them.
+            if name in currency_paths and name in old_currency_paths and path.is_file():
+                continue  # Keep verified native formatting and non-monetary settings.
             if name in desired: atomic(path, desired[name])
             else: path.unlink(missing_ok=True)
         if not (inst/'instance.cfg').exists():
-            atomic(inside(inst, inst/'instance.cfg'), b'[General]\nConfigVersion=1.2\nInstanceType=OneSix\nname=Hunters & Gates\nOverrideMemory=true\nMinMemAlloc=1024\nMaxMemAlloc=6144\n')
+            name = native.NAME if profile == native.PROFILE else 'Hunters & Gates'
+            atomic(inside(inst, inst/'instance.cfg'), ('[General]\nConfigVersion=1.2\nInstanceType=OneSix\nname='+name+'\nOverrideMemory=true\nMinMemAlloc=1024\nMaxMemAlloc=6144\n').encode('utf-8'))
         # Loader changes are owned and backed up along with the files.
         loader = inst/'mmc-pack.json'
         write_json(inside(inst, loader), {'formatVersion': 1, 'components': [
@@ -478,6 +913,7 @@ def _sync(root, definition, commit, fetch, *, instance=None):
         record = {'schema':1, 'repository':'anjo7778/Hunters-and-Gates', 'commit':commit,
                   'version':m['version'], 'minecraft':'1.21.1','neoforge':lock['neoforge'], 'files':hashes, 'backup':tx.name,
                   'first_party':first_party, 'external_runtime':external_runtime}
+        if profile == native.PROFILE: record.update(_native_call(native.record_fields, lock, commit))
         write_json(meta, record)
         write_json(tx/'complete.json', {'ok':True})
         inside(root,root/'pending.json').unlink(missing_ok=True)
@@ -496,9 +932,10 @@ def _sync(root, definition, commit, fetch, *, instance=None):
         raise
 
 
-def _backup_contents(root, tx, journal):
+def _backup_contents(root, tx, journal, *, profile=native.LEGACY):
     """Read and verify the entire backup before any restore writes are permitted."""
     try:
+        _journal_profile(journal, profile)
         flags = journal['files']
         if not isinstance(flags, dict): raise PackError('Invalid transaction file list.')
         for flag in ('had_meta', 'had_loader', 'had_config'):
@@ -518,10 +955,14 @@ def _backup_contents(root, tx, journal):
             for name, data in contents.items():
                 if not isinstance(hashes[name], str) or not HEX.fullmatch(hashes[name]) or digest(data) != hashes[name]:
                     raise PackError('Backup file hash mismatch: '+name)
-        previous = json.loads(contents['previous-meta.json']) if journal['had_meta'] else {'files': {}}
+        parse = (lambda data:_native_call(native.provider._json, data)) if profile == native.PROFILE else json.loads
+        previous = parse(contents['previous-meta.json']) if journal['had_meta'] else {'files': {}}
+        if journal['had_meta']: _record_profile(previous, profile)
+        if journal['had_meta'] and profile == native.PROFILE: _native_receipt_source(root, previous)
         if not isinstance(previous.get('files'), dict): raise PackError('Invalid previous ownership record.')
         if journal['had_meta'] and 'previous' in journal and previous != journal['previous']:
             raise PackError('Backup ownership record disagrees with its transaction.')
+        previous_currency_paths = _currency_receipt_paths(previous)
         # Older schema1 transactions predate backup_hashes; their ownership hashes
         # still authenticate every backed-up managed mod and configuration file.
         for name, exists in flags.items():
@@ -529,6 +970,9 @@ def _backup_contents(root, tx, journal):
                 # New journals independently hash the actual before-image of
                 # runtime settings, which may differ from the shipped default.
                 if name in RUNTIME_CONFIGS and hashes is not None:
+                    continue
+                if name in previous_currency_paths and hashes is not None:
+                    _currency_text_settings(name, contents[name])
                     continue
                 expected = previous['files'].get(name)
                 if not isinstance(expected, str) or not HEX.fullmatch(expected) or digest(contents[name]) != expected:
@@ -546,16 +990,23 @@ def _backup_contents(root, tx, journal):
         raise PackError('Backup is missing, damaged, or invalid; no restore files were written.') from e
 
 
-def recover(root, *, instance=None):
+def recover(root, *, instance=None, profile=native.LEGACY):
     """Recover an interrupted transaction before permitting another synchronization."""
+    profile_root(root, profile)
+    inst=managed_instance(root, instance, profile=profile)
+    if profile == native.PROFILE: native_instance_binding(root, inst)
     pending=inside(root,root/'pending.json')
     if not pending.is_file():return
-    name=read_json(pending).get('backup','')
+    if profile == native.PROFILE and game_running(inst):
+        raise PackError('Close the native parking game before recovery.')
+    read = read_native_json if profile == native.PROFILE else read_json
+    pending_record=read(pending)
+    name=pending_record.get('backup','')
     if not re.fullmatch(r'[a-f0-9]{32}',name):raise PackError('Invalid interrupted transaction.')
-    tx=inside(root,root/'backups'/name);journal=read_json(tx/'transaction.json')
+    tx=inside(root,root/'backups'/name);journal=read(tx/'transaction.json')
+    _journal_profile(journal, profile, pending_record)
     if not (tx/'complete.json').is_file():
-        inst=managed_instance(root, instance)
-        files, metadata, loader = _backup_contents(root, tx, journal)
+        files, metadata, loader = _backup_contents(root, tx, journal, profile=profile)
         for name,data in files.items():
             f=inside(inst,inst/'.minecraft'/name)
             if data is not None:atomic(f,data)
@@ -568,25 +1019,35 @@ def recover(root, *, instance=None):
     pending.unlink(missing_ok=True)
 
 
-def rollback(root, *, instance=None):
+def rollback(root, *, instance=None, profile=native.LEGACY):
     root = Path(root).absolute()
     with exclusive(root):
-        inst = managed_instance(root, instance)
+        profile_root(root, profile)
+        inst = managed_instance(root, instance, profile=profile)
+        if profile == native.PROFILE: native_instance_binding(root, inst)
         if game_running(inst): raise PackError('Close Hunters & Gates before rollback.')
-        recover(root, instance=inst)
-        meta = inside(inst, inst/'.mts-pack.json'); current = read_json(meta)
+        recover(root, instance=inst, profile=profile)
+        read = read_native_json if profile == native.PROFILE else read_json
+        meta = inside(inst, inst/'.mts-pack.json'); current = read(meta)
+        _record_profile(current, profile)
+        if profile == native.PROFILE: _native_receipt_source(root, current)
+        currency_paths = _currency_receipt_paths(current)
         for name,sha in current['files'].items():
             relative(name)
             f=inside(inst,inst/'.minecraft'/name)
-            if name not in RUNTIME_CONFIGS and f.is_file() and file_hash(f)!=sha:raise PackError('Local file changed; resolve it before rollback: '+name)
+            if name not in RUNTIME_CONFIGS and f.exists() and not _currency_file_matches(name, f, sha, currency_paths):
+                raise PackError('Local file changed; resolve it before rollback: '+name)
         backup = current.get('backup', '')
         if not re.fullmatch(r'[a-f0-9]{32}', backup): raise PackError('No valid rollback backup.')
-        tx = inside(root, root/'backups'/backup); journal = read_json(tx/'transaction.json')
+        tx = inside(root, root/'backups'/backup); journal = read(tx/'transaction.json')
+        _journal_profile(journal, profile)
+        if profile == native.PROFILE and journal['target_identity'] != current['native_identity']:
+            raise PackError('Native rollback target differs from the installed paired source identity.')
         if not journal['previous'].get('commit'): raise PackError('No earlier installed pack version.')
         if (journal.get('commit') != current.get('commit')
                 or set(journal['files']) != set(current['files']) | set(journal['previous']['files'])):
             raise PackError('Rollback transaction disagrees with the installed pack.')
-        target, previous_meta, previous_loader = _backup_contents(root, tx, journal)
+        target, previous_meta, previous_loader = _backup_contents(root, tx, journal, profile=profile)
         if previous_meta is None: raise PackError('No earlier installed pack ownership record.')
         # A user may have recreated a filename removed by the upgrade. It is not ours to replace.
         for name in journal['files']:
@@ -617,12 +1078,17 @@ def rollback(root, *, instance=None):
         if current_loader is not None:
             atomic(undo/'mmc-pack.json', current_loader)
             backup_hashes['mmc-pack.json'] = digest(current_loader)
-        write_json(undo/'transaction.json', {
+        undo_journal = {
             'commit':journal['previous']['commit'], 'previous':current,
             'files':{name:data is not None for name,data in before.items()},
             'had_meta':True, 'had_config':(inst/'instance.cfg').is_file(),
-            'had_loader':current_loader is not None, 'backup_hashes':backup_hashes})
-        write_json(inside(root, root/'pending.json'), {'backup':undo.name})
+            'had_loader':current_loader is not None, 'backup_hashes':backup_hashes}
+        if profile == native.PROFILE:
+            undo_journal.update(_native_call(native.journal_fields, journal['previous'], journal['previous']['commit']))
+        write_json(undo/'transaction.json', undo_journal)
+        undo_pending = {'backup': undo.name}
+        if profile == native.PROFILE: undo_pending.update(native.pending_fields(undo_journal))
+        write_json(inside(root, root/'pending.json'), undo_pending)
         try:
             for name, data in target.items():
                 f = inside(inst, inst/'.minecraft'/name)
@@ -637,18 +1103,26 @@ def rollback(root, *, instance=None):
             inside(root, root/'pending.json').unlink(missing_ok=True)
             return journal['previous']
         except BaseException:
-            recover(root, instance=inst)
+            recover(root, instance=inst, profile=profile)
             raise
 
 
-def verify_installed(root, *, instance=None):
+def verify_installed(root, *, instance=None, profile=native.LEGACY):
     root=Path(root).absolute()
     with exclusive(root):
-        inst=managed_instance(root, instance)
+        profile_root(root, profile)
+        inst=managed_instance(root, instance, profile=profile)
+        if profile == native.PROFILE: native_instance_binding(root, inst)
         if game_running(inst):raise PackError('Hunters & Gates is already running.')
-        recover(root, instance=inst)
-        record=read_json(inside(inst,inst/'.mts-pack.json'))
+        recover(root, instance=inst, profile=profile)
+        read = read_native_json if profile == native.PROFILE else read_json
+        record=read(inside(inst,inst/'.mts-pack.json'))
+        _record_profile(record, profile)
+        if profile == native.PROFILE: _native_receipt_source(root, record)
         _external_runtime_list(record.get('external_runtime', []))
+        currency_paths = _currency_receipt_paths(record)
+        if currency_paths and not (currency_paths | {CURRENCY_COIN_CONFIG}).issubset(record['files']):
+            raise PackError('Installed currency configuration receipt is incomplete.')
         for mod in record.get('external_runtime', []):
             if record['files'].get('mods/'+mod['filename']) != mod['sha256']:
                 raise PackError('External runtime receipt disagrees with the managed files.')
@@ -656,7 +1130,18 @@ def verify_installed(root, *, instance=None):
             relative(name)
             if name.split('/')[0] not in {'mods','config','defaultconfigs'}:raise PackError('Unsafe install record.')
             f=inside(inst,inst/'.minecraft'/name)
-            if name not in RUNTIME_CONFIGS and (not f.is_file() or file_hash(f)!=sha):raise PackError('Managed pack file is missing or changed: '+name)
+            if name not in RUNTIME_CONFIGS and not _currency_file_matches(name, f, sha, currency_paths):
+                raise PackError('Managed pack file is missing or changed: '+name)
+        if profile == native.PROFILE:
+            for pin in [*record['first_party'], record['city_provider'], *record['native_runtime']]:
+                path = inside(inst, inst/'.minecraft/mods'/pin['filename'])
+                if path.stat().st_size != pin['size']:
+                    raise PackError('Native profile artifact size changed.')
+                data = path.read_bytes()
+                if pin['modId'] == native.provider.MOD_ID:
+                    _native_call(native.provider.inspect_provider, data, pin['provenance'])
+                else:
+                    _first_party_metadata(data, pin)
         mods={f.name for f in (inst/'.minecraft/mods').glob('*.jar')}
         if mods!={Path(n).name for n in record['files'] if n.startswith('mods/')}:
             raise PackError('Unmanaged mod found; synchronize or resolve the conflict before launching.')

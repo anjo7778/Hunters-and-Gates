@@ -117,6 +117,8 @@ public final class NativeSocietyDestructionRoadGameTests {
             DestructionService.process(server);
         } finally {attacker.discard();}
         var entry=saved.ledger().activeEntry(DestructionService.key(level,pavement)).orElseThrow();
+        h.assertTrue(BlockPos.of(entry.key().position()).equals(pavement)&&DestructionRoadProjection.cell(entry).equals(cell),
+                "The original journal's active native coordinate codec closes the same physical road cell");
         h.assertTrue(entry.status()==DestructionLedger.Status.DAMAGED&&level.getBlockState(pavement).isAir(),
                 "The original attack owner actually removed the recorded road block; no journal entry was synthesized");
         boolean routeDenied=!state.available(route),physicalDenied=!AutomobilityAdapter.clearRoad(level,plan,point,2.5,3);
@@ -150,12 +152,20 @@ public final class NativeSocietyDestructionRoadGameTests {
         h.assertTrue(!state.available(route)&&saved.ledger().entry(entry.id()).orElseThrow().status()==DestructionLedger.Status.DAMAGED,
                 "A forged restoration observation cannot mutate either authoritative owner");
         long funds=PlayerGuildFunds.balance(f.owner.player);
-        DestructionService.sponsor(f.owner.player,entry.incident());
+        String sponsorship=DestructionService.sponsor(f.owner.player,entry.incident());
         int visits=(saved.ledger().entries().size()+31)/32+1;
         for(int i=0;i<visits;i++)DestructionService.processRepairs(server);
         var restored=saved.ledger().entry(entry.id()).orElseThrow();
+        long afterFunds=PlayerGuildFunds.balance(f.owner.player);
+        if(restored.status()!=DestructionLedger.Status.RESTORED||saved.ledger().paidRestoration(entry.id()).isEmpty()
+                ||!level.getBlockState(pavement).equals(original)||afterFunds!=funds-1){
+            var observedJournal=saved;
+            new NativeFailureObservation(h.testInfo.getTestName(),line->
+                org.slf4j.LoggerFactory.getLogger(NativeFailureObservation.class).info(line)).capture(()->
+                    repairFailure(f,observedJournal,restored,pavement,original,funds,afterFunds,sponsorship,visits));
+        }
         h.assertTrue(restored.status()==DestructionLedger.Status.RESTORED&&saved.ledger().paidRestoration(entry.id()).isPresent()
-                        &&level.getBlockState(pavement).equals(original)&&PlayerGuildFunds.balance(f.owner.player)==funds-1,
+                        &&level.getBlockState(pavement).equals(original)&&afterFunds==funds-1,
                 "One real native wallet debit funds the actual original block restoration and its exact existing receipt");
         h.assertTrue(AutomobilityAdapter.clearRoad(level,plan,point,2.5,3)&&!state.available(route),
                 "Physical repair removes only destruction's restriction; manual and other incident restrictions remain");
@@ -174,6 +184,50 @@ public final class NativeSocietyDestructionRoadGameTests {
         state.advanceOffscreen(trip.id(),cycle+1002);
         h.assertTrue(state.trip(trip.id()).elapsed()==1&&state.trip(trip.id()).refundable()==4,
                 "Reopening does not credit the time the actual damaged road was unavailable");
+    }
+
+    /** Failure-only existing-owner and loaded-body facts at the original repair assertion. */
+    @SuppressWarnings("unchecked")
+    private static Map<String,?> repairFailure(NativeTransportRecoveryGameTests.Fixture f,DestructionSavedData saved,
+            DestructionLedger.Entry entry,BlockPos pavement,net.minecraft.world.level.block.state.BlockState original,
+            long before,long after,String sponsorship,int visits){
+        var row=new java.util.LinkedHashMap<String,Object>();var level=f.level;var server=level.getServer();
+        row.put("trigger","original_funded_repair_assertion");row.put("game_time",level.getGameTime());
+        row.put("entry_id",entry.id());row.put("entry_incident",entry.incident().toString());row.put("entry_status",entry.status().name());
+        row.put("pavement",List.of(pavement.getX(),pavement.getY(),pavement.getZ()));row.put("last_damage_tick",entry.lastDamageTick());
+        row.put("paid_restoration_present",saved.ledger().paidRestoration(entry.id()).isPresent());
+        var chunk=level.getChunkSource().getChunkNow(pavement.getX()>>4,pavement.getZ()>>4);
+        row.put("pavement_chunk_loaded",chunk!=null);
+        if(chunk!=null){row.put("current_block",com.huntersandgates.destruction.DestructionBlockStates.encode(chunk.getBlockState(pavement)));
+            row.put("original_block_restored",chunk.getBlockState(pavement).equals(original));}
+        row.put("funds_before",before);row.put("funds_after",after);row.put("sponsor_response",sponsorship);row.put("repair_visits",visits);
+        row.put("payer_registered_original",server.getPlayerList().getPlayer(f.owner.player.getUUID())==f.owner.player);
+        row.put("journal_entries",saved.ledger().entries().size());row.put("repair_delay",saved.ledger().policy().repairDelayTicks());
+        row.put("per_tick_mutations",saved.ledger().policy().perTickMutations());row.put("per_tick_inspections",saved.ledger().policy().perTickInspections());
+        row.put("gate_incident",saved.isGateIncident(entry.incident()));
+        var jobs=saved.ledger().jobs().stream().filter(job->job.incident().equals(entry.incident())).limit(4).toList();
+        row.put("matching_jobs",jobs.size());
+        for(int i=0;i<jobs.size();i++)row.put("job_"+i,jobs.get(i).toString());
+        var unsafe=new java.util.ArrayList<net.minecraft.world.entity.Mob>();
+        level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.Mob.class),new net.minecraft.world.phys.AABB(pavement).inflate(16),
+            mob->mob.isAlive()&&(mob.getTarget()!=null||mob.getType().getCategory()==net.minecraft.world.entity.MobCategory.MONSTER
+                ||mob.getPersistentData().hasUUID("hs_gate_break_id")),unsafe,16);
+        row.put("unsafe_mob_count_up_to_16",unsafe.size());
+        for(int i=0;i<Math.min(4,unsafe.size());i++){var mob=unsafe.get(i);row.put("unsafe_mob_"+i,
+            mob.getStringUUID()+"/"+net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType())+"/"+mob.position()+"/target="+(mob.getTarget()==null?"none":mob.getTarget().getStringUUID()));}
+        var occupants=new java.util.ArrayList<net.minecraft.world.entity.Entity>();
+        level.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.Entity.class),new net.minecraft.world.phys.AABB(pavement),
+            entity->entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith(),occupants,8);
+        row.put("pavement_occupants_up_to_8",occupants.size());
+        for(int i=0;i<Math.min(2,occupants.size());i++){var entity=occupants.get(i);row.put("pavement_occupant_"+i,entity.getStringUUID()+"/"+entity.getType()+"/"+entity.position());}
+        try{
+            var sessions=DestructionService.class.getDeclaredField("SESSIONS");sessions.setAccessible(true);
+            var session=((Map<MinecraftServer,?>)sessions.get(null)).get(server);row.put("session_present",session!=null);
+            if(session!=null)for(String name:List.of("tick","inspected","mutated","repairCursor","queued","repairing")){
+                var field=session.getClass().getDeclaredField(name);field.setAccessible(true);row.put("session_"+name,field.get(session));
+            }
+        }catch(ReflectiveOperationException failure){row.put("session_observation_failure",failure.getClass().getName());}
+        return row;
     }
 
     /** Reads only the fixture's existing owners and loaded column before cleanup.

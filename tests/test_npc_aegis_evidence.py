@@ -43,6 +43,20 @@ def original_evidence():
              "instance", "boss", "original_source_gate", "original_core_drop", "original_frame_lot", "actual_replacement_original", "unique_identity")
     row.update({name: str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/" + name)) for name in names})
     row.update(discovery_finder=row["npc_profile"], final_owner=row["native_player_participant"])
+    helpers = [{"body": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/helper-body/" + str(index))),
+                "profile": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/helper-profile/" + str(index))),
+                "profile_created_by_fixture": True,
+                "prior_no_ai": False, "before_restore_no_ai": index != 6, "after_restore_no_ai": False,
+                "alive": index != 6, "same_loaded_original": index != 6, "canonical_profile": True,
+                "original_party": True, "unique_original_roster_row": True,
+                "result": "retired_original" if index == 6 else "restored_original_state"} for index in range(7)]
+    row["nonwinning_helper_ai"] = {
+        "pause_scope": "original_boss_combat",
+        "restoration_policy": "captured_original_state_after_attributed_death_and_authority_controls",
+        "captured_elapsed_ticks": 100, "verified_death_elapsed_ticks": 700, "restored_elapsed_ticks": 701,
+        "original_party": str(uuid.uuid5(uuid.NAMESPACE_URL, "huntersgates:npc-evidence/original-party")),
+        "retired_control_body": helpers[-1]["body"], "records": helpers,
+    }
     return row
 
 
@@ -140,6 +154,91 @@ class NpcAegisEvidenceTests(unittest.TestCase):
     def test_complete_native_journey_accepts(self):
         row = original_evidence()
         self.assertEqual(verify_evidence(row), row)
+
+    def test_originally_disabled_helper_restores_true_instead_of_enabling_ai(self):
+        row = original_evidence()
+        helper = row["nonwinning_helper_ai"]["records"][0]
+        helper.update(prior_no_ai=True, after_restore_no_ai=True)
+        self.assertEqual(verify_evidence(row), row)
+        helper["after_restore_no_ai"] = False
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_native_selected_canonical_population_helper_is_disclosed_without_replacement(self):
+        row = original_evidence()
+        helper = row["nonwinning_helper_ai"]["records"][0]
+        helper["profile_created_by_fixture"] = False
+        self.assertEqual(verify_evidence(row), row)
+        for invalid in (None, 0, "false"):
+            helper["profile_created_by_fixture"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_unavailable_or_changed_originals_are_observed_without_an_ai_write(self):
+        for key, result in (("same_loaded_original", "original_unavailable"),
+                            ("canonical_profile", "canonical_identity_changed"),
+                            ("original_party", "canonical_identity_changed"),
+                            ("unique_original_roster_row", "canonical_identity_changed")):
+            with self.subTest(key=key):
+                row = original_evidence()
+                helper = row["nonwinning_helper_ai"]["records"][0]
+                helper.update({key: False, "result": result, "after_restore_no_ai": True})
+                self.assertEqual(verify_evidence(row), row)
+                helper["after_restore_no_ai"] = False
+                with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_restoration_requires_declared_boss_scope_and_the_original_death_boundary(self):
+        for changed in ({"pause_scope": "always_paused"}, {"restoration_policy": "enable_all_helpers"},
+                        {"captured_elapsed_ticks": 121}, {"captured_elapsed_ticks": True},
+                        {"verified_death_elapsed_ticks": 120}, {"verified_death_elapsed_ticks": 800},
+                        {"restored_elapsed_ticks": 700}, {"restored_elapsed_ticks": 801},
+                        {"original_party": original_evidence()["instance"]}):
+            with self.subTest(changed=changed):
+                row = original_evidence()
+                row["nonwinning_helper_ai"].update(changed)
+                with self.assertRaises(ValueError): verify_evidence(row)
+        row = original_evidence()
+        del row["nonwinning_helper_ai"]
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_seven_original_identity_records_cannot_omit_duplicate_or_substitute_actors(self):
+        for size in (0, 6, 8):
+            row = original_evidence()
+            records = row["nonwinning_helper_ai"]["records"]
+            row["nonwinning_helper_ai"]["records"] = (records + [copy.deepcopy(records[0])])[:size]
+            with self.subTest(size=size), self.assertRaises(ValueError): verify_evidence(row)
+        for key in ("body", "profile"):
+            for substitute in ("npc_raid_body", "npc_profile", "native_player_participant", "boss", "original_core_drop"):
+                row = original_evidence()
+                row["nonwinning_helper_ai"]["records"][0][key] = row[substitute]
+                with self.subTest(key=key, substitute=substitute), self.assertRaises(ValueError): verify_evidence(row)
+            row = original_evidence()
+            records = row["nonwinning_helper_ai"]["records"]
+            records[1][key] = records[0][key]
+            with self.subTest(duplicate=key), self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_restoration_rejects_unproved_identity_and_prior_state_changes(self):
+        for changed in ({"alive": False}, {"same_loaded_original": False}, {"canonical_profile": False},
+                        {"original_party": False}, {"unique_original_roster_row": False},
+                        {"prior_no_ai": True}, {"before_restore_no_ai": False}, {"after_restore_no_ai": True},
+                        {"same_loaded_original": 1}, {"prior_no_ai": 0}, {"result": "recreated_original"}):
+            with self.subTest(changed=changed):
+                row = original_evidence()
+                row["nonwinning_helper_ai"]["records"][0].update(changed)
+                with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_retired_control_body_cannot_be_restored_replaced_or_omitted(self):
+        row = original_evidence()
+        retired = row["nonwinning_helper_ai"]["records"][-1]
+        retired.update(alive=True, same_loaded_original=True, before_restore_no_ai=True, result="restored_original_state")
+        with self.assertRaises(ValueError): verify_evidence(row)
+        row = original_evidence()
+        row["nonwinning_helper_ai"]["retired_control_body"] = str(uuid.uuid4())
+        with self.assertRaises(ValueError): verify_evidence(row)
+
+    def test_an_all_skipped_receipt_cannot_claim_actual_state_restoration(self):
+        row = original_evidence()
+        for helper in row["nonwinning_helper_ai"]["records"][:-1]:
+            helper.update(same_loaded_original=False, result="original_unavailable", after_restore_no_ai=True)
+        with self.assertRaises(ValueError): verify_evidence(row)
 
     def test_bounded_geometry_waits_disclose_only_observed_native_recoveries(self):
         row = observed_geometry_wait()

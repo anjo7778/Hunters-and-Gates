@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 
 /** One journal entry restricts one existing road cell under its own saved source. */
 public final class DestructionRoadProjection {
@@ -18,9 +19,10 @@ public final class DestructionRoadProjection {
                 + entry.incident() + ":" + entry.key().dimension() + ":" + entry.key().position()).getBytes(StandardCharsets.UTF_8));
     }
     public static String cell(DestructionLedger.Entry entry) {
-        long position = entry.key().position();
-        int x = (int)(position >> 38), z = (int)(position << 26 >> 38);
-        return "cell/" + Math.floorDiv(x, 256) + "/" + Math.floorDiv(z, 256);
+        // The journal stores the active native BlockPos codec. Optional native
+        // height providers may change that codec; its layout is not ours to infer.
+        var position = BlockPos.of(entry.key().position());
+        return RoadVehicleRoute.cell(position.getX(), position.getZ());
     }
     public static boolean current(DestructionLedger ledger, DestructionObserved event, long cycle) {
         return ledger != null && event != null && event.cycle() == cycle

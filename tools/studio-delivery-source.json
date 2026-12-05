@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "upstream": {
+    "repository": "anjo7778/Minecraft-Test-Studio",
+    "version": "0.5.5",
+    "revision": "b5d458e5c81c6701e41ad61ba17c876f6ac123c8",
+    "tree": "fcab776d8227d8fb6ff11c215ca3edf8e9f6781a"
+  },
+  "files": {
+    "tools/packlib.py": {
+      "upstream_path": "packlib.py",
+      "sha256": "c763a50d68b1a2dd71f1218f5426f3ef626b86ad2504a14fcf5047866598da43",
+      "git_blob": "c255725691633be15a0c4c6ff9f5593058f99c09",
+      "size": 65066
+    },
+    "tools/native_city_profile.py": {
+      "upstream_path": "native_city_profile.py",
+      "sha256": "65e3be21c017752fcbfab9e1b0cf468c48d90ef9def80713ab8ae793667c2908",
+      "git_blob": "d408224cd6ad34ed9b80a8d449cfe2aacb52f93b",
+      "size": 11055
+    },
+    "tools/city_provider_inspector.py": {
+      "upstream_path": "city_provider_inspector.py",
+      "sha256": "e7b8a395b268c16e149f48f72f78254fd521e5a718871e008fc579b63eeb57f1",
+      "git_blob": "0724d42ed797b6cc7b83bc8db358e67f3f93b65e",
+      "size": 13927
+    },
+    "tools/patch_automobility.py": {
+      "upstream_path": "patch_automobility.py",
+      "sha256": "0d1cdadd3edefb56dbab876fcf14b9a2c43fbec77fef2f37428909c36e97df1b",
+      "git_blob": "f27c0d6c30d84d1767613b17f83eeb331c5e3f44",
+      "size": 2059
+    }
+  }
+}

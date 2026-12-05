@@ -1,5 +1,66 @@
 # Global Automotive & Traffic — candidate, not activated
 
+## Native integration status
+
+The feature branch now contains an optional adapter for the exact MTS 24.0.0
+NeoForge 1.21.1 engine, alongside the original Automobility backend. The engine
+JAR was acquired and matched against the successful core/all smoke receipts:
+SHA-256 `1d2f7512604636265703b29fdf13d7f8ef2323694b6435f4392973da6e78d251`,
+6,131,756 bytes. Public API evidence is saved under
+`docs/evidence/global-automotive/exact-mts-24.0.0/`.
+
+`RoadVehicleBackends` routes an existing registration to its original provider.
+MTS native keys use the actual pack/model/variant tuple from `PackParser`, not
+filenames or concatenated guessed identifiers. Unknown providers, changed model
+envelopes, missing native parts and unsupported engine versions fail closed.
+The existing `TransportState` remains the vehicle, ticket and ownership owner.
+
+Implemented paths include native staging/publication/rollback, capture and
+restore of parts/cargo/fuel, actual linked-seat boarding and dismounting,
+controller/ground/heading queries, native driver inputs, garage storage and
+collection, recovery and incident integration. Medical crews and hunter
+passengers use provider-owned seats; the existing MTR bridge retains its direct
+seat contract. Controls do not teleport a vehicle or replace its physics.
+
+MTS's own network channel requires an additional authenticated boundary for
+managed cars. Exact-version optional mixins preserve the connection sender,
+then check the existing ownership/ticket ledger, current native seat, range,
+input bounds and item-transfer custody before dispatching native packets.
+Client-supplied actor UUIDs and server-owned synchronization payloads cannot
+serve as authorization. The packet tests include real native target objects and
+actual item transfers.
+
+### Verification and activation boundary
+
+`-PautomotiveRuntime=none|core|all` selects a disposable development runtime.
+The engine is an exact compile-only dependency when the runtime is `none`.
+All eleven external JAR hashes/sizes are pinned; development JARs are neither
+bundled into the addon nor committed. `.github/workflows/automotive-native.yml`
+runs genuine Minecraft GameTests and refuses an empty, skipped or partial
+expected suite. Native registry enumeration is labelled as discovery, not
+as proof of driving qualification.
+
+The added fixtures cover native seat lifecycle, occupied capture without
+passenger duplication, exact cargo/fuel custody, missing-part rollback,
+acceleration/steering/braking with explicitly supplied test fuel, authenticated
+controls and cargo transfers, actual production garage collection/storage,
+provider-mismatch rollback, and absence of MTS. Execution results are recorded
+separately; the existence of a test is not a passing result.
+
+The regional selector still needs an approved native model/loadout catalogue,
+authoritative country traffic-side binding and the finite-stock transaction
+boundary. In particular, many native pack vehicles are sold as unfinished
+chassis; their factory defaults do not install every wheel or seat. No blanket
+"all models drivable" approval, synthetic stock, free NPC fuel or automatic
+conversion of saved vehicles is introduced. New native dealerships and public
+fleet selection must consume genuinely qualified and stocked loadouts.
+
+The managed manifest, active pack lock, main release and Test Studio activation
+remain separate from this feature branch. Native render/animation acceptance,
+road-grade/intersection behavior and full combined-stack acceptance remain
+required before promotion.
+
+
 Target: Minecraft 1.21.1 / NeoForge 21.1.259. The catalog in
 `profiles/global-automotive/catalog.json` includes every previously selected
 vehicle pack plus the parts and Official Content Pack dependencies. Publisher
@@ -117,7 +178,7 @@ MTS provider, approved registry import, country policy binding, actual
 NPC steering, ownership/stock transaction integration and native tests
 remain outstanding. No existing backend or managed pack is modified.
 
-## Physical backend seam — existing Automobility path
+## Initial physical backend seam (historical design)
 
 `RoadVehicleBackend<E extends Entity>` separates unpublished native creation,
 restore, autonomous restore, capture/parked capture, steering, braking, parking
@@ -126,7 +187,7 @@ approach and road clearance from the authoritative trip and ownership logic.
 `AutomobilityAdapter` without changing the model keys, native NBT or control
 implementation. `RoadTrafficServer` now uses that interface for 34 physical
 operation call sites, while retaining the existing Automobility entity type
-and identity tags. It still runs only with Automobility.
+and identity tags. That initial commit ran only with Automobility; the current native implementation is described above.
 
 This is an incremental refactor, not multi-backend gameplay. In particular,
 native speed, hitboxes, passenger and incident handling, spawn/dematerialize
@@ -145,10 +206,11 @@ downloaded byte digest, native classes or validated method signatures.
 The native provider must be implemented against acquired exact release
 bytes and tested with real content packs. Do not assume API equivalence
 with older public forks or package the upstream engine in the addon.
-No native MTS provider or runtime migration is enabled by this refactor.
+That initial refactor enabled no native MTS provider or runtime migration;
+see the current implementation and activation boundary above.
 Existing full-stack native transport regressions remain mandatory.
 
-## Persistent model/provider identity
+## Persistent model/provider identity (initial binding)
 
 The existing `TransportState.Vehicle.model` is immutable for a saved vehicle
 registration. `RoadModelBinding` uses that invariant rather than changing
@@ -163,8 +225,9 @@ before creating/restoring bodies, boarding a saved service, garage
 collection/storage, interaction, joining/leaving, and the guarded recovery
 path. Missing/foreign model IDs fail closed rather than being decoded as
 Automobility frame IDs. Existing ownership records, model IDs and payloads
-are not converted. There is still no MTS native provider, MTS dealership
-offer, or cross-provider migration.
+are not converted. That initial binding did not yet contain an MTS provider. The current provider
+is described above; native dealership offers and cross-provider migration are
+not enabled by this binding.
 
 Verification: a local Java 21 compilation of the exact
 `RoadModelBinding.java` blob `e4507bf60e38eb5d002dd343cecb82f0f679f83a`

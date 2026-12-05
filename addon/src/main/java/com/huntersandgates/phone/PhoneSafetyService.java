@@ -124,7 +124,7 @@ final class PhoneSafetyService {
         }
         // At most four expensive native route quotes per phone open. Recovery remains a local,
         // funded roadside service, not an arbitrary remote recall or offscreen teleport.
-        if(player.level().dimension().equals(Level.OVERWORLD)&&ModList.get().isLoaded("automobility")){
+        if(player.level().dimension().equals(Level.OVERWORLD)&&com.huntersandgates.transport.vehicle.RoadVehicleBackends.available()){
             for(var v:VehicleRecoveryService.recoveries(player).stream().filter(v->tracks(player,v)).limit(4).toList()){
                 var status=VehicleRecoveryService.status(player,v.id());
                 String destination=plan.facility(status.destination()).map(f->f.address()).orElse("Registered garage");
@@ -207,7 +207,7 @@ final class PhoneSafetyService {
         var tag=body.getPersistentData();
         if(!tag.hasUUID(VEHICLE_TAG)||!vehicle.id().equals(tag.getUUID(VEHICLE_TAG)))return null;
         String type=BuiltInRegistries.ENTITY_TYPE.getKey(body.getType()).toString();
-        if(!(type.startsWith("automobility:")||type.startsWith("simpleplanes:")&&type.equals(vehicle.model())))return null;
+        if(!(com.huntersandgates.transport.vehicle.RoadVehicleBackends.matchesModel(body,vehicle.model())||type.startsWith("simpleplanes:")&&type.equals(vehicle.model())))return null;
         // Same generation check used by the native aircraft and road owners. Do not trust a stale entity UUID alone.
         try{
             long generation=TagParser.parseTag(vehicle.nativeData()).getCompound("NeoForgeData").getLong(GENERATION);
@@ -223,8 +223,11 @@ final class PhoneSafetyService {
         boolean rented=v.renter()!=null&&day<=v.rentalUntil();
         boolean stored=v.status()==TransportState.VehicleStatus.STORED;
         var body=loadedBody(player,v);
-        boolean stationary=body!=null&&v.status()==TransportState.VehicleStatus.PARKED&&body.getPassengers().isEmpty()
-                &&body.getDeltaMovement().lengthSqr()<0.0004&&body.onGround();
+        var road=com.huntersandgates.transport.vehicle.RoadVehicleBackends.INSTANCE;
+        boolean empty=body!=null&&(road.supports(body)?road.ready(body)&&road.occupants(body).isEmpty()
+                &&Math.abs(road.speed(body))<=.02:body.getPassengers().isEmpty());
+        boolean stationary=body!=null&&v.status()==TransportState.VehicleStatus.PARKED&&empty
+                &&body.getDeltaMovement().lengthSqr()<0.0004&&(road.supports(body)?road.grounded(body):body.onGround());
         boolean manageable=PhoneSafety.mayChangeLock(own,v.trip()==null,rented,stored,stationary);
         var action=manageable?(v.locked()?PhoneSafety.Action.UNLOCK:PhoneSafety.Action.LOCK):PhoneSafety.Action.NONE;
         String location="Location unverified; registered storage site is not a live position.";
@@ -318,7 +321,7 @@ final class PhoneSafetyService {
                 vehicle.owner().kind()==TransportState.ActorKind.PLAYER,vehicle.renter(),vehicle.rentalUntil(),CityLifeService.cycle(player.server));
     }
     private static PhoneSafety.Evidence recoveryEvidence(ServerPlayer player,TransportState.Vehicle vehicle,String destination){
-        if(!ModList.get().isLoaded("automobility")||!player.level().dimension().equals(Level.OVERWORLD)
+        if(!com.huntersandgates.transport.vehicle.RoadVehicleBackends.available()||!player.level().dimension().equals(Level.OVERWORLD)
                 ||!tracks(player,vehicle))return null;
         var q=VehicleRecoveryService.quote(player,vehicle.id(),destination);
         var facility=InfrastructureServer.facility(player.serverLevel(),destination).orElse(null);

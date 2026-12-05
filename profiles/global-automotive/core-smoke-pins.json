@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "server_smoke_only_not_native_qualified",
+  "tested_commit": "4fe8d8899d526a5091ace0cfc6f092c97803624b",
+  "workflow_run_id": 47390633513,
+  "job_id": 145242713843,
+  "artifact_id": 15880427676,
+  "artifact_sha256": "e2423311cfd2a79129eb441e0cbb24009c95bf29262cae6f4fde5dfc70e057ef",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.259",
+  "client_gameplay": "not_tested",
+  "packs": [
+    {
+      "id": "mts",
+      "fileID": 7926606,
+      "sha256": "1d2f7512604636265703b29fdf13d7f8ef2323694b6435f4392973da6e78d251",
+      "size": 6131756,
+      "projectID": 286703,
+      "filename": "Immersive Vehicles-1.21.1-24.0.0.jar",
+      "mod_ids": [
+        "mts"
+      ]
+    },
+    {
+      "id": "ocp",
+      "fileID": 7933734,
+      "sha256": "f82e67f6c0cf85f79c6b295ef874890e0dc4460204d7768a4a46354d87a0b5d8",
+      "size": 70999728,
+      "projectID": 292217,
+      "filename": "MTS Official Pack-1.21.1-V29.jar",
+      "mod_ids": [
+        "mtsofficialpack"
+      ]
+    },
+    {
+      "id": "oamp",
+      "fileID": 7933542,
+      "sha256": "74311b946527c6dbdc3b7cce14604bdae60add5ec7445cbe9776a78ffc433769",
+      "size": 24289198,
+      "projectID": 1387229,
+      "filename": "OAmP-1.21.1-V3.jar",
+      "mod_ids": [
+        "oamp"
+      ]
+    },
+    {
+      "id": "unu_parts",
+      "fileID": 9566973,
+      "sha256": "208eb5efd1969b8c79ce25c9b590b4f869c6923d3984e3f8834718e86c593f80",
+      "size": 40627607,
+      "projectID": 302390,
+      "filename": "UNU-Parts-Pack-MTS-1.21.1-24.0.0-6.8.0.jar",
+      "mod_ids": [
+        "unuparts",
+        "unucustom",
+        "unudecor",
+        "unupartsexpanded"
+      ]
+    },
+    {
+      "id": "unu_civil",
+      "fileID": 9566974,
+      "sha256": "ecff3c097950f12e80e362bb83e689e0c484f44941fc3b748ca1480c48810458",
+      "size": 128655092,
+      "projectID": 292897,
+      "filename": "UNU-Civilian-Pack-MTS-1.21.1-24.0.0-6.8.0.jar",
+      "mod_ids": [
+        "unucivil"
+      ]
+    },
+    {
+      "id": "trin_parts",
+      "fileID": 9183293,
+      "sha256": "adfd5f9a822b1068bd8114aef8f9fc34cfd712fa4559e465f9d7f344fd8c0565",
+      "size": 9989131,
+      "projectID": 309911,
+      "filename": "Trin Parts Pack-1.20.1-2.29.0.jar",
+      "mod_ids": [
+        "iv_tpp",
+        "iv_tpp_v4_tests"
+      ]
+    },
+    {
+      "id": "trin_civil",
+      "fileID": 7890609,
+      "sha256": "3b846c25f691c41ebd47dbfbf961f0b5fbe0d0680b26e9ef44272f48ca1b2898",
+      "size": 60476429,
+      "projectID": 305830,
+      "filename": "Trin Civil Pack-1.20.1-4.5.0.jar",
+      "mod_ids": [
+        "iv_tcp_v3",
+        "iv_tcp_v3_civil",
+        "iv_tcp_v3_parts",
+        "iv_tcp_v3_service",
+        "iv_tcp_v3_txs",
+        "iv_tcp_v3_utility"
+      ]
+    },
+    {
+      "id": "gtcraft",
+      "fileID": 9194450,
+      "sha256": "c42284f270c0f955be2112292205e8d9758f9efe28fd73d98dfee8b19037f74f",
+      "size": 52530810,
+      "projectID": 952948,
+      "filename": "gtcraft-2.1.2.jar",
+      "mod_ids": [
+        "gtcraft",
+        "gtcraft_bodykit",
+        "gtcraft_interior",
+        "gtcraft_exterior",
+        "gtcraft_rims",
+        "gtcraft_parts"
+      ]
+    },
+    {
+      "id": "blue_seoul",
+      "fileID": 7934963,
+      "sha256": "192438243672c060bdbfa9db173766bf409f46ce7c28c4881c71a0dfc97923c0",
+      "size": 33787815,
+      "projectID": 978100,
+      "filename": "blueseoul_narae_v6.0_1.21.1.jar",
+      "mod_ids": [
+        "blue_seoul_vehicles"
+      ]
+    }
+  ]
+}

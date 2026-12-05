@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 @EventBusSubscriber(modid = HuntersGates.ID)
 public final class TransportEvents {
     private TransportEvents() {}
-    private static boolean enabled() { return ModList.get().isLoaded("automobility") && ModList.get().isLoaded("hunter_society"); }
+    private static boolean enabled() { return com.huntersandgates.transport.vehicle.RoadVehicleBackends.available() && ModList.get().isLoaded("hunter_society"); }
     @SubscribeEvent public static void starting(ServerAboutToStartEvent event) { if (ModList.get().isLoaded("mtr")) MtrNativeAdapter.configure(event.getServer()); }
     @SubscribeEvent public static void tick(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level && level.dimension().equals(Level.OVERWORLD)) {

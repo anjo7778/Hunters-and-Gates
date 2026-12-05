@@ -7,6 +7,7 @@ import com.huntersandgates.society.mixin.CityHunterPresenceInvoker;
 import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
+import com.huntersandgates.transport.vehicle.VehicleSeats;
 import com.nexshey.huntersociety.data.HunterLifeStatus;
 import com.nexshey.huntersociety.presence.HunterPresenceManager;
 import java.util.UUID;
@@ -56,6 +57,14 @@ public final class TransportHunterBridge {
         return profile==null?null:HunterCityTravel.view(level,profile,journey);
     }
     public static void interruptedTransit(ServerLevel level,UUID hunterId,UUID tripId,Vec3 position){
+        interruptedTransit(level,hunterId,tripId,position,Entity::stopRiding);
+    }
+    public static <E extends Entity> void interruptedTransit(ServerLevel level,UUID hunterId,UUID tripId,Vec3 position,
+                                                              E vehicle,VehicleSeats<E> seats){
+        interruptedTransit(level,hunterId,tripId,position,actor -> seats.dismount(vehicle,actor));
+    }
+    private static void interruptedTransit(ServerLevel level,UUID hunterId,UUID tripId,Vec3 position,
+                                          java.util.function.Consumer<Entity> dismount){
         var city=CityLifeService.state(level.getServer());var previous=city==null?null:city.hunterJourney(hunterId);
         var profile=SocietyServices.nativeData(level.getServer()).getHunterProfile(hunterId);
         var ticket=TransportService.trip(level.getServer(),tripId);
@@ -63,7 +72,8 @@ public final class TransportHunterBridge {
                 ||ticket.actor().kind()!=TransportState.ActorKind.HUNTER||!ticket.actor().id().equals(hunterId))return;
         HunterEntity body=HunterCityTravel.view(level,profile,previous);
         if(position==null)position=body!=null?body.position():new Vec3(profile.presenceX,profile.presenceY,profile.presenceZ);
-        if(body!=null){body.stopRiding();body.setNoAi(previous.previousNoAi);body.getNavigation().stop();
+        if(body!=null){dismount.accept(body);if(body.isPassenger())return;
+            body.setNoAi(previous.previousNoAi);body.getNavigation().stop();
             body.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);CityHunterPresenceInvoker.hg$save(profile,body,level.getGameTime());}
         HunterCityTravel.anchor(profile,position,previous.previousGroup,level.getGameTime());
         var origin=CityLifeService.nearestTransitEntrance(level,position);
@@ -101,6 +111,10 @@ public final class TransportHunterBridge {
         city.changed();SocietyServices.changed(level.getServer());return hunter;
     }
     public static boolean materializePassenger(ServerLevel level,UUID hunterId,UUID tripId,Entity vehicle){
+        return materializePassenger(level,hunterId,tripId,vehicle,VehicleSeats.DIRECT);
+    }
+    public static <E extends Entity> boolean materializePassenger(ServerLevel level,UUID hunterId,UUID tripId,
+                                                                  E vehicle,VehicleSeats<E> seats){
         var city=CityLifeService.state(level.getServer());var journey=city==null?null:city.hunterJourney(hunterId);
         var transport=TransportService.state(level.getServer());var trip=transport==null?null:transport.trip(tripId);
         var profile=SocietyServices.nativeData(level.getServer()).getHunterProfile(hunterId);
@@ -108,7 +122,7 @@ public final class TransportHunterBridge {
                 ||trip.actor().kind()!=TransportState.ActorKind.HUNTER||!trip.actor().id().equals(hunterId)
                 ||!trip.materialized()||profile==null||profile.status!=HunterLifeStatus.ACTIVE||vehicle.isRemoved())return false;
         HunterEntity hunter=HunterCityTravel.view(level,profile,journey);
-        if(hunter!=null&&hunter.getVehicle()==vehicle)return true;
+        if(hunter!=null&&seats.hasOccupant(vehicle,hunter))return true;
         if(hunter!=null&&hunter.isPassenger())return false;
         if(hunter==null){
             Vec3 spawn=HunterCityTravel.safeExit(level,vehicle.position());if(spawn==null)return false;
@@ -121,18 +135,25 @@ public final class TransportHunterBridge {
         }
         hunter.getNavigation().stop();hunter.setNoAi(true);
         hunter.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,tripId);
-        if(!hunter.startRiding(vehicle,true)){
+        if(!seats.board(vehicle,hunter)){
             hunter.setNoAi(journey.previousNoAi);hunter.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);return false;
         }
         journey.view=hunter.getUUID();profile.presenceEntityId=hunter.getUUID();
         CityHunterPresenceInvoker.hg$save(profile,hunter,level.getGameTime());city.changed();SocietyServices.changed(level.getServer());return true;
     }
     public static void retirePassenger(ServerLevel level,Entity entity,UUID tripId,boolean arrived){
+        if(!(entity instanceof HunterEntity))return;
+        retirePassenger(level,entity,tripId,arrived,entity.getVehicle(),VehicleSeats.DIRECT);
+    }
+    public static <E extends Entity> void retirePassenger(ServerLevel level,Entity entity,UUID tripId,boolean arrived,
+                                                         E vehicle,VehicleSeats<E> seats){
         if(!(entity instanceof HunterEntity hunter))return;
         var nativeData=SocietyServices.nativeData(level.getServer());var profile=HunterPresenceManager.profileFor(nativeData,hunter);
         var city=CityLifeService.state(level.getServer());var journey=profile==null||city==null?null:city.hunterJourney(profile.hunterId);
         if(journey==null||!tripId.equals(journey.trip)||journey.view!=null&&!journey.view.equals(hunter.getUUID()))return;
-        hunter.stopRiding();hunter.setNoAi(journey.previousNoAi);hunter.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);
+        if(vehicle!=null)seats.dismount(vehicle,hunter);
+        if(hunter.isPassenger())return;
+        hunter.setNoAi(journey.previousNoAi);hunter.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);
         journey.view=hunter.getUUID();
         if(arrived){
             var destination=InfrastructureServer.facility(level,journey.destination).orElse(null);

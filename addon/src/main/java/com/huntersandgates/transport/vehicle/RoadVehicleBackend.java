@@ -1,10 +1,12 @@
 package com.huntersandgates.transport.vehicle;
 
 import com.huntersandgates.transport.roads.RoadConstructionPlan;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -20,7 +22,7 @@ import net.minecraft.world.phys.Vec3;
  * Native payloads are provider-specific. Never pass one provider's payload
  * to another or reselect a model for an existing saved registration.
  */
-public interface RoadVehicleBackend<E extends Entity> {
+public interface RoadVehicleBackend<E extends Entity> extends VehicleSeats<E> {
     String providerId();
     Class<E> entityType();
 
@@ -32,6 +34,25 @@ public interface RoadVehicleBackend<E extends Entity> {
              float yaw, boolean autonomous);
     E restore(ServerLevel level, UUID entityId, CompoundTag saved, Vec3 position);
     E restoreAutonomous(ServerLevel level, UUID entityId, CompoundTag saved, Vec3 position);
+
+    /** Publish only after the authoritative registration has accepted custody. */
+    default boolean publish(E entity) { return entity.level().addFreshEntity(entity); }
+
+    /** Remove the captured native body and auxiliary views without dropping or
+     * duplicating its escrowed inventory. Also cleans up unpublished construction. */
+    void discard(E entity);
+
+    /** A loaded wrapper may need native initialization before it can be operated. */
+    default boolean ready(E entity) { return true; }
+    /** Native wheel/ground contact; a proxy MC body's flag may not mirror it. */
+    boolean grounded(E entity);
+    /** Current native forward direction; proxy MC rotation can remain stale. */
+    Vec3 forward(E entity);
+    double speed(E entity);
+    List<AABB> collisionBoxes(E entity);
+
+    /** Resolve a native body or one of its interaction/hitbox proxies to that body. */
+    Entity rootVehicle(Entity target);
 
     /** Snapshot the native body without passenger ownership. */
     CompoundTag capture(E entity);

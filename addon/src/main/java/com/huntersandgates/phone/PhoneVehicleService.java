@@ -13,7 +13,7 @@ import com.huntersandgates.transport.service.TransportState.*;
 import com.huntersandgates.transport.service.VehicleOwnershipService;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
- import io.github.foundationgames.automobility.entity.AutomobileEntity;
+import com.huntersandgates.transport.vehicle.RoadVehicleBackends;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -35,7 +35,7 @@ public final class PhoneVehicleService {
         CountryServer.requireThread(p.server);
         if(!p.isAlive()||p.isRemoved()||p.isSpectator()||p.isPassenger()
                 ||!p.level().dimension().equals(Level.OVERWORLD)
-                ||!ModList.get().isLoaded("hunter_society")||!ModList.get().isLoaded("automobility")
+                ||!ModList.get().isLoaded("hunter_society")||!RoadVehicleBackends.available()
                 ||!ModernWorldServer.enabled(p.serverLevel()))return null;
         var plan=InfrastructureServer.planFor(p.serverLevel()).orElse(null);
         var city=CityLifeService.state(p.server);var transit=TransportService.state(p.server);
@@ -65,8 +65,10 @@ public final class PhoneVehicleService {
     }
     private static boolean stationary(ServerPlayer p,Vehicle v,InfrastructurePlan.Facility f){
         var e=p.serverLevel().getEntity(v.entityId());
-        return e instanceof AutomobileEntity auto&&!auto.isRemoved()&&auto.onGround()
-                &&auto.getPassengers().isEmpty()&&Math.abs(auto.getHSpeed())<=.02
+        var backend=RoadVehicleBackends.INSTANCE;
+        var auto=e;
+        return backend.ready(auto)&&RoadVehicleBackends.matchesModel(auto,v.model())&&!auto.isRemoved()&&backend.grounded(auto)
+                &&backend.occupants(auto).isEmpty()&&Math.abs(backend.speed(auto))<=.02
                 &&auto.getDeltaMovement().horizontalDistanceSqr()<=.0004
                 &&auto.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
                 &&v.id().equals(auto.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG))

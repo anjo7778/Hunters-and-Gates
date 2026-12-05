@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.transport.vehicle.mixin",
+  "plugin": "com.huntersandgates.transport.vehicle.mixin.MtsMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MtsPayloadAccess",
+    "MtsEntityPacketAccess",
+    "MtsActorPacketAccess",
+    "MtsRiderPacketAccess",
+    "MtsVariablePacketAccess",
+    "MtsVariableSetAccess",
+    "MtsVariableIncrementAccess",
+    "MtsInventoryTransferAccess",
+    "MtsLinkedPacketAccess",
+    "MtsEnginePacketAccess",
+    "MtsTowingPacketAccess",
+    "MtsGunPacketAccess",
+    "MtsPayloadMixin",
+    "MtsBulletExternalAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

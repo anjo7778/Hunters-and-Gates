@@ -1,5 +1,6 @@
 package com.huntersandgates.citylife;
 
+import com.huntersandgates.transport.vehicle.VehicleSeats;
 import com.huntersandgates.city.infrastructure.FacilityKind;
 import com.huntersandgates.city.infrastructure.InfrastructurePlan;
 import com.huntersandgates.city.infrastructure.InfrastructureServer;
@@ -326,9 +327,7 @@ public final class CityMedicalResponse {
         var tag=body.getPersistentData();
         if(tag.hasUUID(CREW_TRIP)&&ticket.id().equals(tag.getUUID(CREW_TRIP))){
             if(!body.isPassenger())return true;
-            var vehicle=body.getVehicle();
-            return vehicle!=null&&vehicle.getPersistentData().hasUUID("huntersgates_trip")
-                    &&ticket.id().equals(vehicle.getPersistentData().getUUID("huntersgates_trip"));
+            return com.huntersandgates.transport.vehicle.RoadTrafficServer.hasTripOccupant(level,ticket,body);
         }
         var home=InfrastructureServer.facility(level,ticket.destination()).orElse(null);
         return ticket.dispatching()&&!body.isPassenger()&&home!=null
@@ -341,17 +340,20 @@ public final class CityMedicalResponse {
     }
     /** Real local approach and mount. The native automobile must wait for this exact body. */
     public static boolean boardDispatchCrew(ServerLevel level,TransportState.Trip ticket,Entity vehicle){
+        return boardDispatchCrew(level,ticket,vehicle,VehicleSeats.DIRECT);
+    }
+    public static <E extends Entity> boolean boardDispatchCrew(ServerLevel level,TransportState.Trip ticket,E vehicle,VehicleSeats<E> seats){
         if(ticket.clinician()==null)return true;
         var body=crewBody(level,ticket);
         // Once the actual crew is seated on the hospital-bound leg, injury or
         // a changed duty must not strand the patient and worker away from care.
-        if(!ticket.dispatching()&&assignedCrew(ticket,body)&&body.getVehicle()==vehicle)return true;
+        if(!ticket.dispatching()&&assignedCrew(ticket,body)&&seats.hasOccupant(vehicle,body))return true;
         if(!crewEligible(level,ticket))return false;
         var tags=body.getPersistentData();
         if(!tags.hasUUID(CREW_TRIP)||!ticket.id().equals(tags.getUUID(CREW_TRIP))){
             tags.putUUID(CREW_TRIP,ticket.id());tags.remove(ATTENDED);
         }
-        if(body.getVehicle()==vehicle)return true;
+        if(seats.hasOccupant(vehicle,body))return true;
         if(body.isPassenger()||!ticket.dispatching()&&!pickupAssessed(level,ticket))return false;
         if(body.distanceToSqr(vehicle)>16||!body.hasLineOfSight(vehicle)){
             body.setNoAi(false);
@@ -361,7 +363,7 @@ public final class CityMedicalResponse {
             return false;
         }
         body.getNavigation().stop();
-        boolean mounted=body.startRiding(vehicle,true);
+        boolean mounted=seats.board(vehicle,body);
         body.setNoAi(mounted);
         return mounted;
     }
@@ -477,7 +479,14 @@ public final class CityMedicalResponse {
     /** Called only after the road owner has physically stopped and verified a safe local exit. */
     public static void crewDismounted(ServerLevel level,TransportState.Trip ticket,Villager body,Vec3 position){
         if(!assignedCrew(ticket,body))return;
-        body.stopRiding();body.setNoAi(false);body.getNavigation().stop();
+        crewDismounted(level,ticket,body,position,body.getVehicle(),VehicleSeats.DIRECT);
+    }
+    public static <E extends Entity> void crewDismounted(ServerLevel level,TransportState.Trip ticket,Villager body,
+                                                        Vec3 position,E vehicle,VehicleSeats<E> seats){
+        if(!assignedCrew(ticket,body))return;
+        if(vehicle!=null)seats.dismount(vehicle,body);
+        if(body.isPassenger())return;
+        body.setNoAi(false);body.getNavigation().stop();
         body.moveTo(position.x,position.y,position.z,body.getYRot(),body.getXRot());
         var city=CityLifeService.state(level.getServer());var worker=city==null?null:city.civilian(body.getUUID());
         if(worker!=null){

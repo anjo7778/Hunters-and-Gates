@@ -11,7 +11,8 @@ import com.huntersandgates.transport.roads.RoadConstructionServer;
 import com.huntersandgates.transport.service.TransportState.*;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
 import com.huntersandgates.transport.vehicle.RoadTrafficServer;
-import io.github.foundationgames.automobility.entity.AutomobileEntity;
+import com.huntersandgates.transport.vehicle.RoadVehicleBackends;
+import net.minecraft.world.entity.Entity;
 import java.util.*;
 import net.minecraft.nbt.*;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +37,7 @@ public final class VehicleRecoveryService {
     public record Quote(boolean available, String message, UUID vehicle, String destination, long fare, long seconds,
                         long generation, String routeFingerprint) {}
     public record Status(boolean recovering, String message, String destination, long elapsed, long duration) {}
-    private record Prepared(Vehicle vehicle, AutomobileEntity body, InfrastructurePlan.Facility destination,
+    private record Prepared(Vehicle vehicle, Entity body, InfrastructurePlan.Facility destination,
                             RoadVehicleRoute.Path path, List<String> references, Actor payer, long generation, long fare, long seconds, UUID incident) {}
     private record Job(UUID vehicle, String road, String destination, int country, long paid, long duration,
                        long elapsed, long last, long generation, List<String> references, UUID incident) {
@@ -52,9 +53,9 @@ public final class VehicleRecoveryService {
 
     public static List<Vehicle> nearby(ServerPlayer player) {
         CountryServer.requireThread(player.server); var state = TransportService.state(player.server);
-        if (state == null || !ModList.get().isLoaded("automobility")) return List.of();
+        if (state == null || !RoadVehicleBackends.available()) return List.of();
         return state.vehicles().stream().filter(v -> mayManage(player, v) && (v.status() == VehicleStatus.PARKED || v.status() == VehicleStatus.RENTED))
-                .filter(v -> { var body = player.serverLevel().getEntity(v.entityId()); return body instanceof AutomobileEntity && player.distanceToSqr(body) <= 16 * 16; })
+                .filter(v -> { var body = player.serverLevel().getEntity(v.entityId()); return RoadVehicleBackends.INSTANCE.ready(body) && RoadVehicleBackends.matchesModel(body,v.model()) && player.distanceToSqr(body) <= 16 * 16; })
                 .sorted(Comparator.comparing(Vehicle::id)).limit(16).toList();
     }
     public static List<Vehicle> recoveries(ServerPlayer player) {
@@ -123,7 +124,7 @@ public final class VehicleRecoveryService {
 
     private static Prepared prepare(ServerLevel level, Actor payer, ServerPlayer player, UUID id, String destinationId, UUID incidentId) {
         CountryServer.requireThread(level.getServer());
-        if (!ModList.get().isLoaded("automobility")) throw refused("The native road vehicle service is unavailable.");
+        if (!RoadVehicleBackends.available()) throw refused("The native road vehicle service is unavailable.");
         var state = TransportService.state(level.getServer()); var vehicle = state == null ? null : state.vehicle(id);
         if (vehicle == null || payer == null || player == null && (!vehicle.owner().equals(payer)
                 || payer.kind() == ActorKind.PUBLIC && incidentId == null || payer.kind() == ActorKind.PLAYER))
@@ -132,11 +133,12 @@ public final class VehicleRecoveryService {
             throw refused("Only an idle, physically present registered vehicle can be recovered.");
         if (state.vehicles().stream().filter(v -> v.status() == VehicleStatus.RECOVERING).count() >= MAX_RECOVERIES)
             throw refused("The bounded roadside recovery queue is currently full.");
-        if (!(level.getEntity(vehicle.entityId()) instanceof AutomobileEntity body) || body.isRemoved()
+        Entity body=level.getEntity(vehicle.entityId());
+        if (!RoadVehicleBackends.INSTANCE.ready(body)||!RoadVehicleBackends.matchesModel(body,vehicle.model()) || body.isRemoved()
                 || !body.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)
                 || !body.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG).equals(id))
             throw refused("The original registered automobile must be loaded; recovery never spawns an offscreen copy.");
-        if (!body.getPassengers().isEmpty() || Math.abs(body.getHSpeed()) > .02 || body.getDeltaMovement().horizontalDistanceSqr() > .0004)
+        if (!RoadVehicleBackends.INSTANCE.occupants(body).isEmpty() || Math.abs(RoadVehicleBackends.INSTANCE.speed(body)) > .02 || body.getDeltaMovement().horizontalDistanceSqr() > .0004)
             throw refused("Stop the vehicle and let every passenger leave before pickup.");
         com.huntersandgates.citylife.CityLifeState.Incident accident = null;
         if (incidentId != null) {
@@ -232,7 +234,7 @@ public final class VehicleRecoveryService {
         var state = TransportService.state(level.getServer()); var vehicle = prepared.vehicle();
         if (prepared.fare() != expectedFare) return fail("The quoted recovery fare changed; review the current route before paying.");
         if (state.vehicle(vehicle.id()) != vehicle || state.changes() > Long.MAX_VALUE - 4) return fail("The vehicle record changed before pickup.");
-        var nativeData = AutomobilityAdapter.captureParked(prepared.body());
+        var nativeData = RoadVehicleBackends.INSTANCE.captureParked(prepared.body());
         if(prepared.incident()!=null){
             var extension=nativeData.getCompound("NeoForgeData");
             extension.remove(com.huntersandgates.citylife.CityDisasterService.ACCIDENT);

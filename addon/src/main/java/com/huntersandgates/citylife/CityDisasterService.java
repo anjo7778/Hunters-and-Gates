@@ -107,7 +107,7 @@ public final class CityDisasterService {
                 }
                 break; // One real worker action and one funded extinguishing operation per incident pass.
             }
-        } else if (incident.kind == IncidentKind.ROAD_ACCIDENT && net.neoforged.fml.ModList.get().isLoaded("automobility")) {
+        } else if (incident.kind == IncidentKind.ROAD_ACCIDENT && com.huntersandgates.transport.vehicle.RoadVehicleBackends.available()) {
             CityTrafficAccidents.advance(level, state, incident);
         }
     }

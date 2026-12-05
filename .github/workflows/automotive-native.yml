@@ -1,0 +1,90 @@
+name: Native automotive integration
+
+on:
+  push:
+    branches: ['feature/global-automotive-traffic']
+    paths: ['addon/**', 'profiles/global-automotive/**', 'tools/*automotive*', 'tools/*mts*', 'tools/fetch_addon_dependencies.py', 'tools/packlib.py', '.github/workflows/automotive-native.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-automotive-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cohort: [none, core, all]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify automotive acquisition and cohort integrity
+        run: |
+          python -m unittest discover -s tools -p 'test_mts_*.py' -v
+          python -m unittest discover -s tools -p 'test_fetch_automotive_dependencies.py' -v
+      - name: Prepare existing exact development dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Prepare exact candidate cohort
+        if: matrix.cohort != 'none'
+        run: python tools/fetch_automotive_dependencies.py --cohort '${{ matrix.cohort }}'
+      - name: Run genuine native automotive and seat regressions
+        working-directory: addon
+        run: >-
+          ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true
+          -PautomotiveRuntime=${{ matrix.cohort }}
+          '-PgameTestFilter=Native(Mts|AutomotiveAbsence|TransportSeat)'
+          runGameTestServer
+      - name: Require actual passing cases and cohort discovery
+        shell: python
+        env:
+          AUTOMOTIVE_COHORT: ${{ matrix.cohort }}
+        run: |
+          import json, os
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          cohort = os.environ['AUTOMOTIVE_COHORT']
+          folder = Path('addon/build/gametest-world' + ('' if cohort == 'none' else '-automotive-' + cohort))
+          root = ET.parse(folder / 'gametest-results.xml').getroot()
+          cases = root.findall('.//testcase')
+          if not cases or any(case.find(tag) is not None for case in cases for tag in ('failure', 'error', 'skipped')):
+              raise RuntimeError('Native automotive cases must execute and pass; skipped or empty suites are not evidence.')
+          names = '\n'.join(case.get('name', '') + ' ' + case.get('classname', '') for case in cases).lower()
+          required = ['nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle']
+          required += ['missingMtsLeavesOriginalCustodyUnchangedAndDoesNotLoadItsClasses'] if cohort == 'none' else [
+              'actualRegistryVariantsResolveExactlyAndEmitNativeDiscovery',
+              'stagingIsUnpublishedAndRealNativeSeatsReleaseOnlyTheirOccupant',
+              'nativeCargoAndVariantSurviveEscrowAndMissingPartsFailWithoutDroppingInventory',
+              'nativeFactoryQuadAcceleratesSteersAndBrakesWithoutPositionWrites',
+              'actualSenderAndSeatGuardNativeControlsCargoAndRevokedKeys',
+              'originalRegistrationCollectsStoresAndRejectsCorruptRestoreWithoutProviderFallback']
+          if any(name.lower() not in names for name in required):
+              raise RuntimeError('A required automotive cohort fixture did not execute.')
+          if cohort != 'none':
+              report = json.loads((folder / 'mts-native-registry.json').read_text())
+              if report['cohort'] != cohort or report['source'] != os.environ['GITHUB_SHA'] or report['vehicle_variant_count'] < 1:
+                  raise RuntimeError('Native registry receipt does not describe this exact source/cohort.')
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: native-automotive-${{ matrix.cohort }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            addon/build/gametest-world*/gametest-results.xml
+            addon/build/gametest-world*/mts-native-registry.json
+            addon/build/gametest-world*/logs/latest.log
+            addon/build/reports/problems/problems-report.html

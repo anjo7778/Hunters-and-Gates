@@ -7,7 +7,7 @@ import com.huntersandgates.transport.service.TransportService;
 import com.huntersandgates.transport.service.TransportState;
 import com.huntersandgates.transport.service.VehicleRecoveryService;
 import com.huntersandgates.transport.vehicle.AutomobilityAdapter;
-import io.github.foundationgames.automobility.entity.AutomobileEntity;
+import com.huntersandgates.transport.vehicle.RoadVehicleBackends;
 import java.util.Comparator;
 import java.util.Set;
 import java.util.UUID;
@@ -20,14 +20,15 @@ public final class CityTrafficAccidents {
     private CityTrafficAccidents() {}
 
     public static void observed(Entity raw, double measuredSpeed) {
-        if (!(raw instanceof AutomobileEntity body) || !(body.level() instanceof ServerLevel level)
+        Entity body=RoadVehicleBackends.INSTANCE.rootVehicle(raw);
+        if (!RoadVehicleBackends.INSTANCE.ready(body) || !(body.level() instanceof ServerLevel level)
                 || measuredSpeed < .25 || !body.getPersistentData().hasUUID(AutomobilityAdapter.VEHICLE_TAG)) return;
         UUID id = body.getPersistentData().getUUID(AutomobilityAdapter.VEHICLE_TAG);
         var transport = TransportService.state(level.getServer()); var registration = transport == null ? null : transport.vehicle(id);
         if (registration == null || !body.getUUID().equals(registration.entityId())) return;
         long previous = body.getPersistentData().getLong(CityDisasterService.ACCIDENT_TICK);
         if (body.getPersistentData().hasUUID(CityDisasterService.ACCIDENT) && level.getGameTime() - previous < 200) return;
-        if (CityDisasterService.observedRoadAccident(level, body, id) != null) AutomobilityAdapter.halt(body);
+        if (CityDisasterService.observedRoadAccident(level, body, id) != null) RoadVehicleBackends.INSTANCE.halt(body);
     }
 
     static void advance(ServerLevel level, CityLifeState state, Incident incident) {
@@ -41,13 +42,13 @@ public final class CityTrafficAccidents {
         if (vehicle.status() == TransportState.VehicleStatus.STORED && body == null && storedOriginal(vehicle)) {
             CityDisasterService.resolve(level, state, incident); return;
         }
-        if (body instanceof AutomobileEntity driven && driven.getControllingPassenger() != null
+        if (RoadVehicleBackends.INSTANCE.ready(body) && RoadVehicleBackends.INSTANCE.controllingOccupant(body) != null
                 && body.position().subtract(new Vec3(incident.position.x() + .5, incident.position.y(), incident.position.z() + .5)).horizontalDistanceSqr() > 16 * 16) {
             // A real driver may clear the road under their own control; the vehicle was actually observed elsewhere.
             CityDisasterService.resolve(level, state, incident); return;
         }
-        if (body instanceof AutomobileEntity automobile && automobile.getPassengers().stream().noneMatch(e -> e instanceof net.minecraft.server.level.ServerPlayer)) {
-            AutomobilityAdapter.halt(automobile);
+        if (RoadVehicleBackends.INSTANCE.ready(body) && RoadVehicleBackends.INSTANCE.occupants(body).stream().noneMatch(e -> e instanceof net.minecraft.server.level.ServerPlayer)) {
+            RoadVehicleBackends.INSTANCE.halt(body);
         }
         if (vehicle.owner().kind() == TransportState.ActorKind.PUBLIC) {
             com.huntersandgates.transport.vehicle.RoadTrafficServer.preparePublicIncidentRecovery(level, id, incident.id);
@@ -59,8 +60,8 @@ public final class CityTrafficAccidents {
         // A player owner always retains explicit pickup/fare confirmation. NPC
         // owners use their own accounts; public service recovery additionally
         // requires an attending responder and a conserved city-to-workshop fee.
-        if (body == null || vehicle.owner().kind() == TransportState.ActorKind.PLAYER
-                || vehicle.trip() != null || !body.getPassengers().isEmpty()
+        if (!RoadVehicleBackends.INSTANCE.ready(body) || vehicle.owner().kind() == TransportState.ActorKind.PLAYER
+                || vehicle.trip() != null || !RoadVehicleBackends.INSTANCE.occupants(body).isEmpty()
                 || vehicle.status() != TransportState.VehicleStatus.PARKED && vehicle.status() != TransportState.VehicleStatus.RENTED) return;
         var plan = InfrastructureServer.planFor(level).orElse(null);
         if (plan == null) return;

@@ -75,6 +75,41 @@ def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : 
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
 def transportRuntime = providers.gradleProperty('transportRuntime').map { it.toBoolean() }.getOrElse(false)
+// Explicitly selected disposable automotive test profile. These external JARs
+// are never embedded in this addon or added to the managed pack by this build.
+def automotiveRuntime = providers.gradleProperty('automotiveRuntime').getOrElse('none')
+if (!(automotiveRuntime in ['none', 'core', 'all'])) {
+    throw new GradleException('automotiveRuntime must be none, core or all.')
+}
+def automotivePins = new JsonSlurper().parse(file('../profiles/global-automotive/all-smoke-pins.json'))
+def automotiveCore = new JsonSlurper().parse(file('../profiles/global-automotive/core-smoke-pins.json'))
+def automotiveCatalog = new JsonSlurper().parse(file('../profiles/global-automotive/catalog.json'))
+if (automotivePins.schema != 1 || automotiveCore.schema != 1
+        || automotivePins.minecraft != minecraft_version || automotivePins.neoforge != neo_version
+        || automotiveCore.minecraft != minecraft_version || automotiveCore.neoforge != neo_version
+        || automotivePins.status != 'server_smoke_only_not_native_qualified'
+        || automotiveCore.status != 'server_smoke_only_not_native_qualified') {
+    throw new GradleException('Unsupported automotive test pin receipt.')
+}
+if (automotivePins.packs.size() != automotiveCatalog.packs.size()
+        || automotivePins.packs.collect { it.id }.toSet().size() != automotivePins.packs.size()
+        || automotiveCore.packs.collect { it.id }.toSet().size() != automotiveCore.packs.size()
+        || automotiveCore.packs.collect { it.id }.toSet() != automotiveCatalog.packs.findAll { it.tier != 'experimental' }.collect { it.id }.toSet())
+    throw new GradleException('Incomplete or duplicate automotive test pins.')
+automotiveCatalog.packs.each { row ->
+    def pin = automotivePins.packs.find { it.id == row.id }
+    if (pin == null || ['projectID', 'fileID', 'filename'].any { pin[it] != row[it] })
+        throw new GradleException('Automotive catalog and test pins disagree.')
+    def shared = automotiveCore.packs.find { it.id == row.id }
+    if (shared != null && ['projectID', 'fileID', 'filename', 'sha256', 'size'].any { shared[it] != pin[it] })
+        throw new GradleException('Core and all automotive pins disagree.')
+}
+def automotiveEngine = automotivePins.packs.find { it.id == 'mts' }
+if (automotiveEngine == null || automotiveEngine.projectID != 286703 || automotiveEngine.fileID != 7926606
+        || automotiveEngine.sha256 != '1d2f7512604636265703b29fdf13d7f8ef2323694b6435f4392973da6e78d251'
+        || automotiveEngine.size != 6131756) throw new GradleException('Changed MTS compile ABI pin.')
+def automotiveMods = automotiveRuntime == 'all' ? automotivePins.packs :
+        automotiveRuntime == 'core' ? automotiveCore.packs : []
 def withoutSociety = providers.gradleProperty('withoutSociety').map { it.toBoolean() }.getOrElse(false)
 // Isolated optional-currency trial only. The active pack/dependency locks are unchanged.
 def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)
@@ -99,6 +134,7 @@ if (currencyCandidate && taczCandidate != null) throw new GradleException('Keep 
 def gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
         (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
         (withoutSociety ? 'gametest-without-society' : 'gametest-world')
+if (automotiveRuntime != 'none') gameTestDirectoryName += '-automotive-' + automotiveRuntime
 // Test holders are discovered from compiled mod output, not from Gradle's source
 // filters. Keep every optional-runtime combination in its own output directory
 // so a full-runtime compilation cannot leak stale holders into a later absence
@@ -107,6 +143,7 @@ def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (cityRuntime ? '-cities' : '-no-cities') +
         (transportRuntime ? '-transport' : '-no-transport') +
         (withoutSociety ? '-no-society' : '-society') + (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
+gameTestProfile += '-automotive-' + automotiveRuntime
 def modernClientHeapMiB = providers.gradleProperty('modernClientHeapMiB').map { it.toInteger() }.getOrElse(4096)
 if (modernClientHeapMiB < 3072 || modernClientHeapMiB > 8192) {
     throw new GradleException('modernClientHeapMiB must be between 3072 and 8192.')
@@ -147,6 +184,8 @@ sourceSets {
             java.exclude '**/NativeTransportRecoveryGameTests.java'
             java.exclude '**/NativeTransportAircraftGameTests.java'
             java.exclude '**/NativeTransportOwnershipGameTests.java'
+            java.exclude '**/NativeMtsTransportCustodyGameTests.java'
+            java.exclude '**/NativeMtsPacketGameTests.java'
         }
         if (!cityRuntime) java.exclude '**/LostCities*GameTests.java'
         // The mandatory combined workshop-city fixture directly imports the
@@ -155,6 +194,8 @@ sourceSets {
         if (!file('src/main/java/com/huntersandgates/city/infrastructure/InfrastructureServer.java').isFile())
             java.exclude '**/NativeSocietyWorkshopCityGameTests.java'
         if (!transportRuntime) java.exclude '**/NativeTransport*GameTests.java'
+        if (automotiveRuntime == 'none') java.exclude '**/NativeMts*GameTests.java'
+        else java.exclude '**/NativeAutomotiveAbsenceGameTests.java'
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -236,10 +277,18 @@ neoForge {
         }
         gameTestServer {
             type = 'gameTestServer'
+            def automotiveHeap = providers.gradleProperty('automotiveTestHeapMiB').orNull
+            if (automotiveRuntime != 'none' || automotiveHeap != null) {
+                int heap = automotiveHeap == null ? 1536 : automotiveHeap.toInteger()
+                if (heap < 768 || heap > 4096) throw new GradleException('automotiveTestHeapMiB must be between 768 and 4096.')
+                jvmArgument "-Xmx${heap}m"
+            }
             sourceSet = sourceSets.gameTest
             loadedMods = [mods.huntersgates, mods.huntersgates_test]
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
+            systemProperty 'huntersgates.automotiveCohort', automotiveRuntime
+            systemProperty 'huntersgates.automotiveSource', providers.environmentVariable('GITHUB_SHA').getOrElse('local-working-tree')
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
             systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
             gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
@@ -373,6 +422,7 @@ neoForge {
 }
 
 dependencies {
+    compileOnly files(".automotive-libs/${automotiveEngine.filename}")
     compileOnly files(".runtime-libs/${slr.filename}")
     compileOnly files(".runtime-libs/${epicFight.filename}")
     compileOnly files(".runtime-libs/${hunterSociety.filename}")
@@ -382,6 +432,7 @@ dependencies {
     compileOnly files(".runtime-libs/${lockedPack.mods.find { it.projectID == 388172 }.filename}")
     transportMods.each { mod -> compileOnly files(".runtime-libs/${mod.filename}") }
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
+    automotiveMods.each { mod -> localRuntime files(".automotive-libs/${mod.filename}") }
     if(currencyCandidate) localRuntime files(currencyFile)
     if (taczCandidate != null) gameTestRuntimeOnly files(taczCandidate)
     localRuntime files(wukongRuntimeJar.flatMap { it.archiveFile }).builtBy(wukongRuntimeJar)
@@ -396,6 +447,25 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     group = 'verification'
     description = 'Checks external runtime mod bytes against the committed pack lock.'
     doLast {
+        ([automotiveEngine] + automotiveMods).unique { it.id }.each { mod ->
+            if (!(mod.filename instanceof String) || !(mod.filename ==~ /[A-Za-z0-9_.+ -]+/)
+                    || mod.filename.startsWith('.') || !mod.filename.endsWith('.jar')
+                    || !(mod.sha256 ==~ /[a-f0-9]{64}/) || !(mod.size instanceof Number) || mod.size <= 0)
+                throw new GradleException('Invalid automotive test pin.')
+            def artifact = file(".automotive-libs/${mod.filename}")
+            if (!artifact.isFile() || java.nio.file.Files.isSymbolicLink(artifact.toPath())
+                    || artifact.length() != mod.size)
+                throw new GradleException("Missing or changed automotive ${mod.filename}. Run python tools/fetch_automotive_dependencies.py --cohort " +
+                        (automotiveRuntime == 'none' ? 'engine' : automotiveRuntime) + ' from the repository root first.')
+            def digest = MessageDigest.getInstance('SHA-256')
+            artifact.withInputStream { stream ->
+                byte[] buffer = new byte[65536]
+                int count
+                while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+            }
+            if (digest.digest().encodeHex().toString() != mod.sha256)
+                throw new GradleException("Automotive test pin mismatch: ${mod.filename}")
+        }
         if(currencyCandidate){
             if(!currencyFile.isFile()||MessageDigest.getInstance('SHA-256').digest(currencyFile.bytes).encodeHex().toString()!=currencyHash
                     ||MessageDigest.getInstance('SHA-1').digest(currencyFile.bytes).encodeHex().toString()!='bb16d428902b6d83c5203e9cf50984ef4b9f769a')
@@ -470,6 +540,7 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
         directory.mkdirs()
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
+        new File(directory, 'mts-native-registry.json').delete()
         new File(directory, 'family-evidence.json').delete()
         delete new File(directory, 'terrain-evidence')
         new File(directory, 'server.properties').text =

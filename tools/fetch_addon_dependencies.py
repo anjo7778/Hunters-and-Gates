@@ -63,4 +63,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full-pack", action="store_true", help="Include all locked mods in development runs.")
     args = parser.parse_args()
-    prepare(Path(__file__).resolve().parents[1], args.full_pack)
+    root = Path(__file__).resolve().parents[1]
+    prepare(root, args.full_pack)
+    # The exact native ABI is compile-only unless automotiveRuntime is selected.
+    # Keep the existing workflow entrypoint complete without changing runtime locks.
+    from fetch_automotive_dependencies import prepare as prepare_automotive
+    prepare_automotive(root, "engine")

@@ -55,6 +55,31 @@ public abstract class RailNativeProtocolObservationMixin {
         RailPassengerProtocolObservation.startBoxContains(box,x,y,z,result);return result;
     }
 
+
+    @WrapMethod(method="movePlayer(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V",require=1)
+    private static void huntersgates$move(long elapsed,long vehicle,int car,ObjectArrayList<?> floors,
+            GangwayMovementPositions front,GangwayMovementPositions back,GangwayMovementPositions connection,
+            PositionAndRotation pose,Operation<Void> original){
+        var call=RailPassengerProtocolObservation.beginMove(elapsed,vehicle,car,floors,pose,
+                ridingVehicleId,ridingSidingId,ridingVehicleCarNumber,sendPositionUpdateTime,
+                ridingVehicleCooldown,shiftHoldingTicks,ridingVehicleX,ridingVehicleY,ridingVehicleZ);
+        boolean returned=false;
+        try{original.call(elapsed,vehicle,car,floors,front,back,connection,pose);returned=true;}
+        finally{RailPassengerProtocolObservation.endMove(call,returned,ridingVehicleId,ridingSidingId,
+                ridingVehicleCarNumber,sendPositionUpdateTime,ridingVehicleCooldown,shiftHoldingTicks,
+                ridingVehicleX,ridingVehicleY,ridingVehicleZ);}
+    }
+
+    @WrapOperation(method="movePlayer(JJILorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/client/GangwayMovementPositions;Lorg/mtr/render/PositionAndRotation;)V",
+            at=@At(value="INVOKE",target="Lorg/mtr/client/VehicleRidingMovement;clampPosition(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;)V"),require=4,allow=4)
+    private static void huntersgates$clamp(ObjectArrayList<?> floors,double x,double z,ObjectArrayList<?> offsets,
+            Operation<Void> original){
+        var call=RailPassengerProtocolObservation.beginClamp(floors,x,z,offsets,ridingVehicleY);
+        boolean returned=false;
+        try{original.call(floors,x,z,offsets);returned=true;}
+        finally{RailPassengerProtocolObservation.endClamp(call,returned,offsets);}
+    }
+
     @WrapMethod(method="sendUpdate(Z)V",require=1)
     private static void huntersgates$send(boolean exit,Operation<Void> original){
         var call=RailPassengerProtocolObservation.beginNative("native_send_update",exit,ridingVehicleId,ridingSidingId,

@@ -16,6 +16,8 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectBooleanImmutablePair;
 
 /** Bounded, test-only original-call observations. No authority, packet, movement or timer writes. */
 public final class RailPassengerProtocolObservation {
@@ -38,6 +40,11 @@ public final class RailPassengerProtocolObservation {
     private static final ThreadLocal<Start> START=new ThreadLocal<>();
     private static final LinkedHashMap<Long,Starts> STARTS=new LinkedHashMap<>();
     private static long startCallsCreated,startReturnsObserved,startContextsDropped;
+    private static final int MOVE_CONTEXT_LIMIT=2,CLAMP_CALL_LIMIT=4,CLAMP_FLOOR_LIMIT=16,
+            CLAMP_FLOOR_SNAPSHOT_LIMIT=1,CLAMP_OFFSET_LIMIT=4;
+    private static final ThreadLocal<Move> MOVE=new ThreadLocal<>();
+    private static final LinkedHashMap<Long,Moves> MOVES=new LinkedHashMap<>();
+    private static long moveCallsCreated,moveReturnsObserved,moveContextsDropped;
     private static volatile Context active;
     private static volatile Session session;
     private static volatile boolean closed;
@@ -80,6 +87,26 @@ public final class RailPassengerProtocolObservation {
         final long context,session;long returns,exceptions,canMountReturns,canMountTrue,boxReturns,boxTrue;
         Map<String,Object> first=Map.of(),latest=Map.of(),firstFloorMatch=Map.of();
         Starts(long context,long session){this.context=context;this.session=session;}
+    }
+
+
+    /** One original movePlayer invocation. Supplied list references are released in its finally. */
+    public static final class Move {
+        final Move previous;long id,context,session,originalVehicle,began,clampCalls,clampReturns,clampThrows,clampDetailsOmitted;
+        int clearSites;String thread="";
+        Object suppliedFloors,firstOffsets;
+        Map<String,Object> arguments=Map.of(),before=Map.of();
+        final List<Map<String,Object>> floorSnapshots=new ArrayList<>(),clamps=new ArrayList<>(),clears=new ArrayList<>();
+        Move(Move previous){this.previous=previous;}
+    }
+    public static final class Clamp {
+        final Move move;final long index;final Map<String,Object> facts;
+        Clamp(Move move,long index,Map<String,Object> facts){this.move=move;this.index=index;this.facts=facts;}
+    }
+    private static final class Moves {
+        final long context,session;long returns,exceptions,clampCalls,clampReturns,clampThrows,emptyClears;
+        Map<String,Object> first=Map.of(),latest=Map.of(),firstEmptyClear=Map.of();
+        Moves(long context,long session){this.context=context;this.session=session;}
     }
 
     public static boolean enabled(){return ENABLED;}
@@ -287,11 +314,208 @@ public final class RailPassengerProtocolObservation {
         out.put("local_start_calls_total",startCallsCreated);out.put("local_start_returns_observed",startReturnsObserved);
         out.put("local_start_contexts_dropped",startContextsDropped);out.put("local_start_observations",List.copyOf(rows));
         out.put("local_start_scope","Actual startRiding calls for the armed actor and selected vehicle/car only. First/latest/first floor-match return per retained context; first/first matching original box calls within each. Counts include other observed returns, not unevaluated predicates. Native field snapshots are not an authority acknowledgement. In-flight or omitted calls cannot prove absence.");
+        addFerryMoveSnapshot(out);
+    }
+
+
+    /** Current selected FERRY actor/vehicle/car only; no historical-context fallback for this capture.
+     * Empty nested frames mask an outer capture, including calls that native movement will ignore. */
+    public static Move beginMove(long elapsed,long vehicle,int car,Object floors,Object pose,
+            long beforeVehicle,long beforeSiding,int beforeCar,long deadline,int cooldown,float shift,
+            double beforeX,double beforeY,double beforeZ){
+        if(!FERRY_ENABLED||closed)return null;
+        Move capture=null;
+        try{
+            Move previous=MOVE.get();
+            if(previous!=null){capture=new Move(previous);MOVE.set(capture);}
+            if(vehicle==0||beforeVehicle!=vehicle||beforeCar!=car)return capture;
+            Context scope=client(vehicle,false);if(scope==null||car!=scope.selectedCar)return capture;
+            synchronized(LOCK){
+                if(closed||scope!=active||session==null||scope.session!=session)return capture;
+                if(capture==null){capture=new Move(null);MOVE.set(capture);}
+                capture.id=++moveCallsCreated;capture.context=scope.id;capture.session=scope.session.id;capture.originalVehicle=vehicle;
+            }
+            capture.began=System.nanoTime();capture.thread=shortText(Thread.currentThread().getName());
+            capture.suppliedFloors=floors;
+            capture.arguments=Map.of("elapsed_millis",Long.toString(elapsed),"vehicle",Long.toString(vehicle),
+                    "car",car,"supplied_floor_list_identity",identity(floors),"supplied_pose_identity",identity(pose));
+            capture.before=nativeState(beforeVehicle,beforeSiding,beforeCar,deadline,cooldown,shift,beforeX,beforeY,beforeZ);
+            return capture;
+        }catch(Throwable ignored){error();return capture;}
+    }
+
+    private static String identity(Object value){return value==null?"null":Integer.toString(System.identityHashCode(value));}
+    private static String runtimeType(Object value){return value==null?"null":shortText(value.getClass().getName());}
+    private static String scalar(double value){return Double.isFinite(value)?Double.toString(value):"nonfinite";}
+
+    /** Reads bounded values from the actual supplied list; never evaluates a containment/selection predicate. */
+    private static Map<String,Object> floorOperands(ObjectArrayList<?> floors){
+        if(floors==null)return Map.of("available",false,"reason","null_original_list");
+        int size=floors.size(),retained=Math.min(size,CLAMP_FLOOR_LIMIT);
+        List<String> rows=new ArrayList<>();
+        for(int i=0;i<retained;i++){
+            Object value=floors.get(i);
+            if(value instanceof ObjectBooleanImmutablePair<?> pair){
+                Object left=pair.left();boolean tag=pair.rightBoolean();
+                if(left instanceof AABB box)rows.add(i+"|"+tag+"|"+scalar(box.minX)+","+scalar(box.minY)+","+scalar(box.minZ)
+                        +","+scalar(box.maxX)+","+scalar(box.maxY)+","+scalar(box.maxZ));
+                else rows.add(i+"|unsupported_pair_left|"+tag+"|"+runtimeType(left));
+            }else rows.add(i+"|unsupported_pair_type|"+runtimeType(value));
+        }
+        return Map.of("list_size",size,"omitted_count",size-retained,"rows",List.copyOf(rows));
+    }
+
+    /** Before/after value snapshots, not a claim that the private native method only appends. */
+    private static Map<String,Object> offsetOperands(ObjectArrayList<?> offsets){
+        if(offsets==null)return Map.of("available",false,"reason","null_original_list");
+        int size=offsets.size(),retained=Math.min(size,CLAMP_OFFSET_LIMIT);
+        List<String> rows=new ArrayList<>();int unsupported=0;
+        for(int i=0;i<retained;i++){
+            Object value=offsets.get(i);
+            if(value instanceof Vec3 offset)rows.add(i+"|"+scalar(offset.x)+","+scalar(offset.y)+","+scalar(offset.z));
+            else{rows.add(i+"|unsupported_offset_type|"+runtimeType(value));unsupported++;}
+        }
+        return Map.of("list_size",size,"omitted_count",size-retained,"unsupported_count",unsupported,"rows",List.copyOf(rows));
+    }
+
+    /** Called immediately before each one original clampPosition call; four static sites are pinned. */
+    public static Clamp beginClamp(ObjectArrayList<?> floors,double x,double z,ObjectArrayList<?> offsets,
+            double nativeY){
+        if(!FERRY_ENABLED||closed)return null;
+        try{
+            Move capture=MOVE.get();if(capture==null||capture.context==0)return null;
+            long index=++capture.clampCalls;
+            if(index>CLAMP_CALL_LIMIT){capture.clampDetailsOmitted++;return new Clamp(capture,index,null);}
+            Map<String,Object> values=floorOperands(floors);int floorIndex=capture.floorSnapshots.indexOf(values);
+            if(floorIndex<0&&capture.floorSnapshots.size()<CLAMP_FLOOR_SNAPSHOT_LIMIT){
+                floorIndex=capture.floorSnapshots.size();capture.floorSnapshots.add(values);
+            }
+            if(capture.firstOffsets==null)capture.firstOffsets=offsets;
+            Map<String,Object> row=new LinkedHashMap<>();
+            row.put("clamp_call_index",index);row.put("begin_nanos",Long.toString(System.nanoTime()));
+            row.put("original_xz_arguments",List.of(finite(x),finite(z)));
+            row.put("native_y_before",finite(nativeY));row.put("floor_list_is_move_argument",floors==capture.suppliedFloors);
+            if(floors!=capture.suppliedFloors)row.put("different_floor_list_identity",identity(floors));
+            row.put("floor_snapshot_index",floorIndex);
+            row.put("floor_snapshot_omitted",floorIndex<0);
+            row.put("floor_list_size",floors==null?-1:floors.size());
+            row.put("offset_list_is_first",offsets==capture.firstOffsets);
+            if(offsets!=capture.firstOffsets)row.put("different_offset_list_identity",identity(offsets));
+            row.put("offsets_before",offsetOperands(offsets));
+            return new Clamp(capture,index,row);
+        }catch(Throwable ignored){error();return null;}
+    }
+
+    /** The original void call is never replaced. An exceptional return can leave a partial list. */
+    public static void endClamp(Clamp call,boolean returned,ObjectArrayList<?> offsets){
+        if(call==null)return;
+        try{
+            Move capture=call.move;
+            if(MOVE.get()!=capture){error();return;}
+            if(closed)return;
+            capture.clampReturns++;if(!returned)capture.clampThrows++;
+            if(call.facts==null)return;
+            call.facts.put("returned_normally",returned);call.facts.put("return_nanos",Long.toString(System.nanoTime()));
+            Map<String,Object> after=offsetOperands(offsets);call.facts.put("offsets_after",after);
+            @SuppressWarnings("unchecked")
+            Map<String,Object> before=(Map<String,Object>)call.facts.get("offsets_before");
+            if(before.get("list_size") instanceof Number b&&after.get("list_size") instanceof Number a)
+                call.facts.put("offset_size_delta",a.intValue()-b.intValue());
+            call.facts.put("retained_before_prefix_values_equal",offsetPrefixComparison(before,after));
+            capture.clamps.add(Map.copyOf(call.facts));
+        }catch(Throwable ignored){error();}
+    }
+
+    private static Object offsetPrefixComparison(Map<String,Object> before,Map<String,Object> after){
+        if(!Integer.valueOf(0).equals(before.get("unsupported_count"))||!Integer.valueOf(0).equals(after.get("unsupported_count")))
+            return "unsupported_or_unavailable";
+        if(before.get("rows") instanceof List<?> left&&after.get("rows") instanceof List<?> right)
+            return right.size()<left.size()?"shorter_retained_prefix":left.equals(right.subList(0,left.size()));
+        return "unavailable";
+    }
+
+    /** Attached to the existing after-write witness; does not repeat the native empty-list test. */
+    private static void moveClear(int site,long originalVehicle){
+        if(!FERRY_ENABLED||closed)return;
+        try{
+            Move capture=MOVE.get();if(capture==null||capture.context==0||capture.originalVehicle!=originalVehicle)return;
+            capture.clearSites|=site==0?1:2;
+            if(capture.clears.size()<2)capture.clears.add(Map.of("actual_zero_write_site",site,
+                    "observation_nanos",Long.toString(System.nanoTime())));
+        }catch(Throwable ignored){error();}
+    }
+
+    public static void endMove(Move capture,boolean returned,long vehicle,long siding,int car,long deadline,
+            int cooldown,float shift,double x,double y,double z){
+        try{
+            if(capture!=null){
+                if(MOVE.get()!=capture){error();MOVE.remove();}
+                else if(capture.previous==null)MOVE.remove();else MOVE.set(capture.previous);
+            }
+            if(capture==null||capture.context==0||closed||capture.arguments.isEmpty()||capture.before.isEmpty())return;
+            Map<String,Object> row=new LinkedHashMap<>();
+            row.put("move_call",capture.id);row.put("context",capture.context);row.put("session",capture.session);
+            row.put("begin_nanos",Long.toString(capture.began));row.put("return_nanos",Long.toString(System.nanoTime()));
+            row.put("thread",capture.thread);row.put("returned_normally",returned);
+            row.put("arguments",capture.arguments);row.put("native_before",capture.before);
+            row.put("native_after",nativeState(vehicle,siding,car,deadline,cooldown,shift,x,y,z));
+            row.put("first_offset_list_identity",identity(capture.firstOffsets));
+            row.put("clamp_calls_observed",capture.clampCalls);row.put("clamp_returns_observed",capture.clampReturns);
+            row.put("clamp_exceptional_returns",capture.clampThrows);row.put("clamp_details_omitted",capture.clampDetailsOmitted);
+            row.put("floor_snapshots",List.copyOf(capture.floorSnapshots));row.put("clamps",List.copyOf(capture.clamps));
+            row.put("actual_clear_sites",List.copyOf(capture.clears));
+            synchronized(LOCK){
+                if(closed||session==null||session.id!=capture.session)return;
+                row.put("context_current_at_return",active!=null&&active.id==capture.context);
+                Map<String,Object> snapshot=Map.copyOf(row);
+                Moves calls=MOVES.get(capture.context);
+                if(calls==null){
+                    if(MOVES.size()==MOVE_CONTEXT_LIMIT){MOVES.remove(MOVES.keySet().iterator().next());moveContextsDropped++;}
+                    calls=new Moves(capture.context,capture.session);MOVES.put(capture.context,calls);
+                }
+                moveReturnsObserved++;calls.returns++;if(!returned)calls.exceptions++;
+                calls.clampCalls+=capture.clampCalls;calls.clampReturns+=capture.clampReturns;calls.clampThrows+=capture.clampThrows;
+                if((capture.clearSites&2)!=0)calls.emptyClears++;
+                if(calls.first.isEmpty())calls.first=snapshot;calls.latest=snapshot;
+                if((capture.clearSites&2)!=0&&calls.firstEmptyClear.isEmpty())calls.firstEmptyClear=snapshot;
+            }
+        }catch(Throwable ignored){error();}
+        finally{if(capture!=null){capture.suppliedFloors=null;capture.firstOffsets=null;}}
+    }
+
+    /** Separate first/latest/first actual empty-clear retention, under the unchanged whole-report cap. */
+    private static void addFerryMoveSnapshot(Map<String,Object> out){
+        if(!FERRY_ENABLED)return;
+        List<Map<String,Object>> rows=new ArrayList<>();
+        for(Moves calls:MOVES.values()){
+            Map<Long,Map<String,Object>> retained=new LinkedHashMap<>();
+            for(var row:List.of(calls.first,calls.latest,calls.firstEmptyClear))
+                if(!row.isEmpty())retained.put(((Number)row.get("move_call")).longValue(),row);
+            Map<String,Object> row=new LinkedHashMap<>();
+            row.put("context",calls.context);row.put("session",calls.session);row.put("returns_observed",calls.returns);
+            row.put("exceptional_returns",calls.exceptions);row.put("clamp_calls_observed",calls.clampCalls);
+            row.put("clamp_returns_observed",calls.clampReturns);row.put("clamp_exceptional_returns",calls.clampThrows);
+            row.put("actual_empty_clear_returns",calls.emptyClears);
+            row.put("first_call",calls.first.get("move_call"));row.put("latest_call",calls.latest.get("move_call"));
+            row.put("first_empty_clear_call",calls.firstEmptyClear.isEmpty()?"not_observed":calls.firstEmptyClear.get("move_call"));
+            row.put("retained_calls",List.copyOf(retained.values()));
+            row.put("intermediate_call_details_omitted",calls.returns-retained.size());rows.add(Map.copyOf(row));
+        }
+        out.put("local_move_context_limit",MOVE_CONTEXT_LIMIT);out.put("local_move_calls_total",moveCallsCreated);
+        out.put("local_move_returns_observed",moveReturnsObserved);out.put("local_move_contexts_dropped",moveContextsDropped);
+        out.put("local_move_observations",List.copyOf(rows));out.put("clamp_call_limit",CLAMP_CALL_LIMIT);
+        out.put("clamp_floor_limit",CLAMP_FLOOR_LIMIT);out.put("clamp_floor_snapshot_limit",CLAMP_FLOOR_SNAPSHOT_LIMIT);
+        out.put("clamp_offset_limit",CLAMP_OFFSET_LIMIT);
+        out.put("clamp_floor_row_format","index|original_boolean_tag|min_x,min_y,min_z,max_x,max_y,max_z");
+        out.put("clamp_offset_row_format","index|x,y,z");
+        out.put("clamp_scalar_format","Finite doubles use Java Double.toString round-trip text; nonfinite values are explicitly marked. Unsupported rows name their unavailable type; they are not coordinate tuples. Prefix equality compares only retained Vec3 values, not object identity or unretained suffixes.");
+        out.put("local_move_scope","Current armed FERRY actor/vehicle/car and already-attached native fields at original move entry. No independent current-visit/door authority query. Supplied list snapshots are taken at each observed original clamp call, deduplicated by retained values; truncation is explicit. Unsupported pair/offset types stay unclassified. No private bestPosition/containment replay, installed-resource identity or appended-only semantics inferred. First/latest/first actual empty-clear return per retained context; in-flight and omitted calls remain unknown. Context/times correlate with separately retained controller visit records. Whole output can refuse under the original 128 KiB cap.");
     }
 
     /** Two distinct actual zero-write instructions; neither predicate is re-evaluated here. */
     public static void nativeClear(int site,long originalVehicle,long vehicle,long siding,int car,long deadline,
             int cooldown,float shift,double x,double y,double z){
+        moveClear(site,originalVehicle);
         String kind=!FERRY_ENABLED?"native_move_player_clear_after_original_write":
                 site==0?"native_move_player_gangway_clear_after_original_write":"native_move_player_empty_clamp_clear_after_original_write";
         nativeWrite(kind,originalVehicle,vehicle,siding,car,deadline,cooldown,shift,x,y,z);
@@ -601,7 +825,7 @@ public final class RailPassengerProtocolObservation {
                 out.put("limits","Racing cross-thread scalar observations; finite retention can omit intermediate events or older contexts. Call returns after terminal closure are not captured; original delayed callbacks are still forwarded. Passive nanos never govern fixture/native work. Instrumentation overhead is not measured; no prior failure cause is established.");
                 addFerryStartSnapshot(out);
                 for(Context context:CONTEXTS){context.session.clientActor=null;context.session.serverActor=null;}
-                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();GUIDES.clear();STARTS.clear();
+                CONTEXTS.clear();session=null;FIRST.clear();LAST.clear();GUIDES.clear();STARTS.clear();MOVES.clear();
                 byte[] encoded=new GsonBuilder().serializeNulls().setPrettyPrinting().create()
                         .toJson(Map.of("native_rail_protocol_observation",out)).getBytes(StandardCharsets.UTF_8);
                 if(encoded.length>OUTPUT_BYTES)return Map.of("schema",1,"kind","bounded_original_rail_protocol_observation_v1",

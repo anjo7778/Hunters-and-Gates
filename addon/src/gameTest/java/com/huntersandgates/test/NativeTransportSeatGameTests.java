@@ -1,5 +1,6 @@
-package com.huntersandgates.transport.vehicle;
+package com.huntersandgates.test;
 
+import com.huntersandgates.transport.vehicle.RoadVehicleBackends;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -19,7 +20,8 @@ public final class NativeTransportSeatGameTests {
     public static void nativeSeatSnapshotSurvivesDismountWithoutReleasingAnotherVehicle(GameTestHelper helper) {
         var level=helper.getLevel();
         var position=Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2,2,2)));
-        var seats=AutomobilityRoadBackend.INSTANCE;
+        var seats=RoadVehicleBackends.forModel("huntersgates:city_bus");
+        helper.assertTrue(seats!=null,"The original automobile provider is available through the shared road seam");
         var bus=seats.create(level,UUID.randomUUID(),"huntersgates:city_bus",position,0,false);
         var other=seats.create(level,UUID.randomUUID(),"huntersgates:city_bus",position.add(10,0,0),0,false);
         var first=EntityType.VILLAGER.create(level);

@@ -90,6 +90,7 @@ public final class CityProviderPreview {
     private List<LotInfo> lots=List.of();
     private String folder;
     private CityProviderBinding initialBinding;
+    private com.huntersandgates.transport.roads.RoadConstructionPlan constructionRoads;
     private Object firstServer;
     private String initialLotId;
     private Map<String,Integer> furniture=Map.of();
@@ -179,8 +180,10 @@ public final class CityProviderPreview {
                 if(!initialBinding.provider().equals("huntersgates:cityworld"))throw new IllegalStateException("Wrong selected provider");
                 operation=onServer(()->{if(tellus)validateGeographicOrigin(level,true);}).thenApplyAsync(ignored->{
                     var center=CityWorldAPI.nearestCity(level,tellus?level.getSharedSpawnPos():BlockPos.ZERO,4096,120_000L).orElseThrow();
-                    var roads=CityWorldAPI.findLots(level,center,lot->lot.isRoad()&&lot.naturePercent()<.6,256,1,30_000L);
-                    if(roads.isEmpty())throw new IllegalStateException("No native downtown road for a clear camera");
+                    var roads=CityWorldAPI.findLots(level,center,this::previewRoad,256,1,30_000L);
+                    if(roads.isEmpty())throw new IllegalStateException("No native downtown road for a clear camera at "+center+"; unfiltered native road observations="
+                            +CityWorldAPI.findLots(level,center,LotInfo::isRoad,256,4,30_000L));
+                    checks.add(Map.of("step","observed native downtown road selection","center",center.toShortString(),"road",roads.getFirst().toString(),"nature_percent",roads.getFirst().naturePercent(),"authoritative_construction_road",civilization));
                     return new CityView(center,roads.getFirst());
                 });
                 next("bounded off-thread native city search");
@@ -195,7 +198,7 @@ public final class CityProviderPreview {
                 operation=CompletableFuture.supplyAsync(()->{
                     var homes=CityWorldAPI.findLots(level,city,lot->architecture?lot.schematicName()!=null&&ORIGINAL_BUILDINGS.contains(lot.schematicName()):lot.lotClass().contains("House")||lot.lotClass().contains("Apartment")||"Apartments".equals(lot.interior()),768,1,90_000L);
                     if(homes.isEmpty())throw new IllegalStateException("No actual residence within the bounded preview area");
-                    var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),lot->lot.isRoad()&&lot.naturePercent()<.6,128,8,30_000L);
+                    var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),this::previewRoad,128,8,30_000L);
                     if(roads.isEmpty())throw new IllegalStateException("No native residential road for a clear street view");
                     return new ResidenceView(house,List.copyOf(roads));
                 });
@@ -318,6 +321,7 @@ public final class CityProviderPreview {
                 ||!provider.version().contains(civilization?"hg.civilization.2":"hg.terrain.1"))
             throw new IllegalStateException("Geographic spawn, saved country origin and terrain provider must agree");
         if(civilization){
+            constructionRoads=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElseThrow();
             if(config.countryCount()!=4||config.countrySize()!=4096||config.regionalCities()!=3
                     ||!encoded.get("external_cities").getAsBoolean()||!encoded.get("external_construction").getAsBoolean()
                     ||com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).isEmpty())
@@ -326,6 +330,12 @@ public final class CityProviderPreview {
         }
         if(record)checks.add(Map.of("step","validated native geographic city origin","codec",codec,"terrain_delegate","tellus:earth",
                 "origin",List.of(origin.x(),origin.z()),"spawn",List.of(spawn.getX(),spawn.getY(),spawn.getZ()),"provider_version",provider.version()));
+    }
+    private boolean previewRoad(LotInfo lot){
+        // Native naturePercent describes a whole 160x160 platmap. A small
+        // country-aligned site can share that map with wilderness; its actual
+        // HG road reservation and later real asphalt columns decide this view.
+        return lot.isRoad()&&(civilization?constructionRoads!=null&&constructionRoads.reservesChunk(lot.chunk().x,lot.chunk().z):lot.naturePercent()<.6);
     }
     private void advanceRuralPreview(){
         if(ruralStage==0){

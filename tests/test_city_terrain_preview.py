@@ -3,6 +3,8 @@ import importlib.util
 from pathlib import Path
 import sys
 import unittest
+import json
+import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import verify_city_provider_preview as verifier
 
@@ -91,6 +93,13 @@ class TerrainPreviewContractTest(unittest.TestCase):
         for mode, terrain in (("unknown", "tellus"), ("native_construction_2", "vanilla")):
             with self.assertRaises(ValueError):
                 verifier.required_frame_names({"civilization_mode": mode, "terrain_mode": terrain})
+
+    def test_component_reopen_can_never_count_as_fresh_full_acceptance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/"result.json").write_text(json.dumps({"diagnostic_reopen": True, "status": "PREVIEW_COMPLETE"}))
+            with self.assertRaisesRegex(ValueError, "diagnostic"):
+                verifier.verify(root)
 
 if __name__ == "__main__":
     unittest.main()

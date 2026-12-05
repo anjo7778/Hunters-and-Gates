@@ -71,6 +71,8 @@ def verify_creation(result):
 def verify(root, source=None, seed=None, terrain=None, architecture=False, civilization=False):
     root=Path(root).resolve()
     result=json.loads((root/"result.json").read_text(encoding="utf-8"))
+    if result.get("diagnostic_reopen") is True:
+        raise ValueError("Existing-world diagnostic cannot count as a fresh full preview")
     if result.get("schema")!=2:
         raise ValueError("Preview schema lacks actual provider rejoin proof")
     if result.get("status")!="PREVIEW_COMPLETE":

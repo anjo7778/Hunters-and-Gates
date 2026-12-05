@@ -66,6 +66,7 @@ public final class CityProviderPreview {
     private static final java.util.Set<String> ORIGINAL_BUILDINGS=java.util.Set.of("hg_corner_apartments_01","hg_courtyard_apartments_01");
     private final boolean tellus=Boolean.getBoolean("huntersgates.cityPreviewTerrain");
     private final boolean civilization=Boolean.getBoolean("huntersgates.cityPreviewCivilization");
+    private final String diagnosticWorld=System.getProperty("huntersgates.cityPreviewExistingWorld","");
     private int creationStage,guiFrames,creationCaptureAfter;
     private boolean creationCaptured;
     private CreateWorldScreen creationScreen;
@@ -100,6 +101,7 @@ public final class CityProviderPreview {
         if(!Boolean.getBoolean("huntersgates.cityProviderPreview"))
             throw new IllegalStateException("The generator audition requires its isolated launch profile");
         if(civilization&&(!tellus||architecture))throw new IllegalStateException("Native infrastructure preview requires its exact Tellus construction profile");
+        if(!diagnosticWorld.isEmpty()&&(!civilization||!diagnosticWorld.matches("[A-Za-z0-9_-]{1,80}")))throw new IllegalStateException("Invalid isolated diagnostic world");
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::render);
         NeoForge.EVENT_BUS.addListener(this::renderGui);
@@ -155,10 +157,15 @@ public final class CityProviderPreview {
                      screen.getTitle().equals(Component.translatable("selectWorld.warning.deprecated.title")))) {
                 click(Component.translatable("gui.yes").getString());return;
             }
-            if(stage>=12&&mc.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen){
+            if((stage>=12||!diagnosticWorld.isEmpty())&&mc.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen){
                 click(Component.translatable("selectWorld.backupJoinSkipButton").getString());return;
             }
             if(stage==0&&mc.screen instanceof TitleScreen&&mc.getOverlay()==null){
+                if(!diagnosticWorld.isEmpty()){
+                    folder=diagnosticWorld;
+                    mc.createWorldOpenFlows().openWorld(folder,()->{asynchronousFailure=new IllegalStateException("Original owned diagnostic world could not reopen");});
+                    stage=2;phase("native diagnostic saved-world reopen");return;
+                }
                 mc.getWindow().setTitle("HG CityWorld furnished-city TEST - separate disposable world");
                 CreateWorldScreen.openFresh(mc,new TitleScreen());next("select native finite-city preset");
             }else if(stage==1&&civilization&&advanceCreation()){
@@ -197,7 +204,10 @@ public final class CityProviderPreview {
                 var level=mc.getSingleplayerServer().overworld();
                 operation=CompletableFuture.supplyAsync(()->{
                     var homes=CityWorldAPI.findLots(level,city,lot->architecture?lot.schematicName()!=null&&ORIGINAL_BUILDINGS.contains(lot.schematicName()):lot.lotClass().contains("House")||lot.lotClass().contains("Apartment")||"Apartments".equals(lot.interior()),768,1,90_000L);
-                    if(homes.isEmpty())throw new IllegalStateException("No actual residence within the bounded preview area");
+                    if(homes.isEmpty()){
+                        if(civilization)checks.add(ConstructionSpaceDiagnostics.observe(level,city));
+                        throw new IllegalStateException("No actual residence within the bounded preview area");
+                    }
                     var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),this::previewRoad,128,8,30_000L);
                     if(roads.isEmpty())throw new IllegalStateException("No native residential road for a clear street view");
                     return new ResidenceView(house,List.copyOf(roads));
@@ -252,7 +262,7 @@ public final class CityProviderPreview {
             }else if(stage==15&&operation.isDone()){
                 operation.join();operation=onServer(this::positionResidentialStreet);next("park saved development preview on an actual clear street");
             }else if(stage==16&&operation.isDone()&&atViewTarget()){
-                operation.join();finished=true;report("PREVIEW_COMPLETE",null);
+                operation.join();finished=true;report(diagnosticWorld.isEmpty()?"PREVIEW_COMPLETE":"DIAGNOSTIC_COMPLETE",null);
                 mc.getWindow().setTitle("HG furnished-city PREVIEW complete - visual review, not full acceptance");
                 if(!Boolean.getBoolean("huntersgates.cityPreviewKeepOpen"))mc.stop();
             }
@@ -336,6 +346,27 @@ public final class CityProviderPreview {
         // country-aligned site can share that map with wilderness; its actual
         // HG road reservation and later real asphalt columns decide this view.
         return lot.isRoad()&&(civilization?constructionRoads!=null&&constructionRoads.reservesChunk(lot.chunk().x,lot.chunk().z):lot.naturePercent()<.6);
+    }
+    /** Optional transport-bearing types load only in the admitted full construction diagnostic. */
+    private static final class ConstructionSpaceDiagnostics {
+        private static Map<String,Object> observe(ServerLevel level,BlockPos center){
+            var geometry=com.huntersandgates.worldgen.WorldCityServer.planFor(level).orElseThrow();
+            var site=geometry.sites().stream().min(java.util.Comparator.comparingDouble(s->Math.hypot(s.centerX()-center.getX(),s.centerZ()-center.getZ()))).orElseThrow();
+            var roads=com.huntersandgates.transport.roads.RoadConstructionServer.planFor(level).orElseThrow();
+            var facilities=com.huntersandgates.city.infrastructure.InfrastructureServer.planFor(level).orElseThrow();
+            var rail=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow();
+            var counts=new java.util.TreeMap<String,Integer>();var nativeLots=new java.util.TreeMap<String,Integer>();
+            for(int z=Math.floorDiv(site.centerZ()-site.radius(),16);z<=Math.floorDiv(site.centerZ()+site.radius(),16);z++)
+                for(int x=Math.floorDiv(site.centerX()-site.radius(),16);x<=Math.floorDiv(site.centerX()+site.radius(),16);x++){
+                    counts.merge("bbox_chunks",1,Integer::sum);
+                    boolean r=roads.reservesChunk(x,z),f=facilities.reservesChunk(x,z),t=rail.reservesChunk(x,z);
+                    if(r)counts.merge("roads_reserved",1,Integer::sum);if(f)counts.merge("facility_reserved",1,Integer::sum);if(t)counts.merge("transport_reserved",1,Integer::sum);
+                    if(!r&&!f&&!t)counts.merge("unreserved",1,Integer::sum);
+                    var lot=CityWorldAPI.lotAt(level,new BlockPos(x*16+8,center.getY(),z*16+8));
+                    nativeLots.merge(lot.map(v->v.lotClass()+" | "+v.interior()).orElse("unavailable native metadata"),1,Integer::sum);
+                }
+            return Map.of("step","native residence planning diagnostics","site",site.toString(),"bounding_box_only",true,"physical_housing_claim",false,"counts",counts,"native_lots",nativeLots);
+        }
     }
     private void advanceRuralPreview(){
         if(ruralStage==0){
@@ -539,6 +570,7 @@ public final class CityProviderPreview {
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
             data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",architecture?"original_1":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("civilization_mode",civilization?"native_construction_2":"none");
+            data.put("diagnostic_reopen",!diagnosticWorld.isEmpty());
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
             if(mc.player!=null){data.put("actual_yaw",mc.player.getYRot());data.put("actual_pitch",mc.player.getXRot());data.put("creative_flight",mc.player.getAbilities().flying);data.put("native_on_ground",mc.player.onGround());}
             if(viewTarget!=null){data.put("requested_yaw",viewYaw);data.put("requested_pitch",viewPitch);data.put("client_at_requested_view",atViewTarget());}

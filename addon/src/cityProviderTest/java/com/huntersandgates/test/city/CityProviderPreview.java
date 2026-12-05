@@ -124,12 +124,27 @@ public final class CityProviderPreview {
             String screenClass=mc.screen==null?"none":mc.screen.getClass().getName();
             if(!lastScreen.equals(screenClass)){lastScreen=screenClass;LogUtils.getLogger().info("HG CITY PREVIEW screen {}",screenClass);}
             if(viewTarget!=null&&mc.player!=null&&flightAcknowledgedVersion!=viewVersion
-                    &&mc.player.position().distanceToSqr(viewTarget)<.25&&!mc.player.onGround()){
-                // A grounded LocalPlayer cancels Creative flight in its normal
-                // aiStep. Acknowledge once only AFTER its native aerial teleport
-                // has arrived and native collision reports it off the ground.
+                    &&mc.player.position().distanceToSqr(viewTarget)<(civilization?4:.25)&&!mc.player.onGround()){
+                // A grounded LocalPlayer can cancel flight while its first aerial
+                // position is arriving. Acknowledge the ordinary Creative flight
+                // packet only after native collision reports it airborne.
                 prepareClientFlight();flightAcknowledgedVersion=viewVersion;
                 checks.add(Map.of("step","acknowledged native airborne Creative view","view",viewVersion));
+                if(civilization){
+                    final int version=viewVersion;final Vec3 target=viewTarget;
+                    final float yaw=viewYaw,pitch=viewPitch;
+                    // One canonical reposition after flight acknowledgement; no
+                    // repeated body pinning, gravity flag or wider capture tolerance.
+                    onServer(()->{
+                        if(viewVersion!=version)return;
+                        var p=player();
+                        if(!p.gameMode.isCreative()||!p.getAbilities().mayfly)
+                            throw new IllegalStateException("Native aerial camera lost its Creative flight permission");
+                        p.getAbilities().flying=true;p.onUpdateAbilities();
+                        p.connection.teleport(target.x,target.y,target.z,yaw,pitch);
+                        checks.add(Map.of("step","reconciled native airborne view once","view",version));
+                    }).whenComplete((ignored,error)->{if(error!=null)asynchronousFailure=error;});
+                }
             }
             if(asynchronousFailure!=null)throw new IllegalStateException("Native server observation failed",asynchronousFailure);
             long totalLimit=civilization?1_800_000_000_000L:900_000_000_000L;

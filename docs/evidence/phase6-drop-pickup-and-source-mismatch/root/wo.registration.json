@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "exact_windows_outboard_original_job_registration",
+  "commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "ordered_parents": [
+    "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+  ],
+  "branch": "diagnostic/phase6-windows-npc-outboard-20261205",
+  "workflow": ".github/workflows/phase6-windows-npc-outboard.yml",
+  "run_id": 47468941168,
+  "job_id": 145512535831,
+  "job_name": "windows-workshop-qualification",
+  "attempt": 1,
+  "event": "push",
+  "state": "in_progress",
+  "launch_intent": "f246aebadd37703921153b536d304213bff68c72",
+  "launch_readback": "802f1256449118cb8fa06c2b90e76057ebd3c752",
+  "filled_contract": "9dbf0e40de89084629f9a4a9357d0e1db1d8e24f",
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "scope": "Full original13stepWindows job. Runtime outcome pending; no final combined or release acceptance."
+}

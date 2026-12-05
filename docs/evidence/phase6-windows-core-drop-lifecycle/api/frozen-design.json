@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "original_npc_core_drop_public_event_witness_design",
+  "status": "APPROVED_SCOPE_DESIGN_FROZEN_BEFORE_IMPLEMENTATION",
+  "parent": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "only_source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+  "base": {
+    "size_bytes": 21464,
+    "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+    "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+  },
+  "api_binding": {
+    "size_bytes": 9862,
+    "sha256": "7da40ec578abcc71899f327d2c7b8e00c8690841203f5d11790830434d245436",
+    "git_blob": "81e333581dc92e0e7aa8841d230f933e4d12f8f8"
+  },
+  "observed_gap": {
+    "original_records": {
+      "size_bytes": 51748,
+      "sha256": "18b89a8e244d126efe58dd23e44f97c94e2a6eb7fe237b5ab140ff60cac0ded7",
+      "git_blob": "c2c0c9f2db647bb0a51e0d951b8c4e0ce6b0afb1"
+    },
+    "scope": "Actual first selected exact drop rejected pickup_delay; later original drop removed/dead at frozen tick10, no lot. The saved records contain neither an actual pickup recipient nor original removal call. Nearby player and absent unreached inventory assertion do not prove pickup or an empty inventory."
+  },
+  "gate": "Existing genuine npcAegisAcquisition Watch plus existing npcCoreDamageObservation=true diagnostic flag; no wrapper option or fixture change.",
+  "lifetime": [
+    "Install three public listeners at the existing phase0 arm after existing damage-helper arm, before returning to the unchanged one-time fixture placement.",
+    "Every listener first matches the exact original ItemEntity reference, live watch, original creating thread and original Level reference. Never follow UUID replacements; do not require the removed entity to remain alive.",
+    "For pickup callbacks, record the actual event Player and compare its reference and UUID with the already-held originalPlayer. A different player must remain observable, not be filtered away.",
+    "Use static Consumer method references that do not capture a Watch. Callback data are scalar/string/map snapshots only. The optional state retains one Level reference until cleanup.",
+    "Stop capture and unregister all three Consumers independently before terminal serialization; existing close repeats safe cleanup as needed and clears the added references. Registration/cleanup failure is counted and reported without throwing into gameplay.",
+    "Preserve every existing collector/native call, branch, return, exception behavior, actor, clock, delay, target, stack, inventory and custody gate."
+  ],
+  "observations": {
+    "pre": "Original item UUID/id, drop/body ticks, actual current removed/alive/reason, current stack count and pickup target/delay state, event.canPickup at this callback point, actual Player UUID/id/type and exact expected-player correlation. No outcome inference.",
+    "post": "Same original item and recipient correlation, event.getOriginalStack().getCount and event.getCurrentStack().getCount read once; store only scalars. Native posting follows successful Inventory.add; no added inventory scan or stack mutation.",
+    "leave": "Same original entity and event Level, direct current removal reason/removed/alive/stack-count fields, plus one first-observed callback stack. Event means tracking ended; any player-pickup/merge/destruction/unload conclusion must use actual recipient/stack evidence."
+  },
+  "bounds": {
+    "pre_capture_calls": 64,
+    "post_capture_calls": 16,
+    "leave_capture_calls": 4,
+    "retained_rows_per_kind": "first and latest among capped captures",
+    "counts": "total matched, omitted after cap, wrong-thread/world, observation/registration/unregistration failures",
+    "leave_stack_requests": 1,
+    "leave_stack_frames": 24,
+    "stack_frame_chars": 128,
+    "payload_bytes": 8192,
+    "payload_line_chars": 512,
+    "marker": "HG_NPC_CORE_DROP",
+    "fallback": "explicit unavailable marker on bounded serialization failure; original outcome unchanged"
+  },
+  "semantics": [
+    "The first stack records only the event-time caller chain. At most25 frames may be inspected to establish an omitted-deeper flag;24 strings are retained.",
+    "No full original stack data, entity/player/world objects, event objects or mutable ItemStack references are stored in report rows.",
+    "No chunk/world lookup, native authority requery, pickup-delay/target/NoAI/input/position mutation or scheduler task is added.",
+    "The old collection marker remains unchanged; the new witness is a separate bounded diagnostic record."
+  ],
+  "required_verification": [
+    "Full original helper reconstruction by indexed edits and unified patch in both directions.",
+    "Exact protected original methods/flow except minimal arm/finish/close bridges.",
+    "Independent native and CI actor/lifecycle/call-preservation peers.",
+    "Original hosted Windows job remains the runtime/compiler/custody gate; no synthetic/native acceptance is claimed."
+  ],
+  "implementation_started": false,
+  "original_endpoint_requests": 0,
+  "ref_changes": 0,
+  "runtime_executions": 0
+}

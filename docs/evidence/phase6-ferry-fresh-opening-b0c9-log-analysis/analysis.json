@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "kind": "saved_b0c9_ferry_preparation_log_and_exact_source_analysis",
+  "status": "native_schedule_failure__whole_report_pending",
+  "source": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "controller": {
+    "bytes": 140948,
+    "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+    "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+  },
+  "original_log": {
+    "size_bytes": 975601,
+    "sha256": "75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868",
+    "git_blob": "14ccb7306268c1a21e1c93136d23fbe969aa113c"
+  },
+  "custody": "b80e377e0ca0a5d90ce148a1898158f23565df4b",
+  "root_metadata": "8088adbab0dfa527b991950770d6dc695f325287",
+  "original_failure": {
+    "line": 3308,
+    "reason": "modern-smoke native-schedule deadline",
+    "step": "walk through the actual native open doors for coastal_ferry leg 1",
+    "native_exit": 124,
+    "strict": "skipped",
+    "later_leg_completion_observed": false
+  },
+  "complete_marker_scope": {
+    "boarding_rows": 213,
+    "timetable_rows": 213,
+    "preparation_rows": 8,
+    "source_rule": "Controller80ffc logs only first8 preparation transitions, but its report stores last8 with events_total/events_omitted. The saved log does not disclose later preparation history.",
+    "indexed_literal_blob": "cf345a7e5660bd9b8b03db5bf51ed42eb930e1f9",
+    "exact_source_spans_blob": "d6a27d007f72ab6619536ca7a44f9244652c405e"
+  },
+  "actual_sequences": [
+    {
+      "line": 2934,
+      "phase": "supported_goal_prepared",
+      "preparation": 1,
+      "client_tick": 2004,
+      "native_vehicle": "-1541324691034685594",
+      "actual_position": [
+        2939.430415904297,
+        64,
+        -1674.5
+      ],
+      "platform_goal": [
+        2939.5,
+        64,
+        -1674.5
+      ],
+      "crouched": false,
+      "held": false,
+      "closed": false,
+      "fresh_window_released": false,
+      "actual_standing_release": false,
+      "actual_door_multiplier": null
+    },
+    {
+      "line": 2935,
+      "phase": "actual_crouched_hold",
+      "preparation": 1,
+      "client_tick": 2006,
+      "native_vehicle": "-1541324691034685594",
+      "actual_position": [
+        2939.5039912539432,
+        64,
+        -1674.5
+      ],
+      "platform_goal": [
+        2939.5,
+        64,
+        -1674.5
+      ],
+      "crouched": true,
+      "held": true,
+      "closed": false,
+      "fresh_window_released": false,
+      "actual_standing_release": false,
+      "actual_door_multiplier": null
+    },
+    {
+      "line": 2938,
+      "phase": "positive_same_vehicle_closure",
+      "preparation": 1,
+      "client_tick": 2042,
+      "native_vehicle": "-1541324691034685594",
+      "actual_position": [
+        2939.5301547924855,
+        64,
+        -1674.5
+      ],
+      "platform_goal": [
+        2939.5,
+        64,
+        -1674.5
+      ],
+      "crouched": true,
+      "held": true,
+      "closed": true,
+      "fresh_window_released": false,
+      "actual_standing_release": false,
+      "actual_door_multiplier": -1
+    },
+    {
+      "line": 3040,
+      "phase": "selected_door_or_context_changed",
+      "preparation": 1,
+      "client_tick": 4100,
+      "native_vehicle": "-1541324691034685594",
+      "actual_position": [
+        2939.5301547924855,
+        64,
+        -1674.5
+      ],
+      "platform_goal": [
+        2939.5,
+        64,
+        -1674.5
+      ],
+      "crouched": true,
+      "held": true,
+      "closed": true,
+      "fresh_window_released": false,
+      "actual_standing_release": false,
+      "actual_door_multiplier": null
+    },
+    {
+      "line": 3043,
+      "phase": "supported_goal_prepared",
+      "preparation": 2,
+      "client_tick": 4155,
+      "native_vehicle": "2363642810692157641",
+      "actual_position": [
+        2948.594375337104,
+        64,
+        -1673.4999956765926
+      ],
+      "platform_goal": [
+        2948.5,
+        64,
+        -1673.5
+      ],
+      "crouched": false,
+      "held": false,
+      "closed": false,
+      "fresh_window_released": false,
+      "actual_standing_release": false,
+      "actual_door_multiplier": null
+    },
+    {
+      "line": 3044,
+      "phase": "actual_crouched_hold",
+      "preparation": 2,
+      "client_tick": 4157,
+      "native_vehicle": "2363642810692157641",
+      "actual_position": [
+        2948.520804745685,
+        64,
+        -1673.4999956765926
+      ],
+      "platform_goal": [
+        2948.5,
+        64,
+        -1673.5
+      ],
+      "crouched": true,
+      "held": true,
+      "closed": false,
+      "fresh_window_released": false,
+      "actual_standing_release": false,
+      "actual_door_multiplier": null
+    },
+    {
+      "line": 3047,
+      "phase": "positive_same_vehicle_closure",
+      "preparation": 2,
+      "client_tick": 4179,
+      "native_vehicle": "2363642810692157641",
+      "actual_position": [
+        2948.4946428991775,
+        64,
+        -1673.4999956765926
+      ],
+      "platform_goal": [
+        2948.5,
+        64,
+        -1673.5
+      ],
+      "crouched": true,
+      "held": true,
+      "closed": true,
+      "fresh_window_released": false,
+      "actual_standing_release": false,
+      "actual_door_multiplier": -1
+    },
+    {
+      "line": 3202,
+      "phase": "selected_door_or_context_changed",
+      "preparation": 2,
+      "client_tick": 7305,
+      "native_vehicle": "2363642810692157641",
+      "actual_position": [
+        2948.4946428991775,
+        64,
+        -1673.4999956765926
+      ],
+      "platform_goal": [
+        2948.5,
+        64,
+        -1673.5
+      ],
+      "crouched": true,
+      "held": true,
+      "closed": true,
+      "fresh_window_released": false,
+      "actual_standing_release": false,
+      "actual_door_multiplier": null
+    }
+  ],
+  "complete_sampled_selection_runs": [
+    {
+      "selected": "none",
+      "start_sample": 1,
+      "end_sample": 31,
+      "start_tick": 580,
+      "end_tick": 1954,
+      "start_line": 2866,
+      "end_line": 2929
+    },
+    {
+      "selected": "-1541324691034685594",
+      "start_sample": 32,
+      "end_sample": 33,
+      "start_tick": 1996,
+      "end_tick": 2035,
+      "start_line": 2932,
+      "end_line": 2936
+    },
+    {
+      "selected": "none",
+      "start_sample": 34,
+      "end_sample": 83,
+      "start_tick": 2077,
+      "end_tick": 4077,
+      "start_line": 2939,
+      "end_line": 3038
+    },
+    {
+      "selected": "2363642810692157641",
+      "start_sample": 84,
+      "end_sample": 85,
+      "start_tick": 4117,
+      "end_tick": 4159,
+      "start_line": 3041,
+      "end_line": 3045
+    },
+    {
+      "selected": "none",
+      "start_sample": 86,
+      "end_sample": 162,
+      "start_tick": 4199,
+      "end_tick": 7287,
+      "start_line": 3048,
+      "end_line": 3200
+    },
+    {
+      "selected": "-1541324691034685594",
+      "start_sample": 163,
+      "end_sample": 164,
+      "start_tick": 7327,
+      "end_tick": 7368,
+      "start_line": 3203,
+      "end_line": 3205
+    },
+    {
+      "selected": "none",
+      "start_sample": 165,
+      "end_sample": 213,
+      "start_tick": 7408,
+      "end_tick": 9356,
+      "start_line": 3207,
+      "end_line": 3306
+    }
+  ],
+  "native_time": {
+    "frozen_line": 2865,
+    "policy": "finite_native_ferry_rotation_v1",
+    "entry_native_millis": 1796434629393,
+    "entry_server_tick": 564,
+    "deadline_native_millis": 1796435067843,
+    "budget_millis": 438450,
+    "budget_ticks": 8769,
+    "quantum_millis": 50,
+    "fixture_total_limit_millis": 2700000,
+    "stall_wall_limit_millis": 240000,
+    "last_sample_server_tick": 9315,
+    "last_sample_native_millis": 1796435066943,
+    "last_sample_remaining_native_millis": 900,
+    "sampled_native_ticks_advanced": 8751,
+    "scope": "Different client/server sample clocks remain separate. No deadline extension or inferred server-starvation cause."
+  },
+  "final_boarding_sample": {
+    "line": 3306,
+    "full_value": {
+      "journey": "coastal_ferry",
+      "sample": 213,
+      "client_tick": 9356,
+      "player": [
+        2940.502771062915,
+        64,
+        -1673.4999956765926
+      ],
+      "origin_platform": "3377904327237898182",
+      "destination_platform": "2762400051391007414",
+      "route": "6456240991227426451",
+      "counts": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_order": [
+        "visible_vehicles",
+        "at_origin",
+        "matching_itinerary",
+        "open_stopped_fleet",
+        "native_door_boxes",
+        "platform_valid_boxes"
+      ],
+      "fleet": [],
+      "doors": [],
+      "selected": "none",
+      "on_ground": true,
+      "horizontal_collision": false,
+      "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+      "last_server_tick": 9315,
+      "last_native_millis": 1796435066943,
+      "last_native_fleet": [
+        {
+          "siding": "8098672736667306119",
+          "current_platform": "2762400051391007414",
+          "door_multiplier": -1,
+          "vehicle": "-1541324691034685594",
+          "on_route": false,
+          "next_route": "1445749655785454749",
+          "head": [
+            2943,
+            63,
+            -1575.5
+          ],
+          "next_platform": "2762400051391007414",
+          "current_route": "0"
+        },
+        {
+          "siding": "-5979277201130571124",
+          "current_platform": "3377904327237898182",
+          "door_multiplier": -1,
+          "vehicle": "2363642810692157641",
+          "on_route": false,
+          "next_route": "6456240991227426451",
+          "head": [
+            2927,
+            63,
+            -1671.5
+          ],
+          "next_platform": "3377904327237898182",
+          "current_route": "0"
+        }
+      ]
+    }
+  },
+  "source_join": [
+    "Original selector80ffc line585 chooses the nearest currently fully eligible door over all candidates. Existing native itinerary/open/stopped/platform/reach predicates are not bypassed.",
+    "guideFerryPreparation742–745 resets when the held actor/world/ticket/leg context or exact vehicle/car/model/box/world-target differs from the selected door.",
+    "First retained preparation for vehicle-1541324691034685594 reaches actual crouched hold and positive same-vehicle closure, then records selected_door_or_context_changed. The next retained preparation is for2363642810692157641, which also reaches actual hold/positive closure and is then invalidated. The subsequent sampled window selects the first vehicle again.",
+    "These rows establish two discarded preparations. They do not establish the final post-FIRST8 state, whether a later release/entry occurred, or all reasons that the unchanged native deadline was ultimately reached.",
+    "Source recordFerryPreparation833–863 places LAST8 history in native_journey_observations under coastal_ferry_leg1_fresh_ferry_window. WorldSmoke preserves native_waits/protocol separately and the watchdog annotates the last completed report."
+  ],
+  "pending_questions": [
+    "Exact retained last-eight phases/counts/omissions and their observation times",
+    "Whether later invalidation is exact selected-door change, support/posture loss, or entry-pad rejection",
+    "Actual protocol invocation/admission/Exit rows and their own caps/staleness",
+    "Actual native_wait progress and watchdog stack at expiration"
+  ],
+  "interpretation_limits": [
+    "No source correction is proposed from this log alone.",
+    "The same-vehicle closure evidence is a real nonpositive multiplier read, not selector absence.",
+    "The log has only first8 preparation events; it cannot prove no subsequent release or native entry.",
+    "The sampled A→B→A selection sequence is separate from a complete causal claim about all later state.",
+    "The last actor sample is on the real platform with on_ground=true. It is not a proof of every intervening pose.",
+    "No transfer of prior D172 admission rejection, AIR slowdown, or other source outcomes."
+  ],
+  "fixed_reader": {
+    "handoff": "ff8a3a5d3600cf7978df49441724dba7e622b36c",
+    "map": "d04d8ce0b7b854dda03ab86e5355ef6c97222a20",
+    "scope": "Read-only complete raw report/optional original watchdog and whole derived protocol value; root owns one original ZIP/helper log."
+  }
+}

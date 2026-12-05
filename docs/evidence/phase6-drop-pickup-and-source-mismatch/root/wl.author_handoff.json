@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "final_original_drop_public_event_witness_author_handoff",
+  "status": "SOURCE_FROZEN_BOTH_INDEPENDENT_PEERS_CLEAR_RUNTIME_PENDING",
+  "parent": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "source": {
+    "size_bytes": 33630,
+    "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+    "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+  },
+  "source_map": "d87e6f69219a2b5e8e397eb399af35203dae68ba",
+  "source_manifest": "05610348c87d9b90bbd0b477c0fcab0c826b32a2",
+  "patch": {
+    "size_bytes": 15378,
+    "sha256": "1b822cead51d2056aff00ba956b4b72c296ebdbe3010fded1fbae41e050269cc",
+    "git_blob": "a4f04e0723af24f2d779677a6ba4404a76529713"
+  },
+  "indexed_derivation": "1e6b89cc78094fee501716fcc29acbc1f911fb26",
+  "author_scope": "871aa224890aa113a857688c0793e5344d432ceb",
+  "author_proof": "082b5b0968933cdc3863b374a27a5a77101e7926",
+  "api_binding": "81e333581dc92e0e7aa8841d230f933e4d12f8f8",
+  "design": "8b857870463e4ba23ba1a4b2b4a0d7102021407f",
+  "peers": {
+    "native": {
+      "review": "6c4a547d501e0f3564bd44a2f710a917fcae8da9",
+      "proof": "aadded46ad45f0e29d3bde0dee1b89fefe2a20ef",
+      "checker": "aa6a3942389dac80981aa9faf7c517a60d0ecbdc"
+    },
+    "ci": {
+      "review": "947cc9c98f6d0e18ef617dc3320b08449902fe18",
+      "proof": "bb965805fc603736ab55a5666d42f43019998599",
+      "checker": "c0e2a22c7c591fcdae899938f665026853e7f519"
+    }
+  },
+  "evidence_map": {
+    "size_bytes": 11280,
+    "sha256": "985852eb3d84ad6d56ac576d9f918e71385b502199fbcf95f50c10f640044a28",
+    "git_blob": "abdec2a5920a7478dba5c905fb0fb35f2200ef22"
+  },
+  "README": {
+    "size_bytes": 2884,
+    "sha256": "5f59b813fa160ab1bfabb4bd60e5d97cbeb1735d64120a0543f338d98ce9dd08",
+    "git_blob": "24d3b47d3be61576ff06b751d40fccadc67a4e64"
+  },
+  "evidence_file_count": 29,
+  "evidence_bytes": 306061,
+  "source_change_count": 1,
+  "fixture_and_production_changes": 0,
+  "scope": "Passive original-item reference/thread/world public Pre/Post/tracking-end witness. Actual recipient is not filtered. Existing collection authority and original helper flow retained.",
+  "limits": "64/16/4 event captures, first/latest successful snapshots; one24x128 leave stack stored once; complete8192-byte/512-character runtime bound. Complete ASCII projection8079B is not a universal Java/Unicode bound.",
+  "runtime": "Not compiled/executed here; actual public listener application, original recipient/removal cause and qualification remain pending. No original endpoint or ref action."
+}

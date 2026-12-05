@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "kind": "final_retained_source_archive_mismatch_reader_handoff",
+  "status": "frozen_code_and_both_content_peers_clear__root_concrete_tree_and_acquisition_pending",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_map": {
+    "size_bytes": 656,
+    "sha256": "c9faeffb2998268f954bf869657fe1784e6cb09c044d4eed099f55e48eb6298b",
+    "git_blob": "aa3522e7a9e3b050a5ed4aa3cf076c5424a72fab"
+  },
+  "evidence_map": {
+    "size_bytes": 9460,
+    "sha256": "a552fae8e5e88419dde288334519d87cfb5f1ae2f762ddb5401596dc38799176",
+    "git_blob": "97b974359da549f663482ff01035066f32100e3b"
+  },
+  "manifest": {
+    "size_bytes": 9304,
+    "sha256": "90a5127998b678301dad0872ae5c7fa8d663fd676b9dde2f1cf9f7559d6044ff",
+    "git_blob": "9593b5a4750645058e7f38641b242cd9212271ec"
+  },
+  "contract": {
+    "size_bytes": 7428,
+    "sha256": "0b961a17387a06eb35ccabcc1b22432cb6ce680cae77ce976c7cd617f2602a50",
+    "git_blob": "04877d93ecc79f579c81a59fae574d91c8c20634"
+  },
+  "author_review": {
+    "size_bytes": 5202,
+    "sha256": "ed664cdc3d75683b712e6605a5d79f188e5839ba6b2ca6cdd26fd1a7b2e7a4f8",
+    "git_blob": "50b4b92033af2233ec24d177346b688b144d2bf3"
+  },
+  "readme": {
+    "size_bytes": 4785,
+    "sha256": "e79405f1e0ea191ddd7edcd78c664c6085b35675201deabcc2bbecd358280e37",
+    "git_blob": "df462dacfe7bc60556e3a6d47554fb4e8abe00ab"
+  },
+  "producer": {
+    "size_bytes": 51264,
+    "sha256": "2058bc1d2f96a6213b51519d848f6959b7bb33773ce30d5eaef3c6d21aa0b2ea",
+    "git_blob": "568b1c21637ca3ea319f492e4f6cd3403ff7ac39"
+  },
+  "workflow": {
+    "size_bytes": 74719,
+    "sha256": "a5cf1e43f70c3bc90d3cd3de000f50efd5a3d393717a315e0c04ea05da2e5ef8",
+    "git_blob": "e1f70bca8dbd435f8db22729e6c159658930eabd"
+  },
+  "spec": {
+    "size_bytes": 14960,
+    "sha256": "4d264f7ddfef804c7674fee334620942698404632c4bbf104a04698231cbf777",
+    "git_blob": "730f621834e2a8598a5a1f21b373c7aa0f91708d"
+  },
+  "decoder": {
+    "size_bytes": 40532,
+    "sha256": "a8c1109fd51b8966e4624f5a0a10152b5c0ad300d510e7f741b7c870d10a3cca",
+    "git_blob": "8cffe282713c9d5134b673eb6bb47999718e2ae9"
+  },
+  "derivation": {
+    "size_bytes": 236013,
+    "sha256": "54b5cc8771be7b5f6d276728856b78881757d4b2349a71146169b113e24dff61",
+    "git_blob": "00de09f0b4c3400d7852bc9c81a9d2c095118c17"
+  },
+  "patch": {
+    "size_bytes": 174658,
+    "sha256": "9367bdc207ccb1d7d9f2dca8399c0db24756a45ab5db25a689b14d3d28599724",
+    "git_blob": "64be99f1c6f85814cce4ec5bae3c932c0ec3ceb7"
+  },
+  "proof": {
+    "size_bytes": 8426,
+    "sha256": "fe49cfa64a63ca9eb6953ab38908bd1b9af24e14aaae821545d4fbdfcbe3c4ab",
+    "git_blob": "428365f3a518012248db876e4762c23f18d5aa77"
+  },
+  "checker": {
+    "size_bytes": 5733,
+    "sha256": "b3b8ee036b397ab8b3b3e28e9f394ec23a8079ab5a5be40b1193fa49809c4279",
+    "git_blob": "52a4d9c79d21ca11a76208a480d6b7bcce2422df"
+  },
+  "peers": {
+    "producer": {
+      "size_bytes": 6453,
+      "sha256": "f53698d7e7490051ffa126178da03e01878743fe51f50443fa92d0f1d727c4b0",
+      "git_blob": "ac42292107f1aea64e470a20df1074bd3d7616c3"
+    },
+    "decoder": {
+      "size_bytes": 5866,
+      "sha256": "82cb4ec4d14ab2cd31a0ba2ffd060c72fb2dab1e527c597c5d64558957c01b39",
+      "git_blob": "fcff492fe7d82aad24bcba6a57652fa263299b9a"
+    }
+  },
+  "root_next": {
+    "sole_parent": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "branch": "diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+    "workflow_path": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+    "ready_fill": "Only false -> true in spec and identical workflow JSON; no code, source, pin, archive identity or limit change.",
+    "concrete_tree_peer_required": true,
+    "artifact_budget_owner": "/root",
+    "artifact_id": 15908906435,
+    "original_maximum_requests": 1,
+    "author_original_requests": 0,
+    "helper_original_log_owner": "/root"
+  },
+  "source_recovery_scope": {
+    "historical_archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "retained_actual_archive_sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "historical_archive_recovered": false,
+    "independent_historical_pin_union": 31,
+    "consistent_overlaps": 6,
+    "complete_individually_matched_export_limit_bytes": 488827,
+    "actual_match_counts": null,
+    "actual_manifest_state": null,
+    "unpinned_historical_identity_accepted": false
+  },
+  "no_original_requests_no_refs_no_execution": true
+}

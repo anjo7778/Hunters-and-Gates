@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "root_filled_complete_windows_outboard_qualification_contract",
+  "ready": true,
+  "source_parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "workflow_path": ".github/workflows/phase6-windows-npc-outboard.yml",
+  "push_branch": "diagnostic/phase6-windows-npc-outboard-20261205",
+  "workflow": {
+    "size_bytes": 8916,
+    "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+    "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_map": "01382cf15a8364402a50fe648aa4930d57d06708",
+  "source_manifest": "9b29e0b085ab4944d0b01a57949d888238643d95",
+  "reviewed_source": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+    "base_git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+  },
+  "source_peers": [
+    "7b34b8db4e8dfde6ecc64778dcc46fb67f8202e8",
+    "09b5eea845e07ecd2b2e4432b9163cc45485632d"
+  ],
+  "wrapper_baseline": "25ef397e4c47743ec66066e7ee2f51aa1b53093f",
+  "source_role": "push_head",
+  "checkout_expression": "${{ github.sha }}",
+  "actual_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "actual_tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "actual_run_id": null,
+  "actual_run_attempt": null,
+  "actual_job_id": null,
+  "actual_artifact": null,
+  "allowed_content_delta": "Three header-only substitutions: display name, exact push branch, concurrency group. The entire 8658-byte jobs block is unchanged.",
+  "source_composition_scope": "One reviewed fixture replacement plus this new wrapper; existing observer integrations remain inherited and unchanged.",
+  "runtime_qualification": "Pending. This metadata does not execute an approval gate; root must independently review concrete source/tree and actual launch binding.",
+  "unchanged_constraints": [
+    "13 complete original steps",
+    "Windows 40-minute job",
+    "all Java resource and diagnostic flags",
+    "native and workshop commands/profiles",
+    "strict verifiers and no-skip requirements",
+    "original collectors and artifact upload",
+    "permissions and pinned actions",
+    "non-cancelling concurrency"
+  ],
+  "no_runtime_or_original_endpoint_claim": true,
+  "ordered_parents": [
+    "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+  ],
+  "pending_contract": "4cf727917e5632f58b9110775ebdd09e8d81b36a",
+  "source_handoff": "1088ba021fcd5d7232be168c6a47ce514a97a28b",
+  "wrapper_handoff": "fe1760db6cb984ab8bdeff2d85d050d31f62f00a",
+  "proofs": {
+    "full_plan": "47e556518a7331467f69f9e58920905b26ad276f",
+    "root_tree": "fb6edea24f80b47b66a5ef3551c8d75c0d43675f",
+    "independent_tree": "c7d1d867298012ac0abbea6b010e908454de46d7",
+    "independent_tree_proof": "ca34bb0d41e6adb7f7a71dd515a0742e98397169",
+    "root_source": "205b47bd82bb66edc810cf57f8131993b3ada616",
+    "root_wrapper": "fb72d97b032920681838869e32cd8f93481b451b",
+    "independent_wrapper": "51e49eafeb129ae35dae07dba7be071f14cb54ae",
+    "independent_wrapper_proof": "606b06c230b9280df123925b1817f9200348b0cb"
+  },
+  "preservation": {
+    "base_leaves": 7514,
+    "candidate_leaves": 7515,
+    "preserved": 7513,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "original_log": {
+    "owner": "/root",
+    "budget": 1,
+    "requests": 0,
+    "run_id": null,
+    "job_id": null,
+    "attempt": null
+  },
+  "original_artifact_requests": 0,
+  "actual_failure": {
+    "commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+    "log": "4bf5adb97ec187c35bedfafcf4d833ba3f1038d7",
+    "whole_records": "16029592d59ae80108a278e4a20370900dcf817e",
+    "custody": "ffa116cfedf457011da6ee562fc0fb2e1c20a5dd",
+    "meaning": "Actual fixture player receives original native ItemEntity Post followed by playerTouch DISCARDED in this episode. No authentic NPC lot; later inventory-zero assertion unreached. Construction-only outboard filter preserves original candidates/movement/guards and has no runtime efficacy claim."
+  },
+  "acceptance": "Pending isolated full original Windows qualification; no final combined acceptance."
+}

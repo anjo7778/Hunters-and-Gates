@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "exact_absent_branch_create_readback",
+  "intent": "f246aebadd37703921153b536d304213bff68c72",
+  "response": {
+    "branch": "diagnostic/phase6-windows-npc-outboard-20261205"
+  },
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-windows-npc-outboard-20261205",
+    "node_id": "REF_kwDOWB8r6NoAOnJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtd2luZG93cy1ucGMtb3V0Ym9hcmQtMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-windows-npc-outboard-20261205",
+    "object": {
+      "sha": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/67576bde56cdad99d6653fc2a381e1e422b69bcf"
+    }
+  },
+  "verified_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "verified_tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "ordered_parents": [
+    "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+  ],
+  "force": false
+}

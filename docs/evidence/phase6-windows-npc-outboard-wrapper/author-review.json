@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "author_complete_windows_outboard_wrapper_review",
+  "status": "clear_static_copy",
+  "baseline": {
+    "size_bytes": 8941,
+    "sha256": "1d35e0e6c2ac3d5ffac6f1ab9bc2da57fc58d497f649b5b8260fbe603323bd6d",
+    "git_blob": "25ef397e4c47743ec66066e7ee2f51aa1b53093f"
+  },
+  "candidate": {
+    "size_bytes": 8916,
+    "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+    "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "derivation": {
+    "size_bytes": 1344,
+    "sha256": "d5d6b13e6bc5e9ed8f3b12cdfc390edc0dc5136c0817d7ab376018e6941e781b",
+    "git_blob": "579e5b00b6988518aa364f63fbc5561f272fab2d",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "patch": {
+    "size_bytes": 752,
+    "sha256": "aaf517c4530473d8deccc8e8b20641ee3f46023d87a5101791f66f6f118a4064",
+    "git_blob": "89d330a1852e14207f526494b373b1791eb35ef0",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "checker": {
+    "size_bytes": 2064,
+    "sha256": "ef559b4eefd9027a48cada2ae685a27edd771ae6bf6a4448199ab377241550e5",
+    "git_blob": "c4d1c92dc4e1303458dd83f912ed195f1d0f2761",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "proof": {
+    "size_bytes": 1930,
+    "sha256": "d89ad8fef5127f52b177865c523989af4ca9eb007fe2a5303eae46ca64822b6b",
+    "git_blob": "d166f026978d1ef94df621c71bbde6a76dd6b08a",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "finding": "The only three changed lines precede jobs. Complete jobs-block equality independently fixes every original step, command, option, collector, verifier and artifact behavior to the already reviewed 25ef wrapper.",
+  "source_delta_separate": "64d51 is independently reviewed by CI and native; no Java is embedded or modified by this wrapper. Efficacy remains pending actual full Windows execution.",
+  "declaration_limit": "The 8658-byte jobs block is a computed identity in the proof, not an independently uploaded blob claim. The original canonical workflow has inherited observer options in this baseline; this review proves exact preservation of those existing options.",
+  "authorization_scope": "Unreferenced immutable artifacts only. No branch/ref/run/original-log/artifact/native action performed.",
+  "parent_and_future_identity_limit": "Sole fdd40 is the intended composition contract, not a newly created commit. All future actual identities remain null."
+}

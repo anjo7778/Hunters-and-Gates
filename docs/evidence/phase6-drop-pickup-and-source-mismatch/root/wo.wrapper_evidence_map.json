@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "kind": "windows_outboard_complete_original_wrapper_evidence_map",
+  "base_commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/phase6-windows-npc-outboard.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba",
+      "bytes": 8916,
+      "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "579e5b00b6988518aa364f63fbc5561f272fab2d",
+      "bytes": 1344,
+      "sha256": "d5d6b13e6bc5e9ed8f3b12cdfc390edc0dc5136c0817d7ab376018e6941e781b"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/wrapper.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89d330a1852e14207f526494b373b1791eb35ef0",
+      "bytes": 752,
+      "sha256": "aaf517c4530473d8deccc8e8b20641ee3f46023d87a5101791f66f6f118a4064"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/check-wrapper.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4d1c92dc4e1303458dd83f912ed195f1d0f2761",
+      "bytes": 2064,
+      "sha256": "ef559b4eefd9027a48cada2ae685a27edd771ae6bf6a4448199ab377241550e5"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/author-byte-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d166f026978d1ef94df621c71bbde6a76dd6b08a",
+      "bytes": 1930,
+      "sha256": "d89ad8fef5127f52b177865c523989af4ca9eb007fe2a5303eae46ca64822b6b"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cf727917e5632f58b9110775ebdd09e8d81b36a",
+      "bytes": 2234,
+      "sha256": "51c537314740af2146f1c549a41ab416cfae0a665571ba0d3db66ecb5c02d0d7"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecf3ee6c96d8c1eace4b3e3982a667c9a2f134d3",
+      "bytes": 2452,
+      "sha256": "6867c0fb2e0c6b5424ef01296f5b20c85d99d671ac96e5968918000767de96d9"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a364859dbf8e3b56bc0f43a0fd184f1f8e2d07d",
+      "bytes": 1488,
+      "sha256": "46a376b1a7407df4ec1c0c1911df9d874865a59d4dc754d3de3529b0ad038188"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/independent-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51e49eafeb129ae35dae07dba7be071f14cb54ae",
+      "bytes": 1832,
+      "sha256": "b05fb2559cb5e337a3bb490448d981c750628097e654470c76572f0eaa01e819"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/independent-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "606b06c230b9280df123925b1817f9200348b0cb",
+      "bytes": 4117,
+      "sha256": "517dfd0c3c9ef006091a8993ee6e24be977861067144a8697ed465a9a2d372e3"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-npc-outboard-wrapper/independent-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ca4e0f24f14c5a3b8520a29a4c4988787cf804d",
+      "bytes": 3136,
+      "sha256": "2087fc871b1df0411526d930a8f80be334365402a1085ab6ac0a9ac2e26ceac5"
+    }
+  ],
+  "total_files": 11,
+  "total_bytes": 30265,
+  "scope": "Evidence copies only; source composition separately uses 64d51 and the exact workflow. No ref/tree/run/original action."
+}

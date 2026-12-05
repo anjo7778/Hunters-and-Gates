@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "root_actual_complete_mismatch_reader_candidate",
+  "commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+  "ordered_parents": [
+    "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+  ],
+  "plan": {
+    "size_bytes": 3278843,
+    "sha256": "fb260988c6e78a3a0f233d0ab10ddd57bfc081d3d2606c84ba819c459cf4e744",
+    "git_blob": "2e10e02e389455e242df071da2f44689f73c216c"
+  },
+  "counts": {
+    "base_leaves": 7505,
+    "candidate_leaves": 7506,
+    "preserved": 7505,
+    "replacements": 0,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "all_parent_and_candidate_leaves_bound": true,
+  "all_directories_and_roots_verified": true,
+  "one_new_workflow_only": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+  "workflow": {
+    "size_bytes": 74718,
+    "sha256": "0f43c1d31c77109df32d090aa5f5cb559a793b7195e94f3d695a68c18c452311",
+    "git_blob": "7e0088ca3ba13c73b84fecb812314fd60ad28eb6"
+  },
+  "ready_spec": {
+    "size_bytes": 14959,
+    "sha256": "cb185f370a52d65a3c8b5d725f6f747895373df8adf0269595438a758aeb7dc9",
+    "git_blob": "9572cbd71def52ddfa1baa044e452a1a3326d247"
+  },
+  "fill_review": "d85bb9220a5c077121212b8018aa363700d25076",
+  "root_source": "b154b08a483a5d8fe019f958f19d5d1fb92e56a5",
+  "producer_peer": "ac42292107f1aea64e470a20df1074bd3d7616c3",
+  "decoder_peer": "fcff492fe7d82aad24bcba6a57652fa263299b9a",
+  "scope": "Unreferenced candidate; no original request or execution."
+}

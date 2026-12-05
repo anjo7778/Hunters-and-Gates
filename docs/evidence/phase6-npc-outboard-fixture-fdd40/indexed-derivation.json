@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "fixture_only_outboard_existing_pair_filter",
+  "source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "source_parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "base": {
+    "size_bytes": 85612,
+    "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+    "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+  },
+  "candidate": {
+    "size_bytes": 85947,
+    "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+  },
+  "edits": [
+    {
+      "base_start": 34524,
+      "candidate_start": 34524,
+      "before": "            int[] counts=new int[7];\n",
+      "after": "            int[] counts=new int[8];\n"
+    },
+    {
+      "base_start": 36019,
+      "candidate_start": 36019,
+      "before": "",
+      "after": "                    // Keep the supporting entrant outboard of this authored NPC/boss pair.\n                    // This changes no native pickup rule or later custody requirement.\n                    if(playerOffset.x*offset.x+playerOffset.z*offset.z<=0){counts[7]++;continue;}\n"
+    },
+    {
+      "base_start": 38337,
+      "candidate_start": 38615,
+      "before": "                        \"player_outside_room\",counts[5],\"player_collision\",counts[6],\"candidate_pairs\",0));\n",
+      "after": "                        \"player_outside_room\",counts[5],\"player_collision\",counts[6],\n                        \"player_not_outboard\",counts[7],\"candidate_pairs\",0));\n"
+    }
+  ],
+  "offset_units": "JavaScript UTF-16 code units; exact whole source equality and UTF8 Git/SHA identities are checked"
+}

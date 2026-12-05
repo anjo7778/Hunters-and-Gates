@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "windows_original_drop_lifecycle_exact_launch_intent",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-core-drop-lifecycle-20261205",
+  "commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "tree": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+  "ordered_parents": [
+    "db6aaabee1934fc55d98aac49adb1dd622af7ea8"
+  ],
+  "filled_contract": "308f1d9610ece8975f42b0a6566db213b4d71a03",
+  "full_plan": "337d1532199f4ea5013789a034e240bd02331b89",
+  "root_tree": "35f77c5fdaee708afdf7c765b04a361f415b4f09",
+  "independent_tree": "ff725e87f070fe0898479f9a9035699f806c768b",
+  "branch_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "action": "Atomically create the absent diagnostic branch at this exact reviewed commit; unchanged complete Windows workload runs on push.",
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "qualification_granted": false
+}

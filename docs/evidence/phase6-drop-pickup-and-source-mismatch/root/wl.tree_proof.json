@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "root_windows_original_drop_complete_candidate_tree_proof",
+  "candidate": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "tree": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+  "ordered_parents": [
+    "db6aaabee1934fc55d98aac49adb1dd622af7ea8"
+  ],
+  "parent": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "parent_tree": "2d489db6512298140b879d2de526a0352372420e",
+  "parent_ordered_parents": [
+    "16af375c51062c35db8e1d863e33569da824efc5"
+  ],
+  "full_plan": "337d1532199f4ea5013789a034e240bd02331b89",
+  "source": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619",
+  "workflow": "25ef397e4c47743ec66066e7ee2f51aa1b53093f",
+  "counts": {
+    "base_leaves": 7513,
+    "candidate_leaves": 7514,
+    "preserved": 7512,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "complete_parent_and_candidate_recursive_leaves_verified": true,
+  "all_directory_roots_reencoded": true,
+  "only_declared_changes": true,
+  "root_source_review": "16764b34871f2a89d586a8f98da85bdc00b9a07b",
+  "scope": "Static complete-tree proof. Independent source and concrete tree peers remain separate launch gates. No original request, ref mutation or native acceptance."
+}

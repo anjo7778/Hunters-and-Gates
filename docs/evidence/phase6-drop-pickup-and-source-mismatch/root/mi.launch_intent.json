@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "atomic_absent_branch_fixed_original_inspection_launch",
+  "branch": "diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+  "commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+  "ordered_parents": [
+    "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+  ],
+  "filled_contract": "b7c47a122c451d48f95de1bb98fe83c746a81a9c",
+  "full_plan": "2e10e02e389455e242df071da2f44689f73c216c",
+  "root_tree": "5bab92e3c6c701c1029fa16c76bf35137d329e4b",
+  "independent_tree": "c9d6eeebc8d37b71379c18c658a43a925bec2f45",
+  "artifact": {
+    "id": 15908906435,
+    "bytes": 8193620,
+    "sha256": "3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846",
+    "maximum": 1,
+    "owner": "/root"
+  },
+  "original_helper_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "requests": 0
+  },
+  "action": "New branch only after fresh absence; spend ZIP budget before launch. No retry or alternate original."
+}

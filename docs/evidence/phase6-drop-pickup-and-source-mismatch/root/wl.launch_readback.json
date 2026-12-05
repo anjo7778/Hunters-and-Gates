@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "windows_original_drop_lifecycle_exact_launch_readback",
+  "intent": "da472835e83c4ba2ea618bc4156e586494d55f05",
+  "filled_contract": "308f1d9610ece8975f42b0a6566db213b4d71a03",
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-windows-core-drop-lifecycle-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtd2luZG93cy1jb3JlLWRyb3AtbGlmZWN5Y2xlLTIwMjYxMjA1",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-windows-core-drop-lifecycle-20261205",
+    "object": {
+      "sha": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+    }
+  },
+  "verified": true,
+  "qualification_granted": false
+}

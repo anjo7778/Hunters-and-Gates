@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "phase6_progress_body_update",
+  "pr": 206,
+  "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "title_preserved": "Correct Phase 6 native acceptance fixtures for release qualification",
+  "old_body": {
+    "size_bytes": 32346,
+    "sha256": "de6aeb0278f516dfaecf68c3275a582921e224414fb0fd10339151e1e6ab0b31",
+    "git_blob": "d4997ac6b74a725fbd4bf16686094c370559b81b"
+  },
+  "new_body": {
+    "size_bytes": 34521,
+    "sha256": "fea92a2fdb4774da64bcfe184b44ccaacc90ca786eb23d23ffec9c17dc7bbf6a",
+    "git_blob": "fe063c85d1d65ba0fd55d77dfe145b1cde9209e2"
+  },
+  "protected_suffix": {
+    "size_bytes": 13220,
+    "sha256": "caa77bad671f4cbdff86fa33b9e04d0c94eaaef36eec0efe531ae35d8109f225",
+    "git_blob": "fb6ebbacaad2b5b78635724f4b0bcea00a1e5526"
+  },
+  "preserved_original_submission_chars": 6179,
+  "changes": "Exact fresh Ferry deadline failure and bounded history; launched Windows original-drop witness; source materialization started; additive af7a checkpoint with frozen outcomes. No qualification or release claim."
+}

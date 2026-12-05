@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kind": "retained_archive_mismatch_reader_author_handoff",
+  "status": "frozen_producer_and_decoder_peers_clear_concrete_tree_pending",
+  "parent": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "branch": "diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+  "workflow_path": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+  "files": {
+    "producer": {
+      "size_bytes": 51264,
+      "sha256": "2058bc1d2f96a6213b51519d848f6959b7bb33773ce30d5eaef3c6d21aa0b2ea",
+      "git_blob": "568b1c21637ca3ea319f492e4f6cd3403ff7ac39"
+    },
+    "workflow": {
+      "size_bytes": 74719,
+      "sha256": "a5cf1e43f70c3bc90d3cd3de000f50efd5a3d393717a315e0c04ea05da2e5ef8",
+      "git_blob": "e1f70bca8dbd435f8db22729e6c159658930eabd"
+    },
+    "spec": {
+      "size_bytes": 14960,
+      "sha256": "4d264f7ddfef804c7674fee334620942698404632c4bbf104a04698231cbf777",
+      "git_blob": "730f621834e2a8598a5a1f21b373c7aa0f91708d"
+    },
+    "decoder": {
+      "size_bytes": 40532,
+      "sha256": "a8c1109fd51b8966e4624f5a0a10152b5c0ad300d510e7f741b7c870d10a3cca",
+      "git_blob": "8cffe282713c9d5134b673eb6bb47999718e2ae9"
+    }
+  },
+  "contract": {
+    "size_bytes": 7428,
+    "sha256": "0b961a17387a06eb35ccabcc1b22432cb6ce680cae77ce976c7cd617f2602a50",
+    "git_blob": "04877d93ecc79f579c81a59fae574d91c8c20634"
+  },
+  "full_indexed_derivation": {
+    "size_bytes": 236013,
+    "sha256": "54b5cc8771be7b5f6d276728856b78881757d4b2349a71146169b113e24dff61",
+    "git_blob": "00de09f0b4c3400d7852bc9c81a9d2c095118c17"
+  },
+  "unified_patch": {
+    "size_bytes": 174658,
+    "sha256": "9367bdc207ccb1d7d9f2dca8399c0db24756a45ab5db25a689b14d3d28599724",
+    "git_blob": "64be99f1c6f85814cce4ec5bae3c932c0ec3ceb7"
+  },
+  "exact_full_proof": {
+    "size_bytes": 8426,
+    "sha256": "fe49cfa64a63ca9eb6953ab38908bd1b9af24e14aaae821545d4fbdfcbe3c4ab",
+    "git_blob": "428365f3a518012248db876e4762c23f18d5aa77"
+  },
+  "checker": {
+    "size_bytes": 5733,
+    "sha256": "b3b8ee036b397ab8b3b3e28e9f394ec23a8079ab5a5be40b1193fa49809c4279",
+    "git_blob": "52a4d9c79d21ca11a76208a480d6b7bcce2422df"
+  },
+  "producer_peer": {
+    "size_bytes": 6453,
+    "sha256": "f53698d7e7490051ffa126178da03e01878743fe51f50443fa92d0f1d727c4b0",
+    "git_blob": "ac42292107f1aea64e470a20df1074bd3d7616c3"
+  },
+  "producer_peer_proof": {
+    "size_bytes": 26086,
+    "sha256": "5543b4d02cf2e7758744c9995f872e1dc76fe4d34fca3a4cdae7c1203ad38cdc",
+    "git_blob": "7240337b5769e10b6ef2f5f5c43b2c84793f753f"
+  },
+  "producer_peer_checker": {
+    "size_bytes": 13279,
+    "sha256": "58d5fbbb1185447ddb8859fbfe4dd5fe67c203fee0e944a64f9854d6a35d8e36",
+    "git_blob": "c5af592ba79453c393f04157fc03c9ccd6679431"
+  },
+  "decoder_peer": {
+    "size_bytes": 5866,
+    "sha256": "82cb4ec4d14ab2cd31a0ba2ffd060c72fb2dab1e527c597c5d64558957c01b39",
+    "git_blob": "fcff492fe7d82aad24bcba6a57652fa263299b9a"
+  },
+  "exact_preservation": {
+    "indexed_edits": {
+      "producer": 5,
+      "workflow": 10,
+      "spec": 1,
+      "decoder": 14
+    },
+    "unified_hunks": {
+      "producer": 7,
+      "workflow": 9,
+      "spec": 1,
+      "decoder": 3
+    },
+    "unchanged_python_definitions": 16,
+    "unchanged_javascript_blocks": 8,
+    "whole_framing_prefix": {
+      "size_bytes": 3745,
+      "sha256": "d09dd9d8072e047dc7c9073fe31329d1caf26a7b6723a88dd2bb5f926515bbbc",
+      "git_blob": "c3978258097287d9da7d87d0b0fbfc3b99ff3562"
+    }
+  },
+  "acceptance_distinctions": [
+    "The actual retained whole inner archive remains an exact7cb486 mismatch against the unchanged requiredcc2300 input.",
+    "Only31 independently pinned complete member candidates may be exported, and only when both historical size and SHA256 match.",
+    "A complete comparison may legitimately contain mismatched or missing members; these are reported separately and never exported as historical matches.",
+    "All source exports are raw bytes; UTF-8 interpretation is separately strict and never changes bytes.",
+    "Full ZIP metadata belongs only to the retained actual archive. The old whole directory is unavailable; equal member hashes do not establish a container-only cause.",
+    "Optional full manifest raw-byte verification and strict JSON semantic replay have separate states. The unchanged strict parser structure bound is not relaxed."
+  ],
+  "actions": {
+    "original_requests": 0,
+    "artifact_requests": 0,
+    "refs_changed": 0,
+    "materialization_runs": 0,
+    "native_runs": 0,
+    "python_execution": false,
+    "decoder_factory_execution": false,
+    "synthetic_or_actual_log_parsing": false
+  },
+  "scope": "Concrete root-owned read-only inspection preparation, not a source-wide recovery or runtime qualification result.",
+  "decoder_peer_proof": {
+    "size_bytes": 5095,
+    "sha256": "4977f96d12f370b9480a216bfaa76be07bf348fd1dd88ff3f562c6624bec325b",
+    "git_blob": "fedc3f26efbccd759f92ca29bfe507d15dea5aa5"
+  },
+  "decoder_peer_checker": {
+    "size_bytes": 7987,
+    "sha256": "f880056aecbc4805d1897c1e876aa3931a58c1bc31046d8817c92bbd7bf3d2c8",
+    "git_blob": "063c54a1baa81f182f2ee1018b0a6ce9134e52b4"
+  },
+  "supersedes_author_stage_receipt": "9fae0bd350379fe029f9252b3021b6ba43bc85f6"
+}

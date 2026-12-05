@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "candidate": "af7a40cde24cf87674238cafd20691a1a40924fa",
+  "tree": "66d647093c87be167517d795e256c53bfcfa02ba",
+  "ordered_parents": [
+    "b2dd2ee2d2a32bb206c44b1c59db6df5c3a94406"
+  ],
+  "method": "Fresh complete actual parent tree plus all142 immutable index entries and exact index/README leaves; full requested plan text was unavailable after one Transport closed response.",
+  "counts": {
+    "parent_leaves": 8893,
+    "candidate_leaves": 9037,
+    "preserved": 8893,
+    "additions": 144,
+    "replacements": 0,
+    "deletions": 0,
+    "indexed_files": 142
+  },
+  "directories": [
+    {
+      "scope": "parent",
+      "count": 1148,
+      "root": "50da9017d9a95f6f24a54a5bbdc731f3970d59fc"
+    },
+    {
+      "scope": "candidate",
+      "count": 1163,
+      "root": "66d647093c87be167517d795e256c53bfcfa02ba"
+    }
+  ],
+  "checks": [
+    {
+      "name": "candidate_ordered_sole_parent",
+      "passed": true
+    },
+    {
+      "name": "parent_ordered_sole_parent",
+      "passed": true
+    },
+    {
+      "name": "complete_actual_recursive_responses",
+      "passed": true
+    },
+    {
+      "name": "index_readme_and_observed_identities",
+      "passed": true
+    },
+    {
+      "name": "index_parent_binding",
+      "passed": true
+    },
+    {
+      "name": "exact_142_unique_index_entries",
+      "passed": true
+    },
+    {
+      "name": "only_docs_additions_declared",
+      "passed": true
+    },
+    {
+      "name": "index_size_total",
+      "passed": true,
+      "detail": 12566729
+    },
+    {
+      "name": "all_144_declared_paths_absent_from_parent",
+      "passed": true
+    },
+    {
+      "name": "every_candidate_leaf_matches_independent_reconstruction",
+      "passed": true
+    },
+    {
+      "name": "all_8893_parent_leaves_preserved",
+      "passed": true
+    },
+    {
+      "name": "exact_addition_set_no_replacement_deletion",
+      "passed": true
+    },
+    {
+      "name": "each_index_git_tuple_and_byte_size_matches_actual_API",
+      "passed": true
+    },
+    {
+      "name": "all_parent_directory_hashes_and_root",
+      "passed": true,
+      "detail": 1148
+    },
+    {
+      "name": "all_candidate_directory_hashes_and_root",
+      "passed": true,
+      "detail": 1163
+    },
+    {
+      "name": "independently_reconstructed_full_tree_root",
+      "passed": true
+    },
+    {
+      "name": "frozen_time_consistent",
+      "passed": true
+    },
+    {
+      "name": "integration_failed_not_qualified",
+      "passed": true
+    },
+    {
+      "name": "isolated_eye_scope_not_combined",
+      "passed": true
+    },
+    {
+      "name": "ferry_pending_and_io_pending",
+      "passed": true
+    },
+    {
+      "name": "known_windows_and_io_failures_preserved",
+      "passed": true
+    },
+    {
+      "name": "exact_custody_reference",
+      "passed": true
+    },
+    {
+      "name": "root_26_consumed_two_pending",
+      "passed": true
+    },
+    {
+      "name": "all21_original_outcome_boundary",
+      "passed": true,
+      "detail": {
+        "native_consumed": 7,
+        "ci_consumed": 10,
+        "client_consumed": 4,
+        "normalization": "Owner ledgers use distinct retained schemas; explicit owner-consumed job sets remain authoritative, and absent per-row request fields are not invented."
+      }
+    },
+    {
+      "name": "reporting_retains_evidence_branch_warning",
+      "passed": true
+    }
+  ],
+  "scope": "Complete tree and frozen reporting peer. Per-file SHA256 values are preserved from the rehashed index; this scope independently matches all indexed Git tuples and actual API byte sizes, not a fresh download of every indexed file.",
+  "checked_at_utc": "2026-12-05T01:52:25.404Z",
+  "requested_plan": {
+    "git_blob": "0e6c89d472ac962d3046ee077aa977681964c9db",
+    "reported_size_bytes": 3995225,
+    "independently_read": false,
+    "attempts": 1,
+    "response": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/github.fetch`\n\nCaused by:\n    Transport closed"
+        }
+      ],
+      "isError": true
+    },
+    "fallback_authorized": "Root explicitly authorized reconstruction from fresh complete parent + all immutable index entries + index and README if the large plan has no text."
+  },
+  "checker": {
+    "size_bytes": 7897,
+    "sha256": "dbb23ca4099a2de763c0fec661dc9ed970071c453b9c8cc3ec7af95bbefd22cf",
+    "git_blob": "0137c2033526ac783e06862744950e93b13afbf9"
+  },
+  "inputs": {
+    "index": {
+      "size_bytes": 61649,
+      "sha256": "d10bff054bc00250a2e851628289bce8d74496ce80cca810f3152ceaec10ade2",
+      "git_blob": "9fcd2e3bfef9befc822c0f4a03b6231a7e868296"
+    },
+    "readme": {
+      "size_bytes": 4357,
+      "sha256": "887d7ff0edb3fa0ace42aac0d6be697f904ac52346bbe9a8673e44b2d1c9d189",
+      "git_blob": "345596d3a6dcc6911d06e5c588a75a5c32fe3bb4"
+    },
+    "observed_states": {
+      "size_bytes": 7778,
+      "sha256": "42f783f6e3d04727216625b7adcbec1150c6d621a43beec5c10a60d9929f43dd",
+      "git_blob": "db18fd84f9cf46abdc08a80822551f1461962b02"
+    },
+    "custody": {
+      "size_bytes": 54325,
+      "sha256": "a91572a86cfb90b27106b3e07e3bded76217b0410550e83ef3b4915221be6e61",
+      "git_blob": "6e43f0715e00d812acea2d40aaa362c25537065e"
+    }
+  },
+  "fresh_api_computed_content_identities": {
+    "candidate_commit": {
+      "size_bytes": 1241,
+      "sha256": "ee0d87a117667c177de7daed18889a1eb45d0c97e1a137c30d4236fd6a755820",
+      "git_blob": "b29e3d0e5dfd432f2277423496c8625a7c249e17"
+    },
+    "parent_commit": {
+      "size_bytes": 1249,
+      "sha256": "b2047dea7d63b3f3988a98ab3ef8bdfd250a7fc39f82d19267534eee2573c6c0",
+      "git_blob": "b07f548889f1cd92478d90da534a888e332e0891"
+    },
+    "candidate_tree": {
+      "size_bytes": 2945664,
+      "sha256": "5e9bf549c03357feb9c52c57c8faadc28aa2c96a7001428cef6bb0de92c6cd4f",
+      "git_blob": "20f3af4c7e958a5766879afc59e696dc3b52b7b3"
+    },
+    "parent_tree": {
+      "size_bytes": 2897094,
+      "sha256": "368bd58189a8cb9353291da39018a37915b8f6d53b8f287cca7bad278bc52fe8",
+      "git_blob": "b05aada7ffaf2847ce5a9b8b667838574c870ee2"
+    }
+  },
+  "api_identity_scope": "Computed exact decoded API JSON identities, not a claim those response bytes were separately uploaded.",
+  "reporting_scope": "Frozen observed states only. No current metadata poll or original endpoint request.",
+  "limitations": [
+    "The 3,995,225-byte plan was not independently read; the complete expected candidate was reconstructed using the root-authorized alternative.",
+    "Every indexed path/mode/type/Git blob and actual API size matches; this review does not claim fresh per-file SHA256 recomputation for all142 source blobs.",
+    "No source/runtime/native, ref, CAS, original log or ZIP action.",
+    "Evidence branch inherited physical source/workflow differences remain; only docs/evidence additions may be overlaid into integration."
+  ]
+}

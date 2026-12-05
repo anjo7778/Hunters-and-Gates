@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "independent_outboard_pair_filter_source_proof",
+  "base": {
+    "size_bytes": 85612,
+    "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+    "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+  },
+  "candidate": {
+    "size_bytes": 85947,
+    "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+  },
+  "patch": {
+    "size_bytes": 2782,
+    "sha256": "91af46dbe574b29ae07a3ab8073db8ce5a23a0c27e7fcb2dff06efb92cb6f744",
+    "git_blob": "ffcbfb8a0f379203d17cf87aa1876e86bac24a25"
+  },
+  "indexed_forward": true,
+  "indexed_reverse": true,
+  "unified_hunks": 3,
+  "unified_forward": true,
+  "unified_reverse": true,
+  "whole_method_reversal": true,
+  "unchanged_outside_method": {
+    "prefix": {
+      "size_bytes": 34423,
+      "sha256": "4e4a3c1d13387353fed48a3e2c864c05240aa7b019c0085625ba86b161ba2436",
+      "git_blob": "94a1b70198071448dae047ef5ff2a9048a9f5ef4"
+    },
+    "suffix": {
+      "size_bytes": 46085,
+      "sha256": "23f1808000a7c310bda318c45084c6f5dc963d56bb8df6da4fb57addb0035990",
+      "git_blob": "ce977729ab63bcdef45332f345d28d709dc89b52"
+    }
+  },
+  "scope": "Pure V8 exact source reconstruction only; no Java/native or source behavior execution."
+}

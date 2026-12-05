@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "immutable_current_episode_independent_five_file_evidence_map",
+  "source": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "prefix": "docs/evidence/phase6-windows-fdd40-original-drop-analysis",
+  "files": [
+    {
+      "name": "checker",
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/checker.js",
+      "size_bytes": 8831,
+      "sha256": "06b74a9c61f9009c7b6f5a3bf9e87eb1b98082b657191aab08c63e69dc07efdb",
+      "git_blob": "1d7ba551af9ff8ce328b172f0240fb54c9475b9f"
+    },
+    {
+      "name": "proof",
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/proof.json",
+      "size_bytes": 7305,
+      "sha256": "1bd1270fbdc470adea870ec543cc78cdff6654bc4519d900fe1992c87e1049cd",
+      "git_blob": "f7c944cc21e81c3211df0081a0f8eef7c9e81f1f"
+    },
+    {
+      "name": "literal-proof",
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/literal-proof.json",
+      "size_bytes": 13166,
+      "sha256": "b7754f6ae7a517fafbd1a38a2961a9d6ea2ac7eb7b08fbf4efec80285c9a46c1",
+      "git_blob": "4466cfbe8bd938cb9f77593bcd0e7090c7b2db52"
+    },
+    {
+      "name": "source-spans",
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/source-spans.json",
+      "size_bytes": 56850,
+      "sha256": "ad8ca7a292ba8bbff0ac67abe04991bbabbb44fb1b6574dccac7a6b2e4d0a41c",
+      "git_blob": "3e1064b27115f4a39594049ecf583f05ae6c1295"
+    },
+    {
+      "name": "analysis",
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/analysis.json",
+      "size_bytes": 10680,
+      "sha256": "75b7b0e24699cc1ce9d597eaf6798dd1fbb4a71966555b469cd88859c8f333f5",
+      "git_blob": "7fd29ac9f19a145285a2a27bd4478fdbe727fd60"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d7ba551af9ff8ce328b172f0240fb54c9475b9f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7c944cc21e81c3211df0081a0f8eef7c9e81f1f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/literal-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4466cfbe8bd938cb9f77593bcd0e7090c7b2db52"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e1064b27115f4a39594049ecf583f05ae6c1295"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-fdd40-original-drop-analysis/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fd29ac9f19a145285a2a27bd4478fdbe727fd60"
+    }
+  ],
+  "scope": "Evidence only; all five files actually uploaded and read back. Reuses root's complete original five-record160295 bundle and original4bf5 log without another original request."
+}

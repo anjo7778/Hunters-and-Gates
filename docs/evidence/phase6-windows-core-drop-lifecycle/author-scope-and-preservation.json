@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "drop_public_event_witness_author_scope_and_preservation",
+  "source": {
+    "size_bytes": 33630,
+    "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+    "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+  },
+  "parent": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "base": {
+    "size_bytes": 21464,
+    "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+    "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+  },
+  "actual_basis": {
+    "records": "c2c0c9f2db647bb0a51e0d951b8c4e0ce6b0afb1",
+    "log": "8e1708d9576e513900d25d30c481a79017ea1e7a",
+    "finding": "At original body2320/drop2, actual collection rejected pickup delay; later original drop removed/dead at tick10 with no lot. Recipient/removal cause is unobserved; no player-pickup or empty-inventory claim."
+  },
+  "api": {
+    "binding": "81e333581dc92e0e7aa8841d230f933e4d12f8f8",
+    "public_consumers": "Pre/Post/EntityLeaveLevelEvent, LOWEST priority, false, explicit event class; existing current NPC986d bus registration/unregistration pattern",
+    "has_pickup_delay": {
+      "production": {
+        "size_bytes": 19653,
+        "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+        "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+      },
+      "call_line": 149,
+      "actual_wrapper": {
+        "size_bytes": 8327,
+        "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+        "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+      },
+      "wrapper_lines": [
+        94,
+        96
+      ],
+      "descriptor": "ItemEntity.hasPickUpDelay()Z",
+      "scope": "Actual compiled outside-package usage plus retained original wrapper; no newly extracted native method body"
+    },
+    "get_target": "Retained official ItemEntity patch71d256 declares public UUID getTarget; read only in Pre",
+    "source_mapping_limit": "21.1.259 official changelog -> merged official immutable source. Not a fresh installed-class/source-JAR identity comparison."
+  },
+  "source_scope": {
+    "sole_helper": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+    "exact_original_body_and_item_held_by_existing_watch": true,
+    "fixture_player_already_held_no_fixture_change": true,
+    "original_player_not_a_filter": "Every matched pickup event records its actual supplied Player; exact expected-player reference and UUID comparisons are separate.",
+    "thread_and_world": "Only exact original drop ref, original creating thread and original Level ref. No alive prerequisite for leave; replacement same-UUID objects are not followed.",
+    "pre": "Current result, delay and pickup-target state are event-point reads. No outcome inferred; later same-priority handler changes remain possible.",
+    "post": "Original count is read from public copied stack; remaining count from public live stack once each. Inventory.add returned true before posting. Count difference is not an independently measured transfer when other listeners can alter live state.",
+    "leave": "Tracking-end only. Captures actual current removed/alive/reason/count and first bounded callback stack; never labels pickup/merge/destruction from event presence alone."
+  },
+  "lifecycle": {
+    "register": "After unchanged damage arm, before original arm returns. No fixture/cadence change. Setup failures contained and explicitly logged/counted.",
+    "callbacks": "Static noncapturing Consumers hold no Watch/entity/world. Only scalar immutable map/list snapshots retained.",
+    "inactive": "Capture becomes active only after all three registrations succeed; partial registration is disarmed and all three unregisters attempted independently.",
+    "cleanup": "Finish disables under state lock, unregisters before report; close retries incomplete cleanup, emits bounded current cleanup status when needed, then clears added Level/state refs before unchanged original close statements. A pending static-only unregister is retried before a later arm can register.",
+    "errors": "All added listener/setup/finish/close paths contain failures. First stack failure keeps scalar leave capture available and sets stack_available=false. Existing original helper close/return/exception flow is otherwise byte exact."
+  },
+  "retention": {
+    "pre_attempts": 64,
+    "post_attempts": 16,
+    "leave_attempts": 4,
+    "per_kind": "First/latest successful snapshots within first capped matched events; matched/omitted and global errors explicit. Sole successful event not duplicated.",
+    "first_leave_stack": "Requested once, inspect25 to flag deeper frames, retain24 with128-character bound. One separate top-level list, never duplicated in rows.",
+    "payload_bytes": 8192,
+    "line_chars": 512,
+    "projection_bytes": 8079,
+    "projection_headroom": 113,
+    "projection_scope": "Complete conservative ASCII shape with all six rows, max digit widths,128-character player types/trigger and all24×128 frames. New Gson disables HTML escaping to preserve literal constructor angle brackets. Pure V8 JSON sizing only, not Java/Gson/native execution. Runtime full-payload and max-line check remains authoritative.",
+    "failure": "HG_NPC_CORE_DROP_UNAVAILABLE marks serialization or setup failure. Original collection record and acceptance remain unchanged."
+  },
+  "preservation": {
+    "indexed_edits": 7,
+    "unified_hunks": 6,
+    "whole_forward_reverse": true,
+    "protected_original_methods": 24,
+    "arm_finish_close": "Exactly one contained observer call added in each; deleting these calls restores complete original method bytes.",
+    "unchanged": "All native collection/owner/target calls, original helper body/drop references, fixture stages, clocks, delays, input, movement, inventory, stack, NoAI, funds and custody gates."
+  },
+  "pending": {
+    "java_compile": true,
+    "public_listener_application": true,
+    "actual_event_coverage": true,
+    "removal_cause": true,
+    "native_success": true,
+    "independent_peers": true
+  },
+  "no_native_execution": true,
+  "no_original_endpoint_request": true,
+  "no_ref_changes": true
+}

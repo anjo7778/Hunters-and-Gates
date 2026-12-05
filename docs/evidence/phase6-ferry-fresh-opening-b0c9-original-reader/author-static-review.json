@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "kind": "author_static_review_fixed_b0c9_ferry_reader",
+  "status": "clear_for_independent_review_only",
+  "ready": false,
+  "files": {
+    "producer": {
+      "size_bytes": 28226,
+      "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+      "git_blob": "42c452f03e17ccd491523336d13a2047efacd462",
+      "uploaded": true,
+      "readback_exact": true
+    },
+    "workflow": {
+      "size_bytes": 36453,
+      "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b",
+      "git_blob": "b79b68ba7eea826430e5feeb9b45414ccd6fc727",
+      "uploaded": true,
+      "readback_exact": true
+    },
+    "spec": {
+      "size_bytes": 1572,
+      "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e",
+      "git_blob": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934",
+      "uploaded": true,
+      "readback_exact": true
+    },
+    "decoder": {
+      "size_bytes": 29350,
+      "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446",
+      "git_blob": "8108db7005dd25972e7dcd634dd4e125711b77da",
+      "uploaded": true,
+      "readback_exact": true
+    },
+    "derivation": {
+      "size_bytes": 37755,
+      "sha256": "04bcde7429a799672f670831d9e8483050eee1a11771d7e6fbadb9bf5f688c9d",
+      "git_blob": "2d0058a04c1fe4dc6a68e19b56614c3b8f57efa0",
+      "uploaded": true,
+      "readback_exact": true
+    },
+    "patch": {
+      "size_bytes": 39746,
+      "sha256": "3cc1913888e9e77cebdc760360d89ec66d71de175fd01d6a5a3036de1cd58099",
+      "git_blob": "35959dd6859859050ac44549ff6b7dbb8cb000a1",
+      "uploaded": true,
+      "readback_exact": true
+    },
+    "checker": {
+      "size_bytes": 9268,
+      "sha256": "5f1a36d2e2c6776c045c7cc6e1752e1e29b383db50334a94b42cb1e28ff48651",
+      "git_blob": "f3e7b33a9970105433492f8aa5aeea2f3dd2dc7c",
+      "uploaded": true,
+      "readback_exact": true
+    },
+    "proof": {
+      "size_bytes": 3605,
+      "sha256": "a8aa9ab2e128001ca28ce66b9a010c2206d8f6607efb4fb5f1eea0c3723f4dea",
+      "git_blob": "93c2c845fc53de7908cb1c66caad054b3c8d077e",
+      "uploaded": true,
+      "readback_exact": true
+    }
+  },
+  "source_binding": {
+    "size_bytes": 27416,
+    "sha256": "5bbf937a4dead78ed90f378791ff1644380ae992f7fa94f0ba509f1a345e0dba",
+    "git_blob": "9e39773ba0e92cc73571ad05c7bff8f2011e35b0"
+  },
+  "contract": {
+    "size_bytes": 12179,
+    "sha256": "62b80f79c52ac38796bb5661149cb5a072e357e8bc5619a3f98211682db7565b",
+    "git_blob": "2d919efe33fe483cb94d57f2b1cfc27c8f0f4974"
+  },
+  "exact_preservation": {
+    "artifacts": [
+      {
+        "name": "producer",
+        "base": {
+          "size_bytes": 27565,
+          "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+          "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+        },
+        "candidate": {
+          "size_bytes": 28226,
+          "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+          "git_blob": "42c452f03e17ccd491523336d13a2047efacd462"
+        },
+        "indexed_spans": 13,
+        "unified_hunks": 7,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "workflow",
+        "base": {
+          "size_bytes": 35702,
+          "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+          "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+        },
+        "candidate": {
+          "size_bytes": 36453,
+          "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b",
+          "git_blob": "b79b68ba7eea826430e5feeb9b45414ccd6fc727"
+        },
+        "indexed_spans": 21,
+        "unified_hunks": 9,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "spec",
+        "base": {
+          "size_bytes": 1581,
+          "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+          "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+        },
+        "candidate": {
+          "size_bytes": 1572,
+          "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e",
+          "git_blob": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934"
+        },
+        "indexed_spans": 7,
+        "unified_hunks": 1,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "decoder",
+        "base": {
+          "size_bytes": 28854,
+          "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+          "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+        },
+        "candidate": {
+          "size_bytes": 29350,
+          "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446",
+          "git_blob": "8108db7005dd25972e7dcd634dd4e125711b77da"
+        },
+        "indexed_spans": 9,
+        "unified_hunks": 3,
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ],
+    "python_helpers": [
+      "require",
+      "unique",
+      "invalid_constant",
+      "decode",
+      "identity",
+      "write_json",
+      "read_bounded",
+      "api",
+      "validate_spec",
+      "git",
+      "source_proof",
+      "download_original",
+      "inspect_zip",
+      "check_originals",
+      "capture_binding",
+      "derive_protocol_export",
+      "export_frames"
+    ],
+    "javascript_helpers": [
+      "need",
+      "obj",
+      "keys",
+      "int",
+      "same",
+      "checkId",
+      "rawFrame",
+      "pngFacts",
+      "validateExpected",
+      "headerCheck",
+      "reportBytesFromFrame",
+      "derivedSectionBytesFromFrame",
+      "replayWholeSection",
+      "replayCaptureBinding"
+    ],
+    "framing_bytes": 3031,
+    "source_files": 13,
+    "all_spec_embeddings": true,
+    "all_byte_reversals": true
+  },
+  "changes": [
+    "Exact fixed PUSH source/run/job/artifact and helper path identities replace D172 values.",
+    "Actual current Transit/controller and executed workflow pins replace the prior versions; the actual watchdog writer is a thirteenth source pin.",
+    "One optional exact raw watchdog member is added beside the unchanged whole result gzip and unchanged whole protocol-derived export.",
+    "Reader/decoder names and truthful source/last-eight/watchdog/failure scope descriptions change; no processing helper or framing algorithm is altered."
+  ],
+  "limitations": [
+    "No actual archive member manifest or bytes have yet been acquired for this fixed original; filename support is source-bound and manifest-conditional.",
+    "Watchdog failure annotation uses the last completed report and makes no post-timeout world queries. Last-eight data is not all transitions when events_omitted is nonzero.",
+    "The actual log's first-eight transition limit does not establish later absence, release, admission, or all causal history.",
+    "This package supplies custody/observation transport only. It does not repair Ferry behavior, rerun native, grant strict acceptance, or change any source/ref.",
+    "No Python/YAML runtime or Java/native execution was performed. JS source syntax was compiled without invoking its factory or parsing a log.",
+    "Actual raw ZIP/report/watchdog identities remain unknown until root's single acquisition. A complete helper source review is not original Ferry acceptance.",
+    "Shared gzip wrapper permits32MiB generally, but this paired decoder preserves its own16MiB original-report/document limit before and after decode."
+  ],
+  "pending": [
+    "Independent native producer/ZIP peer",
+    "Independent CI decoder/source-preservation peer",
+    "Root concrete tree/ready-only fill/ordered-parent/source/ref verification",
+    "Actual single acquisition and transport readback"
+  ]
+}

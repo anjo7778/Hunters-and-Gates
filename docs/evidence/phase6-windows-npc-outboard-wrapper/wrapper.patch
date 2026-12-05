@@ -1,0 +1,22 @@
+diff --git a/.github/workflows/phase6-windows-npc-outboard.yml b/.github/workflows/phase6-windows-npc-outboard.yml
+index 25ef397..4fc41d4 100644
+--- a/.github/workflows/phase6-windows-npc-outboard.yml
++++ b/.github/workflows/phase6-windows-npc-outboard.yml
+@@ -1,14 +1,14 @@
+-name: Phase 6 Windows native core drop lifecycle observation
++name: Phase 6 Windows native NPC outboard fixture
+ 
+ on:
+   push:
+-    branches: ['diagnostic/phase6-windows-core-drop-lifecycle-20261205']
++    branches: ['diagnostic/phase6-windows-npc-outboard-20261205']
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: phase6-windows-core-drop-lifecycle-${{ github.ref }}
++  group: phase6-windows-npc-outboard-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "actual_b0c9_saved_log_analysis_evidence_map",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-log-analysis/all-original-marker-rows.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf345a7e5660bd9b8b03db5bf51ed42eb930e1f9",
+      "bytes": 704585,
+      "sha256": "7a822ef9666ca749646ad1f5527c7da9796c3986984ffad1e7dbda2600128f7c"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-log-analysis/source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6a27d007f72ab6619536ca7a44f9244652c405e",
+      "bytes": 33103,
+      "sha256": "e9a8c2e20f9f75d665e75c05ab80f3c48e1e8e3613aeef9e2541cf28ab19065e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-log-analysis/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60c2839e8236d066237ad2dee660c45ca502fb61",
+      "bytes": 12221,
+      "sha256": "6b28dad5bb099d038d7794927d922055ef7f73674d8bdadc15a55e18da577647"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-log-analysis/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63c0c442c1dd84edfab45e08cda2a6e507fdb3e7",
+      "bytes": 1419,
+      "sha256": "016cba375e6c95e3f577cc9f0aff49d20a990f2d1195458a0b578aef7d024083"
+    }
+  ],
+  "total_bytes": 751328,
+  "file_count": 4,
+  "scope": "Saved original bytes and exact source only; no original endpoint, ref, native run, gameplay patch or acceptance."
+}

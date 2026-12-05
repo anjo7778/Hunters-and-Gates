@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "status": "STATIC_SOURCE_PRESERVATION_AND_SERIALIZATION_PROJECTION_CLEAR",
+  "base": {
+    "size_bytes": 21464,
+    "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+    "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+  },
+  "candidate": {
+    "size_bytes": 33630,
+    "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+    "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+  },
+  "patch": {
+    "size_bytes": 15378,
+    "sha256": "1b822cead51d2056aff00ba956b4b72c296ebdbe3010fded1fbae41e050269cc",
+    "git_blob": "a4f04e0723af24f2d779677a6ba4404a76529713"
+  },
+  "indexed_edits": 7,
+  "strict_patch_hunks": 6,
+  "protected_original_methods": [
+    "begin",
+    "end",
+    "observe",
+    "fact",
+    "result",
+    "discovery",
+    "profile",
+    "commerce",
+    "target",
+    "targetAlive",
+    "captureFirstLiveTarget",
+    "beginTargetAssignment",
+    "endTargetAssignment",
+    "coordinate",
+    "bounded",
+    "reportFirstLiveTarget",
+    "query",
+    "enterCollect",
+    "enterOwner",
+    "leave",
+    "owner",
+    "party",
+    "loaded",
+    "position"
+  ],
+  "three_original_methods_exact_after_only_observer_bridge_removal": true,
+  "full_forward_reverse": true,
+  "full_patch_forward_reverse": true,
+  "bounds": {
+    "pre": 64,
+    "post": 16,
+    "leave": 4,
+    "retained_first_latest_per_kind": true,
+    "first_leave_stack_requests": 1,
+    "retained_stack_frames": 24,
+    "frame_chars": 128,
+    "payload_bytes": 8192,
+    "line_chars": 512,
+    "ascii_projection_bytes": 8079,
+    "ascii_projection_longest_line": 152,
+    "ascii_headroom": 113
+  },
+  "projection_scope": "Pure V8 complete pretty-JSON shape with all six rows, 24 128-character frames, 128-character actor types/trigger, maximum digit widths and unknown-relation strings. New Gson disables HTML escaping; constructor angle brackets add no JSON expansion. This is not a JVM/Gson execution or a universal Unicode guarantee; complete runtime payload and line refusal remains.",
+  "no_java_compile": true,
+  "no_native_execution": true,
+  "no_original_endpoint_request": true,
+  "no_ref_change": true
+}

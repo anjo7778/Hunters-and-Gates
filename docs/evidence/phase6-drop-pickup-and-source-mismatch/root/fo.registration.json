@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "exact_fresh_ferry_original_reader_registration",
+  "commit": "3fbdad4d569491a46e958bb126cccdf2b0261bfc",
+  "tree": "8ad5ea8a59ef614e1eb7567f4e7bbef204e3d71c",
+  "ordered_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ],
+  "branch": "diagnostic/phase6-ferry-fresh-opening-originals-20261205",
+  "workflow": ".github/workflows/phase6-ferry-fresh-opening-originals.yml",
+  "run_id": 47466937625,
+  "job_id": 145505949766,
+  "job_name": "inspect-original-ferry-fresh-opening",
+  "attempt": 1,
+  "event": "push",
+  "state": "queued",
+  "launch_intent": "c3a430f7a09a59a578c3b3e760f65be7432d3b97",
+  "launch_readback": "501b2f262f2c82f07275343998562508ba2642e3",
+  "filled_contract": "f5c23d8d938d8116c50138556cec7c54ee13ddf2",
+  "original_artifact_id": 15907648205,
+  "original_artifact_consumed": "5c6cafab3a24c9615da8666b600a10ab0b4d73d1",
+  "original_artifact_requests": 1,
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "scope": "Read-only original report/watchdog custody. Original native failure remains; no qualification or causal repair conclusion."
+}

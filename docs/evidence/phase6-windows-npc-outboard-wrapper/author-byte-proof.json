@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "complete_original_windows_outboard_wrapper_static_proof",
+  "status": "passed",
+  "baseline": {
+    "size_bytes": 8941,
+    "sha256": "1d35e0e6c2ac3d5ffac6f1ab9bc2da57fc58d497f649b5b8260fbe603323bd6d",
+    "git_blob": "25ef397e4c47743ec66066e7ee2f51aa1b53093f"
+  },
+  "candidate": {
+    "size_bytes": 8916,
+    "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+    "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba"
+  },
+  "header_edits": 3,
+  "full_forward_reverse": true,
+  "whole_jobs_block": {
+    "size_bytes": 8658,
+    "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+    "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+  },
+  "complete_job_bytes": 8658,
+  "steps": [
+    "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+    "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+    "actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+    "Require Windows and the exact candidate source",
+    "Prepare hash-verified pinned native dependencies",
+    "Compile exact combined production and fixture classes",
+    "Exercise real Windows file locks, failed saves and separate-JVM restart",
+    "Acquire the NPC-first Aegis in its own fresh Windows native world",
+    "Independently require the single Windows NPC acquisition and original custody receipts",
+    "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+    "Execute every required native workshop case including ordinary scheduler ticks",
+    "Require complete exact-source Windows and native evidence without skips",
+    "actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f"
+  ],
+  "original_commands_flags_permissions_limits_verifiers_collectors_uploads_byte_exact": true,
+  "scope": "Static source-text proof only; no YAML/PowerShell/native execution, source/ref mutation or original endpoint."
+}

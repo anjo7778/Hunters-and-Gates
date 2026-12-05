@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "atomic_absent_branch_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-npc-outboard-20261205",
+  "commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "ordered_parents": [
+    "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+  ],
+  "filled_contract": "9dbf0e40de89084629f9a4a9357d0e1db1d8e24f",
+  "full_plan": "47e556518a7331467f69f9e58920905b26ad276f",
+  "root_tree_proof": "fb6edea24f80b47b66a5ef3551c8d75c0d43675f",
+  "independent_tree_peer": "c7d1d867298012ac0abbea6b010e908454de46d7",
+  "branch_action": "create_only_after_fresh_absence",
+  "original_log_owner": "/root",
+  "original_log_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "root_original_drop_witness_source_review",
+  "parent": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+  "base": {
+    "size_bytes": 21464,
+    "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+    "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+  },
+  "candidate": {
+    "size_bytes": 33630,
+    "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+    "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+  },
+  "derivation": "1e6b89cc78094fee501716fcc29acbc1f911fb26",
+  "indexed_edits": 7,
+  "whole_forward_reverse": true,
+  "source_map": "d87e6f69219a2b5e8e397eb399af35203dae68ba",
+  "review": {
+    "actor": "Exact original drop reference, held original thread and level. Every actual recipient is recorded with separate expected-player comparison.",
+    "lifecycle": "Noncapturing static consumers, all registrations required before active; contained setup/observation; deactivation before independent unregister attempts; close clears held level/state; pending cleanup retried before registration.",
+    "semantics": "Pre records event-point delay/target/result. Post follows actual Inventory.add true. Leave records tracking end and one bounded callback stack. No inferred removal cause or inventory verdict.",
+    "retention": "64 Pre /16 Post /4 Leave attempts, first/latest successful records; one 24-frame/128-character stack; full record checked at runtime against 8192 UTF8 bytes and 512-character lines, unavailable fallback.",
+    "preservation": "Only helper declarations, passive methods and one contained bridge each in arm/finish/close. No fixture, production, resources, flag, native call result, cadence, stack, inventory, pose, owner, authority or acceptance mutation."
+  },
+  "wrapper": "25ef397e4c47743ec66066e7ee2f51aa1b53093f",
+  "wrapper_derivation": "3bd18dfd5b94f6d7602b62d7ce9fa460b03bab28",
+  "wrapper_peer": "37dc3030fa3eca2449c5f58a953a39d41e54df03",
+  "scope": "Static review; independent source peers, Java compile, event coverage, removal cause and native acceptance remain pending."
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "fixed_ferry_fresh_opening_original_reader_launch_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-ferry-fresh-opening-originals-20261205",
+  "commit": "3fbdad4d569491a46e958bb126cccdf2b0261bfc",
+  "tree": "8ad5ea8a59ef614e1eb7567f4e7bbef204e3d71c",
+  "ordered_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ],
+  "filled_contract": "f5c23d8d938d8116c50138556cec7c54ee13ddf2",
+  "full_plan": "a77a1fa375f35b727541b1363de0fb8b57f8a940",
+  "root_tree": "0eef2e48ab6bb1d08866a8e3c8dea16b9063d95c",
+  "independent_tree": "e293b9a382d05139b953c71485ddff43548e7c4a",
+  "branch_absence": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "original_artifact": {
+    "id": 15907648205,
+    "name": "huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "size_in_bytes": 169558,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15907648205",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15907648205/zip",
+    "expired": false,
+    "created_at": "2026-12-05T01:46:33Z",
+    "expires_at": "2026-12-19T01:46:32Z",
+    "updated_at": "2026-12-05T01:46:33Z",
+    "digest": "sha256:ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb",
+    "workflow_run": {
+      "id": 47461937434,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-ferry-fresh-opening-20261205",
+      "head_sha": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+    }
+  },
+  "original_artifact_budget": {
+    "owner": "/root via fixed reviewed helper",
+    "maximum": 1,
+    "requests_before": 0,
+    "mark_consumed_before_launch": true,
+    "no_retry": true
+  },
+  "original_helper_log_budget": {
+    "owner": "/root",
+    "maximum": 1,
+    "requests": 0
+  },
+  "scope": "One exact original ZIP through Python custody reader; no native rerun, verifier replay or release/qualification action."
+}

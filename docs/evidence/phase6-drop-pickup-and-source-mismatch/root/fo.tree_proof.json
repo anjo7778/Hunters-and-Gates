@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "root_fresh_ferry_original_reader_complete_tree_proof",
+  "candidate": "3fbdad4d569491a46e958bb126cccdf2b0261bfc",
+  "tree": "8ad5ea8a59ef614e1eb7567f4e7bbef204e3d71c",
+  "ordered_parents": [
+    "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+  ],
+  "parent": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "parent_tree": "b9c134684f265632614976753b855cc2eadacf4d",
+  "parent_ordered_parents": [
+    "d17238bbd54c6a75834b05249d135f6175f77d0e"
+  ],
+  "full_plan": "a77a1fa375f35b727541b1363de0fb8b57f8a940",
+  "counts": {
+    "base_leaves": 7507,
+    "candidate_leaves": 7508,
+    "preserved": 7507,
+    "replacements": 0,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "source_pins": {
+    ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+    ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    "tools/verify_modern_ferry.py": "a75ed2c14028cc387798c2728211822ee15dbff2",
+    "tools/verify_modern_smoke.py": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+    "tools/verify_client_smoke.py": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "80ffc0f45a90187ec178e5febd05187f184dc074",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java": "69947259eb21e97670531d2ce70f5a6081900d31",
+    ".github/workflows/phase6-ferry-fresh-opening.yml": "45a413b108ce26512711380a5230b3a7716e48f5",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": "9f45488951617244f11d0ed01b9bdb815af89581"
+  },
+  "all_actual_recursive_leaves_and_directory_roots_verified": true,
+  "all_parent_leaves_preserved": true,
+  "only_new_workflow": {
+    "path": ".github/workflows/phase6-ferry-fresh-opening-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d719cb620e22d93a0a20c87c9aa045b5d1c5fe15"
+  },
+  "scope": "Immutable candidate preparation only. Producer/decoder/tree peers and original ZIP budget remain launch gates. No original endpoint/ref/native execution."
+}

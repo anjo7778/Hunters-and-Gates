@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "kind": "independent_concrete_retained_archive_mismatch_tree_proof",
+  "status": "clear",
+  "candidate_commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "candidate_tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+  "ordered_parents": [
+    "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+  ],
+  "parent_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "parent_tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "parent_ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "plan": {
+    "size_bytes": 3278843,
+    "sha256": "fb260988c6e78a3a0f233d0ab10ddd57bfc081d3d2606c84ba819c459cf4e744",
+    "git_blob": "2e10e02e389455e242df071da2f44689f73c216c"
+  },
+  "api_snapshots": {
+    "parent_commit": {
+      "size_bytes": 1250,
+      "sha256": "d6a23b816c40eaf7e63b9399bce5a05f4ed788d7ae3c816e21642297b20996ff",
+      "git_blob": "95d91573ff3bbeace8275c22e59aeac8f3631979"
+    },
+    "candidate_commit": {
+      "size_bytes": 1237,
+      "sha256": "dc6c6c863fcec43d20ef92525eda52f02052d583c50ea6fd63c36706d53a7d89",
+      "git_blob": "a1adf841b6ff9f16305cc2c75d5f4f3d695c56cc"
+    },
+    "parent_tree": {
+      "size_bytes": 2421141,
+      "sha256": "326c7b785a9ccd135612215e907355d7c0663cbdf2aa806d2e87bbe15e8ec632",
+      "git_blob": "c64259e4712ca83ebbd3ed067acb379438da8290"
+    },
+    "candidate_tree": {
+      "size_bytes": 2421418,
+      "sha256": "f72d75fe334ad92bd566ce0b7a0177d2f099f399eed56a9ab87bd07605700764",
+      "git_blob": "4ff22e7108cabf3ccd9ae9964e81b3764c6fa7bc"
+    }
+  },
+  "parent_audit": {
+    "root": "f670de1f88f900518b0d65a13be515740d223340",
+    "leaves": 7505,
+    "directories": 941,
+    "every_leaf_tuple_equal": true,
+    "every_directory_hash_equal": true
+  },
+  "candidate_audit": {
+    "root": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+    "leaves": 7506,
+    "directories": 941,
+    "every_leaf_tuple_equal": true,
+    "every_directory_hash_equal": true
+  },
+  "delta": {
+    "preserved": 7505,
+    "replaced": 0,
+    "added": [
+      {
+        "path": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e0088ca3ba13c73b84fecb812314fd60ad28eb6"
+      }
+    ],
+    "removed": 0
+  },
+  "ready_spec": {
+    "size_bytes": 14959,
+    "sha256": "cb185f370a52d65a3c8b5d725f6f747895373df8adf0269595438a758aeb7dc9",
+    "git_blob": "9572cbd71def52ddfa1baa044e452a1a3326d247"
+  },
+  "ready_workflow": {
+    "size_bytes": 74718,
+    "sha256": "0f43c1d31c77109df32d090aa5f5cb559a793b7195e94f3d695a68c18c452311",
+    "git_blob": "7e0088ca3ba13c73b84fecb812314fd60ad28eb6"
+  },
+  "canonical_source_pins": {
+    ".github/workflows/phase6-pinned-io-default-source.yml": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c",
+    "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+    "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json": "e90933e8833bc5b1191e1786934cdda454f6e608"
+  },
+  "existing_workflows_preserved": 20,
+  "checks": [
+    {
+      "name": "full expected plan identity",
+      "passed": true
+    },
+    {
+      "name": "fresh actual parent commit root",
+      "passed": true
+    },
+    {
+      "name": "parent ordered lineage",
+      "passed": true
+    },
+    {
+      "name": "candidate exact commit root sole parent",
+      "passed": true
+    },
+    {
+      "name": "full plan lineage",
+      "passed": true
+    },
+    {
+      "name": "parent complete untruncated recursive API",
+      "passed": true
+    },
+    {
+      "name": "parent unique paths",
+      "passed": true
+    },
+    {
+      "name": "parent every leaf tuple and count",
+      "passed": true
+    },
+    {
+      "name": "parent reencoded root",
+      "passed": true
+    },
+    {
+      "name": "parent all941dirs",
+      "passed": true
+    },
+    {
+      "name": "parent every actual directory hash",
+      "passed": true
+    },
+    {
+      "name": "parent every planned directory hash",
+      "passed": true
+    },
+    {
+      "name": "candidate complete untruncated recursive API",
+      "passed": true
+    },
+    {
+      "name": "candidate unique paths",
+      "passed": true
+    },
+    {
+      "name": "candidate every leaf tuple and count",
+      "passed": true
+    },
+    {
+      "name": "candidate reencoded root",
+      "passed": true
+    },
+    {
+      "name": "candidate all941dirs",
+      "passed": true
+    },
+    {
+      "name": "candidate every actual directory hash",
+      "passed": true
+    },
+    {
+      "name": "candidate every planned directory hash",
+      "passed": true
+    },
+    {
+      "name": "all7505parentleaves preserved exact",
+      "passed": true
+    },
+    {
+      "name": "only exact ready workflow addition",
+      "passed": true
+    },
+    {
+      "name": "complete delta equals plan",
+      "passed": true
+    },
+    {
+      "name": "actual ready workflow complete bytes",
+      "passed": true
+    },
+    {
+      "name": "exact ready spec",
+      "passed": true
+    },
+    {
+      "name": "only ready spec boolean changed",
+      "passed": true
+    },
+    {
+      "name": "only ready workflow boolean changed",
+      "passed": true
+    },
+    {
+      "name": "full ready embedded spec exact",
+      "passed": true
+    },
+    {
+      "name": "exact embedded producer boundary",
+      "passed": true
+    },
+    {
+      "name": "whole reviewed producer unchanged",
+      "passed": true
+    },
+    {
+      "name": "filled spec lineage exact",
+      "passed": true
+    },
+    {
+      "name": "branch trigger exact",
+      "passed": true
+    },
+    {
+      "name": "all three canonical source pins actual parent/candidate",
+      "passed": true
+    },
+    {
+      "name": "canonical pin count",
+      "passed": true
+    },
+    {
+      "name": "all existing workflows unchanged",
+      "passed": true
+    }
+  ],
+  "scope": "Fresh complete immutable Git APIs and pure V8 tree reencoding. Entire expected plan fetched; no fallback. Exact single-ready-boolean reversal only; no original endpoints, parser factory, archive or runtime execution, or ref action."
+}

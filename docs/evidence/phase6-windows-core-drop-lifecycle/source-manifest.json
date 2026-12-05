@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "original_drop_public_event_witness_frozen_source",
+  "status": "SOURCE_FROZEN_RUNTIME_PENDING",
+  "parent": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "changes": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "base": {
+        "size_bytes": 21464,
+        "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+        "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+      },
+      "candidate": {
+        "size_bytes": 33630,
+        "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+        "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+      }
+    }
+  ],
+  "patch": {
+    "size_bytes": 15378,
+    "sha256": "1b822cead51d2056aff00ba956b4b72c296ebdbe3010fded1fbae41e050269cc",
+    "git_blob": "a4f04e0723af24f2d779677a6ba4404a76529713"
+  },
+  "indexed_derivation": {
+    "size_bytes": 14629,
+    "sha256": "cfc8dc05ab9353c35c1a865d23272d9d52459476232b2abb35d9321abccb56a1",
+    "git_blob": "1e6b89cc78094fee501716fcc29acbc1f911fb26"
+  },
+  "checker": {
+    "size_bytes": 6377,
+    "sha256": "3e0d10fcbf3384e7bf2b095f4c68aa605c8fe6b75e866cd35420bcef7ef518ee",
+    "git_blob": "53c4bc57d6e6b9b6ad7632d99550e4c6b035cce9"
+  },
+  "proof": {
+    "size_bytes": 2168,
+    "sha256": "22629a6ef899ca211e4caf797d59581789a129f572377be74d09cca896852aad",
+    "git_blob": "082b5b0968933cdc3863b374a27a5a77101e7926"
+  },
+  "serialization_projection": {
+    "size_bytes": 1915,
+    "sha256": "397e08e625a55f75bd96bdfd0d6e26b83f021d1792d69f93eefdb23dfef148a0",
+    "git_blob": "20db85bb2218e48796ff929841327c642674d9cc"
+  },
+  "frozen_design": "8b857870463e4ba23ba1a4b2b4a0d7102021407f",
+  "frozen_api_binding": "81e333581dc92e0e7aa8841d230f933e4d12f8f8",
+  "runtime_gate": "Existing genuine npcAegisAcquisition Watch and existing npcCoreDamageObservation flag; wrapper flags unchanged",
+  "fixture_changes": 0,
+  "production_changes": 0,
+  "workflow_changes": 0,
+  "source_files_changed": 1,
+  "original_requests": 0,
+  "ref_changes": 0,
+  "java_or_native_executions": 0,
+  "independent_source_peers": "pending"
+}

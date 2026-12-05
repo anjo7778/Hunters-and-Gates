@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "independent_original_drop_witness_exact_scope_proof",
+  "base": {
+    "size_bytes": 21464,
+    "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+    "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+  },
+  "candidate": {
+    "size_bytes": 33630,
+    "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+    "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+  },
+  "indexed_edits": 7,
+  "unified_hunks": 6,
+  "full_forward_reverse_exact": true,
+  "protected_original_methods": [
+    "begin",
+    "end",
+    "observe",
+    "fact",
+    "result",
+    "discovery",
+    "profile",
+    "commerce",
+    "target",
+    "targetAlive",
+    "captureFirstLiveTarget",
+    "beginTargetAssignment",
+    "endTargetAssignment",
+    "coordinate",
+    "bounded",
+    "reportFirstLiveTarget",
+    "query",
+    "enterCollect",
+    "enterOwner",
+    "leave",
+    "owner",
+    "party",
+    "loaded",
+    "position"
+  ],
+  "arm_finish_close_restored_by_three_exact_bridges": true,
+  "exact_reference_thread_world_gates": true,
+  "actual_recipient_not_filtered": true,
+  "one_separate_stack_list": true,
+  "capture_caps_checked_before_retention": true,
+  "complete_payload_runtime_limits": {
+    "bytes": 8192,
+    "line_characters": 512
+  },
+  "ascii_projection": {
+    "bytes": 8079,
+    "longest_line": 152,
+    "top_level_fields": 25,
+    "retained_event_rows": 6,
+    "stack_frames": 24,
+    "stack_characters_per_frame": 128,
+    "headroom_bytes": 113,
+    "scope": "V8 sizing of the complete supplied ASCII shape only, not a universal bound for escaped or non-ASCII text and not Java/Gson execution; actual complete-payload runtime checks remain authoritative."
+  },
+  "performed": "Saved source/hash/patch/index reconstruction plus explicit ASCII-size projection. No Java/native execution, original endpoint, accepted transport parse, or source mutation."
+}

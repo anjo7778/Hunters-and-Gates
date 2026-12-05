@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "complete_original_windows_job_header_only_derivation",
+  "path": ".github/workflows/phase6-windows-npc-outboard.yml",
+  "base": {
+    "size_bytes": 8941,
+    "sha256": "1d35e0e6c2ac3d5ffac6f1ab9bc2da57fc58d497f649b5b8260fbe603323bd6d",
+    "git_blob": "25ef397e4c47743ec66066e7ee2f51aa1b53093f"
+  },
+  "candidate": {
+    "size_bytes": 8916,
+    "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+    "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba"
+  },
+  "edits": [
+    {
+      "base_start": 0,
+      "candidate_start": 0,
+      "before": "name: Phase 6 Windows native core drop lifecycle observation\n",
+      "after": "name: Phase 6 Windows native NPC outboard fixture\n"
+    },
+    {
+      "base_start": 74,
+      "candidate_start": 63,
+      "before": "    branches: ['diagnostic/phase6-windows-core-drop-lifecycle-20261205']\n",
+      "after": "    branches: ['diagnostic/phase6-windows-npc-outboard-20261205']\n"
+    },
+    {
+      "base_start": 192,
+      "candidate_start": 174,
+      "before": "  group: phase6-windows-core-drop-lifecycle-${{ github.ref }}\n",
+      "after": "  group: phase6-windows-npc-outboard-${{ github.ref }}\n"
+    }
+  ],
+  "scope": "Only display name, exact push branch and non-cancelling concurrency name change; complete jobs block unchanged."
+}

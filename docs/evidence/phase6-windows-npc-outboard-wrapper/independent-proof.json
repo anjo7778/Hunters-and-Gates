@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_windows_outboard_wrapper_peer_proof",
+  "status": "clear",
+  "inputs": {
+    "baseline": {
+      "size_bytes": 8941,
+      "sha256": "1d35e0e6c2ac3d5ffac6f1ab9bc2da57fc58d497f649b5b8260fbe603323bd6d",
+      "git_blob": "25ef397e4c47743ec66066e7ee2f51aa1b53093f"
+    },
+    "candidate": {
+      "size_bytes": 8916,
+      "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+      "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba"
+    },
+    "derivation": {
+      "size_bytes": 1344,
+      "sha256": "d5d6b13e6bc5e9ed8f3b12cdfc390edc0dc5136c0817d7ab376018e6941e781b",
+      "git_blob": "579e5b00b6988518aa364f63fbc5561f272fab2d"
+    },
+    "patch": {
+      "size_bytes": 752,
+      "sha256": "aaf517c4530473d8deccc8e8b20641ee3f46023d87a5101791f66f6f118a4064",
+      "git_blob": "89d330a1852e14207f526494b373b1791eb35ef0"
+    }
+  },
+  "jobs_block": {
+    "size_bytes": 8658,
+    "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+    "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+  },
+  "steps": 13,
+  "indexed_changes": 3,
+  "unified_hunks": 1,
+  "checks": [
+    {
+      "name": "baseline identity",
+      "passed": true
+    },
+    {
+      "name": "candidate identity",
+      "passed": true
+    },
+    {
+      "name": "exact three header changes",
+      "passed": true
+    },
+    {
+      "name": "indexed baseline span 0",
+      "passed": true
+    },
+    {
+      "name": "indexed candidate span 0",
+      "passed": true
+    },
+    {
+      "name": "indexed baseline span 1",
+      "passed": true
+    },
+    {
+      "name": "indexed candidate span 1",
+      "passed": true
+    },
+    {
+      "name": "indexed baseline span 2",
+      "passed": true
+    },
+    {
+      "name": "indexed candidate span 2",
+      "passed": true
+    },
+    {
+      "name": "whole indexed forward",
+      "passed": true
+    },
+    {
+      "name": "whole indexed reverse",
+      "passed": true
+    },
+    {
+      "name": "one full-context unified hunk",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified row",
+      "passed": true
+    },
+    {
+      "name": "unified hunk lengths",
+      "passed": true
+    },
+    {
+      "name": "exact old patch context",
+      "passed": true
+    },
+    {
+      "name": "exact new patch context",
+      "passed": true
+    },
+    {
+      "name": "entire unified forward and reverse",
+      "passed": true
+    },
+    {
+      "name": "entire original jobs block exact",
+      "passed": true
+    },
+    {
+      "name": "full jobs block 8658 bytes",
+      "passed": true
+    },
+    {
+      "name": "all 13 original steps",
+      "passed": true
+    },
+    {
+      "name": "edits confined to header",
+      "passed": true
+    },
+    {
+      "name": "permissions and noncancelling behavior exact",
+      "passed": true
+    },
+    {
+      "name": "exact standalone branch and path",
+      "passed": true
+    }
+  ],
+  "scope": "Exact source-text reconstruction only; no YAML runtime, source compile, native execution, originals or refs. Source and actual candidate tree remain separate."
+}

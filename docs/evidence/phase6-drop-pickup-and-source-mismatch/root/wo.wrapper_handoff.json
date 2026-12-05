@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "final_windows_outboard_complete_original_wrapper_handoff",
+  "status": "static_copy_peer_clear_runtime_pending",
+  "workflow": {
+    "size_bytes": 8916,
+    "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+    "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "workflow_path": ".github/workflows/phase6-windows-npc-outboard.yml",
+  "branch": "diagnostic/phase6-windows-npc-outboard-20261205",
+  "sole_parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "source": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+  "source_map": "01382cf15a8364402a50fe648aa4930d57d06708",
+  "source_handoff": "1088ba021fcd5d7232be168c6a47ce514a97a28b",
+  "derivation": {
+    "size_bytes": 1344,
+    "sha256": "d5d6b13e6bc5e9ed8f3b12cdfc390edc0dc5136c0817d7ab376018e6941e781b",
+    "git_blob": "579e5b00b6988518aa364f63fbc5561f272fab2d",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "checker": {
+    "size_bytes": 2064,
+    "sha256": "ef559b4eefd9027a48cada2ae685a27edd771ae6bf6a4448199ab377241550e5",
+    "git_blob": "c4d1c92dc4e1303458dd83f912ed195f1d0f2761",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "proof": {
+    "size_bytes": 1930,
+    "sha256": "d89ad8fef5127f52b177865c523989af4ca9eb007fe2a5303eae46ca64822b6b",
+    "git_blob": "d166f026978d1ef94df621c71bbde6a76dd6b08a",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "independent_peer": {
+    "size_bytes": 1832,
+    "sha256": "b05fb2559cb5e337a3bb490448d981c750628097e654470c76572f0eaa01e819",
+    "git_blob": "51e49eafeb129ae35dae07dba7be071f14cb54ae"
+  },
+  "independent_proof": {
+    "size_bytes": 4117,
+    "sha256": "517dfd0c3c9ef006091a8993ee6e24be977861067144a8697ed465a9a2d372e3",
+    "git_blob": "606b06c230b9280df123925b1817f9200348b0cb"
+  },
+  "pending_contract": {
+    "size_bytes": 2234,
+    "sha256": "51c537314740af2146f1c549a41ab416cfae0a665571ba0d3db66ecb5c02d0d7",
+    "git_blob": "4cf727917e5632f58b9110775ebdd09e8d81b36a",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "evidence_map": {
+    "size_bytes": 3730,
+    "sha256": "16e88ecc293e6b6a4f4d107adaa6297925901e1317ace3087f1a3e8efb70a7b5",
+    "git_blob": "4bd4f07f3ee8a668fdab9d39397b75ee901952aa"
+  },
+  "preservation": "Three header lines only. All 8658 jobs-block bytes and 13 original steps unchanged.",
+  "limitations": "No YAML/PowerShell/Java/native execution. Actual candidate tree/launch/qualification remains root-owned. No original endpoint consumed."
+}

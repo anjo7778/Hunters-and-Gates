@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "kind": "exact_uploaded_drop_witness_evidence_elements",
+  "source_parent": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "source_map": "d87e6f69219a2b5e8e397eb399af35203dae68ba",
+  "file_count": 29,
+  "bytes": 306061,
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24d3b47d3be61576ff06b751d40fccadc67a4e64",
+      "size_bytes": 2884,
+      "sha256": "5f59b813fa160ab1bfabb4bd60e5d97cbeb1735d64120a0543f338d98ce9dd08",
+      "git_blob": "24d3b47d3be61576ff06b751d40fccadc67a4e64"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05610348c87d9b90bbd0b477c0fcab0c826b32a2",
+      "size_bytes": 2212,
+      "sha256": "3e4adff00f8f6c2e94c57751517d5149bedfee5fe68913b8ea5c481156e8452d",
+      "git_blob": "05610348c87d9b90bbd0b477c0fcab0c826b32a2"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d87e6f69219a2b5e8e397eb399af35203dae68ba",
+      "size_bytes": 209,
+      "sha256": "0e71072c02ec154582f0890295d3a98a93c2d531afa01f75a659b22733227f3f",
+      "git_blob": "d87e6f69219a2b5e8e397eb399af35203dae68ba"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/author-scope-and-preservation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "871aa224890aa113a857688c0793e5344d432ceb",
+      "size_bytes": 6187,
+      "sha256": "813e66d358251093f9341868aa6556fd0c30f6a2a0d7ca8b64d92bcc1efffe71",
+      "git_blob": "871aa224890aa113a857688c0793e5344d432ceb"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4f04e0723af24f2d779677a6ba4404a76529713",
+      "size_bytes": 15378,
+      "sha256": "1b822cead51d2056aff00ba956b4b72c296ebdbe3010fded1fbae41e050269cc",
+      "git_blob": "a4f04e0723af24f2d779677a6ba4404a76529713"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/indexed-edits.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e6b89cc78094fee501716fcc29acbc1f911fb26",
+      "size_bytes": 14629,
+      "sha256": "cfc8dc05ab9353c35c1a865d23272d9d52459476232b2abb35d9321abccb56a1",
+      "git_blob": "1e6b89cc78094fee501716fcc29acbc1f911fb26"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/source-preservation-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53c4bc57d6e6b9b6ad7632d99550e4c6b035cce9",
+      "size_bytes": 6377,
+      "sha256": "3e0d10fcbf3384e7bf2b095f4c68aa605c8fe6b75e866cd35420bcef7ef518ee",
+      "git_blob": "53c4bc57d6e6b9b6ad7632d99550e4c6b035cce9"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/source-preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "082b5b0968933cdc3863b374a27a5a77101e7926",
+      "size_bytes": 2168,
+      "sha256": "22629a6ef899ca211e4caf797d59581789a129f572377be74d09cca896852aad",
+      "git_blob": "082b5b0968933cdc3863b374a27a5a77101e7926"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/serialization-projection.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20db85bb2218e48796ff929841327c642674d9cc",
+      "size_bytes": 1915,
+      "sha256": "397e08e625a55f75bd96bdfd0d6e26b83f021d1792d69f93eefdb23dfef148a0",
+      "git_blob": "20db85bb2218e48796ff929841327c642674d9cc"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/candidate/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619",
+      "size_bytes": 33630,
+      "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+      "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/frozen-design.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b857870463e4ba23ba1a4b2b4a0d7102021407f",
+      "size_bytes": 5110,
+      "sha256": "2d89b90fdf10ef77788cf7a8447cf53796449c9ebe3e6f05a070181383bcbf51",
+      "git_blob": "8b857870463e4ba23ba1a4b2b4a0d7102021407f"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/public-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81e333581dc92e0e7aa8841d230f933e4d12f8f8",
+      "size_bytes": 9862,
+      "sha256": "7da40ec578abcc71899f327d2c7b8e00c8690841203f5d11790830434d245436",
+      "git_blob": "81e333581dc92e0e7aa8841d230f933e4d12f8f8"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/upstream-pr3627.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3097b58450739b323e4abf6d2f462da244ab379e",
+      "size_bytes": 18076,
+      "sha256": "d1f11bd66538e4a2fd54d7232324fc405bc0a44c5808131c40289cab2071d7e1",
+      "git_blob": "3097b58450739b323e4abf6d2f462da244ab379e"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/upstream-merge-commit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16a467f927b0cbb0d6033f250e810da0cb0cebda",
+      "size_bytes": 2615,
+      "sha256": "87d1cc70f46de5f0317db76da89d138acdaa6e33fff3ef34b018df640b7f6dc5",
+      "git_blob": "16a467f927b0cbb0d6033f250e810da0cb0cebda"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/ItemEntityPickupEvent.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70c69ac5a34f132214b5bf6fefd389af4f8f7629",
+      "size_bytes": 4016,
+      "sha256": "cab9c5c58a63f07e3fed7e69321fb113eebffa817d39f4075c19149ca86eaa1f",
+      "git_blob": "70c69ac5a34f132214b5bf6fefd389af4f8f7629"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/EntityLeaveLevelEvent.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68421037a0e46c24fa69bf3a0c83480cdf4986a0",
+      "size_bytes": 1142,
+      "sha256": "dfc4dca4d27057da82b172f5276acd084f4238caf2c1e6079ac2ab14d73f5bff",
+      "git_blob": "68421037a0e46c24fa69bf3a0c83480cdf4986a0"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/EntityEvent.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20b956e4971e7d272736cdc765bac72c1ba77c42",
+      "size_bytes": 5600,
+      "sha256": "507a58e560e17816ccb81081f2608417173ba47f36eadb82630544143da30d43",
+      "git_blob": "20b956e4971e7d272736cdc765bac72c1ba77c42"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/ItemEntity.java.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71d2564a7f6dd67dea58bdc981b3ad1658bee539",
+      "size_bytes": 6507,
+      "sha256": "6c48c1cacf8fa9b7afcb61f8b541782a6a5d0b48a4d32ae2868f1e2fe637e489",
+      "git_blob": "71d2564a7f6dd67dea58bdc981b3ad1658bee539"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/ServerLevel.java.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30cdaf00ed7bc897b27e66024ae37422106f68c2",
+      "size_bytes": 16786,
+      "sha256": "d9dc7428b5467f35b42e9f972b3eb9079312e660755b77b6be1f880ed88e6249",
+      "git_blob": "30cdaf00ed7bc897b27e66024ae37422106f68c2"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/EventHooks.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0202f84b30303c24e14d41eeebb5f0161c31552",
+      "size_bytes": 59299,
+      "sha256": "83f577d8c146b0bb80e359054cc490829b3664ffbaf3b61a2cb141c6d2cc61ff",
+      "git_blob": "c0202f84b30303c24e14d41eeebb5f0161c31552"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/current-NpcAegisEscrow.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "size_bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/current-NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d",
+      "size_bytes": 8327,
+      "sha256": "88809bd9c6af958c5d43cc3022f10026097e00e9351c344ab41fb555d3290ab4",
+      "git_blob": "2a3fce0b26951a6bbd0072a1179729a4e8ecfd7d"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/api/NativeCoreCollectionObservation-before.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23bb3e48335c8dac49041152843f898a2d3f0cbb",
+      "size_bytes": 21464,
+      "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+      "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/peers/native-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c4a547d501e0f3564bd44a2f710a917fcae8da9",
+      "size_bytes": 8576,
+      "sha256": "53e9ae39abe9f329f66374353c21c3ed14840f4deda5e48f3c4e4cf9336284f3",
+      "git_blob": "6c4a547d501e0f3564bd44a2f710a917fcae8da9"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/peers/native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aadded46ad45f0e29d3bde0dee1b89fefe2a20ef",
+      "size_bytes": 1931,
+      "sha256": "c74723ebb1187282b58049023f926b5a23d4851815ac20e5b3b01f3af5613a1b",
+      "git_blob": "aadded46ad45f0e29d3bde0dee1b89fefe2a20ef"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/peers/native-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa6a3942389dac80981aa9faf7c517a60d0ecbdc",
+      "size_bytes": 8169,
+      "sha256": "617e3f015a40415ab2b4aba3f7867c86a4db439beac9524463aaa5b52483e076",
+      "git_blob": "aa6a3942389dac80981aa9faf7c517a60d0ecbdc"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/peers/ci-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "947cc9c98f6d0e18ef617dc3320b08449902fe18",
+      "size_bytes": 8840,
+      "sha256": "72c3e2e3b2334f7e80603469b25296ccc738596416780eb9c181d75a2360e402",
+      "git_blob": "947cc9c98f6d0e18ef617dc3320b08449902fe18"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/peers/ci-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb965805fc603736ab55a5666d42f43019998599",
+      "size_bytes": 8081,
+      "sha256": "32dfe165cbad7eb5179435141d2831e84003545671ae732b40f5fb5a6a34c3b4",
+      "git_blob": "bb965805fc603736ab55a5666d42f43019998599"
+    },
+    {
+      "path": "docs/evidence/phase6-windows-core-drop-lifecycle/peers/ci-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0e2a22c7c591fcdae899938f665026853e7f519",
+      "size_bytes": 6418,
+      "sha256": "b2a1950cf676ec4d4b61e196abc80490d6b7fbdb9681df110c6fc6def6d3c199",
+      "git_blob": "c0e2a22c7c591fcdae899938f665026853e7f519"
+    }
+  ]
+}

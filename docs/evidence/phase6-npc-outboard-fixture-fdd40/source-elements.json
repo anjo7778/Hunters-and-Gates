@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "one_file_fixture_outboard_candidate_source_map",
+  "base_commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "elements": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+      "bytes": 85947,
+      "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+      "base_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+    }
+  ],
+  "source_changes": 1,
+  "production_changes": 0,
+  "fixture_behavior_scope": "Filter the existing supporting-player candidate pairs inside npcMeleeApproach; all original movement, authority, pickup, combat and custody operations remain unchanged.",
+  "ready_for_native_validation": false
+}

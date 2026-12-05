@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "default_io_archive_mismatch_fixed_original_binding",
+  "source_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "source_tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "source_branch": "diagnostic/phase6-pinned-io-default-source-20261205",
+  "source_workflow": ".github/workflows/phase6-pinned-io-default-source.yml",
+  "run_id": 47463325956,
+  "job_id": 145493935241,
+  "job_name": "inspect-pinned-io-sources",
+  "attempt": 1,
+  "event": "push",
+  "run_conclusion": "failure",
+  "job_conclusion": "failure",
+  "terminal": "50bb45eafef5b500992740b6d356e570a5753bae",
+  "original_log": {
+    "size_bytes": 152501,
+    "sha256": "8a185614ab21140af16a7af6042421a20c23df91ece80293b43cd912f93a020b",
+    "git_blob": "463f6742448572c3de8e3fab3b3bedc236e4388f"
+  },
+  "log_custody": "7265e410d23bfdd9f81b9e76dc465708a903b018",
+  "exact_inspection": {
+    "size_bytes": 18129,
+    "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631",
+    "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775"
+  },
+  "exact_process_log": {
+    "size_bytes": 4708,
+    "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+    "git_blob": "0d428877478ba16d2387201fe422fc9875f24017"
+  },
+  "recovery": "7d66b2eb476e2ec7cef298165c536794d4c88850",
+  "materialization_return_code": 0,
+  "required_historical_archive": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "retained_actual_inner_archive": {
+    "bytes": 9400903,
+    "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897",
+    "retained_path": "inputs/sourcesWithNeoForge.zip",
+    "verified_against_historical_pin": false
+  },
+  "artifact_metadata": {
+    "artifacts": [
+      {
+        "id": 15908906435,
+        "name": "phase6-pinned-io-source-47463325956",
+        "size_in_bytes": 8193620,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15908906435",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15908906435/zip",
+        "expired": false,
+        "created_at": "2026-12-05T02:07:37Z",
+        "expires_at": "2027-03-05T01:45:02Z",
+        "updated_at": "2026-12-05T02:07:37Z",
+        "digest": "sha256:3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846",
+        "workflow_run": {
+          "id": 47463325956,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "diagnostic/phase6-pinned-io-default-source-20261205",
+          "head_sha": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+        }
+      }
+    ]
+  },
+  "original_artifact_budget": {
+    "owner": "/root",
+    "maximum": 1,
+    "requests": 0,
+    "state": "unconsumed"
+  },
+  "scope": "Metadata and exact saved receipt binding only. Actual retained archive bytes not acquired by root; historical archive mismatch remains unaccepted and unexplained. No inferred timestamps or unpinned historical members."
+}

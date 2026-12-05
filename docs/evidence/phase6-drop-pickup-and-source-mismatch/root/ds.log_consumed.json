@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "original_log_budget_consumed_before_endpoint",
+  "owner": "/root",
+  "run_id": 47463325956,
+  "job_id": 145493935241,
+  "attempt": 1,
+  "intent": "52fc6bec45fd068bdcaf88004da03f6a0bd4be06",
+  "terminal_metadata": "50bb45eafef5b500992740b6d356e570a5753bae",
+  "requests": 1,
+  "maximum": 1,
+  "no_retry": true,
+  "state": "consumed_before_endpoint"
+}

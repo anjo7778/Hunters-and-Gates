@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "static_fixture_only_outboard_candidate_source_proof",
+  "status": "passed",
+  "source_parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "baseline": {
+    "size_bytes": 85612,
+    "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+    "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+  },
+  "candidate": {
+    "size_bytes": 85947,
+    "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+  },
+  "indexed_spans": 3,
+  "unified_hunks": 3,
+  "whole_source_forward_reverse": true,
+  "only_changed_method": "npcMeleeApproach",
+  "all_other_source_byte_exact": true,
+  "entire_changed_method_reverses_exactly": true,
+  "original_player_room_check_before_filter": true,
+  "original_collision_check_and_nearest_ranking_after_filter": true,
+  "authored_geometry": {
+    "scope": "Algebra on original literal offset sets at candidate construction, before actual world room/collision/line-of-sight rejection. This is not native simulation or observed later body/drop geometry.",
+    "npc_offsets": [
+      [
+        2.2,
+        0,
+        0
+      ],
+      [
+        -2.2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2.2
+      ],
+      [
+        0,
+        0,
+        -2.2
+      ],
+      [
+        1.55,
+        0,
+        1.55
+      ],
+      [
+        -1.55,
+        0,
+        1.55
+      ],
+      [
+        1.55,
+        0,
+        -1.55
+      ],
+      [
+        -1.55,
+        0,
+        -1.55
+      ]
+    ],
+    "player_offsets": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        0.71,
+        0,
+        0.71
+      ],
+      [
+        -0.71,
+        0,
+        0.71
+      ],
+      [
+        0.71,
+        0,
+        -0.71
+      ],
+      [
+        -0.71,
+        0,
+        -0.71
+      ]
+    ],
+    "heights": [
+      0,
+      0.75,
+      1.5
+    ],
+    "potential_pairs": 192,
+    "retained_by_outboard_relation": 72,
+    "rejected_by_outboard_relation": 120,
+    "minimum_authored_npc_horizontal_distance": 2.1920310216782974,
+    "minimum_retained_authored_player_horizontal_distance": 2.9841246622753546,
+    "maximum_retained_authored_player_horizontal_distance": 3.2,
+    "new_counter": "player_not_outboard counts only original in-room player candidates rejected by this new relation"
+  },
+  "preserved": [
+    "Original authored coordinates and candidate enumeration bounds",
+    "Original lair/room, NPC three-block reach, NPC collision and eye-ray checks",
+    "Original player-room and player collision predicates",
+    "Original nearest-prior-player ordering among remaining candidates",
+    "Every original movement/teleport/input invocation outside candidate construction",
+    "Original native boss/altar/helper combat, target clearing and all delay/live-target/authority/custody gates",
+    "Original actor/drop/item/funds identity, phase0 bounds and terminal cleanup",
+    "Current passive b212 drop witness and all other files remain separate unchanged source"
+  ],
+  "limitations": [
+    "Outboard describes the candidate pair relative to the then-read boss position. It is not an independently pinned native pickup-envelope exclusion.",
+    "No actual NPC/boss/participant position after movement, death or drop physics is forced or guaranteed by this predicate.",
+    "Native live-target combat and ordinary collection must still satisfy the existing finite validation; this source proof grants no efficacy or pass.",
+    "No native/JVM/runtime/original endpoint/ref operation occurred."
+  ]
+}

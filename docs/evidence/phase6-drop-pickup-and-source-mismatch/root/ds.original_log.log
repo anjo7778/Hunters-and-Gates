@@ -1,0 +1,782 @@
+﻿2026-12-05T02:04:27.9696180Z Current runner version: '2.338.2'
+2026-12-05T02:04:27.9722914Z ##[group]Runner Image Provisioner
+2026-12-05T02:04:27.9724307Z Hosted Compute Agent
+2026-12-05T02:04:27.9724973Z Version: 20261111.635
+2026-12-05T02:04:27.9725675Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T02:04:27.9726449Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T02:04:27.9727168Z Worker ID: {32ebba72-4471-430f-b65a-31d55a4dcda7}
+2026-12-05T02:04:27.9727994Z Region: northcentralus
+2026-12-05T02:04:27.9728602Z Cloud: Azure
+2026-12-05T02:04:27.9729161Z ##[endgroup]
+2026-12-05T02:04:27.9730721Z ##[group]Operating System
+2026-12-05T02:04:27.9731371Z Ubuntu
+2026-12-05T02:04:27.9732092Z 26.04.1
+2026-12-05T02:04:27.9732636Z LTS
+2026-12-05T02:04:27.9733156Z ##[endgroup]
+2026-12-05T02:04:27.9734098Z ##[group]Runner Image
+2026-12-05T02:04:27.9734845Z Image: ubuntu-26.04
+2026-12-05T02:04:27.9735514Z Version: 20261129.15.1
+2026-12-05T02:04:27.9736838Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T02:04:27.9738441Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T02:04:27.9739500Z ##[endgroup]
+2026-12-05T02:04:27.9740705Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T02:04:27.9742598Z Contents: read
+2026-12-05T02:04:27.9743295Z Metadata: read
+2026-12-05T02:04:27.9744305Z ##[endgroup]
+2026-12-05T02:04:27.9746561Z Secret source: Actions
+2026-12-05T02:04:27.9747691Z Cache mode: write
+2026-12-05T02:04:27.9748633Z Prepare workflow directory
+2026-12-05T02:04:28.0142219Z Prepare all required actions
+2026-12-05T02:04:28.0213968Z Getting action download info
+2026-12-05T02:04:28.2739254Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-05T02:04:28.3533718Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-05T02:04:28.4075944Z Download action repository 'actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-05T02:04:28.8048084Z Download action repository 'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-05T02:04:28.9818089Z Complete job name: inspect-pinned-io-sources
+2026-12-05T02:04:29.0686120Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-05T02:04:29.0687315Z with:
+2026-12-05T02:04:29.0688018Z   ref: d285f20293a1d60d08a8604749ab5467f4c59d6c
+2026-12-05T02:04:29.0688787Z   path: tested-source
+2026-12-05T02:04:29.0689428Z   persist-credentials: false
+2026-12-05T02:04:29.0690077Z   fetch-depth: 1
+2026-12-05T02:04:29.0690766Z   repository: anjo7778/Hunters-and-Gates
+2026-12-05T02:04:29.0695315Z   token: ***
+2026-12-05T02:04:29.0695894Z   ssh-strict: true
+2026-12-05T02:04:29.0696554Z   ssh-user: git
+2026-12-05T02:04:29.0697125Z   clean: true
+2026-12-05T02:04:29.0697736Z   sparse-checkout-cone-mode: true
+2026-12-05T02:04:29.0698464Z   fetch-tags: false
+2026-12-05T02:04:29.0699042Z   show-progress: true
+2026-12-05T02:04:29.0699612Z   lfs: false
+2026-12-05T02:04:29.0700226Z   submodules: false
+2026-12-05T02:04:29.0700853Z   set-safe-directory: true
+2026-12-05T02:04:29.0701527Z   allow-unsafe-pr-checkout: false
+2026-12-05T02:04:29.0702436Z env:
+2026-12-05T02:04:29.0703173Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:04:29.0760065Z   IO_SOURCE_INSPECTION_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_tree":"86a2c743b6e956c8dd612bd84610eecc2d14b7ae","source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],"helper_branch":"diagnostic/phase6-pinned-io-default-source-20261205","helper_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_pins":[{"path":"addon/build.gradle","git_blob":"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3","bytes":71260},{"path":"addon/gradle.properties","git_blob":"6976dfa0395136bdf427d82218bd52f2bd5a7397","bytes":252},{"path":"addon/settings.gradle","git_blob":"76ec4f65d627eb1c8282dca33231c1dd2af9da59","bytes":270},{"path":"addon/gradlew","git_blob":"23d15a9367071145e9c79bb4ddf879d1fbe78b5d","bytes":8733},{"path":"addon/gradle/wrapper/gradle-wrapper.jar","git_blob":"f8e1ee3125fe0768e9a76ee977ac089eb657005e","bytes":45633},{"path":"addon/gradle/wrapper/gradle-wrapper.properties","git_blob":"50bfc3320d6fd57d60c5c7a7211428b783d55daa","bytes":339},{"path":"docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json","git_blob":"9802633f7589a5c25e6c204ed46d1a2194202cfb","bytes":7081},{"path":"docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json","git_blob":"e90933e8833bc5b1191e1786934cdda454f6e608","bytes":3077}],"archive":{"filename":"sourcesWithNeoForge.zip","historical_cache_filename":"sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip","bytes":9400903,"sha256":"cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"},"historical_archive_inventory":"9802633f7589a5c25e6c204ed46d1a2194202cfb","historical_io_member_manifest":"e90933e8833bc5b1191e1786934cdda454f6e608","no_retained_copy_review":"0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f","materialization":{"kind":"isolated_dependency_source_pipeline","minecraft":"1.21.1","neoforge":"21.1.259","moddev_plugin":"2.0.149","gradle":"9.2.1","gradle_distribution_sha256":"72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f","java_major":21,"project_files":[{"path":"settings.gradle","text":"pluginManagement {\n    repositories {\n        gradlePluginPortal()\n        maven { url = 'https://maven.neoforged.net/releases' }\n    }\n}\nrootProject.name = 'phase6-pinned-io-source-inspection'\n","size_bytes":194,"sha256":"9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b","git_blob":"462dfae26c42a50acbad2ae985f652f191a85c15"},{"path":"build.gradle","text":"plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.149'\n}\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\nneoForge {\n    enable {\n        version = '21.1.259'\n        disableRecompilation = false\n    }\n}\n","size_bytes":240,"sha256":"af039690bcae836e3899d8b691037a8e6fa65e5fa375b4291d0e1515337d1d57","git_blob":"d8fa2f2689fd059706fe79143d664990a981097a"},{"path":"gradle.properties","text":"org.gradle.jvmargs=-Xmx3G\norg.gradle.daemon=false\norg.gradle.parallel=false\norg.gradle.caching=false\n","size_bytes":101,"sha256":"fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a","git_blob":"4c1714ad568d80cbaa8491b686d20647e3039a2a"}],"copy_wrapper":[{"source":"addon/gradlew","target":"gradlew"},{"source":"addon/gradle/wrapper/gradle-wrapper.jar","target":"gradle/wrapper/gradle-wrapper.jar"},{"source":"addon/gradle/wrapper/gradle-wrapper.properties","target":"gradle/wrapper/gradle-wrapper.properties"}],"command":["bash","gradlew","--no-daemon","--max-workers=2","--console=plain",":createMinecraftArtifacts"],"result":"build/moddev/artifacts/neoforge-21.1.259-sources.jar","scope":"Only dependency transformation/decompilation and materialization. No addon compilation, application/GameTest/native game run, acceptance verifier, javap or original artifact/log request."},"members":[{"member":"net/minecraft/world/level/chunk/storage/IOWorker.java","expected":{"bytes":11438,"sha256":"a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"},"required_methods":["isOldChunkAround","createOldDataForRegion"],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/ChunkStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFileStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFile.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/Util.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorMailbox.java","expected":{"bytes":4670,"sha256":"33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorHandle.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/StrictQueue.java","expected":{"bytes":2945,"sha256":"a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/WorldGenRegion.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/levelgen/blending/Blender.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/status/ChunkStatusTasks.java","expected":{"bytes":11504,"sha256":"60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/ChunkMap.java","expected":{"bytes":60373,"sha256":"8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/EntityStorage.java","expected":{"bytes":6510,"sha256":"bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/entity/PersistentEntitySectionManager.java","expected":{"bytes":20144,"sha256":"12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java","expected":{"bytes":1991,"sha256":"9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/server/network/ServerGamePacketListenerImpl.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/entity/Entity.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/level/Level.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/level/ServerChunkCache.java","expected":{"bytes":22621,"sha256":"02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/MinecraftServer.java","expected":{"bytes":83629,"sha256":"b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."}],"limits":{"archive_bytes":16777216,"central_entries":32768,"member_bytes":2097152,"expanded_bytes":268435456,"selected_source_bytes":2097152,"portable_total_bytes":4194304,"receipt_bytes":262144,"manifest_bytes":8388608,"materialization_seconds":1200,"materialization_log_bytes":4194304,"shutdown_seconds":10,"source_path_chars":512},"host":"ubuntu","scope":"Read-only primary text-source recovery. Exact historical archive and known member hashes must match; mismatch is inspection failure, never a substitute primary input or runtime qualification.","additional_actual_stack_scope":"Five fixed current-watchdog members share this same pinned archive; no second acquisition and no cap change."}
+2026-12-05T02:04:29.0820550Z ##[endgroup]
+2026-12-05T02:04:29.2914184Z Syncing repository: anjo7778/Hunters-and-Gates
+2026-12-05T02:04:29.2917115Z ##[group]Getting Git version info
+2026-12-05T02:04:29.2918673Z Working directory is '/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source'
+2026-12-05T02:04:29.2920896Z [command]/usr/bin/git version
+2026-12-05T02:04:29.2921900Z git version 2.56.1
+2026-12-05T02:04:29.2931452Z ##[endgroup]
+2026-12-05T02:04:29.2946296Z Temporarily overriding HOME='/home/runner/work/_temp/f9eeadf9-ae61-4ef0-a8c8-37de507efb06' before making global git config changes
+2026-12-05T02:04:29.2949075Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T02:04:29.2951973Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source
+2026-12-05T02:04:29.3014667Z ##[group]Determining repository object format
+2026-12-05T02:04:29.3017171Z ##[endgroup]
+2026-12-05T02:04:29.3018658Z ##[group]Initializing the repository
+2026-12-05T02:04:29.3021924Z [command]/usr/bin/git init /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source
+2026-12-05T02:04:29.3100491Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T02:04:29.3102388Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T02:04:29.3104841Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T02:04:29.3106361Z hint: call:
+2026-12-05T02:04:29.3107353Z hint:
+2026-12-05T02:04:29.3108915Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T02:04:29.3110204Z hint:
+2026-12-05T02:04:29.3111459Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T02:04:29.3113195Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T02:04:29.3115059Z hint:
+2026-12-05T02:04:29.3116070Z hint: 	git branch -m <name>
+2026-12-05T02:04:29.3117035Z hint:
+2026-12-05T02:04:29.3118364Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T02:04:29.3120575Z Initialized empty Git repository in /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/
+2026-12-05T02:04:29.3126142Z [command]/usr/bin/git remote add origin https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T02:04:29.3175425Z ##[endgroup]
+2026-12-05T02:04:29.3177006Z ##[group]Disabling automatic garbage collection
+2026-12-05T02:04:29.3179148Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T02:04:29.3215035Z ##[endgroup]
+2026-12-05T02:04:29.3216546Z ##[group]Setting up auth
+2026-12-05T02:04:29.3218010Z Removing SSH command configuration
+2026-12-05T02:04:29.3221145Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T02:04:29.3265611Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T02:04:29.3716142Z Removing HTTP extra header
+2026-12-05T02:04:29.3724815Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T02:04:29.3773073Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T02:04:29.4090383Z Removing includeIf entries pointing to credentials config files
+2026-12-05T02:04:29.4097123Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T02:04:29.4134344Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T02:04:29.4437468Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T02:04:29.4481566Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path /home/runner/work/_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:29.4517831Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:29.4555769Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/tested-source/.git.path /github/runner_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:29.4669273Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/tested-source/.git/worktrees/*.path /github/runner_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:29.4673293Z ##[endgroup]
+2026-12-05T02:04:29.4674691Z ##[group]Fetching the repository
+2026-12-05T02:04:29.4677191Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin d285f20293a1d60d08a8604749ab5467f4c59d6c
+2026-12-05T02:04:34.9188974Z From https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T02:04:34.9191079Z  * branch            d285f20293a1d60d08a8604749ab5467f4c59d6c -> FETCH_HEAD
+2026-12-05T02:04:34.9202840Z [command]/usr/bin/git rev-parse --verify --quiet d285f20293a1d60d08a8604749ab5467f4c59d6c^{object}
+2026-12-05T02:04:34.9229460Z d285f20293a1d60d08a8604749ab5467f4c59d6c
+2026-12-05T02:04:34.9235975Z ##[endgroup]
+2026-12-05T02:04:34.9237742Z ##[group]Determining the checkout info
+2026-12-05T02:04:34.9239590Z ##[endgroup]
+2026-12-05T02:04:34.9241487Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T02:04:34.9294685Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T02:04:34.9330008Z ##[group]Checking out the ref
+2026-12-05T02:04:34.9331859Z [command]/usr/bin/git checkout --progress --force d285f20293a1d60d08a8604749ab5467f4c59d6c
+2026-12-05T02:04:35.9597436Z Updating files:  83% (6259/7504)
+2026-12-05T02:04:35.9687883Z Updating files:  84% (6304/7504)
+2026-12-05T02:04:35.9733838Z Updating files:  85% (6379/7504)
+2026-12-05T02:04:35.9781156Z Updating files:  86% (6454/7504)
+2026-12-05T02:04:35.9929996Z Updating files:  87% (6529/7504)
+2026-12-05T02:04:35.9968813Z Updating files:  88% (6604/7504)
+2026-12-05T02:04:35.9996747Z Updating files:  89% (6679/7504)
+2026-12-05T02:04:36.0025475Z Updating files:  90% (6754/7504)
+2026-12-05T02:04:36.0052679Z Updating files:  91% (6829/7504)
+2026-12-05T02:04:36.0079032Z Updating files:  92% (6904/7504)
+2026-12-05T02:04:36.0105814Z Updating files:  93% (6979/7504)
+2026-12-05T02:04:36.0132962Z Updating files:  94% (7054/7504)
+2026-12-05T02:04:36.0161969Z Updating files:  95% (7129/7504)
+2026-12-05T02:04:36.0217878Z Updating files:  96% (7204/7504)
+2026-12-05T02:04:36.0284949Z Updating files:  97% (7279/7504)
+2026-12-05T02:04:36.0356683Z Updating files:  98% (7354/7504)
+2026-12-05T02:04:36.0416117Z Updating files:  99% (7429/7504)
+2026-12-05T02:04:36.0417113Z Updating files: 100% (7504/7504)
+2026-12-05T02:04:36.0417685Z Updating files: 100% (7504/7504), done.
+2026-12-05T02:04:36.0498661Z Note: switching to 'd285f20293a1d60d08a8604749ab5467f4c59d6c'.
+2026-12-05T02:04:36.0499208Z 
+2026-12-05T02:04:36.0499569Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T02:04:36.0500202Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T02:04:36.0500741Z state without impacting any branches by switching back to a branch.
+2026-12-05T02:04:36.0501039Z 
+2026-12-05T02:04:36.0501266Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T02:04:36.0501802Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T02:04:36.0502091Z 
+2026-12-05T02:04:36.0502233Z   git switch -c <new-branch-name>
+2026-12-05T02:04:36.0502438Z 
+2026-12-05T02:04:36.0502569Z Or undo this operation with:
+2026-12-05T02:04:36.0502762Z 
+2026-12-05T02:04:36.0502880Z   git switch -
+2026-12-05T02:04:36.0503054Z 
+2026-12-05T02:04:36.0503550Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T02:04:36.0503964Z 
+2026-12-05T02:04:36.0504354Z HEAD is now at d285f20 Merge 0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-05T02:04:36.0575858Z ##[endgroup]
+2026-12-05T02:04:36.0629256Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T02:04:36.0657891Z d285f20293a1d60d08a8604749ab5467f4c59d6c
+2026-12-05T02:04:36.0668364Z ##[group]Removing auth
+2026-12-05T02:04:36.0668964Z Removing SSH command configuration
+2026-12-05T02:04:36.0673948Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T02:04:36.0709426Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T02:04:36.1014427Z Removing HTTP extra header
+2026-12-05T02:04:36.1020708Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T02:04:36.1058195Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T02:04:36.1370979Z Removing includeIf entries pointing to credentials config files
+2026-12-05T02:04:36.1375020Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T02:04:36.1402808Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path
+2026-12-05T02:04:36.1404443Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path
+2026-12-05T02:04:36.1405513Z includeif.gitdir:/github/workspace/tested-source/.git.path
+2026-12-05T02:04:36.1406513Z includeif.gitdir:/github/workspace/tested-source/.git/worktrees/*.path
+2026-12-05T02:04:36.1415157Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path
+2026-12-05T02:04:36.1442342Z /home/runner/work/_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:36.1452719Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path /home/runner/work/_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:36.1490301Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path
+2026-12-05T02:04:36.1514241Z /home/runner/work/_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:36.1522275Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:36.1559558Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/tested-source/.git.path
+2026-12-05T02:04:36.1586040Z /github/runner_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:36.1596191Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/tested-source/.git.path /github/runner_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:36.1632962Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/tested-source/.git/worktrees/*.path
+2026-12-05T02:04:36.1657257Z /github/runner_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:36.1666634Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/tested-source/.git/worktrees/*.path /github/runner_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config
+2026-12-05T02:04:36.1702697Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T02:04:36.2006770Z Removing credentials config '/home/runner/work/_temp/git-credentials-c3c9165a-798e-40fd-b390-04d759e9e04b.config'
+2026-12-05T02:04:36.2014764Z ##[endgroup]
+2026-12-05T02:04:36.2278941Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+2026-12-05T02:04:36.2279438Z with:
+2026-12-05T02:04:36.2279697Z   python-version: 3.12
+2026-12-05T02:04:36.2279978Z   check-latest: false
+2026-12-05T02:04:36.2282880Z   token: ***
+2026-12-05T02:04:36.2283157Z   update-environment: true
+2026-12-05T02:04:36.2283648Z   allow-prereleases: false
+2026-12-05T02:04:36.2283937Z   freethreaded: false
+2026-12-05T02:04:36.2284196Z env:
+2026-12-05T02:04:36.2284450Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:04:36.2315627Z   IO_SOURCE_INSPECTION_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_tree":"86a2c743b6e956c8dd612bd84610eecc2d14b7ae","source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],"helper_branch":"diagnostic/phase6-pinned-io-default-source-20261205","helper_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_pins":[{"path":"addon/build.gradle","git_blob":"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3","bytes":71260},{"path":"addon/gradle.properties","git_blob":"6976dfa0395136bdf427d82218bd52f2bd5a7397","bytes":252},{"path":"addon/settings.gradle","git_blob":"76ec4f65d627eb1c8282dca33231c1dd2af9da59","bytes":270},{"path":"addon/gradlew","git_blob":"23d15a9367071145e9c79bb4ddf879d1fbe78b5d","bytes":8733},{"path":"addon/gradle/wrapper/gradle-wrapper.jar","git_blob":"f8e1ee3125fe0768e9a76ee977ac089eb657005e","bytes":45633},{"path":"addon/gradle/wrapper/gradle-wrapper.properties","git_blob":"50bfc3320d6fd57d60c5c7a7211428b783d55daa","bytes":339},{"path":"docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json","git_blob":"9802633f7589a5c25e6c204ed46d1a2194202cfb","bytes":7081},{"path":"docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json","git_blob":"e90933e8833bc5b1191e1786934cdda454f6e608","bytes":3077}],"archive":{"filename":"sourcesWithNeoForge.zip","historical_cache_filename":"sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip","bytes":9400903,"sha256":"cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"},"historical_archive_inventory":"9802633f7589a5c25e6c204ed46d1a2194202cfb","historical_io_member_manifest":"e90933e8833bc5b1191e1786934cdda454f6e608","no_retained_copy_review":"0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f","materialization":{"kind":"isolated_dependency_source_pipeline","minecraft":"1.21.1","neoforge":"21.1.259","moddev_plugin":"2.0.149","gradle":"9.2.1","gradle_distribution_sha256":"72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f","java_major":21,"project_files":[{"path":"settings.gradle","text":"pluginManagement {\n    repositories {\n        gradlePluginPortal()\n        maven { url = 'https://maven.neoforged.net/releases' }\n    }\n}\nrootProject.name = 'phase6-pinned-io-source-inspection'\n","size_bytes":194,"sha256":"9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b","git_blob":"462dfae26c42a50acbad2ae985f652f191a85c15"},{"path":"build.gradle","text":"plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.149'\n}\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\nneoForge {\n    enable {\n        version = '21.1.259'\n        disableRecompilation = false\n    }\n}\n","size_bytes":240,"sha256":"af039690bcae836e3899d8b691037a8e6fa65e5fa375b4291d0e1515337d1d57","git_blob":"d8fa2f2689fd059706fe79143d664990a981097a"},{"path":"gradle.properties","text":"org.gradle.jvmargs=-Xmx3G\norg.gradle.daemon=false\norg.gradle.parallel=false\norg.gradle.caching=false\n","size_bytes":101,"sha256":"fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a","git_blob":"4c1714ad568d80cbaa8491b686d20647e3039a2a"}],"copy_wrapper":[{"source":"addon/gradlew","target":"gradlew"},{"source":"addon/gradle/wrapper/gradle-wrapper.jar","target":"gradle/wrapper/gradle-wrapper.jar"},{"source":"addon/gradle/wrapper/gradle-wrapper.properties","target":"gradle/wrapper/gradle-wrapper.properties"}],"command":["bash","gradlew","--no-daemon","--max-workers=2","--console=plain",":createMinecraftArtifacts"],"result":"build/moddev/artifacts/neoforge-21.1.259-sources.jar","scope":"Only dependency transformation/decompilation and materialization. No addon compilation, application/GameTest/native game run, acceptance verifier, javap or original artifact/log request."},"members":[{"member":"net/minecraft/world/level/chunk/storage/IOWorker.java","expected":{"bytes":11438,"sha256":"a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"},"required_methods":["isOldChunkAround","createOldDataForRegion"],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/ChunkStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFileStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFile.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/Util.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorMailbox.java","expected":{"bytes":4670,"sha256":"33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorHandle.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/StrictQueue.java","expected":{"bytes":2945,"sha256":"a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/WorldGenRegion.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/levelgen/blending/Blender.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/status/ChunkStatusTasks.java","expected":{"bytes":11504,"sha256":"60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/ChunkMap.java","expected":{"bytes":60373,"sha256":"8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/EntityStorage.java","expected":{"bytes":6510,"sha256":"bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/entity/PersistentEntitySectionManager.java","expected":{"bytes":20144,"sha256":"12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java","expected":{"bytes":1991,"sha256":"9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/server/network/ServerGamePacketListenerImpl.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/entity/Entity.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/level/Level.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/level/ServerChunkCache.java","expected":{"bytes":22621,"sha256":"02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/MinecraftServer.java","expected":{"bytes":83629,"sha256":"b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."}],"limits":{"archive_bytes":16777216,"central_entries":32768,"member_bytes":2097152,"expanded_bytes":268435456,"selected_source_bytes":2097152,"portable_total_bytes":4194304,"receipt_bytes":262144,"manifest_bytes":8388608,"materialization_seconds":1200,"materialization_log_bytes":4194304,"shutdown_seconds":10,"source_path_chars":512},"host":"ubuntu","scope":"Read-only primary text-source recovery. Exact historical archive and known member hashes must match; mismatch is inspection failure, never a substitute primary input or runtime qualification.","additional_actual_stack_scope":"Five fixed current-watchdog members share this same pinned archive; no second acquisition and no cap change."}
+2026-12-05T02:04:36.2346589Z ##[endgroup]
+2026-12-05T02:04:36.3677182Z ##[group]Installed versions
+2026-12-05T02:04:36.3775198Z Successfully set up CPython (3.12.16)
+2026-12-05T02:04:36.3776110Z ##[endgroup]
+2026-12-05T02:04:36.4039667Z ##[group]Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+2026-12-05T02:04:36.4040414Z with:
+2026-12-05T02:04:36.4040802Z   distribution: temurin
+2026-12-05T02:04:36.4041230Z   java-version: 21
+2026-12-05T02:04:36.4041632Z   java-package: jdk
+2026-12-05T02:04:36.4042049Z   check-latest: false
+2026-12-05T02:04:36.4042456Z   set-default: true
+2026-12-05T02:04:36.4042862Z   verify-signature: false
+2026-12-05T02:04:36.4043297Z   server-id: github
+2026-12-05T02:04:36.4044160Z   server-username: GITHUB_ACTOR
+2026-12-05T02:04:36.4044644Z   server-password: GITHUB_TOKEN
+2026-12-05T02:04:36.4045111Z   overwrite-settings: true
+2026-12-05T02:04:36.4045553Z   job-status: success
+2026-12-05T02:04:36.4050931Z   token: ***
+2026-12-05T02:04:36.4051372Z   show-download-progress: false
+2026-12-05T02:04:36.4051841Z env:
+2026-12-05T02:04:36.4052230Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:04:36.4089104Z   IO_SOURCE_INSPECTION_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_tree":"86a2c743b6e956c8dd612bd84610eecc2d14b7ae","source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],"helper_branch":"diagnostic/phase6-pinned-io-default-source-20261205","helper_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_pins":[{"path":"addon/build.gradle","git_blob":"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3","bytes":71260},{"path":"addon/gradle.properties","git_blob":"6976dfa0395136bdf427d82218bd52f2bd5a7397","bytes":252},{"path":"addon/settings.gradle","git_blob":"76ec4f65d627eb1c8282dca33231c1dd2af9da59","bytes":270},{"path":"addon/gradlew","git_blob":"23d15a9367071145e9c79bb4ddf879d1fbe78b5d","bytes":8733},{"path":"addon/gradle/wrapper/gradle-wrapper.jar","git_blob":"f8e1ee3125fe0768e9a76ee977ac089eb657005e","bytes":45633},{"path":"addon/gradle/wrapper/gradle-wrapper.properties","git_blob":"50bfc3320d6fd57d60c5c7a7211428b783d55daa","bytes":339},{"path":"docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json","git_blob":"9802633f7589a5c25e6c204ed46d1a2194202cfb","bytes":7081},{"path":"docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json","git_blob":"e90933e8833bc5b1191e1786934cdda454f6e608","bytes":3077}],"archive":{"filename":"sourcesWithNeoForge.zip","historical_cache_filename":"sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip","bytes":9400903,"sha256":"cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"},"historical_archive_inventory":"9802633f7589a5c25e6c204ed46d1a2194202cfb","historical_io_member_manifest":"e90933e8833bc5b1191e1786934cdda454f6e608","no_retained_copy_review":"0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f","materialization":{"kind":"isolated_dependency_source_pipeline","minecraft":"1.21.1","neoforge":"21.1.259","moddev_plugin":"2.0.149","gradle":"9.2.1","gradle_distribution_sha256":"72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f","java_major":21,"project_files":[{"path":"settings.gradle","text":"pluginManagement {\n    repositories {\n        gradlePluginPortal()\n        maven { url = 'https://maven.neoforged.net/releases' }\n    }\n}\nrootProject.name = 'phase6-pinned-io-source-inspection'\n","size_bytes":194,"sha256":"9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b","git_blob":"462dfae26c42a50acbad2ae985f652f191a85c15"},{"path":"build.gradle","text":"plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.149'\n}\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\nneoForge {\n    enable {\n        version = '21.1.259'\n        disableRecompilation = false\n    }\n}\n","size_bytes":240,"sha256":"af039690bcae836e3899d8b691037a8e6fa65e5fa375b4291d0e1515337d1d57","git_blob":"d8fa2f2689fd059706fe79143d664990a981097a"},{"path":"gradle.properties","text":"org.gradle.jvmargs=-Xmx3G\norg.gradle.daemon=false\norg.gradle.parallel=false\norg.gradle.caching=false\n","size_bytes":101,"sha256":"fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a","git_blob":"4c1714ad568d80cbaa8491b686d20647e3039a2a"}],"copy_wrapper":[{"source":"addon/gradlew","target":"gradlew"},{"source":"addon/gradle/wrapper/gradle-wrapper.jar","target":"gradle/wrapper/gradle-wrapper.jar"},{"source":"addon/gradle/wrapper/gradle-wrapper.properties","target":"gradle/wrapper/gradle-wrapper.properties"}],"command":["bash","gradlew","--no-daemon","--max-workers=2","--console=plain",":createMinecraftArtifacts"],"result":"build/moddev/artifacts/neoforge-21.1.259-sources.jar","scope":"Only dependency transformation/decompilation and materialization. No addon compilation, application/GameTest/native game run, acceptance verifier, javap or original artifact/log request."},"members":[{"member":"net/minecraft/world/level/chunk/storage/IOWorker.java","expected":{"bytes":11438,"sha256":"a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"},"required_methods":["isOldChunkAround","createOldDataForRegion"],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/ChunkStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFileStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFile.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/Util.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorMailbox.java","expected":{"bytes":4670,"sha256":"33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorHandle.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/StrictQueue.java","expected":{"bytes":2945,"sha256":"a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/WorldGenRegion.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/levelgen/blending/Blender.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/status/ChunkStatusTasks.java","expected":{"bytes":11504,"sha256":"60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/ChunkMap.java","expected":{"bytes":60373,"sha256":"8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/EntityStorage.java","expected":{"bytes":6510,"sha256":"bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/entity/PersistentEntitySectionManager.java","expected":{"bytes":20144,"sha256":"12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java","expected":{"bytes":1991,"sha256":"9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/server/network/ServerGamePacketListenerImpl.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/entity/Entity.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/level/Level.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/level/ServerChunkCache.java","expected":{"bytes":22621,"sha256":"02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/MinecraftServer.java","expected":{"bytes":83629,"sha256":"b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."}],"limits":{"archive_bytes":16777216,"central_entries":32768,"member_bytes":2097152,"expanded_bytes":268435456,"selected_source_bytes":2097152,"portable_total_bytes":4194304,"receipt_bytes":262144,"manifest_bytes":8388608,"materialization_seconds":1200,"materialization_log_bytes":4194304,"shutdown_seconds":10,"source_path_chars":512},"host":"ubuntu","scope":"Read-only primary text-source recovery. Exact historical archive and known member hashes must match; mismatch is inspection failure, never a substitute primary input or runtime qualification.","additional_actual_stack_scope":"Five fixed current-watchdog members share this same pinned archive; no second acquisition and no cap change."}
+2026-12-05T02:04:36.4128141Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:04:36.4128691Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T02:04:36.4129178Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:04:36.4129617Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:04:36.4130032Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:04:36.4130461Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T02:04:36.4130833Z ##[endgroup]
+2026-12-05T02:04:36.5689025Z ##[group]Installed distributions
+2026-12-05T02:04:36.5921615Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-05T02:04:36.5922938Z Setting Java 21.0.13+2 as the default
+2026-12-05T02:04:36.5932380Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-05T02:04:36.6002753Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-05T02:04:36.6003247Z 
+2026-12-05T02:04:36.6003686Z Java configuration:
+2026-12-05T02:04:36.6004205Z   Distribution: temurin
+2026-12-05T02:04:36.6004707Z   Version: 21.0.13+2
+2026-12-05T02:04:36.6005417Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T02:04:36.6005943Z 
+2026-12-05T02:04:36.6006496Z ##[endgroup]
+2026-12-05T02:04:36.6029856Z Creating settings.xml with server-id: github
+2026-12-05T02:04:36.6030547Z Writing to /home/runner/.m2/settings.xml
+2026-12-05T02:04:36.6038541Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-05T02:04:36.6184733Z ##[group]Run """Fixed primary Java-source recovery from the exact historical NeoForge source archive.
+2026-12-05T02:04:36.6186614Z [36;1m"""Fixed primary Java-source recovery from the exact historical NeoForge source archive.[0m
+2026-12-05T02:04:36.6187353Z [36;1mNo application/GameTest/native execution, original log/artifact request or acceptance replay.[0m
+2026-12-05T02:04:36.6187881Z [36;1m"""[0m
+2026-12-05T02:04:36.6188318Z [36;1mimport base64, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, threading, time[0m
+2026-12-05T02:04:36.6189079Z [36;1mfrom pathlib import Path, PurePosixPath[0m
+2026-12-05T02:04:36.6189500Z [36;1mimport urllib.error, urllib.parse, urllib.request[0m
+2026-12-05T02:04:36.6189883Z [36;1mimport zipfile[0m
+2026-12-05T02:04:36.6190167Z [36;1m[0m
+2026-12-05T02:04:36.6190514Z [36;1mSPEC = json.loads(os.environ["IO_SOURCE_INSPECTION_SPEC_JSON"])[0m
+2026-12-05T02:04:36.6190957Z [36;1mROOT = Path("tested-source").resolve()[0m
+2026-12-05T02:04:36.6191404Z [36;1mOUT = Path("native-io-source-inspection").resolve()[0m
+2026-12-05T02:04:36.6191838Z [36;1mWORK = Path("pinned-io-source-project").resolve()[0m
+2026-12-05T02:04:36.6192227Z [36;1mREPO = "anjo7778/Hunters-and-Gates"[0m
+2026-12-05T02:04:36.6192621Z [36;1mAPI = "https://api.github.com/repos/" + REPO[0m
+2026-12-05T02:04:36.6192989Z [36;1mTOKEN = os.environ["GH_TOKEN"][0m
+2026-12-05T02:04:36.6193608Z [36;1mOUT.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T02:04:36.6193945Z [36;1m[0m
+2026-12-05T02:04:36.6194213Z [36;1mdef require(value, message):[0m
+2026-12-05T02:04:36.6194542Z [36;1m    if not value:[0m
+2026-12-05T02:04:36.6194844Z [36;1m        raise ValueError(message)[0m
+2026-12-05T02:04:36.6195159Z [36;1m[0m
+2026-12-05T02:04:36.6195404Z [36;1mdef identity(data):[0m
+2026-12-05T02:04:36.6195817Z [36;1m    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),[0m
+2026-12-05T02:04:36.6196441Z [36;1m            "git_blob": hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()}[0m
+2026-12-05T02:04:36.6196929Z [36;1m[0m
+2026-12-05T02:04:36.6197185Z [36;1mdef bounded(path, limit):[0m
+2026-12-05T02:04:36.6197646Z [36;1m    require(path.is_file() and not path.is_symlink(), "Missing or linked fixed input")[0m
+2026-12-05T02:04:36.6198141Z [36;1m    with path.open("rb") as stream:[0m
+2026-12-05T02:04:36.6198493Z [36;1m        data = stream.read(limit + 1)[0m
+2026-12-05T02:04:36.6198919Z [36;1m    require(len(data) <= limit, "Fixed input exceeds bound")[0m
+2026-12-05T02:04:36.6199324Z [36;1m    return data[0m
+2026-12-05T02:04:36.6199595Z [36;1m[0m
+2026-12-05T02:04:36.6199847Z [36;1mdef file_identity(path):[0m
+2026-12-05T02:04:36.6200162Z [36;1m    size = path.stat().st_size[0m
+2026-12-05T02:04:36.6200487Z [36;1m    digest = hashlib.sha256()[0m
+2026-12-05T02:04:36.6200897Z [36;1m    git = hashlib.sha1(b"blob " + str(size).encode("ascii") + b"\0")[0m
+2026-12-05T02:04:36.6201458Z [36;1m    seen = 0[0m
+2026-12-05T02:04:36.6201752Z [36;1m    with path.open("rb") as stream:[0m
+2026-12-05T02:04:36.6202103Z [36;1m        while chunk := stream.read(1 << 20):[0m
+2026-12-05T02:04:36.6202450Z [36;1m            seen += len(chunk)[0m
+2026-12-05T02:04:36.6202772Z [36;1m            digest.update(chunk)[0m
+2026-12-05T02:04:36.6203098Z [36;1m            git.update(chunk)[0m
+2026-12-05T02:04:36.6203687Z [36;1m    require(seen == size, "Input changed while hashing")[0m
+2026-12-05T02:04:36.6204225Z [36;1m    return {"bytes": size, "sha256": digest.hexdigest(), "git_blob": git.hexdigest()}[0m
+2026-12-05T02:04:36.6204703Z [36;1m[0m
+2026-12-05T02:04:36.6205043Z [36;1mclass NoRedirect(urllib.request.HTTPRedirectHandler):[0m
+2026-12-05T02:04:36.6205550Z [36;1m    def redirect_request(self, req, fp, code, msg, headers, newurl):[0m
+2026-12-05T02:04:36.6205981Z [36;1m        return None[0m
+2026-12-05T02:04:36.6206266Z [36;1m[0m
+2026-12-05T02:04:36.6206793Z [36;1mOPENER = urllib.request.build_opener(NoRedirect())[0m
+2026-12-05T02:04:36.6207159Z [36;1m[0m
+2026-12-05T02:04:36.6207428Z [36;1mdef api(path):[0m
+2026-12-05T02:04:36.6207802Z [36;1m    request = urllib.request.Request(API + path, headers={[0m
+2026-12-05T02:04:36.6208354Z [36;1m        "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",[0m
+2026-12-05T02:04:36.6209043Z [36;1m        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "phase6-read-only-class-inspection"})[0m
+2026-12-05T02:04:36.6209616Z [36;1m    with OPENER.open(request, timeout=60) as response:[0m
+2026-12-05T02:04:36.6210148Z [36;1m        raw = response.read((4 << 20) + 1)[0m
+2026-12-05T02:04:36.6210556Z [36;1m    require(len(raw) <= 4 << 20, "API response exceeds bound")[0m
+2026-12-05T02:04:36.6210962Z [36;1m    return json.loads(raw)[0m
+2026-12-05T02:04:36.6211259Z [36;1m[0m
+2026-12-05T02:04:36.6211501Z [36;1mdef git(*args):[0m
+2026-12-05T02:04:36.6211927Z [36;1m    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()[0m
+2026-12-05T02:04:36.6212374Z [36;1m[0m
+2026-12-05T02:04:36.6212623Z [36;1mdef safe_relative(name):[0m
+2026-12-05T02:04:36.6212950Z [36;1m    p = PurePosixPath(name)[0m
+2026-12-05T02:04:36.6213596Z [36;1m    require(isinstance(name, str) and name and not p.is_absolute()[0m
+2026-12-05T02:04:36.6214128Z [36;1m            and ".." not in p.parts and "\\" not in name and ":" not in name[0m
+2026-12-05T02:04:36.6214614Z [36;1m            and not any(ord(c) < 32 or ord(c) == 127 for c in name)[0m
+2026-12-05T02:04:36.6215132Z [36;1m            and p.as_posix() == name and len(name) <= SPEC["limits"]["source_path_chars"],[0m
+2026-12-05T02:04:36.6215608Z [36;1m            "Unsafe fixed relative path")[0m
+2026-12-05T02:04:36.6215946Z [36;1m    return p[0m
+2026-12-05T02:04:36.6216206Z [36;1m[0m
+2026-12-05T02:04:36.6216457Z [36;1mdef verify_source(report):[0m
+2026-12-05T02:04:36.6216848Z [36;1m    require(SPEC["ready"] is True and SPEC["repository"] == REPO[0m
+2026-12-05T02:04:36.6217309Z [36;1m            and os.environ["GITHUB_REPOSITORY"] == REPO[0m
+2026-12-05T02:04:36.6217725Z [36;1m            and os.environ["GITHUB_EVENT_NAME"] == "push"[0m
+2026-12-05T02:04:36.6218200Z [36;1m            and os.environ["GITHUB_REF"] == "refs/heads/" + SPEC["helper_branch"],[0m
+2026-12-05T02:04:36.6218685Z [36;1m            "Wrong fixed source or isolated invocation")[0m
+2026-12-05T02:04:36.6219222Z [36;1m    require(SPEC["helper_parent"] == SPEC["source_commit"], "Unexpected helper-parent contract")[0m
+2026-12-05T02:04:36.6219817Z [36;1m    require(len(SPEC["source_pins"]) == 8 and len(SPEC["members"]) == 20[0m
+2026-12-05T02:04:36.6220316Z [36;1m            and len(SPEC["materialization"]["project_files"]) == 3[0m
+2026-12-05T02:04:36.6220923Z [36;1m            and len(SPEC["materialization"]["copy_wrapper"]) == 3, "Fixed selector/project cardinality differs")[0m
+2026-12-05T02:04:36.6221514Z [36;1m    source = api("/git/commits/" + SPEC["source_commit"])[0m
+2026-12-05T02:04:36.6221963Z [36;1m    helper = api("/git/commits/" + os.environ["GITHUB_SHA"])[0m
+2026-12-05T02:04:36.6222409Z [36;1m    require(source["tree"]["sha"] == SPEC["source_tree"][0m
+2026-12-05T02:04:36.6222880Z [36;1m            and [p["sha"] for p in source["parents"]] == SPEC["source_parents"][0m
+2026-12-05T02:04:36.6223509Z [36;1m            and [p["sha"] for p in helper["parents"]] == [SPEC["helper_parent"]],[0m
+2026-12-05T02:04:36.6223987Z [36;1m            "Wrong actual source tree or ordered parents")[0m
+2026-12-05T02:04:36.6224444Z [36;1m    require(git("rev-parse", "HEAD") == SPEC["source_commit"][0m
+2026-12-05T02:04:36.6224916Z [36;1m            and git("rev-parse", "HEAD^{tree}") == SPEC["source_tree"][0m
+2026-12-05T02:04:36.6225409Z [36;1m            and git("status", "--porcelain", "--untracked-files=all") == "",[0m
+2026-12-05T02:04:36.6225862Z [36;1m            "Source checkout differs or is dirty")[0m
+2026-12-05T02:04:36.6226233Z [36;1m    for pin in SPEC["source_pins"]:[0m
+2026-12-05T02:04:36.6226777Z [36;1m        path = ROOT / str(safe_relative(pin["path"]))[0m
+2026-12-05T02:04:36.6227157Z [36;1m        data = bounded(path, 2 << 20)[0m
+2026-12-05T02:04:36.6227491Z [36;1m        facts = identity(data)[0m
+2026-12-05T02:04:36.6227949Z [36;1m        require(facts["bytes"] == pin["bytes"] and facts["git_blob"] == pin["git_blob"],[0m
+2026-12-05T02:04:36.6228429Z [36;1m                "Fixed source pin differs")[0m
+2026-12-05T02:04:36.6228856Z [36;1m        report["source_files"].append({"path": pin["path"], **facts})[0m
+2026-12-05T02:04:36.6229763Z [36;1m    inventory = json.loads(bounded(ROOT / "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json", 64 << 10))[0m
+2026-12-05T02:04:36.6230799Z [36;1m    io_manifest = json.loads(bounded(ROOT / "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json", 64 << 10))[0m
+2026-12-05T02:04:36.6231604Z [36;1m    require(inventory["pinned_archive"]["bytes"] == SPEC["archive"]["bytes"][0m
+2026-12-05T02:04:36.6232164Z [36;1m            and inventory["pinned_archive"]["sha256"] == SPEC["archive"]["sha256"][0m
+2026-12-05T02:04:36.6232693Z [36;1m            and io_manifest["archive_sha256"] == SPEC["archive"]["sha256"],[0m
+2026-12-05T02:04:36.6233170Z [36;1m            "Historical pinned archive identities disagree")[0m
+2026-12-05T02:04:36.6233675Z [36;1m    known = {}[0m
+2026-12-05T02:04:36.6233997Z [36;1m    for row in inventory["pinned_source_files"]:[0m
+2026-12-05T02:04:36.6234446Z [36;1m        known[row["path"]] = {"bytes": row["bytes"], "sha256": row["sha256"]}[0m
+2026-12-05T02:04:36.6234882Z [36;1m    for row in io_manifest["files"]:[0m
+2026-12-05T02:04:36.6235284Z [36;1m        value = {"bytes": row["size"], "sha256": row["sha256"]}[0m
+2026-12-05T02:04:36.6235759Z [36;1m        require(row["member"] not in known or known[row["member"]] == value,[0m
+2026-12-05T02:04:36.6236536Z [36;1m                "Historical source-member identities disagree")[0m
+2026-12-05T02:04:36.6262793Z [36;1m        known[row["member"]] = value[0m
+2026-12-05T02:04:36.6263492Z [36;1m    for fixed in SPEC["members"]:[0m
+2026-12-05T02:04:36.6264024Z [36;1m        if fixed["expected"] is not None:[0m
+2026-12-05T02:04:36.6264851Z [36;1m            require(known.get(fixed["member"]) == fixed["expected"], "Unknown or altered expected member pin")[0m
+2026-12-05T02:04:36.6265876Z [36;1m    props = bounded(ROOT / "addon/gradle.properties", 4096).decode("utf-8", "strict")[0m
+2026-12-05T02:04:36.6266800Z [36;1m    build = bounded(ROOT / "addon/build.gradle", 2 << 20).decode("utf-8", "strict")[0m
+2026-12-05T02:04:36.6267933Z [36;1m    wrapper = bounded(ROOT / "addon/gradle/wrapper/gradle-wrapper.properties", 4096).decode("utf-8", "strict")[0m
+2026-12-05T02:04:36.6268992Z [36;1m    require(re.search(r"(?m)^minecraft_version=1\.21\.1$", props)[0m
+2026-12-05T02:04:36.6269760Z [36;1m            and re.search(r"(?m)^neo_version=21\.1\.259$", props)[0m
+2026-12-05T02:04:36.6270524Z [36;1m            and "id 'net.neoforged.moddev' version '2.0.149'" in build,[0m
+2026-12-05T02:04:36.6271287Z [36;1m            "Pipeline versions differ from the actual source")[0m
+2026-12-05T02:04:36.6272329Z [36;1m    require("distributionUrl=https\\://services.gradle.org/distributions/gradle-9.2.1-bin.zip" in wrapper[0m
+2026-12-05T02:04:36.6273813Z [36;1m            and "distributionSha256Sum=" + SPEC["materialization"]["gradle_distribution_sha256"] in wrapper,[0m
+2026-12-05T02:04:36.6274750Z [36;1m            "Gradle distribution pin differs")[0m
+2026-12-05T02:04:36.6275389Z [36;1m    report["source_binding_verified"] = True[0m
+2026-12-05T02:04:36.6275910Z [36;1m[0m
+2026-12-05T02:04:36.6276302Z [36;1mdef prepare_project(report):[0m
+2026-12-05T02:04:36.6276859Z [36;1m    require(not WORK.exists(), "Isolated source project already exists")[0m
+2026-12-05T02:04:36.6277298Z [36;1m    WORK.mkdir()[0m
+2026-12-05T02:04:36.6277584Z [36;1m    rows = [][0m
+2026-12-05T02:04:36.6278177Z [36;1m    for entry in SPEC["materialization"]["project_files"]:[0m
+2026-12-05T02:04:36.6278660Z [36;1m        path = WORK / str(safe_relative(entry["path"]))[0m
+2026-12-05T02:04:36.6279080Z [36;1m        data = entry["text"].encode("utf-8")[0m
+2026-12-05T02:04:36.6279676Z [36;1m        require(identity(data) == {"bytes": entry["size_bytes"], "sha256": entry["sha256"], "git_blob": entry["git_blob"]},[0m
+2026-12-05T02:04:36.6280276Z [36;1m                "Isolated source-project bytes differ")[0m
+2026-12-05T02:04:36.6280702Z [36;1m        path.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T02:04:36.6281218Z [36;1m        path.write_bytes(data)[0m
+2026-12-05T02:04:36.6281601Z [36;1m        rows.append({"path": entry["path"], **identity(data)})[0m
+2026-12-05T02:04:36.6282061Z [36;1m    pins = {row["path"]: row for row in SPEC["source_pins"]}[0m
+2026-12-05T02:04:36.6282531Z [36;1m    for entry in SPEC["materialization"]["copy_wrapper"]:[0m
+2026-12-05T02:04:36.6283063Z [36;1m        source = ROOT / str(safe_relative(entry["source"]))[0m
+2026-12-05T02:04:36.6283927Z [36;1m        target = WORK / str(safe_relative(entry["target"]))[0m
+2026-12-05T02:04:36.6284562Z [36;1m        raw = bounded(source, 1 << 20)[0m
+2026-12-05T02:04:36.6285092Z [36;1m        facts = identity(raw)[0m
+2026-12-05T02:04:36.6285607Z [36;1m        pin = pins[entry["source"]][0m
+2026-12-05T02:04:36.6286505Z [36;1m        require(facts["bytes"] == pin["bytes"] and facts["git_blob"] == pin["git_blob"], "Copied wrapper pin differs")[0m
+2026-12-05T02:04:36.6287493Z [36;1m        target.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T02:04:36.6288127Z [36;1m        target.write_bytes(raw)[0m
+2026-12-05T02:04:36.6288645Z [36;1m        if entry["target"] == "gradlew":[0m
+2026-12-05T02:04:36.6289172Z [36;1m            target.chmod(0o755)[0m
+2026-12-05T02:04:36.6289901Z [36;1m        rows.append({"path": entry["target"], "source_path": entry["source"], **facts})[0m
+2026-12-05T02:04:36.6290714Z [36;1m    report["isolated_project_files"] = rows[0m
+2026-12-05T02:04:36.6291235Z [36;1m[0m
+2026-12-05T02:04:36.6291501Z [36;1mdef materialize_sources(report):[0m
+2026-12-05T02:04:36.6291885Z [36;1m    command = SPEC["materialization"]["command"][0m
+2026-12-05T02:04:36.6292370Z [36;1m    require(command == ["bash", "gradlew", "--no-daemon", "--max-workers=2",[0m
+2026-12-05T02:04:36.6293192Z [36;1m                        "--console=plain", ":createMinecraftArtifacts"],[0m
+2026-12-05T02:04:36.6293819Z [36;1m            "Unexpected source-only command")[0m
+2026-12-05T02:04:36.6294419Z [36;1m    require(SPEC["host"] == "ubuntu" and os.name == "posix", "Source pipeline requires the reviewed POSIX process group")[0m
+2026-12-05T02:04:36.6295184Z [36;1m    environment = {key: os.environ[key] for key in[0m
+2026-12-05T02:04:36.6295820Z [36;1m                   ("PATH", "JAVA_HOME", "HOME", "LANG", "LC_ALL", "TMPDIR", "USER", "LOGNAME", "SHELL", "TZ", "CI")[0m
+2026-12-05T02:04:36.6296523Z [36;1m                   if key in os.environ}[0m
+2026-12-05T02:04:36.6297162Z [36;1m    environment["GRADLE_USER_HOME"] = str(WORK / "gradle-home")[0m
+2026-12-05T02:04:36.6297887Z [36;1m    # No GitHub/Actions token, JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, GRADLE_OPTS or CLASSPATH reaches the child.[0m
+2026-12-05T02:04:36.6298792Z [36;1m    target = OUT / "dependency-source-materialization.log"[0m
+2026-12-05T02:04:36.6299495Z [36;1m    cap = SPEC["limits"]["materialization_log_bytes"][0m
+2026-12-05T02:04:36.6300455Z [36;1m    row = {"command": command, "working_directory_scope": "isolated dependency project outside tested-source",[0m
+2026-12-05T02:04:36.6301665Z [36;1m           "timeout_seconds": SPEC["limits"]["materialization_seconds"], "output_cap_bytes": cap,[0m
+2026-12-05T02:04:36.6302880Z [36;1m           "target_game_or_test_executed": False, "timed_out": False, "overflow": False,[0m
+2026-12-05T02:04:36.6304057Z [36;1m           "reader_error": None, "eof": False, "bytes_retained": 0, "return_code": None,[0m
+2026-12-05T02:04:36.6305322Z [36;1m           "process_stopped": False, "reader_stopped": False, "duration_nanos": None}[0m
+2026-12-05T02:04:36.6306317Z [36;1m    report["materialization"] = row[0m
+2026-12-05T02:04:36.6307011Z [36;1m    process = None[0m
+2026-12-05T02:04:36.6307594Z [36;1m    reader = None[0m
+2026-12-05T02:04:36.6308178Z [36;1m    began = time.monotonic_ns()[0m
+2026-12-05T02:04:36.6308808Z [36;1m    def stop_group():[0m
+2026-12-05T02:04:36.6309323Z [36;1m        if process is not None:[0m
+2026-12-05T02:04:36.6310054Z [36;1m            try:[0m
+2026-12-05T02:04:36.6310702Z [36;1m                os.killpg(process.pid, signal.SIGKILL)[0m
+2026-12-05T02:04:36.6311446Z [36;1m            except ProcessLookupError:[0m
+2026-12-05T02:04:36.6311961Z [36;1m                pass[0m
+2026-12-05T02:04:36.6312419Z [36;1m    try:[0m
+2026-12-05T02:04:36.6313130Z [36;1m        process = subprocess.Popen(command, cwd=WORK, env=environment, stdin=subprocess.DEVNULL,[0m
+2026-12-05T02:04:36.6314566Z [36;1m                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)[0m
+2026-12-05T02:04:36.6315461Z [36;1m        def drain():[0m
+2026-12-05T02:04:36.6315892Z [36;1m            try:[0m
+2026-12-05T02:04:36.6316385Z [36;1m                with target.open("wb") as output:[0m
+2026-12-05T02:04:36.6316942Z [36;1m                    while True:[0m
+2026-12-05T02:04:36.6317515Z [36;1m                        chunk = process.stdout.read(65536)[0m
+2026-12-05T02:04:36.6318105Z [36;1m                        if not chunk:[0m
+2026-12-05T02:04:36.6318649Z [36;1m                            row["eof"] = True[0m
+2026-12-05T02:04:36.6319182Z [36;1m                            break[0m
+2026-12-05T02:04:36.6319752Z [36;1m                        remaining = cap - row["bytes_retained"][0m
+2026-12-05T02:04:36.6320405Z [36;1m                        keep = chunk[:max(0, remaining)][0m
+2026-12-05T02:04:36.6321010Z [36;1m                        output.write(keep)[0m
+2026-12-05T02:04:36.6321609Z [36;1m                        row["bytes_retained"] += len(keep)[0m
+2026-12-05T02:04:36.6322242Z [36;1m                        if len(chunk) > remaining:[0m
+2026-12-05T02:04:36.6322827Z [36;1m                            row["overflow"] = True[0m
+2026-12-05T02:04:36.6323539Z [36;1m                            stop_group()[0m
+2026-12-05T02:04:36.6324073Z [36;1m                            break[0m
+2026-12-05T02:04:36.6324600Z [36;1m            except Exception as error:[0m
+2026-12-05T02:04:36.6325209Z [36;1m                row["reader_error"] = type(error).__name__[0m
+2026-12-05T02:04:36.6325731Z [36;1m                stop_group()[0m
+2026-12-05T02:04:36.6326147Z [36;1m            finally:[0m
+2026-12-05T02:04:36.6326458Z [36;1m                process.stdout.close()[0m
+2026-12-05T02:04:36.6326946Z [36;1m        reader = threading.Thread(target=drain, daemon=True)[0m
+2026-12-05T02:04:36.6327342Z [36;1m        reader.start()[0m
+2026-12-05T02:04:36.6327642Z [36;1m        try:[0m
+2026-12-05T02:04:36.6328083Z [36;1m            row["return_code"] = process.wait(timeout=SPEC["limits"]["materialization_seconds"])[0m
+2026-12-05T02:04:36.6328777Z [36;1m        except subprocess.TimeoutExpired:[0m
+2026-12-05T02:04:36.6329361Z [36;1m            row["timed_out"] = True[0m
+2026-12-05T02:04:36.6329874Z [36;1m            stop_group()[0m
+2026-12-05T02:04:36.6330579Z [36;1m            row["return_code"] = process.wait(timeout=SPEC["limits"]["shutdown_seconds"])[0m
+2026-12-05T02:04:36.6331458Z [36;1m        reader.join(timeout=SPEC["limits"]["shutdown_seconds"])[0m
+2026-12-05T02:04:36.6332118Z [36;1m        if reader.is_alive():[0m
+2026-12-05T02:04:36.6332591Z [36;1m            stop_group()[0m
+2026-12-05T02:04:36.6333182Z [36;1m            reader.join(timeout=SPEC["limits"]["shutdown_seconds"])[0m
+2026-12-05T02:04:36.6333989Z [36;1m    finally:[0m
+2026-12-05T02:04:36.6334524Z [36;1m        if process is not None and process.poll() is None:[0m
+2026-12-05T02:04:36.6335363Z [36;1m            stop_group()[0m
+2026-12-05T02:04:36.6335832Z [36;1m            try:[0m
+2026-12-05T02:04:36.6336428Z [36;1m                process.wait(timeout=SPEC["limits"]["shutdown_seconds"])[0m
+2026-12-05T02:04:36.6337172Z [36;1m            except subprocess.TimeoutExpired:[0m
+2026-12-05T02:04:36.6337721Z [36;1m                pass[0m
+2026-12-05T02:04:36.6338251Z [36;1m        if reader is not None and reader.is_alive():[0m
+2026-12-05T02:04:36.6338841Z [36;1m            stop_group()[0m
+2026-12-05T02:04:36.6339651Z [36;1m            reader.join(timeout=SPEC["limits"]["shutdown_seconds"])[0m
+2026-12-05T02:04:36.6340543Z [36;1m        row["process_stopped"] = process is not None and process.poll() is not None[0m
+2026-12-05T02:04:36.6341466Z [36;1m        row["reader_stopped"] = reader is not None and not reader.is_alive()[0m
+2026-12-05T02:04:36.6342271Z [36;1m        row["duration_nanos"] = time.monotonic_ns() - began[0m
+2026-12-05T02:04:36.6343262Z [36;1m    require(row["process_stopped"] and row["reader_stopped"], "Source process/output reader did not stop")[0m
+2026-12-05T02:04:36.6344298Z [36;1m    if target.is_file():[0m
+2026-12-05T02:04:36.6345062Z [36;1m        row["log"] = {**file_identity(target), "retained_path": target.relative_to(OUT).as_posix()}[0m
+2026-12-05T02:04:36.6346013Z [36;1m    require(not row["timed_out"] and not row["overflow"] and row["reader_error"] is None[0m
+2026-12-05T02:04:36.6346862Z [36;1m            and row["eof"] and row["return_code"] == 0, "Dependency source pipeline did not complete")[0m
+2026-12-05T02:04:36.6348436Z [36;1m    require(SPEC["materialization"]["result"] == "build/moddev/artifacts/neoforge-21.1.259-sources.jar", "Wrong fixed result path")[0m
+2026-12-05T02:04:36.6349856Z [36;1m    generated = WORK / SPEC["materialization"]["result"][0m
+2026-12-05T02:04:36.6350727Z [36;1m    require(generated.resolve().is_relative_to(WORK)[0m
+2026-12-05T02:04:36.6352223Z [36;1m            and all(not parent.is_symlink() for parent in (generated, generated.parent, generated.parent.parent, generated.parent.parent.parent)),[0m
+2026-12-05T02:04:36.6353862Z [36;1m            "Generated source archive escapes the isolated project")[0m
+2026-12-05T02:04:36.6354658Z [36;1m    raw = bounded(generated, SPEC["limits"]["archive_bytes"])[0m
+2026-12-05T02:04:36.6355302Z [36;1m    inputs = OUT / "inputs"[0m
+2026-12-05T02:04:36.6355771Z [36;1m    inputs.mkdir()[0m
+2026-12-05T02:04:36.6356304Z [36;1m    destination = inputs / SPEC["archive"]["filename"][0m
+2026-12-05T02:04:36.6356985Z [36;1m    destination.write_bytes(raw)[0m
+2026-12-05T02:04:36.6357510Z [36;1m    facts = identity(raw)[0m
+2026-12-05T02:04:36.6358354Z [36;1m    report["materialized_archive"] = {**facts, "retained_path": destination.relative_to(OUT).as_posix(),[0m
+2026-12-05T02:04:36.6359358Z [36;1m                                      "verified_against_historical_pin": False}[0m
+2026-12-05T02:04:36.6360325Z [36;1m    require(facts["bytes"] == SPEC["archive"]["bytes"] and facts["sha256"] == SPEC["archive"]["sha256"],[0m
+2026-12-05T02:04:36.6361376Z [36;1m            "Materialized archive differs from exact historical primary input")[0m
+2026-12-05T02:04:36.6362321Z [36;1m    report["materialized_archive"]["verified_against_historical_pin"] = True[0m
+2026-12-05T02:04:36.6363061Z [36;1m    return destination[0m
+2026-12-05T02:04:36.6363662Z [36;1m[0m
+2026-12-05T02:04:36.6364095Z [36;1mdef inspect_sources(archive_path, report):[0m
+2026-12-05T02:04:36.6364656Z [36;1m    manifest = [][0m
+2026-12-05T02:04:36.6365248Z [36;1m    selected = {row["member"]: row for row in SPEC["members"]}[0m
+2026-12-05T02:04:36.6366121Z [36;1m    require(len(selected) == len(SPEC["members"]), "Duplicate fixed source selector")[0m
+2026-12-05T02:04:36.6366794Z [36;1m    selected_bytes = {}[0m
+2026-12-05T02:04:36.6367149Z [36;1m    with zipfile.ZipFile(archive_path) as archive:[0m
+2026-12-05T02:04:36.6367550Z [36;1m        entries = archive.infolist()[0m
+2026-12-05T02:04:36.6368333Z [36;1m        require(0 < len(entries) <= SPEC["limits"]["central_entries"], "Source archive member count exceeds bound")[0m
+2026-12-05T02:04:36.6368937Z [36;1m        names = set()[0m
+2026-12-05T02:04:36.6369311Z [36;1m        expanded = 0[0m
+2026-12-05T02:04:36.6369619Z [36;1m        for item in entries:[0m
+2026-12-05T02:04:36.6369942Z [36;1m            name = item.filename[0m
+2026-12-05T02:04:36.6370458Z [36;1m            normalized = name[:-1] if name.endswith("/") else name[0m
+2026-12-05T02:04:36.6370898Z [36;1m            p = PurePosixPath(name)[0m
+2026-12-05T02:04:36.6371583Z [36;1m            require(item.orig_filename == name and name and len(name) <= SPEC["limits"]["source_path_chars"][0m
+2026-12-05T02:04:36.6372704Z [36;1m                    and not p.is_absolute() and ".." not in p.parts and "\\" not in name and ":" not in name[0m
+2026-12-05T02:04:36.6373688Z [36;1m                    and not any(ord(c) < 32 or ord(c) == 127 for c in name)[0m
+2026-12-05T02:04:36.6374180Z [36;1m                    and p.as_posix() == normalized and name not in names[0m
+2026-12-05T02:04:36.6374711Z [36;1m                    and not item.flag_bits & 1 and not stat.S_ISLNK(item.external_attr >> 16),[0m
+2026-12-05T02:04:36.6375231Z [36;1m                    "Unsafe or ambiguous source archive member")[0m
+2026-12-05T02:04:36.6375819Z [36;1m            require(0 <= item.file_size <= SPEC["limits"]["member_bytes"], "Source archive member exceeds bound")[0m
+2026-12-05T02:04:36.6376344Z [36;1m            names.add(name)[0m
+2026-12-05T02:04:36.6376680Z [36;1m            expanded += item.file_size[0m
+2026-12-05T02:04:36.6377212Z [36;1m        require(expanded <= SPEC["limits"]["expanded_bytes"], "Source archive expanded bound exceeded")[0m
+2026-12-05T02:04:36.6377734Z [36;1m        for item in entries:[0m
+2026-12-05T02:04:36.6378043Z [36;1m            size = 0[0m
+2026-12-05T02:04:36.6378353Z [36;1m            sha = hashlib.sha256()[0m
+2026-12-05T02:04:36.6378825Z [36;1m            git_hash = hashlib.sha1(b"blob " + str(item.file_size).encode("ascii") + b"\0")[0m
+2026-12-05T02:04:36.6379351Z [36;1m            pieces = [] if item.filename in selected else None[0m
+2026-12-05T02:04:36.6379776Z [36;1m            with archive.open(item) as stream:[0m
+2026-12-05T02:04:36.6380143Z [36;1m                while True:[0m
+2026-12-05T02:04:36.6380681Z [36;1m                    chunk = stream.read(min(65536, item.file_size + 1 - size))[0m
+2026-12-05T02:04:36.6381361Z [36;1m                    if not chunk:[0m
+2026-12-05T02:04:36.6381861Z [36;1m                        break[0m
+2026-12-05T02:04:36.6382366Z [36;1m                    size += len(chunk)[0m
+2026-12-05T02:04:36.6383114Z [36;1m                    require(size <= item.file_size, "Source member grew beyond central size")[0m
+2026-12-05T02:04:36.6384016Z [36;1m                    sha.update(chunk)[0m
+2026-12-05T02:04:36.6384553Z [36;1m                    git_hash.update(chunk)[0m
+2026-12-05T02:04:36.6385109Z [36;1m                    if pieces is not None:[0m
+2026-12-05T02:04:36.6385674Z [36;1m                        pieces.append(chunk)[0m
+2026-12-05T02:04:36.6386356Z [36;1m            require(size == item.file_size, "Source member incomplete")[0m
+2026-12-05T02:04:36.6387269Z [36;1m            facts = {"bytes": size, "sha256": sha.hexdigest(), "git_blob": git_hash.hexdigest()}[0m
+2026-12-05T02:04:36.6388355Z [36;1m            manifest.append({"member": item.filename, **facts, "compressed_bytes": item.compress_size,[0m
+2026-12-05T02:04:36.6389096Z [36;1m                             "crc32": item.CRC, "crc_verified": True})[0m
+2026-12-05T02:04:36.6389485Z [36;1m            if pieces is not None:[0m
+2026-12-05T02:04:36.6390105Z [36;1m                require(not item.is_dir(), "Selected source is a directory")[0m
+2026-12-05T02:04:36.6390721Z [36;1m                selected_bytes[item.filename] = (b"".join(pieces), facts, item.CRC)[0m
+2026-12-05T02:04:36.6391469Z [36;1m    manifest_raw = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")[0m
+2026-12-05T02:04:36.6392127Z [36;1m    require(len(manifest_raw) <= SPEC["limits"]["manifest_bytes"], "All-member custody manifest exceeds bound")[0m
+2026-12-05T02:04:36.6392863Z [36;1m    (OUT / "source-archive-members.json").write_bytes(manifest_raw)[0m
+2026-12-05T02:04:36.6394075Z [36;1m    report["archive_members"] = {**identity(manifest_raw), "retained_path": "source-archive-members.json",[0m
+2026-12-05T02:04:36.6395099Z [36;1m                                 "member_count": len(manifest), "expanded_bytes": expanded,[0m
+2026-12-05T02:04:36.6396132Z [36;1m                                 "all_crcs_verified": True, "all_member_hashes_retained": True}[0m
+2026-12-05T02:04:36.6396811Z [36;1m    for fixed in SPEC["members"]:[0m
+2026-12-05T02:04:36.6397689Z [36;1m        row = {"member": fixed["member"], "expected_identity": fixed["expected"], "complete": False}[0m
+2026-12-05T02:04:36.6398566Z [36;1m        report["sources"].append(row)[0m
+2026-12-05T02:04:36.6399341Z [36;1m        require(fixed["member"] in selected_bytes, "Fixed Java source member missing")[0m
+2026-12-05T02:04:36.6400186Z [36;1m        raw, facts, crc = selected_bytes[fixed["member"]][0m
+2026-12-05T02:04:36.6401078Z [36;1m        require(len(raw) <= SPEC["limits"]["selected_source_bytes"], "Selected source exceeds bound")[0m
+2026-12-05T02:04:36.6401926Z [36;1m        if fixed["expected"] is not None:[0m
+2026-12-05T02:04:36.6402714Z [36;1m            require(all(facts[key] == fixed["expected"][key] for key in ("bytes", "sha256")),[0m
+2026-12-05T02:04:36.6403786Z [36;1m                    "Selected Java source differs from historical member pin")[0m
+2026-12-05T02:04:36.6404633Z [36;1m        target = OUT / "sources" / str(safe_relative(fixed["member"]))[0m
+2026-12-05T02:04:36.6405404Z [36;1m        target.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T02:04:36.6406035Z [36;1m        target.write_bytes(raw)[0m
+2026-12-05T02:04:36.6406689Z [36;1m        row.update(identity=facts, crc32=crc, crc_verified=True,[0m
+2026-12-05T02:04:36.6407654Z [36;1m                   retained_path=target.relative_to(OUT).as_posix(), original_member_complete=True)[0m
+2026-12-05T02:04:36.6408456Z [36;1m        try:[0m
+2026-12-05T02:04:36.6408932Z [36;1m            source = raw.decode("utf-8", "strict")[0m
+2026-12-05T02:04:36.6409532Z [36;1m            row["utf8"] = "strict_valid"[0m
+2026-12-05T02:04:36.6410107Z [36;1m        except UnicodeDecodeError:[0m
+2026-12-05T02:04:36.6410667Z [36;1m            row["utf8"] = "unavailable"[0m
+2026-12-05T02:04:36.6411364Z [36;1m            raise ValueError("Pinned Java source is not strict UTF-8")[0m
+2026-12-05T02:04:36.6412268Z [36;1m        declarations = {name: bool(re.search(r"\b" + re.escape(name) + r"\s*\(", source))[0m
+2026-12-05T02:04:36.6413020Z [36;1m                        for name in fixed["required_methods"]}[0m
+2026-12-05T02:04:36.6413748Z [36;1m        row["required_method_names"] = declarations[0m
+2026-12-05T02:04:36.6414594Z [36;1m        require(all(declarations.values()), "Required original source method name missing")[0m
+2026-12-05T02:04:36.6415620Z [36;1m        row.update(status="original_source_verified", complete=True)[0m
+2026-12-05T02:04:36.6416408Z [36;1m    report["post_read_archive_unchanged"] = ([0m
+2026-12-05T02:04:36.6417283Z [36;1m        file_identity(archive_path) == {key: report["materialized_archive"][key][0m
+2026-12-05T02:04:36.6418402Z [36;1m                                      for key in ("bytes", "sha256", "git_blob")})[0m
+2026-12-05T02:04:36.6419716Z [36;1m    require(report["post_read_archive_unchanged"], "Historical source archive changed during inspection")[0m
+2026-12-05T02:04:36.6420841Z [36;1m[0m
+2026-12-05T02:04:36.6421219Z [36;1mdef portable(report):[0m
+2026-12-05T02:04:36.6421708Z [36;1m    candidates = [][0m
+2026-12-05T02:04:36.6422209Z [36;1m    used = SPEC["limits"]["receipt_bytes"][0m
+2026-12-05T02:04:36.6422849Z [36;1m    materialization = report.get("materialization", {})[0m
+2026-12-05T02:04:36.6423850Z [36;1m    log = materialization.get("log")[0m
+2026-12-05T02:04:36.6424398Z [36;1m    if log is not None:[0m
+2026-12-05T02:04:36.6425277Z [36;1m        require(materialization.get("process_stopped") is True and materialization.get("reader_stopped") is True,[0m
+2026-12-05T02:04:36.6426313Z [36;1m                "Cannot export a live dependency-process log")[0m
+2026-12-05T02:04:36.6427373Z [36;1m        require(log.get("retained_path") == "dependency-source-materialization.log", "Unexpected process-log path")[0m
+2026-12-05T02:04:36.6428548Z [36;1m        path = OUT / log["retained_path"][0m
+2026-12-05T02:04:36.6429122Z [36;1m        facts = file_identity(path)[0m
+2026-12-05T02:04:36.6429840Z [36;1m        require(facts == {key: log[key] for key in ("bytes", "sha256", "git_blob")}[0m
+2026-12-05T02:04:36.6430754Z [36;1m                and facts["bytes"] <= SPEC["limits"]["materialization_log_bytes"],[0m
+2026-12-05T02:04:36.6431636Z [36;1m                "Retained dependency-process log changed or exceeds bound")[0m
+2026-12-05T02:04:36.6432746Z [36;1m        # Complete here means the whole retained file; materialization flags separately disclose truncated capture.[0m
+2026-12-05T02:04:36.6434079Z [36;1m        entry = {"path": log["retained_path"], "kind": "original_dependency_process_log",[0m
+2026-12-05T02:04:36.6434874Z [36;1m                 **facts, "complete": True}[0m
+2026-12-05T02:04:36.6435561Z [36;1m        if used + facts["bytes"] <= SPEC["limits"]["portable_total_bytes"]:[0m
+2026-12-05T02:04:36.6436282Z [36;1m            entry["state"] = "emitted"[0m
+2026-12-05T02:04:36.6436833Z [36;1m            used += facts["bytes"][0m
+2026-12-05T02:04:36.6437401Z [36;1m            candidates.append((entry, path))[0m
+2026-12-05T02:04:36.6437934Z [36;1m        else:[0m
+2026-12-05T02:04:36.6438473Z [36;1m            entry["state"] = "omitted_aggregate_portable_bound"[0m
+2026-12-05T02:04:36.6438950Z [36;1m        report["portable_files"].append(entry)[0m
+2026-12-05T02:04:36.6439380Z [36;1m    for row in report["sources"]:[0m
+2026-12-05T02:04:36.6439809Z [36;1m        if "retained_path" not in row:[0m
+2026-12-05T02:04:36.6440144Z [36;1m            continue[0m
+2026-12-05T02:04:36.6440471Z [36;1m        path = OUT / row["retained_path"][0m
+2026-12-05T02:04:36.6440892Z [36;1m        facts = file_identity(path)[0m
+2026-12-05T02:04:36.6441368Z [36;1m        entry = {"path": row["retained_path"], "kind": "original_java_source",[0m
+2026-12-05T02:04:36.6441868Z [36;1m                 **facts, "complete": row.get("complete", False)}[0m
+2026-12-05T02:04:36.6442495Z [36;1m        if used + facts["bytes"] <= SPEC["limits"]["portable_total_bytes"]:[0m
+2026-12-05T02:04:36.6443164Z [36;1m            entry["state"] = "emitted"[0m
+2026-12-05T02:04:36.6443781Z [36;1m            used += facts["bytes"][0m
+2026-12-05T02:04:36.6444271Z [36;1m            candidates.append((entry, path))[0m
+2026-12-05T02:04:36.6444787Z [36;1m        else:[0m
+2026-12-05T02:04:36.6445320Z [36;1m            entry["state"] = "omitted_aggregate_portable_bound"[0m
+2026-12-05T02:04:36.6445990Z [36;1m        report["portable_files"].append(entry)[0m
+2026-12-05T02:04:36.6446671Z [36;1m    data = (json.dumps(report, indent=2) + "\n").encode("utf-8")[0m
+2026-12-05T02:04:36.6447368Z [36;1m    (OUT / "inspection.json").write_bytes(data)[0m
+2026-12-05T02:04:36.6448280Z [36;1m    require(len(data) <= SPEC["limits"]["receipt_bytes"], "Inspection receipt exceeds portable bound")[0m
+2026-12-05T02:04:36.6449360Z [36;1m    receipt = {"path": "inspection.json", "kind": "derived_receipt", **identity(data),[0m
+2026-12-05T02:04:36.6450179Z [36;1m               "complete": True, "state": "emitted"}[0m
+2026-12-05T02:04:36.6450865Z [36;1m    candidates.insert(0, (receipt, OUT / "inspection.json"))[0m
+2026-12-05T02:04:36.6451563Z [36;1m    for entry, path in candidates:[0m
+2026-12-05T02:04:36.6452229Z [36;1m        raw = bounded(path, SPEC["limits"]["portable_total_bytes"])[0m
+2026-12-05T02:04:36.6453489Z [36;1m        require(identity(raw) == {key: entry[key] for key in ("bytes", "sha256", "git_blob")},[0m
+2026-12-05T02:04:36.6454371Z [36;1m                "Portable bytes changed after inspection")[0m
+2026-12-05T02:04:36.6455051Z [36;1m        encoded = base64.b64encode(raw).decode("ascii")[0m
+2026-12-05T02:04:36.6455684Z [36;1m        count = (len(encoded) + 767) // 768[0m
+2026-12-05T02:04:36.6456563Z [36;1m        header = {**entry, "source_commit": SPEC["source_commit"], "helper_commit": os.environ["GITHUB_SHA"],[0m
+2026-12-05T02:04:36.6457809Z [36;1m                  "archive_sha256": SPEC["archive"]["sha256"], "base64_bytes": len(encoded), "chunk_count": count}[0m
+2026-12-05T02:04:36.6458688Z [36;1m        print("HG_PHASE6_IO_SOURCE_FILE " + json.dumps(header, sort_keys=True))[0m
+2026-12-05T02:04:36.6459143Z [36;1m        for index in range(count):[0m
+2026-12-05T02:04:36.6459536Z [36;1m            print("HG_PHASE6_IO_SOURCE_BASE64 " + json.dumps({[0m
+2026-12-05T02:04:36.6460004Z [36;1m                "path": entry["path"], "index": index, "total": count,[0m
+2026-12-05T02:04:36.6460621Z [36;1m                "data": encoded[index * 768:(index + 1) * 768]}, sort_keys=True))[0m
+2026-12-05T02:04:36.6461258Z [36;1m    print("HG_PHASE6_IO_SOURCE_COMPLETE " + json.dumps({[0m
+2026-12-05T02:04:36.6461982Z [36;1m        "source_commit": SPEC["source_commit"], "helper_commit": os.environ["GITHUB_SHA"],[0m
+2026-12-05T02:04:36.6462761Z [36;1m        "receipt": identity(data), "emitted": [entry["path"] for entry, _ in candidates],[0m
+2026-12-05T02:04:36.6463642Z [36;1m        "omitted": [row for row in report["portable_files"] if row["state"] != "emitted"],[0m
+2026-12-05T02:04:36.6464176Z [36;1m        "native_acceptance_granted": False}, sort_keys=True))[0m
+2026-12-05T02:04:36.6464568Z [36;1m[0m
+2026-12-05T02:04:36.6464828Z [36;1mdef main(report):[0m
+2026-12-05T02:04:36.6465126Z [36;1m    verify_source(report)[0m
+2026-12-05T02:04:36.6465455Z [36;1m    prepare_project(report)[0m
+2026-12-05T02:04:36.6465801Z [36;1m    archive = materialize_sources(report)[0m
+2026-12-05T02:04:36.6466168Z [36;1m    inspect_sources(archive, report)[0m
+2026-12-05T02:04:36.6466738Z [36;1m    require(git("status", "--porcelain", "--untracked-files=all") == "", "Source checkout changed during recovery")[0m
+2026-12-05T02:04:36.6467321Z [36;1m    report["source_checkout_unchanged"] = True[0m
+2026-12-05T02:04:36.6467861Z [36;1m    report["status"] = ("source_recovery_complete" if len(report["sources"]) == len(SPEC["members"])[0m
+2026-12-05T02:04:36.6468571Z [36;1m                        and all(row.get("complete") for row in report["sources"]) else "source_recovery_incomplete")[0m
+2026-12-05T02:04:36.6469065Z [36;1m[0m
+2026-12-05T02:04:36.6469329Z [36;1mif __name__ == "__main__":[0m
+2026-12-05T02:04:36.6469808Z [36;1m    report = {"schema": 1, "kind": "pinned_native_io_java_source_inspection", "status": "started",[0m
+2026-12-05T02:04:36.6470498Z [36;1m              "fixed_spec": SPEC, "source_commit": SPEC["source_commit"], "source_tree": SPEC["source_tree"],[0m
+2026-12-05T02:04:36.6471154Z [36;1m              "helper_commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],[0m
+2026-12-05T02:04:36.6471762Z [36;1m              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "job": os.environ["GITHUB_JOB"],[0m
+2026-12-05T02:04:36.6472298Z [36;1m              "source_files": [], "sources": [], "portable_files": [],[0m
+2026-12-05T02:04:36.6472804Z [36;1m              "native_acceptance_granted": False, "native_gameplay_run": False,[0m
+2026-12-05T02:04:36.6473549Z [36;1m              "addon_compilation_or_tests_run": False, "javap_used": False,[0m
+2026-12-05T02:04:36.6474051Z [36;1m              "original_actions_log_or_artifact_requested": False,[0m
+2026-12-05T02:04:36.6474759Z [36;1m              "scope": "Exact hash-pinned source text only. Dependency materialization is not runtime qualification or a cause determination."}[0m
+2026-12-05T02:04:36.6475540Z [36;1m    try:[0m
+2026-12-05T02:04:36.6475805Z [36;1m        main(report)[0m
+2026-12-05T02:04:36.6476116Z [36;1m    except Exception as error:[0m
+2026-12-05T02:04:36.6476569Z [36;1m        report.update(status="inspection_error", error_type=type(error).__name__,[0m
+2026-12-05T02:04:36.6477160Z [36;1m                      error_message=str(error)[:512], http_status=getattr(error, "code", None))[0m
+2026-12-05T02:04:36.6477607Z [36;1m    finally:[0m
+2026-12-05T02:04:36.6477886Z [36;1m        portable(report)[0m
+2026-12-05T02:04:36.6478528Z [36;1m    if report["status"] != "source_recovery_complete":[0m
+2026-12-05T02:04:36.6479129Z [36;1m        raise SystemExit(1)[0m
+2026-12-05T02:04:36.6494099Z shell: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python {0}
+2026-12-05T02:04:36.6494745Z env:
+2026-12-05T02:04:36.6495148Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:04:36.6533753Z   IO_SOURCE_INSPECTION_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_tree":"86a2c743b6e956c8dd612bd84610eecc2d14b7ae","source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],"helper_branch":"diagnostic/phase6-pinned-io-default-source-20261205","helper_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_pins":[{"path":"addon/build.gradle","git_blob":"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3","bytes":71260},{"path":"addon/gradle.properties","git_blob":"6976dfa0395136bdf427d82218bd52f2bd5a7397","bytes":252},{"path":"addon/settings.gradle","git_blob":"76ec4f65d627eb1c8282dca33231c1dd2af9da59","bytes":270},{"path":"addon/gradlew","git_blob":"23d15a9367071145e9c79bb4ddf879d1fbe78b5d","bytes":8733},{"path":"addon/gradle/wrapper/gradle-wrapper.jar","git_blob":"f8e1ee3125fe0768e9a76ee977ac089eb657005e","bytes":45633},{"path":"addon/gradle/wrapper/gradle-wrapper.properties","git_blob":"50bfc3320d6fd57d60c5c7a7211428b783d55daa","bytes":339},{"path":"docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json","git_blob":"9802633f7589a5c25e6c204ed46d1a2194202cfb","bytes":7081},{"path":"docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json","git_blob":"e90933e8833bc5b1191e1786934cdda454f6e608","bytes":3077}],"archive":{"filename":"sourcesWithNeoForge.zip","historical_cache_filename":"sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip","bytes":9400903,"sha256":"cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"},"historical_archive_inventory":"9802633f7589a5c25e6c204ed46d1a2194202cfb","historical_io_member_manifest":"e90933e8833bc5b1191e1786934cdda454f6e608","no_retained_copy_review":"0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f","materialization":{"kind":"isolated_dependency_source_pipeline","minecraft":"1.21.1","neoforge":"21.1.259","moddev_plugin":"2.0.149","gradle":"9.2.1","gradle_distribution_sha256":"72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f","java_major":21,"project_files":[{"path":"settings.gradle","text":"pluginManagement {\n    repositories {\n        gradlePluginPortal()\n        maven { url = 'https://maven.neoforged.net/releases' }\n    }\n}\nrootProject.name = 'phase6-pinned-io-source-inspection'\n","size_bytes":194,"sha256":"9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b","git_blob":"462dfae26c42a50acbad2ae985f652f191a85c15"},{"path":"build.gradle","text":"plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.149'\n}\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\nneoForge {\n    enable {\n        version = '21.1.259'\n        disableRecompilation = false\n    }\n}\n","size_bytes":240,"sha256":"af039690bcae836e3899d8b691037a8e6fa65e5fa375b4291d0e1515337d1d57","git_blob":"d8fa2f2689fd059706fe79143d664990a981097a"},{"path":"gradle.properties","text":"org.gradle.jvmargs=-Xmx3G\norg.gradle.daemon=false\norg.gradle.parallel=false\norg.gradle.caching=false\n","size_bytes":101,"sha256":"fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a","git_blob":"4c1714ad568d80cbaa8491b686d20647e3039a2a"}],"copy_wrapper":[{"source":"addon/gradlew","target":"gradlew"},{"source":"addon/gradle/wrapper/gradle-wrapper.jar","target":"gradle/wrapper/gradle-wrapper.jar"},{"source":"addon/gradle/wrapper/gradle-wrapper.properties","target":"gradle/wrapper/gradle-wrapper.properties"}],"command":["bash","gradlew","--no-daemon","--max-workers=2","--console=plain",":createMinecraftArtifacts"],"result":"build/moddev/artifacts/neoforge-21.1.259-sources.jar","scope":"Only dependency transformation/decompilation and materialization. No addon compilation, application/GameTest/native game run, acceptance verifier, javap or original artifact/log request."},"members":[{"member":"net/minecraft/world/level/chunk/storage/IOWorker.java","expected":{"bytes":11438,"sha256":"a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"},"required_methods":["isOldChunkAround","createOldDataForRegion"],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/ChunkStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFileStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFile.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/Util.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorMailbox.java","expected":{"bytes":4670,"sha256":"33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorHandle.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/StrictQueue.java","expected":{"bytes":2945,"sha256":"a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/WorldGenRegion.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/levelgen/blending/Blender.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/status/ChunkStatusTasks.java","expected":{"bytes":11504,"sha256":"60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/ChunkMap.java","expected":{"bytes":60373,"sha256":"8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/EntityStorage.java","expected":{"bytes":6510,"sha256":"bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/entity/PersistentEntitySectionManager.java","expected":{"bytes":20144,"sha256":"12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java","expected":{"bytes":1991,"sha256":"9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/server/network/ServerGamePacketListenerImpl.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/entity/Entity.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/level/Level.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/level/ServerChunkCache.java","expected":{"bytes":22621,"sha256":"02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/MinecraftServer.java","expected":{"bytes":83629,"sha256":"b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."}],"limits":{"archive_bytes":16777216,"central_entries":32768,"member_bytes":2097152,"expanded_bytes":268435456,"selected_source_bytes":2097152,"portable_total_bytes":4194304,"receipt_bytes":262144,"manifest_bytes":8388608,"materialization_seconds":1200,"materialization_log_bytes":4194304,"shutdown_seconds":10,"source_path_chars":512},"host":"ubuntu","scope":"Read-only primary text-source recovery. Exact historical archive and known member hashes must match; mismatch is inspection failure, never a substitute primary input or runtime qualification.","additional_actual_stack_scope":"Five fixed current-watchdog members share this same pinned archive; no second acquisition and no cap change."}
+2026-12-05T02:04:36.6565723Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:04:36.6566246Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T02:04:36.6566833Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:04:36.6567271Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:04:36.6567686Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:04:36.6568106Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T02:04:36.6568585Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T02:04:36.6569116Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T02:04:36.6569546Z   MAVEN_ARGS: -ntp
+2026-12-05T02:04:36.6572571Z   GH_TOKEN: ***
+2026-12-05T02:04:36.6572849Z ##[endgroup]
+2026-12-05T02:07:35.5254891Z HG_PHASE6_IO_SOURCE_FILE {"archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3", "base64_bytes": 24172, "bytes": 18129, "chunk_count": 32, "complete": true, "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775", "helper_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b", "kind": "derived_receipt", "path": "inspection.json", "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631", "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c", "state": "emitted"}
+2026-12-05T02:07:35.5275474Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ewogICJzY2hlbWEiOiAxLAogICJraW5kIjogInBpbm5lZF9uYXRpdmVfaW9famF2YV9zb3VyY2VfaW5zcGVjdGlvbiIsCiAgInN0YXR1cyI6ICJpbnNwZWN0aW9uX2Vycm9yIiwKICAiZml4ZWRfc3BlYyI6IHsKICAgICJzY2hlbWEiOiAxLAogICAgInJlYWR5IjogdHJ1ZSwKICAgICJyZXBvc2l0b3J5IjogImFuam83Nzc4L0h1bnRlcnMtYW5kLUdhdGVzIiwKICAgICJzb3VyY2VfY29tbWl0IjogImQyODVmMjAyOTNhMWQ2MGQwOGE4NjA0NzQ5YWI1NDY3ZjRjNTlkNmMiLAogICAgInNvdXJjZV90cmVlIjogIjg2YTJjNzQzYjZlOTU2YzhkZDYxMmJkODQ2MTBlZWNjMmQxNGI3YWUiLAogICAgInNvdXJjZV9wYXJlbnRzIjogWwogICAgICAiODZiZmI2ODM4MDY1Y2M1NzAzY2Y1ZmI5ODlkMWJjNzBiNzZlN2MxNSIsCiAgICAgICIwZGJhOWFjMGQ5YjQ3MWNjOGVkNWFhZDBhMWIxYTg5YWQwYjcxYjBiIgogICAgXSwKICAgICJoZWxwZXJfYnJhbmNoIjogImRpYWdub3N0aWMvcGhhc2U2LXBpbm5lZC1pby1kZWZhdWx0LXNvdXJjZS0yMDI2MTIwNSIsCiAgICAiaGVscGVyX3BhcmVudCI6ICJkMjg1ZjIwMjkzYTFkNjBk", "index": 0, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5294756Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "MDhhODYwNDc0OWFiNTQ2N2Y0YzU5ZDZjIiwKICAgICJzb3VyY2VfcGlucyI6IFsKICAgICAgewogICAgICAgICJwYXRoIjogImFkZG9uL2J1aWxkLmdyYWRsZSIsCiAgICAgICAgImdpdF9ibG9iIjogImU0MTcyYWU0ZTNlYjE0OWY1ZDA5OTZlNzMxOGVhODZlNzNlNTZhYzMiLAogICAgICAgICJieXRlcyI6IDcxMjYwCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAicGF0aCI6ICJhZGRvbi9ncmFkbGUucHJvcGVydGllcyIsCiAgICAgICAgImdpdF9ibG9iIjogIjY5NzZkZmEwMzk1MTM2YmRmNDI3ZDgyMjE4YmQ1MmYyYmQ1YTczOTciLAogICAgICAgICJieXRlcyI6IDI1MgogICAgICB9LAogICAgICB7CiAgICAgICAgInBhdGgiOiAiYWRkb24vc2V0dGluZ3MuZ3JhZGxlIiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiNzZlYzRmNjVkNjI3ZWIxYzgyODJkY2EzMzIzMWMxZGQyYWY5ZGE1OSIsCiAgICAgICAgImJ5dGVzIjogMjcwCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAicGF0aCI6ICJhZGRvbi9ncmFkbGV3IiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiMjNkMTVhOTM2NzA3MTE0NWU5Yzc5YmI0ZGRmODc5ZDFmYmU3", "index": 1, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5312406Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "OGI1ZCIsCiAgICAgICAgImJ5dGVzIjogODczMwogICAgICB9LAogICAgICB7CiAgICAgICAgInBhdGgiOiAiYWRkb24vZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIuamFyIiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiZjhlMWVlMzEyNWZlMDc2OGU5YTc2ZWU5NzdhYzA4OWViNjU3MDA1ZSIsCiAgICAgICAgImJ5dGVzIjogNDU2MzMKICAgICAgfSwKICAgICAgewogICAgICAgICJwYXRoIjogImFkZG9uL2dyYWRsZS93cmFwcGVyL2dyYWRsZS13cmFwcGVyLnByb3BlcnRpZXMiLAogICAgICAgICJnaXRfYmxvYiI6ICI1MGJmYzMzMjBkNmZkNTdkNjBjNWM3YTcyMTE0MjhiNzgzZDU1ZGFhIiwKICAgICAgICAiYnl0ZXMiOiAzMzkKICAgICAgfSwKICAgICAgewogICAgICAgICJwYXRoIjogImRvY3MvZXZpZGVuY2UvcGhhc2U2LWxhbmRtYXJrLXdvcmstb2JzZXJ2YXRpb24tMmJlMWE0NDYvcGlubmVkLXNvdXJjZS1pbnZlbnRvcnkuanNvbiIsCiAgICAgICAgImdpdF9ibG9iIjogIjk4MDI2MzNmNzU4OWE1YzI1ZTZjMjA0ZWQ0NmQxYTIxOTQyMDJjZmIiLAogICAgICAgICJieXRlcyI6IDcwODEKICAgICAgfSwK", "index": 2, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5330903Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ICAgICAgewogICAgICAgICJwYXRoIjogImRvY3MvZXZpZGVuY2UvcGhhc2U2LXJlYWRpbmVzcy1mYWlsdXJlLW9ic2VydmF0aW9uLTJiZTFhNDQ2L3Bpbm5lZC1zb3VyY2UtbWFuaWZlc3QuanNvbiIsCiAgICAgICAgImdpdF9ibG9iIjogImU5MDkzM2U4ODMzYmM1YjExOTFlMTc4NjkzNGNkZGE0NTRmNmU2MDgiLAogICAgICAgICJieXRlcyI6IDMwNzcKICAgICAgfQogICAgXSwKICAgICJhcmNoaXZlIjogewogICAgICAiZmlsZW5hbWUiOiAic291cmNlc1dpdGhOZW9Gb3JnZS56aXAiLAogICAgICAiaGlzdG9yaWNhbF9jYWNoZV9maWxlbmFtZSI6ICJzb3VyY2VzV2l0aE5lb0ZvcmdlX2MyNzc2NGI3YTMwZjJiZjcyODQ4NDA5OWY3ODJhMDQ2NWI1NzJhM2Zfb3V0cHV0LnppcCIsCiAgICAgICJieXRlcyI6IDk0MDA5MDMsCiAgICAgICJzaGEyNTYiOiAiY2MyMzAwZWE0ZDAxNDg1ZjZjYmIwZGUzMGE3MTI3NGE3ODA0NDc3YzRjZDY0NzA1NDM0NTBlYTJhN2RkODNmMyIKICAgIH0sCiAgICAiaGlzdG9yaWNhbF9hcmNoaXZlX2ludmVudG9yeSI6ICI5ODAyNjMzZjc1ODlhNWMyNWU2YzIwNGVkNDZkMWEyMTk0MjAy", "index": 3, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5348584Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "Y2ZiIiwKICAgICJoaXN0b3JpY2FsX2lvX21lbWJlcl9tYW5pZmVzdCI6ICJlOTA5MzNlODgzM2JjNWIxMTkxZTE3ODY5MzRjZGRhNDU0ZjZlNjA4IiwKICAgICJub19yZXRhaW5lZF9jb3B5X3JldmlldyI6ICIwMjQzYWQ5ZTkwZTljZTRjMmIxMWZlOGI0ODZjY2I0NmJlZmFmNzJmIiwKICAgICJtYXRlcmlhbGl6YXRpb24iOiB7CiAgICAgICJraW5kIjogImlzb2xhdGVkX2RlcGVuZGVuY3lfc291cmNlX3BpcGVsaW5lIiwKICAgICAgIm1pbmVjcmFmdCI6ICIxLjIxLjEiLAogICAgICAibmVvZm9yZ2UiOiAiMjEuMS4yNTkiLAogICAgICAibW9kZGV2X3BsdWdpbiI6ICIyLjAuMTQ5IiwKICAgICAgImdyYWRsZSI6ICI5LjIuMSIsCiAgICAgICJncmFkbGVfZGlzdHJpYnV0aW9uX3NoYTI1NiI6ICI3MmY0NGM5ZjhlYmNiMWFmNDM4MzhmNDVlZTVjNGFhOWM1NDQ0ODk4YjM0NjhhYjNmNGFmN2I2MDc2YzViYzNmIiwKICAgICAgImphdmFfbWFqb3IiOiAyMSwKICAgICAgInByb2plY3RfZmlsZXMiOiBbCiAgICAgICAgewogICAgICAgICAgInBhdGgiOiAic2V0dGluZ3MuZ3JhZGxlIiwKICAgICAgICAgICJ0ZXh0Ijog", "index": 4, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5365903Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "InBsdWdpbk1hbmFnZW1lbnQge1xuICAgIHJlcG9zaXRvcmllcyB7XG4gICAgICAgIGdyYWRsZVBsdWdpblBvcnRhbCgpXG4gICAgICAgIG1hdmVuIHsgdXJsID0gJ2h0dHBzOi8vbWF2ZW4ubmVvZm9yZ2VkLm5ldC9yZWxlYXNlcycgfVxuICAgIH1cbn1cbnJvb3RQcm9qZWN0Lm5hbWUgPSAncGhhc2U2LXBpbm5lZC1pby1zb3VyY2UtaW5zcGVjdGlvbidcbiIsCiAgICAgICAgICAic2l6ZV9ieXRlcyI6IDE5NCwKICAgICAgICAgICJzaGEyNTYiOiAiOWU1OGQ0ZjkwYWEyYWU1NjBmMjQ5OTY1ODc4MTg3ZjQwYTkyZjhlYTEyYTE2ZjQ1ZTZlZmNlZGNkYzFmNjUxYiIsCiAgICAgICAgICAiZ2l0X2Jsb2IiOiAiNDYyZGZhZTI2YzQyYTUwYWNiYWQyYWU5ODVmNjUyZjE5MWE4NWMxNSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJwYXRoIjogImJ1aWxkLmdyYWRsZSIsCiAgICAgICAgICAidGV4dCI6ICJwbHVnaW5zIHtcbiAgICBpZCAnamF2YS1saWJyYXJ5J1xuICAgIGlkICduZXQubmVvZm9yZ2VkLm1vZGRldicgdmVyc2lvbiAnMi4wLjE0OSdcbn1cbmphdmEudG9vbGNoYWluLmxhbmd1YWdlVmVyc2lv", "index": 5, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5386027Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "biA9IEphdmFMYW5ndWFnZVZlcnNpb24ub2YoMjEpXG5uZW9Gb3JnZSB7XG4gICAgZW5hYmxlIHtcbiAgICAgICAgdmVyc2lvbiA9ICcyMS4xLjI1OSdcbiAgICAgICAgZGlzYWJsZVJlY29tcGlsYXRpb24gPSBmYWxzZVxuICAgIH1cbn1cbiIsCiAgICAgICAgICAic2l6ZV9ieXRlcyI6IDI0MCwKICAgICAgICAgICJzaGEyNTYiOiAiYWYwMzk2OTBiY2FlODM2ZTM4OTlkOGI2OTEwMzdhOGU2ZmE2NWU1ZmEzNzViNDI5MWQwZTE1MTUzMzdkMWQ1NyIsCiAgICAgICAgICAiZ2l0X2Jsb2IiOiAiZDhmYTJmMjY4OWZkMDU5NzA2ZmU3OTE0M2Q2NjQ5OTBhOTgxMDk3YSIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJwYXRoIjogImdyYWRsZS5wcm9wZXJ0aWVzIiwKICAgICAgICAgICJ0ZXh0IjogIm9yZy5ncmFkbGUuanZtYXJncz0tWG14M0dcbm9yZy5ncmFkbGUuZGFlbW9uPWZhbHNlXG5vcmcuZ3JhZGxlLnBhcmFsbGVsPWZhbHNlXG5vcmcuZ3JhZGxlLmNhY2hpbmc9ZmFsc2VcbiIsCiAgICAgICAgICAic2l6ZV9ieXRlcyI6IDEwMSwKICAgICAgICAgICJzaGEyNTYiOiAiZmQxYTY5YmNjNTc0ODhlNzA4", "index": 6, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5403489Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "MWZiNTFhZjUyZDUxNmY5Nzk0Y2M4YzY3YTBkOWRmYWFiYWM5ODQ5OTY5OWE5YSIsCiAgICAgICAgICAiZ2l0X2Jsb2IiOiAiNGMxNzE0YWQ1NjhkODBjYmFhODQ5MWI2ODZkMjA2NDdlMzAzOWEyYSIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJjb3B5X3dyYXBwZXIiOiBbCiAgICAgICAgewogICAgICAgICAgInNvdXJjZSI6ICJhZGRvbi9ncmFkbGV3IiwKICAgICAgICAgICJ0YXJnZXQiOiAiZ3JhZGxldyIKICAgICAgICB9LAogICAgICAgIHsKICAgICAgICAgICJzb3VyY2UiOiAiYWRkb24vZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIuamFyIiwKICAgICAgICAgICJ0YXJnZXQiOiAiZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIuamFyIgogICAgICAgIH0sCiAgICAgICAgewogICAgICAgICAgInNvdXJjZSI6ICJhZGRvbi9ncmFkbGUvd3JhcHBlci9ncmFkbGUtd3JhcHBlci5wcm9wZXJ0aWVzIiwKICAgICAgICAgICJ0YXJnZXQiOiAiZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIucHJvcGVydGllcyIKICAgICAgICB9CiAgICAgIF0sCiAgICAgICJjb21tYW5kIjogWwogICAgICAgICJi", "index": 7, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5420835Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "YXNoIiwKICAgICAgICAiZ3JhZGxldyIsCiAgICAgICAgIi0tbm8tZGFlbW9uIiwKICAgICAgICAiLS1tYXgtd29ya2Vycz0yIiwKICAgICAgICAiLS1jb25zb2xlPXBsYWluIiwKICAgICAgICAiOmNyZWF0ZU1pbmVjcmFmdEFydGlmYWN0cyIKICAgICAgXSwKICAgICAgInJlc3VsdCI6ICJidWlsZC9tb2RkZXYvYXJ0aWZhY3RzL25lb2ZvcmdlLTIxLjEuMjU5LXNvdXJjZXMuamFyIiwKICAgICAgInNjb3BlIjogIk9ubHkgZGVwZW5kZW5jeSB0cmFuc2Zvcm1hdGlvbi9kZWNvbXBpbGF0aW9uIGFuZCBtYXRlcmlhbGl6YXRpb24uIE5vIGFkZG9uIGNvbXBpbGF0aW9uLCBhcHBsaWNhdGlvbi9HYW1lVGVzdC9uYXRpdmUgZ2FtZSBydW4sIGFjY2VwdGFuY2UgdmVyaWZpZXIsIGphdmFwIG9yIG9yaWdpbmFsIGFydGlmYWN0L2xvZyByZXF1ZXN0LiIKICAgIH0sCiAgICAibWVtYmVycyI6IFsKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9sZXZlbC9jaHVuay9zdG9yYWdlL0lPV29ya2VyLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IHsKICAgICAgICAgICJieXRlcyI6IDExNDM4", "index": 8, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5438519Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "LAogICAgICAgICAgInNoYTI1NiI6ICJhNzJlYWQ3NDBkYjBjY2MyMzlhNGRlOGUzZWY5NmZmNGMzYTRhYWUzYmQzYzdhYjE4YWFmN2IwMDkzODI0OGZjIgogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbCiAgICAgICAgICAiaXNPbGRDaHVua0Fyb3VuZCIsCiAgICAgICAgICAiY3JlYXRlT2xkRGF0YUZvclJlZ2lvbiIKICAgICAgICBdLAogICAgICAgICJzY29wZSI6ICJBY3R1YWwgb2xkLWRhdGEtcXVlcnksIHN0b3JhZ2UgcHJvZHVjZXIsIGRpc3BhdGNoIG9yIG5hdGl2ZSBnZW5lcmF0aW9uIGNhbGwtcGF0aCBzb3VyY2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3dvcmxkL2xldmVsL2NodW5rL3N0b3JhZ2UvQ2h1bmtTdG9yYWdlLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IG51bGwsCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIK", "index": 9, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5456365Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9sZXZlbC9jaHVuay9zdG9yYWdlL1JlZ2lvbkZpbGVTdG9yYWdlLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IG51bGwsCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9sZXZlbC9jaHVuay9zdG9yYWdlL1JlZ2lvbkZpbGUuamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogbnVsbCwKICAgICAgICAicmVxdWlyZWRfbWV0aG9kcyI6IFtdLAogICAgICAgICJzY29wZSI6ICJBY3R1YWwgb2xkLWRhdGEtcXVlcnksIHN0b3JhZ2UgcHJvZHVjZXIsIGRpc3BhdGNoIG9yIG5hdGl2ZSBnZW5lcmF0aW9uIGNhbGwtcGF0aCBzb3VyY2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0", "index": 10, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5474040Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "L1V0aWwuamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogbnVsbCwKICAgICAgICAicmVxdWlyZWRfbWV0aG9kcyI6IFtdLAogICAgICAgICJzY29wZSI6ICJBY3R1YWwgb2xkLWRhdGEtcXVlcnksIHN0b3JhZ2UgcHJvZHVjZXIsIGRpc3BhdGNoIG9yIG5hdGl2ZSBnZW5lcmF0aW9uIGNhbGwtcGF0aCBzb3VyY2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3V0aWwvdGhyZWFkL1Byb2Nlc3Nvck1haWxib3guamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogewogICAgICAgICAgImJ5dGVzIjogNDY3MCwKICAgICAgICAgICJzaGEyNTYiOiAiMzNkZjc0MDQwZDA4NDQ0ODYxNmM2ZWEyZDg3OGUxMWY0ZjY1OTY0OTEyNmRiNWY3ODg2YzJkNGRmMDkyNzBhNiIKICAgICAgICB9LAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkFjdHVhbCBvbGQtZGF0YS1xdWVyeSwgc3RvcmFnZSBwcm9kdWNlciwgZGlzcGF0Y2ggb3IgbmF0aXZlIGdlbmVyYXRpb24gY2FsbC1wYXRoIHNvdXJjZS4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAi", "index": 11, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5491474Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "bWVtYmVyIjogIm5ldC9taW5lY3JhZnQvdXRpbC90aHJlYWQvUHJvY2Vzc29ySGFuZGxlLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IG51bGwsCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC91dGlsL3RocmVhZC9TdHJpY3RRdWV1ZS5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiB7CiAgICAgICAgICAiYnl0ZXMiOiAyOTQ1LAogICAgICAgICAgInNoYTI1NiI6ICJhMTViN2RhMTgxYjI1MmM0ZTFiZGMzZWMyMzYxNTFjYWQxNGZlZDk5MjAwYzQxMjUyNDYzMjA4ZDI3NTJhZTcyIgogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxs", "index": 12, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5509125Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "LXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC9zZXJ2ZXIvbGV2ZWwvV29ybGRHZW5SZWdpb24uamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogbnVsbCwKICAgICAgICAicmVxdWlyZWRfbWV0aG9kcyI6IFtdLAogICAgICAgICJzY29wZSI6ICJBY3R1YWwgb2xkLWRhdGEtcXVlcnksIHN0b3JhZ2UgcHJvZHVjZXIsIGRpc3BhdGNoIG9yIG5hdGl2ZSBnZW5lcmF0aW9uIGNhbGwtcGF0aCBzb3VyY2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3dvcmxkL2xldmVsL2xldmVsZ2VuL2JsZW5kaW5nL0JsZW5kZXIuamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogbnVsbCwKICAgICAgICAicmVxdWlyZWRfbWV0aG9kcyI6IFtdLAogICAgICAgICJzY29wZSI6ICJBY3R1YWwgb2xkLWRhdGEtcXVlcnksIHN0b3JhZ2UgcHJvZHVjZXIsIGRpc3BhdGNoIG9yIG5hdGl2ZSBnZW5lcmF0aW9uIGNhbGwtcGF0aCBzb3VyY2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0", "index": 13, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5526798Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "L3dvcmxkL2xldmVsL2NodW5rL3N0YXR1cy9DaHVua1N0YXR1c1Rhc2tzLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IHsKICAgICAgICAgICJieXRlcyI6IDExNTA0LAogICAgICAgICAgInNoYTI1NiI6ICI2MDEzM2Y1MzZkNzkxNjUwODliNjI4ZGNiYWVjMmE3ZTI3NDVmYWMxZGJhNzBhZTUxMzg4OWY3OGJjMmI3MGJjIgogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiQWN0dWFsIG9sZC1kYXRhLXF1ZXJ5LCBzdG9yYWdlIHByb2R1Y2VyLCBkaXNwYXRjaCBvciBuYXRpdmUgZ2VuZXJhdGlvbiBjYWxsLXBhdGggc291cmNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC9zZXJ2ZXIvbGV2ZWwvQ2h1bmtNYXAuamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogewogICAgICAgICAgImJ5dGVzIjogNjAzNzMsCiAgICAgICAgICAic2hhMjU2IjogIjgwNTEwNjJiMGYwYjI1YjFmNjQ3MDQzNzFiMGQwZmIwZTliZmMwNmRkMjg5ZWFlMjk3MTYzYmVlNTE2NGQ2NDgiCiAgICAgICAgfSwKICAgICAgICAicmVxdWly", "index": 14, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5544316Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ZWRfbWV0aG9kcyI6IFtdLAogICAgICAgICJzY29wZSI6ICJBY3R1YWwgb2xkLWRhdGEtcXVlcnksIHN0b3JhZ2UgcHJvZHVjZXIsIGRpc3BhdGNoIG9yIG5hdGl2ZSBnZW5lcmF0aW9uIGNhbGwtcGF0aCBzb3VyY2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3dvcmxkL2xldmVsL2NodW5rL3N0b3JhZ2UvRW50aXR5U3RvcmFnZS5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiB7CiAgICAgICAgICAiYnl0ZXMiOiA2NTEwLAogICAgICAgICAgInNoYTI1NiI6ICJiY2ViYWI1NDFhMzY2MjA3YTZmMTBmOGQ0NWI1NDBiOTk1YjVhMWNiODk3MjNiMmI0NGEyMDRjYzAzNzc0YTgwIgogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiU2VwYXJhdGUgZW50aXR5LXJlYWRpbmVzcyBzdG9yYWdlIHBhdGg7IG5vIGNhdXNlIHRyYW5zZmVyIGZyb20gbGFuZG1hcmsuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3dvcmxkL2xldmVsL2VudGl0eS9QZXJzaXN0ZW50RW50aXR5", "index": 15, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5561630Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "U2VjdGlvbk1hbmFnZXIuamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogewogICAgICAgICAgImJ5dGVzIjogMjAxNDQsCiAgICAgICAgICAic2hhMjU2IjogIjEyMTIyYzZjZDdlMjY0NWY5ZThkMWYzZjQ5NTI5OGU3MGU2OGI5NjMxZGE1ZDVlYTg4MzE5OTcxOGMyNTUzOTUiCiAgICAgICAgfSwKICAgICAgICAicmVxdWlyZWRfbWV0aG9kcyI6IFtdLAogICAgICAgICJzY29wZSI6ICJTZXBhcmF0ZSBlbnRpdHktcmVhZGluZXNzIHN0b3JhZ2UgcGF0aDsgbm8gY2F1c2UgdHJhbnNmZXIgZnJvbSBsYW5kbWFyay4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWVtYmVyIjogIm5ldC9taW5lY3JhZnQvd29ybGQvbGV2ZWwvY2h1bmsvc3RvcmFnZS9TaW1wbGVSZWdpb25TdG9yYWdlLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IHsKICAgICAgICAgICJieXRlcyI6IDE5OTEsCiAgICAgICAgICAic2hhMjU2IjogIjlhYzEzNzE2YmNmOTM5NjdmMGFhYjYwYzIyMTExYWI0YzY5NDA4NWFjMzZmNmRmMDRhNmViYTBiNDBiNzUxNTMiCiAgICAgICAgfSwKICAgICAgICAicmVxdWlyZWRfbWV0aG9kcyI6IFtdLAogICAg", "index": 16, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5578973Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ICAgICJzY29wZSI6ICJTZXBhcmF0ZSBlbnRpdHktcmVhZGluZXNzIHN0b3JhZ2UgcGF0aDsgbm8gY2F1c2UgdHJhbnNmZXIgZnJvbSBsYW5kbWFyay4iCiAgICAgIH0sCiAgICAgIHsKICAgICAgICAibWVtYmVyIjogIm5ldC9taW5lY3JhZnQvc2VydmVyL25ldHdvcmsvU2VydmVyR2FtZVBhY2tldExpc3RlbmVySW1wbC5qYXZhIiwKICAgICAgICAiZXhwZWN0ZWQiOiBudWxsLAogICAgICAgICJyZXF1aXJlZF9tZXRob2RzIjogW10sCiAgICAgICAgInNjb3BlIjogIkV4YWN0IGN1cnJlbnQgQUlSIHdhdGNoZG9nIG1vdmUtcGFja2V0L3Bvc2l0aW9uL2NodW5rLXdhaXQgc291cmNlIHBhdGg7IG5vIHRyYW5zZmVyIG9mIGxhbmRtYXJrIG9yIHByZXZpb3VzIFByZXNlbmNlIGNhdXNlLiIKICAgICAgfSwKICAgICAgewogICAgICAgICJtZW1iZXIiOiAibmV0L21pbmVjcmFmdC93b3JsZC9lbnRpdHkvRW50aXR5LmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IG51bGwsCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiRXhhY3QgY3VycmVudCBBSVIgd2F0Y2hkb2cgbW92ZS1w", "index": 17, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5596282Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "YWNrZXQvcG9zaXRpb24vY2h1bmstd2FpdCBzb3VyY2UgcGF0aDsgbm8gdHJhbnNmZXIgb2YgbGFuZG1hcmsgb3IgcHJldmlvdXMgUHJlc2VuY2UgY2F1c2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3dvcmxkL2xldmVsL0xldmVsLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IG51bGwsCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiRXhhY3QgY3VycmVudCBBSVIgd2F0Y2hkb2cgbW92ZS1wYWNrZXQvcG9zaXRpb24vY2h1bmstd2FpdCBzb3VyY2UgcGF0aDsgbm8gdHJhbnNmZXIgb2YgbGFuZG1hcmsgb3IgcHJldmlvdXMgUHJlc2VuY2UgY2F1c2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3NlcnZlci9sZXZlbC9TZXJ2ZXJDaHVua0NhY2hlLmphdmEiLAogICAgICAgICJleHBlY3RlZCI6IHsKICAgICAgICAgICJieXRlcyI6IDIyNjIxLAogICAgICAgICAgInNoYTI1NiI6ICIwMjQ2NWZlZDMyZmI3NmNmMmJjNDE1YzZlYzU4YmEzZDdjZGY3YjI1ODBhZjJkZTZmOWJh", "index": 18, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5613466Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "MGMyNzhjMWJmMzA2IgogICAgICAgIH0sCiAgICAgICAgInJlcXVpcmVkX21ldGhvZHMiOiBbXSwKICAgICAgICAic2NvcGUiOiAiRXhhY3QgY3VycmVudCBBSVIgd2F0Y2hkb2cgbW92ZS1wYWNrZXQvcG9zaXRpb24vY2h1bmstd2FpdCBzb3VyY2UgcGF0aDsgbm8gdHJhbnNmZXIgb2YgbGFuZG1hcmsgb3IgcHJldmlvdXMgUHJlc2VuY2UgY2F1c2UuIgogICAgICB9LAogICAgICB7CiAgICAgICAgIm1lbWJlciI6ICJuZXQvbWluZWNyYWZ0L3NlcnZlci9NaW5lY3JhZnRTZXJ2ZXIuamF2YSIsCiAgICAgICAgImV4cGVjdGVkIjogewogICAgICAgICAgImJ5dGVzIjogODM2MjksCiAgICAgICAgICAic2hhMjU2IjogImI5MDZjNjU5NzA5NWUyMDZhZGU2YTlkYjM0Zjc2OTkzZjY2N2JkZjJiZmFjYWVjYTc5M2JhOWNlMTRlNTY4ZWQiCiAgICAgICAgfSwKICAgICAgICAicmVxdWlyZWRfbWV0aG9kcyI6IFtdLAogICAgICAgICJzY29wZSI6ICJFeGFjdCBjdXJyZW50IEFJUiB3YXRjaGRvZyBtb3ZlLXBhY2tldC9wb3NpdGlvbi9jaHVuay13YWl0IHNvdXJjZSBwYXRoOyBubyB0cmFuc2ZlciBvZiBsYW5kbWFyayBvciBw", "index": 19, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5630886Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "cmV2aW91cyBQcmVzZW5jZSBjYXVzZS4iCiAgICAgIH0KICAgIF0sCiAgICAibGltaXRzIjogewogICAgICAiYXJjaGl2ZV9ieXRlcyI6IDE2Nzc3MjE2LAogICAgICAiY2VudHJhbF9lbnRyaWVzIjogMzI3NjgsCiAgICAgICJtZW1iZXJfYnl0ZXMiOiAyMDk3MTUyLAogICAgICAiZXhwYW5kZWRfYnl0ZXMiOiAyNjg0MzU0NTYsCiAgICAgICJzZWxlY3RlZF9zb3VyY2VfYnl0ZXMiOiAyMDk3MTUyLAogICAgICAicG9ydGFibGVfdG90YWxfYnl0ZXMiOiA0MTk0MzA0LAogICAgICAicmVjZWlwdF9ieXRlcyI6IDI2MjE0NCwKICAgICAgIm1hbmlmZXN0X2J5dGVzIjogODM4ODYwOCwKICAgICAgIm1hdGVyaWFsaXphdGlvbl9zZWNvbmRzIjogMTIwMCwKICAgICAgIm1hdGVyaWFsaXphdGlvbl9sb2dfYnl0ZXMiOiA0MTk0MzA0LAogICAgICAic2h1dGRvd25fc2Vjb25kcyI6IDEwLAogICAgICAic291cmNlX3BhdGhfY2hhcnMiOiA1MTIKICAgIH0sCiAgICAiaG9zdCI6ICJ1YnVudHUiLAogICAgInNjb3BlIjogIlJlYWQtb25seSBwcmltYXJ5IHRleHQtc291cmNlIHJlY292ZXJ5LiBFeGFjdCBoaXN0b3JpY2FsIGFy", "index": 20, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5648092Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "Y2hpdmUgYW5kIGtub3duIG1lbWJlciBoYXNoZXMgbXVzdCBtYXRjaDsgbWlzbWF0Y2ggaXMgaW5zcGVjdGlvbiBmYWlsdXJlLCBuZXZlciBhIHN1YnN0aXR1dGUgcHJpbWFyeSBpbnB1dCBvciBydW50aW1lIHF1YWxpZmljYXRpb24uIiwKICAgICJhZGRpdGlvbmFsX2FjdHVhbF9zdGFja19zY29wZSI6ICJGaXZlIGZpeGVkIGN1cnJlbnQtd2F0Y2hkb2cgbWVtYmVycyBzaGFyZSB0aGlzIHNhbWUgcGlubmVkIGFyY2hpdmU7IG5vIHNlY29uZCBhY3F1aXNpdGlvbiBhbmQgbm8gY2FwIGNoYW5nZS4iCiAgfSwKICAic291cmNlX2NvbW1pdCI6ICJkMjg1ZjIwMjkzYTFkNjBkMDhhODYwNDc0OWFiNTQ2N2Y0YzU5ZDZjIiwKICAic291cmNlX3RyZWUiOiAiODZhMmM3NDNiNmU5NTZjOGRkNjEyYmQ4NDYxMGVlY2MyZDE0YjdhZSIsCiAgImhlbHBlcl9jb21taXQiOiAiMGMzYzlmYmZkYTZkYzVmY2FiODVlMGI5MGZlNzA1NDk5NmIxOGE1YiIsCiAgInJ1bl9pZCI6ICI0NzQ2MzMyNTk1NiIsCiAgInJ1bl9hdHRlbXB0IjogIjEiLAogICJqb2IiOiAiaW5zcGVjdC1waW5uZWQtaW8tc291cmNlcyIsCiAgInNvdXJjZV9maWxl", "index": 21, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5665658Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "cyI6IFsKICAgIHsKICAgICAgInBhdGgiOiAiYWRkb24vYnVpbGQuZ3JhZGxlIiwKICAgICAgImJ5dGVzIjogNzEyNjAsCiAgICAgICJzaGEyNTYiOiAiMTdmYTAxNDJhZTdmZWFkMTg0MjAzZjAyOGJkZWM3N2U0MTUyOGE0Zjg2YzhhMGYxM2YyZTI3NThlZjZmY2UyOSIsCiAgICAgICJnaXRfYmxvYiI6ICJlNDE3MmFlNGUzZWIxNDlmNWQwOTk2ZTczMThlYTg2ZTczZTU2YWMzIgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAiYWRkb24vZ3JhZGxlLnByb3BlcnRpZXMiLAogICAgICAiYnl0ZXMiOiAyNTIsCiAgICAgICJzaGEyNTYiOiAiM2NjYmZkMzBhYWRmNDZhYmUxNWE0YzE1MjA5MDg1YmU2NDcxOTI5ODJkMDRiOTkwODJhYWFlZTIzMTczZDUyNiIsCiAgICAgICJnaXRfYmxvYiI6ICI2OTc2ZGZhMDM5NTEzNmJkZjQyN2Q4MjIxOGJkNTJmMmJkNWE3Mzk3IgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAiYWRkb24vc2V0dGluZ3MuZ3JhZGxlIiwKICAgICAgImJ5dGVzIjogMjcwLAogICAgICAic2hhMjU2IjogIjYyYjYzODA0NTcyZWU5MzYzMjhjZGQ4ZTdhOTExMjkyYTlmZDk5MDNkOGM1YWY0N2NkNDY2", "index": 22, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5683244Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "M2U2YjQ3YmM4MGUiLAogICAgICAiZ2l0X2Jsb2IiOiAiNzZlYzRmNjVkNjI3ZWIxYzgyODJkY2EzMzIzMWMxZGQyYWY5ZGE1OSIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFkZG9uL2dyYWRsZXciLAogICAgICAiYnl0ZXMiOiA4NzMzLAogICAgICAic2hhMjU2IjogImIxODdiNGM1MmU3NDlmNTc2MGFmZGQ2ZmFkYzMxYjJhOThhZDM1ZmIyNDliZjBkZmYwM2I3MjY1MGYzMjA0MDkiLAogICAgICAiZ2l0X2Jsb2IiOiAiMjNkMTVhOTM2NzA3MTE0NWU5Yzc5YmI0ZGRmODc5ZDFmYmU3OGI1ZCIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFkZG9uL2dyYWRsZS93cmFwcGVyL2dyYWRsZS13cmFwcGVyLmphciIsCiAgICAgICJieXRlcyI6IDQ1NjMzLAogICAgICAic2hhMjU2IjogIjQyM2NiNDY5Y2NjMGVjYzMxZjBlNGUxYzMwOTk3NjE5OGNjYjczNGNkY2JiNzAyOWQ0YmRhMGYxOGY1N2U4ZDkiLAogICAgICAiZ2l0X2Jsb2IiOiAiZjhlMWVlMzEyNWZlMDc2OGU5YTc2ZWU5NzdhYzA4OWViNjU3MDA1ZSIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFkZG9uL2dyYWRsZS93cmFwcGVyL2dyYWRs", "index": 23, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5700744Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ZS13cmFwcGVyLnByb3BlcnRpZXMiLAogICAgICAiYnl0ZXMiOiAzMzksCiAgICAgICJzaGEyNTYiOiAiNjFmNjlhNjBiODA0ZDcwYTZiYzI3YjQ1NGQyOGNkNTI0OGIwMGYzYmUyZTNkZDczNTVjZDEwZGY1YTg4NDMyOSIsCiAgICAgICJnaXRfYmxvYiI6ICI1MGJmYzMzMjBkNmZkNTdkNjBjNWM3YTcyMTE0MjhiNzgzZDU1ZGFhIgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAiZG9jcy9ldmlkZW5jZS9waGFzZTYtbGFuZG1hcmstd29yay1vYnNlcnZhdGlvbi0yYmUxYTQ0Ni9waW5uZWQtc291cmNlLWludmVudG9yeS5qc29uIiwKICAgICAgImJ5dGVzIjogNzA4MSwKICAgICAgInNoYTI1NiI6ICJmYWE3ZDdjODk3MzA2YjQyYWRjNDExOGQyMTRkN2EyZTcwYThiNWFlMGQ4ODg1YjEzZDU3N2ExODc1YzU0ZTExIiwKICAgICAgImdpdF9ibG9iIjogIjk4MDI2MzNmNzU4OWE1YzI1ZTZjMjA0ZWQ0NmQxYTIxOTQyMDJjZmIiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJkb2NzL2V2aWRlbmNlL3BoYXNlNi1yZWFkaW5lc3MtZmFpbHVyZS1vYnNlcnZhdGlvbi0yYmUxYTQ0Ni9waW5uZWQtc291cmNlLW1hbmlm", "index": 24, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5718134Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ZXN0Lmpzb24iLAogICAgICAiYnl0ZXMiOiAzMDc3LAogICAgICAic2hhMjU2IjogImE3M2NhOTRkNTJhN2E3MWZjMDc3MWQyNzg2YTAwOTA4Nzc2MmYyMzc0OTM4NzM5YmRhOTI3NDVkYTRkOTM4NjgiLAogICAgICAiZ2l0X2Jsb2IiOiAiZTkwOTMzZTg4MzNiYzViMTE5MWUxNzg2OTM0Y2RkYTQ1NGY2ZTYwOCIKICAgIH0KICBdLAogICJzb3VyY2VzIjogW10sCiAgInBvcnRhYmxlX2ZpbGVzIjogWwogICAgewogICAgICAicGF0aCI6ICJkZXBlbmRlbmN5LXNvdXJjZS1tYXRlcmlhbGl6YXRpb24ubG9nIiwKICAgICAgImtpbmQiOiAib3JpZ2luYWxfZGVwZW5kZW5jeV9wcm9jZXNzX2xvZyIsCiAgICAgICJieXRlcyI6IDQ3MDgsCiAgICAgICJzaGEyNTYiOiAiYjNkNGQyMDgzMGRjZWQxYWYxZTcxZjIzODg3Nzg3ZjQ0YmQxZDQ0MjJmZjQzY2EzYTZlNjZiNjI4ZmY4NzkyOSIsCiAgICAgICJnaXRfYmxvYiI6ICIwZDQyODg3NzQ3OGJhMTZkMjM4NzIwMWZlNDIyZmM5ODc1ZjI0MDE3IiwKICAgICAgImNvbXBsZXRlIjogdHJ1ZSwKICAgICAgInN0YXRlIjogImVtaXR0ZWQiCiAgICB9CiAgXSwKICAibmF0aXZlX2Fj", "index": 25, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5735259Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "Y2VwdGFuY2VfZ3JhbnRlZCI6IGZhbHNlLAogICJuYXRpdmVfZ2FtZXBsYXlfcnVuIjogZmFsc2UsCiAgImFkZG9uX2NvbXBpbGF0aW9uX29yX3Rlc3RzX3J1biI6IGZhbHNlLAogICJqYXZhcF91c2VkIjogZmFsc2UsCiAgIm9yaWdpbmFsX2FjdGlvbnNfbG9nX29yX2FydGlmYWN0X3JlcXVlc3RlZCI6IGZhbHNlLAogICJzY29wZSI6ICJFeGFjdCBoYXNoLXBpbm5lZCBzb3VyY2UgdGV4dCBvbmx5LiBEZXBlbmRlbmN5IG1hdGVyaWFsaXphdGlvbiBpcyBub3QgcnVudGltZSBxdWFsaWZpY2F0aW9uIG9yIGEgY2F1c2UgZGV0ZXJtaW5hdGlvbi4iLAogICJzb3VyY2VfYmluZGluZ192ZXJpZmllZCI6IHRydWUsCiAgImlzb2xhdGVkX3Byb2plY3RfZmlsZXMiOiBbCiAgICB7CiAgICAgICJwYXRoIjogInNldHRpbmdzLmdyYWRsZSIsCiAgICAgICJieXRlcyI6IDE5NCwKICAgICAgInNoYTI1NiI6ICI5ZTU4ZDRmOTBhYTJhZTU2MGYyNDk5NjU4NzgxODdmNDBhOTJmOGVhMTJhMTZmNDVlNmVmY2VkY2RjMWY2NTFiIiwKICAgICAgImdpdF9ibG9iIjogIjQ2MmRmYWUyNmM0MmE1MGFjYmFkMmFlOTg1ZjY1MmYxOTFhODVj", "index": 26, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5752701Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "MTUiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJidWlsZC5ncmFkbGUiLAogICAgICAiYnl0ZXMiOiAyNDAsCiAgICAgICJzaGEyNTYiOiAiYWYwMzk2OTBiY2FlODM2ZTM4OTlkOGI2OTEwMzdhOGU2ZmE2NWU1ZmEzNzViNDI5MWQwZTE1MTUzMzdkMWQ1NyIsCiAgICAgICJnaXRfYmxvYiI6ICJkOGZhMmYyNjg5ZmQwNTk3MDZmZTc5MTQzZDY2NDk5MGE5ODEwOTdhIgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAiZ3JhZGxlLnByb3BlcnRpZXMiLAogICAgICAiYnl0ZXMiOiAxMDEsCiAgICAgICJzaGEyNTYiOiAiZmQxYTY5YmNjNTc0ODhlNzA4MWZiNTFhZjUyZDUxNmY5Nzk0Y2M4YzY3YTBkOWRmYWFiYWM5ODQ5OTY5OWE5YSIsCiAgICAgICJnaXRfYmxvYiI6ICI0YzE3MTRhZDU2OGQ4MGNiYWE4NDkxYjY4NmQyMDY0N2UzMDM5YTJhIgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAiZ3JhZGxldyIsCiAgICAgICJzb3VyY2VfcGF0aCI6ICJhZGRvbi9ncmFkbGV3IiwKICAgICAgImJ5dGVzIjogODczMywKICAgICAgInNoYTI1NiI6ICJiMTg3YjRjNTJlNzQ5ZjU3NjBhZmRkNmZhZGMzMWIyYTk4YWQz", "index": 27, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5770279Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "NWZiMjQ5YmYwZGZmMDNiNzI2NTBmMzIwNDA5IiwKICAgICAgImdpdF9ibG9iIjogIjIzZDE1YTkzNjcwNzExNDVlOWM3OWJiNGRkZjg3OWQxZmJlNzhiNWQiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJncmFkbGUvd3JhcHBlci9ncmFkbGUtd3JhcHBlci5qYXIiLAogICAgICAic291cmNlX3BhdGgiOiAiYWRkb24vZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIuamFyIiwKICAgICAgImJ5dGVzIjogNDU2MzMsCiAgICAgICJzaGEyNTYiOiAiNDIzY2I0NjljY2MwZWNjMzFmMGU0ZTFjMzA5OTc2MTk4Y2NiNzM0Y2RjYmI3MDI5ZDRiZGEwZjE4ZjU3ZThkOSIsCiAgICAgICJnaXRfYmxvYiI6ICJmOGUxZWUzMTI1ZmUwNzY4ZTlhNzZlZTk3N2FjMDg5ZWI2NTcwMDVlIgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAiZ3JhZGxlL3dyYXBwZXIvZ3JhZGxlLXdyYXBwZXIucHJvcGVydGllcyIsCiAgICAgICJzb3VyY2VfcGF0aCI6ICJhZGRvbi9ncmFkbGUvd3JhcHBlci9ncmFkbGUtd3JhcHBlci5wcm9wZXJ0aWVzIiwKICAgICAgImJ5dGVzIjogMzM5LAogICAgICAic2hhMjU2IjogIjYxZjY5YTYwYjgw", "index": 28, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5787888Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "NGQ3MGE2YmMyN2I0NTRkMjhjZDUyNDhiMDBmM2JlMmUzZGQ3MzU1Y2QxMGRmNWE4ODQzMjkiLAogICAgICAiZ2l0X2Jsb2IiOiAiNTBiZmMzMzIwZDZmZDU3ZDYwYzVjN2E3MjExNDI4Yjc4M2Q1NWRhYSIKICAgIH0KICBdLAogICJtYXRlcmlhbGl6YXRpb24iOiB7CiAgICAiY29tbWFuZCI6IFsKICAgICAgImJhc2giLAogICAgICAiZ3JhZGxldyIsCiAgICAgICItLW5vLWRhZW1vbiIsCiAgICAgICItLW1heC13b3JrZXJzPTIiLAogICAgICAiLS1jb25zb2xlPXBsYWluIiwKICAgICAgIjpjcmVhdGVNaW5lY3JhZnRBcnRpZmFjdHMiCiAgICBdLAogICAgIndvcmtpbmdfZGlyZWN0b3J5X3Njb3BlIjogImlzb2xhdGVkIGRlcGVuZGVuY3kgcHJvamVjdCBvdXRzaWRlIHRlc3RlZC1zb3VyY2UiLAogICAgInRpbWVvdXRfc2Vjb25kcyI6IDEyMDAsCiAgICAib3V0cHV0X2NhcF9ieXRlcyI6IDQxOTQzMDQsCiAgICAidGFyZ2V0X2dhbWVfb3JfdGVzdF9leGVjdXRlZCI6IGZhbHNlLAogICAgInRpbWVkX291dCI6IGZhbHNlLAogICAgIm92ZXJmbG93IjogZmFsc2UsCiAgICAicmVhZGVyX2Vycm9yIjogbnVsbCwKICAg", "index": 29, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5805349Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ICJlb2YiOiB0cnVlLAogICAgImJ5dGVzX3JldGFpbmVkIjogNDcwOCwKICAgICJyZXR1cm5fY29kZSI6IDAsCiAgICAicHJvY2Vzc19zdG9wcGVkIjogdHJ1ZSwKICAgICJyZWFkZXJfc3RvcHBlZCI6IHRydWUsCiAgICAiZHVyYXRpb25fbmFub3MiOiAxNzgxMDIxNjI5ODAsCiAgICAibG9nIjogewogICAgICAiYnl0ZXMiOiA0NzA4LAogICAgICAic2hhMjU2IjogImIzZDRkMjA4MzBkY2VkMWFmMWU3MWYyMzg4Nzc4N2Y0NGJkMWQ0NDIyZmY0M2NhM2E2ZTY2YjYyOGZmODc5MjkiLAogICAgICAiZ2l0X2Jsb2IiOiAiMGQ0Mjg4Nzc0NzhiYTE2ZDIzODcyMDFmZTQyMmZjOTg3NWYyNDAxNyIsCiAgICAgICJyZXRhaW5lZF9wYXRoIjogImRlcGVuZGVuY3ktc291cmNlLW1hdGVyaWFsaXphdGlvbi5sb2ciCiAgICB9CiAgfSwKICAibWF0ZXJpYWxpemVkX2FyY2hpdmUiOiB7CiAgICAiYnl0ZXMiOiA5NDAwOTAzLAogICAgInNoYTI1NiI6ICI3Y2I0ODY1M2NhOTRmOWQ0M2VkYTZmOGIzYjU2ZDA1MDM4MTVjZDA3Yjc2YTU0MDVmOTEyOTdmYTczZjdiZmQzIiwKICAgICJnaXRfYmxvYiI6ICI3YThlOWFjOTBjZDNlZDcz", "index": 30, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5816766Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "MzUzMDc2MzZjMDM3ZDc1NThkNjgxODk3IiwKICAgICJyZXRhaW5lZF9wYXRoIjogImlucHV0cy9zb3VyY2VzV2l0aE5lb0ZvcmdlLnppcCIsCiAgICAidmVyaWZpZWRfYWdhaW5zdF9oaXN0b3JpY2FsX3BpbiI6IGZhbHNlCiAgfSwKICAiZXJyb3JfdHlwZSI6ICJWYWx1ZUVycm9yIiwKICAiZXJyb3JfbWVzc2FnZSI6ICJNYXRlcmlhbGl6ZWQgYXJjaGl2ZSBkaWZmZXJzIGZyb20gZXhhY3QgaGlzdG9yaWNhbCBwcmltYXJ5IGlucHV0IiwKICAiaHR0cF9zdGF0dXMiOiBudWxsCn0K", "index": 31, "path": "inspection.json", "total": 32}
+2026-12-05T02:07:35.5821334Z HG_PHASE6_IO_SOURCE_FILE {"archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3", "base64_bytes": 6280, "bytes": 4708, "chunk_count": 9, "complete": true, "git_blob": "0d428877478ba16d2387201fe422fc9875f24017", "helper_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b", "kind": "original_dependency_process_log", "path": "dependency-source-materialization.log", "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929", "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c", "state": "emitted"}
+2026-12-05T02:07:35.5831583Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "RG93bmxvYWRpbmcgaHR0cHM6Ly9zZXJ2aWNlcy5ncmFkbGUub3JnL2Rpc3RyaWJ1dGlvbnMvZ3JhZGxlLTkuMi4xLWJpbi56aXAKLi4uLi4uLi4uLi4uMTAlLi4uLi4uLi4uLi4uLjIwJS4uLi4uLi4uLi4uLi4zMCUuLi4uLi4uLi4uLi4uNDAlLi4uLi4uLi4uLi4uLjUwJS4uLi4uLi4uLi4uLi42MCUuLi4uLi4uLi4uLi4uNzAlLi4uLi4uLi4uLi4uLjgwJS4uLi4uLi4uLi4uLi45MCUuLi4uLi4uLi4uLi4uMTAwJQoKV2VsY29tZSB0byBHcmFkbGUgOS4yLjEhCgpIZXJlIGFyZSB0aGUgaGlnaGxpZ2h0cyBvZiB0aGlzIHJlbGVhc2U6CiAtIFdpbmRvd3MgQVJNIHN1cHBvcnQKIC0gSW1wcm92ZWQgcHVibGlzaGluZyBBUElzCiAtIEJldHRlciBndWlkYW5jZSBmb3IgZGVwZW5kZW5jeSB2ZXJpZmljYXRpb24gZmFpbHVyZXMKCkZvciBtb3JlIGRldGFpbHMgc2VlIGh0dHBzOi8vZG9jcy5ncmFkbGUub3JnLzkuMi4xL3JlbGVhc2Utbm90ZXMuaHRtbAoKVG8gaG9ub3VyIHRoZSBKVk0gc2V0dGluZ3MgZm9yIHRoaXMgYnVpbGQgYSBzaW5nbGUtdXNlIERhZW1vbiBwcm9jZXNzIHdpbGwgYmUgZm9ya2VkLiBGb3IgbW9y", "index": 0, "path": "dependency-source-materialization.log", "total": 9}
+2026-12-05T02:07:35.5848598Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ZSBvbiB0aGlzLCBwbGVhc2UgcmVmZXIgdG8gaHR0cHM6Ly9kb2NzLmdyYWRsZS5vcmcvOS4yLjEvdXNlcmd1aWRlL2dyYWRsZV9kYWVtb24uaHRtbCNzZWM6ZGlzYWJsaW5nX3RoZV9kYWVtb24gaW4gdGhlIEdyYWRsZSBkb2N1bWVudGF0aW9uLgpEYWVtb24gd2lsbCBiZSBzdG9wcGVkIGF0IHRoZSBlbmQgb2YgdGhlIGJ1aWxkIAoKPiBUYXNrIDpjcmVhdGVNaW5lY3JhZnRBcnRpZmFjdHMKTG9hZGVkIDEzMSBhcnRpZmFjdHMgZnJvbSAvaG9tZS9ydW5uZXIvd29yay9IdW50ZXJzLWFuZC1HYXRlcy9IdW50ZXJzLWFuZC1HYXRlcy9waW5uZWQtaW8tc291cmNlLXByb2plY3QvYnVpbGQvdG1wL2NyZWF0ZU1pbmVjcmFmdEFydGlmYWN0cy9uZnJ0X2FydGlmYWN0X21hbmlmZXN0LnByb3BlcnRpZXMKG1sxbSoqKiBTdGFydGVkIHdvcmtpbmcgb24gG1s0bWRvd25sb2FkSnNvbhtbMjM7MG0bWzIzOzBtCiAg4oaTIGh0dHBzOi8vcGlzdG9uLW1ldGEubW9qYW5nLmNvbS9tYy9nYW1lL3ZlcnNpb25fbWFuaWZlc3RfdjIuanNvbgogIOKGkyBodHRwczovL3Bpc3Rvbi1tZXRhLm1vamFuZy5jb20vdjEvcGFja2FnZXMvYzJl", "index": 1, "path": "dependency-source-materialization.log", "total": 9}
+2026-12-05T02:07:35.5865635Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ZGNlM2YyZTdlYTc1YjBiYjBjZGY3NzhjNjg3NmFhMDBmMmIxNC8xLjIxLjEuanNvbgogG1sxbRtbOTJt4pyTG1syMzswbSBDb21wbGV0ZWQgG1s0bWRvd25sb2FkSnNvbhtbMjM7MG0gaW4gMC4zOXMKG1sxbSoqKiBTdGFydGVkIHdvcmtpbmcgb24gG1s0bWRvd25sb2FkQ2xpZW50TWFwcGluZ3MbWzIzOzBtG1syMzswbQobWzFtKioqIFN0YXJ0ZWQgd29ya2luZyBvbiAbWzRtZG93bmxvYWRTZXJ2ZXIbWzIzOzBtG1syMzswbQobWzFtKioqIFN0YXJ0ZWQgd29ya2luZyBvbiAbWzRtZG93bmxvYWRDbGllbnQbWzIzOzBtG1syMzswbQogIOKGkyBodHRwczovL3Bpc3Rvbi1kYXRhLm1vamFuZy5jb20vdjEvb2JqZWN0cy8zMGM3M2IxYzVkYTc4NzkwOWIyZjczMzQwNDE5ZmRmMTNiOWRlZjg4L2NsaWVudC5qYXIKICDihpMgaHR0cHM6Ly9waXN0b24tZGF0YS5tb2phbmcuY29tL3YxL29iamVjdHMvNTkzNTNmYjQwYzM2ZDMwNGYyMDM1ZDUxZTdkNmU2YmFhOThkYzA1Yy9zZXJ2ZXIuamFyCiAg4oaTIGh0dHBzOi8vcGlzdG9uLWRhdGEubW9qYW5nLmNvbS92MS9vYmplY3RzLzIyNDRiNmYwNzIyNTY2NjdiY2Q5YTczZGYx", "index": 2, "path": "dependency-source-materialization.log", "total": 9}
+2026-12-05T02:07:35.5882490Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "MjRkNmM1OGRlNzc5OTIvY2xpZW50LnR4dAogG1sxbRtbOTJt4pyTG1syMzswbSBDb21wbGV0ZWQgG1s0bWRvd25sb2FkQ2xpZW50TWFwcGluZ3MbWzIzOzBtIGluIDAuNDdzChtbMW0qKiogU3RhcnRlZCB3b3JraW5nIG9uIBtbNG1tZXJnZU1hcHBpbmdzG1syMzswbRtbMjM7MG0KIOKGsyBSdW5uaW5nIGV4dGVybmFsIHRvb2wgbmV0Lm5lb2ZvcmdlZC5pbnN0YWxsZXJ0b29sczppbnN0YWxsZXJ0b29sczoyLjEuMjpmYXRqYXIKIBtbMW0bWzkybeKckxtbMjM7MG0gQ29tcGxldGVkIBtbNG1kb3dubG9hZENsaWVudBtbMjM7MG0gaW4gMC44NnMKG1sxbSoqKiBTdGFydGVkIHdvcmtpbmcgb24gG1s0bXN0cmlwQ2xpZW50G1syMzswbRtbMjM7MG0KIBtbMW0bWzkybeKckxtbMjM7MG0gQ29tcGxldGVkIBtbNG1kb3dubG9hZFNlcnZlchtbMjM7MG0gaW4gMS4xOXMKG1sxbSoqKiBTdGFydGVkIHdvcmtpbmcgb24gG1s0bWV4dHJhY3RTZXJ2ZXIbWzIzOzBtG1syMzswbQog4oazIFJ1bm5pbmcgZXh0ZXJuYWwgdG9vbCBuZXQubmVvZm9yZ2VkLmluc3RhbGxlcnRvb2xzOmluc3RhbGxlcnRvb2xzOjIuMS4yOmZhdGphcgog", "index": 3, "path": "dependency-source-materialization.log", "total": 9}
+2026-12-05T02:07:35.5899579Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "G1sxbRtbOTJt4pyTG1syMzswbSBDb21wbGV0ZWQgG1s0bWV4dHJhY3RTZXJ2ZXIbWzIzOzBtIGluIDAuNzlzChtbMW0qKiogU3RhcnRlZCB3b3JraW5nIG9uIBtbNG1zdHJpcFNlcnZlchtbMjM7MG0bWzIzOzBtCiAbWzFtG1s5Mm3inJMbWzIzOzBtIENvbXBsZXRlZCAbWzRtbWVyZ2VNYXBwaW5ncxtbMjM7MG0gaW4gMy45N3MKIBtbMW0bWzkybeKckxtbMjM7MG0gQ29tcGxldGVkIBtbNG1zdHJpcFNlcnZlchtbMjM7MG0gaW4gMi40N3MKIBtbMW0bWzkybeKckxtbMjM7MG0gQ29tcGxldGVkIBtbNG1zdHJpcENsaWVudBtbMjM7MG0gaW4gMy42N3MKG1sxbSoqKiBTdGFydGVkIHdvcmtpbmcgb24gG1s0bW1lcmdlG1syMzswbRtbMjM7MG0KIOKGsyBSdW5uaW5nIGV4dGVybmFsIHRvb2wgbmV0Lm5lb2ZvcmdlZDptZXJnZXRvb2w6Mi4wLjM6ZmF0amFyCiAbWzFtG1s5Mm3inJMbWzIzOzBtIENvbXBsZXRlZCAbWzRtbWVyZ2UbWzIzOzBtIGluIDMuMjlzChtbMW0qKiogU3RhcnRlZCB3b3JraW5nIG9uIBtbNG1yZW5hbWUbWzIzOzBtG1syMzswbQog4oazIFJ1bm5pbmcgZXh0ZXJuYWwgdG9vbCBuZXQubmVvZm9yZ2Vk", "index": 4, "path": "dependency-source-materialization.log", "total": 9}
+2026-12-05T02:07:35.5916768Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "OkF1dG9SZW5hbWluZ1Rvb2w6Mi4wLjM6YWxsCiAbWzFtG1s5Mm3inJMbWzIzOzBtIENvbXBsZXRlZCAbWzRtcmVuYW1lG1syMzswbSBpbiA2LjkycwobWzFtKioqIFN0YXJ0ZWQgd29ya2luZyBvbiAbWzRtZGVjb21waWxlG1syMzswbRtbMjM7MG0KIOKGsyBSdW5uaW5nIGV4dGVybmFsIHRvb2wgb3JnLnZpbmVmbG93ZXI6dmluZWZsb3dlcjoxLjEwLjEKIBtbMW0bWzkybeKckxtbMjM7MG0gQ29tcGxldGVkIBtbNG1kZWNvbXBpbGUbWzIzOzBtIGluIDYzLjA3cwobWzFtKioqIFN0YXJ0ZWQgd29ya2luZyBvbiAbWzRtaW5qZWN0G1syMzswbRtbMjM7MG0KIBtbMW0bWzkybeKckxtbMjM7MG0gQ29tcGxldGVkIBtbNG1pbmplY3QbWzIzOzBtIGluIDIuMTJzChtbMW0qKiogU3RhcnRlZCB3b3JraW5nIG9uIBtbNG1wYXRjaBtbMjM7MG0bWzIzOzBtCiDihrMgUnVubmluZyBleHRlcm5hbCB0b29sIGlvLmNvZGVjaGlja2VuOkRpZmZQYXRjaDoyLjAuMC4zNjphbGwKIBtbMW0bWzkybeKckxtbMjM7MG0gQ29tcGxldGVkIBtbNG1wYXRjaBtbMjM7MG0gaW4gMi43NnMKG1sxbSoqKiBTdGFydGVkIHdvcmtpbmcgb24gG1s0", "index": 5, "path": "dependency-source-materialization.log", "total": 9}
+2026-12-05T02:07:35.5934023Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "bWFwcGx5TmVvZm9yZ2VQYXRjaGVzG1syMzswbRtbMjM7MG0KIOKGsyBSdW5uaW5nIGV4dGVybmFsIHRvb2wgaW8uY29kZWNoaWNrZW46RGlmZlBhdGNoOjIuMC4wLjM2OmFsbAogG1sxbRtbOTJt4pyTG1syMzswbSBDb21wbGV0ZWQgG1s0bWFwcGx5TmVvZm9yZ2VQYXRjaGVzG1syMzswbSBpbiAyLjMwcwobWzFtKioqIFN0YXJ0ZWQgd29ya2luZyBvbiAbWzRtdHJhbnNmb3JtU291cmNlcxtbMjM7MG0bWzIzOzBtCiDihrMgUnVubmluZyBleHRlcm5hbCB0b29sIG5ldC5uZW9mb3JnZWQuanN0OmpzdC1jbGktYnVuZGxlOjIuMC4xMQogG1sxbRtbOTJt4pyTG1syMzswbSBDb21wbGV0ZWQgG1s0bXRyYW5zZm9ybVNvdXJjZXMbWzIzOzBtIGluIDguODBzChtbMW0qKiogU3RhcnRlZCB3b3JraW5nIG9uIBtbNG1yZWNvbXBpbGUbWzIzOzBtG1syMzswbQogOTYgaXRlbXMgb24gdGhlIGNvbXBpbGUgY2xhc3NwYXRoCiAwIGl0ZW1zIG9uIHRoZSBzb3VyY2VwYXRoChtbMW0qKiogU3RhcnRlZCB3b3JraW5nIG9uIBtbNG1zb3VyY2VzV2l0aE5lb0ZvcmdlG1syMzswbRtbMjM7MG0KIENvbXBpbGluZyA1MzY0IHNvdXJjZSBm", "index": 6, "path": "dependency-source-materialization.log", "total": 9}
+2026-12-05T02:07:35.5951092Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "aWxlcwogG1sxbRtbOTJt4pyTG1syMzswbSBDb21wbGV0ZWQgG1s0bXNvdXJjZXNXaXRoTmVvRm9yZ2UbWzIzOzBtIGluIDMuNzZzCkNvcGllZCAwIHJlc291cmNlIGZpbGVzCiAbWzFtG1s5Mm3inJMbWzIzOzBtIENvbXBsZXRlZCAbWzRtcmVjb21waWxlG1syMzswbSBpbiAzNi4xNHMKG1sxbSoqKiBTdGFydGVkIHdvcmtpbmcgb24gG1s0bWNvbXBpbGVkV2l0aE5lb0ZvcmdlG1syMzswbRtbMjM7MG0KIBtbMW0bWzkybeKckxtbMjM7MG0gQ29tcGxldGVkIBtbNG1jb21waWxlZFdpdGhOZW9Gb3JnZRtbMjM7MG0gaW4gNS4wN3MKG1sxbSoqKiBTdGFydGVkIHdvcmtpbmcgb24gG1s0bXNvdXJjZXNBbmRDb21waWxlZFdpdGhOZW9Gb3JnZRtbMjM7MG0bWzIzOzBtCiAbWzFtG1s5Mm3inJMbWzIzOzBtIENvbXBsZXRlZCAbWzRtc291cmNlc0FuZENvbXBpbGVkV2l0aE5lb0ZvcmdlG1syMzswbSBpbiAyLjcwcwpUb3RhbCBydW50aW1lOiAxMzkuMzRzCgoKQlVJTEQgU1VDQ0VTU0ZVTCBpbiAybSA1NnMKMSBhY3Rpb25hYmxlIHRhc2s6IDEgZXhlY3V0ZWQKQ29uc2lkZXIgZW5hYmxpbmcgY29uZmlndXJhdGlvbiBjYWNo", "index": 7, "path": "dependency-source-materialization.log", "total": 9}
+2026-12-05T02:07:35.5960836Z HG_PHASE6_IO_SOURCE_BASE64 {"data": "ZSB0byBzcGVlZCB1cCB0aGlzIGJ1aWxkOiBodHRwczovL2RvY3MuZ3JhZGxlLm9yZy85LjIuMS91c2VyZ3VpZGUvY29uZmlndXJhdGlvbl9jYWNoZV9lbmFibGluZy5odG1sCg==", "index": 8, "path": "dependency-source-materialization.log", "total": 9}
+2026-12-05T02:07:35.5963212Z HG_PHASE6_IO_SOURCE_COMPLETE {"emitted": ["inspection.json", "dependency-source-materialization.log"], "helper_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b", "native_acceptance_granted": false, "omitted": [], "receipt": {"bytes": 18129, "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775", "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631"}, "source_commit": "d285f20293a1d60d08a8604749ab5467f4c59d6c"}
+2026-12-05T02:07:35.5977951Z ##[error]Process completed with exit code 1.
+2026-12-05T02:07:35.6082984Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-12-05T02:07:35.6083591Z with:
+2026-12-05T02:07:35.6083839Z   name: phase6-pinned-io-source-47463325956
+2026-12-05T02:07:35.6084166Z   path: native-io-source-inspection/
+2026-12-05T02:07:35.6084448Z   if-no-files-found: error
+2026-12-05T02:07:35.6084704Z   retention-days: 90
+2026-12-05T02:07:35.6084931Z   compression-level: 6
+2026-12-05T02:07:35.6085173Z   overwrite: false
+2026-12-05T02:07:35.6085414Z   include-hidden-files: false
+2026-12-05T02:07:35.6085662Z env:
+2026-12-05T02:07:35.6085875Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:07:35.6117312Z   IO_SOURCE_INSPECTION_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_tree":"86a2c743b6e956c8dd612bd84610eecc2d14b7ae","source_parents":["86bfb6838065cc5703cf5fb989d1bc70b76e7c15","0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b"],"helper_branch":"diagnostic/phase6-pinned-io-default-source-20261205","helper_parent":"d285f20293a1d60d08a8604749ab5467f4c59d6c","source_pins":[{"path":"addon/build.gradle","git_blob":"e4172ae4e3eb149f5d0996e7318ea86e73e56ac3","bytes":71260},{"path":"addon/gradle.properties","git_blob":"6976dfa0395136bdf427d82218bd52f2bd5a7397","bytes":252},{"path":"addon/settings.gradle","git_blob":"76ec4f65d627eb1c8282dca33231c1dd2af9da59","bytes":270},{"path":"addon/gradlew","git_blob":"23d15a9367071145e9c79bb4ddf879d1fbe78b5d","bytes":8733},{"path":"addon/gradle/wrapper/gradle-wrapper.jar","git_blob":"f8e1ee3125fe0768e9a76ee977ac089eb657005e","bytes":45633},{"path":"addon/gradle/wrapper/gradle-wrapper.properties","git_blob":"50bfc3320d6fd57d60c5c7a7211428b783d55daa","bytes":339},{"path":"docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json","git_blob":"9802633f7589a5c25e6c204ed46d1a2194202cfb","bytes":7081},{"path":"docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json","git_blob":"e90933e8833bc5b1191e1786934cdda454f6e608","bytes":3077}],"archive":{"filename":"sourcesWithNeoForge.zip","historical_cache_filename":"sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip","bytes":9400903,"sha256":"cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"},"historical_archive_inventory":"9802633f7589a5c25e6c204ed46d1a2194202cfb","historical_io_member_manifest":"e90933e8833bc5b1191e1786934cdda454f6e608","no_retained_copy_review":"0243ad9e90e9ce4c2b11fe8b486ccb46befaf72f","materialization":{"kind":"isolated_dependency_source_pipeline","minecraft":"1.21.1","neoforge":"21.1.259","moddev_plugin":"2.0.149","gradle":"9.2.1","gradle_distribution_sha256":"72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f","java_major":21,"project_files":[{"path":"settings.gradle","text":"pluginManagement {\n    repositories {\n        gradlePluginPortal()\n        maven { url = 'https://maven.neoforged.net/releases' }\n    }\n}\nrootProject.name = 'phase6-pinned-io-source-inspection'\n","size_bytes":194,"sha256":"9e58d4f90aa2ae560f249965878187f40a92f8ea12a16f45e6efcedcdc1f651b","git_blob":"462dfae26c42a50acbad2ae985f652f191a85c15"},{"path":"build.gradle","text":"plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.149'\n}\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\nneoForge {\n    enable {\n        version = '21.1.259'\n        disableRecompilation = false\n    }\n}\n","size_bytes":240,"sha256":"af039690bcae836e3899d8b691037a8e6fa65e5fa375b4291d0e1515337d1d57","git_blob":"d8fa2f2689fd059706fe79143d664990a981097a"},{"path":"gradle.properties","text":"org.gradle.jvmargs=-Xmx3G\norg.gradle.daemon=false\norg.gradle.parallel=false\norg.gradle.caching=false\n","size_bytes":101,"sha256":"fd1a69bcc57488e7081fb51af52d516f9794cc8c67a0d9dfaabac98499699a9a","git_blob":"4c1714ad568d80cbaa8491b686d20647e3039a2a"}],"copy_wrapper":[{"source":"addon/gradlew","target":"gradlew"},{"source":"addon/gradle/wrapper/gradle-wrapper.jar","target":"gradle/wrapper/gradle-wrapper.jar"},{"source":"addon/gradle/wrapper/gradle-wrapper.properties","target":"gradle/wrapper/gradle-wrapper.properties"}],"command":["bash","gradlew","--no-daemon","--max-workers=2","--console=plain",":createMinecraftArtifacts"],"result":"build/moddev/artifacts/neoforge-21.1.259-sources.jar","scope":"Only dependency transformation/decompilation and materialization. No addon compilation, application/GameTest/native game run, acceptance verifier, javap or original artifact/log request."},"members":[{"member":"net/minecraft/world/level/chunk/storage/IOWorker.java","expected":{"bytes":11438,"sha256":"a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"},"required_methods":["isOldChunkAround","createOldDataForRegion"],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/ChunkStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFileStorage.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/RegionFile.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/Util.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorMailbox.java","expected":{"bytes":4670,"sha256":"33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/ProcessorHandle.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/util/thread/StrictQueue.java","expected":{"bytes":2945,"sha256":"a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/WorldGenRegion.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/levelgen/blending/Blender.java","expected":null,"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/status/ChunkStatusTasks.java","expected":{"bytes":11504,"sha256":"60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/server/level/ChunkMap.java","expected":{"bytes":60373,"sha256":"8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"},"required_methods":[],"scope":"Actual old-data-query, storage producer, dispatch or native generation call-path source."},{"member":"net/minecraft/world/level/chunk/storage/EntityStorage.java","expected":{"bytes":6510,"sha256":"bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/entity/PersistentEntitySectionManager.java","expected":{"bytes":20144,"sha256":"12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java","expected":{"bytes":1991,"sha256":"9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153"},"required_methods":[],"scope":"Separate entity-readiness storage path; no cause transfer from landmark."},{"member":"net/minecraft/server/network/ServerGamePacketListenerImpl.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/entity/Entity.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/world/level/Level.java","expected":null,"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/level/ServerChunkCache.java","expected":{"bytes":22621,"sha256":"02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."},{"member":"net/minecraft/server/MinecraftServer.java","expected":{"bytes":83629,"sha256":"b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"},"required_methods":[],"scope":"Exact current AIR watchdog move-packet/position/chunk-wait source path; no transfer of landmark or previous Presence cause."}],"limits":{"archive_bytes":16777216,"central_entries":32768,"member_bytes":2097152,"expanded_bytes":268435456,"selected_source_bytes":2097152,"portable_total_bytes":4194304,"receipt_bytes":262144,"manifest_bytes":8388608,"materialization_seconds":1200,"materialization_log_bytes":4194304,"shutdown_seconds":10,"source_path_chars":512},"host":"ubuntu","scope":"Read-only primary text-source recovery. Exact historical archive and known member hashes must match; mismatch is inspection failure, never a substitute primary input or runtime qualification.","additional_actual_stack_scope":"Five fixed current-watchdog members share this same pinned archive; no second acquisition and no cap change."}
+2026-12-05T02:07:35.6148478Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:07:35.6148913Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T02:07:35.6149338Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:07:35.6149712Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:07:35.6150076Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:07:35.6150442Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T02:07:35.6150863Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T02:07:35.6151338Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-05T02:07:35.6151723Z   MAVEN_ARGS: -ntp
+2026-12-05T02:07:35.6151950Z ##[endgroup]
+2026-12-05T02:07:35.7873989Z With the provided path, there will be 3 files uploaded
+2026-12-05T02:07:35.7877823Z Artifact name is valid!
+2026-12-05T02:07:35.7878934Z Root directory input is valid!
+2026-12-05T02:07:36.0489051Z Beginning upload of artifact content to blob storage
+2026-12-05T02:07:36.8813978Z Uploaded bytes 8193620
+2026-12-05T02:07:36.9240055Z Finished uploading artifact content to blob storage!
+2026-12-05T02:07:36.9241326Z SHA256 digest of uploaded artifact zip is 3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846
+2026-12-05T02:07:36.9243215Z Finalizing artifact upload
+2026-12-05T02:07:37.3389123Z Artifact phase6-pinned-io-source-47463325956.zip successfully finalized. Artifact ID 15908906435
+2026-12-05T02:07:37.3390631Z Artifact phase6-pinned-io-source-47463325956 has been successfully uploaded! Final size is 8193620 bytes. Artifact ID is 15908906435
+2026-12-05T02:07:37.3394877Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47463325956/artifacts/15908906435
+2026-12-05T02:07:37.3633965Z Post job cleanup.
+2026-12-05T02:07:37.5051521Z Post job cleanup.
+2026-12-05T02:07:37.6037728Z [command]/usr/bin/git version
+2026-12-05T02:07:37.6115841Z git version 2.56.1
+2026-12-05T02:07:37.6155744Z Temporarily overriding HOME='/home/runner/work/_temp/53db2232-3093-4cde-a6e0-154d0644d8f6' before making global git config changes
+2026-12-05T02:07:37.6157272Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T02:07:37.6162138Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source
+2026-12-05T02:07:37.6200337Z Removing SSH command configuration
+2026-12-05T02:07:37.6207226Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T02:07:37.6250052Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T02:07:37.6702734Z Removing HTTP extra header
+2026-12-05T02:07:37.6704159Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T02:07:37.6760204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T02:07:37.7160906Z Removing includeIf entries pointing to credentials config files
+2026-12-05T02:07:37.7170233Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T02:07:37.7212633Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T02:07:37.7710317Z Cleaning up orphan processes

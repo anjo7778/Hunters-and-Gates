@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "kind": "fixed_b0c9_ferry_original_reader_evidence_elements",
+  "ready": false,
+  "source_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "file_count": 21,
+  "total_bytes": 317869,
+  "scope": "Unreferenced immutable evidence files only. This element map is not a source tree, ref, launch, original acquisition or native acceptance.",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42c452f03e17ccd491523336d13a2047efacd462",
+      "bytes": 28226,
+      "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/pending-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b79b68ba7eea826430e5feeb9b45414ccd6fc727",
+      "bytes": 36453,
+      "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/pending-spec.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934",
+      "bytes": 1572,
+      "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8108db7005dd25972e7dcd634dd4e125711b77da",
+      "bytes": 29350,
+      "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d0058a04c1fe4dc6a68e19b56614c3b8f57efa0",
+      "bytes": 37755,
+      "sha256": "04bcde7429a799672f670831d9e8483050eee1a11771d7e6fbadb9bf5f688c9d"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/complete-adaptation.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35959dd6859859050ac44549ff6b7dbb8cb000a1",
+      "bytes": 39746,
+      "sha256": "3cc1913888e9e77cebdc760360d89ec66d71de175fd01d6a5a3036de1cd58099"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/preservation-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3e7b33a9970105433492f8aa5aeea2f3dd2dc7c",
+      "bytes": 9268,
+      "sha256": "5f1a36d2e2c6776c045c7cc6e1752e1e29b383db50334a94b42cb1e28ff48651"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93c2c845fc53de7908cb1c66caad054b3c8d077e",
+      "bytes": 3605,
+      "sha256": "a8aa9ab2e128001ca28ce66b9a010c2206d8f6607efb4fb5f1eea0c3723f4dea"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/source-selector-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e39773ba0e92cc73571ad05c7bff8f2011e35b0",
+      "bytes": 27416,
+      "sha256": "5bbf937a4dead78ed90f378791ff1644380ae992f7fa94f0ba509f1a345e0dba"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/pending-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d919efe33fe483cb94d57f2b1cfc27c8f0f4974",
+      "bytes": 12179,
+      "sha256": "62b80f79c52ac38796bb5661149cb5a072e357e8bc5619a3f98211682db7565b"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/author-static-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "125b46cab04a0b44240972fad95155a655e4e8bb",
+      "bytes": 7724,
+      "sha256": "3ce5e9fa6bb20df0ba0f082d0d925e88e9f4517f5da2cd4a535f9f1b37e26238"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67e6242dc883ff1892d73d4074a7cdc24d3abc0b",
+      "bytes": 5779,
+      "sha256": "dad4a4ae0deadf891f38c8d364226340fc44650b024207e5a8df29ad4cf2cb91"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/ci-decoder-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43a80412afa23b1063be6354491850a5612c5076",
+      "bytes": 8664,
+      "sha256": "1b04bd276cffcec10aa42519506ad8c0ffdbb21373f062206ad16d8ab5da2902"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/ci-decoder-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab587e865259c70a2019cd2bc4f40a63fda98159",
+      "bytes": 17822,
+      "sha256": "2d8c1c8dea06e2325ebc85bb9c6d999d76d4bb8702af303c30214800df24323e"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/ci-decoder-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "368902efab96eaee928bd8749698c6ed7eb10498",
+      "bytes": 8571,
+      "sha256": "a35dca968c0072a0c176e871d887a9e1a5a389e0f56bad79cd6fba84d1d1b855"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/native-producer-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b55d4716b36c96a02846b8ce2f006d12719c1d55",
+      "bytes": 6940,
+      "sha256": "c24b99d79ed7597952a6a2f69c1ea5588480ab08a0ff2a2a1a21ac082d51d4fc"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/native-producer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f93a2e01d286c81872a992d31363263db48b3da2",
+      "bytes": 5909,
+      "sha256": "8887ff8c326585be3688136bcd847b2fbadedcab0c287ff589ae12f15637d40f"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/native-producer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea1ff0f13cc3f1fbca2bec5b2a9eb8c934bb01ab",
+      "bytes": 9281,
+      "sha256": "c4ea331ff06feefe359d804716c493ad9fed320f1045f1080efe0cecee12cefc"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/saved-root-original-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8088adbab0dfa527b991950770d6dc695f325287",
+      "bytes": 2282,
+      "sha256": "542a23add030331ce18a08e7880e2b77602365266feb0bb6d1d5a86101441c52"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/saved-original-terminal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dd70581b64a188d3a59c5984409b5a616c6596b",
+      "bytes": 18098,
+      "sha256": "3fa5bb6ffab0b62477289a797925df9f9fcff74a9063ee024ea06c9978954e69"
+    },
+    {
+      "path": "docs/evidence/phase6-ferry-fresh-opening-b0c9-original-reader/source-commit-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ac660a72615456bbc24ea3efa1142e911679185",
+      "bytes": 1229,
+      "sha256": "ab99b9d6a72a4592813b8f14f1c18f3141beeb46b4d07a3c9a9c66288614ae82"
+    }
+  ]
+}

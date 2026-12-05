@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "root_original_windows_outboard_wrapper_derivation",
+  "base": {
+    "size_bytes": 8941,
+    "sha256": "1d35e0e6c2ac3d5ffac6f1ab9bc2da57fc58d497f649b5b8260fbe603323bd6d",
+    "git_blob": "25ef397e4c47743ec66066e7ee2f51aa1b53093f"
+  },
+  "candidate": {
+    "size_bytes": 8916,
+    "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+    "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba"
+  },
+  "derivation": "579e5b00b6988518aa364f63fbc5561f272fab2d",
+  "source_parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "workflow_path": ".github/workflows/phase6-windows-npc-outboard.yml",
+  "branch": "diagnostic/phase6-windows-npc-outboard-20261205",
+  "whole_jobs_exact": true,
+  "jobs_block": {
+    "size_bytes": 8658,
+    "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+    "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+  },
+  "declared_step_count": 13,
+  "scope": "Only workflow name, exact push branch and concurrency group change. All Windows platform, 40-minute limit, full pack/resources, original commands, target+damage observations, strict gates, collector and retention remain byte-identical."
+}

@@ -1,0 +1,872 @@
+{
+  "schema": 1,
+  "status": "STATIC_FROZEN_DECODER_PAIR_CLEAR",
+  "artifacts": [
+    {
+      "name": "producer",
+      "indexed_spans": 13,
+      "unified_hunks": 7,
+      "base": {
+        "size_bytes": 27565,
+        "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+        "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+      },
+      "candidate": {
+        "size_bytes": 28226,
+        "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+        "git_blob": "42c452f03e17ccd491523336d13a2047efacd462"
+      }
+    },
+    {
+      "name": "workflow",
+      "indexed_spans": 21,
+      "unified_hunks": 9,
+      "base": {
+        "size_bytes": 35702,
+        "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+        "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+      },
+      "candidate": {
+        "size_bytes": 36453,
+        "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b",
+        "git_blob": "b79b68ba7eea826430e5feeb9b45414ccd6fc727"
+      }
+    },
+    {
+      "name": "spec",
+      "indexed_spans": 7,
+      "unified_hunks": 1,
+      "base": {
+        "size_bytes": 1581,
+        "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+        "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+      },
+      "candidate": {
+        "size_bytes": 1572,
+        "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e",
+        "git_blob": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934"
+      }
+    },
+    {
+      "name": "decoder",
+      "indexed_spans": 9,
+      "unified_hunks": 3,
+      "base": {
+        "size_bytes": 28854,
+        "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+        "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+      },
+      "candidate": {
+        "size_bytes": 29350,
+        "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446",
+        "git_blob": "8108db7005dd25972e7dcd634dd4e125711b77da"
+      }
+    }
+  ],
+  "unchanged_JS_blocks": [
+    "need",
+    "obj",
+    "keys",
+    "int",
+    "same",
+    "checkId",
+    "rawFrame",
+    "pngFacts",
+    "validateExpected",
+    "headerCheck",
+    "reportBytesFromFrame",
+    "derivedSectionBytesFromFrame",
+    "replayWholeSection",
+    "replayCaptureBinding"
+  ],
+  "complete_framing_prefix_bytes": 3781,
+  "canonical_paths": 13,
+  "checks": [
+    {
+      "name": "producer_base_hash",
+      "passed": true
+    },
+    {
+      "name": "producer_candidate_hash",
+      "passed": true
+    },
+    {
+      "name": "producer_ASCII_offsets",
+      "passed": true
+    },
+    {
+      "name": "producer_span_1",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_1",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_1",
+      "passed": true
+    },
+    {
+      "name": "producer_span_2",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_2",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_2",
+      "passed": true
+    },
+    {
+      "name": "producer_span_3",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_3",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_3",
+      "passed": true
+    },
+    {
+      "name": "producer_span_4",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_4",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_4",
+      "passed": true
+    },
+    {
+      "name": "producer_span_5",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_5",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_5",
+      "passed": true
+    },
+    {
+      "name": "producer_span_6",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_6",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_6",
+      "passed": true
+    },
+    {
+      "name": "producer_span_7",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_7",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_7",
+      "passed": true
+    },
+    {
+      "name": "producer_span_8",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_8",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_8",
+      "passed": true
+    },
+    {
+      "name": "producer_span_9",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_9",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_9",
+      "passed": true
+    },
+    {
+      "name": "producer_span_10",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_10",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_10",
+      "passed": true
+    },
+    {
+      "name": "producer_span_11",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_11",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_11",
+      "passed": true
+    },
+    {
+      "name": "producer_span_12",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_12",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_12",
+      "passed": true
+    },
+    {
+      "name": "producer_span_13",
+      "passed": true
+    },
+    {
+      "name": "producer_forward_offset_13",
+      "passed": true
+    },
+    {
+      "name": "producer_reverse_offset_13",
+      "passed": true
+    },
+    {
+      "name": "producer_whole_indexed_both_directions",
+      "passed": true
+    },
+    {
+      "name": "producer_whole_unified_both_directions",
+      "passed": true
+    },
+    {
+      "name": "workflow_base_hash",
+      "passed": true
+    },
+    {
+      "name": "workflow_candidate_hash",
+      "passed": true
+    },
+    {
+      "name": "workflow_ASCII_offsets",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_1",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_1",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_1",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_2",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_2",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_2",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_3",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_3",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_3",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_4",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_4",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_4",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_5",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_5",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_5",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_6",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_6",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_6",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_7",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_7",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_7",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_8",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_8",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_8",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_9",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_9",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_9",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_10",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_10",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_10",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_11",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_11",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_11",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_12",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_12",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_12",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_13",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_13",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_13",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_14",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_14",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_14",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_15",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_15",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_15",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_16",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_16",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_16",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_17",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_17",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_17",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_18",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_18",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_18",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_19",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_19",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_19",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_20",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_20",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_20",
+      "passed": true
+    },
+    {
+      "name": "workflow_span_21",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_offset_21",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_offset_21",
+      "passed": true
+    },
+    {
+      "name": "workflow_whole_indexed_both_directions",
+      "passed": true
+    },
+    {
+      "name": "workflow_whole_unified_both_directions",
+      "passed": true
+    },
+    {
+      "name": "spec_base_hash",
+      "passed": true
+    },
+    {
+      "name": "spec_candidate_hash",
+      "passed": true
+    },
+    {
+      "name": "spec_ASCII_offsets",
+      "passed": true
+    },
+    {
+      "name": "spec_span_1",
+      "passed": true
+    },
+    {
+      "name": "spec_forward_offset_1",
+      "passed": true
+    },
+    {
+      "name": "spec_reverse_offset_1",
+      "passed": true
+    },
+    {
+      "name": "spec_span_2",
+      "passed": true
+    },
+    {
+      "name": "spec_forward_offset_2",
+      "passed": true
+    },
+    {
+      "name": "spec_reverse_offset_2",
+      "passed": true
+    },
+    {
+      "name": "spec_span_3",
+      "passed": true
+    },
+    {
+      "name": "spec_forward_offset_3",
+      "passed": true
+    },
+    {
+      "name": "spec_reverse_offset_3",
+      "passed": true
+    },
+    {
+      "name": "spec_span_4",
+      "passed": true
+    },
+    {
+      "name": "spec_forward_offset_4",
+      "passed": true
+    },
+    {
+      "name": "spec_reverse_offset_4",
+      "passed": true
+    },
+    {
+      "name": "spec_span_5",
+      "passed": true
+    },
+    {
+      "name": "spec_forward_offset_5",
+      "passed": true
+    },
+    {
+      "name": "spec_reverse_offset_5",
+      "passed": true
+    },
+    {
+      "name": "spec_span_6",
+      "passed": true
+    },
+    {
+      "name": "spec_forward_offset_6",
+      "passed": true
+    },
+    {
+      "name": "spec_reverse_offset_6",
+      "passed": true
+    },
+    {
+      "name": "spec_span_7",
+      "passed": true
+    },
+    {
+      "name": "spec_forward_offset_7",
+      "passed": true
+    },
+    {
+      "name": "spec_reverse_offset_7",
+      "passed": true
+    },
+    {
+      "name": "spec_whole_indexed_both_directions",
+      "passed": true
+    },
+    {
+      "name": "spec_whole_unified_both_directions",
+      "passed": true
+    },
+    {
+      "name": "decoder_base_hash",
+      "passed": true
+    },
+    {
+      "name": "decoder_candidate_hash",
+      "passed": true
+    },
+    {
+      "name": "decoder_ASCII_offsets",
+      "passed": true
+    },
+    {
+      "name": "decoder_span_1",
+      "passed": true
+    },
+    {
+      "name": "decoder_forward_offset_1",
+      "passed": true
+    },
+    {
+      "name": "decoder_reverse_offset_1",
+      "passed": true
+    },
+    {
+      "name": "decoder_span_2",
+      "passed": true
+    },
+    {
+      "name": "decoder_forward_offset_2",
+      "passed": true
+    },
+    {
+      "name": "decoder_reverse_offset_2",
+      "passed": true
+    },
+    {
+      "name": "decoder_span_3",
+      "passed": true
+    },
+    {
+      "name": "decoder_forward_offset_3",
+      "passed": true
+    },
+    {
+      "name": "decoder_reverse_offset_3",
+      "passed": true
+    },
+    {
+      "name": "decoder_span_4",
+      "passed": true
+    },
+    {
+      "name": "decoder_forward_offset_4",
+      "passed": true
+    },
+    {
+      "name": "decoder_reverse_offset_4",
+      "passed": true
+    },
+    {
+      "name": "decoder_span_5",
+      "passed": true
+    },
+    {
+      "name": "decoder_forward_offset_5",
+      "passed": true
+    },
+    {
+      "name": "decoder_reverse_offset_5",
+      "passed": true
+    },
+    {
+      "name": "decoder_span_6",
+      "passed": true
+    },
+    {
+      "name": "decoder_forward_offset_6",
+      "passed": true
+    },
+    {
+      "name": "decoder_reverse_offset_6",
+      "passed": true
+    },
+    {
+      "name": "decoder_span_7",
+      "passed": true
+    },
+    {
+      "name": "decoder_forward_offset_7",
+      "passed": true
+    },
+    {
+      "name": "decoder_reverse_offset_7",
+      "passed": true
+    },
+    {
+      "name": "decoder_span_8",
+      "passed": true
+    },
+    {
+      "name": "decoder_forward_offset_8",
+      "passed": true
+    },
+    {
+      "name": "decoder_reverse_offset_8",
+      "passed": true
+    },
+    {
+      "name": "decoder_span_9",
+      "passed": true
+    },
+    {
+      "name": "decoder_forward_offset_9",
+      "passed": true
+    },
+    {
+      "name": "decoder_reverse_offset_9",
+      "passed": true
+    },
+    {
+      "name": "decoder_whole_indexed_both_directions",
+      "passed": true
+    },
+    {
+      "name": "decoder_whole_unified_both_directions",
+      "passed": true
+    },
+    {
+      "name": "fourteen_complete_inherited_JS_blocks",
+      "passed": true
+    },
+    {
+      "name": "complete_3781_byte_parser_control_prefix_exact",
+      "passed": true
+    },
+    {
+      "name": "validateReceipt_only_kind_literal",
+      "passed": true
+    },
+    {
+      "name": "originalReportBytes_only_kind_literal",
+      "passed": true
+    },
+    {
+      "name": "derivedObserverBytes_only_kind_literal",
+      "passed": true
+    },
+    {
+      "name": "all_limits_exact",
+      "passed": true
+    },
+    {
+      "name": "decoder_fixed_spec_exact",
+      "passed": true
+    },
+    {
+      "name": "workflow_embedded_spec_exact",
+      "passed": true
+    },
+    {
+      "name": "whole_embedded_producer_exact",
+      "passed": true
+    },
+    {
+      "name": "all_13_source_paths_and_Git_pins_pair",
+      "passed": true
+    },
+    {
+      "name": "new_pin_0",
+      "passed": true
+    },
+    {
+      "name": "new_pin_1",
+      "passed": true
+    },
+    {
+      "name": "new_pin_2",
+      "passed": true
+    },
+    {
+      "name": "ten_prior_canonical_pins_exact",
+      "passed": true
+    },
+    {
+      "name": "exact_two_selected_originals",
+      "passed": true
+    },
+    {
+      "name": "raw_report_never_reserialized_for_export",
+      "passed": true
+    },
+    {
+      "name": "whole_protocol_value_unchanged",
+      "passed": true
+    },
+    {
+      "name": "no_new_native_or_replay_gate",
+      "passed": true
+    },
+    {
+      "name": "saved_actual_source_run_job_artifact_binding",
+      "passed": true
+    },
+    {
+      "name": "saved_actual_terminal_step_boundary",
+      "passed": true
+    }
+  ],
+  "scope": "Pure V8 exact source/delta reconstruction and saved immutable metadata comparison. No decoder factory, synthetic/actual hosted-log parse, original endpoint, Java/native execution or ref action.",
+  "saved_binding": {
+    "size_bytes": 2282,
+    "sha256": "542a23add030331ce18a08e7880e2b77602365266feb0bb6d1d5a86101441c52",
+    "git_blob": "8088adbab0dfa527b991950770d6dc695f325287"
+  },
+  "saved_terminal": {
+    "size_bytes": 18098,
+    "sha256": "3fa5bb6ffab0b62477289a797925df9f9fcff74a9063ee024ea06c9978954e69",
+    "git_blob": "2dd70581b64a188d3a59c5984409b5a616c6596b"
+  },
+  "watchdog_primary": {
+    "size_bytes": 18713,
+    "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+    "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+  },
+  "full_derivation": {
+    "size_bytes": 37755,
+    "sha256": "04bcde7429a799672f670831d9e8483050eee1a11771d7e6fbadb9bf5f688c9d",
+    "git_blob": "2d0058a04c1fe4dc6a68e19b56614c3b8f57efa0"
+  },
+  "full_patch": {
+    "size_bytes": 39746,
+    "sha256": "3cc1913888e9e77cebdc760360d89ec66d71de175fd01d6a5a3036de1cd58099",
+    "git_blob": "35959dd6859859050ac44549ff6b7dbb8cb000a1"
+  }
+}

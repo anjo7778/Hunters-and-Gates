@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "kind": "independent_concrete_windows_outboard_full_tree_peer_proof",
+  "status": "clear",
+  "candidate_commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "candidate_tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "ordered_parents": [
+    "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+  ],
+  "parent_commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "parent_tree": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+  "parent_ordered_parents": [
+    "db6aaabee1934fc55d98aac49adb1dd622af7ea8"
+  ],
+  "full_plan": {
+    "size_bytes": 3282582,
+    "sha256": "408184c0cfad9524e978f70618d1291b45d9df2038a454c0a652f01ac39fd2dc",
+    "git_blob": "47e556518a7331467f69f9e58920905b26ad276f"
+  },
+  "api_snapshots": {
+    "parent_commit": {
+      "size_bytes": 1233,
+      "sha256": "f0f2508212f355964c92711774bcdb8a544a4c060465d67e7640487a349e2aa6",
+      "git_blob": "f3a927e7d2434820254105f1a4897a40141d3006"
+    },
+    "candidate_commit": {
+      "size_bytes": 1230,
+      "sha256": "6075c7b7b56c31ea5efbc54f1747d58099831264e4225df3ae0d3c6f27c80313",
+      "git_blob": "a37b00839c480b67cd7c709138b1d555d7ef092e"
+    },
+    "parent_tree": {
+      "size_bytes": 2423815,
+      "sha256": "6090d8505ac128bc3fdae39d0b5b2b5d475a69ca78d7960356953de14f5de43b",
+      "git_blob": "100aa0cf29b43ebb68535efc88d66467cf9f7664"
+    },
+    "candidate_tree": {
+      "size_bytes": 2424082,
+      "sha256": "6584063e4909442ac568640561d79c37962e00c5f2b7ff1e2e0782a5f1da4648",
+      "git_blob": "d4a60ed0fafee2079dfcb46ed7887296b63b5c18"
+    }
+  },
+  "parent_audit": {
+    "leaf_count": 7514,
+    "directories": 941,
+    "root": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+    "all_leaf_tuples_equal": true,
+    "all_directory_hashes_equal": true
+  },
+  "candidate_audit": {
+    "leaf_count": 7515,
+    "directories": 941,
+    "root": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+    "all_leaf_tuples_equal": true,
+    "all_directory_hashes_equal": true
+  },
+  "delta": {
+    "preserved": 7513,
+    "replaced": [
+      {
+        "before": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+        },
+        "after": {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+        }
+      }
+    ],
+    "added": [
+      {
+        "path": ".github/workflows/phase6-windows-npc-outboard.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba"
+      }
+    ],
+    "removed": []
+  },
+  "existing_workflow_count": 24,
+  "source_identity": {
+    "size_bytes": 85947,
+    "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+  },
+  "workflow_identity": {
+    "size_bytes": 8916,
+    "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+    "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba"
+  },
+  "checks": [
+    {
+      "name": "full exact plan identity",
+      "passed": true
+    },
+    {
+      "name": "fresh parent commit and root",
+      "passed": true
+    },
+    {
+      "name": "parent ordered sole parent",
+      "passed": true
+    },
+    {
+      "name": "fresh candidate commit and root",
+      "passed": true
+    },
+    {
+      "name": "candidate ordered sole parent",
+      "passed": true
+    },
+    {
+      "name": "plan exact lineage",
+      "passed": true
+    },
+    {
+      "name": "parent full recursive untruncated root",
+      "passed": true
+    },
+    {
+      "name": "parent unique complete API paths",
+      "passed": true
+    },
+    {
+      "name": "parent complete leaf count",
+      "passed": true
+    },
+    {
+      "name": "parent every planned leaf tuple equals actual",
+      "passed": true
+    },
+    {
+      "name": "parent reencoded root hash",
+      "passed": true
+    },
+    {
+      "name": "parent all 941 directory nodes including root",
+      "passed": true
+    },
+    {
+      "name": "parent every actual directory reencoded",
+      "passed": true
+    },
+    {
+      "name": "parent every planned directory matches actual",
+      "passed": true
+    },
+    {
+      "name": "candidate full recursive untruncated root",
+      "passed": true
+    },
+    {
+      "name": "candidate unique complete API paths",
+      "passed": true
+    },
+    {
+      "name": "candidate complete leaf count",
+      "passed": true
+    },
+    {
+      "name": "candidate every planned leaf tuple equals actual",
+      "passed": true
+    },
+    {
+      "name": "candidate reencoded root hash",
+      "passed": true
+    },
+    {
+      "name": "candidate all 941 directory nodes including root",
+      "passed": true
+    },
+    {
+      "name": "candidate every actual directory reencoded",
+      "passed": true
+    },
+    {
+      "name": "candidate every planned directory matches actual",
+      "passed": true
+    },
+    {
+      "name": "exact preservation and delta counts",
+      "passed": true
+    },
+    {
+      "name": "only exact cleared fixture replacement",
+      "passed": true
+    },
+    {
+      "name": "only exact cleared full-job wrapper addition",
+      "passed": true
+    },
+    {
+      "name": "complete actual delta equals plan",
+      "passed": true
+    },
+    {
+      "name": "actual source leaf complete byte identity",
+      "passed": true
+    },
+    {
+      "name": "actual workflow leaf complete byte identity",
+      "passed": true
+    },
+    {
+      "name": "exact source-specific branch trigger",
+      "passed": true
+    },
+    {
+      "name": "every previous workflow unchanged",
+      "passed": true
+    },
+    {
+      "name": "all other production test docs assets and source leaves unchanged",
+      "passed": true
+    }
+  ],
+  "scope": "Fresh complete immutable Git API tree/commit reads and pure V8 tree-object reencoding only. Full plan retrieved; no fallback reconstruction. Source peer 7b34b8db4e8dfde6ecc64778dcc46fb67f8202e8 and wrapper peer 51e49eafeb129ae35dae07dba7be071f14cb54ae remain separate. No ref, original endpoint, native execution or runtime efficacy claim."
+}

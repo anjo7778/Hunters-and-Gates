@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "kind": "fixed_b0c9_ferry_reader_source_and_selector_binding",
+  "ready": false,
+  "actual_source": {
+    "commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "tree": "b9c134684f265632614976753b855cc2eadacf4d",
+    "ordered_parents": [
+      "d17238bbd54c6a75834b05249d135f6175f77d0e"
+    ],
+    "source_role": "push_head",
+    "event": "push",
+    "branch": "diagnostic/phase6-ferry-fresh-opening-20261205",
+    "executed_workflow": ".github/workflows/phase6-ferry-fresh-opening.yml",
+    "metadata_binding_blob": "8088adbab0dfa527b991950770d6dc695f325287",
+    "terminal_metadata_blob": "2dd70581b64a188d3a59c5984409b5a616c6596b"
+  },
+  "original": {
+    "run_id": 47461937434,
+    "attempt": 1,
+    "job_id": 145489336418,
+    "artifact_id": 15907648205,
+    "artifact_name": "huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "artifact_bytes": 169558,
+    "artifact_sha256": "ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb",
+    "original_log": {
+      "git_blob": "14ccb7306268c1a21e1c93136d23fbe969aa113c",
+      "bytes": 975601,
+      "sha256": "75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868",
+      "scope": "Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.",
+      "retrieval_receipt_blob": "b80e377e0ca0a5d90ce148a1898158f23565df4b"
+    },
+    "artifact_acquisition": "Unconsumed; root is sole future original ZIP and hosted helper log owner. No acquisition is made by this package."
+  },
+  "canonical_sources": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "author_current_contents_api_marked": true,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "author_current_contents_api_marked": false,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "author_current_contents_api_marked": true,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "size_bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "author_current_contents_api_marked": false,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "author_current_contents_api_marked": false,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "author_current_contents_api_marked": false,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "size_bytes": 140948,
+      "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+      "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074",
+      "author_current_contents_api_marked": false,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "size_bytes": 1556,
+      "sha256": "7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154",
+      "git_blob": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+      "author_current_contents_api_marked": true,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "size_bytes": 42965,
+      "sha256": "8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24",
+      "git_blob": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+      "author_current_contents_api_marked": true,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "size_bytes": 8083,
+      "sha256": "766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a",
+      "git_blob": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+      "author_current_contents_api_marked": true,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "size_bytes": 2703,
+      "sha256": "3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b",
+      "git_blob": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "author_current_contents_api_marked": true,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-fresh-opening.yml",
+      "size_bytes": 2724,
+      "sha256": "d0c4c34b3944a1ff3db77b1ee9a7312a3b01d9076ea792868b6d7a4d41735078",
+      "git_blob": "45a413b108ce26512711380a5230b3a7716e48f5",
+      "author_current_contents_api_marked": false,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "author_current_contents_api_marked": false,
+      "scope": "Exact saved source bytes independently rehashed. The executable reader checks this path and full Git blob in the exact source checkout before and after inspection."
+    }
+  ],
+  "selectors": [
+    {
+      "original_member": "result.json",
+      "output": "original-result.json.gz",
+      "role": "whole_original_report",
+      "original_bound": 16777216,
+      "encoding": "gzip",
+      "scope": "Complete exact member bytes; no LAST8, native_waits or other field selection/rewrite. Missing or portable omission is explicit."
+    },
+    {
+      "original_member": "diagnostic-watchdog-modern-smoke.txt",
+      "output": "original-watchdog-modern-smoke.txt",
+      "role": "optional_whole_original_watchdog",
+      "original_bound": 1048576,
+      "encoding": "raw",
+      "scope": "Exact regular member only, if present and within the selected bound. No glob, guessed ancestor, synthesis, or guarantee that the writer succeeded."
+    },
+    {
+      "original_member": null,
+      "output": "derived-protocol-sections.json.gz",
+      "role": "derived_whole_existing_protocol_value",
+      "original_bound": 16777216,
+      "encoding": "gzip",
+      "scope": "Separate derived JSON with exact raw-report identity and explicit field presence/parse state; whole existing native_rail_protocol_observation value, with no event/field truncation."
+    }
+  ],
+  "literal_source": [
+    {
+      "purpose": "Actual MODERN watchdog label and dump cap",
+      "source_identity": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "start_line": 28,
+      "end_line": 41,
+      "start_byte": 1023,
+      "end_byte": 1758,
+      "literal": "final class CityFixtureWatchdog implements AutoCloseable {\n    enum Fixture {\n        SMOKE(\"huntersgates.citySmoke\", \"city-smoke\"), AUDIT(\"huntersgates.cityAudit\", \"city-audit\"), MODERN(\"huntersgates.modernSmoke\", \"modern-smoke\");\n        final String property;\n        final String label;\n        Fixture(String property, String label) { this.property = property; this.label = label; }\n    }\n\n    private static final int MAX_THREAD_CANDIDATES = 512;\n    private static final int MAX_THREADS = 64;\n    private static final int MAX_STACK_DEPTH = 48;\n    private static final int MAX_DUMP_CHARS = 131_072;\n    private static final long POLL_NANOS = 100_000_000L;\n    private static final long DIAGNOSTIC_GRACE_NANOS = 10_000_000_000L;\n",
+      "literal_identity": {
+        "size_bytes": 735,
+        "sha256": "3459596b89c5a5e71132b1b66b84794c9e4e0affc18c87c2134ef07df280490c",
+        "git_blob": "54f62acca5c83abccebbbfb5b82d19a63fb92e08"
+      }
+    },
+    {
+      "purpose": "Last completed report scope and actual watchdog output filename/write",
+      "source_identity": {
+        "size_bytes": 18713,
+        "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+        "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581"
+      },
+      "start_line": 107,
+      "end_line": 145,
+      "start_byte": 4679,
+      "end_byte": 7308,
+      "literal": "    private void timedOut(Timeout timeout) {\n        // A stuck logging system, filesystem or management bean must not defeat\n        // the independent deadline. This backup exists only after expiry and\n        // cannot keep the JVM alive. Neither path runs normal shutdown hooks.\n        Thread terminator = new Thread(() -> {\n            long until = System.nanoTime() + DIAGNOSTIC_GRACE_NANOS;\n            while (System.nanoTime() - until < 0) LockSupport.parkNanos(until - System.nanoTime());\n            terminateDisposableJvm();\n        }, \"HuntersGates-city-fixture-timeout-exit\");\n        terminator.setDaemon(true);\n        terminator.start();\n        String diagnostic = \"diagnostic-watchdog-\" + fixture.label + \".txt\";\n        try {\n            synchronized (reportLock) {\n                JsonObject failed = JsonParser.parseString(latestReport).getAsJsonObject();\n                failed.addProperty(\"status\", \"failed\");\n                failed.addProperty(\"recorded_at\", Instant.now().toString());\n                failed.addProperty(\"current_step\", timeout.step());\n                failed.addProperty(\"error\", \"Disposable city fixture watchdog: \" + timeout.reason() + \" deadline exceeded\");\n                JsonObject details = new JsonObject();\n                details.addProperty(\"reason\", timeout.reason());\n                details.addProperty(\"step_sequence\", timeout.sequence());\n                details.addProperty(\"step_elapsed_ms\", timeout.stepElapsed() / 1_000_000L);\n                details.addProperty(\"total_elapsed_ms\", timeout.totalElapsed() / 1_000_000L);\n                details.addProperty(\"step_limit_ms\", deadlines.stepLimit / 1_000_000L);\n                details.addProperty(\"total_limit_ms\", deadlines.totalLimit / 1_000_000L);\n                details.addProperty(\"diagnostic_file\", diagnostic);\n                details.addProperty(\"evidence_scope\", \"last completed report; no post-timeout world queries\");\n                failed.add(\"watchdog\", details);\n                writeAtomically(output.resolve(\"result.json\"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));\n            }\n        } catch (Throwable error) {\n            // Class names only: throwable messages can contain unrelated paths.\n            System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_REPORT_ERROR: \" + symbol(error.getClass().getName()));\n        }\n        try { writeAtomically(output.resolve(diagnostic), threadDump(timeout)); }\n        catch (Throwable error) {\n            System.err.println(\"HUNTERS_GATES_CITY_WATCHDOG_DUMP_ERROR: \" + symbol(error.getClass().getName()));\n        }\n",
+      "literal_identity": {
+        "size_bytes": 2629,
+        "sha256": "d58b65cbf4653a6dd1b4fdca18b11c29152a6e6f4afb19715f8b25e1b4021ea9",
+        "git_blob": "f323596f0283ea48c8a237af149113439113d727"
+      }
+    },
+    {
+      "purpose": "Modern evidence output directory",
+      "source_identity": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "start_line": 76,
+      "end_line": 85,
+      "start_byte": 3934,
+      "end_byte": 4678,
+      "literal": "    private final long seed=Long.parseLong(System.getProperty(\"huntersgates.modernSeed\",\"24\"));\n    private final String generationOrder=System.getProperty(\"huntersgates.modernOrder\",\"\");\n    private final ModernGenerationOrderProbe orderProbe=generationOrder.isEmpty()?null:new ModernGenerationOrderProbe(generationOrder,seed);\n    private volatile Throwable generationFailure;\n    private volatile Map<String,Object> orderEvidence=Map.of();\n    private final Minecraft mc=Minecraft.getInstance();\n    private final Path output=mc.gameDirectory.toPath().resolve(\"modern-evidence\");\n    private final long started=System.nanoTime();\n    private final CityFixtureWatchdog watchdog;\n    private final ModernObserverProtection observerProtection;\n",
+      "literal_identity": {
+        "size_bytes": 744,
+        "sha256": "d0d5cfbc40fc4d4f05ac0d9c7dff3e45fdcf714fa0b60171df679bfbdef214cf",
+        "git_blob": "b3c22f619adf9e4f191c0f8e4d7e159bbf09efcd"
+      }
+    },
+    {
+      "purpose": "Actual MODERN watchdog registration",
+      "source_identity": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "start_line": 122,
+      "end_line": 129,
+      "start_byte": 6863,
+      "end_byte": 7429,
+      "literal": "    public RenderedModernWorldSmoke(){\n        if(!Boolean.getBoolean(\"huntersgates.modernSmoke\"))throw new IllegalStateException(\"Select the isolated modern client profile\");\n        ModernRuntimeCostProbe.arm();\n        watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);\n        observerProtection=new ModernObserverProtection(watchdog::active);\n        NeoForge.EVENT_BUS.addListener(this::tick);\n        NeoForge.EVENT_BUS.addListener(this::rendered);\n        NeoForge.EVENT_BUS.addListener(this::frame);\n",
+      "literal_identity": {
+        "size_bytes": 566,
+        "sha256": "c2f58a3ff4d46cf331ca6ead69b7acb3bf7b7b3412af2a133ba851c11d093077",
+        "git_blob": "5542e8bfffd6309e05ac75bb4435b5eaa9b56f05"
+      }
+    },
+    {
+      "purpose": "Report containers retain native waits, preparation observations and protocol separately",
+      "source_identity": {
+        "size_bytes": 56655,
+        "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+        "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      },
+      "start_line": 586,
+      "end_line": 603,
+      "start_byte": 53467,
+      "end_byte": 56241,
+      "literal": "                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;\n        Map<String,Object> evidence=new LinkedHashMap<>();evidence.put(\"schema\",1);evidence.put(\"status\",status);evidence.put(\"source_commit\",System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\"));evidence.put(\"recorded_at\",Instant.now().toString());evidence.put(\"current_step\",step==null?\"startup\":step.name);evidence.put(\"error\",error);\n        evidence.put(\"screen\",mc.screen==null?\"none\":mc.screen.getClass().getName());\n        if(mc.screen instanceof CityTerminalScreen terminal)evidence.put(\"terminal_snapshot\",terminal.snapshot());\n        if(!ticketTransactions.isEmpty())evidence.put(\"ticket_transactions\",Map.copyOf(ticketTransactions));\n        evidence.put(\"fixture\",FERRY_ONLY?\"coastal_ferry\":orderProbe==null?\"modern_complete\":\"modern_generation_order\");\n        evidence.put(\"fixture_total_limit_millis\",TOTAL_LIMIT/1_000_000);evidence.put(\"memory\",List.copyOf(memorySamples));\n        if(!captureDiagnostic.isEmpty())evidence.put(\"capture_diagnostic\",captureDiagnostic);\n        if(\"passed\".equals(status)||\"failed\".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();\n        evidence.put(\"runtime_cost\",ModernRuntimeCostProbe.snapshot());\n        if(!nativeWaitEvidence.isEmpty())evidence.put(\"native_waits\",Map.copyOf(nativeWaitEvidence));\n        if(!nativeJourneyObservations.isEmpty())evidence.put(\"native_journey_observations\",Map.copyOf(nativeJourneyObservations));\n        if(!railProtocol.isEmpty())evidence.put(\"native_rail_protocol_observation\",railProtocol);\n        if(!observerProtection.snapshot().isEmpty())evidence.put(\"observer_protection\",observerProtection.snapshot());\n        evidence.put(\"scope\",orderProbe==null?\"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.\":\"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.\");\n        if(orderProbe!=null)evidence.put(\"generation_order\",orderEvidence);\n        evidence.put(\"world\",worldEvidence);evidence.put(\"facilities\",facilityEvidence);evidence.put(\"services\",serviceEvidence);evidence.put(\"reload\",reloadEvidence);evidence.put(\"journeys\",Map.copyOf(journeyEvidence));evidence.put(\"explicit_chunk_requests\",chunkRequests);evidence.put(\"checks\",List.copyOf(passed));evidence.put(\"screenshots\",Map.copyOf(screenshots));\n        Files.createDirectories(output);watchdog.publishReport(new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(evidence));\n",
+      "literal_identity": {
+        "size_bytes": 2774,
+        "sha256": "01805d867b8318f5860fc57327e81eb1382d70e10162e881d82847eaf2caf076",
+        "git_blob": "aee7de90fa0343562e5bc02da2a787128456b46c"
+      }
+    },
+    {
+      "purpose": "LAST8 preparation history versus separately bounded FIRST8 log",
+      "source_identity": {
+        "size_bytes": 140948,
+        "sha256": "73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8",
+        "git_blob": "80ffc0f45a90187ec178e5febd05187f184dc074"
+      },
+      "start_line": 833,
+      "end_line": 864,
+      "start_byte": 61322,
+      "end_byte": 64524,
+      "literal": "    private void recordFerryPreparation(Ride ride,Leg leg,FerryPreparation prepared,String phase,Double multiplier){\n        var facts=new LinkedHashMap<String,Object>();\n        facts.put(\"schema\",1);facts.put(\"phase\",phase);facts.put(\"preparation\",prepared.sequence);\n        facts.put(\"journey\",prepared.journey);facts.put(\"leg\",prepared.leg);facts.put(\"ticket\",prepared.ticket.toString());\n        facts.put(\"owner\",prepared.player.getUUID().toString());facts.put(\"same_current_actor\",prepared.player==mc.player);facts.put(\"same_current_world\",prepared.level==mc.level);\n        facts.put(\"observation_nanos\",Long.toString(System.nanoTime()));\n        if(mc.level!=null)facts.put(\"client_tick\",mc.level.getGameTime());\n        if(mc.player==prepared.player){\n            facts.put(\"actual_position\",point(mc.player.position()));\n            facts.put(\"actual_crouching\",mc.player.isCrouching());facts.put(\"actual_shift\",mc.player.isShiftKeyDown());\n        }\n        facts.put(\"native_vehicle\",Long.toString(prepared.door.vehicle));facts.put(\"native_model\",prepared.door.model);facts.put(\"car\",prepared.door.car);\n        facts.put(\"native_route\",Long.toString(leg.nativeRoute));facts.put(\"origin_platform\",Long.toString(leg.originPlatform));\n        facts.put(\"native_door_box\",List.of(prepared.door.box.minX,prepared.door.box.minY,prepared.door.box.minZ,prepared.door.box.maxX,prepared.door.box.maxY,prepared.door.box.maxZ));\n        facts.put(\"world_target\",point(prepared.door.target));if(prepared.goal!=null)facts.put(\"platform_goal\",point(prepared.goal));\n        facts.put(\"crouched_hold_observed\",prepared.held);facts.put(\"positive_closure_observed\",prepared.closed);\n        facts.put(\"retained_prepared_support\",prepared.support!=null);\n        facts.put(\"fresh_window_released\",prepared.released);facts.put(\"actual_standing_release\",prepared.entering);\n        if(multiplier!=null)facts.put(\"observed_door_multiplier\",multiplier);\n        if(prepared.support!=null){\n            facts.put(\"retained_support_block\",List.of(prepared.support.block.getX(),prepared.support.block.getY(),prepared.support.block.getZ()));\n            var top=prepared.support.top;facts.put(\"retained_collision_top\",List.of(top.minX,top.minY,top.minZ,top.maxX,top.maxY,top.maxZ));\n        }\n        var safe=Map.copyOf(facts);leg.ferryPreparationEvents++;\n        if(leg.ferryPreparationHistory.size()==8)leg.ferryPreparationHistory.removeFirst();\n        leg.ferryPreparationHistory.addLast(safe);\n        h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_fresh_ferry_window\",Map.of(\n                \"schema\",1,\"history_limit\",8,\"events_total\",leg.ferryPreparationEvents,\"events_omitted\",Math.max(0,leg.ferryPreparationEvents-8),\n                \"history\",List.copyOf(leg.ferryPreparationHistory),\n                \"scope\",\"Last eight FERRY-only preparation transitions; real full support, actual crouch, same-vehicle closure and fresh exact-door selection. Local attachment is not authority admission; native clocks, timers, guards and deadlines are unchanged.\"));\n        if(leg.ferryPreparationEvents<=8)LOG.info(\"HG_FERRY_FRESH_OPENING {}\",new com.google.gson.Gson().toJson(safe));\n    }\n",
+      "literal_identity": {
+        "size_bytes": 3202,
+        "sha256": "b7f9eef7177c62aa4bc6f1fe3ecfacd9ced8d9120db724a7bc7be7b951d2a0ca",
+        "git_blob": "df33f33e81c850e1060ea571a82faf1de95fb921"
+      }
+    },
+    {
+      "purpose": "Collector only creates latest/crash tails",
+      "source_identity": {
+        "size_bytes": 154563,
+        "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+        "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+      },
+      "start_line": 213,
+      "end_line": 227,
+      "start_byte": 15914,
+      "end_byte": 16797,
+      "literal": "def collect(client=CLIENT, evidence=EVIDENCE):\n    \"\"\"Copy just recent log tails and crash text, never worlds/accounts/options.\"\"\"\n    evidence.mkdir(parents=True, exist_ok=True)\n    sources = [client / \"logs/latest.log\"]\n    sources += sorted((client / \"crash-reports\").glob(\"crash-*.txt\"))[-3:]\n    for source in sources:\n        if not source.is_file():\n            continue\n        with source.open(\"rb\") as stream:\n            stream.seek(max(0, source.stat().st_size - 256 * 1024))\n            text = stream.read(256 * 1024).decode(\"utf-8\", errors=\"replace\")\n        text = scrub(text)\n        text = re.sub(r\"(?i)((?:--)?(?:access[_-]?token|refresh[_-]?token)(?:[\\s,=:]+))[^\\s,]+\", r\"\\1[REDACTED]\", text)\n        text = text.replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n        (evidence / (\"diagnostic-\" + source.name + \".txt\")).write_text(text, encoding=\"utf-8\", newline=\"\\n\")\n",
+      "literal_identity": {
+        "size_bytes": 883,
+        "sha256": "3c02cb36638a2af5947af41c5bbe52ac20a0561ecf691d4f992a2f42c2e7421e",
+        "git_blob": "fa23d235c702a9dfe0cb76202b18815f5f510595"
+      }
+    },
+    {
+      "purpose": "Actual executed workflow uploads the entire modern-evidence directory",
+      "source_identity": {
+        "size_bytes": 2724,
+        "sha256": "d0c4c34b3944a1ff3db77b1ee9a7312a3b01d9076ea792868b6d7a4d41735078",
+        "git_blob": "45a413b108ce26512711380a5230b3a7716e48f5"
+      },
+      "start_line": 45,
+      "end_line": 54,
+      "start_byte": 2267,
+      "end_byte": 2723,
+      "literal": "      - name: Collect bounded scrubbed client diagnostics\n        if: always()\n        run: python tools/verify_modern_smoke.py --collect-only\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-coastal-ferry-${{ github.sha }}\n          path: addon/build/modern-test-world/modern-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n",
+      "literal_identity": {
+        "size_bytes": 456,
+        "sha256": "1b62d833b8f20d7b74176115cb52f4da93bb21408ebc0ecd5b0c11397b984bc6",
+        "git_blob": "0d47b30cc927f70de679d1234c71eafb3f3de410"
+      }
+    }
+  ],
+  "limitations": [
+    "No actual archive member manifest or bytes have yet been acquired for this fixed original; filename support is source-bound and manifest-conditional.",
+    "Watchdog failure annotation uses the last completed report and makes no post-timeout world queries. Last-eight data is not all transitions when events_omitted is nonzero.",
+    "The actual log's first-eight transition limit does not establish later absence, release, admission, or all causal history.",
+    "This package supplies custody/observation transport only. It does not repair Ferry behavior, rerun native, grant strict acceptance, or change any source/ref."
+  ]
+}

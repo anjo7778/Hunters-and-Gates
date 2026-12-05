@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "unfilled_read_only_inspector_source_map",
+  "base_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "helper_branch": "diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+  "ready": false,
+  "tree_elements": [
+    {
+      "path": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1f70bca8dbd435f8db22729e6c159658930eabd",
+      "size_bytes": 74719
+    }
+  ],
+  "scope": "One additive pending workflow only. Root fills the one ready scalar and independently verifies complete source/helper trees before any reference or original acquisition."
+}

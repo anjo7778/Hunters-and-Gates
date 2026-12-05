@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "kind": "independent_fdd40_complete_record_and_terminal_literal_proof",
+  "original_log": {
+    "size_bytes": 615965,
+    "sha256": "c1e831fb341322e36aaa6a5e4fa5e482fc0b93b280363d3546b2a061dfba1c5e",
+    "git_blob": "4bf5adb97ec187c35bedfafcf4d833ba3f1038d7"
+  },
+  "root_complete_five_record_bundle": {
+    "size_bytes": 85975,
+    "sha256": "16b1700843680e5a72326374a6ceb8a6688c5ac9160d3c862a1072acf004f29d",
+    "git_blob": "16029592d59ae80108a278e4a20370900dcf817e"
+  },
+  "independent_records": [
+    {
+      "marker": "HG_NPC_CORE_LIVE_TARGET",
+      "start_line": 2095,
+      "end_line": 2158,
+      "start_byte": 292448,
+      "end_byte_exclusive": 297183,
+      "literal_identity": {
+        "size_bytes": 4735,
+        "sha256": "1eb189a1c915496916c075240918371c950f01f38d68a4b4487138a2cd12c5a9",
+        "git_blob": "fdb9f8130f4d93730ee8953495d2d4f5c3d68ff0"
+      },
+      "derived_json_identity": {
+        "size_bytes": 2777,
+        "sha256": "fde238c6852c4999a1f74fded05a3b34ddd7ce8cab59a063b0d715dd2bbd8383",
+        "git_blob": "222f8d34033d28136f6e6ad843fb3c725d1c0557"
+      },
+      "complete_original_span_and_derived_value_reconstructed": true
+    },
+    {
+      "marker": "HG_NPC_CORE_DAMAGE",
+      "start_line": 2159,
+      "end_line": 2279,
+      "start_byte": 297183,
+      "end_byte_exclusive": 305825,
+      "literal_identity": {
+        "size_bytes": 8642,
+        "sha256": "36b8e9389cfce281f809777c6e328aa0147e0eb5e268932e385fcb6f13462676",
+        "git_blob": "d91fef53a09baa9c2a3f337d333e7cf1dce0f377"
+      },
+      "derived_json_identity": {
+        "size_bytes": 5040,
+        "sha256": "e05c69ef5a9d7c7dc0b193b64814dcbb95dd6a0469ee005854381959b0475569",
+        "git_blob": "bad39d2048eb9e447ec1fad60e63c3ff3d0a8006"
+      },
+      "complete_original_span_and_derived_value_reconstructed": true
+    },
+    {
+      "marker": "HG_NPC_CORE_DROP",
+      "start_line": 2280,
+      "end_line": 2414,
+      "start_byte": 305825,
+      "end_byte_exclusive": 314451,
+      "literal_identity": {
+        "size_bytes": 8626,
+        "sha256": "371bb98a415054233b4347b4bc49669ee36a8484a1cf3c498648b32d24f2cd43",
+        "git_blob": "9c2a58ce9c4a89d09147c2bdabb2a39c6f9703e2"
+      },
+      "derived_json_identity": {
+        "size_bytes": 4616,
+        "sha256": "e7d388951c7612b33e8f6cebd716176e9efc262196e317fff53a599630f88fc5",
+        "git_blob": "8672734fe42ebaff3e1b7967c27d23ff451cc555"
+      },
+      "complete_original_span_and_derived_value_reconstructed": true
+    },
+    {
+      "marker": "HG_NPC_CORE_COLLECTION",
+      "start_line": 2415,
+      "end_line": 2564,
+      "start_byte": 314451,
+      "end_byte_exclusive": 324020,
+      "literal_identity": {
+        "size_bytes": 9569,
+        "sha256": "e3fb8644101c4c17a3823e7a0dba4051e55137731efbe930dbe83fbd1fc086ac",
+        "git_blob": "d713e4b07036d44924b7032e1b7ab5fd9076f8bb"
+      },
+      "derived_json_identity": {
+        "size_bytes": 5118,
+        "sha256": "c6ee14eacf3fb44b0805c7a0aa37ebdd96ea395294c7d8fe16fbf48bacf252a3",
+        "git_blob": "15548b7a710a458c4222e7026b46f575d941912c"
+      },
+      "complete_original_span_and_derived_value_reconstructed": true
+    },
+    {
+      "marker": "HG_NPC_PHASE0_TERMINAL",
+      "start_line": 2565,
+      "end_line": 2633,
+      "start_byte": 324020,
+      "end_byte_exclusive": 328224,
+      "literal_identity": {
+        "size_bytes": 4204,
+        "sha256": "c93ff032b2610eac210bb8f6225fdaf3128cdc9e1cbc4500afd3a7733f7eaabd",
+        "git_blob": "b6142fd41a187854aaf65baaac5995a9deeaa63e"
+      },
+      "derived_json_identity": {
+        "size_bytes": 2084,
+        "sha256": "3d92e0592677e4f0d0a8ba4492e6101a4ee8ceb6385b10cc1fe525157c9132cc",
+        "git_blob": "1a8b76f6a6568d0a958b2e12a2346fa03b6db6d2"
+      },
+      "complete_original_span_and_derived_value_reconstructed": true
+    }
+  ],
+  "additional_original_spans": [
+    {
+      "start_line": 1027,
+      "end_line": 1043,
+      "literal": "2026-12-05T02:10:57.5495189Z ##[group]Run .\\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest\r\n2026-12-05T02:10:57.5496641Z \u001b[36;1m.\\gradlew.bat --no-daemon --max-workers=4 '-Dorg.gradle.jvmargs=-Xmx1536m' -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :runNpcAegisAcquisitionGameTest\u001b[0m\r\n2026-12-05T02:10:57.5562664Z shell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"\r\n2026-12-05T02:10:57.5563161Z env:\r\n2026-12-05T02:10:57.5563546Z   EXACT_SOURCE: fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263\r\n2026-12-05T02:10:57.5564523Z   JAVA_TOOL_OPTIONS: -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -Dhuntersgates.npcCoreTargetAssignments=true -Dhuntersgates.npcCoreDamageObservation=true\r\n2026-12-05T02:10:57.5565459Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-05T02:10:57.5566212Z   PKG_CONFIG_PATH: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64/lib/pkgconfig\r\n2026-12-05T02:10:57.5567004Z   Python_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-05T02:10:57.5567513Z   Python2_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-05T02:10:57.5567987Z   Python3_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-05T02:10:57.5568458Z   JAVA_HOME: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-05T02:10:57.5569017Z   JAVA_HOME_21_X64: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-05T02:10:57.5569488Z   MAVEN_ARGS: -ntp\r\n2026-12-05T02:10:57.5569741Z ##[endgroup]\r\n2026-12-05T02:10:57.8545921Z Picked up JAVA_TOOL_OPTIONS: -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m -Dhuntersgates.npcCoreTargetAssignments=true -Dhuntersgates.npcCoreDamageObservation=true\r\n2026-12-05T02:10:58.8702552Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\r\n",
+      "identity": {
+        "size_bytes": 2153,
+        "sha256": "929705353017513fb594bcda34c7b9429020df63c02280f4153114fb668197c2",
+        "git_blob": "95e73331f7822f4a30b6811d449ae4245d8bd0b0"
+      }
+    },
+    {
+      "start_line": 2090,
+      "end_line": 2095,
+      "literal": "2026-12-05T02:12:35.3679077Z [02:12:35] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-05T02:12:35.4676488Z [02:12:35] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=fa691f1a-1642-4f44-b36e-5d845eaeacad boss=0.0/5683.44 attacks=117 hits=92 damage=5228.76481628418 attackEvents=0 canceledAttacks=0 incomingEvents=122 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=9c1fdd0c-e234-425f-b362-7011eaa9d952 health=615.82117 removed=null nativeBodyLoaded=true\r\n2026-12-05T02:12:35.4680343Z [02:12:35] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-05T02:12:35.4681047Z [02:12:35] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-05T02:12:35.5680680Z [02:12:35] [Server thread/INFO] [minecraft/GameTestServer]: [_]\r\n2026-12-05T02:12:35.5682076Z [02:12:35] [Server thread/INFO] [co.hu.te.NativeCoreCollectionObservation/]: HG_NPC_CORE_LIVE_TARGET {\r\n",
+      "identity": {
+        "size_bytes": 1102,
+        "sha256": "1ec5cb0bae29fc47738db98a22644a25e737f932a7181f24753d49b5c4319b8e",
+        "git_blob": "ff59e918ad1a84b271e429babe630a94947ab5a3"
+      }
+    },
+    {
+      "start_line": 2634,
+      "end_line": 2639,
+      "literal": "2026-12-05T02:12:35.6309680Z [02:12:35] [Server thread/INFO] [co.hu.te.TestHunters/]: HG_TEST_NATIVE_KEEPALIVE_REPLIES handled=2 source=actual_successful_outbound_packets\r\n2026-12-05T02:12:35.8664954Z [02:12:35] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition\r\n2026-12-05T02:12:35.8671033Z net.minecraft.gametest.framework.GameTestAssertException: Native post-discovery custody completes within its bounded journey: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=fa691f1a-1642-4f44-b36e-5d845eaeacad boss=0.0/5683.44 attacks=117 hits=92 damage=5228.76481628418 attackEvents=0 canceledAttacks=0 incomingEvents=122 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=9c1fdd0c-e234-425f-b362-7011eaa9d952 health=615.82117 removed=null nativeBodyLoaded=true\r\n2026-12-05T02:12:35.8675433Z \tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}\r\n2026-12-05T02:12:35.8677915Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests$Fixture.afterDrops(NativeSocietyNpcAegisAcquisitionGameTests.java:669) ~[%23129!/:?] {re:classloading}\r\n2026-12-05T02:12:35.8680804Z \tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.tick(NativeSocietyGodAcquisitionGameTests.java:605) ~[%23129!/:?] {re:classloading}\r\n",
+      "identity": {
+        "size_bytes": 1634,
+        "sha256": "31431ffc3f1a113e006f91d39415687854255e201ca5ef654715244615967777",
+        "git_blob": "f5bec1dcd45d08e8075cf4d4be4307922bdf1588"
+      }
+    },
+    {
+      "start_line": 2696,
+      "end_line": 2723,
+      "literal": "2026-12-05T02:12:38.5715419Z ##[error]Process completed with exit code 1.\r\n2026-12-05T02:12:38.5910478Z ##[group]Run python tools/verify_npc_aegis_acquisition.py --source \"$env:EXACT_SOURCE\" --output test-results/phase6-windows/npc-aegis-acquisition\r\n2026-12-05T02:12:38.5911608Z \u001b[36;1mpython tools/verify_npc_aegis_acquisition.py --source \"$env:EXACT_SOURCE\" --output test-results/phase6-windows/npc-aegis-acquisition\u001b[0m\r\n2026-12-05T02:12:38.5981288Z shell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"\r\n2026-12-05T02:12:38.5981821Z env:\r\n2026-12-05T02:12:38.5982222Z   EXACT_SOURCE: fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263\r\n2026-12-05T02:12:38.5982835Z   JAVA_TOOL_OPTIONS: -Xmx3g -XX:ActiveProcessorCount=4 -XX:MaxDirectMemorySize=256m\r\n2026-12-05T02:12:38.5983389Z   pythonLocation: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-05T02:12:38.5984010Z   PKG_CONFIG_PATH: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64/lib/pkgconfig\r\n2026-12-05T02:12:38.5984540Z   Python_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-05T02:12:38.5985172Z   Python2_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-05T02:12:38.5985653Z   Python3_ROOT_DIR: C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\r\n2026-12-05T02:12:38.5986300Z   JAVA_HOME: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-05T02:12:38.5986907Z   JAVA_HOME_21_X64: C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\r\n2026-12-05T02:12:38.5987380Z   MAVEN_ARGS: -ntp\r\n2026-12-05T02:12:38.5987696Z ##[endgroup]\r\n2026-12-05T02:12:39.1234699Z Traceback (most recent call last):\r\n2026-12-05T02:12:39.1244505Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 336, in <module>\r\n2026-12-05T02:12:39.1245545Z     main()\r\n2026-12-05T02:12:39.1246391Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 325, in main\r\n2026-12-05T02:12:39.1247021Z     result, files = verify_run(args.run_dir, ROOT)\r\n2026-12-05T02:12:39.1288316Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n2026-12-05T02:12:39.1289308Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_npc_aegis_acquisition.py\", line 261, in verify_run\r\n2026-12-05T02:12:39.1290283Z     require(cases[0].get(\"status\", \"run\") in {\"run\", \"pass\", \"passed\"}\r\n2026-12-05T02:12:39.1291240Z   File \"D:\\a\\Hunters-and-Gates\\Hunters-and-Gates\\tools\\verify_god_acquisition.py\", line 44, in require\r\n2026-12-05T02:12:39.1292360Z     raise ValueError(message)\r\n2026-12-05T02:12:39.1293020Z ValueError: Native NPC acquisition did not pass\r\n2026-12-05T02:12:39.2594082Z ##[error]Process completed with exit code 1.\r\n",
+      "identity": {
+        "size_bytes": 2719,
+        "sha256": "295610fb9a86813f777d6113b1ccbc4af32203b54fb0fb2b7b39aade896529b8",
+        "git_blob": "8c74fc396c07bacaa4e76d0fbfeaa304bdd48848"
+      }
+    }
+  ],
+  "scope": "Five complete values remain in the referenced immutable root bundle and were independently reconstructed from the full saved original log without field selection. All supplementary lines remain literal CRLF content."
+}

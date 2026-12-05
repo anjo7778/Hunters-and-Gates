@@ -1,0 +1,7 @@
+# Complete Windows outboard fixture qualification wrapper
+
+This is an unlaunched copy of the complete original 13-step Windows qualification job, with all existing observer flags retained exactly. The only edits from `25ef397e4c47743ec66066e7ee2f51aa1b53093f` are the display name, push branch and concurrency group. The whole 8,658-byte `jobs:` suffix is identical; the 40-minute Windows job, pinned actions, dependency preparation, production and fixture compilation, restart checks, fresh native NPC acquisition, strict original-custody verifier, bounded original collector, complete native workshop and no-skip closeout remain intact.
+
+The proposed path is `.github/workflows/phase6-windows-npc-outboard.yml` on `diagnostic/phase6-windows-npc-outboard-20261205`. The intended sole parent is `fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263`. The separately reviewed one-file fixture candidate is `64d51c6247e8d9c8aa1d693a2ba38b1505bb3107`, with source map `01382cf15a8364402a50fe648aa4930d57d06708`. No observer is added or changed by this wrapper.
+
+The exact indexed derivation and reusable V8 checker prove all three changes and complete reversal. No YAML, PowerShell, Java, native or hosted workflow execution was performed. The contract is explicitly ready=false and keeps actual future commit, tree, run, job and artifact identities null. Root owns concrete source/tree review and launch. Static preservation does not establish outboard positioning efficacy or native pickup exclusion.

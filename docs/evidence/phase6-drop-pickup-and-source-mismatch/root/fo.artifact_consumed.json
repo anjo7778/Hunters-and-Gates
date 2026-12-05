@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "original_artifact_budget_consumed_before_reader_launch",
+  "artifact_id": 15907648205,
+  "run_id": 47461937434,
+  "job_id": 145489336418,
+  "source_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "bytes": 169558,
+  "sha256": "ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb",
+  "owner": "/root via fixed reviewed helper",
+  "helper_commit": "3fbdad4d569491a46e958bb126cccdf2b0261bfc",
+  "helper_branch": "diagnostic/phase6-ferry-fresh-opening-originals-20261205",
+  "launch_intent": "c3a430f7a09a59a578c3b3e760f65be7432d3b97",
+  "maximum": 1,
+  "requests": 1,
+  "no_retry": true,
+  "state": "consumed_before_launch"
+}

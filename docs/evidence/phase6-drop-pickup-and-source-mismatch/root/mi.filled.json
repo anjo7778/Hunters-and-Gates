@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "kind": "root_filled_retained_source_archive_mismatch_reader_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+  "workflow_path": ".github/workflows/phase6-pinned-io-mismatch-inspection.yml",
+  "sole_parent": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "source_tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "future": {
+    "candidate_commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+    "candidate_tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+    "reader_run_id": null,
+    "reader_job_id": null,
+    "source_archive_result": null
+  },
+  "frozen_files": {
+    "producer": {
+      "size_bytes": 51264,
+      "sha256": "2058bc1d2f96a6213b51519d848f6959b7bb33773ce30d5eaef3c6d21aa0b2ea",
+      "git_blob": "568b1c21637ca3ea319f492e4f6cd3403ff7ac39"
+    },
+    "workflow": {
+      "size_bytes": 74719,
+      "sha256": "a5cf1e43f70c3bc90d3cd3de000f50efd5a3d393717a315e0c04ea05da2e5ef8",
+      "git_blob": "e1f70bca8dbd435f8db22729e6c159658930eabd"
+    },
+    "spec": {
+      "size_bytes": 14960,
+      "sha256": "4d264f7ddfef804c7674fee334620942698404632c4bbf104a04698231cbf777",
+      "git_blob": "730f621834e2a8598a5a1f21b373c7aa0f91708d"
+    },
+    "decoder": {
+      "size_bytes": 40532,
+      "sha256": "a8c1109fd51b8966e4624f5a0a10152b5c0ad300d510e7f741b7c870d10a3cca",
+      "git_blob": "8cffe282713c9d5134b673eb6bb47999718e2ae9"
+    }
+  },
+  "derivation": {
+    "size_bytes": 236013,
+    "sha256": "54b5cc8771be7b5f6d276728856b78881757d4b2349a71146169b113e24dff61",
+    "git_blob": "00de09f0b4c3400d7852bc9c81a9d2c095118c17"
+  },
+  "producer_static_proof": {
+    "size_bytes": 6241,
+    "sha256": "8f2dcc1d8784235baa6c28ab5fdeba9d5ef1a77a2bc318ec065d6c2c9335966f",
+    "git_blob": "c547ad5e33fc23e4f6520efe982e59b1ada39849"
+  },
+  "source_evidence": {
+    "actual_metadata": "50a6640515b1a632a88bdcfa558889bbada2c668",
+    "actual_inspection": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775",
+    "actual_process_log": "0d428877478ba16d2387201fe422fc9875f24017",
+    "assessment": "4cb1b54888ace381a56e6c47139fa80cbf94316e",
+    "literal_and_pin_proof": "1011dc78cf85bafd54911b60d1a7d93132eb5491",
+    "historical_inventories": [
+      "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+      "e90933e8833bc5b1191e1786934cdda454f6e608"
+    ]
+  },
+  "producer_peer": {
+    "review": "ac42292107f1aea64e470a20df1074bd3d7616c3",
+    "proof": "7240337b5769e10b6ef2f5f5c43b2c84793f753f",
+    "checker": "c5af592ba79453c393f04157fc03c9ccd6679431"
+  },
+  "decoder_peer": {
+    "review": "fcff492fe7d82aad24bcba6a57652fa263299b9a",
+    "proof": "fedc3f26efbccd759f92ca29bfe507d15dea5aa5",
+    "checker": "063c54a1baa81f182f2ee1018b0a6ce9134e52b4"
+  },
+  "concrete_tree_peer": {
+    "review": "c9d6eeebc8d37b71379c18c658a43a925bec2f45",
+    "proof": "06572526de7161a6148090f9be4e46030ad2abbf"
+  },
+  "original_budget": {
+    "owner": "/root",
+    "artifact_id": 15908906435,
+    "artifact_bytes": 8193620,
+    "artifact_sha256": "3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846",
+    "maximum_acquisitions": 1,
+    "author_requests": 0,
+    "state_at_authoring": "unconsumed",
+    "root_future_helper_log_owner": true,
+    "no_original_actions_log_request": true
+  },
+  "source_roles": {
+    "source_helper": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "source_helper_sole_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "source_role": "push_head",
+    "source_run": 47463325956,
+    "source_job": 145493935241,
+    "attempt": 1,
+    "run_conclusion": "failure",
+    "job_conclusion": "failure"
+  },
+  "archive_policy": {
+    "required_historical": {
+      "bytes": 9400903,
+      "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+    },
+    "actual_retained": {
+      "bytes": 9400903,
+      "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+      "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897",
+      "path": "inputs/sourcesWithNeoForge.zip"
+    },
+    "historical_archive_recovered": false,
+    "no_materialization_rerun": true,
+    "no_normalization_or_repackaging": true,
+    "retention_days": 90
+  },
+  "historical_member_policy": {
+    "inventories": 2,
+    "declared_rows": 37,
+    "consistent_overlaps": 6,
+    "unique_pins": 31,
+    "maximum_individually_matched_export_bytes": 488827,
+    "statuses": [
+      "matched",
+      "mismatched",
+      "missing"
+    ],
+    "export_condition": "Complete original inner member is regular and actual full size and SHA256 both equal an independently recorded historical member pin.",
+    "unpinned_member_export": false,
+    "global_historical_recovery": false
+  },
+  "bounds": {
+    "outer": {
+      "zip": 134217728,
+      "member": 16777216,
+      "expanded": 536870912,
+      "members": 512
+    },
+    "inner": {
+      "zip": 16777216,
+      "member": 2097152,
+      "expanded": 268435456,
+      "members": 32768,
+      "manifest": 8388608,
+      "matched_source_total": 2097152,
+      "source_path_chars": 512
+    },
+    "combined_expanded": 536870912,
+    "portable_total": 4194304,
+    "summary": 1048576,
+    "job_minutes": 15,
+    "original_receipt_bytes": 18129,
+    "process_log_bytes": 4708,
+    "decoder_log_bytes": 16777216,
+    "decoder_log_lines": 150000
+  },
+  "transport": {
+    "fixed_utility": "7852e040beff662ebf95dbcabb83d4003375c934",
+    "raw_only": true,
+    "order": "inspection.json, original-source-inspection.json, dependency-source-materialization.log, matched-members/<pin> in fixed inventory-union order, complete source-archive-member-manifest.json last",
+    "mandatory": "The inspection summary, exact original receipt/process log and every declared matched member must be present and fully hash-verified.",
+    "only_omissible_output": "The complete inner member manifest may explicitly exceed remaining aggregate portable budget; whole file remains retained in the uploaded inspection artifact.",
+    "manifest_strict_json": "If complete verified raw manifest exceeds the unchanged strict JSON node/depth bound, only that exact structure-bound error is recorded as semantic replay unavailable. No permissive conversion.",
+    "matched_source_text": "Optional strict UTF-8 accessor preserves exact raw bytes and reports only known decoding refusal; no guessed charset or replacement.",
+    "hosted_claims": "Whole ZIP CRC/source/API custody is asserted by the reviewed hosted reader; the V8 decoder does not reacquire archive bytes."
+  },
+  "ready_fill": {
+    "permitted": "Only ready:false -> ready:true in the standalone spec and identical embedded workflow JSON, followed by exact source/whole-tree/ordered-parent reviews.",
+    "forbidden": "No artifact, archive pin, source selector, bounds or code relaxation. No unpinned historical source identity."
+  },
+  "validation_performed": [
+    "Exact full indexed forward/reverse of all four artifacts.",
+    "Sixteen inherited complete Python functions and NoRedirect unchanged.",
+    "Complete workflow producer/spec embedding and original source/receipt/pin binding.",
+    "Complete3745-byte decoder framing prefix unchanged; JavaScript syntax compiled without invoking factory."
+  ],
+  "validation_not_performed": [
+    "No Python, Java/JVM/Gradle, native game or artifact endpoint request.",
+    "No accepted or synthetic hosted-log parsing; no decoder factory execution.",
+    "No full historical archive recovery or cause attribution."
+  ],
+  "original_requests": 0,
+  "ref_changes": 0,
+  "supersedes_author_stage_contract": "2b632d967a2684f2e4bd5f7c8cbb35a649578bae",
+  "author_contract": "04877d93ecc79f579c81a59fae574d91c8c20634",
+  "author_handoff": "a4954718e3a6c5f0f7ddad7e85df4d3b95edb9f8",
+  "root": {
+    "ready_spec": {
+      "size_bytes": 14959,
+      "sha256": "cb185f370a52d65a3c8b5d725f6f747895373df8adf0269595438a758aeb7dc9",
+      "git_blob": "9572cbd71def52ddfa1baa044e452a1a3326d247"
+    },
+    "ready_workflow": {
+      "size_bytes": 74718,
+      "sha256": "0f43c1d31c77109df32d090aa5f5cb559a793b7195e94f3d695a68c18c452311",
+      "git_blob": "7e0088ca3ba13c73b84fecb812314fd60ad28eb6"
+    },
+    "ready_fill": "d85bb9220a5c077121212b8018aa363700d25076",
+    "source_review": "b154b08a483a5d8fe019f958f19d5d1fb92e56a5",
+    "full_plan": {
+      "size_bytes": 3278843,
+      "sha256": "fb260988c6e78a3a0f233d0ab10ddd57bfc081d3d2606c84ba819c459cf4e744",
+      "git_blob": "2e10e02e389455e242df071da2f44689f73c216c"
+    },
+    "actual_tree_proof": "5bab92e3c6c701c1029fa16c76bf35137d329e4b",
+    "ordered_parents": [
+      "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+    ],
+    "counts": {
+      "base_leaves": 7505,
+      "candidate_leaves": 7506,
+      "preserved": 7505,
+      "replacements": 0,
+      "additions": 1,
+      "removals": 0,
+      "directories": 941
+    }
+  },
+  "root_original_helper_log": {
+    "owner": "/root",
+    "maximum": 1,
+    "requests": 0,
+    "run_id": null,
+    "job_id": null
+  },
+  "launch_scope": "One exact new original ZIP acquisition; original failed materialization Actions log remains spent and is not requested. No rematerialization or native gameplay."
+}

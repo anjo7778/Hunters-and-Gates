@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "fresh_ferry_original_reader_root_ready_only_fill",
+  "pending_spec": {
+    "size_bytes": 1572,
+    "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e",
+    "git_blob": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934"
+  },
+  "ready_spec": {
+    "size_bytes": 1571,
+    "sha256": "1ea267d7f78c55adc891f1f9f8927ad034037dce8355c18b750843e4939c3dbb",
+    "git_blob": "c8c51075ebf6bb1d26f3669b0092e7f13c7b7cad"
+  },
+  "pending_workflow": {
+    "size_bytes": 36453,
+    "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b",
+    "git_blob": "b79b68ba7eea826430e5feeb9b45414ccd6fc727"
+  },
+  "ready_workflow": {
+    "size_bytes": 36452,
+    "sha256": "734970b845a704cf2fdb7e316b7de5738ca6175bb6789075ba4ef47efdd91b60",
+    "git_blob": "d719cb620e22d93a0a20c87c9aa045b5d1c5fe15"
+  },
+  "producer": {
+    "size_bytes": 28226,
+    "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+    "git_blob": "42c452f03e17ccd491523336d13a2047efacd462"
+  },
+  "decoder": {
+    "size_bytes": 29350,
+    "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446",
+    "git_blob": "8108db7005dd25972e7dcd634dd4e125711b77da"
+  },
+  "changes": "Only one false-to-true ready value in each exact spec/workflow, one byte removed from each; all other bytes reproduce exactly in reverse.",
+  "whole_embedded_producer_exact": true,
+  "embedded_ready_spec_equals_full_spec": true,
+  "source_pins_matched_to_fresh_complete_actual_parent": 13,
+  "parent": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+  "parent_tree": "b9c134684f265632614976753b855cc2eadacf4d",
+  "scope": "Ready-only derivation and exact embedding/source pins. Producer, decoder and concrete tree independent peers remain required launch gates; no original acquired or ref changed."
+}

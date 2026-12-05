@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "root_default_io_source_archive_mismatch_recovery",
+  "helper_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "run_id": 47463325956,
+  "job_id": 145493935241,
+  "attempt": 1,
+  "terminal": "50bb45eafef5b500992740b6d356e570a5753bae",
+  "saved_original_log": {
+    "size_bytes": 152501,
+    "sha256": "8a185614ab21140af16a7af6042421a20c23df91ece80293b43cd912f93a020b",
+    "git_blob": "463f6742448572c3de8e3fab3b3bedc236e4388f"
+  },
+  "log_custody": "7265e410d23bfdd9f81b9e76dc465708a903b018",
+  "decoder": {
+    "size_bytes": 33069,
+    "sha256": "1f163867f4dee4acb6b75f578dfb525a8c66134a544253796df686d2761ba457",
+    "git_blob": "f8f34e73b462ae0c22df5e5101201f2d377f444a"
+  },
+  "producer": {
+    "size_bytes": 24314,
+    "sha256": "0756b34777bf64360c87a36527baa2708f457b688cf15cf1f67b801a7e4772fc",
+    "git_blob": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b"
+  },
+  "ready_spec": {
+    "size_bytes": 11683,
+    "sha256": "db7328350752d7f37ff7cec771556fe76d1e5eca084f9706db9cb04b77e53595",
+    "git_blob": "de32fa668a5a8634c1fb3923739495ce21cb4f8a"
+  },
+  "full_framing_payload_hashes_verified": true,
+  "recovered_files": [
+    {
+      "key": "ds.payload.inspection.json",
+      "sha": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775",
+      "size_bytes": 18129,
+      "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631",
+      "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775"
+    },
+    {
+      "key": "ds.payload.dependency-source-materialization.log",
+      "sha": "0d428877478ba16d2387201fe422fc9875f24017",
+      "size_bytes": 4708,
+      "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+      "git_blob": "0d428877478ba16d2387201fe422fc9875f24017"
+    }
+  ],
+  "omissions": [],
+  "hosted_source_recovery_complete": false,
+  "complete_source_recovery_verified": false,
+  "process_log_transport": {
+    "state": "emitted",
+    "whole_retained_file_verified": true,
+    "hosted_capture_complete": true,
+    "capture_flags": {
+      "timed_out": false,
+      "overflow": false,
+      "eof": true,
+      "process_stopped": true,
+      "reader_stopped": true,
+      "reader_error": null,
+      "return_code": 0
+    },
+    "utf8_state": "valid"
+  },
+  "actual_materialized_archive": {
+    "bytes": 9400903,
+    "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897",
+    "retained_path": "inputs/sourcesWithNeoForge.zip",
+    "verified_against_historical_pin": false
+  },
+  "required_historical_archive": {
+    "filename": "sourcesWithNeoForge.zip",
+    "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "bytes": 9400903,
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+  },
+  "source_count": 0,
+  "observed_failure": "Materialized archive differs from exact historical primary input",
+  "materialization_duration_nanos": 178102162980,
+  "actual_decoding_binding": {
+    "helper_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "run_id": 47463325956,
+    "job_id": 145493935241,
+    "attempt": 1,
+    "log_identity": {
+      "bytes": 152501,
+      "sha256": "8a185614ab21140af16a7af6042421a20c23df91ece80293b43cd912f93a020b",
+      "git_blob": "463f6742448572c3de8e3fab3b3bedc236e4388f"
+    }
+  },
+  "scope": "Dependency creation itself returned0 and the complete retained process log is recovered. The produced archive has the required byte count but a different SHA256; fixed historical acceptance rejected it before any Java source export. The reason for the mismatch remains unknown. No archive byte equality, primary-source recovery, native acceptance or cause is inferred."
+}

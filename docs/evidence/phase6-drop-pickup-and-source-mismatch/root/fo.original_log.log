@@ -1,0 +1,787 @@
+﻿2026-12-05T02:25:22.9589118Z Current runner version: '2.338.2'
+2026-12-05T02:25:22.9616316Z ##[group]Runner Image Provisioner
+2026-12-05T02:25:22.9617177Z Hosted Compute Agent
+2026-12-05T02:25:22.9617704Z Version: 20261111.635
+2026-12-05T02:25:22.9618266Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T02:25:22.9618856Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T02:25:22.9619434Z Worker ID: {df8f8289-9235-40ca-8503-a7d012d217b2}
+2026-12-05T02:25:22.9619990Z Region: centralus
+2026-12-05T02:25:22.9620472Z Cloud: Azure
+2026-12-05T02:25:22.9621001Z ##[endgroup]
+2026-12-05T02:25:22.9622164Z ##[group]Operating System
+2026-12-05T02:25:22.9622678Z Ubuntu
+2026-12-05T02:25:22.9623354Z 26.04.1
+2026-12-05T02:25:22.9623757Z LTS
+2026-12-05T02:25:22.9624202Z ##[endgroup]
+2026-12-05T02:25:22.9624646Z ##[group]Runner Image
+2026-12-05T02:25:22.9625159Z Image: ubuntu-26.04
+2026-12-05T02:25:22.9625621Z Version: 20261129.15.1
+2026-12-05T02:25:22.9626690Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T02:25:22.9627994Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T02:25:22.9628832Z ##[endgroup]
+2026-12-05T02:25:22.9629818Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T02:25:22.9631722Z Actions: read
+2026-12-05T02:25:22.9632232Z Contents: read
+2026-12-05T02:25:22.9632964Z Metadata: read
+2026-12-05T02:25:22.9633475Z ##[endgroup]
+2026-12-05T02:25:22.9635289Z Secret source: Actions
+2026-12-05T02:25:22.9636028Z Cache mode: write
+2026-12-05T02:25:22.9636571Z Prepare workflow directory
+2026-12-05T02:25:22.9992436Z Prepare all required actions
+2026-12-05T02:25:23.0056314Z Getting action download info
+2026-12-05T02:25:23.2688768Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-05T02:25:23.3834437Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-05T02:25:23.4132054Z Download action repository 'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+2026-12-05T02:25:23.6659606Z Complete job name: inspect-original-ferry-fresh-opening
+2026-12-05T02:25:23.7234528Z ##[group]Run import json, os, re
+2026-12-05T02:25:23.7235187Z [36;1mimport json, os, re[0m
+2026-12-05T02:25:23.7235758Z [36;1mspec = json.loads(os.environ['TERMINAL_SPEC_JSON'])[0m
+2026-12-05T02:25:23.7236551Z [36;1massert spec.get('ready') is True, 'UNFILLED_TEMPLATE_NOT_RUNNABLE'[0m
+2026-12-05T02:25:23.7237394Z [36;1massert spec.get('repository') == 'anjo7778/Hunters-and-Gates'[0m
+2026-12-05T02:25:23.7238221Z [36;1mfor key in ('source_commit', 'source_tree', 'event_head', 'source_parent'):[0m
+2026-12-05T02:25:23.7239114Z [36;1m    assert isinstance(spec.get(key), str) and re.fullmatch(r'[0-9a-f]{40}', spec[key])[0m
+2026-12-05T02:25:23.7239981Z [36;1mfor key in ('run_id', 'run_attempt', 'job_id', 'artifact_id', 'artifact_bytes'):[0m
+2026-12-05T02:25:23.7240807Z [36;1m    assert type(spec.get(key)) is int and spec[key] > 0[0m
+2026-12-05T02:25:23.7241807Z [36;1massert isinstance(spec.get('artifact_sha256'), str) and re.fullmatch(r'[0-9a-f]{64}', spec['artifact_sha256'])[0m
+2026-12-05T02:25:23.7270651Z shell: /usr/bin/python {0}
+2026-12-05T02:25:23.7271683Z env:
+2026-12-05T02:25:23.7272146Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:25:23.7279491Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_tree":"b9c134684f265632614976753b855cc2eadacf4d","event_head":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_parent":"d17238bbd54c6a75834b05249d135f6175f77d0e","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-ferry-fresh-opening-20261205","source_workflow":".github/workflows/phase6-ferry-fresh-opening.yml","run_id":47461937434,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145489336418,"job_name":"rendered-coastal-ferry","job_conclusion":"failure","artifact_id":15907648205,"artifact_name":"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17","artifact_bytes":169558,"artifact_sha256":"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb","expected_seed":70,"expected_country_size":4096,"helper_branch":"diagnostic/phase6-ferry-fresh-opening-originals-20261205","helper_parent":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","original_full_job_log":{"git_blob":"14ccb7306268c1a21e1c93136d23fbe969aa113c","bytes":975601,"sha256":"75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"b80e377e0ca0a5d90ce148a1898158f23565df4b"}}
+2026-12-05T02:25:23.7287075Z ##[endgroup]
+2026-12-05T02:25:23.7743832Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+2026-12-05T02:25:23.7744598Z with:
+2026-12-05T02:25:23.7745060Z   python-version: 3.12
+2026-12-05T02:25:23.7745533Z   check-latest: false
+2026-12-05T02:25:23.7748671Z   token: ***
+2026-12-05T02:25:23.7749076Z   update-environment: true
+2026-12-05T02:25:23.7749521Z   allow-prereleases: false
+2026-12-05T02:25:23.7749997Z   freethreaded: false
+2026-12-05T02:25:23.7750449Z env:
+2026-12-05T02:25:23.7750854Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:25:23.7758356Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_tree":"b9c134684f265632614976753b855cc2eadacf4d","event_head":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_parent":"d17238bbd54c6a75834b05249d135f6175f77d0e","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-ferry-fresh-opening-20261205","source_workflow":".github/workflows/phase6-ferry-fresh-opening.yml","run_id":47461937434,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145489336418,"job_name":"rendered-coastal-ferry","job_conclusion":"failure","artifact_id":15907648205,"artifact_name":"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17","artifact_bytes":169558,"artifact_sha256":"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb","expected_seed":70,"expected_country_size":4096,"helper_branch":"diagnostic/phase6-ferry-fresh-opening-originals-20261205","helper_parent":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","original_full_job_log":{"git_blob":"14ccb7306268c1a21e1c93136d23fbe969aa113c","bytes":975601,"sha256":"75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"b80e377e0ca0a5d90ce148a1898158f23565df4b"}}
+2026-12-05T02:25:23.7765688Z ##[endgroup]
+2026-12-05T02:25:24.0482954Z ##[group]Installed versions
+2026-12-05T02:25:24.0552413Z Successfully set up CPython (3.12.16)
+2026-12-05T02:25:24.0553850Z ##[endgroup]
+2026-12-05T02:25:24.0783088Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-05T02:25:24.0783778Z with:
+2026-12-05T02:25:24.0784247Z   ref: b0c9d0e12c1b2c04067f71e6339641b45fa64a17
+2026-12-05T02:25:24.0784813Z   path: tested-source
+2026-12-05T02:25:24.0785315Z   persist-credentials: false
+2026-12-05T02:25:24.0785769Z   fetch-depth: 1
+2026-12-05T02:25:24.0786204Z   repository: anjo7778/Hunters-and-Gates
+2026-12-05T02:25:24.0789339Z   token: ***
+2026-12-05T02:25:24.0789738Z   ssh-strict: true
+2026-12-05T02:25:24.0790193Z   ssh-user: git
+2026-12-05T02:25:24.0790600Z   clean: true
+2026-12-05T02:25:24.0791005Z   sparse-checkout-cone-mode: true
+2026-12-05T02:25:24.0791510Z   fetch-tags: false
+2026-12-05T02:25:24.0791927Z   show-progress: true
+2026-12-05T02:25:24.0792342Z   lfs: false
+2026-12-05T02:25:24.0792903Z   submodules: false
+2026-12-05T02:25:24.0793386Z   set-safe-directory: true
+2026-12-05T02:25:24.0794025Z   allow-unsafe-pr-checkout: false
+2026-12-05T02:25:24.0794489Z env:
+2026-12-05T02:25:24.0795088Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:25:24.0801921Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_tree":"b9c134684f265632614976753b855cc2eadacf4d","event_head":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_parent":"d17238bbd54c6a75834b05249d135f6175f77d0e","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-ferry-fresh-opening-20261205","source_workflow":".github/workflows/phase6-ferry-fresh-opening.yml","run_id":47461937434,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145489336418,"job_name":"rendered-coastal-ferry","job_conclusion":"failure","artifact_id":15907648205,"artifact_name":"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17","artifact_bytes":169558,"artifact_sha256":"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb","expected_seed":70,"expected_country_size":4096,"helper_branch":"diagnostic/phase6-ferry-fresh-opening-originals-20261205","helper_parent":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","original_full_job_log":{"git_blob":"14ccb7306268c1a21e1c93136d23fbe969aa113c","bytes":975601,"sha256":"75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"b80e377e0ca0a5d90ce148a1898158f23565df4b"}}
+2026-12-05T02:25:24.0809319Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:24.0810054Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T02:25:24.0810770Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:24.0811433Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:24.0812113Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:24.0812907Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T02:25:24.0813504Z ##[endgroup]
+2026-12-05T02:25:24.1645423Z Syncing repository: anjo7778/Hunters-and-Gates
+2026-12-05T02:25:24.1647473Z ##[group]Getting Git version info
+2026-12-05T02:25:24.1658570Z Working directory is '/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source'
+2026-12-05T02:25:24.1683867Z [command]/usr/bin/git version
+2026-12-05T02:25:24.1720981Z git version 2.56.1
+2026-12-05T02:25:24.1745976Z ##[endgroup]
+2026-12-05T02:25:24.1754182Z Temporarily overriding HOME='/home/runner/work/_temp/7b0baa52-568d-4aa1-908d-2c0f462e77e9' before making global git config changes
+2026-12-05T02:25:24.1755770Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T02:25:24.1766365Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source
+2026-12-05T02:25:24.1823091Z ##[group]Determining repository object format
+2026-12-05T02:25:24.1825344Z ##[endgroup]
+2026-12-05T02:25:24.1826486Z ##[group]Initializing the repository
+2026-12-05T02:25:24.1829565Z [command]/usr/bin/git init /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source
+2026-12-05T02:25:24.1914001Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T02:25:24.1915014Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T02:25:24.1915828Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T02:25:24.1916652Z hint: call:
+2026-12-05T02:25:24.1917081Z hint:
+2026-12-05T02:25:24.1917621Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T02:25:24.1918172Z hint:
+2026-12-05T02:25:24.1918796Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T02:25:24.1919633Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T02:25:24.1920446Z hint:
+2026-12-05T02:25:24.1921243Z hint: 	git branch -m <name>
+2026-12-05T02:25:24.1921853Z hint:
+2026-12-05T02:25:24.1922624Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T02:25:24.1925528Z Initialized empty Git repository in /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/
+2026-12-05T02:25:24.1935867Z [command]/usr/bin/git remote add origin https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T02:25:24.1983107Z ##[endgroup]
+2026-12-05T02:25:24.1984507Z ##[group]Disabling automatic garbage collection
+2026-12-05T02:25:24.1985786Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T02:25:24.2024959Z ##[endgroup]
+2026-12-05T02:25:24.2026018Z ##[group]Setting up auth
+2026-12-05T02:25:24.2027059Z Removing SSH command configuration
+2026-12-05T02:25:24.2028415Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T02:25:24.2068460Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T02:25:24.2471554Z Removing HTTP extra header
+2026-12-05T02:25:24.2477761Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T02:25:24.2514126Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T02:25:24.2726078Z Removing includeIf entries pointing to credentials config files
+2026-12-05T02:25:24.2731815Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T02:25:24.2760396Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T02:25:24.2965150Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T02:25:24.2998320Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path /home/runner/work/_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:24.3025875Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:24.3057682Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/tested-source/.git.path /github/runner_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:24.3083446Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/tested-source/.git/worktrees/*.path /github/runner_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:24.3106703Z ##[endgroup]
+2026-12-05T02:25:24.3107983Z ##[group]Fetching the repository
+2026-12-05T02:25:24.3114118Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin b0c9d0e12c1b2c04067f71e6339641b45fa64a17
+2026-12-05T02:25:30.3578967Z From https://github.com/anjo7778/Hunters-and-Gates
+2026-12-05T02:25:30.3579742Z  * branch            b0c9d0e12c1b2c04067f71e6339641b45fa64a17 -> FETCH_HEAD
+2026-12-05T02:25:30.3604688Z [command]/usr/bin/git rev-parse --verify --quiet b0c9d0e12c1b2c04067f71e6339641b45fa64a17^{object}
+2026-12-05T02:25:30.3612258Z b0c9d0e12c1b2c04067f71e6339641b45fa64a17
+2026-12-05T02:25:30.3621492Z ##[endgroup]
+2026-12-05T02:25:30.3622329Z ##[group]Determining the checkout info
+2026-12-05T02:25:30.3623358Z ##[endgroup]
+2026-12-05T02:25:30.3623924Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T02:25:30.3676379Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T02:25:30.3705253Z ##[group]Checking out the ref
+2026-12-05T02:25:30.3708286Z [command]/usr/bin/git checkout --progress --force b0c9d0e12c1b2c04067f71e6339641b45fa64a17
+2026-12-05T02:25:31.2689396Z Note: switching to 'b0c9d0e12c1b2c04067f71e6339641b45fa64a17'.
+2026-12-05T02:25:31.2690947Z 
+2026-12-05T02:25:31.2691217Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T02:25:31.2691845Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T02:25:31.2692408Z state without impacting any branches by switching back to a branch.
+2026-12-05T02:25:31.2692692Z 
+2026-12-05T02:25:31.2693220Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T02:25:31.2693813Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T02:25:31.2694107Z 
+2026-12-05T02:25:31.2694273Z   git switch -c <new-branch-name>
+2026-12-05T02:25:31.2694537Z 
+2026-12-05T02:25:31.2704241Z Or undo this operation with:
+2026-12-05T02:25:31.2704599Z 
+2026-12-05T02:25:31.2704970Z   git switch -
+2026-12-05T02:25:31.2705182Z 
+2026-12-05T02:25:31.2705571Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T02:25:31.2705879Z 
+2026-12-05T02:25:31.2706186Z HEAD is now at b0c9d0e Prepare ferry boarding on real support for a fresh native door opening
+2026-12-05T02:25:31.2731143Z ##[endgroup]
+2026-12-05T02:25:31.2774779Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T02:25:31.2795825Z b0c9d0e12c1b2c04067f71e6339641b45fa64a17
+2026-12-05T02:25:31.2803117Z ##[group]Removing auth
+2026-12-05T02:25:31.2803665Z Removing SSH command configuration
+2026-12-05T02:25:31.2806944Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T02:25:31.2835378Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T02:25:31.3049514Z Removing HTTP extra header
+2026-12-05T02:25:31.3053983Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T02:25:31.3079661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T02:25:31.3288069Z Removing includeIf entries pointing to credentials config files
+2026-12-05T02:25:31.3291564Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T02:25:31.3310772Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path
+2026-12-05T02:25:31.3311622Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path
+2026-12-05T02:25:31.3312511Z includeif.gitdir:/github/workspace/tested-source/.git.path
+2026-12-05T02:25:31.3313303Z includeif.gitdir:/github/workspace/tested-source/.git/worktrees/*.path
+2026-12-05T02:25:31.3321490Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path
+2026-12-05T02:25:31.3341172Z /home/runner/work/_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:31.3350195Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git.path /home/runner/work/_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:31.3381048Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path
+2026-12-05T02:25:31.3398044Z /home/runner/work/_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:31.3406556Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:31.3446392Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/tested-source/.git.path
+2026-12-05T02:25:31.3464036Z /github/runner_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:31.3469304Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/tested-source/.git.path /github/runner_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:31.3512430Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/tested-source/.git/worktrees/*.path
+2026-12-05T02:25:31.3530214Z /github/runner_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:31.3535735Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/tested-source/.git/worktrees/*.path /github/runner_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config
+2026-12-05T02:25:31.3563822Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T02:25:31.3775138Z Removing credentials config '/home/runner/work/_temp/git-credentials-6049209c-985f-4c25-b916-ff4f17fb4ba9.config'
+2026-12-05T02:25:31.3785534Z ##[endgroup]
+2026-12-05T02:25:31.3898804Z ##[group]Run """Inspect one fixed failed Ferry fresh-opening report and watchdog; custody only, never native qualification."""
+2026-12-05T02:25:31.3901008Z [36;1m"""Inspect one fixed failed Ferry fresh-opening report and watchdog; custody only, never native qualification."""[0m
+2026-12-05T02:25:31.3901540Z [36;1mimport base64[0m
+2026-12-05T02:25:31.3901911Z [36;1mimport gzip[0m
+2026-12-05T02:25:31.3902214Z [36;1mimport hashlib[0m
+2026-12-05T02:25:31.3902505Z [36;1mimport json[0m
+2026-12-05T02:25:31.3903006Z [36;1mimport os[0m
+2026-12-05T02:25:31.3903406Z [36;1mfrom pathlib import Path, PurePosixPath[0m
+2026-12-05T02:25:31.3903776Z [36;1mimport re[0m
+2026-12-05T02:25:31.3904114Z [36;1mimport stat[0m
+2026-12-05T02:25:31.3904402Z [36;1mimport subprocess[0m
+2026-12-05T02:25:31.3904704Z [36;1mimport urllib.error[0m
+2026-12-05T02:25:31.3905059Z [36;1mimport urllib.parse[0m
+2026-12-05T02:25:31.3905407Z [36;1mimport urllib.request[0m
+2026-12-05T02:25:31.3905849Z [36;1mimport zipfile[0m
+2026-12-05T02:25:31.3906141Z [36;1m[0m
+2026-12-05T02:25:31.3906436Z [36;1mREPO = "anjo7778/Hunters-and-Gates"[0m
+2026-12-05T02:25:31.3906908Z [36;1mAPI = "https://api.github.com/repos/" + REPO[0m
+2026-12-05T02:25:31.3907314Z [36;1mROOT = Path("tested-source").resolve()[0m
+2026-12-05T02:25:31.3907737Z [36;1mOUT = Path("ferry-fresh-opening-originals").resolve()[0m
+2026-12-05T02:25:31.3908235Z [36;1mWORK = Path(os.environ["RUNNER_TEMP"]) / "phase6-ferry-fresh-opening-originals"[0m
+2026-12-05T02:25:31.3908786Z [36;1mMAX_ZIP, MAX_MEMBER, MAX_TOTAL, MAX_MEMBERS = 128 << 20, 16 << 20, 512 << 20, 512[0m
+2026-12-05T02:25:31.3909247Z [36;1mPORTABLE_TOTAL = 4 << 20[0m
+2026-12-05T02:25:31.3909619Z [36;1mTOKEN = os.environ["GH_TOKEN"][0m
+2026-12-05T02:25:31.3909975Z [36;1mCANONICAL_SOURCES = {[0m
+2026-12-05T02:25:31.3910401Z [36;1m    ".github/workflows/powers.yml": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",[0m
+2026-12-05T02:25:31.3910973Z [36;1m    ".github/workflows/modern-world.yml": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",[0m
+2026-12-05T02:25:31.3911564Z [36;1m    "tools/verify_modern_ferry.py": "a75ed2c14028cc387798c2728211822ee15dbff2",[0m
+2026-12-05T02:25:31.3912080Z [36;1m    "tools/verify_modern_smoke.py": "ae496a0200738c546a8c8483b4f865632c81ba1b",[0m
+2026-12-05T02:25:31.3912698Z [36;1m    "tools/verify_client_smoke.py": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",[0m
+2026-12-05T02:25:31.3913562Z [36;1m    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java": "5f88e379828f77953f1d3787cb11d54bd2a48624",[0m
+2026-12-05T02:25:31.3914450Z [36;1m    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "80ffc0f45a90187ec178e5febd05187f184dc074",[0m
+2026-12-05T02:25:31.3915512Z [36;1m    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java": "146cb14e51966dfe467262ddb5ec0d3722a20c76",[0m
+2026-12-05T02:25:31.3916376Z [36;1m    "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java": "fcf7087caa02dc143dee0aefa073ee182eb6638c",[0m
+2026-12-05T02:25:31.3917344Z [36;1m    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java": "7219aa1d81dd0ca139085d104e5e7080a14f20db",[0m
+2026-12-05T02:25:31.3918268Z [36;1m    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java": "69947259eb21e97670531d2ce70f5a6081900d31",[0m
+2026-12-05T02:25:31.3919130Z [36;1m    ".github/workflows/phase6-ferry-fresh-opening.yml": "45a413b108ce26512711380a5230b3a7716e48f5",[0m
+2026-12-05T02:25:31.3919884Z [36;1m    "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java": "9f45488951617244f11d0ed01b9bdb815af89581"[0m
+2026-12-05T02:25:31.3920469Z [36;1m}[0m
+2026-12-05T02:25:31.3920777Z [36;1m[0m
+2026-12-05T02:25:31.3921063Z [36;1mclass InspectionError(ValueError):[0m
+2026-12-05T02:25:31.3921555Z [36;1m    pass[0m
+2026-12-05T02:25:31.3921843Z [36;1m[0m
+2026-12-05T02:25:31.3922125Z [36;1mdef require(condition, message):[0m
+2026-12-05T02:25:31.3922476Z [36;1m    if not condition:[0m
+2026-12-05T02:25:31.3923002Z [36;1m        raise InspectionError(message)[0m
+2026-12-05T02:25:31.3923676Z [36;1m[0m
+2026-12-05T02:25:31.3924001Z [36;1mdef unique(pairs):[0m
+2026-12-05T02:25:31.3924346Z [36;1m    result = {}[0m
+2026-12-05T02:25:31.3924662Z [36;1m    for key, value in pairs:[0m
+2026-12-05T02:25:31.3925040Z [36;1m        require(key not in result, "Duplicate JSON key")[0m
+2026-12-05T02:25:31.3925419Z [36;1m        result[key] = value[0m
+2026-12-05T02:25:31.3925765Z [36;1m    return result[0m
+2026-12-05T02:25:31.3926065Z [36;1m[0m
+2026-12-05T02:25:31.3926344Z [36;1mdef invalid_constant(_):[0m
+2026-12-05T02:25:31.3926722Z [36;1m    raise InspectionError("Nonfinite JSON constant")[0m
+2026-12-05T02:25:31.3927099Z [36;1m[0m
+2026-12-05T02:25:31.3927410Z [36;1mdef decode(raw):[0m
+2026-12-05T02:25:31.3927844Z [36;1m    return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_constant)[0m
+2026-12-05T02:25:31.3928270Z [36;1m[0m
+2026-12-05T02:25:31.3928594Z [36;1mSPEC = decode(os.environ["TERMINAL_SPEC_JSON"])[0m
+2026-12-05T02:25:31.3929005Z [36;1mOUT.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T02:25:31.3929382Z [36;1mWORK.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T02:25:31.3929712Z [36;1m[0m
+2026-12-05T02:25:31.3929964Z [36;1mdef identity(raw):[0m
+2026-12-05T02:25:31.3930428Z [36;1m    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),[0m
+2026-12-05T02:25:31.3930957Z [36;1m            "git_blob": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()}[0m
+2026-12-05T02:25:31.3931413Z [36;1m[0m
+2026-12-05T02:25:31.3931679Z [36;1mdef write_json(name, value):[0m
+2026-12-05T02:25:31.3932067Z [36;1m    raw = (json.dumps(value, indent=2, allow_nan=False) + "\n").encode()[0m
+2026-12-05T02:25:31.3932516Z [36;1m    (OUT / name).write_bytes(raw)[0m
+2026-12-05T02:25:31.3933062Z [36;1m    return raw[0m
+2026-12-05T02:25:31.3933461Z [36;1m[0m
+2026-12-05T02:25:31.3933736Z [36;1mdef read_bounded(path, limit):[0m
+2026-12-05T02:25:31.3934170Z [36;1m    require(path.is_file() and not path.is_symlink(), "Missing or linked inspection input")[0m
+2026-12-05T02:25:31.3934678Z [36;1m    with path.open("rb") as stream:[0m
+2026-12-05T02:25:31.3935033Z [36;1m        raw = stream.read(limit + 1)[0m
+2026-12-05T02:25:31.3935462Z [36;1m    require(len(raw) <= limit, "Inspection input exceeds explicit byte bound")[0m
+2026-12-05T02:25:31.3935892Z [36;1m    return raw[0m
+2026-12-05T02:25:31.3936172Z [36;1m[0m
+2026-12-05T02:25:31.3936701Z [36;1mclass NoRedirect(urllib.request.HTTPRedirectHandler):[0m
+2026-12-05T02:25:31.3937189Z [36;1m    def redirect_request(self, request, fp, code, message, headers, newurl):[0m
+2026-12-05T02:25:31.3937613Z [36;1m        return None[0m
+2026-12-05T02:25:31.3937928Z [36;1m[0m
+2026-12-05T02:25:31.3938263Z [36;1mOPENER = urllib.request.build_opener(NoRedirect())[0m
+2026-12-05T02:25:31.3938663Z [36;1m[0m
+2026-12-05T02:25:31.3938928Z [36;1mdef api(path):[0m
+2026-12-05T02:25:31.3939328Z [36;1m    require(path.startswith("/") and "://" not in path, "Invalid API-relative path")[0m
+2026-12-05T02:25:31.3939888Z [36;1m    request = urllib.request.Request(API + path, headers={[0m
+2026-12-05T02:25:31.3940432Z [36;1m        "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",[0m
+2026-12-05T02:25:31.3941026Z [36;1m        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "phase6-rail-original-reader"})[0m
+2026-12-05T02:25:31.3941532Z [36;1m    with OPENER.open(request, timeout=60) as response:[0m
+2026-12-05T02:25:31.3941913Z [36;1m        raw = response.read((4 << 20) + 1)[0m
+2026-12-05T02:25:31.3942327Z [36;1m    require(len(raw) <= 4 << 20, "API JSON exceeds bound")[0m
+2026-12-05T02:25:31.3942831Z [36;1m    return decode(raw)[0m
+2026-12-05T02:25:31.3943341Z [36;1m[0m
+2026-12-05T02:25:31.3943650Z [36;1mFIXED = {[0m
+2026-12-05T02:25:31.3943921Z [36;1m    "schema": 1,[0m
+2026-12-05T02:25:31.3944289Z [36;1m    "repository": "anjo7778/Hunters-and-Gates",[0m
+2026-12-05T02:25:31.3944721Z [36;1m    "source_commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",[0m
+2026-12-05T02:25:31.3945203Z [36;1m    "source_tree": "b9c134684f265632614976753b855cc2eadacf4d",[0m
+2026-12-05T02:25:31.3945649Z [36;1m    "event_head": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",[0m
+2026-12-05T02:25:31.3946108Z [36;1m    "source_parent": "d17238bbd54c6a75834b05249d135f6175f77d0e",[0m
+2026-12-05T02:25:31.3946529Z [36;1m    "source_role": "push_head",[0m
+2026-12-05T02:25:31.3946880Z [36;1m    "source_event": "push",[0m
+2026-12-05T02:25:31.3947289Z [36;1m    "source_branch": "diagnostic/phase6-ferry-fresh-opening-20261205",[0m
+2026-12-05T02:25:31.3947814Z [36;1m    "source_workflow": ".github/workflows/phase6-ferry-fresh-opening.yml",[0m
+2026-12-05T02:25:31.3948250Z [36;1m    "run_id": 47461937434,[0m
+2026-12-05T02:25:31.3948590Z [36;1m    "run_attempt": 1,[0m
+2026-12-05T02:25:31.3948913Z [36;1m    "run_terminal_required": True,[0m
+2026-12-05T02:25:31.3949306Z [36;1m    "run_conclusion": "failure",[0m
+2026-12-05T02:25:31.3949643Z [36;1m    "job_id": 145489336418,[0m
+2026-12-05T02:25:31.3949983Z [36;1m    "job_name": "rendered-coastal-ferry",[0m
+2026-12-05T02:25:31.3950348Z [36;1m    "job_conclusion": "failure",[0m
+2026-12-05T02:25:31.3950693Z [36;1m    "artifact_id": 15907648205,[0m
+2026-12-05T02:25:31.3951189Z [36;1m    "artifact_name": "huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17",[0m
+2026-12-05T02:25:31.3951737Z [36;1m    "artifact_bytes": 169558,[0m
+2026-12-05T02:25:31.3952240Z [36;1m    "artifact_sha256": "ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb",[0m
+2026-12-05T02:25:31.3952894Z [36;1m    "expected_seed": 70,[0m
+2026-12-05T02:25:31.3953264Z [36;1m    "expected_country_size": 4096,[0m
+2026-12-05T02:25:31.3953728Z [36;1m    "helper_branch": "diagnostic/phase6-ferry-fresh-opening-originals-20261205",[0m
+2026-12-05T02:25:31.3954344Z [36;1m    "helper_parent": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"[0m
+2026-12-05T02:25:31.3954755Z [36;1m}[0m
+2026-12-05T02:25:31.3955036Z [36;1m[0m
+2026-12-05T02:25:31.3955357Z [36;1mdef validate_spec():[0m
+2026-12-05T02:25:31.3955876Z [36;1m    require(type(SPEC.get("schema")) is int and SPEC.get("ready") is True, "UNFILLED_TEMPLATE_NOT_RUNNABLE")[0m
+2026-12-05T02:25:31.3956568Z [36;1m    require(all(SPEC.get(key) == value and type(SPEC.get(key)) is type(value) for key, value in FIXED.items()),[0m
+2026-12-05T02:25:31.3957125Z [36;1m            "Fixed original ferry specification differs")[0m
+2026-12-05T02:25:31.3957750Z [36;1m    require(SPEC["artifact_bytes"] <= MAX_ZIP, "Original ZIP exceeds inspection bound")[0m
+2026-12-05T02:25:31.3958479Z [36;1m    require(os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == "refs/heads/" + SPEC["helper_branch"],[0m
+2026-12-05T02:25:31.3959071Z [36;1m            "Wrong inspection event or ref")[0m
+2026-12-05T02:25:31.3959475Z [36;1m[0m
+2026-12-05T02:25:31.3959761Z [36;1mdef git(*args):[0m
+2026-12-05T02:25:31.3960140Z [36;1m    return subprocess.check_output(["git", *args], cwd=ROOT,[0m
+2026-12-05T02:25:31.3960679Z [36;1m        env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}, timeout=30).decode().strip()[0m
+2026-12-05T02:25:31.3961096Z [36;1m[0m
+2026-12-05T02:25:31.3961405Z [36;1mdef source_proof():[0m
+2026-12-05T02:25:31.3961878Z [36;1m    require(git("rev-parse", "HEAD") == SPEC["source_commit"], "Checkout differs from tested source")[0m
+2026-12-05T02:25:31.3962515Z [36;1m    require(git("rev-parse", "HEAD^{tree}") == SPEC["source_tree"], "Checkout tree differs")[0m
+2026-12-05T02:25:31.3963370Z [36;1m    require(git("status", "--porcelain", "--untracked-files=all") == "", "Original checkout is not clean")[0m
+2026-12-05T02:25:31.3963884Z [36;1m    rows = [][0m
+2026-12-05T02:25:31.3964354Z [36;1m    for path, expected in CANONICAL_SOURCES.items():[0m
+2026-12-05T02:25:31.3964806Z [36;1m        raw = read_bounded(ROOT / path, 1 << 20)[0m
+2026-12-05T02:25:31.3965157Z [36;1m        found = identity(raw)[0m
+2026-12-05T02:25:31.3965683Z [36;1m        require(found["git_blob"] == expected, "Canonical original collector/report source bytes changed")[0m
+2026-12-05T02:25:31.3966222Z [36;1m        rows.append({"path": path, **found})[0m
+2026-12-05T02:25:31.3966581Z [36;1m    return rows[0m
+2026-12-05T02:25:31.3966871Z [36;1m[0m
+2026-12-05T02:25:31.3967156Z [36;1mdef download_original(target):[0m
+2026-12-05T02:25:31.3967662Z [36;1m    request = urllib.request.Request(API + "/actions/artifacts/" + str(SPEC["artifact_id"]) + "/zip",[0m
+2026-12-05T02:25:31.3968270Z [36;1m        headers={"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",[0m
+2026-12-05T02:25:31.3968930Z [36;1m                 "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "phase6-rail-original-reader"})[0m
+2026-12-05T02:25:31.3969390Z [36;1m    try:[0m
+2026-12-05T02:25:31.3969720Z [36;1m        response = OPENER.open(request, timeout=60)[0m
+2026-12-05T02:25:31.3970147Z [36;1m    except urllib.error.HTTPError as error:[0m
+2026-12-05T02:25:31.3970639Z [36;1m        require(error.code == 302, "Artifact API did not supply the expected redirect")[0m
+2026-12-05T02:25:31.3971122Z [36;1m        location = error.headers.get("Location", "")[0m
+2026-12-05T02:25:31.3971527Z [36;1m        parsed = urllib.parse.urlsplit(location)[0m
+2026-12-05T02:25:31.3972061Z [36;1m        require(parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password[0m
+2026-12-05T02:25:31.3972651Z [36;1m                and parsed.port in (None, 443), "Unsafe artifact redirect")[0m
+2026-12-05T02:25:31.3973455Z [36;1m        require(parsed.hostname.endswith((".blob.core.windows.net", ".amazonaws.com", ".githubusercontent.com")),[0m
+2026-12-05T02:25:31.3974072Z [36;1m                "Unexpected artifact storage host")[0m
+2026-12-05T02:25:31.3974576Z [36;1m        # Fresh request: no token, cookies or Authorization header. Onward redirects remain disabled.[0m
+2026-12-05T02:25:31.3975115Z [36;1m        response = OPENER.open(urllib.request.Request(location,[0m
+2026-12-05T02:25:31.3975630Z [36;1m            headers={"User-Agent": "phase6-rail-original-reader"}), timeout=60)[0m
+2026-12-05T02:25:31.3976039Z [36;1m    else:[0m
+2026-12-05T02:25:31.3976338Z [36;1m        response.close()[0m
+2026-12-05T02:25:31.3976801Z [36;1m        raise InspectionError("Artifact API unexpectedly returned a non-redirect response")[0m
+2026-12-05T02:25:31.3977298Z [36;1m    count = 0[0m
+2026-12-05T02:25:31.3977704Z [36;1m    sha256 = hashlib.sha256()[0m
+2026-12-05T02:25:31.3978124Z [36;1m    blob = hashlib.sha1(b"blob " + str(SPEC["artifact_bytes"]).encode() + b"\0")[0m
+2026-12-05T02:25:31.3978582Z [36;1m    with response, target.open("xb") as output:[0m
+2026-12-05T02:25:31.3978974Z [36;1m        while True:[0m
+2026-12-05T02:25:31.3979378Z [36;1m            part = response.read(min(1 << 20, SPEC["artifact_bytes"] + 1 - count))[0m
+2026-12-05T02:25:31.3979812Z [36;1m            if not part:[0m
+2026-12-05T02:25:31.3980155Z [36;1m                break[0m
+2026-12-05T02:25:31.3980468Z [36;1m            count += len(part)[0m
+2026-12-05T02:25:31.3980933Z [36;1m            require(count <= SPEC["artifact_bytes"], "Original ZIP exceeds exact API size")[0m
+2026-12-05T02:25:31.3981377Z [36;1m            sha256.update(part)[0m
+2026-12-05T02:25:31.3981725Z [36;1m            blob.update(part)[0m
+2026-12-05T02:25:31.3982051Z [36;1m            output.write(part)[0m
+2026-12-05T02:25:31.3982499Z [36;1m    require(count == SPEC["artifact_bytes"] and sha256.hexdigest() == SPEC["artifact_sha256"],[0m
+2026-12-05T02:25:31.3983272Z [36;1m            "Original ZIP differs from fixed size or digest")[0m
+2026-12-05T02:25:31.3983851Z [36;1m    return {"bytes": count, "sha256": sha256.hexdigest(), "git_blob": blob.hexdigest()}[0m
+2026-12-05T02:25:31.3984298Z [36;1m[0m
+2026-12-05T02:25:31.3984593Z [36;1mdef inspect_zip(path, destination):[0m
+2026-12-05T02:25:31.3984932Z [36;1m    destination.mkdir()[0m
+2026-12-05T02:25:31.3985307Z [36;1m    names, rows, total = set(), [], 0[0m
+2026-12-05T02:25:31.3985667Z [36;1m    with zipfile.ZipFile(path) as archive:[0m
+2026-12-05T02:25:31.3986030Z [36;1m        entries = archive.infolist()[0m
+2026-12-05T02:25:31.3986511Z [36;1m        require(0 < len(entries) <= MAX_MEMBERS, "Original member count exceeds bound")[0m
+2026-12-05T02:25:31.3986931Z [36;1m        for item in entries:[0m
+2026-12-05T02:25:31.3987392Z [36;1m            name, relative = item.filename, PurePosixPath(item.filename)[0m
+2026-12-05T02:25:31.3987960Z [36;1m            require(name and item.orig_filename == name and not relative.is_absolute() and ".." not in relative.parts[0m
+2026-12-05T02:25:31.3988574Z [36;1m                    and "\\" not in name and ":" not in name and not any(ord(c) < 32 or ord(c) == 127 for c in name)[0m
+2026-12-05T02:25:31.3989195Z [36;1m                    and relative.as_posix() == (name[:-1] if name.endswith("/") else name), "Unsafe ZIP member")[0m
+2026-12-05T02:25:31.3989762Z [36;1m            require(name.casefold() not in names and not item.flag_bits & 1[0m
+2026-12-05T02:25:31.3990357Z [36;1m                    and not stat.S_ISLNK(item.external_attr >> 16), "Duplicate, encrypted or linked ZIP member")[0m
+2026-12-05T02:25:31.3990986Z [36;1m            require(item.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED), "Unsupported ZIP method")[0m
+2026-12-05T02:25:31.3991501Z [36;1m            names.add(name.casefold())[0m
+2026-12-05T02:25:31.3991974Z [36;1m            require(0 <= item.file_size <= MAX_MEMBER, "Original member exceeds bound")[0m
+2026-12-05T02:25:31.3992420Z [36;1m            total += item.file_size[0m
+2026-12-05T02:25:31.3993139Z [36;1m            require(total <= MAX_TOTAL, "Expanded archive exceeds bound")[0m
+2026-12-05T02:25:31.3993584Z [36;1m            with archive.open(item) as stream:[0m
+2026-12-05T02:25:31.3994060Z [36;1m                raw = stream.read(MAX_MEMBER + 1)  # Reading through EOF checks the original CRC.[0m
+2026-12-05T02:25:31.3994604Z [36;1m            require(len(raw) == item.file_size, "Original member length differs")[0m
+2026-12-05T02:25:31.3995134Z [36;1m            row = {"name": name, "directory": item.is_dir(), "crc32": f"{item.CRC:08x}", **identity(raw)}[0m
+2026-12-05T02:25:31.3995648Z [36;1m            if item.is_dir():[0m
+2026-12-05T02:25:31.3996033Z [36;1m                require(not raw and item.CRC == 0, "Nonempty ZIP directory")[0m
+2026-12-05T02:25:31.3996640Z [36;1m                (destination / name).mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T02:25:31.3997046Z [36;1m            else:[0m
+2026-12-05T02:25:31.3997393Z [36;1m                target = destination / name[0m
+2026-12-05T02:25:31.3997812Z [36;1m                target.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-05T02:25:31.3998208Z [36;1m                target.write_bytes(raw)[0m
+2026-12-05T02:25:31.3998597Z [36;1m            rows.append(row)[0m
+2026-12-05T02:25:31.3998924Z [36;1m    return rows[0m
+2026-12-05T02:25:31.3999221Z [36;1m[0m
+2026-12-05T02:25:31.3999517Z [36;1mdef check_originals(destination, rows):[0m
+2026-12-05T02:25:31.3999853Z [36;1m    for row in rows:[0m
+2026-12-05T02:25:31.4000145Z [36;1m        if not row["directory"]:[0m
+2026-12-05T02:25:31.4000586Z [36;1m            require(identity(read_bounded(destination / row["name"], MAX_MEMBER)) ==[0m
+2026-12-05T02:25:31.4001176Z [36;1m                    {key: row[key] for key in ("bytes", "sha256", "git_blob")}, "Original member changed during inspection")[0m
+2026-12-05T02:25:31.4001686Z [36;1m[0m
+2026-12-05T02:25:31.4001955Z [36;1mREPORT_LIMIT = 16 << 20[0m
+2026-12-05T02:25:31.4002253Z [36;1mPNG_LIMIT = 2 << 20[0m
+2026-12-05T02:25:31.4002570Z [36;1mSELECTED = ([0m
+2026-12-05T02:25:31.4003237Z [36;1m    ("result.json", "original-result.json.gz", 16777216, "original_report", None, True),[0m
+2026-12-05T02:25:31.4003944Z [36;1m    ("diagnostic-watchdog-modern-smoke.txt", "original-watchdog-modern-smoke.txt", 1048576, "original_watchdog", None, False),[0m
+2026-12-05T02:25:31.4004515Z [36;1m)[0m
+2026-12-05T02:25:31.4004768Z [36;1m[0m
+2026-12-05T02:25:31.4005139Z [36;1mdef capture_binding(original, name, raw, pointer):[0m
+2026-12-05T02:25:31.4005607Z [36;1m    """Only exact held report fields; no PNG decode, new pixel test or acceptance."""[0m
+2026-12-05T02:25:31.4006058Z [36;1m    parsed = type(original) is dict[0m
+2026-12-05T02:25:31.4006450Z [36;1m    shots = original.get("screenshots") if parsed else None[0m
+2026-12-05T02:25:31.4006821Z [36;1m    stem = name[:-4][0m
+2026-12-05T02:25:31.4007186Z [36;1m    normal_present = type(shots) is dict and stem in shots[0m
+2026-12-05T02:25:31.4007742Z [36;1m    record = (original.get("capture_diagnostic") if parsed else None) if pointer == "/capture_diagnostic" else ([0m
+2026-12-05T02:25:31.4008308Z [36;1m        shots.get(stem) if type(shots) is dict else None)[0m
+2026-12-05T02:25:31.4008704Z [36;1m    present = type(record) is dict[0m
+2026-12-05T02:25:31.4009063Z [36;1m    signature = raw[:8] == b"\x89PNG\r\n\x1a\n"[0m
+2026-12-05T02:25:31.4009511Z [36;1m    ihdr = signature and len(raw) >= 33 and raw[8:16] == b"\0\0\0\rIHDR"[0m
+2026-12-05T02:25:31.4009951Z [36;1m    width = int.from_bytes(raw[16:20], "big") if ihdr else None[0m
+2026-12-05T02:25:31.4010376Z [36;1m    height = int.from_bytes(raw[20:24], "big") if ihdr else None[0m
+2026-12-05T02:25:31.4010876Z [36;1m    filename_matches = present and record.get("filename") == name[0m
+2026-12-05T02:25:31.4011369Z [36;1m    digest_matches = present and record.get("sha256") == identity(raw)["sha256"][0m
+2026-12-05T02:25:31.4011996Z [36;1m    dimensions_match = present and ihdr and type(record.get("width")) is int and type(record.get("height")) is int and ([0m
+2026-12-05T02:25:31.4012559Z [36;1m        record["width"] == width and record["height"] == height)[0m
+2026-12-05T02:25:31.4013195Z [36;1m    return {"report_parsed": parsed, "report_pointer": pointer, "record_present": present,[0m
+2026-12-05T02:25:31.4013923Z [36;1m            "record": {key: record.get(key) for key in ("filename", "width", "height", "sampled_colors", "world_frame", "sha256", "view")} if present else None,[0m
+2026-12-05T02:25:31.4014572Z [36;1m            "normal_screenshot_entry_present": normal_present,[0m
+2026-12-05T02:25:31.4015069Z [36;1m            "filename_matches": filename_matches, "sha256_matches": digest_matches,[0m
+2026-12-05T02:25:31.4015672Z [36;1m            "png_signature_matches": signature, "png_ihdr_dimensions": {"width": width, "height": height} if ihdr else None,[0m
+2026-12-05T02:25:31.4016274Z [36;1m            "dimensions_match_png_ihdr": dimensions_match,[0m
+2026-12-05T02:25:31.4016792Z [36;1m            "record_matches_original_png": filename_matches and digest_matches and dimensions_match,[0m
+2026-12-05T02:25:31.4017744Z [36;1m            "scope": "Raw selected member remains an original even if its report binding is absent or inconsistent. A failed capture is never promoted into screenshots; no manual visual or gameplay acceptance is granted."}[0m
+2026-12-05T02:25:31.4018557Z [36;1m[0m
+2026-12-05T02:25:31.4018905Z [36;1mdef derive_protocol_export(original, result_summary):[0m
+2026-12-05T02:25:31.4019406Z [36;1m    """Preserve the whole existing observer value; never choose, cap or rewrite its fields."""[0m
+2026-12-05T02:25:31.4019938Z [36;1m    key = "native_rail_protocol_observation"[0m
+2026-12-05T02:25:31.4020317Z [36;1m    parsed = type(original) is dict[0m
+2026-12-05T02:25:31.4020780Z [36;1m    present = key in original if parsed else None[0m
+2026-12-05T02:25:31.4021223Z [36;1m    source_report = result_summary.get("original_report_identity")[0m
+2026-12-05T02:25:31.4021784Z [36;1m    document = {"schema": 1, "kind": "derived_whole_ferry_protocol_report_section",[0m
+2026-12-05T02:25:31.4022357Z [36;1m                "source_commit": SPEC["source_commit"], "original_report": source_report,[0m
+2026-12-05T02:25:31.4023068Z [36;1m                "report_parse_available": parsed, "section_key": key, "section_present": present,[0m
+2026-12-05T02:25:31.4024177Z [36;1m                "scope": "Whole value from the original report, with no event/field selection or truncation. This is derived JSON, not an original archive member. Missing or unavailable observer data does not prove absent native calls; original snapshot age, caps and fallback fields remain authoritative."}[0m
+2026-12-05T02:25:31.4025170Z [36;1m    if present:[0m
+2026-12-05T02:25:31.4025505Z [36;1m        document["section"] = original[key][0m
+2026-12-05T02:25:31.4026002Z [36;1m    raw = (json.dumps(document, indent=2, allow_nan=False) + "\n").encode("utf-8")[0m
+2026-12-05T02:25:31.4026508Z [36;1m    output = "derived-protocol-sections.json.gz"[0m
+2026-12-05T02:25:31.4026970Z [36;1m    row = {"output": output, "role": "derived_whole_original_report_section",[0m
+2026-12-05T02:25:31.4027569Z [36;1m           "section_key": key, "source_report": source_report, "report_parse_available": parsed,[0m
+2026-12-05T02:25:31.4028131Z [36;1m           "section_present": present, "limit": REPORT_LIMIT, "original": identity(raw)}[0m
+2026-12-05T02:25:31.4028593Z [36;1m    if len(raw) > REPORT_LIMIT:[0m
+2026-12-05T02:25:31.4029012Z [36;1m        row.update(status="portable_omitted", reason="derived_export_bound")[0m
+2026-12-05T02:25:31.4029423Z [36;1m        return row, None[0m
+2026-12-05T02:25:31.4029798Z [36;1m    payload = gzip.compress(raw, compresslevel=9, mtime=0)[0m
+2026-12-05T02:25:31.4030302Z [36;1m    require(gzip.decompress(payload) == raw, "Derived section compression is not lossless")[0m
+2026-12-05T02:25:31.4030807Z [36;1m    (OUT / output).write_bytes(payload)[0m
+2026-12-05T02:25:31.4031311Z [36;1m    row.update(payload=identity(payload), payload_format="gzip", retained_in_inspection_artifact=True)[0m
+2026-12-05T02:25:31.4031792Z [36;1m    if len(payload) > PORTABLE_TOTAL:[0m
+2026-12-05T02:25:31.4032300Z [36;1m        row.update(status="portable_omitted", reason="compressed_export_bound", compressed_limit=PORTABLE_TOTAL)[0m
+2026-12-05T02:25:31.4033025Z [36;1m        return row, None[0m
+2026-12-05T02:25:31.4033512Z [36;1m    row.update(status="retained_in_inspection_artifact", portable_completion_requires_end_marker=True)[0m
+2026-12-05T02:25:31.4034068Z [36;1m    return row, (output, payload, raw, "gzip")[0m
+2026-12-05T02:25:31.4034403Z [36;1m[0m
+2026-12-05T02:25:31.4034685Z [36;1mdef export_frames(items):[0m
+2026-12-05T02:25:31.4035001Z [36;1m    consumed = 0[0m
+2026-12-05T02:25:31.4035453Z [36;1m    for name, payload, original, encoding in items:[0m
+2026-12-05T02:25:31.4035926Z [36;1m        header = {"schema": 1, "name": name, "source": SPEC["source_commit"], "run": SPEC["run_id"],[0m
+2026-12-05T02:25:31.4036484Z [36;1m                  "job": SPEC["job_id"], "artifact": SPEC["artifact_id"], "payload": identity(payload),[0m
+2026-12-05T02:25:31.4037119Z [36;1m                  "original": identity(original), "payload_format": encoding, "transport_encoding": "base64"}[0m
+2026-12-05T02:25:31.4037622Z [36;1m        if consumed + len(payload) > PORTABLE_TOTAL:[0m
+2026-12-05T02:25:31.4038227Z [36;1m            print("HG_RAIL_ORIGINAL_PORTABLE_OMITTED " + json.dumps({**header, "reason": "aggregate_4MiB_payload_budget"}, sort_keys=True))[0m
+2026-12-05T02:25:31.4038757Z [36;1m            continue[0m
+2026-12-05T02:25:31.4039049Z [36;1m        consumed += len(payload)[0m
+2026-12-05T02:25:31.4039496Z [36;1m        print("HG_RAIL_ORIGINAL_BASE64_BEGIN " + json.dumps(header, sort_keys=True))[0m
+2026-12-05T02:25:31.4039975Z [36;1m        encoded = base64.b64encode(payload).decode("ascii")[0m
+2026-12-05T02:25:31.4040440Z [36;1m        for start in range(0, len(encoded), 1024):[0m
+2026-12-05T02:25:31.4040865Z [36;1m            print(encoded[start:start + 1024])[0m
+2026-12-05T02:25:31.4041235Z [36;1m        print("HG_RAIL_ORIGINAL_BASE64_END " + json.dumps([0m
+2026-12-05T02:25:31.4041717Z [36;1m            {"name": name, "bytes": len(payload), "sha256": header["payload"]["sha256"],[0m
+2026-12-05T02:25:31.4042262Z [36;1m             "git_blob": header["payload"]["git_blob"], "artifact": SPEC["artifact_id"]}, sort_keys=True))[0m
+2026-12-05T02:25:31.4042848Z [36;1m[0m
+2026-12-05T02:25:31.4043183Z [36;1mdef main():[0m
+2026-12-05T02:25:31.4043456Z [36;1m    validate_spec()[0m
+2026-12-05T02:25:31.4043790Z [36;1m    source_rows = source_proof()[0m
+2026-12-05T02:25:31.4044186Z [36;1m    original_commit = api("/git/commits/" + SPEC["source_commit"])[0m
+2026-12-05T02:25:31.4044663Z [36;1m    helper = api("/git/commits/" + os.environ["GITHUB_SHA"])[0m
+2026-12-05T02:25:31.4045176Z [36;1m    require(SPEC["source_role"] == "push_head" and SPEC["source_commit"] == SPEC["event_head"],[0m
+2026-12-05T02:25:31.4045663Z [36;1m            "Original source is not the fixed push head")[0m
+2026-12-05T02:25:31.4046249Z [36;1m    require(original_commit["sha"] == SPEC["source_commit"] and original_commit["tree"]["sha"] == SPEC["source_tree"],[0m
+2026-12-05T02:25:31.4046790Z [36;1m            "Original push-source API tree differs")[0m
+2026-12-05T02:25:31.4047265Z [36;1m    require([p["sha"] for p in original_commit["parents"]] == [SPEC["source_parent"]],[0m
+2026-12-05T02:25:31.4047735Z [36;1m            "Original push-source sole parent differs")[0m
+2026-12-05T02:25:31.4048316Z [36;1m    require(helper["sha"] == os.environ["GITHUB_SHA"] and [p["sha"] for p in helper["parents"]] == [SPEC["helper_parent"]],[0m
+2026-12-05T02:25:31.4048950Z [36;1m            "Inspector is not an exact single-parent child of the original push source")[0m
+2026-12-05T02:25:31.4049502Z [36;1m    run = api("/actions/runs/" + str(SPEC["run_id"]))[0m
+2026-12-05T02:25:31.4049902Z [36;1m    job = api("/actions/jobs/" + str(SPEC["job_id"]))[0m
+2026-12-05T02:25:31.4050360Z [36;1m    artifact = api("/actions/artifacts/" + str(SPEC["artifact_id"]))[0m
+2026-12-05T02:25:31.4050949Z [36;1m    require(run["id"] == SPEC["run_id"] and run["head_sha"] == SPEC["event_head"] and run["event"] == SPEC["source_event"][0m
+2026-12-05T02:25:31.4051590Z [36;1m            and run["run_attempt"] == SPEC["run_attempt"] and run["head_branch"] == SPEC["source_branch"][0m
+2026-12-05T02:25:31.4052185Z [36;1m            and run["path"] == SPEC["source_workflow"] and SPEC["run_terminal_required"] is True[0m
+2026-12-05T02:25:31.4052936Z [36;1m            and run["status"] == "completed" and run["conclusion"] == SPEC["run_conclusion"],[0m
+2026-12-05T02:25:31.4053489Z [36;1m            "Original terminal push run identity or conclusion differs")[0m
+2026-12-05T02:25:31.4054116Z [36;1m    require(job["id"] == SPEC["job_id"] and job["run_id"] == SPEC["run_id"] and job["name"] == SPEC["job_name"][0m
+2026-12-05T02:25:31.4054710Z [36;1m            and job["status"] == "completed" and job["conclusion"] == SPEC["job_conclusion"][0m
+2026-12-05T02:25:31.4055296Z [36;1m            and job["head_sha"] == SPEC["event_head"] and job["run_attempt"] == SPEC["run_attempt"],[0m
+2026-12-05T02:25:31.4055876Z [36;1m            "Original job identity, source, attempt or conclusion differs")[0m
+2026-12-05T02:25:31.4056431Z [36;1m    require(artifact["id"] == SPEC["artifact_id"] and artifact["name"] == SPEC["artifact_name"][0m
+2026-12-05T02:25:31.4057081Z [36;1m            and artifact["size_in_bytes"] == SPEC["artifact_bytes"] and artifact["digest"] == "sha256:" + SPEC["artifact_sha256"][0m
+2026-12-05T02:25:31.4057739Z [36;1m            and not artifact["expired"] and artifact["workflow_run"]["id"] == SPEC["run_id"][0m
+2026-12-05T02:25:31.4058293Z [36;1m            and artifact["workflow_run"]["head_sha"] == SPEC["event_head"][0m
+2026-12-05T02:25:31.4058910Z [36;1m            and artifact["workflow_run"]["head_branch"] == SPEC["source_branch"], "Original artifact metadata differs")[0m
+2026-12-05T02:25:31.4059639Z [36;1m    for name, value in (("original-run-api.json", run), ("original-job-api.json", job),[0m
+2026-12-05T02:25:31.4060245Z [36;1m                        ("original-artifact-api.json", artifact), ("original-source-api.json", original_commit),[0m
+2026-12-05T02:25:31.4060805Z [36;1m                        ("inspection-commit-api.json", helper)):[0m
+2026-12-05T02:25:31.4061183Z [36;1m        write_json(name, value)[0m
+2026-12-05T02:25:31.4061635Z [36;1m    zip_identity = download_original(OUT / "original.zip")  # Exactly one attempt; no retry loop.[0m
+2026-12-05T02:25:31.4062174Z [36;1m    destination = WORK / "original-members"[0m
+2026-12-05T02:25:31.4062576Z [36;1m    members = inspect_zip(OUT / "original.zip", destination)[0m
+2026-12-05T02:25:31.4063125Z [36;1m    by_name = {row["name"]: row for row in members}[0m
+2026-12-05T02:25:31.4063513Z [36;1m    report_path = destination / "result.json"[0m
+2026-12-05T02:25:31.4063847Z [36;1m    original = None[0m
+2026-12-05T02:25:31.4064326Z [36;1m    result_summary = {"present": "result.json" in by_name and not by_name["result.json"]["directory"]}[0m
+2026-12-05T02:25:31.4064800Z [36;1m    if result_summary["present"]:[0m
+2026-12-05T02:25:31.4065386Z [36;1m        result_summary["original_report_identity"] = {key: by_name["result.json"][key] for key in ("bytes", "sha256", "git_blob")}[0m
+2026-12-05T02:25:31.4065891Z [36;1m        try:[0m
+2026-12-05T02:25:31.4066275Z [36;1m            original = decode(read_bounded(report_path, REPORT_LIMIT).decode("utf-8"))[0m
+2026-12-05T02:25:31.4066825Z [36;1m            require(type(original) is dict, "Original result is not an object")[0m
+2026-12-05T02:25:31.4067506Z [36;1m            result_summary.update({key: original.get(key) for key in ("schema", "status", "source_commit", "recorded_at", "current_step", "error", "fixture")})[0m
+2026-12-05T02:25:31.4068255Z [36;1m            result_summary["source_matches"] = original.get("source_commit") == SPEC["source_commit"][0m
+2026-12-05T02:25:31.4068887Z [36;1m            result_summary["fixture_matches"] = original.get("fixture") == "coastal_ferry"[0m
+2026-12-05T02:25:31.4069408Z [36;1m            result_summary["failure_status_matches"] = original.get("status") == "failed"[0m
+2026-12-05T02:25:31.4069979Z [36;1m        except (ValueError, TypeError, UnicodeError):[0m
+2026-12-05T02:25:31.4070360Z [36;1m            original = None[0m
+2026-12-05T02:25:31.4070982Z [36;1m            result_summary["summary_unavailable"] = "Invalid original UTF-8 JSON or explicit16MiB report bound exceeded; complete original remains in retained ZIP."[0m
+2026-12-05T02:25:31.4071631Z [36;1m    items, selected = [], [][0m
+2026-12-05T02:25:31.4072091Z [36;1m    for original_name, output_name, limit, role, pointer, compress in SELECTED:[0m
+2026-12-05T02:25:31.4072975Z [36;1m        row = {"name": original_name, "output": output_name, "role": role, "report_pointer": pointer, "limit": limit}[0m
+2026-12-05T02:25:31.4073507Z [36;1m        member = by_name.get(original_name)[0m
+2026-12-05T02:25:31.4073930Z [36;1m        if member is None or member["directory"]:[0m
+2026-12-05T02:25:31.4074460Z [36;1m            row.update({"status": "missing", "reason": "No exact regular member at the fixed original path"})[0m
+2026-12-05T02:25:31.4074947Z [36;1m            selected.append(row)[0m
+2026-12-05T02:25:31.4075338Z [36;1m            continue[0m
+2026-12-05T02:25:31.4075773Z [36;1m        original_id = {key: member[key] for key in ("bytes", "sha256", "git_blob")}[0m
+2026-12-05T02:25:31.4076215Z [36;1m        row["original"] = original_id[0m
+2026-12-05T02:25:31.4076614Z [36;1m        row["retained_in_original_zip"] = True[0m
+2026-12-05T02:25:31.4076996Z [36;1m        if member["bytes"] > limit:[0m
+2026-12-05T02:25:31.4077478Z [36;1m            row.update({"status": "portable_omitted", "reason": "individual_export_bound"})[0m
+2026-12-05T02:25:31.4077942Z [36;1m            selected.append(row)[0m
+2026-12-05T02:25:31.4078428Z [36;1m            continue[0m
+2026-12-05T02:25:31.4078894Z [36;1m        raw = read_bounded(destination / original_name, limit)[0m
+2026-12-05T02:25:31.4079423Z [36;1m        require(identity(raw) == original_id, "Selected member differs from original manifest")[0m
+2026-12-05T02:25:31.4080012Z [36;1m        payload = gzip.compress(raw, compresslevel=9, mtime=0) if compress else raw[0m
+2026-12-05T02:25:31.4080656Z [36;1m        require(not compress or gzip.decompress(payload) == raw, "Report compression is not lossless")[0m
+2026-12-05T02:25:31.4081151Z [36;1m        (OUT / output_name).write_bytes(payload)[0m
+2026-12-05T02:25:31.4081688Z [36;1m        row.update({"payload": identity(payload), "payload_format": "gzip" if compress else "raw",[0m
+2026-12-05T02:25:31.4082181Z [36;1m                    "retained_in_inspection_artifact": True})[0m
+2026-12-05T02:25:31.4082595Z [36;1m        if compress and len(payload) > PORTABLE_TOTAL:[0m
+2026-12-05T02:25:31.4083284Z [36;1m            row.update({"status": "portable_omitted", "reason": "compressed_export_bound", "compressed_limit": PORTABLE_TOTAL})[0m
+2026-12-05T02:25:31.4083793Z [36;1m            selected.append(row)[0m
+2026-12-05T02:25:31.4084141Z [36;1m            continue[0m
+2026-12-05T02:25:31.4084604Z [36;1m        row.update({"status": "retained_in_inspection_artifact", "portable_completion_requires_end_marker": True})[0m
+2026-12-05T02:25:31.4085141Z [36;1m        if pointer is not None:[0m
+2026-12-05T02:25:31.4085595Z [36;1m            row["capture_binding"] = capture_binding(original, original_name, raw, pointer)[0m
+2026-12-05T02:25:31.4086013Z [36;1m        selected.append(row)[0m
+2026-12-05T02:25:31.4086453Z [36;1m        items.append((output_name, payload, raw, "gzip" if compress else "raw"))[0m
+2026-12-05T02:25:31.4087017Z [36;1m    derived_observer, derived_item = derive_protocol_export(original, result_summary)[0m
+2026-12-05T02:25:31.4087477Z [36;1m    if derived_item is not None:[0m
+2026-12-05T02:25:31.4087884Z [36;1m        items.append(derived_item)[0m
+2026-12-05T02:25:31.4088230Z [36;1m    check_originals(destination, members)[0m
+2026-12-05T02:25:31.4088816Z [36;1m    require(identity(read_bounded(OUT / "original.zip", MAX_ZIP)) == zip_identity, "Original ZIP changed during inspection")[0m
+2026-12-05T02:25:31.4089441Z [36;1m    require(source_proof() == source_rows, "Original source changed during inspection")[0m
+2026-12-05T02:25:31.4090000Z [36;1m    summary = {"schema": 1, "kind": "original_failed_ferry_fresh_opening_report_custody_only",[0m
+2026-12-05T02:25:31.4090554Z [36;1m               "inspection_complete": True, "native_acceptance_granted": False,[0m
+2026-12-05T02:25:31.4091059Z [36;1m               "source": SPEC["source_commit"], "source_tree": SPEC["source_tree"],[0m
+2026-12-05T02:25:31.4091713Z [36;1m               "event_head": SPEC["event_head"], "source_parent": SPEC["source_parent"], "source_role": SPEC["source_role"],[0m
+2026-12-05T02:25:31.4092308Z [36;1m               "inspection_commit": os.environ["GITHUB_SHA"], "fixed_original_spec": SPEC,[0m
+2026-12-05T02:25:31.4092989Z [36;1m               "original_run_snapshot": {"status": run["status"], "conclusion": run["conclusion"],[0m
+2026-12-05T02:25:31.4093660Z [36;1m                                         "terminal_required": True, "scope": "The fixed original push run and exact ferry job are terminal failures."},[0m
+2026-12-05T02:25:31.4094341Z [36;1m               "original_job_conclusion": job["conclusion"], "original_steps": job.get("steps", []),[0m
+2026-12-05T02:25:31.4094960Z [36;1m               "original_zip": zip_identity, "original_zip_retained_in_inspection_artifact": "original.zip",[0m
+2026-12-05T02:25:31.4095486Z [36;1m               "members": members, "all_member_crcs_checked": True,[0m
+2026-12-05T02:25:31.4096039Z [36;1m               "canonical_collector_report_sources": source_rows, "original_result_summary": result_summary,[0m
+2026-12-05T02:25:31.4096611Z [36;1m               "all_original_member_hashes_unchanged_after_inspection": True,[0m
+2026-12-05T02:25:31.4097247Z [36;1m               "original_zip_hash_unchanged_after_inspection": True, "source_checkout_clean_before_and_after": True,[0m
+2026-12-05T02:25:31.4097971Z [36;1m               "selected_original_exports": selected, "derived_observer_export": derived_observer,[0m
+2026-12-05T02:25:31.4098518Z [36;1m               "portable_aggregate_payload_limit": PORTABLE_TOTAL,[0m
+2026-12-05T02:25:31.4099054Z [36;1m               "archive_limits": {"zip": MAX_ZIP, "member": MAX_MEMBER, "expanded": MAX_TOTAL, "members": MAX_MEMBERS},[0m
+2026-12-05T02:25:31.4099769Z [36;1m               "archive_limit_provenance": "Unchanged reviewed final21 ferry archive profile; original report uses the same16MiB member ceiling.",[0m
+2026-12-05T02:25:31.4100447Z [36;1m               "strict_replay": {"status": "not_requested", "executed": False,[0m
+2026-12-05T02:25:31.4101065Z [36;1m                                  "scope": "No verifier, collector, native task or original job-log request is executed by this custody reader."},[0m
+2026-12-05T02:25:31.4101822Z [36;1m               "scope": ["The original failed result and original strict-step outcome remain unchanged.",[0m
+2026-12-05T02:25:31.4102526Z [36;1m                         "No JVM, Gradle, native rerun, fixture collection, verifier replay, original job-log request, release or ref write.",[0m
+2026-12-05T02:25:31.4103335Z [36;1m                         "All archive members retain original bytes and CRC/hash custody; no selected member is synthesized.",[0m
+2026-12-05T02:25:31.4104094Z [36;1m                         "The complete original report is transported as lossless gzip with original and compressed identities kept separate.",[0m
+2026-12-05T02:25:31.4104923Z [36;1m                         "The existing native_rail_protocol_observation value is exported whole as separately identified derived JSON; no field or event is truncated.",[0m
+2026-12-05T02:25:31.4105827Z [36;1m                         "No PNG payload is requested. All original PNG members still receive complete ZIP CRC/hash custody and remain in the retained original ZIP.",[0m
+2026-12-05T02:25:31.4106894Z [36;1m                         "Original native step7 failure and strict step8 skipped remain separate in original_steps. The recorded failure is first-leg native-schedule boarding; no later-leg completion or absent native calls is inferred.",[0m
+2026-12-05T02:25:31.4108153Z [36;1m                         "The complete raw report retains any LAST8 fresh-opening transitions, events_total, native_waits and protocol values exactly as published; snapshot staleness and omissions remain authoritative.",[0m
+2026-12-05T02:25:31.4109167Z [36;1m                         "The optional watchdog is the exact CityFixtureWatchdog MODERN output path. Its absence remains explicit; no diagnostic is synthesized.",[0m
+2026-12-05T02:25:31.4110168Z [36;1m                         "Complete original ZIP remains under the always-upload90-day path even if portable outputs are omitted or a later inspection error occurs.",[0m
+2026-12-05T02:25:31.4110963Z [36;1m                         "Once this original ferry ZIP is consumed, no full21 or other reader may download it again for this source."]}[0m
+2026-12-05T02:25:31.4111604Z [36;1m    summary_raw = write_json("inspection.json", summary)[0m
+2026-12-05T02:25:31.4112098Z [36;1m    require(len(summary_raw) <= 1 << 20, "Inspection receipt exceeds portable bound")[0m
+2026-12-05T02:25:31.4112633Z [36;1m    items.insert(0, ("inspection.json", summary_raw, summary_raw, "raw"))[0m
+2026-12-05T02:25:31.4113311Z [36;1m    print("HG_RAIL_INSPECTION_SCOPE " + json.dumps([0m
+2026-12-05T02:25:31.4113884Z [36;1m        {"native_acceptance_granted": False, "original_job": job["conclusion"], "strict_replay": "not_requested",[0m
+2026-12-05T02:25:31.4114497Z [36;1m         "archive": zip_identity, "members": len(members)}, sort_keys=True))[0m
+2026-12-05T02:25:31.4114965Z [36;1m    export_frames(items)[0m
+2026-12-05T02:25:31.4115289Z [36;1m[0m
+2026-12-05T02:25:31.4115665Z [36;1mtry:[0m
+2026-12-05T02:25:31.4115961Z [36;1m    main()[0m
+2026-12-05T02:25:31.4116288Z [36;1mexcept Exception as error:[0m
+2026-12-05T02:25:31.4116708Z [36;1m    # No signed URL, token or arbitrary HTTP exception text is printed.[0m
+2026-12-05T02:25:31.4117235Z [36;1m    failure = {"schema": 1, "inspection_complete": False, "native_acceptance_granted": False,[0m
+2026-12-05T02:25:31.4117819Z [36;1m               "error_type": type(error).__name__}[0m
+2026-12-05T02:25:31.4118270Z [36;1m    if isinstance(error, InspectionError):[0m
+2026-12-05T02:25:31.4118683Z [36;1m        failure["reason"] = str(error)[:500][0m
+2026-12-05T02:25:31.4119078Z [36;1m    if isinstance(error, urllib.error.HTTPError):[0m
+2026-12-05T02:25:31.4119475Z [36;1m        failure["http_status"] = error.code[0m
+2026-12-05T02:25:31.4119920Z [36;1m    write_json("inspection-error.json", failure)[0m
+2026-12-05T02:25:31.4120388Z [36;1m    print("HG_RAIL_INSPECTION_FAILED " + json.dumps(failure, sort_keys=True))[0m
+2026-12-05T02:25:31.4120830Z [36;1m    raise SystemExit(1)[0m
+2026-12-05T02:25:31.4127372Z shell: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python {0}
+2026-12-05T02:25:31.4127818Z env:
+2026-12-05T02:25:31.4128146Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:25:31.4131967Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_tree":"b9c134684f265632614976753b855cc2eadacf4d","event_head":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_parent":"d17238bbd54c6a75834b05249d135f6175f77d0e","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-ferry-fresh-opening-20261205","source_workflow":".github/workflows/phase6-ferry-fresh-opening.yml","run_id":47461937434,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145489336418,"job_name":"rendered-coastal-ferry","job_conclusion":"failure","artifact_id":15907648205,"artifact_name":"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17","artifact_bytes":169558,"artifact_sha256":"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb","expected_seed":70,"expected_country_size":4096,"helper_branch":"diagnostic/phase6-ferry-fresh-opening-originals-20261205","helper_parent":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","original_full_job_log":{"git_blob":"14ccb7306268c1a21e1c93136d23fbe969aa113c","bytes":975601,"sha256":"75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"b80e377e0ca0a5d90ce148a1898158f23565df4b"}}
+2026-12-05T02:25:31.4136481Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:31.4136961Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T02:25:31.4137425Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:31.4137884Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:31.4138320Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:31.4138727Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T02:25:31.4141348Z   GH_TOKEN: ***
+2026-12-05T02:25:31.4141640Z ##[endgroup]
+2026-12-05T02:25:34.3357090Z HG_RAIL_INSPECTION_SCOPE {"archive": {"bytes": 169558, "git_blob": "6d80a1202161656673d33a7fa7b8ce79466de9ca", "sha256": "ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb"}, "members": 5, "native_acceptance_granted": false, "original_job": "failure", "strict_replay": "not_requested"}
+2026-12-05T02:25:34.3361207Z HG_RAIL_ORIGINAL_BASE64_BEGIN {"artifact": 15907648205, "job": 145489336418, "name": "inspection.json", "original": {"bytes": 16804, "git_blob": "0f21797eece0e1a92b03ba968ef3c08f075ae344", "sha256": "05f918edfb543d1bbfcb5d988fa7f1ab40e0d05d142bdcc827058e276e16aa13"}, "payload": {"bytes": 16804, "git_blob": "0f21797eece0e1a92b03ba968ef3c08f075ae344", "sha256": "05f918edfb543d1bbfcb5d988fa7f1ab40e0d05d142bdcc827058e276e16aa13"}, "payload_format": "raw", "run": 47461937434, "schema": 1, "source": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17", "transport_encoding": "base64"}
+2026-12-05T02:25:34.3378825Z ewogICJzY2hlbWEiOiAxLAogICJraW5kIjogIm9yaWdpbmFsX2ZhaWxlZF9mZXJyeV9mcmVzaF9vcGVuaW5nX3JlcG9ydF9jdXN0b2R5X29ubHkiLAogICJpbnNwZWN0aW9uX2NvbXBsZXRlIjogdHJ1ZSwKICAibmF0aXZlX2FjY2VwdGFuY2VfZ3JhbnRlZCI6IGZhbHNlLAogICJzb3VyY2UiOiAiYjBjOWQwZTEyYzFiMmMwNDA2N2Y3MWU2MzM5NjQxYjQ1ZmE2NGExNyIsCiAgInNvdXJjZV90cmVlIjogImI5YzEzNDY4NGYyNjU2MzI2MTQ5NzY3NTNiODU1Y2MyZWFkYWNmNGQiLAogICJldmVudF9oZWFkIjogImIwYzlkMGUxMmMxYjJjMDQwNjdmNzFlNjMzOTY0MWI0NWZhNjRhMTciLAogICJzb3VyY2VfcGFyZW50IjogImQxNzIzOGJiZDU0YzZhNzU4MzRiMDUyNDlkMTM1ZjYxNzVmNzdkMGUiLAogICJzb3VyY2Vfcm9sZSI6ICJwdXNoX2hlYWQiLAogICJpbnNwZWN0aW9uX2NvbW1pdCI6ICIzZmJkYWQ0ZDU2OTQ5MWE0NmU5NThiYjEyNmNjY2RmMmIwMjYxYmZjIiwKICAiZml4ZWRfb3JpZ2luYWxfc3BlYyI6IHsKICAgICJzY2hlbWEiOiAxLAogICAgInJlYWR5IjogdHJ1ZSwKICAgICJyZXBvc2l0b3J5IjogImFuam83Nzc4L0h1bnRlcnMtYW5kLUdhdGVzIiwKICAgICJzb3VyY2VfY29tbWl0IjogImIwYzlkMGUxMmMxYjJjMDQwNjdmNzFlNjMzOTY0MWI0NWZhNjRhMTciLAogICAgInNvdXJjZV90cmVlIjogImI5YzEzNDY4NGYyNjU2MzI2MTQ5NzY3NTNiODU1Y2MyZWFkYWNmNGQiLAogICAgImV2ZW50X2hlYWQiOiAiYjBjOWQwZTEyYzFiMmMwNDA2
+2026-12-05T02:25:34.3409682Z N2Y3MWU2MzM5NjQxYjQ1ZmE2NGExNyIsCiAgICAic291cmNlX3BhcmVudCI6ICJkMTcyMzhiYmQ1NGM2YTc1ODM0YjA1MjQ5ZDEzNWY2MTc1Zjc3ZDBlIiwKICAgICJzb3VyY2Vfcm9sZSI6ICJwdXNoX2hlYWQiLAogICAgInNvdXJjZV9ldmVudCI6ICJwdXNoIiwKICAgICJzb3VyY2VfYnJhbmNoIjogImRpYWdub3N0aWMvcGhhc2U2LWZlcnJ5LWZyZXNoLW9wZW5pbmctMjAyNjEyMDUiLAogICAgInNvdXJjZV93b3JrZmxvdyI6ICIuZ2l0aHViL3dvcmtmbG93cy9waGFzZTYtZmVycnktZnJlc2gtb3BlbmluZy55bWwiLAogICAgInJ1bl9pZCI6IDQ3NDYxOTM3NDM0LAogICAgInJ1bl9hdHRlbXB0IjogMSwKICAgICJydW5fdGVybWluYWxfcmVxdWlyZWQiOiB0cnVlLAogICAgInJ1bl9jb25jbHVzaW9uIjogImZhaWx1cmUiLAogICAgImpvYl9pZCI6IDE0NTQ4OTMzNjQxOCwKICAgICJqb2JfbmFtZSI6ICJyZW5kZXJlZC1jb2FzdGFsLWZlcnJ5IiwKICAgICJqb2JfY29uY2x1c2lvbiI6ICJmYWlsdXJlIiwKICAgICJhcnRpZmFjdF9pZCI6IDE1OTA3NjQ4MjA1LAogICAgImFydGlmYWN0X25hbWUiOiAiaHVudGVyc2dhdGVzLW1vZGVybi1jb2FzdGFsLWZlcnJ5LWIwYzlkMGUxMmMxYjJjMDQwNjdmNzFlNjMzOTY0MWI0NWZhNjRhMTciLAogICAgImFydGlmYWN0X2J5dGVzIjogMTY5NTU4LAogICAgImFydGlmYWN0X3NoYTI1NiI6ICJmZmJhZDVkMTJiNzY0ZDIxYWI1NWVmZjJiNzk5OTk4NWRlZmI2OTA4NzU1YTc3ZTBjNDE2YzVjNjk0MTU0M2NiIiwK
+2026-12-05T02:25:34.3438438Z ICAgICJleHBlY3RlZF9zZWVkIjogNzAsCiAgICAiZXhwZWN0ZWRfY291bnRyeV9zaXplIjogNDA5NiwKICAgICJoZWxwZXJfYnJhbmNoIjogImRpYWdub3N0aWMvcGhhc2U2LWZlcnJ5LWZyZXNoLW9wZW5pbmctb3JpZ2luYWxzLTIwMjYxMjA1IiwKICAgICJoZWxwZXJfcGFyZW50IjogImIwYzlkMGUxMmMxYjJjMDQwNjdmNzFlNjMzOTY0MWI0NWZhNjRhMTciLAogICAgIm9yaWdpbmFsX2Z1bGxfam9iX2xvZyI6IHsKICAgICAgImdpdF9ibG9iIjogIjE0Y2NiNzMwNjI2OGMxYTIxZTFjOTMxMzZkMjNmYmU5NjlhYTExM2MiLAogICAgICAiYnl0ZXMiOiA5NzU2MDEsCiAgICAgICJzaGEyNTYiOiAiNzVjODAyMTc5ZTgzNzUyZGJkOGJiZjVhNjY2NWM4YTIwNzk2YzJkMmUyY2RhNjk1ZWExZmI2OTQ4ZDU0Mjg2OCIsCiAgICAgICJzY29wZSI6ICJBbHJlYWR5IHJldHJpZXZlZCBleGFjdGx5IG9uY2UgYW5kIHByZXNlcnZlZCBieSByb290OyBwcm92ZW5hbmNlIG9ubHkuIFRoaXMgaW5zcGVjdG9yIG5ldmVyIHJlcXVlc3RzIHRoYXQgbG9nLiIsCiAgICAgICJyZXRyaWV2YWxfcmVjZWlwdF9ibG9iIjogImI4MGUzNzdlMGNhMGE1ZDkwY2UxNDhhMTg5ODE1OGYyMzU2NWRmNGIiCiAgICB9CiAgfSwKICAib3JpZ2luYWxfcnVuX3NuYXBzaG90IjogewogICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgImNvbmNsdXNpb24iOiAiZmFpbHVyZSIsCiAgICAidGVybWluYWxfcmVxdWlyZWQiOiB0cnVlLAogICAgInNjb3BlIjogIlRoZSBmaXhlZCBvcmlnaW5h
+2026-12-05T02:25:34.3468380Z bCBwdXNoIHJ1biBhbmQgZXhhY3QgZmVycnkgam9iIGFyZSB0ZXJtaW5hbCBmYWlsdXJlcy4iCiAgfSwKICAib3JpZ2luYWxfam9iX2NvbmNsdXNpb24iOiAiZmFpbHVyZSIsCiAgIm9yaWdpbmFsX3N0ZXBzIjogWwogICAgewogICAgICAibmFtZSI6ICJTZXQgdXAgam9iIiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAiY29uY2x1c2lvbiI6ICJzdWNjZXNzIiwKICAgICAgIm51bWJlciI6IDEsCiAgICAgICJzdGFydGVkX2F0IjogIjIwMjYtMTItMDVUMDE6MzE6NThaIiwKICAgICAgImNvbXBsZXRlZF9hdCI6ICIyMDI2LTEyLTA1VDAxOjMyOjAwWiIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIlJ1biBhY3Rpb25zL2NoZWNrb3V0QGQyMzQ0MWE0OGU1MTZiNmMzNGFlYTRmYTQxNTUxYTMwZTMwYWY4MDMiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJjb25jbHVzaW9uIjogInN1Y2Nlc3MiLAogICAgICAibnVtYmVyIjogMiwKICAgICAgInN0YXJ0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMTozMjowMFoiLAogICAgICAiY29tcGxldGVkX2F0IjogIjIwMjYtMTItMDVUMDE6MzI6MDdaIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiUnVuIGFjdGlvbnMvc2V0dXAtcHl0aG9uQGVjZTdjYjA2Y2FlZmE1ZmZmNzQxOThkODY0OTgwNmM0Njc4YzYxYTEiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJjb25jbHVzaW9uIjogInN1Y2Nlc3MiLAogICAgICAibnVtYmVyIjogMywKICAgICAgInN0
+2026-12-05T02:25:34.3491016Z YXJ0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMTozMjowN1oiLAogICAgICAiY29tcGxldGVkX2F0IjogIjIwMjYtMTItMDVUMDE6MzI6MDdaIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiUnVuIGFjdGlvbnMvc2V0dXAtamF2YUBiNmVmZmIwNWU0NTRiMjUwMDU2OThkOTE2NjA2YmRjNmZmY2JmOTYxIiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAiY29uY2x1c2lvbiI6ICJzdWNjZXNzIiwKICAgICAgIm51bWJlciI6IDQsCiAgICAgICJzdGFydGVkX2F0IjogIjIwMjYtMTItMDVUMDE6MzI6MDdaIiwKICAgICAgImNvbXBsZXRlZF9hdCI6ICIyMDI2LTEyLTA1VDAxOjMyOjA3WiIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIkluc3RhbGwgbmF0aXZlIGRpc3BsYXkgYW5kIHNvZnR3YXJlIE9wZW5HTCIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgImNvbmNsdXNpb24iOiAic3VjY2VzcyIsCiAgICAgICJudW1iZXIiOiA1LAogICAgICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTA1VDAxOjMyOjA3WiIsCiAgICAgICJjb21wbGV0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMTozMjoyOFoiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJQcmVwYXJlIHZlcmlmaWVkIGNvbXBsZXRlIHJ1bnRpbWUiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJjb25jbHVzaW9uIjogInN1Y2Nlc3MiLAogICAgICAibnVtYmVyIjogNiwKICAgICAgInN0YXJ0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMTozMjoyOFoi
+2026-12-05T02:25:34.3511102Z LAogICAgICAiY29tcGxldGVkX2F0IjogIjIwMjYtMTItMDVUMDE6MzI6MzZaIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiRXhlcmNpc2UgZ2VuZXJhdGVkIGNvYXN0YWwgZG9ja3MsIHBhaWQgcmV0dXJuIGZlcnJ5LCAyNC1zZWNvbmQgc2VydmVyIHBhdXNlIGFuZCBuYXRpdmUgcmVvcGVuIiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAiY29uY2x1c2lvbiI6ICJmYWlsdXJlIiwKICAgICAgIm51bWJlciI6IDcsCiAgICAgICJzdGFydGVkX2F0IjogIjIwMjYtMTItMDVUMDE6MzI6MzZaIiwKICAgICAgImNvbXBsZXRlZF9hdCI6ICIyMDI2LTEyLTA1VDAxOjQ2OjMyWiIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIlJlcXVpcmUgYWN0dWFsIHBhaWQgZmVycnkgbW90aW9uLCBuYXRpdmUgcGF1c2UgY29udGludWl0eSwgb3JpZ2luYWwgZnJhbWVzIGFuZCBzYW1lLXdvcmxkIHJlbG9hZCIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgImNvbmNsdXNpb24iOiAic2tpcHBlZCIsCiAgICAgICJudW1iZXIiOiA4LAogICAgICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTA1VDAxOjQ2OjMyWiIsCiAgICAgICJjb21wbGV0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMTo0NjozMloiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJDb2xsZWN0IGJvdW5kZWQgc2NydWJiZWQgY2xpZW50IGRpYWdub3N0aWNzIiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAiY29uY2x1c2lvbiI6ICJzdWNjZXNzIiwK
+2026-12-05T02:25:34.3531328Z ICAgICAgIm51bWJlciI6IDksCiAgICAgICJzdGFydGVkX2F0IjogIjIwMjYtMTItMDVUMDE6NDY6MzJaIiwKICAgICAgImNvbXBsZXRlZF9hdCI6ICIyMDI2LTEyLTA1VDAxOjQ2OjMyWiIKICAgIH0sCiAgICB7CiAgICAgICJuYW1lIjogIlJ1biBhY3Rpb25zL3VwbG9hZC1hcnRpZmFjdEBiN2M1NjZhNzcyZTZiNmJmYjU4ZWQwZGMyNTA1MzJhNDc5ZDc3ODlmIiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAiY29uY2x1c2lvbiI6ICJzdWNjZXNzIiwKICAgICAgIm51bWJlciI6IDEwLAogICAgICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTA1VDAxOjQ2OjMyWiIsCiAgICAgICJjb21wbGV0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMTo0NjozNFoiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJQb3N0IFJ1biBhY3Rpb25zL3NldHVwLWphdmFAYjZlZmZiMDVlNDU0YjI1MDA1Njk4ZDkxNjYwNmJkYzZmZmNiZjk2MSIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxldGVkIiwKICAgICAgImNvbmNsdXNpb24iOiAic3VjY2VzcyIsCiAgICAgICJudW1iZXIiOiAxOCwKICAgICAgInN0YXJ0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMTo0NjozNFoiLAogICAgICAiY29tcGxldGVkX2F0IjogIjIwMjYtMTItMDVUMDE6NDY6MzRaIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiUG9zdCBSdW4gYWN0aW9ucy9zZXR1cC1weXRob25AZWNlN2NiMDZjYWVmYTVmZmY3NDE5OGQ4NjQ5ODA2YzQ2NzhjNjFhMSIsCiAgICAgICJzdGF0dXMiOiAiY29tcGxl
+2026-12-05T02:25:34.3551346Z dGVkIiwKICAgICAgImNvbmNsdXNpb24iOiAic2tpcHBlZCIsCiAgICAgICJudW1iZXIiOiAxOSwKICAgICAgInN0YXJ0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMTo0NjozNFoiLAogICAgICAiY29tcGxldGVkX2F0IjogIjIwMjYtMTItMDVUMDE6NDY6MzRaIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiUG9zdCBSdW4gYWN0aW9ucy9jaGVja291dEBkMjM0NDFhNDhlNTE2YjZjMzRhZWE0ZmE0MTU1MWEzMGUzMGFmODAzIiwKICAgICAgInN0YXR1cyI6ICJjb21wbGV0ZWQiLAogICAgICAiY29uY2x1c2lvbiI6ICJzdWNjZXNzIiwKICAgICAgIm51bWJlciI6IDIwLAogICAgICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTA1VDAxOjQ2OjM0WiIsCiAgICAgICJjb21wbGV0ZWRfYXQiOiAiMjAyNi0xMi0wNVQwMTo0NjozNFoiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJDb21wbGV0ZSBqb2IiLAogICAgICAic3RhdHVzIjogImNvbXBsZXRlZCIsCiAgICAgICJjb25jbHVzaW9uIjogInN1Y2Nlc3MiLAogICAgICAibnVtYmVyIjogMjEsCiAgICAgICJzdGFydGVkX2F0IjogIjIwMjYtMTItMDVUMDE6NDY6MzRaIiwKICAgICAgImNvbXBsZXRlZF9hdCI6ICIyMDI2LTEyLTA1VDAxOjQ2OjM0WiIKICAgIH0KICBdLAogICJvcmlnaW5hbF96aXAiOiB7CiAgICAiYnl0ZXMiOiAxNjk1NTgsCiAgICAic2hhMjU2IjogImZmYmFkNWQxMmI3NjRkMjFhYjU1ZWZmMmI3OTk5OTg1ZGVmYjY5MDg3NTVhNzdlMGM0MTZjNWM2OTQxNTQzY2IiLAogICAgImdpdF9i
+2026-12-05T02:25:34.3571726Z bG9iIjogIjZkODBhMTIwMjE2MTY1NjY3M2QzM2E3ZmE3YjhjZTc5NDY2ZGU5Y2EiCiAgfSwKICAib3JpZ2luYWxfemlwX3JldGFpbmVkX2luX2luc3BlY3Rpb25fYXJ0aWZhY3QiOiAib3JpZ2luYWwuemlwIiwKICAibWVtYmVycyI6IFsKICAgIHsKICAgICAgIm5hbWUiOiAiY29hc3RhbF9mZXJyeV90aWNrZXQucG5nIiwKICAgICAgImRpcmVjdG9yeSI6IGZhbHNlLAogICAgICAiY3JjMzIiOiAiZTdmNmU0MzkiLAogICAgICAiYnl0ZXMiOiAxMDExNzUsCiAgICAgICJzaGEyNTYiOiAiNGU2ZjVhODc5YWJmY2I5M2Q5ZGYyYjlkNmZmYTljOGJlMTcwMWZhOWFiN2YzOGIwYzM2ZTliNGFiMmNmMjEyMyIsCiAgICAgICJnaXRfYmxvYiI6ICJkMDk0ZjgyMDNmYmI4NmI1M2ZmOTExNjExMjk1YTc4MDA2NzYxMTkxIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiY3JlYXRpb24ucG5nIiwKICAgICAgImRpcmVjdG9yeSI6IGZhbHNlLAogICAgICAiY3JjMzIiOiAiYjhlYWExMDIiLAogICAgICAiYnl0ZXMiOiA5NzE4MCwKICAgICAgInNoYTI1NiI6ICIwNDY3ZWYzNWQ0ZDMzZWRkNmEwOTJlNjc1OTM4Y2JjNzllYmIyODAzYTk3MmFlMjc1YjgyZTBlYzUxMmQyNjlkIiwKICAgICAgImdpdF9ibG9iIjogImUxNjg3NmQyZmYwNzE5N2E0Y2IzM2JhYmI1ODZjYWM3OTE1MTZkNWYiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJkaWFnbm9zdGljLWxhdGVzdC5sb2cudHh0IiwKICAgICAgImRpcmVjdG9yeSI6IGZhbHNlLAogICAgICAiY3JjMzIiOiAiMTU1
+2026-12-05T02:25:34.3592923Z YTJjZTgiLAogICAgICAiYnl0ZXMiOiAyNjIwNTQsCiAgICAgICJzaGEyNTYiOiAiY2Y0MWVlNTdjYWNiYzgzODgzMWM2OWNiZGQwZWQ1ZWFiYThkNzg5MjU3YWRhZWU2OTJlNTg5YmMxNDNiNjdmZCIsCiAgICAgICJnaXRfYmxvYiI6ICJmNjJmZTM2Mjk1MTJiOWZkZDE1Zjc5YjA4YmFhNDY5NzI3NTY4N2FmIgogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGlhZ25vc3RpYy13YXRjaGRvZy1tb2Rlcm4tc21va2UudHh0IiwKICAgICAgImRpcmVjdG9yeSI6IGZhbHNlLAogICAgICAiY3JjMzIiOiAiNzI0NjVkNmEiLAogICAgICAiYnl0ZXMiOiAxNzg0MSwKICAgICAgInNoYTI1NiI6ICJlNjIxYTgzMGRhODQ0OGEzNzBkMDZlODUyZTAxODYyMGEwZDEwYWIwM2ZiYWRjMjQ2OTZjZjIzODFlZDQ3NjJiIiwKICAgICAgImdpdF9ibG9iIjogIjUzMDBhMmM2ZjhmNjA3NDIzZjc2OTI3ZDVkZWQ2ZDE2MzA3ZThiMGQiCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJyZXN1bHQuanNvbiIsCiAgICAgICJkaXJlY3RvcnkiOiBmYWxzZSwKICAgICAgImNyYzMyIjogImU1MWRmMWM0IiwKICAgICAgImJ5dGVzIjogMTQ4MjA4LAogICAgICAic2hhMjU2IjogImMxZTVkYzhiY2NlZDJiNDU0NjZjOWQ5MjEzYWExMThkOWI0MGY1NzNmOTBlMjk1Yzg0MGY3OTFlZDJmZGUyZmMiLAogICAgICAiZ2l0X2Jsb2IiOiAiNzAxZDI5ZTFkOTVlZjgwOTI5MTRkMjFhYzYxZDcyZjU0YmUyYmVhMiIKICAgIH0KICBdLAogICJhbGxfbWVtYmVyX2NyY3NfY2hlY2tlZCI6IHRy
+2026-12-05T02:25:34.3612306Z dWUsCiAgImNhbm9uaWNhbF9jb2xsZWN0b3JfcmVwb3J0X3NvdXJjZXMiOiBbCiAgICB7CiAgICAgICJwYXRoIjogIi5naXRodWIvd29ya2Zsb3dzL3Bvd2Vycy55bWwiLAogICAgICAiYnl0ZXMiOiAxMjcxNCwKICAgICAgInNoYTI1NiI6ICJiNzEzZjE4Njc4MjVjMTliODQwZDFiY2JhZmYxYTIzODljMjMyNWY1YTVjNDExMDA5NDZjNDFiOThhYTNkN2ViIiwKICAgICAgImdpdF9ibG9iIjogImY2NjI4NWRhYjNhMGQ4YWEyZDY4ZGZmMzJhMjQ5MmRmMzFkMTFmZGIiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICIuZ2l0aHViL3dvcmtmbG93cy9tb2Rlcm4td29ybGQueW1sIiwKICAgICAgImJ5dGVzIjogMTQyNzcsCiAgICAgICJzaGEyNTYiOiAiNDYxMDY5YWM4MzQ1OWFkMzM3OGRiMzg0NmNjZjJlOWY2NTMxNDI4YjViZmU2ZTFhYjBmZTYwOGQwOWYyM2Y0ZiIsCiAgICAgICJnaXRfYmxvYiI6ICI4NGIwYzIzZDgwYTY2NjNhMjUzZDM4OWViZGE3Y2E0ZjJiYTAwMjZkIgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAidG9vbHMvdmVyaWZ5X21vZGVybl9mZXJyeS5weSIsCiAgICAgICJieXRlcyI6IDExNTg5LAogICAgICAic2hhMjU2IjogIjlhZTE4MTU0ZWJhMDVkYzM4MTE2NGZkM2RmYjY0MTg2MTIxNWZlNGM0YTA5MGFjMzdhN2JmNjZhN2Q4MGFlNmQiLAogICAgICAiZ2l0X2Jsb2IiOiAiYTc1ZWQyYzE0MDI4Y2MzODc3OThjMjcyODIxMTgyMmVlMTVkYmZmMiIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogInRvb2xzL3ZlcmlmeV9tb2Rl
+2026-12-05T02:25:34.3632431Z cm5fc21va2UucHkiLAogICAgICAiYnl0ZXMiOiAxNTk1MSwKICAgICAgInNoYTI1NiI6ICI1ZTEyMTI5NTQ0ZTkxOGU3ZjRmNjYyZTgzYjBkNjI3MzA5OTYyZjlhZTUzMGM0YWFmZGRkZWQ4NDkxYjQ3YTA0IiwKICAgICAgImdpdF9ibG9iIjogImFlNDk2YTAyMDA3MzhjNTQ2YThjODQ4M2I0Zjg2NTYzMmM4MWJhMWIiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJ0b29scy92ZXJpZnlfY2xpZW50X3Ntb2tlLnB5IiwKICAgICAgImJ5dGVzIjogMTU0NTYzLAogICAgICAic2hhMjU2IjogIjdiMzI4NjgwMTE4Y2FhYzU3MzExM2RlNjEyN2NmZDJlMzk2MGU1NDhkYTBlZTYxYjExNDJmNDE3NTQ4ZTMyZjMiLAogICAgICAiZ2l0X2Jsb2IiOiAiYmVkNjU5ZDU1MjM2YzFiYzdhZmFmODZhNDM0YTkyYWM3Y2E3YTE1NiIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFkZG9uL3NyYy9jbGllbnRUZXN0L2phdmEvY29tL2h1bnRlcnNhbmRnYXRlcy90ZXN0L2NsaWVudC9SZW5kZXJlZE1vZGVybldvcmxkU21va2UuamF2YSIsCiAgICAgICJieXRlcyI6IDU2NjU1LAogICAgICAic2hhMjU2IjogImZmYTkxYTg3MGVmOTQzOWFiN2YzM2M1MThmNjc1ZjhmZDE3OGYyMzljZmQzODg1MzE3M2JlYjAxM2FiOThmMWUiLAogICAgICAiZ2l0X2Jsb2IiOiAiNWY4OGUzNzk4MjhmNzc5NTNmMWQzNzg3Y2IxMWQ1NGJkMmE0ODYyNCIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFkZG9uL3NyYy9jbGllbnRUZXN0L2phdmEvY29tL2h1bnRlcnNhbmRnYXRlcy90
+2026-12-05T02:25:34.3652595Z ZXN0L2NsaWVudC9SZW5kZXJlZE1vZGVyblRyYW5zaXRKb3VybmV5cy5qYXZhIiwKICAgICAgImJ5dGVzIjogMTQwOTQ4LAogICAgICAic2hhMjU2IjogIjczZjYxNmM3Mzg0MmUyNjFmZjM4MTNmYjJhZGI4YThjMzk0ODRiYjBmOTlhMzZiOWRhZmYwNTlhMjlhMjNkYzgiLAogICAgICAiZ2l0X2Jsb2IiOiAiODBmZmMwZjQ1YTkwMTg3ZWMxNzhlNWZlYmQwNTE4N2YxODRkYzA3NCIKICAgIH0sCiAgICB7CiAgICAgICJwYXRoIjogImFkZG9uL3NyYy9jbGllbnRUZXN0L2phdmEvY29tL2h1bnRlcnNhbmRnYXRlcy90ZXN0L2NsaWVudC9DaXR5RnJhbWVidWZmZXJEZXRhaWwuamF2YSIsCiAgICAgICJieXRlcyI6IDE1NTYsCiAgICAgICJzaGEyNTYiOiAiN2IzZGIyZjZlOTc3NjE3NTA0NWM5NTAyYjhmOTEyOTM1NDY3N2QyMmU4MzFiMGViZWVmOGQwNDUzMzgzOTE1NCIsCiAgICAgICJnaXRfYmxvYiI6ICIxNDZjYjE0ZTUxOTY2ZGZlNDY3MjYyZGRiNWVjMGQzNzIyYTIwYzc2IgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAiYWRkb24vc3JjL2NsaWVudFRlc3QvamF2YS9jb20vaHVudGVyc2FuZGdhdGVzL3Rlc3QvY2xpZW50L1JhaWxQYXNzZW5nZXJQcm90b2NvbE9ic2VydmF0aW9uLmphdmEiLAogICAgICAiYnl0ZXMiOiA0Mjk2NSwKICAgICAgInNoYTI1NiI6ICI4YjE0NWE1ZWY4YmFkM2U0MTFkOTkyMzllMzgxNzZkZDEyNDhiYTdhYzY2YWFjZmQzMzFlZDA0NmVkMjQ2ZTI0IiwKICAgICAgImdpdF9ibG9iIjogImZjZjcwODdjYWEwMmRjMTQzZGVl
+2026-12-05T02:25:34.3672158Z MGFlZmEwNzNlZTE4MmViNjYzOGMiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJhZGRvbi9zcmMvY2xpZW50VGVzdC9qYXZhL2NvbS9odW50ZXJzYW5kZ2F0ZXMvdGVzdC9jbGllbnQvbWl4aW4vUmFpbE5hdGl2ZVByb3RvY29sT2JzZXJ2YXRpb25NaXhpbi5qYXZhIiwKICAgICAgImJ5dGVzIjogODA4MywKICAgICAgInNoYTI1NiI6ICI3NjYwNDM3ODZmN2NiOGNlYzNkZDk5NGIxNDUxMDJmOWI1YzA5ODcwOTRmODc0YWVlMjM5YTZiMDMyYTY1YzNhIiwKICAgICAgImdpdF9ibG9iIjogIjcyMTlhYTFkODFkZDBjYTEzOTA4NWQxMDRlNWU3MDgwYTE0ZjIwZGIiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJhZGRvbi9zcmMvY2xpZW50VGVzdC9qYXZhL2NvbS9odW50ZXJzYW5kZ2F0ZXMvdGVzdC9jbGllbnQvbWl4aW4vUmFpbFByb3RvY29sT2JzZXJ2YXRpb25QbHVnaW4uamF2YSIsCiAgICAgICJieXRlcyI6IDI3MDMsCiAgICAgICJzaGEyNTYiOiAiM2U1YzY5MDYzOWNmOTk4ZjhjMDMyYmNkZDI5MDk5OTg4YjMyMzVkZTA3M2ZjYzQ2Njk1OGQ5ZGZkODRkYjQ1YiIsCiAgICAgICJnaXRfYmxvYiI6ICI2OTk0NzI1OWViMjFlOTc2NzA1MzFkMmNlNzBmNWE2MDgxOTAwZDMxIgogICAgfSwKICAgIHsKICAgICAgInBhdGgiOiAiLmdpdGh1Yi93b3JrZmxvd3MvcGhhc2U2LWZlcnJ5LWZyZXNoLW9wZW5pbmcueW1sIiwKICAgICAgImJ5dGVzIjogMjcyNCwKICAgICAgInNoYTI1NiI6ICJkMGM0YzM0YjM5NDRhMWZmM2RiNzdiMWVlOWE3MzEyYTNi
+2026-12-05T02:25:34.3692377Z MDFkOTA3NmVhNzkyODY4YjZkN2E0ZDQxNzM1MDc4IiwKICAgICAgImdpdF9ibG9iIjogIjQ1YTQxM2IxMDhjZTI2NTEyNzExMzgwYTUyMzBiM2E3NzE2ZTQ4ZjUiCiAgICB9LAogICAgewogICAgICAicGF0aCI6ICJhZGRvbi9zcmMvY2xpZW50VGVzdC9qYXZhL2NvbS9odW50ZXJzYW5kZ2F0ZXMvdGVzdC9jbGllbnQvQ2l0eUZpeHR1cmVXYXRjaGRvZy5qYXZhIiwKICAgICAgImJ5dGVzIjogMTg3MTMsCiAgICAgICJzaGEyNTYiOiAiMDdjNjNlZWE1MTA1NDIyNTIxOGU3OGI3ODQ0MGFlMDY2N2ZkYjgwN2JmMDgyZWRmYjY5NDc5YjExM2ExODkxNyIsCiAgICAgICJnaXRfYmxvYiI6ICI5ZjQ1NDg4OTUxNjE3MjQ0ZjExZDBlZDAxYjliZGI4MTVhZjg5NTgxIgogICAgfQogIF0sCiAgIm9yaWdpbmFsX3Jlc3VsdF9zdW1tYXJ5IjogewogICAgInByZXNlbnQiOiB0cnVlLAogICAgIm9yaWdpbmFsX3JlcG9ydF9pZGVudGl0eSI6IHsKICAgICAgImJ5dGVzIjogMTQ4MjA4LAogICAgICAic2hhMjU2IjogImMxZTVkYzhiY2NlZDJiNDU0NjZjOWQ5MjEzYWExMThkOWI0MGY1NzNmOTBlMjk1Yzg0MGY3OTFlZDJmZGUyZmMiLAogICAgICAiZ2l0X2Jsb2IiOiAiNzAxZDI5ZTFkOTVlZjgwOTI5MTRkMjFhYzYxZDcyZjU0YmUyYmVhMiIKICAgIH0sCiAgICAic2NoZW1hIjogMSwKICAgICJzdGF0dXMiOiAiZmFpbGVkIiwKICAgICJzb3VyY2VfY29tbWl0IjogImIwYzlkMGUxMmMxYjJjMDQwNjdmNzFlNjMzOTY0MWI0NWZhNjRhMTciLAogICAgInJlY29yZGVkX2F0
+2026-12-05T02:25:34.3712301Z IjogIjIwMjYtMTItMDVUMDE6NDY6MzAuOTIwODg5OTYzWiIsCiAgICAiY3VycmVudF9zdGVwIjogIndhbGsgdGhyb3VnaCB0aGUgYWN0dWFsIG5hdGl2ZSBvcGVuIGRvb3JzIGZvciBjb2FzdGFsX2ZlcnJ5IGxlZyAxIiwKICAgICJlcnJvciI6ICJEaXNwb3NhYmxlIGNpdHkgZml4dHVyZSB3YXRjaGRvZzogbmF0aXZlLXNjaGVkdWxlIGRlYWRsaW5lIGV4Y2VlZGVkIiwKICAgICJmaXh0dXJlIjogImNvYXN0YWxfZmVycnkiLAogICAgInNvdXJjZV9tYXRjaGVzIjogdHJ1ZSwKICAgICJmaXh0dXJlX21hdGNoZXMiOiB0cnVlLAogICAgImZhaWx1cmVfc3RhdHVzX21hdGNoZXMiOiB0cnVlCiAgfSwKICAiYWxsX29yaWdpbmFsX21lbWJlcl9oYXNoZXNfdW5jaGFuZ2VkX2FmdGVyX2luc3BlY3Rpb24iOiB0cnVlLAogICJvcmlnaW5hbF96aXBfaGFzaF91bmNoYW5nZWRfYWZ0ZXJfaW5zcGVjdGlvbiI6IHRydWUsCiAgInNvdXJjZV9jaGVja291dF9jbGVhbl9iZWZvcmVfYW5kX2FmdGVyIjogdHJ1ZSwKICAic2VsZWN0ZWRfb3JpZ2luYWxfZXhwb3J0cyI6IFsKICAgIHsKICAgICAgIm5hbWUiOiAicmVzdWx0Lmpzb24iLAogICAgICAib3V0cHV0IjogIm9yaWdpbmFsLXJlc3VsdC5qc29uLmd6IiwKICAgICAgInJvbGUiOiAib3JpZ2luYWxfcmVwb3J0IiwKICAgICAgInJlcG9ydF9wb2ludGVyIjogbnVsbCwKICAgICAgImxpbWl0IjogMTY3NzcyMTYsCiAgICAgICJvcmlnaW5hbCI6IHsKICAgICAgICAiYnl0ZXMiOiAxNDgyMDgsCiAgICAgICAgInNoYTI1
+2026-12-05T02:25:34.3732891Z NiI6ICJjMWU1ZGM4YmNjZWQyYjQ1NDY2YzlkOTIxM2FhMTE4ZDliNDBmNTczZjkwZTI5NWM4NDBmNzkxZWQyZmRlMmZjIiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiNzAxZDI5ZTFkOTVlZjgwOTI5MTRkMjFhYzYxZDcyZjU0YmUyYmVhMiIKICAgICAgfSwKICAgICAgInJldGFpbmVkX2luX29yaWdpbmFsX3ppcCI6IHRydWUsCiAgICAgICJwYXlsb2FkIjogewogICAgICAgICJieXRlcyI6IDE0ODMxLAogICAgICAgICJzaGEyNTYiOiAiZThhMWQyNDk0ZjdhNTQ0Mjk5MWEyYzU3NDY1NTg5OGM5MDVhYjE4ZmVmODA0ZTAzYmE3MDNhMjcxNGM3YTA3YSIsCiAgICAgICAgImdpdF9ibG9iIjogIjAzZWUxMjBkYjIzZWZiZjNhYjQ2NjQ5Mjc5NWZjNzM5YTQyZmQ2NDAiCiAgICAgIH0sCiAgICAgICJwYXlsb2FkX2Zvcm1hdCI6ICJnemlwIiwKICAgICAgInJldGFpbmVkX2luX2luc3BlY3Rpb25fYXJ0aWZhY3QiOiB0cnVlLAogICAgICAic3RhdHVzIjogInJldGFpbmVkX2luX2luc3BlY3Rpb25fYXJ0aWZhY3QiLAogICAgICAicG9ydGFibGVfY29tcGxldGlvbl9yZXF1aXJlc19lbmRfbWFya2VyIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgIm5hbWUiOiAiZGlhZ25vc3RpYy13YXRjaGRvZy1tb2Rlcm4tc21va2UudHh0IiwKICAgICAgIm91dHB1dCI6ICJvcmlnaW5hbC13YXRjaGRvZy1tb2Rlcm4tc21va2UudHh0IiwKICAgICAgInJvbGUiOiAib3JpZ2luYWxfd2F0Y2hkb2ciLAogICAgICAicmVwb3J0X3BvaW50ZXIiOiBudWxsLAogICAgICAibGltaXQi
+2026-12-05T02:25:34.3753378Z OiAxMDQ4NTc2LAogICAgICAib3JpZ2luYWwiOiB7CiAgICAgICAgImJ5dGVzIjogMTc4NDEsCiAgICAgICAgInNoYTI1NiI6ICJlNjIxYTgzMGRhODQ0OGEzNzBkMDZlODUyZTAxODYyMGEwZDEwYWIwM2ZiYWRjMjQ2OTZjZjIzODFlZDQ3NjJiIiwKICAgICAgICAiZ2l0X2Jsb2IiOiAiNTMwMGEyYzZmOGY2MDc0MjNmNzY5MjdkNWRlZDZkMTYzMDdlOGIwZCIKICAgICAgfSwKICAgICAgInJldGFpbmVkX2luX29yaWdpbmFsX3ppcCI6IHRydWUsCiAgICAgICJwYXlsb2FkIjogewogICAgICAgICJieXRlcyI6IDE3ODQxLAogICAgICAgICJzaGEyNTYiOiAiZTYyMWE4MzBkYTg0NDhhMzcwZDA2ZTg1MmUwMTg2MjBhMGQxMGFiMDNmYmFkYzI0Njk2Y2YyMzgxZWQ0NzYyYiIsCiAgICAgICAgImdpdF9ibG9iIjogIjUzMDBhMmM2ZjhmNjA3NDIzZjc2OTI3ZDVkZWQ2ZDE2MzA3ZThiMGQiCiAgICAgIH0sCiAgICAgICJwYXlsb2FkX2Zvcm1hdCI6ICJyYXciLAogICAgICAicmV0YWluZWRfaW5faW5zcGVjdGlvbl9hcnRpZmFjdCI6IHRydWUsCiAgICAgICJzdGF0dXMiOiAicmV0YWluZWRfaW5faW5zcGVjdGlvbl9hcnRpZmFjdCIsCiAgICAgICJwb3J0YWJsZV9jb21wbGV0aW9uX3JlcXVpcmVzX2VuZF9tYXJrZXIiOiB0cnVlCiAgICB9CiAgXSwKICAiZGVyaXZlZF9vYnNlcnZlcl9leHBvcnQiOiB7CiAgICAib3V0cHV0IjogImRlcml2ZWQtcHJvdG9jb2wtc2VjdGlvbnMuanNvbi5neiIsCiAgICAicm9sZSI6ICJkZXJpdmVkX3dob2xlX29yaWdpbmFsX3Jl
+2026-12-05T02:25:34.3773286Z cG9ydF9zZWN0aW9uIiwKICAgICJzZWN0aW9uX2tleSI6ICJuYXRpdmVfcmFpbF9wcm90b2NvbF9vYnNlcnZhdGlvbiIsCiAgICAic291cmNlX3JlcG9ydCI6IHsKICAgICAgImJ5dGVzIjogMTQ4MjA4LAogICAgICAic2hhMjU2IjogImMxZTVkYzhiY2NlZDJiNDU0NjZjOWQ5MjEzYWExMThkOWI0MGY1NzNmOTBlMjk1Yzg0MGY3OTFlZDJmZGUyZmMiLAogICAgICAiZ2l0X2Jsb2IiOiAiNzAxZDI5ZTFkOTVlZjgwOTI5MTRkMjFhYzYxZDcyZjU0YmUyYmVhMiIKICAgIH0sCiAgICAicmVwb3J0X3BhcnNlX2F2YWlsYWJsZSI6IHRydWUsCiAgICAic2VjdGlvbl9wcmVzZW50IjogdHJ1ZSwKICAgICJsaW1pdCI6IDE2Nzc3MjE2LAogICAgIm9yaWdpbmFsIjogewogICAgICAiYnl0ZXMiOiAxOTc0MywKICAgICAgInNoYTI1NiI6ICI4ODVhY2QzOTlmZDBjYjk1ODE1ODRjNWEwNjg3YzZjY2JiNGJhZTg3YWU5YmE2ODg5NzY1ZjhkMzhjZGQ4MzI3IiwKICAgICAgImdpdF9ibG9iIjogIjg3NWIzOWNkOGZkOGVmMDI5ZTljNjY5ZDA3YmRjN2NhMGVhYjhkOTYiCiAgICB9LAogICAgInBheWxvYWQiOiB7CiAgICAgICJieXRlcyI6IDMwODQsCiAgICAgICJzaGEyNTYiOiAiOGMyYWM3OTM0ZWM0Y2FmZjExMjE0YmRhNzI0MzBmZTAwZDIxZjI4MjA4ODM4ZjE3ZDU1MWI5MDY3MGYyMjM4NyIsCiAgICAgICJnaXRfYmxvYiI6ICI5NTE0MjQ2NTg0ODA3YmFhMDU0MTI3OGVkM2FkYWFlZWNjOGFmYjZiIgogICAgfSwKICAgICJwYXlsb2FkX2Zvcm1hdCI6ICJnemlwIiwK
+2026-12-05T02:25:34.3793319Z ICAgICJyZXRhaW5lZF9pbl9pbnNwZWN0aW9uX2FydGlmYWN0IjogdHJ1ZSwKICAgICJzdGF0dXMiOiAicmV0YWluZWRfaW5faW5zcGVjdGlvbl9hcnRpZmFjdCIsCiAgICAicG9ydGFibGVfY29tcGxldGlvbl9yZXF1aXJlc19lbmRfbWFya2VyIjogdHJ1ZQogIH0sCiAgInBvcnRhYmxlX2FnZ3JlZ2F0ZV9wYXlsb2FkX2xpbWl0IjogNDE5NDMwNCwKICAiYXJjaGl2ZV9saW1pdHMiOiB7CiAgICAiemlwIjogMTM0MjE3NzI4LAogICAgIm1lbWJlciI6IDE2Nzc3MjE2LAogICAgImV4cGFuZGVkIjogNTM2ODcwOTEyLAogICAgIm1lbWJlcnMiOiA1MTIKICB9LAogICJhcmNoaXZlX2xpbWl0X3Byb3ZlbmFuY2UiOiAiVW5jaGFuZ2VkIHJldmlld2VkIGZpbmFsMjEgZmVycnkgYXJjaGl2ZSBwcm9maWxlOyBvcmlnaW5hbCByZXBvcnQgdXNlcyB0aGUgc2FtZTE2TWlCIG1lbWJlciBjZWlsaW5nLiIsCiAgInN0cmljdF9yZXBsYXkiOiB7CiAgICAic3RhdHVzIjogIm5vdF9yZXF1ZXN0ZWQiLAogICAgImV4ZWN1dGVkIjogZmFsc2UsCiAgICAic2NvcGUiOiAiTm8gdmVyaWZpZXIsIGNvbGxlY3RvciwgbmF0aXZlIHRhc2sgb3Igb3JpZ2luYWwgam9iLWxvZyByZXF1ZXN0IGlzIGV4ZWN1dGVkIGJ5IHRoaXMgY3VzdG9keSByZWFkZXIuIgogIH0sCiAgInNjb3BlIjogWwogICAgIlRoZSBvcmlnaW5hbCBmYWlsZWQgcmVzdWx0IGFuZCBvcmlnaW5hbCBzdHJpY3Qtc3RlcCBvdXRjb21lIHJlbWFpbiB1bmNoYW5nZWQuIiwKICAgICJObyBKVk0sIEdyYWRsZSwgbmF0
+2026-12-05T02:25:34.3813041Z aXZlIHJlcnVuLCBmaXh0dXJlIGNvbGxlY3Rpb24sIHZlcmlmaWVyIHJlcGxheSwgb3JpZ2luYWwgam9iLWxvZyByZXF1ZXN0LCByZWxlYXNlIG9yIHJlZiB3cml0ZS4iLAogICAgIkFsbCBhcmNoaXZlIG1lbWJlcnMgcmV0YWluIG9yaWdpbmFsIGJ5dGVzIGFuZCBDUkMvaGFzaCBjdXN0b2R5OyBubyBzZWxlY3RlZCBtZW1iZXIgaXMgc3ludGhlc2l6ZWQuIiwKICAgICJUaGUgY29tcGxldGUgb3JpZ2luYWwgcmVwb3J0IGlzIHRyYW5zcG9ydGVkIGFzIGxvc3NsZXNzIGd6aXAgd2l0aCBvcmlnaW5hbCBhbmQgY29tcHJlc3NlZCBpZGVudGl0aWVzIGtlcHQgc2VwYXJhdGUuIiwKICAgICJUaGUgZXhpc3RpbmcgbmF0aXZlX3JhaWxfcHJvdG9jb2xfb2JzZXJ2YXRpb24gdmFsdWUgaXMgZXhwb3J0ZWQgd2hvbGUgYXMgc2VwYXJhdGVseSBpZGVudGlmaWVkIGRlcml2ZWQgSlNPTjsgbm8gZmllbGQgb3IgZXZlbnQgaXMgdHJ1bmNhdGVkLiIsCiAgICAiTm8gUE5HIHBheWxvYWQgaXMgcmVxdWVzdGVkLiBBbGwgb3JpZ2luYWwgUE5HIG1lbWJlcnMgc3RpbGwgcmVjZWl2ZSBjb21wbGV0ZSBaSVAgQ1JDL2hhc2ggY3VzdG9keSBhbmQgcmVtYWluIGluIHRoZSByZXRhaW5lZCBvcmlnaW5hbCBaSVAuIiwKICAgICJPcmlnaW5hbCBuYXRpdmUgc3RlcDcgZmFpbHVyZSBhbmQgc3RyaWN0IHN0ZXA4IHNraXBwZWQgcmVtYWluIHNlcGFyYXRlIGluIG9yaWdpbmFsX3N0ZXBzLiBUaGUgcmVjb3JkZWQgZmFpbHVyZSBpcyBmaXJzdC1sZWcgbmF0aXZlLXNjaGVkdWxlIGJv
+2026-12-05T02:25:34.3831390Z YXJkaW5nOyBubyBsYXRlci1sZWcgY29tcGxldGlvbiBvciBhYnNlbnQgbmF0aXZlIGNhbGxzIGlzIGluZmVycmVkLiIsCiAgICAiVGhlIGNvbXBsZXRlIHJhdyByZXBvcnQgcmV0YWlucyBhbnkgTEFTVDggZnJlc2gtb3BlbmluZyB0cmFuc2l0aW9ucywgZXZlbnRzX3RvdGFsLCBuYXRpdmVfd2FpdHMgYW5kIHByb3RvY29sIHZhbHVlcyBleGFjdGx5IGFzIHB1Ymxpc2hlZDsgc25hcHNob3Qgc3RhbGVuZXNzIGFuZCBvbWlzc2lvbnMgcmVtYWluIGF1dGhvcml0YXRpdmUuIiwKICAgICJUaGUgb3B0aW9uYWwgd2F0Y2hkb2cgaXMgdGhlIGV4YWN0IENpdHlGaXh0dXJlV2F0Y2hkb2cgTU9ERVJOIG91dHB1dCBwYXRoLiBJdHMgYWJzZW5jZSByZW1haW5zIGV4cGxpY2l0OyBubyBkaWFnbm9zdGljIGlzIHN5bnRoZXNpemVkLiIsCiAgICAiQ29tcGxldGUgb3JpZ2luYWwgWklQIHJlbWFpbnMgdW5kZXIgdGhlIGFsd2F5cy11cGxvYWQ5MC1kYXkgcGF0aCBldmVuIGlmIHBvcnRhYmxlIG91dHB1dHMgYXJlIG9taXR0ZWQgb3IgYSBsYXRlciBpbnNwZWN0aW9uIGVycm9yIG9jY3Vycy4iLAogICAgIk9uY2UgdGhpcyBvcmlnaW5hbCBmZXJyeSBaSVAgaXMgY29uc3VtZWQsIG5vIGZ1bGwyMSBvciBvdGhlciByZWFkZXIgbWF5IGRvd25sb2FkIGl0IGFnYWluIGZvciB0aGlzIHNvdXJjZS4iCiAgXQp9Cg==
+2026-12-05T02:25:34.3840405Z HG_RAIL_ORIGINAL_BASE64_END {"artifact": 15907648205, "bytes": 16804, "git_blob": "0f21797eece0e1a92b03ba968ef3c08f075ae344", "name": "inspection.json", "sha256": "05f918edfb543d1bbfcb5d988fa7f1ab40e0d05d142bdcc827058e276e16aa13"}
+2026-12-05T02:25:34.3842556Z HG_RAIL_ORIGINAL_BASE64_BEGIN {"artifact": 15907648205, "job": 145489336418, "name": "original-result.json.gz", "original": {"bytes": 148208, "git_blob": "701d29e1d95ef8092914d21ac61d72f54be2bea2", "sha256": "c1e5dc8bcced2b45466c9d9213aa118d9b40f573f90e295c840f791ed2fde2fc"}, "payload": {"bytes": 14831, "git_blob": "03ee120db23efbf3ab466492795fc739a42fd640", "sha256": "e8a1d2494f7a5442991a2c574655898c905ab18fef804e03ba703a2714c7a07a"}, "payload_format": "gzip", "run": 47461937434, "schema": 1, "source": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17", "transport_encoding": "base64"}
+2026-12-05T02:25:34.3847864Z H4sIAAAAAAACA+19WZPjOJLme/0Kmp52zTKUuI+qpz6qd3q3arqtumZsZnvLZBRJRbBTEtWklJHRZfXf1wHeFMVAiIwjM5nWR0giwQ8Oh/vnDsD56zeet8iCu2jnL7718Dv78egfTxl8XGz8eBuFi/zb5JQG0SpIdrv4aH5co0CHKMIkwGsSIIaE3EgcCUq1YHjN+MYXzMcyvz2NgiQNo3Dl25sJIuIGkxvEf0b4Wya+pWipCVJKa0H/b35LcErTaH9cZcfoYO6597cfvONdmpxu7+D/I88Pjid/6+39Y/wx8pJDtPfCJEkzb5OkXpD40JHtahOl6YO3jW49nDcLn5PUtPfHODskmb/eRl4QHx+8TfzpeEoj794/Bndhcvtt0fKNkU94gsvCyA+38T7yok9BFIWVaII0ivamyX2yj/LvjnHwITqujqm/zwBnnOyNRH+Fn0zPmtiqr+GHfXS/Omz9hyhd5Q2Ym/5e/Aq/M7pGm5D4N5ooccP8NbrxMQdJ+jRYc658P+SL4vJf3pWtJiCsdAUokrJZGMbT3gwEqi7aJWFkuvCn73/66b8XA/daSI3G0/g2tp3fvOfv8fs42/r7cBUZLYreo7ql22QLo785Rkb42vxT1W8hXB4baSeNlg5Jemw2kEXpR8Cyi7LMv7VYf7aAvDSyP4V23IlnHvSdt078NIz3t160BYDreGuGON57yLv1d5GXgT7uw2xZNx9sY6Nt5u5zgPmgWM0NBCh7KG8oV+sbiii78QXHN1KGAmG2RiL0O51eRwDMAMbI/rM//gb/+5tVlULvTONtxWj+ujom5odtDLNvtYu329iMA5G2QXvhLtolVptyfal06jaA0d5uo0oJeT3o0dY/ZDApC2kYiLyWdzHvAFF6PB0anQpqBJjR+o67yD+sTqbB9cMxsgA11YxqKUX7op3/qbpGcZj1lHFN2tfkpubYaI0q057mnOQifPdYT/FATymauKdCSdAZxF6jpxiJoUGl8qyvG5g1d959km5D7x8JGLWw
+2026-12-05T02:25:34.3856843Z v9sEkAx1myoBhke/zgBjLAd1mZx1O/p02MJk9JL99qHjI6J9eABBHMGMJMdDCn9l/SKhSNEBkVCMCUKECzSFSBhikiNKBXIUCVFDIhHyeURC1ODkUAiExikmryISOjg51DNpCcdoSEsoEaBHSE4jEkOotGnRUSRscOLoZ9ISqcWgCSWSgasQk5hQJpDmDCEtHEXCh0RC8PNoCcNCDWmJAlhCATGeQiQcIXBRxlg7ikTwIZGQ59ESRhvK2WdeqZSMUCqmEQlnYB8ocbUljfnaIxL2TFrCyZCWMMEEFUrx1xGJGhQJfyYtgUkxpCUS+oD12ey6UiRUcaYgtHWdOHqIYxN5riVtKRSRlne4e8jiAGJc03aU7r3sYR9ABLyP/3WJr/EzW9FRFS5h+pz1+Uq5cE4JV8zVxhI0xMiJOlcV/3BIEz/IA/7baB+lEFaGHaXJY1APgrQjRFq7C4KhFA8IhlMkoB9kojkkFFAirF3nUNO99IUq5wozTTbkXEqCDBlfxjDDQGyQehUpDXJbiuVLSUkgPuy1laRggV5JSmzIawPvfDEpgXkYZMCMKIGIeh0picEZx15Ol6QcihMYUDYkJBevIyU5OOMEfTEpacmGpKQIXIDRK1lvTYek1JDhM0tJUjwUYDENxltT9DozjqJBXdIvpktSDUbmHHoPnoZy8ipSIkO61HQpzywlReRQlotJjAiom5oky8UV14wRiGFcpcSGpEToC0ppyC5xrI19h769jpSGmACjL6hLejCkF4QKgbB4HV2iQ0EJ4y+nS4wP+jhQJGVWV9XrSGnIejPxcroku1nkti5xqrUmfJoFiSdLiQ3aJfVyuqQGIxRGMGVCq4mYgBJSUUxc0wB0cGGO6RfTJY0kHuTeCHEkp2KVmkHwpaRw1aXBhDTHL6ZLmhAyyL3BCRoL/zpSGozjmnnT55YSVXjQx0nFEBMT5QSmlRKjb0RKwG854QTpt6hL/K3oEmNKagS6jV5HSnpISvLldOks+OjMOM65hlhvGu4N1wFH
+2026-12-05T02:25:34.3865960Z ZdjVx8kh7s3Vy+mSUoN8CYTIEZYTce+nSkkNMQGBXkyXTEr7kSU2CmHc2TrcdWISSCApNExgVzENTTmB1cuJaXgVhZmNIATLVxKTHppzgr6gNvHBzWIMphumMFnIa4iJDa7CCfaC2iTZ8KRDGHPMlHodMQ1FvEK8oDZpMZiKg3BXCfVKtukRMUn1VsTEKcNABgRhryOmQROuX1KbhpNxHMwo1hCtvD0xSaTejJg0yACI05sUE3kz2sQoSAAYAXoWMX1THHNYpKf9Md6Z4ynZsT5nEabJ4WAlk2WF4AqWu8gC6LGRy+8C2/8f430UpP7m+Dd7ymBpduDkf3qBv91m77x4H2xP9kRBIbJdEmbvM/9j9H4fHe+T9IPZTf3hO688LpJ62TaKDp6/D72Db6QCbRyjW7uD5SY/zeBtk+SQeb7ZDHU6ZnEYLb0/2wdFmZdFx9PhXTlQ/0hO6T56yGx7aWQGbOn9bM6XmIMSnj3RkbeUwn1waWjx3MA4Hb0//xF6sE+Onp/Bg/MdNLvDNjJ/HdP4kC29P8b+7R7EFwceiNL0M9lbRSmP7nj/+z9/LBrxdn5wBxK7ifdhBEDCaH/0/vTXv3nB1o935aGKRRoVp4Yqaf9lH0TeAfpNkOmXEaORdOb9j8P2lNnHbeIUAJtvvWTjRWbvzz08Jrn/n++87LTz8lH5w91p/+EP8GPkfYyz2B7iMV/d3CXbENrf+Qcvi/8V5eL6a5RmIAZA+T3oyfHhb/lM+tHf+7dwcdlCZH+8yY5mc1op0CBNsgzGyTci2EYfI6MMptHMNxL0frTnLn78r99H/t4zeuvBUL/PdXcHLcIg3UVZZEfGCm+79f70Hz/88N500YjZ4oY2jSrBuMQf420Mo/rOg3mYbDb56aJS6TagUsdiSGDQ/s08LweSAWKjUce7OKtG18tPtbwvtK0aQWsAwhBG2N8m+yjvUAAd2MXQ2TXoMzzzpujhIfI/ZN+Zex7MySejnNDI3vT1fTkXrBBsK2FinwBWBIb61k/X
+2026-12-05T02:25:34.3873577Z IGKvtl6VckT7j3Ga7I2Imkegkmzlp8Gd3fu1CwWrzc7H3Wrv73I1Ap3733/8P8BVb34fHwuV8P7zx8ZhoVLjoMs35fge0iQAUwBy9T/68dYvTgUZ1Hbg7Oka29HGpVYPQJ8eQCye2bkYB/HR7Fv0jW2xN4PA82lR7tcDLczMlCzVyOoAjBpMlNScUypOmoGiZF4MShZ9is0BqFuPonwa+bnZ2JjjZ1Y/QEej+/dZvDtt7TEpYxzMHc0TTCC6UkA/xPvTp/qXorvbaFX1yxrn6oJ/gHBt7zsHzm7+a5dxTOotdfl3n8yC9u78pNk/4EGrj2ay5Qe5CF6iJabLhvMYsP5N17dI1sV5L3ter226m8cV7cGwyryX0H+t4ZpptiqmiE2t1UkF+HULfm5lToTZ023576TxuzFwn+pn2e+shWrdhIoff/umIY9FJdBKuU2/G2hr+ecWzvKK6rvKehqvkX4Eb2xNpd1GWYsTFCcBl7JbrU/l6TzBWpIMtokFufjbA5jA3XLv75OfwVmWE9GeLGvBrO12JTbWODhyLJ3OqvQ0K+NpVjG0nqcnSc+1B+N6mo8xI3cycxq8ju0URwh8O29I+qD16gTTLK2uErwRWdujlPlBRk3qE1D2Rt65kRJZdwGuqMVVq7tXn4d8Gx9k8wPGzU+U1FzY/sranxnRraawbv/MWj+2LqXND/wyHnLxJjR/+Go/VH//0pyPHHXmIxZUNQ2xMY3VJEeMNTJD9nCrv68tBSFCLRVVZpWfK9S+Mq4vxIjj0jL3WCTzyJbhqtNiBWNYWUYYR9nqLr69W937+enl5umpnBF2ftfnRjz3Z9Z3V/iYWVmVjc1oNTZzknx3OD7kAA2H71rWnJGuLDtY5ay3A0MQUfeox2nVTQ05wQao9Sm8jY6rj3GSk5Cs1UruLMKV4RJ1IFgjqhMxEoJCsPaNREx7UNLon6cos4GffaJhCZcfU4eJPc+qI8aeZ7Vk2/Qg5Vnz0uFecFmYaXBZlFPVNKc9XgtTRrCURPZ5
+2026-12-05T02:25:34.3881036Z rjYhOfdcAjREKUE/N+f1Uh86nqz1UYnWRypZ24UJ0fJvTIvWz6p1N8Gs7Q3bbbU8YMtXk4u/zB7js3VgDGvWnrpNF4YpFpIIdNmL4aVAWCKCwYGBISHfywtejFEmmGpFGCW1P+3X/tbfB8YPJBAlfDo2A6U8wVIZMdSJrGzBEhu+GzsaFmR+9bEM1hpBya+1XTT1EVoGsSdYaPbksWAB9V7bEyx0bK/UgrSnY4/dJQLmbGteVmaXqs69fDjSuGh1O+rzRXykpP2ZtT/iwZvxuy9cOvPHz/5j49MvbTvwWKDSsfOEMCFQ++dWrII0p0tzil9pJqnoNtWKVlSxbaYVsAyHLE3zORy0NNMjw0HLY2GLwhrRfrvdH7Y0r308bKGI8+Fs21D+Dqh2L7LB2OUp0QvlmnHcXG1/Uvzy5AiGaggvOFBP0fu8lqBp6zGXYpiOJ+VAZBjiSqtHvalilDPOex0qpvwRj9oTBX1VXvW1PnYccnOi2+ik4+yp6Dh/2v6s2h/FLOv54zWOlVLOGaP4sm+lEktN9YB7Bddqj0UhSbg2//leXvSvVGvBSI3wt7PUYLnE/miAwwR6QojTyNo9McghCCwmamxzdlsVaWaXGhVQ3FZGPneTLDvWDndDG9QxYJjKrsUjSnRtZqdZ1gmJOja1YzL5MEQyePNsYeaPbyzqOVug6VmikWxJlDIV7jBYJzYQ9lSLNM5RD3aOenAz4Tsy7mGKIdoyxk9ZsHnykk1v7NNi2Y/uXniG8Od88eZ5w5/zBZyBJZyWs3MOgDCjCkMQJDUTjznas7WYp/na3vvnCOiKj92UJOp80Vn5sWs/Xacuut8w2W2WdcgC0LGOtxZ62Ll37p9zpbPLdVxQclhSOl9U4kIJohnTcK0EHz0QELUWlvrioXyX8aPREHqB5Z7HIiDUa5HRI+YYzXZ4/jh//JqtLrpobwfSTmiJLlpV9HxLOOiRUAa5RjLPt3iDBqOXGzwUvLR+fYbQBT0lYkFXRywOgQq6IkqZPeD8cf44
+2026-12-05T02:25:34.3888755Z f/ysPGDvrrVyX9o5/UfVS5GKjWn3fvMEzeUXZ4G/TB9WxU314VSphQlyzEtlmidik8PqNvWDqFX+A6HGXuk9PKR4IZR1yfagmHlgHRwVbqm020o2yuJ0jyhVCBvG3tYGZZ3f7fG+lvlt+4PYHEA1G/cU0spEeFQIISkSGOtF2wEUb0+riqLDTah9iTnuu9qdtsf4AF1NOx7YsJHoLg629kDZDTYvBSBMaIxAoopzzdqtAb1Ik9PRXL3xt1nU+nEffTpWP3dxmN2HZy4HYli67Gi1OPsGYEm+5Be13T53QASllBrQ+ujbhUG44VpqiLIJwpgiLjEm7FlHgVBBBSMKm4NS5s0gDD/zIBDpMghC4ucahLMzhv88+fsj8KLGGw9a884cvQZC99HfxqFf19evZ2KaHHM23HjjiGJMd2d26+fGQwor02CQxavzfv+X3/286BiR553QRApiixRiCvMSSYbZG5nimDEumRacS8UZZ/D36036R8X0GmaAUik1YpRIQqXSCivyNgyDYNyIS2tsFvEIfMSvZyoeldLTjAdExXF4gnlZTe56Xh+SbRw82HfjxXsIzks6YcnGqrIaHxuHmcsXgl5gHhyZoo818zikyS0gyC7bg3t/u12VBT3OMeZ9sIpXPrKhBG3BXKQaTSPWT5Ue1f1+mARxMh6plNQJKdUg2iuRMsTFeKQKuyFl+HqkorPedCVS7jb64OmuHn3jwCZAqh2R8uuRYoSZHg9Vd7ZcXYQq9dXDjwmmE4y/dpxTbMScwoxQOR4qDI5wwsqxvl4DBOkstF2JlTtipSOwKjKFtmLU3sJ2GatA7HoPQCfBCjzNDavC12MllKkpsEo3rObt0FdjZWwSfSUEuWEl+HoWIBibwg4Q4YiVjcCqmJ5CX2nHSV/EavjVlVghsujsorsSK3PEqkZgJWISfaXKjQ1IdD1rtZsgJsDKiBsdkDCZr8Yq5CT2lQk3XyAhcr8aq5KTyJUjR6yCj4gH1CRy5czNF0glrsdK1CQ2i2s3+6qQ
+2026-12-05T02:25:34.3896842Z uHpumW1IeAKsonNK5CJWIq+Xq9CT6KuQjljZCKygAlNgldjNFyghr9YBbjZ4T4GVu8UwSl0fw3CK0SRYHaNYja6PYrl5DesEWBV1xEpGYJV4krmlpJuP1ez6kJtrMolctWMcq8X1saFZJZhCrtoxjtVqBFZKJplbWjthlQiNwMrJFD4WwmHlhpWi67FKOoV9JcgtjpVgza/PZmrKJ5hbBGNHrPJ6rBLTSXQAu8WxEunr41hpXlk6AdbuDL2E1axwXY2VczmFDhBG3bBSej1WOUlsSIjiblj59bGh1BJNsKhBIHZ3wwqh6NVrBXiS2JBQtzhWgoO7Wq6KSj5B3oUwtzhWEjwCK5eT2CzG3PwWofx6HZBqEh1gys0XEH59zK30NFiBVrhhlddjBTeCp/AFXSt9Eau+Pj+g6SQxNxHYzW9RfH3MrbmeIkdEBHfESkdgBWcwBScU2hErvx6r2Xo5iYGV1I0QUDlikRMRNImFlZK5gdVj1rnZJGvyRGE3sAyPASsmAssdwdIxYBVWU0wwpd2IIeMj9hBghOUUktXUjRkyOWK1GxOCJwEr3egWR2iEZBmgHQ+WwgC5gSVjwJ4VTL0SLHcEy8aAVRRNIlntxri4wCM26SBKJ9BZ6rjtQY7Z9oDNvgcxBVjHfNGYfQ8mzSAn2ExAHTc+yDEbH7DZ+UCmACvcWJdgZIRkFdMTsC7quPVBjtn6gCnqVGa/FixzBKvGgCV8ikCBOm5+kGM2P+DWa/dGgGXEESwZA1aIKZZmzMYxN7Ds+nQcpkqQKXSWI0ewYgRYhsQUCWTKmRtFhBBMj9hoKifhBly5ERmF+AjJAh+eQrKCOIIlY8CKSfKyME/d8oeK8RFqoNQk1kAiNyKjxPVJOcyR4pOA5W5ERqnrs3KYE42m4AbSMX2k0Yj0ETdr/ROAVdQRLBkDVmg1RQympBuRMUXtrger8SRqoLGbB9NiRJJDYDzF8hfV3BGsGgOWTpKRoY57IdSYvRBYcKwm8GCmdqYbWDIGLBBMNgVY
+2026-12-05T02:25:34.3905633Z t/QRUIMRSQ6hiZjAGjCMlRtYef02E7NXcIrMNwOz4gZWj8gbSAj18BRg3dJHCuMxYDmbgs9CCIbdwNIReQMIijidAqwibmD5iFBcaj6JZCmhbmDl9XtNMHR1ikMTjApHsHoMWMonUQOGnPIGiuAReQPF+SQejDFHsHQMWDlJkoMxtz1HJl4coQZaTOJuOXEEK0eA1ViIKXSWCzciQ/SIJIemQk7BDQRyA0vxGLBcTqKzgrmxLkpHJDm0lHQSsMoRLB8DVne3NVwHVhJHsJKPOP2L5RRJDpN/dwOr+YhiFVSqCWIwIKpuYA3xHVFZQ2ExBVi3A2oKSMQINZBqkgmmlCNYPgasVlNkvsF4Ijew8vrEHIFAb4pFO6alI1g9BiydJDEHDN4trOEjNvcRmJxTrIpzxB3B0jFgpZ5iJwdH2hEsHwNWazXBEj7vFkK5CFZen/IkBNzCFJLFbgVXFB9RcIWQs5TadWCJWx0jJfAYsGIisNwRLB0DVqEp7CwnbudAlRhRzYhQhKfYP8upY35WjNjeRygYrynUoPPOtstg9RiwDOspaq8xt6OgSuIxYAXWU5guxh3B0jFgFZkifcSZdiPfUlyf+QYzSybRWU4dwaoxYAmdomIcuHw38q3GlTWa5OwqF27b+5QaU9eICSr1FGCFI9gxhY0gOJ4i5XmW17kIVowAyxHVU6iBZI5g1RiwZJJzwVwqN/Kt0fWrNSa3Owk3UMSNfGtCRkhWMDWFu1XCESwbAxbizSkmmEZufNYk2q8vyYa6Jw+vBMscwaoxYAmfxBpot/2zGo3YP0sE627MuwqsQG4LIMYYjJCsEFxPAdZtAUQjxkZIVk2S+RbY7dy1RiPqhxGJ5BR5A4GZI1g1BiyRUxAZgZUTn9UYjch8S6amWGEUxO3otTanOK4HK9QUxwLBpCA3sGxEflaCt55CZ6lbflZjMSKLCCERnwQsJ25g1YgsoqIITTHBGm+tGQRL0Ihcl+KTJOYAiCNYMgasRAJNAdbt+LU21SWuBwtm
+2026-12-05T02:25:34.3914306Z egprwLEjWDECrMZ4EnfL3fbPmmpy16uBPjsqeSVYt+PXmqIxYDkWU0ww4Zaf1XTE/lmiJZ6iOpMQ0hEsGwNW4ylCcSHdjl9rKq/f7EsRniTlKSR3Y11UoxG1pmnXq18J1m3/rGYj9s+awthT7DcQijqCpWPASsomASsdwfIxYI3KTwBWu+VntanUdTVYcGBTpOmFFo5g9RiwlE6xtCSRW34WfNAYsJxNsXESrKcb+eZ0ROl5Uyh4itcQIeXGZzm/PtdFMfR1Csli4gh2xAZ1ajbJqCnAuh2/NgW3RoClYhI1IG7Hr7XAY8ByMcWxQEncjl+bXPKIdzuYigNTgHXbP2veIThCslpOcQpfUuIIdsT+WWpOBbIpwLrtn9VixP5ZSqmaYmlJMuzmwcBsjADL9RR8VjK37X1ajtjeR6k5tjQFWO3mbiWXIySr9RQxmOSO6SM5onofZQRNsY0aBOYIVo8By9AUmW8p3Lb3mXdrjgAr0BS7j8xLXNzAjqjeZ89rTjHBhGP6SI2o3kc5wlNkvqV0TB+pEdv7KCdYTqGz0jF9pPQYsGyS9JFUjukjPaJ6HzV7nOQUYLkjWDYGrJqk1KBU2hHsiHcWUjHN9j7woW6sS4/Y3kfNOuYUYY2WLmA5gn8jwDI6RaSgkNPrHgAsGZHrEoJO4W4V4o5g2RiwipJJwGpHsCPKY5qs+RSn8BV2qm8AYBUZAZZ0T3lfCVa5gcVoDFjAOsWLrLtVbC+CJWPACjbJG6KJU30DbvYljwCr+BQnmhVFjmBHbO+jpkDdFJKlTvUNAKwa8bpNRfgU7la5lcfkiIx5N6gpUDeFNXArjwlgyRiwgk/BZ5VbeUxutiKO0FklyBTcwK08JoAdUR6TaiSm2COjOHMEq8aAPXvFxJVglXACa4rzXg+WiUl01q08JoAdUR6TmuwumQKscCPfdER5TAqB/BRrCkoiR7DierAMONskFFEyNz5Lx7yAF6bnFHu+YXzcwDI0Bqw5CTQBWEUcwZIxYIWahBsop/2z
+2026-12-05T02:25:34.3922267Z AHbE/lmGlJ5EZzV2I99sxP5Zhs1WjinAckewagxYMknlCKW1G1iOxoBlk7yLWSPqFinwEftnGZZoioyMRtIRLBsDVndfNXIdWIzdyDcfsX+WETzJi6E05m4UkY/YP8vINO+51li7gRVoDFiOJ9FZQh3BkjFg5SRliDWRjmDbb7ou/vqlvHexiff+dpUFd1F42kbmzr/39+fgH+9WWRQc42SfvyCk3YvkdOzc3m0ib2brHzdJuju/1P5MqZQaMUokoUB/FFakJYbiMiIFYea9cJhqjMA6Y9Z3WV9rnat+6d6W98TIXzBungJOghBpaAvH7bt/++ZCO4s0OkT+cRXvQbzxMdo+QHsbf5tFravC6JAczZOwwATDeEH8B/8Uk1S1B7+hFWbfkmBEgRppgrkUDC+6rfrp8ZT2jAZqd1ZR2vYpnoeF+df+jtgsf/s7Ss/vZfj8Xntr517e81zR81zZ81zV81zd81yMeh6MUV+P8y5fHMpTFq3SCObIMd5FvcO48z/Fu9Nudesfmm+F7a4WwGXl7Lbzp/WjH9jpCzoT+AczeL1PsjYgW8XHeB+lfmq06pieOtdYc2I05YZrU4xeEoSxeSmXeSnzok9Nmy+q6kptEcRpcIobF0miO1uLd/7+5G9LxI9axq4l6ez9nciSvIiJwIxxaXegSZO7YfB3x0S8+4rM4av11b0T4BGlMtX1gTrC80zdsmey6TcCA6MgXBJjpzEzG5guGvUbzJmpui2gS5QJxblm11p13GMiSY95ZX2mmbqZZtVzr+65F5zUcxhX28VXtq4KaSUkkRT6JykSGOsJjCs2JxiJk3U9o3JBsjsk+2h/LI3rKkhOe6OMVfgJapRB93z7azkfLasYsCALB3bYBjkzw5kZzsxwGmboYpVq+wazP+1XqUfit5ehjY9yw+e3IzMvnHnhzAtnXvictrUT0b4MaRxghkVycHDK1mzvaDKXNn25jXfN59j5hRqpw09G8VbHBO44u1a2gC+SNL6N25zzotkxHbBGowT+
+2026-12-05T02:25:34.3929834Z j+SU7qOHVbI2I+aXYs4tCfBe32BebaI0fVhto1u8Wid+arOqYRTEWetyy2eTg5XD959iQ4dvvWAbw+je5I/zKn1454VJkmaevw+9Erl3SKMwDnzwRd95+8Qr7gEEx8jbnY45Oi9JveDutP/gpdE/T0C6s1rAzV7kwstLt1cX3AGqxKraBbZ9B9L8V7I3nQ4SI3BoqlcxtyCZMrO82UbR8XH36a6sufBPaWpCjscG9uxGI9nV7rQ9xgcQfgr33eCzi55iCnPZ7ist787kfCZEn471PEDnDdxFftjrh4jmaGlevc3ssjBrrzwVJpEu0fm3N1hIvMTaVL0DookkVo86JovTNUA7G4wnuLV3rtrwKC18WXV4LNjpasPZ3OhRhyGz6KIgRPYN/5BS8KcrgpM0zxQBubKZdbRN7s0DH+wgLH6/TYIPv+6O6bcliN/+bsfq+HCI/t8JIRruk330buMHoCjlF+nx7h2oTnEB+qXt5KrW20IkmqElR6Bj2KyxtV8KCnJkXTkaGdIlMwcMuZCCa3KZUTQtYf+mr9blhccxEmi5lw75Mt7B9KP9LEdLu0s+5nOr11LlDtN9/tSJHWdz8TwmeND4nOt3PiRWkitwy3vHufo0083Ykj9hZnK5xEzB/1PoASesO0sd55LVuUf2IdoUHfQ8DXtmxOIjuPb1NqoZbBvuAqhioSedH3b+MbgzBKjmtp0rjKxXwDMOhygsuEHnisbQAKH6dP700iKsPvrbOCyuuSgNRwbYiW6enq7M/Za/O1ilxZ034EJDt6BE+7CP6+eDcW6YOsHLu6Ew65GPF8WTRVsIICKDa2Es6uI8+eHioxY5lW1sJZWPJl1mOvkadPKpNkkspcIMZGhe58vkTCFnCjlTyLdDIc1W/JlCzhSy0CrQQ8xFaa65mJJCdk6HzBTyuSmk/KoppERqppBfAoU0NgmbNzlrU6dK0plCzhRyppBvh0KKmULOFLLWKkKXVNdZyAkZZPfI7swgn5tBqq+bQbKZQX4RDBJMEqJV
+2026-12-05T02:25:34.3937404Z EpKzmUHODHJmkG+HQZqqFTODnBlkoVVILEUjCTkphewUUpkp5HNTSP11U0ilZwr5JVBIsElAeIokJEFzEnKmkDOFfDsU0tYSmynkF0whxRIkoQghGCQhqPss5UovlRRCKwITluIp2aSa2eRLsknSOVL0tbFJRWY2+UbZpFgyCeorEJiodp2Zx62TNq/oBBkSypmYieVMLGdi+XaIJZmJ5RdNLLlcAhTzhkOsgV8+hVhKtUSEaqZAIQUlU+Ypu2WJZ2b53MwSf93MUqKZWb5JZsnByDBFJMdgZCR+inmSS2XewwysFGjQzCtnXjnzyrfDK02J/plXfrm8UpAlV0ozrAkj8km0kp9P0jFUsvPSiJlKPjeVJF81lQTxfO5U8hVN2XNSSTBJBMSAFNdIs/ZxvCts0uPEAV1BE2Z2OLPDmR2adyI9Azt8nC1039o0s4XnZgt0araAPiu2wPHMFt5m4gkCGGEeazom5EwWZrIwk4U3SRbUq5EFPpOFlyUL7OsmC/qzJwvIxXl8BsxgpgMzHZjpwFukA/atv69DB/RMB16WDvCvmQ5oRMlMB2Y6MNOBmQ7MdOAiHSDqdegAmGc604EXpQPi66YD8uugAzczH5j5wMwHZj5wHR9gr8YH5MwHXpYPyK+aD4DtnvnAzAdmPjDzgZkPXOYDQunX4QMYs5kPvCgfUF83H2gU/p35wCvWStFLSTnVYiYFMymYScGbJAVKv1KSAHM+k4IXJQXjC/Tiz5kU6JkUvAVSQNVScsWxKaijZ2IwE4OZGLxFYiDQqxEDPRODFyUGGH3VxIBQNh9MnIIquPgTzBiXTAvOpeKMM/j7aSkF+hR/ciVpuK4e1kwjZhox04gujSCvRSMInWnEy9II/HXTCNmgEd90HrzIgrto5ze3+C8+xFY2ixTM3irZbx/KSbRO/NT4hlUYBZZpZKuP9bMXdzEoU/qw2sa72MwFXKXXF/H+CJMAZlQ1DwmM3TcNd9Sec6ttdItXmzTK7oov7gFUcg83/tp5XGus
+2026-12-05T02:25:34.3945199Z WtzID44naDC7izfHvrG+Rh0LSbgPRnHDU+hLBfzo7624U1AMP+t1aYv7JN2Gq6Of3vZQOpvUULLHqvJzs0qWChN+UTsD31gn1Ac0AHFYW9Mn5UOSxVYEwTbJTmm0StbWIPZOPxj27mmTHg21Xxv1tl1eMLpGm5D4N5ooccP8NbrxMRc32KfBmnPl+yHvzBALGKzeXQLCGwIEVgSQF67Vyrrvqo6dPDcfS5Bsp6DauWfrfoOXj92DlvLygLn5s7axYLj7fgsrm9z87v19YqbuQiKgg1JgRLBst5bc73MOQQIRIBbKG8rV+oaCot/4guMbKUOBMFsjEfq9Sp+riw1iznRZLzlFMHuAlDLFnbgCW14W0CGNDn5aVo/EfSO6S8Joa/qT+B+M+TuudlEYn3ar430CNuoj/Nhu8i6fp5Utz3UC/hNAkGZ4XXDn729B19rswRq63MSVsz3sne6Vw71N/O0FGY2VS0vnYViStE/n0+joA7EIV7kY4Y/sdDgADRy8uApSV8A7+vF30J5zaYOfd7+0TBK5df2yC65wFn1ZrQ0X7sXZRdmDsfmYRyP5jrc6H/pXclePRV1TeiuOzg3ls3qrngk24K56siqv7K/OEU3jsG4e9z03fd887uaewWV11msvuCyqhaagwgK9oMtiagnsjkoOMxW3S6eMjW7b3otM671y6wcKZ9xMZeGfy2kZKbmJ5m06LcDv5LRYj9PSbk6LTuG0mHrcabExTuuthFhftM96UoT19lzWM4VYn5fHki4eywRjEO6IzmLL83ssghRiEqad4p+Lx2rNk0LrZnc1u6u2u7putrZfpniNu3mjxsvN8l6wThxrxpUUtGP4h2b5BT9z5eR/MlG4ho2MN7YXyZGbDahMXOXm7X2F+pU+f3F9ztWFYrgbzzGc4XOxYC/hIN4kQy3VaNW3dL9Ej7LZ5zP9j1JcJ+bDNDN2HCyIlJNSnyc58kHqPIdkn3tI9rUsen1GEZmkyCGHqATmTJmXIDL2shHZs9mlZ00ivtIS
+2026-12-05T02:25:34.3952967Z 2ByefSHZxDezBPZl79iY18A+800bkjLt4r2oEEpSrF7We6ElQ9CUEoRjop7PedHPegUMfeY+C13vs/BL+iz0layAzZsMv74lsM/IYXXe2nPJYUlBCCgyQy/ssKQQSBMMcR77XBzWiy6Azd7qM/VW181WKUd7mzdpu0asfynBkZTcnCNiC+dJPq9/zetfk6x/va4Bewn/8Cbp6cutf6FXWP96vpOYz7H8dXaSrXv8TDXOuCUHa0J+AJfnRfHt3dH70/c//fTfN+Z0m9ew2PAMf59LKPvOSyN/621O261XwH3n5WL0cozvPGOKbgpT5BXGxgON9azB8KJPcP2NURYvz4ZDu0vvhySAJvzj0Q/udmD7vDjz9snR809Hc5z/+OD54S7OzPz/zsuNvGk7+JC9847xLkrh/29Pfhpm9lFh5IdbkC58goef9kV6fVkfzAPXYU+Yglzy44V06PhfcfUxOdrJjfMXHhp5W1ZRuR0/NnmR5JiAtVo1nGR1Rm9RdWMF8gfBhtXYkIJXL25PcRit7DHZ8rfi1OAijDfATYxvKA7QJut/gAhXILxtszOFXlbHFtfmbCeoT+7tQOcvIq1PLy7KtYnu2cXFJk6znq+3ZgyNdUpLQKW8tKR9FzUe2zxeWrOzhvU37XUm6K+9B3PXEZjhqHEocoCj9RQcKi6qD/xfvqbHmuX6E8GolkZldTqE/jFaGSV9pLkE5jZQC7iKX4RleIM1Asb+G79qhILOT9aXN+TivmjhcjrYcy7/0pfdg/pDVRRAEFnWc5DMOoI9ULsT6PHTalgYhQC2XnNOuEQThpVSmlw4qe1vjtYbzfrw2voAQY5d8IQpDbYBPNe5uBbryNDx9vhSTbg4K7PRUKJcK7JBRQv8A1zUS3crk2YBgqXp05bKdJoLVmBXo0+9L4GrTWyUARm6WHOjL+K7EPX1RnH90V9vBHjx/k4keEZSGhZ7UGVoP4yeL/mSUMEkYoxxzql6kv4AmT0ZcpD1jU8YHRIbY9wIDCpDuCRmVw1m
+2026-12-05T02:25:34.3961113Z 5qDRYnztnKdW/rlgDB58c2AfhkgiqQUlQmqmtBBvWOytaXt5qjUmSD0viylwccZVFTmaU68L4HiX5tVmFj+BKY1Sr/iiO9dzvtIDreYkPT/mPQKOsYfwDS556NLqjkRm2jHTDiUw46YYGWYz7fgCaUc+vlgwsPAz7XirtAMvdSPVwgWWjgD0kiFCsGJUS8kZYTMNGUFDXmkYvjBawinRVzCTb3pm0CXRcNIYmcUW/EF24fGP2cz+ThXC22xtJtiIsGx9sU+Oddry7I5zZtbvxBfRpyA6GEW0hq7sVxNY8W0zRwqzjzehV3pg+lVlljpX2epcZq3JeE1re0OTi2pl2eAW2ttwDc20+k1Hf+f81tdJNB+v1XnGM01VKTDtimmhZ5755fHMYnzNqXb6dfDMG3eaeHPpW3emOhXTvKFL1PqHqSMCjJZUKoG4gAmPieTkGbgmhpaxFkxxBv8Uk1QtRlcNfnLN40GqeTMN13y1gfj82CYZTILxbh2LOQ8205On0hMtwH0pjhUVfKYnXx49KcYXESzQy9KT2Q8+4gc7SRdA5syqBLjQek8TZpOkXdBn6gjrrSnPlnZh4nLapf34J6RdyIRplxYXmDLzwjl1yLx0rnLJvMAtj2VeTKtz5mWmNiOW+LhQ2LgGNnObL3KJD8YXaVO8Yl7im5f45iW+eYlvPNekw0t8dN58NDOTscxEm9O/klEIV+fNR19i1qUYXyH4Z5F1+Rzc4FRpFy07ntDdDyrOlNJUIsU04V94zmXQD2pO5TPnXATCl3Murcc/IedCp8u5tKnApLtdkBIOu13aVzntdgHFfWy3C7T6TXO0ipFaZHv/kN0ltUVq55gl0ZSx6gRPKY7Ggbvyh87RvHJwslWY2nc2Ns6+2QN0+cG9xkso6zvKtmnr2N1hC/3aJ+YAXnG+jZKyQfOFxfyTfcunOfGYZTf5VPAyEJufes0zbd95m3gfHyMPJAQwzFlKkJpnROo1Je7lKL0Ebt+a2VViXHp/gLHwCgF71qt75j4z
+2026-12-05T02:25:34.3969460Z y+uzlfBfc1aylO13XmkIvDAy7xgNPTOkax88pb04O8bQKlDGez8No3Dp/dUHeX+EVsygeHuAk3q3CfzvHnrwyTT6vjhzeZ+kH5ben/cZaJPxDPkJUXOpeSFseWpzF/lZjmSfeIc0ho5tQJsM2MA/ZZG5Diakv97G2V19LLMYgu6xwDMlimHwCiG0g+BFcSoyjewpyQDIQnnM9U9m9pVHVf9mL/urff+qVzo5r7SEYNyMUHdGbrbqg/cf//HnP37nZScA9s+T+aIJEYbnn6cYuna884/29KuXn8pcej/fQUfLk6zwP3fmcdWJVvt+UNtGJYDinGmPMjfPVl7W+fKn/tOUcdgxMPX7bZ9YyeCCwSrLBuS1MoqzqTCkoPtHW2BDmTcoENriNYVhLA+3t861Nu9t3nJ1RQGXah/nZ8Xrup3uLKa+54yZ1D85lLcYyGHb8STzeE4znsOLgS81nHQezs9yerboTqdcQJthtE/PkyZbqco09Jn9ypX9Lndi9tufbJBk/XtmPHrDd9nqMbYaQtkfrxDP+8AQlf32YelZt/g+58fvLTLPctob6wwL5uEdwG+VC2YlOTHkJq1uqnxnRT2AVhew7uMj/ORFfnAHhMa+TBroT7A9heAprU8s6WvJdN5Zj3kCIuJvT75BfgA2EQcG5tL795yKbOJoC30rSEFW0SBgWI2qEcGHfXK/jcLbyPh4Q11uNltb7cKwrZzcFjiBm5n7DynQGc8HSEAgKs9cQExXoI35285R65fibdxpsolz/bPFNNrEphrBv5RCKsMe7+Af7+xYFQzF3uCtU38PjDezg/UdSH53MIUciu+9rb+OAHeY2H7nk3HzYARw2qdRYN6eHnpFmYml9zdTl8NWDnp/7z8ckthU2dgfTiA6mGrbKIPeej9YTYD29vvTdnuzTsIHL03uDYmpFCDLS4NE2wc7tF5sqOv9vh5Fk+d5b5/0nRfXpTyAWN57+SvIPd98NmqXeuYZ8HSjEw1G5P174vlhGOfhT1ls5L0ta/O+
+2026-12-05T02:25:34.3976806Z Hl+gY+lDZ5DyoTDsuFuPaNEuS4Fa9SzqUOHcNOe8L4g6dqe3DBbYGWUKSIH9ES2j+GgMfeFURb8xL6tzABku60XVF7aj/UURdDZtXFkZxDSTJtstaHZtEQsYTScAemmzQL8NOLCGlMhjUsrfl8zB02p9tZTIZy4l+piU8vL6EHgzKa+WEn3zUmrnCjp+rvQoN+bJXim9wiSahEB42oLneWe81E0W3dpYztYsMhbDWBVwokas7xp+Ic+LWYsbfQIbBX4efEr6YL1IGEOEvDcBHBihg2+4DNwQRPHBeo0iFK4q+RgDF+8NTYlMkaNk5+2SPCwG99tAWFj7TrQ7EM35WzOoD6t/RWmyqhLu7Uo/mMkyk1MHyNWAFINZbXbZJ/sycjas4ljWiGsRjZ6kUqOAT/WQapx+Kh1D6SO99cmUKcqMlb+Q+TGFpE5gn731AxCZ6AAfzWhl4LmO8daymD1IxQyOGYtbD3MYW5BV6O2iXZI+vM9v8KwfW3o/gY8ybse4qR2gMS3Eac1GmgF7Jy63bimXbu5ecqeSj1432bJcXA7I64xR3wCf/ZqcjuB8V+sH8Lh1MSWKkSRVXamKdZhSTXmtrLqU1FXhwQL0IX1Y3Zp6gYbe2sLeB2jaN7UG62tgkpj3U/jreGv+tMpiboiBdnW9at5kgbSokIkrhcl/LZqE2Xja7oGRrLdRN3dTsSNTgOzHZH2TQTAQgI7AXASFByUI/Z1/G3nHBIbXpJBMKTEzWw9JZhr0glN2THaggOEptYmcygo0xh9IL8yhdx7Mt/u9NRxlsTJjDXINKB5U6FJpNqyOVBpwSLZx8JBnfA3ANYQHJQCQ1HqVN7KyZckaZbUAMzTTMqyFjEphd4TUuA4oahCBgQ2bD6iIC6r0pmtD6+wddC4Aq1LZwwSYe2yMyoN3G5lnGj7sZ1l0NCw8v62aBDZp6Qd52stGFoZT5q1mPsyfNPoHzEdg+eVAbE62VOG72jak0bawx4X1PWyTotCcSaQB+8xKI1wOa5GD9Ion
+2026-12-05T02:25:34.3985273Z 5yOwKIuTFrOhiEXjqLlYZVySSVWWM2fhYxKac/0BQzTUZlvCmgWKSK01VijyJQ18Sn2sCFtDsBppFPoRFZqrkK4Dv3bCC1NBzdI9iYUIAo4xIozSTRCGWAaMmULJilPkc7om4MPDgPINZzzwNdmgUAm2Dqne1Ctli6BEv9gwrhTBSJOQ+hsSIgDiA0gc8RCjQAYhDfmaUIqDiGIRKuSvQykUwr6EwLqBEnyt0ami3XAdrYXy8SZAGCuACAGC5lhFYrNZbwSCWxGBX4nY+CHdhCriaCMiJNdS8oCLRu8TP7RNEsZDBj8yEvB1FKIoigSGp6LQ1FoNNdIYmx5o6oMMQrTxN+EGayyjYE3FepMH0L9V+cs85o8+QXiYdRPArc6oegkAfEZafFnlga2RkqUnteXuksJfNzn+YvMev0fv/Ti14QX6dp9A5BD5aelvi19W/gFMMESw3/4df/v3/CbgENZArexK6Hv0yzvvBn40osnbMJP1PcPvb0DN0C+/LFo0p+xqFh8t9DIRkEa3+YqP/WEFpGaV9/Ch4TvsM2A2wdS1N2MuivXyVinCgg2ZK8pin7YAoeEO1YN7wp36gS2WmGd6Wmtj/iHOY6nGYl0f6a1b5Oct4t4WrW/oZYhFY9CDfxkjx5CuyMldch9A3NkQGa6MYkt9fi0MJRilQobFN8Y+WWpdfC4yUo0rjMmKAfoquDvtP6xKq1WKZgGEL9+T8PfS4Fc5iNAym49xFhu7VpjXH3/+yVsDh/Lu/XSfrz+kyen2zvs+A2lUFA2MG9yTgfWOjKkEYliFvYfIkE0wtD7wFqAzpUnOr7VBeu4riyemhmUBWVq0dKZwD2D6DePK2s8I7hKIpw1NS5PwFOT47VqtcQ+pdZOm8GZttRsuFx64rZ9m4f7byfiS3Iv8L5N0qNySd/TXrUurH0pkFabuDz1iKRTBi8K4QXDa3/b21AxUGAVbU5rVq2xMLsxCSXP05YT1CvtduXQrBZuPy53w4e4hM67WXPhQ9yqxS7wVOzgc
+2026-12-05T02:25:34.3993021Z wBVb/ltUOS2vC1N/U8ZRi0LpGrKxY22Y9rl0qp+qJcK6GZvfs0FLv6SKK4By9XKI1sPy3toKsYZawm25jy7Nt63/mt9vaEILRsHZq2KyJYGoUszFpWD0TI7LXlqyF1uPttB5y65a0MrlOcB/Si3RKU2gSWXu88yoTTJ7NgSpRqJqvuh5fo0ZbqAUNYOx1t8m8Dr6Z7f11Fmx/PbCnMCjYfTy4tkVocw5fq559Tyq2GXRQsWkilBznZfN/ZDVq+cm9vbKnRQNXtdKqUPclRxqdbU8LA+rO9dF+zDPFm6S5HgAYl3LqBgNk5jcRudPKO+sZ+y2nFqHNPoYJ6esFC74qZOX72PsNJIvJmSNCWIdca1rvZd7Nv+Q1grae1E1JYurvexhH4D13YNnCYdvLadnYg2ZV8Eytmj72M2llufLy6lv1Mq3md74HPopa5mREd01gYyZToHVBityYyRrtNZkNozPzz/97j+//wH6ZAm0XWAYHJz+xxbGyqaOg4LpN+bJJt5aCfZ1LzS5ZmOysno6m8R257LSNoG+R1VWJ08cdBCuTw9DguwodrIHTfXjcPDayhY3r1nl1/TZ5eHLzmx0Pmf6ANgR7J0Xl6Z8ng/xqrcd9A5b6a6Ki3rnxL0fH6v1ph4JbaNbD9ejZ6jvL0VkWna0jtN6RdKM4oCqZBDpmnjj57hIx5VWFTAQ7zbZht9568RP7XJYtIVu5sE0xKwe8ky6w8vzR1mjCLhZq9n7+abUPgzLw/62vvrOVkk3XJqguli4Xc+wryfIl4WYrjZWFUX4N2n+CMKQrO+78wkEVGaJFKIv7iup/fUmWGsIS8MNWesQYjJfB2odYYkgooKf5YaqNQqoiCBq9dck2BBMGgGkkYJJ1pl/daX3j3FkdkAu/gDS+LmI5P9mR6G+8z4Oj3eGLBPV6FqVcFrkdqATq5UUoDFQve20pYD6pV801pZ4LSTEhIw2FGLNkNIoDIUPwXEkJNdUBetA6mi9hmdSX0viR0TytSIRiiAsJyEROmy0
+2026-12-05T02:25:34.3997927Z mXcd2rzLKeitYZ+rOoqsY1ybI7apr1MePhsGZiLBbdzY2tcURDNXXgs+J1Zdmfeq06FQ8z/89P3vfv7zX/59cVnRMK6WPxahn91Z7bfZxhQ0uQum9HSrKstQRWx1Gft7s4obJrf1zISuZbkK5Cb2pkhnV1GJSd6uGksaTDZ/iLb+ITPZKvNAWkbndv2t/ZskgmnSvNVmRPMfYeLAv9bNzV8lavwcxv7tHrhVHKzKldj6q5uygzc5P73JdsmHaHms1icWQErC9sYxszDfIDh52jnf2AZt3pg4KjkdvTpzbKRrJPrNb/8fxPEd5fBCAgA=
+2026-12-05T02:25:34.3999683Z HG_RAIL_ORIGINAL_BASE64_END {"artifact": 15907648205, "bytes": 14831, "git_blob": "03ee120db23efbf3ab466492795fc739a42fd640", "name": "original-result.json.gz", "sha256": "e8a1d2494f7a5442991a2c574655898c905ab18fef804e03ba703a2714c7a07a"}
+2026-12-05T02:25:34.4002041Z HG_RAIL_ORIGINAL_BASE64_BEGIN {"artifact": 15907648205, "job": 145489336418, "name": "original-watchdog-modern-smoke.txt", "original": {"bytes": 17841, "git_blob": "5300a2c6f8f607423f76927d5ded6d16307e8b0d", "sha256": "e621a830da8448a370d06e852e018620a0d10ab03fbadc24696cf2381ed4762b"}, "payload": {"bytes": 17841, "git_blob": "5300a2c6f8f607423f76927d5ded6d16307e8b0d", "sha256": "e621a830da8448a370d06e852e018620a0d10ab03fbadc24696cf2381ed4762b"}, "payload_format": "raw", "run": 47461937434, "schema": 1, "source": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17", "transport_encoding": "base64"}
+2026-12-05T02:25:34.4013366Z RGlzcG9zYWJsZSBjaXR5IGZpeHR1cmUgd2F0Y2hkb2cKZml4dHVyZT1tb2Rlcm4tc21va2UKcmVjb3JkZWRfYXQ9MjAyNi0xMi0wNVQwMTo0NjozMC45MjQ0NjkwMThaCnJlYXNvbj1uYXRpdmUtc2NoZWR1bGUKc3RlcD13YWxrIHRocm91Z2ggdGhlIGFjdHVhbCBuYXRpdmUgb3BlbiBkb29ycyBmb3IgY29hc3RhbF9mZXJyeSBsZWcgMQpzdGVwX3NlcXVlbmNlPTQ3CnN0ZXBfZWxhcHNlZF9tcz0zOAp0b3RhbF9lbGFwc2VkX21zPTcyNjQ5MgpzdGVwX2xpbWl0X21zPTI0MDAwMAp0b3RhbF9saW1pdF9tcz0yNzAwMDAwCnNjb3BlPXBsYXRmb3JtIHRocmVhZCBzdGF0ZXMsIGxvY2sgaWRlbnRpdGllcyBhbmQgSmF2YSBzeW1ib2xzIG9ubHk7IHVua25vd24gdGhyZWFkIG5hbWVzIHJlZGFjdGVkOyBubyBsb2NhbHMsIG9iamVjdHMsIHBhdGhzLCBhcmd1bWVudHMgb3IgZW52aXJvbm1lbnQKbGltaXRzPWNhbmRpZGF0ZXMgNTEyLCB0aHJlYWRzIDY0LCBmcmFtZXMgNDgsIGNoYXJhY3RlcnMgMTMxMDcyCm9ic2VydmVkX3RocmVhZF9jb3VudD0yNgpzZWxlY3RlZF90aHJlYWRfY291bnQ9MjYKCnRocmVhZF9pZD0xIG5hbWU9UmVuZGVyIHRocmVhZCBzdGF0ZT1SVU5OQUJMRSBuYXRpdmU9ZmFsc2Ugc3VzcGVuZGVkPWZhbHNlIGxvY2tfb3duZXJfaWQ9LTEgYmxvY2tlZF9jb3VudD0xNSB3YWl0ZWRfY291bnQ9MzE0NgogIGF0IGpkay5pbnRlcm5hbC5taXNjLlVuc2FmZS51bnBhcms6LTIKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5Mb2NrU3Vw
+2026-12-05T02:25:34.4032546Z cG9ydC51bnBhcms6MTgxCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Qb29sLnNpZ25hbFdvcms6MTcxNwogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LkZvcmtKb2luUG9vbCRXb3JrUXVldWUucHVzaDoxMTU2CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Qb29sLnBvb2xTdWJtaXQ6MjM3MAogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LkZvcmtKb2luUG9vbC5leGVjdXRlOjI4NDcKICBhdCBqYXZhLmxhbmcuVmlydHVhbFRocmVhZC5zdWJtaXRSdW5Db250aW51YXRpb246MjY0CiAgYXQgamF2YS5sYW5nLlZpcnR1YWxUaHJlYWQudW5wYXJrOjc1MAogIGF0IGphdmEubGFuZy5TeXN0ZW0kMi51bnBhcmtWaXJ0dWFsVGhyZWFkOjI2NjEKICBhdCBqZGsuaW50ZXJuYWwubWlzYy5WaXJ0dWFsVGhyZWFkcy51bnBhcms6OTMKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5Mb2NrU3VwcG9ydC51bnBhcms6MTc5CiAgYXQgb3JnLm10ci5yZW5kZXIuV29ya2VyVGhyZWFkLndha2U6MTk3CiAgYXQgb3JnLm10ci5yZW5kZXIuV29ya2VyVGhyZWFkLnNjaGVkdWxlTGlmdHM6MTQ3CiAgYXQgb3JnLm10ci5yZW5kZXIuUmVuZGVyTGlmdHMucmVuZGVyOjIxMQogIGF0IG9yZy5tdHIucmVuZGVyLk1haW5SZW5kZXJlci5yZW5kZXI6MTY1CiAgYXQgb3JnLm10ci5NVFJDbGllbnQkJExhbWJkYS8weDAwMDA3ZDYzNTUyZGRkYzAuYWNjZXB0Oi0xCiAgYXQgb3JnLm10ci5uZW9mb3JnZS5NYWluRXZlbnRCdXNDbGllbnQud29y
+2026-12-05T02:25:34.4052286Z bGRSZW5kZXJpbmc6ODAKICBhdCBqYXZhLmxhbmcuaW52b2tlLkxhbWJkYUZvcm0kRE1ILzB4MDAwMDdkNjM1NDAwMzAwMC5pbnZva2VTdGF0aWM6LTEKICBhdCBqYXZhLmxhbmcuaW52b2tlLkxhbWJkYUZvcm0kTUgvMHgwMDAwN2Q2MzU2NjYzMDAwLmludm9rZTotMQogIGF0IGphdmEubGFuZy5pbnZva2UuTGFtYmRhRm9ybSRNSC8weDAwMDA3ZDYzNTQzNTA0MDAuaW52b2tlRXhhY3RfTVQ6LTEKICBhdCBuZXQubmVvZm9yZ2VkLmJ1cy5FdmVudExpc3RlbmVyRmFjdG9yeSR3b3JsZFJlbmRlcmluZy8weDAwMDA3ZDYzNTUzYjM0MDAuaW52b2tlOi0xCiAgYXQgbmV0Lm5lb2ZvcmdlZC5idXMuRXZlbnRCdXMucG9zdDozNjAKICBhdCBuZXQubmVvZm9yZ2VkLmJ1cy5FdmVudEJ1cy5wb3N0OjMyOAogIGF0IG5ldC5uZW9mb3JnZWQubmVvZm9yZ2UuY2xpZW50LkNsaWVudEhvb2tzLmRpc3BhdGNoUmVuZGVyU3RhZ2U6MjkyCiAgYXQgbmV0Lm1pbmVjcmFmdC5jbGllbnQucmVuZGVyZXIuTGV2ZWxSZW5kZXJlci5yZW5kZXJMZXZlbDoxMDQ1CiAgYXQgbmV0Lm1pbmVjcmFmdC5jbGllbnQucmVuZGVyZXIuR2FtZVJlbmRlcmVyLnJlbmRlckxldmVsOjEyNzEKICBhdCBuZXQubWluZWNyYWZ0LmNsaWVudC5yZW5kZXJlci5HYW1lUmVuZGVyZXIucmVuZGVyOjEwMjQKICBhdCBuZXQubWluZWNyYWZ0LmNsaWVudC5NaW5lY3JhZnQucnVuVGljazoxMTk1CiAgYXQgbmV0Lm1pbmVjcmFmdC5jbGllbnQuTWluZWNyYWZ0LnJ1bjo4MDcKICBhdCBuZXQubWluZWNyYWZ0
+2026-12-05T02:25:34.4072354Z LmNsaWVudC5tYWluLk1haW4ubWFpbjoyMzAKICBhdCBqYXZhLmxhbmcuaW52b2tlLkxhbWJkYUZvcm0kRE1ILzB4MDAwMDdkNjM1NDAwMzAwMC5pbnZva2VTdGF0aWM6LTEKICBhdCBqYXZhLmxhbmcuaW52b2tlLkxhbWJkYUZvcm0kTUgvMHgwMDAwN2Q2MzU0MDA0MDAwLmludm9rZTotMQogIGF0IGphdmEubGFuZy5pbnZva2UuSW52b2tlcnMkSG9sZGVyLmludm9rZUV4YWN0X01UOi0xCiAgYXQgamRrLmludGVybmFsLnJlZmxlY3QuRGlyZWN0TWV0aG9kSGFuZGxlQWNjZXNzb3IuaW52b2tlSW1wbDoxNTQKICBhdCBqZGsuaW50ZXJuYWwucmVmbGVjdC5EaXJlY3RNZXRob2RIYW5kbGVBY2Nlc3Nvci5pbnZva2U6MTAzCiAgYXQgamF2YS5sYW5nLnJlZmxlY3QuTWV0aG9kLmludm9rZTo1ODAKICBhdCBuZXQubmVvZm9yZ2VkLmZtbC5sb2FkaW5nLnRhcmdldHMuQ29tbW9uTGF1bmNoSGFuZGxlci5ydW5UYXJnZXQ6MTM2CiAgYXQgbmV0Lm5lb2ZvcmdlZC5mbWwubG9hZGluZy50YXJnZXRzLkNvbW1vbkxhdW5jaEhhbmRsZXIuY2xpZW50U2VydmljZToxMjQKICBhdCBuZXQubmVvZm9yZ2VkLmZtbC5sb2FkaW5nLnRhcmdldHMuTmVvRm9yZ2VDbGllbnREZXZMYXVuY2hIYW5kbGVyLnJ1blNlcnZpY2U6MjMKICBhdCBuZXQubmVvZm9yZ2VkLmZtbC5sb2FkaW5nLnRhcmdldHMuQ29tbW9uTGF1bmNoSGFuZGxlci5sYW1iZGEkbGF1bmNoU2VydmljZSQ0OjExOAogIGF0IG5ldC5uZW9mb3JnZWQuZm1sLmxvYWRpbmcudGFyZ2V0cy5Db21tb25MYXVuY2hIYW5k
+2026-12-05T02:25:34.4091940Z bGVyJCRMYW1iZGEvMHgwMDAwN2Q2MzU0MzdmYjA4LnJ1bjotMQogIGF0IGNwdy5tb2RzLm1vZGxhdW5jaGVyLkxhdW5jaFNlcnZpY2VIYW5kbGVyRGVjb3JhdG9yLmxhdW5jaDozMAogIGF0IGNwdy5tb2RzLm1vZGxhdW5jaGVyLkxhdW5jaFNlcnZpY2VIYW5kbGVyLmxhdW5jaDo1MwogIGF0IGNwdy5tb2RzLm1vZGxhdW5jaGVyLkxhdW5jaFNlcnZpY2VIYW5kbGVyLmxhdW5jaDo3MQogIGF0IGNwdy5tb2RzLm1vZGxhdW5jaGVyLkxhdW5jaGVyLnJ1bjoxMDMKICBhdCBjcHcubW9kcy5tb2RsYXVuY2hlci5MYXVuY2hlci5tYWluOjc0CiAgYXQgY3B3Lm1vZHMubW9kbGF1bmNoZXIuQm9vdHN0cmFwTGF1bmNoQ29uc3VtZXIuYWNjZXB0OjI2CiAgYXQgY3B3Lm1vZHMubW9kbGF1bmNoZXIuQm9vdHN0cmFwTGF1bmNoQ29uc3VtZXIuYWNjZXB0OjIzCgp0aHJlYWRfaWQ9MjcwMCBuYW1lPVNlcnZlciB0aHJlYWQgc3RhdGU9UlVOTkFCTEUgbmF0aXZlPWZhbHNlIHN1c3BlbmRlZD1mYWxzZSBsb2NrX293bmVyX2lkPS0xIGJsb2NrZWRfY291bnQ9NCB3YWl0ZWRfY291bnQ9MTAyMDAwMQogIGF0IGphdmEubGFuZy5UaHJlYWQueWllbGQwOi0yCiAgYXQgamF2YS5sYW5nLlRocmVhZC55aWVsZDo0NDUKICBhdCBuZXQubWluZWNyYWZ0LnV0aWwudGhyZWFkLkJsb2NrYWJsZUV2ZW50TG9vcC53YWl0Rm9yVGFza3M6MTQyCiAgYXQgbmV0Lm1pbmVjcmFmdC5zZXJ2ZXIuTWluZWNyYWZ0U2VydmVyLndhaXRGb3JUYXNrczo4MzMKICBhdCBuZXQubWluZWNyYWZ0LnV0
+2026-12-05T02:25:34.4111785Z aWwudGhyZWFkLkJsb2NrYWJsZUV2ZW50TG9vcC5tYW5hZ2VkQmxvY2s6MTMzCiAgYXQgbmV0Lm1pbmVjcmFmdC5zZXJ2ZXIuTWluZWNyYWZ0U2VydmVyLm1hbmFnZWRCbG9jazo4MjEKICBhdCBuZXQubWluZWNyYWZ0LnNlcnZlci5NaW5lY3JhZnRTZXJ2ZXIud2FpdFVudGlsTmV4dFRpY2s6ODI2CiAgYXQgbmV0Lm1pbmVjcmFmdC5zZXJ2ZXIuTWluZWNyYWZ0U2VydmVyLnJ1blNlcnZlcjo3MTIKICBhdCBuZXQubWluZWNyYWZ0LnNlcnZlci5NaW5lY3JhZnRTZXJ2ZXIubGFtYmRhJHNwaW4kMjoyNjcKICBhdCBuZXQubWluZWNyYWZ0LnNlcnZlci5NaW5lY3JhZnRTZXJ2ZXIkJExhbWJkYS8weDAwMDA3ZDYzNTYxYTZkZjgucnVuOi0xCiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW5XaXRoOjE1OTYKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bjoxNTgzCgp0aHJlYWRfaWQ9NTUgbmFtZT1Xb3JrZXItTWFpbi0yIHN0YXRlPVdBSVRJTkcgbmF0aXZlPWZhbHNlIHN1c3BlbmRlZD1mYWxzZSBsb2NrX293bmVyX2lkPS0xIGJsb2NrZWRfY291bnQ9MTEgd2FpdGVkX2NvdW50PTc0ODIwCiAgd2FpdGluZ19vbj1qYXZhLnV0aWwuY29uY3VycmVudC5Gb3JrSm9pblBvb2xAMTYzZWJiMmQKICBhdCBqZGsuaW50ZXJuYWwubWlzYy5VbnNhZmUucGFyazotMgogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LmxvY2tzLkxvY2tTdXBwb3J0LnBhcms6MzcxCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Qb29sLmF3YWl0V29yazoxODkzCiAgYXQgamF2YS51
+2026-12-05T02:25:34.4131022Z dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Qb29sLnJ1bldvcmtlcjoxODA5CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Xb3JrZXJUaHJlYWQucnVuOjE4OAoKdGhyZWFkX2lkPTU2IG5hbWU9V29ya2VyLU1haW4tMyBzdGF0ZT1USU1FRF9XQUlUSU5HIG5hdGl2ZT1mYWxzZSBzdXNwZW5kZWQ9ZmFsc2UgbG9ja19vd25lcl9pZD0tMSBibG9ja2VkX2NvdW50PTE0IHdhaXRlZF9jb3VudD02OTYyMQogIHdhaXRpbmdfb249amF2YS51dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Qb29sQDE2M2ViYjJkCiAgYXQgamRrLmludGVybmFsLm1pc2MuVW5zYWZlLnBhcms6LTIKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5Mb2NrU3VwcG9ydC5wYXJrVW50aWw6NDQ5CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Qb29sLmF3YWl0V29yazoxODkxCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Qb29sLnJ1bldvcmtlcjoxODA5CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Xb3JrZXJUaHJlYWQucnVuOjE4OAoKdGhyZWFkX2lkPTI3MTUgbmFtZT08cmVkYWN0ZWQ+IHN0YXRlPVRJTUVEX1dBSVRJTkcgbmF0aXZlPWZhbHNlIHN1c3BlbmRlZD1mYWxzZSBsb2NrX293bmVyX2lkPS0xIGJsb2NrZWRfY291bnQ9MCB3YWl0ZWRfY291bnQ9NjAwOTUKICB3YWl0aW5nX29uPWphdmEudXRpbC5jb25jdXJyZW50LkZvcmtKb2luUG9vbEAxNmFjMzdiZAogIGF0IGpkay5pbnRlcm5hbC5taXNjLlVuc2FmZS5w
+2026-12-05T02:25:34.4149387Z YXJrOi0yCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQubG9ja3MuTG9ja1N1cHBvcnQucGFya1VudGlsOjQ0OQogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LkZvcmtKb2luUG9vbC5hd2FpdFdvcms6MTg5MQogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LkZvcmtKb2luUG9vbC5ydW5Xb3JrZXI6MTgwOQogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LkZvcmtKb2luV29ya2VyVGhyZWFkLnJ1bjoxODgKCnRocmVhZF9pZD0yNzE5IG5hbWU9SU8tV29ya2VyLTEwIHN0YXRlPVRJTUVEX1dBSVRJTkcgbmF0aXZlPWZhbHNlIHN1c3BlbmRlZD1mYWxzZSBsb2NrX293bmVyX2lkPS0xIGJsb2NrZWRfY291bnQ9MCB3YWl0ZWRfY291bnQ9MjM5NzQKICB3YWl0aW5nX29uPWphdmEudXRpbC5jb25jdXJyZW50LlN5bmNocm9ub3VzUXVldWUkVHJhbnNmZXJlckA5MzdmYjhiCiAgYXQgamRrLmludGVybmFsLm1pc2MuVW5zYWZlLnBhcms6LTIKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5Mb2NrU3VwcG9ydC5wYXJrTmFub3M6NDEwCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuTGlua2VkVHJhbnNmZXJRdWV1ZSREdWFsTm9kZS5hd2FpdDo0NTIKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5TeW5jaHJvbm91c1F1ZXVlJFRyYW5zZmVyZXIueGZlckxpZm86MTk0CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuU3luY2hyb25vdXNRdWV1ZS54ZmVyOjIzNQogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LlN5bmNocm9ub3VzUXVldWUucG9sbDozMzgKICBh
+2026-12-05T02:25:34.4167992Z dCBqYXZhLnV0aWwuY29uY3VycmVudC5UaHJlYWRQb29sRXhlY3V0b3IuZ2V0VGFzazoxMDY5CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuVGhyZWFkUG9vbEV4ZWN1dG9yLnJ1bldvcmtlcjoxMTMwCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuVGhyZWFkUG9vbEV4ZWN1dG9yJFdvcmtlci5ydW46NjQyCiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW5XaXRoOjE1OTYKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bjoxNTgzCgp0aHJlYWRfaWQ9MjcyOSBuYW1lPUlPLVdvcmtlci0xNyBzdGF0ZT1USU1FRF9XQUlUSU5HIG5hdGl2ZT1mYWxzZSBzdXNwZW5kZWQ9ZmFsc2UgbG9ja19vd25lcl9pZD0tMSBibG9ja2VkX2NvdW50PTAgd2FpdGVkX2NvdW50PTc0NTYKICB3YWl0aW5nX29uPWphdmEudXRpbC5jb25jdXJyZW50LlN5bmNocm9ub3VzUXVldWUkVHJhbnNmZXJlckA5MzdmYjhiCiAgYXQgamRrLmludGVybmFsLm1pc2MuVW5zYWZlLnBhcms6LTIKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5Mb2NrU3VwcG9ydC5wYXJrTmFub3M6NDEwCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuTGlua2VkVHJhbnNmZXJRdWV1ZSREdWFsTm9kZS5hd2FpdDo0NTIKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5TeW5jaHJvbm91c1F1ZXVlJFRyYW5zZmVyZXIueGZlckxpZm86MTk0CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuU3luY2hyb25vdXNRdWV1ZS54ZmVyOjIzNQogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LlN5bmNocm9ub3VzUXVldWUu
+2026-12-05T02:25:34.4187205Z cG9sbDozMzgKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5UaHJlYWRQb29sRXhlY3V0b3IuZ2V0VGFzazoxMDY5CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuVGhyZWFkUG9vbEV4ZWN1dG9yLnJ1bldvcmtlcjoxMTMwCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuVGhyZWFkUG9vbEV4ZWN1dG9yJFdvcmtlci5ydW46NjQyCiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW5XaXRoOjE1OTYKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bjoxNTgzCgp0aHJlYWRfaWQ9OSBuYW1lPTxyZWRhY3RlZD4gc3RhdGU9UlVOTkFCTEUgbmF0aXZlPWZhbHNlIHN1c3BlbmRlZD1mYWxzZSBsb2NrX293bmVyX2lkPS0xIGJsb2NrZWRfY291bnQ9MiB3YWl0ZWRfY291bnQ9MAogIGF0IGphdmEubGFuZy5yZWYuUmVmZXJlbmNlLndhaXRGb3JSZWZlcmVuY2VQZW5kaW5nTGlzdDotMgogIGF0IGphdmEubGFuZy5yZWYuUmVmZXJlbmNlLnByb2Nlc3NQZW5kaW5nUmVmZXJlbmNlczoyNDYKICBhdCBqYXZhLmxhbmcucmVmLlJlZmVyZW5jZSRSZWZlcmVuY2VIYW5kbGVyLnJ1bjoyMDgKCnRocmVhZF9pZD0xMCBuYW1lPTxyZWRhY3RlZD4gc3RhdGU9V0FJVElORyBuYXRpdmU9ZmFsc2Ugc3VzcGVuZGVkPWZhbHNlIGxvY2tfb3duZXJfaWQ9LTEgYmxvY2tlZF9jb3VudD03MSB3YWl0ZWRfY291bnQ9NzIKICB3YWl0aW5nX29uPWphdmEubGFuZy5yZWYuTmF0aXZlUmVmZXJlbmNlUXVldWUkTG9ja0AxMGY0NmRmOAogIGF0IGphdmEubGFuZy5PYmplY3Qud2FpdDA6LTIKICBhdCBq
+2026-12-05T02:25:34.4207217Z YXZhLmxhbmcuT2JqZWN0LndhaXQ6MzY2CiAgYXQgamF2YS5sYW5nLk9iamVjdC53YWl0OjMzOQogIGF0IGphdmEubGFuZy5yZWYuTmF0aXZlUmVmZXJlbmNlUXVldWUuYXdhaXQ6NDgKICBhdCBqYXZhLmxhbmcucmVmLlJlZmVyZW5jZVF1ZXVlLnJlbW92ZTA6MTU4CiAgYXQgamF2YS5sYW5nLnJlZi5OYXRpdmVSZWZlcmVuY2VRdWV1ZS5yZW1vdmU6ODkKICBhdCBqYXZhLmxhbmcucmVmLkZpbmFsaXplciRGaW5hbGl6ZXJUaHJlYWQucnVuOjE3MwoKdGhyZWFkX2lkPTExIG5hbWU9PHJlZGFjdGVkPiBzdGF0ZT1SVU5OQUJMRSBuYXRpdmU9ZmFsc2Ugc3VzcGVuZGVkPWZhbHNlIGxvY2tfb3duZXJfaWQ9LTEgYmxvY2tlZF9jb3VudD0wIHdhaXRlZF9jb3VudD0wCgp0aHJlYWRfaWQ9MTcgbmFtZT08cmVkYWN0ZWQ+IHN0YXRlPVRJTUVEX1dBSVRJTkcgbmF0aXZlPWZhbHNlIHN1c3BlbmRlZD1mYWxzZSBsb2NrX293bmVyX2lkPS0xIGJsb2NrZWRfY291bnQ9MCB3YWl0ZWRfY291bnQ9MTUKICB3YWl0aW5nX29uPWphdmEudXRpbC5jb25jdXJyZW50LmxvY2tzLkFic3RyYWN0UXVldWVkU3luY2hyb25pemVyJENvbmRpdGlvbk9iamVjdEA0YjgxMDMzOAogIGF0IGpkay5pbnRlcm5hbC5taXNjLlVuc2FmZS5wYXJrOi0yCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQubG9ja3MuTG9ja1N1cHBvcnQucGFya05hbm9zOjI2OQogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LmxvY2tzLkFic3RyYWN0UXVldWVkU3luY2hyb25pemVyJENvbmRpdGlvbk9iamVjdC5h
+2026-12-05T02:25:34.4226636Z d2FpdDoxODg2CiAgYXQgamF2YS5sYW5nLnJlZi5SZWZlcmVuY2VRdWV1ZS5hd2FpdDo3MQogIGF0IGphdmEubGFuZy5yZWYuUmVmZXJlbmNlUXVldWUucmVtb3ZlMDoxNDMKICBhdCBqYXZhLmxhbmcucmVmLlJlZmVyZW5jZVF1ZXVlLnJlbW92ZToyMTgKICBhdCBqZGsuaW50ZXJuYWwucmVmLkNsZWFuZXJJbXBsLnJ1bjoxNDAKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bldpdGg6MTU5NgogIGF0IGphdmEubGFuZy5UaHJlYWQucnVuOjE1ODMKICBhdCBqZGsuaW50ZXJuYWwubWlzYy5Jbm5vY3VvdXNUaHJlYWQucnVuOjE4NgoKdGhyZWFkX2lkPTE4IG5hbWU9PHJlZGFjdGVkPiBzdGF0ZT1SVU5OQUJMRSBuYXRpdmU9ZmFsc2Ugc3VzcGVuZGVkPWZhbHNlIGxvY2tfb3duZXJfaWQ9LTEgYmxvY2tlZF9jb3VudD0wIHdhaXRlZF9jb3VudD0wCgp0aHJlYWRfaWQ9MzMgbmFtZT08cmVkYWN0ZWQ+IHN0YXRlPVRJTUVEX1dBSVRJTkcgbmF0aXZlPWZhbHNlIHN1c3BlbmRlZD1mYWxzZSBsb2NrX293bmVyX2lkPS0xIGJsb2NrZWRfY291bnQ9MCB3YWl0ZWRfY291bnQ9MjcKICB3YWl0aW5nX29uPWphdmEudXRpbC5jb25jdXJyZW50LmxvY2tzLkFic3RyYWN0UXVldWVkU3luY2hyb25pemVyJENvbmRpdGlvbk9iamVjdEAxMTFkNmQ0ZgogIGF0IGpkay5pbnRlcm5hbC5taXNjLlVuc2FmZS5wYXJrOi0yCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQubG9ja3MuTG9ja1N1cHBvcnQucGFya05hbm9zOjI2OQogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LmxvY2tz
+2026-12-05T02:25:34.4246028Z LkFic3RyYWN0UXVldWVkU3luY2hyb25pemVyJENvbmRpdGlvbk9iamVjdC5hd2FpdDoxODg2CiAgYXQgamF2YS5sYW5nLnJlZi5SZWZlcmVuY2VRdWV1ZS5hd2FpdDo3MQogIGF0IGphdmEubGFuZy5yZWYuUmVmZXJlbmNlUXVldWUucmVtb3ZlMDoxNDMKICBhdCBqYXZhLmxhbmcucmVmLlJlZmVyZW5jZVF1ZXVlLnJlbW92ZToyMTgKICBhdCBjb20uc3VuLmpuYS5pbnRlcm5hbC5DbGVhbmVyJENsZWFuZXJUaHJlYWQucnVuOjE1NAoKdGhyZWFkX2lkPTM1IG5hbWU9PHJlZGFjdGVkPiBzdGF0ZT1USU1FRF9XQUlUSU5HIG5hdGl2ZT1mYWxzZSBzdXNwZW5kZWQ9ZmFsc2UgbG9ja19vd25lcl9pZD0tMSBibG9ja2VkX2NvdW50PTAgd2FpdGVkX2NvdW50PTEKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnNsZWVwMDotMgogIGF0IGphdmEubGFuZy5UaHJlYWQuc2xlZXA6NTA5CiAgYXQgbmV0Lm1pbmVjcmFmdC5VdGlsJDcucnVuOjc1OQoKdGhyZWFkX2lkPTM3IG5hbWU9PHJlZGFjdGVkPiBzdGF0ZT1USU1FRF9XQUlUSU5HIG5hdGl2ZT1mYWxzZSBzdXNwZW5kZWQ9ZmFsc2UgbG9ja19vd25lcl9pZD0tMSBibG9ja2VkX2NvdW50PTI0IHdhaXRlZF9jb3VudD0xCiAgd2FpdGluZ19vbj1qYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5BYnN0cmFjdFF1ZXVlZFN5bmNocm9uaXplciRDb25kaXRpb25PYmplY3RAMWNjMGFmM2EKICBhdCBqZGsuaW50ZXJuYWwubWlzYy5VbnNhZmUucGFyazotMgogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LmxvY2tzLkxvY2tTdXBw
+2026-12-05T02:25:34.4264720Z b3J0LnBhcmtOYW5vczoyNjkKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5BYnN0cmFjdFF1ZXVlZFN5bmNocm9uaXplciRDb25kaXRpb25PYmplY3QuYXdhaXROYW5vczoxNzk3CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuU2NoZWR1bGVkVGhyZWFkUG9vbEV4ZWN1dG9yJERlbGF5ZWRXb3JrUXVldWUudGFrZToxMTgyCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuU2NoZWR1bGVkVGhyZWFkUG9vbEV4ZWN1dG9yJERlbGF5ZWRXb3JrUXVldWUudGFrZTo4OTkKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5UaHJlYWRQb29sRXhlY3V0b3IuZ2V0VGFzazoxMDcwCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuVGhyZWFkUG9vbEV4ZWN1dG9yLnJ1bldvcmtlcjoxMTMwCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuVGhyZWFkUG9vbEV4ZWN1dG9yJFdvcmtlci5ydW46NjQyCiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW5XaXRoOjE1OTYKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bjoxNTgzCgp0aHJlYWRfaWQ9NDggbmFtZT08cmVkYWN0ZWQ+IHN0YXRlPVJVTk5BQkxFIG5hdGl2ZT1mYWxzZSBzdXNwZW5kZWQ9ZmFsc2UgbG9ja19vd25lcl9pZD0tMSBibG9ja2VkX2NvdW50PTAgd2FpdGVkX2NvdW50PTcyMTMKICBhdCBzdW4ubWFuYWdlbWVudC5UaHJlYWRJbXBsLmR1bXBUaHJlYWRzMDotMgogIGF0IHN1bi5tYW5hZ2VtZW50LlRocmVhZEltcGwuZ2V0VGhyZWFkSW5mbzo1MDAKICBhdCBjb20uaHVudGVyc2FuZGdhdGVzLnRlc3QuY2xp
+2026-12-05T02:25:34.4283438Z ZW50LkNpdHlGaXh0dXJlV2F0Y2hkb2cudGhyZWFkRHVtcDoxODQKICBhdCBjb20uaHVudGVyc2FuZGdhdGVzLnRlc3QuY2xpZW50LkNpdHlGaXh0dXJlV2F0Y2hkb2cudGltZWRPdXQ6MTQyCiAgYXQgY29tLmh1bnRlcnNhbmRnYXRlcy50ZXN0LmNsaWVudC5DaXR5Rml4dHVyZVdhdGNoZG9nLm1vbml0b3I6OTgKICBhdCBjb20uaHVudGVyc2FuZGdhdGVzLnRlc3QuY2xpZW50LkNpdHlGaXh0dXJlV2F0Y2hkb2ckJExhbWJkYS8weDAwMDA3ZDYzNTU3ZjI3OTgucnVuOi0xCiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW5XaXRoOjE1OTYKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bjoxNTgzCgp0aHJlYWRfaWQ9NDkgbmFtZT08cmVkYWN0ZWQ+IHN0YXRlPVdBSVRJTkcgbmF0aXZlPWZhbHNlIHN1c3BlbmRlZD1mYWxzZSBsb2NrX293bmVyX2lkPS0xIGJsb2NrZWRfY291bnQ9MCB3YWl0ZWRfY291bnQ9MwogIHdhaXRpbmdfb249amF2YS51dGlsLmNvbmN1cnJlbnQubG9ja3MuQWJzdHJhY3RRdWV1ZWRTeW5jaHJvbml6ZXIkQ29uZGl0aW9uT2JqZWN0QDJmZTg4YWY3CiAgYXQgamRrLmludGVybmFsLm1pc2MuVW5zYWZlLnBhcms6LTIKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5Mb2NrU3VwcG9ydC5wYXJrOjM3MQogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LmxvY2tzLkFic3RyYWN0UXVldWVkU3luY2hyb25pemVyJENvbmRpdGlvbk5vZGUuYmxvY2s6NTE5CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuRm9ya0pvaW5Qb29sLnVubWFuYWdl
+2026-12-05T02:25:34.4302004Z ZEJsb2NrOjM3ODAKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5Gb3JrSm9pblBvb2wubWFuYWdlZEJsb2NrOjM3MjUKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5BYnN0cmFjdFF1ZXVlZFN5bmNocm9uaXplciRDb25kaXRpb25PYmplY3QuYXdhaXQ6MTc0NgogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LkxpbmtlZEJsb2NraW5nUXVldWUudGFrZTo0MzUKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5UaHJlYWRQb29sRXhlY3V0b3IuZ2V0VGFzazoxMDcwCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuVGhyZWFkUG9vbEV4ZWN1dG9yLnJ1bldvcmtlcjoxMTMwCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuVGhyZWFkUG9vbEV4ZWN1dG9yJFdvcmtlci5ydW46NjQyCiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW5XaXRoOjE1OTYKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bjoxNTgzCgp0aHJlYWRfaWQ9NTAgbmFtZT08cmVkYWN0ZWQ+IHN0YXRlPVJVTk5BQkxFIG5hdGl2ZT10cnVlIHN1c3BlbmRlZD1mYWxzZSBsb2NrX293bmVyX2lkPS0xIGJsb2NrZWRfY291bnQ9MCB3YWl0ZWRfY291bnQ9MAogIGF0IHN1bi5uaW8uZnMuTGludXhXYXRjaFNlcnZpY2UucG9sbDotMgogIGF0IHN1bi5uaW8uZnMuTGludXhXYXRjaFNlcnZpY2UkUG9sbGVyLnJ1bjozMDcKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bldpdGg6MTU5NgogIGF0IGphdmEubGFuZy5UaHJlYWQucnVuOjE1ODMKCnRocmVhZF9pZD01MSBuYW1lPTxyZWRhY3RlZD4gc3RhdGU9
+2026-12-05T02:25:34.4320635Z VElNRURfV0FJVElORyBuYXRpdmU9ZmFsc2Ugc3VzcGVuZGVkPWZhbHNlIGxvY2tfb3duZXJfaWQ9LTEgYmxvY2tlZF9jb3VudD02IHdhaXRlZF9jb3VudD0zNjM1CiAgd2FpdGluZ19vbj1qYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5BYnN0cmFjdFF1ZXVlZFN5bmNocm9uaXplciRDb25kaXRpb25PYmplY3RANmMzM2Q0ZjEKICBhdCBqZGsuaW50ZXJuYWwubWlzYy5VbnNhZmUucGFyazotMgogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LmxvY2tzLkxvY2tTdXBwb3J0LnBhcmtOYW5vczoyNjkKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5BYnN0cmFjdFF1ZXVlZFN5bmNocm9uaXplciRDb25kaXRpb25PYmplY3QuYXdhaXROYW5vczoxNzk3CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuTGlua2VkQmxvY2tpbmdEZXF1ZS5wb2xsRmlyc3Q6NTE1CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuTGlua2VkQmxvY2tpbmdEZXF1ZS5wb2xsOjY3NwogIGF0IHN1bi5uaW8uZnMuQWJzdHJhY3RXYXRjaFNlcnZpY2UucG9sbDoxMDgKICBhdCBjb20uZWxlY3Ryb253aWxsLm5pZ2h0Y29uZmlnLmNvcmUuZmlsZS5GaWxlV2F0Y2hlciRGc1dhdGNoZXIucnVuOjUzMQogIGF0IGphdmEubGFuZy5UaHJlYWQucnVuV2l0aDoxNTk2CiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW46MTU4MwoKdGhyZWFkX2lkPTUyIG5hbWU9PHJlZGFjdGVkPiBzdGF0ZT1SVU5OQUJMRSBuYXRpdmU9dHJ1ZSBzdXNwZW5kZWQ9ZmFsc2UgbG9ja19vd25lcl9pZD0tMSBibG9j
+2026-12-05T02:25:34.4340268Z a2VkX2NvdW50PTAgd2FpdGVkX2NvdW50PTAKICBhdCBzdW4ubmlvLmNoLkVQb2xsLndhaXQ6LTIKICBhdCBzdW4ubmlvLmNoLkVQb2xsU2VsZWN0b3JJbXBsLmRvU2VsZWN0OjEyMQogIGF0IHN1bi5uaW8uY2guU2VsZWN0b3JJbXBsLmxvY2tBbmREb1NlbGVjdDoxMzAKICBhdCBzdW4ubmlvLmNoLlNlbGVjdG9ySW1wbC5zZWxlY3Q6MTQyCiAgYXQgamRrLmludGVybmFsLm5ldC5odHRwLkh0dHBDbGllbnRJbXBsJFNlbGVjdG9yTWFuYWdlci5ydW46MTM3NgogIG1vbml0b3I9c3VuLm5pby5jaC5VdGlsJDJANjBiODBkYjUgZGVwdGg9MgogIG1vbml0b3I9c3VuLm5pby5jaC5FUG9sbFNlbGVjdG9ySW1wbEBmOTZhNjYzIGRlcHRoPTIKCnRocmVhZF9pZD0yNzA3IG5hbWU9PHJlZGFjdGVkPiBzdGF0ZT1SVU5OQUJMRSBuYXRpdmU9dHJ1ZSBzdXNwZW5kZWQ9ZmFsc2UgbG9ja19vd25lcl9pZD0tMSBibG9ja2VkX2NvdW50PTAgd2FpdGVkX2NvdW50PTAKICBhdCBzdW4ubmlvLmNoLkVQb2xsLndhaXQ6LTIKICBhdCBzdW4ubmlvLmNoLkVQb2xsU2VsZWN0b3JJbXBsLmRvU2VsZWN0OjEyMQogIGF0IHN1bi5uaW8uY2guU2VsZWN0b3JJbXBsLmxvY2tBbmREb1NlbGVjdDoxMzAKICBhdCBzdW4ubmlvLmNoLlNlbGVjdG9ySW1wbC5zZWxlY3Q6MTQ3CiAgYXQgaW8ubmV0dHkuY2hhbm5lbC5uaW8uU2VsZWN0ZWRTZWxlY3Rpb25LZXlTZXRTZWxlY3Rvci5zZWxlY3Q6NjgKICBhdCBpby5uZXR0eS5jaGFubmVsLm5pby5OaW9FdmVudExvb3Auc2VsZWN0Ojg3OQog
+2026-12-05T02:25:34.4359715Z IGF0IGlvLm5ldHR5LmNoYW5uZWwubmlvLk5pb0V2ZW50TG9vcC5ydW46NTI2CiAgYXQgaW8ubmV0dHkudXRpbC5jb25jdXJyZW50LlNpbmdsZVRocmVhZEV2ZW50RXhlY3V0b3IkNC5ydW46OTk3CiAgYXQgaW8ubmV0dHkudXRpbC5pbnRlcm5hbC5UaHJlYWRFeGVjdXRvck1hcCQyLnJ1bjo3NAogIGF0IGphdmEubGFuZy5UaHJlYWQucnVuV2l0aDoxNTk2CiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW46MTU4MwogIG1vbml0b3I9aW8ubmV0dHkuY2hhbm5lbC5uaW8uU2VsZWN0ZWRTZWxlY3Rpb25LZXlTZXRANWQ3MGYxYzUgZGVwdGg9MgogIG1vbml0b3I9c3VuLm5pby5jaC5FUG9sbFNlbGVjdG9ySW1wbEA1MzJlZWYyNCBkZXB0aD0yCgp0aHJlYWRfaWQ9MjcwOCBuYW1lPTxyZWRhY3RlZD4gc3RhdGU9V0FJVElORyBuYXRpdmU9ZmFsc2Ugc3VzcGVuZGVkPWZhbHNlIGxvY2tfb3duZXJfaWQ9LTEgYmxvY2tlZF9jb3VudD0wIHdhaXRlZF9jb3VudD0zMzAzOAogIHdhaXRpbmdfb249amF2YS51dGlsLmNvbmN1cnJlbnQubG9ja3MuQWJzdHJhY3RRdWV1ZWRTeW5jaHJvbml6ZXIkQ29uZGl0aW9uT2JqZWN0QGYxZTdmYWYKICBhdCBqZGsuaW50ZXJuYWwubWlzYy5VbnNhZmUucGFyazotMgogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LmxvY2tzLkxvY2tTdXBwb3J0LnBhcms6MzcxCiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQubG9ja3MuQWJzdHJhY3RRdWV1ZWRTeW5jaHJvbml6ZXIkQ29uZGl0aW9uTm9kZS5ibG9jazo1MTkKICBhdCBqYXZhLnV0aWwu
+2026-12-05T02:25:34.4378598Z Y29uY3VycmVudC5Gb3JrSm9pblBvb2wudW5tYW5hZ2VkQmxvY2s6Mzc4MAogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LkZvcmtKb2luUG9vbC5tYW5hZ2VkQmxvY2s6MzcyNQogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LmxvY2tzLkFic3RyYWN0UXVldWVkU3luY2hyb25pemVyJENvbmRpdGlvbk9iamVjdC5hd2FpdDoxNzQ2CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuTGlua2VkQmxvY2tpbmdRdWV1ZS50YWtlOjQzNQogIGF0IGlvLm5ldHR5LnV0aWwuY29uY3VycmVudC5TaW5nbGVUaHJlYWRFdmVudEV4ZWN1dG9yLnRha2VUYXNrOjI0NAogIGF0IGlvLm5ldHR5LmNoYW5uZWwuRGVmYXVsdEV2ZW50TG9vcC5ydW46NTIKICBhdCBpby5uZXR0eS51dGlsLmNvbmN1cnJlbnQuU2luZ2xlVGhyZWFkRXZlbnRFeGVjdXRvciQ0LnJ1bjo5OTcKICBhdCBpby5uZXR0eS51dGlsLmludGVybmFsLlRocmVhZEV4ZWN1dG9yTWFwJDIucnVuOjc0CiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW5XaXRoOjE1OTYKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bjoxNTgzCgp0aHJlYWRfaWQ9MjcwOSBuYW1lPTxyZWRhY3RlZD4gc3RhdGU9UlVOTkFCTEUgbmF0aXZlPXRydWUgc3VzcGVuZGVkPWZhbHNlIGxvY2tfb3duZXJfaWQ9LTEgYmxvY2tlZF9jb3VudD0xNjMwOCB3YWl0ZWRfY291bnQ9MAogIGF0IHN1bi5uaW8uY2guRVBvbGwud2FpdDotMgogIGF0IHN1bi5uaW8uY2guRVBvbGxTZWxlY3RvckltcGwuZG9TZWxlY3Q6MTIxCiAgYXQgc3VuLm5pby5jaC5TZWxl
+2026-12-05T02:25:34.4397260Z Y3RvckltcGwubG9ja0FuZERvU2VsZWN0OjEzMAogIGF0IHN1bi5uaW8uY2guU2VsZWN0b3JJbXBsLnNlbGVjdDoxNDcKICBhdCBpby5uZXR0eS5jaGFubmVsLm5pby5TZWxlY3RlZFNlbGVjdGlvbktleVNldFNlbGVjdG9yLnNlbGVjdDo2OAogIGF0IGlvLm5ldHR5LmNoYW5uZWwubmlvLk5pb0V2ZW50TG9vcC5zZWxlY3Q6ODc5CiAgYXQgaW8ubmV0dHkuY2hhbm5lbC5uaW8uTmlvRXZlbnRMb29wLnJ1bjo1MjYKICBhdCBpby5uZXR0eS51dGlsLmNvbmN1cnJlbnQuU2luZ2xlVGhyZWFkRXZlbnRFeGVjdXRvciQ0LnJ1bjo5OTcKICBhdCBpby5uZXR0eS51dGlsLmludGVybmFsLlRocmVhZEV4ZWN1dG9yTWFwJDIucnVuOjc0CiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW5XaXRoOjE1OTYKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bjoxNTgzCiAgbW9uaXRvcj1pby5uZXR0eS5jaGFubmVsLm5pby5TZWxlY3RlZFNlbGVjdGlvbktleVNldEA3MzViOTU1MSBkZXB0aD0yCiAgbW9uaXRvcj1zdW4ubmlvLmNoLkVQb2xsU2VsZWN0b3JJbXBsQDQ5YzQ5MGU3IGRlcHRoPTIKCnRocmVhZF9pZD0yNzEwIG5hbWU9PHJlZGFjdGVkPiBzdGF0ZT1XQUlUSU5HIG5hdGl2ZT1mYWxzZSBzdXNwZW5kZWQ9ZmFsc2UgbG9ja19vd25lcl9pZD0tMSBibG9ja2VkX2NvdW50PTAgd2FpdGVkX2NvdW50PTIyNjA2CiAgd2FpdGluZ19vbj1qYXZhLmxhbmcuU3RyaW5nQDY0Y2FlMzg5CiAgYXQgamRrLmludGVybmFsLm1pc2MuVW5zYWZlLnBhcms6LTIKICBhdCBqYXZhLnV0aWwu
+2026-12-05T02:25:34.4415930Z Y29uY3VycmVudC5sb2Nrcy5Mb2NrU3VwcG9ydC5wYXJrOjIyMQogIGF0IG5ldC5taW5lY3JhZnQuY2xpZW50LnNvdW5kcy5Tb3VuZEVuZ2luZUV4ZWN1dG9yLndhaXRGb3JUYXNrczo0OQogIGF0IG5ldC5taW5lY3JhZnQudXRpbC50aHJlYWQuQmxvY2thYmxlRXZlbnRMb29wLm1hbmFnZWRCbG9jazoxMzMKICBhdCBuZXQubWluZWNyYWZ0LmNsaWVudC5zb3VuZHMuU291bmRFbmdpbmVFeGVjdXRvci5ydW46NDIKICBhdCBuZXQubWluZWNyYWZ0LmNsaWVudC5zb3VuZHMuU291bmRFbmdpbmVFeGVjdXRvciQkTGFtYmRhLzB4MDAwMDdkNjM1NWFhYzlkMC5ydW46LTEKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bldpdGg6MTU5NgogIGF0IGphdmEubGFuZy5UaHJlYWQucnVuOjE1ODMKCnRocmVhZF9pZD0yNzE2IG5hbWU9PHJlZGFjdGVkPiBzdGF0ZT1USU1FRF9XQUlUSU5HIG5hdGl2ZT1mYWxzZSBzdXNwZW5kZWQ9ZmFsc2UgbG9ja19vd25lcl9pZD0tMSBibG9ja2VkX2NvdW50PTAgd2FpdGVkX2NvdW50PTEwMzQzNgogIHdhaXRpbmdfb249amF2YS51dGlsLmNvbmN1cnJlbnQubG9ja3MuQWJzdHJhY3RRdWV1ZWRTeW5jaHJvbml6ZXIkQ29uZGl0aW9uT2JqZWN0QDc1YTgwMTk2CiAgYXQgamRrLmludGVybmFsLm1pc2MuVW5zYWZlLnBhcms6LTIKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5Mb2NrU3VwcG9ydC5wYXJrTmFub3M6MjY5CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQubG9ja3MuQWJzdHJhY3RRdWV1ZWRTeW5jaHJvbml6ZXIk
+2026-12-05T02:25:34.4435540Z Q29uZGl0aW9uT2JqZWN0LmF3YWl0TmFub3M6MTc5NwogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LlNjaGVkdWxlZFRocmVhZFBvb2xFeGVjdXRvciREZWxheWVkV29ya1F1ZXVlLnRha2U6MTE4MgogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LlNjaGVkdWxlZFRocmVhZFBvb2xFeGVjdXRvciREZWxheWVkV29ya1F1ZXVlLnRha2U6ODk5CiAgYXQgamF2YS51dGlsLmNvbmN1cnJlbnQuVGhyZWFkUG9vbEV4ZWN1dG9yLmdldFRhc2s6MTA3MAogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LlRocmVhZFBvb2xFeGVjdXRvci5ydW5Xb3JrZXI6MTEzMAogIGF0IGphdmEudXRpbC5jb25jdXJyZW50LlRocmVhZFBvb2xFeGVjdXRvciRXb3JrZXIucnVuOjY0MgogIGF0IGphdmEubGFuZy5UaHJlYWQucnVuV2l0aDoxNTk2CiAgYXQgamF2YS5sYW5nLlRocmVhZC5ydW46MTU4MwogIGF0IGpkay5pbnRlcm5hbC5taXNjLklubm9jdW91c1RocmVhZC5ydW46MTg2Cgp0aHJlYWRfaWQ9MjczMSBuYW1lPTxyZWRhY3RlZD4gc3RhdGU9VElNRURfV0FJVElORyBuYXRpdmU9ZmFsc2Ugc3VzcGVuZGVkPWZhbHNlIGxvY2tfb3duZXJfaWQ9LTEgYmxvY2tlZF9jb3VudD0wIHdhaXRlZF9jb3VudD0xCiAgYXQgamRrLmludGVybmFsLm1pc2MuVW5zYWZlLnBhcms6LTIKICBhdCBqYXZhLnV0aWwuY29uY3VycmVudC5sb2Nrcy5Mb2NrU3VwcG9ydC5wYXJrTmFub3M6NDEwCiAgYXQgY29tLmh1bnRlcnNhbmRnYXRlcy50ZXN0LmNsaWVudC5DaXR5Rml4dHVyZVdhdGNoZG9nLmxh
+2026-12-05T02:25:34.4446143Z bWJkYSR0aW1lZE91dCQwOjExMwogIGF0IGNvbS5odW50ZXJzYW5kZ2F0ZXMudGVzdC5jbGllbnQuQ2l0eUZpeHR1cmVXYXRjaGRvZyQkTGFtYmRhLzB4MDAwMDdkNjM1NjdkMzBhMC5ydW46LTEKICBhdCBqYXZhLmxhbmcuVGhyZWFkLnJ1bldpdGg6MTU5NgogIGF0IGphdmEubGFuZy5UaHJlYWQucnVuOjE1ODMK
+2026-12-05T02:25:34.4447902Z HG_RAIL_ORIGINAL_BASE64_END {"artifact": 15907648205, "bytes": 17841, "git_blob": "5300a2c6f8f607423f76927d5ded6d16307e8b0d", "name": "original-watchdog-modern-smoke.txt", "sha256": "e621a830da8448a370d06e852e018620a0d10ab03fbadc24696cf2381ed4762b"}
+2026-12-05T02:25:34.4450117Z HG_RAIL_ORIGINAL_BASE64_BEGIN {"artifact": 15907648205, "job": 145489336418, "name": "derived-protocol-sections.json.gz", "original": {"bytes": 19743, "git_blob": "875b39cd8fd8ef029e9c669d07bdc7ca0eab8d96", "sha256": "885acd399fd0cb9581584c5a0687c6ccbb4bae87ae9ba6889765f8d38cdd8327"}, "payload": {"bytes": 3084, "git_blob": "9514246584807baa0541278ed3adaaeecc8afb6b", "sha256": "8c2ac7934ec4caff11214bda72430fe00d21f28208838f17d551b90670f22387"}, "payload_format": "gzip", "run": 47461937434, "schema": 1, "source": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17", "transport_encoding": "base64"}
+2026-12-05T02:25:34.4455278Z H4sIAAAAAAACA+1cbW/kthH+7l9B7GfvWpRIveQ+FW0DpGiTwGlQFEUgUBLXq5xWVEjJvk1w/70z1Puu1vblnOTOWSM5YClyOJwZzjwcafjLFSErk+7kXqy+IPQaf77Nywx+rDKp83uZxQ87Vch4K7U+xJVWtUpVEWtZKV3HRqZ1rsqVHWhUo1MZp2q/z2ukkDhplDmSuilN3NRhjh9sAyp9z4t8RhPGt8JnggbtcKXzu7wUPW0g8As0w4PkUEuD7LHQdcLrttHshMt9nCWlkmdpmKSpzFwgynwfpo1c6glBaZhFCXO2PPC2kSPdiKch/AwiCp23mXS36aqjeJfXcVKoBGkGDs3cSNIs4nIbOpEbUZa5VKQ+zQJ3y1ki3UQKdwVD31vuO4FUQhsZi3uRFyIpJNCqdSNb8bSyit/KA05RihrEG2voOYpVJUbqezGRaTeo0tLIsp7RS1WFE6z+gwoi96JoJNlqtSf1TpJemqRl7Jo85PWOlIrIe6Bzs81lkREji5Y+dEfCZWqn3pB/73JD4L/OBsg/vvvm62sYXRNRjqSFTnfwmOzlPpF6Q/6VG5OXd0isKQcZkHZRUpNM1IJkShpLCRYNY0WC6yKtNEgqisK8GWcwpajMDqe9k9fwtDLAQEa20C0R6Vtil2FgjXuRl0Q09Q6G1pbWZibA0ZpEtkc2QaYgPg3U4iJv7dVlvSU0eSbjQph6eOZ3j7J8CzsBOI7bNYHGfoQZYst4rKBzLXH3OF3/fjMlqikz2EyjkZ/Te3xPe4tMVVnLdyMTtOdim2uz0FwoYCM2tdA9Q7WqRQFdosBb6jSZFjfY/2wP0knK9tayBskC45bepM+8n+3bWXQit0rLQeCnHe7lLk/t3lg53VJPO5k8A1N6vE8q9CjqyWOwqCyulMmtPJsK7E7Gdb5/YspUqSJTD2gr/Cxbu3xbx7DhkDugmb5FoTgb59yAVtw9M0cCbP8WRp9vPGr7Yfb7/XwICMJaeu/aJ09SUcZ7sMl6qo015Yx6LvMj
+2026-12-05T02:25:34.4462556Z 6njMDzmP2JG00CAaXcalKBWufAVdIpfRMAwj97hvJwKxraW+2MMnYA+JehejU4EtDb4BAsmpuFaJBAd1pF8vgljrntjCaEStVZhHDQ28N3Sy3rGPYZN+rUuzDIKnWbKWwXVihxj8qnx3Ot8cR5imQAcJ4cLIk34w16L46Ya6/HqheUEB68VWunnueGcT8GMNnjD6DJPxltlYaOQb1/NZ4DDGOOde+EH2I/Rds4fgZ5b0kwHQsLBv7VMwGZcHrg8ojLKAe97pJvswv4O7ePAAAMhCP3Ahpvl+4Dk+pdFp93PO4CAe0Gw2PHCCyPdcP4hYGPn+Jyz22bY9v9UmG2Tcl90WOLvj9qIGEAe+a7r1jhmod1oKi2NuwZUCkusajvd6i1cWWBsxycLDdkWAMUql99Dl0PF7dUYiF9hxgR2hTxkHL8Mou8COVwg7Wv1SHw7zwQV2fKqwg24i/ON+4HOEiDR4JgPRhjmuS0PmRUHAmcsuMOQjYMgfpIZXBku450a/AplcLeygc6Lh7kQzqwLigTkz/VM+c3lRnfC2hVK6FWFPfVWqPt0jpwLqRpwis+UgvpLvUlmhIVpH169ryljXOk72BYHdx6esD3aA6xoyS0e9clif3sssx6hpfW+GuahZlg2GeIuER9aQ6tWR/V7yW39OoAlHMDiEuSF1MCLwwGf0KZwZONQD1x6yyI8uOPP14cxOv4w6jvfnwJnr58PE9bnW5yPVl0Kaa2/jzP6mjv9RDqiz8YLQd7gPG566AXd/A6xJgTKNfBZyBn8hC7zwUaj5tCeaIc01j4LIDQLXgYDn8IBSl30o1Fy/DNb8wxTx+aFN99EkGA/5JQ92gScfB08iH8JXyGno+fwCT14fPOn067jUd35feHKJg0/EwaOkC3D2bFTlQwiFVcCi3Yhyyl4k7eJ8poFw/DTlN0u7MP982mU+/QekXdwXTLvMsMBLZl44956ReTnq9ZzMCwx5KvOCVC+Zlwu0+YhXfNwPKYYGdsE2r/IVH+jXiUDF/PKK
+2026-12-05T02:25:34.4470628Z 7/KK7/KK7/KK7+Oxpvf4Kz7v8vHRBZl8LDKJ4HTrBMyD4+rl46PXmHXp9Ov7/LPIunwOYfCl0i5RcBQJnx8HQ87CMPICJ2Qw8JXnXB6NgxH3gt845+I79HzOZTb9B+RcvJfLucyhwIt+7eKE/jO+dpn3etbXLmC4T33tAlSvptr6oS+X7ArpBo80zzEHbuQxNlTw9OIYC8ho/2BWKzoqx8SZVlU1q32zBXS23NCmd344HtHT9mZld1UB6yoVFuB19W2e2xPEBsvzrUix0DDVyph1uxWIAbEJTaY1bW/INi/zWhKQELCBhY4pFjACGTKVeFsUabBwEaIa7K6exw35K+iCdAImNqoTHGerE9NCGZAlEfA/VjT2sp0UMGayEAeZ2cJGrFg0trOpc6AKkPFB6ExmG/KtAHnfAxVUCiklVkveKfi3hBW8Q6I3XYXkg9JvN+Sr0oA1YWQQbfkmdN2hEPK2tnIvhWk5KRWpdA4L24I1IbOpaIzEfrAhRVLkZgcMrGYqOC4LPDGiHJTXCWF+CF51VZFa2irJFMBCX6X6Je4+ItK6AbF8Z7t9i7LRpA9ypPeEtoBVoHJAxDk++f77r/72hpgGGPupwYYpi6Cen5ocllbvRE2M2GPJKVZljnWsbeWqArp6qBI9YMlsnrUVr70AWkNYMuZpbeV5m+8fLVdT5tmRg6msBOybkNRPHZYFa4+HydqDsLwWPqfrIMjAlbLE8TOxetJhteKNW6n1tamgUrD92lYdhwHjvuvNcE3nGLux87rW6djpEER90oIP5iXONnPFOnJDf81E4qwF5f6aCi9NOA+FyKbpndWPCuOMJZgq8BAwpa0tn/Yp5N3J14hYqQxu6/koZhxzgkzGR3twNDZoKPEWArCAcAwuodnH9YOKC7CGYvVIDtvq073o82X0+fjLwN9Lnd5FnZ/l9pzBnc6NLyOMefW8O0UrfWO45PaHUPaXNojZ1lt7SGovLsCIPoldoDH4jfcV9OshnXhuUgQqZXHYEBsWb1p8fGM5
+2026-12-05T02:25:34.4478384Z IxbTrm0w7JAHqSBu9S/MenCC4EYPg4bYOUAPgNUdW3j1Q14SKdIdABqEjBAUy7RoMoiUNib28LVHOu1dDw0AEVE0AjmvAE3kKbK5IV+3UKS7Q6IDBWaAQaKcxFjAPKV6KGR2JzHGI3RZb4v8bldbtNWC245PwGZHF0OkcojM/S0SMVij0hMcvppengBjt3lrf1/+/fb2v3NgM2jwm/F2jPbYQypR76yuOoRiB5BEixIQr7HKegOS31d4kUPXTgqRSOA7U3bd7WbcHlAATallqhDcke6aiQ35DpDJutoJI28exKFSgEBBDVUDooOtVkgDqyX/tJYA9MqyKYp1orID0eoBQcxgAEZWQkO/4tDe6pEjdH0oRy1inufGzvSGINTtABAAywfER1UB4sXfaHaa4BwwO9rEBBGRrxURWZa3xx/AXhXeI3ID+LPIbkb9AhzThyMltapAdGyx0RQfzq+lcGb3WYxHhVPX3OK+VB75nel805L1MAgiB/yPP3OKT56hz1RVLDvz/nYOAMNpo7s7QfqO89P+qjt0Tn1cfzMIktGqKMCyR4/YsTENAmCXNgv0/pEANpGS+5SU8MtnJ+AQaaPoV0vJ/cyl5D0lJXxJyUI4eLMg+NVS8j55Kc1zBUdxro8oa5yZ9NLrXCImBLKmgMhzjVFqbeSdPcvV4PMMegz0Kqq9V+h6EhfavJj1uPId+CiI8xBT9MFGkSyHE3KJBzhwQpVALAMDUplXNmp0R+HhJh90cHmJMAV8n70Baa/6W43EhMPO2x+ddh85zYkClXqIf5ZaxUPCfX7TD2VBn8kZD8iDQjplDh+7lKrsT86IKmq5WgAaC0mlyQU+wySDnm77wDDctJQ0eE2RQS9/JvPzBoTRgH8myQGAjKy6e6IMRK46LyyKKUEqqBzUxR2hHHQLssrwuielDzftAGLj2IbcQozCsDNcxgQUcj2ikemB/ehcbsNSK902vLRBpdXecbJlszp/IB8zRksKPnmqmhqCb2yvFxsvU/KoE+CX6e+v
+2026-12-05T02:25:34.4482196Z 3l/9H8NTNxwfTQAA
+2026-12-05T02:25:34.4483191Z HG_RAIL_ORIGINAL_BASE64_END {"artifact": 15907648205, "bytes": 3084, "git_blob": "9514246584807baa0541278ed3adaaeecc8afb6b", "name": "derived-protocol-sections.json.gz", "sha256": "8c2ac7934ec4caff11214bda72430fe00d21f28208838f17d551b90670f22387"}
+2026-12-05T02:25:34.4571261Z ##[group]Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+2026-12-05T02:25:34.4571768Z with:
+2026-12-05T02:25:34.4572072Z   name: phase6-original-ferry-fresh-opening-47466937625
+2026-12-05T02:25:34.4572443Z   path: ferry-fresh-opening-originals/
+2026-12-05T02:25:34.4572999Z   retention-days: 90
+2026-12-05T02:25:34.4573275Z   if-no-files-found: warn
+2026-12-05T02:25:34.4573976Z   compression-level: 6
+2026-12-05T02:25:34.4574237Z   overwrite: false
+2026-12-05T02:25:34.4574476Z   include-hidden-files: false
+2026-12-05T02:25:34.4574825Z env:
+2026-12-05T02:25:34.4575070Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-05T02:25:34.4579103Z   TERMINAL_SPEC_JSON: {"schema":1,"ready":true,"repository":"anjo7778/Hunters-and-Gates","source_commit":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_tree":"b9c134684f265632614976753b855cc2eadacf4d","event_head":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","source_parent":"d17238bbd54c6a75834b05249d135f6175f77d0e","source_role":"push_head","source_event":"push","source_branch":"diagnostic/phase6-ferry-fresh-opening-20261205","source_workflow":".github/workflows/phase6-ferry-fresh-opening.yml","run_id":47461937434,"run_attempt":1,"run_terminal_required":true,"run_conclusion":"failure","job_id":145489336418,"job_name":"rendered-coastal-ferry","job_conclusion":"failure","artifact_id":15907648205,"artifact_name":"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17","artifact_bytes":169558,"artifact_sha256":"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb","expected_seed":70,"expected_country_size":4096,"helper_branch":"diagnostic/phase6-ferry-fresh-opening-originals-20261205","helper_parent":"b0c9d0e12c1b2c04067f71e6339641b45fa64a17","original_full_job_log":{"git_blob":"14ccb7306268c1a21e1c93136d23fbe969aa113c","bytes":975601,"sha256":"75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868","scope":"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.","retrieval_receipt_blob":"b80e377e0ca0a5d90ce148a1898158f23565df4b"}}
+2026-12-05T02:25:34.4583720Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:34.4584172Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-05T02:25:34.4584624Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:34.4585064Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:34.4585466Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-05T02:25:34.4585912Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-05T02:25:34.4586285Z ##[endgroup]
+2026-12-05T02:25:34.5908583Z With the provided path, there will be 10 files uploaded
+2026-12-05T02:25:34.5909632Z Artifact name is valid!
+2026-12-05T02:25:34.5910162Z Root directory input is valid!
+2026-12-05T02:25:34.8949768Z Beginning upload of artifact content to blob storage
+2026-12-05T02:25:35.1691713Z Uploaded bytes 200772
+2026-12-05T02:25:35.2118397Z Finished uploading artifact content to blob storage!
+2026-12-05T02:25:35.2119214Z SHA256 digest of uploaded artifact zip is 2d944f340d9e4694b63de66bc5d741395d9f705cf0aee1a5f362e25b14ac045a
+2026-12-05T02:25:35.2120157Z Finalizing artifact upload
+2026-12-05T02:25:35.6417008Z Artifact phase6-original-ferry-fresh-opening-47466937625.zip successfully finalized. Artifact ID 15909712528
+2026-12-05T02:25:35.6418157Z Artifact phase6-original-ferry-fresh-opening-47466937625 has been successfully uploaded! Final size is 200772 bytes. Artifact ID is 15909712528
+2026-12-05T02:25:35.6423666Z Artifact download URL: https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47466937625/artifacts/15909712528
+2026-12-05T02:25:35.6615211Z Post job cleanup.
+2026-12-05T02:25:35.7328898Z [command]/usr/bin/git version
+2026-12-05T02:25:35.7361604Z git version 2.56.1
+2026-12-05T02:25:35.7392464Z Temporarily overriding HOME='/home/runner/work/_temp/b4b4b9e1-6d4e-44e4-83a7-e98410267af2' before making global git config changes
+2026-12-05T02:25:35.7393818Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T02:25:35.7395041Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tested-source
+2026-12-05T02:25:35.7428893Z Removing SSH command configuration
+2026-12-05T02:25:35.7433381Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T02:25:35.7464783Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T02:25:35.7685442Z Removing HTTP extra header
+2026-12-05T02:25:35.7686588Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T02:25:35.7716929Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T02:25:35.7964118Z Removing includeIf entries pointing to credentials config files
+2026-12-05T02:25:35.7969852Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T02:25:35.7997676Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T02:25:35.8368985Z Post job cleanup.
+2026-12-05T02:25:35.9535048Z Cleaning up orphan processes

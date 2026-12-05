@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "root_filled_windows_original_drop_lifecycle_contract",
+  "ready": true,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-windows-core-drop-lifecycle-20261205",
+  "workflow": ".github/workflows/phase6-windows-core-drop-lifecycle.yml",
+  "commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "tree": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+  "ordered_parents": [
+    "db6aaabee1934fc55d98aac49adb1dd622af7ea8"
+  ],
+  "source": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+    "baseline": "23bb3e48335c8dac49041152843f898a2d3f0cbb",
+    "candidate": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619",
+    "change": "Passive public Pre/Post/EntityLeaveLevelEvent observation on the genuine original-drop Watch. Seven indexed edits and six hunks; no fixture or production change."
+  },
+  "workflow_blob": "25ef397e4c47743ec66066e7ee2f51aa1b53093f",
+  "whole_windows_job": "13 declared steps with unchanged 40-minute Windows job, full native dependencies, all original native processes and strict gates, collector and seven-day retention; only workflow name/push branch/concurrency differ.",
+  "actual_failure": {
+    "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+    "run_id": 47458361666,
+    "job_id": 145477451146,
+    "log": "8e1708d9576e513900d25d30c481a79017ea1e7a",
+    "custody": "0d5e7bda86931730459e340ba6ff0b7f0a83a111",
+    "records": "51b800f94dc485ea73f3442ed65e65d7984fdb0a",
+    "meaning": "Original collection attempt returned false during native pickup delay. The held original item was later removed/dead at item tick10, with no collected lot. Actual remover/recipient was unobserved and the inventory assertion was unreached."
+  },
+  "proofs": {
+    "full_plan": "337d1532199f4ea5013789a034e240bd02331b89",
+    "root_tree": "35f77c5fdaee708afdf7c765b04a361f415b4f09",
+    "independent_tree": "ff725e87f070fe0898479f9a9035699f806c768b",
+    "independent_tree_proof": "4a4a70d2b8000308dafcf21edd8febde84ee03d5",
+    "root_source": "16764b34871f2a89d586a8f98da85bdc00b9a07b",
+    "native_source_peer": "6c4a547d501e0f3564bd44a2f710a917fcae8da9",
+    "native_source_proof": "aadded46ad45f0e29d3bde0dee1b89fefe2a20ef",
+    "ci_source_peer": "947cc9c98f6d0e18ef617dc3320b08449902fe18",
+    "ci_source_proof": "bb965805fc603736ab55a5666d42f43019998599",
+    "wrapper_derivation": "3bd18dfd5b94f6d7602b62d7ce9fa460b03bab28",
+    "independent_wrapper": "37dc3030fa3eca2449c5f58a953a39d41e54df03"
+  },
+  "preservation": {
+    "base_leaves": 7513,
+    "candidate_leaves": 7514,
+    "preserved": 7512,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "observation_bounds": {
+    "pre_attempts": 64,
+    "post_attempts": 16,
+    "leave_attempts": 4,
+    "first_latest_only": true,
+    "first_leave_stacks": 1,
+    "stack_frames": 24,
+    "frame_chars": 128,
+    "whole_payload_utf8_bytes": 8192,
+    "line_chars": 512,
+    "full_ascii_projection_bytes": 8079,
+    "projection_scope": "Static populated ASCII shape only; actual full serializer bound and explicit unavailable fallback are authoritative."
+  },
+  "original_log": {
+    "owner": "/root",
+    "budget": 1,
+    "requests": 0,
+    "run_id": null,
+    "job_id": null,
+    "attempt": null
+  },
+  "original_artifact_requests": 0,
+  "acceptance": "Pending isolated diagnostic only; no combined qualification.",
+  "prohibitions_preserved": "No production acceptance/actor/boss/drop/custody/item/fund/room/reach/chunk/clock/deadline/cleanup change; no forced boarding, revival, immunity, culling, preload or repeated original request.",
+  "author_handoff": "f79cd30ed00213507a7f92a09bccc6dbae0f97f8"
+}

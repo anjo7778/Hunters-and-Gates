@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "status": "STATIC_INDEPENDENT_SOURCE_AND_API_REVIEW_CLEAR",
+  "checks": [
+    {
+      "name": "base_Git_identity",
+      "passed": true
+    },
+    {
+      "name": "candidate_Git_identity",
+      "passed": true
+    },
+    {
+      "name": "patch_Git_identity",
+      "passed": true
+    },
+    {
+      "name": "indexed_Git_identity",
+      "passed": true
+    },
+    {
+      "name": "seven_indexed_spans",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_1",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_2",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_3",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_4",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_5",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_6",
+      "passed": true
+    },
+    {
+      "name": "indexed_forward_7",
+      "passed": true
+    },
+    {
+      "name": "indexed_whole_forward",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_7",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_6",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_5",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_4",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_3",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_2",
+      "passed": true
+    },
+    {
+      "name": "indexed_reverse_1",
+      "passed": true
+    },
+    {
+      "name": "indexed_whole_reverse",
+      "passed": true
+    },
+    {
+      "name": "source_final_newline_false",
+      "passed": true
+    },
+    {
+      "name": "six_unified_hunks_false",
+      "passed": true
+    },
+    {
+      "name": "unified_whole_forward",
+      "passed": true
+    },
+    {
+      "name": "source_final_newline_true",
+      "passed": true
+    },
+    {
+      "name": "six_unified_hunks_true",
+      "passed": true
+    },
+    {
+      "name": "unified_whole_reverse",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_begin",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_end",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_observe",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_fact",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_result",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_discovery",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_profile",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_commerce",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_target",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_targetAlive",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_captureFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_beginTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_endTargetAssignment",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_coordinate",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_bounded",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_reportFirstLiveTarget",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_query",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_enterCollect",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_enterOwner",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_leave",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_owner",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_party",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_loaded",
+      "passed": true
+    },
+    {
+      "name": "original_method_exact_position",
+      "passed": true
+    },
+    {
+      "name": "single_bridge_arm",
+      "passed": true
+    },
+    {
+      "name": "original_method_after_bridge_arm",
+      "passed": true
+    },
+    {
+      "name": "single_bridge_finish",
+      "passed": true
+    },
+    {
+      "name": "original_method_after_bridge_finish",
+      "passed": true
+    },
+    {
+      "name": "single_bridge_close",
+      "passed": true
+    },
+    {
+      "name": "original_method_after_bridge_close",
+      "passed": true
+    },
+    {
+      "name": "no_new_gameplay_mutators",
+      "passed": true
+    },
+    {
+      "name": "no_new_inventory_or_authority_lookup",
+      "passed": true
+    },
+    {
+      "name": "three_lowest_noncancelling_listeners",
+      "passed": true
+    },
+    {
+      "name": "caps_literal",
+      "passed": true
+    },
+    {
+      "name": "activate_after_complete_registration",
+      "passed": true
+    },
+    {
+      "name": "identity_thread_world_before_rows",
+      "passed": true
+    },
+    {
+      "name": "attempt_cap_before_snapshot_allocations",
+      "passed": true
+    },
+    {
+      "name": "new_refs_cleared",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "indexed_spans": 7,
+    "unified_hunks": 6,
+    "unchanged_methods": 24,
+    "bridges": 3
+  },
+  "inputs": {
+    "base": {
+      "size_bytes": 21464,
+      "sha256": "7f25accb7ec34f355b38f16f5785a5f230bff1e6c7e488a620681ee925aa0da8",
+      "git_blob": "23bb3e48335c8dac49041152843f898a2d3f0cbb"
+    },
+    "candidate": {
+      "size_bytes": 33630,
+      "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+      "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+    },
+    "patch": {
+      "size_bytes": 15378,
+      "sha256": "1b822cead51d2056aff00ba956b4b72c296ebdbe3010fded1fbae41e050269cc",
+      "git_blob": "a4f04e0723af24f2d779677a6ba4404a76529713"
+    },
+    "indexed": {
+      "size_bytes": 14629,
+      "sha256": "cfc8dc05ab9353c35c1a865d23272d9d52459476232b2abb35d9321abccb56a1",
+      "git_blob": "1e6b89cc78094fee501716fcc29acbc1f911fb26"
+    }
+  },
+  "scope": "Exact source reconstruction and literal/API review; no Java compilation, event-bus execution, synthetic native acceptance, original endpoint or ref action.",
+  "primary_sources_rehashed": {
+    "api_pickup": {
+      "size_bytes": 4016,
+      "sha256": "cab9c5c58a63f07e3fed7e69321fb113eebffa817d39f4075c19149ca86eaa1f",
+      "git_blob": "70c69ac5a34f132214b5bf6fefd389af4f8f7629"
+    },
+    "api_leave": {
+      "size_bytes": 1142,
+      "sha256": "dfc4dca4d27057da82b172f5276acd084f4238caf2c1e6079ac2ab14d73f5bff",
+      "git_blob": "68421037a0e46c24fa69bf3a0c83480cdf4986a0"
+    },
+    "api_item_patch": {
+      "size_bytes": 6507,
+      "sha256": "6c48c1cacf8fa9b7afcb61f8b541782a6a5d0b48a4d32ae2868f1e2fe637e489",
+      "git_blob": "71d2564a7f6dd67dea58bdc981b3ad1658bee539"
+    },
+    "api_level_patch": {
+      "size_bytes": 16786,
+      "sha256": "d9dc7428b5467f35b42e9f972b3eb9079312e660755b77b6be1f880ed88e6249",
+      "git_blob": "30cdaf00ed7bc897b27e66024ae37422106f68c2"
+    },
+    "api_hooks": {
+      "size_bytes": 59299,
+      "sha256": "83f577d8c146b0bb80e359054cc490829b3664ffbaf3b61a2cb141c6d2cc61ff",
+      "git_blob": "c0202f84b30303c24e14d41eeebb5f0161c31552"
+    }
+  },
+  "primary_api_scopes": {
+    "pickup": "70c69 lines20–45,56–82,95–115: exact held item/player references, current TriState, original-stack copy/current-stack live reference.",
+    "item_patch": "71d256 lines102–137: Pre before default branch; Inventory.add true before Post; Post before take/discard; public UUID getTarget.",
+    "leave": "684210 lines14–35 and30cdaf lines249–252: tracking end on both logical sides, actual entity/level; server posts after onRemovedFromLevel.",
+    "post_hook": "c0202 lines544–558: synchronous bus posts actual original item/player references."
+  },
+  "preservation_scopes": {
+    "no_source_mutation": true,
+    "no_ref_mutation": true,
+    "no_original_endpoint": true,
+    "no_java_or_native_execution": true,
+    "hosted_compile_and_actual_callback_delivery_pending": true
+  }
+}

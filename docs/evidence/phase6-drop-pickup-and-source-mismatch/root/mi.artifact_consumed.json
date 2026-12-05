@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "original_zip_budget_consumed_before_hosted_endpoint",
+  "artifact_id": 15908906435,
+  "artifact_bytes": 8193620,
+  "artifact_sha256": "3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846",
+  "source_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "original_run": 47463325956,
+  "original_job": 145493935241,
+  "helper_commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "launch_intent": "4a8a694e1f2dccab403aba335572e616422801b2",
+  "filled_contract": "b7c47a122c451d48f95de1bb98fe83c746a81a9c",
+  "owner": "/root",
+  "requests": 1,
+  "maximum": 1,
+  "state": "consumed_before_branch_launch",
+  "no_retry": true
+}

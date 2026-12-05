@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "independent_fixture_outboard_pair_actor_geometry_lifecycle_peer",
+  "decision": "clear_for_concrete_source_tree_and_original_runtime_validation",
+  "intended_parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "baseline": {
+    "size_bytes": 85612,
+    "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+    "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+  },
+  "candidate": {
+    "size_bytes": 85947,
+    "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+  },
+  "patch": {
+    "size_bytes": 2782,
+    "sha256": "91af46dbe574b29ae07a3ab8073db8ce5a23a0c27e7fcb2dff06efb92cb6f744",
+    "git_blob": "ffcbfb8a0f379203d17cf87aa1876e86bac24a25"
+  },
+  "indexed_derivation": {
+    "size_bytes": 1737,
+    "sha256": "4e23229bd97dffffe17e63f0d0f8db6b15f46b57592694543b74207a796f793f",
+    "git_blob": "65ec199e1186c386afab8ae774764c9a11e716f2"
+  },
+  "manifest": {
+    "size_bytes": 2386,
+    "sha256": "51f41d32f5463c7a8f4cf49d7cbea3b27f004a030e80363e03369a075169259b",
+    "git_blob": "9b29e0b085ab4944d0b01a57949d888238643d95"
+  },
+  "proof": {
+    "size_bytes": 1321,
+    "sha256": "df7c4b4b24dcbf41231e4dd3dcc881562b8a8ad4e4654d191373fdcdea310b8d",
+    "git_blob": "4e1b322bd10b5a01b124519b7f6123a9e4e7e3d0"
+  },
+  "checker": {
+    "size_bytes": 3606,
+    "sha256": "8a91b0dcba0ad711943ff5a43f2757c1d9fa20d4cb854229403a43d76597edc6",
+    "git_blob": "566d8e1742d5bc4dd028ab46365fb23063030e5d"
+  },
+  "actual_episode_context": {
+    "analysis": "d739ea7bfbfb12ce54a78c2131db105935c85027",
+    "scope": "Read the saved analysis and its explicit exact-item Post/leave context; this source peer does not repeat original log acquisition or independently replay the event record."
+  },
+  "findings": [
+    {
+      "topic": "Complete delta",
+      "result": "All three indexed spans and all three unified hunks reconstruct forward and reverse exactly. Removing the counter extension, scalar predicate and diagnostic field reproduces the entire original npcMeleeApproach method. Every byte before and after that method is exact."
+    },
+    {
+      "topic": "Geometric meaning",
+      "result": "The authored NPC position remains boss.position()+offset+(0,height,0); the authored player remains npc+playerOffset. Requiring horizontal dot(playerOffset,offset)>0 selects the outward half-space relative to that candidate NPC displacement from the then-read boss position. It implies the player is farther in horizontal squared distance from that candidate boss anchor than the NPC, because |offset+playerOffset|²=|offset|²+2dot+|playerOffset|². It is not a complete native item-pickup-envelope or later world-pose proof."
+    },
+    {
+      "topic": "Finite existing subset",
+      "result": "No new coordinate, candidate offset, height, actor or geometry query is added. The new filter runs after the original candidate-player room check and before its collision query. Previously rejected pairs cannot become eligible. For retained pairs the original NPC room/reach/collision/eye-ray and player room/collision requirements remain; newly refused pairs no longer reach the later player collision query."
+    },
+    {
+      "topic": "Selection and native calls",
+      "result": "The original nearest-to-current-player ranking is byte-identical over the remaining candidates. The existing movement/attack path receives the chosen pair; no new placement or motion operation is introduced. All caller, native attack, actual boss/drop/party identity, phase0 original-item collection, one-time placement, inventory, portal/return/commerce and cleanup code is unchanged."
+    },
+    {
+      "topic": "Bounded failure and evidence",
+      "result": "An empty candidate list uses the original finite geometry wait/failure path. The diagnostic array grows from seven to eight entries, and player_not_outboard counts precisely in-room candidate-player pairs stopped by the new relation after their NPC candidate passed preceding checks. It does not count native pickup refusals. The new diagnostic Map.of has ten key/value pairs, and all original timing/attack/custody bound code lies outside the changed method."
+    },
+    {
+      "topic": "Policy scope",
+      "result": "This is a test-fixture placement-selection correction informed by actual fixture-player pickup. It adds no production pickup reservation, owner/delay mutation, artificial collection, culling, target clearing, repeated teleport or new authority rule."
+    }
+  ],
+  "limitations": [
+    "Static Java source/byte reconstruction only. No compilation, native execution, synthetic behavior test, original endpoint or artifact request was made.",
+    "The concrete candidate tree/ordered parent and full original Windows preflight/native/strict runtime are separate required gates.",
+    "Original boss movement, player/body physics, item drift and later native combat remain active. Directional separation at candidate construction does not guarantee the original drop remains outside every later player pickup envelope.",
+    "No assertion is made that this alone resolves all prior Windows failures or guarantees NPC collection within the unchanged bound.",
+    "Original pickup event count and Post scalar limitations remain as stated in the saved actual analysis; no independent inventory or health delta is inferred."
+  ],
+  "changes_requested": [],
+  "original_requests": 0,
+  "refs_changed": 0,
+  "runtime_execution": false
+}

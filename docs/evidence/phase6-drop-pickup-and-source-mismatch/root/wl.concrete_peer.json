@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "independent_windows_drop_lifecycle_complete_candidate_tree_peer",
+  "status": "CLEAR_NO_MATERIAL_FINDING",
+  "candidate": {
+    "commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+    "tree": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+    "ordered_parents": [
+      "db6aaabee1934fc55d98aac49adb1dd622af7ea8"
+    ]
+  },
+  "parent": {
+    "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+    "tree": "2d489db6512298140b879d2de526a0352372420e",
+    "ordered_parents": [
+      "16af375c51062c35db8e1d863e33569da824efc5"
+    ]
+  },
+  "full_plan": {
+    "size_bytes": 3282016,
+    "sha256": "255890d4755f265fbba721c5d4499a38f098a6dee1ae61a7124191382b9d6476",
+    "git_blob": "337d1532199f4ea5013789a034e240bd02331b89",
+    "read": "Complete3,282,016-byte immutable plan returned and independently rehashed; no fallback reconstruction-only limitation needed."
+  },
+  "counts": {
+    "parent_leaves": 7513,
+    "candidate_leaves": 7514,
+    "preserved": 7512,
+    "replaced": 1,
+    "added": 1,
+    "removed": 0,
+    "directories_including_root": 941
+  },
+  "source": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+    "base": "23bb3e48335c8dac49041152843f898a2d3f0cbb",
+    "candidate": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619",
+    "source_peer": "947cc9c98f6d0e18ef617dc3320b08449902fe18"
+  },
+  "wrapper": {
+    "path": ".github/workflows/phase6-windows-core-drop-lifecycle.yml",
+    "git_blob": "25ef397e4c47743ec66066e7ee2f51aa1b53093f",
+    "peer": "37dc3030fa3eca2449c5f58a953a39d41e54df03",
+    "branch": "diagnostic/phase6-windows-core-drop-lifecycle-20261205"
+  },
+  "findings": [
+    "Fresh commit API confirms candidate sole ordered parent db6aa and exact root033e9a. Fresh parent API confirms root2d489 and sole16af.",
+    "Both fresh recursive tree APIs returned truncated=false. Every path/mode/type/SHA tuple matches the full plan:7,513parent and7,514candidate leaves.",
+    "Independently reconstructed expected candidate from complete parent plus exactly reviewed helper replacement and reviewed workflow addition. This equals all actual candidate tuples;7,512preserved/1replacement/1addition/0deletions.",
+    "Independently reencoded every Git tree directory from full leaf tuples:all941directories includingroot match actualAPI and plan for each tree.",
+    "All previous workflows, production leaves and other test/evidence leaves remain exact. Only the listed helper was replaced; the standalone workflow path was absent from parent.",
+    "Exact helper and wrapper text identities match previously reviewed immutable source bytes."
+  ],
+  "directory_verification": {
+    "parent": {
+      "directories_including_root": 941,
+      "root": "2d489db6512298140b879d2de526a0352372420e",
+      "all_actual_and_plan_hashes_equal": true
+    },
+    "candidate": {
+      "directories_including_root": 941,
+      "root": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+      "all_actual_and_plan_hashes_equal": true
+    }
+  },
+  "proof": {
+    "size_bytes": 5077,
+    "sha256": "66c2d65ec3f52a1e547a455f44ea8c7f190330dcf4b3dbf1f208df1771e015a7",
+    "git_blob": "4a4a70d2b8000308dafcf21edd8febde84ee03d5"
+  },
+  "checker": {
+    "size_bytes": 5312,
+    "sha256": "6a9da1019da2f466b72273551efe543c06c6bc54537a0381cc45ada8a06148da",
+    "git_blob": "bc7616b22ebdd2c1f494439d30ed221ca92944a4"
+  },
+  "checks": {
+    "total": 1900,
+    "passed": true
+  },
+  "scope": [
+    "Content/source and complete workflow behavior were separately reviewed by cited peers; this receipt checks exact assembly and parent preservation.",
+    "No branch/ref read or mutation, original log/artifact request, Java/JVM/native execution or runtime efficacy assertion.",
+    "The source observer remains diagnostic-only. Existing failed native/qualification outcomes are not converted to acceptance by this peer."
+  ]
+}

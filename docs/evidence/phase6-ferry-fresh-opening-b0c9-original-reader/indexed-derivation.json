@@ -1,0 +1,380 @@
+{
+  "schema": 1,
+  "kind": "exact_indexed_literal_derivation_of_unlaunched_b0c9_ferry_original_reader",
+  "algorithm": "Line LCS determines adjacent literal edits only; full reconstruction in each direction is required.",
+  "ready": false,
+  "artifacts": [
+    {
+      "name": "producer",
+      "path": "ferry-fresh-opening-originals.py",
+      "base": {
+        "size_bytes": 27565,
+        "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+        "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+      },
+      "candidate": {
+        "size_bytes": 28226,
+        "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+        "git_blob": "42c452f03e17ccd491523336d13a2047efacd462"
+      },
+      "offset_units": "JavaScript UTF-16 code units; these four reviewed artifacts are all ASCII, so each offset is also an original byte offset",
+      "edits": [
+        {
+          "base_start": 0,
+          "candidate_start": 0,
+          "before": "\"\"\"Inspect one fixed failed push-source Ferry protocol report; custody only, never native qualification.\"\"\"\n",
+          "after": "\"\"\"Inspect one fixed failed Ferry fresh-opening report and watchdog; custody only, never native qualification.\"\"\"\n"
+        },
+        {
+          "base_start": 449,
+          "candidate_start": 455,
+          "before": "OUT = Path(\"ferry-protocol-originals\").resolve()\nWORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-ferry-protocol-originals\"\n",
+          "after": "OUT = Path(\"ferry-fresh-opening-originals\").resolve()\nWORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-ferry-fresh-opening-originals\"\n"
+        },
+        {
+          "base_start": 1278,
+          "candidate_start": 1294,
+          "before": "    \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\": \"b8d399dc173ea37414ffce3f4c9c44796b6d6e2a\",\n",
+          "after": "    \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\": \"80ffc0f45a90187ec178e5febd05187f184dc074\",\n"
+        },
+        {
+          "base_start": 1558,
+          "candidate_start": 1574,
+          "before": "    \".github/workflows/phase6-ferry-protocol-observation.yml\": \"9b8a6f34bc890bb306acdef27892d7a396cfe91f\",\n",
+          "after": ""
+        },
+        {
+          "base_start": 1967,
+          "candidate_start": 1876,
+          "before": "    \"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java\": \"69947259eb21e97670531d2ce70f5a6081900d31\"\n",
+          "after": "    \"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java\": \"69947259eb21e97670531d2ce70f5a6081900d31\",\n    \".github/workflows/phase6-ferry-fresh-opening.yml\": \"45a413b108ce26512711380a5230b3a7716e48f5\",\n    \"addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java\": \"9f45488951617244f11d0ed01b9bdb815af89581\"\n"
+        },
+        {
+          "base_start": 4170,
+          "candidate_start": 4313,
+          "before": "    \"source_commit\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n    \"source_tree\": \"70f98a7b50db6543219a99447c195f5e8e400b89\",\n    \"event_head\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n    \"source_parent\": \"a6b42e2a63462857a99d275f15708bdb5a57675f\",\n",
+          "after": "    \"source_commit\": \"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n    \"source_tree\": \"b9c134684f265632614976753b855cc2eadacf4d\",\n    \"event_head\": \"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n    \"source_parent\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n"
+        },
+        {
+          "base_start": 4485,
+          "candidate_start": 4628,
+          "before": "    \"source_branch\": \"diagnostic/phase6-ferry-protocol-observation-20261204\",\n    \"source_workflow\": \".github/workflows/phase6-ferry-protocol-observation.yml\",\n    \"run_id\": 47449385212,\n",
+          "after": "    \"source_branch\": \"diagnostic/phase6-ferry-fresh-opening-20261205\",\n    \"source_workflow\": \".github/workflows/phase6-ferry-fresh-opening.yml\",\n    \"run_id\": 47461937434,\n"
+        },
+        {
+          "base_start": 4762,
+          "candidate_start": 4891,
+          "before": "    \"job_id\": 145446965519,\n",
+          "after": "    \"job_id\": 145489336418,\n"
+        },
+        {
+          "base_start": 4865,
+          "candidate_start": 4994,
+          "before": "    \"artifact_id\": 15904020160,\n    \"artifact_name\": \"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\n    \"artifact_bytes\": 173761,\n    \"artifact_sha256\": \"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\n",
+          "after": "    \"artifact_id\": 15907648205,\n    \"artifact_name\": \"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n    \"artifact_bytes\": 169558,\n    \"artifact_sha256\": \"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb\",\n"
+        },
+        {
+          "base_start": 5177,
+          "candidate_start": 5306,
+          "before": "    \"helper_branch\": \"diagnostic/phase6-ferry-protocol-originals-20261205\",\n    \"helper_parent\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\"\n",
+          "after": "    \"helper_branch\": \"diagnostic/phase6-ferry-fresh-opening-originals-20261205\",\n    \"helper_parent\": \"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\"\n"
+        },
+        {
+          "base_start": 11247,
+          "candidate_start": 11381,
+          "before": "",
+          "after": "    (\"diagnostic-watchdog-modern-smoke.txt\", \"original-watchdog-modern-smoke.txt\", 1048576, \"original_watchdog\", None, False),\n"
+        },
+        {
+          "base_start": 23139,
+          "candidate_start": 23400,
+          "before": "    summary = {\"schema\": 1, \"kind\": \"original_failed_ferry_protocol_report_custody_only\",\n",
+          "after": "    summary = {\"schema\": 1, \"kind\": \"original_failed_ferry_fresh_opening_report_custody_only\",\n"
+        },
+        {
+          "base_start": 25957,
+          "candidate_start": 26223,
+          "before": "                         \"Original process step7 success and strict step8 failure remain separate in original_steps. The recorded failure is first-leg boarding; no completion of later legs or absent native calls is inferred.\",\n",
+          "after": "                         \"Original native step7 failure and strict step8 skipped remain separate in original_steps. The recorded failure is first-leg native-schedule boarding; no later-leg completion or absent native calls is inferred.\",\n                         \"The complete raw report retains any LAST8 fresh-opening transitions, events_total, native_waits and protocol values exactly as published; snapshot staleness and omissions remain authoritative.\",\n                         \"The optional watchdog is the exact CityFixtureWatchdog MODERN output path. Its absence remains explicit; no diagnostic is synthesized.\",\n"
+        }
+      ],
+      "unified_hunks": 7
+    },
+    {
+      "name": "workflow",
+      "path": "phase6-ferry-fresh-opening-originals.yml",
+      "base": {
+        "size_bytes": 35702,
+        "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+        "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+      },
+      "candidate": {
+        "size_bytes": 36453,
+        "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b",
+        "git_blob": "b79b68ba7eea826430e5feeb9b45414ccd6fc727"
+      },
+      "offset_units": "JavaScript UTF-16 code units; these four reviewed artifacts are all ASCII, so each offset is also an original byte offset",
+      "edits": [
+        {
+          "base_start": 0,
+          "candidate_start": 0,
+          "before": "name: Phase 6 fixed Ferry protocol original report inspection\n",
+          "after": "name: Phase 6 fixed Ferry fresh-opening original report inspection\n"
+        },
+        {
+          "base_start": 177,
+          "candidate_start": 182,
+          "before": "    branches: ['diagnostic/phase6-ferry-protocol-originals-20261205']\n",
+          "after": "    branches: ['diagnostic/phase6-ferry-fresh-opening-originals-20261205']\n"
+        },
+        {
+          "base_start": 306,
+          "candidate_start": 316,
+          "before": "  group: phase6-ferry-protocol-originals-${{ github.ref }}\n",
+          "after": "  group: phase6-ferry-fresh-opening-originals-${{ github.ref }}\n"
+        },
+        {
+          "base_start": 399,
+          "candidate_start": 414,
+          "before": "  inspect-original-ferry-protocol:\n",
+          "after": "  inspect-original-ferry-fresh-opening:\n"
+        },
+        {
+          "base_start": 558,
+          "candidate_start": 578,
+          "before": "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_tree\":\"70f98a7b50db6543219a99447c195f5e8e400b89\",\"event_head\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_parent\":\"a6b42e2a63462857a99d275f15708bdb5a57675f\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-ferry-protocol-observation-20261204\",\"source_workflow\":\".github/workflows/phase6-ferry-protocol-observation.yml\",\"run_id\":47449385212,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145446965519,\"job_name\":\"rendered-coastal-ferry\",\"job_conclusion\":\"failure\",\"artifact_id\":15904020160,\"artifact_name\":\"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\"artifact_bytes\":173761,\"artifact_sha256\":\"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\"expected_seed\":70,\"expected_country_size\":4096,\"helper_branch\":\"diagnostic/phase6-ferry-protocol-originals-20261205\",\"helper_parent\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"original_full_job_log\":{\"git_blob\":\"4311e2f0a5a76f7d7868fabd293374bafd5485e3\",\"bytes\":713487,\"sha256\":\"4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5\",\"scope\":\"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"292b301a53f4434cec58c60ce7c9e855fd0914fe\"}}\n",
+          "after": "        {\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\"source_tree\":\"b9c134684f265632614976753b855cc2eadacf4d\",\"event_head\":\"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\"source_parent\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-ferry-fresh-opening-20261205\",\"source_workflow\":\".github/workflows/phase6-ferry-fresh-opening.yml\",\"run_id\":47461937434,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145489336418,\"job_name\":\"rendered-coastal-ferry\",\"job_conclusion\":\"failure\",\"artifact_id\":15907648205,\"artifact_name\":\"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\"artifact_bytes\":169558,\"artifact_sha256\":\"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb\",\"expected_seed\":70,\"expected_country_size\":4096,\"helper_branch\":\"diagnostic/phase6-ferry-fresh-opening-originals-20261205\",\"helper_parent\":\"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\"original_full_job_log\":{\"git_blob\":\"14ccb7306268c1a21e1c93136d23fbe969aa113c\",\"bytes\":975601,\"sha256\":\"75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868\",\"scope\":\"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"b80e377e0ca0a5d90ce148a1898158f23565df4b\"}}\n"
+        },
+        {
+          "base_start": 3194,
+          "candidate_start": 3205,
+          "before": "      - name: Preserve complete original report and whole observer section\n",
+          "after": "      - name: Preserve complete original report, retained watchdog and whole observer section\n"
+        },
+        {
+          "base_start": 3363,
+          "candidate_start": 3393,
+          "before": "          \"\"\"Inspect one fixed failed push-source Ferry protocol report; custody only, never native qualification.\"\"\"\n",
+          "after": "          \"\"\"Inspect one fixed failed Ferry fresh-opening report and watchdog; custody only, never native qualification.\"\"\"\n"
+        },
+        {
+          "base_start": 3992,
+          "candidate_start": 4028,
+          "before": "          OUT = Path(\"ferry-protocol-originals\").resolve()\n          WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-ferry-protocol-originals\"\n",
+          "after": "          OUT = Path(\"ferry-fresh-opening-originals\").resolve()\n          WORK = Path(os.environ[\"RUNNER_TEMP\"]) / \"phase6-ferry-fresh-opening-originals\"\n"
+        },
+        {
+          "base_start": 4941,
+          "candidate_start": 4987,
+          "before": "              \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\": \"b8d399dc173ea37414ffce3f4c9c44796b6d6e2a\",\n",
+          "after": "              \"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\": \"80ffc0f45a90187ec178e5febd05187f184dc074\",\n"
+        },
+        {
+          "base_start": 5241,
+          "candidate_start": 5287,
+          "before": "              \".github/workflows/phase6-ferry-protocol-observation.yml\": \"9b8a6f34bc890bb306acdef27892d7a396cfe91f\",\n",
+          "after": ""
+        },
+        {
+          "base_start": 5680,
+          "candidate_start": 5609,
+          "before": "              \"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java\": \"69947259eb21e97670531d2ce70f5a6081900d31\"\n",
+          "after": "              \"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java\": \"69947259eb21e97670531d2ce70f5a6081900d31\",\n              \".github/workflows/phase6-ferry-fresh-opening.yml\": \"45a413b108ce26512711380a5230b3a7716e48f5\",\n              \"addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java\": \"9f45488951617244f11d0ed01b9bdb815af89581\"\n"
+        },
+        {
+          "base_start": 8503,
+          "candidate_start": 8686,
+          "before": "              \"source_commit\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n              \"source_tree\": \"70f98a7b50db6543219a99447c195f5e8e400b89\",\n              \"event_head\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n              \"source_parent\": \"a6b42e2a63462857a99d275f15708bdb5a57675f\",\n",
+          "after": "              \"source_commit\": \"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n              \"source_tree\": \"b9c134684f265632614976753b855cc2eadacf4d\",\n              \"event_head\": \"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n              \"source_parent\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n"
+        },
+        {
+          "base_start": 8878,
+          "candidate_start": 9061,
+          "before": "              \"source_branch\": \"diagnostic/phase6-ferry-protocol-observation-20261204\",\n              \"source_workflow\": \".github/workflows/phase6-ferry-protocol-observation.yml\",\n              \"run_id\": 47449385212,\n",
+          "after": "              \"source_branch\": \"diagnostic/phase6-ferry-fresh-opening-20261205\",\n              \"source_workflow\": \".github/workflows/phase6-ferry-fresh-opening.yml\",\n              \"run_id\": 47461937434,\n"
+        },
+        {
+          "base_start": 9215,
+          "candidate_start": 9384,
+          "before": "              \"job_id\": 145446965519,\n",
+          "after": "              \"job_id\": 145489336418,\n"
+        },
+        {
+          "base_start": 9348,
+          "candidate_start": 9517,
+          "before": "              \"artifact_id\": 15904020160,\n              \"artifact_name\": \"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\n              \"artifact_bytes\": 173761,\n              \"artifact_sha256\": \"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\n",
+          "after": "              \"artifact_id\": 15907648205,\n              \"artifact_name\": \"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n              \"artifact_bytes\": 169558,\n              \"artifact_sha256\": \"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb\",\n"
+        },
+        {
+          "base_start": 9720,
+          "candidate_start": 9889,
+          "before": "              \"helper_branch\": \"diagnostic/phase6-ferry-protocol-originals-20261205\",\n              \"helper_parent\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\"\n",
+          "after": "              \"helper_branch\": \"diagnostic/phase6-ferry-fresh-opening-originals-20261205\",\n              \"helper_parent\": \"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\"\n"
+        },
+        {
+          "base_start": 16860,
+          "candidate_start": 17034,
+          "before": "",
+          "after": "              (\"diagnostic-watchdog-modern-smoke.txt\", \"original-watchdog-modern-smoke.txt\", 1048576, \"original_watchdog\", None, False),\n"
+        },
+        {
+          "base_start": 30412,
+          "candidate_start": 30723,
+          "before": "              summary = {\"schema\": 1, \"kind\": \"original_failed_ferry_protocol_report_custody_only\",\n",
+          "after": "              summary = {\"schema\": 1, \"kind\": \"original_failed_ferry_fresh_opening_report_custody_only\",\n"
+        },
+        {
+          "base_start": 33480,
+          "candidate_start": 33796,
+          "before": "                                   \"Original process step7 success and strict step8 failure remain separate in original_steps. The recorded failure is first-leg boarding; no completion of later legs or absent native calls is inferred.\",\n",
+          "after": "                                   \"Original native step7 failure and strict step8 skipped remain separate in original_steps. The recorded failure is first-leg native-schedule boarding; no later-leg completion or absent native calls is inferred.\",\n                                   \"The complete raw report retains any LAST8 fresh-opening transitions, events_total, native_waits and protocol values exactly as published; snapshot staleness and omissions remain authoritative.\",\n                                   \"The optional watchdog is the exact CityFixtureWatchdog MODERN output path. Its absence remains explicit; no diagnostic is synthesized.\",\n"
+        },
+        {
+          "base_start": 35328,
+          "candidate_start": 36059,
+          "before": "      - name: Retain complete original ferry ZIP, whole report and inspection receipts\n",
+          "after": "      - name: Retain complete original ferry ZIP, whole report, watchdog and inspection receipts\n"
+        },
+        {
+          "base_start": 35529,
+          "candidate_start": 36270,
+          "before": "          name: phase6-original-ferry-protocol-${{ github.run_id }}\n          path: ferry-protocol-originals/\n",
+          "after": "          name: phase6-original-ferry-fresh-opening-${{ github.run_id }}\n          path: ferry-fresh-opening-originals/\n"
+        }
+      ],
+      "unified_hunks": 9
+    },
+    {
+      "name": "spec",
+      "path": "ferry-fresh-opening-spec.json",
+      "base": {
+        "size_bytes": 1581,
+        "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+        "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+      },
+      "candidate": {
+        "size_bytes": 1572,
+        "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e",
+        "git_blob": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934"
+      },
+      "offset_units": "JavaScript UTF-16 code units; these four reviewed artifacts are all ASCII, so each offset is also an original byte offset",
+      "edits": [
+        {
+          "base_start": 81,
+          "candidate_start": 81,
+          "before": "  \"source_commit\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n  \"source_tree\": \"70f98a7b50db6543219a99447c195f5e8e400b89\",\n  \"event_head\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n  \"source_parent\": \"a6b42e2a63462857a99d275f15708bdb5a57675f\",\n",
+          "after": "  \"source_commit\": \"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n  \"source_tree\": \"b9c134684f265632614976753b855cc2eadacf4d\",\n  \"event_head\": \"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n  \"source_parent\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n"
+        },
+        {
+          "base_start": 384,
+          "candidate_start": 384,
+          "before": "  \"source_branch\": \"diagnostic/phase6-ferry-protocol-observation-20261204\",\n  \"source_workflow\": \".github/workflows/phase6-ferry-protocol-observation.yml\",\n  \"run_id\": 47449385212,\n",
+          "after": "  \"source_branch\": \"diagnostic/phase6-ferry-fresh-opening-20261205\",\n  \"source_workflow\": \".github/workflows/phase6-ferry-fresh-opening.yml\",\n  \"run_id\": 47461937434,\n"
+        },
+        {
+          "base_start": 649,
+          "candidate_start": 635,
+          "before": "  \"job_id\": 145446965519,\n",
+          "after": "  \"job_id\": 145489336418,\n"
+        },
+        {
+          "base_start": 746,
+          "candidate_start": 732,
+          "before": "  \"artifact_id\": 15904020160,\n  \"artifact_name\": \"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\n  \"artifact_bytes\": 173761,\n  \"artifact_sha256\": \"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\n",
+          "after": "  \"artifact_id\": 15907648205,\n  \"artifact_name\": \"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n  \"artifact_bytes\": 169558,\n  \"artifact_sha256\": \"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb\",\n"
+        },
+        {
+          "base_start": 1046,
+          "candidate_start": 1032,
+          "before": "  \"helper_branch\": \"diagnostic/phase6-ferry-protocol-originals-20261205\",\n  \"helper_parent\": \"d17238bbd54c6a75834b05249d135f6175f77d0e\",\n",
+          "after": "  \"helper_branch\": \"diagnostic/phase6-ferry-fresh-opening-originals-20261205\",\n  \"helper_parent\": \"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\n"
+        },
+        {
+          "base_start": 1212,
+          "candidate_start": 1203,
+          "before": "    \"git_blob\": \"4311e2f0a5a76f7d7868fabd293374bafd5485e3\",\n    \"bytes\": 713487,\n    \"sha256\": \"4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5\",\n",
+          "after": "    \"git_blob\": \"14ccb7306268c1a21e1c93136d23fbe969aa113c\",\n    \"bytes\": 975601,\n    \"sha256\": \"75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868\",\n"
+        },
+        {
+          "base_start": 1502,
+          "candidate_start": 1493,
+          "before": "    \"retrieval_receipt_blob\": \"292b301a53f4434cec58c60ce7c9e855fd0914fe\"\n",
+          "after": "    \"retrieval_receipt_blob\": \"b80e377e0ca0a5d90ce148a1898158f23565df4b\"\n"
+        }
+      ],
+      "unified_hunks": 1
+    },
+    {
+      "name": "decoder",
+      "path": "ferry-fresh-opening-decoder.js",
+      "base": {
+        "size_bytes": 28854,
+        "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+        "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+      },
+      "candidate": {
+        "size_bytes": 29350,
+        "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446",
+        "git_blob": "8108db7005dd25972e7dcd634dd4e125711b77da"
+      },
+      "offset_units": "JavaScript UTF-16 code units; these four reviewed artifacts are all ASCII, so each offset is also an original byte offset",
+      "edits": [
+        {
+          "base_start": 0,
+          "candidate_start": 0,
+          "before": "/* Pure V8 fixed D172 whole-report and whole-observer-section transport decoder. No I/O or native execution.\n",
+          "after": "/* Pure V8 fixed b0c9 whole-report, retained-watchdog and whole-observer-section transport decoder. No I/O or native execution.\n"
+        },
+        {
+          "base_start": 556,
+          "candidate_start": 575,
+          "before": "(function createFerryProtocolReportDecoder(U, decodeGzipBounded) {\n",
+          "after": "(function createFerryFreshOpeningReportDecoder(U, decodeGzipBounded) {\n"
+        },
+        {
+          "base_start": 906,
+          "candidate_start": 929,
+          "before": "const FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_tree\":\"70f98a7b50db6543219a99447c195f5e8e400b89\",\"event_head\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_parent\":\"a6b42e2a63462857a99d275f15708bdb5a57675f\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-ferry-protocol-observation-20261204\",\"source_workflow\":\".github/workflows/phase6-ferry-protocol-observation.yml\",\"run_id\":47449385212,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145446965519,\"job_name\":\"rendered-coastal-ferry\",\"job_conclusion\":\"failure\",\"artifact_id\":15904020160,\"artifact_name\":\"huntersgates-modern-coastal-ferry-d17238bbd54c6a75834b05249d135f6175f77d0e\",\"artifact_bytes\":173761,\"artifact_sha256\":\"42d01c929236043ce984b2f4cc05870d197ff99d7a11a8247ae69cb077b791ee\",\"expected_seed\":70,\"expected_country_size\":4096,\"helper_branch\":\"diagnostic/phase6-ferry-protocol-originals-20261205\",\"helper_parent\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"original_full_job_log\":{\"git_blob\":\"4311e2f0a5a76f7d7868fabd293374bafd5485e3\",\"bytes\":713487,\"sha256\":\"4a5b80a3e4a6366fc8baf041d07f36b1e952cd8b05238bbe3f32cc4ef8e2feb5\",\"scope\":\"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"292b301a53f4434cec58c60ce7c9e855fd0914fe\"}};\nconst CANONICAL={\".github/workflows/powers.yml\":{\"bytes\":12714,\"sha256\":\"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb\",\"git_blob\":\"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\"},\".github/workflows/modern-world.yml\":{\"bytes\":14277,\"sha256\":\"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f\",\"git_blob\":\"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\"},\"tools/verify_modern_ferry.py\":{\"bytes\":11589,\"sha256\":\"9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d\",\"git_blob\":\"a75ed2c14028cc387798c2728211822ee15dbff2\"},\"tools/verify_modern_smoke.py\":{\"bytes\":15951,\"sha256\":\"5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04\",\"git_blob\":\"ae496a0200738c546a8c8483b4f865632c81ba1b\"},\"tools/verify_client_smoke.py\":{\"bytes\":154563,\"sha256\":\"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3\",\"git_blob\":\"bed659d55236c1bc7afaf86a434a92ac7ca7a156\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java\":{\"bytes\":56655,\"sha256\":\"ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e\",\"git_blob\":\"5f88e379828f77953f1d3787cb11d54bd2a48624\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\":{\"bytes\":125008,\"sha256\":\"88aab707460cafe50a03704bd57c7374e991b0800ffdfe8decdcd21e60ef7314\",\"git_blob\":\"b8d399dc173ea37414ffce3f4c9c44796b6d6e2a\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java\":{\"bytes\":1556,\"sha256\":\"7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154\",\"git_blob\":\"146cb14e51966dfe467262ddb5ec0d3722a20c76\"},\".github/workflows/phase6-ferry-protocol-observation.yml\":{\"bytes\":2734,\"sha256\":\"c4f577d6b3efe5d9517ff069a614b0b9b2aed032ced1b715731d02f5b843cde9\",\"git_blob\":\"9b8a6f34bc890bb306acdef27892d7a396cfe91f\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java\":{\"bytes\":42965,\"sha256\":\"8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24\",\"git_blob\":\"fcf7087caa02dc143dee0aefa073ee182eb6638c\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java\":{\"bytes\":8083,\"sha256\":\"766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a\",\"git_blob\":\"7219aa1d81dd0ca139085d104e5e7080a14f20db\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java\":{\"bytes\":2703,\"sha256\":\"3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b\",\"git_blob\":\"69947259eb21e97670531d2ce70f5a6081900d31\"}};\nconst SELECTED=[[\"result.json\",\"original-result.json.gz\",16777216,\"original_report\",null]];\n",
+          "after": "const FIXED_SPEC={\"schema\":1,\"ready\":false,\"repository\":\"anjo7778/Hunters-and-Gates\",\"source_commit\":\"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\"source_tree\":\"b9c134684f265632614976753b855cc2eadacf4d\",\"event_head\":\"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\"source_parent\":\"d17238bbd54c6a75834b05249d135f6175f77d0e\",\"source_role\":\"push_head\",\"source_event\":\"push\",\"source_branch\":\"diagnostic/phase6-ferry-fresh-opening-20261205\",\"source_workflow\":\".github/workflows/phase6-ferry-fresh-opening.yml\",\"run_id\":47461937434,\"run_attempt\":1,\"run_terminal_required\":true,\"run_conclusion\":\"failure\",\"job_id\":145489336418,\"job_name\":\"rendered-coastal-ferry\",\"job_conclusion\":\"failure\",\"artifact_id\":15907648205,\"artifact_name\":\"huntersgates-modern-coastal-ferry-b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\"artifact_bytes\":169558,\"artifact_sha256\":\"ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb\",\"expected_seed\":70,\"expected_country_size\":4096,\"helper_branch\":\"diagnostic/phase6-ferry-fresh-opening-originals-20261205\",\"helper_parent\":\"b0c9d0e12c1b2c04067f71e6339641b45fa64a17\",\"original_full_job_log\":{\"git_blob\":\"14ccb7306268c1a21e1c93136d23fbe969aa113c\",\"bytes\":975601,\"sha256\":\"75c802179e83752dbd8bbf5a6665c8a20796c2d2e2cda695ea1fb6948d542868\",\"scope\":\"Already retrieved exactly once and preserved by root; provenance only. This inspector never requests that log.\",\"retrieval_receipt_blob\":\"b80e377e0ca0a5d90ce148a1898158f23565df4b\"}};\nconst CANONICAL={\".github/workflows/powers.yml\":{\"bytes\":12714,\"sha256\":\"b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb\",\"git_blob\":\"f66285dab3a0d8aa2d68dff32a2492df31d11fdb\"},\".github/workflows/modern-world.yml\":{\"bytes\":14277,\"sha256\":\"461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f\",\"git_blob\":\"84b0c23d80a6663a253d389ebda7ca4f2ba0026d\"},\"tools/verify_modern_ferry.py\":{\"bytes\":11589,\"sha256\":\"9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d\",\"git_blob\":\"a75ed2c14028cc387798c2728211822ee15dbff2\"},\"tools/verify_modern_smoke.py\":{\"bytes\":15951,\"sha256\":\"5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04\",\"git_blob\":\"ae496a0200738c546a8c8483b4f865632c81ba1b\"},\"tools/verify_client_smoke.py\":{\"bytes\":154563,\"sha256\":\"7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3\",\"git_blob\":\"bed659d55236c1bc7afaf86a434a92ac7ca7a156\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java\":{\"bytes\":56655,\"sha256\":\"ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e\",\"git_blob\":\"5f88e379828f77953f1d3787cb11d54bd2a48624\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java\":{\"bytes\":140948,\"sha256\":\"73f616c73842e261ff3813fb2adb8a8c39484bb0f99a36b9daff059a29a23dc8\",\"git_blob\":\"80ffc0f45a90187ec178e5febd05187f184dc074\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java\":{\"bytes\":1556,\"sha256\":\"7b3db2f6e9776175045c9502b8f9129354677d22e831b0ebeef8d04533839154\",\"git_blob\":\"146cb14e51966dfe467262ddb5ec0d3722a20c76\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java\":{\"bytes\":42965,\"sha256\":\"8b145a5ef8bad3e411d99239e38176dd1248ba7ac66aacfd331ed046ed246e24\",\"git_blob\":\"fcf7087caa02dc143dee0aefa073ee182eb6638c\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java\":{\"bytes\":8083,\"sha256\":\"766043786f7cb8cec3dd994b145102f9b5c0987094f874aee239a6b032a65c3a\",\"git_blob\":\"7219aa1d81dd0ca139085d104e5e7080a14f20db\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java\":{\"bytes\":2703,\"sha256\":\"3e5c690639cf998f8c032bcdd29099988b3235de073fcc466958d9dfd84db45b\",\"git_blob\":\"69947259eb21e97670531d2ce70f5a6081900d31\"},\".github/workflows/phase6-ferry-fresh-opening.yml\":{\"bytes\":2724,\"sha256\":\"d0c4c34b3944a1ff3db77b1ee9a7312a3b01d9076ea792868b6d7a4d41735078\",\"git_blob\":\"45a413b108ce26512711380a5230b3a7716e48f5\"},\"addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java\":{\"bytes\":18713,\"sha256\":\"07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917\",\"git_blob\":\"9f45488951617244f11d0ed01b9bdb815af89581\"}};\nconst SELECTED=[[\"result.json\",\"original-result.json.gz\",16777216,\"original_report\",null],[\"diagnostic-watchdog-modern-smoke.txt\",\"original-watchdog-modern-smoke.txt\",1048576,\"original_watchdog\",null]];\n"
+        },
+        {
+          "base_start": 5167,
+          "candidate_start": 5516,
+          "before": "function fail(code){throw new Error(\"FERRY_PROTOCOL_REPORT_\"+code);}\n",
+          "after": "function fail(code){throw new Error(\"FERRY_FRESH_OPENING_REPORT_\"+code);}\n"
+        },
+        {
+          "base_start": 13410,
+          "candidate_start": 13764,
+          "before": " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_ferry_protocol_report_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n",
+          "after": " need(obj(r)&&r.schema===1&&r.kind===\"original_failed_ferry_fresh_opening_report_custody_only\"&&r.inspection_complete===true&&r.native_acceptance_granted===false,\"RECEIPT_KIND\");\n"
+        },
+        {
+          "base_start": 26353,
+          "candidate_start": 26712,
+          "before": " return {schema:1,kind:\"verified_original_failed_ferry_protocol_report_transport\",native_acceptance_granted:false,\n",
+          "after": " return {schema:1,kind:\"verified_original_failed_ferry_fresh_opening_report_transport\",native_acceptance_granted:false,\n"
+        },
+        {
+          "base_start": 27311,
+          "candidate_start": 27675,
+          "before": "  limitations:[\"ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.\",\"The complete original report bytes remain authoritative; the separately labeled derived observer document preserves the whole original value without field or event selection.\",\"Missing, stale, capped, parse-unavailable, individually oversized and aggregate-omitted evidence does not prove absent native calls.\",\"No PNG payload is selected or decoded. Original archive member identities remain in the custody receipt.\",\"No native gameplay, verifier replay, visual acceptance, later-leg completion or release qualification is granted.\"]};\n",
+          "after": "  limitations:[\"ZIP CRC/member/source claims are exact hosted receipts, not a second ZIP download by this decoder.\",\"The complete original report bytes retain any LAST8 preparation, native_waits and protocol values with their original snapshot/cap limits; the separately labeled derived observer document preserves its whole original value. The selected watchdog is a separate exact original member, when present.\",\"Missing, stale, capped, parse-unavailable, individually oversized and aggregate-omitted evidence does not prove absent native calls.\",\"No PNG payload is selected or decoded. Original archive member identities remain in the custody receipt.\",\"No native gameplay, verifier replay, visual acceptance, later-leg completion or release qualification is granted.\"]};\n"
+        },
+        {
+          "base_start": 28005,
+          "candidate_start": 28491,
+          "before": " need(obj(parsed)&&parsed.kind===\"verified_original_failed_ferry_protocol_report_transport\",\"PARSED_RESULT_REQUIRED\");\n",
+          "after": " need(obj(parsed)&&parsed.kind===\"verified_original_failed_ferry_fresh_opening_report_transport\",\"PARSED_RESULT_REQUIRED\");\n"
+        },
+        {
+          "base_start": 28318,
+          "candidate_start": 28809,
+          "before": " need(obj(parsed)&&parsed.kind===\"verified_original_failed_ferry_protocol_report_transport\",\"PARSED_RESULT_REQUIRED\");\n",
+          "after": " need(obj(parsed)&&parsed.kind===\"verified_original_failed_ferry_fresh_opening_report_transport\",\"PARSED_RESULT_REQUIRED\");\n"
+        }
+      ],
+      "unified_hunks": 3
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "root_fixed_fresh_ferry_reader_source_review",
+  "derivation": "2d0058a04c1fe4dc6a68e19b56614c3b8f57efa0",
+  "artifacts": [
+    {
+      "name": "producer",
+      "base": {
+        "size_bytes": 27565,
+        "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+        "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+      },
+      "candidate": {
+        "size_bytes": 28226,
+        "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+        "git_blob": "42c452f03e17ccd491523336d13a2047efacd462"
+      },
+      "indexed_spans": 13,
+      "whole_forward_reverse": true
+    },
+    {
+      "name": "workflow",
+      "base": {
+        "size_bytes": 35702,
+        "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+        "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+      },
+      "candidate": {
+        "size_bytes": 36453,
+        "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b",
+        "git_blob": "b79b68ba7eea826430e5feeb9b45414ccd6fc727"
+      },
+      "indexed_spans": 21,
+      "whole_forward_reverse": true
+    },
+    {
+      "name": "spec",
+      "base": {
+        "size_bytes": 1581,
+        "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+        "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+      },
+      "candidate": {
+        "size_bytes": 1572,
+        "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e",
+        "git_blob": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934"
+      },
+      "indexed_spans": 7,
+      "whole_forward_reverse": true
+    },
+    {
+      "name": "decoder",
+      "base": {
+        "size_bytes": 28854,
+        "sha256": "ec2893bf02ff0630c12a25afc78714e405c15a07abed0b2efdd997c26578adfb",
+        "git_blob": "76a3ca5a5ba3825023298d76dcc55a3ae2ae5c7b"
+      },
+      "candidate": {
+        "size_bytes": 29350,
+        "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446",
+        "git_blob": "8108db7005dd25972e7dcd634dd4e125711b77da"
+      },
+      "indexed_spans": 9,
+      "whole_forward_reverse": true
+    }
+  ],
+  "embedding_proof": "3656eaef6f2f1b2cc408431f11926d1ad5ae9f16",
+  "source_pins_checked": 13,
+  "review": {
+    "fixed_bindings": "Exact b0c9 source/tree/sole parent, terminal push run/job/attempt and artifact size/digest.",
+    "delta": "Fixed identities and truthful labels; current controller/workflow plus exact watchdog writer source pin; one optional exact <=1MiB raw watchdog member. Whole raw report gzip and whole separately derived protocol remain lossless.",
+    "unchanged": "All acquisition/redirect/credential/ZIP CRC/hash/path/source-cleanliness helpers, archive and portable caps, strict framing and gzip checks are preserved by complete reversal and reviewed inherited helper boundaries.",
+    "data_boundary": "Report retains any LAST8 opening transitions and native_waits as original bytes. Missing/oversized/omitted evidence, stale snapshot timing and helper success do not establish absence, acceptance or boarding cause."
+  },
+  "scope": "Root static source/reversal and ready-fill review. Independent producer/decoder/concrete-tree peers still required for launch. No original request or native execution."
+}

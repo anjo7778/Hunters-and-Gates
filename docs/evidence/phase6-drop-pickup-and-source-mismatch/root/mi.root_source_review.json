@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kind": "root_mismatched_archive_reader_exact_source_review",
+  "source": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "source_tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "ordered_parents": [
+    "d285f20293a1d60d08a8604749ab5467f4c59d6c"
+  ],
+  "derivation": {
+    "size_bytes": 236013,
+    "sha256": "54b5cc8771be7b5f6d276728856b78881757d4b2349a71146169b113e24dff61",
+    "git_blob": "00de09f0b4c3400d7852bc9c81a9d2c095118c17"
+  },
+  "reversals": [
+    {
+      "name": "producer",
+      "baseline": {
+        "size_bytes": 22200,
+        "sha256": "b0ecd680bbc4d01251407b98cefae7586746ae407b26237a14c055df835f9991",
+        "git_blob": "4eb4e5953b28ee3950d6ca46144bd11deda79bb0"
+      },
+      "candidate": {
+        "size_bytes": 51264,
+        "sha256": "2058bc1d2f96a6213b51519d848f6959b7bb33773ce30d5eaef3c6d21aa0b2ea",
+        "git_blob": "568b1c21637ca3ea319f492e4f6cd3403ff7ac39"
+      },
+      "spans": 5,
+      "whole_forward_reverse": true
+    },
+    {
+      "name": "workflow",
+      "baseline": {
+        "size_bytes": 30330,
+        "sha256": "8c2647da3fc1dbe6d1416c908d5a7f58d795c62618a8b2835cf34110012a74dc",
+        "git_blob": "fdf0f09ff6f18c97a7c95e7fe2303751783929f3"
+      },
+      "candidate": {
+        "size_bytes": 74719,
+        "sha256": "a5cf1e43f70c3bc90d3cd3de000f50efd5a3d393717a315e0c04ea05da2e5ef8",
+        "git_blob": "e1f70bca8dbd435f8db22729e6c159658930eabd"
+      },
+      "spans": 10,
+      "whole_forward_reverse": true
+    },
+    {
+      "name": "spec",
+      "baseline": {
+        "size_bytes": 2175,
+        "sha256": "02cabcce619360c1bfdbf576c5abffb3186e5c7de80af6ab1d662a0dc298b12c",
+        "git_blob": "65c712d6b28540b336aa4b2a4f6e1d3f0d895243"
+      },
+      "candidate": {
+        "size_bytes": 14960,
+        "sha256": "4d264f7ddfef804c7674fee334620942698404632c4bbf104a04698231cbf777",
+        "git_blob": "730f621834e2a8598a5a1f21b373c7aa0f91708d"
+      },
+      "spans": 1,
+      "whole_forward_reverse": true
+    },
+    {
+      "name": "decoder",
+      "baseline": {
+        "size_bytes": 17992,
+        "sha256": "b0f4f18a578067e94c18a6b864971dbb9fe201cd9e595d13644327ec5b2fe955",
+        "git_blob": "cbf2ada6ee726c450eb66020968152fff3a6beab"
+      },
+      "candidate": {
+        "size_bytes": 40532,
+        "sha256": "a8c1109fd51b8966e4624f5a0a10152b5c0ad300d510e7f741b7c870d10a3cca",
+        "git_blob": "8cffe282713c9d5134b673eb6bb47999718e2ae9"
+      },
+      "spans": 14,
+      "whole_forward_reverse": true
+    }
+  ],
+  "producer_embedded_whole_exact": true,
+  "spec_embedded_whole_exact": true,
+  "producer_fixed_exact_except_ready": true,
+  "canonical_actual_tree_pins": [
+    {
+      "path": ".github/workflows/phase6-pinned-io-default-source.yml",
+      "sha": "56e1f0e9087a50cc095be2a2b60fb6933491bf0c"
+    },
+    {
+      "path": "docs/evidence/phase6-landmark-work-observation-2be1a446/pinned-source-inventory.json",
+      "sha": "9802633f7589a5c25e6c204ed46d1a2194202cfb"
+    },
+    {
+      "path": "docs/evidence/phase6-readiness-failure-observation-2be1a446/pinned-source-manifest.json",
+      "sha": "e90933e8833bc5b1191e1786934cdda454f6e608"
+    }
+  ],
+  "actual_parent_leaf_and_directory_hashes_verified": true,
+  "counts": {
+    "leaves": 7505,
+    "directories": 941,
+    "historical_pins": 31,
+    "consistent_overlaps": 6,
+    "maximum_matched_source_bytes": 488827
+  },
+  "original_zip": {
+    "id": 15908906435,
+    "bytes": 8193620,
+    "sha256": "3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846",
+    "requests_by_root_before_launch": 0
+  },
+  "original_actions_log_not_requested_again": true,
+  "original_mismatch_remains": {
+    "actual": {
+      "path": "inputs/sourcesWithNeoForge.zip",
+      "bytes": 9400903,
+      "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+      "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897"
+    },
+    "historical": {
+      "filename": "sourcesWithNeoForge.zip",
+      "historical_cache_filename": "sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+      "bytes": 9400903,
+      "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3"
+    },
+    "historical_archive_recovered": false
+  },
+  "read_only_scope": "Exact original ZIP and inner ZIP, all-member CRC/hash custody, saved original receipt/process log, independently historical-pinned complete Java members only. All original acceptance and mismatch verdicts preserved.",
+  "bounds": {
+    "outer_bytes": 134217728,
+    "outer_member": 16777216,
+    "total_expanded": 536870912,
+    "outer_members": 512,
+    "inner": {
+      "inner_archive": 16777216,
+      "inner_member": 2097152,
+      "inner_expanded": 268435456,
+      "inner_members": 32768,
+      "manifest": 8388608,
+      "matched_source_total": 2097152,
+      "source_path_chars": 512
+    },
+    "portable_total": 4194304,
+    "summary": 1048576,
+    "workflow_minutes": 15
+  },
+  "decoder_scope": "Strict7852 raw UTF8/base64/hash/JSON framing. Required receipts and individually matched sources must all be transported; only complete inner manifest may be explicitly omitted under aggregate budget or preserved as raw after specific unchanged strict JSON structure-bound refusal. No permissive parse or ZIP reacquisition.",
+  "producer_peer": "ac42292107f1aea64e470a20df1074bd3d7616c3",
+  "decoder_peer": "pending",
+  "no_runtime_acceptance": true
+}

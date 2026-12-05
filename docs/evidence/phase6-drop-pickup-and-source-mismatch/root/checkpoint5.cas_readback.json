@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "additive_evidence_checkpoint_cas_readback",
+  "intent": "17e96b1876232459313734657713347e94a4fbb4",
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "node_id": "REF_kwDOWB8r6NoANXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtc291cmNlLWV2aWRlbmNlLTIwMjYxMjA0",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-source-evidence-20261204",
+    "object": {
+      "sha": "af7a40cde24cf87674238cafd20691a1a40924fa",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/af7a40cde24cf87674238cafd20691a1a40924fa"
+    }
+  },
+  "verified": true,
+  "qualification_granted": false
+}

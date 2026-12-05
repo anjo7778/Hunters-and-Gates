@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "kind": "independent_b0c9_ferry_original_reader_producer_proof",
+  "artifacts": [
+    {
+      "name": "producer",
+      "base": {
+        "size_bytes": 27565,
+        "sha256": "3d46563de64f628b74eefb157fc7c8f791e5c470d8ad7f0d8510e6fe98f5a261",
+        "git_blob": "025612d33a23cb1207ccc45da551cccbab915cc9"
+      },
+      "candidate": {
+        "size_bytes": 28226,
+        "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+        "git_blob": "42c452f03e17ccd491523336d13a2047efacd462"
+      },
+      "indexed_spans": 13,
+      "unified_hunks": 7,
+      "forward_reverse_exact": true
+    },
+    {
+      "name": "workflow",
+      "base": {
+        "size_bytes": 35702,
+        "sha256": "dd4e7e7c3b10b51a8208b06e391bdff37ad0f818788ca3755897ae06db60b486",
+        "git_blob": "f98dbbbd8bad53afa662d61aca2faee344285e26"
+      },
+      "candidate": {
+        "size_bytes": 36453,
+        "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b",
+        "git_blob": "b79b68ba7eea826430e5feeb9b45414ccd6fc727"
+      },
+      "indexed_spans": 21,
+      "unified_hunks": 9,
+      "forward_reverse_exact": true
+    },
+    {
+      "name": "spec",
+      "base": {
+        "size_bytes": 1581,
+        "sha256": "690c4e8aa0f14071641a5cc508efac2f8517aca7cabab04c45cc3b2045122421",
+        "git_blob": "21ac10c2aea7734bc79a81026d740476651ddf3c"
+      },
+      "candidate": {
+        "size_bytes": 1572,
+        "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e",
+        "git_blob": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934"
+      },
+      "indexed_spans": 7,
+      "unified_hunks": 1,
+      "forward_reverse_exact": true
+    }
+  ],
+  "unchanged_functions": [
+    "require",
+    "unique",
+    "invalid_constant",
+    "decode",
+    "identity",
+    "write_json",
+    "read_bounded",
+    "api",
+    "validate_spec",
+    "git",
+    "source_proof",
+    "download_original",
+    "inspect_zip",
+    "check_originals",
+    "capture_binding",
+    "derive_protocol_export",
+    "export_frames"
+  ],
+  "unchanged_NoRedirect": true,
+  "main_change_scope": "Only receipt kind and documentary scope strings; all source/run/job/artifact/download/selection/postcheck/export operations exact.",
+  "complete_workflow_embedding": true,
+  "fixed_spec_exact": true,
+  "ready": false,
+  "source_api": {
+    "sha": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "tree": "b9c134684f265632614976753b855cc2eadacf4d",
+    "parents": [
+      "d17238bbd54c6a75834b05249d135f6175f77d0e"
+    ]
+  },
+  "actual_source_pins": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "bytes": 12714
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "bytes": 14277
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "sha": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "bytes": 11589
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "sha": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "bytes": 15951
+    },
+    {
+      "path": "tools/verify_client_smoke.py",
+      "sha": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "bytes": 154563
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "bytes": 56655
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha": "80ffc0f45a90187ec178e5febd05187f184dc074",
+      "bytes": 140948
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFramebufferDetail.java",
+      "sha": "146cb14e51966dfe467262ddb5ec0d3722a20c76",
+      "bytes": 1556
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "sha": "fcf7087caa02dc143dee0aefa073ee182eb6638c",
+      "bytes": 42965
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "sha": "7219aa1d81dd0ca139085d104e5e7080a14f20db",
+      "bytes": 8083
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "sha": "69947259eb21e97670531d2ce70f5a6081900d31",
+      "bytes": 2703
+    },
+    {
+      "path": ".github/workflows/phase6-ferry-fresh-opening.yml",
+      "sha": "45a413b108ce26512711380a5230b3a7716e48f5",
+      "bytes": 2724
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "sha": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "bytes": 18713
+    }
+  ],
+  "original_binding": {
+    "git_blob": "8088adbab0dfa527b991950770d6dc695f325287",
+    "run": 47461937434,
+    "job": 145489336418,
+    "attempt": 1,
+    "artifact": 15907648205,
+    "bytes": 169558,
+    "sha256": "ffbad5d12b764d21ab55eff2b7999985defb6908755a77e0c416c5c6941543cb"
+  },
+  "saved_terminal": {
+    "git_blob": "2dd70581b64a188d3a59c5984409b5a616c6596b",
+    "native_step7": "failure",
+    "strict_step8": "skipped"
+  },
+  "whole_original_report_gzip_unchanged": true,
+  "whole_derived_protocol_function_unchanged": true,
+  "optional_watchdog": {
+    "path": "diagnostic-watchdog-modern-smoke.txt",
+    "raw_bytes": 1048576,
+    "writer_source": "9f45488951617244f11d0ed01b9bdb815af89581",
+    "absent_member_explicit": true,
+    "existence_not_assumed_from_log": true
+  },
+  "decoder_scope": "Paired fixed selectors/spec read for agreement; CI owns independent full decoder/framing review. No parser/factory or accepted log was executed.",
+  "scope": "Static source and exact reconstruction only; no original ZIP/log request, JVM/native/replay, ref or launch."
+}

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "final_author_fixture_outboard_scope_receipt",
+  "status": "source_clear_runtime_efficacy_pending",
+  "source_parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "source": {
+    "size_bytes": 85947,
+    "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_map": {
+    "size_bytes": 846,
+    "sha256": "937f191a7fc67a972897f49d3b2d8ea12ea959638e5cb392b7b25c9f2b4b3b4d",
+    "git_blob": "01382cf15a8364402a50fe648aa4930d57d06708",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "manifest": {
+    "size_bytes": 2386,
+    "sha256": "51f41d32f5463c7a8f4cf49d7cbea3b27f004a030e80363e03369a075169259b",
+    "git_blob": "9b29e0b085ab4944d0b01a57949d888238643d95",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "actual_analysis": {
+    "size_bytes": 12567,
+    "sha256": "5bdd27d45c974a1277272b5588655d44864987fd86e2ca318c54b2722567bc42",
+    "git_blob": "d739ea7bfbfb12ce54a78c2131db105935c85027",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_binding": {
+    "size_bytes": 46965,
+    "sha256": "8ffb3bd3773d7da1d6564eaf145b6639b07528fb38a35504e73d4f5ad665e145",
+    "git_blob": "7e034973acee324033bc29e058eb6625e010fd40",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "native_peer": {
+    "size_bytes": 5643,
+    "sha256": "f469ab7a87cf1145700444fb624d7023506ee2837c332498ed7630353aec0857",
+    "git_blob": "09b5eea845e07ecd2b2e4432b9163cc45485632d",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "ci_peer": {
+    "size_bytes": 4780,
+    "sha256": "333d9db4f09cb33d0b198f89690eba720aa05f8e45b5f98162e005e16a43f6c7",
+    "git_blob": "7b34b8db4e8dfde6ecc64778dcc46fb67f8202e8",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "exact_change": "Reject existing in-room supporting-player candidates when their authored horizontal offset dot the authored NPC displacement from the boss is nonpositive; count those refusals explicitly. Existing nearest-player ranking applies to the remaining original candidates.",
+  "preserved": "No other method or import changes. Original actor/drop/party/funds, candidate coordinates, room/reach/geometry bounds, movement calls, native combat/target/delay/collection authority, phase0 deadline, custody assertions and cleanup remain.",
+  "evaluation_scope": "The new filter intentionally skips the later player collision query for newly rejected candidates. Retained candidates preserve the original checks and order; no claim that every rejected-candidate query count is unchanged.",
+  "epistemic_boundary": "Actual current playerTouch pickup supports a fixture-placement correction; inspected finder/issuance rules do not justify inventing production-exclusive ground pickup. The dot-product filter is not a proof of native pickup-envelope exclusion at death or later. Native item/actor motion and combat remain required runtime behavior.",
+  "future": {
+    "candidate_commit": null,
+    "candidate_tree": null,
+    "run": null,
+    "job": null,
+    "native_result": null,
+    "strict_result": null
+  },
+  "proof": {
+    "size_bytes": 3855,
+    "sha256": "74b59cc58fd3fc0fe58e1ef6a5d41702bf6e3713d08864a4a47610d2c67b83a2",
+    "git_blob": "d01425da9e1f4fc3859655646265592cd1dfcb53",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "checker": {
+    "size_bytes": 7474,
+    "sha256": "799fa83958ff9f1ce36c83aae6fae816be089dbcfa9b840785d95999fea80b44",
+    "git_blob": "237d2dc9be552b22e8ed9f9278de210b51758a1d",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "no_additional_runtime_or_original_requests": true
+}

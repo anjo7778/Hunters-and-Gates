@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "status": "INDEPENDENT_COMPLETE_TREE_CLEAR",
+  "candidate": {
+    "commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+    "tree": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+    "ordered_parents": [
+      "db6aaabee1934fc55d98aac49adb1dd622af7ea8"
+    ]
+  },
+  "parent": {
+    "commit": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+    "tree": "2d489db6512298140b879d2de526a0352372420e",
+    "ordered_parents": [
+      "16af375c51062c35db8e1d863e33569da824efc5"
+    ]
+  },
+  "counts": {
+    "parent_leaves": 7513,
+    "candidate_leaves": 7514,
+    "preserved": 7512,
+    "replaced": 1,
+    "added": 1,
+    "removed": 0,
+    "directories_including_root": 941
+  },
+  "changes": {
+    "changed": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+      }
+    ],
+    "added": [
+      {
+        "path": ".github/workflows/phase6-windows-core-drop-lifecycle.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "25ef397e4c47743ec66066e7ee2f51aa1b53093f"
+      }
+    ]
+  },
+  "directoryProof": {
+    "parent": {
+      "directories_including_root": 941,
+      "root": "2d489db6512298140b879d2de526a0352372420e",
+      "all_actual_and_plan_hashes_equal": true
+    },
+    "candidate": {
+      "directories_including_root": 941,
+      "root": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+      "all_actual_and_plan_hashes_equal": true
+    }
+  },
+  "checks_summary": {
+    "total": 1900,
+    "passed": true
+  },
+  "checks": [
+    {
+      "name": "complete_plan_identity",
+      "passed": true
+    },
+    {
+      "name": "candidate_commit_tree_and_sole_ordered_parent",
+      "passed": true
+    },
+    {
+      "name": "parent_commit_tree_and_sole_ordered_parent",
+      "passed": true
+    },
+    {
+      "name": "plan_roots_and_parent_order",
+      "passed": true
+    },
+    {
+      "name": "complete_api_tree_roots",
+      "passed": true
+    },
+    {
+      "name": "all_7513_actual_parent_tuples_match_plan",
+      "passed": true
+    },
+    {
+      "name": "all_7514_actual_candidate_tuples_match_plan",
+      "passed": true
+    },
+    {
+      "name": "all_paths_unique",
+      "passed": true
+    },
+    {
+      "name": "exact_two_declared_changes",
+      "passed": true
+    },
+    {
+      "name": "parent_helper_exact_base",
+      "passed": true
+    },
+    {
+      "name": "new_wrapper_absent_from_parent",
+      "passed": true
+    },
+    {
+      "name": "independent_parent_plus_two_changes_equals_entire_candidate",
+      "passed": true
+    },
+    {
+      "name": "exact_preservation_counts",
+      "passed": true
+    },
+    {
+      "name": "parent_all_directory_path_sets",
+      "passed": true
+    },
+    {
+      "name": "parent_all_941_directory_hashes_and_root",
+      "passed": true
+    },
+    {
+      "name": "candidate_all_directory_path_sets",
+      "passed": true
+    },
+    {
+      "name": "candidate_all_941_directory_hashes_and_root",
+      "passed": true
+    },
+    {
+      "name": "all_production_and_prior_workflow_leaves_preserved",
+      "passed": true
+    },
+    {
+      "name": "candidate_source_blob_exact",
+      "passed": true
+    },
+    {
+      "name": "candidate_wrapper_blob_exact",
+      "passed": true
+    }
+  ],
+  "all_directory_modes_040000": true,
+  "input_identities": {
+    "plan": {
+      "size_bytes": 3282016,
+      "sha256": "255890d4755f265fbba721c5d4499a38f098a6dee1ae61a7124191382b9d6476",
+      "git_blob": "337d1532199f4ea5013789a034e240bd02331b89"
+    },
+    "candidate_commit": {
+      "size_bytes": 1233,
+      "sha256": "f0f2508212f355964c92711774bcdb8a544a4c060465d67e7640487a349e2aa6",
+      "git_blob": "f3a927e7d2434820254105f1a4897a40141d3006"
+    },
+    "parent_commit": {
+      "size_bytes": 1230,
+      "sha256": "c008bd68449e9090aa40041143339159353e0a749b39b651e9a48c0bde8438b8",
+      "git_blob": "9cd9ff46a7a2618250d57554ba2c4f6da8bec81f"
+    },
+    "candidate_tree": {
+      "size_bytes": 2423815,
+      "sha256": "6090d8505ac128bc3fdae39d0b5b2b5d475a69ca78d7960356953de14f5de43b",
+      "git_blob": "100aa0cf29b43ebb68535efc88d66467cf9f7664"
+    },
+    "parent_tree": {
+      "size_bytes": 2423541,
+      "sha256": "526c88aee5028ef6fba5f21d4194c2d09d6dbfe613cda3ef32662d0c2e08227c",
+      "git_blob": "3da44be2b760bb3b105e08543c3372d722bf4773"
+    },
+    "source": {
+      "size_bytes": 33630,
+      "sha256": "ca3cc2748b5f5b013eece87b5d0945fd77ef410378ab7f5bb8fdf63ca74dcab5",
+      "git_blob": "b212dbacd6ddb971b5d91521b9dd4ec0ca058619"
+    },
+    "workflow": {
+      "size_bytes": 8941,
+      "sha256": "1d35e0e6c2ac3d5ffac6f1ab9bc2da57fc58d497f649b5b8260fbe603323bd6d",
+      "git_blob": "25ef397e4c47743ec66066e7ee2f51aa1b53093f"
+    }
+  },
+  "scope": "Fresh complete immutable Git APIs, full tuple comparison and pure V8 Git-directory reencoding. No runtime, original endpoint or ref action. API text identities are computed read-snapshot identities; this proof does not claim their bytes separately uploaded."
+}

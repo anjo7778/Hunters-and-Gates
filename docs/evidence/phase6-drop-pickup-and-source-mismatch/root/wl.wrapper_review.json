@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "windows_core_drop_lifecycle_complete_wrapper_derivation",
+  "base": {
+    "size_bytes": 8944,
+    "sha256": "85610c4a3d6d6a7fac2ec8884b9ba19073aae2219ceea0e075c9e8830d53c4bc",
+    "git_blob": "d26f6befd9c3ec1f8780bd029acc78f83961836c"
+  },
+  "candidate": {
+    "size_bytes": 8941,
+    "sha256": "1d35e0e6c2ac3d5ffac6f1ab9bc2da57fc58d497f649b5b8260fbe603323bd6d",
+    "git_blob": "25ef397e4c47743ec66066e7ee2f51aa1b53093f"
+  },
+  "branch": "diagnostic/phase6-windows-core-drop-lifecycle-20261205",
+  "path": ".github/workflows/phase6-windows-core-drop-lifecycle.yml",
+  "sole_parent": "db6aaabee1934fc55d98aac49adb1dd622af7ea8",
+  "edits": [
+    {
+      "label": "name",
+      "at_utf16_in_sequential_input": 0,
+      "old": "name: Phase 6 Windows native core damage receiver observation",
+      "new": "name: Phase 6 Windows native core drop lifecycle observation"
+    },
+    {
+      "label": "branch",
+      "at_utf16_in_sequential_input": 90,
+      "old": "diagnostic/phase6-windows-core-damage-receiver-20261205",
+      "new": "diagnostic/phase6-windows-core-drop-lifecycle-20261205"
+    },
+    {
+      "label": "concurrency",
+      "at_utf16_in_sequential_input": 194,
+      "old": "group: phase6-windows-core-damage-receiver-",
+      "new": "group: phase6-windows-core-drop-lifecycle-"
+    }
+  ],
+  "offset_scope": "Each offset indexes the full intermediate document after preceding edits; reversal applies in reverse order.",
+  "whole_forward_and_reverse": true,
+  "complete_jobs_identity": {
+    "size_bytes": 8658,
+    "sha256": "dedb832bd5c1c7e52446c2c0c134396e7be62608cbe72a7cea9ea6481ad62ce3",
+    "git_blob": "5712f1d6de32cc8293d8e4e95d7848b6dfaf83a1"
+  },
+  "whole_jobs_byte_identical": true,
+  "declared_steps": 13,
+  "scope": "Only name/push branch/concurrency metadata. Complete original Windows40-minute job/full dependency preparation/native processes/strict verifiers/collector/7-day retention remain exact; no runtime acceptance."
+}

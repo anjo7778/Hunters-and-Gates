@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "exact_windows_original_drop_lifecycle_registration",
+  "commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "tree": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+  "ordered_parents": [
+    "db6aaabee1934fc55d98aac49adb1dd622af7ea8"
+  ],
+  "branch": "diagnostic/phase6-windows-core-drop-lifecycle-20261205",
+  "workflow": ".github/workflows/phase6-windows-core-drop-lifecycle.yml",
+  "run_id": 47465426488,
+  "job_id": 145500890524,
+  "job_name": "windows-workshop-qualification",
+  "attempt": 1,
+  "event": "push",
+  "state": "queued",
+  "launch_intent": "da472835e83c4ba2ea618bc4156e586494d55f05",
+  "launch_readback": "bf1313f0790f861d97c79476a97a2be849e51a13",
+  "filled_contract": "308f1d9610ece8975f42b0a6566db213b4d71a03",
+  "original_log_owner": "/root",
+  "original_log_request_budget": 1,
+  "original_log_requests": 0,
+  "original_artifact_requests": 0,
+  "scope": "Complete original Windows diagnostic with one passive original-drop observer; no native or combined acceptance yet."
+}

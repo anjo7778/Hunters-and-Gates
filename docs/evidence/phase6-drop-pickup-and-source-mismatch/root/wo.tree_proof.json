@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "root_actual_complete_windows_outboard_candidate_proof",
+  "commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+  "tree": "78aa3dc38d8ac1043460e18a2d6c6c772b31ecc9",
+  "ordered_parents": [
+    "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263"
+  ],
+  "plan": {
+    "size_bytes": 3282582,
+    "sha256": "408184c0cfad9524e978f70618d1291b45d9df2038a454c0a652f01ac39fd2dc",
+    "git_blob": "47e556518a7331467f69f9e58920905b26ad276f"
+  },
+  "counts": {
+    "base_leaves": 7514,
+    "candidate_leaves": 7515,
+    "preserved": 7513,
+    "replacements": 1,
+    "additions": 1,
+    "removals": 0,
+    "directories": 941
+  },
+  "all_actual_parent_leaves_directories_and_root_verified": true,
+  "all_actual_candidate_leaf_tuples_exact": true,
+  "all_candidate_directory_and_root_hashes_verified": true,
+  "source_map": "01382cf15a8364402a50fe648aa4930d57d06708",
+  "root_source": "205b47bd82bb66edc810cf57f8131993b3ada616",
+  "workflow": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba",
+  "root_wrapper": "fb72d97b032920681838869e32cd8f93481b451b",
+  "wrapper_three_indexed_spans_forward_reverse": true,
+  "independent_wrapper": "51e49eafeb129ae35dae07dba7be071f14cb54ae",
+  "scope": "No ref changed, job launched, acceptance granted or original endpoint requested."
+}

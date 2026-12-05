@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "one_original_log_saved_custody",
+  "owner": "/root",
+  "run_id": 47466937625,
+  "job_id": 145505949766,
+  "attempt": 1,
+  "commit": "3fbdad4d569491a46e958bb126cccdf2b0261bfc",
+  "terminal_metadata": "bc08ccf6bc0b014c2a9208cac7c48cadc7281a39",
+  "intent": "46a51ba49ce42e759fabb20816e8346054aeb494",
+  "consumed_marker": "4da368dc56f5a893e53b89aee0591e75ae9e9289",
+  "requests": 1,
+  "maximum": 1,
+  "original_log": {
+    "size_bytes": 152049,
+    "sha256": "11fac4ce80cfa707f2cd1334fc5bc5d92a2c93f587ea030433f949187fd85f10",
+    "git_blob": "35437b56518a452ba80258f057c7d29f3f76efd3"
+  },
+  "complete_decoded_utf8_saved_before_analysis": true,
+  "bom_preserved": true,
+  "complete_readback_exact": true,
+  "analysis_performed": false,
+  "no_retry": true
+}

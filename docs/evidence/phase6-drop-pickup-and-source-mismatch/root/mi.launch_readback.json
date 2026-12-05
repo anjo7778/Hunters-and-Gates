@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "exact_fixed_reader_absent_branch_create_readback",
+  "intent": "4a8a694e1f2dccab403aba335572e616422801b2",
+  "artifact_consumed": "aff4d9037fcc77f4e9b210a0a14aa7a77a114f2f",
+  "response": {
+    "branch": "diagnostic/phase6-pinned-io-mismatch-inspection-20261205"
+  },
+  "actual_ref": {
+    "ref": "refs/heads/diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQ3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtcGlubmVkLWlvLW1pc21hdGNoLWluc3BlY3Rpb24tMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-pinned-io-mismatch-inspection-20261205",
+    "object": {
+      "sha": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/de2bede323f6090b90e2ad4f02c268751f98c4c7"
+    }
+  },
+  "verified_commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+  "verified_tree": "ad099a2e13072e83d6ca954115b0d6f146b97948",
+  "ordered_parents": [
+    "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b"
+  ]
+}

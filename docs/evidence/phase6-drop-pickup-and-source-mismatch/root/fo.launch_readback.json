@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "fixed_ferry_fresh_opening_reader_launch_readback",
+  "intent": "c3a430f7a09a59a578c3b3e760f65be7432d3b97",
+  "filled_contract": "f5c23d8d938d8116c50138556cec7c54ee13ddf2",
+  "artifact_consumed_marker": "5c6cafab3a24c9615da8666b600a10ab0b4d73d1",
+  "ref": {
+    "ref": "refs/heads/diagnostic/phase6-ferry-fresh-opening-originals-20261205",
+    "node_id": "REF_kwDOWB8r6NoAQ3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtZmVycnktZnJlc2gtb3BlbmluZy1vcmlnaW5hbHMtMjAyNjEyMDU",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-ferry-fresh-opening-originals-20261205",
+    "object": {
+      "sha": "3fbdad4d569491a46e958bb126cccdf2b0261bfc",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3fbdad4d569491a46e958bb126cccdf2b0261bfc"
+    }
+  },
+  "verified": true,
+  "qualification_granted": false
+}

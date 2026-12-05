@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "frozen_one_file_fixture_candidate_correction",
+  "base_commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "baseline": {
+    "size_bytes": 85612,
+    "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+    "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+  },
+  "candidate": {
+    "size_bytes": 85947,
+    "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_map": {
+    "size_bytes": 846,
+    "sha256": "937f191a7fc67a972897f49d3b2d8ea12ea959638e5cb392b7b25c9f2b4b3b4d",
+    "git_blob": "01382cf15a8364402a50fe648aa4930d57d06708"
+  },
+  "patch": {
+    "size_bytes": 2782,
+    "sha256": "91af46dbe574b29ae07a3ab8073db8ce5a23a0c27e7fcb2dff06efb92cb6f744",
+    "git_blob": "ffcbfb8a0f379203d17cf87aa1876e86bac24a25",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "derivation": {
+    "size_bytes": 1737,
+    "sha256": "4e23229bd97dffffe17e63f0d0f8db6b15f46b57592694543b74207a796f793f",
+    "git_blob": "65ec199e1186c386afab8ae774764c9a11e716f2",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "checker": {
+    "size_bytes": 7474,
+    "sha256": "799fa83958ff9f1ce36c83aae6fae816be089dbcfa9b840785d95999fea80b44",
+    "git_blob": "237d2dc9be552b22e8ed9f9278de210b51758a1d",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "proof": {
+    "size_bytes": 3855,
+    "sha256": "74b59cc58fd3fc0fe58e1ef6a5d41702bf6e3713d08864a4a47610d2c67b83a2",
+    "git_blob": "d01425da9e1f4fc3859655646265592cd1dfcb53",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_binding": {
+    "size_bytes": 46965,
+    "sha256": "8ffb3bd3773d7da1d6564eaf145b6639b07528fb38a35504e73d4f5ad665e145",
+    "git_blob": "7e034973acee324033bc29e058eb6625e010fd40"
+  },
+  "actual_analysis": {
+    "size_bytes": 12567,
+    "sha256": "5bdd27d45c974a1277272b5588655d44864987fd86e2ca318c54b2722567bc42",
+    "git_blob": "d739ea7bfbfb12ce54a78c2131db105935c85027"
+  },
+  "scope": "Test-only existing candidate subset; production, original native movement/clock/actor/authority/custody gates and all other fixture methods are unchanged. Runtime efficacy pending."
+}

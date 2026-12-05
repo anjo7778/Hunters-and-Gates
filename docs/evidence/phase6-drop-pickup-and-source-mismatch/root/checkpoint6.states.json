@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "kind": "frozen_phase6_drop_pickup_source_mismatch_and_ferry_report_state",
+  "frozen_at_utc": "2026-12-05 02:46:44 UTC",
+  "parent_checkpoint": "af7a40cde24cf87674238cafd20691a1a40924fa",
+  "integration": {
+    "head": "0dba9ac0d9b471cc8ed5aad0a1b1a89ad0b71b0b",
+    "test_merge": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+    "required": 21,
+    "success": 16,
+    "failure": 5,
+    "registry": "a45357e71e3ef730a79acb64b44a68c4346240aa",
+    "qualified": false,
+    "reader": "retired"
+  },
+  "windows_drop": {
+    "commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+    "run": 47465426488,
+    "job": 145500890524,
+    "outcome": "failure",
+    "original_log": "4bf5adb97ec187c35bedfafcf4d833ba3f1038d7",
+    "records": "16029592d59ae80108a278e4a20370900dcf817e",
+    "finding": "Actual original-player Post at body3227/item433 followed by native playerTouch/discard removal. Event state is not independently measured net inventory delta. Exact original NPC lot absent; later inventory-zero assertion unreached. Do not transfer timing/cause to older db6.",
+    "independent_analysis": "7fd29ac9f19a145285a2a27bd4478fdbe727fd60"
+  },
+  "windows_outboard": {
+    "commit": "67576bde56cdad99d6653fc2a381e1e422b69bcf",
+    "run": 47468941168,
+    "job": 145512535831,
+    "last_observed_state": "in_progress",
+    "registration": "5aea285ff19af99be01ef419457ef98428f77a19",
+    "source": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+    "scope": "Existing authored approach pair subset only; original full13stepWindows job. No pickup policy, new pose call or native guarantee."
+  },
+  "source_materialization": {
+    "commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "run": 47463325956,
+    "job": 145493935241,
+    "outcome": "failure_archive_pin_mismatch_after_process_success",
+    "log": "463f6742448572c3de8e3fab3b3bedc236e4388f",
+    "inspection": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775",
+    "process_log": "0d428877478ba16d2387201fe422fc9875f24017",
+    "bytes": 9400903,
+    "actual_sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "required_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "accepted_sources": 0,
+    "historical_archive_recovered": false
+  },
+  "source_mismatch_reader": {
+    "commit": "de2bede323f6090b90e2ad4f02c268751f98c4c7",
+    "run": 47469307909,
+    "job": 145513752878,
+    "last_observed_state": "queued",
+    "registration": "faedec6d960a345773d79dfb1fee85ab8ca60d9a",
+    "artifact": 15908906435,
+    "artifact_budget": "consumed_before_launch",
+    "scope": "Compare31 independently pinned members/six consistent overlaps; only full matches export. Whole archive remains unrecovered; no container-only inference or materialization rerun."
+  },
+  "ferry": {
+    "commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "run": 47461937434,
+    "job": 145489336418,
+    "outcome": "failed_original_native_schedule_deadline",
+    "original_log": "14ccb7306268c1a21e1c93136d23fbe969aa113c",
+    "reader_commit": "3fbdad4d569491a46e958bb126cccdf2b0261bfc",
+    "reader_run": 47466937625,
+    "reader_job": 145505949766,
+    "reader_outcome": "success",
+    "whole_report": "701d29e1d95ef8092914d21ac61d72f54be2bea2",
+    "watchdog": "5300a2c6f8f607423f76927d5ded6d16307e8b0d",
+    "whole_protocol": "875b39cd8fd8ef029e9c669d07bdc7ca0eab8d96",
+    "recovery": "4224c19c60fad5c94effa9f203d8467698752318",
+    "transport_omissions": 0,
+    "findings_scope": "LAST8 has11 total preparation transitions/3 omitted. First8 log overlap permits complete transition union. Three supported holds/closures; firsttwo discarded on other selected vehicles; no retained fresh release. Protocol snapshot explicitly nonterminal with0calls,9736localstart returns, no captured boxContains true. Native wait residual_millis is a frozen entry field, not terminal remaining time. Exact source correction remains under analysis; no Ferry runtime acceptance."
+  },
+  "future_gates": [
+    "Evidence-backed remaining corrections",
+    "Fresh exact21 on final combined source",
+    "Qualified ordinary merge",
+    "12native release prerequisites plus publisher",
+    "Immutable publicalpha2JAR",
+    "Separate16archive/schema3activation",
+    "Released-pack server and Windows install/update/rollback/resync/repair",
+    "Truthful final documentation"
+  ],
+  "evidence_branch_scope": "Additive evidence only; preserve every prior leaf and inherited non-evidence differences. Never merge this branch as source.",
+  "budgets": {
+    "consumed_root_logs": 30,
+    "pending_root_logs": [
+      145512535831,
+      145513752878
+    ],
+    "original_ZIPs_consumed": [
+      15863950227,
+      15856377223,
+      15872616582,
+      15891426291,
+      15890779731,
+      15893564932,
+      15894166469,
+      15897865907,
+      15899196582,
+      15904020160,
+      15904527193,
+      15907648205,
+      15908906435
+    ],
+    "retained_copy_ZIPs_consumed": [
+      15898779197
+    ]
+  }
+}

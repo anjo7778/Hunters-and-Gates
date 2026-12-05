@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "final_frozen_fixture_outboard_correction_handoff",
+  "intended_parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "source": {
+    "size_bytes": 85947,
+    "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_map": {
+    "size_bytes": 846,
+    "sha256": "937f191a7fc67a972897f49d3b2d8ea12ea959638e5cb392b7b25c9f2b4b3b4d",
+    "git_blob": "01382cf15a8364402a50fe648aa4930d57d06708",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "manifest": {
+    "size_bytes": 2386,
+    "sha256": "51f41d32f5463c7a8f4cf49d7cbea3b27f004a030e80363e03369a075169259b",
+    "git_blob": "9b29e0b085ab4944d0b01a57949d888238643d95",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "patch": {
+    "size_bytes": 2782,
+    "sha256": "91af46dbe574b29ae07a3ab8073db8ce5a23a0c27e7fcb2dff06efb92cb6f744",
+    "git_blob": "ffcbfb8a0f379203d17cf87aa1876e86bac24a25",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "derivation": {
+    "size_bytes": 1737,
+    "sha256": "4e23229bd97dffffe17e63f0d0f8db6b15f46b57592694543b74207a796f793f",
+    "git_blob": "65ec199e1186c386afab8ae774764c9a11e716f2",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "checker": {
+    "size_bytes": 7474,
+    "sha256": "799fa83958ff9f1ce36c83aae6fae816be089dbcfa9b840785d95999fea80b44",
+    "git_blob": "237d2dc9be552b22e8ed9f9278de210b51758a1d",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "proof": {
+    "size_bytes": 3855,
+    "sha256": "74b59cc58fd3fc0fe58e1ef6a5d41702bf6e3713d08864a4a47610d2c67b83a2",
+    "git_blob": "d01425da9e1f4fc3859655646265592cd1dfcb53",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "actual_analysis": {
+    "size_bytes": 12567,
+    "sha256": "5bdd27d45c974a1277272b5588655d44864987fd86e2ca318c54b2722567bc42",
+    "git_blob": "d739ea7bfbfb12ce54a78c2131db105935c85027",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_binding": {
+    "size_bytes": 46965,
+    "sha256": "8ffb3bd3773d7da1d6564eaf145b6639b07528fb38a35504e73d4f5ad665e145",
+    "git_blob": "7e034973acee324033bc29e058eb6625e010fd40",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "README": {
+    "size_bytes": 5367,
+    "sha256": "a89b0dce2101a80697f028be1609b2dc731ef55a64085d3833d22ef8fb50e3e2",
+    "git_blob": "7a66ea9e7aa9d04d9bbb85f861d6d667dcc16c8d",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "independent_peers": {
+    "native": {
+      "size_bytes": 5643,
+      "sha256": "f469ab7a87cf1145700444fb624d7023506ee2837c332498ed7630353aec0857",
+      "git_blob": "09b5eea845e07ecd2b2e4432b9163cc45485632d",
+      "uploaded": true,
+      "readback_exact": true
+    },
+    "ci": {
+      "size_bytes": 4780,
+      "sha256": "333d9db4f09cb33d0b198f89690eba720aa05f8e45b5f98162e005e16a43f6c7",
+      "git_blob": "7b34b8db4e8dfde6ecc64778dcc46fb67f8202e8",
+      "uploaded": true,
+      "readback_exact": true
+    }
+  },
+  "evidence_map": {
+    "size_bytes": 5646,
+    "sha256": "ae5093224cd5da1bd7863b5066852b4299720cffe01b287802c89f1f6a3b816b",
+    "git_blob": "a236d3b01689140802b1540cd64fe51cc7ece98b",
+    "file_count": 17,
+    "total_bytes": 205787
+  },
+  "status": "both_source_peers_clear__complete_tree_and_runtime_pending",
+  "limitations": [
+    "Only the existing fixture candidate subset changes; production and native authority remain exact.",
+    "Outboard construction relation does not prove native pickup exclusion or later physical positions.",
+    "Native combat, original-item custody and all later operations still must complete under their original bounds.",
+    "No original endpoint, ref, native run or launch by this author."
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "kind": "additive_evidence_tree_elements",
+  "prefix": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/",
+  "file_count": 28,
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "568b1c21637ca3ea319f492e4f6cd3403ff7ac39",
+      "size_bytes": 51264,
+      "sha256": "2058bc1d2f96a6213b51519d848f6959b7bb33773ce30d5eaef3c6d21aa0b2ea"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/workflow.unfilled.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1f70bca8dbd435f8db22729e6c159658930eabd",
+      "size_bytes": 74719,
+      "sha256": "a5cf1e43f70c3bc90d3cd3de000f50efd5a3d393717a315e0c04ea05da2e5ef8"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/spec.unfilled.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "730f621834e2a8598a5a1f21b373c7aa0f91708d",
+      "size_bytes": 14960,
+      "sha256": "4d264f7ddfef804c7674fee334620942698404632c4bbf104a04698231cbf777"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/decoder.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cffe282713c9d5134b673eb6bb47999718e2ae9",
+      "size_bytes": 40532,
+      "sha256": "a8c1109fd51b8966e4624f5a0a10152b5c0ad300d510e7f741b7c870d10a3cca"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/derivation.full.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00de09f0b4c3400d7852bc9c81a9d2c095118c17",
+      "size_bytes": 236013,
+      "sha256": "54b5cc8771be7b5f6d276728856b78881757d4b2349a71146169b113e24dff61"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/derivation.producer-stage.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1323888367997c95c3b7a3526e8306b2b495337",
+      "size_bytes": 184582,
+      "sha256": "fef9c43f2b70d3b1ada377fbc2bc9f1da6b8ae15359e578ee371ec23f9ca7b7c"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/preservation.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64be99f1c6f85814cce4ec5bae3c932c0ec3ceb7",
+      "size_bytes": 174658,
+      "sha256": "9367bdc207ccb1d7d9f2dca8399c0db24756a45ab5db25a689b14d3d28599724"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52a4d9c79d21ca11a76208a480d6b7bcce2422df",
+      "size_bytes": 5733,
+      "sha256": "b3b8ee036b397ab8b3b3e28e9f394ec23a8079ab5a5be40b1193fa49809c4279"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "428365f3a518012248db876e4762c23f18d5aa77",
+      "size_bytes": 8426,
+      "sha256": "fe49cfa64a63ca9eb6953ab38908bd1b9af24e14aaae821545d4fbdfcbe3c4ab"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/producer-stage-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c547ad5e33fc23e4f6520efe982e59b1ada39849",
+      "size_bytes": 6241,
+      "sha256": "8f2dcc1d8784235baa6c28ab5fdeba9d5ef1a77a2bc318ec065d6c2c9335966f"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04877d93ecc79f579c81a59fae574d91c8c20634",
+      "size_bytes": 7428,
+      "sha256": "0b961a17387a06eb35ccabcc1b22432cb6ce680cae77ce976c7cd617f2602a50"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa3522e7a9e3b050a5ed4aa3cf076c5424a72fab",
+      "size_bytes": 656,
+      "sha256": "c9faeffb2998268f954bf869657fe1784e6cb09c044d4eed099f55e48eb6298b"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50b4b92033af2233ec24d177346b688b144d2bf3",
+      "size_bytes": 5202,
+      "sha256": "ed664cdc3d75683b712e6605a5d79f188e5839ba6b2ca6cdd26fd1a7b2e7a4f8"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df462dacfe7bc60556e3a6d47554fb4e8abe00ab",
+      "size_bytes": 4785,
+      "sha256": "e79405f1e0ea191ddd7edcd78c664c6085b35675201deabcc2bbecd358280e37"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/producer-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac42292107f1aea64e470a20df1074bd3d7616c3",
+      "size_bytes": 6453,
+      "sha256": "f53698d7e7490051ffa126178da03e01878743fe51f50443fa92d0f1d727c4b0"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/producer-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7240337b5769e10b6ef2f5f5c43b2c84793f753f",
+      "size_bytes": 26086,
+      "sha256": "5543b4d02cf2e7758744c9995f872e1dc76fe4d34fca3a4cdae7c1203ad38cdc"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/producer-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5af592ba79453c393f04157fc03c9ccd6679431",
+      "size_bytes": 13279,
+      "sha256": "58d5fbbb1185447ddb8859fbfe4dd5fe67c203fee0e944a64f9854d6a35d8e36"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/decoder-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcff492fe7d82aad24bcba6a57652fa263299b9a",
+      "size_bytes": 5866,
+      "sha256": "82cb4ec4d14ab2cd31a0ba2ffd060c72fb2dab1e527c597c5d64558957c01b39"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/decoder-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fedc3f26efbccd759f92ca29bfe507d15dea5aa5",
+      "size_bytes": 5095,
+      "sha256": "4977f96d12f370b9480a216bfaa76be07bf348fd1dd88ff3f562c6624bec325b"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/decoder-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "063c54a1baa81f182f2ee1018b0a6ce9134e52b4",
+      "size_bytes": 7987,
+      "sha256": "f880056aecbc4805d1897c1e876aa3931a58c1bc31046d8817c92bbd7bf3d2c8"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/actual-mismatch-assessment.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cb1b54888ace381a56e6c47139fa80cbf94316e",
+      "size_bytes": 5546,
+      "sha256": "abbe446480c992c80030c3cf282b15c67d73f65cee7744f85ec7b8705202597e"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/actual-mismatch-literal-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1011dc78cf85bafd54911b60d1a7d93132eb5491",
+      "size_bytes": 22461,
+      "sha256": "5bc3cddd085ec7b227a8569d1e55bae7cca442c21714cd3cf0853d4a9165d429"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/actual-artifact-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50a6640515b1a632a88bdcfa558889bbada2c668",
+      "size_bytes": 3339,
+      "sha256": "8757e9d9ff6890d78103ed74ca01ff9eae81942357a1889111afb5e26676eec6"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/original-inspection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775",
+      "size_bytes": 18129,
+      "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/original-process.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d428877478ba16d2387201fe422fc9875f24017",
+      "size_bytes": 4708,
+      "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/historical-source-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+      "size_bytes": 7081,
+      "sha256": "faa7d7c897306b42adc4118d214d7a2e70a8b5ae0d8885b13d577a1875c54e11"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/historical-readiness-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90933e8833bc5b1191e1786934cdda454f6e608",
+      "size_bytes": 3077,
+      "sha256": "a73ca94d52a7a71fc0771d2786a009087762f2374938739bda92745da4d93868"
+    },
+    {
+      "path": "docs/evidence/phase6-pinned-io-mismatch-preparation-0c3c9fbf/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9593b5a4750645058e7f38641b242cd9212271ec",
+      "size_bytes": 9304,
+      "sha256": "90a5127998b678301dad0872ae5c7fa8d663fd676b9dde2f1cf9f7559d6044ff"
+    }
+  ],
+  "scope": "Preparation and actual saved mismatch evidence only. No new runtime outcome, original acquisition or historical whole-archive recovery is claimed."
+}

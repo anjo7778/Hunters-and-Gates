@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "saved_default_source_archive_mismatch_assessment",
+  "status": "materialization_completed_historical_archive_not_recovered",
+  "helper_commit": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+  "helper_tree": "f670de1f88f900518b0d65a13be515740d223340",
+  "helper_parent": "d285f20293a1d60d08a8604749ab5467f4c59d6c",
+  "run_id": 47463325956,
+  "job_id": 145493935241,
+  "attempt": 1,
+  "evidence": {
+    "inspection": {
+      "size_bytes": 18129,
+      "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631",
+      "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775"
+    },
+    "process_log": {
+      "size_bytes": 4708,
+      "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+      "git_blob": "0d428877478ba16d2387201fe422fc9875f24017"
+    },
+    "original_actions_log": {
+      "size_bytes": 152501,
+      "sha256": "8a185614ab21140af16a7af6042421a20c23df91ece80293b43cd912f93a020b",
+      "git_blob": "463f6742448572c3de8e3fab3b3bedc236e4388f"
+    },
+    "root_recovery": "7d66b2eb476e2ec7cef298165c536794d4c88850",
+    "literal_source_proof": {
+      "size_bytes": 22461,
+      "sha256": "5bc3cddd085ec7b227a8569d1e55bae7cca442c21714cd3cf0853d4a9165d429",
+      "git_blob": "1011dc78cf85bafd54911b60d1a7d93132eb5491"
+    }
+  },
+  "actual": {
+    "process_return_code": 0,
+    "process_duration_nanos": "178102162980",
+    "timed_out": false,
+    "overflow": false,
+    "reader_error": null,
+    "eof": true,
+    "process_stopped": true,
+    "reader_stopped": true,
+    "whole_log_bytes": 4708,
+    "archive_bytes": 9400903,
+    "archive_sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "archive_git_blob_reported_only": "7a8e9ac90cd3ed7335307636c037d7558d681897",
+    "archive_retained_path": "inputs/sourcesWithNeoForge.zip",
+    "required_archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "historical_archive_matched": false,
+    "java_sources_exported": 0
+  },
+  "findings": [
+    "The actual dependency process completed successfully. The mandatory historical archive size and SHA256 check then correctly refused the resulting archive.",
+    "The producer copies the whole produced archive into retained inputs before checking the historical pin. Its main calls inspect_sources only after that check returns; this failure therefore contains no inspected member identities.",
+    "The original e417 build names ModDev 2.0.149, Java 21 and NeoForge through neo_version=21.1.259. The isolated mini-project uses those same explicit version values. A full text search found no explicit accessTransformers, parchment, interfaceInjection or additionalMinecraftArtifacts setting in that original build; that is a source-scope finding, not a proof that all convention-derived dependency transformations are identical.",
+    "The complete process log records the tool versions and successful source pipeline, but contains no determination of the archive mismatch cause.",
+    "The two historical manifests provide 31 distinct complete member size/SHA256 pins with six consistent overlaps. Ten of the original 20 requested members have those independent pins; ten have no independently recorded historical member pin in these manifests."
+  ],
+  "unproved": [
+    "No evidence establishes that the difference is only ZIP timestamps, ordering, compression or other container metadata.",
+    "No old whole-archive byte copy or full old central-directory/member inventory has been recovered. A match of selected members cannot prove all old source members match.",
+    "The current produced archive and its computed Git identity have not been separately acquired. The original inspection reports them; the fresh retained-artifact reader must verify actual bytes.",
+    "No concrete transformation/configuration defect is established that would justify another materialization attempt."
+  ],
+  "authorized_next_inspection": {
+    "kind": "one_new_retained_artifact_read_only_mismatch_comparison",
+    "sole_parent": "0c3c9fbfda6dc5fcab85e0b90fe7054996b18a5b",
+    "artifact_id": 15908906435,
+    "artifact_bytes": 8193620,
+    "artifact_sha256": "3621b57c47eddbc939e0a8f06f2378289ff36efb215fb769910155b6d09a0846",
+    "require_saved_inspection_exact": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775",
+    "require_retained_inner_exact_sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+    "requirements": [
+      "Root remains sole owner of the one new outer ZIP acquisition and future helper original log.",
+      "Preserve untouched outer ZIP and complete retained inner ZIP, validate all safe member names/types/bounds and CRC/hash, and require complete original inspection byte equality.",
+      "Compare all 31 actually available historical member size/SHA256 pins, separately reporting matched, mismatched and missing.",
+      "Export only complete members whose actual full size/SHA256 match their independently recorded historical pins; label each as individually matched, with full historical archive recovery false.",
+      "Preserve the original cc2300 requirement and mismatch verdict. Do not infer unpinned historical identity, normalize/repack archives, rerun materialization or claim runtime qualification."
+    ]
+  },
+  "actions": {
+    "saved_git_reads": true,
+    "pure_v8_hashing_and_literal_selection": true,
+    "original_endpoint_calls": 0,
+    "artifact_acquisitions": 0,
+    "local_or_hosted_execution": 0,
+    "refs_changed": 0,
+    "source_changes": 0
+  }
+}

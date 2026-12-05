@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "kind": "fixture_outboard_source_and_actual_basis_evidence_map",
+  "base_commit": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+      "bytes": 85947,
+      "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/source-elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01382cf15a8364402a50fe648aa4930d57d06708",
+      "bytes": 846,
+      "sha256": "937f191a7fc67a972897f49d3b2d8ea12ea959638e5cb392b7b25c9f2b4b3b4d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b29e0b085ab4944d0b01a57949d888238643d95",
+      "bytes": 2386,
+      "sha256": "51f41d32f5463c7a8f4cf49d7cbea3b27f004a030e80363e03369a075169259b"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/fixture-outboard.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffcbfb8a0f379203d17cf87aa1876e86bac24a25",
+      "bytes": 2782,
+      "sha256": "91af46dbe574b29ae07a3ab8073db8ce5a23a0c27e7fcb2dff06efb92cb6f744"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/indexed-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65ec199e1186c386afab8ae774764c9a11e716f2",
+      "bytes": 1737,
+      "sha256": "4e23229bd97dffffe17e63f0d0f8db6b15f46b57592694543b74207a796f793f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/preservation-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "237d2dc9be552b22e8ed9f9278de210b51758a1d",
+      "bytes": 7474,
+      "sha256": "799fa83958ff9f1ce36c83aae6fae816be089dbcfa9b840785d95999fea80b44"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d01425da9e1f4fc3859655646265592cd1dfcb53",
+      "bytes": 3855,
+      "sha256": "74b59cc58fd3fc0fe58e1ef6a5d41702bf6e3713d08864a4a47610d2c67b83a2"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e034973acee324033bc29e058eb6625e010fd40",
+      "bytes": 46965,
+      "sha256": "8ffb3bd3773d7da1d6564eaf145b6639b07528fb38a35504e73d4f5ad665e145"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/actual-fdd40-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d739ea7bfbfb12ce54a78c2131db105935c85027",
+      "bytes": 12567,
+      "sha256": "5bdd27d45c974a1277272b5588655d44864987fd86e2ca318c54b2722567bc42"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c18b6f96df44a4d97fc242fc22b0e52ad0b0325",
+      "bytes": 3807,
+      "sha256": "4a3b8c7b2aed17a0dbaa6d57c8b17ede689df03f392e5b0415821088a145334f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a66ea9e7aa9d04d9bbb85f861d6d667dcc16c8d",
+      "bytes": 5367,
+      "sha256": "a89b0dce2101a80697f028be1609b2dc731ef55a64085d3833d22ef8fb50e3e2"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/native-source-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09b5eea845e07ecd2b2e4432b9163cc45485632d",
+      "bytes": 5643,
+      "sha256": "f469ab7a87cf1145700444fb624d7023506ee2837c332498ed7630353aec0857"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/native-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e1b322bd10b5a01b124519b7f6123a9e4e7e3d0",
+      "bytes": 1321,
+      "sha256": "df7c4b4b24dcbf41231e4dd3dcc881562b8a8ad4e4654d191373fdcdea310b8d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/native-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "566d8e1742d5bc4dd028ab46365fb23063030e5d",
+      "bytes": 3606,
+      "sha256": "8a91b0dcba0ad711943ff5a43f2757c1d9fa20d4cb854229403a43d76597edc6"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/ci-source-peer.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b34b8db4e8dfde6ecc64778dcc46fb67f8202e8",
+      "bytes": 4780,
+      "sha256": "333d9db4f09cb33d0b198f89690eba720aa05f8e45b5f98162e005e16a43f6c7"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12485726941fe67a9b525ee5ca5d514bcd581c72",
+      "bytes": 8884,
+      "sha256": "d55b86bb70590158fea5c8d620c6989a4156e3565d436c1857075b45d2237cec"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-outboard-fixture-fdd40/ci-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bfc32474a8f69ec6ca0dd739eb0708261ff90f6",
+      "bytes": 7820,
+      "sha256": "95a988207f15179ac58d874171c878b7d76952c700dfc297a9767b75a981091f"
+    }
+  ],
+  "file_count": 17,
+  "total_bytes": 205787,
+  "scope": "Immutable evidence-only copies and reviews. Actual integration source replacement is the separate one-file source map. No source/ref/runtime acceptance is performed by this evidence map."
+}

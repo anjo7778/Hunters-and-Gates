@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "pending_complete_windows_outboard_qualification_contract",
+  "ready": false,
+  "source_parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "workflow_path": ".github/workflows/phase6-windows-npc-outboard.yml",
+  "push_branch": "diagnostic/phase6-windows-npc-outboard-20261205",
+  "workflow": {
+    "size_bytes": 8916,
+    "sha256": "f284992037f0b5b3bec79b30e6a07b0d0ed06dd2a9d820972aab92b30b611b90",
+    "git_blob": "4fc41d41e4d6e9a37a86378788fdc54f50dc3aba",
+    "uploaded": true,
+    "readback_exact": true
+  },
+  "source_map": "01382cf15a8364402a50fe648aa4930d57d06708",
+  "source_manifest": "9b29e0b085ab4944d0b01a57949d888238643d95",
+  "reviewed_source": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107",
+    "base_git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+  },
+  "source_peers": [
+    "7b34b8db4e8dfde6ecc64778dcc46fb67f8202e8",
+    "09b5eea845e07ecd2b2e4432b9163cc45485632d"
+  ],
+  "wrapper_baseline": "25ef397e4c47743ec66066e7ee2f51aa1b53093f",
+  "source_role": "push_head",
+  "checkout_expression": "${{ github.sha }}",
+  "actual_commit": null,
+  "actual_tree": null,
+  "actual_run_id": null,
+  "actual_run_attempt": null,
+  "actual_job_id": null,
+  "actual_artifact": null,
+  "allowed_content_delta": "Three header-only substitutions: display name, exact push branch, concurrency group. The entire 8658-byte jobs block is unchanged.",
+  "source_composition_scope": "One reviewed fixture replacement plus this new wrapper; existing observer integrations remain inherited and unchanged.",
+  "runtime_qualification": "Pending. This metadata does not execute an approval gate; root must independently review concrete source/tree and actual launch binding.",
+  "unchanged_constraints": [
+    "13 complete original steps",
+    "Windows 40-minute job",
+    "all Java resource and diagnostic flags",
+    "native and workshop commands/profiles",
+    "strict verifiers and no-skip requirements",
+    "original collectors and artifact upload",
+    "permissions and pinned actions",
+    "non-cancelling concurrency"
+  ],
+  "no_runtime_or_original_endpoint_claim": true
+}

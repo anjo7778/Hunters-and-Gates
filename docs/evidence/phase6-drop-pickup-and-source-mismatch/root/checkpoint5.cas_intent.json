@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "additive_evidence_checkpoint_cas_intent",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "expected_sha": "b2dd2ee2d2a32bb206c44b1c59db6df5c3a94406",
+  "target_sha": "af7a40cde24cf87674238cafd20691a1a40924fa",
+  "target_tree": "66d647093c87be167517d795e256c53bfcfa02ba",
+  "ordered_parents": [
+    "b2dd2ee2d2a32bb206c44b1c59db6df5c3a94406"
+  ],
+  "root_proof": "69be3f5c2bdc8ddc3d92e0a7a0b4adb8289876a1",
+  "peer": "4d2f5a2ce5f32b0a620c7a31c8951188b71f9923",
+  "peer_proof": "608121d20617ed690230d5825e3043caddbd0067",
+  "full_plan": "0e6c89d472ac962d3046ee077aa977681964c9db",
+  "scope": "Exactly 144 additive documentation evidence files; no qualification, integration, merge or release action."
+}

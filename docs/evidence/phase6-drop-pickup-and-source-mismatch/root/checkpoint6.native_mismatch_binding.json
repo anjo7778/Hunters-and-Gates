@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "kind": "saved_default_source_mismatch_literal_and_source_binding",
+  "originals": {
+    "inspection": {
+      "size_bytes": 18129,
+      "sha256": "7e0f66ab2d116fa1b66b5bc31e8064ff51709a7a7865311ddfce359f15651631",
+      "git_blob": "fb5daa1b63ddd4c0e7ac95186eaa4b9775d2e775"
+    },
+    "process_log": {
+      "size_bytes": 4708,
+      "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+      "git_blob": "0d428877478ba16d2387201fe422fc9875f24017"
+    },
+    "root_recovery": {
+      "size_bytes": 3880,
+      "sha256": "786ea249801dfd648ac11654efdc2e21b316fbb7d7ddc006fdb1451a65cd37e3",
+      "git_blob": "7d66b2eb476e2ec7cef298165c536794d4c88850"
+    }
+  },
+  "parsed_actual": {
+    "status": "inspection_error",
+    "error_type": "ValueError",
+    "error_message": "Materialized archive differs from exact historical primary input",
+    "materialization": {
+      "command": [
+        "bash",
+        "gradlew",
+        "--no-daemon",
+        "--max-workers=2",
+        "--console=plain",
+        ":createMinecraftArtifacts"
+      ],
+      "working_directory_scope": "isolated dependency project outside tested-source",
+      "timeout_seconds": 1200,
+      "output_cap_bytes": 4194304,
+      "target_game_or_test_executed": false,
+      "timed_out": false,
+      "overflow": false,
+      "reader_error": null,
+      "eof": true,
+      "bytes_retained": 4708,
+      "return_code": 0,
+      "process_stopped": true,
+      "reader_stopped": true,
+      "duration_nanos": 178102162980,
+      "log": {
+        "bytes": 4708,
+        "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+        "git_blob": "0d428877478ba16d2387201fe422fc9875f24017",
+        "retained_path": "dependency-source-materialization.log"
+      }
+    },
+    "materialized_archive": {
+      "bytes": 9400903,
+      "sha256": "7cb48653ca94f9d43eda6f8b3b56d0503815cd07b76a5405f91297fa73f7bfd3",
+      "git_blob": "7a8e9ac90cd3ed7335307636c037d7558d681897",
+      "retained_path": "inputs/sourcesWithNeoForge.zip",
+      "verified_against_historical_pin": false
+    },
+    "sources": []
+  },
+  "literal_spans": [
+    {
+      "source": {
+        "size_bytes": 4708,
+        "sha256": "b3d4d20830dced1af1e71f23887787f44bd1d4422ff43ca3a6e66b628ff87929",
+        "git_blob": "0d428877478ba16d2387201fe422fc9875f24017"
+      },
+      "first_line": 17,
+      "last_line": 77,
+      "utf16_start": 798,
+      "utf16_end": 4508,
+      "utf8_start": 798,
+      "utf8_end": 4572,
+      "literal_identity": {
+        "size_bytes": 3774,
+        "sha256": "539c933ba33369b94bf45872aea3bfb261b6f4452b4e98688b943331d8850793",
+        "git_blob": "e99af73c8dcc52abcd5f501ba790f6d06172ab8e"
+      },
+      "literal": "Loaded 131 artifacts from /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/pinned-io-source-project/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties\n\u001b[1m*** Started working on \u001b[4mdownloadJson\u001b[23;0m\u001b[23;0m\n  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json\n  ↓ https://piston-meta.mojang.com/v1/packages/c2edce3f2e7ea75b0bb0cdf778c6876aa00f2b14/1.21.1.json\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mdownloadJson\u001b[23;0m in 0.39s\n\u001b[1m*** Started working on \u001b[4mdownloadClientMappings\u001b[23;0m\u001b[23;0m\n\u001b[1m*** Started working on \u001b[4mdownloadServer\u001b[23;0m\u001b[23;0m\n\u001b[1m*** Started working on \u001b[4mdownloadClient\u001b[23;0m\u001b[23;0m\n  ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar\n  ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar\n  ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mdownloadClientMappings\u001b[23;0m in 0.47s\n\u001b[1m*** Started working on \u001b[4mmergeMappings\u001b[23;0m\u001b[23;0m\n ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mdownloadClient\u001b[23;0m in 0.86s\n\u001b[1m*** Started working on \u001b[4mstripClient\u001b[23;0m\u001b[23;0m\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mdownloadServer\u001b[23;0m in 1.19s\n\u001b[1m*** Started working on \u001b[4mextractServer\u001b[23;0m\u001b[23;0m\n ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mextractServer\u001b[23;0m in 0.79s\n\u001b[1m*** Started working on \u001b[4mstripServer\u001b[23;0m\u001b[23;0m\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mmergeMappings\u001b[23;0m in 3.97s\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mstripServer\u001b[23;0m in 2.47s\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mstripClient\u001b[23;0m in 3.67s\n\u001b[1m*** Started working on \u001b[4mmerge\u001b[23;0m\u001b[23;0m\n ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mmerge\u001b[23;0m in 3.29s\n\u001b[1m*** Started working on \u001b[4mrename\u001b[23;0m\u001b[23;0m\n ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mrename\u001b[23;0m in 6.92s\n\u001b[1m*** Started working on \u001b[4mdecompile\u001b[23;0m\u001b[23;0m\n ↳ Running external tool org.vineflower:vineflower:1.10.1\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mdecompile\u001b[23;0m in 63.07s\n\u001b[1m*** Started working on \u001b[4minject\u001b[23;0m\u001b[23;0m\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4minject\u001b[23;0m in 2.12s\n\u001b[1m*** Started working on \u001b[4mpatch\u001b[23;0m\u001b[23;0m\n ↳ Running external tool io.codechicken:DiffPatch:2.0.0.36:all\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mpatch\u001b[23;0m in 2.76s\n\u001b[1m*** Started working on \u001b[4mapplyNeoforgePatches\u001b[23;0m\u001b[23;0m\n ↳ Running external tool io.codechicken:DiffPatch:2.0.0.36:all\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mapplyNeoforgePatches\u001b[23;0m in 2.30s\n\u001b[1m*** Started working on \u001b[4mtransformSources\u001b[23;0m\u001b[23;0m\n ↳ Running external tool net.neoforged.jst:jst-cli-bundle:2.0.11\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mtransformSources\u001b[23;0m in 8.80s\n\u001b[1m*** Started working on \u001b[4mrecompile\u001b[23;0m\u001b[23;0m\n 96 items on the compile classpath\n 0 items on the sourcepath\n\u001b[1m*** Started working on \u001b[4msourcesWithNeoForge\u001b[23;0m\u001b[23;0m\n Compiling 5364 source files\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4msourcesWithNeoForge\u001b[23;0m in 3.76s\nCopied 0 resource files\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mrecompile\u001b[23;0m in 36.14s\n\u001b[1m*** Started working on \u001b[4mcompiledWithNeoForge\u001b[23;0m\u001b[23;0m\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4mcompiledWithNeoForge\u001b[23;0m in 5.07s\n\u001b[1m*** Started working on \u001b[4msourcesAndCompiledWithNeoForge\u001b[23;0m\u001b[23;0m\n \u001b[1m\u001b[92m✓\u001b[23;0m Completed \u001b[4msourcesAndCompiledWithNeoForge\u001b[23;0m in 2.70s\nTotal runtime: 139.34s\n\n\nBUILD SUCCESSFUL in 2m 56s\n1 actionable task: 1 executed\n"
+    },
+    {
+      "source": {
+        "size_bytes": 24314,
+        "sha256": "0756b34777bf64360c87a36527baa2708f457b688cf15cf1f67b801a7e4772fc",
+        "git_blob": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b"
+      },
+      "first_line": 229,
+      "last_line": 254,
+      "utf16_start": 11744,
+      "utf16_end": 13608,
+      "utf8_start": 11744,
+      "utf8_end": 13608,
+      "literal_identity": {
+        "size_bytes": 1864,
+        "sha256": "8832e90bec3f6103dc1191a603820dc7799e0220563c293afe320f9675a345d1",
+        "git_blob": "495da3521dcd94ff6e41c6b59d8425b216f015d8"
+      },
+      "literal": "            reader.join(timeout=SPEC[\"limits\"][\"shutdown_seconds\"])\n        row[\"process_stopped\"] = process is not None and process.poll() is not None\n        row[\"reader_stopped\"] = reader is not None and not reader.is_alive()\n        row[\"duration_nanos\"] = time.monotonic_ns() - began\n    require(row[\"process_stopped\"] and row[\"reader_stopped\"], \"Source process/output reader did not stop\")\n    if target.is_file():\n        row[\"log\"] = {**file_identity(target), \"retained_path\": target.relative_to(OUT).as_posix()}\n    require(not row[\"timed_out\"] and not row[\"overflow\"] and row[\"reader_error\"] is None\n            and row[\"eof\"] and row[\"return_code\"] == 0, \"Dependency source pipeline did not complete\")\n    require(SPEC[\"materialization\"][\"result\"] == \"build/moddev/artifacts/neoforge-21.1.259-sources.jar\", \"Wrong fixed result path\")\n    generated = WORK / SPEC[\"materialization\"][\"result\"]\n    require(generated.resolve().is_relative_to(WORK)\n            and all(not parent.is_symlink() for parent in (generated, generated.parent, generated.parent.parent, generated.parent.parent.parent)),\n            \"Generated source archive escapes the isolated project\")\n    raw = bounded(generated, SPEC[\"limits\"][\"archive_bytes\"])\n    inputs = OUT / \"inputs\"\n    inputs.mkdir()\n    destination = inputs / SPEC[\"archive\"][\"filename\"]\n    destination.write_bytes(raw)\n    facts = identity(raw)\n    report[\"materialized_archive\"] = {**facts, \"retained_path\": destination.relative_to(OUT).as_posix(),\n                                      \"verified_against_historical_pin\": False}\n    require(facts[\"bytes\"] == SPEC[\"archive\"][\"bytes\"] and facts[\"sha256\"] == SPEC[\"archive\"][\"sha256\"],\n            \"Materialized archive differs from exact historical primary input\")\n    report[\"materialized_archive\"][\"verified_against_historical_pin\"] = True\n    return destination\n"
+    },
+    {
+      "source": {
+        "size_bytes": 24314,
+        "sha256": "0756b34777bf64360c87a36527baa2708f457b688cf15cf1f67b801a7e4772fc",
+        "git_blob": "b1e482ec5c6bded9c36d428b1fb5d021356fe64b"
+      },
+      "first_line": 402,
+      "last_line": 430,
+      "utf16_start": 22555,
+      "utf16_end": 24314,
+      "utf8_start": 22555,
+      "utf8_end": 24314,
+      "literal_identity": {
+        "size_bytes": 1759,
+        "sha256": "d771481ee72057a47893a96d40daba06ec5b8c9ebbd4ec49b9163bb325015d61",
+        "git_blob": "13549c09093e342dd0d66f8368f4d2c64daa6dc1"
+      },
+      "literal": "def main(report):\n    verify_source(report)\n    prepare_project(report)\n    archive = materialize_sources(report)\n    inspect_sources(archive, report)\n    require(git(\"status\", \"--porcelain\", \"--untracked-files=all\") == \"\", \"Source checkout changed during recovery\")\n    report[\"source_checkout_unchanged\"] = True\n    report[\"status\"] = (\"source_recovery_complete\" if len(report[\"sources\"]) == len(SPEC[\"members\"])\n                        and all(row.get(\"complete\") for row in report[\"sources\"]) else \"source_recovery_incomplete\")\n\nif __name__ == \"__main__\":\n    report = {\"schema\": 1, \"kind\": \"pinned_native_io_java_source_inspection\", \"status\": \"started\",\n              \"fixed_spec\": SPEC, \"source_commit\": SPEC[\"source_commit\"], \"source_tree\": SPEC[\"source_tree\"],\n              \"helper_commit\": os.environ[\"GITHUB_SHA\"], \"run_id\": os.environ[\"GITHUB_RUN_ID\"],\n              \"run_attempt\": os.environ[\"GITHUB_RUN_ATTEMPT\"], \"job\": os.environ[\"GITHUB_JOB\"],\n              \"source_files\": [], \"sources\": [], \"portable_files\": [],\n              \"native_acceptance_granted\": False, \"native_gameplay_run\": False,\n              \"addon_compilation_or_tests_run\": False, \"javap_used\": False,\n              \"original_actions_log_or_artifact_requested\": False,\n              \"scope\": \"Exact hash-pinned source text only. Dependency materialization is not runtime qualification or a cause determination.\"}\n    try:\n        main(report)\n    except Exception as error:\n        report.update(status=\"inspection_error\", error_type=type(error).__name__,\n                      error_message=str(error)[:512], http_status=getattr(error, \"code\", None))\n    finally:\n        portable(report)\n    if report[\"status\"] != \"source_recovery_complete\":\n        raise SystemExit(1)\n"
+    },
+    {
+      "source": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "first_line": 4,
+      "last_line": 17,
+      "utf16_start": 67,
+      "utf16_end": 318,
+      "utf8_start": 67,
+      "utf8_end": 318,
+      "literal_identity": {
+        "size_bytes": 251,
+        "sha256": "719cc9785fd6fd46e13a1864819162c78dd203573a8a2109f9e7775028937d71",
+        "git_blob": "8df628489af6b4de57929cc0978af49f16f25ce4"
+      },
+      "literal": "plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.149'\n}\n\nversion = mod_version\ngroup = mod_group_id\nbase.archivesName = mod_id\n\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\n\nrepositories {\n    mavenCentral()\n}\n"
+    },
+    {
+      "source": {
+        "size_bytes": 71260,
+        "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+        "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3"
+      },
+      "first_line": 207,
+      "last_line": 225,
+      "utf16_start": 12298,
+      "utf16_end": 12895,
+      "utf8_start": 12298,
+      "utf8_end": 12895,
+      "literal_identity": {
+        "size_bytes": 597,
+        "sha256": "87f08942b705e648745e3000ebcde275b9dd6ae085d634a556cb307d6370900a",
+        "git_blob": "e286c2aa255b329b6932ea92139911e7b92da605"
+      },
+      "literal": "neoForge {\n    version = neo_version\n    addModdingDependenciesTo sourceSets.gameTest\n    addModdingDependenciesTo sourceSets.clientTest\n    // Workshop persistence regressions use real Minecraft NBT and BlockPos.\n    // Keep the ordinary JUnit runner; only add the pinned mapped dependencies.\n    addModdingDependenciesTo sourceSets.test\n\n    mods {\n        huntersgates {\n            sourceSet sourceSets.main\n        }\n        huntersgates_test {\n            sourceSet sourceSets.gameTest\n        }\n        huntersgates_client_test {\n            sourceSet sourceSets.clientTest\n        }\n    }\n"
+    }
+  ],
+  "properties": {
+    "source": {
+      "size_bytes": 252,
+      "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397"
+    },
+    "literal": "org.gradle.jvmargs=-Xmx2G\norg.gradle.daemon=false\norg.gradle.parallel=true\norg.gradle.caching=true\n\nminecraft_version=1.21.1\nneo_version=21.1.259\nmod_id=huntersgates\nmod_name=Hunters and Gates\nmod_version=0.6.0-alpha.2\nmod_group_id=com.huntersandgates\n"
+  },
+  "settings": {
+    "source": {
+      "size_bytes": 270,
+      "sha256": "62b63804572ee936328cdd8e7a911292a9fd9903d8c5af47cd4663e6b47bc80e",
+      "git_blob": "76ec4f65d627eb1c8282dca33231c1dd2af9da59"
+    },
+    "literal": "pluginManagement {\n    repositories {\n        gradlePluginPortal()\n        maven { url = 'https://maven.neoforged.net/releases' }\n    }\n}\n\nrootProject.name = 'huntersgates'\n\ninclude 'wukongProvider'\nproject(':wukongProvider').projectDir = file('../wukong-port-compile')\n"
+  },
+  "mini_build": {
+    "path": "build.gradle",
+    "text": "plugins {\n    id 'java-library'\n    id 'net.neoforged.moddev' version '2.0.149'\n}\njava.toolchain.languageVersion = JavaLanguageVersion.of(21)\nneoForge {\n    enable {\n        version = '21.1.259'\n        disableRecompilation = false\n    }\n}\n",
+    "size_bytes": 240,
+    "sha256": "af039690bcae836e3899d8b691037a8e6fa65e5fa375b4291d0e1515337d1d57",
+    "git_blob": "d8fa2f2689fd059706fe79143d664990a981097a"
+  },
+  "available_historical_pins": [
+    {
+      "member": "net/minecraft/gametest/framework/GameTestHelper.java",
+      "bytes": 43982,
+      "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b"
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestInfo.java",
+      "bytes": 12018,
+      "sha256": "6aeb45168ffbeed2bf34fa5c9078815437c4c7d7c33ffbc05f42a2c816b89d57"
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestRunner.java",
+      "bytes": 10080,
+      "sha256": "abfbaad0ff667c8ac8fd30d13ce37bc9708040637ba4a5b4db2fa9e47229538a"
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestSequence.java",
+      "bytes": 4929,
+      "sha256": "25f74df973952dd617e879510b2d8cdc6a70eb74a6a4dc98012f3571a0854904"
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestServer.java",
+      "bytes": 12362,
+      "sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d"
+    },
+    {
+      "member": "net/minecraft/gametest/framework/GameTestTicker.java",
+      "bytes": 1159,
+      "sha256": "084cf8b156631ab19729ecca1f13589379bcf97ac2e8372db90487fcefd38d55"
+    },
+    {
+      "member": "net/minecraft/gametest/framework/JUnitLikeTestReporter.java",
+      "bytes": 3331,
+      "sha256": "1ba97b06d42e4836ac482610088d270e975aece03fc18887aec63c7f5605c963"
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkGenerationTask.java",
+      "bytes": 7136,
+      "sha256": "4eac7a513787444ae16acadb5f4bc1c07682356edb2a1cc3a1ef5e0ccc98794d"
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkHolder.java",
+      "bytes": 14918,
+      "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6"
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkMap.java",
+      "bytes": 60373,
+      "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"
+    },
+    {
+      "member": "net/minecraft/server/level/ChunkTaskPriorityQueueSorter.java",
+      "bytes": 9401,
+      "sha256": "da2a616c658c29332599be75054026bf4643453cce137272e7bd88d701b5b167"
+    },
+    {
+      "member": "net/minecraft/server/level/DistanceManager.java",
+      "bytes": 23492,
+      "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760"
+    },
+    {
+      "member": "net/minecraft/server/level/GenerationChunkHolder.java",
+      "bytes": 13192,
+      "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c"
+    },
+    {
+      "member": "net/minecraft/server/level/ServerChunkCache.java",
+      "bytes": 22621,
+      "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"
+    },
+    {
+      "member": "net/minecraft/server/level/ServerLevel.java",
+      "bytes": 77451,
+      "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925"
+    },
+    {
+      "member": "net/minecraft/server/level/Ticket.java",
+      "bytes": 2301,
+      "sha256": "7ee631cb9ac4d977d20d37112ca2f246fde1794a473faeb0445ed83c3f950044"
+    },
+    {
+      "member": "net/minecraft/server/MinecraftServer.java",
+      "bytes": 83629,
+      "sha256": "b906c6597095e206ade6a9db34f76993f667bdf2bfacaeca793ba9ce14e568ed"
+    },
+    {
+      "member": "net/minecraft/util/SortedArraySet.java",
+      "bytes": 6333,
+      "sha256": "b6e7f72ef110f026d29b28a64fe930fb2b30ebc45bf831c2af87434cff83e0da"
+    },
+    {
+      "member": "net/minecraft/util/thread/BlockableEventLoop.java",
+      "bytes": 4762,
+      "sha256": "042868a63fd726b69217efe694d3acea684b128b552ea72b15dad66c86b3d912"
+    },
+    {
+      "member": "net/minecraft/util/thread/ProcessorMailbox.java",
+      "bytes": 4670,
+      "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"
+    },
+    {
+      "member": "net/minecraft/util/thread/ReentrantBlockableEventLoop.java",
+      "bytes": 689,
+      "sha256": "f1eb2aec1fe0fe1a44c87e5c6ca130c46a87aad93bdda997136bcbb4766678f1"
+    },
+    {
+      "member": "net/minecraft/util/thread/StrictQueue.java",
+      "bytes": 2945,
+      "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72"
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/status/ChunkPyramid.java",
+      "bytes": 4378,
+      "sha256": "5e0f31fc8ff435f2d82667712958a5bbd2f732a6ffe9300a8c88c0f2b89d910c"
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/status/ChunkStatusTasks.java",
+      "bytes": 11504,
+      "sha256": "60133f536d79165089b628dcbaec2a7e2745fac1dba70ae513889f78bc2b70bc"
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/status/ChunkStep.java",
+      "bytes": 6161,
+      "sha256": "d567d5fe44a80323fdde0b83b930343d70ffb8d0272bc5b069ea0538bc2981d2"
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+      "bytes": 6510,
+      "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/IOWorker.java",
+      "bytes": 11438,
+      "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"
+    },
+    {
+      "member": "net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java",
+      "bytes": 1991,
+      "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153"
+    },
+    {
+      "member": "net/minecraft/world/level/entity/ChunkEntities.java",
+      "bytes": 606,
+      "sha256": "947e3cb5d30dbdb733eb02ddfa37e7e88af3f2db097df98bba9a8199f044c2e9"
+    },
+    {
+      "member": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "bytes": 20144,
+      "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"
+    },
+    {
+      "member": "net/neoforged/neoforge/gametest/GameTestHooks.java",
+      "bytes": 4321,
+      "sha256": "94aaab3ae341e8f0b9ecc861fda7f0eac5017dc145d397bde28b1c42f93b818b"
+    }
+  ],
+  "pin_sources": [
+    "9802633f7589a5c25e6c204ed46d1a2194202cfb",
+    "e90933e8833bc5b1191e1786934cdda454f6e608"
+  ],
+  "pin_counts": {
+    "inventory": 21,
+    "readiness": 16,
+    "consistent_overlaps": 6,
+    "unique": 31,
+    "original_requested": 20,
+    "independently_pinned_requested": 10
+  },
+  "scope": "All literals derive from saved immutable Git text; the materialized archive identity is inspection-reported, not a separately acquired archive. No new original request or execution."
+}

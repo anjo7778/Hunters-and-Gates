@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "root_exact_fixture_outboard_source_review",
+  "parent": "fdd40ab7f0aa90de1e4deb5d190e5e27c6b88263",
+  "parent_tree": "033e9a191c22eaa45ee6f5fd6e9b49e72cdd81be",
+  "parent_ordered_parents": [
+    "db6aaabee1934fc55d98aac49adb1dd622af7ea8"
+  ],
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "base": {
+    "size_bytes": 85612,
+    "sha256": "3f2c1da0e6d430753bf4bfcd9565e27863839e2d58e4aef55a3ac65524c9cf90",
+    "git_blob": "986d661a0b758f5a9c7f1a160f7838e8338827db"
+  },
+  "candidate": {
+    "size_bytes": 85947,
+    "sha256": "226a4362aea3d5a5bb92f72141a080db8ccc37ad04fbb64ed26f5fcc84f70bdc",
+    "git_blob": "64d51c6247e8d9c8aa1d693a2ba38b1505bb3107"
+  },
+  "source_map": "01382cf15a8364402a50fe648aa4930d57d06708",
+  "derivation": "65ec199e1186c386afab8ae774764c9a11e716f2",
+  "patch": "ffcbfb8a0f379203d17cf87aa1876e86bac24a25",
+  "indexed_spans": 3,
+  "whole_forward_reverse": true,
+  "exclusive_changed_method": "npcMeleeApproach",
+  "unchanged_prefix_bytes": 34423,
+  "unchanged_suffix_bytes": 46085,
+  "base_tree": {
+    "leaves": 7514,
+    "directories": 941,
+    "all_leaf_tuples_bound": true,
+    "all_tree_hashes_verified": true
+  },
+  "change": "Use only original authored NPC/player candidate pairs with positive horizontal boss-to-NPC dot NPC-to-player. Count newly rejected candidates truthfully.",
+  "preserved": [
+    "All literal candidate offsets/heights and room/reach bounds",
+    "Existing NPC collision/eye-ray predicates and surviving player collision predicate",
+    "Nearest-prior-player ranking on surviving candidates",
+    "All existing movement calls and combat, actors, item custody, provenance/ownership, deadlines, cleanup and production behavior"
+  ],
+  "call_count_limit": "Newly rejected pairs intentionally skip the subsequent player collision query. No equality claim for all candidate-loop calls.",
+  "geometry": {
+    "authored_raw_combinations": 192,
+    "retained_before_world_checks": 72,
+    "min_npc_horizontal_distance": 2.1920310216782974,
+    "min_player_horizontal_distance": 2.9841246622753546,
+    "scope": "Construction-only coordinates; no bound on subsequent boss/item/player/NPC movement and no proof of pickup exclusion or runtime efficacy."
+  },
+  "evidence": {
+    "original_log": "4bf5adb97ec187c35bedfafcf4d833ba3f1038d7",
+    "whole_five_records": "16029592d59ae80108a278e4a20370900dcf817e",
+    "scope": "Original player Post and playerTouch/discard observed in fdd40 only. Inventory-zero assertion unreached; no production exclusive physical pickup requirement established. No transfer to db6 timing or cause."
+  },
+  "peers": {
+    "native": "09b5eea845e07ecd2b2e4432b9163cc45485632d",
+    "ci": "7b34b8db4e8dfde6ecc64778dcc46fb67f8202e8"
+  },
+  "runtime": "pending_full_original_Windows_job",
+  "native_acceptance_granted": false
+}

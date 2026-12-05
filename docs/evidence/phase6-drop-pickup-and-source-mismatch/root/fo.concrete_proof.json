@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "status": "INDEPENDENT_COMPLETE_READER_TREE_AND_READY_FILL_CLEAR",
+  "candidate": {
+    "commit": "3fbdad4d569491a46e958bb126cccdf2b0261bfc",
+    "tree": "8ad5ea8a59ef614e1eb7567f4e7bbef204e3d71c",
+    "ordered_parents": [
+      "b0c9d0e12c1b2c04067f71e6339641b45fa64a17"
+    ]
+  },
+  "parent": {
+    "commit": "b0c9d0e12c1b2c04067f71e6339641b45fa64a17",
+    "tree": "b9c134684f265632614976753b855cc2eadacf4d",
+    "ordered_parents": [
+      "d17238bbd54c6a75834b05249d135f6175f77d0e"
+    ]
+  },
+  "counts": {
+    "parent_leaves": 7507,
+    "candidate_leaves": 7508,
+    "preserved": 7507,
+    "replaced": 0,
+    "added": 1,
+    "removed": 0,
+    "directories_including_root": 941
+  },
+  "addition": {
+    "path": ".github/workflows/phase6-ferry-fresh-opening-originals.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d719cb620e22d93a0a20c87c9aa045b5d1c5fe15"
+  },
+  "directories": {
+    "parent": {
+      "count_including_root": 941,
+      "root": "b9c134684f265632614976753b855cc2eadacf4d",
+      "all_actual_plan_encoded_equal": true
+    },
+    "candidate": {
+      "count_including_root": 941,
+      "root": "8ad5ea8a59ef614e1eb7567f4e7bbef204e3d71c",
+      "all_actual_plan_encoded_equal": true
+    }
+  },
+  "checks": [
+    {
+      "name": "full_plan_hash",
+      "passed": true
+    },
+    {
+      "name": "candidate_commit_root_and_sole_parent",
+      "passed": true
+    },
+    {
+      "name": "parent_commit_root_and_sole_parent",
+      "passed": true
+    },
+    {
+      "name": "plan_roots_and_parent_order",
+      "passed": true
+    },
+    {
+      "name": "both_actual_recursive_trees_complete",
+      "passed": true
+    },
+    {
+      "name": "all_parent_7507_tuples",
+      "passed": true
+    },
+    {
+      "name": "all_candidate_7508_tuples",
+      "passed": true
+    },
+    {
+      "name": "leaf_paths_unique",
+      "passed": true
+    },
+    {
+      "name": "exact_declared_addition",
+      "passed": true
+    },
+    {
+      "name": "new_path_not_in_parent",
+      "passed": true
+    },
+    {
+      "name": "whole_parent_plus_only_workflow",
+      "passed": true
+    },
+    {
+      "name": "parent_all_directory_modes",
+      "passed": true
+    },
+    {
+      "name": "parent_all941_directory_paths",
+      "passed": true
+    },
+    {
+      "name": "parent_all941_directory_hashes",
+      "passed": true
+    },
+    {
+      "name": "candidate_all_directory_modes",
+      "passed": true
+    },
+    {
+      "name": "candidate_all941_directory_paths",
+      "passed": true
+    },
+    {
+      "name": "candidate_all941_directory_hashes",
+      "passed": true
+    },
+    {
+      "name": "ready_workflow_hash",
+      "passed": true
+    },
+    {
+      "name": "ready_spec_hash",
+      "passed": true
+    },
+    {
+      "name": "single_workflow_readiness_change",
+      "passed": true
+    },
+    {
+      "name": "single_spec_readiness_change",
+      "passed": true
+    },
+    {
+      "name": "ready_bound_to_exact_source_and_helper_parent",
+      "passed": true
+    },
+    {
+      "name": "ready_embedded_spec",
+      "passed": true
+    },
+    {
+      "name": "whole_reviewed_producer_embedded_exact",
+      "passed": true
+    },
+    {
+      "name": "all13_canonical_source_leaf_bindings",
+      "passed": true
+    }
+  ],
+  "input_identities": {
+    "plan": {
+      "size_bytes": 3279169,
+      "sha256": "e73ed13db7009eb069f98a90d98503f1ec7f10d969a5720c35003ddb5a4ccdf0",
+      "git_blob": "a77a1fa375f35b727541b1363de0fb8b57f8a940"
+    },
+    "candidate_commit": {
+      "size_bytes": 1232,
+      "sha256": "9106ca6ee8b53eba151d863e111de1238cd46a0dbf309c4ebf060b7309a54916",
+      "git_blob": "d92148ebde27ec1743f4697c3195b63b4e7771e1"
+    },
+    "parent_commit": {
+      "size_bytes": 1229,
+      "sha256": "ab99b9d6a72a4592813b8f14f1c18f3141beeb46b4d07a3c9a9c66288614ae82",
+      "git_blob": "0ac660a72615456bbc24ea3efa1142e911679185"
+    },
+    "candidate_tree": {
+      "size_bytes": 2421952,
+      "sha256": "8f2922ec1b21fbaa9cfeecb73b42a2166b78077d68f0823d21349a30f88b5022",
+      "git_blob": "905ad735f759c66ff8a301438443ac3de28259f9"
+    },
+    "parent_tree": {
+      "size_bytes": 2421675,
+      "sha256": "18386e9065f0f1f48b46bd4e9948b3a050ffb1e5a2ed6dd8a445bf1ea19fc392",
+      "git_blob": "98595d0438aa32bfe35b43728721ba66de17a098"
+    },
+    "ready_workflow": {
+      "size_bytes": 36452,
+      "sha256": "734970b845a704cf2fdb7e316b7de5738ca6175bb6789075ba4ef47efdd91b60",
+      "git_blob": "d719cb620e22d93a0a20c87c9aa045b5d1c5fe15"
+    },
+    "ready_spec": {
+      "size_bytes": 1571,
+      "sha256": "1ea267d7f78c55adc891f1f9f8927ad034037dce8355c18b750843e4939c3dbb",
+      "git_blob": "c8c51075ebf6bb1d26f3669b0092e7f13c7b7cad"
+    },
+    "pending_workflow": {
+      "size_bytes": 36453,
+      "sha256": "9c6a2245f415c900f53bc5ae8f797e328792dd72f204bfecb92da69355773e1b",
+      "git_blob": "b79b68ba7eea826430e5feeb9b45414ccd6fc727"
+    },
+    "pending_spec": {
+      "size_bytes": 1572,
+      "sha256": "d987fbf70378450b1d867e723ed1467a7f29c2bc8b5c6304152daafaf8e7a76e",
+      "git_blob": "eab057a2ff0e2a1677e4b7ea0add231ffe0a2934"
+    },
+    "producer": {
+      "size_bytes": 28226,
+      "sha256": "79cad9715ca9116bc234cf896e1c8071e158cde42a0ea812bf60a9c9dd6b53bd",
+      "git_blob": "42c452f03e17ccd491523336d13a2047efacd462"
+    },
+    "decoder": {
+      "size_bytes": 29350,
+      "sha256": "ccb9aa15167c05d751efeb545666a4cf61c13c72c07cf2670d7c53e5f261b446",
+      "git_blob": "8108db7005dd25972e7dcd634dd4e125711b77da"
+    }
+  },
+  "scope": "Fresh full immutable Git APIs and complete plan; pure V8 all-directory reconstruction and exact ready-only reversal. API snapshot identities are computed, not a claim of separate uploaded API bodies. No ref, original endpoint or runtime action."
+}

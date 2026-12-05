@@ -89,6 +89,7 @@ public final class NativeBoardingRejectionObservation {
         String clockSession;
         long sequence, dropped, errors;
         final List<Map<String,Object>> nativeStopDiagnostics=new ArrayList<>();
+        final List<Map<String,Object>> nativeDirectRideWrites=new ArrayList<>();
         boolean walking, serverVerified, complete;
 
         Scope(Arrival arrival, ServerPlayer p, Trip trip, org.mtr.core.data.Vehicle body, long platform, Set<UUID> tickets) {
@@ -381,6 +382,7 @@ public final class NativeBoardingRejectionObservation {
             out.put("counts",Map.copyOf(s.counts));out.put("first",Map.copyOf(s.first));out.put("last",Map.copyOf(s.last));
             out.put("events",List.copyOf(s.rows));
             if(!s.nativeStopDiagnostics.isEmpty())out.put("native_stop_diagnostics",List.copyOf(s.nativeStopDiagnostics));
+            if(!s.nativeDirectRideWrites.isEmpty())out.put("native_direct_ride_writes",List.copyOf(s.nativeDirectRideWrites));
             while(JSON.toJson(out).getBytes(StandardCharsets.UTF_8).length>MAX_BYTES&&!s.rows.isEmpty()){
                 s.rows.removeFirst();s.dropped++;out.put("events_dropped",s.dropped);out.put("events",List.copyOf(s.rows));
             }
@@ -420,6 +422,21 @@ public final class NativeBoardingRejectionObservation {
                         .skip(2).limit(12).map(frame->frame.getClassName()+"#"+frame.getMethodName()+":"+frame.getLineNumber())
                         .map(frame->frame.substring(0,Math.min(200,frame.length()))).toList());
                 s.nativeStopDiagnostics.add(Map.copyOf(row));
+            }
+        });
+    }
+    /** Only direct writes leaving the observed native body, outside the wire counters. */
+    public static void nativeDirectRideWrite(long value,boolean matchedBefore) {
+        if(!matchedBefore)return;
+        safe(()->{
+            Scope s=active;if(s==null||VehicleRidingMovement.isRiding(s.vehicle))return;
+            synchronized(s){
+                if(s.nativeDirectRideWrites.size()>=4)return;
+                s.nativeDirectRideWrites.add(Map.of(
+                        "arrival_elapsed_nanos",elapsed(s.arrival),"wire_sequence",s.sequence,
+                        "assigned_vehicle",Long.toString(value),"original_body_riding_after",false,
+                        "unmounted_after",VehicleRidingMovement.isRiding(0),
+                        "rejection_dispatch",DISPATCH.get(),"thread",Thread.currentThread().getName()));
             }
         });
     }

@@ -641,6 +641,7 @@ public final class CityProviderPreview {
             double score=furnishings?visible.stream().map(FurniturePoint::block).distinct().count()*10000+visible.size()*100+roomClearance(level,at)-Math.abs(target.y-from.y):roomClearance(level,at)+Math.min(distance,4)*2+(furnishing.endsWith("_bed")?24:furnishing.contains("bookshelf")?8:0);
             if(score>best){best=score;chosen=foot;look=target;selectedFurniture=furnitureAt;chosenVisible=List.copyOf(visible);}
         }
+        if(furnishings&&look==null&&Boolean.getBoolean("huntersgates.cityPreviewFurnitureDiagnostics"))diagnoseFurnitureView(level,eyes,choices,furnishingPositions);
         if(furnishings&&(counts.size()<3||look==null))throw new IllegalStateException("Native furniture preview requires three types in a level view: candidates="+choices.size()+" furniture="+counts+" collision_boxes="+furnishingPositions.stream().map(at->Map.of("position",at.toShortString(),"block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(at).getBlock()).toString(),"boxes",furnitureContacts(level,at).size())).toList());
         if(look==null)look=chosen.add(3,player().getEyeHeight(),3);
         if(furnishings){
@@ -791,6 +792,29 @@ public final class CityProviderPreview {
         long loaded=required.stream().filter(at->mc.level.getChunkSource().hasChunk(at.x,at.z)).count();
         return Map.of("native_view_distance",mc.options.getEffectiveRenderDistance(),"required_view_chunk_count",required.size(),"loaded_view_chunk_count",loaded);
     }
+    /** Read-only geometry, only for a failed disposable view; never adds accepted camera candidates. */
+    private void diagnoseFurnitureView(ServerLevel level,List<BlockPos> eyes,List<BlockPos> choices,List<BlockPos> furnishing){
+        try{
+            var floors=furnishing.stream().map(BlockPos::getY).collect(java.util.stream.Collectors.toSet());
+            var blocks=new ArrayList<Map<String,Object>>();
+            for(long key:residenceFootprint){var chunk=new net.minecraft.world.level.ChunkPos(key);
+                for(int y:floors)for(int yy=y;yy<=y+2;yy++)for(int z=chunk.getMinBlockZ();z<=chunk.getMaxBlockZ();z++)for(int x=chunk.getMinBlockX();x<=chunk.getMaxBlockX();x++){
+                    var at=new BlockPos(x,yy,z);final int bx=x,by=yy,bz=z;var state=level.getBlockState(at);
+                    var boxes=state.getCollisionShape(level,at,net.minecraft.world.phys.shapes.CollisionContext.of(player())).toAabbs();
+                    if(boxes.isEmpty())continue;
+                    if(boxes.size()>64||blocks.size()>=8192)throw new IllegalStateException("Read-only native view diagnostic exceeds its geometry bound");
+                    blocks.add(Map.of("position",List.of(x,yy,z),"block",BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString(),"boxes",boxes.stream().map(b->List.of(b.minX+bx,b.minY+by,b.minZ+bz,b.maxX+bx,b.maxY+by,b.maxZ+bz)).toList()));
+                }
+            }
+            var facts=new LinkedHashMap<String,Object>();facts.put("schema",1);facts.put("scope","READ_ONLY_FAILED_VIEW_GEOMETRY_NO_ACCEPTANCE");facts.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));
+            facts.put("eye_height",player().getEyeHeight());facts.put("eyes",eyes.stream().map(a->List.of(a.getX()+.5,(double)a.getY(),a.getZ()+.5)).toList());facts.put("choices",choices.stream().map(a->List.of(a.getX()+.5,(double)a.getY(),a.getZ()+.5)).toList());
+            facts.put("furniture",furnishing.stream().map(a->Map.of("position",List.of(a.getX(),a.getY(),a.getZ()),"block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(a).getBlock()).toString(),"contacts",furnitureContacts(level,a).stream().map(v->List.of(v.x,v.y,v.z)).toList())).toList());facts.put("collision_blocks",blocks);
+            byte[] data=new GsonBuilder().create().toJson(facts).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            if(data.length>4_194_304)throw new IllegalStateException("Read-only native view diagnostic exceeds its byte bound");
+            Files.createDirectories(output);Files.write(output.resolve("native-furniture-view-diagnostic.json"),data);
+        }catch(Exception error){checks.add(Map.of("step","failed bounded read-only furniture view diagnostic","error",error.toString()));}
+    }
+
     private List<Vec3> furnitureContacts(Level level,BlockPos position){
         return level.getBlockState(position).getCollisionShape(level,position).toAabbs().stream().limit(32)
             .map(box->box.getCenter().add(position.getX(),position.getY(),position.getZ())).toList();

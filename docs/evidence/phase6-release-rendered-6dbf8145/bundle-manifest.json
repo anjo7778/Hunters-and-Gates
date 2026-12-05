@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-release-rendered-6dbf8145/originals/client-hosted-job.original.log.txt",
+      "size_bytes": 2346767,
+      "sha256": "df32ef2b035a0da8df8fc8f8f1401c2f7270a4b75f8075eea614c930d24bbf32",
+      "git_blob": "056597cc91deeb439ff33e2c01a290d24f65ef35"
+    },
+    {
+      "path": "docs/evidence/phase6-release-rendered-6dbf8145/originals/client-terminal.original-lines.log",
+      "size_bytes": 2291,
+      "sha256": "e28e0b01078626fa70ea388852ad269a03e12ad6970f54b7a89163726ac59f08",
+      "git_blob": "1155cf6643ed392b3334d226fce94f39f94eedd7"
+    },
+    {
+      "path": "docs/evidence/phase6-release-rendered-6dbf8145/city-log-fetch-error.json",
+      "size_bytes": 210,
+      "sha256": "94706eab5bc599a6309f59bd5b1923c166c13dc39ca3a08038dbaf0b15c51b01",
+      "git_blob": "c701e3d00536096d456f8b2730f755914e32ebeb"
+    },
+    {
+      "path": "docs/evidence/phase6-release-rendered-6dbf8145/github-job-and-artifact.json",
+      "size_bytes": 9899,
+      "sha256": "4d24bdfd96cfe2a60cd6380b1d922946a3c2b5af27b42a56b1707c9484dbbfac",
+      "git_blob": "370b3d393f951d227beb10e64d356098bb24e3ef"
+    },
+    {
+      "path": "docs/evidence/phase6-release-rendered-6dbf8145/source-binding.json",
+      "size_bytes": 609,
+      "sha256": "364104f7938ba775f91c40209458c538fdfec509967a26e8c691d3cb1e792be6",
+      "git_blob": "3305472f4959e3f12d97bc7863f86a9256debae0"
+    },
+    {
+      "path": "docs/evidence/phase6-release-rendered-6dbf8145/review.json",
+      "size_bytes": 3137,
+      "sha256": "d8d927ffd1c347aa36b3af792b3df036c7565bd339a47d0cd608b28c3e58f3c3",
+      "git_blob": "99749b4f63726324de0e13ed89fb00c60182dd32"
+    },
+    {
+      "path": "docs/evidence/phase6-release-rendered-6dbf8145/README.md",
+      "size_bytes": 1425,
+      "sha256": "0e084f2d295bd76913442f414b9afee45e6540e1bf48fad5b530f630aa0348b0",
+      "git_blob": "384d62ea82ab8a7d2d00245c1615f1bd82f3819b"
+    }
+  ],
+  "this_manifest_excluded": true,
+  "provenance": "Exact original connector-decoded client log and selected lines; API metadata and separately derived reviews. No original ZIP/member/image claim."
+}

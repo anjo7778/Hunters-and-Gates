@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "kind": "actual_diagnostic_original_evidence_allocation",
+  "observed_at_utc": "2026-12-04 14:16:51 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "source_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "sole_parent": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "branch": "diagnostic/phase6-rail-air-stall-observation-20261204",
+  "event": "push",
+  "run_id": 47351621447,
+  "run_attempt": 1,
+  "workflow_path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+  "workflow_blob": "2f2034e707a38991158fd48447658462c61ba834",
+  "job_id": 145105267837,
+  "job_name": "rendered-journeys",
+  "run_status": "in_progress",
+  "run_conclusion": null,
+  "job_status": "in_progress",
+  "job_conclusion": null,
+  "step_snapshot": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T14:13:22Z",
+      "completed_at": "2026-12-04T14:13:26Z"
+    },
+    {
+      "number": 2,
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T14:13:26Z",
+      "completed_at": "2026-12-04T14:13:35Z"
+    },
+    {
+      "number": 3,
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T14:13:35Z",
+      "completed_at": "2026-12-04T14:13:36Z"
+    },
+    {
+      "number": 4,
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T14:13:36Z",
+      "completed_at": "2026-12-04T14:13:36Z"
+    },
+    {
+      "number": 5,
+      "name": "Install native display and software OpenGL",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T14:13:36Z",
+      "completed_at": "2026-12-04T14:14:11Z"
+    },
+    {
+      "number": 6,
+      "name": "Prepare verified complete runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T14:14:11Z",
+      "completed_at": "2026-12-04T14:14:17Z"
+    },
+    {
+      "number": 7,
+      "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-12-04T14:14:17Z",
+      "completed_at": null
+    },
+    {
+      "number": 8,
+      "name": "Independently verify original frames, every paid leg and native reload evidence",
+      "status": "pending",
+      "conclusion": null,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "number": 9,
+      "name": "Collect bounded scrubbed client diagnostics",
+      "status": "pending",
+      "conclusion": null,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "number": 10,
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "pending",
+      "conclusion": null,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "number": 18,
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "pending",
+      "conclusion": null,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "number": 19,
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "pending",
+      "conclusion": null,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "number": 20,
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "pending",
+      "conclusion": null,
+      "started_at": null,
+      "completed_at": null
+    }
+  ],
+  "source_closure": {
+    "git_blob": "dcd9e80467209c906222d333e98500aa97c0c661",
+    "source_files": 56,
+    "source_bytes": 1311591,
+    "meaning": "Exact actual source/tree closure prepared before run allocation; its then-null run/job fields remain historical. This receipt binds that exact closure to the actual push run."
+  },
+  "raw_metadata": {
+    "run": {
+      "name": "run-api.json",
+      "git_blob": "128e37e0da6d8832d88d615762e8a0aebcfbbf68",
+      "bytes": 14324,
+      "sha256": "871aa37d7055eaf57c7f61c657709aa4309344499fe29535fdce2588ab35391b",
+      "actually_uploaded": true
+    },
+    "jobs": {
+      "name": "jobs-api.json",
+      "git_blob": "934741076f8ddfe293c55cb433c3b8275955a558",
+      "bytes": 4702,
+      "sha256": "6bdc203eb3f84518a3d02de401d0459ade94a7257f7a9379413b7648de3f7fbd",
+      "actually_uploaded": true
+    }
+  },
+  "source_peer": "e3fded961c192ba7eb7c7c5d545d80d16e9210ee",
+  "ownership": {
+    "terminal_native_full_job_log": "phase6_ci_audit; exactly one request after terminal; preserve retrieval failure without retry",
+    "original_artifact_zip": "No request made. Use reviewed hosted read-only reader only after actual terminal metadata and root's concrete launch review while local execution remains unavailable.",
+    "reader_full_job_log": "root unless explicitly reassigned"
+  },
+  "original_full_job_log_requests_made": 0,
+  "original_zip_requests_made": 0,
+  "limits": "Original runtime command is active. There is no native, strict, frame, source-compiled, slow-stack or rail-operand result yet. Canonical60b remains19pass/2fail; this is a separate observation-only diagnostic."
+}

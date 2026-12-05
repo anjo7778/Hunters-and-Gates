@@ -1,0 +1,57 @@
+2026-12-04T09:56:35.9838661Z [09:56:35] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_CALLBACK dungeon=slrdungeons:demon_kingdoms_deep gate=0322e306-613d-4ca4-a831-bef4f7289614 dimension=sololeveling:dungeon_dimension_s origin=BlockPos{x=6144, y=96, z=4096} removed=false generating=true entrants=1 tokens=1
+2026-12-04T09:56:36.3881113Z [09:56:36] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_RESULT dungeon=slrdungeons:demon_kingdoms_deep success=true instance=7acb1660-68a4-48f9-b6c4-ce3e7a588342 message=Generated slrdungeons:demon_kingdoms_deep as instance 7acb1660-68a4-48f9-b6c4-ce3e7a588342.
+2026-12-04T09:56:36.3940243Z [09:56:36] [Server thread/INFO] [co.hu.eq.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_PLACED_ROOM definition=slrdungeons:demon_kingdoms_deep_shrine structure=slrdungeons:demon_kingdom_shrine key=placed@6145,96,4114:6161,104,4130
+2026-12-04T09:56:37.0843966Z [09:56:37] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: Client verification: upper native SS Society raid cleanup
+2026-12-04T09:56:37.0844672Z [09:56:37] [Server thread/INFO] [co.hu.te.cl.NativeExpansionOutcropClientProbe/]: HG_PHASE6_UPPER_ENTRY_CLEAN rank=SS nativeBindingCleared=true societyRaidFinished=true
+2026-12-04T09:56:38.3849336Z [09:56:38] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_CALLBACK dungeon=slrdungeons:kamishs_ember gate=e9b96d0d-1057-4fe9-9fd9-bcf81669d2ad dimension=sololeveling:dungeon_dimension_s origin=BlockPos{x=8192, y=96, z=4096} removed=false generating=true entrants=1 tokens=1
+2026-12-04T09:56:38.7840995Z [09:56:38] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_RESULT dungeon=slrdungeons:kamishs_ember success=true instance=925ee9eb-586a-4957-9538-77bf590a224f message=Generated slrdungeons:kamishs_ember as instance 925ee9eb-586a-4957-9538-77bf590a224f.
+2026-12-04T09:56:40.7839479Z [09:56:40] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_CALLBACK dungeon=slrdungeons:the_absolute_being gate=fdbd37a7-4049-4194-87e9-f5ccecf4e264 dimension=sololeveling:dungeon_dimension_s origin=BlockPos{x=10240, y=96, z=4096} removed=false generating=true entrants=1 tokens=1
+2026-12-04T09:56:41.0841501Z [09:56:40] [Server thread/INFO] [ne.so.du.DatapackDungeonGateHandler/]: HG_PHASE6_UPPER_NATIVE_RESULT dungeon=slrdungeons:the_absolute_being success=true instance=be0633a3-a581-4a62-abf0-eafc8d21e0b3 message=Generated slrdungeons:the_absolute_being as instance be0633a3-a581-4a62-abf0-eafc8d21e0b3.
+2026-12-04T09:56:41.9880363Z [09:56:41] [Server thread/INFO] [co.hu.te.cl.NativeUpperGeneratedOreProbe/]: HG_PHASE6_UPPER_DIRECT_SITE rank=SS origin=BlockPos{x=4096, y=96, z=4096}
+2026-12-04T09:56:42.2910110Z [09:56:42] [Server thread/INFO] [co.hu.eq.NativeExpansionOutcrops/]: HG_PHASE6_UPPER_PLACED_ROOM definition=slrdungeons:demon_kingdoms_deep_shrine structure=slrdungeons:demon_kingdom_shrine key=placed@4061,96,3983:4077,104,3999
+2026-12-04T09:56:42.4850838Z [09:56:42] [Server thread/INFO] [co.hu.te.cl.NativeUpperGeneratedOreProbe/]: HG_PHASE6_UPPER_DIRECT_SITE_REJECT rank=NATIONAL origin=BlockPos{x=6144, y=96, z=4096}
+2026-12-04T09:56:42.4852262Z [09:56:42] [Server thread/INFO] [co.hu.te.cl.NativeUpperGeneratedOreProbe/]: HG_PHASE6_UPPER_DIRECT_SITE_REJECT rank=NATIONAL origin=BlockPos{x=8192, y=96, z=4096}
+2026-12-04T09:56:42.4853654Z [09:56:42] [Server thread/INFO] [co.hu.te.cl.NativeUpperGeneratedOreProbe/]: HG_PHASE6_UPPER_DIRECT_SITE_REJECT rank=NATIONAL origin=BlockPos{x=10240, y=96, z=4096}
+2026-12-04T09:56:42.4855314Z [09:56:42] [Server thread/INFO] [co.hu.te.cl.NativeUpperGeneratedOreProbe/]: HG_PHASE6_UPPER_DIRECT_SITE rank=NATIONAL origin=BlockPos{x=12288, y=96, z=4096}
+2026-12-04T09:56:42.8906400Z [09:56:42] [Server thread/INFO] [co.hu.te.cl.NativeUpperGeneratedOreProbe/]: HG_PHASE6_UPPER_DIRECT_SITE_REJECT rank=GOD origin=BlockPos{x=6144, y=96, z=4096}
+2026-12-04T09:56:42.8907921Z [09:56:42] [Server thread/INFO] [co.hu.te.cl.NativeUpperGeneratedOreProbe/]: HG_PHASE6_UPPER_DIRECT_SITE_REJECT rank=GOD origin=BlockPos{x=8192, y=96, z=4096}
+2026-12-04T09:56:42.8909375Z [09:56:42] [Server thread/INFO] [co.hu.te.cl.NativeUpperGeneratedOreProbe/]: HG_PHASE6_UPPER_DIRECT_SITE_REJECT rank=GOD origin=BlockPos{x=10240, y=96, z=4096}
+2026-12-04T09:56:42.8918218Z [09:56:42] [Server thread/INFO] [co.hu.te.cl.NativeUpperGeneratedOreProbe/]: HG_PHASE6_UPPER_DIRECT_SITE rank=GOD origin=BlockPos{x=14336, y=96, z=4096}
+2026-12-04T09:58:01.1841092Z [09:58:01] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_LIVE_SITE_REFUSAL {
+2026-12-04T09:58:01.1870642Z   "schema": 1,
+2026-12-04T09:58:01.1901217Z   "capture_complete": true,
+2026-12-04T09:58:01.1912856Z   "block_entity_absent": false,
+2026-12-04T09:58:01.1946324Z   "scope": "held object returned by the original pre-generation site check",
+2026-12-04T09:58:01.1963117Z   "rank": "S",
+2026-12-04T09:58:01.1963473Z   "dungeon": "huntersgates:aetherium_vault_trial",
+2026-12-04T09:58:01.1963950Z   "dimension": "sololeveling:dungeon_dimension_s",
+2026-12-04T09:58:01.1964364Z   "fixture_lease": "f0b88c15-c068-4477-9754-b72de3adab98",
+2026-12-04T09:58:01.1967288Z   "fixture_active_same_object": true,
+2026-12-04T09:58:01.1967647Z   "fixture_instance_id": "",
+2026-12-04T09:58:01.1967964Z   "prior_block_count": 15818,
+2026-12-04T09:58:01.1968256Z   "site": [
+2026-12-04T09:58:01.1968494Z     6144,
+2026-12-04T09:58:01.1969039Z     96,
+2026-12-04T09:58:01.1969767Z     4096
+2026-12-04T09:58:01.1969993Z   ],
+2026-12-04T09:58:01.1970223Z   "layout_size": [
+2026-12-04T09:58:01.1970509Z     29,
+2026-12-04T09:58:01.1970690Z     13,
+2026-12-04T09:58:01.1970871Z     27
+2026-12-04T09:58:01.1971064Z   ],
+2026-12-04T09:58:01.1971288Z   "checked_position": [
+2026-12-04T09:58:01.1971540Z     6153,
+2026-12-04T09:58:01.1971739Z     97,
+2026-12-04T09:58:01.1971932Z     4122
+2026-12-04T09:58:01.1972125Z   ],
+2026-12-04T09:58:01.1972358Z   "block_entity_position": [
+2026-12-04T09:58:01.1972615Z     6153,
+2026-12-04T09:58:01.1972819Z     97,
+2026-12-04T09:58:01.1973010Z     4122
+2026-12-04T09:58:01.1973202Z   ],
+2026-12-04T09:58:01.1973429Z   "block_entity_type": "minecraft:chest",
+2026-12-04T09:58:01.1973929Z   "block_entity_class": "net.minecraft.world.level.block.entity.ChestBlockEntity",
+2026-12-04T09:58:01.1974439Z   "block_entity_removed": false,
+2026-12-04T09:58:01.1974694Z   "held_block_id": "minecraft:chest",
+2026-12-04T09:58:01.1975172Z   "held_block_state": "Block{minecraft:chest}[facing\u003deast,type\u003dsingle,waterlogged\u003dfalse]"
+2026-12-04T09:58:01.1975918Z }

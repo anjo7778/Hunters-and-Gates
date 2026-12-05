@@ -1,0 +1,1023 @@
+{
+  "schema": 1,
+  "result": "Exact native central-door floor transforms established; source rejection mechanism supported for the pinned built-in model; no old runtime floor dump or later-fall cause claim",
+  "method": "Read-only Python class parsing, hashing and static asset arithmetic. No JVM, javap, Gradle, native execution or source/ref changes.",
+  "pin": {
+    "commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "path": "addon/dependencies.lock.json",
+    "lock": {
+      "bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "computed_git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b"
+    },
+    "entry": {
+      "name": "Minecraft Transit Railway",
+      "projectID": 266707,
+      "fileID": 8371973,
+      "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "size": 110673298,
+      "side": "both",
+      "runtimeGroup": "transport",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/minecraft-transit-railway/files/8371973"
+    },
+    "whole_jar_rehashed": true
+  },
+  "original": {
+    "source_commit": "30de8150133501ccf37099611e6959dc0f5514a8",
+    "source_tree": "4353fbcf8ae7556c2738dd527bd769b3b775611a",
+    "scope": "Source1803 bytes independently rehashed. Commit/tree from original carrier receipt; no lazy fetch of absent30de local object.",
+    "fixture": {
+      "bytes": 111735,
+      "sha256": "f8cecd965da685e6c8ad6bbc8c2ccae7f37f89324e2722d98cae8ddb0d30122e",
+      "computed_git_blob": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9"
+    },
+    "full_job_log": {
+      "bytes": 2644162,
+      "sha256": "122c4138a8009a16d345f44c7f3c7f9464e0e6036d8da8aa93613ae404975afc",
+      "computed_git_blob": "0afa2ce1f2948c67a7a530f8f75900ce9f99ed16"
+    },
+    "selected_lines_1based": [
+      6748,
+      6801
+    ],
+    "event": {
+      "phase": "client_riding_unacknowledged",
+      "journey": "metro_transfer",
+      "ticket": "21355700-d55d-4ca6-8de0-b8ce00c90285",
+      "native_vehicle": "-7381122440913178068",
+      "car": 0,
+      "native_model": "light_rail_3r_rht",
+      "selected_native_door": {
+        "native_platform_validation": true,
+        "world_target": [
+          286.125,
+          85.05,
+          -193.0
+        ],
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ]
+      },
+      "client_posture": {
+        "position": [
+          286.3403657568697,
+          85.0,
+          -193.5069709164148
+        ],
+        "jump_key": false,
+        "shift_down": false,
+        "forward_key": false,
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crouch_key": false,
+        "on_ground": false,
+        "client_tick": 37161,
+        "crouching": false
+      },
+      "ordinary_input_requests": 0,
+      "actual_forward_input": 0.0,
+      "native_relative_position": [
+        1.1596342431302924,
+        1.0,
+        0.6089318835359452
+      ],
+      "native_floor_target": [],
+      "last_authoritative_riding_vehicle": ""
+    }
+  },
+  "asset_members": [
+    {
+      "member": "assets/mtr/mtr_custom_resources.json",
+      "bytes": 941466,
+      "sha256": "ea26abb62849fbf3290efb97554b97bc7d5ecb9a311ff53c23239f0b0b241026",
+      "computed_git_blob": "3f5467f7a4358fee8193d4324f2374bee3139233"
+    },
+    {
+      "member": "assets/mtr/models/vehicle/light_rail.bbmodel",
+      "bytes": 166450,
+      "sha256": "8d2e85d6d6911270083dc71a552a431c42cda7eceadc8fb110d264d0d4c0bfb7",
+      "computed_git_blob": "a1ed0a1f8d4d120b071e025a8076f351b3a2702b"
+    },
+    {
+      "member": "assets/mtr/properties/vehicle/light_rail_3r.json",
+      "bytes": 8751,
+      "sha256": "a39e8c372aeee63ada6971925eeba511c380d19b66010b33a2dfd4d4b1a9c6c9",
+      "computed_git_blob": "8d36ea256b1f07d6f1ab305b4aac81d6e1ed1ead"
+    },
+    {
+      "member": "assets/mtr/properties/definition/light_rail_rht.json",
+      "bytes": 4099,
+      "sha256": "d6e42ce0342befedc8287bc3a0225afed770298aee273c55133fce9a91ca7ec7",
+      "computed_git_blob": "fa0a0305c7d8b1a829ac3ed81b863fda1d17b101"
+    },
+    {
+      "member": "assets/mtr/properties/vehicle/light_rail_3_door_left_overlay.json",
+      "bytes": 1008,
+      "sha256": "75818a1e11c906ac098b0c92298f38e3abeda4ea0c831603a919c302d9c909c9",
+      "computed_git_blob": "c072201ee7f364428801b7415631a9604b54b34f"
+    },
+    {
+      "member": "assets/mtr/properties/vehicle/light_rail_3_door_right_overlay.json",
+      "bytes": 1008,
+      "sha256": "330c69a69428b0199b932ba65e14f26840700728dd6b74a882df975b6a73d59c",
+      "computed_git_blob": "ff86284710a90f320d8b5a45c74be401808b3968"
+    }
+  ],
+  "class_members": [
+    {
+      "member": "org/mtr/resource/BlockbenchElement.class",
+      "bytes": 6419,
+      "sha256": "dd0e324778bd351d29a4c884b0398343c35b57ef6e89168978e8556ac5bf3286",
+      "computed_git_blob": "b34a66250826b8aa69c81672dd6795232f655c08",
+      "equals_root_retained_original_member": true,
+      "selected_methods": [
+        {
+          "name": "setModelPart",
+          "descriptor": "(Lnet/minecraft/client/model/geom/builders/PartDefinition;Lorg/mtr/resource/GroupTransformations;)Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectObjectImmutablePair;",
+          "code_bytes": 708,
+          "code_sha256": "490508d202c6dd10fe2355609d844b350bf7e284bb44846ebd48da7fc02157c0"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/resource/ModelPropertiesPart.class",
+      "bytes": 46045,
+      "sha256": "a940f269150570120a222386e02ba8806c9c1dc36f3dc56421d2d8356a2f4934",
+      "computed_git_blob": "1fcf12cf7848a3e8c7281749e55a7e781a2a5160",
+      "equals_root_retained_original_member": true,
+      "selected_methods": [
+        {
+          "name": "addBox",
+          "descriptor": "(Lnet/minecraft/world/phys/AABB;DDDZ)Lnet/minecraft/world/phys/AABB;",
+          "code_bytes": 94,
+          "code_sha256": "93a6c57f1b9f727f11e5cba7a7a2755244abaa907d36a99e07865ed2daad8858"
+        },
+        {
+          "name": "iteratePositions",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/resource/ModelPropertiesPart$PositionCallback;)V",
+          "code_bytes": 21,
+          "code_sha256": "fe53da0c1236479d8126567fcfac6af3a7585531e8c877d3ec1ce53d11fc9796"
+        },
+        {
+          "name": "lambda$iteratePositions$24",
+          "descriptor": "(Lorg/mtr/resource/ModelPropertiesPart$PositionCallback;Lorg/mtr/resource/PartPosition;)V",
+          "code_bytes": 33,
+          "code_sha256": "43dbac4719926f2d3ed06279b3ba939cb37ab0ac9688831dc9fb9834a9e5d5da"
+        },
+        {
+          "name": "lambda$iteratePositions$23",
+          "descriptor": "(Lorg/mtr/resource/ModelPropertiesPart$PositionCallback;Lorg/mtr/resource/PartPosition;)V",
+          "code_bytes": 32,
+          "code_sha256": "f07244ae62125dcb172294b842ee9459938e7bdf88678be2654ad497eb666caa"
+        },
+        {
+          "name": "lambda$writeCache$6",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDDDZ)V",
+          "code_bytes": 20,
+          "code_sha256": "f40e9d03f8490f735018bf90d7a2d6cd7cf9125f70dded98dd69a1b6104996f4"
+        },
+        {
+          "name": "lambda$writeCache$5",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDDDZLnet/minecraft/world/phys/AABB;)V",
+          "code_bytes": 20,
+          "code_sha256": "8cfe475cabe7de2d8673eff023441a1ac11347a7757640a72f82b82afb8196fb"
+        },
+        {
+          "name": "lambda$writeCache$4",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDDDZ)V",
+          "code_bytes": 20,
+          "code_sha256": "d6b1ea7d9266c86f499d3f445bef947c13402dab7260f80c07ba1d7ebe47aed7"
+        },
+        {
+          "name": "lambda$writeCache$3",
+          "descriptor": "(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;DDDDZLnet/minecraft/world/phys/AABB;)V",
+          "code_bytes": 20,
+          "code_sha256": "8cfe475cabe7de2d8673eff023441a1ac11347a7757640a72f82b82afb8196fb"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/model/ModelLoaderBase.class",
+      "bytes": 12206,
+      "sha256": "2a3264b6d7b137ff32e8b5b359386404e5e1c04b7d18c4d23b6e1adbd9475623",
+      "computed_git_blob": "9ec6bc2a8e82a7d55b16d6efbca1675609e474b1",
+      "selected_methods": [
+        {
+          "name": "lambda$get$0",
+          "descriptor": "(Lorg/mtr/resource/PositionDefinitions;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/resource/ModelProperties;Lorg/mtr/resource/ModelPropertiesPart;)V",
+          "code_bytes": 28,
+          "code_sha256": "f6cbfd4e2cef8d1db553096a2c67ecf6fd33a61ff26594100c5df6cc8f864fe4"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/resource/ModelProperties.class",
+      "bytes": 7400,
+      "sha256": "d0716afb2d6c5e8d2e3c80b99335c804e29d3375ec112f812833608b07f180f9",
+      "computed_git_blob": "313a9b4df44b7d563b87d143dca26b3ff77abe7b",
+      "equals_root_retained_original_member": true,
+      "selected_methods": [
+        {
+          "name": "getModelYOffset",
+          "descriptor": "()D",
+          "code_bytes": 5,
+          "code_sha256": "c7ac5f83e8a7dedd28ca0c57c21dd7e4a56c998718d14b09e6813c01f85a568b"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/resource/PartPosition.class",
+      "bytes": 808,
+      "sha256": "38cf48e04c3fc2985abeb9ef3f110acbefb4eb5547ecaca73fec33af7a81f6af",
+      "computed_git_blob": "01998e544f4f5c00ae75500266a4fa3cc5daf449",
+      "selected_methods": [
+        {
+          "name": "getX",
+          "descriptor": "()D",
+          "code_bytes": 5,
+          "code_sha256": "7d135624d18db0357d7193f08374186b338ff2394215d344356dccb1b2609900"
+        },
+        {
+          "name": "getY",
+          "descriptor": "()D",
+          "code_bytes": 5,
+          "code_sha256": "a68820f3edf802560299b461cc4d0c8cfe93a83077b3f97679394cb9a18fd029"
+        },
+        {
+          "name": "getZ",
+          "descriptor": "()D",
+          "code_bytes": 5,
+          "code_sha256": "d89898f0e5e3beed38123f53fe24ce824dffdcae83ae7d980a64bd828acd6621"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/resource/PositionDefinition.class",
+      "bytes": 2550,
+      "sha256": "bc7332fe3e12d9e98c66f67cb36fc71c62793e2e236843611672eebbfab45edf",
+      "computed_git_blob": "ee5e4ecb2adc9d0c6f2181cd4fb21c4743a98c34",
+      "selected_methods": [
+        {
+          "name": "getPositionLists",
+          "descriptor": "(Ljava/util/function/BiConsumer;)V",
+          "code_bytes": 15,
+          "code_sha256": "7737a2fa819ce40f1cc3cfa291f345a0548cbb4e6966671dce544bfb751b98ab"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/resource/PositionDefinitions.class",
+      "bytes": 3816,
+      "sha256": "44117ac5c6b41a6ffc46fa923ea5e64b93214b0c3bd726098920f054395d390f",
+      "computed_git_blob": "653f0a115c07f3b097f257a108e5c8c6aa649206",
+      "selected_methods": [
+        {
+          "name": "getPositionDefinition",
+          "descriptor": "(Ljava/lang/String;Ljava/util/function/BiConsumer;)V",
+          "code_bytes": 22,
+          "code_sha256": "df720774d1efdd79736c536ba27c7a7e3d7d898e5465c4821cea282a4340639f"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/generated/resource/PartPositionSchema.class",
+      "bytes": 1776,
+      "sha256": "f29ea1d1195de5a76f680426fe04a3a9c7179051cc6f70c24b02ee0ecca1fd29",
+      "computed_git_blob": "ed71fe58fd1b22757fd1e9db9446f3bf4907e610",
+      "selected_methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(DDD)V",
+          "code_bytes": 21,
+          "code_sha256": "f8cf8bdb02f1d08b66ace22ccc241ece894f313d382abcd698a07a6e55b3aa2e"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Lorg/mtr/core/serializer/ReaderBase;)V",
+          "code_bytes": 38,
+          "code_sha256": "066b4f5d4b58ec2f040e623c39c64e71b76398fff68e6e7898acd14f965e0db8"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/generated/resource/ModelPropertiesSchema.class",
+      "bytes": 6334,
+      "sha256": "601892e9108046271acc59dbf97c476661c25bfe7ddf17e381ce68f80c41756d",
+      "computed_git_blob": "96ca7b040b57fd438459db06919080164559a2dd",
+      "selected_methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(DLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDDLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DDDD)V",
+          "code_bytes": 140,
+          "code_sha256": "bff4646291da9c111cfc24356f54b9e388606d6b27a7b2879fdc1bf61ac54bd1"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Lorg/mtr/core/serializer/ReaderBase;)V",
+          "code_bytes": 259,
+          "code_sha256": "303ada93571223b8df9283478e05ea6c137888046074c354d151fc1d9747fa23"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/generated/resource/ModelPropertiesPartSchema.class",
+      "bytes": 7900,
+      "sha256": "6881f0238890840d6c56534de03d08c07dc5c2da4584ec0ffd7a15cea6eb9a80",
+      "computed_git_blob": "feb3030a94880db44de31ce69fa6a52ebf3d0e73",
+      "selected_methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(Lorg/mtr/resource/PartCondition;Lorg/mtr/resource/RenderStage;Lorg/mtr/resource/PartType;DDLjava/lang/String;Ljava/lang/String;DDDLorg/mtr/resource/DisplayType;Ljava/lang/String;DDLorg/mtr/resource/DoorAnimationType;JJJJJJ)V",
+          "code_bytes": 161,
+          "code_sha256": "d19837e9eaf3744c55f955beeceb7c1089f0e5266fc94381c4858dc9cc802d2b"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Lorg/mtr/core/serializer/ReaderBase;)V",
+          "code_bytes": 332,
+          "code_sha256": "eb2c4d1a28dc241a3b52451dde437474b0185840f47872955837f6ce6eea0d46"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/generated/resource/CustomResourcesSchema.class",
+      "bytes": 5622,
+      "sha256": "ec20d5262b39639a086856cffd58fe74216c20c1f3f15f9e0f501c20eeb9ed68",
+      "computed_git_blob": "1822ae8affe8a1d14f3cb91c2b194506a12d2431",
+      "selected_methods": [
+        {
+          "name": "lambda$updateData$0",
+          "descriptor": "(Lorg/mtr/core/serializer/ReaderBase;)V",
+          "code_bytes": 21,
+          "code_sha256": "7c3359bc5374fd52c57f59f2ac6ec5edbd5ed8d33e48c5ccb04fe6be13d988b4"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/resource/PartType.class",
+      "bytes": 1210,
+      "sha256": "9b42d1e4264ce8500b5f44e7249d4c1d19fbd04222e32498a4fc65204ec3389f",
+      "computed_git_blob": "d99423a3f6696d032f8f36ed98c7d13c266231c1",
+      "selected_methods": [
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "code_bytes": 72,
+          "code_sha256": "9eec7f311d4131ad95623691829be74db2ab388b44a9e8cac77e986a2c045b35"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/resource/VehicleResource.class",
+      "bytes": 22959,
+      "sha256": "c03cdc809dc5b425752a74f3e8c745d9544fd06e7345aacfc666fafd22fd1563",
+      "computed_git_blob": "24f02fcc0a1d713d030cb0968430419dd407cc4b",
+      "equals_root_retained_original_member": true,
+      "selected_methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/resource/VehicleResource$LegacyVehicleSupplier;Lorg/mtr/resource/ResourceProvider;)V",
+          "code_bytes": 61,
+          "code_sha256": "9ddad2e4f8d5fd6543bd3e6aadab54e2c4abe35f885664eb05924a707be29179"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Lorg/mtr/core/serializer/ReaderBase;Lorg/mtr/resource/ResourceProvider;)V",
+          "code_bytes": 8,
+          "code_sha256": "e8b9fe1af2fb57b1dee9ca9ae781906d0e244ad8a8d1b7ccc5abfb4f9dce0d18"
+        },
+        {
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/mtr/core/data/TransportMode;DDJDDDDLjava/lang/String;Ljava/lang/String;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;ZZZZDLjava/lang/String;Ljava/lang/String;JZZLjava/lang/String;DLorg/mtr/resource/ResourceProvider;)V",
+          "code_bytes": 140,
+          "code_sha256": "7e86d112b1faf9127fe9628fc02dd7d5013e726558113267b4ad2bef4d48523f"
+        },
+        {
+          "name": "vehicleResourceCacheInitializer",
+          "descriptor": "(II)Lorg/mtr/resource/VehicleResourceCache;",
+          "code_bytes": 549,
+          "code_sha256": "2ad1c3f9db84361d40738dbf76edba37c4d37b62be11981ab6cd5c47d3762da8"
+        },
+        {
+          "name": "lambda$vehicleResourceCacheInitializer$9",
+          "descriptor": "(III)Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;",
+          "code_bytes": 94,
+          "code_sha256": "6f9e96d7e3c51c6e746d9f7d63ade4a979e02bd2ea06bf1ac9c6f06935d61ba7"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/render/RenderVehicleHelper.class",
+      "bytes": 10417,
+      "sha256": "eb3988785ece4fe375ff75e2e9f510329d20cb08f929eec8c06d75693fa8b76b",
+      "computed_git_blob": "6faf877a3d79086f2bd00abc9ddeae7e4c641ce2",
+      "equals_root_retained_original_member": true,
+      "selected_methods": [
+        {
+          "name": "boxContains",
+          "descriptor": "(Lnet/minecraft/world/phys/AABB;DDD)Z",
+          "code_bytes": 55,
+          "code_sha256": "b4906d205e84426f6169a57621145ba0ce2351ec1c6ddafc2f0a62ea5ab07e2c"
+        }
+      ]
+    },
+    {
+      "member": "org/mtr/model/BlockbenchModelLoader.class",
+      "bytes": 11917,
+      "sha256": "55e512985e2ae4b6d72a3272bb3268c4aa68018011d2d68e057720749c9383b7",
+      "computed_git_blob": "b230421f8c72287ac446bfa83cd7f9ddd6817b49",
+      "equals_root_retained_original_member": true
+    },
+    {
+      "member": "org/mtr/model/MutableBox.class",
+      "bytes": 2040,
+      "sha256": "2f86c82b9e067b2ce9f1fb10acb87c3c2158dcd2c9e043d123e256c5a841b00e",
+      "computed_git_blob": "bd3042883aeaeaefa270e479abf375adc26645c9",
+      "equals_root_retained_original_member": true
+    },
+    {
+      "member": "org/mtr/model/NewOptimizedModelGroup.class",
+      "bytes": 10096,
+      "sha256": "57e8671d04c4c08d351877ba2f96bbf77bf35b4a4803cdff5e955dadbce6a1d0",
+      "computed_git_blob": "312bdfe19337c835442f1ffed611e03a205925c0",
+      "equals_root_retained_original_member": true
+    },
+    {
+      "member": "org/mtr/model/BuiltVehicleModelHolder.class",
+      "bytes": 15756,
+      "sha256": "aa665f4ebfa7dff7f401c0cb4a6a9c2c102ac37b00969c971bf608a8686389b6",
+      "computed_git_blob": "f45e28a55af8a65bdc71c1e4a334401958e6ddea",
+      "equals_root_retained_original_member": true
+    },
+    {
+      "member": "org/mtr/resource/VehicleResourceCache.class",
+      "bytes": 4607,
+      "sha256": "59ed244baac1c4b1f8061286b3c3a4cc9a7952a9968fcb2365201456c6251ca2",
+      "computed_git_blob": "23b2a78b08d304a0e5e67af522d988c7cb02dd64",
+      "equals_root_retained_original_member": true
+    }
+  ],
+  "findings": [
+    {
+      "method": "BlockbenchElement.setModelPart",
+      "offsets": "18/38 negate originX/Y;223/246 negate toX/Y;275..402 round dimensions;513..589 rotate endpoints;599..680 negate all endpoint coordinates and divide by exact16.0;681 AABB constructor",
+      "meaning": "For these exact zero-rotation elements, normalized bounds are[fromX/16,fromY/16,-toZ/16,toX/16,toY/16,-fromZ/16]. Per-element origin cancels. Each child remains its own AABB."
+    },
+    {
+      "method": "ModelLoaderBase.lambda$get$0 -> ModelProperties.getModelYOffset -> ModelPropertiesPart.writeCache",
+      "offsets": "lambda21 getter;24 writeCache finalD argument; getter field-return; ModelPropertiesSchema reader constructor17..23 reads modelYOffset with default0",
+      "meaning": "Exact authored modelYOffset1 is passed unchanged to each part cache calculation."
+    },
+    {
+      "method": "ModelPropertiesPart.iteratePositions/lambda23/lambda24",
+      "offsets": "firstlist->lambda23,false;secondlist->lambda24,true;lambda23 readsX/Y/Z at2/10/18,divides eachby16 at8/16/24;lambda24 negatesX and passestrue",
+      "meaning": "Central door uses positions atz0 with missingx/y default0. It is not flipped."
+    },
+    {
+      "method": "ModelPropertiesPart.lambda$writeCache$3/$5 and addBox",
+      "offsets": "lambda3/5 at4..7 sums partY and modelYOffset;12 addBox;addBox falseXsign+ at6..21,falseZsign- at28..46,Yadd23..27/65..70;90 normalizedAABB",
+      "meaning": "Non-flipped floor keepsX, reverses intermediateZ, and adds modelYOffset1 to floorY0."
+    },
+    {
+      "method": "CustomResourcesSchema.lambda$updateData$0 -> VehicleResource(reader,provider)",
+      "offsets": "schema13 invokes2argconstructor;constructor2 aconst_null into legacy-supplieroverload;VehicleResource.lambda$vehicleResourceCacheInitializer$9 at19..23 skips extraModelsSupplier whennull",
+      "meaning": "The parsed modern resource uses its three explicit models and has no legacy extra-model supplier. Both overlay property files contain only defaultNORMAL parts, notFLOOR."
+    },
+    {
+      "method": "VehicleResource.vehicleResourceCacheInitializer",
+      "offsets": "117..127 adds each primary holderfloors;128..138 addsdoorways;bogies163..299 onlyaddedtoownholderlists;300..313 fallbackonlywhenfloorsANDdoorwaysempty;527..545 immutablecopy",
+      "meaning": "This populated built-in resource has12 floorcuboids total (includingall3models) and3 doorways; fallback is not taken and bogie floors are not appended.12<32, so the existing floor-count guard does not exclude the derived standard cache."
+    }
+  ],
+  "derived_central_boxes": [
+    {
+      "type": "FLOOR",
+      "group": "door_floor",
+      "element_uuid": "6024a9cc-4be7-c509-0b1c-73be89824a81",
+      "position_definition": "door",
+      "position": {
+        "z": 0
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        -1.125,
+        0.0,
+        -1.0,
+        1.125,
+        0.0,
+        1.0
+      ],
+      "derived_cache_box": [
+        -1.125,
+        1.0,
+        -1.0,
+        1.125,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "door_floor",
+      "element_uuid": "b68a600e-b688-9d9b-cf2c-daed33995378",
+      "position_definition": "door",
+      "position": {
+        "z": 0
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        1.125,
+        0.0,
+        -0.875,
+        1.25,
+        0.0,
+        0.875
+      ],
+      "derived_cache_box": [
+        1.125,
+        1.0,
+        -0.875,
+        1.25,
+        1.0,
+        0.875
+      ]
+    },
+    {
+      "type": "DOORWAY",
+      "group": "doorway",
+      "element_uuid": "6130ba7d-5648-bd4d-ba99-ac238eda3c49",
+      "position_definition": "door",
+      "position": {
+        "z": 0
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        1.25,
+        0.0,
+        -0.875,
+        1.5,
+        0.0,
+        0.875
+      ],
+      "derived_cache_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ]
+    }
+  ],
+  "derived_all_floor_and_doorway_boxes": [
+    {
+      "type": "FLOOR",
+      "group": "window_floor",
+      "element_uuid": "5c768e0b-5228-2271-20b7-ca0e566d856d",
+      "position_definition": "window",
+      "position": {
+        "z": -48
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        -0.359375,
+        0.0,
+        -2.0,
+        0.765625,
+        0.0,
+        2.0
+      ],
+      "derived_cache_box": [
+        -0.359375,
+        1.0,
+        -5.0,
+        0.765625,
+        1.0,
+        -1.0
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "window_floor",
+      "element_uuid": "5c768e0b-5228-2271-20b7-ca0e566d856d",
+      "position_definition": "window",
+      "position": {
+        "z": 48
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        -0.359375,
+        0.0,
+        -2.0,
+        0.765625,
+        0.0,
+        2.0
+      ],
+      "derived_cache_box": [
+        -0.359375,
+        1.0,
+        1.0,
+        0.765625,
+        1.0,
+        5.0
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "door_floor",
+      "element_uuid": "6024a9cc-4be7-c509-0b1c-73be89824a81",
+      "position_definition": "door",
+      "position": {
+        "z": -96
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        -1.125,
+        0.0,
+        -1.0,
+        1.125,
+        0.0,
+        1.0
+      ],
+      "derived_cache_box": [
+        -1.125,
+        1.0,
+        -7.0,
+        1.125,
+        1.0,
+        -5.0
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "door_floor",
+      "element_uuid": "6024a9cc-4be7-c509-0b1c-73be89824a81",
+      "position_definition": "door",
+      "position": {
+        "z": 0
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        -1.125,
+        0.0,
+        -1.0,
+        1.125,
+        0.0,
+        1.0
+      ],
+      "derived_cache_box": [
+        -1.125,
+        1.0,
+        -1.0,
+        1.125,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "door_floor",
+      "element_uuid": "6024a9cc-4be7-c509-0b1c-73be89824a81",
+      "position_definition": "door",
+      "position": {
+        "z": 96
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        -1.125,
+        0.0,
+        -1.0,
+        1.125,
+        0.0,
+        1.0
+      ],
+      "derived_cache_box": [
+        -1.125,
+        1.0,
+        5.0,
+        1.125,
+        1.0,
+        7.0
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "door_floor",
+      "element_uuid": "b68a600e-b688-9d9b-cf2c-daed33995378",
+      "position_definition": "door",
+      "position": {
+        "z": -96
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        1.125,
+        0.0,
+        -0.875,
+        1.25,
+        0.0,
+        0.875
+      ],
+      "derived_cache_box": [
+        1.125,
+        1.0,
+        -6.875,
+        1.25,
+        1.0,
+        -5.125
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "door_floor",
+      "element_uuid": "b68a600e-b688-9d9b-cf2c-daed33995378",
+      "position_definition": "door",
+      "position": {
+        "z": 0
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        1.125,
+        0.0,
+        -0.875,
+        1.25,
+        0.0,
+        0.875
+      ],
+      "derived_cache_box": [
+        1.125,
+        1.0,
+        -0.875,
+        1.25,
+        1.0,
+        0.875
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "door_floor",
+      "element_uuid": "b68a600e-b688-9d9b-cf2c-daed33995378",
+      "position_definition": "door",
+      "position": {
+        "z": 96
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        1.125,
+        0.0,
+        -0.875,
+        1.25,
+        0.0,
+        0.875
+      ],
+      "derived_cache_box": [
+        1.125,
+        1.0,
+        5.125,
+        1.25,
+        1.0,
+        6.875
+      ]
+    },
+    {
+      "type": "DOORWAY",
+      "group": "doorway",
+      "element_uuid": "6130ba7d-5648-bd4d-ba99-ac238eda3c49",
+      "position_definition": "door",
+      "position": {
+        "z": -96
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        1.25,
+        0.0,
+        -0.875,
+        1.5,
+        0.0,
+        0.875
+      ],
+      "derived_cache_box": [
+        1.25,
+        1.0,
+        -6.875,
+        1.5,
+        1.0,
+        -5.125
+      ]
+    },
+    {
+      "type": "DOORWAY",
+      "group": "doorway",
+      "element_uuid": "6130ba7d-5648-bd4d-ba99-ac238eda3c49",
+      "position_definition": "door",
+      "position": {
+        "z": 0
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        1.25,
+        0.0,
+        -0.875,
+        1.5,
+        0.0,
+        0.875
+      ],
+      "derived_cache_box": [
+        1.25,
+        1.0,
+        -0.875,
+        1.5,
+        1.0,
+        0.875
+      ]
+    },
+    {
+      "type": "DOORWAY",
+      "group": "doorway",
+      "element_uuid": "6130ba7d-5648-bd4d-ba99-ac238eda3c49",
+      "position_definition": "door",
+      "position": {
+        "z": 96
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        1.25,
+        0.0,
+        -0.875,
+        1.5,
+        0.0,
+        0.875
+      ],
+      "derived_cache_box": [
+        1.25,
+        1.0,
+        5.125,
+        1.5,
+        1.0,
+        6.875
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "head_floor",
+      "element_uuid": "f4433880-8135-7ae9-ed47-6d426490998d",
+      "position_definition": "origin",
+      "position": {
+        "z": 0
+      },
+      "flipped": true,
+      "model_box_before_part": [
+        -0.765625,
+        0.0,
+        7.0,
+        0.359375,
+        0.0,
+        9.0
+      ],
+      "derived_cache_box": [
+        -0.359375,
+        1.0,
+        7.0,
+        0.765625,
+        1.0,
+        9.0
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "head_floor",
+      "element_uuid": "d58cdaa1-de49-c689-8531-9f50344eea60",
+      "position_definition": "origin",
+      "position": {
+        "z": 0
+      },
+      "flipped": true,
+      "model_box_before_part": [
+        -0.765625,
+        0.0,
+        -9.0,
+        0.359375,
+        0.0,
+        -7.0
+      ],
+      "derived_cache_box": [
+        -0.359375,
+        1.0,
+        -9.0,
+        0.765625,
+        1.0,
+        -7.0
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "end_floor",
+      "element_uuid": "545cd45a-0ca7-90b3-9e6d-2e50207b071b",
+      "position_definition": "end2",
+      "position": {
+        "z": 128
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        -0.4375,
+        0.0,
+        -2.75,
+        0.4375,
+        0.0,
+        -1.0
+      ],
+      "derived_cache_box": [
+        -0.4375,
+        1.0,
+        9.0,
+        0.4375,
+        1.0,
+        10.75
+      ]
+    },
+    {
+      "type": "FLOOR",
+      "group": "cab_floor",
+      "element_uuid": "eab79f69-431f-5b67-4516-3c701403ff54",
+      "position_definition": "end1",
+      "position": {
+        "z": -128
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        -0.5,
+        0.0,
+        1.0,
+        0.5,
+        0.0,
+        2.75
+      ],
+      "derived_cache_box": [
+        -0.5,
+        1.0,
+        -10.75,
+        0.5,
+        1.0,
+        -9.0
+      ]
+    }
+  ],
+  "derived_total_cached_floors": 12,
+  "derived_total_cached_doorways": 3,
+  "derived_original_point_containing_floors": [
+    {
+      "type": "FLOOR",
+      "group": "door_floor",
+      "element_uuid": "b68a600e-b688-9d9b-cf2c-daed33995378",
+      "position_definition": "door",
+      "position": {
+        "z": 0
+      },
+      "flipped": false,
+      "model_box_before_part": [
+        1.125,
+        0.0,
+        -0.875,
+        1.25,
+        0.0,
+        0.875
+      ],
+      "derived_cache_box": [
+        1.125,
+        1.0,
+        -0.875,
+        1.25,
+        1.0,
+        0.875
+      ]
+    }
+  ],
+  "source_rejection": {
+    "main_floor_max_x": 1.125,
+    "observed_x": 1.1596342431302924,
+    "main_excluded_by_current_point_filter": true,
+    "only_containing_floor_width": 0.125,
+    "footprint_condition": "Source1803 requires width strictlygreaterthan2*(getBbWidth()/2+1e-4). A0.125m strip cannot fit an ordinary0.6m player footprint. Actual bodywidth was not separately recorded.",
+    "original_requests": 0,
+    "original_forward": 0.0,
+    "original_target": []
+  },
+  "limits": [
+    "Static construction binding, not a runtime dump of the original cache. Runtime overrides/cache contents were not directly recorded.",
+    "The actual event model/car/local position and doorway match this construction; onlythe narrowstrip contains the recordedcenter within derivedfloorlist.",
+    "This source-supported zero-target mechanism does not establish why later native height was lost, or that corrected ordinaryinput will be server-acknowledged.",
+    "No floor count, native geometry, identity, timing, acceptance or gameplay constraint is changed.",
+    "Computed asset/class Git hashes identify memberbytes; no upload of those memberblobs is claimed. Only the final separateproofhandoff enumerates actualuploadedblobs."
+  ]
+}

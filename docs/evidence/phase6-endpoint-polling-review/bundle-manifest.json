@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "base_commit": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "base_tree": "4353fbcf8ae7556c2738dd527bd769b3b775611a",
+  "scope": "One reviewed source replacement plus additive source-review documents. No workflow, ref, launch, production or native acceptance change.",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 112194,
+      "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a",
+      "git_blob": "65cacb985a37d502887307c7e602285544ca6899"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/incremental.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5855,
+      "sha256": "675e35e9173785fefc834b9ae8e8a4a95e4fc17153ee0048098b9b9d8fafb630",
+      "git_blob": "474d2d1b8ecb5eec7247e9752fe0ebcae443618e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1490,
+      "sha256": "ee9a11637b4011b73f46629b7b381da25b809264a147f2d131d913335b9abd21",
+      "git_blob": "843571367d78bcf5e541823a64d42916f833130f"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6719,
+      "sha256": "87d51bca8c1f051f1bfa05839ab5659df158fde39a7ef403bd41dacb4bbf61a2",
+      "git_blob": "c34e07a35396f226d69695d33a14ce4765717019"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/parent-source-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 634,
+      "sha256": "8608212a714d32a7ecc9a7238d42ae56472d116d7e48a6c1ec850bd9eefb5b08",
+      "git_blob": "cf8baf1df855c257a931bf6a6ef8532f3906462e"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4305,
+      "sha256": "700fe20f4adfb3cec6cbf02fbc93c6b96dbc48f1a6a079e454a626cbb95ac642",
+      "git_blob": "9a758b572279f1e9264a3279c77374f3d477f018"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/peer-method-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4622,
+      "sha256": "bf963f2622e1fe666aadfd15b8edb139e07ae2e14cdf9d970d28e6f03372d941",
+      "git_blob": "4b6607d9856e84fb7dff9375b661b25ecf885d13"
+    },
+    {
+      "path": "docs/evidence/phase6-endpoint-polling-review/peer-combined-wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3565,
+      "sha256": "a15f3743103ba35a5d879e2536d55f91aa8a6db5601645238f4d5ea52bd325f1",
+      "git_blob": "ecea29ab9d87729b997509dc8eed716f6606183c"
+    }
+  ]
+}

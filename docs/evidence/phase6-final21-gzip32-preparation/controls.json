@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kind": "final21_gzip32_synthetic_v8_controls",
+  "status": "passed",
+  "rows": [
+    {
+      "name": "test_only_typed_padding_and_digest_callbacks",
+      "status": "passed",
+      "vector_lengths": [
+        0,
+        1,
+        55,
+        56,
+        63,
+        64,
+        65,
+        1024,
+        4097
+      ],
+      "scope": "SHA1 rounds unchanged; callback checks against reviewed helpers on bounded vectors."
+    },
+    {
+      "name": "fixed_hello_lf_existing_profile",
+      "status": "accepted_exact_original_bytes",
+      "compressed_bytes": 26,
+      "expected": {
+        "bytes": 6,
+        "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
+        "git_blob": "ce013625030ba8dba906f756967f9e9ca394464a"
+      }
+    },
+    {
+      "name": "above_legacy_8MiB_original",
+      "status": "accepted_exact_original_bytes",
+      "compressed_bytes": 53108,
+      "expected": {
+        "bytes": 8388609,
+        "sha256": "4459f957d031a8b782dfee09d2c7070a4b5e6c33130a8f20ac35393fd97fc57a",
+        "git_blob": "4007e040901629ae1253a1a970bd621785fe8c17"
+      }
+    },
+    {
+      "name": "legacy_decoder_still_rejects_8388609",
+      "status": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_EXPECTATION"
+    },
+    {
+      "name": "exact_32MiB_original_ceiling",
+      "status": "accepted_exact_original_bytes",
+      "compressed_bytes": 211601,
+      "expected": {
+        "bytes": 33554432,
+        "sha256": "83ee47245398adee79bd9c0a8bc57b821e92aba10f5f9ade8a5d1fae4d8c4302",
+        "git_blob": "d4988d268749185a4f9120756d2c5fec51e2ef05"
+      }
+    },
+    {
+      "name": "legacy_decoder_still_rejects_33554432",
+      "status": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_EXPECTATION"
+    },
+    {
+      "name": "original_above_32MiB",
+      "status": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_EXPECTATION"
+    },
+    {
+      "name": "compressed_above_4MiB",
+      "status": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "crc32",
+      "status": "rejected",
+      "error": "GZIP_READBACK_CRC32"
+    },
+    {
+      "name": "isize",
+      "status": "rejected",
+      "error": "GZIP_READBACK_ISIZE"
+    },
+    {
+      "name": "exact_output_capacity",
+      "status": "rejected",
+      "error": "GZIP_READBACK_OUTPUT_BOUND"
+    },
+    {
+      "name": "original_sha256",
+      "status": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_SHA256"
+    },
+    {
+      "name": "original_git_blob",
+      "status": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_GIT_BLOB"
+    },
+    {
+      "name": "raw_trailing_byte",
+      "status": "rejected",
+      "error": "GZIP_READBACK_TRAILING_DATA"
+    },
+    {
+      "name": "second_gzip_member",
+      "status": "rejected",
+      "error": "GZIP_READBACK_TRAILING_DATA"
+    },
+    {
+      "name": "truncated_raw_deflate",
+      "status": "rejected",
+      "error": "GZIP_READBACK_DEFLATE_INCOMPLETE_OR_INVALID"
+    }
+  ],
+  "scope": "Only synthetic fixed-Huffman gzip and independently specified original bytes. No original reader payload, filesystem, network, Python, JVM or native acceptance.",
+  "limits": [
+    "The decoder production delta is only the original ceiling8→32MiB; old decoder remains unchanged.",
+    "The harness uses a test-only typed padding adaptation of the preserved SHA1 rounds to avoid boxed arrays for32MiB inputs; bounded vectors and known hello identities cross-check callbacks.",
+    "Large synthetic originals are all-zero byte oracles and all returned bytes are compared; this is not a claim about every DEFLATE stream.",
+    "The compressed limit stays4MiB; exact allocation,32KiB chunks and source/stream/footer/original-identity checks remain mandatory."
+  ],
+  "control_wall_elapsed_ms": 116391
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "author_observation_only_review",
+  "source": {
+    "size_bytes": 57072,
+    "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff",
+    "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+  },
+  "patch": {
+    "size_bytes": 9013,
+    "sha256": "2ad4db424a44b642e11f289967fd0cc770160d7a5ee6b6cb2d43dd44246eadd1",
+    "git_blob": "9230192913b5c5e724f45d781478de7a64ba3882"
+  },
+  "base": {
+    "size_bytes": 52527,
+    "sha256": "ebd1b353dd60bbc8875430a846e56dffe5dd52aab83ba5cce28097fc8afe9ee8",
+    "git_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650"
+  },
+  "original_failure": {
+    "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+    "run": 47323049240,
+    "job": 145007136142,
+    "attempt": 1,
+    "artifact": 15837660531,
+    "step": "international_train tickets physical lectern synchronized",
+    "runtime_status": "failed",
+    "hosted_strict_step": "skipped",
+    "local_unchanged_strict": "failed on original status check per CI receipt",
+    "checks": 631,
+    "captures": 27,
+    "rail_protocol_trace_present": false,
+    "original_log": {
+      "git_blob": "c33a4aa06932ee4ac852fe215eb497e8785136bb",
+      "size_bytes": 765508,
+      "sha256": "2818bf9e0011170e7a9a51d8ee1d89e6b5b463c2ca0161204151a09bf02fe1f4"
+    },
+    "original_result_blob": "6eea19529aff009997f8a52fe0cd901fe653f401",
+    "original_bounded_excerpt_blob": "a38eee9566d4c5b5ba6e9b9da808c0d0884d43bd",
+    "original_bundle_handoff": "4265a4ce4d25bb5145c8f774f2c2b55372d2c819",
+    "original_retrieval_owner": "/root/phase6_ci_audit"
+  },
+  "observations": [
+    "Original target (-773,72,-417), facility f/0/1/rail_station/0; approach standing(-774,72,-417).",
+    "Samples 2–24 show client/server positions(-773.5,72,-416.5), none screen, ray BLOCK at target, dry/clear/reach/on-ground true, paper, not_clicked. Original server teleport acknowledgement was no longer pending by sample 2.",
+    "This physical wait precedes the native-counter acknowledgement/reach wait, then the actual client-ray wait and useItemOn. No click or still-pending acknowledgement can be inferred as its failing predicate.",
+    "Source-derived expected viewpoint equals the logged settled positions: the one current queued step prevents another RoadJourneys viewpoint writer, and the selected Facility supplier remains unchanged.",
+    "Pinned ClientLevel.hasChunk returns true, so the existing hasChunkAt operand is not a client readiness proof.",
+    "Target and visible smooth-stone standing floor share chunk(-49,-27) and sectionY4. Persistent whole-chunk absence is unsupported by those sampled contents; actual terminal BlockState is unrecorded.",
+    "Canonical forecourt uses the same entrance+3 offset as Facility.terminal. Prior 0f original log 3744/3749/3752 passed the identical target with standing(-771,72,-417), then actual CONSUME click. No deterministic always-wrong target coordinate was established."
+  ],
+  "inference_limit": "The source and samples strongly narrow the unsatisfied term toward the actual client target block identity, but no original target registry/state value or atomic predicate snapshot was recorded. Do not relabel this as an observed non-lectern, overwrite, stale-cache cause, click refusal or teleport failure.",
+  "change_reason": "Retain the already-evaluated wait terms and target state so the next original run can distinguish the remaining factual alternatives. This is observation, not a behavioral fix.",
+  "safety_review": [
+    "Value/boolean helpers return the original value and do not query native state.",
+    "Snapshot serialization is contained; its output is never consulted by a guard or controller.",
+    "No second client block-state query is introduced.",
+    "New server state reads only an existing visible holder's completed FULL result and held chunk; absent data cannot load, schedule, wait or issue tickets.",
+    "Server callback uses its original one player lookup and never accesses the mutable per-poll client capture.",
+    "Separate monotonic diagnostic timestamps/source labels expressly avoid a claim of atomic client/server equality.",
+    "Evidence is emitted within the existing bounded diagnostic logging cadence; it does not depend on a watchdog-triggered new report/world query."
+  ],
+  "source_bindings": {
+    "RoadJourneys": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+    "WorldSmoke": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+    "Transit": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+    "InfrastructurePlan": "f8e2f9376e746a5c3be4b6faeb6973bdd44bf41f",
+    "ModernFacilityTemplates": "ca5e2063536ded40eb3262f612fc4a0d74870883",
+    "RailInfrastructureGeneration": "80e2b22bcf1501673e72970b621039d5e0bea844"
+  },
+  "native_api_binding": "b8d29cb3336f91743ea7b677bb4cc6bc945dc10f",
+  "supersedes_draft": {
+    "source": "134e244bcf46ae1b81ce7e70ad1b7d7d2c995e7d",
+    "patch": "22d3e4b747a5145868c8aeae0c393611bebcd5a2",
+    "reason": "Final source also captures both original target BlockPos arguments, without repeating either getter."
+  }
+}

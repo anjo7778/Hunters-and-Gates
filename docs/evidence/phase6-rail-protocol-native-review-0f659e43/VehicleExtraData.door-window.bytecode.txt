@@ -1,0 +1,18 @@
+org/mtr/core/data/VehicleExtraData.getDoorMultiplier()I code_sha256=010f2e0daa2f7dcf09240b54bc072358742b4b9a53aa20eb09b1affb9d5df0ca bytes=13
+   0 aload_0                       
+   1 getfield         0173         org/mtr/core/data/VehicleExtraData.doorTarget:Z
+   4 ifeq             0007         target=11
+   7 iconst_1                      
+   8 goto             0004         target=12
+  11 iconst_m1                     
+  12 ireturn                       
+org/mtr/core/data/VehicleExtraData.openDoors()V code_sha256=9d84230477e90d72b8a17867932add5c4a439bc1984390b05fd476f8c87d663f bytes=6
+   0 aload_0                       
+   1 iconst_1                      
+   2 putfield         0173         org/mtr/core/data/VehicleExtraData.doorTarget:Z
+   5 return                        
+org/mtr/core/data/VehicleExtraData.closeDoors()V code_sha256=c92f928f75d39d494b019be6143fdd73ef5564c634f0cd6a5da69fc18489688b bytes=6
+   0 aload_0                       
+   1 iconst_0                      
+   2 putfield         0173         org/mtr/core/data/VehicleExtraData.doorTarget:Z
+   5 return                        

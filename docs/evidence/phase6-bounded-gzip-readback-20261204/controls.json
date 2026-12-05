@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "kind": "pure_v8_bounded_gzip_controls",
+  "status": "passed",
+  "positive_byte_oracles": 3,
+  "controls": 53,
+  "rows": [
+    {
+      "name": "empty",
+      "outcome": "accepted_exact_original_bytes",
+      "compressed_bytes": 20,
+      "expected": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "name": "stored_123456789",
+      "outcome": "accepted_exact_original_bytes",
+      "compressed_bytes": 32,
+      "expected": {
+        "bytes": 9,
+        "sha256": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225",
+        "git_blob": "e2e107ac61ac259b87c544f6e7a4eb03422c6c21"
+      }
+    },
+    {
+      "name": "fixed_hello_lf",
+      "outcome": "accepted_exact_original_bytes",
+      "compressed_bytes": 26,
+      "expected": {
+        "bytes": 6,
+        "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
+        "git_blob": "ce013625030ba8dba906f756967f9e9ca394464a"
+      }
+    },
+    {
+      "name": "hello_truncated_prefix_0",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_1",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_2",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_3",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_4",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_5",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_6",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_7",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_8",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_9",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_10",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_11",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_12",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_13",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_14",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_15",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_16",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_17",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_18",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_19",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "hello_truncated_prefix_20",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ISIZE"
+    },
+    {
+      "name": "hello_truncated_prefix_21",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ISIZE"
+    },
+    {
+      "name": "hello_truncated_prefix_22",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ISIZE"
+    },
+    {
+      "name": "hello_truncated_prefix_23",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ISIZE"
+    },
+    {
+      "name": "hello_truncated_prefix_24",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ISIZE"
+    },
+    {
+      "name": "hello_truncated_prefix_25",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ISIZE"
+    },
+    {
+      "name": "magic",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_HEADER_PROFILE"
+    },
+    {
+      "name": "compression_method",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_HEADER_PROFILE"
+    },
+    {
+      "name": "optional_header_flag",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_HEADER_PROFILE"
+    },
+    {
+      "name": "reserved_header_flag",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_HEADER_PROFILE"
+    },
+    {
+      "name": "crc_flip",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_CRC32"
+    },
+    {
+      "name": "isize_flip",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ISIZE"
+    },
+    {
+      "name": "truncated_deflate_with_footer",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_DEFLATE_INCOMPLETE_OR_INVALID"
+    },
+    {
+      "name": "raw_trailing_zero",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_TRAILING_DATA"
+    },
+    {
+      "name": "concatenated_members",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_TRAILING_DATA"
+    },
+    {
+      "name": "output_exceeds_exact_expectation",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_OUTPUT_BOUND"
+    },
+    {
+      "name": "output_short_of_exact_expectation",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_SIZE"
+    },
+    {
+      "name": "sha256_mismatch",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_SHA256"
+    },
+    {
+      "name": "git_blob_mismatch",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_GIT_BLOB"
+    },
+    {
+      "name": "compressed_over_4MiB",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "original_over_8MiB",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_EXPECTATION"
+    },
+    {
+      "name": "boolean_original_length",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_ORIGINAL_EXPECTATION"
+    },
+    {
+      "name": "wrong_payload_type",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_COMPRESSED_BOUND"
+    },
+    {
+      "name": "missing_hash_callbacks",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_DIGEST_CALLBACKS"
+    },
+    {
+      "name": "changed_pinned_source",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_SOURCE_PIN"
+    },
+    {
+      "name": "invalid_stored_lengths",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_DEFLATE_INCOMPLETE_OR_INVALID"
+    },
+    {
+      "name": "invalid_block_type",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_DEFLATE_INCOMPLETE_OR_INVALID"
+    },
+    {
+      "name": "invalid_dynamic_count",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_DEFLATE_INCOMPLETE_OR_INVALID"
+    },
+    {
+      "name": "invalid_distance_code",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_DEFLATE_INCOMPLETE_OR_INVALID"
+    },
+    {
+      "name": "dynamic_stream_false_empty_bound",
+      "outcome": "rejected",
+      "error": "GZIP_READBACK_OUTPUT_BOUND"
+    }
+  ],
+  "limits": [
+    "Tooling controls only; no original repository artifact or native runtime was decoded or executed.",
+    "Positive outputs are predefined ASCII bytes. The dynamic-stream control tests an output bound, not independent output correctness.",
+    "The adapter deliberately supports one method-8 FLG0 gzip member; optional headers and concatenation are rejected.",
+    "No claim of universal DEFLATE correctness, formal security proof or native qualification."
+  ]
+}

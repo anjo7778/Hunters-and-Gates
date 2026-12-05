@@ -1,0 +1,63 @@
+{
+  "kind": "bounded_postmerge_native_diagnostic_v1",
+  "status": "diagnostic_only_no_acceptance_granted",
+  "profile": "city",
+  "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "checkout_head": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "tracked_status": "",
+  "original_files": {
+    "native.xml": {
+      "status": "original_bytes",
+      "source": "addon/build/gametest-world/gametest-results.xml",
+      "bytes": 125515,
+      "sha256": "8bca983c4fdb196d3d88fa30282447ac9591d289f00bb1507e02bb2cab75b029"
+    },
+    "terrain-calibration.json": {
+      "status": "original_bytes",
+      "source": "addon/build/gametest-world/terrain-evidence/terrain-calibration.json",
+      "bytes": 133143,
+      "sha256": "80528eca6762c5b721da2717003a9f2bc3ac905fbba4effa60bf4c9ca6f781e5"
+    }
+  },
+  "stdout": {
+    "status": "scrubbed_diagnostic_only",
+    "scan_bound_bytes": 134217728,
+    "tail_bound_bytes": 2097152,
+    "context_bound_bytes": 65536,
+    "context_bound_blocks": 4,
+    "context_lines_after_marker": 64,
+    "line_bound_bytes": 1024,
+    "matched_markers": 1,
+    "retained_blocks": 1,
+    "omitted_long_context_lines": 19,
+    "context_capacity_dropped_lines": 0,
+    "context_blocks_meaning": "admitted marker windows; not a completeness claim",
+    "scanned_bytes": 16931768,
+    "source_bytes": 16931768,
+    "original_tail": {
+      "bytes": 2097152,
+      "sha256": "66b3f5276104ba50720733fa3e0c9375cf0b32f965c88106cf06937c16fcadd1"
+    },
+    "scrubbed_tail": {
+      "bytes": 276344,
+      "sha256": "ca4ce6528cd4db88fd48a5acb84b98cc53bc8c75317630a3004fd14d0a17edc6"
+    },
+    "tail_scrub": {
+      "omitted_overlong_lines": 1734,
+      "final_bound_applied": false
+    },
+    "original_context": {
+      "bytes": 4000,
+      "sha256": "4b59ebf9a8110ee4b4c8e8636b7fe85966f944a8044d0c03362a46e34315b544"
+    },
+    "scrubbed_context": {
+      "bytes": 3820,
+      "sha256": "afb214d15a7aa2a40ea253bcf903f3e5f97388947fa96a0dbf4917438ccb5fde"
+    },
+    "context_scrub": {
+      "omitted_overlong_lines": 0,
+      "final_bound_applied": false
+    },
+    "scan_limit_reached": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "scope": "Exact immutable source-file binding; comparison does not assert equal whole trees or equal runtime state",
+  "files": [
+    {
+      "repository_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+      "git_blob": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+      "sha256": "60a9730db00a94d6fb323d5f57972469790f0b4e1a1448169dd4b4f6ea33c49c",
+      "bytes": 21644,
+      "comparison_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+      "comparison_blob": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+      "same_file_bytes": true
+    },
+    {
+      "repository_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyWorldEventGameTests.java",
+      "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+      "git_blob": "4af58b0c70d31ce36be8010073b01a4844ab62f7",
+      "sha256": "651861162bc6667c5d57de6ca650ab2ede348c5d28828ea6acd2a44fee8a4bb4",
+      "bytes": 23967,
+      "comparison_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+      "comparison_blob": "4af58b0c70d31ce36be8010073b01a4844ab62f7",
+      "same_file_bytes": true
+    },
+    {
+      "repository_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+      "git_blob": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+      "sha256": "5520c71477a7bf33c61f17a26a64c8705c640c10e39e737d03d1fba42986ba13",
+      "bytes": 121626,
+      "comparison_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+      "comparison_blob": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+      "same_file_bytes": true
+    }
+  ]
+}

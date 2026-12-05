@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "scope": "Additive failed-current-PR206 journey evidence only; no source/ref mutation and no full acceptance.",
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run": 47274969211,
+  "job": 144846976945,
+  "artifact": 15818632618,
+  "verdict": "runtime FAILURE; hosted strict SKIPPED; independent unchanged strict FAIL",
+  "prefix": "docs/evidence/phase6-pr206-journey-2be1a446",
+  "file_count": 21,
+  "total_payload_bytes": 2091034,
+  "tree_elements_identity": {
+    "size_bytes": 4025,
+    "sha256": "2b7d3c2622ff3943632daec4a3617fdda1fe8d2440c578ef3d20cbb9dbe3fe24",
+    "git_blob": "c56efc24f0027569245dae26f0f640fa13f82dd6",
+    "actual_uploaded_git_blob": "c56efc24f0027569245dae26f0f640fa13f82dd6"
+  },
+  "files": [
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4715,
+      "sha256": "3fe6453c6bdda65e6bcb4caf3b550a3fd2ce4523354b6c421d0595f8b12b23d6",
+      "git_blob": "62954fd4134988ea6f669e54698dd10f4754f57c",
+      "uploaded_git_blob": "62954fd4134988ea6f669e54698dd10f4754f57c"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 13450,
+      "sha256": "81bb20d1eab0741e9095114dbe83c6f7ed9d003a66c460f038a423ecec05c149",
+      "git_blob": "953156d5d1a4f94505888e51fc1af73d902f6910",
+      "uploaded_git_blob": "953156d5d1a4f94505888e51fc1af73d902f6910"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/charter-endpoints.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 29012,
+      "sha256": "79b79e6b0304bb545d97a83374b8ce2a2a9af270775d7f178f875682a7cb3756",
+      "git_blob": "6c08ff86298107551ad1b081bbe7054be8d4d2b9",
+      "uploaded_git_blob": "6c08ff86298107551ad1b081bbe7054be8d4d2b9"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/checkout-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1441,
+      "sha256": "b3ec303bef35e680f73c27bc9cfb586697596f6a400f95602cb1cb0502fc15c7",
+      "git_blob": "0959402bf3f8d18ac8220cce182d6ec8a5d5b910",
+      "uploaded_git_blob": "0959402bf3f8d18ac8220cce182d6ec8a5d5b910"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/client-diagnostic.original.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 26159,
+      "sha256": "88afd42798a6b4c3feb861ceae05936e7657f54ecbe822a20a1f108edb72f941",
+      "git_blob": "fc45211dd9abdafcd5629899a8d09914b1db79ac",
+      "uploaded_git_blob": "fc45211dd9abdafcd5629899a8d09914b1db79ac"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/derived-charter-endpoints.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 59284,
+      "sha256": "c1664aa85a61d56bc600d21169d1ce7484a4f216c2c15c43937354d903ced712",
+      "git_blob": "e4008681065e326909cd516ec936f884b5c4a416",
+      "uploaded_git_blob": "e4008681065e326909cd516ec936f884b5c4a416"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/derived-step-timeline.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 21201,
+      "sha256": "bf1192ebeaa21593ce3b36da55fe0989440356b03cab69a4e28787b147847170",
+      "git_blob": "0a28cedcece782722e6257e2e94606ba8309df46",
+      "uploaded_git_blob": "0a28cedcece782722e6257e2e94606ba8309df46"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/failure-and-partial-leg-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 73133,
+      "sha256": "b50a1b0554c859d01fee5324f9d9b7b0b891fbb2927dbb4804c012731c3cf460",
+      "git_blob": "bc40e8671a5a79efc7cb584436225ed49536cd1d",
+      "uploaded_git_blob": "bc40e8671a5a79efc7cb584436225ed49536cd1d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/hosted-job.original.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 341375,
+      "sha256": "67cf6a8d884ca2f0abc59c9496b1248f602e3eddd0c706a893cc71c7f7110e41",
+      "git_blob": "e1e8952974bd2705e1acf68ccef84fbed4a7aa48",
+      "uploaded_git_blob": "e1e8952974bd2705e1acf68ccef84fbed4a7aa48"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/independent-strict-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 477,
+      "sha256": "6c24a67c40106c38aa9682f3dfc5f0aca6b74813a1143a5848371d13d2ec00d8",
+      "git_blob": "b4c33c566b74cdbec7da54a8914225deeaa83199",
+      "uploaded_git_blob": "b4c33c566b74cdbec7da54a8914225deeaa83199"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/international_train_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 404558,
+      "sha256": "1936ed39129faf1c9d297e639ad0885f40fcea26684512884385e6e0b270aac2",
+      "git_blob": "1c02e516104677eb0f56dd8b9b9e8444ad5982ae",
+      "uploaded_git_blob": "1c02e516104677eb0f56dd8b9b9e8444ad5982ae"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5408,
+      "sha256": "6be6e9a3d297df1558d1f5abe402425a113ccfad1bcc406e894234e67b65c729",
+      "git_blob": "09a0e6b02b00d9b3ab5f6c7c7734e0963f7f200a",
+      "uploaded_git_blob": "09a0e6b02b00d9b3ab5f6c7c7734e0963f7f200a"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/metro_transfer_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 301234,
+      "sha256": "a6f6d52f4721aeae12c2347acb55be43c2ba751ffe53b7e53e9cc566661e3ef7",
+      "git_blob": "19043ec95d469c60f7f63746458f4a5da54581b4",
+      "uploaded_git_blob": "19043ec95d469c60f7f63746458f4a5da54581b4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/metro_transfer_leg2_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 274445,
+      "sha256": "37200035e668881c53494649e9dcf0dab3d2d746d23b423dd6c2a52cf2a590f8",
+      "git_blob": "23c7fa23030f148408da2d91438d888391bce3a5",
+      "uploaded_git_blob": "23c7fa23030f148408da2d91438d888391bce3a5"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/passenger_flight_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 174669,
+      "sha256": "f601657b65105da330ee2d5f1f9676a13faba42d380bb6d0d3da8a29a6ba28d2",
+      "git_blob": "1a39022175aea4845a473129fb52f754d81cf15e",
+      "uploaded_git_blob": "1a39022175aea4845a473129fb52f754d81cf15e"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5509,
+      "sha256": "cfbebfb6613c6fb0311ed1cbd89a02858a887c8c4b057fd44c6b8357b9c48517",
+      "git_blob": "0739c2aa81fb726c7e31be147c295e037801aa75",
+      "uploaded_git_blob": "0739c2aa81fb726c7e31be147c295e037801aa75"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/result.original.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 106012,
+      "sha256": "ab7065566667809fffa08176978a24d68a5d502983439a7b41a364980dc014a7",
+      "git_blob": "258d36650a992e46ddca6613cadcb190460e5bc2",
+      "uploaded_git_blob": "258d36650a992e46ddca6613cadcb190460e5bc2"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/return_train_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 214432,
+      "sha256": "61c19378129e63fdb854b0b30059997063c76ce9867da10c65a609f22b95daca",
+      "git_blob": "dbdf0e76270cfc3523790f71956105764d47d7a4",
+      "uploaded_git_blob": "dbdf0e76270cfc3523790f71956105764d47d7a4"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9617,
+      "sha256": "838b8d4fa7cab916758bac7428c1da4278e83dd2ea977992990b17514b5b540c",
+      "git_blob": "914e0362e53431cf8dca76f9a9b9081b43782367",
+      "uploaded_git_blob": "914e0362e53431cf8dca76f9a9b9081b43782367"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/terminal-api-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3883,
+      "sha256": "7995aef49cd9e805ab1d6229cb108a9080858dfc2cf13e8cedb5ce04ad139cbf",
+      "git_blob": "9492d7012cda4775f58d5c8b6ca9e82bcfcc858d",
+      "uploaded_git_blob": "9492d7012cda4775f58d5c8b6ca9e82bcfcc858d"
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-journey-2be1a446/watchdog.original.txt",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 21020,
+      "sha256": "500e2307a7bad9c1b528a36d7fe0883eeaa8b09e440bf37aa3756ffae8410570",
+      "git_blob": "5e3fa16d797a0babe63d6c37d01dcc1a411f2148",
+      "uploaded_git_blob": "5e3fa16d797a0babe63d6c37d01dcc1a411f2148"
+    }
+  ],
+  "local_bundle": "/dev/shm/phase6-client-20261204/pr206/journey-failure-bundle"
+}

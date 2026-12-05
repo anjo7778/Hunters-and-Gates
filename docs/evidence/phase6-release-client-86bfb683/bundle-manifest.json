@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-release-client-86bfb683",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2076,
+      "sha256": "ae314f033913df1615abe26ebeab74bc8eeb7a3c3211fe822c963d6fce6d370d",
+      "git_blob": "f609eb2792261460a56d69ab0e99686cdd0c8fe0"
+    },
+    {
+      "path": "independent-verification.json",
+      "bytes": 5118,
+      "sha256": "e69808157455ca7c610d042228208d57f77ad2bcbd4bda8292f73a53eb30e661",
+      "git_blob": "a85ab85f98f3555c5e421918ccd6332d378d46c6"
+    },
+    {
+      "path": "independent-verifier-output.json",
+      "bytes": 937,
+      "sha256": "f7935496be21b3b26f59aa77f26ad6db8691f75007c8f9c963cb00ceb0fcee49",
+      "git_blob": "c1782dae4e7f6c025a384d7b714bffd5010274b4"
+    },
+    {
+      "path": "original-member-manifest.json",
+      "bytes": 203642,
+      "sha256": "445271fecdc32ab3a5019cb77e3dec564184be8a7b905bfc8baaefb5e2abe2d2",
+      "git_blob": "cb83afe4adcb8002ecc32830274ae02e657837e9"
+    },
+    {
+      "path": "originals/diagnostic-latest.log.txt.gz",
+      "bytes": 20110,
+      "sha256": "2d3637442205e5e1ee229eb613a68892f85c2439a75c07d768b250b504789dfc",
+      "git_blob": "d314bbcd3c661839e24355acd937264053fe63b6"
+    },
+    {
+      "path": "originals/phase2_synthetic.appearance.json.gz",
+      "bytes": 2230,
+      "sha256": "7eac7f3d414b60dc5aa959ec78e2ac9774f6d85f063257f1e4788fd7cfaed87f",
+      "git_blob": "b204fb82c6715356b61499efe0afc07b89fa3da9"
+    },
+    {
+      "path": "originals/phone_identity.png",
+      "bytes": 57365,
+      "sha256": "c20d7046e8b675cdb7b21b5defc8dfcce5fa586ba74e3832e86242cb306cd9ac",
+      "git_blob": "6ad77c8db33c35c90bd1a8bb05242036d3a30c61"
+    },
+    {
+      "path": "originals/result.json.gz",
+      "bytes": 183178,
+      "sha256": "ebfa53d6d331f0023201f8524ae2d75f2fc1551bef81a76bbf64b516e9373eeb",
+      "git_blob": "22db8bd51f8ffa04939d21d248cc89f4d16d1526"
+    },
+    {
+      "path": "originals/sanctuary_vault_rejoined.png",
+      "bytes": 157722,
+      "sha256": "bf4d6de23ba0ed2960911aa111a4ddd16f3a1f0495a976b0a38d4e46b0d9c563",
+      "git_blob": "caf35040a697b6508c31ef1ec6c0167c464e57eb"
+    },
+    {
+      "path": "visual-review.json",
+      "bytes": 1693,
+      "sha256": "8847c36de47be1e77096f49d79214c11f4b33b62729c67bdaa4b6ba223d487e1",
+      "git_blob": "f082adc5bce71fdf7d051fb0ea5af44ac5583d84"
+    }
+  ]
+}

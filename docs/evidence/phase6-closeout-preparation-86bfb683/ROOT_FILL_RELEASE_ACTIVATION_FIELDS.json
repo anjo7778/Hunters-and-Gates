@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "Root-only future release and activation fields",
+  "draft_only": true,
+  "fill_policy": "Root fills null fields only from actual publication, public-download verification and separate activation results. Pending values are not completed release evidence.",
+  "source_acceptance": {
+    "status": "complete",
+    "merged_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "qualified_candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "executed_pr_merge": "3726d7c709efcf73698f6be857a79bca257968d6",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "accepted_execution_leaves": 21,
+    "qualification_review_blob": "f4f68d3e274ab51f42cf4c276f1155eab334636a"
+  },
+  "publication": {
+    "status": "pending",
+    "target_version": "0.6.0-alpha.2",
+    "actual_version": null,
+    "tag": null,
+    "release_url": null,
+    "published_at_utc": null,
+    "source_commit": null,
+    "source_tree": null,
+    "relation_to_qualified_tree": null,
+    "workflow_run_id": null,
+    "workflow_job_id": null,
+    "public_jar_filename": null,
+    "public_jar_asset_id": null,
+    "public_jar_bytes": null,
+    "public_jar_sha256": null,
+    "independently_downloaded_jar_bytes": null,
+    "independently_downloaded_jar_sha256": null,
+    "jar_mod_id_and_version_verified": null,
+    "receipt_path": null
+  },
+  "prepared_publication_candidate_observation": {
+    "status": "awaiting_actual_release_workflow_qualification",
+    "commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "sole_parent": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "peer_contract_review_blob": "a087fa2590795691aabc76ab663eab560e534c36",
+    "scope": "Reported empty release-branch commit on the unchanged accepted tree; this is not a completed release workflow or a published asset identity. Actual publication fields above stay null until root verifies real results."
+  },
+  "activation": {
+    "status": "pending",
+    "previous_active_version": "0.6.0-alpha.1",
+    "expected_lock_schema": 3,
+    "expected_archive_counts": {
+      "curseforge": 13,
+      "external_runtime": 2,
+      "first_party": 1,
+      "total": 16
+    },
+    "required_studio_version_for_schema_3_delivery": "0.5.2",
+    "actual_pack_version": null,
+    "actual_addon_version": null,
+    "pr_number": null,
+    "merged_definition_commit": null,
+    "definition_tree": null,
+    "manifest_blob": null,
+    "lock_blob": null,
+    "actual_lock_schema": null,
+    "actual_archive_counts": null,
+    "actual_released_jar_identity_matches_publication": null,
+    "exact_archive_and_override_receipt": null,
+    "server_compatibility_run_id": null,
+    "server_compatibility_artifact_id": null,
+    "windows_delivery_run_id": null,
+    "windows_delivery_artifact_id": null,
+    "windows_install_pass": null,
+    "windows_update_pass": null,
+    "windows_rollback_pass": null,
+    "windows_resync_pass": null,
+    "windows_repair_pass": null,
+    "receipt_path": null
+  },
+  "current_evidence_handoffs": {
+    "core_modern": "61d532fbef4e5689d3e40ca5e65de4c9fcaa8314",
+    "rendered_client_city_ferry": "4052e90628953fb664ce06a5a2d099daa4d16064",
+    "full_journey": "d46105fc798e747e795b206c6fe613c440e31caa",
+    "native_roll_audit_with_peer": "ecb9274c563b624e6a5c40997dc6cb10cbd6976c",
+    "two_provider_restart": "ae57c0f3a1fe48569e491cdb16d2b4a9dede5e32"
+  },
+  "separate_claims": {
+    "actual_users_existing_installation_updated": "not claimed",
+    "physical_input_human_playtest": "not claimed",
+    "whole_historical_catalogue_uniformly_gameplay_verified": "not claimed",
+    "whole_phase_3_16_or_3_17_completed": "not claimed",
+    "unavailable_altar_branch_exercised_in_successful_core_npc_run": false,
+    "finite_final_stop_air_branch_exercised_in_final_journey": false,
+    "hardware_power_loss_atomicity": "not claimed"
+  }
+}

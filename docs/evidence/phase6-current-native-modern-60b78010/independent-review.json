@@ -1,0 +1,587 @@
+{
+  "schema": 1,
+  "kind": "independent_current_source_modern_native_original_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 206,
+  "head": {
+    "sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "parents": [
+      "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    ]
+  },
+  "executed_test_merge": {
+    "sha": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+    "parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+    ]
+  },
+  "run_id": 47300429954,
+  "job_id": 144930310317,
+  "original_job_conclusion": "success",
+  "artifact_id": 15826330665,
+  "archive": {
+    "bytes": 50236,
+    "sha256": "7bd9eee078873a008137ed972bf1ebcd84327b4da9687b372356dc6b2d5d754e",
+    "git_blob": "70f4baa5baba7614acd005e2ff905e5f0f5b1aa4"
+  },
+  "original_members": [
+    {
+      "path": "full-coarse-survey-cost.json",
+      "crc32": "603653b3",
+      "bytes": 1069,
+      "sha256": "d325e778c126b0a63b3e5076e76b2298ab71430f7833431344d8f3ebd4659b67",
+      "git_blob": "55a462d092814fb23a6ed003158c8bbda3d4b3c6"
+    },
+    {
+      "path": "full-terrain-cost.json",
+      "crc32": "d4808061",
+      "bytes": 301,
+      "sha256": "0a8912a5378e9cd0bf03d1dc3ef5b0e84f839b45bf73999a804c5ddf36bc6b66",
+      "git_blob": "95894d9048907c151298540a98acfdd0c2f53d59"
+    },
+    {
+      "path": "full-weapon-funds-observations.log",
+      "crc32": "a2da9563",
+      "bytes": 65086,
+      "sha256": "0d1714b677f84dd7664da0cce18ef6aa868c4a246d7cba6772b0cb9a500eed6e",
+      "git_blob": "f6f2b3ea130574a876dd4824adaa194283f7daa2"
+    },
+    {
+      "path": "full-native.xml",
+      "crc32": "fed42652",
+      "bytes": 133155,
+      "sha256": "044feafc2a8d0092d49d8faa21850575a949c3dda750f8a058e37390c2b13b2b",
+      "git_blob": "c1eec63badb2d21cd01685b21454557993e194df"
+    },
+    {
+      "path": "source.json",
+      "crc32": "df47f5b6",
+      "bytes": 167,
+      "sha256": "8a749e6acdebecb427af0df3d005543fdbe8b00409841a5c8a4b2ea200037491",
+      "git_blob": "1257f5d46950ad71cedd1fcbee9eb9315cac5f5e"
+    },
+    {
+      "path": "without-society-coarse-survey-cost.json",
+      "crc32": "d5f2e31c",
+      "bytes": 1067,
+      "sha256": "d9b44bf81d3aaae25eae7e9b79e4de7b6f238dcb477bd7c7189d1d4d91ce2660",
+      "git_blob": "e92a9968898ba5f4cd1b09b84298ae3125e5197e"
+    },
+    {
+      "path": "weapon-funds-retention.json",
+      "crc32": "8f8f60da",
+      "bytes": 1318,
+      "sha256": "1d513d8416dbf4b9c82e88b25be078fbc715cfc532c9a724159a2eb53e29d111",
+      "git_blob": "5e810773f8e287c10c3cfe00a603fe40c394e901"
+    },
+    {
+      "path": "without-society-terrain-cost.json",
+      "crc32": "c69b0ad0",
+      "bytes": 301,
+      "sha256": "6d994b02520cd69083676798088f1c0850e3c08de6447606ec903d297e779996",
+      "git_blob": "af3833a4a4db78835ded4a8612bcc5eb1528852d"
+    },
+    {
+      "path": "without-society.xml",
+      "crc32": "bf13b6f5",
+      "bytes": 82581,
+      "sha256": "03f8410a57133def2b25f142e543ee246dc6dab86ad6386ee113e03d6da8d1f8",
+      "git_blob": "2aabbb5aca3573c8732cca476a7038f38604abc9"
+    }
+  ],
+  "all_original_member_crcs_verified": true,
+  "expanded_bytes": 285045,
+  "source_declaration": {
+    "source_commit": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+    "scope": "Native tests only; rendered passenger and independent generation gates remain separate"
+  },
+  "independent_source_objects": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "bytes": 11691,
+      "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+      "git_blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "bytes": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "git_blob": "72762d42e0120b09d013023c5249879dd668b4c2"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "bytes": 2391,
+      "sha256": "87c3b54a8c7f48fa913228b9d12fcc43e91772dc607bd849301a1bc6adad9e83",
+      "git_blob": "7aa19c2e1b855a8458b435b41fd202e2f9333d56"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "bytes": 8330,
+      "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+      "git_blob": "65f2254b408f835bf65c287b3cc448c08d25ad91"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "bytes": 937,
+      "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61",
+      "git_blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "bytes": 908,
+      "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1",
+      "git_blob": "7493280884e7f75bbb4be304d01a7f8795372673"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "bytes": 329,
+      "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239",
+      "git_blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+      "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "bytes": 10115,
+      "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c",
+      "git_blob": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "bytes": 18450,
+      "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa",
+      "git_blob": "4be061794c037345f35c520408aed7abbe61ceac"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "bytes": 65742,
+      "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "bytes": 114461,
+      "sha256": "a92e033581fdfd0fd769ae724df282897b576d3952e401e7abeaeab0ab7231cc",
+      "git_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "bytes": 16009,
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f",
+      "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "bytes": 122134,
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+      "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "bytes": 22079,
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+      "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "bytes": 9771,
+      "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+      "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "bytes": 7780,
+      "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+      "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "bytes": 12170,
+      "sha256": "3ad9443941fedc7a31dbe7a53d1eeadfc22a85f489909d937e97d3e2cbbe6bf9",
+      "git_blob": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "bytes": 9889,
+      "sha256": "ef8509d196840ae2adc2973ee4c9b79c0bd5571af85c46fe379b15e18e33cc23",
+      "git_blob": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b"
+    }
+  ],
+  "workflow": {
+    "path": ".github/workflows/modern-world.yml",
+    "bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    "native_job": {
+      "bytes": 7058,
+      "sha256": "440ebc5b01a009f7726b9ab15996b1c9aa40fbee94237bcfe71e40ea5f3dc790",
+      "git_blob": "0b71737b02179c92f2bdd22acaff997a67652e32"
+    }
+  },
+  "original_xml": {
+    "full-native.xml": {
+      "bytes": 133155,
+      "sha256": "044feafc2a8d0092d49d8faa21850575a949c3dda750f8a058e37390c2b13b2b",
+      "git_blob": "c1eec63badb2d21cd01685b21454557993e194df",
+      "testcase_records": 1111,
+      "unique_classname_name_pairs": 1102,
+      "bad_nodes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "disabled_rows": 0,
+      "suite_attributes": [
+        {},
+        {
+          "time": "701.896",
+          "timestamp": "2026-12-04T08:55:04.714090469Z"
+        }
+      ],
+      "duplicate_identity_rows": 9,
+      "focused_successful_records": [
+        {
+          "classname": "huntersgates:empty",
+          "name": "sanctuarydimensiondefinitionplotidentityandreturncheckpointarebounded",
+          "time": "0.01"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+          "time": "0.004"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "remotecuesrespectactualgasterninetysixblockrendererboundary",
+          "time": "0.035"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+          "time": "0.209"
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+          "time": "0.543"
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+          "time": "0.491"
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation",
+          "time": "2.081"
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+          "time": "1.209"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "huntersgates:family_player_spirit_arsenal",
+          "time": "0.901"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "huntersgates:family_npc_spirit_arsenal",
+          "time": "0.948"
+        }
+      ],
+      "time_scope": "Original XML time strings; not native tick durations or causal scheduling observations."
+    },
+    "without-society.xml": {
+      "bytes": 82581,
+      "sha256": "03f8410a57133def2b25f142e543ee246dc6dab86ad6386ee113e03d6da8d1f8",
+      "git_blob": "2aabbb5aca3573c8732cca476a7038f38604abc9",
+      "testcase_records": 681,
+      "unique_classname_name_pairs": 672,
+      "bad_nodes": {
+        "failure": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "disabled_rows": 0,
+      "suite_attributes": [
+        {},
+        {
+          "time": "448.876",
+          "timestamp": "2026-12-04T09:07:29.792006386Z"
+        }
+      ],
+      "duplicate_identity_rows": 9,
+      "focused_successful_records": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "remotecuesrespectactualgasterninetysixblockrendererboundary",
+          "time": "0.057"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+          "time": "0.213"
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "sanctuarydimensiondefinitionplotidentityandreturncheckpointarebounded",
+          "time": "0.012"
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "actualnativesanctuaryentryprotectsresidenceandreturnstooriginallocation",
+          "time": "2.853"
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "huntersgates:native_landmark_waits_and_finishes_with_its_original_ticket",
+          "time": "0.393"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+          "time": "0.043"
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "huntersgates:family_player_spirit_arsenal",
+          "time": "0.449"
+        }
+      ],
+      "time_scope": "Original XML time strings; not native tick durations or causal scheduling observations."
+    }
+  },
+  "original_successful_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-04T08:49:46Z",
+      "completed_at": "2026-12-04T08:49:47Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-04T08:49:47Z",
+      "completed_at": "2026-12-04T08:49:54Z"
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-04T08:49:54Z",
+      "completed_at": "2026-12-04T08:49:55Z"
+    },
+    {
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-04T08:49:55Z",
+      "completed_at": "2026-12-04T08:49:55Z"
+    },
+    {
+      "name": "Verify pinned complete native city and transport dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-04T08:49:55Z",
+      "completed_at": "2026-12-04T08:52:02Z"
+    },
+    {
+      "name": "Test physical roads, native engines, aircraft, ownership and civilian integration",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-04T08:52:02Z",
+      "completed_at": "2026-12-04T09:06:49Z"
+    },
+    {
+      "name": "Reject stale transport test holders when switching to the city-only runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7,
+      "started_at": "2026-12-04T09:06:49Z",
+      "completed_at": "2026-12-04T09:07:04Z"
+    },
+    {
+      "name": "Verify optional Society absence with city and transport engines installed",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8,
+      "started_at": "2026-12-04T09:07:04Z",
+      "completed_at": "2026-12-04T09:15:00Z"
+    },
+    {
+      "name": "Restore the full test profile without inheriting absence-run outputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-04T09:15:00Z",
+      "completed_at": "2026-12-04T09:15:17Z"
+    },
+    {
+      "name": "Preserve exact-source native acceptance records",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-04T09:15:17Z",
+      "completed_at": "2026-12-04T09:15:17Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11,
+      "started_at": "2026-12-04T09:15:17Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    },
+    {
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-04T09:15:19Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-04T09:15:19Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22,
+      "started_at": "2026-12-04T09:15:19Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23,
+      "started_at": "2026-12-04T09:15:19Z",
+      "completed_at": "2026-12-04T09:15:19Z"
+    }
+  ],
+  "funds": {
+    "parsed_complete_records": 21,
+    "retention": {
+      "kind": "bounded_native_weapon_funds_log_retention_v1",
+      "scope": "Observability only; native test, ownership and gold assertions remain authoritative",
+      "profiles": {
+        "full": {
+          "source": "addon/build/gametest-world/logs/latest.log",
+          "source_present": true,
+          "limits": {
+            "scan_bytes": 134217728,
+            "line_bytes": 32768,
+            "retained_bytes": 262144,
+            "retained_lines": 64
+          },
+          "source_bytes": 26645942,
+          "scanned_bytes": 26645942,
+          "matched_lines": 21,
+          "retained_lines": 21,
+          "retained_bytes": 65086,
+          "oversized_matches_dropped": 0,
+          "capacity_matches_dropped": 0,
+          "partial_line_dropped": false,
+          "scan_limit_reached": false
+        },
+        "without-society": {
+          "source": "addon/build/gametest-without-society/logs/latest.log",
+          "source_present": true,
+          "limits": {
+            "scan_bytes": 134217728,
+            "line_bytes": 32768,
+            "retained_bytes": 262144,
+            "retained_lines": 64
+          },
+          "source_bytes": 14062176,
+          "scanned_bytes": 14062176,
+          "matched_lines": 0,
+          "retained_lines": 0,
+          "retained_bytes": 0,
+          "oversized_matches_dropped": 0,
+          "capacity_matches_dropped": 0,
+          "partial_line_dropped": false,
+          "scan_limit_reached": false
+        }
+      }
+    },
+    "final_stage": "after_native_claim",
+    "final_detail": {
+      "claim_ok": true,
+      "claim_message": "Received 20 gold in your native wallet."
+    },
+    "final_money": {
+      "seller_native_gold_hex": "0x1.4p4",
+      "selected_payables": {
+        "row_limit": 16,
+        "state_present": true,
+        "matching_count": 0,
+        "total_amount": "0",
+        "truncated": false,
+        "rows": []
+      },
+      "live_payables": {
+        "row_limit": 16,
+        "state_present": true,
+        "matching_count": 0,
+        "total_amount": "0",
+        "truncated": false,
+        "rows": []
+      },
+      "fixture_payables": {
+        "row_limit": 16,
+        "state_present": true,
+        "matching_count": 1,
+        "total_amount": "20",
+        "truncated": false,
+        "rows": [
+          {
+            "reason": "Auction sale: Paid worn argentite_mace",
+            "owner_kind": "PLAYER",
+            "id": "daa4986d-0bf4-4172-8701-9d426317a42b",
+            "amount": 20,
+            "owner_id": "92788e08-502e-4d33-bd3e-e5b45a3d8c8e"
+          }
+        ]
+      },
+      "seller_native_gold": "20.0",
+      "canonical_profile_present": true,
+      "fixture_profile_gold": 980,
+      "canonical_profile_gold": 980
+    },
+    "native_observation_elapsed_ticks": 76,
+    "live_state_is_selected": true,
+    "live_state_is_fixture": false
+  },
+  "limits": [
+    "Current original hosted native result, not a retrospective substitute or a rendered journey result.",
+    "XML counts are records, not unique testcase identities; the original duplicate identities are retained.",
+    "Original artifact declares the tested commit but does not include a per-file source manifest or compiled classes. Independent Git object checks do not re-inspect hosted compiled bytes.",
+    "The full hosted log was requested once and returned Transport closed. Its tool response is preserved; no repeat request was made.",
+    "Passing former failure cases establishes this source-specific execution only; it does not establish earlier failure causes or prove a diagnostic observation branch executed.",
+    "No local JVM, Gradle, Minecraft, native execution, retry, source change, or ref mutation was used for this review."
+  ]
+}

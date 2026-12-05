@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "actually_uploaded_immutable_blobs_no_ref_change",
+  "prefix": "docs/evidence/phase6-slowtick-original-9e120065",
+  "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "source_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "outcome": "original failed Metro native-schedule deadline; no AIR passenger journey",
+  "scope": "Read-only actual slow-tick/pacing review; original report/watchdog remain separately preserved; no source correction or native acceptance",
+  "tree_elements": {
+    "size_bytes": 574,
+    "sha256": "4453db6b74af13355b2502ee3da4638b657077bbb8eaf8b3f2c2c44f9d150961",
+    "git_blob": "6620c23f6e5fc48faba3c880e3421ff31f9b5917"
+  },
+  "files": [
+    {
+      "path": "docs/evidence/phase6-slowtick-original-9e120065/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "083db3539fe69cc99518c568c656f9ce8bd8bd88",
+      "size_bytes": 4292,
+      "sha256": "b4910974f90e56a11ec7be321f858fe3dba5667d960a0fffc61b7f851c578b38"
+    },
+    {
+      "path": "docs/evidence/phase6-slowtick-original-9e120065/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "609e5f8f47f472aa5c54ee0bc5d539b37bef204b",
+      "size_bytes": 10126,
+      "sha256": "e18cdac91bc122ab477dd23580898c3ca31180a006de86c88491570d2f2877ed"
+    },
+    {
+      "path": "docs/evidence/phase6-slowtick-original-9e120065/slow-tick-selection.derived.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b05a65f7ffec8d003fb621a41c388bbd009cdec3",
+      "size_bytes": 32867,
+      "sha256": "556d70c354488cf0efd52f8d09c4e6e1ad9359de72e1ed2a56376ed731d1ce35"
+    }
+  ],
+  "total_files": 3,
+  "total_bytes": 47285
+}

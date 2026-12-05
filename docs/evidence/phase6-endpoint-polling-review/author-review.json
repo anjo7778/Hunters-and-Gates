@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "kind": "author_source_review_only",
+  "base": {
+    "size_bytes": 111735,
+    "sha256": "f8cecd965da685e6c8ad6bbc8c2ccae7f37f89324e2722d98cae8ddb0d30122e",
+    "git_blob": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9"
+  },
+  "candidate": {
+    "size_bytes": 112194,
+    "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a",
+    "git_blob": "65cacb985a37d502887307c7e602285544ca6899"
+  },
+  "patch": {
+    "size_bytes": 5855,
+    "sha256": "675e35e9173785fefc834b9ae8e8a4a95e4fc17153ee0048098b9b9d8fafb630",
+    "git_blob": "474d2d1b8ecb5eec7247e9752fe0ebcae443618e"
+  },
+  "observed_original": {
+    "run": 47274969211,
+    "job": 144846976945,
+    "artifact": 15818632618,
+    "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "source_head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "exact_original_hosted_log_blob": "011e1945c1ed5b39c0fbda6a955655d4930328c3",
+    "original_endpoint_excerpt_blob": "6c08ff86298107551ad1b081bbe7054be8d4d2b9",
+    "preserved_failed_bundle_handoff": "74058f6f0d8d22d1483e6a5e653a97da763b1414",
+    "endpoint_summary": {
+      "charter_count": 144,
+      "charter_unique_chunks": 144,
+      "native_ticks_histogram": {
+        "2": 105,
+        "3": 18,
+        "1": 17,
+        "4": 2,
+        "0": 1,
+        "11": 1
+      },
+      "elapsed_millis_min": 28,
+      "elapsed_millis_median": 100.0,
+      "elapsed_millis_max": 552,
+      "elapsed_millis_sum": 15153,
+      "native_ticks_sum": 300,
+      "first": {
+        "line": 9436,
+        "utc": "2026-12-04T07:28:29.8681922Z",
+        "chunk": [
+          30,
+          11
+        ],
+        "native_ticks": 2,
+        "elapsed_millis": 93,
+        "explicit_requests": 183
+      },
+      "last": {
+        "line": 9579,
+        "utc": "2026-12-04T07:28:59.5660942Z",
+        "chunk": [
+          -49,
+          -4
+        ],
+        "native_ticks": 2,
+        "elapsed_millis": 106,
+        "explicit_requests": 326
+      },
+      "prior_passenger_flight_count": 144,
+      "same_complete_chunk_set": true,
+      "order_is_reversed_endpoint_blocks_of_72": true,
+      "prior_first": {
+        "line": 8890,
+        "utc": "2026-12-04T07:11:50.5661293Z",
+        "chunk": [
+          -60,
+          -9
+        ],
+        "native_ticks": 3,
+        "elapsed_millis": 118,
+        "explicit_requests": 39
+      },
+      "prior_last": {
+        "line": 9034,
+        "utc": "2026-12-04T07:12:38.8661328Z",
+        "chunk": [
+          41,
+          16
+        ],
+        "native_ticks": 1,
+        "elapsed_millis": 88,
+        "explicit_requests": 182
+      },
+      "charter_first_72_seconds": 15.000423,
+      "charter_final_72_last_minus_first_seconds": 14.197859
+    }
+  },
+  "source_mechanism": {
+    "old_request_branch": "Always returns false after creating an original native FULL future, even when already done. A later server poll must observe and remove that endpoint; the subsequent endpoint waits for another poll.",
+    "new_bound": 4,
+    "new_request_and_proof": "Same ordered native request can be checked immediately. At most four completed proofs and at most four new requests per server poll; incomplete future returns immediately without join.",
+    "ticket_ownership": "At most one fixture-owned ENDPOINT_TICKET is pending. Every completed proof releases it in the existing finally before another request. Native UNKNOWN/other-system tickets remain unchanged.",
+    "exceptions": "Original request catch removes its exact ticket and rethrows. Completed exceptional/cancelled futures still throw through original join with the existing finally release. Same null/FULL/position/order assertions remain.",
+    "fairness": "Finite four-iteration cap yields after four successful proofs when work remains; no incomplete future is blocked or native clock advanced."
+  },
+  "preserved_controls": [
+    "MAX_REQUESTS and one increment per exact original request",
+    "Ordered queue, identity/FULL/status verification, original log fields and request-specific ticket UUID",
+    "Endpoint-only footprint and inJourney refusal; no route preload or geometry change",
+    "Every method outside explore(), including native synchronous ferry exploration, is byte-identical",
+    "Original rail/AIR boarding, payment, custody, movement, native clocks and global/per-step deadlines",
+    "No new authority/player/native readiness queries or production changes"
+  ],
+  "static_checks": {
+    "portable_patch_apply_check": "PASS: isolated forward application reproduces65cac; isolated reverse reproduces exact1803; no shared files/index touched.",
+    "exact_inverse_reproduces_all_original_bytes": true,
+    "original_byte_count": 111735,
+    "unchanged_verifier_allows_zero_tick_endpoint_observation": "Original already records one zero-nativeTicks endpoint and the unchanged verifier checks bounded total endpoint request counts; no verifier changes.",
+    "method_is_identical_in_already_running_rail_input_source": {
+      "size_bytes": 111735,
+      "sha256": "f8cecd965da685e6c8ad6bbc8c2ccae7f37f89324e2722d98cae8ddb0d30122e",
+      "git_blob": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9"
+    }
+  },
+  "qualification_limits": [
+    "No compiler, Minecraft, Gradle or native execution performed.",
+    "Per-request elapsed values include client polling, not isolated worker cost or exact future completion. Actual new wall time is unmeasured.",
+    "Revisiting the same footprints does not prove their futures were immediately complete, so every original native request/proof remains.",
+    "No claim that an eligible empty charter was missed, that all total-budget failure causes are fixed, or that the separate1803 input correction fixes current2be.",
+    "The ongoing30de diagnostic and its source/ref remain untouched. Any combined source must receive original full qualification."
+  ],
+  "base_commit": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "base_tree": "4353fbcf8ae7556c2738dd527bd769b3b775611a",
+  "composition": {
+    "method_source": {
+      "size_bytes": 104907,
+      "sha256": "ed25333081860c6ea392f2cfefb72c91c44de1be5022bc1ca28ad35b4d91da88",
+      "git_blob": "14b192f8eb9c834a01f886fec0e2dcae802c57be"
+    },
+    "all_non_explore_bytes_identical_to1803": true,
+    "git_apply_and_reverse_exact": {
+      "exact_method_replacement_inverse_recovers_original1803": true,
+      "git_apply_forward_check_and_result_equal_combined": true,
+      "git_apply_reverse_check_and_result_equal_original1803": true,
+      "shared_or_running_source_modified": false,
+      "native_runtime_or_compilation_performed": false
+    },
+    "independent_remote_tree_leaf": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9",
+    "remote_tree_truncated": false
+  }
+}

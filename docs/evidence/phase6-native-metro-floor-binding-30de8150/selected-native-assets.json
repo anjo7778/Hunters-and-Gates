@@ -1,0 +1,561 @@
+{
+  "type": "Derived selections of original hash-bound native assets, not runtime cache observation",
+  "vehicle_index": 223,
+  "vehicle": {
+    "id": "light_rail_3r_rht",
+    "name": "Light Rail (Phase 3 Refurbished, RHT)",
+    "color": "D2A825",
+    "transportMode": "TRAIN",
+    "width": 2,
+    "couplingPadding1": 0,
+    "couplingPadding2": 0,
+    "wikipediaArticle": "Light_Rail_(MTR)",
+    "tags": [
+      "family:light_rail",
+      "iso_3166:HK",
+      "doors:right"
+    ],
+    "models": [
+      {
+        "modelResource": "mtr:models/vehicle/light_rail.bbmodel",
+        "textureResource": "mtr:textures/vehicle/light_rail_3r.png",
+        "modelPropertiesResource": "mtr:properties/vehicle/light_rail_3r.json",
+        "positionDefinitionsResource": "mtr:properties/definition/light_rail_rht.json"
+      },
+      {
+        "modelResource": "mtr:models/vehicle/door_overlay_light_rail.bbmodel",
+        "textureResource": "mtr:textures/overlay/door_overlay_light_rail_3_left.png",
+        "modelPropertiesResource": "mtr:properties/vehicle/light_rail_3_door_left_overlay.json",
+        "positionDefinitionsResource": "mtr:properties/definition/light_rail_rht.json"
+      },
+      {
+        "modelResource": "mtr:models/vehicle/door_overlay_light_rail.bbmodel",
+        "textureResource": "mtr:textures/overlay/door_overlay_light_rail_3_right.png",
+        "modelPropertiesResource": "mtr:properties/vehicle/light_rail_3_door_right_overlay.json",
+        "positionDefinitionsResource": "mtr:properties/definition/light_rail_rht.json"
+      }
+    ],
+    "bogie1Models": [
+      {
+        "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+        "textureResource": "mtr:textures/vehicle/bogie_1.png",
+        "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+        "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+      }
+    ],
+    "bogie2Models": [
+      {
+        "modelResource": "mtr:models/vehicle/bogie_1.bbmodel",
+        "textureResource": "mtr:textures/vehicle/bogie_1.png",
+        "modelPropertiesResource": "mtr:properties/vehicle/bogie_1.json",
+        "positionDefinitionsResource": "mtr:properties/definition/origin.json"
+      }
+    ],
+    "hasGangway1": false,
+    "hasGangway2": false,
+    "legacySpeedSoundBaseResource": "light_rail_mitsubishi",
+    "legacySpeedSoundCount": 45,
+    "legacyDoorSoundBaseResource": "light_rail_3",
+    "legacyDoorCloseSoundTime": 1,
+    "length": 23.0,
+    "bogie1Position": -7.5,
+    "bogie2Position": 7.5
+  },
+  "modelYOffset": 1,
+  "parts_and_elements": [
+    {
+      "part": {
+        "names": [
+          "window_floor"
+        ],
+        "positionDefinitions": [
+          "window"
+        ],
+        "type": "FLOOR"
+      },
+      "group": {
+        "name": "window_floor",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "156f3b34-e222-fe26-2c90-3694fa07c506",
+        "children": [
+          "5c768e0b-5228-2271-20b7-ca0e566d856d"
+        ]
+      },
+      "element": {
+        "name": "floor",
+        "from": [
+          -5.75,
+          0,
+          -32
+        ],
+        "to": [
+          12.25,
+          0,
+          32
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "5c768e0b-5228-2271-20b7-ca0e566d856d"
+      }
+    },
+    {
+      "part": {
+        "names": [
+          "door_floor"
+        ],
+        "positionDefinitions": [
+          "door"
+        ],
+        "type": "FLOOR"
+      },
+      "group": {
+        "name": "door_floor",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "9647b8ff-5fd7-7458-1b69-06acb689210b",
+        "children": [
+          "6024a9cc-4be7-c509-0b1c-73be89824a81",
+          "b68a600e-b688-9d9b-cf2c-daed33995378"
+        ]
+      },
+      "element": {
+        "name": "floor",
+        "from": [
+          -18,
+          0,
+          -16
+        ],
+        "to": [
+          18,
+          0,
+          16
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "6024a9cc-4be7-c509-0b1c-73be89824a81"
+      }
+    },
+    {
+      "part": {
+        "names": [
+          "door_floor"
+        ],
+        "positionDefinitions": [
+          "door"
+        ],
+        "type": "FLOOR"
+      },
+      "group": {
+        "name": "door_floor",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "9647b8ff-5fd7-7458-1b69-06acb689210b",
+        "children": [
+          "6024a9cc-4be7-c509-0b1c-73be89824a81",
+          "b68a600e-b688-9d9b-cf2c-daed33995378"
+        ]
+      },
+      "element": {
+        "name": "floor_door",
+        "from": [
+          18,
+          0,
+          -14
+        ],
+        "to": [
+          20,
+          0,
+          14
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "b68a600e-b688-9d9b-cf2c-daed33995378"
+      }
+    },
+    {
+      "part": {
+        "names": [
+          "doorway"
+        ],
+        "positionDefinitions": [
+          "door"
+        ],
+        "type": "DOORWAY"
+      },
+      "group": {
+        "name": "doorway",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "41d614b2-e49e-f7a1-16a2-fc5a5ac64dce",
+        "children": [
+          "6130ba7d-5648-bd4d-ba99-ac238eda3c49"
+        ]
+      },
+      "element": {
+        "name": "floor",
+        "from": [
+          20,
+          0,
+          -14
+        ],
+        "to": [
+          24,
+          0,
+          14
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "6130ba7d-5648-bd4d-ba99-ac238eda3c49"
+      }
+    },
+    {
+      "part": {
+        "names": [
+          "head_floor"
+        ],
+        "positionDefinitions": [
+          "origin"
+        ],
+        "type": "FLOOR"
+      },
+      "group": {
+        "name": "head_floor",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "13296223-d968-abcc-5b04-e2bf119ff9b9",
+        "children": [
+          "f4433880-8135-7ae9-ed47-6d426490998d",
+          "d58cdaa1-de49-c689-8531-9f50344eea60"
+        ]
+      },
+      "element": {
+        "name": "floor_1",
+        "from": [
+          -12.25,
+          0,
+          -144
+        ],
+        "to": [
+          5.75,
+          0,
+          -112
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "f4433880-8135-7ae9-ed47-6d426490998d"
+      }
+    },
+    {
+      "part": {
+        "names": [
+          "head_floor"
+        ],
+        "positionDefinitions": [
+          "origin"
+        ],
+        "type": "FLOOR"
+      },
+      "group": {
+        "name": "head_floor",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "13296223-d968-abcc-5b04-e2bf119ff9b9",
+        "children": [
+          "f4433880-8135-7ae9-ed47-6d426490998d",
+          "d58cdaa1-de49-c689-8531-9f50344eea60"
+        ]
+      },
+      "element": {
+        "name": "floor_2",
+        "from": [
+          -12.25,
+          0,
+          112
+        ],
+        "to": [
+          5.75,
+          0,
+          144
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "d58cdaa1-de49-c689-8531-9f50344eea60"
+      }
+    },
+    {
+      "part": {
+        "names": [
+          "head_floor"
+        ],
+        "positionDefinitions": [
+          "originFlipped"
+        ],
+        "type": "FLOOR"
+      },
+      "group": {
+        "name": "head_floor",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "13296223-d968-abcc-5b04-e2bf119ff9b9",
+        "children": [
+          "f4433880-8135-7ae9-ed47-6d426490998d",
+          "d58cdaa1-de49-c689-8531-9f50344eea60"
+        ]
+      },
+      "element": {
+        "name": "floor_1",
+        "from": [
+          -12.25,
+          0,
+          -144
+        ],
+        "to": [
+          5.75,
+          0,
+          -112
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "f4433880-8135-7ae9-ed47-6d426490998d"
+      }
+    },
+    {
+      "part": {
+        "names": [
+          "head_floor"
+        ],
+        "positionDefinitions": [
+          "originFlipped"
+        ],
+        "type": "FLOOR"
+      },
+      "group": {
+        "name": "head_floor",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "13296223-d968-abcc-5b04-e2bf119ff9b9",
+        "children": [
+          "f4433880-8135-7ae9-ed47-6d426490998d",
+          "d58cdaa1-de49-c689-8531-9f50344eea60"
+        ]
+      },
+      "element": {
+        "name": "floor_2",
+        "from": [
+          -12.25,
+          0,
+          112
+        ],
+        "to": [
+          5.75,
+          0,
+          144
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "d58cdaa1-de49-c689-8531-9f50344eea60"
+      }
+    },
+    {
+      "part": {
+        "names": [
+          "end_floor"
+        ],
+        "positionDefinitions": [
+          "end2"
+        ],
+        "type": "FLOOR"
+      },
+      "group": {
+        "name": "end_floor",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "221f445e-e0ca-e141-09e1-499f235c452f",
+        "children": [
+          "545cd45a-0ca7-90b3-9e6d-2e50207b071b"
+        ]
+      },
+      "element": {
+        "name": "floor",
+        "from": [
+          -7,
+          0,
+          16
+        ],
+        "to": [
+          7,
+          0,
+          44
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "545cd45a-0ca7-90b3-9e6d-2e50207b071b"
+      }
+    },
+    {
+      "part": {
+        "names": [
+          "cab_floor"
+        ],
+        "positionDefinitions": [
+          "end1"
+        ],
+        "type": "FLOOR"
+      },
+      "group": {
+        "name": "cab_floor",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "uuid": "eaa2e14b-13fe-1335-9581-95a2bd7cd25c",
+        "children": [
+          "eab79f69-431f-5b67-4516-3c701403ff54"
+        ]
+      },
+      "element": {
+        "name": "floor",
+        "from": [
+          -8,
+          0,
+          -44
+        ],
+        "to": [
+          8,
+          0,
+          -16
+        ],
+        "origin": [
+          0,
+          0,
+          97
+        ],
+        "uuid": "eab79f69-431f-5b67-4516-3c701403ff54"
+      }
+    }
+  ],
+  "used_positions": [
+    {
+      "name": "window",
+      "positions": [
+        {
+          "z": -48
+        },
+        {
+          "z": 48
+        }
+      ]
+    },
+    {
+      "name": "door",
+      "positions": [
+        {
+          "z": -96
+        },
+        {
+          "z": 0
+        },
+        {
+          "z": 96
+        }
+      ]
+    },
+    {
+      "name": "origin",
+      "positionsFlipped": [
+        {
+          "z": 0
+        }
+      ]
+    },
+    {
+      "name": "originFlipped"
+    },
+    {
+      "name": "end1",
+      "positions": [
+        {
+          "z": -128
+        }
+      ]
+    },
+    {
+      "name": "end2",
+      "positions": [
+        {
+          "z": 128
+        }
+      ]
+    }
+  ],
+  "overlay_part_classification": [
+    {
+      "member": "assets/mtr/properties/vehicle/light_rail_3_door_left_overlay.json",
+      "part_count": 5,
+      "authored_floor_or_doorway_parts": 0,
+      "default_type": "NORMAL (PartType.values()[0], ModelPropertiesPartSchema constructor)"
+    },
+    {
+      "member": "assets/mtr/properties/vehicle/light_rail_3_door_right_overlay.json",
+      "part_count": 5,
+      "authored_floor_or_doorway_parts": 0,
+      "default_type": "NORMAL (PartType.values()[0], ModelPropertiesPartSchema constructor)"
+    }
+  ]
+}

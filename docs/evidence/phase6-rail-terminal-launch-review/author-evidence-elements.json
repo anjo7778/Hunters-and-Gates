@@ -1,0 +1,50 @@
+[
+  {
+    "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/source-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8e24490f93c8ca17154b49d9faaae705ee200ffa"
+  },
+  {
+    "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/source-preservation-proof.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "57eaa24842c37d6244eaa4b140389d98aca09a3e"
+  },
+  {
+    "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/author-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2ccec8e22a6dbcd6698e83627129642c9f93889a"
+  },
+  {
+    "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "fb78c811c290a7f0ca0edf2b1887ea6084a3294a"
+  },
+  {
+    "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/candidate.patch",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9230192913b5c5e724f45d781478de7a64ba3882"
+  },
+  {
+    "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/native-api-binding.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "b8d29cb3336f91743ea7b677bb4cc6bc945dc10f"
+  },
+  {
+    "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/native-api-public-linkage.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c54dc95f05908b91e7dd3787d70910bb9d780085"
+  },
+  {
+    "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/review-root.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c0f6ebb26710a7985d7b6f6ec3260e6275cb7eaa"
+  }
+]

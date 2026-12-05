@@ -1,0 +1,3179 @@
+{
+  "schema": 1,
+  "source": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "run_id": 47351621447,
+  "job_id": 145105267837,
+  "original_decoded_log": {
+    "git_blob": "493f939b0b6258a527e96bce955233814e67e6d3",
+    "bytes": 4019468,
+    "sha256": "a1e6adc8d1a696eb4813df977a679053f6f6225bc78ba96c567e673ac35c17ad"
+  },
+  "scope": "Literal selections and derived parses from the one retained decoded native job log; no artifact replay, inferred missing native calls or gameplay acceptance.",
+  "all_matching_lines": 791,
+  "rows": [
+    {
+      "line": 1812,
+      "raw": "2026-12-04T14:16:58.1474225Z [14:16:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: displaying native MTR beta warning"
+    },
+    {
+      "line": 1813,
+      "raw": "2026-12-04T14:17:19.2464494Z [14:17:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: lighting-free A320 geometry matches the original native renderer"
+    },
+    {
+      "line": 1814,
+      "raw": "2026-12-04T14:17:19.2465233Z [14:17:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: title screen ready"
+    },
+    {
+      "line": 1815,
+      "raw": "2026-12-04T14:17:19.2466076Z [14:17:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open ordinary new-world screen with exact native runtimes"
+    },
+    {
+      "line": 2013,
+      "raw": "2026-12-04T14:17:21.7466110Z [14:17:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native world settings ready"
+    },
+    {
+      "line": 2014,
+      "raw": "2026-12-04T14:17:21.8465673Z [14:17:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: choose reproducible normal terrain and disposable observation rules"
+    },
+    {
+      "line": 2015,
+      "raw": "2026-12-04T14:17:22.0485689Z [14:17:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open Hunters and Gates creation tab"
+    },
+    {
+      "line": 2016,
+      "raw": "2026-12-04T14:17:22.1464990Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open creation settings"
+    },
+    {
+      "line": 2017,
+      "raw": "2026-12-04T14:17:22.2465791Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: creation settings ready"
+    },
+    {
+      "line": 2018,
+      "raw": "2026-12-04T14:17:22.3463373Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open country editor"
+    },
+    {
+      "line": 2019,
+      "raw": "2026-12-04T14:17:22.3464215Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: country editor ready"
+    },
+    {
+      "line": 2020,
+      "raw": "2026-12-04T14:17:22.4463890Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: choose the declared countries with capitals and regional cities"
+    },
+    {
+      "line": 2021,
+      "raw": "2026-12-04T14:17:22.4464680Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: enable the actual physical city creation option"
+    },
+    {
+      "line": 2022,
+      "raw": "2026-12-04T14:17:22.5463913Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: apply the native creation draft"
+    },
+    {
+      "line": 2023,
+      "raw": "2026-12-04T14:17:22.5464592Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request creation screenshot"
+    },
+    {
+      "line": 2024,
+      "raw": "2026-12-04T14:17:22.6463805Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: creation screenshot captured"
+    },
+    {
+      "line": 2026,
+      "raw": "2026-12-04T14:17:22.7467284Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return from country editor"
+    },
+    {
+      "line": 2027,
+      "raw": "2026-12-04T14:17:22.7468115Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return to native world creation"
+    },
+    {
+      "line": 2028,
+      "raw": "2026-12-04T14:17:22.8466647Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: create the real modern world"
+    },
+    {
+      "line": 2029,
+      "raw": "2026-12-04T14:17:22.9513590Z [14:17:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: fresh world joined"
+    },
+    {
+      "line": 2799,
+      "raw": "2026-12-04T14:18:52.2492008Z [14:18:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: retain the actual customer identity"
+    },
+    {
+      "line": 2800,
+      "raw": "2026-12-04T14:18:52.2493029Z [14:18:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the automatic full-world activation"
+    },
+    {
+      "line": 2801,
+      "raw": "2026-12-04T14:18:52.3472503Z [14:18:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned RAIL_STATION"
+    },
+    {
+      "line": 2802,
+      "raw": "2026-12-04T14:18:52.4464464Z [14:18:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore reserved chunks for RAIL_STATION"
+    },
+    {
+      "line": 2807,
+      "raw": "2026-12-04T14:19:31.5509962Z [14:19:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual completed RAIL_STATION"
+    },
+    {
+      "line": 2808,
+      "raw": "2026-12-04T14:19:31.8500117Z [14:19:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position observer for RAIL_STATION"
+    },
+    {
+      "line": 2809,
+      "raw": "2026-12-04T14:19:32.2476720Z [14:19:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: RAIL_STATION client scene synchronized"
+    },
+    {
+      "line": 2810,
+      "raw": "2026-12-04T14:19:32.4539870Z [14:19:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: RAIL_STATION rendered scene settles"
+    },
+    {
+      "line": 2811,
+      "raw": "2026-12-04T14:19:34.4510364Z [14:19:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request rail_station screenshot"
+    },
+    {
+      "line": 2812,
+      "raw": "2026-12-04T14:19:34.4549589Z [14:19:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: rail_station screenshot captured"
+    },
+    {
+      "line": 2814,
+      "raw": "2026-12-04T14:19:35.8509495Z [14:19:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned BUS_TERMINAL"
+    },
+    {
+      "line": 2815,
+      "raw": "2026-12-04T14:19:35.9489693Z [14:19:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore reserved chunks for BUS_TERMINAL"
+    },
+    {
+      "line": 2816,
+      "raw": "2026-12-04T14:20:00.6500021Z [14:20:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual completed BUS_TERMINAL"
+    },
+    {
+      "line": 2817,
+      "raw": "2026-12-04T14:20:00.7463857Z [14:20:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position observer for BUS_TERMINAL"
+    },
+    {
+      "line": 2818,
+      "raw": "2026-12-04T14:20:02.7527481Z [14:20:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: BUS_TERMINAL client scene synchronized"
+    },
+    {
+      "line": 2819,
+      "raw": "2026-12-04T14:20:02.8489816Z [14:20:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: BUS_TERMINAL rendered scene settles"
+    },
+    {
+      "line": 2820,
+      "raw": "2026-12-04T14:20:04.8464557Z [14:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request bus_terminal screenshot"
+    },
+    {
+      "line": 2821,
+      "raw": "2026-12-04T14:20:04.9471727Z [14:20:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus_terminal screenshot captured"
+    },
+    {
+      "line": 2823,
+      "raw": "2026-12-04T14:20:06.0489710Z [14:20:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned AIRPORT"
+    },
+    {
+      "line": 2824,
+      "raw": "2026-12-04T14:20:06.0520381Z [14:20:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore reserved chunks for AIRPORT"
+    },
+    {
+      "line": 2828,
+      "raw": "2026-12-04T14:21:05.3479718Z [14:21:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual completed AIRPORT"
+    },
+    {
+      "line": 2829,
+      "raw": "2026-12-04T14:21:05.6479840Z [14:21:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position observer for AIRPORT"
+    },
+    {
+      "line": 2830,
+      "raw": "2026-12-04T14:21:06.5471288Z [14:21:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: AIRPORT client scene synchronized"
+    },
+    {
+      "line": 2831,
+      "raw": "2026-12-04T14:21:06.6464530Z [14:21:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: AIRPORT rendered scene settles"
+    },
+    {
+      "line": 2832,
+      "raw": "2026-12-04T14:21:08.6469748Z [14:21:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request airport screenshot"
+    },
+    {
+      "line": 2833,
+      "raw": "2026-12-04T14:21:08.7501393Z [14:21:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: airport screenshot captured"
+    },
+    {
+      "line": 2835,
+      "raw": "2026-12-04T14:21:09.5464481Z [14:21:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned PENTHOUSE"
+    },
+    {
+      "line": 2836,
+      "raw": "2026-12-04T14:21:09.5465698Z [14:21:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore reserved chunks for PENTHOUSE"
+    },
+    {
+      "line": 2837,
+      "raw": "2026-12-04T14:21:11.8473239Z [14:21:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual completed PENTHOUSE"
+    },
+    {
+      "line": 2838,
+      "raw": "2026-12-04T14:21:11.9464163Z [14:21:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position observer for PENTHOUSE"
+    },
+    {
+      "line": 2839,
+      "raw": "2026-12-04T14:21:14.0483382Z [14:21:13] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: PENTHOUSE client scene synchronized"
+    },
+    {
+      "line": 2840,
+      "raw": "2026-12-04T14:21:14.1479556Z [14:21:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: PENTHOUSE rendered scene settles"
+    },
+    {
+      "line": 2841,
+      "raw": "2026-12-04T14:21:16.1469784Z [14:21:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request penthouse screenshot"
+    },
+    {
+      "line": 2842,
+      "raw": "2026-12-04T14:21:16.2483502Z [14:21:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: penthouse screenshot captured"
+    },
+    {
+      "line": 2844,
+      "raw": "2026-12-04T14:21:17.3500126Z [14:21:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned TRAINING_CENTER"
+    },
+    {
+      "line": 2845,
+      "raw": "2026-12-04T14:21:17.3511137Z [14:21:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore reserved chunks for TRAINING_CENTER"
+    },
+    {
+      "line": 2846,
+      "raw": "2026-12-04T14:21:19.3464545Z [14:21:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual completed TRAINING_CENTER"
+    },
+    {
+      "line": 2847,
+      "raw": "2026-12-04T14:21:20.3479736Z [14:21:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position observer for TRAINING_CENTER"
+    },
+    {
+      "line": 2849,
+      "raw": "2026-12-04T14:21:25.2487083Z [14:21:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: TRAINING_CENTER client scene synchronized"
+    },
+    {
+      "line": 2850,
+      "raw": "2026-12-04T14:21:25.2504330Z [14:21:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: TRAINING_CENTER rendered scene settles"
+    },
+    {
+      "line": 2851,
+      "raw": "2026-12-04T14:21:27.4479634Z [14:21:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request training_center screenshot"
+    },
+    {
+      "line": 2852,
+      "raw": "2026-12-04T14:21:27.4501942Z [14:21:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: training_center screenshot captured"
+    },
+    {
+      "line": 2855,
+      "raw": "2026-12-04T14:21:28.4499703Z [14:21:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned HOSPITAL"
+    },
+    {
+      "line": 2856,
+      "raw": "2026-12-04T14:21:28.5464287Z [14:21:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore reserved chunks for HOSPITAL"
+    },
+    {
+      "line": 2857,
+      "raw": "2026-12-04T14:21:29.1479653Z [14:21:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual completed HOSPITAL"
+    },
+    {
+      "line": 2858,
+      "raw": "2026-12-04T14:21:29.2469755Z [14:21:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position observer for HOSPITAL"
+    },
+    {
+      "line": 2859,
+      "raw": "2026-12-04T14:21:29.4479641Z [14:21:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: HOSPITAL client scene synchronized"
+    },
+    {
+      "line": 2860,
+      "raw": "2026-12-04T14:21:29.5477682Z [14:21:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: HOSPITAL rendered scene settles"
+    },
+    {
+      "line": 2861,
+      "raw": "2026-12-04T14:21:31.5499550Z [14:21:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request hospital screenshot"
+    },
+    {
+      "line": 2862,
+      "raw": "2026-12-04T14:21:31.5529624Z [14:21:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: hospital screenshot captured"
+    },
+    {
+      "line": 2864,
+      "raw": "2026-12-04T14:21:32.8528982Z [14:21:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned SUPERMARKET"
+    },
+    {
+      "line": 2865,
+      "raw": "2026-12-04T14:21:32.8542908Z [14:21:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore reserved chunks for SUPERMARKET"
+    },
+    {
+      "line": 2866,
+      "raw": "2026-12-04T14:22:11.2480009Z [14:22:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual completed SUPERMARKET"
+    },
+    {
+      "line": 2867,
+      "raw": "2026-12-04T14:22:11.4469939Z [14:22:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position observer for SUPERMARKET"
+    },
+    {
+      "line": 2868,
+      "raw": "2026-12-04T14:22:12.1478871Z [14:22:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: SUPERMARKET client scene synchronized"
+    },
+    {
+      "line": 2869,
+      "raw": "2026-12-04T14:22:12.1509976Z [14:22:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: SUPERMARKET rendered scene settles"
+    },
+    {
+      "line": 2871,
+      "raw": "2026-12-04T14:22:14.0500193Z [14:22:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request supermarket screenshot"
+    },
+    {
+      "line": 2872,
+      "raw": "2026-12-04T14:22:14.1489675Z [14:22:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: supermarket screenshot captured"
+    },
+    {
+      "line": 2874,
+      "raw": "2026-12-04T14:22:14.9489642Z [14:22:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select naturally planned PARKING"
+    },
+    {
+      "line": 2875,
+      "raw": "2026-12-04T14:22:15.0464369Z [14:22:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore reserved chunks for PARKING"
+    },
+    {
+      "line": 2876,
+      "raw": "2026-12-04T14:22:15.4489542Z [14:22:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual completed PARKING"
+    },
+    {
+      "line": 2877,
+      "raw": "2026-12-04T14:22:15.6469587Z [14:22:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position observer for PARKING"
+    },
+    {
+      "line": 2878,
+      "raw": "2026-12-04T14:22:15.7489600Z [14:22:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: PARKING client scene synchronized"
+    },
+    {
+      "line": 2879,
+      "raw": "2026-12-04T14:22:15.8469608Z [14:22:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: PARKING rendered scene settles"
+    },
+    {
+      "line": 2880,
+      "raw": "2026-12-04T14:22:17.8471031Z [14:22:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request parking screenshot"
+    },
+    {
+      "line": 2881,
+      "raw": "2026-12-04T14:22:17.8472340Z [14:22:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: parking screenshot captured"
+    },
+    {
+      "line": 2883,
+      "raw": "2026-12-04T14:22:19.9489592Z [14:22:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select the physical PENTHOUSE counter"
+    },
+    {
+      "line": 2884,
+      "raw": "2026-12-04T14:22:19.9519478Z [14:22:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before PENTHOUSE"
+    },
+    {
+      "line": 2885,
+      "raw": "2026-12-04T14:22:19.9539454Z [14:22:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real PENTHOUSE lectern"
+    },
+    {
+      "line": 2887,
+      "raw": "2026-12-04T14:22:20.1481220Z [14:22:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: PENTHOUSE physical lectern synchronized"
+    },
+    {
+      "line": 2888,
+      "raw": "2026-12-04T14:22:20.1521151Z [14:22:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: PENTHOUSE native counter approach settled"
+    },
+    {
+      "line": 2890,
+      "raw": "2026-12-04T14:22:20.3489780Z [14:22:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: PENTHOUSE actual client ray reaches its lectern"
+    },
+    {
+      "line": 2891,
+      "raw": "2026-12-04T14:22:20.3519594Z [14:22:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual PENTHOUSE lectern"
+    },
+    {
+      "line": 2893,
+      "raw": "2026-12-04T14:22:20.3523909Z [14:22:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: PENTHOUSE authenticated menu opened"
+    },
+    {
+      "line": 2895,
+      "raw": "2026-12-04T14:22:20.4469946Z [14:22:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open native property page"
+    },
+    {
+      "line": 2896,
+      "raw": "2026-12-04T14:22:20.8469967Z [14:22:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: property page received"
+    },
+    {
+      "line": 2898,
+      "raw": "2026-12-04T14:22:21.2482260Z [14:22:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request property_offer screenshot"
+    },
+    {
+      "line": 2899,
+      "raw": "2026-12-04T14:22:21.7469727Z [14:22:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: property_offer screenshot captured"
+    },
+    {
+      "line": 2901,
+      "raw": "2026-12-04T14:22:22.8549663Z [14:22:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the native wallet before purchase"
+    },
+    {
+      "line": 2902,
+      "raw": "2026-12-04T14:22:23.2479998Z [14:22:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy the generated furnished penthouse"
+    },
+    {
+      "line": 2903,
+      "raw": "2026-12-04T14:22:23.7486439Z [14:22:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: purchase reply received"
+    },
+    {
+      "line": 2905,
+      "raw": "2026-12-04T14:22:24.1479439Z [14:22:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify deed and exact shared-wallet debit"
+    },
+    {
+      "line": 2906,
+      "raw": "2026-12-04T14:22:24.9479911Z [14:22:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request property_owned screenshot"
+    },
+    {
+      "line": 2907,
+      "raw": "2026-12-04T14:22:25.3465852Z [14:22:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: property_owned screenshot captured"
+    },
+    {
+      "line": 2909,
+      "raw": "2026-12-04T14:22:26.8519283Z [14:22:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close property terminal"
+    },
+    {
+      "line": 2913,
+      "raw": "2026-12-04T14:22:27.3549224Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select the physical SUPERMARKET counter"
+    },
+    {
+      "line": 2914,
+      "raw": "2026-12-04T14:22:27.3609552Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before SUPERMARKET"
+    },
+    {
+      "line": 2915,
+      "raw": "2026-12-04T14:22:27.3639108Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real SUPERMARKET lectern"
+    },
+    {
+      "line": 2917,
+      "raw": "2026-12-04T14:22:27.3699302Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: SUPERMARKET physical lectern synchronized"
+    },
+    {
+      "line": 2921,
+      "raw": "2026-12-04T14:22:27.5499777Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: SUPERMARKET native counter approach settled"
+    },
+    {
+      "line": 2923,
+      "raw": "2026-12-04T14:22:27.5589325Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: SUPERMARKET actual client ray reaches its lectern"
+    },
+    {
+      "line": 2924,
+      "raw": "2026-12-04T14:22:27.5619458Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual SUPERMARKET lectern"
+    },
+    {
+      "line": 2926,
+      "raw": "2026-12-04T14:22:27.6489748Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: SUPERMARKET authenticated menu opened"
+    },
+    {
+      "line": 2927,
+      "raw": "2026-12-04T14:22:27.7479549Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open actual shop services"
+    },
+    {
+      "line": 2928,
+      "raw": "2026-12-04T14:22:27.9464938Z [14:22:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: shop offers received"
+    },
+    {
+      "line": 2929,
+      "raw": "2026-12-04T14:22:28.1469753Z [14:22:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record original customer inventory and wallet"
+    },
+    {
+      "line": 2930,
+      "raw": "2026-12-04T14:22:28.5464244Z [14:22:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy one actual grocery item"
+    },
+    {
+      "line": 2931,
+      "raw": "2026-12-04T14:22:28.7510093Z [14:22:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: goods purchase reply received"
+    },
+    {
+      "line": 2932,
+      "raw": "2026-12-04T14:22:28.9479640Z [14:22:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify real goods and debit"
+    },
+    {
+      "line": 2933,
+      "raw": "2026-12-04T14:22:29.1489638Z [14:22:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request shop_purchase screenshot"
+    },
+    {
+      "line": 2934,
+      "raw": "2026-12-04T14:22:29.3491223Z [14:22:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: shop_purchase screenshot captured"
+    },
+    {
+      "line": 2936,
+      "raw": "2026-12-04T14:22:29.9520670Z [14:22:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close shop terminal"
+    },
+    {
+      "line": 2940,
+      "raw": "2026-12-04T14:22:30.1550317Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select the physical HOSPITAL counter"
+    },
+    {
+      "line": 2941,
+      "raw": "2026-12-04T14:22:30.1575024Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before HOSPITAL"
+    },
+    {
+      "line": 2942,
+      "raw": "2026-12-04T14:22:30.1577886Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real HOSPITAL lectern"
+    },
+    {
+      "line": 2944,
+      "raw": "2026-12-04T14:22:30.2489818Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: HOSPITAL physical lectern synchronized"
+    },
+    {
+      "line": 2947,
+      "raw": "2026-12-04T14:22:30.2534193Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: HOSPITAL native counter approach settled"
+    },
+    {
+      "line": 2949,
+      "raw": "2026-12-04T14:22:30.4480170Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: HOSPITAL actual client ray reaches its lectern"
+    },
+    {
+      "line": 2950,
+      "raw": "2026-12-04T14:22:30.4494204Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual HOSPITAL lectern"
+    },
+    {
+      "line": 2952,
+      "raw": "2026-12-04T14:22:30.5489685Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: HOSPITAL authenticated menu opened"
+    },
+    {
+      "line": 2953,
+      "raw": "2026-12-04T14:22:30.5519375Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: give disposable patient a bounded injury"
+    },
+    {
+      "line": 2954,
+      "raw": "2026-12-04T14:22:30.8470559Z [14:22:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open medical services"
+    },
+    {
+      "line": 2955,
+      "raw": "2026-12-04T14:22:31.0464003Z [14:22:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: medical services received"
+    },
+    {
+      "line": 2956,
+      "raw": "2026-12-04T14:22:31.3463797Z [14:22:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record native treatment balance"
+    },
+    {
+      "line": 2957,
+      "raw": "2026-12-04T14:22:31.6472836Z [14:22:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request actual funded recovery"
+    },
+    {
+      "line": 2958,
+      "raw": "2026-12-04T14:22:32.0464250Z [14:22:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: medical reply received"
+    },
+    {
+      "line": 2959,
+      "raw": "2026-12-04T14:22:32.3489721Z [14:22:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify physical healing and payment"
+    },
+    {
+      "line": 2960,
+      "raw": "2026-12-04T14:22:32.7463904Z [14:22:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request hospital_treatment screenshot"
+    },
+    {
+      "line": 2961,
+      "raw": "2026-12-04T14:22:33.1469935Z [14:22:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: hospital_treatment screenshot captured"
+    },
+    {
+      "line": 2963,
+      "raw": "2026-12-04T14:22:34.2510997Z [14:22:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close medical terminal"
+    },
+    {
+      "line": 2967,
+      "raw": "2026-12-04T14:22:34.6560200Z [14:22:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select the physical TRAINING_CENTER counter"
+    },
+    {
+      "line": 2968,
+      "raw": "2026-12-04T14:22:34.6573706Z [14:22:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before TRAINING_CENTER"
+    },
+    {
+      "line": 2969,
+      "raw": "2026-12-04T14:22:34.6581048Z [14:22:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real TRAINING_CENTER lectern"
+    },
+    {
+      "line": 2971,
+      "raw": "2026-12-04T14:22:34.6584308Z [14:22:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: TRAINING_CENTER physical lectern synchronized"
+    },
+    {
+      "line": 2975,
+      "raw": "2026-12-04T14:22:35.4474470Z [14:22:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: TRAINING_CENTER native counter approach settled"
+    },
+    {
+      "line": 2977,
+      "raw": "2026-12-04T14:22:35.5484722Z [14:22:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: TRAINING_CENTER actual client ray reaches its lectern"
+    },
+    {
+      "line": 2978,
+      "raw": "2026-12-04T14:22:35.5549562Z [14:22:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual TRAINING_CENTER lectern"
+    },
+    {
+      "line": 2980,
+      "raw": "2026-12-04T14:22:35.5669294Z [14:22:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: TRAINING_CENTER authenticated menu opened"
+    },
+    {
+      "line": 2981,
+      "raw": "2026-12-04T14:22:35.6484897Z [14:22:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open native training menu"
+    },
+    {
+      "line": 2982,
+      "raw": "2026-12-04T14:22:35.8469815Z [14:22:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: training menu received"
+    },
+    {
+      "line": 2983,
+      "raw": "2026-12-04T14:22:36.1469703Z [14:22:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request training_systems screenshot"
+    },
+    {
+      "line": 2984,
+      "raw": "2026-12-04T14:22:36.5480277Z [14:22:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: training_systems screenshot captured"
+    },
+    {
+      "line": 2986,
+      "raw": "2026-12-04T14:22:37.6492183Z [14:22:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: start the real bounded training session"
+    },
+    {
+      "line": 2987,
+      "raw": "2026-12-04T14:22:38.0464187Z [14:22:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native session is active"
+    },
+    {
+      "line": 2988,
+      "raw": "2026-12-04T14:22:38.4472448Z [14:22:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: leave training menu"
+    },
+    {
+      "line": 2993,
+      "raw": "2026-12-04T14:22:38.7565887Z [14:22:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: physical training runs"
+    },
+    {
+      "line": 2994,
+      "raw": "2026-12-04T14:22:41.5539664Z [14:22:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: stop training through its production cleanup"
+    },
+    {
+      "line": 2995,
+      "raw": "2026-12-04T14:22:41.6489912Z [14:22:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: begin observed journey cost window"
+    },
+    {
+      "line": 2996,
+      "raw": "2026-12-04T14:22:41.6519606Z [14:22:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: protect the disposable noncombat journey observer from mob attacks"
+    },
+    {
+      "line": 2997,
+      "raw": "2026-12-04T14:22:41.7539907Z [14:22:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select bus from the actual frozen road graph"
+    },
+    {
+      "line": 2998,
+      "raw": "2026-12-04T14:22:41.9464125Z [14:22:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only bus origin and destination footprints"
+    },
+    {
+      "line": 3002,
+      "raw": "2026-12-04T14:23:35.4480470Z [14:23:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for bus endpoint construction receipts"
+    },
+    {
+      "line": 3003,
+      "raw": "2026-12-04T14:23:35.7470690Z [14:23:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before bus departure"
+    },
+    {
+      "line": 3004,
+      "raw": "2026-12-04T14:23:35.7489696Z [14:23:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real bus departure lectern"
+    },
+    {
+      "line": 3006,
+      "raw": "2026-12-04T14:23:35.8495057Z [14:23:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus departure physical lectern synchronized"
+    },
+    {
+      "line": 3010,
+      "raw": "2026-12-04T14:23:36.8499895Z [14:23:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus departure native counter approach settled"
+    },
+    {
+      "line": 3012,
+      "raw": "2026-12-04T14:23:36.9489406Z [14:23:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus departure actual client ray reaches its lectern"
+    },
+    {
+      "line": 3013,
+      "raw": "2026-12-04T14:23:37.0469814Z [14:23:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual bus departure lectern"
+    },
+    {
+      "line": 3015,
+      "raw": "2026-12-04T14:23:37.0513859Z [14:23:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus departure authenticated menu opened"
+    },
+    {
+      "line": 3016,
+      "raw": "2026-12-04T14:23:37.1500431Z [14:23:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for bus departure"
+    },
+    {
+      "line": 3017,
+      "raw": "2026-12-04T14:23:37.4490104Z [14:23:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus departure requested section ready"
+    },
+    {
+      "line": 3018,
+      "raw": "2026-12-04T14:23:37.8497098Z [14:23:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: choose the real BUS ticket filter"
+    },
+    {
+      "line": 3020,
+      "raw": "2026-12-04T14:23:38.3519817Z [14:23:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the original native player before road directions"
+    },
+    {
+      "line": 3021,
+      "raw": "2026-12-04T14:23:49.0469842Z [14:23:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: start native road directions to the selected bus destination"
+    },
+    {
+      "line": 3024,
+      "raw": "2026-12-04T14:23:50.0491623Z [14:23:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the authenticated native road direction session"
+    },
+    {
+      "line": 3025,
+      "raw": "2026-12-04T14:23:50.4464472Z [14:23:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe at least one real 20-tick road guidance cycle"
+    },
+    {
+      "line": 3026,
+      "raw": "2026-12-04T14:23:51.5464245Z [14:23:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request road_directions_active screenshot"
+    },
+    {
+      "line": 3027,
+      "raw": "2026-12-04T14:23:51.7499802Z [14:23:51] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: road_directions_active screenshot captured"
+    },
+    {
+      "line": 3029,
+      "raw": "2026-12-04T14:23:52.7469702Z [14:23:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the actual directory to end road directions"
+    },
+    {
+      "line": 3030,
+      "raw": "2026-12-04T14:23:52.9489730Z [14:23:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native road direction stop page ready"
+    },
+    {
+      "line": 3031,
+      "raw": "2026-12-04T14:23:53.1474298Z [14:23:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: end directions using the real native terminal button"
+    },
+    {
+      "line": 3033,
+      "raw": "2026-12-04T14:23:53.7542256Z [14:23:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify native road directions ended without charge or movement"
+    },
+    {
+      "line": 3034,
+      "raw": "2026-12-04T14:23:54.2489705Z [14:23:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return to the actual bus departure page"
+    },
+    {
+      "line": 3035,
+      "raw": "2026-12-04T14:23:54.5490414Z [14:23:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native bus departures restored after road directions"
+    },
+    {
+      "line": 3036,
+      "raw": "2026-12-04T14:23:54.9469707Z [14:23:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the actual bus fare and wallet"
+    },
+    {
+      "line": 3037,
+      "raw": "2026-12-04T14:23:55.2489697Z [14:23:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy the exact bus destination using its visible native button"
+    },
+    {
+      "line": 3039,
+      "raw": "2026-12-04T14:23:56.1489608Z [14:23:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify one paid bus ticket and exact native gold debit"
+    },
+    {
+      "line": 3040,
+      "raw": "2026-12-04T14:23:56.5529800Z [14:23:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request bus_paid_ticket screenshot"
+    },
+    {
+      "line": 3041,
+      "raw": "2026-12-04T14:23:56.8540040Z [14:23:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus_paid_ticket screenshot captured"
+    },
+    {
+      "line": 3043,
+      "raw": "2026-12-04T14:23:57.8470237Z [14:23:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the actual bus departure time"
+    },
+    {
+      "line": 3044,
+      "raw": "2026-12-04T14:24:13.8466828Z [14:24:13] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: board bus with the actual service button"
+    },
+    {
+      "line": 3046,
+      "raw": "2026-12-04T14:24:14.6467112Z [14:24:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the bus departure menu"
+    },
+    {
+      "line": 3050,
+      "raw": "2026-12-04T14:24:15.1589606Z [14:24:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the real bus vehicle and native passenger seat"
+    },
+    {
+      "line": 3051,
+      "raw": "2026-12-04T14:24:15.1599764Z [14:24:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show the actual bus passenger vehicle"
+    },
+    {
+      "line": 3052,
+      "raw": "2026-12-04T14:24:15.2519650Z [14:24:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus native client passenger synchronized"
+    },
+    {
+      "line": 3053,
+      "raw": "2026-12-04T14:24:15.2549440Z [14:24:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request bus_boarded screenshot"
+    },
+    {
+      "line": 3054,
+      "raw": "2026-12-04T14:24:15.2594417Z [14:24:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus_boarded screenshot captured"
+    },
+    {
+      "line": 3056,
+      "raw": "2026-12-04T14:24:17.6526216Z [14:24:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe initial continuous bus road movement"
+    },
+    {
+      "line": 3059,
+      "raw": "2026-12-04T14:24:25.5469918Z [14:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request bus_moving screenshot"
+    },
+    {
+      "line": 3060,
+      "raw": "2026-12-04T14:24:25.5539463Z [14:24:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus_moving screenshot captured"
+    },
+    {
+      "line": 3062,
+      "raw": "2026-12-04T14:24:27.3519523Z [14:24:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 256m"
+    },
+    {
+      "line": 3074,
+      "raw": "2026-12-04T14:25:20.8463820Z [14:25:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 512m"
+    },
+    {
+      "line": 3075,
+      "raw": "2026-12-04T14:25:20.9469659Z [14:25:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 768m"
+    },
+    {
+      "line": 3076,
+      "raw": "2026-12-04T14:25:21.0489541Z [14:25:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 1024m"
+    },
+    {
+      "line": 3077,
+      "raw": "2026-12-04T14:25:21.2489768Z [14:25:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 1280m"
+    },
+    {
+      "line": 3078,
+      "raw": "2026-12-04T14:25:21.3520023Z [14:25:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 1536m"
+    },
+    {
+      "line": 3079,
+      "raw": "2026-12-04T14:25:21.4469993Z [14:25:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 1792m"
+    },
+    {
+      "line": 3080,
+      "raw": "2026-12-04T14:25:21.5463933Z [14:25:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 2048m"
+    },
+    {
+      "line": 3081,
+      "raw": "2026-12-04T14:25:21.6469975Z [14:25:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 2304m"
+    },
+    {
+      "line": 3082,
+      "raw": "2026-12-04T14:25:21.8469990Z [14:25:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 2560m"
+    },
+    {
+      "line": 3083,
+      "raw": "2026-12-04T14:25:21.9479698Z [14:25:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 2816m"
+    },
+    {
+      "line": 3084,
+      "raw": "2026-12-04T14:25:22.0490757Z [14:25:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 3072m"
+    },
+    {
+      "line": 3085,
+      "raw": "2026-12-04T14:25:22.1475725Z [14:25:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 3328m"
+    },
+    {
+      "line": 3086,
+      "raw": "2026-12-04T14:25:22.2465147Z [14:25:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 3584m"
+    },
+    {
+      "line": 3087,
+      "raw": "2026-12-04T14:25:22.3490021Z [14:25:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 3840m"
+    },
+    {
+      "line": 3088,
+      "raw": "2026-12-04T14:25:22.4469654Z [14:25:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 4096m"
+    },
+    {
+      "line": 3089,
+      "raw": "2026-12-04T14:25:22.5515753Z [14:25:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 4352m"
+    },
+    {
+      "line": 3090,
+      "raw": "2026-12-04T14:25:22.5539329Z [14:25:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 4608m"
+    },
+    {
+      "line": 3091,
+      "raw": "2026-12-04T14:25:22.7491325Z [14:25:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 4864m"
+    },
+    {
+      "line": 3092,
+      "raw": "2026-12-04T14:25:22.8467058Z [14:25:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 5120m"
+    },
+    {
+      "line": 3093,
+      "raw": "2026-12-04T14:25:22.9501720Z [14:25:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 5376m"
+    },
+    {
+      "line": 3094,
+      "raw": "2026-12-04T14:25:23.1510098Z [14:25:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 5632m"
+    },
+    {
+      "line": 3095,
+      "raw": "2026-12-04T14:25:23.2464106Z [14:25:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 5888m"
+    },
+    {
+      "line": 3096,
+      "raw": "2026-12-04T14:25:23.3510631Z [14:25:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 6144m"
+    },
+    {
+      "line": 3097,
+      "raw": "2026-12-04T14:25:23.4463672Z [14:25:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 6400m"
+    },
+    {
+      "line": 3098,
+      "raw": "2026-12-04T14:25:23.5463563Z [14:25:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 6656m"
+    },
+    {
+      "line": 3099,
+      "raw": "2026-12-04T14:25:23.7509552Z [14:25:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 6912m"
+    },
+    {
+      "line": 3100,
+      "raw": "2026-12-04T14:25:23.8481985Z [14:25:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 7168m"
+    },
+    {
+      "line": 3101,
+      "raw": "2026-12-04T14:25:23.9463751Z [14:25:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 7424m"
+    },
+    {
+      "line": 3102,
+      "raw": "2026-12-04T14:25:24.1489567Z [14:25:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 7680m"
+    },
+    {
+      "line": 3103,
+      "raw": "2026-12-04T14:25:24.3469753Z [14:25:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 7936m"
+    },
+    {
+      "line": 3104,
+      "raw": "2026-12-04T14:25:24.4491303Z [14:25:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 8192m"
+    },
+    {
+      "line": 3105,
+      "raw": "2026-12-04T14:25:24.5469602Z [14:25:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 8448m"
+    },
+    {
+      "line": 3106,
+      "raw": "2026-12-04T14:25:24.6490064Z [14:25:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 8704m"
+    },
+    {
+      "line": 3107,
+      "raw": "2026-12-04T14:25:24.7463868Z [14:25:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 8960m"
+    },
+    {
+      "line": 3108,
+      "raw": "2026-12-04T14:25:25.0480105Z [14:25:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 9216m"
+    },
+    {
+      "line": 3109,
+      "raw": "2026-12-04T14:25:25.0509812Z [14:25:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 9472m"
+    },
+    {
+      "line": 3110,
+      "raw": "2026-12-04T14:25:25.2470297Z [14:25:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 9728m"
+    },
+    {
+      "line": 3111,
+      "raw": "2026-12-04T14:25:25.3500057Z [14:25:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 9984m"
+    },
+    {
+      "line": 3112,
+      "raw": "2026-12-04T14:25:25.4472434Z [14:25:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 10240m"
+    },
+    {
+      "line": 3113,
+      "raw": "2026-12-04T14:25:25.4499793Z [14:25:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 10496m"
+    },
+    {
+      "line": 3114,
+      "raw": "2026-12-04T14:25:25.6473401Z [14:25:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 10752m"
+    },
+    {
+      "line": 3115,
+      "raw": "2026-12-04T14:25:25.8469642Z [14:25:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 11008m"
+    },
+    {
+      "line": 3116,
+      "raw": "2026-12-04T14:25:25.9463900Z [14:25:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 11264m"
+    },
+    {
+      "line": 3117,
+      "raw": "2026-12-04T14:25:26.0479482Z [14:25:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 11520m"
+    },
+    {
+      "line": 3118,
+      "raw": "2026-12-04T14:25:26.1469903Z [14:25:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 11776m"
+    },
+    {
+      "line": 3119,
+      "raw": "2026-12-04T14:25:26.2463425Z [14:25:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 12032m"
+    },
+    {
+      "line": 3120,
+      "raw": "2026-12-04T14:25:26.3464081Z [14:25:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 12288m"
+    },
+    {
+      "line": 3121,
+      "raw": "2026-12-04T14:25:26.4469786Z [14:25:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 12544m"
+    },
+    {
+      "line": 3122,
+      "raw": "2026-12-04T14:25:26.6470017Z [14:25:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 12800m"
+    },
+    {
+      "line": 3123,
+      "raw": "2026-12-04T14:25:26.6489565Z [14:25:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 13056m"
+    },
+    {
+      "line": 3124,
+      "raw": "2026-12-04T14:25:26.7463336Z [14:25:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 13312m"
+    },
+    {
+      "line": 3125,
+      "raw": "2026-12-04T14:25:26.8490810Z [14:25:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 13568m"
+    },
+    {
+      "line": 3126,
+      "raw": "2026-12-04T14:25:27.1463604Z [14:25:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 13824m"
+    },
+    {
+      "line": 3127,
+      "raw": "2026-12-04T14:25:27.2463511Z [14:25:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 14080m"
+    },
+    {
+      "line": 3128,
+      "raw": "2026-12-04T14:25:27.3479752Z [14:25:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 14336m"
+    },
+    {
+      "line": 3129,
+      "raw": "2026-12-04T14:25:27.4490872Z [14:25:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 14592m"
+    },
+    {
+      "line": 3130,
+      "raw": "2026-12-04T14:25:27.5489785Z [14:25:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 14848m"
+    },
+    {
+      "line": 3131,
+      "raw": "2026-12-04T14:25:27.6464122Z [14:25:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 15104m"
+    },
+    {
+      "line": 3132,
+      "raw": "2026-12-04T14:25:27.7469609Z [14:25:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 15360m"
+    },
+    {
+      "line": 3133,
+      "raw": "2026-12-04T14:25:27.8480067Z [14:25:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 15616m"
+    },
+    {
+      "line": 3134,
+      "raw": "2026-12-04T14:25:27.9476840Z [14:25:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 15872m"
+    },
+    {
+      "line": 3135,
+      "raw": "2026-12-04T14:25:28.1560276Z [14:25:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 16128m"
+    },
+    {
+      "line": 3136,
+      "raw": "2026-12-04T14:25:28.2468197Z [14:25:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: bus travelled checkpoint 16384m"
+    },
+    {
+      "line": 3137,
+      "raw": "2026-12-04T14:25:28.3466431Z [14:25:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual bus alighting at the generated destination"
+    },
+    {
+      "line": 3138,
+      "raw": "2026-12-04T14:25:28.4469861Z [14:25:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore the normal camera after bus"
+    },
+    {
+      "line": 3139,
+      "raw": "2026-12-04T14:25:28.4489598Z [14:25:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select border_taxi from the actual frozen road graph"
+    },
+    {
+      "line": 3140,
+      "raw": "2026-12-04T14:25:28.5519862Z [14:25:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only border_taxi origin and destination footprints"
+    },
+    {
+      "line": 3141,
+      "raw": "2026-12-04T14:25:30.4474368Z [14:25:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for border_taxi endpoint construction receipts"
+    },
+    {
+      "line": 3142,
+      "raw": "2026-12-04T14:25:30.6500144Z [14:25:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before border_taxi departure"
+    },
+    {
+      "line": 3143,
+      "raw": "2026-12-04T14:25:30.6501062Z [14:25:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real border_taxi departure lectern"
+    },
+    {
+      "line": 3145,
+      "raw": "2026-12-04T14:25:30.7467384Z [14:25:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi departure physical lectern synchronized"
+    },
+    {
+      "line": 3146,
+      "raw": "2026-12-04T14:25:30.7468144Z [14:25:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi departure native counter approach settled"
+    },
+    {
+      "line": 3148,
+      "raw": "2026-12-04T14:25:30.8468747Z [14:25:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi departure actual client ray reaches its lectern"
+    },
+    {
+      "line": 3149,
+      "raw": "2026-12-04T14:25:30.9490100Z [14:25:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual border_taxi departure lectern"
+    },
+    {
+      "line": 3151,
+      "raw": "2026-12-04T14:25:30.9587514Z [14:25:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi departure authenticated menu opened"
+    },
+    {
+      "line": 3152,
+      "raw": "2026-12-04T14:25:31.0484526Z [14:25:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for border_taxi departure"
+    },
+    {
+      "line": 3153,
+      "raw": "2026-12-04T14:25:31.3480620Z [14:25:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi departure requested section ready"
+    },
+    {
+      "line": 3154,
+      "raw": "2026-12-04T14:25:31.6479931Z [14:25:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: choose the real TAXI ticket filter"
+    },
+    {
+      "line": 3156,
+      "raw": "2026-12-04T14:25:32.2489775Z [14:25:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the actual border_taxi fare and wallet"
+    },
+    {
+      "line": 3157,
+      "raw": "2026-12-04T14:25:32.6479590Z [14:25:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy the exact border_taxi destination using its visible native button"
+    },
+    {
+      "line": 3159,
+      "raw": "2026-12-04T14:25:35.1569959Z [14:25:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify one paid border_taxi ticket and exact native gold debit"
+    },
+    {
+      "line": 3160,
+      "raw": "2026-12-04T14:25:35.5469974Z [14:25:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request border_taxi_paid_ticket screenshot"
+    },
+    {
+      "line": 3161,
+      "raw": "2026-12-04T14:25:35.8490071Z [14:25:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi_paid_ticket screenshot captured"
+    },
+    {
+      "line": 3163,
+      "raw": "2026-12-04T14:25:37.0530332Z [14:25:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the actual border_taxi departure time"
+    },
+    {
+      "line": 3164,
+      "raw": "2026-12-04T14:25:37.3464727Z [14:25:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: board border_taxi with the actual service button"
+    },
+    {
+      "line": 3166,
+      "raw": "2026-12-04T14:25:39.8509645Z [14:25:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the border_taxi departure menu"
+    },
+    {
+      "line": 3170,
+      "raw": "2026-12-04T14:25:40.0556139Z [14:25:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the real border_taxi vehicle and native passenger seat"
+    },
+    {
+      "line": 3171,
+      "raw": "2026-12-04T14:25:40.0557282Z [14:25:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show the actual border_taxi passenger vehicle"
+    },
+    {
+      "line": 3172,
+      "raw": "2026-12-04T14:25:40.0558400Z [14:25:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi native client passenger synchronized"
+    },
+    {
+      "line": 3173,
+      "raw": "2026-12-04T14:25:40.1479149Z [14:25:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request border_taxi_boarded screenshot"
+    },
+    {
+      "line": 3174,
+      "raw": "2026-12-04T14:25:40.1480243Z [14:25:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi_boarded screenshot captured"
+    },
+    {
+      "line": 3176,
+      "raw": "2026-12-04T14:25:41.1507556Z [14:25:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe initial continuous border_taxi road movement"
+    },
+    {
+      "line": 3178,
+      "raw": "2026-12-04T14:25:45.4465898Z [14:25:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request border_taxi_moving screenshot"
+    },
+    {
+      "line": 3179,
+      "raw": "2026-12-04T14:25:45.5469882Z [14:25:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi_moving screenshot captured"
+    },
+    {
+      "line": 3181,
+      "raw": "2026-12-04T14:25:47.2700765Z [14:25:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 256m"
+    },
+    {
+      "line": 3197,
+      "raw": "2026-12-04T14:26:59.2470255Z [14:26:59] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 512m"
+    },
+    {
+      "line": 3214,
+      "raw": "2026-12-04T14:28:21.9469582Z [14:28:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 768m"
+    },
+    {
+      "line": 3228,
+      "raw": "2026-12-04T14:29:16.7464337Z [14:29:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 1024m"
+    },
+    {
+      "line": 3234,
+      "raw": "2026-12-04T14:29:42.0463785Z [14:29:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 1280m"
+    },
+    {
+      "line": 3240,
+      "raw": "2026-12-04T14:30:05.8463722Z [14:30:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 1536m"
+    },
+    {
+      "line": 3246,
+      "raw": "2026-12-04T14:30:29.5464074Z [14:30:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 1792m"
+    },
+    {
+      "line": 3256,
+      "raw": "2026-12-04T14:31:15.6480546Z [14:31:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 2048m"
+    },
+    {
+      "line": 3257,
+      "raw": "2026-12-04T14:31:15.7463417Z [14:31:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 2304m"
+    },
+    {
+      "line": 3258,
+      "raw": "2026-12-04T14:31:15.7489485Z [14:31:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 2560m"
+    },
+    {
+      "line": 3259,
+      "raw": "2026-12-04T14:31:15.8465836Z [14:31:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 2816m"
+    },
+    {
+      "line": 3260,
+      "raw": "2026-12-04T14:31:16.0462947Z [14:31:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 3072m"
+    },
+    {
+      "line": 3261,
+      "raw": "2026-12-04T14:31:16.0463551Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 3328m"
+    },
+    {
+      "line": 3262,
+      "raw": "2026-12-04T14:31:16.2463913Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 3584m"
+    },
+    {
+      "line": 3263,
+      "raw": "2026-12-04T14:31:16.3463071Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 3840m"
+    },
+    {
+      "line": 3264,
+      "raw": "2026-12-04T14:31:16.3463690Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 4096m"
+    },
+    {
+      "line": 3265,
+      "raw": "2026-12-04T14:31:16.5499441Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 4352m"
+    },
+    {
+      "line": 3266,
+      "raw": "2026-12-04T14:31:16.5519340Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 4608m"
+    },
+    {
+      "line": 3267,
+      "raw": "2026-12-04T14:31:16.7479904Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 4864m"
+    },
+    {
+      "line": 3268,
+      "raw": "2026-12-04T14:31:16.7499279Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 5120m"
+    },
+    {
+      "line": 3269,
+      "raw": "2026-12-04T14:31:16.9490232Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 5376m"
+    },
+    {
+      "line": 3270,
+      "raw": "2026-12-04T14:31:16.9509520Z [14:31:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 5632m"
+    },
+    {
+      "line": 3271,
+      "raw": "2026-12-04T14:31:17.0463654Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 5888m"
+    },
+    {
+      "line": 3272,
+      "raw": "2026-12-04T14:31:17.2523823Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 6144m"
+    },
+    {
+      "line": 3273,
+      "raw": "2026-12-04T14:31:17.2526226Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 6400m"
+    },
+    {
+      "line": 3274,
+      "raw": "2026-12-04T14:31:17.3470166Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 6656m"
+    },
+    {
+      "line": 3275,
+      "raw": "2026-12-04T14:31:17.4463598Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 6912m"
+    },
+    {
+      "line": 3276,
+      "raw": "2026-12-04T14:31:17.6490086Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 7168m"
+    },
+    {
+      "line": 3277,
+      "raw": "2026-12-04T14:31:17.6537166Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 7424m"
+    },
+    {
+      "line": 3278,
+      "raw": "2026-12-04T14:31:17.7463847Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 7680m"
+    },
+    {
+      "line": 3279,
+      "raw": "2026-12-04T14:31:17.8490725Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 7936m"
+    },
+    {
+      "line": 3280,
+      "raw": "2026-12-04T14:31:17.9463102Z [14:31:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 8192m"
+    },
+    {
+      "line": 3281,
+      "raw": "2026-12-04T14:31:18.1519883Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 8448m"
+    },
+    {
+      "line": 3282,
+      "raw": "2026-12-04T14:31:18.1521276Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 8704m"
+    },
+    {
+      "line": 3283,
+      "raw": "2026-12-04T14:31:18.3491232Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 8960m"
+    },
+    {
+      "line": 3284,
+      "raw": "2026-12-04T14:31:18.3507852Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 9216m"
+    },
+    {
+      "line": 3285,
+      "raw": "2026-12-04T14:31:18.5463206Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 9472m"
+    },
+    {
+      "line": 3286,
+      "raw": "2026-12-04T14:31:18.5463892Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 9728m"
+    },
+    {
+      "line": 3287,
+      "raw": "2026-12-04T14:31:18.7464125Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 9984m"
+    },
+    {
+      "line": 3288,
+      "raw": "2026-12-04T14:31:18.8463959Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 10240m"
+    },
+    {
+      "line": 3289,
+      "raw": "2026-12-04T14:31:18.9520504Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 10496m"
+    },
+    {
+      "line": 3290,
+      "raw": "2026-12-04T14:31:18.9571899Z [14:31:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 10752m"
+    },
+    {
+      "line": 3291,
+      "raw": "2026-12-04T14:31:19.1530310Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 11008m"
+    },
+    {
+      "line": 3292,
+      "raw": "2026-12-04T14:31:19.1539009Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 11264m"
+    },
+    {
+      "line": 3293,
+      "raw": "2026-12-04T14:31:19.3480026Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 11520m"
+    },
+    {
+      "line": 3294,
+      "raw": "2026-12-04T14:31:19.3499437Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 11776m"
+    },
+    {
+      "line": 3295,
+      "raw": "2026-12-04T14:31:19.5480486Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 12032m"
+    },
+    {
+      "line": 3296,
+      "raw": "2026-12-04T14:31:19.5539593Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 12288m"
+    },
+    {
+      "line": 3297,
+      "raw": "2026-12-04T14:31:19.7480727Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 12544m"
+    },
+    {
+      "line": 3298,
+      "raw": "2026-12-04T14:31:19.7504474Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 12800m"
+    },
+    {
+      "line": 3299,
+      "raw": "2026-12-04T14:31:19.9463776Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 13056m"
+    },
+    {
+      "line": 3300,
+      "raw": "2026-12-04T14:31:20.0523321Z [14:31:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 13312m"
+    },
+    {
+      "line": 3301,
+      "raw": "2026-12-04T14:31:20.0539298Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 13568m"
+    },
+    {
+      "line": 3302,
+      "raw": "2026-12-04T14:31:20.1463830Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 13824m"
+    },
+    {
+      "line": 3303,
+      "raw": "2026-12-04T14:31:20.3480578Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 14080m"
+    },
+    {
+      "line": 3304,
+      "raw": "2026-12-04T14:31:20.3509864Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 14336m"
+    },
+    {
+      "line": 3305,
+      "raw": "2026-12-04T14:31:20.5463353Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 14592m"
+    },
+    {
+      "line": 3306,
+      "raw": "2026-12-04T14:31:20.5464130Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 14848m"
+    },
+    {
+      "line": 3307,
+      "raw": "2026-12-04T14:31:20.7489630Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 15104m"
+    },
+    {
+      "line": 3308,
+      "raw": "2026-12-04T14:31:20.7517909Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 15360m"
+    },
+    {
+      "line": 3309,
+      "raw": "2026-12-04T14:31:20.9480867Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 15616m"
+    },
+    {
+      "line": 3310,
+      "raw": "2026-12-04T14:31:20.9497705Z [14:31:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 15872m"
+    },
+    {
+      "line": 3311,
+      "raw": "2026-12-04T14:31:21.0464033Z [14:31:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 16128m"
+    },
+    {
+      "line": 3312,
+      "raw": "2026-12-04T14:31:21.2489738Z [14:31:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: border_taxi travelled checkpoint 16384m"
+    },
+    {
+      "line": 3313,
+      "raw": "2026-12-04T14:31:21.2519435Z [14:31:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual border_taxi alighting at the generated destination"
+    },
+    {
+      "line": 3314,
+      "raw": "2026-12-04T14:31:21.4463868Z [14:31:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore the normal camera after border_taxi"
+    },
+    {
+      "line": 3315,
+      "raw": "2026-12-04T14:31:21.4489628Z [14:31:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select an actual generated dealership and public parking"
+    },
+    {
+      "line": 3316,
+      "raw": "2026-12-04T14:31:21.5463738Z [14:31:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only the dealership and garage footprints"
+    },
+    {
+      "line": 3318,
+      "raw": "2026-12-04T14:31:24.5463789Z [14:31:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: actual dealership and parking construction completed"
+    },
+    {
+      "line": 3319,
+      "raw": "2026-12-04T14:31:24.6529449Z [14:31:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before city_car purchase"
+    },
+    {
+      "line": 3320,
+      "raw": "2026-12-04T14:31:24.6545033Z [14:31:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real city_car purchase lectern"
+    },
+    {
+      "line": 3322,
+      "raw": "2026-12-04T14:31:24.7463712Z [14:31:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car purchase physical lectern synchronized"
+    },
+    {
+      "line": 3326,
+      "raw": "2026-12-04T14:31:25.5489114Z [14:31:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car purchase native counter approach settled"
+    },
+    {
+      "line": 3328,
+      "raw": "2026-12-04T14:31:25.6559360Z [14:31:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car purchase actual client ray reaches its lectern"
+    },
+    {
+      "line": 3329,
+      "raw": "2026-12-04T14:31:25.7499462Z [14:31:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual city_car purchase lectern"
+    },
+    {
+      "line": 3331,
+      "raw": "2026-12-04T14:31:25.8619721Z [14:31:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car purchase authenticated menu opened"
+    },
+    {
+      "line": 3332,
+      "raw": "2026-12-04T14:31:25.8630828Z [14:31:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for city_car purchase"
+    },
+    {
+      "line": 3333,
+      "raw": "2026-12-04T14:31:26.0480019Z [14:31:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car purchase requested section ready"
+    },
+    {
+      "line": 3334,
+      "raw": "2026-12-04T14:31:26.3509748Z [14:31:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record existing ownership before buying city_car"
+    },
+    {
+      "line": 3335,
+      "raw": "2026-12-04T14:31:26.5489504Z [14:31:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy the original city_car through the actual dealership"
+    },
+    {
+      "line": 3337,
+      "raw": "2026-12-04T14:31:27.0499385Z [14:31:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact city_car ownership and purchase price"
+    },
+    {
+      "line": 3338,
+      "raw": "2026-12-04T14:31:27.3469766Z [14:31:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before city_car collection"
+    },
+    {
+      "line": 3342,
+      "raw": "2026-12-04T14:31:27.5549444Z [14:31:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real city_car collection lectern"
+    },
+    {
+      "line": 3344,
+      "raw": "2026-12-04T14:31:27.6484882Z [14:31:27] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car collection physical lectern synchronized"
+    },
+    {
+      "line": 3348,
+      "raw": "2026-12-04T14:31:28.7479893Z [14:31:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car collection native counter approach settled"
+    },
+    {
+      "line": 3350,
+      "raw": "2026-12-04T14:31:28.8489797Z [14:31:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car collection actual client ray reaches its lectern"
+    },
+    {
+      "line": 3351,
+      "raw": "2026-12-04T14:31:28.9464407Z [14:31:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual city_car collection lectern"
+    },
+    {
+      "line": 3353,
+      "raw": "2026-12-04T14:31:28.9469110Z [14:31:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car collection authenticated menu opened"
+    },
+    {
+      "line": 3354,
+      "raw": "2026-12-04T14:31:29.0480230Z [14:31:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for city_car collection"
+    },
+    {
+      "line": 3355,
+      "raw": "2026-12-04T14:31:29.1470893Z [14:31:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car collection requested section ready"
+    },
+    {
+      "line": 3356,
+      "raw": "2026-12-04T14:31:29.3469644Z [14:31:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: collect the exact owned city_car"
+    },
+    {
+      "line": 3358,
+      "raw": "2026-12-04T14:31:31.0519867Z [14:31:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the actual collected city_car native frame and seats"
+    },
+    {
+      "line": 3359,
+      "raw": "2026-12-04T14:31:31.3463574Z [14:31:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the city_car garage menu"
+    },
+    {
+      "line": 3363,
+      "raw": "2026-12-04T14:31:31.5531058Z [14:31:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position the observer outside the actual city_car vehicle"
+    },
+    {
+      "line": 3364,
+      "raw": "2026-12-04T14:31:31.5532202Z [14:31:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show the actual original city_car body"
+    },
+    {
+      "line": 3365,
+      "raw": "2026-12-04T14:31:31.5533562Z [14:31:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car original native client model synchronized"
+    },
+    {
+      "line": 3366,
+      "raw": "2026-12-04T14:31:31.6469695Z [14:31:31] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car actual model renders"
+    },
+    {
+      "line": 3367,
+      "raw": "2026-12-04T14:31:33.0489884Z [14:31:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request vehicle_city_car screenshot"
+    },
+    {
+      "line": 3368,
+      "raw": "2026-12-04T14:31:33.1463778Z [14:31:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_city_car screenshot captured"
+    },
+    {
+      "line": 3370,
+      "raw": "2026-12-04T14:31:34.0464427Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the loaded original city_car renderer"
+    },
+    {
+      "line": 3371,
+      "raw": "2026-12-04T14:31:34.1464160Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before city_car storage"
+    },
+    {
+      "line": 3372,
+      "raw": "2026-12-04T14:31:34.1465625Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real city_car storage lectern"
+    },
+    {
+      "line": 3374,
+      "raw": "2026-12-04T14:31:34.2464803Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car storage physical lectern synchronized"
+    },
+    {
+      "line": 3375,
+      "raw": "2026-12-04T14:31:34.2466510Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car storage native counter approach settled"
+    },
+    {
+      "line": 3377,
+      "raw": "2026-12-04T14:31:34.3507349Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car storage actual client ray reaches its lectern"
+    },
+    {
+      "line": 3378,
+      "raw": "2026-12-04T14:31:34.3539246Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual city_car storage lectern"
+    },
+    {
+      "line": 3380,
+      "raw": "2026-12-04T14:31:34.4473987Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car storage authenticated menu opened"
+    },
+    {
+      "line": 3381,
+      "raw": "2026-12-04T14:31:34.5479948Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for city_car storage"
+    },
+    {
+      "line": 3382,
+      "raw": "2026-12-04T14:31:34.6479794Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_car storage requested section ready"
+    },
+    {
+      "line": 3383,
+      "raw": "2026-12-04T14:31:34.8469795Z [14:31:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: store city_car through the actual garage"
+    },
+    {
+      "line": 3385,
+      "raw": "2026-12-04T14:31:36.3467902Z [14:31:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact city_car storage and preserved native components"
+    },
+    {
+      "line": 3386,
+      "raw": "2026-12-04T14:31:36.5463595Z [14:31:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close city_car storage menu"
+    },
+    {
+      "line": 3390,
+      "raw": "2026-12-04T14:31:36.6465528Z [14:31:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before city_taxi purchase"
+    },
+    {
+      "line": 3391,
+      "raw": "2026-12-04T14:31:36.6466612Z [14:31:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real city_taxi purchase lectern"
+    },
+    {
+      "line": 3393,
+      "raw": "2026-12-04T14:31:36.7508197Z [14:31:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi purchase physical lectern synchronized"
+    },
+    {
+      "line": 3397,
+      "raw": "2026-12-04T14:31:36.8464705Z [14:31:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi purchase native counter approach settled"
+    },
+    {
+      "line": 3399,
+      "raw": "2026-12-04T14:31:36.9487072Z [14:31:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi purchase actual client ray reaches its lectern"
+    },
+    {
+      "line": 3400,
+      "raw": "2026-12-04T14:31:37.0479895Z [14:31:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual city_taxi purchase lectern"
+    },
+    {
+      "line": 3402,
+      "raw": "2026-12-04T14:31:37.0520675Z [14:31:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi purchase authenticated menu opened"
+    },
+    {
+      "line": 3403,
+      "raw": "2026-12-04T14:31:37.2466027Z [14:31:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for city_taxi purchase"
+    },
+    {
+      "line": 3404,
+      "raw": "2026-12-04T14:31:37.4463601Z [14:31:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi purchase requested section ready"
+    },
+    {
+      "line": 3405,
+      "raw": "2026-12-04T14:31:37.5469820Z [14:31:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record existing ownership before buying city_taxi"
+    },
+    {
+      "line": 3406,
+      "raw": "2026-12-04T14:31:37.8479868Z [14:31:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy the original city_taxi through the actual dealership"
+    },
+    {
+      "line": 3408,
+      "raw": "2026-12-04T14:31:38.4509538Z [14:31:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact city_taxi ownership and purchase price"
+    },
+    {
+      "line": 3409,
+      "raw": "2026-12-04T14:31:38.5463762Z [14:31:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before city_taxi collection"
+    },
+    {
+      "line": 3413,
+      "raw": "2026-12-04T14:31:38.8559574Z [14:31:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real city_taxi collection lectern"
+    },
+    {
+      "line": 3415,
+      "raw": "2026-12-04T14:31:38.8609208Z [14:31:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi collection physical lectern synchronized"
+    },
+    {
+      "line": 3419,
+      "raw": "2026-12-04T14:31:38.9463064Z [14:31:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi collection native counter approach settled"
+    },
+    {
+      "line": 3421,
+      "raw": "2026-12-04T14:31:38.9519550Z [14:31:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi collection actual client ray reaches its lectern"
+    },
+    {
+      "line": 3422,
+      "raw": "2026-12-04T14:31:39.0539536Z [14:31:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual city_taxi collection lectern"
+    },
+    {
+      "line": 3424,
+      "raw": "2026-12-04T14:31:39.0582723Z [14:31:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi collection authenticated menu opened"
+    },
+    {
+      "line": 3425,
+      "raw": "2026-12-04T14:31:39.1467520Z [14:31:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for city_taxi collection"
+    },
+    {
+      "line": 3426,
+      "raw": "2026-12-04T14:31:39.2463411Z [14:31:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi collection requested section ready"
+    },
+    {
+      "line": 3427,
+      "raw": "2026-12-04T14:31:39.4479486Z [14:31:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: collect the exact owned city_taxi"
+    },
+    {
+      "line": 3429,
+      "raw": "2026-12-04T14:31:41.2490575Z [14:31:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the actual collected city_taxi native frame and seats"
+    },
+    {
+      "line": 3430,
+      "raw": "2026-12-04T14:31:41.4492703Z [14:31:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the city_taxi garage menu"
+    },
+    {
+      "line": 3434,
+      "raw": "2026-12-04T14:31:41.5465448Z [14:31:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position the observer outside the actual city_taxi vehicle"
+    },
+    {
+      "line": 3435,
+      "raw": "2026-12-04T14:31:41.5466392Z [14:31:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show the actual original city_taxi body"
+    },
+    {
+      "line": 3436,
+      "raw": "2026-12-04T14:31:41.6473523Z [14:31:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi original native client model synchronized"
+    },
+    {
+      "line": 3437,
+      "raw": "2026-12-04T14:31:41.6474281Z [14:31:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi actual model renders"
+    },
+    {
+      "line": 3438,
+      "raw": "2026-12-04T14:31:43.2463772Z [14:31:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request vehicle_city_taxi screenshot"
+    },
+    {
+      "line": 3439,
+      "raw": "2026-12-04T14:31:43.2489712Z [14:31:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_city_taxi screenshot captured"
+    },
+    {
+      "line": 3441,
+      "raw": "2026-12-04T14:31:44.5517254Z [14:31:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the loaded original city_taxi renderer"
+    },
+    {
+      "line": 3442,
+      "raw": "2026-12-04T14:31:44.5523584Z [14:31:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before city_taxi storage"
+    },
+    {
+      "line": 3443,
+      "raw": "2026-12-04T14:31:44.6463182Z [14:31:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real city_taxi storage lectern"
+    },
+    {
+      "line": 3445,
+      "raw": "2026-12-04T14:31:44.7464030Z [14:31:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi storage physical lectern synchronized"
+    },
+    {
+      "line": 3446,
+      "raw": "2026-12-04T14:31:44.7465118Z [14:31:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi storage native counter approach settled"
+    },
+    {
+      "line": 3448,
+      "raw": "2026-12-04T14:31:44.8464966Z [14:31:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi storage actual client ray reaches its lectern"
+    },
+    {
+      "line": 3449,
+      "raw": "2026-12-04T14:31:44.8499385Z [14:31:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual city_taxi storage lectern"
+    },
+    {
+      "line": 3451,
+      "raw": "2026-12-04T14:31:44.9467963Z [14:31:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi storage authenticated menu opened"
+    },
+    {
+      "line": 3452,
+      "raw": "2026-12-04T14:31:45.0520543Z [14:31:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for city_taxi storage"
+    },
+    {
+      "line": 3453,
+      "raw": "2026-12-04T14:31:45.1463740Z [14:31:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_taxi storage requested section ready"
+    },
+    {
+      "line": 3454,
+      "raw": "2026-12-04T14:31:45.3469491Z [14:31:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: store city_taxi through the actual garage"
+    },
+    {
+      "line": 3456,
+      "raw": "2026-12-04T14:31:46.9475824Z [14:31:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact city_taxi storage and preserved native components"
+    },
+    {
+      "line": 3457,
+      "raw": "2026-12-04T14:31:47.0463475Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close city_taxi storage menu"
+    },
+    {
+      "line": 3461,
+      "raw": "2026-12-04T14:31:47.2529486Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before delivery_van purchase"
+    },
+    {
+      "line": 3462,
+      "raw": "2026-12-04T14:31:47.2530729Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real delivery_van purchase lectern"
+    },
+    {
+      "line": 3464,
+      "raw": "2026-12-04T14:31:47.2556027Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van purchase physical lectern synchronized"
+    },
+    {
+      "line": 3468,
+      "raw": "2026-12-04T14:31:47.3649434Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van purchase native counter approach settled"
+    },
+    {
+      "line": 3470,
+      "raw": "2026-12-04T14:31:47.5463574Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van purchase actual client ray reaches its lectern"
+    },
+    {
+      "line": 3471,
+      "raw": "2026-12-04T14:31:47.5467268Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual delivery_van purchase lectern"
+    },
+    {
+      "line": 3473,
+      "raw": "2026-12-04T14:31:47.5472573Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van purchase authenticated menu opened"
+    },
+    {
+      "line": 3474,
+      "raw": "2026-12-04T14:31:47.7463428Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for delivery_van purchase"
+    },
+    {
+      "line": 3475,
+      "raw": "2026-12-04T14:31:47.9479999Z [14:31:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van purchase requested section ready"
+    },
+    {
+      "line": 3476,
+      "raw": "2026-12-04T14:31:48.1467671Z [14:31:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record existing ownership before buying delivery_van"
+    },
+    {
+      "line": 3477,
+      "raw": "2026-12-04T14:31:48.2464780Z [14:31:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy the original delivery_van through the actual dealership"
+    },
+    {
+      "line": 3479,
+      "raw": "2026-12-04T14:31:49.2491002Z [14:31:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact delivery_van ownership and purchase price"
+    },
+    {
+      "line": 3480,
+      "raw": "2026-12-04T14:31:49.4470158Z [14:31:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before delivery_van collection"
+    },
+    {
+      "line": 3484,
+      "raw": "2026-12-04T14:31:49.5539349Z [14:31:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real delivery_van collection lectern"
+    },
+    {
+      "line": 3486,
+      "raw": "2026-12-04T14:31:49.5571034Z [14:31:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van collection physical lectern synchronized"
+    },
+    {
+      "line": 3490,
+      "raw": "2026-12-04T14:31:49.7464545Z [14:31:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van collection native counter approach settled"
+    },
+    {
+      "line": 3492,
+      "raw": "2026-12-04T14:31:49.8466915Z [14:31:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van collection actual client ray reaches its lectern"
+    },
+    {
+      "line": 3493,
+      "raw": "2026-12-04T14:31:49.8472274Z [14:31:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual delivery_van collection lectern"
+    },
+    {
+      "line": 3495,
+      "raw": "2026-12-04T14:31:49.9509185Z [14:31:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van collection authenticated menu opened"
+    },
+    {
+      "line": 3496,
+      "raw": "2026-12-04T14:31:49.9532145Z [14:31:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for delivery_van collection"
+    },
+    {
+      "line": 3497,
+      "raw": "2026-12-04T14:31:50.0489983Z [14:31:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van collection requested section ready"
+    },
+    {
+      "line": 3498,
+      "raw": "2026-12-04T14:31:50.2463254Z [14:31:50] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: collect the exact owned delivery_van"
+    },
+    {
+      "line": 3500,
+      "raw": "2026-12-04T14:31:52.2509338Z [14:31:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the actual collected delivery_van native frame and seats"
+    },
+    {
+      "line": 3501,
+      "raw": "2026-12-04T14:31:52.3507195Z [14:31:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the delivery_van garage menu"
+    },
+    {
+      "line": 3505,
+      "raw": "2026-12-04T14:31:52.5489814Z [14:31:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position the observer outside the actual delivery_van vehicle"
+    },
+    {
+      "line": 3506,
+      "raw": "2026-12-04T14:31:52.5490456Z [14:31:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show the actual original delivery_van body"
+    },
+    {
+      "line": 3507,
+      "raw": "2026-12-04T14:31:52.5491063Z [14:31:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van original native client model synchronized"
+    },
+    {
+      "line": 3508,
+      "raw": "2026-12-04T14:31:52.6463785Z [14:31:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van actual model renders"
+    },
+    {
+      "line": 3509,
+      "raw": "2026-12-04T14:31:54.2466145Z [14:31:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request vehicle_delivery_van screenshot"
+    },
+    {
+      "line": 3510,
+      "raw": "2026-12-04T14:31:54.2467110Z [14:31:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_delivery_van screenshot captured"
+    },
+    {
+      "line": 3512,
+      "raw": "2026-12-04T14:31:55.0517191Z [14:31:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the loaded original delivery_van renderer"
+    },
+    {
+      "line": 3513,
+      "raw": "2026-12-04T14:31:55.0545555Z [14:31:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before delivery_van storage"
+    },
+    {
+      "line": 3514,
+      "raw": "2026-12-04T14:31:55.0546437Z [14:31:54] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real delivery_van storage lectern"
+    },
+    {
+      "line": 3516,
+      "raw": "2026-12-04T14:31:55.1463290Z [14:31:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van storage physical lectern synchronized"
+    },
+    {
+      "line": 3517,
+      "raw": "2026-12-04T14:31:55.2463941Z [14:31:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van storage native counter approach settled"
+    },
+    {
+      "line": 3519,
+      "raw": "2026-12-04T14:31:55.3463629Z [14:31:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van storage actual client ray reaches its lectern"
+    },
+    {
+      "line": 3520,
+      "raw": "2026-12-04T14:31:55.3464749Z [14:31:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual delivery_van storage lectern"
+    },
+    {
+      "line": 3522,
+      "raw": "2026-12-04T14:31:55.3469502Z [14:31:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van storage authenticated menu opened"
+    },
+    {
+      "line": 3523,
+      "raw": "2026-12-04T14:31:55.5479844Z [14:31:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for delivery_van storage"
+    },
+    {
+      "line": 3524,
+      "raw": "2026-12-04T14:31:55.6469743Z [14:31:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: delivery_van storage requested section ready"
+    },
+    {
+      "line": 3525,
+      "raw": "2026-12-04T14:31:55.7489820Z [14:31:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: store delivery_van through the actual garage"
+    },
+    {
+      "line": 3527,
+      "raw": "2026-12-04T14:31:57.6509420Z [14:31:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact delivery_van storage and preserved native components"
+    },
+    {
+      "line": 3528,
+      "raw": "2026-12-04T14:31:57.7463714Z [14:31:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close delivery_van storage menu"
+    },
+    {
+      "line": 3532,
+      "raw": "2026-12-04T14:31:57.8465787Z [14:31:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before freight_truck purchase"
+    },
+    {
+      "line": 3533,
+      "raw": "2026-12-04T14:31:57.8467049Z [14:31:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real freight_truck purchase lectern"
+    },
+    {
+      "line": 3535,
+      "raw": "2026-12-04T14:31:57.9474182Z [14:31:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck purchase physical lectern synchronized"
+    },
+    {
+      "line": 3538,
+      "raw": "2026-12-04T14:31:58.0463659Z [14:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck purchase native counter approach settled"
+    },
+    {
+      "line": 3540,
+      "raw": "2026-12-04T14:31:58.1487489Z [14:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck purchase actual client ray reaches its lectern"
+    },
+    {
+      "line": 3541,
+      "raw": "2026-12-04T14:31:58.2463287Z [14:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual freight_truck purchase lectern"
+    },
+    {
+      "line": 3543,
+      "raw": "2026-12-04T14:31:58.2475779Z [14:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck purchase authenticated menu opened"
+    },
+    {
+      "line": 3544,
+      "raw": "2026-12-04T14:31:58.3521911Z [14:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for freight_truck purchase"
+    },
+    {
+      "line": 3545,
+      "raw": "2026-12-04T14:31:58.5470059Z [14:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck purchase requested section ready"
+    },
+    {
+      "line": 3546,
+      "raw": "2026-12-04T14:31:58.7463897Z [14:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record existing ownership before buying freight_truck"
+    },
+    {
+      "line": 3547,
+      "raw": "2026-12-04T14:31:59.0463923Z [14:31:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy the original freight_truck through the actual dealership"
+    },
+    {
+      "line": 3549,
+      "raw": "2026-12-04T14:32:00.0494592Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact freight_truck ownership and purchase price"
+    },
+    {
+      "line": 3550,
+      "raw": "2026-12-04T14:32:00.1463281Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before freight_truck collection"
+    },
+    {
+      "line": 3554,
+      "raw": "2026-12-04T14:32:00.3466147Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real freight_truck collection lectern"
+    },
+    {
+      "line": 3556,
+      "raw": "2026-12-04T14:32:00.3468696Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck collection physical lectern synchronized"
+    },
+    {
+      "line": 3559,
+      "raw": "2026-12-04T14:32:00.4499905Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck collection native counter approach settled"
+    },
+    {
+      "line": 3561,
+      "raw": "2026-12-04T14:32:00.5529868Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck collection actual client ray reaches its lectern"
+    },
+    {
+      "line": 3562,
+      "raw": "2026-12-04T14:32:00.6491878Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual freight_truck collection lectern"
+    },
+    {
+      "line": 3564,
+      "raw": "2026-12-04T14:32:00.6531447Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck collection authenticated menu opened"
+    },
+    {
+      "line": 3566,
+      "raw": "2026-12-04T14:32:00.7569694Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for freight_truck collection"
+    },
+    {
+      "line": 3567,
+      "raw": "2026-12-04T14:32:00.9509746Z [14:32:00] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck collection requested section ready"
+    },
+    {
+      "line": 3568,
+      "raw": "2026-12-04T14:32:01.0463467Z [14:32:01] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: collect the exact owned freight_truck"
+    },
+    {
+      "line": 3570,
+      "raw": "2026-12-04T14:32:03.5465383Z [14:32:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the actual collected freight_truck native frame and seats"
+    },
+    {
+      "line": 3571,
+      "raw": "2026-12-04T14:32:03.7490318Z [14:32:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the freight_truck garage menu"
+    },
+    {
+      "line": 3575,
+      "raw": "2026-12-04T14:32:03.8528125Z [14:32:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position the observer outside the actual freight_truck vehicle"
+    },
+    {
+      "line": 3576,
+      "raw": "2026-12-04T14:32:03.8529419Z [14:32:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show the actual original freight_truck body"
+    },
+    {
+      "line": 3577,
+      "raw": "2026-12-04T14:32:03.9506160Z [14:32:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck original native client model synchronized"
+    },
+    {
+      "line": 3578,
+      "raw": "2026-12-04T14:32:03.9543593Z [14:32:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck actual model renders"
+    },
+    {
+      "line": 3579,
+      "raw": "2026-12-04T14:32:05.5490041Z [14:32:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request vehicle_freight_truck screenshot"
+    },
+    {
+      "line": 3580,
+      "raw": "2026-12-04T14:32:05.5509551Z [14:32:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_freight_truck screenshot captured"
+    },
+    {
+      "line": 3582,
+      "raw": "2026-12-04T14:32:06.4465931Z [14:32:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the loaded original freight_truck renderer"
+    },
+    {
+      "line": 3583,
+      "raw": "2026-12-04T14:32:06.4467195Z [14:32:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before freight_truck storage"
+    },
+    {
+      "line": 3584,
+      "raw": "2026-12-04T14:32:06.4468796Z [14:32:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real freight_truck storage lectern"
+    },
+    {
+      "line": 3586,
+      "raw": "2026-12-04T14:32:06.5519782Z [14:32:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck storage physical lectern synchronized"
+    },
+    {
+      "line": 3587,
+      "raw": "2026-12-04T14:32:06.5579467Z [14:32:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck storage native counter approach settled"
+    },
+    {
+      "line": 3589,
+      "raw": "2026-12-04T14:32:06.7490627Z [14:32:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck storage actual client ray reaches its lectern"
+    },
+    {
+      "line": 3590,
+      "raw": "2026-12-04T14:32:06.7495971Z [14:32:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual freight_truck storage lectern"
+    },
+    {
+      "line": 3592,
+      "raw": "2026-12-04T14:32:06.7503386Z [14:32:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck storage authenticated menu opened"
+    },
+    {
+      "line": 3593,
+      "raw": "2026-12-04T14:32:06.9469495Z [14:32:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for freight_truck storage"
+    },
+    {
+      "line": 3594,
+      "raw": "2026-12-04T14:32:07.0466825Z [14:32:07] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: freight_truck storage requested section ready"
+    },
+    {
+      "line": 3595,
+      "raw": "2026-12-04T14:32:07.2465930Z [14:32:07] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: store freight_truck through the actual garage"
+    },
+    {
+      "line": 3597,
+      "raw": "2026-12-04T14:32:09.4465328Z [14:32:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact freight_truck storage and preserved native components"
+    },
+    {
+      "line": 3598,
+      "raw": "2026-12-04T14:32:09.6463692Z [14:32:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close freight_truck storage menu"
+    },
+    {
+      "line": 3602,
+      "raw": "2026-12-04T14:32:09.7517906Z [14:32:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before city_bus purchase"
+    },
+    {
+      "line": 3603,
+      "raw": "2026-12-04T14:32:09.7519272Z [14:32:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real city_bus purchase lectern"
+    },
+    {
+      "line": 3605,
+      "raw": "2026-12-04T14:32:09.7522517Z [14:32:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus purchase physical lectern synchronized"
+    },
+    {
+      "line": 3608,
+      "raw": "2026-12-04T14:32:09.9465107Z [14:32:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus purchase native counter approach settled"
+    },
+    {
+      "line": 3610,
+      "raw": "2026-12-04T14:32:09.9481264Z [14:32:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus purchase actual client ray reaches its lectern"
+    },
+    {
+      "line": 3611,
+      "raw": "2026-12-04T14:32:10.0463794Z [14:32:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual city_bus purchase lectern"
+    },
+    {
+      "line": 3613,
+      "raw": "2026-12-04T14:32:10.0509396Z [14:32:10] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus purchase authenticated menu opened"
+    },
+    {
+      "line": 3614,
+      "raw": "2026-12-04T14:32:10.1470177Z [14:32:10] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for city_bus purchase"
+    },
+    {
+      "line": 3615,
+      "raw": "2026-12-04T14:32:10.2463602Z [14:32:10] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus purchase requested section ready"
+    },
+    {
+      "line": 3616,
+      "raw": "2026-12-04T14:32:10.3499787Z [14:32:10] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record existing ownership before buying city_bus"
+    },
+    {
+      "line": 3617,
+      "raw": "2026-12-04T14:32:10.4469698Z [14:32:10] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy the original city_bus through the actual dealership"
+    },
+    {
+      "line": 3619,
+      "raw": "2026-12-04T14:32:11.2489604Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact city_bus ownership and purchase price"
+    },
+    {
+      "line": 3620,
+      "raw": "2026-12-04T14:32:11.4463208Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before city_bus collection"
+    },
+    {
+      "line": 3624,
+      "raw": "2026-12-04T14:32:11.5470854Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real city_bus collection lectern"
+    },
+    {
+      "line": 3626,
+      "raw": "2026-12-04T14:32:11.5473745Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus collection physical lectern synchronized"
+    },
+    {
+      "line": 3629,
+      "raw": "2026-12-04T14:32:11.6463500Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus collection native counter approach settled"
+    },
+    {
+      "line": 3631,
+      "raw": "2026-12-04T14:32:11.7463577Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus collection actual client ray reaches its lectern"
+    },
+    {
+      "line": 3632,
+      "raw": "2026-12-04T14:32:11.7464242Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual city_bus collection lectern"
+    },
+    {
+      "line": 3634,
+      "raw": "2026-12-04T14:32:11.8467675Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus collection authenticated menu opened"
+    },
+    {
+      "line": 3635,
+      "raw": "2026-12-04T14:32:11.8469050Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for city_bus collection"
+    },
+    {
+      "line": 3636,
+      "raw": "2026-12-04T14:32:11.9464148Z [14:32:11] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus collection requested section ready"
+    },
+    {
+      "line": 3637,
+      "raw": "2026-12-04T14:32:12.0466003Z [14:32:12] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: collect the exact owned city_bus"
+    },
+    {
+      "line": 3639,
+      "raw": "2026-12-04T14:32:14.5499319Z [14:32:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the actual collected city_bus native frame and seats"
+    },
+    {
+      "line": 3640,
+      "raw": "2026-12-04T14:32:14.6484012Z [14:32:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the city_bus garage menu"
+    },
+    {
+      "line": 3644,
+      "raw": "2026-12-04T14:32:14.7465345Z [14:32:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position the observer outside the actual city_bus vehicle"
+    },
+    {
+      "line": 3645,
+      "raw": "2026-12-04T14:32:14.7466313Z [14:32:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show the actual original city_bus body"
+    },
+    {
+      "line": 3646,
+      "raw": "2026-12-04T14:32:14.8463974Z [14:32:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus original native client model synchronized"
+    },
+    {
+      "line": 3647,
+      "raw": "2026-12-04T14:32:14.8464689Z [14:32:14] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus actual model renders"
+    },
+    {
+      "line": 3648,
+      "raw": "2026-12-04T14:32:16.4509696Z [14:32:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request vehicle_city_bus screenshot"
+    },
+    {
+      "line": 3649,
+      "raw": "2026-12-04T14:32:16.4530800Z [14:32:16] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_city_bus screenshot captured"
+    },
+    {
+      "line": 3651,
+      "raw": "2026-12-04T14:32:17.2463739Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the loaded original city_bus renderer"
+    },
+    {
+      "line": 3652,
+      "raw": "2026-12-04T14:32:17.2464594Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before city_bus storage"
+    },
+    {
+      "line": 3653,
+      "raw": "2026-12-04T14:32:17.2465281Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real city_bus storage lectern"
+    },
+    {
+      "line": 3655,
+      "raw": "2026-12-04T14:32:17.3465075Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus storage physical lectern synchronized"
+    },
+    {
+      "line": 3656,
+      "raw": "2026-12-04T14:32:17.4463626Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus storage native counter approach settled"
+    },
+    {
+      "line": 3658,
+      "raw": "2026-12-04T14:32:17.5464810Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus storage actual client ray reaches its lectern"
+    },
+    {
+      "line": 3659,
+      "raw": "2026-12-04T14:32:17.5465880Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual city_bus storage lectern"
+    },
+    {
+      "line": 3661,
+      "raw": "2026-12-04T14:32:17.6494492Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus storage authenticated menu opened"
+    },
+    {
+      "line": 3662,
+      "raw": "2026-12-04T14:32:17.6495157Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for city_bus storage"
+    },
+    {
+      "line": 3663,
+      "raw": "2026-12-04T14:32:17.7470007Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: city_bus storage requested section ready"
+    },
+    {
+      "line": 3664,
+      "raw": "2026-12-04T14:32:17.8463446Z [14:32:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: store city_bus through the actual garage"
+    },
+    {
+      "line": 3666,
+      "raw": "2026-12-04T14:32:20.5519213Z [14:32:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact city_bus storage and preserved native components"
+    },
+    {
+      "line": 3667,
+      "raw": "2026-12-04T14:32:20.6479788Z [14:32:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close city_bus storage menu"
+    },
+    {
+      "line": 3671,
+      "raw": "2026-12-04T14:32:20.7476743Z [14:32:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before ambulance purchase"
+    },
+    {
+      "line": 3672,
+      "raw": "2026-12-04T14:32:20.7477931Z [14:32:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real ambulance purchase lectern"
+    },
+    {
+      "line": 3674,
+      "raw": "2026-12-04T14:32:20.8463599Z [14:32:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance purchase physical lectern synchronized"
+    },
+    {
+      "line": 3677,
+      "raw": "2026-12-04T14:32:20.9463559Z [14:32:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance purchase native counter approach settled"
+    },
+    {
+      "line": 3679,
+      "raw": "2026-12-04T14:32:21.0463434Z [14:32:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance purchase actual client ray reaches its lectern"
+    },
+    {
+      "line": 3680,
+      "raw": "2026-12-04T14:32:21.0464114Z [14:32:20] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual ambulance purchase lectern"
+    },
+    {
+      "line": 3682,
+      "raw": "2026-12-04T14:32:21.1523614Z [14:32:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance purchase authenticated menu opened"
+    },
+    {
+      "line": 3683,
+      "raw": "2026-12-04T14:32:21.1549152Z [14:32:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for ambulance purchase"
+    },
+    {
+      "line": 3684,
+      "raw": "2026-12-04T14:32:21.2480065Z [14:32:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance purchase requested section ready"
+    },
+    {
+      "line": 3685,
+      "raw": "2026-12-04T14:32:21.3470335Z [14:32:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record existing ownership before buying ambulance"
+    },
+    {
+      "line": 3686,
+      "raw": "2026-12-04T14:32:21.4479834Z [14:32:21] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy the original ambulance through the actual dealership"
+    },
+    {
+      "line": 3688,
+      "raw": "2026-12-04T14:32:22.6489200Z [14:32:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact ambulance ownership and purchase price"
+    },
+    {
+      "line": 3689,
+      "raw": "2026-12-04T14:32:22.7469903Z [14:32:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before ambulance collection"
+    },
+    {
+      "line": 3693,
+      "raw": "2026-12-04T14:32:22.8544224Z [14:32:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real ambulance collection lectern"
+    },
+    {
+      "line": 3695,
+      "raw": "2026-12-04T14:32:22.9490220Z [14:32:22] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance collection physical lectern synchronized"
+    },
+    {
+      "line": 3699,
+      "raw": "2026-12-04T14:32:23.0491747Z [14:32:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance collection native counter approach settled"
+    },
+    {
+      "line": 3701,
+      "raw": "2026-12-04T14:32:23.1479116Z [14:32:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance collection actual client ray reaches its lectern"
+    },
+    {
+      "line": 3702,
+      "raw": "2026-12-04T14:32:23.1482029Z [14:32:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual ambulance collection lectern"
+    },
+    {
+      "line": 3704,
+      "raw": "2026-12-04T14:32:23.2517123Z [14:32:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance collection authenticated menu opened"
+    },
+    {
+      "line": 3705,
+      "raw": "2026-12-04T14:32:23.3463669Z [14:32:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for ambulance collection"
+    },
+    {
+      "line": 3706,
+      "raw": "2026-12-04T14:32:23.4489659Z [14:32:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance collection requested section ready"
+    },
+    {
+      "line": 3707,
+      "raw": "2026-12-04T14:32:23.5489661Z [14:32:23] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: collect the exact owned ambulance"
+    },
+    {
+      "line": 3709,
+      "raw": "2026-12-04T14:32:26.4519134Z [14:32:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify the actual collected ambulance native frame and seats"
+    },
+    {
+      "line": 3710,
+      "raw": "2026-12-04T14:32:26.5482273Z [14:32:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the ambulance garage menu"
+    },
+    {
+      "line": 3714,
+      "raw": "2026-12-04T14:32:26.6465295Z [14:32:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: position the observer outside the actual ambulance vehicle"
+    },
+    {
+      "line": 3715,
+      "raw": "2026-12-04T14:32:26.6465921Z [14:32:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show the actual original ambulance body"
+    },
+    {
+      "line": 3716,
+      "raw": "2026-12-04T14:32:26.7490647Z [14:32:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance original native client model synchronized"
+    },
+    {
+      "line": 3717,
+      "raw": "2026-12-04T14:32:26.7491478Z [14:32:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance actual model renders"
+    },
+    {
+      "line": 3718,
+      "raw": "2026-12-04T14:32:28.3463534Z [14:32:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request vehicle_ambulance screenshot"
+    },
+    {
+      "line": 3719,
+      "raw": "2026-12-04T14:32:28.3464743Z [14:32:28] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: vehicle_ambulance screenshot captured"
+    },
+    {
+      "line": 3721,
+      "raw": "2026-12-04T14:32:29.1463431Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record the loaded original ambulance renderer"
+    },
+    {
+      "line": 3722,
+      "raw": "2026-12-04T14:32:29.1464121Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before ambulance storage"
+    },
+    {
+      "line": 3723,
+      "raw": "2026-12-04T14:32:29.1464760Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real ambulance storage lectern"
+    },
+    {
+      "line": 3725,
+      "raw": "2026-12-04T14:32:29.2509911Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance storage physical lectern synchronized"
+    },
+    {
+      "line": 3726,
+      "raw": "2026-12-04T14:32:29.2539657Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance storage native counter approach settled"
+    },
+    {
+      "line": 3728,
+      "raw": "2026-12-04T14:32:29.3489671Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance storage actual client ray reaches its lectern"
+    },
+    {
+      "line": 3729,
+      "raw": "2026-12-04T14:32:29.4463863Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual ambulance storage lectern"
+    },
+    {
+      "line": 3731,
+      "raw": "2026-12-04T14:32:29.5509195Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance storage authenticated menu opened"
+    },
+    {
+      "line": 3732,
+      "raw": "2026-12-04T14:32:29.5510201Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native GARAGE section for ambulance storage"
+    },
+    {
+      "line": 3733,
+      "raw": "2026-12-04T14:32:29.6463689Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: ambulance storage requested section ready"
+    },
+    {
+      "line": 3734,
+      "raw": "2026-12-04T14:32:29.7469718Z [14:32:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: store ambulance through the actual garage"
+    },
+    {
+      "line": 3736,
+      "raw": "2026-12-04T14:32:32.7488239Z [14:32:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify exact ambulance storage and preserved native components"
+    },
+    {
+      "line": 3737,
+      "raw": "2026-12-04T14:32:32.8464268Z [14:32:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close ambulance storage menu"
+    },
+    {
+      "line": 3741,
+      "raw": "2026-12-04T14:32:32.9464513Z [14:32:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: checkpoint all six original registered vehicles"
+    },
+    {
+      "line": 3742,
+      "raw": "2026-12-04T14:32:32.9465191Z [14:32:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: require complete generated native rail connections"
+    },
+    {
+      "line": 3743,
+      "raw": "2026-12-04T14:32:33.1500657Z [14:32:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: automatic native rail registration and depot paths ready"
+    },
+    {
+      "line": 3744,
+      "raw": "2026-12-04T14:32:33.1501730Z [14:32:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record actual native rail operations"
+    },
+    {
+      "line": 3745,
+      "raw": "2026-12-04T14:32:33.2485128Z [14:32:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated international_train stops"
+    },
+    {
+      "line": 3746,
+      "raw": "2026-12-04T14:32:33.4479870Z [14:32:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only international_train endpoint footprints"
+    },
+    {
+      "line": 3759,
+      "raw": "2026-12-04T14:32:34.6472543Z [14:32:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed international_train endpoints"
+    },
+    {
+      "line": 3760,
+      "raw": "2026-12-04T14:32:34.7510917Z [14:32:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before international_train tickets"
+    },
+    {
+      "line": 3761,
+      "raw": "2026-12-04T14:32:34.8464140Z [14:32:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real international_train tickets lectern"
+    },
+    {
+      "line": 3763,
+      "raw": "2026-12-04T14:32:34.9504137Z [14:32:34] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets physical lectern synchronized"
+    },
+    {
+      "line": 3767,
+      "raw": "2026-12-04T14:32:35.1463855Z [14:32:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets native counter approach settled"
+    },
+    {
+      "line": 3769,
+      "raw": "2026-12-04T14:32:35.2501385Z [14:32:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets actual client ray reaches its lectern"
+    },
+    {
+      "line": 3770,
+      "raw": "2026-12-04T14:32:35.2502875Z [14:32:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual international_train tickets lectern"
+    },
+    {
+      "line": 3772,
+      "raw": "2026-12-04T14:32:35.2508199Z [14:32:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets authenticated menu opened"
+    },
+    {
+      "line": 3773,
+      "raw": "2026-12-04T14:32:35.4470289Z [14:32:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for international_train tickets"
+    },
+    {
+      "line": 3774,
+      "raw": "2026-12-04T14:32:35.5470317Z [14:32:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train tickets requested section ready"
+    },
+    {
+      "line": 3775,
+      "raw": "2026-12-04T14:32:35.6464296Z [14:32:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: filter actual international_train departures"
+    },
+    {
+      "line": 3777,
+      "raw": "2026-12-04T14:32:35.9527149Z [14:32:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record international_train native wallet and existing tickets"
+    },
+    {
+      "line": 3778,
+      "raw": "2026-12-04T14:32:36.1466893Z [14:32:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy actual international_train ticket"
+    },
+    {
+      "line": 3780,
+      "raw": "2026-12-04T14:32:36.8489031Z [14:32:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify one paid international_train ticket"
+    },
+    {
+      "line": 3782,
+      "raw": "2026-12-04T14:32:36.9505832Z [14:32:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request international_train_ticket screenshot"
+    },
+    {
+      "line": 3783,
+      "raw": "2026-12-04T14:32:37.1539960Z [14:32:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_ticket screenshot captured"
+    },
+    {
+      "line": 3785,
+      "raw": "2026-12-04T14:32:37.9489624Z [14:32:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close international_train ticket menu"
+    },
+    {
+      "line": 3789,
+      "raw": "2026-12-04T14:32:38.2639289Z [14:32:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the generated international_train origin platform"
+    },
+    {
+      "line": 3790,
+      "raw": "2026-12-04T14:32:38.3507957Z [14:32:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train actual platform synchronized"
+    },
+    {
+      "line": 3791,
+      "raw": "2026-12-04T14:32:38.3519713Z [14:32:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the paid international_train leg 1 departure"
+    },
+    {
+      "line": 3792,
+      "raw": "2026-12-04T14:32:38.4469702Z [14:32:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for international_train leg 1"
+    },
+    {
+      "line": 4369,
+      "raw": "2026-12-04T14:33:29.4551157Z [14:33:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for international_train leg 1"
+    },
+    {
+      "line": 4370,
+      "raw": "2026-12-04T14:33:29.5469829Z [14:33:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show actual native passenger view for international_train leg 1"
+    },
+    {
+      "line": 4371,
+      "raw": "2026-12-04T14:33:29.6479484Z [14:33:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request international_train_leg1_boarded screenshot"
+    },
+    {
+      "line": 4372,
+      "raw": "2026-12-04T14:33:29.6480816Z [14:33:29] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_boarded screenshot captured"
+    },
+    {
+      "line": 4374,
+      "raw": "2026-12-04T14:33:30.7466427Z [14:33:30] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe continuous native movement for international_train leg 1"
+    },
+    {
+      "line": 4376,
+      "raw": "2026-12-04T14:33:37.2479191Z [14:33:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request international_train_leg1_moving screenshot"
+    },
+    {
+      "line": 4377,
+      "raw": "2026-12-04T14:33:37.2491969Z [14:33:37] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_moving screenshot captured"
+    },
+    {
+      "line": 4543,
+      "raw": "2026-12-04T14:33:38.3508477Z [14:33:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 256m"
+    },
+    {
+      "line": 4546,
+      "raw": "2026-12-04T14:33:47.9463724Z [14:33:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 512m"
+    },
+    {
+      "line": 4549,
+      "raw": "2026-12-04T14:33:57.0463731Z [14:33:57] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 768m"
+    },
+    {
+      "line": 4551,
+      "raw": "2026-12-04T14:34:06.5480009Z [14:34:06] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 1024m"
+    },
+    {
+      "line": 4553,
+      "raw": "2026-12-04T14:34:15.6463446Z [14:34:15] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 1280m"
+    },
+    {
+      "line": 4555,
+      "raw": "2026-12-04T14:34:24.8463755Z [14:34:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 1536m"
+    },
+    {
+      "line": 4558,
+      "raw": "2026-12-04T14:34:35.1463477Z [14:34:35] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 1792m"
+    },
+    {
+      "line": 4560,
+      "raw": "2026-12-04T14:34:39.6506350Z [14:34:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 2048m"
+    },
+    {
+      "line": 4561,
+      "raw": "2026-12-04T14:34:39.7463553Z [14:34:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 2304m"
+    },
+    {
+      "line": 4562,
+      "raw": "2026-12-04T14:34:39.8481626Z [14:34:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 2560m"
+    },
+    {
+      "line": 4563,
+      "raw": "2026-12-04T14:34:39.9469481Z [14:34:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 2816m"
+    },
+    {
+      "line": 4564,
+      "raw": "2026-12-04T14:34:40.0463536Z [14:34:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 3072m"
+    },
+    {
+      "line": 4565,
+      "raw": "2026-12-04T14:34:40.1462992Z [14:34:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 3328m"
+    },
+    {
+      "line": 4566,
+      "raw": "2026-12-04T14:34:40.2463561Z [14:34:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 3584m"
+    },
+    {
+      "line": 4567,
+      "raw": "2026-12-04T14:34:40.3463920Z [14:34:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 3840m"
+    },
+    {
+      "line": 4568,
+      "raw": "2026-12-04T14:34:40.4463052Z [14:34:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 4096m"
+    },
+    {
+      "line": 4569,
+      "raw": "2026-12-04T14:34:40.5463370Z [14:34:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 4352m"
+    },
+    {
+      "line": 4570,
+      "raw": "2026-12-04T14:34:40.6463999Z [14:34:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 4608m"
+    },
+    {
+      "line": 4571,
+      "raw": "2026-12-04T14:34:40.7485947Z [14:34:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 4864m"
+    },
+    {
+      "line": 4572,
+      "raw": "2026-12-04T14:34:40.8498995Z [14:34:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 5120m"
+    },
+    {
+      "line": 4573,
+      "raw": "2026-12-04T14:34:40.9472794Z [14:34:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 5376m"
+    },
+    {
+      "line": 4574,
+      "raw": "2026-12-04T14:34:41.0463403Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 5632m"
+    },
+    {
+      "line": 4575,
+      "raw": "2026-12-04T14:34:41.1474323Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 5888m"
+    },
+    {
+      "line": 4576,
+      "raw": "2026-12-04T14:34:41.2478013Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 6144m"
+    },
+    {
+      "line": 4577,
+      "raw": "2026-12-04T14:34:41.3470313Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 6400m"
+    },
+    {
+      "line": 4578,
+      "raw": "2026-12-04T14:34:41.4464182Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 6656m"
+    },
+    {
+      "line": 4579,
+      "raw": "2026-12-04T14:34:41.5464247Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 6912m"
+    },
+    {
+      "line": 4580,
+      "raw": "2026-12-04T14:34:41.6469599Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7168m"
+    },
+    {
+      "line": 4581,
+      "raw": "2026-12-04T14:34:41.7463395Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7424m"
+    },
+    {
+      "line": 4582,
+      "raw": "2026-12-04T14:34:41.8469801Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7680m"
+    },
+    {
+      "line": 4583,
+      "raw": "2026-12-04T14:34:41.9462942Z [14:34:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 7936m"
+    },
+    {
+      "line": 4584,
+      "raw": "2026-12-04T14:34:42.0469577Z [14:34:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native movement checkpoint 8192m"
+    },
+    {
+      "line": 4585,
+      "raw": "2026-12-04T14:34:42.1469976Z [14:34:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native doors and destination alighting for international_train leg 1"
+    },
+    {
+      "line": 4586,
+      "raw": "2026-12-04T14:34:42.2463407Z [14:34:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train leg 1 native client disembarked"
+    },
+    {
+      "line": 4587,
+      "raw": "2026-12-04T14:34:42.3468231Z [14:34:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual transfer platform for international_train leg 1"
+    },
+    {
+      "line": 4589,
+      "raw": "2026-12-04T14:34:42.4480840Z [14:34:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request international_train_leg1_arrival screenshot"
+    },
+    {
+      "line": 4590,
+      "raw": "2026-12-04T14:34:42.4481555Z [14:34:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_arrival screenshot captured"
+    },
+    {
+      "line": 4592,
+      "raw": "2026-12-04T14:34:43.5463653Z [14:34:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed international_train itinerary"
+    },
+    {
+      "line": 4593,
+      "raw": "2026-12-04T14:34:43.5465017Z [14:34:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore normal camera after international_train"
+    },
+    {
+      "line": 4594,
+      "raw": "2026-12-04T14:34:43.6490059Z [14:34:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated return_train stops"
+    },
+    {
+      "line": 4595,
+      "raw": "2026-12-04T14:34:43.7479551Z [14:34:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only return_train endpoint footprints"
+    },
+    {
+      "line": 4608,
+      "raw": "2026-12-04T14:34:44.5489488Z [14:34:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed return_train endpoints"
+    },
+    {
+      "line": 4609,
+      "raw": "2026-12-04T14:34:44.5490577Z [14:34:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before return_train tickets"
+    },
+    {
+      "line": 4610,
+      "raw": "2026-12-04T14:34:44.6469986Z [14:34:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real return_train tickets lectern"
+    },
+    {
+      "line": 4612,
+      "raw": "2026-12-04T14:34:44.7464022Z [14:34:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets physical lectern synchronized"
+    },
+    {
+      "line": 4613,
+      "raw": "2026-12-04T14:34:44.8463166Z [14:34:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets native counter approach settled"
+    },
+    {
+      "line": 4615,
+      "raw": "2026-12-04T14:34:44.8466201Z [14:34:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets actual client ray reaches its lectern"
+    },
+    {
+      "line": 4616,
+      "raw": "2026-12-04T14:34:44.9472643Z [14:34:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual return_train tickets lectern"
+    },
+    {
+      "line": 4618,
+      "raw": "2026-12-04T14:34:44.9529512Z [14:34:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets authenticated menu opened"
+    },
+    {
+      "line": 4619,
+      "raw": "2026-12-04T14:34:45.1469045Z [14:34:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for return_train tickets"
+    },
+    {
+      "line": 4620,
+      "raw": "2026-12-04T14:34:45.2463949Z [14:34:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train tickets requested section ready"
+    },
+    {
+      "line": 4621,
+      "raw": "2026-12-04T14:34:45.3464105Z [14:34:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: filter actual return_train departures"
+    },
+    {
+      "line": 4623,
+      "raw": "2026-12-04T14:34:45.6489878Z [14:34:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record return_train native wallet and existing tickets"
+    },
+    {
+      "line": 4624,
+      "raw": "2026-12-04T14:34:45.7463525Z [14:34:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy actual return_train ticket"
+    },
+    {
+      "line": 4626,
+      "raw": "2026-12-04T14:34:46.3465210Z [14:34:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify one paid return_train ticket"
+    },
+    {
+      "line": 4628,
+      "raw": "2026-12-04T14:34:46.5509207Z [14:34:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_ticket screenshot"
+    },
+    {
+      "line": 4629,
+      "raw": "2026-12-04T14:34:46.6472915Z [14:34:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_ticket screenshot captured"
+    },
+    {
+      "line": 4631,
+      "raw": "2026-12-04T14:34:47.0464802Z [14:34:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close return_train ticket menu"
+    },
+    {
+      "line": 4635,
+      "raw": "2026-12-04T14:34:47.2493053Z [14:34:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the generated return_train origin platform"
+    },
+    {
+      "line": 4636,
+      "raw": "2026-12-04T14:34:47.2493663Z [14:34:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train actual platform synchronized"
+    },
+    {
+      "line": 4637,
+      "raw": "2026-12-04T14:34:47.2494295Z [14:34:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the paid return_train leg 1 departure"
+    },
+    {
+      "line": 4638,
+      "raw": "2026-12-04T14:34:47.3463292Z [14:34:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for return_train leg 1"
+    },
+    {
+      "line": 5738,
+      "raw": "2026-12-04T14:43:32.4482954Z [14:43:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for return_train leg 1"
+    },
+    {
+      "line": 5739,
+      "raw": "2026-12-04T14:43:32.5462826Z [14:43:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: show actual native passenger view for return_train leg 1"
+    },
+    {
+      "line": 5740,
+      "raw": "2026-12-04T14:43:32.6463097Z [14:43:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_leg1_boarded screenshot"
+    },
+    {
+      "line": 5741,
+      "raw": "2026-12-04T14:43:32.6463818Z [14:43:32] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_boarded screenshot captured"
+    },
+    {
+      "line": 5743,
+      "raw": "2026-12-04T14:43:33.6463030Z [14:43:33] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: observe continuous native movement for return_train leg 1"
+    },
+    {
+      "line": 5745,
+      "raw": "2026-12-04T14:43:39.0463163Z [14:43:38] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_leg1_moving screenshot"
+    },
+    {
+      "line": 5746,
+      "raw": "2026-12-04T14:43:39.0464116Z [14:43:39] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_moving screenshot captured"
+    },
+    {
+      "line": 5912,
+      "raw": "2026-12-04T14:43:40.0519409Z [14:43:40] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 256m"
+    },
+    {
+      "line": 5915,
+      "raw": "2026-12-04T14:43:49.7470306Z [14:43:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 512m"
+    },
+    {
+      "line": 5917,
+      "raw": "2026-12-04T14:43:58.9463884Z [14:43:58] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 768m"
+    },
+    {
+      "line": 5919,
+      "raw": "2026-12-04T14:44:08.0481295Z [14:44:08] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1024m"
+    },
+    {
+      "line": 5921,
+      "raw": "2026-12-04T14:44:17.3463497Z [14:44:17] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1280m"
+    },
+    {
+      "line": 5924,
+      "raw": "2026-12-04T14:44:26.6464998Z [14:44:26] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1536m"
+    },
+    {
+      "line": 5926,
+      "raw": "2026-12-04T14:44:36.6470087Z [14:44:36] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 1792m"
+    },
+    {
+      "line": 5928,
+      "raw": "2026-12-04T14:44:41.1554935Z [14:44:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 2048m"
+    },
+    {
+      "line": 5929,
+      "raw": "2026-12-04T14:44:41.2463789Z [14:44:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 2304m"
+    },
+    {
+      "line": 5930,
+      "raw": "2026-12-04T14:44:41.3491945Z [14:44:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 2560m"
+    },
+    {
+      "line": 5931,
+      "raw": "2026-12-04T14:44:41.4489927Z [14:44:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 2816m"
+    },
+    {
+      "line": 5932,
+      "raw": "2026-12-04T14:44:41.5463725Z [14:44:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 3072m"
+    },
+    {
+      "line": 5933,
+      "raw": "2026-12-04T14:44:41.6463658Z [14:44:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 3328m"
+    },
+    {
+      "line": 5934,
+      "raw": "2026-12-04T14:44:41.7479724Z [14:44:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 3584m"
+    },
+    {
+      "line": 5935,
+      "raw": "2026-12-04T14:44:41.8510919Z [14:44:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 3840m"
+    },
+    {
+      "line": 5936,
+      "raw": "2026-12-04T14:44:41.9462780Z [14:44:41] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 4096m"
+    },
+    {
+      "line": 5937,
+      "raw": "2026-12-04T14:44:42.0470304Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 4352m"
+    },
+    {
+      "line": 5938,
+      "raw": "2026-12-04T14:44:42.1479920Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 4608m"
+    },
+    {
+      "line": 5939,
+      "raw": "2026-12-04T14:44:42.2484455Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 4864m"
+    },
+    {
+      "line": 5940,
+      "raw": "2026-12-04T14:44:42.3499747Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 5120m"
+    },
+    {
+      "line": 5941,
+      "raw": "2026-12-04T14:44:42.4463189Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 5376m"
+    },
+    {
+      "line": 5942,
+      "raw": "2026-12-04T14:44:42.5463544Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 5632m"
+    },
+    {
+      "line": 5943,
+      "raw": "2026-12-04T14:44:42.6467856Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 5888m"
+    },
+    {
+      "line": 5944,
+      "raw": "2026-12-04T14:44:42.7463603Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 6144m"
+    },
+    {
+      "line": 5945,
+      "raw": "2026-12-04T14:44:42.8510336Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 6400m"
+    },
+    {
+      "line": 5946,
+      "raw": "2026-12-04T14:44:42.9464515Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 6656m"
+    },
+    {
+      "line": 5947,
+      "raw": "2026-12-04T14:44:43.0464311Z [14:44:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 6912m"
+    },
+    {
+      "line": 5948,
+      "raw": "2026-12-04T14:44:43.1463820Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 7168m"
+    },
+    {
+      "line": 5949,
+      "raw": "2026-12-04T14:44:43.2464227Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 7424m"
+    },
+    {
+      "line": 5950,
+      "raw": "2026-12-04T14:44:43.3463731Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 7680m"
+    },
+    {
+      "line": 5951,
+      "raw": "2026-12-04T14:44:43.4463758Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 7936m"
+    },
+    {
+      "line": 5952,
+      "raw": "2026-12-04T14:44:43.5481020Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native movement checkpoint 8192m"
+    },
+    {
+      "line": 5953,
+      "raw": "2026-12-04T14:44:43.6463671Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: native doors and destination alighting for return_train leg 1"
+    },
+    {
+      "line": 5954,
+      "raw": "2026-12-04T14:44:43.7463900Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train leg 1 native client disembarked"
+    },
+    {
+      "line": 5955,
+      "raw": "2026-12-04T14:44:43.8463515Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify actual transfer platform for return_train leg 1"
+    },
+    {
+      "line": 5957,
+      "raw": "2026-12-04T14:44:43.8467453Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request return_train_leg1_arrival screenshot"
+    },
+    {
+      "line": 5958,
+      "raw": "2026-12-04T14:44:43.9489458Z [14:44:43] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_arrival screenshot captured"
+    },
+    {
+      "line": 5960,
+      "raw": "2026-12-04T14:44:45.0509635Z [14:44:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed return_train itinerary"
+    },
+    {
+      "line": 5961,
+      "raw": "2026-12-04T14:44:45.1463974Z [14:44:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore normal camera after return_train"
+    },
+    {
+      "line": 5962,
+      "raw": "2026-12-04T14:44:45.1464665Z [14:44:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated metro_transfer stops"
+    },
+    {
+      "line": 5963,
+      "raw": "2026-12-04T14:44:45.2463418Z [14:44:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: explore only metro_transfer endpoint footprints"
+    },
+    {
+      "line": 5978,
+      "raw": "2026-12-04T14:44:46.1470682Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed metro_transfer endpoints"
+    },
+    {
+      "line": 5979,
+      "raw": "2026-12-04T14:44:46.2463666Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close the previous native menu before metro_transfer tickets"
+    },
+    {
+      "line": 5980,
+      "raw": "2026-12-04T14:44:46.3490984Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the real metro_transfer tickets lectern"
+    },
+    {
+      "line": 5982,
+      "raw": "2026-12-04T14:44:46.4477532Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets physical lectern synchronized"
+    },
+    {
+      "line": 5986,
+      "raw": "2026-12-04T14:44:46.5490640Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets native counter approach settled"
+    },
+    {
+      "line": 5988,
+      "raw": "2026-12-04T14:44:46.6468563Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets actual client ray reaches its lectern"
+    },
+    {
+      "line": 5989,
+      "raw": "2026-12-04T14:44:46.7465370Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: use the actual metro_transfer tickets lectern"
+    },
+    {
+      "line": 5991,
+      "raw": "2026-12-04T14:44:46.8466523Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets authenticated menu opened"
+    },
+    {
+      "line": 5992,
+      "raw": "2026-12-04T14:44:46.8505778Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: open the native TRAVEL section for metro_transfer tickets"
+    },
+    {
+      "line": 5993,
+      "raw": "2026-12-04T14:44:46.9486715Z [14:44:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer tickets requested section ready"
+    },
+    {
+      "line": 5994,
+      "raw": "2026-12-04T14:44:47.0464050Z [14:44:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: filter actual metro_transfer departures"
+    },
+    {
+      "line": 5996,
+      "raw": "2026-12-04T14:44:47.3485166Z [14:44:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: record metro_transfer native wallet and existing tickets"
+    },
+    {
+      "line": 5997,
+      "raw": "2026-12-04T14:44:47.5509825Z [14:44:47] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: buy actual metro_transfer ticket"
+    },
+    {
+      "line": 5999,
+      "raw": "2026-12-04T14:44:48.1466881Z [14:44:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify one paid metro_transfer ticket"
+    },
+    {
+      "line": 6001,
+      "raw": "2026-12-04T14:44:48.4502014Z [14:44:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_ticket screenshot"
+    },
+    {
+      "line": 6002,
+      "raw": "2026-12-04T14:44:48.5502281Z [14:44:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_ticket screenshot captured"
+    },
+    {
+      "line": 6004,
+      "raw": "2026-12-04T14:44:49.0528090Z [14:44:48] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: close metro_transfer ticket menu"
+    },
+    {
+      "line": 6008,
+      "raw": "2026-12-04T14:44:49.2465495Z [14:44:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the generated metro_transfer origin platform"
+    },
+    {
+      "line": 6009,
+      "raw": "2026-12-04T14:44:49.3481252Z [14:44:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer actual platform synchronized"
+    },
+    {
+      "line": 6010,
+      "raw": "2026-12-04T14:44:49.3482328Z [14:44:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the paid metro_transfer leg 1 departure"
+    },
+    {
+      "line": 6011,
+      "raw": "2026-12-04T14:44:49.4463502Z [14:44:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for metro_transfer leg 1"
+    },
+    {
+      "line": 10656,
+      "raw": "2026-12-04T15:21:43.4463623Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke native-schedule deadline; step=walk through the actual native open doors for metro_transfer leg 1; diagnostic=diagnostic-watchdog-modern-smoke.txt"
+    },
+    {
+      "line": 10660,
+      "raw": "2026-12-04T15:21:44.0467285Z FAILURE: Build failed with an exception."
+    },
+    {
+      "line": 10681,
+      "raw": "2026-12-04T15:21:44.0476886Z BUILD FAILED in 1h 7m 23s"
+    },
+    {
+      "line": 10682,
+      "raw": "2026-12-04T15:21:44.2748959Z ##[error]Process completed with exit code 1."
+    }
+  ]
+}

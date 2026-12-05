@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "independent_final_fresh_rail_opening_source_peer",
+  "status": "STATIC_SOURCE_REVIEW_CLEAR_NATIVE_QUALIFICATION_PENDING",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base": {
+    "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+    "bytes": 116878,
+    "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f"
+  },
+  "final": {
+    "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+    "bytes": 124586,
+    "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b"
+  },
+  "full_patch": {
+    "git_blob": "ae13b5cc8bd0ff5c2bf9c9f0c5fc328d0fe85e2a",
+    "bytes": 13733,
+    "sha256": "f0e0fd1cdea4170719e0d084ab9796f804e7089431978af270d48dec92ff6ab0"
+  },
+  "hold_refinement_record": {
+    "git_blob": "615dd1966df463503c0d30c2640b38c0207afb7d",
+    "bytes": 2013,
+    "sha256": "fb555635b6b2291b6ff6988d9841487502e48a4fc09cf375762e93f3b4ea8e89"
+  },
+  "independent_byte_and_actual_record_proof": {
+    "git_blob": "497f2f1a35efdbc7389541a360d8829a3147dbb5",
+    "bytes": 7919,
+    "sha256": "839ade2bb4976a3cbbd139b5e739c8f5ec4efb402561c4d09f35b756d857e2a0"
+  },
+  "author_initial_review": {
+    "git_blob": "e271677cefaa740632c62717b487c238e13d0a36",
+    "bytes": 2689,
+    "sha256": "8008b0d627cdd0fe9de51dc63aedaaf81677a14003bfe5365636a5222059c77d"
+  },
+  "related_native_semantics_peer": "625ec4c567441ba64cba7fd4c4d6394c41002264",
+  "source_scope": [
+    "Exactly one clientTest Java source changes relative to69ee. The nine strict unified hunks independently reproduce final11acf forward and all69ee bytes in reverse.",
+    "Only the two NEW held-input sites are reversed for11acf→c718. Their exact contextual reversal hashes to c718; the final source is104bytes larger. The already-existing identical no-door input statement is preserved.",
+    "Imports/constants, paid ticket/one-time origin setup, every original leg acceptance, itinerary selection/endpoint custody, original native-riding authority branch, entire no-eligible-door block, nativeWait, original rider-input/floor union, and the complete original support/AIR/wait/acceptance tail are byte-identical.",
+    "Removing exactly the one added closure-observation call reproduces the whole original selector. The native open/stopped/origin/destination/route, native doorway geometry/platform,64m/2m candidate criteria and nearest selection remain exact.",
+    "Original no-door height failure, pathfinder/support/segment guards, fresh native server acknowledgement, original clock/bounds and all original acceptance messages remain unchanged."
+  ],
+  "reviewed_control_flow": [
+    "Only a returned path containing a >0.02height change arms the new per-leg flag. It intentionally survives ordinary replanning so a later flat one-node plan cannot erase the earlier crossing; it resets after the fresh held-door selection.",
+    "A leg that has never produced a height-changing path retains the original supported/native-pad return. Actual preserved first TRAIN paths are flatY85; actual Metro first path containsY85 andY84. This is a source-to-record applicability check, not a simulated outcome.",
+    "Preparation is reached only under the original supported/native-pad predicate, with the full current body fitting one held actual collision top, actual onGround, original goal horizontal error<0.1 and Yerror<0.02.",
+    "Both new hold sites directly request forward=false,jump=false,crouch=true. They do not call stopWalking and do not transiently release crouch. held additionally checks actual shift/crouch and the requested key states; it does not claim zero residual velocity or instantaneous actual input-component update.",
+    "Each later hold rechecks the same LocalPlayer reference, original goal and exact support block/AABB against current body before admitting fresh entry. Invalid support or actor drops preparation. The new cleanup only drops prepared references, while every original cleanup operation remains intact; all Ride objects and empty leg lists are initialized.",
+    "Closure is recorded only for the exact retained signed native vehicle ID, after actual held crouch, from current getDoorMultiplier()<=0 when the original selector's open predicate is false. Mere absence or a moving-positive-door vehicle does not establish closure.",
+    "Subsequent entry requires the original newly computed eligible selection and exact same vehicle/car/model/native-box/world-target. It cannot accept another selected door, an unobserved closure, or a fabricated platform. The existing guide/release/input and native authority still execute.",
+    "The new receipts retain last8phase rows with total/omission counts, preparation sequence and precise held support/body/native identity; only first8rows log. They are not conditional on the passive protocol property, so final ordinary workflows retain these controller facts."
+  ],
+  "actual_evidence": {
+    "source": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "report": {
+      "git_blob": "4c9239e6e81711e31002952c567da549c1bcbe37",
+      "bytes": 992870,
+      "sha256": "23fd42b03602ed03388da7c1d94df1a6157f3cb7787a3309056ad466d7b7e47c"
+    },
+    "interpretation": "The original actual Metro guard returned false after door_multiplier=-1. This correction changes the fixture's approach/entry scheduling; it neither changes that native guard nor retroactively qualifies the failed original.",
+    "initial_side_review": "623b155c9182017acb9b9e8cd9f7908a1b3f2f80"
+  },
+  "validation_limits": [
+    "Pure V8 exact source hashes, strict patch application/reversal, protected-byte comparisons and reads of actual original path records only.",
+    "No JVM, compilation, Java execution, JS behavior-model simulation, new native/log/ZIP request, source/ref mutation or source acceptance.",
+    "The actual complete21-leaf qualification remains the behavior gate. The next native window may consume the unchanged global/time budget; no pass, usable-opening guarantee or timing waiver is granted.",
+    "Existing closure/height failures during an incomplete crossing remain failures. This patch does not alter initial platform side, production geometry, native doors/packets/clock/authority or target floor bounds."
+  ]
+}

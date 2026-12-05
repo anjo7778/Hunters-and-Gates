@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "kind": "root_original_release_core_readback_review",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "original_run": 47242255457,
+  "original_job": 144786831593,
+  "original_outcome": "failure",
+  "inspection_commit": "e98d8edb45e49e169d23c7ca9088a39b561276e8",
+  "inspection_run": 47266976027,
+  "inspection_job": 144819911235,
+  "report": {
+    "bytes": 251334,
+    "sha256": "512edbf3f7fd256ac8c141adea24ba47724515b1b6fc03bf99b4cc1324455e38",
+    "git_blob": "2b1dbce05c2e72abdda714f3c37b87410c12c5e6"
+  },
+  "original_zip": [
+    {
+      "kind": "core",
+      "artifact_id": 15807868993,
+      "bytes": 2467465,
+      "sha256": "94344f7488c7fe310fbb53e996f3294336ced822948c956cd2ee06feac1d632c",
+      "git_blob": "4496a4b2f13e2b689bac6c44a153231f019b8753"
+    }
+  ],
+  "complete_inspector_log": {
+    "bytes": 3799837,
+    "sha256": "4892c74e3603ef42807e710382b2a8e90575a407a1e0407a76f7cd15e50f4f46",
+    "git_blob": "60b10c2c56f9ea168a45a85a9213018335b4dd61"
+  },
+  "readback": "One successful terminal log read. Portable data decoded with canonical base64, exact original metadata size/SHA256, report size/SHA256 and independently computed Git object hashes. Matching complete end markers required.",
+  "log_format_adjustment": {
+    "observed": "One archive payload line has an initial U+FEFF before the GitHub timestamp, matching concatenated decoded-log chunk boundaries. The first log line has the same form.",
+    "change": "Permit exactly one optional U+FEFF immediately before an anchored GitHub timestamp. No payload/data normalization.",
+    "original_log_preserved": true
+  },
+  "original_zip_crc_scope": {
+    "hosted_inspector_verified_members": 248,
+    "root_independent_archive_bytes_sha256": true,
+    "root_in_process_crc_recheck": false
+  },
+  "unit_tests": {
+    "xml_files": 232,
+    "cases": 951,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_tests": {
+    "bytes": 120619,
+    "sha256": "6e08ecb581aedff49afbfa68ad30bacb7cfc66e03301ca4ba22f990f386efd9c",
+    "cases": 1011,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "unique_classname_name_pairs": 1002,
+    "fuel_case_occurrences": 1,
+    "case_statuses": {
+      "run": 1011
+    },
+    "suite_declarations": [
+      {},
+      {
+        "time": "359.121",
+        "timestamp": "2026-12-04T03:59:28.779322451Z"
+      }
+    ],
+    "duplicate_pairs": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+        "occurrences": 8
+      },
+      {
+        "classname": "huntersgates:empty",
+        "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+        "occurrences": 3
+      }
+    ],
+    "failed_or_skipped_cases": [
+      {
+        "classname": "huntersgates:empty",
+        "name": "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+        "kind": "failure",
+        "message": "(-99486, -60, -14269196) Native fuel checkpoint: net.minecraft.gametest.framework.GameTestAssertException: Only one original fuel unit was consumed; surplus remains held"
+      }
+    ],
+    "scope": "Actual XML rows; existing duplicate family labels are reported, not silently rejected."
+  },
+  "npc_xml": {
+    "bytes": 262,
+    "sha256": "530995aae8ed73e2cafbfff58713f1fcfa1b7965b117d0a4b6a091820184b7a4",
+    "cases": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unique_classname_name_pairs": 1,
+    "fuel_case_occurrences": 0,
+    "case_statuses": {
+      "run": 1
+    },
+    "suite_declarations": [
+      {},
+      {
+        "time": "32.043",
+        "timestamp": "2026-12-04T04:05:56.168823031Z"
+      }
+    ],
+    "duplicate_pairs": [],
+    "failed_or_skipped_cases": [],
+    "scope": "Actual XML rows; existing duplicate family labels are reported, not silently rejected."
+  },
+  "acquisition_replays": {
+    "god": {
+      "missing_original_inputs": [
+        "native.xml",
+        "evidence.json",
+        "fresh-world.marker",
+        "source-manifest.json",
+        "native-data/god-acquired-inventory.nbt",
+        "native-data/huntersgates_unique_aegis.dat",
+        "native-data/huntersgates_exceptional_crystals.dat",
+        "native-data/huntersgates_exceptional_treasure.dat",
+        "native-data/huntersgates_gate_deposits.dat"
+      ],
+      "compiled_bytes_reinspected": false,
+      "scope": "Unchanged receipt checks plus independent original source hashing; no JVM or new native acceptance.",
+      "status": "rejected_or_incomplete",
+      "source_manifest_validation": "unavailable_or_rejected",
+      "error_type": "ValueError",
+      "reason": "Missing or linked original input: fresh-world.marker"
+    },
+    "npc": {
+      "missing_original_inputs": [],
+      "compiled_bytes_reinspected": false,
+      "scope": "Unchanged receipt checks plus independent original source hashing; no JVM or new native acceptance.",
+      "exact_source_files_hashed": 2925,
+      "source_manifest_validation": "complete",
+      "status": "original_receipt_checks_pass",
+      "replay": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "ff629b81-ab6d-460a-a421-566c5bc8103c",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "530995aae8ed73e2cafbfff58713f1fcfa1b7965b117d0a4b6a091820184b7a4",
+          "evidence.json": "327d08a2e46abbe008e616cab0aed1dd6087c9c18d033b4989ce2fbdd6577970",
+          "fresh-world.marker": "a958ce23f9676f3c81fe98b70f8beed79094ffbf12f5842fcf30aa260e45d34b",
+          "source-manifest.json": "57d44bd1b3036dafdb6b66035eb56e27da9a7c0c4b26091c42df10a857416501",
+          "native-data/npc-aegis-acquired-inventory.nbt": "7f4131d87067e170478b4cf66694a658df52b756f83587720bec06cdc9808646",
+          "native-data/huntersgates_unique_aegis.dat": "abd2e7d30aa22a3b64f11ec8042284b140713669f363089bd86c278a1334af1c",
+          "native-data/npc-aegis-funded-escrow.nbt": "ee9a1ab37d0e9784f0a75c3b7ea3794fb00ad962ead85e76a61f07d70b5295b2",
+          "native-data/npc-aegis-restored-escrow.nbt": "fa5c3d34a1052aeda6f1f1dac3648985134aa17655e9c6838b1fa6a64cc30668",
+          "native-data/npc-aegis-restored-ledger.dat": "f6c583fa5eb39df4c02036ed2aafd5e0df6e14c1cc6d5df1b1e309ea7773f0e6"
+        },
+        "source_manifest_sha256": "57d44bd1b3036dafdb6b66035eb56e27da9a7c0c4b26091c42df10a857416501",
+        "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+        "source_files": 2925,
+        "compiled_files": 3150,
+        "workspace_bytes_verified": false
+      },
+      "hosted_result": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "ff629b81-ab6d-460a-a421-566c5bc8103c",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "530995aae8ed73e2cafbfff58713f1fcfa1b7965b117d0a4b6a091820184b7a4",
+          "evidence.json": "327d08a2e46abbe008e616cab0aed1dd6087c9c18d033b4989ce2fbdd6577970",
+          "fresh-world.marker": "a958ce23f9676f3c81fe98b70f8beed79094ffbf12f5842fcf30aa260e45d34b",
+          "source-manifest.json": "57d44bd1b3036dafdb6b66035eb56e27da9a7c0c4b26091c42df10a857416501",
+          "native-data/npc-aegis-acquired-inventory.nbt": "7f4131d87067e170478b4cf66694a658df52b756f83587720bec06cdc9808646",
+          "native-data/huntersgates_unique_aegis.dat": "abd2e7d30aa22a3b64f11ec8042284b140713669f363089bd86c278a1334af1c",
+          "native-data/npc-aegis-funded-escrow.nbt": "ee9a1ab37d0e9784f0a75c3b7ea3794fb00ad962ead85e76a61f07d70b5295b2",
+          "native-data/npc-aegis-restored-escrow.nbt": "fa5c3d34a1052aeda6f1f1dac3648985134aa17655e9c6838b1fa6a64cc30668",
+          "native-data/npc-aegis-restored-ledger.dat": "f6c583fa5eb39df4c02036ed2aafd5e0df6e14c1cc6d5df1b1e309ea7773f0e6"
+        },
+        "source_manifest_sha256": "57d44bd1b3036dafdb6b66035eb56e27da9a7c0c4b26091c42df10a857416501",
+        "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+        "source_files": 2925,
+        "compiled_files": 3150,
+        "workspace_bytes_verified": true,
+        "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+        "committed_source_clean": true
+      }
+    }
+  },
+  "missing_required_xml": [
+    "gametest-without-society/gametest-results.xml"
+  ],
+  "interpretation": [
+    "The original full native suite failed exactly the existing fuel-witness case. All other 1,010 native records passed; this does not convert the failed suite to qualification.",
+    "The original assertion matches the separately preserved old release86 city failure. Its exact pre-advance fuel phase/count was not instrumented on source6db, so the coordinator race remains a source-supported explanation rather than a measured original phase.",
+    "The separately executed original NPC world and unchanged receipt replay passed; 2,925 source files were independently hashed in the hosted inspector against exact source6db.",
+    "Canonical original archives omit .class files. The replay records workspace_bytes_verified=false; original hosted strict compiled-byte evidence is retained separately with true.",
+    "God discovery did not run after the earlier full-native failure. Missing God inputs and skipped absence profile remain incomplete, not new native failures.",
+    "This old source has neither added phase0-terminal nor keepalive-reply instrumentation. Empty marker arrays do not establish zero native waits or challenges.",
+    "The corrected27 source has its own unresolved NPC failure. Neither the passing6db NPC component nor this read-only archive analysis qualifies that newer source."
+  ],
+  "native_acceptance_granted": false,
+  "publication_allowed": false,
+  "pack_activation_allowed": false
+}

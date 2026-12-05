@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "kind": "original_native_job_terminal_log_preliminary_review",
+  "observed_at": "2026-12-04 13:32:36 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "run_id": 47331688003,
+  "run_attempt": 1,
+  "job_id": 145036654707,
+  "job_conclusion": "failure",
+  "artifact": {
+    "id": 15845802500,
+    "name": "huntersgates-modern-journeys-6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "size_in_bytes": 13023134,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15845802500",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15845802500/zip",
+    "expired": false,
+    "created_at": "2026-12-04T13:28:29Z",
+    "expires_at": "2026-12-18T13:28:27Z",
+    "updated_at": "2026-12-04T13:28:29Z",
+    "digest": "sha256:30285d60ceb4fbcc22c62da848ab05cd0df54c37f11b11cdaeae56ced9458242",
+    "workflow_run": {
+      "id": 47331688003,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/phase6-rail-terminal-20261204",
+      "head_sha": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+    }
+  },
+  "original_decoded_job_log": {
+    "blob": "4d8a24a9fc47046920536afcd4a950e2e255c01d",
+    "bytes": 4575104,
+    "sha256": "7f7908d605c53ebef5fdb4281d765aedd9d942b381c25714c48ff373e0fecdf3",
+    "format": "Exact decoded tool text encoded as UTF-8; original leading/chunk BOMs preserved",
+    "job_id": 145036654707,
+    "request_count": 1
+  },
+  "terminal_api_blobs": [
+    {
+      "path": "terminal-run-api.json",
+      "blob": "e87d292d5937cbe34e2ef024d28de16243f3514b",
+      "bytes": 14318,
+      "sha256": "799c00ba21626c4f11b2f2393b9d12bf21c5c6ed9bfbea5a0c8a4dce8cbabbaa"
+    },
+    {
+      "path": "terminal-jobs-api.json",
+      "blob": "2340b09f2cb1454941983d71bbbd2ffaf6c55337",
+      "bytes": 2850,
+      "sha256": "1c76ebe941d1059c200e4ec3b2695e5bb60777889b87268d87f2fe535455053a"
+    },
+    {
+      "path": "terminal-artifacts-api.json",
+      "blob": "a07b809f1628496db6dc1d710f3f6b5343031e57",
+      "bytes": 922,
+      "sha256": "d49ae9105fb50b6dcabd1daa21647e57e038b060aa64b09f2809a45612d9df88"
+    }
+  ],
+  "native_runtime_step": "failure",
+  "hosted_strict_step": "skipped",
+  "collector_step": "success",
+  "upload_step": "success",
+  "exact_original_terminal_records": [
+    {
+      "line_1based": 451,
+      "text": "2026-12-04T12:10:26.4241640Z ##[group]Run timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke"
+    },
+    {
+      "line_1based": 744,
+      "text": "2026-12-04T12:12:59.9573611Z > Task :compileClientTestJava"
+    },
+    {
+      "line_1based": 1107,
+      "text": "2026-12-04T12:13:19.7571967Z > Task :runModernClientSmoke"
+    },
+    {
+      "line_1based": 8216,
+      "text": "2026-12-04T13:14:25.3731258Z [13:14:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for metro_transfer leg 1"
+    },
+    {
+      "line_1based": 8431,
+      "text": "2026-12-04T13:15:02.6580070Z [13:15:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_leg1_arrival screenshot"
+    },
+    {
+      "line_1based": 8432,
+      "text": "2026-12-04T13:15:02.6606107Z [13:15:02] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_leg1_arrival screenshot captured"
+    },
+    {
+      "line_1based": 8821,
+      "text": "2026-12-04T13:16:19.6570834Z [13:16:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for metro_transfer leg 2"
+    },
+    {
+      "line_1based": 9034,
+      "text": "2026-12-04T13:16:45.0579514Z [13:16:44] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: request metro_transfer_leg2_arrival screenshot"
+    },
+    {
+      "line_1based": 9035,
+      "text": "2026-12-04T13:16:45.1575774Z [13:16:45] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer_leg2_arrival screenshot captured"
+    },
+    {
+      "line_1based": 9037,
+      "text": "2026-12-04T13:16:46.5571197Z [13:16:46] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed metro_transfer itinerary"
+    },
+    {
+      "line_1based": 9308,
+      "text": "2026-12-04T13:18:42.6589986Z [13:18:42] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify authenticated native boarding for passenger_flight leg 1"
+    },
+    {
+      "line_1based": 9518,
+      "text": "2026-12-04T13:27:25.3578888Z [13:27:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 verify travelling native rider geometry after 2304m checkpoint"
+    },
+    {
+      "line_1based": 9520,
+      "text": "2026-12-04T13:27:25.3607481Z [13:27:25] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: passenger_flight leg 1 native movement checkpoint 2560m"
+    },
+    {
+      "line_1based": 9521,
+      "text": "2026-12-04T13:28:16.2687705Z [13:28:16] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_NATIVE_PASSENGER_MOVEMENT {\"native_vehicle\":\"-2992919708605039343\",\"ticket_materialized\":true,\"ticket_leg\":0,\"allowed_step\":152,\"ticket_route\":\"mtr/7f658de0-9c49-3fb0-9e41-67be4b396db3/0\",\"previous_position\":[-2112.187347516165,387.0,577.1485980331954],\"ticket_departure_cycle\":3090,\"destination_exit\":{\"position\":[546.5,75.0,237.5],\"chunk_loaded\":false,\"exit_facility_ready\":true,\"arrival_facility_ready\":true,\"arrival_player_distance_squared\":7192414.319411045},\"fleet_snapshot_limit\":32,\"passenger_head_distance_squared\":1494.525890780888,\"sample_distance\":16.672308247819586,\"native_vehicle_present\":true,\"transport_cycle\":3226,\"native_millis\":1796389855907,\"previous_tick\":64514,\"ticket_status\":\"TRAVELLING\",\"native_fleet_size\":5,\"destination_platform_matches_stop\":true,\"ticket_last_cycle\":3178,\"observation\":18,\"native_riding\":true,\"ticket_vehicle\":\"a982be7e-cd9a-3ef4-8fab-b91afd6ac423\",\"ticket_present\":true,\"native_car_pose_inputs\":[{\"bogies\":[{\"first_tilt\":0.0,\"second_position\":[-2058.5615052032226,384.0,574.2665494773828],\"second_tilt\":0.0,\"first_position\":[-2057.0632551902127,384.0,574.2191376873061]},{\"first_tilt\":0.0,\"second_position\":[-2071.055845587695,384.0,574.642526059386],\"second_tilt\":0.0,\"first_position\":[-2069.056681850214,384.0,574.5846962640871]}],\"reversed\":false,\"car\":0,\"model\":\"a320\",\"length\":30.0,\"bogie2_position\":-2.0,\"bogie1_position\":-14.25}],\"destination_platform\":\"1096610528345478333\",\"elapsed_ticks\":12,\"native_passenger_records\":[{\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"relative_position\":[2.058176692275481,3.0,-13.995937649932102],\"on_gangway\":false,\"on_vehicle\":true,\"car\":0}],\"ticket_completed_cycle\":-1,\"destination_platform_present\":true,\"native_fleet\":[{\"vehicle\":\"-5763505766268666864\",\"current_route\":\"0\",\"head\":[-801.5,72.0,-79.5],\"siding\":\"-6186267194602277224\",\"moving\":false,\"current_platform\":\"0\",\"door_multiplier\":-1,\"next_platform\":\"0\",\"next_route\":\"0\",\"on_route\":false},{\"vehicle\":\"-3403242452170677440\",\"current_route\":\"1752635760023450680\",\"head\":[-360.30865001697094,80.0,-0.5000101847539016],\"siding\":\"-3664887616183680588\",\"moving\":true,\"current_platform\":\"9113226640611589738\",\"door_multiplier\":-1,\"next_platform\":\"6519014510002385953\",\"next_route\":\"1752635760023450680\",\"on_route\":true},{\"vehicle\":\"-2992919708605039343\",\"current_route\":\"-6821857069838878450\",\"head\":[-2057.062255695804,384.0,574.2191058921944],\"siding\":\"-6186267194602277224\",\"moving\":true,\"current_platform\":\"7526224373426407165\",\"door_multiplier\":-1,\"next_platform\":\"1096610528345478333\",\"next_route\":\"-6821857069838878450\",\"on_route\":true},{\"vehicle\":\"2145368658889476169\",\"current_route\":\"0\",\"head\":[271.5,84.0,147.0],\"siding\":\"-4173359021125762823\",\"moving\":false,\"current_platform\":\"6519014510002385953\",\"door_multiplier\":-1,\"next_platform\":\"6519014510002385953\",\"next_route\":\"9105535374381168281\",\"on_route\":false},{\"vehicle\":\"7191313797325178683\",\"current_route\":\"0\",\"head\":[513.5,72.0,240.5],\"siding\":\"5115021775004955342\",\"moving\":false,\"current_platform\":\"1096610528345478333\",\"door_multiplier\":-1,\"next_platform\":\"1096610528345478333\",\"next_route\":\"-1400202229149188948\",\"on_route\":false}],\"native_admission_ready\":true,\"arrived_observed\":false,\"server_tick\":64526,\"player_alive\":true,\"player_uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"leg\":1,\"server_position\":[-2095.518876507112,387.0,576.7909158688784],\"ticket\":\"2cb92e04-6c18-4d07-b4a9-91749a712e03\",\"player_health\":20.0,\"recorded_at\":\"2026-12-04T13:28:16.139072325Z\",\"native_plan_present\":true,\"native_simulator_present\":true,\"allowed_distance\":62.0,\"selected_native_state\":{\"manual\":false,\"moving\":true,\"next_platform\":\"1096610528345478333\",\"next_route\":\"-6821857069838878450\",\"vehicle\":\"-2992919708605039343\",\"reversed\":false,\"stop_index\":0,\"speed_target\":0.08333333333333333,\"current_platform\":\"7526224373426407165\",\"siding\":\"-6186267194602277224\",\"current_route\":\"-6821857069838878450\",\"head\":[-2057.062255695804,384.0,574.2191058921944],\"stopping_point\":9158.323008447553,\"on_route\":true,\"native_serialized_state\":{\"sidingDepartureTime\":600000,\"elapsedDwellTime\":50,\"railProgress\":2604.2765373333295,\"speed\":0.08333333333333333,\"nextStoppingIndexManual\":24,\"nextStoppingIndexAto\":24},\"path_sections\":50,\"departure_index\":4,\"door_multiplier\":-1},\"journey\":\"passenger_flight\",\"travelled_metres\":2499.0888762361988}"
+    },
+    {
+      "line_1based": 9522,
+      "text": "2026-12-04T13:28:26.7787077Z ##[error]Process completed with exit code 124."
+    }
+  ],
+  "bound_startup_records": [
+    {
+      "line": 106,
+      "text": "2026-12-04T12:09:56.6717580Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6a64c571c609a5d9c7c17ddfe90481d7fe7f669d:refs/remotes/origin/diagnostic/phase6-rail-terminal-20261204"
+    },
+    {
+      "line": 108,
+      "text": "2026-12-04T12:10:00.2751915Z  * [new ref]         6a64c571c609a5d9c7c17ddfe90481d7fe7f669d -> origin/diagnostic/phase6-rail-terminal-20261204"
+    },
+    {
+      "line": 112,
+      "text": "2026-12-04T12:10:00.2816290Z 6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+    },
+    {
+      "line": 124,
+      "text": "2026-12-04T12:10:00.8418003Z 6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+    },
+    {
+      "line": 466,
+      "text": "2026-12-04T12:10:26.4270850Z   JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true"
+    },
+    {
+      "line": 468,
+      "text": "2026-12-04T12:10:28.2903733Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true"
+    },
+    {
+      "line": 489,
+      "text": "2026-12-04T12:11:13.6572303Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true"
+    },
+    {
+      "line": 751,
+      "text": "2026-12-04T12:13:02.4599549Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true"
+    },
+    {
+      "line": 822,
+      "text": "2026-12-04T12:13:15.5571181Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true"
+    },
+    {
+      "line": 1105,
+      "text": "2026-12-04T12:13:19.7571262Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true"
+    },
+    {
+      "line": 1168,
+      "text": "2026-12-04T12:13:38.7599413Z -Dhuntersgates.railProtocolObservation=true"
+    },
+    {
+      "line": 9541,
+      "text": "2026-12-04T13:28:27.0871819Z   name: huntersgates-modern-journeys-6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+    },
+    {
+      "line": 9570,
+      "text": "2026-12-04T13:28:29.6028956Z Artifact huntersgates-modern-journeys-6a64c571c609a5d9c7c17ddfe90481d7fe7f669d.zip successfully finalized. Artifact ID 15845802500"
+    },
+    {
+      "line": 9571,
+      "text": "2026-12-04T13:28:29.6031135Z Artifact huntersgates-modern-journeys-6a64c571c609a5d9c7c17ddfe90481d7fe7f669d has been successfully uploaded! Final size is 13023134 bytes. Artifact ID is 15845802500"
+    }
+  ],
+  "marker_counts": {
+    "HG_M": 7,
+    "HG_MODERN_TERMINAL_APPROACH": 28,
+    "HG_MODERN_TERMINAL_WAIT": 23,
+    "HG_MODERN_TERMINAL_SYNC_OBSERVED": 21,
+    "HG_MODERN_TERMINAL_SERVER_OBSERVED": 21,
+    "HG_MODERN_TERMINAL_SERVER_READY": 28,
+    "HG_MODERN_TERMINAL_CLICK": 28,
+    "HG_MODERN_TERMINAL_ACTION": 34,
+    "HG_MODERN_TERMINAL_SERVER_WAIT": 1,
+    "HG_NATIVE_ENDPOINT_FULL": 182,
+    "HG_RAIL_SUPPORTED_APPROACH": 18,
+    "HG_NATIVE_RAIL_RIDER_INPUT": 10,
+    "HG_NATIVE_PASSENGER_MOVEMENT": 43
+  },
+  "observations": [
+    "The original command at line 451 includes timeout --signal=TERM --kill-after=30s 78m; the same command exits with code 124 at line 9522.",
+    "The last logged fixture step is passenger_flight leg 1 native movement checkpoint 2560m; a later actual native travelling/riding AIR sample is retained before external command termination.",
+    "Source compilation and native client execution were reached. Logged Metro steps advanced through both boarding and arrival screenshot stages to the completed-itinerary check.",
+    "These logged progress observations do not replace the skipped hosted strict verifier or prove completed full gameplay.",
+    "Repeated narrator flite initialization errors are present with subsequent continuing native steps; this receipt does not attribute the command timeout to them."
+  ],
+  "limitations": [
+    "This is a preliminary log interpretation, not a native or strict pass.",
+    "Artifact metadata is API-only here. Original ZIP transfer/CRC/report reinspection is reserved for the independently reviewed hosted reader and has not yet been performed by this agent.",
+    "The saved result status, terminal watchdog availability, protocol/guide trace retention, full completed-step/capture counts and unchanged strict replay remain unknown until original artifact inspection.",
+    "The full original decoded job log was requested once. Its leading and any chunk-boundary BOM characters were preserved without normalization.",
+    "No original ZIP, repeated job log, rerun, source edit, ref update, or local JVM/native execution occurred."
+  ]
+}

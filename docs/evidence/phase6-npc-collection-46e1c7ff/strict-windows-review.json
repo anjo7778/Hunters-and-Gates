@@ -1,0 +1,101 @@
+{
+  "scope": "Unchanged strict Python functions applied to original Windows/native XML, with required methods read from exact46e1 source; no local Java/native execution",
+  "source": "46e1c7ffaa3bfdb93e5867f226d419efffd9f54e",
+  "scripts": {
+    "verify_phase6_workshop_preflight.py": {
+      "blob": "fa833cdff410db72f37397105ffa53f116e2cdb9",
+      "sha256": "2428c95abd7fabfaf8b219f95d6a236008a6c81f5ed5c2a4f9a27d701728303e"
+    },
+    "verify_phase6_workshop_windows.py": {
+      "blob": "ff071835fe65d190c18e6490257e317d37f07ed7",
+      "sha256": "1fd8f71c7f49c33a7e08ad11c7f382f4c1d5d49d7f04445aebabd74dc8e0fe52"
+    }
+  },
+  "native": {
+    "scope": "diagnostic_workshop_only",
+    "release_acceptance": false,
+    "status": "pass",
+    "expected": 55,
+    "passed": 55,
+    "missing": [],
+    "unexpected": [],
+    "failed_or_duplicate": []
+  },
+  "required_methods": [
+    "assignedpubliccityworkshopfurnishesrealnativepaironlyonce",
+    "autonomouscityworkshopcompletespaidstockthroughrealnativeticks",
+    "autonomousrefiningconsumesoneunitfrommultistackownedlots",
+    "autonomousrefininglocksactualmaterialandfueluntilcompletednativework",
+    "cachednativeworkshophandlersobeysavedstockreservation",
+    "depositreceiptssurvivecompressedsaveanddenyduplicateclaims",
+    "exactconfirmedorecellspersistwithoutgrantinglegacyorreplay",
+    "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+    "expandedbattleaxeskeepnativedivisioncapsandresources",
+    "expandedbluntweaponskeepnativedivisioncapsandresources",
+    "expandedkatanaskeepnativedivisioncapsandresources",
+    "expandedmeleerejectsunreviewedenhancementsandspecialfamilies",
+    "expandedpolearmskeepnativedivisioncapsandresources",
+    "explicitnativelevelcapssurvivecompressedsaveandreload",
+    "invalidatednativeentrytokencannotretainprepareddungeonstate",
+    "nativeanvilmanufacturesprimordiumgreatblade",
+    "nativeanvilmanufacturesregenerationring",
+    "nativeanvilmanufacturesuniqueaegisprecursor",
+    "nativeanvilmanufacturesvoidsteelsaber",
+    "nativedonoranvilassemblescrystalalloysword",
+    "nativedonoranvilassemblespackedcrystalalloybow",
+    "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+    "nativefighterusespaidwornhighkatanawithoutrankgrant",
+    "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+    "nativefighterusespaidwornkatanathroughnativemelee",
+    "nativefighterusespaidwornmacethroughnativemelee",
+    "nativefighterusespaidwornpolearmthroughnativemelee",
+    "nativefighterusespaidwornwarhammerwithoutrankgrant",
+    "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+    "nativepreparedgateentrysurvivesactualoverworldbiomepoll",
+    "nativepylonpowersrealtimedforgealloying",
+    "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+    "nativetankerusespaidwornhighkatanawithoutrankgrant",
+    "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+    "nativetankerusespaidwornkatanathroughnativemelee",
+    "nativetankerusespaidwornmacethroughnativemelee",
+    "nativetankerusespaidwornpolearmthroughnativemelee",
+    "nativetankerusespaidwornwarhammerwithoutrankgrant",
+    "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+    "nativetwoslotanvilproducesswordandinfusedarmor",
+    "nativeworkshopactivationhonorsdefaultsandoptout",
+    "nativeworkshopcheckpointcollectsandreopensrealstation",
+    "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+    "nativeworkshopisolationrejectssharedpylonnetwork",
+    "newnativeworldrulesdefaulttounlimitedplayerlevels",
+    "npcnavigationjumpusesoriginalaccessoryandnativevelocity",
+    "npcnightvisionpaysonlyforactualdarkapproachingnativethreat",
+    "npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline",
+    "npcsoulanchorpaysforonenativefatalhitward",
+    "paidexpandedmeleeownershippreservesunsupportednativeloadouts",
+    "paidexpandedmeleereinforcementretainscapsandexactcosts",
+    "paidmaterialassayconsumesoriginalsandarchivesonceafternativework",
+    "privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts",
+    "unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody",
+    "worlduniqueaegishasoneidentityandguardedpaidtokentransitions"
+  ],
+  "units": {
+    "status": "pass",
+    "expected": 9,
+    "passed": 9,
+    "provider": {
+      "os_name": "Windows Server 2025",
+      "java_specification": "21",
+      "java_version": "21.0.13.1",
+      "provider": "sun.nio.fs.WindowsFileSystemProvider",
+      "file_store_type": "NTFS",
+      "windows_lock_outcome": "denied_then_recovered",
+      "original_bytes_preserved": true
+    },
+    "report_sha256": {
+      "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml": "ffd41be538deecae56f1e7ac5642b681445ce6bc1176f0b103e657d27d942b8c",
+      "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml": "f5cd87b1295719791ebed03a9bb0869bfeaba1727926c4f68a881d90d62a6508",
+      "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml": "0575500b55523acda4392558b38885ebc443ba96a6677731514a59d4cf448927"
+    }
+  },
+  "all_replayed_fields_equal_original_hosted_qualification": true
+}

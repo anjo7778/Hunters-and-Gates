@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "independent_filled_reader_full_tree_proof",
+  "verdict": "CLEAR",
+  "commit": "3cea3e58ac88a1d7fb137f85c657a4258fd7060a",
+  "tree": "bc2f06fa2c876ca36b3ebdbe4b79de22a7a675d8",
+  "ordered_parents": [
+    "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+  ],
+  "original": {
+    "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+    "run": 47331688003,
+    "attempt": 1,
+    "job": 145036654707,
+    "artifact": 15845802500,
+    "artifact_bytes": 13023134,
+    "artifact_sha256_from_api": "30285d60ceb4fbcc22c62da848ab05cd0df54c37f11b11cdaeae56ced9458242",
+    "native_step": "failure",
+    "hosted_strict_step": "skipped",
+    "collector_step": "success",
+    "upload_step": "success"
+  },
+  "template_differences_one_based": [
+    3,
+    20
+  ],
+  "template_reversal_exact": true,
+  "embedded_python": {
+    "size_bytes": 21957,
+    "sha256": "da826643b4622d0c25437d39df801c70290cc9b734a74afcf5360ae362f6d42a",
+    "git_blob": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2"
+  },
+  "parent_leaves": 5998,
+  "candidate_leaves": 5999,
+  "preserved": 5998,
+  "modifications": 0,
+  "removals": 0,
+  "additions": [
+    {
+      "path": ".github/workflows/phase6-rail-terminal-evidence-reader.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5de5785583bdd037352bcf8bf525f314cd5f8437"
+    }
+  ],
+  "exact_full_planned_tuples": true,
+  "reencoded_parent": {
+    "root": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+    "directories": 689
+  },
+  "reencoded_candidate": {
+    "root": "bc2f06fa2c876ca36b3ebdbe4b79de22a7a675d8",
+    "directories": 689
+  },
+  "all_existing_source_and_workflows_preserved": true,
+  "original_zip_bytes_downloaded": false,
+  "original_log_requested": false,
+  "native_acceptance_granted": false
+}

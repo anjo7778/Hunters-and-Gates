@@ -1,0 +1,259 @@
+﻿2026-12-04T08:46:18.4131055Z Current runner version: '2.338.2'
+2026-12-04T08:46:18.4155766Z ##[group]Runner Image Provisioner
+2026-12-04T08:46:18.4156750Z Hosted Compute Agent
+2026-12-04T08:46:18.4157326Z Version: 20261111.635
+2026-12-04T08:46:18.4157930Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T08:46:18.4158704Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T08:46:18.4159395Z Worker ID: {d57ac968-da48-4709-8b8f-82eb8fa57ed6}
+2026-12-04T08:46:18.4160150Z Region: eastus2
+2026-12-04T08:46:18.4160888Z Cloud: Azure
+2026-12-04T08:46:18.4161437Z ##[endgroup]
+2026-12-04T08:46:18.4162971Z ##[group]Operating System
+2026-12-04T08:46:18.4163600Z Ubuntu
+2026-12-04T08:46:18.4164206Z 26.04.1
+2026-12-04T08:46:18.4164724Z LTS
+2026-12-04T08:46:18.4165218Z ##[endgroup]
+2026-12-04T08:46:18.4165808Z ##[group]Runner Image
+2026-12-04T08:46:18.4166393Z Image: ubuntu-26.04
+2026-12-04T08:46:18.4166965Z Version: 20261129.15.1
+2026-12-04T08:46:18.4168241Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T08:46:18.4169935Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T08:46:18.4171246Z ##[endgroup]
+2026-12-04T08:46:18.4172466Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T08:46:18.4174575Z Contents: read
+2026-12-04T08:46:18.4175267Z Metadata: read
+2026-12-04T08:46:18.4175869Z ##[endgroup]
+2026-12-04T08:46:18.4178106Z Secret source: Actions
+2026-12-04T08:46:18.4179126Z Cache mode: write
+2026-12-04T08:46:18.4180058Z Prepare workflow directory
+2026-12-04T08:46:18.4514255Z Prepare all required actions
+2026-12-04T08:46:18.4583627Z Getting action download info
+2026-12-04T08:46:18.6380312Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-04T08:46:18.7546267Z Download action repository 'actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-04T08:46:19.1246846Z Complete job name: history-rules
+2026-12-04T08:46:19.2137100Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-04T08:46:19.2138188Z with:
+2026-12-04T08:46:19.2138632Z   persist-credentials: false
+2026-12-04T08:46:19.2139190Z   repository: anjo7778/Hunters-and-Gates
+2026-12-04T08:46:19.2143094Z   token: ***
+2026-12-04T08:46:19.2143532Z   ssh-strict: true
+2026-12-04T08:46:19.2143970Z   ssh-user: git
+2026-12-04T08:46:19.2144396Z   clean: true
+2026-12-04T08:46:19.2144836Z   sparse-checkout-cone-mode: true
+2026-12-04T08:46:19.2145357Z   fetch-depth: 1
+2026-12-04T08:46:19.2145789Z   fetch-tags: false
+2026-12-04T08:46:19.2146232Z   show-progress: true
+2026-12-04T08:46:19.2146675Z   lfs: false
+2026-12-04T08:46:19.2147083Z   submodules: false
+2026-12-04T08:46:19.2147536Z   set-safe-directory: true
+2026-12-04T08:46:19.2148045Z   allow-unsafe-pr-checkout: false
+2026-12-04T08:46:19.2148821Z ##[endgroup]
+2026-12-04T08:46:19.7002267Z Syncing repository: anjo7778/Hunters-and-Gates
+2026-12-04T08:46:19.7004361Z ##[group]Getting Git version info
+2026-12-04T08:46:19.7005718Z Working directory is '/home/runner/work/Hunters-and-Gates/Hunters-and-Gates'
+2026-12-04T08:46:19.7007029Z [command]/usr/bin/git version
+2026-12-04T08:46:19.7007658Z git version 2.56.1
+2026-12-04T08:46:19.7030218Z ##[endgroup]
+2026-12-04T08:46:19.7046767Z Temporarily overriding HOME='/home/runner/work/_temp/b0395631-784f-441f-9eb8-193650e80c57' before making global git config changes
+2026-12-04T08:46:19.7048820Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T08:46:19.7053304Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates
+2026-12-04T08:46:19.7126076Z Deleting the contents of '/home/runner/work/Hunters-and-Gates/Hunters-and-Gates'
+2026-12-04T08:46:19.7130256Z ##[group]Determining repository object format
+2026-12-04T08:46:19.7133331Z ##[endgroup]
+2026-12-04T08:46:19.7135578Z ##[group]Initializing the repository
+2026-12-04T08:46:19.7139331Z [command]/usr/bin/git init /home/runner/work/Hunters-and-Gates/Hunters-and-Gates
+2026-12-04T08:46:19.7309817Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T08:46:19.7311509Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T08:46:19.7313203Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T08:46:19.7314736Z hint: call:
+2026-12-04T08:46:19.7315619Z hint:
+2026-12-04T08:46:19.7316610Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T08:46:19.7317455Z hint:
+2026-12-04T08:46:19.7318496Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T08:46:19.7319698Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T08:46:19.7321260Z hint:
+2026-12-04T08:46:19.7322170Z hint: 	git branch -m <name>
+2026-12-04T08:46:19.7323224Z hint:
+2026-12-04T08:46:19.7324521Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T08:46:19.7327320Z Initialized empty Git repository in /home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/
+2026-12-04T08:46:19.7339946Z [command]/usr/bin/git remote add origin https://github.com/anjo7778/Hunters-and-Gates
+2026-12-04T08:46:19.7426381Z ##[endgroup]
+2026-12-04T08:46:19.7427914Z ##[group]Disabling automatic garbage collection
+2026-12-04T08:46:19.7429335Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T08:46:19.7457021Z ##[endgroup]
+2026-12-04T08:46:19.7458945Z ##[group]Setting up auth
+2026-12-04T08:46:19.7460298Z Removing SSH command configuration
+2026-12-04T08:46:19.7465921Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T08:46:19.7511213Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T08:46:19.8141189Z Removing HTTP extra header
+2026-12-04T08:46:19.8149264Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T08:46:19.8185786Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T08:46:19.8485281Z Removing includeIf entries pointing to credentials config files
+2026-12-04T08:46:19.8492120Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T08:46:19.8527671Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T08:46:19.8803992Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T08:46:19.8852066Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path /home/runner/work/_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:19.8884710Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:19.8922255Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:19.8954923Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:19.8984679Z ##[endgroup]
+2026-12-04T08:46:19.8986221Z ##[group]Fetching the repository
+2026-12-04T08:46:19.8992128Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc:refs/remotes/pull/206/merge
+2026-12-04T08:46:23.0942844Z From https://github.com/anjo7778/Hunters-and-Gates
+2026-12-04T08:46:23.0945506Z  * [new ref]         d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc -> pull/206/merge
+2026-12-04T08:46:23.0951108Z ##[endgroup]
+2026-12-04T08:46:23.0953060Z ##[group]Determining the checkout info
+2026-12-04T08:46:23.0955385Z ##[endgroup]
+2026-12-04T08:46:23.0956481Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T08:46:23.1015259Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T08:46:23.1046696Z ##[group]Checking out the ref
+2026-12-04T08:46:23.1049412Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/206/merge
+2026-12-04T08:46:23.7406706Z Note: switching to 'refs/remotes/pull/206/merge'.
+2026-12-04T08:46:23.7407393Z 
+2026-12-04T08:46:23.7407947Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-04T08:46:23.7409183Z changes and commit them, and you can discard any commits you make in this
+2026-12-04T08:46:23.7410113Z state without impacting any branches by switching back to a branch.
+2026-12-04T08:46:23.7410826Z 
+2026-12-04T08:46:23.7411227Z If you want to create a new branch to retain commits you create, you may
+2026-12-04T08:46:23.7412019Z do so (now or later) by using -c with the switch command. Example:
+2026-12-04T08:46:23.7412386Z 
+2026-12-04T08:46:23.7412640Z   git switch -c <new-branch-name>
+2026-12-04T08:46:23.7412978Z 
+2026-12-04T08:46:23.7413263Z Or undo this operation with:
+2026-12-04T08:46:23.7413615Z 
+2026-12-04T08:46:23.7413803Z   git switch -
+2026-12-04T08:46:23.7414094Z 
+2026-12-04T08:46:23.7414472Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-04T08:46:23.7414902Z 
+2026-12-04T08:46:23.7415480Z HEAD is now at d5e3c15 Merge 60b78010071ae6f75c6512a1f1bd585a65ec01c9 into 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-04T08:46:23.7446833Z ##[endgroup]
+2026-12-04T08:46:23.7497219Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T08:46:23.7522122Z d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc
+2026-12-04T08:46:23.7532318Z ##[group]Removing auth
+2026-12-04T08:46:23.7533161Z Removing SSH command configuration
+2026-12-04T08:46:23.7537226Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T08:46:23.7571193Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T08:46:23.7852368Z Removing HTTP extra header
+2026-12-04T08:46:23.7857112Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T08:46:23.7889141Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T08:46:23.8164342Z Removing includeIf entries pointing to credentials config files
+2026-12-04T08:46:23.8167959Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T08:46:23.8192555Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path
+2026-12-04T08:46:23.8193839Z includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path
+2026-12-04T08:46:23.8194884Z includeif.gitdir:/github/workspace/.git.path
+2026-12-04T08:46:23.8195632Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T08:46:23.8203019Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path
+2026-12-04T08:46:23.8225654Z /home/runner/work/_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:23.8239846Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git.path /home/runner/work/_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:23.8281446Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path
+2026-12-04T08:46:23.8303147Z /home/runner/work/_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:23.8313845Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:23.8354499Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-04T08:46:23.8376725Z /github/runner_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:23.8387113Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:23.8421150Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T08:46:23.8444720Z /github/runner_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:23.8458047Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config
+2026-12-04T08:46:23.8491223Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T08:46:23.8764986Z Removing credentials config '/home/runner/work/_temp/git-credentials-1b7f2016-1343-4b4a-a703-893a8f100d23.config'
+2026-12-04T08:46:23.8774265Z ##[endgroup]
+2026-12-04T08:46:23.9148104Z ##[group]Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+2026-12-04T08:46:23.9148650Z with:
+2026-12-04T08:46:23.9148931Z   distribution: temurin
+2026-12-04T08:46:23.9149243Z   java-version: 21
+2026-12-04T08:46:23.9149548Z   java-package: jdk
+2026-12-04T08:46:23.9149835Z   check-latest: false
+2026-12-04T08:46:23.9150126Z   set-default: true
+2026-12-04T08:46:23.9150580Z   verify-signature: false
+2026-12-04T08:46:23.9150898Z   server-id: github
+2026-12-04T08:46:23.9151190Z   server-username: GITHUB_ACTOR
+2026-12-04T08:46:23.9151524Z   server-password: GITHUB_TOKEN
+2026-12-04T08:46:23.9151857Z   overwrite-settings: true
+2026-12-04T08:46:23.9152169Z   job-status: success
+2026-12-04T08:46:23.9154810Z   token: ***
+2026-12-04T08:46:23.9155152Z   show-download-progress: false
+2026-12-04T08:46:23.9155486Z ##[endgroup]
+2026-12-04T08:46:24.0746377Z ##[group]Installed distributions
+2026-12-04T08:46:24.0808390Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-04T08:46:24.0820094Z Setting Java 21.0.13+2 as the default
+2026-12-04T08:46:24.0820847Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-04T08:46:24.0896236Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-04T08:46:24.0896777Z 
+2026-12-04T08:46:24.0897043Z Java configuration:
+2026-12-04T08:46:24.0897641Z   Distribution: temurin
+2026-12-04T08:46:24.0898085Z   Version: 21.0.13+2
+2026-12-04T08:46:24.0898597Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T08:46:24.0901092Z 
+2026-12-04T08:46:24.0931899Z ##[endgroup]
+2026-12-04T08:46:24.0962574Z Creating settings.xml with server-id: github
+2026-12-04T08:46:24.0963205Z Writing to /home/runner/.m2/settings.xml
+2026-12-04T08:46:24.0964225Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-04T08:46:24.1103034Z ##[group]Run set -euo pipefail
+2026-12-04T08:46:24.1103638Z [36;1mset -euo pipefail[0m
+2026-12-04T08:46:24.1104156Z [36;1msrc=addon/src/main/java/com/huntersandgates/history[0m
+2026-12-04T08:46:24.1104693Z [36;1mout="$(mktemp -d)"[0m
+2026-12-04T08:46:24.1105123Z [36;1mjavac --release 21 -d "$out" \[0m
+2026-12-04T08:46:24.1105809Z [36;1m  "$src/WorldChronicle.java" "$src/ChronicleCodec.java" "$src/ChronicleBlockCodec.java" \[0m
+2026-12-04T08:46:24.1106917Z [36;1m  "$src/HistoricalLegacy.java" "$src/HistoricalRelations.java" "$src/HistoricalArcs.java" \[0m
+2026-12-04T08:46:24.1107651Z [36;1m  tools/history-smoke/HistoryRulesSmoke.java[0m
+2026-12-04T08:46:24.1108171Z [36;1mjava -cp "$out" HistoryRulesSmoke[0m
+2026-12-04T08:46:24.1108940Z [36;1mjavac --release 21 -cp "$out" -d "$out" "$src/HistoryArchiveView.java" tools/history-smoke/HistoryArchiveSmoke.java[0m
+2026-12-04T08:46:24.1109708Z [36;1mjava -cp "$out" HistoryArchiveSmoke[0m
+2026-12-04T08:46:24.1110636Z [36;1mjavac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleBlockSmoke.java[0m
+2026-12-04T08:46:24.1111415Z [36;1mjava -cp "$out" ChronicleBlockSmoke[0m
+2026-12-04T08:46:24.1112066Z [36;1mjavac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleCapacitySmoke.java[0m
+2026-12-04T08:46:24.1112760Z [36;1mjava -Xmx512m -cp "$out" ChronicleCapacitySmoke[0m
+2026-12-04T08:46:24.1113448Z [36;1mjavac --release 21 -cp "$out" -d "$out" tools/history-smoke/ChronicleMigrationSmoke.java[0m
+2026-12-04T08:46:24.1114120Z [36;1mjava -cp "$out" ChronicleMigrationSmoke[0m
+2026-12-04T08:46:24.1114864Z [36;1mjavac --release 21 -cp "$out" -d "$out" "$src/StoryDefense.java" tools/history-smoke/StoryDefenseSmoke.java[0m
+2026-12-04T08:46:24.1115581Z [36;1mjava -cp "$out" StoryDefenseSmoke[0m
+2026-12-04T08:46:24.1116490Z [36;1mjavac --release 21 -cp "$out" -d "$out" "$src/AwakeningHistorySource.java" "$src/GuildHistorySource.java" tools/history-smoke/HistoryIntegrationSmoke.java[0m
+2026-12-04T08:46:24.1117429Z [36;1mjava -cp "$out" HistoryIntegrationSmoke[0m
+2026-12-04T08:46:24.1118050Z [36;1mjavac --release 21 -cp "$out" -d "$out" tools/history-smoke/RegionalEraSmoke.java[0m
+2026-12-04T08:46:24.1118664Z [36;1mjava -cp "$out" RegionalEraSmoke[0m
+2026-12-04T08:46:24.1119455Z [36;1mjavac --release 21 -cp "$out" -d "$out" "$src/GuildPolitics.java" "$src/StoryObjectives.java" tools/history-smoke/LastTwoSmoke.java[0m
+2026-12-04T08:46:24.1120250Z [36;1mjava -cp "$out" LastTwoSmoke[0m
+2026-12-04T08:46:24.1121182Z [36;1mjavac --release 21 -cp "$out" -d "$out" "$src/CityChronicleSource.java" tools/history-smoke/CityChronicleSmoke.java[0m
+2026-12-04T08:46:24.1121946Z [36;1mjava -cp "$out" CityChronicleSmoke[0m
+2026-12-04T08:46:24.1122699Z [36;1mjavac --release 21 -cp "$out" -d "$out" "$src/HunterMemorialSource.java" tools/history-smoke/HunterMemorialSmoke.java[0m
+2026-12-04T08:46:24.1123462Z [36;1mjava -cp "$out" HunterMemorialSmoke[0m
+2026-12-04T08:46:24.1124056Z [36;1mjavac --release 21 -cp "$out" -d "$out" tools/history-smoke/CityWorkSmoke.java[0m
+2026-12-04T08:46:24.1124668Z [36;1mjava -cp "$out" CityWorkSmoke[0m
+2026-12-04T08:46:24.1125250Z [36;1mjavac --release 21 -cp "$out" -d "$out" tools/history-smoke/CityRescueSmoke.java[0m
+2026-12-04T08:46:24.1125862Z [36;1mjava -cp "$out" CityRescueSmoke[0m
+2026-12-04T08:46:24.1171995Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T08:46:24.1172841Z env:
+2026-12-04T08:46:24.1173592Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T08:46:24.1174811Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T08:46:24.1175738Z   MAVEN_ARGS: -ntp
+2026-12-04T08:46:24.1176299Z ##[endgroup]
+2026-12-04T08:46:26.1293517Z Phase 3.17 standalone chronology smoke passed
+2026-12-04T08:46:27.0870988Z History archive Java 21 smoke passed: paging, filters, refresh, bounds, provenance and stable order
+2026-12-04T08:46:27.9405152Z Chronicle block smoke passed: lossless bounded framing, deterministic compression and malformed-input rejection
+2026-12-04T08:46:29.5856030Z Expanded history smoke passed: 32768 archived, 1024 pending, 5166097 encoded bytes
+2026-12-04T08:46:30.4676070Z History migration smoke passed: flat schemas 1-4 to block schema 5
+2026-12-04T08:46:31.5479451Z Story defense smoke passed: eligibility boundary, private participation, replay, abandonment, reload and episode isolation
+2026-12-04T08:46:32.6831641Z History integration smoke passed: witnessed awakenings, private disclosure, committed succession, founding seed isolation
+2026-12-04T08:46:33.5941825Z Regional era smoke passed: institutional evidence, causal recovery, independent regions and reload
+2026-12-04T08:46:34.9091468Z Guild politics and contextual objective smoke passed: causal relations, replay, private field/investigation participation and save/reload
+2026-12-04T08:46:35.9624863Z City chronology smoke passed: native stage evidence, partial/full repairs, causal memorials and replay
+2026-12-04T08:46:36.9789514Z Hunter memorial smoke passed: archived death, regional/slot identity, private exclusions, replay and bounded scanning
+2026-12-04T08:46:37.9852109Z City work smoke passed: actual source kinds, explicit acceptance, no early credit, private replay and reload
+2026-12-04T08:46:38.9622132Z City rescue smoke passed: acceptance, exact ticket binding, arrival, abandonment and replay
+2026-12-04T08:46:38.9996780Z Post job cleanup.
+2026-12-04T08:46:39.1539135Z Post job cleanup.
+2026-12-04T08:46:39.2566435Z [command]/usr/bin/git version
+2026-12-04T08:46:39.2612482Z git version 2.56.1
+2026-12-04T08:46:39.2653882Z Temporarily overriding HOME='/home/runner/work/_temp/fc059a74-9d8e-41c4-8a18-ad4ad222cd10' before making global git config changes
+2026-12-04T08:46:39.2655458Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T08:46:39.2659174Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Hunters-and-Gates/Hunters-and-Gates
+2026-12-04T08:46:39.2723746Z Removing SSH command configuration
+2026-12-04T08:46:39.2724636Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T08:46:39.2742314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T08:46:39.3168237Z Removing HTTP extra header
+2026-12-04T08:46:39.3169651Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T08:46:39.3242480Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T08:46:39.3686978Z Removing includeIf entries pointing to credentials config files
+2026-12-04T08:46:39.3701521Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T08:46:39.3746142Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T08:46:39.4229937Z Cleaning up orphan processes

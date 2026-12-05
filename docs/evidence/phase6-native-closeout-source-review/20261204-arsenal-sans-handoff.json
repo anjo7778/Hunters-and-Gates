@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kind": "reviewed_arsenal_and_sans_failure_observation_handoff",
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "source_files": [
+    {
+      "kind": "source",
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/candidate/addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "bytes": 9771,
+      "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+      "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15",
+      "uploaded_sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526"
+    },
+    {
+      "kind": "source",
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/candidate/addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "bytes": 7780,
+      "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5",
+      "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d",
+      "uploaded_sha": "d05eede9efab8818eb9575598444271dc5bc8de5"
+    },
+    {
+      "kind": "source",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "bytes": 12170,
+      "git_blob": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e",
+      "sha256": "3ad9443941fedc7a31dbe7a53d1eeadfc22a85f489909d937e97d3e2cbbe6bf9",
+      "uploaded_sha": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e"
+    },
+    {
+      "kind": "source",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/candidate/addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "bytes": 9889,
+      "git_blob": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b",
+      "sha256": "ef8509d196840ae2adc2973ee4c9b79c0bd5571af85c46fe379b15e18e33cc23",
+      "uploaded_sha": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b"
+    }
+  ],
+  "evidence_files": [
+    {
+      "kind": "evidence",
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/candidate.patch",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/candidate.patch",
+      "bytes": 26206,
+      "git_blob": "808aaabd12b57bc1defa076768c03e09723d8366",
+      "sha256": "183fe5181a8722531634969ec3fdb0f452fe2bd5df69cea081515db5c57333a3",
+      "uploaded_sha": "808aaabd12b57bc1defa076768c03e09723d8366"
+    },
+    {
+      "kind": "evidence",
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/source-manifest.json",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/source-manifest.json",
+      "bytes": 2290,
+      "git_blob": "79df404a7f0b5d7a04889263ad4905ddd420dd49",
+      "sha256": "75b4fd1e7fa9edb17299888d3201b4455444a95207bf4b7b02e80fa05cb7ffc3",
+      "uploaded_sha": "79df404a7f0b5d7a04889263ad4905ddd420dd49"
+    },
+    {
+      "kind": "evidence",
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/source-api-review.json",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/source-api-review.json",
+      "bytes": 12331,
+      "git_blob": "4762367549b584e59041cee0e58d86c47936b65c",
+      "sha256": "f8a88c3960f4de956274a4aee0f8c7f2cbec0b5604b16129c1b954ee78400804",
+      "uploaded_sha": "4762367549b584e59041cee0e58d86c47936b65c"
+    },
+    {
+      "kind": "evidence",
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/native-signatures.json",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/native-signatures.json",
+      "bytes": 1597,
+      "git_blob": "bd61f9fb9227618e4d1d94b0ac900081a8e11de2",
+      "sha256": "b46fde5e646d00dfd038e77d4f6d61c74d0e4fd2a204ab67dc81f4e29ac998cb",
+      "uploaded_sha": "bd61f9fb9227618e4d1d94b0ac900081a8e11de2"
+    },
+    {
+      "kind": "evidence",
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/README.md",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/README.md",
+      "bytes": 2288,
+      "git_blob": "3fb1ec6b6a82aa68f3e226608ff81b8402900f39",
+      "sha256": "543ea8619309123ede4199444b7380d71d3719c69acbd7552d9a397a3a853d63",
+      "uploaded_sha": "3fb1ec6b6a82aa68f3e226608ff81b8402900f39"
+    },
+    {
+      "kind": "evidence",
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/client-peer-review.json",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/client-peer-review.json",
+      "bytes": 5824,
+      "git_blob": "a4909594db5bc34923fe1072e82c5c2369585a51",
+      "sha256": "b924b277041f5dd70338bf404779ec4ec3453df3d431e8bc467ed9fa1bc8aac5",
+      "uploaded_sha": "a4909594db5bc34923fe1072e82c5c2369585a51"
+    },
+    {
+      "kind": "evidence",
+      "path": "docs/evidence/phase6-cast-cue-failure-observation/native-peer-review.json",
+      "local_path": "/dev/shm/phase6-cast-cue-failure-observation/native-peer-review.json",
+      "bytes": 5409,
+      "git_blob": "cf84d0105d6a65cd651706448700a2b7a3ae19bd",
+      "sha256": "0e1ae667f9f11d3941d2166117f756d4fd8f34753d788312010fad5d457539df",
+      "uploaded_sha": "cf84d0105d6a65cd651706448700a2b7a3ae19bd"
+    }
+  ],
+  "files": 11,
+  "total_bytes": 95555,
+  "tree_elements_blob": "f85f43e67a1b66a208ffa3c7ecf4bc556c71d4dd",
+  "evidence_prefix": "docs/evidence/phase6-cast-cue-failure-observation",
+  "local_root": "/dev/shm/phase6-cast-cue-failure-observation",
+  "patch_blob": "808aaabd12b57bc1defa076768c03e09723d8366",
+  "manifest_blob": "79df404a7f0b5d7a04889263ad4905ddd420dd49",
+  "client_review": "a4909594db5bc34923fe1072e82c5c2369585a51",
+  "native_review": "cf84d0105d6a65cd651706448700a2b7a3ae19bd",
+  "scope": "Four gameTest sources only; original guards/messages/schedules/cleanup remain. Immutable blobs uploaded or peer-uploaded with exact local hashes; no refs/index/commit, no production or workflow edit, no Java compilation/native claim. Old aeef failures remain.",
+  "source_mutations": 4,
+  "evidence_additions": 7
+}

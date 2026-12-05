@@ -1,0 +1,29 @@
+{
+  "script": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2",
+  "workflow": "6da24cc6f4c797a1bb6624317077a91f54900f9b",
+  "embedded_script_exact": true,
+  "original_cli_supported": true,
+  "unchanged_verifier_report_limit": 2000000,
+  "expected_fixture": {
+    "seed": 24,
+    "country_size": 1024
+  },
+  "read_only_permissions": true,
+  "no_auth_forward_on_signed_storage_redirect": true,
+  "one_original_zip_download_no_retry": true,
+  "all_crc_and_member_rehash_before_after": true,
+  "source_checkout_exact_and_clean": true,
+  "no_native_result_claimed": true,
+  "source_and_actual_terminal_spec_unfilled": true,
+  "no_local_execution": true,
+  "previous_script": "9ecf08b8b34ea876086190d0f391de976fd3c722",
+  "previous_workflow": "929e5e14e446ca0d87616183c314b9067242449c",
+  "exact_one_insertion": "item.orig_filename == name and ",
+  "old_script_recovered": true,
+  "old_workflow_recovered": true,
+  "original_zip_name_must_equal_accepted_name": true,
+  "script_sha256": "da826643b4622d0c25437d39df801c70290cc9b734a74afcf5360ae362f6d42a",
+  "workflow_sha256": "d52077e1f920c8dde8727d59afa6f5d2f283868c117a0c4f96d214eadf01845a",
+  "review_utc": "2026-12-04 12:20:53 UTC",
+  "scope": "Read-only unlaunched template review. Terminal metadata is null and ready=false. No Python/YAML parser, native execution, archive download or strict replay was performed here."
+}

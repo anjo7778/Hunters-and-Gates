@@ -1,0 +1,32 @@
+[
+  {
+    "path": "docs/evidence/phase6-live-site-owner-review-60b78010/site-owner-and-placement-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "204d5e3946e2d80b0c3c8d79527bca60d092005f"
+  },
+  {
+    "path": "docs/evidence/phase6-live-site-owner-review-60b78010/pinned-s-dimension.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1e912b59d1ec4ac8be61269d459275bfe2119347"
+  },
+  {
+    "path": "docs/evidence/phase6-live-site-owner-review-60b78010/DungeonSiteAllocator.selected-bytecode.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "7817b0c6cd188a330cbb2251d08d2b2dfd5626c7"
+  },
+  {
+    "path": "docs/evidence/phase6-live-site-owner-review-60b78010/DungeonTemplatePlacer.place-bytecode.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "298bb04d6be5f09202e5f0a6bd4972fb08bfc08f"
+  },
+  {
+    "path": "docs/evidence/phase6-live-site-owner-review-60b78010/DungeonRuntimeGenerator.selected-bytecode.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "99e3abecd2326803e4d6baa3b338fe6aec9b3007"
+  }
+]

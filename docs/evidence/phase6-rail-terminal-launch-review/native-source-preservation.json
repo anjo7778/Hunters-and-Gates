@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "independent_remote_source_reconstruction",
+  "identities": [
+    {
+      "name": "base",
+      "bytes": 52527,
+      "git_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650"
+    },
+    {
+      "name": "candidate",
+      "bytes": 57072,
+      "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+    },
+    {
+      "name": "patch",
+      "bytes": 9013,
+      "git_blob": "9230192913b5c5e724f45d781478de7a64ba3882"
+    }
+  ],
+  "hunks": 3,
+  "forward_exact": true,
+  "reverse_exact": true,
+  "original_predicate_after_identity_wrapper_removal_exact": true,
+  "method": "Pure V8 UTF-8/Git-SHA1 and strict unified diff reconstruction; no candidate Java execution or local environment call.",
+  "source_controls": "Original receiver/argument calls, comparisons, conjunction order and repeated facility getters are text-identical after removing only value-preserving observer wrappers."
+}

@@ -1,0 +1,391 @@
+org/mtr/core/data/Vehicle.simulateStopped(JLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;I)V code_sha256=c02ecefece100239fb040dd6391262acf0f912ae74d0177e76247c1ff725ae6e bytes=808
+   0 aload_0                       
+   1 getfield         004b         org/mtr/core/data/Vehicle.isClientside:Z
+   4 ifeq             0004         target=8
+   7 return                        
+   8 aload_0                       
+   9 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  12 getfield         0089         org/mtr/core/data/VehicleExtraData.immutablePath:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+  15 0x15             04           
+  17 invokestatic     01fd         org/mtr/core/tool/Utilities.getElement:(Ljava/util/List;I)Ljava/lang/Object;
+  20 checkcast        017b         org/mtr/core/data/PathData
+  23 0x3a             05           
+  25 0x19             05           
+  27 ifnonnull        0004         target=31
+  30 return                        
+  31 aload_0                       
+  32 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  35 aload_0                       
+  36 getfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+  39 invokevirtual    0200         org/mtr/core/data/VehicleExtraData.setStoppingPoint:(D)V
+  42 aload_0                       
+  43 lconst_0                      
+  44 putfield         00fb         org/mtr/core/data/Vehicle.stoppingCooldown:J
+  47 aload_0                       
+  48 invokevirtual    013c         org/mtr/core/data/Vehicle.isCurrentlyManual:()Z
+  51 ifeq             0115         target=328
+  54 aload_0                       
+  55 aload_0                       
+  56 getfield         0116         org/mtr/core/data/Vehicle.data:Lorg/mtr/core/data/Data;
+  59 invokevirtual    015b         org/mtr/core/data/Data.getCurrentMillis:()J
+  62 putfield         012c         org/mtr/core/data/Vehicle.lastMovementMillis:J
+  65 aload_0                       
+  66 getfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+  69 0x19             05           
+  71 invokevirtual    0203         org/mtr/core/data/PathData.getStartDistance:()D
+  74 0x97                          
+  75 ifne             00d1         target=284
+  78 aload_0                       
+  79 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+  82 getfield         0089         org/mtr/core/data/VehicleExtraData.immutablePath:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+  85 0x15             04           
+  87 iconst_1                      
+  88 0x64                          
+  89 invokestatic     01fd         org/mtr/core/tool/Utilities.getElement:(Ljava/util/List;I)Ljava/lang/Object;
+  92 checkcast        017b         org/mtr/core/data/PathData
+  95 0x3a             06           
+  97 aload_0                       
+  98 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 101 getfield         0089         org/mtr/core/data/VehicleExtraData.immutablePath:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+ 104 aload_0                       
+ 105 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 108 invokevirtual    00c1         org/mtr/core/data/VehicleExtraData.getRepeatIndex2:()I
+ 111 ifle             0019         target=136
+ 114 0x15             04           
+ 116 aload_0                       
+ 117 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 120 invokevirtual    00c1         org/mtr/core/data/VehicleExtraData.getRepeatIndex2:()I
+ 123 0xa1             000d         target=136
+ 126 aload_0                       
+ 127 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 130 invokevirtual    0206         org/mtr/core/data/VehicleExtraData.getRepeatIndex1:()I
+ 133 goto             0005         target=138
+ 136 0x15             04           
+ 138 invokestatic     01fd         org/mtr/core/tool/Utilities.getElement:(Ljava/util/List;I)Ljava/lang/Object;
+ 141 checkcast        017b         org/mtr/core/data/PathData
+ 144 0x3a             07           
+ 146 0x19             06           
+ 148 ifnull           0016         target=170
+ 151 0x19             07           
+ 153 ifnull           0011         target=170
+ 156 0x19             06           
+ 158 0x19             07           
+ 160 invokevirtual    020a         org/mtr/core/data/PathData.isOppositeRail:(Lorg/mtr/core/data/PathData;)Z
+ 163 ifeq             0007         target=170
+ 166 iconst_1                      
+ 167 goto             0004         target=171
+ 170 iconst_0                      
+ 171 0x36             08           
+ 173 0x19             07           
+ 175 ifnonnull        0007         target=182
+ 178 0xe                           
+ 179 goto             0019         target=204
+ 182 0x19             07           
+ 184 invokevirtual    0203         org/mtr/core/data/PathData.getStartDistance:()D
+ 187 0x15             08           
+ 189 ifeq             000d         target=202
+ 192 aload_0                       
+ 193 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 196 invokevirtual    007f         org/mtr/core/data/VehicleExtraData.getTotalVehicleLength:()D
+ 199 goto             0004         target=203
+ 202 0xe                           
+ 203 0x63                          
+ 204 0x39             09           
+ 206 aload_0                       
+ 207 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 210 invokevirtual    00c9         org/mtr/core/data/VehicleExtraData.getPowerLevel:()I
+ 213 ifle             0044         target=281
+ 216 aload_0                       
+ 217 0x15             04           
+ 219 0x18             09           
+ 221 0xe                           
+ 222 aload_3                       
+ 223 iconst_1                      
+ 224 iconst_0                      
+ 225 invokevirtual    020e         org/mtr/core/data/Vehicle.railBlockedDistance:(IDDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;ZZ)D
+ 228 0xe                           
+ 229 0x98                          
+ 230 ifge             0033         target=281
+ 233 aload_0                       
+ 234 getfield         00be         org/mtr/core/data/Vehicle.doorCooldown:J
+ 237 lconst_0                      
+ 238 lcmp                          
+ 239 ifne             001e         target=269
+ 242 aload_0                       
+ 243 0x18             09           
+ 245 putfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+ 248 0x15             08           
+ 250 ifeq             0013         target=269
+ 253 aload_0                       
+ 254 aload_0                       
+ 255 getfield         0079         org/mtr/core/data/Vehicle.reversed:Z
+ 258 ifne             0007         target=265
+ 261 iconst_1                      
+ 262 goto             0004         target=266
+ 265 iconst_0                      
+ 266 putfield         0079         org/mtr/core/data/Vehicle.reversed:Z
+ 269 aload_0                       
+ 270 aload_0                       
+ 271 getfield         010b         org/mtr/core/data/Vehicle.departureIndex:J
+ 274 aload_0                       
+ 275 getfield         015e         org/mtr/core/data/Vehicle.sidingDepartureTime:J
+ 278 invokevirtual    01f8         org/mtr/core/data/Vehicle.startUp:(JJ)V
+ 281 goto             020e         target=807
+ 284 aload_0                       
+ 285 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 288 invokevirtual    00c9         org/mtr/core/data/VehicleExtraData.getPowerLevel:()I
+ 291 ifle             0204         target=807
+ 294 aload_0                       
+ 295 0x15             04           
+ 297 aload_0                       
+ 298 getfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+ 301 0xe                           
+ 302 aload_3                       
+ 303 iconst_1                      
+ 304 iconst_0                      
+ 305 invokevirtual    020e         org/mtr/core/data/Vehicle.railBlockedDistance:(IDDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;ZZ)D
+ 308 0xe                           
+ 309 0x98                          
+ 310 ifge             01f1         target=807
+ 313 aload_0                       
+ 314 aload_0                       
+ 315 getfield         010b         org/mtr/core/data/Vehicle.departureIndex:J
+ 318 aload_0                       
+ 319 getfield         015e         org/mtr/core/data/Vehicle.sidingDepartureTime:J
+ 322 invokevirtual    01f8         org/mtr/core/data/Vehicle.startUp:(JJ)V
+ 325 goto             01e2         target=807
+ 328 aload_0                       
+ 329 getfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+ 332 0x19             05           
+ 334 invokevirtual    0203         org/mtr/core/data/PathData.getStartDistance:()D
+ 337 0x97                          
+ 338 ifne             01b6         target=776
+ 341 aload_0                       
+ 342 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 345 getfield         0089         org/mtr/core/data/VehicleExtraData.immutablePath:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+ 348 0x15             04           
+ 350 iconst_1                      
+ 351 0x64                          
+ 352 invokestatic     01fd         org/mtr/core/tool/Utilities.getElement:(Ljava/util/List;I)Ljava/lang/Object;
+ 355 checkcast        017b         org/mtr/core/data/PathData
+ 358 0x3a             06           
+ 360 aload_0                       
+ 361 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 364 getfield         0089         org/mtr/core/data/VehicleExtraData.immutablePath:Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectImmutableList;
+ 367 aload_0                       
+ 368 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 371 invokevirtual    00c1         org/mtr/core/data/VehicleExtraData.getRepeatIndex2:()I
+ 374 ifle             0019         target=399
+ 377 0x15             04           
+ 379 aload_0                       
+ 380 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 383 invokevirtual    00c1         org/mtr/core/data/VehicleExtraData.getRepeatIndex2:()I
+ 386 0xa1             000d         target=399
+ 389 aload_0                       
+ 390 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 393 invokevirtual    0206         org/mtr/core/data/VehicleExtraData.getRepeatIndex1:()I
+ 396 goto             0005         target=401
+ 399 0x15             04           
+ 401 invokestatic     01fd         org/mtr/core/tool/Utilities.getElement:(Ljava/util/List;I)Ljava/lang/Object;
+ 404 checkcast        017b         org/mtr/core/data/PathData
+ 407 0x3a             07           
+ 409 0x19             06           
+ 411 ifnull           0016         target=433
+ 414 0x19             07           
+ 416 ifnull           0011         target=433
+ 419 0x19             06           
+ 421 0x19             07           
+ 423 invokevirtual    020a         org/mtr/core/data/PathData.isOppositeRail:(Lorg/mtr/core/data/PathData;)Z
+ 426 ifeq             0007         target=433
+ 429 iconst_1                      
+ 430 goto             0004         target=434
+ 433 iconst_0                      
+ 434 0x36             08           
+ 436 0x19             07           
+ 438 ifnonnull        0007         target=445
+ 441 0xe                           
+ 442 goto             0019         target=467
+ 445 0x19             07           
+ 447 invokevirtual    0203         org/mtr/core/data/PathData.getStartDistance:()D
+ 450 0x15             08           
+ 452 ifeq             000d         target=465
+ 455 aload_0                       
+ 456 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 459 invokevirtual    007f         org/mtr/core/data/VehicleExtraData.getTotalVehicleLength:()D
+ 462 goto             0004         target=466
+ 465 0xe                           
+ 466 0x63                          
+ 467 0x39             09           
+ 469 0x19             06           
+ 471 ifnonnull        0007         target=478
+ 474 lconst_0                      
+ 475 goto             0008         target=483
+ 478 0x19             06           
+ 480 invokevirtual    0211         org/mtr/core/data/PathData.getDwellTime:()J
+ 483 0x37             0b           
+ 485 0x16             0b           
+ 487 ldc2_w           0212         (5, b'\x00\x00\x00\x00\x00\x00\x00\x02')
+ 490 0x6d                          
+ 491 0x16             0b           
+ 493 ldc2_w           0214         (5, b'\x00\x00\x00\x00\x00\x00\x0c\x80')
+ 496 0x65                          
+ 497 ldc2_w           0216         (5, b'\x00\x00\x00\x00\x00\x00\x03\xe8')
+ 500 0x65                          
+ 501 invokestatic     00b3         java/lang/Math.max:(JJ)J
+ 504 0x37             0d           
+ 506 0x16             0b           
+ 508 lconst_0                      
+ 509 lcmp                          
+ 510 ifle             002d         target=555
+ 513 aload_0                       
+ 514 getfield         0163         org/mtr/core/data/Vehicle.elapsedDwellTime:J
+ 517 ldc2_w           0216         (5, b'\x00\x00\x00\x00\x00\x00\x03\xe8')
+ 520 lcmp                          
+ 521 iflt             0022         target=555
+ 524 aload_0                       
+ 525 getfield         0163         org/mtr/core/data/Vehicle.elapsedDwellTime:J
+ 528 0x16             0d           
+ 530 lcmp                          
+ 531 ifge             0018         target=555
+ 534 aload_0                       
+ 535 getfield         003f         org/mtr/core/data/Vehicle.vehicleExtraData:Lorg/mtr/core/data/VehicleExtraData;
+ 538 invokevirtual    021a         org/mtr/core/data/VehicleExtraData.openDoors:()V
+ 541 aload_0                       
+ 542 aload_0                       
+ 543 getfield         0116         org/mtr/core/data/Vehicle.data:Lorg/mtr/core/data/Data;
+ 546 invokevirtual    015b         org/mtr/core/data/Data.getCurrentMillis:()J
+ 549 putfield         012c         org/mtr/core/data/Vehicle.lastMovementMillis:J
+ 552 goto             004e         target=630
+ 555 aload_0                       
+ 556 getfield         0163         org/mtr/core/data/Vehicle.elapsedDwellTime:J
+ 559 0x16             0d           
+ 561 lcmp                          
+ 562 iflt             0044         target=630
+ 565 aload_0                       
+ 566 0x15             04           
+ 568 0x18             09           
+ 570 0xe                           
+ 571 aload_3                       
+ 572 iconst_1                      
+ 573 iconst_0                      
+ 574 invokevirtual    020e         org/mtr/core/data/Vehicle.railBlockedDistance:(IDDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;ZZ)D
+ 577 0xe                           
+ 578 0x98                          
+ 579 ifge             0033         target=630
+ 582 aload_0                       
+ 583 getfield         00be         org/mtr/core/data/Vehicle.doorCooldown:J
+ 586 lconst_0                      
+ 587 lcmp                          
+ 588 ifne             001e         target=618
+ 591 aload_0                       
+ 592 0x18             09           
+ 594 putfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+ 597 0x15             08           
+ 599 ifeq             0013         target=618
+ 602 aload_0                       
+ 603 aload_0                       
+ 604 getfield         0079         org/mtr/core/data/Vehicle.reversed:Z
+ 607 ifne             0007         target=614
+ 610 iconst_1                      
+ 611 goto             0004         target=615
+ 614 iconst_0                      
+ 615 putfield         0079         org/mtr/core/data/Vehicle.reversed:Z
+ 618 aload_0                       
+ 619 aload_0                       
+ 620 getfield         010b         org/mtr/core/data/Vehicle.departureIndex:J
+ 623 aload_0                       
+ 624 getfield         015e         org/mtr/core/data/Vehicle.sidingDepartureTime:J
+ 627 invokevirtual    01f8         org/mtr/core/data/Vehicle.startUp:(JJ)V
+ 630 aload_0                       
+ 631 getfield         003d         org/mtr/core/data/Vehicle.siding:Lorg/mtr/core/data/Siding;
+ 634 ifnull           0076         target=752
+ 637 aload_0                       
+ 638 getfield         0163         org/mtr/core/data/Vehicle.elapsedDwellTime:J
+ 641 ldc2_w           00bb         (5, b'\x00\x00\x00\x00\x00\x00\x10h')
+ 644 lcmp                          
+ 645 iflt             006b         target=752
+ 648 aload_0                       
+ 649 getfield         0163         org/mtr/core/data/Vehicle.elapsedDwellTime:J
+ 652 0x16             0d           
+ 654 lcmp                          
+ 655 ifge             0061         target=752
+ 658 aload_0                       
+ 659 getfield         0171         org/mtr/core/data/Vehicle.deviation:J
+ 662 lconst_0                      
+ 663 lcmp                          
+ 664 ifeq             0058         target=752
+ 667 aload_0                       
+ 668 getfield         0171         org/mtr/core/data/Vehicle.deviation:J
+ 671 lconst_0                      
+ 672 lcmp                          
+ 673 ifle             0028         target=713
+ 676 aload_0                       
+ 677 getfield         0171         org/mtr/core/data/Vehicle.deviation:J
+ 680 0x16             0d           
+ 682 aload_0                       
+ 683 getfield         0163         org/mtr/core/data/Vehicle.elapsedDwellTime:J
+ 686 0x65                          
+ 687 aload_0                       
+ 688 getfield         003d         org/mtr/core/data/Vehicle.siding:Lorg/mtr/core/data/Siding;
+ 691 invokevirtual    021d         org/mtr/core/data/Siding.getDelayedVehicleReduceDwellTimePercentage:()I
+ 694 0x85                          
+ 695 0x69                          
+ 696 ldc2_w           021e         (5, b'\x00\x00\x00\x00\x00\x00\x00d')
+ 699 0x6d                          
+ 700 invokestatic     0221         java/lang/Math.min:(JJ)J
+ 703 0x37             0f           
+ 705 aload_0                       
+ 706 lconst_0                      
+ 707 putfield         0171         org/mtr/core/data/Vehicle.deviation:J
+ 710 goto             002d         target=755
+ 713 aload_0                       
+ 714 getfield         003d         org/mtr/core/data/Vehicle.siding:Lorg/mtr/core/data/Siding;
+ 717 invokevirtual    0224         org/mtr/core/data/Siding.getEarlyVehicleIncreaseDwellTime:()Z
+ 720 ifeq             000f         target=735
+ 723 aload_0                       
+ 724 getfield         0171         org/mtr/core/data/Vehicle.deviation:J
+ 727 0x1f                          
+ 728 0x75                          
+ 729 invokestatic     00b3         java/lang/Math.max:(JJ)J
+ 732 goto             0004         target=736
+ 735 lconst_0                      
+ 736 0x37             0f           
+ 738 aload_0                       
+ 739 dup                           
+ 740 getfield         0171         org/mtr/core/data/Vehicle.deviation:J
+ 743 0x16             0f           
+ 745 0x65                          
+ 746 putfield         0171         org/mtr/core/data/Vehicle.deviation:J
+ 749 goto             0006         target=755
+ 752 lconst_0                      
+ 753 0x37             0f           
+ 755 aload_0                       
+ 756 aload_0                       
+ 757 getfield         0163         org/mtr/core/data/Vehicle.elapsedDwellTime:J
+ 760 0x1f                          
+ 761 0x61                          
+ 762 0x16             0f           
+ 764 0x61                          
+ 765 0x16             0b           
+ 767 invokestatic     0221         java/lang/Math.min:(JJ)J
+ 770 putfield         0163         org/mtr/core/data/Vehicle.elapsedDwellTime:J
+ 773 goto             0022         target=807
+ 776 aload_0                       
+ 777 0x15             04           
+ 779 aload_0                       
+ 780 getfield         0071         org/mtr/core/data/Vehicle.railProgress:D
+ 783 0xe                           
+ 784 aload_3                       
+ 785 iconst_1                      
+ 786 iconst_0                      
+ 787 invokevirtual    020e         org/mtr/core/data/Vehicle.railBlockedDistance:(IDDLorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;ZZ)D
+ 790 0xe                           
+ 791 0x98                          
+ 792 ifge             000f         target=807
+ 795 aload_0                       
+ 796 aload_0                       
+ 797 getfield         010b         org/mtr/core/data/Vehicle.departureIndex:J
+ 800 aload_0                       
+ 801 getfield         015e         org/mtr/core/data/Vehicle.sidingDepartureTime:J
+ 804 invokevirtual    01f8         org/mtr/core/data/Vehicle.startUp:(JJ)V
+ 807 return                        

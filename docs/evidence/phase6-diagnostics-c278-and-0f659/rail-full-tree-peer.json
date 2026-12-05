@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "independent_complete_rail_protocol_diagnostic_tree_review",
+  "status": "clear for the scoped diagnostic source/structure; no runtime qualification claimed",
+  "commit": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "ordered_parents": [
+    "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+  ],
+  "base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "recursive_trees_untruncated": true,
+  "base_leaf_count": 5812,
+  "candidate_leaf_count": 5885,
+  "preserved": 5809,
+  "replaced": 3,
+  "added": 73,
+  "removed": 0,
+  "all_plan_elements": 76,
+  "exact_full_expected_manifest_sha256": "13b1c95f5450e8761343826017b28ad6615c1d4b6c4ebf7d0922277c5a4becd8",
+  "plan_identity": {
+    "bytes": 1012997,
+    "sha256": "3062c24bec0bd96bf51755a8f772abd14573a46f904893c13efddb0547533896",
+    "git_blob": "b41f3ed74bec3b34d5e26568b8563c8b040567f6"
+  },
+  "replacements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a9b856e5686446ccd76e3495368a9a69157bb42"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96df6c910ff834e25d2aa9fded7acb37e9d28793"
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc"
+    }
+  ],
+  "source_additions": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "862c667595f2e89c161df91696290dd648de69e0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab752294ec08a8d9bc0911b9377f77267d2b4844"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+    }
+  ],
+  "added_workflows": [
+    {
+      "path": ".github/workflows/phase6-rail-protocol-diagnostic.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32a84591206d379bc25be45e0dc71d1eda95470a"
+    }
+  ],
+  "added_docs_count": 64,
+  "all_original_workflows_preserved": 19,
+  "all_production_leaves_preserved": 2653,
+  "all_modes_checked": true,
+  "all_evidence_existing_leaves_unchanged": true,
+  "source_manifest": "77b555a9814b5f1abfc9485df3b2231eeb621dd8",
+  "source_peer": "6e9087f508a809aba0eee1d41b2098a93dd22a65",
+  "wrapper_peer": "c4b579c37150b0c34730351bb1ebeb1e78f4d998",
+  "native_peer": "7b04a901b6ed84593371d928a5e982c8fb2c5f7c",
+  "independent_git_tree_byte_encoding": {
+    "sha": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+    "leaf_count": 5885,
+    "directory_count_including_root": 683,
+    "all_subtree_shas_match_api": true
+  },
+  "plan_identity_scope": "Computed from the local frozen76-element preparation file; this does not claim that file was uploaded as a Git blob.",
+  "checks": [
+    "Independently fetched immutable commit and complete recursive candidate tree. Commit has exactly the supplied ordered sole parent60b and exact expected tree.",
+    "Compared every original leaf by full path, mode, object type and blob identity; no removals or accidental modifications. Existing evidence, pins, history, main/client production metadata and all nonselected source remain exact by this exhaustive preservation check.",
+    "Exact full expected5885-leaf canonical JSON SHA256 matches the candidate API leaf list, not just the three source replacements.",
+    "All11 clientTest candidate leaves equal final manifest77b555a9814b5f1abfc9485df3b2231eeb621dd8. The new workflow equals reviewed32a84591206d379bc25be45e0dc71d1eda95470a. All64 remaining additions are within docs/evidence and match the concrete plan.",
+    "Independently encoded Git tree objects from each exact mode/name/raw20-byte child ID, using Git's directory-name ordering. All682 nonroot subtree IDs and the root tree agree with the complete API response."
+  ],
+  "limits": [
+    "Read-only API/local-file and pure JavaScript/Python review only. No JVM, compilation, native execution, index or ref change.",
+    "The original failed60b graph is preserved; this isolated candidate adds passive observations and does not claim to repair the Metro acknowledgement/height failure.",
+    "Root owns branch creation/launch. CI audit owns this new rail diagnostic's terminal log/artifact; merge_client_acceptance retains the separate c278 ranked-site terminal originals."
+  ]
+}

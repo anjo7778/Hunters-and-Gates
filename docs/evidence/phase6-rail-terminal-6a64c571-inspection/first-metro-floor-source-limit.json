@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "source_bound_6a64_first_metro_rider_floor_limit",
+  "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "original_log": "4d8a24a9fc47046920536afcd4a950e2e255c01d",
+  "original_controller_supplement": "7e0adef9e957ea519a8a51e3d0ccdf4017664634",
+  "source_line_1based": 6780,
+  "actual_model": "light_rail_3r_rht",
+  "actual_car": 0,
+  "actual_native_relative_position": [
+    1.5622198444682098,
+    1,
+    -0.26588571716392534
+  ],
+  "recorded_input_requests": 0,
+  "recorded_forward": 0,
+  "recorded_target": [],
+  "static_pinned_asset_construction": "6e7f7a2d04ea56697fa9086dc2ca19688c5eef4c",
+  "derived_floor_count": 12,
+  "derived_floor_max_x": 1.25,
+  "derived_center_containing_floor_count": 0,
+  "exact_journey_source": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+  "source_contract": "railFloorSegment requires actual start center in one of the same-top native floors. The pinned construction places this recorded center beyond all floor maxX. No body-width assumption is needed for this rejection; doorway boxes are not floors.",
+  "limits": [
+    "Static asset construction is not a runtime dump of that run's mutable native cache.",
+    "This explains a source-consistent zero-target result for this recorded point, not the actual packet/group refusal or loss of local riding.",
+    "The later same-source Metro acknowledgement also occurs with zero ordinary rider input requests; absence of such input alone cannot establish admission failure.",
+    "No input, floor/doorway geometry, limit, clock, guard, or acceptance rule is changed."
+  ]
+}

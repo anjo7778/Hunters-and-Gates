@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "sole_original_native_log_request_intent",
+  "owner": "phase6_ci_audit",
+  "source": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "run_id": 47351621447,
+  "run_attempt": 1,
+  "job_id": 145105267837,
+  "terminal_conclusion": "failure",
+  "intent_at_utc": "2026-12-04 15:25:58 UTC",
+  "original_log_requests_before_this": 0,
+  "tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "status": "Intent precedes the single request; this record alone does not claim the call completed.",
+  "no_original_zip_request_by_owner": true
+}

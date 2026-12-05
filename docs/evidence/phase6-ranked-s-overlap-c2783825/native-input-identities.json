@@ -1,0 +1,47 @@
+{
+  "jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/slrdungeons-0.34.1-beta.jar",
+    "bytes": 89310737,
+    "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+  },
+  "class": {
+    "member": "fr/saruki/slrdungeons/compat/solocraft/GateOpener.class",
+    "bytes": 10775,
+    "sha256": "561c0ea0c5282a2e6207a75f16615d2a4edc851681d8e79ac9b217bc497454ea"
+  },
+  "structure": {
+    "member": "data/slrdungeons/structure/demon_kingdom_shrine.nbt",
+    "bytes": 8093,
+    "sha256": "5e9e4016a68f7137f24bfcb2fc63a670be23892b2b3eaf175d6204e884cea9f5"
+  },
+  "additional_classes": [
+    {
+      "jar": "SLR1.3.3.jar",
+      "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "member": "net/solocraft/dungeon/runtime/DungeonSiteAllocator.class",
+      "bytes": 11018,
+      "sha256": "3b0b6e70be23fa03f7b23b2337d97a7556ae23c48801b57f914ea1cbfc664959"
+    },
+    {
+      "jar": "SLR1.3.3.jar",
+      "jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData.class",
+      "bytes": 16205,
+      "sha256": "6d01818bce7e2d499039ab9bacb000b239eb9600225d7ba63449fec83d46a09d"
+    },
+    {
+      "jar": "slrdungeons-0.34.1-beta.jar",
+      "jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "member": "fr/saruki/slrdungeons/dungeon/InstanceHousekeeping.class",
+      "bytes": 13995,
+      "sha256": "f4062304175aba89947d970ad739362016b21d560978b7f8238fb532ff50c608"
+    },
+    {
+      "jar": "slrdungeons-0.34.1-beta.jar",
+      "jar_sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "member": "fr/saruki/slrdungeons/compat/solocraft/SoloCraftCompat.class",
+      "bytes": 21865,
+      "sha256": "629888c0ec12d02ebb4a35f5fabb3df0cd8782774b71f1d06cd81f5f013eb4fe"
+    }
+  ]
+}

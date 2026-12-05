@@ -1,0 +1,4069 @@
+{
+  "schema": 1,
+  "status": "failed",
+  "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+  "tree": "09efa04e98a2ca7323dbf599c74a6789c7bf03f1",
+  "parent": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "run_id": 47294749486,
+  "job_id": 144911430292,
+  "artifact_id": 15825380177,
+  "archive_bytes": 11361632,
+  "archive_sha256": "ca76197ba9e84214f4cafba19c4ed8f9961183b544c03efea5af5b377f1d74d4",
+  "all_original_zip_member_crcs_checked": 38,
+  "original_command_process": "success",
+  "actual_runtime": "failed",
+  "hosted_strict_verifier": "failed",
+  "independent_unchanged_strict_verifier": "fails at original status guard: The modern-world run did not finish successfully.",
+  "later_strict_content_and_image_predicates_executed": false,
+  "original_check_count": 786,
+  "original_capture_key_count": 36,
+  "current_step": "walk through the actual native open doors for metro_transfer leg 1",
+  "error": "java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+  "reload": {},
+  "failure_is_global_deadline": false,
+  "completed_train_comparators": [
+    {
+      "journey": "international_train",
+      "ticket": "9dc6b698-b201-40ca-bf4d-f019afd503dc",
+      "paid": 2,
+      "gold_before": 908321,
+      "gold_after": 908319,
+      "native_vehicle": "-533835837308470191",
+      "original_rider_events": [
+        {
+          "line": 4439,
+          "last_line": 4492,
+          "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+          "timestamp": "2026-12-04T08:38:29.9538494Z",
+          "event": {
+            "phase": "client_riding_unacknowledged",
+            "journey": "international_train",
+            "ticket": "9dc6b698-b201-40ca-bf4d-f019afd503dc",
+            "native_vehicle": "-533835837308470191",
+            "car": 0,
+            "native_model": "light_rail_3r_rht",
+            "selected_native_door": {
+              "native_platform_validation": true,
+              "world_target": [
+                -774.125,
+                85.05,
+                -433
+              ],
+              "car": 0,
+              "native_model": "light_rail_3r_rht",
+              "native_door_box": [
+                1.25,
+                1,
+                -0.875,
+                1.5,
+                1,
+                0.875
+              ]
+            },
+            "client_posture": {
+              "position": [
+                -774.2514647755069,
+                85,
+                -433.2546970618682
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": false,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "crouch_key": false,
+              "on_ground": false,
+              "client_tick": 19907,
+              "crouching": false
+            },
+            "ordinary_input_requests": 0,
+            "actual_forward_input": 0,
+            "native_relative_position": [
+              1.2485352244931578,
+              1,
+              -0.5632329438610153
+            ],
+            "native_floor_target": [],
+            "last_authoritative_riding_vehicle": ""
+          }
+        },
+        {
+          "line": 4493,
+          "last_line": 4542,
+          "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+          "timestamp": "2026-12-04T08:38:32.3516999Z",
+          "event": {
+            "phase": "server_riding_acknowledged",
+            "journey": "international_train",
+            "ticket": "9dc6b698-b201-40ca-bf4d-f019afd503dc",
+            "native_vehicle": "-533835837308470191",
+            "car": 0,
+            "native_model": "light_rail_3r_rht",
+            "selected_native_door": {
+              "native_platform_validation": true,
+              "world_target": [
+                -774.125,
+                85.05,
+                -433
+              ],
+              "car": 0,
+              "native_model": "light_rail_3r_rht",
+              "native_door_box": [
+                1.25,
+                1,
+                -0.875,
+                1.5,
+                1,
+                0.875
+              ]
+            },
+            "client_posture": {
+              "position": [
+                -774.2514647755069,
+                85,
+                -433.2546970618682
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": false,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "crouch_key": false,
+              "on_ground": false,
+              "client_tick": 19954,
+              "crouching": false
+            },
+            "ordinary_input_requests": 0,
+            "actual_forward_input": 0,
+            "native_relative_position": [],
+            "native_floor_target": [],
+            "last_authoritative_riding_vehicle": "-533835837308470191"
+          }
+        }
+      ],
+      "leg_start_tick": 19956,
+      "leg_arrival_tick": 21332,
+      "trip_finish_tick": 21418,
+      "actual_alighting": {
+        "server_vertical_velocity": -0.0784000015258789,
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "leg": 1,
+        "native_vehicle": "-533835837308470191",
+        "server_on_ground": true,
+        "server_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "server_tick": 21386,
+        "journey": "international_train",
+        "client_tick_after_exit": 21386,
+        "expected_platform_position": [
+          426.5,
+          85.0,
+          -126.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "-2847967931091365973"
+      },
+      "native_wait_progress": [
+        {
+          "server_tick": 14629,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 0,
+          "native_millis": 1796372757124
+        },
+        {
+          "server_tick": 14669,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 1982,
+          "native_millis": 1796372759124
+        },
+        {
+          "server_tick": 14711,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 4080,
+          "native_millis": 1796372761224
+        },
+        {
+          "server_tick": 14750,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 6059,
+          "native_millis": 1796372763174
+        },
+        {
+          "server_tick": 14792,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 8109,
+          "native_millis": 1796372765274
+        },
+        {
+          "server_tick": 14833,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 10144,
+          "native_millis": 1796372767324
+        },
+        {
+          "server_tick": 14873,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 12169,
+          "native_millis": 1796372769324
+        },
+        {
+          "server_tick": 14914,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 14189,
+          "native_millis": 1796372771374
+        },
+        {
+          "server_tick": 14955,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 16241,
+          "native_millis": 1796372773424
+        },
+        {
+          "server_tick": 14995,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 18250,
+          "native_millis": 1796372775424
+        },
+        {
+          "server_tick": 15036,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 20281,
+          "native_millis": 1796372777474
+        },
+        {
+          "server_tick": 15077,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 22333,
+          "native_millis": 1796372779524
+        },
+        {
+          "server_tick": 15118,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 24392,
+          "native_millis": 1796372781574
+        },
+        {
+          "server_tick": 15158,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 26392,
+          "native_millis": 1796372783574
+        },
+        {
+          "server_tick": 15198,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 28426,
+          "native_millis": 1796372785574
+        },
+        {
+          "server_tick": 15240,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 30502,
+          "native_millis": 1796372787674
+        },
+        {
+          "server_tick": 15281,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 32541,
+          "native_millis": 1796372789724
+        },
+        {
+          "server_tick": 15321,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 34565,
+          "native_millis": 1796372791724
+        },
+        {
+          "server_tick": 15361,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 36566,
+          "native_millis": 1796372793724
+        },
+        {
+          "server_tick": 15402,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 38601,
+          "native_millis": 1796372795774
+        },
+        {
+          "server_tick": 15442,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 40602,
+          "native_millis": 1796372797774
+        },
+        {
+          "server_tick": 15483,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 42650,
+          "native_millis": 1796372799824
+        },
+        {
+          "server_tick": 15524,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 44709,
+          "native_millis": 1796372801874
+        },
+        {
+          "server_tick": 15565,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 46751,
+          "native_millis": 1796372803924
+        },
+        {
+          "server_tick": 15606,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 48801,
+          "native_millis": 1796372805974
+        },
+        {
+          "server_tick": 15646,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 50801,
+          "native_millis": 1796372807974
+        },
+        {
+          "server_tick": 15686,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 52812,
+          "native_millis": 1796372809974
+        },
+        {
+          "server_tick": 15726,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 54812,
+          "native_millis": 1796372811974
+        },
+        {
+          "server_tick": 15768,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 56896,
+          "native_millis": 1796372814074
+        },
+        {
+          "server_tick": 15809,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 58931,
+          "native_millis": 1796372816124
+        },
+        {
+          "server_tick": 15850,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 60988,
+          "native_millis": 1796372818174
+        },
+        {
+          "server_tick": 15890,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 63010,
+          "native_millis": 1796372820174
+        },
+        {
+          "server_tick": 15932,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 65099,
+          "native_millis": 1796372822274
+        },
+        {
+          "server_tick": 15972,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 67118,
+          "native_millis": 1796372824274
+        },
+        {
+          "server_tick": 16012,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 69119,
+          "native_millis": 1796372826274
+        },
+        {
+          "server_tick": 16053,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 71130,
+          "native_millis": 1796372828324
+        },
+        {
+          "server_tick": 16093,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 73130,
+          "native_millis": 1796372830324
+        },
+        {
+          "server_tick": 16133,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 75140,
+          "native_millis": 1796372832324
+        },
+        {
+          "server_tick": 16174,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 77191,
+          "native_millis": 1796372834374
+        },
+        {
+          "server_tick": 16214,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 79199,
+          "native_millis": 1796372836374
+        },
+        {
+          "server_tick": 16254,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 81213,
+          "native_millis": 1796372838374
+        },
+        {
+          "server_tick": 16295,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 83259,
+          "native_millis": 1796372840424
+        },
+        {
+          "server_tick": 16336,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 85287,
+          "native_millis": 1796372842474
+        },
+        {
+          "server_tick": 16376,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 87295,
+          "native_millis": 1796372844474
+        },
+        {
+          "server_tick": 16416,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 89300,
+          "native_millis": 1796372846474
+        },
+        {
+          "server_tick": 16457,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 91357,
+          "native_millis": 1796372848524
+        },
+        {
+          "server_tick": 16498,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 93386,
+          "native_millis": 1796372850574
+        },
+        {
+          "server_tick": 16538,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 95390,
+          "native_millis": 1796372852574
+        },
+        {
+          "server_tick": 16578,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 97413,
+          "native_millis": 1796372854574
+        },
+        {
+          "server_tick": 16619,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 99453,
+          "native_millis": 1796372856624
+        },
+        {
+          "server_tick": 16659,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 101461,
+          "native_millis": 1796372858624
+        },
+        {
+          "server_tick": 16700,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 103511,
+          "native_millis": 1796372860674
+        },
+        {
+          "server_tick": 16741,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 105535,
+          "native_millis": 1796372862724
+        },
+        {
+          "server_tick": 16781,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 107567,
+          "native_millis": 1796372864724
+        },
+        {
+          "server_tick": 16822,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 109600,
+          "native_millis": 1796372866774
+        },
+        {
+          "server_tick": 16863,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 111658,
+          "native_millis": 1796372868824
+        },
+        {
+          "server_tick": 16904,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 113684,
+          "native_millis": 1796372870874
+        },
+        {
+          "server_tick": 16945,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 115740,
+          "native_millis": 1796372872924
+        },
+        {
+          "server_tick": 16986,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 117785,
+          "native_millis": 1796372874974
+        },
+        {
+          "server_tick": 17026,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 119788,
+          "native_millis": 1796372876974
+        },
+        {
+          "server_tick": 17067,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 121843,
+          "native_millis": 1796372879024
+        },
+        {
+          "server_tick": 17107,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 123853,
+          "native_millis": 1796372881024
+        },
+        {
+          "server_tick": 17147,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 125876,
+          "native_millis": 1796372883024
+        },
+        {
+          "server_tick": 17188,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 127923,
+          "native_millis": 1796372885074
+        },
+        {
+          "server_tick": 17228,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 129924,
+          "native_millis": 1796372887074
+        },
+        {
+          "server_tick": 17269,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 131950,
+          "native_millis": 1796372889124
+        },
+        {
+          "server_tick": 17310,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 134005,
+          "native_millis": 1796372891174
+        },
+        {
+          "server_tick": 17350,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 136011,
+          "native_millis": 1796372893174
+        },
+        {
+          "server_tick": 17390,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 138014,
+          "native_millis": 1796372895174
+        },
+        {
+          "server_tick": 17431,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 140041,
+          "native_millis": 1796372897224
+        },
+        {
+          "server_tick": 17472,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 142084,
+          "native_millis": 1796372899274
+        },
+        {
+          "server_tick": 17512,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 144102,
+          "native_millis": 1796372901274
+        },
+        {
+          "server_tick": 17553,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 146152,
+          "native_millis": 1796372903324
+        },
+        {
+          "server_tick": 17594,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 148208,
+          "native_millis": 1796372905374
+        },
+        {
+          "server_tick": 17635,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 150245,
+          "native_millis": 1796372907424
+        },
+        {
+          "server_tick": 17676,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 152280,
+          "native_millis": 1796372909474
+        },
+        {
+          "server_tick": 17716,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 154319,
+          "native_millis": 1796372911474
+        },
+        {
+          "server_tick": 17757,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 156338,
+          "native_millis": 1796372913524
+        },
+        {
+          "server_tick": 17797,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 158375,
+          "native_millis": 1796372915524
+        },
+        {
+          "server_tick": 17838,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 160380,
+          "native_millis": 1796372917574
+        },
+        {
+          "server_tick": 17878,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 162404,
+          "native_millis": 1796372919574
+        },
+        {
+          "server_tick": 17919,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 164440,
+          "native_millis": 1796372921624
+        },
+        {
+          "server_tick": 17960,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 166493,
+          "native_millis": 1796372923674
+        },
+        {
+          "server_tick": 18000,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 169121,
+          "native_millis": 1796372925674
+        },
+        {
+          "server_tick": 18042,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 170586,
+          "native_millis": 1796372927774
+        },
+        {
+          "server_tick": 18082,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 172608,
+          "native_millis": 1796372929774
+        },
+        {
+          "server_tick": 18123,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 174661,
+          "native_millis": 1796372931824
+        },
+        {
+          "server_tick": 18164,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 176708,
+          "native_millis": 1796372933874
+        },
+        {
+          "server_tick": 18204,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 178712,
+          "native_millis": 1796372935874
+        },
+        {
+          "server_tick": 18245,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 180758,
+          "native_millis": 1796372937924
+        },
+        {
+          "server_tick": 18286,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 182816,
+          "native_millis": 1796372939974
+        },
+        {
+          "server_tick": 18327,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 184831,
+          "native_millis": 1796372942024
+        },
+        {
+          "server_tick": 18367,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 186861,
+          "native_millis": 1796372944024
+        },
+        {
+          "server_tick": 18408,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 188895,
+          "native_millis": 1796372946074
+        },
+        {
+          "server_tick": 18448,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 190899,
+          "native_millis": 1796372948074
+        },
+        {
+          "server_tick": 18488,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 192908,
+          "native_millis": 1796372950074
+        },
+        {
+          "server_tick": 18531,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 195055,
+          "native_millis": 1796372952224
+        },
+        {
+          "server_tick": 18571,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 197062,
+          "native_millis": 1796372954224
+        },
+        {
+          "server_tick": 18611,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 199069,
+          "native_millis": 1796372956224
+        },
+        {
+          "server_tick": 18652,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 201121,
+          "native_millis": 1796372958274
+        },
+        {
+          "server_tick": 18693,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 203143,
+          "native_millis": 1796372960324
+        },
+        {
+          "server_tick": 18734,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 205202,
+          "native_millis": 1796372962374
+        },
+        {
+          "server_tick": 18775,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 207249,
+          "native_millis": 1796372964424
+        },
+        {
+          "server_tick": 18816,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 209315,
+          "native_millis": 1796372966474
+        },
+        {
+          "server_tick": 18857,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 211351,
+          "native_millis": 1796372968524
+        },
+        {
+          "server_tick": 18898,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 213380,
+          "native_millis": 1796372970574
+        },
+        {
+          "server_tick": 18938,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 215400,
+          "native_millis": 1796372972574
+        },
+        {
+          "server_tick": 18978,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 217405,
+          "native_millis": 1796372974574
+        },
+        {
+          "server_tick": 19018,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 219412,
+          "native_millis": 1796372976574
+        },
+        {
+          "server_tick": 19058,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 221414,
+          "native_millis": 1796372978574
+        },
+        {
+          "server_tick": 19099,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 223435,
+          "native_millis": 1796372980624
+        },
+        {
+          "server_tick": 19140,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 225488,
+          "native_millis": 1796372982674
+        },
+        {
+          "server_tick": 19180,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 227497,
+          "native_millis": 1796372984674
+        },
+        {
+          "server_tick": 19221,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 229536,
+          "native_millis": 1796372986724
+        },
+        {
+          "server_tick": 19261,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 231560,
+          "native_millis": 1796372988724
+        },
+        {
+          "server_tick": 19302,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 233590,
+          "native_millis": 1796372990774
+        },
+        {
+          "server_tick": 19342,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 235609,
+          "native_millis": 1796372992774
+        },
+        {
+          "server_tick": 19383,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 237643,
+          "native_millis": 1796372994824
+        },
+        {
+          "server_tick": 19424,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 239697,
+          "native_millis": 1796372996874
+        },
+        {
+          "server_tick": 19465,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 241760,
+          "native_millis": 1796372998924
+        },
+        {
+          "server_tick": 19506,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 243790,
+          "native_millis": 1796373000974
+        },
+        {
+          "server_tick": 19546,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 245812,
+          "native_millis": 1796373002974
+        },
+        {
+          "server_tick": 19587,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 247860,
+          "native_millis": 1796373005024
+        },
+        {
+          "server_tick": 19628,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 249921,
+          "native_millis": 1796373007074
+        },
+        {
+          "server_tick": 19669,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 251937,
+          "native_millis": 1796373009124
+        },
+        {
+          "server_tick": 19710,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 253989,
+          "native_millis": 1796373011174
+        },
+        {
+          "server_tick": 19751,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 256045,
+          "native_millis": 1796373013224
+        },
+        {
+          "server_tick": 19792,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 258104,
+          "native_millis": 1796373015274
+        },
+        {
+          "server_tick": 19833,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 260148,
+          "native_millis": 1796373017324
+        },
+        {
+          "server_tick": 19873,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 262154,
+          "native_millis": 1796373019324
+        },
+        {
+          "server_tick": 19913,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 264161,
+          "native_millis": 1796373021324
+        },
+        {
+          "server_tick": 19954,
+          "riding_native_vehicle": "-533835837308470191",
+          "wall_elapsed_millis": 266212,
+          "native_millis": 1796373023374
+        }
+      ],
+      "supported_approach": {
+        "events": {
+          "standing_forward_requested": {
+            "leg": 1,
+            "origin_platform": "4924162903488245527",
+            "ticket": "9dc6b698-b201-40ca-bf4d-f019afd503dc",
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_vehicle": "-533835837308470191",
+            "native_route": "1752635760023450680",
+            "native_model": "light_rail_3r_rht",
+            "schema": 1,
+            "journey": "international_train",
+            "actual_body_box": [
+              -773.8753911637875,
+              85.0,
+              -431.65721244838784,
+              -773.2753911399457,
+              86.79999995231628,
+              -431.057212424546
+            ],
+            "world_target": [
+              -774.125,
+              85.05,
+              -433.0
+            ],
+            "overlapping_loaded_support": [
+              {
+                "center": [
+                  -773.5,
+                  85.0,
+                  -431.5
+                ],
+                "block": [
+                  -774,
+                  84,
+                  -432
+                ],
+                "actual_collision_box": [
+                  -774.0,
+                  84.0,
+                  -432.0,
+                  -773.0,
+                  85.0,
+                  -431.0
+                ]
+              }
+            ],
+            "phase": "standing_forward_requested",
+            "client_posture": {
+              "position": [
+                -773.5753911518666,
+                85.0,
+                -431.3572124364669
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": true,
+              "velocity": [
+                0.030004303941118908,
+                -0.0784000015258789,
+                -0.0916282389270676
+              ],
+              "crouch_key": false,
+              "on_ground": true,
+              "client_tick": 19896,
+              "crouching": false
+            },
+            "car": 0,
+            "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          },
+          "ordinary_path_input_requested": {
+            "leg": 1,
+            "origin_platform": "4924162903488245527",
+            "ticket": "9dc6b698-b201-40ca-bf4d-f019afd503dc",
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_vehicle": "-533835837308470191",
+            "native_route": "1752635760023450680",
+            "native_model": "light_rail_3r_rht",
+            "schema": 1,
+            "journey": "international_train",
+            "actual_body_box": [
+              -772.8000000119209,
+              85.0,
+              -430.80000001192093,
+              -772.1999999880791,
+              86.79999995231628,
+              -430.19999998807907
+            ],
+            "world_target": [
+              -774.125,
+              85.05,
+              -433.0
+            ],
+            "overlapping_loaded_support": [
+              {
+                "center": [
+                  -772.5,
+                  85.0,
+                  -430.5
+                ],
+                "block": [
+                  -773,
+                  84,
+                  -431
+                ],
+                "actual_collision_box": [
+                  -773.0,
+                  84.0,
+                  -431.0,
+                  -772.0,
+                  85.0,
+                  -430.0
+                ]
+              }
+            ],
+            "phase": "ordinary_path_input_requested",
+            "client_posture": {
+              "position": [
+                -772.5,
+                85.0,
+                -430.5
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": true,
+              "velocity": [
+                0.0,
+                -0.0784000015258789,
+                0.0
+              ],
+              "crouch_key": false,
+              "on_ground": true,
+              "client_tick": 19883,
+              "crouching": false
+            },
+            "car": 0,
+            "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          },
+          "selected_door_observed": {
+            "leg": 1,
+            "origin_platform": "4924162903488245527",
+            "ticket": "9dc6b698-b201-40ca-bf4d-f019afd503dc",
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_vehicle": "-533835837308470191",
+            "native_route": "1752635760023450680",
+            "native_model": "light_rail_3r_rht",
+            "schema": 1,
+            "journey": "international_train",
+            "actual_body_box": [
+              -772.8000000119209,
+              85.0,
+              -430.80000001192093,
+              -772.1999999880791,
+              86.5,
+              -430.19999998807907
+            ],
+            "world_target": [
+              -774.125,
+              85.05,
+              -433.0
+            ],
+            "overlapping_loaded_support": [
+              {
+                "center": [
+                  -772.5,
+                  85.0,
+                  -430.5
+                ],
+                "block": [
+                  -773,
+                  84,
+                  -431
+                ],
+                "actual_collision_box": [
+                  -773.0,
+                  84.0,
+                  -431.0,
+                  -772.0,
+                  85.0,
+                  -430.0
+                ]
+              }
+            ],
+            "phase": "selected_door_observed",
+            "client_posture": {
+              "position": [
+                -772.5,
+                85.0,
+                -430.5
+              ],
+              "jump_key": false,
+              "shift_down": true,
+              "forward_key": false,
+              "velocity": [
+                0.0,
+                -0.0784000015258789,
+                0.0
+              ],
+              "crouch_key": true,
+              "on_ground": true,
+              "client_tick": 19881,
+              "crouching": true
+            },
+            "car": 0,
+            "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          },
+          "firm_support_before_path_release": {
+            "leg": 1,
+            "origin_platform": "4924162903488245527",
+            "ticket": "9dc6b698-b201-40ca-bf4d-f019afd503dc",
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_vehicle": "-533835837308470191",
+            "native_route": "1752635760023450680",
+            "native_model": "light_rail_3r_rht",
+            "schema": 1,
+            "journey": "international_train",
+            "actual_body_box": [
+              -772.8000000119209,
+              85.0,
+              -430.80000001192093,
+              -772.1999999880791,
+              86.5,
+              -430.19999998807907
+            ],
+            "world_target": [
+              -774.125,
+              85.05,
+              -433.0
+            ],
+            "overlapping_loaded_support": [
+              {
+                "center": [
+                  -772.5,
+                  85.0,
+                  -430.5
+                ],
+                "block": [
+                  -773,
+                  84,
+                  -431
+                ],
+                "actual_collision_box": [
+                  -773.0,
+                  84.0,
+                  -431.0,
+                  -772.0,
+                  85.0,
+                  -430.0
+                ]
+              }
+            ],
+            "phase": "firm_support_before_path_release",
+            "client_posture": {
+              "position": [
+                -772.5,
+                85.0,
+                -430.5
+              ],
+              "jump_key": false,
+              "shift_down": true,
+              "forward_key": false,
+              "velocity": [
+                0.0,
+                -0.0784000015258789,
+                0.0
+              ],
+              "crouch_key": true,
+              "on_ground": true,
+              "client_tick": 19881,
+              "crouching": true
+            },
+            "car": 0,
+            "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          }
+        },
+        "kind": "loaded_support_key_guidance_v1",
+        "scope": "Input guidance observations only; original paid-native door, boarding, movement and deadline assertions remain authoritative",
+        "schema": 1,
+        "event_limit": 6
+      }
+    },
+    {
+      "journey": "return_train",
+      "ticket": "20731c5a-a1ea-4e71-88f2-a399a238a842",
+      "paid": 2,
+      "gold_before": 908319,
+      "gold_after": 908317,
+      "native_vehicle": "6697249955939074074",
+      "original_rider_events": [
+        {
+          "line": 5689,
+          "last_line": 5742,
+          "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+          "timestamp": "2026-12-04T08:48:31.7530371Z",
+          "event": {
+            "phase": "client_riding_unacknowledged",
+            "journey": "return_train",
+            "ticket": "20731c5a-a1ea-4e71-88f2-a399a238a842",
+            "native_vehicle": "6697249955939074074",
+            "car": 0,
+            "native_model": "light_rail_3r_rht",
+            "selected_native_door": {
+              "native_platform_validation": true,
+              "world_target": [
+                424.875,
+                85.05,
+                -129
+              ],
+              "car": 0,
+              "native_model": "light_rail_3r_rht",
+              "native_door_box": [
+                1.25,
+                1,
+                -0.875,
+                1.5,
+                1,
+                0.875
+              ]
+            },
+            "client_posture": {
+              "position": [
+                424.56562501192093,
+                85,
+                -129.53223617905627
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": false,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "crouch_key": false,
+              "on_ground": false,
+              "client_tick": 31943,
+              "crouching": false
+            },
+            "ordinary_input_requests": 0,
+            "actual_forward_input": 0,
+            "native_relative_position": [
+              1.065625011920929,
+              1,
+              -0.8009165681177048
+            ],
+            "native_floor_target": [],
+            "last_authoritative_riding_vehicle": ""
+          }
+        },
+        {
+          "line": 5743,
+          "last_line": 5800,
+          "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+          "timestamp": "2026-12-04T08:48:31.7631547Z",
+          "event": {
+            "phase": "ordinary_native_rider_input_requested",
+            "journey": "return_train",
+            "ticket": "20731c5a-a1ea-4e71-88f2-a399a238a842",
+            "native_vehicle": "6697249955939074074",
+            "car": 0,
+            "native_model": "light_rail_3r_rht",
+            "selected_native_door": {
+              "native_platform_validation": true,
+              "world_target": [
+                424.875,
+                85.05,
+                -129
+              ],
+              "car": 0,
+              "native_model": "light_rail_3r_rht",
+              "native_door_box": [
+                1.25,
+                1,
+                -0.875,
+                1.5,
+                1,
+                0.875
+              ]
+            },
+            "client_posture": {
+              "position": [
+                424.56562501192093,
+                85,
+                -129.53223617905627
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": true,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "crouch_key": false,
+              "on_ground": false,
+              "client_tick": 31943,
+              "crouching": false
+            },
+            "ordinary_input_requests": 1,
+            "actual_forward_input": 0,
+            "native_relative_position": [
+              1.065625011920929,
+              1,
+              -0.8009165681177048
+            ],
+            "native_floor_target": [
+              0.8248999880790711,
+              1,
+              -0.6998999880790711
+            ],
+            "last_authoritative_riding_vehicle": ""
+          }
+        },
+        {
+          "line": 5801,
+          "last_line": 5854,
+          "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+          "timestamp": "2026-12-04T08:48:31.9538675Z",
+          "event": {
+            "phase": "native_relative_motion_observed",
+            "journey": "return_train",
+            "ticket": "20731c5a-a1ea-4e71-88f2-a399a238a842",
+            "native_vehicle": "6697249955939074074",
+            "car": 0,
+            "native_model": "light_rail_3r_rht",
+            "selected_native_door": {
+              "native_platform_validation": true,
+              "world_target": [
+                424.875,
+                85.05,
+                -129
+              ],
+              "car": 0,
+              "native_model": "light_rail_3r_rht",
+              "native_door_box": [
+                1.25,
+                1,
+                -0.875,
+                1.5,
+                1,
+                0.875
+              ]
+            },
+            "client_posture": {
+              "position": [
+                423.8325781209979,
+                85,
+                -129.22462603742875
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": false,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "crouch_key": false,
+              "on_ground": false,
+              "client_tick": 31946,
+              "crouching": false
+            },
+            "ordinary_input_requests": 3,
+            "actual_forward_input": 0.98,
+            "native_relative_position": [
+              0.7936139090571253,
+              1,
+              -0.6867719275602262
+            ],
+            "native_floor_target": [],
+            "last_authoritative_riding_vehicle": ""
+          }
+        },
+        {
+          "line": 5855,
+          "last_line": 5904,
+          "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+          "timestamp": "2026-12-04T08:48:34.2517417Z",
+          "event": {
+            "phase": "server_riding_acknowledged",
+            "journey": "return_train",
+            "ticket": "20731c5a-a1ea-4e71-88f2-a399a238a842",
+            "native_vehicle": "6697249955939074074",
+            "car": 0,
+            "native_model": "light_rail_3r_rht",
+            "selected_native_door": {
+              "native_platform_validation": true,
+              "world_target": [
+                424.875,
+                85.05,
+                -129
+              ],
+              "car": 0,
+              "native_model": "light_rail_3r_rht",
+              "native_door_box": [
+                1.25,
+                1,
+                -0.875,
+                1.5,
+                1,
+                0.875
+              ]
+            },
+            "client_posture": {
+              "position": [
+                423.8325781209979,
+                85,
+                -129.22462603742875
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": false,
+              "velocity": [
+                0,
+                0,
+                0
+              ],
+              "crouch_key": false,
+              "on_ground": false,
+              "client_tick": 31992,
+              "crouching": false
+            },
+            "ordinary_input_requests": 3,
+            "actual_forward_input": 0,
+            "native_relative_position": [],
+            "native_floor_target": [],
+            "last_authoritative_riding_vehicle": "6697249955939074074"
+          }
+        }
+      ],
+      "leg_start_tick": 31992,
+      "leg_arrival_tick": 33362,
+      "trip_finish_tick": 33448,
+      "actual_alighting": {
+        "server_vertical_velocity": -0.0784000015258789,
+        "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+        "client_position_after_exit": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "leg": 1,
+        "native_vehicle": "6697249955939074074",
+        "server_on_ground": true,
+        "server_position": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "server_tick": 33417,
+        "journey": "return_train",
+        "client_tick_after_exit": 33415,
+        "expected_platform_position": [
+          -772.5,
+          85.0,
+          -430.5
+        ],
+        "distance_squared": 0.0,
+        "destination_platform": "4924162903488245527"
+      },
+      "native_wait_progress": [
+        {
+          "server_tick": 21500,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 0,
+          "native_millis": 1796373100674
+        },
+        {
+          "server_tick": 21541,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 2045,
+          "native_millis": 1796373102724
+        },
+        {
+          "server_tick": 21582,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 4103,
+          "native_millis": 1796373104774
+        },
+        {
+          "server_tick": 21623,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 6129,
+          "native_millis": 1796373106824
+        },
+        {
+          "server_tick": 21664,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 8158,
+          "native_millis": 1796373108874
+        },
+        {
+          "server_tick": 21705,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 10213,
+          "native_millis": 1796373110924
+        },
+        {
+          "server_tick": 21745,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 12241,
+          "native_millis": 1796373112924
+        },
+        {
+          "server_tick": 21786,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 14276,
+          "native_millis": 1796373114974
+        },
+        {
+          "server_tick": 21827,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 16316,
+          "native_millis": 1796373117024
+        },
+        {
+          "server_tick": 21868,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 18377,
+          "native_millis": 1796373119074
+        },
+        {
+          "server_tick": 21908,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 20382,
+          "native_millis": 1796373121074
+        },
+        {
+          "server_tick": 21949,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 22443,
+          "native_millis": 1796373123124
+        },
+        {
+          "server_tick": 21989,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 24444,
+          "native_millis": 1796373125124
+        },
+        {
+          "server_tick": 22030,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 26468,
+          "native_millis": 1796373127174
+        },
+        {
+          "server_tick": 22070,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 28498,
+          "native_millis": 1796373129174
+        },
+        {
+          "server_tick": 22111,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 30545,
+          "native_millis": 1796373131224
+        },
+        {
+          "server_tick": 22153,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 32624,
+          "native_millis": 1796373133324
+        },
+        {
+          "server_tick": 22194,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 34676,
+          "native_millis": 1796373135374
+        },
+        {
+          "server_tick": 22235,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 36719,
+          "native_millis": 1796373137424
+        },
+        {
+          "server_tick": 22276,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 38761,
+          "native_millis": 1796373139474
+        },
+        {
+          "server_tick": 22317,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 40809,
+          "native_millis": 1796373141524
+        },
+        {
+          "server_tick": 22357,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 42852,
+          "native_millis": 1796373143524
+        },
+        {
+          "server_tick": 22398,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 44890,
+          "native_millis": 1796373145574
+        },
+        {
+          "server_tick": 22439,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 46913,
+          "native_millis": 1796373147624
+        },
+        {
+          "server_tick": 22480,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 48968,
+          "native_millis": 1796373149674
+        },
+        {
+          "server_tick": 22521,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 51029,
+          "native_millis": 1796373151724
+        },
+        {
+          "server_tick": 22562,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 53068,
+          "native_millis": 1796373153774
+        },
+        {
+          "server_tick": 22602,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 55069,
+          "native_millis": 1796373155774
+        },
+        {
+          "server_tick": 22642,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 57087,
+          "native_millis": 1796373157774
+        },
+        {
+          "server_tick": 22683,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 59137,
+          "native_millis": 1796373159824
+        },
+        {
+          "server_tick": 22723,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 61150,
+          "native_millis": 1796373161824
+        },
+        {
+          "server_tick": 22764,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 63187,
+          "native_millis": 1796373163874
+        },
+        {
+          "server_tick": 22805,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 65209,
+          "native_millis": 1796373165924
+        },
+        {
+          "server_tick": 22845,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 67225,
+          "native_millis": 1796373167924
+        },
+        {
+          "server_tick": 22886,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 69276,
+          "native_millis": 1796373169974
+        },
+        {
+          "server_tick": 22927,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 71322,
+          "native_millis": 1796373172024
+        },
+        {
+          "server_tick": 22968,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 73379,
+          "native_millis": 1796373174074
+        },
+        {
+          "server_tick": 23009,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 75410,
+          "native_millis": 1796373176124
+        },
+        {
+          "server_tick": 23050,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 77465,
+          "native_millis": 1796373178174
+        },
+        {
+          "server_tick": 23090,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 79477,
+          "native_millis": 1796373180174
+        },
+        {
+          "server_tick": 23131,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 81537,
+          "native_millis": 1796373182224
+        },
+        {
+          "server_tick": 23171,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 83543,
+          "native_millis": 1796373184224
+        },
+        {
+          "server_tick": 23211,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 85553,
+          "native_millis": 1796373186224
+        },
+        {
+          "server_tick": 23251,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 87554,
+          "native_millis": 1796373188224
+        },
+        {
+          "server_tick": 23292,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 89576,
+          "native_millis": 1796373190274
+        },
+        {
+          "server_tick": 23332,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 91605,
+          "native_millis": 1796373192274
+        },
+        {
+          "server_tick": 23373,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 93625,
+          "native_millis": 1796373194324
+        },
+        {
+          "server_tick": 23414,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 95681,
+          "native_millis": 1796373196374
+        },
+        {
+          "server_tick": 23455,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 97708,
+          "native_millis": 1796373198424
+        },
+        {
+          "server_tick": 23495,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 99725,
+          "native_millis": 1796373200424
+        },
+        {
+          "server_tick": 23536,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 101792,
+          "native_millis": 1796373202474
+        },
+        {
+          "server_tick": 23577,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 103829,
+          "native_millis": 1796373204524
+        },
+        {
+          "server_tick": 23618,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 105863,
+          "native_millis": 1796373206574
+        },
+        {
+          "server_tick": 23659,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 107922,
+          "native_millis": 1796373208624
+        },
+        {
+          "server_tick": 23700,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 109999,
+          "native_millis": 1796373210674
+        },
+        {
+          "server_tick": 23742,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 112065,
+          "native_millis": 1796373212774
+        },
+        {
+          "server_tick": 23782,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 114077,
+          "native_millis": 1796373214774
+        },
+        {
+          "server_tick": 23822,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 116081,
+          "native_millis": 1796373216774
+        },
+        {
+          "server_tick": 23862,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 118090,
+          "native_millis": 1796373218774
+        },
+        {
+          "server_tick": 23903,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 120133,
+          "native_millis": 1796373220824
+        },
+        {
+          "server_tick": 23944,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 122182,
+          "native_millis": 1796373222874
+        },
+        {
+          "server_tick": 23985,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 124224,
+          "native_millis": 1796373224924
+        },
+        {
+          "server_tick": 24026,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 126283,
+          "native_millis": 1796373226974
+        },
+        {
+          "server_tick": 24066,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 128295,
+          "native_millis": 1796373228974
+        },
+        {
+          "server_tick": 24098,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 130461,
+          "native_millis": 1796373230574
+        },
+        {
+          "server_tick": 24147,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 132328,
+          "native_millis": 1796373233024
+        },
+        {
+          "server_tick": 24187,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 134347,
+          "native_millis": 1796373235024
+        },
+        {
+          "server_tick": 24228,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 136386,
+          "native_millis": 1796373237074
+        },
+        {
+          "server_tick": 24268,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 138402,
+          "native_millis": 1796373239074
+        },
+        {
+          "server_tick": 24309,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 140428,
+          "native_millis": 1796373241124
+        },
+        {
+          "server_tick": 24350,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 142496,
+          "native_millis": 1796373243174
+        },
+        {
+          "server_tick": 24391,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 144537,
+          "native_millis": 1796373245224
+        },
+        {
+          "server_tick": 24431,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 146541,
+          "native_millis": 1796373247224
+        },
+        {
+          "server_tick": 24471,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 148546,
+          "native_millis": 1796373249224
+        },
+        {
+          "server_tick": 24512,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 150570,
+          "native_millis": 1796373251274
+        },
+        {
+          "server_tick": 24553,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 152631,
+          "native_millis": 1796373253324
+        },
+        {
+          "server_tick": 24593,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 154639,
+          "native_millis": 1796373255324
+        },
+        {
+          "server_tick": 24634,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 156696,
+          "native_millis": 1796373257374
+        },
+        {
+          "server_tick": 24675,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 158712,
+          "native_millis": 1796373259424
+        },
+        {
+          "server_tick": 24716,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 160762,
+          "native_millis": 1796373261474
+        },
+        {
+          "server_tick": 24756,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 162764,
+          "native_millis": 1796373263474
+        },
+        {
+          "server_tick": 24797,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 164812,
+          "native_millis": 1796373265524
+        },
+        {
+          "server_tick": 24837,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 166819,
+          "native_millis": 1796373267524
+        },
+        {
+          "server_tick": 24878,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 168862,
+          "native_millis": 1796373269574
+        },
+        {
+          "server_tick": 24919,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 170914,
+          "native_millis": 1796373271624
+        },
+        {
+          "server_tick": 24960,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 172959,
+          "native_millis": 1796373273674
+        },
+        {
+          "server_tick": 25000,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 174999,
+          "native_millis": 1796373275674
+        },
+        {
+          "server_tick": 25041,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 177032,
+          "native_millis": 1796373277724
+        },
+        {
+          "server_tick": 25082,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 179060,
+          "native_millis": 1796373279774
+        },
+        {
+          "server_tick": 25122,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 181088,
+          "native_millis": 1796373281774
+        },
+        {
+          "server_tick": 25163,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 183108,
+          "native_millis": 1796373283824
+        },
+        {
+          "server_tick": 25204,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 185188,
+          "native_millis": 1796373285874
+        },
+        {
+          "server_tick": 25245,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 187212,
+          "native_millis": 1796373287924
+        },
+        {
+          "server_tick": 25286,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 189269,
+          "native_millis": 1796373289974
+        },
+        {
+          "server_tick": 25327,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 191315,
+          "native_millis": 1796373292024
+        },
+        {
+          "server_tick": 25367,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 193334,
+          "native_millis": 1796373294024
+        },
+        {
+          "server_tick": 25408,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 195361,
+          "native_millis": 1796373296074
+        },
+        {
+          "server_tick": 25448,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 197369,
+          "native_millis": 1796373298074
+        },
+        {
+          "server_tick": 25489,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 199421,
+          "native_millis": 1796373300124
+        },
+        {
+          "server_tick": 25529,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 201446,
+          "native_millis": 1796373302124
+        },
+        {
+          "server_tick": 25570,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 203492,
+          "native_millis": 1796373304174
+        },
+        {
+          "server_tick": 25612,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 205581,
+          "native_millis": 1796373306274
+        },
+        {
+          "server_tick": 25653,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 207616,
+          "native_millis": 1796373308324
+        },
+        {
+          "server_tick": 25694,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 209669,
+          "native_millis": 1796373310374
+        },
+        {
+          "server_tick": 25735,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 211719,
+          "native_millis": 1796373312424
+        },
+        {
+          "server_tick": 25777,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 213809,
+          "native_millis": 1796373314524
+        },
+        {
+          "server_tick": 25817,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 215816,
+          "native_millis": 1796373316524
+        },
+        {
+          "server_tick": 25858,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 217861,
+          "native_millis": 1796373318574
+        },
+        {
+          "server_tick": 25899,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 219908,
+          "native_millis": 1796373320624
+        },
+        {
+          "server_tick": 25939,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 221910,
+          "native_millis": 1796373322624
+        },
+        {
+          "server_tick": 25979,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 223911,
+          "native_millis": 1796373324624
+        },
+        {
+          "server_tick": 26020,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 225979,
+          "native_millis": 1796373326674
+        },
+        {
+          "server_tick": 26061,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 228013,
+          "native_millis": 1796373328724
+        },
+        {
+          "server_tick": 26101,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 230029,
+          "native_millis": 1796373330724
+        },
+        {
+          "server_tick": 26141,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 232041,
+          "native_millis": 1796373332724
+        },
+        {
+          "server_tick": 26182,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 234090,
+          "native_millis": 1796373334774
+        },
+        {
+          "server_tick": 26222,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 236093,
+          "native_millis": 1796373336774
+        },
+        {
+          "server_tick": 26263,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 238151,
+          "native_millis": 1796373338824
+        },
+        {
+          "server_tick": 26303,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 240153,
+          "native_millis": 1796373340824
+        },
+        {
+          "server_tick": 26345,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 242211,
+          "native_millis": 1796373342924
+        },
+        {
+          "server_tick": 26385,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 244211,
+          "native_millis": 1796373344924
+        },
+        {
+          "server_tick": 26426,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 246271,
+          "native_millis": 1796373346974
+        },
+        {
+          "server_tick": 26467,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 248335,
+          "native_millis": 1796373349024
+        },
+        {
+          "server_tick": 26508,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 250360,
+          "native_millis": 1796373351074
+        },
+        {
+          "server_tick": 26548,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 252364,
+          "native_millis": 1796373353074
+        },
+        {
+          "server_tick": 26588,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 254389,
+          "native_millis": 1796373355074
+        },
+        {
+          "server_tick": 26628,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 256392,
+          "native_millis": 1796373357074
+        },
+        {
+          "server_tick": 26669,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 258422,
+          "native_millis": 1796373359124
+        },
+        {
+          "server_tick": 26709,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 260456,
+          "native_millis": 1796373361124
+        },
+        {
+          "server_tick": 26751,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 262515,
+          "native_millis": 1796373363224
+        },
+        {
+          "server_tick": 26791,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 264535,
+          "native_millis": 1796373365224
+        },
+        {
+          "server_tick": 26831,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 266546,
+          "native_millis": 1796373367224
+        },
+        {
+          "server_tick": 26872,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 268573,
+          "native_millis": 1796373369274
+        },
+        {
+          "server_tick": 26913,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 270615,
+          "native_millis": 1796373371324
+        },
+        {
+          "server_tick": 26954,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 272666,
+          "native_millis": 1796373373374
+        },
+        {
+          "server_tick": 26995,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 274708,
+          "native_millis": 1796373375424
+        },
+        {
+          "server_tick": 27036,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 276777,
+          "native_millis": 1796373377474
+        },
+        {
+          "server_tick": 27077,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 278835,
+          "native_millis": 1796373379524
+        },
+        {
+          "server_tick": 27118,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 280887,
+          "native_millis": 1796373381574
+        },
+        {
+          "server_tick": 27158,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 282893,
+          "native_millis": 1796373383574
+        },
+        {
+          "server_tick": 27198,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 284896,
+          "native_millis": 1796373385574
+        },
+        {
+          "server_tick": 27239,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 286945,
+          "native_millis": 1796373387624
+        },
+        {
+          "server_tick": 27279,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 288955,
+          "native_millis": 1796373389624
+        },
+        {
+          "server_tick": 27320,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 290973,
+          "native_millis": 1796373391674
+        },
+        {
+          "server_tick": 27361,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 293013,
+          "native_millis": 1796373393724
+        },
+        {
+          "server_tick": 27401,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 295041,
+          "native_millis": 1796373395724
+        },
+        {
+          "server_tick": 27442,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 297067,
+          "native_millis": 1796373397774
+        },
+        {
+          "server_tick": 27483,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 299111,
+          "native_millis": 1796373399824
+        },
+        {
+          "server_tick": 27523,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 301128,
+          "native_millis": 1796373401824
+        },
+        {
+          "server_tick": 27564,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 303159,
+          "native_millis": 1796373403874
+        },
+        {
+          "server_tick": 27604,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 305165,
+          "native_millis": 1796373405874
+        },
+        {
+          "server_tick": 27644,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 307166,
+          "native_millis": 1796373407874
+        },
+        {
+          "server_tick": 27684,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 309173,
+          "native_millis": 1796373409874
+        },
+        {
+          "server_tick": 27725,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 311222,
+          "native_millis": 1796373411924
+        },
+        {
+          "server_tick": 27766,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 313303,
+          "native_millis": 1796373413974
+        },
+        {
+          "server_tick": 27807,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 315341,
+          "native_millis": 1796373416024
+        },
+        {
+          "server_tick": 27847,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 317352,
+          "native_millis": 1796373418024
+        },
+        {
+          "server_tick": 27888,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 319377,
+          "native_millis": 1796373420074
+        },
+        {
+          "server_tick": 27929,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 321433,
+          "native_millis": 1796373422124
+        },
+        {
+          "server_tick": 27969,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 323446,
+          "native_millis": 1796373424124
+        },
+        {
+          "server_tick": 28009,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 325448,
+          "native_millis": 1796373426124
+        },
+        {
+          "server_tick": 28049,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 327448,
+          "native_millis": 1796373428124
+        },
+        {
+          "server_tick": 28090,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 329458,
+          "native_millis": 1796373430174
+        },
+        {
+          "server_tick": 28130,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 331486,
+          "native_millis": 1796373432174
+        },
+        {
+          "server_tick": 28171,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 333547,
+          "native_millis": 1796373434224
+        },
+        {
+          "server_tick": 28212,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 335599,
+          "native_millis": 1796373436274
+        },
+        {
+          "server_tick": 28253,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 337633,
+          "native_millis": 1796373438324
+        },
+        {
+          "server_tick": 28293,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 339640,
+          "native_millis": 1796373440324
+        },
+        {
+          "server_tick": 28334,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 341673,
+          "native_millis": 1796373442374
+        },
+        {
+          "server_tick": 28374,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 343706,
+          "native_millis": 1796373444374
+        },
+        {
+          "server_tick": 28415,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 345742,
+          "native_millis": 1796373446424
+        },
+        {
+          "server_tick": 28456,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 347779,
+          "native_millis": 1796373448474
+        },
+        {
+          "server_tick": 28497,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 349818,
+          "native_millis": 1796373450524
+        },
+        {
+          "server_tick": 28538,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 351870,
+          "native_millis": 1796373452574
+        },
+        {
+          "server_tick": 28578,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 353889,
+          "native_millis": 1796373454574
+        },
+        {
+          "server_tick": 28618,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 355890,
+          "native_millis": 1796373456574
+        },
+        {
+          "server_tick": 28658,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 357904,
+          "native_millis": 1796373458574
+        },
+        {
+          "server_tick": 28699,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 359931,
+          "native_millis": 1796373460624
+        },
+        {
+          "server_tick": 28740,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 361980,
+          "native_millis": 1796373462674
+        },
+        {
+          "server_tick": 28780,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 363987,
+          "native_millis": 1796373464674
+        },
+        {
+          "server_tick": 28821,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 366019,
+          "native_millis": 1796373466724
+        },
+        {
+          "server_tick": 28861,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 368047,
+          "native_millis": 1796373468724
+        },
+        {
+          "server_tick": 28903,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 370111,
+          "native_millis": 1796373470824
+        },
+        {
+          "server_tick": 28943,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 372143,
+          "native_millis": 1796373472824
+        },
+        {
+          "server_tick": 28984,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 374166,
+          "native_millis": 1796373474874
+        },
+        {
+          "server_tick": 29025,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 376225,
+          "native_millis": 1796373476924
+        },
+        {
+          "server_tick": 29066,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 378302,
+          "native_millis": 1796373478974
+        },
+        {
+          "server_tick": 29107,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 380315,
+          "native_millis": 1796373481024
+        },
+        {
+          "server_tick": 29147,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 382341,
+          "native_millis": 1796373483024
+        },
+        {
+          "server_tick": 29188,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 384388,
+          "native_millis": 1796373485074
+        },
+        {
+          "server_tick": 29229,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 386448,
+          "native_millis": 1796373487124
+        },
+        {
+          "server_tick": 29270,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 388504,
+          "native_millis": 1796373489174
+        },
+        {
+          "server_tick": 29311,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 390546,
+          "native_millis": 1796373491224
+        },
+        {
+          "server_tick": 29351,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 392555,
+          "native_millis": 1796373493224
+        },
+        {
+          "server_tick": 29392,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 394567,
+          "native_millis": 1796373495274
+        },
+        {
+          "server_tick": 29432,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 396590,
+          "native_millis": 1796373497274
+        },
+        {
+          "server_tick": 29473,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 398649,
+          "native_millis": 1796373499324
+        },
+        {
+          "server_tick": 29514,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 400691,
+          "native_millis": 1796373501374
+        },
+        {
+          "server_tick": 29555,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 402712,
+          "native_millis": 1796373503424
+        },
+        {
+          "server_tick": 29595,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 404752,
+          "native_millis": 1796373505424
+        },
+        {
+          "server_tick": 29636,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 406797,
+          "native_millis": 1796373507474
+        },
+        {
+          "server_tick": 29677,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 408844,
+          "native_millis": 1796373509524
+        },
+        {
+          "server_tick": 29718,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 410881,
+          "native_millis": 1796373511574
+        },
+        {
+          "server_tick": 29759,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 412935,
+          "native_millis": 1796373513624
+        },
+        {
+          "server_tick": 29800,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 414997,
+          "native_millis": 1796373515674
+        },
+        {
+          "server_tick": 29840,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 417004,
+          "native_millis": 1796373517674
+        },
+        {
+          "server_tick": 29881,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 419021,
+          "native_millis": 1796373519724
+        },
+        {
+          "server_tick": 29921,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 421035,
+          "native_millis": 1796373521724
+        },
+        {
+          "server_tick": 29961,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 423042,
+          "native_millis": 1796373523724
+        },
+        {
+          "server_tick": 30000,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 425454,
+          "native_millis": 1796373525674
+        },
+        {
+          "server_tick": 30041,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 427055,
+          "native_millis": 1796373527724
+        },
+        {
+          "server_tick": 30082,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 429064,
+          "native_millis": 1796373529774
+        },
+        {
+          "server_tick": 30122,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 431079,
+          "native_millis": 1796373531774
+        },
+        {
+          "server_tick": 30163,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 433147,
+          "native_millis": 1796373533824
+        },
+        {
+          "server_tick": 30203,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 435154,
+          "native_millis": 1796373535824
+        },
+        {
+          "server_tick": 30243,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 437155,
+          "native_millis": 1796373537824
+        },
+        {
+          "server_tick": 30284,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 439182,
+          "native_millis": 1796373539874
+        },
+        {
+          "server_tick": 30325,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 441210,
+          "native_millis": 1796373541924
+        },
+        {
+          "server_tick": 30365,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 443236,
+          "native_millis": 1796373543924
+        },
+        {
+          "server_tick": 30406,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 445273,
+          "native_millis": 1796373545974
+        },
+        {
+          "server_tick": 30446,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 447286,
+          "native_millis": 1796373547974
+        },
+        {
+          "server_tick": 30486,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 449286,
+          "native_millis": 1796373549974
+        },
+        {
+          "server_tick": 30527,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 451328,
+          "native_millis": 1796373552024
+        },
+        {
+          "server_tick": 30568,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 453396,
+          "native_millis": 1796373554074
+        },
+        {
+          "server_tick": 30608,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 455404,
+          "native_millis": 1796373556074
+        },
+        {
+          "server_tick": 30649,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 457418,
+          "native_millis": 1796373558124
+        },
+        {
+          "server_tick": 30690,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 459486,
+          "native_millis": 1796373560174
+        },
+        {
+          "server_tick": 30730,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 461496,
+          "native_millis": 1796373562174
+        },
+        {
+          "server_tick": 30770,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 463504,
+          "native_millis": 1796373564174
+        },
+        {
+          "server_tick": 30811,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 465543,
+          "native_millis": 1796373566224
+        },
+        {
+          "server_tick": 30852,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 467577,
+          "native_millis": 1796373568274
+        },
+        {
+          "server_tick": 30892,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 469592,
+          "native_millis": 1796373570274
+        },
+        {
+          "server_tick": 30933,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 471637,
+          "native_millis": 1796373572324
+        },
+        {
+          "server_tick": 30973,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 473647,
+          "native_millis": 1796373574324
+        },
+        {
+          "server_tick": 31013,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 475648,
+          "native_millis": 1796373576324
+        },
+        {
+          "server_tick": 31053,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 477649,
+          "native_millis": 1796373578324
+        },
+        {
+          "server_tick": 31094,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 479705,
+          "native_millis": 1796373580374
+        },
+        {
+          "server_tick": 31135,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 481742,
+          "native_millis": 1796373582424
+        },
+        {
+          "server_tick": 31177,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 483808,
+          "native_millis": 1796373584524
+        },
+        {
+          "server_tick": 31218,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 485871,
+          "native_millis": 1796373586574
+        },
+        {
+          "server_tick": 31259,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 487909,
+          "native_millis": 1796373588624
+        },
+        {
+          "server_tick": 31300,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 489967,
+          "native_millis": 1796373590674
+        },
+        {
+          "server_tick": 31341,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 492021,
+          "native_millis": 1796373592724
+        },
+        {
+          "server_tick": 31381,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 494021,
+          "native_millis": 1796373594724
+        },
+        {
+          "server_tick": 31421,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 496024,
+          "native_millis": 1796373596724
+        },
+        {
+          "server_tick": 31462,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 498071,
+          "native_millis": 1796373598774
+        },
+        {
+          "server_tick": 31503,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 500130,
+          "native_millis": 1796373600824
+        },
+        {
+          "server_tick": 31544,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 502160,
+          "native_millis": 1796373602874
+        },
+        {
+          "server_tick": 31584,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 504200,
+          "native_millis": 1796373604874
+        },
+        {
+          "server_tick": 31625,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 506220,
+          "native_millis": 1796373606924
+        },
+        {
+          "server_tick": 31666,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 508274,
+          "native_millis": 1796373608974
+        },
+        {
+          "server_tick": 31707,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 510315,
+          "native_millis": 1796373611024
+        },
+        {
+          "server_tick": 31747,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 512324,
+          "native_millis": 1796373613024
+        },
+        {
+          "server_tick": 31787,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 514335,
+          "native_millis": 1796373615024
+        },
+        {
+          "server_tick": 31828,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 516364,
+          "native_millis": 1796373617074
+        },
+        {
+          "server_tick": 31868,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 518386,
+          "native_millis": 1796373619074
+        },
+        {
+          "server_tick": 31909,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 520425,
+          "native_millis": 1796373621124
+        },
+        {
+          "server_tick": 31950,
+          "riding_native_vehicle": "",
+          "wall_elapsed_millis": 522485,
+          "native_millis": 1796373623174
+        },
+        {
+          "server_tick": 31991,
+          "riding_native_vehicle": "6697249955939074074",
+          "wall_elapsed_millis": 524522,
+          "native_millis": 1796373625224
+        }
+      ],
+      "supported_approach": {
+        "events": {
+          "standing_forward_requested": {
+            "leg": 1,
+            "origin_platform": "-2847967931091365973",
+            "ticket": "20731c5a-a1ea-4e71-88f2-a399a238a842",
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_vehicle": "6697249955939074074",
+            "native_route": "1752635760023450680",
+            "native_model": "light_rail_3r_rht",
+            "schema": 1,
+            "journey": "return_train",
+            "actual_body_box": [
+              425.0911715461997,
+              85.0,
+              -127.60747410104325,
+              425.69117157004155,
+              86.79999995231628,
+              -127.0074740772014
+            ],
+            "world_target": [
+              424.875,
+              85.05,
+              -129.0
+            ],
+            "overlapping_loaded_support": [
+              {
+                "center": [
+                  425.5,
+                  85.0,
+                  -127.5
+                ],
+                "block": [
+                  425,
+                  84,
+                  -128
+                ],
+                "actual_collision_box": [
+                  425.0,
+                  84.0,
+                  -128.0,
+                  426.0,
+                  85.0,
+                  -127.0
+                ]
+              }
+            ],
+            "phase": "standing_forward_requested",
+            "client_posture": {
+              "position": [
+                425.3911715581206,
+                85.0,
+                -127.30747408912232
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": true,
+              "velocity": [
+                0.030412537056747672,
+                -0.0784000015258789,
+                -0.10564262766579875
+              ],
+              "crouch_key": false,
+              "on_ground": true,
+              "client_tick": 31930,
+              "crouching": false
+            },
+            "car": 0,
+            "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          },
+          "ordinary_path_input_requested": {
+            "leg": 1,
+            "origin_platform": "-2847967931091365973",
+            "ticket": "20731c5a-a1ea-4e71-88f2-a399a238a842",
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_vehicle": "6697249955939074074",
+            "native_route": "1752635760023450680",
+            "native_model": "light_rail_3r_rht",
+            "schema": 1,
+            "journey": "return_train",
+            "actual_body_box": [
+              426.19999998807907,
+              85.0,
+              -126.80000001192093,
+              426.80000001192093,
+              86.79999995231628,
+              -126.19999998807907
+            ],
+            "world_target": [
+              424.875,
+              85.05,
+              -129.0
+            ],
+            "overlapping_loaded_support": [
+              {
+                "center": [
+                  426.5,
+                  85.0,
+                  -126.5
+                ],
+                "block": [
+                  426,
+                  84,
+                  -127
+                ],
+                "actual_collision_box": [
+                  426.0,
+                  84.0,
+                  -127.0,
+                  427.0,
+                  85.0,
+                  -126.0
+                ]
+              }
+            ],
+            "phase": "ordinary_path_input_requested",
+            "client_posture": {
+              "position": [
+                426.5,
+                85.0,
+                -126.5
+              ],
+              "jump_key": false,
+              "shift_down": false,
+              "forward_key": true,
+              "velocity": [
+                0.0,
+                -0.0784000015258789,
+                0.0
+              ],
+              "crouch_key": false,
+              "on_ground": true,
+              "client_tick": 31920,
+              "crouching": false
+            },
+            "car": 0,
+            "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          },
+          "selected_door_observed": {
+            "leg": 1,
+            "origin_platform": "-2847967931091365973",
+            "ticket": "20731c5a-a1ea-4e71-88f2-a399a238a842",
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_vehicle": "6697249955939074074",
+            "native_route": "1752635760023450680",
+            "native_model": "light_rail_3r_rht",
+            "schema": 1,
+            "journey": "return_train",
+            "actual_body_box": [
+              426.19999998807907,
+              85.0,
+              -126.80000001192093,
+              426.80000001192093,
+              86.5,
+              -126.19999998807907
+            ],
+            "world_target": [
+              424.875,
+              85.05,
+              -129.0
+            ],
+            "overlapping_loaded_support": [
+              {
+                "center": [
+                  426.5,
+                  85.0,
+                  -126.5
+                ],
+                "block": [
+                  426,
+                  84,
+                  -127
+                ],
+                "actual_collision_box": [
+                  426.0,
+                  84.0,
+                  -127.0,
+                  427.0,
+                  85.0,
+                  -126.0
+                ]
+              }
+            ],
+            "phase": "selected_door_observed",
+            "client_posture": {
+              "position": [
+                426.5,
+                85.0,
+                -126.5
+              ],
+              "jump_key": false,
+              "shift_down": true,
+              "forward_key": false,
+              "velocity": [
+                0.0,
+                -0.0784000015258789,
+                0.0
+              ],
+              "crouch_key": true,
+              "on_ground": true,
+              "client_tick": 31918,
+              "crouching": true
+            },
+            "car": 0,
+            "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          },
+          "firm_support_before_path_release": {
+            "leg": 1,
+            "origin_platform": "-2847967931091365973",
+            "ticket": "20731c5a-a1ea-4e71-88f2-a399a238a842",
+            "native_door_box": [
+              1.25,
+              1.0,
+              -0.875,
+              1.5,
+              1.0,
+              0.875
+            ],
+            "native_vehicle": "6697249955939074074",
+            "native_route": "1752635760023450680",
+            "native_model": "light_rail_3r_rht",
+            "schema": 1,
+            "journey": "return_train",
+            "actual_body_box": [
+              426.19999998807907,
+              85.0,
+              -126.80000001192093,
+              426.80000001192093,
+              86.5,
+              -126.19999998807907
+            ],
+            "world_target": [
+              424.875,
+              85.05,
+              -129.0
+            ],
+            "overlapping_loaded_support": [
+              {
+                "center": [
+                  426.5,
+                  85.0,
+                  -126.5
+                ],
+                "block": [
+                  426,
+                  84,
+                  -127
+                ],
+                "actual_collision_box": [
+                  426.0,
+                  84.0,
+                  -127.0,
+                  427.0,
+                  85.0,
+                  -126.0
+                ]
+              }
+            ],
+            "phase": "firm_support_before_path_release",
+            "client_posture": {
+              "position": [
+                426.5,
+                85.0,
+                -126.5
+              ],
+              "jump_key": false,
+              "shift_down": true,
+              "forward_key": false,
+              "velocity": [
+                0.0,
+                -0.0784000015258789,
+                0.0
+              ],
+              "crouch_key": true,
+              "on_ground": true,
+              "client_tick": 31918,
+              "crouching": true
+            },
+            "car": 0,
+            "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+          }
+        },
+        "kind": "loaded_support_key_guidance_v1",
+        "scope": "Input guidance observations only; original paid-native door, boarding, movement and deadline assertions remain authoritative",
+        "schema": 1,
+        "event_limit": 6
+      }
+    }
+  ],
+  "failed_metro_events": [
+    {
+      "line": 6738,
+      "last_line": 6791,
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "timestamp": "2026-12-04T08:54:11.3550591Z",
+      "event": {
+        "phase": "client_riding_unacknowledged",
+        "journey": "metro_transfer",
+        "ticket": "24a9ff42-5eee-465d-952a-b7d96ab845a5",
+        "native_vehicle": "6697249955939074074",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "car": 0,
+          "native_model": "light_rail_3r_rht",
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ]
+        },
+        "client_posture": {
+          "position": [
+            286.67500001192093,
+            85,
+            -191.9872853101051
+          ],
+          "jump_key": false,
+          "shift_down": false,
+          "forward_key": false,
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "crouch_key": false,
+          "on_ground": false,
+          "client_tick": 38571,
+          "crouching": false
+        },
+        "ordinary_input_requests": 0,
+        "actual_forward_input": 0,
+        "native_relative_position": [
+          1.371397501438537,
+          1,
+          -0.699999988079071
+        ],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 6792,
+      "last_line": 6849,
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "timestamp": "2026-12-04T08:54:11.4517378Z",
+      "event": {
+        "phase": "ordinary_native_rider_input_requested",
+        "journey": "metro_transfer",
+        "ticket": "24a9ff42-5eee-465d-952a-b7d96ab845a5",
+        "native_vehicle": "6697249955939074074",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "car": 0,
+          "native_model": "light_rail_3r_rht",
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ]
+        },
+        "client_posture": {
+          "position": [
+            286.67500001192093,
+            85,
+            -191.98766131010507
+          ],
+          "jump_key": false,
+          "shift_down": false,
+          "forward_key": true,
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "crouch_key": false,
+          "on_ground": false,
+          "client_tick": 38572,
+          "crouching": false
+        },
+        "ordinary_input_requests": 1,
+        "actual_forward_input": 0,
+        "native_relative_position": [
+          0.824999988079071,
+          1,
+          -0.699999988079071
+        ],
+        "native_floor_target": [
+          0.8248999880790711,
+          1,
+          -0.6998999880790711
+        ],
+        "last_authoritative_riding_vehicle": ""
+      }
+    },
+    {
+      "line": 6850,
+      "last_line": 6903,
+      "marker": "HG_NATIVE_RAIL_RIDER_INPUT",
+      "timestamp": "2026-12-04T08:54:11.5528352Z",
+      "event": {
+        "phase": "native_relative_motion_observed",
+        "journey": "metro_transfer",
+        "ticket": "24a9ff42-5eee-465d-952a-b7d96ab845a5",
+        "native_vehicle": "6697249955939074074",
+        "car": 0,
+        "native_model": "light_rail_3r_rht",
+        "selected_native_door": {
+          "native_platform_validation": true,
+          "world_target": [
+            286.125,
+            85.05,
+            -193
+          ],
+          "car": 0,
+          "native_model": "light_rail_3r_rht",
+          "native_door_box": [
+            1.25,
+            1,
+            -0.875,
+            1.5,
+            1,
+            0.875
+          ]
+        },
+        "client_posture": {
+          "position": [
+            287.2265432926501,
+            85,
+            -192.53977572985823
+          ],
+          "jump_key": false,
+          "shift_down": false,
+          "forward_key": false,
+          "velocity": [
+            0,
+            0,
+            0
+          ],
+          "crouch_key": false,
+          "on_ground": false,
+          "client_tick": 38576,
+          "crouching": false
+        },
+        "ordinary_input_requests": 4,
+        "actual_forward_input": 0.98,
+        "native_relative_position": [
+          0.6022613575031919,
+          1,
+          -0.4772827052045798
+        ],
+        "native_floor_target": [],
+        "last_authoritative_riding_vehicle": ""
+      }
+    }
+  ],
+  "last_original_native_wait_progress": [
+    {
+      "server_tick": 38553,
+      "riding_native_vehicle": "",
+      "wall_elapsed_millis": 250168,
+      "native_millis": 1796373953324
+    },
+    {
+      "server_tick": 38593,
+      "riding_native_vehicle": "",
+      "wall_elapsed_millis": 252188,
+      "native_millis": 1796373955324
+    }
+  ],
+  "failed_metro_supported_approach": {
+    "events": {
+      "airborne_path_input_requested": {
+        "leg": 1,
+        "origin_platform": "-3642690973747791805",
+        "ticket": "24a9ff42-5eee-465d-952a-b7d96ab845a5",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ],
+        "native_vehicle": "6697249955939074074",
+        "native_route": "-198766831421999288",
+        "native_model": "light_rail_3r_rht",
+        "schema": 1,
+        "journey": "metro_transfer",
+        "actual_body_box": [
+          288.1523501319525,
+          84.53584062504456,
+          -190.80000001192093,
+          288.7523501557944,
+          86.33584057736084,
+          -190.19999998807907
+        ],
+        "world_target": [
+          286.125,
+          85.05,
+          -193.0
+        ],
+        "overlapping_loaded_support": [],
+        "phase": "airborne_path_input_requested",
+        "client_posture": {
+          "position": [
+            288.45235014387345,
+            84.53584062504456,
+            -190.5
+          ],
+          "jump_key": false,
+          "shift_down": false,
+          "forward_key": true,
+          "velocity": [
+            0.04763287451188464,
+            -0.30431682745754424,
+            0.0
+          ],
+          "crouch_key": false,
+          "on_ground": false,
+          "client_tick": 38451,
+          "crouching": false
+        },
+        "car": 0,
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+      },
+      "ordinary_path_input_requested": {
+        "leg": 1,
+        "origin_platform": "-3642690973747791805",
+        "ticket": "24a9ff42-5eee-465d-952a-b7d96ab845a5",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ],
+        "native_vehicle": "6697249955939074074",
+        "native_route": "-198766831421999288",
+        "native_model": "light_rail_3r_rht",
+        "schema": 1,
+        "journey": "metro_transfer",
+        "actual_body_box": [
+          290.19999998807907,
+          85.0,
+          -190.80000001192093,
+          290.80000001192093,
+          86.79999995231628,
+          -190.19999998807907
+        ],
+        "world_target": [
+          286.125,
+          85.05,
+          -193.0
+        ],
+        "overlapping_loaded_support": [
+          {
+            "center": [
+              290.5,
+              85.0,
+              -190.5
+            ],
+            "block": [
+              290,
+              84,
+              -191
+            ],
+            "actual_collision_box": [
+              290.0,
+              84.0,
+              -191.0,
+              291.0,
+              85.0,
+              -190.0
+            ]
+          }
+        ],
+        "phase": "ordinary_path_input_requested",
+        "client_posture": {
+          "position": [
+            290.5,
+            85.0,
+            -190.5
+          ],
+          "jump_key": false,
+          "shift_down": false,
+          "forward_key": true,
+          "velocity": [
+            0.0,
+            -0.0784000015258789,
+            0.0
+          ],
+          "crouch_key": false,
+          "on_ground": true,
+          "client_tick": 38437,
+          "crouching": false
+        },
+        "car": 0,
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+      },
+      "selected_door_observed": {
+        "leg": 1,
+        "origin_platform": "-3642690973747791805",
+        "ticket": "24a9ff42-5eee-465d-952a-b7d96ab845a5",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ],
+        "native_vehicle": "6697249955939074074",
+        "native_route": "-198766831421999288",
+        "native_model": "light_rail_3r_rht",
+        "schema": 1,
+        "journey": "metro_transfer",
+        "actual_body_box": [
+          290.19999998807907,
+          85.0,
+          -190.80000001192093,
+          290.80000001192093,
+          86.5,
+          -190.19999998807907
+        ],
+        "world_target": [
+          286.125,
+          85.05,
+          -193.0
+        ],
+        "overlapping_loaded_support": [
+          {
+            "center": [
+              290.5,
+              85.0,
+              -190.5
+            ],
+            "block": [
+              290,
+              84,
+              -191
+            ],
+            "actual_collision_box": [
+              290.0,
+              84.0,
+              -191.0,
+              291.0,
+              85.0,
+              -190.0
+            ]
+          }
+        ],
+        "phase": "selected_door_observed",
+        "client_posture": {
+          "position": [
+            290.5,
+            85.0,
+            -190.5
+          ],
+          "jump_key": false,
+          "shift_down": true,
+          "forward_key": false,
+          "velocity": [
+            0.0,
+            -0.0784000015258789,
+            0.0
+          ],
+          "crouch_key": true,
+          "on_ground": true,
+          "client_tick": 38435,
+          "crouching": true
+        },
+        "car": 0,
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+      },
+      "firm_support_before_path_release": {
+        "leg": 1,
+        "origin_platform": "-3642690973747791805",
+        "ticket": "24a9ff42-5eee-465d-952a-b7d96ab845a5",
+        "native_door_box": [
+          1.25,
+          1.0,
+          -0.875,
+          1.5,
+          1.0,
+          0.875
+        ],
+        "native_vehicle": "6697249955939074074",
+        "native_route": "-198766831421999288",
+        "native_model": "light_rail_3r_rht",
+        "schema": 1,
+        "journey": "metro_transfer",
+        "actual_body_box": [
+          290.19999998807907,
+          85.0,
+          -190.80000001192093,
+          290.80000001192093,
+          86.5,
+          -190.19999998807907
+        ],
+        "world_target": [
+          286.125,
+          85.05,
+          -193.0
+        ],
+        "overlapping_loaded_support": [
+          {
+            "center": [
+              290.5,
+              85.0,
+              -190.5
+            ],
+            "block": [
+              290,
+              84,
+              -191
+            ],
+            "actual_collision_box": [
+              290.0,
+              84.0,
+              -191.0,
+              291.0,
+              85.0,
+              -190.0
+            ]
+          }
+        ],
+        "phase": "firm_support_before_path_release",
+        "client_posture": {
+          "position": [
+            290.5,
+            85.0,
+            -190.5
+          ],
+          "jump_key": false,
+          "shift_down": true,
+          "forward_key": false,
+          "velocity": [
+            0.0,
+            -0.0784000015258789,
+            0.0
+          ],
+          "crouch_key": true,
+          "on_ground": true,
+          "client_tick": 38435,
+          "crouching": true
+        },
+        "car": 0,
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da"
+      }
+    },
+    "kind": "loaded_support_key_guidance_v1",
+    "scope": "Input guidance observations only; original paid-native door, boarding, movement and deadline assertions remain authoritative",
+    "schema": 1,
+    "event_limit": 6
+  },
+  "terminal_posture": {
+    "native_millis": 1796373955724,
+    "client_vehicle_ids": [
+      "6697249955939074074"
+    ],
+    "client_visible_vehicles": 1,
+    "client_posture": {
+      "position": [
+        287.42099765836315,
+        84.0,
+        -192.81751416050471
+      ],
+      "jump_key": false,
+      "shift_down": true,
+      "forward_key": false,
+      "velocity": [
+        0.0,
+        -0.0784000015258789,
+        0.0
+      ],
+      "crouch_key": true,
+      "on_ground": true,
+      "client_tick": 38601,
+      "crouching": true
+    },
+    "sample": 29,
+    "client_tick": 38601,
+    "fleet": [
+      {
+        "on_route": false,
+        "vehicle": "-533835837308470191",
+        "door_multiplier": -1,
+        "current_platform": "4924162903488245527",
+        "siding": "-5821078006137584334",
+        "current_route": "0",
+        "next_platform": "4924162903488245527",
+        "head": [
+          -653.0,
+          84.0,
+          -191.5
+        ],
+        "next_route": "1752635760023450680"
+      },
+      {
+        "on_route": true,
+        "vehicle": "6697249955939074074",
+        "door_multiplier": -1,
+        "current_platform": "-3642690973747791805",
+        "siding": "2984975173240289058",
+        "current_route": "-198766831421999288",
+        "next_platform": "-2847967931091365973",
+        "head": [
+          287.5,
+          84.0,
+          -180.5873959999999
+        ],
+        "next_route": "-198766831421999288"
+      }
+    ],
+    "trigger_client": {
+      "shift_down": true,
+      "crouch_key": true,
+      "position": [
+        287.42099765836315,
+        84.23152379758702,
+        -192.81751416050471
+      ],
+      "validated_platform": [
+        290.5,
+        85.0,
+        -190.5
+      ],
+      "crouching": true,
+      "on_ground": false,
+      "velocity": [
+        0.0,
+        -0.37663049823865513,
+        0.0
+      ],
+      "forward_key": false,
+      "jump_key": false,
+      "client_tick": 38598
+    },
+    "server_player": {
+      "shift_down": true,
+      "no_gravity": false,
+      "flying": false,
+      "position": [
+        287.42099765836315,
+        84.23152379758702,
+        -192.81751416050471
+      ],
+      "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "entity_invulnerable": false,
+      "no_physics": false,
+      "crouching": true,
+      "on_ground": false,
+      "server_tick": 38601,
+      "game_mode": "survival",
+      "nearby_original_bodies": [],
+      "pose": "CROUCHING",
+      "velocity": [
+        0.0,
+        -0.30431682745754424,
+        0.0
+      ]
+    },
+    "observation_reason": "platform_height_lost",
+    "client_player": [
+      287.42099765836315,
+      84.0,
+      -192.81751416050471
+    ],
+    "server_tick": 38601,
+    "native_client": {
+      "update_radius": 80.0,
+      "registered": true,
+      "position": [
+        287,
+        86,
+        -193
+      ],
+      "scope": "Native server client-registration/view state; delivery is compared with the independent client vehicle sample.",
+      "component_vehicle_visibility": [
+        {
+          "pending_native_update": false,
+          "in_server_existing_view": false,
+          "kept_this_native_frame": false,
+          "vehicle": "-533835837308470191"
+        },
+        {
+          "pending_native_update": false,
+          "in_server_existing_view": true,
+          "kept_this_native_frame": false,
+          "vehicle": "6697249955939074074"
+        }
+      ]
+    }
+  },
+  "interpretation": [
+    "The same original Metro vehicle received four ordinary forward-key requests and actual positive input/native-relative motion. No server-riding acknowledgement was observed before the original height guard failed.",
+    "An original server wait sample at38593 still contains an empty riding vehicle after the client motion event at38576. Client/server samples are asynchronous and the wait observer has its original two-second cadence.",
+    "Both earlier TRAIN journeys have actual authoritative riding acknowledgement and paid native arrival/alighting receipts. The return TRAIN uses the same native vehicle ID as the failed Metro leg.",
+    "This differs from30de zero-target/zero-request evidence. The adjacent-floor90abe correction cannot be claimed to cure this distinct positive-motion failure."
+  ],
+  "limitations": [
+    "Actual native riding-packet emission, timer state, first-party admission decision, and disembark callback were not recorded at the failure.",
+    "Observed client-to-server acknowledgement intervals in the two TRAIN comparators are not a direct measurement of native network latency or timer expiry.",
+    "The last original screenshot is the Metro ticket UI more than four minutes before failure; there is no boundary image that could prove or exclude an overlay rejection.",
+    "All36 PNG bytes were CRC/hash-verified, but no new manual image or complete strict frame acceptance is claimed for this failed run.",
+    "No native retry, timer widening, geometry/identity/authority waiver, or source repair is inferred from these records."
+  ]
+}

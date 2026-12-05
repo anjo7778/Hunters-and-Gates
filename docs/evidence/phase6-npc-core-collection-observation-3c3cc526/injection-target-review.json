@@ -1,0 +1,371 @@
+{
+  "scope": "Static exact compiled target/call-count verification only; no Mixin application, compilation or native execution",
+  "artifact": 15814447059,
+  "compiled_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "classes": [
+    {
+      "owner": "com/huntersandgates/society/commerce/NpcAegisEscrow",
+      "class_bytes": 32626,
+      "class_sha256": "7fb3e05de1ecf9eea61bae36a80b9a57a3926cfc7e65578aa0f1b22c8021313e"
+    },
+    {
+      "owner": "com/huntersandgates/equipment/NativeAegisDiscovery",
+      "class_bytes": 32514,
+      "class_sha256": "e10f560fbcad8e961e0877dbaca89650df667e12f514325d0e0d22ccfc93456b"
+    }
+  ],
+  "wrappers": [
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick"
+      ],
+      "target": "Lcom/huntersandgates/society/commerce/NpcArtifactUse;eligible(Lnet/solocraft/entity/HunterEntity;)Z",
+      "ordinal": null,
+      "require": 1,
+      "observed_count": 1,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 28,
+          "reference": "com/huntersandgates/society/commerce/NpcArtifactUse.eligible:(Lnet/solocraft/entity/HunterEntity;)Z"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "target": "Lcom/huntersandgates/equipment/UniqueAegisLedger;discovery()Ljava/util/Optional;",
+      "ordinal": null,
+      "require": 2,
+      "observed_count": 2,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 46,
+          "reference": "com/huntersandgates/equipment/UniqueAegisLedger.discovery:()Ljava/util/Optional;"
+        },
+        {
+          "method": "collectCore",
+          "offset": 145,
+          "reference": "com/huntersandgates/equipment/UniqueAegisLedger.discovery:()Ljava/util/Optional;"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "target": "Lcom/huntersandgates/equipment/UniqueAegisLedger;issued()Z",
+      "ordinal": null,
+      "require": 2,
+      "observed_count": 2,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 64,
+          "reference": "com/huntersandgates/equipment/UniqueAegisLedger.issued:()Z"
+        },
+        {
+          "method": "collectCore",
+          "offset": 159,
+          "reference": "com/huntersandgates/equipment/UniqueAegisLedger.issued:()Z"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "target": "Lcom/huntersandgates/society/SocietyServices;state(Lnet/minecraft/server/MinecraftServer;)Lcom/huntersandgates/society/SocietyServicesState;",
+      "ordinal": null,
+      "require": 2,
+      "observed_count": 2,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 72,
+          "reference": "com/huntersandgates/society/SocietyServices.state:(Lnet/minecraft/server/MinecraftServer;)Lcom/huntersandgates/society/SocietyServicesState;"
+        },
+        {
+          "method": "collectCore",
+          "offset": 101,
+          "reference": "com/huntersandgates/society/SocietyServices.state:(Lnet/minecraft/server/MinecraftServer;)Lcom/huntersandgates/society/SocietyServicesState;"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "target": "Lcom/huntersandgates/society/SocietyServicesState;commerce()Lcom/huntersandgates/society/commerce/CommerceState;",
+      "ordinal": null,
+      "require": 2,
+      "observed_count": 2,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 141,
+          "reference": "com/huntersandgates/society/SocietyServicesState.commerce:()Lcom/huntersandgates/society/commerce/CommerceState;"
+        },
+        {
+          "method": "collectCore",
+          "offset": 125,
+          "reference": "com/huntersandgates/society/SocietyServicesState.commerce:()Lcom/huntersandgates/society/commerce/CommerceState;"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick"
+      ],
+      "target": "Lcom/nexshey/huntersociety/presence/HunterPresenceManager;profileFor(Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lnet/minecraft/world/entity/Entity;)Lcom/nexshey/huntersociety/data/SocietyHunterProfile;",
+      "ordinal": null,
+      "require": 1,
+      "observed_count": 1,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 95,
+          "reference": "com/nexshey/huntersociety/presence/HunterPresenceManager.profileFor:(Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lnet/minecraft/world/entity/Entity;)Lcom/nexshey/huntersociety/data/SocietyHunterProfile;"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "target": "Lcom/huntersandgates/society/commerce/NpcAegisEscrow;identity(Lnet/minecraft/server/MinecraftServer;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lcom/huntersandgates/society/commerce/CommerceState$Owner;)Z",
+      "ordinal": null,
+      "require": 2,
+      "observed_count": 2,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 132,
+          "reference": "com/huntersandgates/society/commerce/NpcAegisEscrow.identity:(Lnet/minecraft/server/MinecraftServer;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lcom/huntersandgates/society/commerce/CommerceState$Owner;)Z"
+        },
+        {
+          "method": "collectCore",
+          "offset": 171,
+          "reference": "com/huntersandgates/society/commerce/NpcAegisEscrow.identity:(Lnet/minecraft/server/MinecraftServer;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lcom/huntersandgates/society/commerce/CommerceState$Owner;)Z"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick"
+      ],
+      "target": "Ljava/util/stream/Stream;toList()Ljava/util/List;",
+      "ordinal": 0,
+      "require": 1,
+      "observed_count": 1,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 184,
+          "reference": "java/util/stream/Stream.toList:()Ljava/util/List;"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick"
+      ],
+      "target": "Lnet/minecraft/server/level/ServerLevel;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;",
+      "ordinal": null,
+      "require": 1,
+      "observed_count": 1,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 248,
+          "reference": "net/minecraft/server/level/ServerLevel.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "target": "Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;",
+      "ordinal": null,
+      "require": 4,
+      "observed_count": 4,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 265,
+          "reference": "net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;"
+        },
+        {
+          "method": "tick",
+          "offset": 272,
+          "reference": "net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;"
+        },
+        {
+          "method": "collectCore",
+          "offset": 63,
+          "reference": "net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;"
+        },
+        {
+          "method": "collectCore",
+          "offset": 70,
+          "reference": "net/solocraft/entity/HunterEntity.getTarget:()Lnet/minecraft/world/entity/LivingEntity;"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "target": "Lnet/minecraft/world/entity/LivingEntity;isAlive()Z",
+      "ordinal": null,
+      "require": 2,
+      "observed_count": 2,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 275,
+          "reference": "net/minecraft/world/entity/LivingEntity.isAlive:()Z"
+        },
+        {
+          "method": "collectCore",
+          "offset": 73,
+          "reference": "net/minecraft/world/entity/LivingEntity.isAlive:()Z"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "target": "Lnet/solocraft/entity/HunterEntity;distanceToSqr(Lnet/minecraft/world/entity/Entity;)D",
+      "ordinal": null,
+      "require": 2,
+      "observed_count": 2,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 297,
+          "reference": "net/solocraft/entity/HunterEntity.distanceToSqr:(Lnet/minecraft/world/entity/Entity;)D"
+        },
+        {
+          "method": "collectCore",
+          "offset": 44,
+          "reference": "net/solocraft/entity/HunterEntity.distanceToSqr:(Lnet/minecraft/world/entity/Entity;)D"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "tick",
+        "collectCore"
+      ],
+      "target": "Lnet/solocraft/entity/HunterEntity;hasLineOfSight(Lnet/minecraft/world/entity/Entity;)Z",
+      "ordinal": null,
+      "require": 2,
+      "observed_count": 2,
+      "observed": [
+        {
+          "method": "tick",
+          "offset": 310,
+          "reference": "net/solocraft/entity/HunterEntity.hasLineOfSight:(Lnet/minecraft/world/entity/Entity;)Z"
+        },
+        {
+          "method": "collectCore",
+          "offset": 56,
+          "reference": "net/solocraft/entity/HunterEntity.hasLineOfSight:(Lnet/minecraft/world/entity/Entity;)Z"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "methods": [
+        "collectCore"
+      ],
+      "target": "Lnet/minecraft/world/entity/item/ItemEntity;hasPickUpDelay()Z",
+      "ordinal": null,
+      "require": 1,
+      "observed_count": 1,
+      "observed": [
+        {
+          "method": "collectCore",
+          "offset": 36,
+          "reference": "net/minecraft/world/entity/item/ItemEntity.hasPickUpDelay:()Z"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "wrap_method": "tick",
+      "descriptor": "(Lnet/solocraft/entity/HunterEntity;)V"
+    },
+    {
+      "mixin": "NativeCoreEscrowObservationMixin.java",
+      "wrap_method": "collectCore",
+      "descriptor": "(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/item/ItemEntity;)Z"
+    },
+    {
+      "mixin": "NativeCoreAuthorityObservationMixin.java",
+      "methods": [
+        "npcCoreOwner",
+        "sessionParty"
+      ],
+      "target": "Lnet/minecraft/server/level/ServerLevel;getEntity(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;",
+      "ordinal": null,
+      "require": 2,
+      "observed_count": 2,
+      "observed": [
+        {
+          "method": "npcCoreOwner",
+          "offset": 62,
+          "reference": "net/minecraft/server/level/ServerLevel.getEntity:(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;"
+        },
+        {
+          "method": "sessionParty",
+          "offset": 72,
+          "reference": "net/minecraft/server/level/ServerLevel.getEntity:(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;"
+        }
+      ]
+    },
+    {
+      "mixin": "NativeCoreAuthorityObservationMixin.java",
+      "wrap_method": "npcParty",
+      "descriptor": "(Lnet/solocraft/entity/HunterEntity;Ljava/util/UUID;)Lcom/huntersandgates/equipment/NativeAegisDiscovery$NpcParty;"
+    },
+    {
+      "mixin": "NativeCoreAuthorityObservationMixin.java",
+      "wrap_method": "sessionParty",
+      "descriptor": "(Lnet/solocraft/entity/HunterEntity;Ljava/util/UUID;)Lcom/huntersandgates/equipment/NativeAegisDiscovery$NpcParty;"
+    },
+    {
+      "mixin": "NativeCoreAuthorityObservationMixin.java",
+      "wrap_method": "npcCoreOwner",
+      "descriptor": "(Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/item/ItemEntity;)Ljava/util/UUID;"
+    }
+  ],
+  "operation_wrappers": 15,
+  "method_wrappers": 5
+}

@@ -38,6 +38,7 @@ public final class ModernRuntimeCostProbe {
             if (armed) throw new IllegalStateException("The disposable modern cost observer was already armed");
             armed = true;
         }
+        ModernSlowTickObservation.arm();
     }
 
     public static void window(Window value) { window = java.util.Objects.requireNonNull(value); }
@@ -55,11 +56,15 @@ public final class ModernRuntimeCostProbe {
             TICK.set(new Tick(server, session, WINDOWS[window.ordinal()], server.overworld().getGameTime(), began));
             activeTicks++;
         }
+        Tick tick = TICK.get();
+        ModernSlowTickObservation.beginTick(tick.session.index,
+                tick.window == WINDOWS[0] ? "setup" : tick.window == WINDOWS[1] ? "journeys" : "reopen", tick.gameTick, tick.began);
     }
 
     public static void endTick(MinecraftServer server) {
         Tick tick = TICK.get(); if (tick == null || tick.server != server) return;
         long elapsed = Math.max(0, System.nanoTime() - tick.began);
+        ModernSlowTickObservation.endTick(tick.session.index, tick.began);
         TICK.remove();
         synchronized (LOCK) {
             activeTicks--;
@@ -124,8 +129,12 @@ public final class ModernRuntimeCostProbe {
         }
     }
 
+    /** Stops only the optional diagnostic daemon; preserves all original cost metrics. */
+    public static void finishSlowTickObservation() { ModernSlowTickObservation.finish(); }
+
     /** All world reads already happened on the native server thread. */
     public static Map<String, Object> snapshot() {
+        var slowTicks = ModernSlowTickObservation.snapshot();
         synchronized (LOCK) {
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("schema", 1); result.put("clock", "System.nanoTime"); result.put("observer", "native_head_return_v1");
@@ -136,6 +145,7 @@ public final class ModernRuntimeCostProbe {
             result.put("sessions", SESSIONS.stream().map(Session::snapshot).toList());
             result.put("dropped_sessions", droppedSessions); result.put("unbalanced_contexts", unbalancedContexts);
             result.put("active_ticks", activeTicks); result.put("active_transport_passes", activePasses); result.put("observer_errors", observerErrors);
+            if (!slowTicks.isEmpty()) result.put("slow_active_ticks", slowTicks);
             result.put("totals", TOTAL.snapshot());
             result.put("windows", Map.of("setup", WINDOWS[0].snapshot(), "journeys", WINDOWS[1].snapshot(), "reopen", WINDOWS[2].snapshot()));
             return Map.copyOf(result);

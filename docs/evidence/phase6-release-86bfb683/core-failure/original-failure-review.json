@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "kind": "failed_release_core_original_review",
+  "run_id": 47241328903,
+  "job_id": 144733224185,
+  "artifact_id": 15793796731,
+  "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "equal_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "unit": {
+    "cases": 951,
+    "distinct_xml_labels": 951,
+    "shared_xml_labels": [],
+    "bad": []
+  },
+  "native": {
+    "cases": 1011,
+    "distinct_xml_labels": 1002,
+    "shared_xml_labels": [
+      {
+        "class": "huntersgates:empty",
+        "case": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+        "occurrences": 3
+      },
+      {
+        "class": "huntersgates:empty",
+        "case": "allsixstagesareearnedthroughauthorednativeoutcomes",
+        "occurrences": 8
+      }
+    ],
+    "bad": []
+  },
+  "player_acquisition": {
+    "cases": 1,
+    "distinct_xml_labels": 1,
+    "shared_xml_labels": [],
+    "bad": []
+  },
+  "npc_acquisition": {
+    "cases": 1,
+    "distinct_xml_labels": 1,
+    "shared_xml_labels": [],
+    "bad": [
+      {
+        "class": "huntersgates:empty",
+        "case": "huntersgates:npc_aegis_native_acquisition",
+        "tag": "failure",
+        "message": "(5642612, -60, 10043968) The exact registered survival entrant remains connected: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=false instance=10fda95d-7d6e-4718-a9e1-fd5787ccdc5b boss=0.0/5683.44 attacks=111 hits=92 damage=5228.76481628418 attackEvents=0 canceledAttacks=0 incomingEvents=118 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=9ba69ab3-c672-4e95-bf4f-66d07fd635fa health=616.6044 removed=DISCARDED nativeBodyLoaded=false"
+      }
+    ]
+  },
+  "source_manifest": {
+    "sha256": "ef1aa6a9c58b9b457fdf5a5a7be330896f401263497d816f00aaa3fdd0a44d30",
+    "verified_source_files": 2925,
+    "declared_compiled_files": 3150,
+    "compiled_bytes_in_artifact": false,
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+    "fresh_world_run": "865b9676-4dc6-42c7-9537-ed3b9e6d62ea"
+  },
+  "npc_original_receipts_verified": {
+    "native.xml": {
+      "bytes": 825,
+      "sha256": "1777e9e30c3e13c6966d3a9b932facec1401532624b373c3f516ce5df05879cb"
+    },
+    "fresh-world.marker": {
+      "bytes": 37,
+      "sha256": "025e2d532a47af45bdf8b9c3df7677381b31044925becb815a3ba0ed5f253f2d"
+    },
+    "source-manifest.json": {
+      "bytes": 1033352,
+      "sha256": "ef1aa6a9c58b9b457fdf5a5a7be330896f401263497d816f00aaa3fdd0a44d30"
+    },
+    "native-data/huntersgates_unique_aegis.dat": {
+      "bytes": 244,
+      "sha256": "12deb561d5b3a58e34aad172fce3d519ac629339c9a8a52f14d9a650ac054cf5"
+    }
+  },
+  "unavailable_original_receipts": {
+    "evidence.json": "missing_or_linked",
+    "native-data/npc-aegis-acquired-inventory.nbt": "missing_or_linked",
+    "native-data/npc-aegis-funded-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-escrow.nbt": "missing_or_linked",
+    "native-data/npc-aegis-restored-ledger.dat": "missing_or_linked"
+  },
+  "source_files": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+      "bytes": 56639,
+      "sha256": "6e5cd4a4e13ecd1472813b8b9dee54f2417813b7428f2f7aae1abbde5386111d",
+      "git_blob": "3dca49491454d409bcc5b5dd5992ac4e38af3210"
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+      "bytes": 78812,
+      "sha256": "38e6718a44c79f6471d62055d4684f362abb614530ac9762a883100b9b032121",
+      "git_blob": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b"
+    }
+  },
+  "entrant_guard_source_line": 359,
+  "exact_scrubbed_log_excerpt": {
+    "first_line": 807,
+    "lines": [
+      "[04Dec2026 01:44:24.098] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]",
+      "[04Dec2026 01:44:24.142] [Server thread/INFO] [com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=[UUID] boss=0.0/5683.44 attacks=111 hits=92 damage=5228.76481628418 attackEvents=0 canceledAttacks=0 incomingEvents=118 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=616.6044 removed=null nativeBodyLoaded=true",
+      "[04Dec2026 01:44:24.145] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [_]",
+      "[04Dec2026 01:44:24.176] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: HG_Test lost connection: Timed out",
+      "[04Dec2026 01:44:24.177] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Slayer of Gods] HG_Test left the game",
+      "[04Dec2026 01:44:24.177] [Server thread/WARN] [com.alrex.parcool.ParCool/]: Limitation entry is not loaded for UUID:[UUID]. Skipped.",
+      "[omitted diagnostic log line: 4418 retained characters; limit 1024]",
+      "[04Dec2026 01:44:24.394] [Server thread/ERROR] [com.huntersandgates.test.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition",
+      "net.minecraft.gametest.framework.GameTestAssertException: The exact registered survival entrant remains connected: stage=5 dimension=sololeveling:dungeon_dimension_s generated=true active=false instance=[UUID] boss=0.0/5683.44 attacks=111 hits=92 damage=5228.76481628418 attackEvents=0 canceledAttacks=0 incomingEvents=118 canceledIncoming=0 npcPhase=0 altarStrikes=120 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=[UUID] health=616.6044 removed=DISCARDED nativeBodyLoaded=false",
+      "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?]",
+      "\tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.tick(NativeSocietyGodAcquisitionGameTests.java:359) ~[%23129!/:?]",
+      "\tat TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests.lambda$run$1(NativeSocietyNpcAegisAcquisitionGameTests.java:123) ~[%23129!/:?]",
+      "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:133) ~[neoforge-21.1.259.jar%23126!/:?]",
+      "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?]",
+      "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?]",
+      "\tat java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891) ~[?:?]",
+      "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?]",
+      "\tat TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055) ~[neoforge-21.1.259.jar%23126!/:?]"
+    ]
+  },
+  "without_society": {
+    "status": "not_run",
+    "tests": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "limits": [
+    "This failed release NPC case is distinct from the main graph post-discovery deadline failure.",
+    "The original log directly records a Timed out disconnect and player departure before the entrant guard fails. It does not observe the underlying pending phase0 branch.",
+    "The original guard combines alive, not removed, exact registered player object and connection predicates; no missing individual terminal values are invented.",
+    "The original native report has 1011 rows with two shared family test labels; unique-label counts are disclosed separately.",
+    "Four original NPC inputs are retained; five missing outputs remain missing and no complete NPC custody pass is claimed.",
+    "Compiled class bytes are not included for an independent rehash.",
+    "No full-job-log request was needed to establish the original failure; the artifact scrubbed log is retained byte-exactly, including its explicit omitted-line marker.",
+    "No source change, retry, authority change, timing extension, native process, ref or release mutation was performed."
+  ]
+}

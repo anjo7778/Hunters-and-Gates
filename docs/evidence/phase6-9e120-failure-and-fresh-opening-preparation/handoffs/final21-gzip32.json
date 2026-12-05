@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "final21_bounded_gzip32_preparation_handoff",
+  "status": "prepared_and_synthetic_v8_controls_passed",
+  "source": {
+    "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+    "size_bytes": 4394,
+    "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+    "actually_uploaded": true
+  },
+  "original_9e_decoder": {
+    "git_blob": "efdcf9067d386f87d95fd6b7ca294607a036dcf8",
+    "unchanged": true
+  },
+  "exact_delta": "One constant MAX_ORIGINAL changes8MiB→32MiB; complete reverse equality. Factory and every other source byte unchanged.",
+  "pinned_pako": {
+    "git_blob": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+    "sha256": "62f7e0c38526cf3505ebb2f01d1786dcad0df61cbae68d1258fc8d77f225aefc",
+    "size_bytes": 111926,
+    "unchanged": true
+  },
+  "limits": {
+    "compressed_bytes": 4194304,
+    "original_bytes": 33554432,
+    "temporary_inflate_chunk_bytes": 32768,
+    "supported_profile": "One method8 FLG0 member; no trailing data; exact original allocation, stream completion,ISIZE,CRC32,SHA256,Git required."
+  },
+  "controls": {
+    "git_blob": "6726f9a48e32796f25cbe5d82867354a167891df",
+    "harness_git_blob": "5aec58022085c80f57cbaa04ec0aec257e997d92",
+    "named_rows": 16,
+    "status": "passed",
+    "exact_largest_original_bytes": 33554432,
+    "largest_fixture_compressed_bytes": 211601,
+    "all_original_bytes_compared": true,
+    "total_harness_wall_ms": 116391,
+    "latency_claim": "Whole multi-vector harness, not a per-decode bound.",
+    "test_only_hash_padding_adaptation": true
+  },
+  "peer": "01343ee35ddeaf58434bba97b322be6bdd65faf5",
+  "prefix": "docs/evidence/phase6-final21-gzip32-preparation",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-final21-gzip32-preparation/bounded_gzip_final21.js",
+      "size_bytes": 4394,
+      "sha256": "1673e6e885186bc13bea44f51b980f2401cc3a2be02ffa1e72a55d8bc7a64352",
+      "git_blob": "f4d735e47f3e25dec637b6d16be7045d6c1aac3a",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-final21-gzip32-preparation/original-limit-only.diff",
+      "size_bytes": 575,
+      "sha256": "ed6060714b3e7a04bfc4e4d41c1d3406993c1ac22ddb688f439b95a0b844238f",
+      "git_blob": "08dafa4b0d1637a760a62142a7c154783b42fece",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-final21-gzip32-preparation/synthetic-controls.js",
+      "size_bytes": 9188,
+      "sha256": "39d51d5c4dadb2a492034a7a31764f6d6bec1ea9965e1b25dc163144f016ad2a",
+      "git_blob": "5aec58022085c80f57cbaa04ec0aec257e997d92",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-final21-gzip32-preparation/controls.json",
+      "size_bytes": 3800,
+      "sha256": "a6b2b52d1ce0cd9df6cc6afe624eb56f3f319ed4c7ef506b5826af1e1331a6fb",
+      "git_blob": "6726f9a48e32796f25cbe5d82867354a167891df",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-final21-gzip32-preparation/client-peer-review.json",
+      "size_bytes": 2540,
+      "sha256": "1e97821de358aa2191713c093a5ca385b29fdf6cee2e4edb2fca7ce11379c24b",
+      "git_blob": "01343ee35ddeaf58434bba97b322be6bdd65faf5",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-final21-gzip32-preparation/README.md",
+      "size_bytes": 3797,
+      "sha256": "84795d6b59e1aacae96b24bb37a8d0dd8d566d7ac8816c373ed38e95afbd657a",
+      "git_blob": "0dcccd2035b5835ccc07081ea360ec3b0e89e066",
+      "actually_uploaded": true
+    }
+  ],
+  "tree_elements": {
+    "size_bytes": 1130,
+    "sha256": "b01937f61ad6fa4c007d9a0a981f75c233ffaea0fc6083519996c7b63668940a",
+    "git_blob": "1ff626d9f352e98f06e7357690a7032b5be48120",
+    "actually_uploaded": true
+  },
+  "preserved_original_inputs_decoded": 0,
+  "original_archive_or_log_requests": 0,
+  "python_or_native_execution": false,
+  "ref_or_workflow_changes": false,
+  "qualification": null
+}

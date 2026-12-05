@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.mixin",
+  "plugin": "com.huntersandgates.test.mixin.NativeAsyncReadinessPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NativeAsyncIoObservationMixin",
+    "NativeAsyncMailboxObservationMixin",
+    "NativeAsyncEntityObservationMixin",
+    "NativeAsyncEntityLoadObservationMixin",
+    "NativeAsyncTickingObservationMixin",
+    "NativeAsyncOwnedDependencyObservationMixin",
+    "NativeAsyncLandmarkObservationMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

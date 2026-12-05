@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "kind": "independent_static_failure_observer_review",
+  "reviewer": "merge_client_acceptance",
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "outcome": "no_material_issue_found",
+  "candidate_manifest": {
+    "schema": 1,
+    "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "same_failed_source_callers": "aeef912c179447fe3463f0b4fd79538a823675fd",
+    "files": [
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "before": null,
+        "after": {
+          "bytes": 9771,
+          "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+          "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "before": {
+          "bytes": 7318,
+          "git_blob": "5b352c64254a49ffde51794030844b29ea31002a",
+          "sha256": "8de078f119150e9472b39b4fe90ee0efdb6dff9f8a0613dec76525a8bde647d9"
+        },
+        "after": {
+          "bytes": 7780,
+          "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5",
+          "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "before": null,
+        "after": {
+          "bytes": 12170,
+          "git_blob": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e",
+          "sha256": "3ad9443941fedc7a31dbe7a53d1eeadfc22a85f489909d937e97d3e2cbbe6bf9"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+        "before": {
+          "bytes": 9738,
+          "git_blob": "9caa2177fbb9c47aaf89ad26f395a33473ee749b",
+          "sha256": "42081f123a501de8c3ade49419896e9f1257042f0f793e64b299543d7234e9f9"
+        },
+        "after": {
+          "bytes": 9889,
+          "git_blob": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b",
+          "sha256": "ef8509d196840ae2adc2973ee4c9b79c0bd5571af85c46fe379b15e18e33cc23"
+        }
+      }
+    ],
+    "patch": {
+      "bytes": 26206,
+      "git_blob": "808aaabd12b57bc1defa076768c03e09723d8366",
+      "sha256": "183fe5181a8722531634969ec3fdb0f452fe2bd5df69cea081515db5c57333a3"
+    },
+    "scope": "Four gameTest source files only; no production/build/workflow/assertion/schedule/cleanup change. Static only; no JVM or native execution."
+  },
+  "production_bindings_read": {
+    "addon/src/main/java/com/huntersandgates/families/sans/SansRemoteCues.java": {
+      "git_blob": "52889e74a45e5c3668fc13516004b84abed1445c",
+      "size_bytes": 19162,
+      "sha256": "8a0b34fa28c4d2e227e2388bae2c3557389e72dd76d4cddcad13c8391a82de93"
+    },
+    "addon/src/main/java/com/huntersandgates/entity/PowerConstructEntity.java": {
+      "git_blob": "f4956c800f56582f3fa5c31136bfa2c8fcbb53d4",
+      "size_bytes": 35353,
+      "sha256": "e5e8a45542baf2341e9c6c5ce40d62f2a321567d79130e2c734e860524a12b7c"
+    },
+    "addon/src/main/java/com/huntersandgates/families/spirit_arsenal/PowerArmamentEntity.java": {
+      "git_blob": "5801f48f11591ddb2d9b246c32ef7dcdbd5fd778",
+      "size_bytes": 21150,
+      "sha256": "db512ad21c1b387d66a86f975b3965b6bdf8c0eb90a111d1b57d27cc959ff149"
+    },
+    "addon/src/main/java/com/huntersandgates/power/PowerCombat.java": {
+      "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df",
+      "size_bytes": 41668,
+      "sha256": "c1f8a04dae3fc983307dc47ece8d9df0f575f44a3852a4f389ac5b7e8f06f0fd"
+    }
+  },
+  "findings": [
+    "Sans retains exactly one original delay7 canAffect call, freezes its boolean and asserts the identical original message in finally. Delay18 behavior,90-tick limit and cleanup remain exact. No observer call occurs on success.",
+    "Arsenal preserves the single original cast, then cooldown/current-mana/cost short-circuit evaluation and original eager message evaluation order. Cached cast return is diagnostic only. The same paid condition/message is asserted in finally; learning,110/590 delays and25000-tick bound remain unchanged.",
+    "Helpers inspect held entities, existing recorded maps/sets and original public scalar accessors. No authority/cast/canAffect/publish/tracking/packet method is called again. Removed optional hasChannel and getChunkNow calls are absent. Existing ServerLevel UUID lookup does not acquire chunks.",
+    "Sans reflection matches the actual Source/frame/audience/Key/Seen/history/deliveries fields. Snapshot constructor enforces64 unique nodes and each node permits at most2 continuations; reported node birth and geometry are explicitly post-guard facts, not executed-branch proof.",
+    "Arsenal set scans stop at512 shared entries and16 armament examples. Sans limits64 Seen entries,16 history frames and16 deliveries; truncation/completeness flags remain explicit. Output is32KiB or64KiB respectively, with known existing modern-native-evidence paths.",
+    "Both callers remain failing even if observer work raises; no test count, readiness criterion, movement, timing, resource, owner or production behavior was changed. New helper packages remain gameTest-only and match their existing caller packages."
+  ],
+  "limitations": [
+    "Static source/API review only; no compilation, Java execution or native acceptance.",
+    "Later state reads are non-atomic and cannot prove the prior internal refusal branch. Missing or truncated evidence remains unavailable.",
+    "This supersedes review of the draft containing optional hasChannel/getChunkNow observations; only808aaabd/79fbb873/bac317ec/d05eede9/4503c8aa are covered."
+  ]
+}

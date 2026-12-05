@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "kind": "Root final source qualification review",
+  "reviewed_at_utc": "2026-12-04 00:58:22 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "status": "SOURCE_QUALIFIED_PUBLICATION_AND_ACTIVATION_PENDING",
+  "candidate": {
+    "commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "ordered_parents": [
+      "5104bac256f1be819b15b711eafb3b8a7960bb83",
+      "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee"
+    ],
+    "pr": 190
+  },
+  "executed_pr_merge": {
+    "commit": "3726d7c709efcf73698f6be857a79bca257968d6",
+    "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+    "ordered_parents": [
+      "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+      "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+    ]
+  },
+  "mandatory_execution_leaves": [
+    {
+      "run_id": 47227833394,
+      "job_id": 144686736973,
+      "name": "build-and-test",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737287,
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737520,
+      "name": "city-smoke / rendered-cities",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737543,
+      "name": "city-smoke / independent-city-orders (3)",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737579,
+      "name": "modern-smoke / rendered-journeys",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737631,
+      "name": "client-smoke / rendered-client",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737660,
+      "name": "native-staff / native-staff-candidate",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737756,
+      "name": "city-smoke / independent-city-orders (23)",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737833,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737924,
+      "name": "modern-smoke / native-modern",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737946,
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833394,
+      "job_id": 144686737959,
+      "name": "city-smoke / city-disabled-order-control",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833503,
+      "job_id": 144686737593,
+      "name": "native-process-restart (ubuntu-latest, Linux)",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833503,
+      "job_id": 144686737914,
+      "name": "native-process-restart (windows-latest, Windows)",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833463,
+      "job_id": 144686736437,
+      "name": "compatibility",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833566,
+      "job_id": 144686737215,
+      "name": "upgrade",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833483,
+      "job_id": 144686736902,
+      "name": "history-rules",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833347,
+      "job_id": 144686735777,
+      "name": "currency-trial",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833598,
+      "job_id": 144686737035,
+      "name": "audit",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 47227833447,
+      "job_id": 144720936795,
+      "name": "exact-workshop-preflight",
+      "attempt": 2,
+      "conclusion": "success",
+      "original_failure": 144686736697
+    },
+    {
+      "run_id": 47227833447,
+      "job_id": 144686737254,
+      "name": "windows-workshop-qualification",
+      "attempt": 1,
+      "conclusion": "success",
+      "latest_attempt_carried_row": 144720938270,
+      "carried_row_is_not_new_execution": true
+    }
+  ],
+  "accepted_leaves": 21,
+  "not_counted": {
+    "conditional_pr_publisher": "correctly skipped",
+    "original_linux_failure": {
+      "job": 144686736697,
+      "native_cases": 55,
+      "passed": 54,
+      "failed": 1,
+      "original_zip_blob": "974fdf1c9a87b65c2a3e57f1a88740b369738d96",
+      "original_log_blob": "158d03f52c8b2a4d3745e98a856d45270dd8d6e8",
+      "preservation_before_exactly_one_unchanged_retry": {
+        "run": 47235162560,
+        "job": 144712219147,
+        "artifact": 15787838725,
+        "status": "success"
+      }
+    },
+    "carried_windows_latest_attempt_row": 144720938270
+  },
+  "independent_original_reviews": {
+    "core_modern": {
+      "manifest_blob": "61d532fbef4e5689d3e40ca5e65de4c9fcaa8314",
+      "strict_acquisitions": "pass",
+      "committed_source_hashes": "all matched",
+      "core_units_records": 951,
+      "core_full_native_records": 1011,
+      "core_absence_records": 595,
+      "modern_full_native_records": 1111,
+      "modern_absence_records": 681,
+      "xml_failure_error_skip_counts": [
+        0,
+        0,
+        0
+      ],
+      "record_counts_not_unique_case_names": true
+    },
+    "rendered_client_city_ferry": {
+      "manifest_blob": "4052e90628953fb664ce06a5a2d099daa4d16064",
+      "client_unchanged_verifiers": 3,
+      "client_checks": 5687,
+      "client_capture_keys": 653,
+      "client_pngs": 697,
+      "all_700_client_original_members_unchanged": true,
+      "city_checks": 58,
+      "ferry_checks": 179
+    },
+    "journey": {
+      "artifact_id": 15789334305,
+      "bytes": 19170203,
+      "sha256": "b66e0cb14117965bd9c14e7e4ee7a5f668589bc054bf6659f0afe4883ee31403",
+      "strict_replay": "pass",
+      "elapsed_seconds": 58.713268478997634,
+      "checks": 1376,
+      "screenshots": 58,
+      "passenger_journeys": 7,
+      "native_legs": 6,
+      "owned_road_original_frames": 6,
+      "owned_private_aircraft": 3,
+      "piloted_private_flights": 2,
+      "original_members": 60,
+      "all_original_members_unchanged": true,
+      "saved_reopened_fleet_ids_equal": 5,
+      "arrived_saved_tickets": 5,
+      "duplicate_tickets": 0
+    },
+    "restart": {
+      "linux": "all six original interruption/reopen cuts independently pass",
+      "windows": "all six original interruption/reopen cuts independently pass",
+      "committed_source_rows_each": 2961,
+      "source_mismatches": 0
+    }
+  },
+  "coverage_limits": [
+    "Successful core NPC acquisition recorded120 altar strikes but zero geometry-unavailable/recovery events; new retry branch not exercised in that run.",
+    "Both observed AIR arrivals used ordinary destination-platform matching; zero finite-final-stop witnesses occurred.",
+    "Native compiled manifests are retained hosted witnesses; local verification used Python and original bytes, with no local JVM/Gradle/Minecraft.",
+    "Original Linux misses remain failures; exact random draws, seeds and statistical independence were not observed. No combat behavior, assertion or deadline changed for the single retry.",
+    "Current compatibility/Windows delivery tested active alpha.1; they do not qualify later alpha.2 activation.",
+    "No actual user installation or physical-input playtest is claimed."
+  ],
+  "source_frozen_review_blob": "705f42389146180c2b9bfa278c23d04914a38f93",
+  "target_release": "0.6.0-alpha.2",
+  "active_release_at_review": "0.6.0-alpha.1"
+}

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "streams": [
+    {
+      "path": "result.original.json.gz",
+      "provenance": {
+        "artifact_id": 15825380177,
+        "member": "result.json"
+      },
+      "decoded_original_identity": {
+        "bytes": 758430,
+        "sha256": "e6ae06c660205da53f450ca1995888c2be6cfcae517d032b36b3e74f8ff03b60",
+        "git_blob": "26362e36bb6233ef5b42d5abd25b0d8b3ae6cf94"
+      },
+      "gzip_identity": {
+        "bytes": 64047,
+        "sha256": "63be419881802c11bcbaa1aa186a71d47e7f9db50df4ac6b2f6054980b467ba9",
+        "git_blob": "29d8e65bc5cdec566992fd32216bcb27fbac27d9"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "diagnostic-latest.original.log.txt.gz",
+      "provenance": {
+        "artifact_id": 15825380177,
+        "member": "diagnostic-latest.log.txt",
+        "scope": "Original bounded scrubbed artifact collector log."
+      },
+      "decoded_original_identity": {
+        "bytes": 261184,
+        "sha256": "8dede257813476d40287d9d491a56b04964a59bbea3c73a707596161c6ebf9be",
+        "git_blob": "f11e48709ab3bd3d290ad4d0979c7bb739a94d8f"
+      },
+      "gzip_identity": {
+        "bytes": 14946,
+        "sha256": "e670586727f98f88c0e8eb8c25e3bab9621693ac3dd78ee27b5259d1ec66495a",
+        "git_blob": "86957553a5e0c0f0fb20d1d95149a75f301e0d4c"
+      },
+      "lossless_byte_equality_checked": true
+    },
+    {
+      "path": "hosted-job.original.log.txt.gz",
+      "provenance": {
+        "job_id": 144911430292,
+        "scope": "Complete original decoded hosted log, fetched once.",
+        "immutable_original_blob": "6e9ba0487c187252b04587bc4a19082a822a9ffb"
+      },
+      "decoded_original_identity": {
+        "bytes": 2603500,
+        "sha256": "fe74f327c0f4ba4511284ff314866b588e3c956b2b07b9888420f328d9d9420f",
+        "git_blob": "6e9ba0487c187252b04587bc4a19082a822a9ffb"
+      },
+      "gzip_identity": {
+        "bytes": 209217,
+        "sha256": "8407f380fdcd8088b8d5858675e982193b8887fc548c04c625c51de80d435412",
+        "git_blob": "41d03c522dfab1c314714af4384932ecfbce65dd"
+      },
+      "lossless_byte_equality_checked": true
+    }
+  ],
+  "excerpt_provenance": {
+    "rider_events": [
+      {
+        "first_line": 4439,
+        "last_line": 4492
+      },
+      {
+        "first_line": 4493,
+        "last_line": 4542
+      },
+      {
+        "first_line": 5689,
+        "last_line": 5742
+      },
+      {
+        "first_line": 5743,
+        "last_line": 5800
+      },
+      {
+        "first_line": 5801,
+        "last_line": 5854
+      },
+      {
+        "first_line": 5855,
+        "last_line": 5904
+      },
+      {
+        "first_line": 6738,
+        "last_line": 6791
+      },
+      {
+        "first_line": 6792,
+        "last_line": 6849
+      },
+      {
+        "first_line": 6850,
+        "last_line": 6903
+      }
+    ],
+    "terminal_posture_line": 6907,
+    "line_numbering": "one-based",
+    "raw_selected_line_bytes_preserved": true
+  }
+}

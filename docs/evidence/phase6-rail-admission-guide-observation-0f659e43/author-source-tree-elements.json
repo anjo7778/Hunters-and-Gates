@@ -1,0 +1,26 @@
+[
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+    "bytes": 116878,
+    "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f"
+  },
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "72436487192a08f1359043fcc698c80a9c5258bf",
+    "bytes": 11429,
+    "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861"
+  },
+  {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9",
+    "bytes": 27139,
+    "sha256": "8b405f526e1db0d5b3a356f32a39dec75d0be26dd1dafa0902460c001fabbdeb"
+  }
+]

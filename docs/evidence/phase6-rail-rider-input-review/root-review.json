@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "root_static_and_complete_tree_review_before_isolated_hosted_validation",
+  "parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "branch": "diagnostic/phase6-rail-rider-input-20261204",
+  "source": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9",
+  "patch": "ccc746c80dd12551768f9017ced95ae3f82be591",
+  "patch_strictly_applies_to_exact_base": {
+    "exact": true,
+    "hunks": 3,
+    "base": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+    "source": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9",
+    "patch": "ccc746c80dd12551768f9017ced95ae3f82be591"
+  },
+  "original_complete_job": {
+    "canonical": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    "original_job": "3e975d00ae16108c2b7aa7b76d79226f075a8766",
+    "bytes": 1936,
+    "unchanged": true
+  },
+  "independent_source_review": "bc5f509eec6d294a4047f2e6e27eee920ba4427d",
+  "independent_wrapper_review": "4b02aa0a3cb3e02608274160d7003a1aa13c7e2a",
+  "local_evidence": {
+    "files": 22,
+    "bytes": 834196,
+    "exact": true,
+    "all_three_original_gzip_streams_lossless": true
+  },
+  "review": "The bounded same-player, selected-car ordinary forward input is a supported fixture correction for hosted validation. It does not assign native riding, packets, timers, actor position, custody, payment or success; the existing authoritative simulator check remains required. The source-supported input mechanism is not retroactive proof of the old failed run's private packet/timer history.",
+  "limits": [
+    "No local JVM, Gradle, Minecraft or javap execution.",
+    "No fresh native result at preparation time; original fa2 full gate remains failed.",
+    "Original 2be journey remains untouched; this separate source cannot qualify PR206.",
+    "Original job bounds, complete steps, verifier and collectors are byte-identical."
+  ],
+  "refs": "New isolated branch only after full recursive tree and ordered-parent checks; no main, release or PR source update."
+}

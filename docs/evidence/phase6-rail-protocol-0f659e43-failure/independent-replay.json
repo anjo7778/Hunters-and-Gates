@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "source_files_rehashed": 51,
+  "scope": "Unchanged strict API against untouched original report/frames; no collect, native execution or acceptance replacement.",
+  "status": "failed",
+  "exception_type": "ValueError",
+  "error": "The modern-world run did not finish successfully.",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_modern_journeys.py\", line 522, in verify\n    facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_modern_smoke.py\", line 210, in verify\n    facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_modern_smoke.py\", line 71, in validate\n    require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int\n  File \"/dev/shm/phase6-client-20261204/pr206/source/tools/verify_city_smoke.py\", line 89, in require\n    raise ValueError(message)\nValueError: The modern-world run did not finish successfully.\n"
+}

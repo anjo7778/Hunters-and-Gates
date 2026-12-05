@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "scope": "V8 static source reconstruction and finite-state/cap arithmetic models only; not Java execution, JVM concurrency proof, native qualification or a timing-overhead benchmark.",
+  "checks": [
+    {
+      "name": "all_five_probe_edits_reverse_to_complete_original",
+      "pass": true
+    },
+    {
+      "name": "four_unified_probe_hunks_reconstruct_both_directions",
+      "pass": true
+    },
+    {
+      "name": "original_tick_lifecycle_descriptor_is_unchanged",
+      "pass": true
+    },
+    {
+      "name": "original_elapsed_timestamp_precedes_sampler_clear",
+      "pass": true
+    },
+    {
+      "name": "snapshot_copy_occurs_before_cost_lock",
+      "pass": true
+    },
+    {
+      "name": "one_bounded_jvm_request_site_no_world_or_native_work_api",
+      "pass": true
+    },
+    {
+      "name": "exact_diagnostic_opt_in_and_daemon",
+      "pass": true
+    },
+    {
+      "name": "no_jvm_stack_request_while_store_lock_is_held",
+      "pass": true
+    },
+    {
+      "name": "finite_retention_model_preserves_first4_latest12_after64_accepts",
+      "pass": true
+    },
+    {
+      "name": "second_sample_wait_and_per_tick_cap_model",
+      "pass": true
+    },
+    {
+      "name": "stale_or_finished_or_dead_token_models_reject",
+      "pass": true
+    },
+    {
+      "name": "close_before_late_publication_model_releases_reference",
+      "pass": true
+    },
+    {
+      "name": "worst_long_frame_text_model_stays_under4096_with_explicit_omission",
+      "pass": true
+    },
+    {
+      "name": "missing_native_frame_and_return_bookkeeping_do_not_claim_active_body",
+      "pass": true
+    },
+    {
+      "name": "finish_only_interrupts_observer_and_never_joins",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

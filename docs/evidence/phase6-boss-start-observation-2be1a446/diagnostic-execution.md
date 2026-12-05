@@ -1,0 +1,9 @@
+# Isolated Windows execution
+
+This diagnostic is an ordinary child of the failed Windows source `2be1a446`. It changes only the shared God test fixture's failure reporting, adds one isolated Windows workflow, and retains the complete original Windows failure bundle and exact reviews. PR #206 remains frozen at its original source while this component diagnostic runs.
+
+The [source review](README.md) describes the post-predicate snapshot and its limits. [The root review](root-diagnostic-review.json) records exact patch application, unchanged predicate, independent review, reversible workflow plumbing and all 22 original failure-file hashes. The [original failed run](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47274969158/job/144846949361) is preserved in the [complete failure bundle](../phase6-pr206-windows-initial-boss-failure-2be1a446/README.md).
+
+The isolated workflow runs the complete original 13-step Windows qualification: actual compilation and provider tests, dedicated genuine NPC acquisition, the unchanged custody verifier, the original 55 required native workshop cases, and original bounded evidence collection. Its 40-minute limit, commands, step conditions, action pins, Java flags and artifact settings are unchanged. Only the diagnostic push condition and two exact-source checkout/environment substitutions differ from the original PR job. It has read-only repository permissions and its own non-cancelling concurrency group.
+
+The earlier failure's exact constituent is unobserved. This change adds no gameplay repair, recovery, extra tick, relaxed assertion or deadline. A new successful component run would not establish the cause of that earlier failure or complete PR, release or managed-pack acceptance. Actual original runtime and receipt evidence remains required.

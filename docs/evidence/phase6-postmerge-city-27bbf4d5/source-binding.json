@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "workflow_path": ".github/workflows/phase6-postmerge-diagnostic.yml",
+  "workflow_blob": "2453e563ebfe48fa096f80c74cfa4bfe6c5e8ed4",
+  "fixture": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+    "git_blob": "5c09bf57d660875c0d702573c232d19e635ede5b",
+    "size_bytes": 237675,
+    "sha256": "b7b5dfce7b8bdcf6c37820959926d8f68532839c1c5672a4acd746c685cee849"
+  },
+  "retained_checkout_witness": "originals/retention.json: source_commit == checkout_head == exact27, tracked_status empty",
+  "source_assertions": {
+    "method": "nativeWorkshopConsumesOneOwnedCrystalAndRecoversFuelWitness",
+    "native_required": "slrforge is present, demonstrated by actual pre-advance marker and nonzero native mana",
+    "wait_ticks": 25,
+    "timeout_ticks": 160,
+    "conditional": "SETTLED succeeds without advancement; INSERTED requires the original successful advancement",
+    "later_checks": [
+      "exact WORKSHOP_FUEL held count one",
+      "actual CommerceState encode/decode and reinstallation",
+      "original explicit settled release",
+      "no repeated burn; count one STORED; native mana unchanged; workstation reusable"
+    ]
+  },
+  "source_bytes_read_and_git_sha256_recomputed": true,
+  "compiled_class_bytes_in_this_archive": false,
+  "scope": "Native source-specific CITY diagnostic; no rendered or complete release acceptance"
+}
+

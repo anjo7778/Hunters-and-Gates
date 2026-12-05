@@ -638,7 +638,16 @@ public final class NativeSocietyCityLifeGameTests {
                 try{
                     boolean ready=forced.stream().allMatch(chunk->fixture.level.areEntitiesLoaded(chunk.toLong())
                             &&fixture.level.isPositionEntityTicking(new BlockPos(chunk.getMiddleBlockX(),81,chunk.getMiddleBlockZ())));
-                    if(!ready){helper.assertTrue(++ticks[0]<240,"The explicit residence fixture must finish native entity IO and enter ticking status");return;}
+                    if(!ready){
+                        boolean withinOriginalBound=++ticks[0]<240;
+                        try{
+                            if(!withinOriginalBound)NativeEntityReadinessFailureObservation.failed(helper,"residence",forced.stream().map(net.minecraft.world.level.ChunkPos::toLong).toList(),
+                                    81,ticks[0],240,List.of(observer.player));
+                        }finally{
+                            helper.assertTrue(withinOriginalBound,"The explicit residence fixture must finish native entity IO and enter ticking status");
+                        }
+                        return;
+                    }
                     assertion.check(fixture,observer);cleanup.run();helper.succeed();
                 }catch(Exception|Error error){cleanup.run();if(error instanceof Error fatal)throw fatal;throw new RuntimeException(error);}
             });

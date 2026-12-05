@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "derived_original_rail_admission_and_guide_analysis",
+  "source": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "original_report": {
+    "bytes": 116938,
+    "sha256": "53c41e043f9b61e42fdb1e5fe482b7061ce166978c2d4687374f4b09895cb085",
+    "git_blob": "6eea19529aff009997f8a52fe0cd901fe653f401"
+  },
+  "original_gameplay_status": "failed",
+  "original_current_step": "international_train tickets physical lectern synchronized",
+  "original_error": "Disposable city fixture watchdog: step deadline exceeded",
+  "acceptance_scope": "Analysis only; original runtime and unchanged strict-verifier outcomes remain separate.",
+  "protocol": {
+    "present": false,
+    "meaning": "No retained trace; not evidence that no protocol calls occurred."
+  },
+  "tested_tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "admission_and_guide_scope": "No complete retained observer snapshot; no absent-call/operand inference."
+}

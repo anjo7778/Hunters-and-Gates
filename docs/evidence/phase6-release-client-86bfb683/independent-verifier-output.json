@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "derived stdout capture from unchanged verifier calls",
+  "outputs": [
+    {
+      "verifier": "client",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content": ""
+    },
+    {
+      "verifier": "appearance",
+      "bytes": 151,
+      "sha256": "543f2a89b66a32ca37017a671687e7cf3974794bdebd8caf71dbe90593489f4c",
+      "git_blob": "3640169a2940d88126b1605bbd1267db3eda4395",
+      "content": "Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.\n"
+    },
+    {
+      "verifier": "history",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content": ""
+    }
+  ]
+}

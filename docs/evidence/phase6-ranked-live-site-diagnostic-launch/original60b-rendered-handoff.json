@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-pr206-60b-rendered",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "run_id": 47300429954,
+  "bundle_directory": "/dev/shm/phase6-client-20261204/pr206-60b/bundle",
+  "file_count": 33,
+  "total_bytes": 4147430,
+  "tree_elements": {
+    "size_bytes": 6454,
+    "sha256": "02e37b13b97e2ef8b0996c5fab4b45fa2e78a4af1078d254dae790dd22886987",
+    "git_blob": "b28981929ba0c9a4702c7a7d79c1703600dcf572"
+  },
+  "files": [
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d797f9ac198161a999bb56f20dd986591600ddc4",
+      "bytes": 3243,
+      "sha256": "ad287435a229ae7e344d99ccd34c94600c439af1154fb044bd1c8db1e18de2f2",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7c039601bbfbd278a1d6da8345c5eeaac1c719c",
+      "bytes": 7574,
+      "sha256": "04d25cfc8c8f9e2d3681a697b923bb1a5ffa436c64efb0cfe022a252190f26fc",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6197d83f6e58611a3b2426c67802328a3d5677b",
+      "bytes": 3352,
+      "sha256": "8e598d511c1ecaa16f425da8b41b9f0a77d1dbfa53f7c8c13309f4ce781fe0e0",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/diagnostic-latest.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cca800869a836744610e57f032eb12fbe887c8e",
+      "bytes": 19992,
+      "sha256": "e84a9e40dae8cc7ccf220b2acfcc5a56fec7e60773d4ea8b68f2bc82e827a5c1",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/frames/cities_creation.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d1887e8fe6228b7734888da26eab5f18321adc3",
+      "bytes": 72828,
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/frames/city_rejoined.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cb35e92f2886cf0bfd0abdd12aa93998419ea97",
+      "bytes": 565181,
+      "sha256": "5a0185ee709d485198c5207164ef0bf3ac9b2bc90f3396c0b8fe695143d0cf3e",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/frames/roads_status.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56301e99d6b6a17dfcc5797724b10e7d4b4a01e4",
+      "bytes": 575807,
+      "sha256": "b296cd2f39a03070dc77dc6b6801f30dd69d467d750a780af5071955f9c5be2b",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/independent-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61e7c0e58edc623469a36654518b23a7bc6b6087",
+      "bytes": 2414,
+      "sha256": "3898a84dd8b26a21ac788035539abb49ca865313317853281f7a3e9ddd4d4f1b",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "357f2b8b52a601ba3adb94eb5f31b33e38012039",
+      "bytes": 1891,
+      "sha256": "44e7eb31a16792cfc35afce504b24cbd8fc31805c449f1ab47abc0db0120d246",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/native-city-tests.original.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8b49047e166a0e69fea093cc489136354154cd6",
+      "bytes": 125519,
+      "sha256": "2b1094e37b7b9798c957039cbf48e43cabbcbcdb980b74cc45b4be7240d0e558",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/result.original.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73b936c1de7da22e9bb5b15bdf47ff214063e174",
+      "bytes": 85050,
+      "sha256": "8dcfa922dc0702ce9ff61151284d8fafbdcfc194c05f7632d931721efaeae586",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/city/terrain-calibration.original.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6bda83e12f1b709e9865949f74f4a1055d0bc2a",
+      "bytes": 133143,
+      "sha256": "85b32efe2c73fa74c7f6e50904d4e0f4506c7c73e86257674416bd250c713585",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/NativeOreTrialLiveProbe.exact.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "944440972b00657c7397815847ce51a516b1f6c0",
+      "bytes": 22092,
+      "sha256": "8a72cf8d1612a4b292c365b85bc06d5724cc9af9adbaf0352f3456308c65c1bd",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33a87427e408bbca0c91d9d84d9e8cf9f4d88140",
+      "bytes": 170026,
+      "sha256": "a2268321fe8a2e2055bc9040405e952246c1daad6c87f3ebeae4e7ac14b9a093",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/diagnostic-latest.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74a4750e446eeda243fb1a2c0fc3396d9ad0c196",
+      "bytes": 22367,
+      "sha256": "f00f1b24584ca96eeccfcbf1cc6582a6f06837979cb8ac925505220bd0cdb505",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/frames/failure-frame.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88e7f26c5be143b64c76d1bf44b5281757e14117",
+      "bytes": 222282,
+      "sha256": "d77d8ab3ab03d2fe1b159649840c776fb2ab532dd8e76bf7079cd5e95c97a877",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/hosted-job.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "085d188b53080be339e80dd1dc345835a3405651",
+      "bytes": 225739,
+      "sha256": "124111ad824c9b4c3e2024839a8eefb75e0ed5b12cb20d63caa34226df5104a3",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/independent-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6507c9c3511166ae58a6da801521b35792d7fbd3",
+      "bytes": 3049,
+      "sha256": "4bc7f62a517b5a370f18f2311d2ac4b6e9333a4c53fd4c5c680122fc7d40993a",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a99de8f745c14b2bce73dfbc950f8d42970bee4",
+      "bytes": 2631,
+      "sha256": "05130cf5b3ba5d34ef6b9eab59010ac4f1d2e31d03fc0fca961e8c2cdef9f802",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/result.original.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0215311b90c0c1093201950d98f75cc76a8717c5",
+      "bytes": 176618,
+      "sha256": "5ec5b7e5f33b9790eab95103b65e5c96084ce75695980c31eec0be670d5ee3e4",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/client-failure/runtime-failure.original-excerpt.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9199c0ddc8ab72ac5e5b3a22e45e753bd33e87a",
+      "bytes": 10598,
+      "sha256": "26ab6f79f91c4a0dcfcad639e33fa3c16b9cb928ae0988b550c499513f4c0fb9",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cc3799c4e179dfa77374722520e332b769a65a5",
+      "bytes": 3909,
+      "sha256": "3cba6fc70e6086881e7609faf984f2b3ed3040ca9b6472e31c21540472dd80ef",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/diagnostic-latest.original.log.txt.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "529ec783eb0300e0e4b31c214c358bb090217a8e",
+      "bytes": 24776,
+      "sha256": "243c19b22d28eb415fe7867338ae44a3c99fefba8a4977c100abb7ac569d0501",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/frames/coastal_ferry_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48df28df5c92d0e4dde09ae91392ae300ea14318",
+      "bytes": 631919,
+      "sha256": "0802fccf4605f369f95cbb5ccb8a8dbf25966e175d0e560dbd04eae8e38a3965",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/frames/coastal_ferry_leg1_moving.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f80cccbf9e6bc4c6ae67c0ca14149cab95414348",
+      "bytes": 489311,
+      "sha256": "25bbc3ac46eb5470d102185098f88453acf71e8a518e170b1774c92b8a9adcf6",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/frames/return_ferry_leg1_arrival.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "563644fc9c042711c501db2ae3cf1d8bb751bc00",
+      "bytes": 491508,
+      "sha256": "69b7476342cf0a80f39c97781c66d970be0a47d2734ff8160700844a245ef179",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/independent-replay.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e625de0eba973183d2ce7fcf2ea120c9a618f9b",
+      "bytes": 871,
+      "sha256": "0b4844bd2072a9fc46e606c349bb57a5132ddcae794a3321fb9748b71a84ef69",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "954d89539e8daa2b3ddab33f989b8406fd2552a7",
+      "bytes": 6467,
+      "sha256": "71281995b88cc81a18fde0ccee458c49d4ea0a485c13420a1d4b29248f13c51c",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/ferry/result.original.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9395c74f394a35e1f109777f3c5958d79c134ebe",
+      "bytes": 18868,
+      "sha256": "36db4dac07f138fa72a890b9422d7354209be35a35a544c7e92bee4edc3325a2",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/lossless-originals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18dc50a437798a3a92a2d2db7ab369a1f8f06ad3",
+      "bytes": 4898,
+      "sha256": "554555dfd63e5eb93f99f24d8dcc38982327c303c05043c940ce07cc4dcf0a14",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/source-closure.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ead179567484f286bf62b9a4f529c382043a85d",
+      "bytes": 8160,
+      "sha256": "990dc0e9613ec43fffff9cbda96ff68fabeca27ada9c683e11438dfee2fac150",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/terminal-log-retrieval-limit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48fed172b22b987d556309e231ff73cb2e992307",
+      "bytes": 735,
+      "sha256": "507b9ddd12d29d4e0e3d8132d2dba3235a88e4d4a55bdd155569e4b433913102",
+      "uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-pr206-60b-rendered/terminal-original-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91c63b53996fc796aca0fd9fe5b68e3000b8d5af",
+      "bytes": 14612,
+      "sha256": "952ffbadac95f87ff007eded5944a996421d6dd85d6f13d0f9fc4ce5a3097643",
+      "uploaded": true
+    }
+  ],
+  "outcomes": {
+    "city": "Original hosted success;1052 native XML cases zero bad/skip;58 rendered checks/5capturekeys;unchanged strict replay PASS.",
+    "ferry": "Original hosted success;179checks/9capturekeys;two paid2gold journeys;strict paused replay PASS;actual24000ms/566frames unchanged server/native clock.",
+    "client": "Original runtime failed at ranked live S begin: Fixture site contains no block entities. Process command success;hosted strict failed;all3 unchanged local validators reject failed status."
+  },
+  "scope": "All blobs actually uploaded and returned Git SHA checked. Additive evidence only; no refs/source mutation. Complete failed graph is not accepted; current full journey remains independent."
+}

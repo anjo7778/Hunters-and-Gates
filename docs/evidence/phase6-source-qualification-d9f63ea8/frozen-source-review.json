@@ -1,0 +1,262 @@
+{
+  "schema": "phase6-frozen-tree-independent-review-v1",
+  "reviewer": "merge_native_systems",
+  "captured_utc": "2026-12-03T23:27:38.920685+00:00",
+  "result": "Clear; no material issue found in frozen candidate composition and reviewed source.",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "ordered_proposed_parents": [
+    "5104bac256f1be819b15b711eafb3b8a7960bb83",
+    "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee"
+  ],
+  "parent_order_scope": "These are the requested ordered commit parents; no final commit/ref was created by this review.",
+  "both_parent_objects_are_commits": true,
+  "merge_base": "afc794a1a461afb365ed6c3cde3124da83328d0f",
+  "index_exactly_matches_tree": true,
+  "working_copy_exactly_matches_index": true,
+  "untracked_count": 0,
+  "changed_paths_against_first_parent": 180,
+  "changed_evidence_paths": 150,
+  "changed_path_list_sha256": "b5e466dcb625a0ed37af5306686f06270521ab1fe996765320ae70265c3795a4",
+  "production_runtime_build_workflow_changes": [],
+  "baseline_evidence": {
+    "count": 813,
+    "all_existing_modes_and_blobs_exact": true,
+    "modified_or_deleted": []
+  },
+  "incoming_sans_untouched_files": [
+    {
+      "path": "docs/SANS_FINAL_DESIGN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50d1e248ef16f0372b81953100351ad737908b52"
+    },
+    {
+      "path": "docs/SANS_PLAYABLE_GUIDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f631ab37cb006b735b3c69e3d7e0b19ec9f11628"
+    },
+    {
+      "path": "docs/WUKONG_STAFF_PORT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cbe17d2c2a012264b30960c1c08a002f8094093"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e023056d763d3365bd55ef45152405c6c4326d9"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-eclipse.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42535c7f14b10f01bca1cca2cda204e86f3514ef"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-spear.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34207344784e8fe54adfa98a526ee10e7a6721e0"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-staff-charged.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c13d74d5f2addb2678cf02f14a268fafa6cedfe"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/bone-staff.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de95ff2d1375c2b5ee59698001297b0bab532f51"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/eye-rejoined.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41c1362581771f5c6fa617b918607cd38d14fd27"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/remote-firing.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6cb479f4ee2489c9382b1ef4c67b9b7a3252d94"
+    },
+    {
+      "path": "docs/verification/sans-0.6.0-alpha.1/remote-warning.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cd9e2851d0cd0b9bd863c9c59343539cfca5d97"
+    }
+  ],
+  "active_pin_files": [
+    {
+      "path": "manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d94f8a243f0aac7908213597e0fe888dfcebd6e0"
+    },
+    {
+      "path": "pack.lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345"
+    }
+  ],
+  "reviewed_air_five_sources": {
+    "tools/verify_air_timetable.py": "40fb6021ba433f97c29dd382cd51f7abc89f46cd",
+    "tools/verify_modern_journeys.py": "1f477cf9b994b527462edb7785f4c31883420d8d",
+    "tests/test_air_timetable.py": "4ef63ac239daa2c44f10196c8b5937ab6802e3b4",
+    "tests/test_modern_journeys.py": "e635c65389b0cc0cde02c5ff8afbfda2a5482b3d",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0"
+  },
+  "reviewed_air_patch_sha256": "62c52c3fc57f795db6a3a45646409cf5bb951dbfdc76a17015012ec4d0678b78",
+  "reviewed_air_12_file_bundle": [
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa5d33947cd60ebd2ecb47c0e7cd5aad3a391474"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "854be4ae827942ce77b1dd3a16416c8d9480ccca"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d5f3e7559d890b6a0c040a8895f80a18847f547"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-focused-tests.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "815aa2ac22a1efbc6fd46576066cc9484ea023ee"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-journey-tests.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6598bdca1867d890c7f5a79941ce9b51b8f94820"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-native-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28d5147d49c737f60e585a8bda7fc9c349afa080"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-original-reverification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e4cd36c603b2aa3cc51164b2780c253f4c2e750"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-root-focused-tests.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ed2f46676c39e94bce68eb23680a061a35bbe87"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-root-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ac48dc134e8e19d0ab61a49ed2fcb04f3bc4940"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/final-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b3afd305038c551a6974bde45198cd43e83453c"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/producer-accessors.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9a7256690fa65b8473da4aef4e90aa4a4186385"
+    },
+    {
+      "path": "docs/evidence/phase6-air-temporal-verifier-0ecd167e/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fea7ae5800cb361dc8a91fa4175e7df3fbf8635e"
+    }
+  ],
+  "reviewed_other_fixture_and_validator_blobs": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "d2127de80e4be3e1dc246f82dfd9b61e5b025d8b",
+    "addon/src/gameTest/java/com/huntersandgates/families/gate_of_babylon/gametest/TreasuryNativeProbe.java": "45fbc7abfbed04e2d79d4cac16828573590352b5",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java": "32787084b16e73a01f67352abb9498efe1f2cf2e",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java": "b813a43991c8d0c13581cf769e6fcd1c013baf17",
+    "tools/verify_npc_aegis_acquisition.py": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c",
+    "tests/test_npc_aegis_evidence.py": "5c0232a8905956b25eed782d81aeafde14b392a2"
+  },
+  "documents": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6"
+    },
+    {
+      "path": "WORK_CONTINUATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e7d643ee068408c946b20851e72026d25ee1adb"
+    },
+    {
+      "path": "docs/PHASE6_FINAL_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fbc96197349f1f38dc7ee62e3c0fe5cb8467f7f"
+    },
+    {
+      "path": "docs/PHASE6_COMPLETION_ACCEPTANCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a1c131c16df349e8dde447c8a12d14b80ec3ecd"
+    },
+    {
+      "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7"
+    }
+  ],
+  "documentation_checks": {
+    "incoming_readme_body_exact_with_phase6_note_added": true,
+    "incoming_sans_prefix_exact_except_heading": true,
+    "complete_old_phase6_work_history_exact_suffix_except_historical_checkpoint_heading": true,
+    "both_historical_journal_bodies_exact": true,
+    "roadmap_phase6_scope_and_remaining_text_exact": true,
+    "active_alpha1_and_pending_alpha2_status_consistent": true,
+    "original_failed_gates_and_retrospective_tooling_distinction_retained": true
+  },
+  "diff_check": {
+    "all_other_paths_pass": true,
+    "only_diagnostic": "docs/evidence/phase6-public-fleet-lifecycle-0ecd167e/native-bytecode.txt:918: new blank line at EOF.",
+    "disclosed_preserved_immutable_blob": "69d9fe5e5919d04cb3993d4c92bc38df44b8935f",
+    "trailing_LF_count": 2,
+    "source_or_workflow_whitespace_changes": false
+  },
+  "prior_reviews": {
+    "completed_port_before_later_docs_air": "9c9f8e820921c1d217fa23015b090277856304b9",
+    "final_air_semantics": "28d5147d49c737f60e585a8bda7fc9c349afa080"
+  },
+  "limitations": [
+    "Read-only object/index/source review; no source edits, staging, commits, refs or local JVM/native execution.",
+    "Final-source hosted compilation and all required native/rendered/workshop gates remain required.",
+    "No alpha2 publication or activation acceptance is implied.",
+    "Root owns creation of the final commit with these ordered parents and guarded ref update."
+  ]
+}

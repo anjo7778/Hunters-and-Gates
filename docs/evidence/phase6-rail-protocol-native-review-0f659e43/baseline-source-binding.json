@@ -1,0 +1,18 @@
+{
+  "base_source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d",
+      "bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36"
+    },
+    {
+      "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/BoardingApproachPath.java",
+      "blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603",
+      "bytes": 7103,
+      "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7"
+    }
+  ]
+}

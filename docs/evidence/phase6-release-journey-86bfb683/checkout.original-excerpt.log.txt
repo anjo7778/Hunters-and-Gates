@@ -1,0 +1,23 @@
+2026-12-04T01:59:18.0979324Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8f8bd225-342a-485e-95ed-ae08d91ba941.config
+2026-12-04T01:59:18.1020912Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8f8bd225-342a-485e-95ed-ae08d91ba941.config
+2026-12-04T01:59:18.1053035Z ##[endgroup]
+2026-12-04T01:59:18.1053537Z ##[group]Fetching the repository
+2026-12-04T01:59:18.1061390Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +86bfb6838065cc5703cf5fb989d1bc70b76e7c15:refs/remotes/origin/release/huntersgates-v0.6.0-alpha.2
+2026-12-04T01:59:20.8013758Z From https://github.com/anjo7778/Hunters-and-Gates
+2026-12-04T01:59:20.8014408Z  * [new ref]         86bfb6838065cc5703cf5fb989d1bc70b76e7c15 -> origin/release/huntersgates-v0.6.0-alpha.2
+2026-12-04T01:59:20.8023218Z [command]/usr/bin/git branch --list --remote origin/release/huntersgates-v0.6.0-alpha.2
+2026-12-04T01:59:20.8051643Z   origin/release/huntersgates-v0.6.0-alpha.2
+2026-12-04T01:59:20.8059624Z [command]/usr/bin/git rev-parse refs/remotes/origin/release/huntersgates-v0.6.0-alpha.2
+2026-12-04T01:59:20.8083914Z 86bfb6838065cc5703cf5fb989d1bc70b76e7c15
+2026-12-04T01:59:20.8088565Z ##[endgroup]
+2026-12-04T01:59:20.8088935Z ##[group]Determining the checkout info
+2026-12-04T01:59:20.8090496Z ##[endgroup]
+2026-12-04T01:59:20.8094126Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T01:59:20.8304461Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T01:59:20.8341490Z ##[group]Checking out the ref
+2026-12-04T01:59:20.8342266Z [command]/usr/bin/git checkout --progress --force -B release/huntersgates-v0.6.0-alpha.2 refs/remotes/origin/release/huntersgates-v0.6.0-alpha.2
+2026-12-04T01:59:21.3014415Z Switched to a new branch 'release/huntersgates-v0.6.0-alpha.2'
+2026-12-04T01:59:21.3076935Z branch 'release/huntersgates-v0.6.0-alpha.2' set up to track 'origin/release/huntersgates-v0.6.0-alpha.2'.
+2026-12-04T01:59:21.3106218Z ##[endgroup]
+2026-12-04T01:59:21.3158289Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T01:59:21.3188563Z 86bfb6838065cc5703cf5fb989d1bc70b76e7c15

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-lectern-sync-observation-29ce7e33",
+  "source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "mode": "100644",
+    "type": "blob",
+    "size_bytes": 57072,
+    "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff",
+    "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+  },
+  "evidence_files": [
+    {
+      "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e24490f93c8ca17154b49d9faaae705ee200ffa",
+      "size_bytes": 1444,
+      "sha256": "e77c9104637062fdb3466df7afe3cd2bd4dec1bce09939022d3cd7f2f84e6f89"
+    },
+    {
+      "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/source-preservation-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57eaa24842c37d6244eaa4b140389d98aca09a3e",
+      "size_bytes": 4029,
+      "sha256": "edd5cc9e43960e0aaf6bd397b855d2ceeb1394937597ebbb3a53f0fd959b2682"
+    },
+    {
+      "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ccec8e22a6dbcd6698e83627129642c9f93889a",
+      "size_bytes": 5064,
+      "sha256": "c434f3b20fcf2ecce4518a5738900aeb21eba5ad1fa044b1f378e9da794ef9a4"
+    },
+    {
+      "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb78c811c290a7f0ca0edf2b1887ea6084a3294a",
+      "size_bytes": 2785,
+      "sha256": "5c08086b3247108d5903ca5a2f9ca8daccaf8682ca38a6656f9dbb3b5a51bbb4"
+    },
+    {
+      "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9230192913b5c5e724f45d781478de7a64ba3882",
+      "size_bytes": 9013,
+      "sha256": "2ad4db424a44b642e11f289967fd0cc770160d7a5ee6b6cb2d43dd44246eadd1"
+    },
+    {
+      "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/native-api-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8d29cb3336f91743ea7b677bb4cc6bc945dc10f",
+      "size_bytes": 5281,
+      "sha256": "e507e864146b5cfd7bee74f7667001557425d1717a9ac7e30b94d28aede7bb79"
+    },
+    {
+      "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/native-api-public-linkage.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c54dc95f05908b91e7dd3787d70910bb9d780085",
+      "size_bytes": 2610,
+      "sha256": "26ae8e8a65795833aff89adff3f70cb4d43b4ff69eb042c51963cb15c6917d31"
+    },
+    {
+      "path": "docs/evidence/phase6-lectern-sync-observation-29ce7e33/review-root.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0f6ebb26710a7985d7b6f6ec3260e6275cb7eaa",
+      "size_bytes": 3030,
+      "sha256": "f8e2ec98f8c1419a893f4fc933364e0fa58dc1b26a300f4435ee578294240068"
+    }
+  ],
+  "all_listed_blobs_actually_uploaded_or_remotely_retrieved_and_rehashed": true,
+  "evidence_file_count": 8,
+  "evidence_bytes": 33256,
+  "no_local_candidate_authority": "Executor interrupted; immutable blobs are authoritative."
+}

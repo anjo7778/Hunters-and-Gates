@@ -1,0 +1,36 @@
+{
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "run_id": 47300429954,
+  "source_closure_rehashed_files": 32,
+  "scope": "Source-specific component evidence. This is not complete graph, release, or activation acceptance.",
+  "kind": "city",
+  "artifact_id": 15824891166,
+  "archive_bytes": 2446265,
+  "archive_sha256": "a2b60d03e9426a66407adc55373ed786eb994a6bdadac746447871130a811dd8",
+  "original_status": "passed",
+  "original_check_count": 58,
+  "original_capture_key_count": 5,
+  "retained_selected_original_frames": [
+    "cities_creation.png",
+    "roads_status.png",
+    "city_rejoined.png"
+  ],
+  "all_other_frames": "Remain in the original Actions ZIP, with every member byte hash/CRC retained in the manifest.",
+  "human_visual_acceptance": false,
+  "job_id": 144930310228,
+  "native_xml_cases": 1052,
+  "native_xml_bad_or_skipped": 0,
+  "independent_strict_verdict": "passed",
+  "manual_visual_review": {
+    "cities_creation.png": "Original settings UI is legible and shows Physical cities: On.",
+    "roads_status.png": "Actual buildings, streets and status overlay are visible. The overlay explicitly says connections are planned and road construction/vehicle travel are pending.",
+    "city_rejoined.png": "Original rejoined aerial frame shows multiple native city buildings, local streets and green areas; image alone does not establish whole-world connectivity."
+  },
+  "limitations": [
+    "No intercity-road construction, whole-network connectivity, or driveability acceptance is inferred.",
+    "Only the three selected original frames were manually viewed; unchanged strict verifier examined its complete required evidence.",
+    "Single full hosted-log request returned Transport closed; original collector output remains retained."
+  ]
+}

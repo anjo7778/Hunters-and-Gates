@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "actual_static_source_preservation_receipt",
+  "source": {
+    "size_bytes": 57072,
+    "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff",
+    "git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b"
+  },
+  "base": {
+    "size_bytes": 52527,
+    "sha256": "ebd1b353dd60bbc8875430a846e56dffe5dd52aab83ba5cce28097fc8afe9ee8",
+    "git_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650"
+  },
+  "patch": {
+    "size_bytes": 9013,
+    "sha256": "2ad4db424a44b642e11f289967fd0cc770160d7a5ee6b6cb2d43dd44246eadd1",
+    "git_blob": "9230192913b5c5e724f45d781478de7a64ba3882"
+  },
+  "author_completed_checks": [
+    {
+      "check": "Exact baseline content hash",
+      "result": "PASS",
+      "git_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650"
+    },
+    {
+      "check": "Strict three-hunk unified patch forward application",
+      "result": "PASS",
+      "result_git_blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+      "method": "V8 line-exact context and deletion matching"
+    },
+    {
+      "check": "Strict unified patch reverse application",
+      "result": "PASS",
+      "result_git_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+      "method": "V8 line-exact context and deletion matching"
+    },
+    {
+      "check": "Whole-source reversal of the eight authorized text edits before target-argument precision refinement",
+      "result": "PASS",
+      "scope": "The later two argument identity captures are covered by final strict patch reversal; this earlier check alone is not final-source acceptance."
+    }
+  ],
+  "independent_root_review": "c0f6ebb26710a7985d7b6f6ec3260e6275cb7eaa",
+  "independent_root_scope": "Root reports final 53eb/9230 strict forward/reverse and exact original predicate after capture unwrap; relocation, acknowledgement, client ray, actual click and existing helper guards unchanged.",
+  "exact_original_semantics": [
+    "Original six operands retain Java && order and short circuit.",
+    "Original mc.player.position, distanceToSqr, hasChunkAt, getBlockState and BlockState.is evaluations remain once at their original reached sites.",
+    "The two distinct facility.get().terminal() argument sites remain distinct and retain order; each returned BlockPos is captured by an identity helper.",
+    "CounterReady, terminalApproach, awaitingTeleport and terminalState original method bodies are unchanged.",
+    "Original returned synchronizedView remains the sole wait result; snapshot fields are not used as pass, recovery, interaction or movement authority.",
+    "Original 25-sample / 10-second guards, existing single pending server diagnostic future and its completion handling are unchanged."
+  ],
+  "added_bounds": [
+    "One fixed TerminalSynchronization record per existing TerminalAttempt; fields reset each physical poll.",
+    "Six evaluated/passed bits, two held Vec3 values, one distance, two held BlockPos values and one held immutable BlockState.",
+    "One added client log record only at an existing reached diagnostic interval, at most 25 per attempt.",
+    "Additional server target state only in the existing bounded diagnostic callback/direct diagnostic, with no new scheduled callback.",
+    "Each added formatted observation is limited to 4096 characters; over-cap output is explicitly unavailable. Existing original diagnostic text remains unchanged.",
+    "Client short-circuited values are unknown_not_evaluated; no fallback read supplies them.",
+    "Server absent holder, incomplete/unloaded full result, or read failure remains explicitly unknown."
+  ],
+  "execution_limits": [
+    "No Java compiler/JVM/native run.",
+    "No new native outcome, causal repair, timing improvement or acceptance claim.",
+    "The executor became unavailable before local candidate materialization completed; final source/patch were authored, preserved and checked in V8 and actually uploaded. No stale local candidate is authoritative.",
+    "No optional broader tests performed after root requested finalization."
+  ]
+}

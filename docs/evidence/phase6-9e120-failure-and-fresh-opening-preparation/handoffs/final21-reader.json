@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "final21_original_reader_unlaunched_preparation_handoff",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "workflow_path": ".github/workflows/phase6-final21-evidence-reader.yml",
+  "branch": "diagnostic/phase6-final21-evidence-reader-20261204",
+  "helper_parent": "Future actual PR206 head; unset and not created",
+  "mapping": {
+    "git_blob": "970b5acc07025f956e78f2deed153128b21f974e",
+    "bytes": 4813,
+    "sha256": "30a3c52d67912f9eccf733b487a7e27e55d9b786d2ccd982c15b6fab22af1206"
+  },
+  "counts": {
+    "leaves": 21,
+    "root_workflows": 8,
+    "artifact_lanes": 17,
+    "artifact_slots": 18,
+    "log_only_lanes": 4,
+    "files": 14,
+    "bytes": 360153
+  },
+  "source": {
+    "script": {
+      "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+      "bytes": 78372,
+      "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39"
+    },
+    "workflow": {
+      "git_blob": "27ee32e001b31b0b00d448fe63e7cc632be7ce1c",
+      "bytes": 105040,
+      "sha256": "416ddec2f015f54161b200893e6f87cecc8d534e69ee59971d49b4bb46e55e43"
+    },
+    "spec": {
+      "git_blob": "3bdfbdcd399e3b264ca42b366390713df4040270",
+      "bytes": 16396,
+      "sha256": "82182a75741cab2940701deb5da37db1f959f09d511f9c0158519bc2ff8e5314"
+    }
+  },
+  "reviews": {
+    "native": "bda5a593bc91ce2a160d69d4e85b31463b54706c",
+    "rendered": "7120110c15366f1802105d380f33c524b4b3f848",
+    "root": "83846f8c8a05959a1a2b1bd297285da9ec638b07",
+    "author": "3ceee251b480224d69caea262f1588ed078d59d7"
+  },
+  "status": "Static review clear in the named scopes; no Python/YAML/native execution or original acquisition performed. Every actual future identity remains null and ready=false. Final actual filling and complete helper tree still require root review.",
+  "custody": "Complete original ZIPs retained unchanged in an always-upload90-day custody artifact, independently of portable4MiB payload/1MiB framing/512-candidate caps. Original Actions log endpoint is never called; only fixed already-saved Git log blobs may be read.",
+  "native_acceptance_granted": false,
+  "active_native_original_ownership": {
+    "source": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "run_id": 47351621447,
+    "job_id": 145105267837,
+    "owner": "phase6_ci_audit",
+    "native_log_requests_to_date": 0,
+    "zip_requests_by_this_agent": 0
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "author_source_preservation_review",
+  "candidate": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "size_bytes": 124482,
+    "sha256": "136c6955d3648f1b208236413469d2cb7b45a46e0548ade9ce01d7c540f7ee6c",
+    "git_blob": "c718cd2ddd148843574cf4533bfbf97d1835ca8d"
+  },
+  "patch": {
+    "size_bytes": 13629,
+    "sha256": "b5ff3718a8b7156b8a4ab6c6881790b9a0342784f6cfb696c1eaa031621468a1",
+    "git_blob": "d529b9f973558b1fff0f85309b72981d269267ac"
+  },
+  "base": {
+    "size_bytes": 116878,
+    "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+    "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+  },
+  "preservation": {
+    "strict_forward_patch_exact": true,
+    "strict_reverse_patch_exact": true,
+    "original_open_stopped_predicate_exact": true,
+    "original_no_eligible_door_branch_exact": true,
+    "original_native_wait_method_exact": true,
+    "original_rider_input_and_floor_helper_exact": true,
+    "no_native_execution": true
+  },
+  "decisions": {
+    "scope": "Only an original returned supported path with >0.02m height difference arms the new phase; flat paths keep the old pad return.",
+    "hold": "Actual original player, original goal within0.1m and0.02m Y, retained original loaded collision top and full current-body footprint, actual crouch, zero forward/jump input.",
+    "closure": "A current client vehicle with the exact prepared native ID and actual getDoorMultiplier()<=0; selector absence alone never marks closure.",
+    "fresh_entry": "Original exact open/stopped/itinerary/platform/door selection must match prepared vehicle, car, model, native box and world target after the positive closure. Original guide and real input still run.",
+    "failure_cleanup": "Original cleanup is retained; only new prepared-player references are dropped in existing failure cleanup.",
+    "reporting": "Last8 phase transitions, explicit total/omission count and preparation sequence; first8 transitions additionally logged. Works with protocol observation property off.",
+    "limits": "No extended deadline or promise of another usable opening. Waiting another rotation can consume existing global budget; closure during an incomplete bed crossing still encounters the unchanged original height guard."
+  },
+  "scope": "Static V8 strict-byte construction and forward/reverse proof only. Native compile/full source gates and peer review remain pending. Root is comparing this concrete option with an independent initial-platform placement alternative before source integration.",
+  "source_files_changed": 1,
+  "source_ref_mutation": false
+}

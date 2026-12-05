@@ -1,0 +1,35 @@
+{
+  "complete_original_png_count": 697,
+  "frames": [
+    {
+      "bytes": 57365,
+      "crc32": "203eb074",
+      "git_blob": "6ad77c8db33c35c90bd1a8bb05242036d3a30c61",
+      "member": "phone_identity.png",
+      "observation": "Original 960x540 native phone UI: all twelve tabs and identity/license text are legible; active ID tab and owner-bound physical-copy notice visible. This is a representative UI frame, not a proof of every page.",
+      "sha256": "c20d7046e8b675cdb7b21b5defc8dfcce5fa586ba74e3832e86242cb306cd9ac"
+    },
+    {
+      "bytes": 157409,
+      "crc32": "da71676a",
+      "git_blob": "cc13ae8207c4a922d16a38d8d309906b7b516ae4",
+      "member": "sanctuary_vault_rejoined.png",
+      "observation": "Original 960x540 rejoined native ChestMenu: six rows of nine vault slots and one worn sword are visible; native world/HUD notices remain unaltered. Exact serial/hash/custody comes from original receipt and strict predicates, not pixels alone.",
+      "sha256": "9cca58574324eb9ca73bcfebac4f445217d34938aa9ef2a0e181aaa44eff069f"
+    },
+    {
+      "bytes": 101336,
+      "crc32": "360d9c65",
+      "git_blob": "b7fff0da4448190c7fe4eb715074edae635ac6cb",
+      "member": "probe_sans_twin_blasters_eye_saved_rejoined.png",
+      "observation": "Original 960x540 third-person-front player/native HUD frame after saved rejoin; the small right-eye effect is visible. Original wire/draw/saved-settings observations and unchanged verifier establish its specific epoch1-to2 provenance; this is not a live-cast screenshot.",
+      "sha256": "6ee4e096618bce25528eb4a6b98d38ac461b174934f136f81955d72b34de7c39"
+    }
+  ],
+  "method": "Direct view_image inspection of three exact original PNG files; no resampling/cropping/annotation/generation.",
+  "other_pngs": 694,
+  "ranked_S_visual_limit": "The original ranked live C/B/A/S stages do not request dedicated screenshots. S proof is the original native report/log and unchanged strict assertions, not an invented S-site image.",
+  "remaining_custody": "All original PNG bytes remain in the hash-verified Actions ZIP; the complete archive/member manifest is retained. This compact Git bundle includes only the three selected originals.",
+  "schema": 1,
+  "selected_png_count": 3
+}

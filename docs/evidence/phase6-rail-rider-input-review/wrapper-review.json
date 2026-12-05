@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "scope": "Static exact job-copy review; no compile or native execution.",
+  "parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "branch": "diagnostic/phase6-rail-rider-input-20261204",
+  "original_wrapper": "70bd5d858b127936b35aa62ecaf07625844d1c68",
+  "canonical_workflow": {
+    "path": ".github/workflows/modern-world.yml",
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "canonical_job": {
+    "job": "rendered-journeys",
+    "size_bytes": 1936,
+    "sha256": "f4dda47d32d10f4ba20a77d46c4d5aa3ba0d5f1cce2d5658f203e8bdb3142ded",
+    "git_blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766"
+  },
+  "candidate": {
+    "path": ".github/workflows/phase6-rail-rider-input.yml",
+    "size_bytes": 2188,
+    "sha256": "2b4286681cf9d744c6100c1a70ff0f4317609235d8bd3c6b874942f84a5b5dc9",
+    "git_blob": "84c68d9121988abd4b7817f5796ffc8260d87304"
+  },
+  "identical_complete_job_bytes": true,
+  "changes": [
+    "workflow display name",
+    "exact diagnostic push branch",
+    "concurrency group label"
+  ],
+  "unchanged": [
+    "all job steps and pins",
+    "90-minute job timeout",
+    "78-minute native command plus existing kill grace",
+    "exact GITHUB_SHA strict source verification",
+    "all original native runtime/strict verifier/always-run collector/artifact steps",
+    "contents:read; persist-credentials:false",
+    "cancel-in-progress:false"
+  ],
+  "qualification": "Pending original complete hosted job. No reference creation or source qualification by this review."
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-release-ferry-86bfb683",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2164,
+      "sha256": "7bcf85447d87e8b08664b3990e7aabbe869e4e6297320e131ecbbe271e65314d",
+      "git_blob": "15aa9b55b32c20e9f8058f0f03651080e321a6ac"
+    },
+    {
+      "path": "independent-verification.json",
+      "bytes": 9319,
+      "sha256": "a509f6ccba8e3aeebd2ae8d239283a7eeefbb44da220afa8b1c7d69f00435611",
+      "git_blob": "a25902d3630beefcbe957461450c0c1afa7f2086"
+    },
+    {
+      "path": "independent-verifier.output.txt",
+      "bytes": 88,
+      "sha256": "f5eb85f9f0e301d354a7d9609686ad5ec16f20bf4bbb78f7e1617e10360c47fb",
+      "git_blob": "467641393b97d7b73d77cddd7e1b637fd736e209"
+    },
+    {
+      "path": "original-member-manifest.json",
+      "bytes": 3746,
+      "sha256": "c2f9bdce57651a20a54f41ca40cc6ff6475a841abb6e113dc2c9c08870ecdd49",
+      "git_blob": "0c642a2fbb8587122f0b41ee84a73e3b90ab14e8"
+    },
+    {
+      "path": "originals/coastal_ferry_leg1_moving.png",
+      "bytes": 414888,
+      "sha256": "018b66b56050b9a112d4452c97a5e5450cb3c3d4bc61bfcde275933ee5f6c435",
+      "git_blob": "a99486a317680a88ccb16437ba9555e487fc20b7"
+    },
+    {
+      "path": "originals/diagnostic-latest.log.txt.gz",
+      "bytes": 24837,
+      "sha256": "f3a1743ac40d60b865fd4846bb8171d1669758b04995e2decd30c2c8217ce66d",
+      "git_blob": "f71b2d81cfe50905d06c88a6529d75cc5f787923"
+    },
+    {
+      "path": "originals/result.json.gz",
+      "bytes": 21605,
+      "sha256": "e8ebfe2006bdbada874899152fba410d076252d414c1aba6301c5cc877a524e7",
+      "git_blob": "d51e9f1fabb59210df7c3e9cc164d972bf141ef9"
+    },
+    {
+      "path": "originals/return_ferry_leg1_arrival.png",
+      "bytes": 409596,
+      "sha256": "3e35927f82330f99cec8251d8d16b221a376368ffac6bc494178e3d054b7b1bc",
+      "git_blob": "f9c0440231541ee069cdf95c4bfa0d306319b84a"
+    }
+  ]
+}

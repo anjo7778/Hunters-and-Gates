@@ -31,3 +31,18 @@ requiredMods=["hunter_society", "slrforge"]
 
 [[mixins]]
 config="huntersgates.judgment-tests.mixins.json"
+
+[[mixins]]
+config="huntersgates.game_test.npc_core_observation.mixins.json"
+requiredMods=["hunter_society"]
+
+[[mixins]]
+config="huntersgates.game_test.original_lair_retention.mixins.json"
+requiredMods=["hunter_society", "slrdungeons"]
+
+[[mixins]]
+config="huntersgates.game_test.npc_core_damage_observation.mixins.json"
+requiredMods=["hunter_society", "slrdungeons"]
+
+[[mixins]]
+config="huntersgates.game_test.async_readiness.mixins.json"

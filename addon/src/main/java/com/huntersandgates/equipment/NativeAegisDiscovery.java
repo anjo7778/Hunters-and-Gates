@@ -26,6 +26,8 @@ import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
@@ -309,6 +311,33 @@ public final class NativeAegisDiscovery {
             "player",party.player(),"gate",party.gate(),"party",party.party(),"instance",party.instance());
         for(var entry:expected.entrySet())if(!proof.hasUUID(entry.getKey())||!entry.getValue().equals(proof.getUUID(entry.getKey())))return null;
         return discovery.finder().equals(party.finder())?party.finder():null;
+    }
+    /**
+     * The witnessed, unissued NPC original belongs to its admitted helper.
+     * This is a live-session pickup refusal, not a new transferable reservation.
+     */
+    @SubscribeEvent(priority=EventPriority.NORMAL)
+    public static void originalNpcCorePickup(ItemEntityPickupEvent.Pre event){
+        if(event.getPlayer() instanceof ServerPlayer player
+                &&reservedNpcOriginal(player,event.getItemEntity()))event.setCanPickup(TriState.FALSE);
+    }
+    private static boolean reservedNpcOriginal(ServerPlayer player,ItemEntity drop){
+        if(!ModList.get().isLoaded("hunter_society")||drop==null
+                ||!(drop.level() instanceof ServerLevel level)||player.level()!=level
+                ||!level.getServer().isSameThread()||drop.isRemoved()||!drop.isAlive()
+                ||level.getEntity(drop.getUUID())!=drop
+                ||!drop.getItem().is(ArtifactContent.AEGIS_CORE.get())||drop.getItem().getCount()!=1
+                ||!drop.getPersistentData().contains(NPC_DROP,Tag.TAG_COMPOUND))return false;
+        var ledger=UniqueAegisLedger.get(level.getServer());
+        if(!ledger.healthy()||ledger.issued())return false;
+        var discovery=ledger.discovery().orElse(null);
+        if(discovery==null||!authentic(discovery,discovery.finder(),drop.getItem()))return false;
+        var proof=drop.getPersistentData().getCompound(NPC_DROP);
+        if(!proof.hasUUID("body")
+                ||!(level.getEntity(proof.getUUID("body")) instanceof HunterEntity body))return false;
+        // The tag is only a lookup hint. Reuse every original item/body/party check,
+        // including the private admission witness and all seven current identities.
+        return discovery.finder().equals(npcCoreOwner(body,drop));
     }
     @SubscribeEvent public static void npcTick(EntityTickEvent.Post event){
         if(event.getEntity() instanceof HunterEntity hunter&&!hunter.level().isClientSide&&hunter.tickCount%20==0

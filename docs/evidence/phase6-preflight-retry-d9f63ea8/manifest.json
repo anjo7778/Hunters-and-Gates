@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "single_unchanged_linux_retry_evidence_bundle",
+  "source_commit": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "run_id": 47227833447,
+  "run_attempt": 2,
+  "job_id": 144720936795,
+  "artifact_id": 15789856473,
+  "native_expected": 55,
+  "native_passed": 55,
+  "player_expected": 1,
+  "player_passed": 1,
+  "npc_expected": 1,
+  "npc_passed": 1,
+  "original_failure_retained_separately": true,
+  "entries": [
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/README.md",
+      "bytes": 2930,
+      "sha256": "ea203ba4ae8ee38644c2529d0c0851b026473c4cad5baedfc5da6d232a732874",
+      "git_blob": "112aeb741d0a0e91a1d0f73207aa950f1125e514",
+      "classification": "derived_bundle_guide"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/archive-review.json",
+      "bytes": 5154,
+      "sha256": "39dd5898ef5acd10e72c9e429631263f2b3b34c9435edf6b9c51a47c8873a88a",
+      "git_blob": "97b41182a1cb7554b04cffa38e7227caa965b0b2",
+      "classification": "independent_archive_review"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/native-tanker.original-excerpt.txt",
+      "bytes": 1290,
+      "sha256": "a9d58537d4e136fd5f57b829565da201758498783fe6f98d8c24b08f2012e674",
+      "git_blob": "85effe827649c9621bcfde74931b0ecfe9a9e22b",
+      "classification": "contiguous_original_decoded_log_excerpt"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/native.original.xml",
+      "bytes": 6537,
+      "sha256": "5a6866ae40014618470ea4510562cc062a771fd2365b4b4b6927e53a7072d494",
+      "git_blob": "50ce38a6a2e17d5d279ec98c14ab1a2dbc69534e",
+      "classification": "exact_original_archive_member"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/npc-result.original.json",
+      "bytes": 1616,
+      "sha256": "0d2b0717dff34ea289ca477012093bd2a4513ecdd5a1519fece513fbead2e84b",
+      "git_blob": "04d30ef1917d329a08f1c6c27c697a28a7f2c232",
+      "classification": "exact_original_archive_member"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/original-data-replay-review.json",
+      "bytes": 3019,
+      "sha256": "8e4a25e4fb9e4578ce5d304cbf039082cb7e3788853d033e693d6af2fbd9b27e",
+      "git_blob": "db35d7c4a5934423eab62cc270d445ae93d88d2b",
+      "classification": "independent_strict_original_data_replay"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/original.zip",
+      "bytes": 2595909,
+      "sha256": "65355fe916d9eb64cffe10fe00d949af556df83dad102678ad7891813d74cc5c",
+      "git_blob": "a7f0f8a4fe0da034dfafff30adfb974661933537",
+      "classification": "original_retry_artifact_zip"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/player-result.original.json",
+      "bytes": 816,
+      "sha256": "76e43d3f3ada616a1577f93c169dd21d4051eb674694044e3c494ce7dbfd03df",
+      "git_blob": "b316de7cb56f38a763c79fa7fa2ced20aec4a775",
+      "classification": "exact_original_archive_member"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/replay_retry.py",
+      "bytes": 3994,
+      "sha256": "1481bb4e550541bf61519e864673c238e337266c68e3b0e83c81c81d054868e5",
+      "git_blob": "53d69b05d9c1f05070297db920f8d2c10e0649a0",
+      "classification": "actual_data_replay_script"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/result.original.json",
+      "bytes": 3640,
+      "sha256": "c81cb59609b8667c5059dfba43aa13cac46b177d758639d6314c256f9a3d481d",
+      "git_blob": "b7389cc578b68e67c7eebd9af5769ae6c733b7d2",
+      "classification": "exact_original_archive_member"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/retry-job.original.log.txt",
+      "bytes": 636386,
+      "sha256": "f2e8c9c8888ff31b78aeb378a97942de86ca9e3fc612a0fdfa9aa70ebf8cc3be",
+      "git_blob": "e4581c02a51dbfeb3f98f0919e49c62bed92fbb2",
+      "classification": "original_decoded_job_log"
+    },
+    {
+      "path": "docs/evidence/phase6-preflight-retry-d9f63ea8/retry-source-api.json",
+      "bytes": 17541,
+      "sha256": "888e6d5cb2398c628576dc1f0147847d4966b952920bcc4ecd9ce2da75d1dae9",
+      "git_blob": "2eaea2108d3e880be90824dc514a76ee06a27e39",
+      "classification": "derived_source_API_snapshot"
+    }
+  ],
+  "manifest_self_excluded": true,
+  "source_timer_or_runtime_changed": false
+}

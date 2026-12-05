@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "root_original_launch_and_source_binding",
+  "reviewed_at_utc": "2026-12-04 12:21:27 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "sole_parent": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "branch": "diagnostic/phase6-rail-terminal-20261204",
+  "run": 47331688003,
+  "attempt": 1,
+  "job": 145036654707,
+  "original_status": "in_progress",
+  "snapshot_utc": "2026-12-04 12:12:19 UTC",
+  "complete_tree": {
+    "sha": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+    "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+    "parent": "29ce7e33090949240800878d9f37411b203d1fcd",
+    "leaves": 5998,
+    "preserved": 5945,
+    "source_replacements": 1,
+    "added": 52,
+    "proof_additions": 51,
+    "full_leaf_exact": true,
+    "root_git_tree_reencoded": true,
+    "recursive_truncated": false,
+    "integration_unchanged": true
+  },
+  "all_54_closure_blobs_match_complete_tree": true,
+  "closure_blob": "d2c6302e9c87d92580d40773b20ba7b25c628bc4",
+  "allocation_blob": "a682fd0c66f74a99c469f227a8eade137663cc4b",
+  "source_new_bytes": [
+    {
+      "key": "source",
+      "sha": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+      "bytes": 57072,
+      "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff"
+    },
+    {
+      "key": "wrapper",
+      "sha": "27693e2f706d4dac03edb0ca23622b0a589d49da",
+      "bytes": 2180,
+      "sha256": "05d8c49d46c3254a2dee2d5f9d9efbf2788425b1f76686e89586b1d36abef5e2"
+    }
+  ],
+  "launch_ref_readback": {
+    "ref": "refs/heads/diagnostic/phase6-rail-terminal-20261204",
+    "node_id": "REF_kwDOWB8r6NoAM3JlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtcmFpbC10ZXJtaW5hbC0yMDI2MTIwNA",
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-rail-terminal-20261204",
+    "object": {
+      "sha": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+      "type": "commit",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+    }
+  },
+  "scope": "Exact source and original launch registration only. No native/strict pass or failure cause is claimed. This is an observation-only diagnostic; source qualification remains 19 passed and 2 failed at 60b78010."
+}

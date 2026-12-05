@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "reviewed_at_utc": "2026-12-04T08:11:30Z",
+  "scope": "Additive exact-source diagnostic and final original-gate evidence; no release acceptance",
+  "parent": {
+    "sha": "89da9ed2f72c58e3ecd8f0bf4b0b308401f4ef74",
+    "tree": "6991c16e1974aa1370e4e768e74a94c9334a8082",
+    "ordered_parents": [
+      "7a620b6c3787fe64c33544ce21a42505f877b4e6"
+    ],
+    "all_leaves": 6388,
+    "all_original_entries_preserved": true
+  },
+  "canonical": {
+    "pr": 206,
+    "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "executed_test_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "required_jobs": 21,
+    "passed": 18,
+    "failed": 3,
+    "all_terminal": true,
+    "ledger": "13293deba904d5e8ed0f266183c758ef2ebe2d2e"
+  },
+  "diagnostics": [
+    {
+      "source": "46e1c7ffaa3bfdb93e5867f226d419efffd9f54e",
+      "run": 47290761703,
+      "job": 144898328843,
+      "verdict": "PASS",
+      "original_files": 25,
+      "bytes": 3022310,
+      "zip_crc_members": 17,
+      "source_entries_verified": 2965,
+      "hosted_compiled_entries": 3246,
+      "local_workspace_bytes_verified": false,
+      "actual_collection_calls": 1,
+      "actual_collection_true": 1,
+      "limit": "One successful original body/drop/session collection. Does not explain previous missing-core or original boss identity failure."
+    },
+    {
+      "source": "aeef912c179447fe3463f0b4fd79538a823675fd",
+      "run": 47288595100,
+      "job": 144891223135,
+      "verdict": "FAIL",
+      "original_files": 14,
+      "bytes": 274917,
+      "zip_crc_members": 6,
+      "full_native_records": 1111,
+      "failed_records": 4,
+      "targeted_tournament_passed": true,
+      "targeted_landmark_passed": true,
+      "absence_isolation": "skipped",
+      "log_request": "Single original request returned Transport closed; raw response preserved, no repeat.",
+      "limit": "Four different failures; no common cause proved. Targeted passes do not establish earlier failure cause."
+    },
+    {
+      "source": "30de8150133501ccf37099611e6959dc0f5514a8",
+      "run": 47288331045,
+      "job": 144890370037,
+      "verdict": "Original run ongoing at latest assigned-owner status; not rerun or canceled",
+      "change": "Bounded ordinary-input boarding candidate"
+    },
+    {
+      "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+      "run": 47294749486,
+      "job": 144911430292,
+      "verdict": "Original complete journey runtime active at08:07:45UTC owner allocation",
+      "change": "Reviewed boarding candidate plus bounded ready-endpoint polling; all original job/deadline/verifier bytes retained",
+      "tree": "09efa04e98a2ca7323dbf599c74a6789c7bf03f1",
+      "parent": "30de8150133501ccf37099611e6959dc0f5514a8",
+      "independent_all_leaf_review": "d5643b0d1e53aa4077edf5bfff9fe3bb21156183"
+    }
+  ],
+  "journey_original": {
+    "source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "files": 21,
+    "bytes": 2091034,
+    "verdict": "Failed original75-minute global deadline,93.397s into charter wait; no complete journey acceptance",
+    "original_job_log_uncompressed_bytes": 4856212,
+    "original_job_log_sha256": "2c01adbe8b7b632940abf62e46aeada53eb362c1ce9a9b50dfb03b73c225733e",
+    "root_verified_every_bundle_file": true,
+    "lossless_compressed_originals_checked": true,
+    "limits": [
+      "Earlier sampled METRO door opportunity lacks actual client rider/packet state.",
+      "AIR880.599s wall versus2700native ticks remains unattributed by current run.",
+      "144 charter-endpoint FULL requests are same set as earlier public-flight endpoints; measured poll delays are not isolated generation cost.",
+      "No original eligible empty/unreserved charter at arrival was established."
+    ]
+  },
+  "root_verification": {
+    "new_source_trees": "Endpoint5598, NPC5652 and modern5573 full leaves verified before their branch creation; immutable source bindings retained.",
+    "all_60_outcome_bundle_files_git_sha256_size_checked": true,
+    "outcome_bundle_count": 3,
+    "outcome_files": 60,
+    "outcome_payload_bytes": 5388261,
+    "original_archive_CRC_checks": [
+      17,
+      6
+    ],
+    "checkpoint_additions": "Only docs/evidence; source and workflows remain byte-identical to89da."
+  },
+  "release": {
+    "main": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "release_branch": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "latest_public": "huntersgates-v0.6.0-alpha.1",
+    "alpha2_public": false,
+    "alpha2_activated": false,
+    "requirement": "Fresh final-source21 gates, complete immutable alpha2 release, then separately verified16-archive/schema3 activation and genuine Windows operations."
+  }
+}

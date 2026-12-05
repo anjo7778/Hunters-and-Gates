@@ -1,0 +1,301 @@
+{
+  "base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "base_leaf_count": 5538,
+  "source_delta": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "before": null,
+      "bytes": 11691,
+      "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6eee99cf19975263c312f864a4fc42140fe37fc0"
+      },
+      "bytes": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "before": null,
+      "bytes": 2391,
+      "sha256": "87c3b54a8c7f48fa913228b9d12fcc43e91772dc607bd849301a1bc6adad9e83"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "before": null,
+      "bytes": 8330,
+      "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "before": null,
+      "bytes": 937,
+      "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61"
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7534084bb8522e4c62baae45ae4e4ddaac99ca25"
+      },
+      "bytes": 908,
+      "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "before": null,
+      "bytes": 329,
+      "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76945f869378d096109fae6f1a0b21c89fe42b10",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b813a43991c8d0c13581cf769e6fcd1c013baf17"
+      },
+      "bytes": 30661,
+      "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32787084b16e73a01f67352abb9498efe1f2cf2e"
+      },
+      "bytes": 10115,
+      "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4be061794c037345f35c520408aed7abbe61ceac",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5604edc51cb8c88284a4fe013ff510f08da09fe7"
+      },
+      "bytes": 18450,
+      "sha256": "2e1baea4c83007c78c49388bada256ade82b1d4401e8a5a05961792dbb862ffa"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f49ce3525056753e2a7e252d0f39e367c33b96ee"
+      },
+      "bytes": 65742,
+      "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "06a1c43aa7100a55e47b015c2b4623e658e6b92c"
+      },
+      "bytes": 114461,
+      "sha256": "a92e033581fdfd0fd769ae724df282897b576d3952e401e7abeaeab0ab7231cc"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+      "before": null,
+      "bytes": 16009,
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1e7c7b8e40269278b94907bbd6a27a208c4de044"
+      },
+      "bytes": 122134,
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba"
+      },
+      "bytes": 22079,
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+      "before": null,
+      "bytes": 9771,
+      "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d05eede9efab8818eb9575598444271dc5bc8de5",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b352c64254a49ffde51794030844b29ea31002a"
+      },
+      "bytes": 7780,
+      "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e",
+      "before": null,
+      "bytes": 12170,
+      "sha256": "3ad9443941fedc7a31dbe7a53d1eeadfc22a85f489909d937e97d3e2cbbe6bf9"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9caa2177fbb9c47aaf89ad26f395a33473ee749b"
+      },
+      "bytes": 9889,
+      "sha256": "ef8509d196840ae2adc2973ee4c9b79c0bd5571af85c46fe379b15e18e33cc23"
+    }
+  ],
+  "inherited_workflows_and_build": {
+    ".github/workflows/client.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4008ed238e8c46c01826d52243b318f09c5c1ed2",
+      "bytes": 4561,
+      "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2"
+    },
+    ".github/workflows/compatibility.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d60ee61124a1914326b87b836acc55a21f88d374",
+      "bytes": 2311,
+      "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e"
+    },
+    ".github/workflows/curios-dependency-audit.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5149d17d35b7cc2dbe60950180ca49d788f6694d",
+      "bytes": 2769,
+      "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239"
+    },
+    ".github/workflows/currency-candidate.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77",
+      "bytes": 1592,
+      "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c"
+    },
+    ".github/workflows/delivery-smoke.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "124576414498e24cf13942f2387e35ca65e62f61",
+      "bytes": 6967,
+      "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b"
+    },
+    ".github/workflows/history-rules.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907",
+      "bytes": 3293,
+      "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f"
+    },
+    ".github/workflows/modern-world.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f"
+    },
+    ".github/workflows/phase6-workshop-preflight.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+      "bytes": 17435,
+      "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4"
+    },
+    ".github/workflows/phase6-workshop-restart.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25074473744e00f55d64fafc54136238db8408f6",
+      "bytes": 3442,
+      "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db"
+    },
+    ".github/workflows/powers.yml": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb",
+      "bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb"
+    },
+    "addon/build.gradle": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29"
+    }
+  }
+}

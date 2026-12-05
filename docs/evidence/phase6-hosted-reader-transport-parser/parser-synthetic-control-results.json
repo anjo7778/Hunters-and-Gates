@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "pure_v8_synthetic_parser_controls",
+  "source_is_synthetic": true,
+  "actual_original_logs_fetched": false,
+  "native_execution": false,
+  "archive_crc_claims_in_fixture_are_stubbed_not_evidence": true,
+  "tests": [
+    {
+      "name": "complete synthetic failed-replay transport preserves failure and gzip pending",
+      "result": "PASS"
+    },
+    {
+      "name": "explicit aggregate omission is retained, not silently treated as delivered",
+      "result": "PASS"
+    },
+    {
+      "name": "byte-budget first/last groups may interleave while exact offsets remain valid",
+      "result": "PASS"
+    },
+    {
+      "name": "raw frame payload bytes can be recovered with exact identity",
+      "result": "PASS"
+    },
+    {
+      "name": "missing final END",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "missing receipt-declared payload",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "duplicate completed frame",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "nested BEGIN before END",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "duplicate JSON header key",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "wrong original source binding",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "footer identity differs from header",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "canonical base64 padding-bit violation",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "base64 whitespace",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "payload digest mismatch",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "unexpected non-timestamp frame line",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "whole-reader failure marker cannot be hidden by complete frames",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "an omission cannot replace a payload that fits the aggregate budget",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "duplicate omission record",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "raw bytes not silently accepted as verified gzip original",
+      "result": "PASS_REJECTED"
+    },
+    {
+      "name": "invalid UTF8 is not replaced",
+      "result": "PASS_REJECTED"
+    }
+  ],
+  "passed": 20,
+  "failed": 0
+}

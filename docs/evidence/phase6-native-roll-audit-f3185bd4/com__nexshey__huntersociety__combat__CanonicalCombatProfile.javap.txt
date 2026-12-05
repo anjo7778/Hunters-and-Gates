@@ -1,0 +1,300 @@
+Compiled from "CanonicalCombatProfile.java"
+public final class com.nexshey.huntersociety.combat.CanonicalCombatProfile {
+  private com.nexshey.huntersociety.combat.CanonicalCombatProfile();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static com.nexshey.huntersociety.combat.CanonicalCombatProfile$Style style(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+    Code:
+       0: aload_0
+       1: ifnull        11
+       4: aload_0
+       5: getfield      #7                  // Field com/nexshey/huntersociety/data/SocietyHunterProfile.canonical:Z
+       8: ifne          15
+      11: getstatic     #13                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.DEFAULT:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+      14: areturn
+      15: aload_0
+      16: getfield      #19                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.name:Ljava/lang/String;
+      19: invokestatic  #23                 // Method normalize:(Ljava/lang/String;)Ljava/lang/String;
+      22: astore_1
+      23: iconst_m1
+      24: istore_2
+      25: aload_1
+      26: invokevirtual #29                 // Method java/lang/String.hashCode:()I
+      29: lookupswitch  { // 5
+           -1513795344: 136
+           -1355852794: 108
+              89784320: 122
+            1648819758: 94
+            1682609981: 80
+               default: 147
+          }
+      80: aload_1
+      81: ldc           #35                 // String cha hae in
+      83: invokevirtual #37                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      86: ifeq          147
+      89: iconst_0
+      90: istore_2
+      91: goto          147
+      94: aload_1
+      95: ldc           #41                 // String thomas andre
+      97: invokevirtual #37                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     100: ifeq          147
+     103: iconst_1
+     104: istore_2
+     105: goto          147
+     108: aload_1
+     109: ldc           #43                 // String liu zhigang
+     111: invokevirtual #37                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     114: ifeq          147
+     117: iconst_2
+     118: istore_2
+     119: goto          147
+     122: aload_1
+     123: ldc           #45                 // String go gunhee
+     125: invokevirtual #37                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     128: ifeq          147
+     131: iconst_3
+     132: istore_2
+     133: goto          147
+     136: aload_1
+     137: ldc           #47                 // String go gun hee
+     139: invokevirtual #37                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     142: ifeq          147
+     145: iconst_4
+     146: istore_2
+     147: iload_2
+     148: tableswitch   { // 0 to 4
+                     0: 184
+                     1: 190
+                     2: 196
+                     3: 202
+                     4: 202
+               default: 208
+          }
+     184: getstatic     #49                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.CHA_HAE_IN:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+     187: goto          211
+     190: getstatic     #52                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.THOMAS_ANDRE:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+     193: goto          211
+     196: getstatic     #55                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.LIU_ZHIGANG:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+     199: goto          211
+     202: getstatic     #58                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.GO_GUNHEE:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+     205: goto          211
+     208: getstatic     #13                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.DEFAULT:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+     211: areturn
+
+  public static boolean isCha(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: getstatic     #49                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.CHA_HAE_IN:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       7: if_acmpne     14
+      10: iconst_1
+      11: goto          15
+      14: iconst_0
+      15: ireturn
+
+  public static boolean isThomas(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: getstatic     #52                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.THOMAS_ANDRE:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       7: if_acmpne     14
+      10: iconst_1
+      11: goto          15
+      14: iconst_0
+      15: ireturn
+
+  public static boolean isLiu(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: getstatic     #55                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.LIU_ZHIGANG:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       7: if_acmpne     14
+      10: iconst_1
+      11: goto          15
+      14: iconst_0
+      15: ireturn
+
+  public static boolean isGoGunhee(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: getstatic     #58                 // Field com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.GO_GUNHEE:Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       7: if_acmpne     14
+      10: iconst_1
+      11: goto          15
+      14: iconst_0
+      15: ireturn
+
+  public static double movementMultiplier(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)D
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: invokevirtual #65                 // Method com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.ordinal:()I
+       7: tableswitch   { // 1 to 4
+                     1: 36
+                     2: 48
+                     3: 42
+                     4: 54
+               default: 60
+          }
+      36: ldc2_w        #68                 // double 1.24d
+      39: goto          61
+      42: ldc2_w        #70                 // double 1.15d
+      45: goto          61
+      48: ldc2_w        #72                 // double 1.09d
+      51: goto          61
+      54: ldc2_w        #74                 // double 1.07d
+      57: goto          61
+      60: dconst_1
+      61: dreturn
+
+  public static double dodgeBias(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)D
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: invokevirtual #65                 // Method com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.ordinal:()I
+       7: tableswitch   { // 1 to 4
+                     1: 36
+                     2: 48
+                     3: 42
+                     4: 54
+               default: 60
+          }
+      36: ldc2_w        #76                 // double 1.65d
+      39: goto          61
+      42: ldc2_w        #78                 // double 1.42d
+      45: goto          61
+      48: ldc2_w        #80                 // double 0.3d
+      51: goto          61
+      54: ldc2_w        #82                 // double 0.82d
+      57: goto          61
+      60: dconst_1
+      61: dreturn
+
+  public static double flankBias(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)D
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: invokevirtual #65                 // Method com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.ordinal:()I
+       7: tableswitch   { // 1 to 4
+                     1: 36
+                     2: 48
+                     3: 42
+                     4: 54
+               default: 60
+          }
+      36: ldc2_w        #84                 // double 1.7d
+      39: goto          61
+      42: ldc2_w        #86                 // double 1.48d
+      45: goto          61
+      48: ldc2_w        #88                 // double 0.28d
+      51: goto          61
+      54: ldc2_w        #90                 // double 0.72d
+      57: goto          61
+      60: dconst_1
+      61: dreturn
+
+  public static double retreatBias(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)D
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: invokevirtual #65                 // Method com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.ordinal:()I
+       7: tableswitch   { // 1 to 4
+                     1: 36
+                     2: 48
+                     3: 42
+                     4: 54
+               default: 60
+          }
+      36: ldc2_w        #92                 // double 0.78d
+      39: goto          61
+      42: ldc2_w        #94                 // double 0.74d
+      45: goto          61
+      48: ldc2_w        #96                 // double 0.22d
+      51: goto          61
+      54: ldc2_w        #98                 // double 0.58d
+      57: goto          61
+      60: dconst_1
+      61: dreturn
+
+  public static double burstStrengthMultiplier(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)D
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: invokevirtual #65                 // Method com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.ordinal:()I
+       7: tableswitch   { // 1 to 4
+                     1: 36
+                     2: 48
+                     3: 42
+                     4: 54
+               default: 60
+          }
+      36: ldc2_w        #78                 // double 1.42d
+      39: goto          61
+      42: ldc2_w        #100                // double 1.28d
+      45: goto          61
+      48: ldc2_w        #102                // double 1.22d
+      51: goto          61
+      54: ldc2_w        #104                // double 1.12d
+      57: goto          61
+      60: dconst_1
+      61: dreturn
+
+  public static int burstCooldownAdjustment(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)I
+    Code:
+       0: aload_0
+       1: invokestatic  #61                 // Method style:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Lcom/nexshey/huntersociety/combat/CanonicalCombatProfile$Style;
+       4: invokevirtual #65                 // Method com/nexshey/huntersociety/combat/CanonicalCombatProfile$Style.ordinal:()I
+       7: tableswitch   { // 1 to 4
+                     1: 36
+                     2: 46
+                     3: 41
+                     4: 51
+               default: 56
+          }
+      36: bipush        -8
+      38: goto          57
+      41: bipush        -5
+      43: goto          57
+      46: bipush        -3
+      48: goto          57
+      51: bipush        -2
+      53: goto          57
+      56: iconst_0
+      57: ireturn
+
+  private static java.lang.String normalize(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: ifnonnull     7
+       4: ldc           #106                // String
+       6: areturn
+       7: aload_0
+       8: invokevirtual #108                // Method java/lang/String.trim:()Ljava/lang/String;
+      11: getstatic     #112                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      14: invokevirtual #118                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      17: bipush        45
+      19: bipush        32
+      21: invokevirtual #122                // Method java/lang/String.replace:(CC)Ljava/lang/String;
+      24: ldc           #126                // String \\s+
+      26: ldc           #128                // String
+      28: invokevirtual #130                // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      31: areturn
+}

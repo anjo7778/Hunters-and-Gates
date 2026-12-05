@@ -1,0 +1,53 @@
+{
+  "artifact": 15824198827,
+  "archive": {
+    "bytes": 122939,
+    "git_blob": "449bf119d2184f853ce3f7fff256133513208796",
+    "sha256": "a66d06d1fe2dc0eedbc553dc52629992be3a3cc70e8884c5078acdfb9eaa58bd"
+  },
+  "all_CRCs_verified": true,
+  "members": [
+    {
+      "member": "installer.log",
+      "CRC32": "bca6fb19",
+      "bytes": 481246,
+      "git_blob": "35bbb07d44b970aaa5b1b32d5c777c3a600bed6f",
+      "sha256": "f92555cc11ca080a8ab55959c908d85e3c66e4e71001b29454a9268f1603efee"
+    },
+    {
+      "member": "junit.xml",
+      "CRC32": "1206a577",
+      "bytes": 138,
+      "git_blob": "8f613fd43d2e3c58f1d2c3253497c61550a434a9",
+      "sha256": "4fd257b21ea2b42a5591d5efcc450fd0fc0161633d66954a90899329e35cd9c4"
+    },
+    {
+      "member": "logs/debug.log",
+      "CRC32": "10655e0d",
+      "bytes": 598298,
+      "git_blob": "91ba5dced82cf27ede8eae27b4fbe68405f3f5e2",
+      "sha256": "d69d74da560ba94e310164595163d9f1ff75d655e9cccf8bb3ad5730a6524498"
+    },
+    {
+      "member": "logs/latest.log",
+      "CRC32": "9911b20a",
+      "bytes": 72340,
+      "git_blob": "36a38d12f249d3c199072b694886cea29c8a3c71",
+      "sha256": "b17100123cd3e198baecafc2fda0bd977a8f4f56fcaedcd7b37c3fcc954a3d0f"
+    },
+    {
+      "member": "result.json",
+      "CRC32": "8486370d",
+      "bytes": 2751,
+      "git_blob": "99e54531921a49f4e0a4ed91c17ac6ee14a4c5c4",
+      "sha256": "f10a603207734da03e5d09311c4e9429af0bdae9a1be029c4cbe9a07e9946883"
+    },
+    {
+      "member": "server-console.log",
+      "CRC32": "2fbefe16",
+      "bytes": 64712,
+      "git_blob": "51486a7be3cc43ac86098618af4b90f8b3b20f3b",
+      "sha256": "e433f830130b0ebc76438d0c199fe4bbe9324a19da61bbbaaf397d3831419be2"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kind": "independent_pinned_bytecode_read_only_review",
+  "reviewer": "merge_client_acceptance",
+  "method_selection_blob": "bd6143992016282693c56b20569da2e1045dcfdd",
+  "parent_complete_javap_blob": "97d6733bb69f61d2c75b58269259cf5f9f05c878",
+  "original_class_blob": "0106f0ccc6f41760973019e541542b95b98145ce",
+  "method": "HunterCombatAIManager.rollHit",
+  "confirmed": [
+    "The method derives a long seed from gameTime*31L XOR hunter UUID least-significant bits XOR target UUID most-significant bits XOR the sign-extended skill-name String.hashCode.",
+    "It creates one java.util.Random from that seed and compares one nextDouble to the supplied accuracy via dcmpg/ifgt.",
+    "There is no admission, range, line-of-sight or geometry early return inside this method.",
+    "For the observed finite 0.8875 input, a false return means the generated draw exceeded 0.8875."
+  ],
+  "limits": [
+    "Exact draw values, original UUID-derived seed values and independence of the two draws are not established by this method excerpt.",
+    "This read does not establish caller selection, cooldown, affordability or execution eligibility.",
+    "No native execution, source modification, RNG mutation, acceptance waiver or rerun was performed."
+  ]
+}

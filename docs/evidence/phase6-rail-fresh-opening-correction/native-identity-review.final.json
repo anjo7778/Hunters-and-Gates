@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "review": "Independent narrow final-source rebinding for fresh-opening hold input",
+  "status": "CLEAR",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "previous_review": "625ec4c567441ba64cba7fd4c4d6394c41002264",
+  "previous_candidate": {
+    "size_bytes": 124482,
+    "sha256": "136c6955d3648f1b208236413469d2cb7b45a46e0548ade9ce01d7c540f7ee6c",
+    "git_blob": "c718cd2ddd148843574cf4533bfbf97d1835ca8d"
+  },
+  "final_candidate": {
+    "size_bytes": 124586,
+    "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+    "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+  },
+  "previous_patch": {
+    "size_bytes": 13629,
+    "sha256": "b5ff3718a8b7156b8a4ab6c6881790b9a0342784f6cfb696c1eaa031621468a1",
+    "git_blob": "d529b9f973558b1fff0f85309b72981d269267ac"
+  },
+  "final_patch": {
+    "size_bytes": 13733,
+    "sha256": "f0e0fd1cdea4170719e0d084ab9796f804e7089431978af270d48dec92ff6ab0",
+    "git_blob": "ae13b5cc8bd0ff5c2bf9c9f0c5fc328d0fe85e2a"
+  },
+  "author_delta_note": {
+    "size_bytes": 2013,
+    "sha256": "fb555635b6b2291b6ff6988d9841487502e48a4fc09cf375762e93f3b4ea8e89",
+    "git_blob": "615dd1966df463503c0d30c2640b38c0207afb7d"
+  },
+  "scope": "Only the two held-input substitutions were re-reviewed; all other source and patch bytes were independently proved identical. This updates the exact source/patch binding of the prior narrow actor/current-door review. No broad controls, native execution, original endpoint retrieval or ref action occurred.",
+  "exact_delta": {
+    "occurrences": 2,
+    "before": "stopWalking();setRailWaitingCrouch(true);",
+    "after": "mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);",
+    "source_byte_delta": 104,
+    "patch_byte_delta": 104,
+    "source_reversal_to_previous_exact": true,
+    "patch_reversal_to_previous_exact": true
+  },
+  "sites": [
+    {
+      "final_line": 865,
+      "phase": "supported_goal_prepared",
+      "finding": "At creation of the supported prepared window, forward/jump are released and crouch requested directly."
+    },
+    {
+      "final_line": 911,
+      "phase": "holdRailPreparedWindow",
+      "finding": "At each valid continuing held state, forward/jump remain released and crouch is maintained directly."
+    }
+  ],
+  "independent_semantic_read": {
+    "reason": "The unchanged stopWalking helper conditionally calls setRailWaitingCrouch(false). Removing it at these two new hold sites prevents a transient release/reapply of crouch, including the existing toggle-crouch path.",
+    "final_effect": "Only the intended ordinary input state is written: keyUp=false, keyJump=false, crouch=true. The original actual-posture observation still requires isShiftKeyDown/isCrouching and released forward/jump before held becomes true.",
+    "no_door_branch": "The pre-existing identical direct-key statement in the no-current-door branch at line588 is unchanged; it is not a third authored substitution.",
+    "preserved_by_exact_reversal": [
+      "Exact LocalPlayer/support binding",
+      "Same native-ID closure observation with nonpositive multiplier",
+      "Fresh original eligibility and exact car/model/box/world-target equality",
+      "Native rider-input/floor behavior and server admission",
+      "Original native clocks/deadlines/guards and AIR tail",
+      "Bounded last8 receipts and failure cleanup"
+    ]
+  },
+  "prior_limits_preserved": [
+    "The hold governs the supported-goal path following an original height-changing approach; earlier native entry remains on the unchanged original isRiding path.",
+    "Same native body is identified by its native ID plus exact current car/model/box/world target, not by retaining a VehicleExtension object across refreshes.",
+    "No native dwell extension, remaining-time guarantee, forced remount, authoritative admission or runtime pass is claimed."
+  ],
+  "supersession": "This receipt supersedes only the c718/d529 source binding of review625ec4. Its other scope, findings and limits remain applicable to final11acf/ae13.",
+  "native_execution": false,
+  "source_changed_by_reviewer": false,
+  "refs_changed": false
+}

@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "kind": "actual9e_terminal_native_log_failure_receipt",
+  "source": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "source_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "source_closure": "dcd9e80467209c906222d333e98500aa97c0c661",
+  "run_id": 47351621447,
+  "run_attempt": 1,
+  "job_id": 145105267837,
+  "job_conclusion": "failure",
+  "job_completed_at": "2026-12-04T15:21:51Z",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-12-04T14:13:22Z",
+      "completed_at": "2026-12-04T14:13:26Z"
+    },
+    {
+      "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-12-04T14:13:26Z",
+      "completed_at": "2026-12-04T14:13:35Z"
+    },
+    {
+      "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-12-04T14:13:35Z",
+      "completed_at": "2026-12-04T14:13:36Z"
+    },
+    {
+      "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4,
+      "started_at": "2026-12-04T14:13:36Z",
+      "completed_at": "2026-12-04T14:13:36Z"
+    },
+    {
+      "name": "Install native display and software OpenGL",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5,
+      "started_at": "2026-12-04T14:13:36Z",
+      "completed_at": "2026-12-04T14:14:11Z"
+    },
+    {
+      "name": "Prepare verified complete runtime",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6,
+      "started_at": "2026-12-04T14:14:11Z",
+      "completed_at": "2026-12-04T14:14:17Z"
+    },
+    {
+      "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 7,
+      "started_at": "2026-12-04T14:14:17Z",
+      "completed_at": "2026-12-04T15:21:44Z"
+    },
+    {
+      "name": "Independently verify original frames, every paid leg and native reload evidence",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 8,
+      "started_at": "2026-12-04T15:21:44Z",
+      "completed_at": "2026-12-04T15:21:44Z"
+    },
+    {
+      "name": "Collect bounded scrubbed client diagnostics",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-04T15:21:44Z",
+      "completed_at": "2026-12-04T15:21:44Z"
+    },
+    {
+      "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10,
+      "started_at": "2026-12-04T15:21:44Z",
+      "completed_at": "2026-12-04T15:21:47Z"
+    },
+    {
+      "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-04T15:21:47Z",
+      "completed_at": "2026-12-04T15:21:47Z"
+    },
+    {
+      "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 19,
+      "started_at": "2026-12-04T15:21:47Z",
+      "completed_at": "2026-12-04T15:21:47Z"
+    },
+    {
+      "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20,
+      "started_at": "2026-12-04T15:21:47Z",
+      "completed_at": "2026-12-04T15:21:47Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21,
+      "started_at": "2026-12-04T15:21:47Z",
+      "completed_at": "2026-12-04T15:21:47Z"
+    }
+  ],
+  "log_request": {
+    "owner": "phase6_ci_audit",
+    "tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+    "requested_at_utc": "2026-12-04 15:26:15 UTC",
+    "attempts": 1,
+    "success": true,
+    "intent_blob": "b8d859d88a76824d239d747a37b0d0ca68c42964",
+    "decoded_original": {
+      "git_blob": "493f939b0b6258a527e96bce955233814e67e6d3",
+      "bytes": 4019468,
+      "sha256": "a1e6adc8d1a696eb4813df977a679053f6f6225bc78ba96c567e673ac35c17ad"
+    },
+    "decoded_characters": 4019314,
+    "split_line_count": 10750,
+    "full_decoded_utf8_uploaded": true,
+    "original_bytes_normalized": false,
+    "bom_prefixed_lines": [
+      {
+        "line": 1,
+        "at": "2026-12-04T14:13:22.0324634Z"
+      },
+      {
+        "line": 6194,
+        "at": "2026-12-04T14:47:33.3512304Z"
+      }
+    ]
+  },
+  "artifact": {
+    "id": 15856377223,
+    "name": "huntersgates-modern-journeys-9e12006541ef97a888b330ed24735e2aef48b819",
+    "bytes": 11529122,
+    "api_digest": "sha256:c695adbfe4af017b1343d1ad00d2e47765b955797af7b217b956b9838a35d0e8",
+    "expires_at": "2026-12-18T15:21:44Z",
+    "source_head": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "hosted_upload_size_digest_match": true,
+    "hosted_upload_file_count": 39,
+    "zip_requested_by_this_owner": false,
+    "zip_or_member_crc_verification_by_this_owner": false,
+    "reader_original_acquisition_owner": "root-launched read-only hosted reader; pending result at receipt creation"
+  },
+  "actual_failure": {
+    "line": 10656,
+    "raw": "2026-12-04T15:21:43.4463623Z HUNTERS_GATES_CITY_WATCHDOG_FAILED: modern-smoke native-schedule deadline; step=walk through the actual native open doors for metro_transfer leg 1; diagnostic=diagnostic-watchdog-modern-smoke.txt",
+    "step_start": {
+      "line": 6011,
+      "raw": "2026-12-04T14:44:49.4463502Z [14:44:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for metro_transfer leg 1"
+    },
+    "utc_log_elapsed_ms": 2214000,
+    "timing_scope": "Difference of original UTC log timestamps rounded to millisecond resolution; not a native-clock/deadline recomputation.",
+    "classification": "Original native-schedule watchdog at Metro leg1 open-door walking; command exit1, strict skipped. AIR not reached.",
+    "specific_refusing_predicate": null,
+    "protocol_actual_calls_pending_original_report": true
+  },
+  "controller_log_scope": {
+    "complete_pretty_json_blocks": 22,
+    "international_train": 8,
+    "return_train": 8,
+    "metro_transfer": 6,
+    "metro_rider_input_blocks": 0,
+    "scope": "First-event controller logs only; zero Metro rider-input log blocks is not proof of absent native calls or packets."
+  },
+  "literal_source_rows": [
+    {
+      "line": 106,
+      "raw": "2026-12-04T14:13:31.7474286Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9e12006541ef97a888b330ed24735e2aef48b819:refs/remotes/origin/diagnostic/phase6-rail-air-stall-observation-20261204"
+    },
+    {
+      "line": 108,
+      "raw": "2026-12-04T14:13:34.8135085Z  * [new ref]         9e12006541ef97a888b330ed24735e2aef48b819 -> origin/diagnostic/phase6-rail-air-stall-observation-20261204"
+    },
+    {
+      "line": 112,
+      "raw": "2026-12-04T14:13:34.8190709Z 9e12006541ef97a888b330ed24735e2aef48b819"
+    },
+    {
+      "line": 124,
+      "raw": "2026-12-04T14:13:35.3280393Z 9e12006541ef97a888b330ed24735e2aef48b819"
+    },
+    {
+      "line": 466,
+      "raw": "2026-12-04T14:14:17.3095336Z   JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true -Dhuntersgates.modernSlowTickObservation=true"
+    },
+    {
+      "line": 468,
+      "raw": "2026-12-04T14:14:18.9628768Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true -Dhuntersgates.modernSlowTickObservation=true"
+    },
+    {
+      "line": 489,
+      "raw": "2026-12-04T14:14:52.0469874Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true -Dhuntersgates.modernSlowTickObservation=true"
+    },
+    {
+      "line": 751,
+      "raw": "2026-12-04T14:16:03.6490034Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true -Dhuntersgates.modernSlowTickObservation=true"
+    },
+    {
+      "line": 823,
+      "raw": "2026-12-04T14:16:17.8469600Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true -Dhuntersgates.modernSlowTickObservation=true"
+    },
+    {
+      "line": 1106,
+      "raw": "2026-12-04T14:16:21.3465186Z Picked up JAVA_TOOL_OPTIONS: -Dhuntersgates.railProtocolObservation=true -Dhuntersgates.modernSlowTickObservation=true"
+    },
+    {
+      "line": 1169,
+      "raw": "2026-12-04T14:16:38.0500570Z -Dhuntersgates.railProtocolObservation=true"
+    },
+    {
+      "line": 1170,
+      "raw": "2026-12-04T14:16:38.0539346Z -Dhuntersgates.modernSlowTickObservation=true"
+    },
+    {
+      "line": 10701,
+      "raw": "2026-12-04T15:21:44.4866309Z   name: huntersgates-modern-journeys-9e12006541ef97a888b330ed24735e2aef48b819"
+    },
+    {
+      "line": 10730,
+      "raw": "2026-12-04T15:21:47.6285894Z Artifact huntersgates-modern-journeys-9e12006541ef97a888b330ed24735e2aef48b819.zip successfully finalized. Artifact ID 15856377223"
+    },
+    {
+      "line": 10731,
+      "raw": "2026-12-04T15:21:47.6287122Z Artifact huntersgates-modern-journeys-9e12006541ef97a888b330ed24735e2aef48b819 has been successfully uploaded! Final size is 11529122 bytes. Artifact ID is 15856377223"
+    }
+  ],
+  "interpretation_limits": [
+    "Only actual original log/API facts are established here; original report/watchdog/protocol/guide/slow-tick members await the single hosted artifact reader.",
+    "No old-source diagnosis is transferred to this run. Original native-schedule failure is distinct from the previous source's AIR command exit124.",
+    "No source/native/strict/manual-visual qualification is granted; current PR60b19pass/2fail and separate7b component success remain separate."
+  ],
+  "native_acceptance_granted": false
+}

@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "id": 15847137630,
+      "name": "phase6-rail-original-inspection-47345835277",
+      "size_in_bytes": 134038,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15847137630",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15847137630/zip",
+      "expired": false,
+      "created_at": "2026-12-04T13:39:21Z",
+      "expires_at": "2027-03-04T13:39:01Z",
+      "updated_at": "2026-12-04T13:39:21Z",
+      "digest": "sha256:4ec5d8b043dfd0c7e1e07f53be0e176c911e8d4def2b087debb7caa947624ae9",
+      "workflow_run": {
+        "id": 47345835277,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "diagnostic/phase6-rail-terminal-evidence-reader-20261204",
+        "head_sha": "3cea3e58ac88a1d7fb137f85c657a4258fd7060a"
+      }
+    }
+  ]
+}

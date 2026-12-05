@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "kind": "independent_original27_modern_archive_verification",
+  "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "source_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "run_id": 47253572949,
+  "job_id": 144775144027,
+  "artifact_id": 15805802381,
+  "archive_bytes": 96635,
+  "archive_sha256": "a9a31e93b6bdcbcc61f460a53c502c95227708ab94b0637559bad9dfaf9215dd",
+  "archive_git_blob": "a4986210625610e63d7f45b098d25d4003973937",
+  "crc_verified_members": 14,
+  "uncompressed_bytes": 756015,
+  "members": [
+    {
+      "member": "diagnostic-context/fuel-checkpoint-context.scrubbed.log",
+      "bytes": 4824,
+      "sha256": "81738fbd485991f4bb549d8409b7b642469197c030e16a960561a6095a88d6a5",
+      "crc32": "421b7d3f"
+    },
+    {
+      "member": "diagnostic-context/native-stdout-tail.scrubbed.log",
+      "bytes": 197554,
+      "sha256": "69f8608991374996e11715d8e6ff405e277c39687751ac00bb55088beb703de8",
+      "crc32": "b261d76f"
+    },
+    {
+      "member": "diagnostic-context/native.xml",
+      "bytes": 133162,
+      "sha256": "ad5e4d3bbc34f97d3fa3c2473f9b33e566ccb263425dbd88ff5b8d611859b636",
+      "crc32": "469c7ac8"
+    },
+    {
+      "member": "diagnostic-context/retention.json",
+      "bytes": 2126,
+      "sha256": "657802432a0f6716de09501bd6e33345c9ba140a688118e2ef2a426a84d04419",
+      "crc32": "70d9f006"
+    },
+    {
+      "member": "diagnostic-context/terrain-calibration.json",
+      "bytes": 133149,
+      "sha256": "73bf0d075949ac638c58bce6213dcbc281c6f4ce1bd524b8fa0c6e76453f1b2f",
+      "crc32": "87f8774d"
+    },
+    {
+      "member": "full-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "580da149f195aa9b128b1dc37cd922ff17d0b1ff3b0c6a51d4aa35837e08a7d7",
+      "crc32": "dd343b39"
+    },
+    {
+      "member": "full-native.xml",
+      "bytes": 133162,
+      "sha256": "ad5e4d3bbc34f97d3fa3c2473f9b33e566ccb263425dbd88ff5b8d611859b636",
+      "crc32": "469c7ac8"
+    },
+    {
+      "member": "full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "97d61d58c5e03d97658df626fc799fa3af969851f09d7c31cd092a1650cda28b",
+      "crc32": "997f3673"
+    },
+    {
+      "member": "full-weapon-funds-observations.log",
+      "bytes": 65229,
+      "sha256": "b9b4daf92b60e16e71ea2598e70456d50aac9a7f3917b69240b47b4b15e4ed15",
+      "crc32": "506b3ec0"
+    },
+    {
+      "member": "source.json",
+      "bytes": 167,
+      "sha256": "3cfa6650d517553e919d15ed8caa5d60840653eca740e8e1b607fc3378726cbc",
+      "crc32": "ad662563"
+    },
+    {
+      "member": "weapon-funds-retention.json",
+      "bytes": 1318,
+      "sha256": "abd15d6992064a2f639dd3cfd191d250c644119d251a87285fb8b824ed91664c",
+      "crc32": "a0ef2832"
+    },
+    {
+      "member": "without-society-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "158bfa3866c0deb71dac4e9eb867787066aa1cd459baaa93c6f0b66fa92ff6f5",
+      "crc32": "d147ca68"
+    },
+    {
+      "member": "without-society-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "e27d4974b56b6ca8201812fbbef6469bca0b66aec3e9a774230c18ec270dff35",
+      "crc32": "5898c216"
+    },
+    {
+      "member": "without-society.xml",
+      "bytes": 82584,
+      "sha256": "8746d593728267df620487e3fac370a63f834773f0f7910ae52a86685a9b7dea",
+      "crc32": "05cfa8df"
+    }
+  ],
+  "xml": {
+    "diagnostic-context/native.xml": {
+      "records": 1111,
+      "unique_pairs": 1102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "bad_cases": [],
+      "suite_declarations": [
+        {},
+        {
+          "time": "897.786",
+          "timestamp": "2026-12-04T02:50:31.698265652Z"
+        }
+      ],
+      "case_statuses": [
+        "run"
+      ]
+    },
+    "full-native.xml": {
+      "records": 1111,
+      "unique_pairs": 1102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "bad_cases": [],
+      "suite_declarations": [
+        {},
+        {
+          "time": "897.786",
+          "timestamp": "2026-12-04T02:50:31.698265652Z"
+        }
+      ],
+      "case_statuses": [
+        "run"
+      ]
+    },
+    "without-society.xml": {
+      "records": 681,
+      "unique_pairs": 672,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "bad_cases": [],
+      "suite_declarations": [
+        {},
+        {
+          "time": "638.197",
+          "timestamp": "2026-12-04T03:06:27.348640408Z"
+        }
+      ],
+      "case_statuses": [
+        "run"
+      ]
+    }
+  },
+  "limits": [
+    "Original artifact byte verification and native XML counts only; profile/source receipts interpreted separately.",
+    "No new native/JVM execution and no final combined acceptance."
+  ]
+}

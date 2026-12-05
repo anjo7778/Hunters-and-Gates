@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "actual_executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "run": 47300429954,
+  "job": 144930310804,
+  "attempt": 1,
+  "original_checkout_lines": [
+    "2026-12-04T08:51:08.1200343Z d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc"
+  ],
+  "artifact_head_sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "verifier_scope": "All22 retained verifier/import/asset inputs independently matched exactc9b; original reports replayed without changing source or native inputs.",
+  "scope": "Two genuine fresh normal worlds with reversed native generation order; original strict full-height terrain and image assertions pass."
+}

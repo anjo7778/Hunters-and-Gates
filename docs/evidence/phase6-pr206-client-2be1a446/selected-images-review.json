@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "scope": "manual inspection of exactly two untouched original PNGs",
+  "source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "artifact_id": 15814501549,
+  "observations": [
+    {
+      "file": "phone_identity.png",
+      "observation": "Actual original 960x540 frame. All 12 phone tabs and identity text are legible; ID page shows active S-rank license, issuing country 5, physical copy available and owner-bound access notice. No crop or resampling.",
+      "size_bytes": 57365,
+      "sha256": "c20d7046e8b675cdb7b21b5defc8dfcce5fa586ba74e3832e86242cb306cd9ac",
+      "git_blob": "6ad77c8db33c35c90bd1a8bb05242036d3a30c61",
+      "png_dimensions": [
+        960,
+        540
+      ]
+    },
+    {
+      "file": "sanctuary_vault_rejoined.png",
+      "observation": "Actual original 960x540 frame. System Vault title, 6 rows of 9 slots and one sword with visible durability bar in the top-left slot; player inventory/hotbar and original native background notices remain visible. Visual appearance alone is not a persistent-item identity proof; unchanged strict receipts supply that evidence.",
+      "size_bytes": 164610,
+      "sha256": "c717a642919ec6d2c1751d5f1c80a8d49029f21f3bac94f0a191cc20619f9632",
+      "git_blob": "eb18881cb47debdc7b464ed71564fc9f2ca1e33f",
+      "png_dimensions": [
+        960,
+        540
+      ]
+    }
+  ],
+  "limitations": [
+    "This is selected visual review, not manual inspection of all 653 screenshot records.",
+    "The complete original 700-member archive remains at Actions artifact 15814501549 and the temporary local archive; it is not duplicated in this compact Git bundle.",
+    "Automated complete client/appearance/history verification passed separately against all untouched extracted inputs."
+  ]
+}

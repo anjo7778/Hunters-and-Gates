@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "kind": "independent_current_source_windows_restart_originals",
+  "recorded_utc": "2026-12-04T06:03:35.868239+00:00",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969193,
+  "job_id": 144846447562,
+  "job_conclusion": "success",
+  "artifact_id": 15813639092,
+  "original_zip": {
+    "bytes": 6108648,
+    "sha256": "75fb7003449d80dfd08e6c3b492d915ce63d1489b87bf57ff1126d140f898a4f",
+    "git_blob": "f2dc54a4a1c5c9842bcdc433f494df8f0f63fcfe"
+  },
+  "all_original_member_crcs_verified": 139,
+  "separately_extracted_original_mapping": [
+    {
+      "archive_member": "capture_witness/fault-result.json",
+      "preserved_path": "originals/capture_witness/fault-result.json"
+    },
+    {
+      "archive_member": "capture_witness/gametest-results.xml",
+      "preserved_path": "originals/capture_witness/gametest-results.xml"
+    },
+    {
+      "archive_member": "capture_witness/resume-result.json",
+      "preserved_path": "originals/capture_witness/resume-result.json"
+    },
+    {
+      "archive_member": "collecting_intent/fault-result.json",
+      "preserved_path": "originals/collecting_intent/fault-result.json"
+    },
+    {
+      "archive_member": "collecting_intent/gametest-results.xml",
+      "preserved_path": "originals/collecting_intent/gametest-results.xml"
+    },
+    {
+      "archive_member": "collecting_intent/resume-result.json",
+      "preserved_path": "originals/collecting_intent/resume-result.json"
+    },
+    {
+      "archive_member": "fuel_witness/fault-result.json",
+      "preserved_path": "originals/fuel_witness/fault-result.json"
+    },
+    {
+      "archive_member": "fuel_witness/gametest-results.xml",
+      "preserved_path": "originals/fuel_witness/gametest-results.xml"
+    },
+    {
+      "archive_member": "fuel_witness/resume-result.json",
+      "preserved_path": "originals/fuel_witness/resume-result.json"
+    },
+    {
+      "archive_member": "furnishing_intent/fault-result.json",
+      "preserved_path": "originals/furnishing_intent/fault-result.json"
+    },
+    {
+      "archive_member": "furnishing_intent/gametest-results.xml",
+      "preserved_path": "originals/furnishing_intent/gametest-results.xml"
+    },
+    {
+      "archive_member": "furnishing_intent/resume-result.json",
+      "preserved_path": "originals/furnishing_intent/resume-result.json"
+    },
+    {
+      "archive_member": "host-result.json",
+      "preserved_path": "originals/host-result.json"
+    },
+    {
+      "archive_member": "prepared-source.json",
+      "preserved_path": "originals/prepared-source.json"
+    },
+    {
+      "archive_member": "qualification.json",
+      "preserved_path": "originals/qualification.json"
+    },
+    {
+      "archive_member": "released_markers/fault-result.json",
+      "preserved_path": "originals/released_markers/fault-result.json"
+    },
+    {
+      "archive_member": "released_markers/gametest-results.xml",
+      "preserved_path": "originals/released_markers/gametest-results.xml"
+    },
+    {
+      "archive_member": "released_markers/resume-result.json",
+      "preserved_path": "originals/released_markers/resume-result.json"
+    },
+    {
+      "archive_member": "staged_witness/fault-result.json",
+      "preserved_path": "originals/staged_witness/fault-result.json"
+    },
+    {
+      "archive_member": "staged_witness/gametest-results.xml",
+      "preserved_path": "originals/staged_witness/gametest-results.xml"
+    },
+    {
+      "archive_member": "staged_witness/resume-result.json",
+      "preserved_path": "originals/staged_witness/resume-result.json"
+    },
+    {
+      "archive_member": "verified-provider.json",
+      "preserved_path": "originals/verified-provider.json"
+    }
+  ],
+  "all_original_bytes_preserved_in_zip": true,
+  "independent_replay": {
+    "bytes": 5318,
+    "sha256": "066007dc038277056ce20a69dea84fe38891221ac3835c75cd06897c6ddf4118",
+    "git_blob": "8b1964e6633552b282019c6a9402509afd67a8e4"
+  },
+  "canonical_class_and_runtime_jar_bytes_reinspected": false,
+  "no_native_rerun_performed": true,
+  "source_specific_leaf_evidence_only": true,
+  "combined_or_release_acceptance": false,
+  "original_outcomes": {
+    "expected_cuts": 6,
+    "passed_cuts": 6,
+    "actual_provider": "sun.nio.fs.WindowsFileSystemProvider",
+    "actual_file_store": "NTFS",
+    "all_source_files_verified": 2962,
+    "hosted_compiled_manifest_entries": 4795,
+    "hosted_native_jars": 15,
+    "furnishing_intent": "protected_incomplete_furnishing",
+    "other_five_cuts": "completed_exactly_once"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "kind": "independent_native_exit_query_and_cached_observation_review",
+  "status": "clear_for_root_reviewed_diagnostic_not_runtime_qualification",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "base_tree": "8335716642a51dc1a482b9d3d803edde14bce6cc",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "base": {
+    "git_blob": "6c7d01a89c89ab7be16187a519c2a74f92101517",
+    "size_bytes": 83870,
+    "sha256": "9aeae0879eeef869ed3b87ee01640d3cacb22ab12ecab06e4735c5da705b581f"
+  },
+  "candidate": {
+    "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+    "size_bytes": 85115,
+    "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632"
+  },
+  "patch": {
+    "git_blob": "d99e617aba70065a8647128312690b5fdc37619a",
+    "size_bytes": 4301,
+    "sha256": "c45bb7693de7e65e8f1b6e6c0c7115cb33ce4027d5cbba9e18c69938322a2d32"
+  },
+  "verification": {
+    "all_three_hunks_apply_to_exact_base": true,
+    "entire_result_equals_final_candidate": true,
+    "original_source_manifest_sha256_matched": true,
+    "java_execution": false,
+    "java_compilation": false,
+    "jvm_or_javap_invoked": false
+  },
+  "source_findings": [
+    "Only the current player query AABB is translated. The original instance must match the already selected dungeon dimension and expose a present native exit; otherwise the exact old player-centered box remains.",
+    "Translation uses the original instance's freshly read exit and current player position. The same dimensions, inflate(192), Portal12 class and exact original slr_dungeon_instance UUID predicate remain; no independent global entity search, ticket, chunk acquisition, portal creation or native authorization is introduced.",
+    "The original scope uniqueness check, empty-query wait, same-original-party navigation, four-block move bound, sixteen-ticket limit and real mobInteract remain unchanged. Native suppression is not overridden.",
+    "After getEntitiesOfClass actually returns, Phase0PortalQuery copies only already-computed anchor-used and the six actual queryBounds scalars. No native/world/clock/authority query is repeated for this observer.",
+    "The false-return observer attaches cached query data only when portalCount>=0. Missing-core observations explicitly have portalQueryEvaluated=false and null query, even if an earlier query field exists.",
+    "Existing three branch counters, first/last arrays, original post-discovery 4000-tick predicate/message and terminal 8192-byte/512-character caps remain unchanged. Additional record allocation does not widen any time bound."
+  ],
+  "native_binding": {
+    "report": {
+      "git_blob": "3401917956533722cd2cd961031464b63f56d6c9",
+      "size_bytes": 12974,
+      "sha256": "729ea08456ca24ecd7d38ae81c661249ce781ba86607443d46ffa1a099d17707"
+    },
+    "reader_git_blob": "6267154b134fe13aba0cdf9b8b10fdf352f847d5",
+    "jar": {
+      "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/SLR1.3.3.jar",
+      "size_bytes": 42573194,
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+    },
+    "resource_jar": {
+      "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/slrdungeons-0.34.1-beta.jar",
+      "size_bytes": 89310737,
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197"
+    },
+    "classes": {
+      "DungeonRuntimeGenerator": {
+        "member": "net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.class",
+        "size_bytes": 48149,
+        "sha256": "d06de8162039902b2d4f07af2547fd21500f6bdf25fa45c2ac19398cfdabe833"
+      },
+      "DungeonEncounterRuntime": {
+        "member": "net/solocraft/dungeon/runtime/DungeonEncounterRuntime.class",
+        "size_bytes": 37025,
+        "sha256": "ce56ed3d9a5f16eed64c96341873da849c98bf2281ffdc044c2999e29838e0bb"
+      },
+      "ProceduralDungeonCompletionHandler": {
+        "member": "net/solocraft/dungeon/ProceduralDungeonCompletionHandler.class",
+        "size_bytes": 21439,
+        "sha256": "aeafbab5b1174a8c687ecebe823c51f965977c17f64fb367a68eb0974c3a46d3"
+      },
+      "DungeonReturnPortalSpawner": {
+        "member": "net/solocraft/dungeon/runtime/DungeonReturnPortalSpawner.class",
+        "size_bytes": 3999,
+        "sha256": "b9efa2053e59b8a7ee3927abb668800c9eea452891be8a4f074040b904a92e26"
+      },
+      "DungeonInstanceSavedData$Instance": {
+        "member": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.class",
+        "size_bytes": 23255,
+        "sha256": "4518e117be96c8b38d6f8681fcd5858dfd0982aa9b272ab6ca7f78ea6663077b"
+      },
+      "Portal12Entity": {
+        "member": "net/solocraft/entity/Portal12Entity.class",
+        "size_bytes": 13620,
+        "sha256": "30ae380b6b971d17e5bdda2166b26c49ac6dde28579dc2237681f97191d842d1"
+      }
+    },
+    "actual_getters": {
+      "dimension": {
+        "descriptor": "()Lnet/minecraft/resources/ResourceKey;",
+        "raw_code_hex": "2ab4002eb0",
+        "field": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.dimension:Lnet/minecraft/resources/ResourceKey;",
+        "only_additional_call": null,
+        "reads_world_or_saved_data": false,
+        "mutates_state_or_loads_chunks": false
+      },
+      "exit": {
+        "descriptor": "()Ljava/util/Optional;",
+        "raw_code_hex": "2ab40075b80065b0",
+        "field": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.exit:Lnet/minecraft/core/BlockPos;",
+        "only_additional_call": "java/util/Optional.ofNullable:(Ljava/lang/Object;)Ljava/util/Optional;",
+        "reads_world_or_saved_data": false,
+        "mutates_state_or_loads_chunks": false
+      }
+    },
+    "critical_offsets": [
+      {
+        "class": "DungeonRuntimeGenerator",
+        "method": "persistAnchors",
+        "offset": 94,
+        "constant_pool_index": 597
+      },
+      {
+        "class": "DungeonRuntimeGenerator",
+        "method": "persistAnchors",
+        "offset": 104,
+        "constant_pool_index": 411
+      },
+      {
+        "class": "DungeonRuntimeGenerator",
+        "method": "persistAnchors",
+        "offset": 116,
+        "constant_pool_index": 599
+      },
+      {
+        "class": "DungeonEncounterRuntime",
+        "method": "completeInstance",
+        "offset": 60,
+        "constant_pool_index": 669
+      },
+      {
+        "class": "DungeonEncounterRuntime",
+        "method": "completeInstance",
+        "offset": 97,
+        "constant_pool_index": 679
+      },
+      {
+        "class": "DungeonEncounterRuntime",
+        "method": "completeInstance",
+        "offset": 105,
+        "constant_pool_index": 683
+      },
+      {
+        "class": "DungeonEncounterRuntime",
+        "method": "completeInstance",
+        "offset": 175,
+        "constant_pool_index": 708
+      },
+      {
+        "class": "DungeonEncounterRuntime",
+        "method": "completeInstance",
+        "offset": 253,
+        "constant_pool_index": 732
+      },
+      {
+        "class": "DungeonEncounterRuntime",
+        "method": "lambda$completeInstance$15",
+        "offset": 1,
+        "constant_pool_index": 872
+      },
+      {
+        "class": "DungeonEncounterRuntime",
+        "method": "ensureDeferredReturnPortal",
+        "offset": 8,
+        "constant_pool_index": 783
+      },
+      {
+        "class": "DungeonEncounterRuntime",
+        "method": "ensureDeferredReturnPortal",
+        "offset": 32,
+        "constant_pool_index": 669
+      },
+      {
+        "class": "DungeonEncounterRuntime",
+        "method": "ensureDeferredReturnPortal",
+        "offset": 127,
+        "constant_pool_index": 732
+      },
+      {
+        "class": "ProceduralDungeonCompletionHandler",
+        "method": "spawnScopedReturnPortal",
+        "offset": 41,
+        "constant_pool_index": 408
+      },
+      {
+        "class": "ProceduralDungeonCompletionHandler",
+        "method": "spawnScopedReturnPortal",
+        "offset": 46,
+        "constant_pool_index": 413
+      }
+    ],
+    "limit": "The pure-Python reader verifies listed raw opcodes/constant-pool references and complete getter bodies, not every instruction of retained javap text."
+  },
+  "native_contract": "Generation stores the transformed authored exit/return_portal marker on the actual instance. Native completion uses exit or its native playerStart fallback, applies its own safe-position update and preserves native suppression. Deferred return uses that stored exit. This fixture's generated God definition includes an authored return marker; no additional playerStart fallback is needed in the correction, and null exit preserves prior behavior.",
+  "observed_original27": {
+    "core_pickup_tick": 2713,
+    "missing_core_observations": 26,
+    "empty_scoped_query_observations": 3973,
+    "empty_query_first_tick": 2713,
+    "empty_query_last_tick": 6685,
+    "bounded_party_movement_pending_observations": 0,
+    "failed_at_tick": 6686,
+    "stage_tick": 2686,
+    "player_position": [
+      3910.4975658504686,
+      98,
+      4093.8709812068937
+    ],
+    "actual_exit_coordinates_recorded": false,
+    "actual_suppression_recorded": false,
+    "actual_portal_visibility_recorded": false
+  },
+  "supersedes": "The earlier d1d09763 anchor-only static clearance does not cover the new cached observation fields; this receipt covers final6eee99cf/d99e617a only.",
+  "limits": [
+    "This is a justified source correction for an independently identified query-anchor gap, not a measured attribution of the earlier27 failure.",
+    "The original27 records prove empty player-centered queries after actual core collection; they do not show where a native exit/portal existed or whether native suppression/visibility affected that run.",
+    "Fresh compilation and the complete unchanged genuine NPC acquisition, custody/use/sale/reload strict gate remain required.",
+    "No source/ref/index/workflow mutation or new native process was performed by this independent review."
+  ]
+}

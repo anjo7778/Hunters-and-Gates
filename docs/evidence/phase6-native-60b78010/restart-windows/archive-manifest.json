@@ -1,0 +1,1287 @@
+{
+  "schema": 1,
+  "kind": "derived_original_archive_integrity",
+  "artifact": {
+    "id": 15824746040,
+    "name": "phase6-workshop-restart-Windows-60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "size_in_bytes": 6108364,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15824746040",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15824746040/zip",
+    "expired": false,
+    "created_at": "2026-12-04T09:00:09Z",
+    "expires_at": "2026-12-11T09:00:06Z",
+    "updated_at": "2026-12-04T09:00:09Z",
+    "digest": "sha256:3bac3c53ece2300d12dbc6548fd3558fa733f4f1f1820ac5631d3a487e4248f9",
+    "workflow_run": {
+      "id": 47300429933,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "integration/phase6-native-closeout-20261204",
+      "head_sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+    }
+  },
+  "original_zip": {
+    "bytes": 6108364,
+    "sha256": "3bac3c53ece2300d12dbc6548fd3558fa733f4f1f1820ac5631d3a487e4248f9",
+    "computed_git_blob": "3cc6735d8419476d93466aafb740414a78a6947c"
+  },
+  "zip_size_and_sha_match_original_api": true,
+  "all_member_crcs_verified": true,
+  "members": [
+    {
+      "path": "capture_witness/banned-ips.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/fault-console.log",
+      "crc32": "e2ff44d8",
+      "compressed_bytes": 9846,
+      "is_directory": false,
+      "bytes": 60850,
+      "sha256": "131a6c7b5678ee1bdf93b1a7b3c9091f7bb4417f03bb4c099631b15a4bdbcde6",
+      "computed_git_blob": "55b327fc0c7129fa6eb19f05ee1e6035b1af38d9"
+    },
+    {
+      "path": "capture_witness/banned-players.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/fault-result.json",
+      "crc32": "7139c6e2",
+      "compressed_bytes": 1509,
+      "is_directory": false,
+      "bytes": 5074,
+      "sha256": "b365f069dd505dd07d3d70698d7bb38cc656565483731e5fa6e15fc29fffad65",
+      "computed_git_blob": "c3bb9f6a3c70a8d714fcef0af5ac601d67be6f50"
+    },
+    {
+      "path": "capture_witness/fault.nbt",
+      "crc32": "299ee3b7",
+      "compressed_bytes": 62987,
+      "is_directory": false,
+      "bytes": 62967,
+      "sha256": "6b6242a261754f8ef6a558d4ea2812c8c44118f3bc37269629d149041f3d16e5",
+      "computed_git_blob": "c58b0b236ace1c10d3d14de738975e96399ceaef"
+    },
+    {
+      "path": "capture_witness/fixture.nbt",
+      "crc32": "5e9928c1",
+      "compressed_bytes": 1499,
+      "is_directory": false,
+      "bytes": 1494,
+      "sha256": "403f9e5b73c429971c9aaa75a84a757ce89db544e53695e78506b90f91780f5b",
+      "computed_git_blob": "ba221c195c03b161507275665e5bf9aa4fdf50b2"
+    },
+    {
+      "path": "capture_witness/gametest-results.xml",
+      "crc32": "2a12b084",
+      "compressed_bytes": 174,
+      "is_directory": false,
+      "bytes": 254,
+      "sha256": "2dea32e906a327cf4736af579271ed66baa8ddea7b23cbb66d42bd91f4f03785",
+      "computed_git_blob": "d5774264ada9eb58d182587a14a203d2938a8b93"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/data/huntersgates_countries.dat",
+      "crc32": "3ac8afe1",
+      "compressed_bytes": 727,
+      "is_directory": false,
+      "bytes": 722,
+      "sha256": "8a0a2dd64cc26f8498fbfbbaa42bb74344ec9332d4fa85d1dac635950b7ed2e2",
+      "computed_git_blob": "e57c52386fd32d9365f3ddb327dcb6138cd8039e"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "crc32": "5d899af0",
+      "compressed_bytes": 392,
+      "is_directory": false,
+      "bytes": 387,
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "computed_git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/data/hunter_society.dat",
+      "crc32": "66fe0577",
+      "compressed_bytes": 742751,
+      "is_directory": false,
+      "bytes": 745596,
+      "sha256": "ede51ffa3556ba43ca26b4464ebbe5c1be97b8bf66df65b81bec0f5439b082ad",
+      "computed_git_blob": "13cb64a31b83e9494afbc58f0983b3ad5d88407c"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/entities/r.1367.1367.mca",
+      "crc32": "4b5cdb8b",
+      "compressed_bytes": 1480,
+      "is_directory": false,
+      "bytes": 9568,
+      "sha256": "1b478af4c804d6f96be726cf5ae4a902d21cdbf43810b2b5f99546e50f900e99",
+      "computed_git_blob": "70598fb31731677b068ecfd415260cb2adf2e037"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/level.dat",
+      "crc32": "34777622",
+      "compressed_bytes": 6188,
+      "is_directory": false,
+      "bytes": 6183,
+      "sha256": "1c1b5323942bb7b4690f643f880daca5d1a8fef07b05ca3c20aeb5fe189d40cf",
+      "computed_git_blob": "b3743fb0975956117d86f2d37ba15cdc2f71cfc9"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/playerdata/6a007feb-6121-4688-a56d-eba140cddfba.dat",
+      "crc32": "e896756c",
+      "compressed_bytes": 3219,
+      "is_directory": false,
+      "bytes": 3214,
+      "sha256": "f685aaa3a42b2c759a42ec3e25f8cc44cbc9e472db0c4883a0a7480d1a1b9f21",
+      "computed_git_blob": "1df00d416abf482826d1ef06db90cfcb8d838ee3"
+    },
+    {
+      "path": "capture_witness/interrupted-native-files/region/r.1367.1367.mca",
+      "crc32": "020f31d5",
+      "compressed_bytes": 24997,
+      "is_directory": false,
+      "bytes": 341799,
+      "sha256": "ecc7f6143df8d7096f8539e7a06cd408547f36e6c6f2ee3cb7b6e8cde6e5cba9",
+      "computed_git_blob": "776d893522d9af2830fd46cdd88c81bfb84b06a5"
+    },
+    {
+      "path": "capture_witness/ops.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/result.nbt",
+      "crc32": "8cab028a",
+      "compressed_bytes": 62604,
+      "is_directory": false,
+      "bytes": 62584,
+      "sha256": "9674ff87f32daf0d1f90d1dbb5d2887bfb334e69e91437098dc5ff1b1abd9e69",
+      "computed_git_blob": "71174ce081ebbdb35a491a498e5a5434166ca207"
+    },
+    {
+      "path": "capture_witness/resume-console.log",
+      "crc32": "0978d03a",
+      "compressed_bytes": 9796,
+      "is_directory": false,
+      "bytes": 65029,
+      "sha256": "6f4ad2877e71129f83c6d6df29f37a410da6872c9da74317f8c27d0809d23a92",
+      "computed_git_blob": "e9ab1ebec0f76f1d499e9820a370bd0915661c45"
+    },
+    {
+      "path": "capture_witness/resume-result.json",
+      "crc32": "1ff74c27",
+      "compressed_bytes": 1724,
+      "is_directory": false,
+      "bytes": 4530,
+      "sha256": "fa585e4e20560e1c926e91fb4b0710203cdfe59e565f4db1dc8478224b8eefda",
+      "computed_git_blob": "3c7cd1c9b5ca135ad4afad20797f1cfe83272e4a"
+    },
+    {
+      "path": "capture_witness/startup-level.nbt",
+      "crc32": "02475a24",
+      "compressed_bytes": 6184,
+      "is_directory": false,
+      "bytes": 6179,
+      "sha256": "d18b4b08fd87ec4dcb4703af6d6c7e782f9b0b19559f38f344f84405bedf5523",
+      "computed_git_blob": "ad281431abc4aad4c76423a0bf3119842b41737b"
+    },
+    {
+      "path": "capture_witness/usercache.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/whitelist.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "capture_witness/workshop-restart-run.marker",
+      "crc32": "dff0b234",
+      "compressed_bytes": 40,
+      "is_directory": false,
+      "bytes": 38,
+      "sha256": "45807eb036d9995c435e63d6f5ba95d79bbe35b238e359353913b199a1a02b0f",
+      "computed_git_blob": "c87c95c179d7d6e530e20e77131c24671da05229"
+    },
+    {
+      "path": "collecting_intent/banned-ips.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/banned-players.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/fault-console.log",
+      "crc32": "0c55fb1d",
+      "compressed_bytes": 9854,
+      "is_directory": false,
+      "bytes": 60852,
+      "sha256": "4fdd303137fb1b88e00a5cf56f2f7180358de8b77c63933c474a4ab50146d038",
+      "computed_git_blob": "11fdcdd1e933653fac954704ddce352d3aa79599"
+    },
+    {
+      "path": "collecting_intent/fault-result.json",
+      "crc32": "43cdc41f",
+      "compressed_bytes": 1507,
+      "is_directory": false,
+      "bytes": 4975,
+      "sha256": "9341930ae1a106a7ae1fb5c0ee6684516abbefaa4591f9e65bf383e3b393e944",
+      "computed_git_blob": "0984925d0155c9c68fb04ce1bffdffdedf8d1207"
+    },
+    {
+      "path": "collecting_intent/fault.nbt",
+      "crc32": "339c5e5f",
+      "compressed_bytes": 63040,
+      "is_directory": false,
+      "bytes": 63020,
+      "sha256": "2e343830bbd47d5d2e53ee635f0271dd5d2321e26630011cee34c74d20020a26",
+      "computed_git_blob": "aae8d54b4203870ece23ac6c6abab3af3e98af55"
+    },
+    {
+      "path": "collecting_intent/fixture.nbt",
+      "crc32": "18663e1b",
+      "compressed_bytes": 1502,
+      "is_directory": false,
+      "bytes": 1497,
+      "sha256": "2c663fb0aa30a100e5da233620d30add6a972fe63da9d626681c0a6686d41ec3",
+      "computed_git_blob": "8ac4df62c2276c3692b3a7ed1cfe21882ea67c51"
+    },
+    {
+      "path": "collecting_intent/gametest-results.xml",
+      "crc32": "9a849c7a",
+      "compressed_bytes": 176,
+      "is_directory": false,
+      "bytes": 257,
+      "sha256": "89625e0e581b91b8a2a25206a1469d75b0e1ddf7f621da3083cde9f289d9c433",
+      "computed_git_blob": "d537c744443a0bc644e777709ce72e2c234ae4f2"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/data/huntersgates_countries.dat",
+      "crc32": "93de5c47",
+      "compressed_bytes": 729,
+      "is_directory": false,
+      "bytes": 724,
+      "sha256": "6d53212649e386562a00207c2119ccaede70b6fd87c494b9dbedfc236f84fe4b",
+      "computed_git_blob": "3002e0fbcfb9119cecf17d80370c7bfaa1b6fb83"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "crc32": "5d899af0",
+      "compressed_bytes": 392,
+      "is_directory": false,
+      "bytes": 387,
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "computed_git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/data/hunter_society.dat",
+      "crc32": "3128a858",
+      "compressed_bytes": 741551,
+      "is_directory": false,
+      "bytes": 744376,
+      "sha256": "c2c4d7444267f34733645ac94f76839741ab943aa6faa8fb097372a9c60600b1",
+      "computed_git_blob": "36eac8d2c73a2866a009186046643cefbacf109c"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/entities/r.1367.1367.mca",
+      "crc32": "eaba3b8d",
+      "compressed_bytes": 1459,
+      "is_directory": false,
+      "bytes": 9546,
+      "sha256": "865358e61b5cc918369e1dfe91be96aec3a325736e8c2a165c2b01502963bc1a",
+      "computed_git_blob": "14b8264b132133817d7d0d70d1ddd5c13e612e93"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/level.dat",
+      "crc32": "f3d70e7d",
+      "compressed_bytes": 6189,
+      "is_directory": false,
+      "bytes": 6184,
+      "sha256": "e380ece845725c565ba49be76dbedab508a13c87f0509249b73060ce67bd842c",
+      "computed_git_blob": "a06884bfc1d1eda3a41f912331be72fd6a918e5a"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/playerdata/c844e54d-860f-4123-b782-3b02db119a87.dat",
+      "crc32": "b82187ff",
+      "compressed_bytes": 3224,
+      "is_directory": false,
+      "bytes": 3219,
+      "sha256": "445946e8b59187647db8c89125044503013c29f636e2838f42b4eeed9debf3ef",
+      "computed_git_blob": "a90589ae729495ad1289403db6149998ac1fe116"
+    },
+    {
+      "path": "collecting_intent/interrupted-native-files/region/r.1367.1367.mca",
+      "crc32": "26ec4b25",
+      "compressed_bytes": 25757,
+      "is_directory": false,
+      "bytes": 341779,
+      "sha256": "b08341527dbe8525efc1c94c75818c7cb5c3f61d48f1ab79abf4e66930428e3b",
+      "computed_git_blob": "eb6bb510bf36787b6ceb1ca86ea0232e9ae177b5"
+    },
+    {
+      "path": "collecting_intent/ops.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/result.nbt",
+      "crc32": "171aee6b",
+      "compressed_bytes": 62679,
+      "is_directory": false,
+      "bytes": 62659,
+      "sha256": "c1e964b39d14ffc2ca84d4a62996517a4fcade0c60c513c2d221f4ec72706eb0",
+      "computed_git_blob": "4e4ca2acd67959ea1cfa0c0cc396a94397167ad2"
+    },
+    {
+      "path": "collecting_intent/resume-console.log",
+      "crc32": "1ee0e1d8",
+      "compressed_bytes": 9766,
+      "is_directory": false,
+      "bytes": 65314,
+      "sha256": "2dedfbd18d2b3d8326a0594b34ab22bd57ceaf4b03523345bee4a1f436502bfa",
+      "computed_git_blob": "4c76258bcc02335ec40f4f65b822d9be5defcf94"
+    },
+    {
+      "path": "collecting_intent/resume-result.json",
+      "crc32": "2d117d2d",
+      "compressed_bytes": 1733,
+      "is_directory": false,
+      "bytes": 4638,
+      "sha256": "26197b699729336a7b025f2d39ac6ae68979ec1fb49acbafcfeb656a474997e9",
+      "computed_git_blob": "6599560d3d2ffd116570424b6f819376efe78e02"
+    },
+    {
+      "path": "collecting_intent/startup-level.nbt",
+      "crc32": "a65d0363",
+      "compressed_bytes": 6191,
+      "is_directory": false,
+      "bytes": 6186,
+      "sha256": "8f1a72add226785bfc49066fe6c80d6a303b43600ac1228f467b3c5f91d0e27e",
+      "computed_git_blob": "75754fa879350c4e556a60c149b60dd74d0b9a4c"
+    },
+    {
+      "path": "collecting_intent/usercache.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/whitelist.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "collecting_intent/workshop-restart-run.marker",
+      "crc32": "1eb04776",
+      "compressed_bytes": 40,
+      "is_directory": false,
+      "bytes": 38,
+      "sha256": "918a0da0c07f392c03a4dd9e3802c517cb1c65decf467b1efa9d697435f591db",
+      "computed_git_blob": "39d6f149d28a1c5f00cebace6d6719ecb3564d6b"
+    },
+    {
+      "path": "fuel_witness/banned-ips.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "fuel_witness/banned-players.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "fuel_witness/fault-console.log",
+      "crc32": "8b35d016",
+      "compressed_bytes": 9855,
+      "is_directory": false,
+      "bytes": 60847,
+      "sha256": "7c350b8e29444243ac2b513d26079ac7bb897f132a8b24968198c5982e7835dc",
+      "computed_git_blob": "47b088827e8fbabd9bae5e2ac25b180a258d7994"
+    },
+    {
+      "path": "fuel_witness/fault-result.json",
+      "crc32": "e1f5b356",
+      "compressed_bytes": 1356,
+      "is_directory": false,
+      "bytes": 3530,
+      "sha256": "3ec8afc80d42701b6b34b4e18f61dc61ca01964c9ff906b32adbb2edb6d1a2b2",
+      "computed_git_blob": "af9c0f8595cb8256f53dca204595d62abcce8ed8"
+    },
+    {
+      "path": "fuel_witness/fault.nbt",
+      "crc32": "39114028",
+      "compressed_bytes": 62853,
+      "is_directory": false,
+      "bytes": 62833,
+      "sha256": "94079d7c31f2c201d422b307acf56a4b8c95b72177bcb54bd50387fb041e9329",
+      "computed_git_blob": "dabd4264a883e251202528ba43c2544ba6e81446"
+    },
+    {
+      "path": "fuel_witness/fixture.nbt",
+      "crc32": "9f38d5f2",
+      "compressed_bytes": 1492,
+      "is_directory": false,
+      "bytes": 1487,
+      "sha256": "c37c253eb64c0822a16306eff9fc0758f9e6b38013184891eaaa929b4731129d",
+      "computed_git_blob": "3d5c9feb70adcaa112294a7d2067dcdb8f14811a"
+    },
+    {
+      "path": "fuel_witness/gametest-results.xml",
+      "crc32": "0eb75abd",
+      "compressed_bytes": 175,
+      "is_directory": false,
+      "bytes": 257,
+      "sha256": "c017a4476253f7152f717dd07b1501c28eecb5e160522a6700da18a92a770dab",
+      "computed_git_blob": "a7e5c92aafdd2d48ffffc2d35e78491d8ef29376"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/data/huntersgates_countries.dat",
+      "crc32": "ce3d1719",
+      "compressed_bytes": 726,
+      "is_directory": false,
+      "bytes": 721,
+      "sha256": "d7695650fdfb78038283cb5cf29781c0b93713dd7b24e4b0ade4823455827c3d",
+      "computed_git_blob": "1a4b5880cda8c33ad083f6c5be59ecb0d437ae70"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "crc32": "5d899af0",
+      "compressed_bytes": 392,
+      "is_directory": false,
+      "bytes": 387,
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "computed_git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/data/hunter_society.dat",
+      "crc32": "b5df4cd1",
+      "compressed_bytes": 786251,
+      "is_directory": false,
+      "bytes": 789043,
+      "sha256": "6ba98f68a5edd3908606252d3a7d2bef46a59f4f7e2921462f34f4617841b165",
+      "computed_git_blob": "b91d5ec1a53fd36d55576d41ccfca09c6578b0bc"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/entities/r.1367.1367.mca",
+      "crc32": "32793cea",
+      "compressed_bytes": 1466,
+      "is_directory": false,
+      "bytes": 9555,
+      "sha256": "bd9c224981a5d16edd860e458c0ae06c8b53bff0352ceba2c3ea4bf1b45113d6",
+      "computed_git_blob": "d56ab2da8aa3c7e496a0f7aee81c334fef478c40"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/level.dat",
+      "crc32": "36eb2b98",
+      "compressed_bytes": 6192,
+      "is_directory": false,
+      "bytes": 6187,
+      "sha256": "c32ae7f82c3a4e2e7659f8a7fcaee9a0ca46be79036a41744087ee5f83477fdc",
+      "computed_git_blob": "90e7c41c10313c300a78b013b45f8b1af75efedf"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/playerdata/7582a280-8ee0-4f0b-aedf-e1aae759a8a6.dat",
+      "crc32": "3eaa0856",
+      "compressed_bytes": 3225,
+      "is_directory": false,
+      "bytes": 3220,
+      "sha256": "452baeb9d8053fa68f81685594eeff32688246a313ec59b282ef028ad2751666",
+      "computed_git_blob": "d165a6e34c05f469bce74df4d9cfa9caadbd77bf"
+    },
+    {
+      "path": "fuel_witness/interrupted-native-files/region/r.1367.1367.mca",
+      "crc32": "7d572bbb",
+      "compressed_bytes": 24244,
+      "is_directory": false,
+      "bytes": 341778,
+      "sha256": "644204bf26220232fdca0f3f73cce900b2e36383e4228a5e36d4dd0fc0c7bfe2",
+      "computed_git_blob": "9f05f9896c78c229f629bb9f6471e3aea69deb98"
+    },
+    {
+      "path": "fuel_witness/ops.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "fuel_witness/result.nbt",
+      "crc32": "580a05b0",
+      "compressed_bytes": 62724,
+      "is_directory": false,
+      "bytes": 62704,
+      "sha256": "598bbed5c2c779718e574c7f7c09b4cbd86efc1d65de89218c039aa08a93cb25",
+      "computed_git_blob": "80341fe6fd6620f8bb984f6d912f672934453d14"
+    },
+    {
+      "path": "fuel_witness/resume-console.log",
+      "crc32": "38d5305c",
+      "compressed_bytes": 9795,
+      "is_directory": false,
+      "bytes": 65026,
+      "sha256": "bff81238ffeda71609d5bedac2eb1c706f30baab02ddacaecc4909230db8b961",
+      "computed_git_blob": "9ab02ee0783b953f642a4f720a93335302a2e556"
+    },
+    {
+      "path": "fuel_witness/resume-result.json",
+      "crc32": "7de2d2e0",
+      "compressed_bytes": 1837,
+      "is_directory": false,
+      "bytes": 6001,
+      "sha256": "525a667e002c183f14a8f06b67ccd0ccc4447a24c2928ad3fb923dc3e6836e46",
+      "computed_git_blob": "91f78926cd7294c6b6640eb4e13b72f8348802c7"
+    },
+    {
+      "path": "fuel_witness/startup-level.nbt",
+      "crc32": "4dc8c6f1",
+      "compressed_bytes": 6191,
+      "is_directory": false,
+      "bytes": 6186,
+      "sha256": "628c198d05c09d9e00d2418bfeecb5c529e8046e45f60ee3ca58533cb57b8b8c",
+      "computed_git_blob": "1e14439c099cd484942fcdfc4665435bb64795da"
+    },
+    {
+      "path": "fuel_witness/usercache.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "fuel_witness/workshop-restart-run.marker",
+      "crc32": "f4adcf51",
+      "compressed_bytes": 40,
+      "is_directory": false,
+      "bytes": 38,
+      "sha256": "cedcf4cf3b532c4a1b609094290fce1d1adef3367be88c7d26ec40e0ce50f3e3",
+      "computed_git_blob": "524643d1c12657821ea2afb0f22830bede40c0b9"
+    },
+    {
+      "path": "fuel_witness/whitelist.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/banned-ips.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/banned-players.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/fault-console.log",
+      "crc32": "aa857154",
+      "compressed_bytes": 9864,
+      "is_directory": false,
+      "bytes": 61261,
+      "sha256": "816fef15565dd89c2f8976be388b98c46c1c350d7a48dc85b93839a2b2ef1c54",
+      "computed_git_blob": "15507e0d61ddf659bf85129e61b13831a4db7c22"
+    },
+    {
+      "path": "furnishing_intent/fault-result.json",
+      "crc32": "1ace1b3e",
+      "compressed_bytes": 1306,
+      "is_directory": false,
+      "bytes": 3012,
+      "sha256": "a9c2532fca6392c6e5c0ff2105405e039a79869b1a491ce6da6a742a27ebb489",
+      "computed_git_blob": "071497c6a750d1265a601366b3ce6adc710834cd"
+    },
+    {
+      "path": "furnishing_intent/fault.nbt",
+      "crc32": "0ff8151a",
+      "compressed_bytes": 62420,
+      "is_directory": false,
+      "bytes": 62400,
+      "sha256": "752973373e8d2c5c9235243eaf7b2adc667cc3b45d52dfd863f213ade331e365",
+      "computed_git_blob": "70684887f2b046d29743c77109a7e5a13b0f6027"
+    },
+    {
+      "path": "furnishing_intent/fixture.nbt",
+      "crc32": "0df2e5d8",
+      "compressed_bytes": 1494,
+      "is_directory": false,
+      "bytes": 1489,
+      "sha256": "dd81e195f7adb39f9aca83d77913e273810f8b486275640326069782b151ed07",
+      "computed_git_blob": "42366e6c665bf133d63efd497a29b664021d0ed2"
+    },
+    {
+      "path": "furnishing_intent/gametest-results.xml",
+      "crc32": "392c9e4d",
+      "compressed_bytes": 173,
+      "is_directory": false,
+      "bytes": 253,
+      "sha256": "8d3750e096ab4794ba232054ac2ca04e0abdc2accfcabf63d8ac571068add8c3",
+      "computed_git_blob": "b0a0bdbaf4e216ef9462225a9c11d1c63fd62267"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/data/huntersgates_countries.dat",
+      "crc32": "3e229953",
+      "compressed_bytes": 726,
+      "is_directory": false,
+      "bytes": 721,
+      "sha256": "de52f9d8265941383c548def547bf93ab8b050b09ad8a4e8f13690817a5a0129",
+      "computed_git_blob": "f0678c3208a58e537adba1d951ec7594d4ddef9e"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "crc32": "5d899af0",
+      "compressed_bytes": 392,
+      "is_directory": false,
+      "bytes": 387,
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "computed_git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/data/hunter_society.dat",
+      "crc32": "ee2ecebd",
+      "compressed_bytes": 704023,
+      "is_directory": false,
+      "bytes": 708921,
+      "sha256": "24eb8f035a36c436ea0b3acf4798fd19827d70082647b552f8ce97e3d25c1f50",
+      "computed_git_blob": "3665c19ae8ea6c627f447888ff6120631405cf4a"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/entities/r.1367.1367.mca",
+      "crc32": "05be5cde",
+      "compressed_bytes": 1470,
+      "is_directory": false,
+      "bytes": 9557,
+      "sha256": "ba5b7f4e8ca2b9ccca8c14d37c4e138020f809d9ef6d3fe93c4dacf4c5a357ac",
+      "computed_git_blob": "14038e97df9ee78f6275b97a2d07d5f4397b7782"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/level.dat",
+      "crc32": "cdb3f0ec",
+      "compressed_bytes": 6186,
+      "is_directory": false,
+      "bytes": 6181,
+      "sha256": "a68f03f92fac7779a9e9b192d1d43363cf9a57bbdddf9e571a45d9f72949dca4",
+      "computed_git_blob": "ea55ae913cd1742b8db4e6d9d6c15c1f1bfe70d0"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/playerdata/ce9e6c26-acb0-46f6-a110-3b1a6e7466ec.dat",
+      "crc32": "ac8d78f4",
+      "compressed_bytes": 3219,
+      "is_directory": false,
+      "bytes": 3214,
+      "sha256": "86a550719dd3e7998889d51e7c08b7159a3718d639a9f930c67aa9c5af3bea5a",
+      "computed_git_blob": "c890e218b621a119fe34e4fcf0edbfa49f3a3c9d"
+    },
+    {
+      "path": "furnishing_intent/interrupted-native-files/region/r.1367.1367.mca",
+      "crc32": "2fc18822",
+      "compressed_bytes": 21542,
+      "is_directory": false,
+      "bytes": 336465,
+      "sha256": "d5ff10896c15eced634ba057c6a945886705375868ad2c009d9abadf384e78fc",
+      "computed_git_blob": "ae8dc66517528a1519b86545962097e1173e1261"
+    },
+    {
+      "path": "furnishing_intent/ops.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/result.nbt",
+      "crc32": "3a743398",
+      "compressed_bytes": 62430,
+      "is_directory": false,
+      "bytes": 62410,
+      "sha256": "74c6c9a898ba4b33c2d6f1b43c43a6825ca89d71d65deef1a84fe4cd1ebc3a53",
+      "computed_git_blob": "7f28773eb43a699434eef15da6ce67f24606422a"
+    },
+    {
+      "path": "furnishing_intent/resume-console.log",
+      "crc32": "db8dd1f8",
+      "compressed_bytes": 9772,
+      "is_directory": false,
+      "bytes": 65031,
+      "sha256": "0ac6679d790da231009c1eb9a893e60faffa2008406265058dd1b8d3804d9cd4",
+      "computed_git_blob": "5fbf2a80d263853129eb228d24c4289654ece1b3"
+    },
+    {
+      "path": "furnishing_intent/resume-result.json",
+      "crc32": "55e5ae44",
+      "compressed_bytes": 1571,
+      "is_directory": false,
+      "bytes": 3518,
+      "sha256": "26897d0953bac686086c27b9f8ccefd2db61df76d595365bce79735517fc9acf",
+      "computed_git_blob": "f0f417b76b2befe33d4c3738b52ce11cac34d715"
+    },
+    {
+      "path": "furnishing_intent/startup-level.nbt",
+      "crc32": "a649b15e",
+      "compressed_bytes": 6188,
+      "is_directory": false,
+      "bytes": 6183,
+      "sha256": "b1bfeb090ef57eab8c9fd9b24a3a20aeb33d43a15003d7362f89a96d430f27fc",
+      "computed_git_blob": "e09bf17f60f278b40057a3ce1bd5576745d27713"
+    },
+    {
+      "path": "furnishing_intent/usercache.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/whitelist.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "furnishing_intent/workshop-restart-run.marker",
+      "crc32": "432f3e96",
+      "compressed_bytes": 40,
+      "is_directory": false,
+      "bytes": 38,
+      "sha256": "aa4df504db12f708b23e6dbb1c7f66425392653cf131fec6d1ef5de8fbbcae98",
+      "computed_git_blob": "70f0d1d51f2a8b7010db14c6b594dff92660e35b"
+    },
+    {
+      "path": "host-result.json",
+      "crc32": "71aadc4e",
+      "compressed_bytes": 4266,
+      "is_directory": false,
+      "bytes": 15143,
+      "sha256": "a36676fd1d3c6539fe49d1889c885ad448370be25adcc5e3549bee934953d199",
+      "computed_git_blob": "3d0e804e5c27e2fc59077f204e8b1ea709cb078b"
+    },
+    {
+      "path": "launch-classpath-args.txt",
+      "crc32": "11290f65",
+      "compressed_bytes": 4956,
+      "is_directory": false,
+      "bytes": 20306,
+      "sha256": "cb667fcd72b6e024b896b2412b940fa79ce8ddaa60a681975842af06b752b129",
+      "computed_git_blob": "b8e07dc58064c0eb3b1ffd0ea6a72145fd87cbef"
+    },
+    {
+      "path": "launch-program-args.txt",
+      "crc32": "2ecdc74c",
+      "compressed_bytes": 190,
+      "is_directory": false,
+      "bytes": 296,
+      "sha256": "8d6bcfe87a6cef224108d78cfa181aa649d224c2b1031804ab175a7d9ec8ac0d",
+      "computed_git_blob": "0519b6438a7069ac842ddd8ba827f1114a79d23f"
+    },
+    {
+      "path": "launch-vm-args.txt",
+      "crc32": "b5abdc20",
+      "compressed_bytes": 759,
+      "is_directory": false,
+      "bytes": 2046,
+      "sha256": "fcf3a44e4ca4a5da5f4a99b466c7b416f83d2f8f8475863a82c48c9cff3a672b",
+      "computed_git_blob": "1fec3e07f2e5eff611803caa22dceba6409fe335"
+    },
+    {
+      "path": "prepared-source.json",
+      "crc32": "7daaf14d",
+      "compressed_bytes": 342906,
+      "is_directory": false,
+      "bytes": 1345301,
+      "sha256": "9ffb987cabacf372675f087cb52f21999ee91f4d09894bd41c381a67d80e464d",
+      "computed_git_blob": "6efa8609b4e6a7740b17faeeda2a76a79e9f9542"
+    },
+    {
+      "path": "qualification.json",
+      "crc32": "6d6148ed",
+      "compressed_bytes": 693,
+      "is_directory": false,
+      "bytes": 2407,
+      "sha256": "8175f58f6e560e76c948e4b17ffa7cca2623b9302939eb360d4f0cabedf8d6dd",
+      "computed_git_blob": "16562c02349d54d9e105f442547bada2cbee5215"
+    },
+    {
+      "path": "released_markers/banned-ips.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "released_markers/banned-players.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "released_markers/fault-console.log",
+      "crc32": "3ec16b45",
+      "compressed_bytes": 9917,
+      "is_directory": false,
+      "bytes": 61549,
+      "sha256": "cb129db208c8cc07315ecd3bd3f0b2dd5b2a9b3e635611e5c0e4ce48e7a036ef",
+      "computed_git_blob": "0762efda8809790dc367749e3b9159e2991f93cb"
+    },
+    {
+      "path": "released_markers/fault-result.json",
+      "crc32": "fe7f86a8",
+      "compressed_bytes": 1558,
+      "is_directory": false,
+      "bytes": 5822,
+      "sha256": "f5411a97c745bdf6d3421e2c0ef3b602f864b214d1896f98666ec76e1dfbd33b",
+      "computed_git_blob": "875c19b9d23304bdbfdcceea3a2c53f7539daa56"
+    },
+    {
+      "path": "released_markers/fault.nbt",
+      "crc32": "dfb59971",
+      "compressed_bytes": 62876,
+      "is_directory": false,
+      "bytes": 62856,
+      "sha256": "93ac09efe67416543c0ca29c7575154a6f56689882d723f7cb60ef74cb0dabcb",
+      "computed_git_blob": "719ce0f95d7629ff523f39a4cbae836f50cc92e7"
+    },
+    {
+      "path": "released_markers/gametest-results.xml",
+      "crc32": "8d1cfb04",
+      "compressed_bytes": 176,
+      "is_directory": false,
+      "bytes": 257,
+      "sha256": "77e6dcceda2384b7f5cd64f23aceddee150248e2716ecf7d90d90bf8608c6d03",
+      "computed_git_blob": "24e7c267ead91259f1687ba0466eb0a055fd0f04"
+    },
+    {
+      "path": "released_markers/fixture.nbt",
+      "crc32": "248328cc",
+      "compressed_bytes": 1499,
+      "is_directory": false,
+      "bytes": 1494,
+      "sha256": "9f19e5747462bcf9b6f816970d7a937c76523adac53c43b8023601ba3c1e5ccd",
+      "computed_git_blob": "6e3cf7876a54ba3752b537164a7a788086928484"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/data/huntersgates_countries.dat",
+      "crc32": "248626ad",
+      "compressed_bytes": 726,
+      "is_directory": false,
+      "bytes": 721,
+      "sha256": "4d6c0eb18992fe67316ed2f78732e1db70704f3da2bb1db29899efbed272fed9",
+      "computed_git_blob": "14188c391363b18d1c66d30b63cc219f0c090207"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "crc32": "5d899af0",
+      "compressed_bytes": 392,
+      "is_directory": false,
+      "bytes": 387,
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "computed_git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/data/hunter_society.dat",
+      "crc32": "4ea356ec",
+      "compressed_bytes": 858437,
+      "is_directory": false,
+      "bytes": 860817,
+      "sha256": "de756217e4bda54b22f1514dd69840a980e6b59b3c3e89c7679522d135dc1816",
+      "computed_git_blob": "3e9e493c18774cf10584576c8b3f0af0e326df86"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/entities/r.1367.1367.mca",
+      "crc32": "28ae68f2",
+      "compressed_bytes": 1461,
+      "is_directory": false,
+      "bytes": 9551,
+      "sha256": "e7fdecb07f90558d28bd8951ac4a5a48d4bb8d8e1c30be1b7cc2b0a36fbebfe4",
+      "computed_git_blob": "0cdc47c14b2f46a97e1ab9e4e90ea192d81b227f"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/level.dat",
+      "crc32": "bef77fad",
+      "compressed_bytes": 6188,
+      "is_directory": false,
+      "bytes": 6183,
+      "sha256": "d60343162b3a16039a6ba9a6658b6f7be46aa78468f702792c91e0daf0c1cc6a",
+      "computed_git_blob": "4140ddc2dbe91a3550998c9e137c835d8dd0cd7b"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/playerdata/af79bf97-49ff-405a-bc29-de02bcb24df0.dat",
+      "crc32": "ae44b683",
+      "compressed_bytes": 3223,
+      "is_directory": false,
+      "bytes": 3218,
+      "sha256": "cac02eee7bc20156ef6fb70cd3ae4ae8d7263d7dc23b1837ff8848689299008a",
+      "computed_git_blob": "ee767330dee810263219919fe7b840fe270529ac"
+    },
+    {
+      "path": "released_markers/interrupted-native-files/region/r.1367.1367.mca",
+      "crc32": "9e33d142",
+      "compressed_bytes": 23857,
+      "is_directory": false,
+      "bytes": 341835,
+      "sha256": "4ecf2d0a1d6421f8cb46a36f86c7bb6f5f9e1e2806073bc2cce3718b73ddd7f5",
+      "computed_git_blob": "4162146da4fc1e26f62982b62f11068e9a6e2e9a"
+    },
+    {
+      "path": "released_markers/ops.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "released_markers/result.nbt",
+      "crc32": "ee2a0fed",
+      "compressed_bytes": 62699,
+      "is_directory": false,
+      "bytes": 62679,
+      "sha256": "8ef2f2b6e1860feb26c7668ad2671c73e6865b44037c7b41f4b48e3966479720",
+      "computed_git_blob": "909dca553e061f19cdf741d4163157fb6be8ef7c"
+    },
+    {
+      "path": "released_markers/resume-console.log",
+      "crc32": "2a2c001e",
+      "compressed_bytes": 9739,
+      "is_directory": false,
+      "bytes": 64879,
+      "sha256": "04936a8b558029587d724a06ca21940b5160bfb998f27e89c4f4396ab2404296",
+      "computed_git_blob": "58230b298541dff3cfa4b14b6a9a2c95e08407ef"
+    },
+    {
+      "path": "released_markers/resume-result.json",
+      "crc32": "558f0e93",
+      "compressed_bytes": 1676,
+      "is_directory": false,
+      "bytes": 3993,
+      "sha256": "7b4f0dffa42d80979811fe3bc590ac1c7c186222c864853e3cf8ff31211d03c0",
+      "computed_git_blob": "ef6913873701adf79e513d119b840da54490e4ff"
+    },
+    {
+      "path": "released_markers/startup-level.nbt",
+      "crc32": "a37f67cd",
+      "compressed_bytes": 6188,
+      "is_directory": false,
+      "bytes": 6183,
+      "sha256": "160d015e0541d64ebbec5510762aadb4fbe41efec364c9aed14c79593ec6154e",
+      "computed_git_blob": "3a82a7338b807755b571e50bb6b4df75b624abfa"
+    },
+    {
+      "path": "released_markers/usercache.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "released_markers/whitelist.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "released_markers/workshop-restart-run.marker",
+      "crc32": "a8ef5d08",
+      "compressed_bytes": 40,
+      "is_directory": false,
+      "bytes": 38,
+      "sha256": "c1eead1c06fd42c27d6b937679fda0b51e099240e4b89feede32f129e7c50e00",
+      "computed_git_blob": "c752b1046796334ae61f856db9bfcca11b9a8c76"
+    },
+    {
+      "path": "staged_witness/banned-ips.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/banned-players.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/fault-console.log",
+      "crc32": "ea5e6d40",
+      "compressed_bytes": 9863,
+      "is_directory": false,
+      "bytes": 60849,
+      "sha256": "2b595ac9fd0bd6ef7c09cd47718c9a9eba9d75878f01d8e0768019eeb2de4f9e",
+      "computed_git_blob": "7656e701cbba92c23e25f5d15c645d1dd8be175a"
+    },
+    {
+      "path": "staged_witness/fault-result.json",
+      "crc32": "7df29c9c",
+      "compressed_bytes": 1486,
+      "is_directory": false,
+      "bytes": 4755,
+      "sha256": "a595c020f869580830ef3c2e87d1d8237c24365098b1c3e76e889dd8793667d9",
+      "computed_git_blob": "ae9ef5ee83074fd85e1d7661e1d72a3187b396bd"
+    },
+    {
+      "path": "staged_witness/fault.nbt",
+      "crc32": "5a105fda",
+      "compressed_bytes": 62966,
+      "is_directory": false,
+      "bytes": 62946,
+      "sha256": "700c0629eafda8b1d5e6cd5b2eb1cabd0378a4fe504cb636509cb31d833cbf34",
+      "computed_git_blob": "f26c4ecd89f37e47831cc6c284b033118112902b"
+    },
+    {
+      "path": "staged_witness/fixture.nbt",
+      "crc32": "851b2a77",
+      "compressed_bytes": 1493,
+      "is_directory": false,
+      "bytes": 1488,
+      "sha256": "3cff933da8fb0084970105b8f421d70d3a4640d1ecf3530ed534e5f180fbee38",
+      "computed_git_blob": "ad8514c56d345af214c82dd3a3e0b39f4bc40f85"
+    },
+    {
+      "path": "staged_witness/gametest-results.xml",
+      "crc32": "b511e39d",
+      "compressed_bytes": 176,
+      "is_directory": false,
+      "bytes": 257,
+      "sha256": "9e8a04bacd67e386dae7920ddddcb2a1d88ce4eaeacec9bba6e496b728919d6f",
+      "computed_git_blob": "693184d774b9c87319d9cb039187bfddf3971836"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/data/huntersgates_countries.dat",
+      "crc32": "a52fff82",
+      "compressed_bytes": 727,
+      "is_directory": false,
+      "bytes": 722,
+      "sha256": "6ba6541b8afc49eef4cecd204e9055ee521387e0bdcde52cc7ef510e39f524e6",
+      "computed_git_blob": "e0463ec84fe2d6f3fd9971cfcb4ebda2f513b51e"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/data/huntersgates_infrastructure.dat",
+      "crc32": "5d899af0",
+      "compressed_bytes": 392,
+      "is_directory": false,
+      "bytes": 387,
+      "sha256": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+      "computed_git_blob": "3ead1ccb6e47a223d57d9ef55b7cfeeadbec4264"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/data/hunter_society.dat",
+      "crc32": "c18660cd",
+      "compressed_bytes": 741775,
+      "is_directory": false,
+      "bytes": 744718,
+      "sha256": "329035a98483d15470d608aa55997395791a2f6381ac198233a0fbe1bf5f1146",
+      "computed_git_blob": "0ec7c98128efbe36949f74d6da2ae19f0f94bfd3"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/entities/r.1367.1367.mca",
+      "crc32": "fc147e67",
+      "compressed_bytes": 1452,
+      "is_directory": false,
+      "bytes": 9541,
+      "sha256": "c6fa9baeca08af59f482dad9014d7097f4d9e6a2aaa26cfc522492742c257fc8",
+      "computed_git_blob": "13889c70b8598a6cc1598a868a5c8995c191e000"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/level.dat",
+      "crc32": "fb29cd45",
+      "compressed_bytes": 6190,
+      "is_directory": false,
+      "bytes": 6185,
+      "sha256": "4e14ba1d0a44045d3e5271f84fa5ae4f9efe69f1f17cbf36f9de7c9711bedaf5",
+      "computed_git_blob": "a16bd7bb3524150b16b9d08a2ab4d6dd87c3cb4d"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/playerdata/0160cd4f-e2d1-4736-80be-fed79b381214.dat",
+      "crc32": "faa3f696",
+      "compressed_bytes": 3221,
+      "is_directory": false,
+      "bytes": 3216,
+      "sha256": "88217f9013ef31dd0752b67ab77ef853a1487a78eeee395c901216505eff857c",
+      "computed_git_blob": "74939e762e8ec73674d292d71938b7d132a3aeab"
+    },
+    {
+      "path": "staged_witness/interrupted-native-files/region/r.1367.1367.mca",
+      "crc32": "b4880e80",
+      "compressed_bytes": 24830,
+      "is_directory": false,
+      "bytes": 341777,
+      "sha256": "09e4d47d3f37a67cff705ef0a1d37ef084f1eac409e0e2c158af6b5715a27b90",
+      "computed_git_blob": "cb2eec9b6083f16172d623cfd97c6064d5243f0d"
+    },
+    {
+      "path": "staged_witness/ops.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/result.nbt",
+      "crc32": "790c1c81",
+      "compressed_bytes": 62601,
+      "is_directory": false,
+      "bytes": 62581,
+      "sha256": "1203584750ff8597ab9d7c579537a378c6fba963fb8bd6eb3168ba377a4edb03",
+      "computed_git_blob": "2b0685bf77d2e5268a4649bffe7727eb77b21e14"
+    },
+    {
+      "path": "staged_witness/resume-console.log",
+      "crc32": "02581325",
+      "compressed_bytes": 9818,
+      "is_directory": false,
+      "bytes": 65437,
+      "sha256": "07b629f4087592aac005854fe5611ca1363b2ac400d4b4610857b2f416aca0f7",
+      "computed_git_blob": "90c0edf03e6bffbd01f7f137313788276e94f98f"
+    },
+    {
+      "path": "staged_witness/resume-result.json",
+      "crc32": "8f2a356a",
+      "compressed_bytes": 1746,
+      "is_directory": false,
+      "bytes": 4846,
+      "sha256": "d782a80433e0c66393262ad28bf227277e52169c030fbc76d071ac5ca42ca215",
+      "computed_git_blob": "051c34fb860aa5db1f4711a0c09939e4c383c111"
+    },
+    {
+      "path": "staged_witness/startup-level.nbt",
+      "crc32": "ea22402d",
+      "compressed_bytes": 6189,
+      "is_directory": false,
+      "bytes": 6184,
+      "sha256": "d3a80271b627009696785af3428289bd9ede8748cc006a128e171fafd0915926",
+      "computed_git_blob": "eaada15dacf5663dd7f27ee4b9c5c241e86dca8a"
+    },
+    {
+      "path": "staged_witness/usercache.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/whitelist.json",
+      "crc32": "0d4cbb29",
+      "compressed_bytes": 4,
+      "is_directory": false,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "computed_git_blob": "0637a088a01e8ddab3bf3fa98dbe804cbde1a0dc"
+    },
+    {
+      "path": "staged_witness/workshop-restart-run.marker",
+      "crc32": "043fd859",
+      "compressed_bytes": 40,
+      "is_directory": false,
+      "bytes": 38,
+      "sha256": "3ac33bdfee9f43cbfdaf9554a5cdcc4d7cd06386642c95ef9339ac22f1ceb383",
+      "computed_git_blob": "df24bec53d9ade7ef6ca9f571a40805496d40576"
+    },
+    {
+      "path": "verified-provider.json",
+      "crc32": "2c6e8c90",
+      "compressed_bytes": 699,
+      "is_directory": false,
+      "bytes": 2484,
+      "sha256": "498851a65381c13c5521c173dfd95a823f4c39e508a5230daea6bccb610a0ced",
+      "computed_git_blob": "864a605c02f995c6be0ef1714e763d9ed880f1a9"
+    }
+  ],
+  "member_count": 139,
+  "expanded_bytes": 9759392,
+  "runtime_replay": false,
+  "scope": "Original artifact bytes and safe extraction only; source/native acceptance is reviewed separately."
+}

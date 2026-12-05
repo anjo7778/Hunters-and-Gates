@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "kind": "phase6_exact_9e_initial_platform_side_source_review",
+  "scope": "Bounded read-only source/geometry interpretation. No source edit, new native/world query, original log/ZIP request, runtime execution, ref change, placement retry, admission or completion claim.",
+  "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "source_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "original_report": {
+    "git_blob": "4c9239e6e81711e31002952c567da549c1bcbe37",
+    "bytes": 992870,
+    "sha256": "23fd42b03602ed03388da7c1d94df1a6157f3cb7787a3309056ad466d7b7e47c"
+  },
+  "original_log": {
+    "git_blob": "493f939b0b6258a527e96bce955233814e67e6d3",
+    "bytes": 4019468,
+    "sha256": "a1e6adc8d1a696eb4813df977a679053f6f6225bc78ba96c567e673ac35c17ad",
+    "scope": "Existing once-fetched decoded log, retained unchanged; this review selects already-held literal rows."
+  },
+  "preceding_actual_admission_review": {
+    "git_blob": "35e961ece2ae723ba4b32a12cf6720eda55eff6d",
+    "bytes": 45339,
+    "sha256": "5cef59e69e3df7aa677f59a32876ddc66e14642e4270f0e0fe98920065cae238"
+  },
+  "exact_sources": {
+    "journey": {
+      "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+      "bytes": 116878,
+      "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f"
+    },
+    "rail_plan": {
+      "git_blob": "32a7625dde4eca809c14ea098bf113f7fd743ca0",
+      "bytes": 16954,
+      "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb"
+    },
+    "rail_generation": {
+      "git_blob": "80e2b22bcf1501673e72970b621039d5e0bea844",
+      "bytes": 11057,
+      "sha256": "7973ab421c7f2ab054caafcf51fc5e2c92e32d48d7d5965d7adf5aa2cb818e1b"
+    },
+    "rail_server": {
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d",
+      "bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36"
+    },
+    "infrastructure_plan": {
+      "git_blob": "f8e2f9376e746a5c3be4b6faeb6973bdd44bf41f",
+      "bytes": 30960,
+      "sha256": "0ffdfdf74198396b90a49e41e1382ad873c433da4e41b67cce99805097241b40"
+    },
+    "facility_templates": {
+      "git_blob": "ca5e2063536ded40eb3262f612fc4a0d74870883",
+      "bytes": 21395,
+      "sha256": "743d5dbf9453496666fb7be991f0e9b51bef5d57958c8c629e2aaffaac280688"
+    },
+    "facility_kind": {
+      "git_blob": "8628f36690469aacca1c2cef28fdeb72ebd29eea",
+      "bytes": 2809,
+      "sha256": "f5d0ba57777907160ee7182a714177a3a7d5255bcc7d300f3cc686def8de8621"
+    },
+    "pathfinder": {
+      "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603",
+      "bytes": 7103,
+      "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7"
+    }
+  },
+  "literal_rows": [
+    {
+      "line": 5981,
+      "raw": "2026-12-04T14:44:46.3530008Z [14:44:46] [Server thread/INFO] [co.hu.te.cl.RenderedModernRoadJourneys/]: HG_MODERN_TERMINAL_APPROACH name=metro_transfer tickets facility=f/1/0/metro_station/0 terminal=BlockPos{x=290, y=72, z=-177} facing=south standing=BlockPos{x=292, y=72, z=-177} floor=Block{minecraft:smooth_stone}"
+    },
+    {
+      "line": 6000,
+      "raw": "2026-12-04T14:44:48.4464662Z [14:44:48] [Server thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native ticket transaction metro_transfer {\"player\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"origin\":\"f/1/0/metro_station/0\",\"destination\":\"f/1/0/metro_station/1\",\"mode\":\"METRO\",\"server_message\":\"Ticket reserved for 4 gold; boarding eligibility in 0 game seconds.\",\"client_gold\":908313,\"gold_before\":908317,\"gold_after\":908313,\"new_player_tickets\":[\"362c591a-8337-42cd-8adf-6626829cb832\"],\"other_actor_ticket_count\":0,\"other_actor_tickets\":[]}"
+    },
+    {
+      "line": 6008,
+      "raw": "2026-12-04T14:44:49.2465495Z [14:44:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the generated metro_transfer origin platform"
+    },
+    {
+      "line": 6012,
+      "raw": "2026-12-04T14:44:49.5470805Z [14:44:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"client_posture\":{\"crouch_key\":false,\"on_ground\":true,\"client_tick\":27521,\"crouching\":false,\"position\":[290.5,85.0,-190.5],\"jump_key\":false,\"shift_down\":false,\"forward_key\":false,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"sample\":1,\"client_visible_vehicles\":0,\"client_player\":[290.5,85.0,-190.5],\"client_vehicle_ids\":[],\"native_client\":{\"position\":[290,86,-191],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"component_vehicle_visibility\":[{\"in_server_existing_view\":false,\"kept_this_native_frame\":false,\"vehicle\":\"-1924347847233050927\",\"pending_native_update\":false},{\"in_server_existing_view\":false,\"kept_this_native_frame\":false,\"vehicle\":\"-3646008228679366943\",\"pending_native_update\":false}],\"update_radius\":80.0,\"registered\":true},\"client_tick\":27521,\"server_tick\":27518,\"fleet\":[{\"door_multiplier\":-1,\"current_platform\":\"5728465108796398088\",\"siding\":\"-5747539997839949232\",\"current_route\":\"0\",\"next_platform\":\"5728465108796398088\",\"head\":[-653.0,84.0,-191.5],\"next_route\":\"1752635760023450680\",\"on_route\":false,\"vehicle\":\"-1924347847233050927\"},{\"door_multiplier\":-1,\"current_platform\":\"5728465108796398088\",\"siding\":\"-3208092649240874183\",\"current_route\":\"1752635760023450680\",\"next_platform\":\"9092715844416118460\",\"head\":[-775.5,84.0,-420.44719599999985],\"next_route\":\"1752635760023450680\",\"on_route\":true,\"vehicle\":\"-3646008228679366943\"}],\"observation_reason\":\"periodic_wait_posture\",\"native_millis\":1796395302149,\"server_player\":{\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"no_physics\":false,\"no_gravity\":false,\"game_mode\":\"survival\",\"velocity\":[0.0,-0.0784000015258789,0.0],\"server_tick\":27518,\"flying\":false,\"shift_down\":false,\"position\":[290.5,85.0,-190.5],\"entity_invulnerable\":false,\"crouching\":false,\"on_ground\":true,\"pose\":\"STANDING\"}}"
+    },
+    {
+      "line": 6014,
+      "raw": "2026-12-04T14:44:49.5517377Z [14:44:49] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native passenger boarding diagnostic {\"journey\":\"metro_transfer\",\"sample\":1,\"client_tick\":27521,\"player\":[290.5,85.0,-190.5],\"origin_platform\":\"-4426940969739704766\",\"destination_platform\":\"9092715844416118460\",\"route\":\"-198766831421999288\",\"counts\":[0,0,0,0,0,0],\"counts_order\":[\"visible_vehicles\",\"at_origin\",\"matching_itinerary\",\"open_stopped_fleet\",\"native_door_boxes\",\"platform_valid_boxes\"],\"fleet\":[],\"doors\":[],\"selected\":\"none\",\"on_ground\":true,\"horizontal_collision\":false,\"below_player\":\"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\"actual_waiting_input\":{\"crouch_key\":false,\"on_ground\":true,\"client_tick\":27521,\"crouching\":false,\"position\":[290.5,85.0,-190.5],\"jump_key\":false,\"shift_down\":false,\"forward_key\":false,\"velocity\":[0.0,-0.0784000015258789,0.0]},\"last_server_tick\":27518,\"last_native_millis\":1796395302149,\"last_native_fleet\":[{\"door_multiplier\":-1,\"current_platform\":\"5728465108796398088\",\"siding\":\"-5747539997839949232\",\"current_route\":\"0\",\"next_platform\":\"5728465108796398088\",\"head\":[-653.0,84.0,-191.5],\"next_route\":\"1752635760023450680\",\"on_route\":false,\"vehicle\":\"-1924347847233050927\"},{\"door_multiplier\":-1,\"current_platform\":\"5728465108796398088\",\"siding\":\"-3208092649240874183\",\"current_route\":\"1752635760023450680\",\"next_platform\":\"9092715844416118460\",\"head\":[-775.5,84.0,-420.44719599999985],\"next_route\":\"1752635760023450680\",\"on_route\":true,\"vehicle\":\"-3646008228679366943\"}]}"
+    }
+  ],
+  "setup": {
+    "existing_once_only_placement": {
+      "source": "journey",
+      "lines": [
+        279,
+        285
+      ],
+      "facts": [
+        "The server action runs after the real ticket purchase/menu close and requires !inJourney.",
+        "Its target is Vec3.atBottomCenterOf(firstLeg.origin.boarding()); it checks the actual noCollision body AABB, teleports once, then sets inJourney=true.",
+        "There is no side-selection argument or native vehicle/door orientation read in this target calculation.",
+        "The original platform synchronization remains distanceToSqr(viewpoint)<4; later transfer-alighting checks still use the unchanged production boarding point."
+      ]
+    },
+    "fixed_boarding_rule": {
+      "source": "rail_plan",
+      "lines": [
+        22,
+        28
+      ],
+      "facts": [
+        "For TRAIN the integer midpoint of inside/entrance receives +3 in world X when the track runs Z, or +3 in world Z when it runs X; feet Y is insideY+1.",
+        "This rule does not examine native route direction, vehicle reversal, local doorway side, or the currently selected eligible native door."
+      ]
+    },
+    "actual_facility_binding": {
+      "facility": "f/1/0/metro_station/0",
+      "facing": "SOUTH",
+      "terminal": [
+        290,
+        72,
+        -177
+      ],
+      "derivation": "Original log5981 plus InfrastructurePlan.terminal line82 and entrance lines57–62; FacilityKind.METRO_STATION is32×32; RailInfrastructurePlan.HEIGHT=13 and create lines112–116.",
+      "derived_entrance": [
+        287,
+        72,
+        -177
+      ],
+      "derived_ground_y": 71,
+      "derived_rail_entrance": [
+        287,
+        84,
+        -177
+      ],
+      "derived_rail_inside": [
+        287,
+        84,
+        -205
+      ],
+      "derived_footprint": {
+        "minX": 272,
+        "maxX": 303,
+        "minZ": -208,
+        "maxZ": -177
+      },
+      "derived_default_feet": [
+        290.5,
+        85,
+        -190.5
+      ],
+      "limit": "These geometry values are source-derived from the recorded facility identity/facing/terminal. The report does not contain a complete block dump of this Metro footprint."
+    },
+    "first_post_placement_observation": {
+      "log_line": 6012,
+      "client_tick": 27521,
+      "position": [
+        290.5,
+        85,
+        -190.5
+      ],
+      "client_visible_vehicles": 0,
+      "client_vehicle_ids": [],
+      "passenger_decision_line": 6014,
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selected": "none",
+      "limit": "This recorded setup state does not establish the future visit's native door flank. A source forecast is not implemented by the current setup."
+    }
+  },
+  "actual_approach": {
+    "selected_context": {
+      "id": 3,
+      "player": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "session": 1,
+      "actual_client_object_identity": "469291970",
+      "first_actual_server_object_identity": "1472734502",
+      "ticket": "362c591a-8337-42cd-8adf-6626829cb832",
+      "journey": "metro_transfer",
+      "leg": 1,
+      "selected_vehicle": "-3646008228679366943",
+      "selected_car": 0,
+      "selected_model": "light_rail_3r_rht"
+    },
+    "selected_tick": 32423,
+    "selected_position": [
+      290.5,
+      85,
+      -190.5
+    ],
+    "actual_door_target": [
+      286.125,
+      85.05,
+      -193
+    ],
+    "actual_first_returned_plan": {
+      "from": [
+        290.5,
+        85,
+        -190.5
+      ],
+      "nodes_truncated": false,
+      "nodes": [
+        [
+          290.5,
+          85,
+          -190.5
+        ],
+        [
+          289.5,
+          85,
+          -190.5
+        ],
+        [
+          288.5,
+          84,
+          -190.5
+        ],
+        [
+          287.5,
+          84,
+          -190.5
+        ],
+        [
+          286.5,
+          84,
+          -190.5
+        ],
+        [
+          286.5,
+          84,
+          -191.5
+        ],
+        [
+          285.5,
+          85,
+          -191.5
+        ]
+      ],
+      "observation": 2,
+      "path_size": 7,
+      "door_target": [
+        286.125,
+        85.05,
+        -193
+      ]
+    },
+    "standing_forward_tick": 32478,
+    "standing_forward_position": [
+      285.5041505157624,
+      85,
+      -191.50745725698704
+    ],
+    "actual_start_collision_support": [
+      {
+        "actual_collision_box": [
+          290,
+          84,
+          -191,
+          291,
+          85,
+          -190
+        ],
+        "center": [
+          290.5,
+          85,
+          -190.5
+        ],
+        "block": [
+          290,
+          84,
+          -191
+        ]
+      }
+    ],
+    "actual_goal_collision_support": [
+      {
+        "actual_collision_box": [
+          285,
+          84,
+          -192,
+          286,
+          85,
+          -191
+        ],
+        "center": [
+          285.5,
+          85,
+          -191.5
+        ],
+        "block": [
+          285,
+          84,
+          -192
+        ]
+      }
+    ],
+    "scope": "Actual original returned path and retained collision supports; only these captured sites are asserted as measured."
+  },
+  "authored_geometry": {
+    "source": "rail_generation",
+    "lines": [
+      92,
+      120
+    ],
+    "facts": [
+      "Each flank gets platform blocks at railY for along1..27 and perpendicular side2..5. Side5 has an iron-bar boundary except where the later connector transaction clears it.",
+      "Each flank has its own ground-access stairs at side7..8 and connector platform at along12..14 / side3..8; no loop places a platform bridge across centerline sides-1,0,+1.",
+      "Generic rail construction puts the running deck top at railY (feet84 here), while the platform blocks have feet85. Crossbeams are below, not a same-height walkway.",
+      "ModernFacilityTemplates.station/forecourt does not add a rail-height bridge; the station's ordinary kiosk/canopy blocks are below this elevated platform."
+    ],
+    "station_surface_derivation": {
+      "kind": "Finite source-derived 4-neighbour platform-cell topology, not an actual native world/pathfinder replay",
+      "floor_y": 84,
+      "feet_y": 85,
+      "platform_cells": 234,
+      "body_clear_platform_cells": 186,
+      "components": [
+        {
+          "cells": 93,
+          "min_x": 279,
+          "max_x": 285,
+          "min_z": -204,
+          "max_z": -178
+        },
+        {
+          "cells": 93,
+          "min_x": 289,
+          "max_x": 295,
+          "min_z": -204,
+          "max_z": -178
+        }
+      ],
+      "original_start_component": 1,
+      "actual_goal_component": 0,
+      "same_height_connection_in_authored_station_platforms": false,
+      "caveat": "Does not claim that every external or unrelated world block was inspected. It establishes the absence of an authored same-height station-platform connection, consistent with the actual7-node path'sY84 crossing."
+    }
+  },
+  "initial_placement_option": {
+    "source_derived_opposite_flank_midpoint": [
+      284.5,
+      85,
+      -190.5
+    ],
+    "possible_same_flank_centres": [
+      [
+        284.5,
+        85,
+        -190.5
+      ],
+      [
+        285.5,
+        85,
+        -190.5
+      ],
+      [
+        285.5,
+        85,
+        -191.5
+      ]
+    ],
+    "qualification": "These lie on the negative platform written by the same source transaction and would avoid the recorded rail-bed crossing for this measured door pose; they are not a replayed actual placement or guaranteed future native boarding route.",
+    "blocked_binding": [
+      "Current one-time placement never selects the appropriate native door flank.",
+      "The actual native door enumeration is gated by matching origin/destination/route AND already-open/stopped fleet before car/reversal/door transforms (journey493–531).",
+      "A blind fixed negative sign would replace one orientation assumption with another. Production explicitly builds both sides because native reversing changes the original one-sided car's world door flank.",
+      "Choosing a future visit's correct flank before this placement would need an independently established route-specific native orientation/door binding or a new bounded preview phase. That is not supplied by this run's setup state and is outside the bounded existing-call option."
+    ],
+    "no_recommendation_to_change_production_boarding": true,
+    "no_safe_same_height_preopen_walk_from_current_flank_established": true
+  },
+  "recommendation": {
+    "decision": "Keep production Stop.boarding and current one-time placement unchanged in the immediate correction; the independently authored height-changing-path fresh-opening phase is the supported bounded candidate.",
+    "reason": "It uses the actually observed eligible native door and preserves the measured physical path. The alternative initial-side change is only conditional until its before-placement native orientation binding is established.",
+    "retained_constraints": [
+      "No new teleport or retry after inJourney",
+      "No no-door-height bypass",
+      "No geometry/world/route/authority/packet mutation",
+      "No preload",
+      "No clock/deadline extension",
+      "All original native acceptance remains required"
+    ],
+    "limitations": [
+      "A later native opening may consume the unchanged global/time budget; this receipt grants no completion guarantee.",
+      "This review neither reconstructs a future mutable native vehicle body nor proposes a blind global flank reversal."
+    ]
+  }
+}

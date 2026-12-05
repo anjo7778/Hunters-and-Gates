@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-postmerge-city-27bbf4d5",
+  "source": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "run_id": 47253572949,
+  "job_id": 144775144069,
+  "artifact_id": 15805081699,
+  "local_directory": "/dev/shm/phase6-client-20261204/city-27bb",
+  "file_count": 12,
+  "total_bytes": 609350,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/README.md",
+      "size_bytes": 1924,
+      "git_blob": "a90a74366e9d14d72811713cc3c97dc5d04b60d6",
+      "sha256": "e6b3a83707fac60ee5b62b9b4e4948a753c91db5ad45200d8cd702f83f4336d0"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/archive-manifest.json",
+      "size_bytes": 1977,
+      "git_blob": "e41fc65204316a92aba88dd3d3e0b67eb31d6691",
+      "sha256": "1b0bff7dafdc69337e595cd4a85c5f7704d81cfff78b2f4384b7ee4ab59c2c74"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/bundle-manifest.json",
+      "size_bytes": 2693,
+      "git_blob": "9b5e82da24f929e81d8174d8b78952826f9b1093",
+      "sha256": "84046a18cad64b54323e2b0de0a1ad4a9ea664c2d07130c0e2a3414298f90232"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/original.zip",
+      "size_bytes": 51408,
+      "git_blob": "5bd3ca70d4af6b0025b5d9b6ea60246b71d669d5",
+      "sha256": "277a0cca3dabb9876f77c43f5dd0d977d5fa9fd3afbb37867f7a4fb3166ab1f8"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/fuel-checkpoint-context.scrubbed.log",
+      "size_bytes": 3820,
+      "git_blob": "7bf0db8d1c6fa8810fce0a28695416daef013e8d",
+      "sha256": "afb214d15a7aa2a40ea253bcf903f3e5f97388947fa96a0dbf4917438ccb5fde"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/native-stdout-tail.scrubbed.log",
+      "size_bytes": 276344,
+      "git_blob": "03cc085fe4bb2e7f5916cf2534df36daa996a57a",
+      "sha256": "ca4ce6528cd4db88fd48a5acb84b98cc53bc8c75317630a3004fd14d0a17edc6"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/native.xml",
+      "size_bytes": 125515,
+      "git_blob": "8ddbcb8fdaeabc2f5354e37da57823b958114b1b",
+      "sha256": "8bca983c4fdb196d3d88fa30282447ac9591d289f00bb1507e02bb2cab75b029"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/retention.json",
+      "size_bytes": 2124,
+      "git_blob": "ee74265eb24d1d49a78fccbd43f2b6ca26927e8b",
+      "sha256": "c320529ca36c683c2289f42e24d8b22e5c021a5fd1dd13cfa97bbff0582f2175"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/terrain-calibration.json",
+      "size_bytes": 133143,
+      "git_blob": "c1507a62261d0f89fedd34a4b6ecb59a383c3b3a",
+      "sha256": "80528eca6762c5b721da2717003a9f2bc3ac905fbba4effa60bf4c9ca6f781e5"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/review.json",
+      "size_bytes": 2330,
+      "git_blob": "e70e0f4f28127dc61dac130b0df3c1a6c915e003",
+      "sha256": "0f0b3a3abdf043fb0c7a1bcc7d344464e5636787fdac1a48ef4243ba3d0dcb8e"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/source-binding.json",
+      "size_bytes": 1570,
+      "git_blob": "7df855426f5b9d8cb3d3c9667796b362c2fd0571",
+      "sha256": "975edde747aed2262f1ce2ad683a581cb824ee181c86996ec62fa84d130c3d41"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/verify-original-city.py",
+      "size_bytes": 6502,
+      "git_blob": "1602034539acb75b73c0ce11d01357f41b096fca",
+      "sha256": "6f006b4d477f77245f35a628a8b67c59fe82c1392148698f24c4e09c63006666"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a90a74366e9d14d72811713cc3c97dc5d04b60d6"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/archive-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e41fc65204316a92aba88dd3d3e0b67eb31d6691"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b5e82da24f929e81d8174d8b78952826f9b1093"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bd3ca70d4af6b0025b5d9b6ea60246b71d669d5"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/fuel-checkpoint-context.scrubbed.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bf0db8d1c6fa8810fce0a28695416daef013e8d"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/native-stdout-tail.scrubbed.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03cc085fe4bb2e7f5916cf2534df36daa996a57a"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ddbcb8fdaeabc2f5354e37da57823b958114b1b"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee74265eb24d1d49a78fccbd43f2b6ca26927e8b"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/originals/terrain-calibration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1507a62261d0f89fedd34a4b6ecb59a383c3b3a"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e70e0f4f28127dc61dac130b0df3c1a6c915e003"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7df855426f5b9d8cb3d3c9667796b362c2fd0571"
+    },
+    {
+      "path": "docs/evidence/phase6-postmerge-city-27bbf4d5/verify-original-city.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1602034539acb75b73c0ce11d01357f41b096fca"
+    }
+  ],
+  "verdict": "Original ZIP/member verification and independent native XML review PASS; INSERTED manual-advance branch observed; SETTLED skip branch unobserved; no rendered or whole-release acceptance."
+}

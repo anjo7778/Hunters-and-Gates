@@ -1,0 +1,34 @@
+[
+  {
+    "classname": "huntersgates:formation_arena",
+    "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+    "failed_source_xml_time_seconds": "7.549",
+    "prior_27bb_xml_time_seconds": "24.932",
+    "prior_27bb_matching_record_count": 1,
+    "prior_27bb_bad_nodes": 0
+  },
+  {
+    "classname": "huntersgates:empty",
+    "name": "actualfiredispatchrequirespresentfundedfirefighterandpreservesprivateproperty",
+    "failed_source_xml_time_seconds": "2.438",
+    "prior_27bb_xml_time_seconds": "0.788",
+    "prior_27bb_matching_record_count": 1,
+    "prior_27bb_bad_nodes": 0
+  },
+  {
+    "classname": "huntersgates:empty",
+    "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+    "failed_source_xml_time_seconds": "1.693",
+    "prior_27bb_xml_time_seconds": "0.671",
+    "prior_27bb_matching_record_count": 1,
+    "prior_27bb_bad_nodes": 0
+  },
+  {
+    "classname": "huntersgates:empty",
+    "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+    "failed_source_xml_time_seconds": "2.114",
+    "prior_27bb_xml_time_seconds": "0.589",
+    "prior_27bb_matching_record_count": 1,
+    "prior_27bb_bad_nodes": 0
+  }
+]

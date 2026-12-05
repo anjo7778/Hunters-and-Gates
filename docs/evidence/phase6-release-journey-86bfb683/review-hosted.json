@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "kind": "derived_hosted_rendered_journey_review",
+  "status": "HOSTED_RUNTIME_AND_STRICT_VERIFIER_PASS_ARCHIVE_REPLAY_PENDING",
+  "run_id": 47241328903,
+  "job_id": 144733224834,
+  "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "runtime": {
+    "original_pass_line": 8759,
+    "checks": 1376,
+    "screenshots": 58,
+    "logged_build_duration": "1h 8m 42s",
+    "limit": "Logged Gradle duration includes build/runtime work; no universal performance claim."
+  },
+  "original_strict_command": "python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24",
+  "strict_result_parsed_from_original_timestamped_stdout": {
+    "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "seed": 24,
+    "facilities": 8,
+    "identities": {
+      "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+      "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+      "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+      "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+      "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0"
+    },
+    "native_vehicles": 5,
+    "checks": 1376,
+    "runtime_cost": {
+      "server_ticks": 59898,
+      "transport_passes": 59801,
+      "returned_work_items": 175849,
+      "resource_samples": 2996,
+      "sampled_chunk_holders_max": 7214,
+      "sampled_visible_entities_max": 83,
+      "sampled_jvm_heap_used_max_bytes": 8243443768,
+      "sampled_jvm_heap_committed_max_bytes": 8589934592,
+      "server_tick_mean_nanos": 11731373.090303516,
+      "server_tick_max_nanos": 26421155954
+    },
+    "screenshots": 58,
+    "passenger_journeys": 7,
+    "native_legs": 6,
+    "owned_original_frames": 6,
+    "owned_private_aircraft": 3,
+    "piloted_private_flights": 2,
+    "road_navigation_verified": true
+  },
+  "air_log_observations": {
+    "complete_json_lines": 48,
+    "passenger_flight_lines": 33,
+    "private_charter_lines": 15,
+    "terminal_arrivals": [
+      {
+        "original_log_line": 6652,
+        "journey": "passenger_flight",
+        "server_tick": 45792,
+        "ticket": "c66ab38a-56ff-4ee6-9ab9-64fa7c125bd3",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "native_vehicle": "341282673590767736",
+        "native_vehicle_present": true,
+        "ticket_status": "ARRIVED",
+        "native_riding": false,
+        "fleet_size": 5,
+        "selected_native_state": {
+          "head": [
+            516.5,
+            72,
+            240.5
+          ],
+          "current_route": "-6821857069838878450",
+          "siding": "507915464322746291",
+          "current_platform": "3899858403169201164",
+          "speed_target": 0,
+          "stop_index": 1,
+          "reversed": false,
+          "vehicle": "341282673590767736",
+          "next_route": "0",
+          "next_platform": "-2616426739215802547",
+          "moving": false,
+          "manual": false,
+          "door_multiplier": 1,
+          "departure_index": 0,
+          "path_sections": 50,
+          "native_serialized_state": {
+            "nextStoppingIndexAto": 24,
+            "nextStoppingIndexManual": 24,
+            "speed": 0,
+            "railProgress": 9158.323008447553,
+            "elapsedDwellTime": 1500,
+            "sidingDepartureTime": 0
+          },
+          "on_route": true,
+          "stopping_point": 9158.323008447553
+        },
+        "destination_platform": "3899858403169201164",
+        "current_platform_matches_destination": true,
+        "finite_final_platform_witness_present": false,
+        "observed_branch": "ordinary_current_platform"
+      },
+      {
+        "original_log_line": 7112,
+        "journey": "private_charter",
+        "server_tick": 57450,
+        "ticket": "e89b1bd7-6385-454b-a8c8-8416e05dae2b",
+        "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "native_vehicle": "3760163981873291762",
+        "native_vehicle_present": true,
+        "ticket_status": "ARRIVED",
+        "native_riding": true,
+        "fleet_size": 5,
+        "selected_native_state": {
+          "head": [
+            -804.5,
+            72,
+            -79.5
+          ],
+          "current_route": "-6821857069838878450",
+          "siding": "5430899850443032173",
+          "current_platform": "-2616426739215802547",
+          "speed_target": 0,
+          "stop_index": 1,
+          "reversed": false,
+          "vehicle": "3760163981873291762",
+          "next_route": "-6821857069838878450",
+          "next_platform": "3899858403169201164",
+          "moving": false,
+          "manual": false,
+          "door_multiplier": 1,
+          "departure_index": 2,
+          "path_sections": 96,
+          "native_serialized_state": {
+            "nextStoppingIndexAto": 24,
+            "nextStoppingIndexManual": 24,
+            "speed": 0,
+            "railProgress": 9158.323008447554,
+            "elapsedDwellTime": 1050,
+            "sidingDepartureTime": 583333
+          },
+          "on_route": true,
+          "stopping_point": 9158.323008447554
+        },
+        "destination_platform": "-2616426739215802547",
+        "current_platform_matches_destination": true,
+        "finite_final_platform_witness_present": false,
+        "observed_branch": "ordinary_current_platform"
+      }
+    ],
+    "ordinary_terminal_paths": 2,
+    "finite_final_stop_terminal_paths": 0,
+    "scope": "Observed original runtime log rows; not an independent replay of the original artifact or a finite-final-stop coverage claim."
+  },
+  "independent_archive_review": {
+    "downloaded": false,
+    "sha256_computed": false,
+    "crc_checked": false,
+    "result_json_read": false,
+    "strict_verifier_replayed": false,
+    "pngs_viewed": false
+  },
+  "limitations": [
+    "Artifact identity is API and original hosted-upload metadata until actual ZIP bytes are independently checked.",
+    "The original strict job result is source-bound and successful; independent original report/save-reopen/ownership inspection remains pending.",
+    "No finite-final-stop branch was observed in either terminal AIR row.",
+    "No native vehicle removal callback is inferred from these logs.",
+    "This rendered component does not qualify the release graph, which contains separate failed required native jobs."
+  ]
+}

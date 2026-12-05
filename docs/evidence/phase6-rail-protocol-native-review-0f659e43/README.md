@@ -1,0 +1,13 @@
+# Independent original 0f rail interpretation
+
+This evidence is a read-only interpretation of the actual failed `0f659e43d14039fa69ce98bfdcc2752faecd570e` Metro journey and the pinned MTR binary. It contains derived selections and bytecode, not a replacement original artifact or a successful journey claim. CI retains the complete original archive, report and log.
+
+The original observer retained 74 sequential events and all 34 begin/return pairs across three contexts, with no dropped events or observer errors. Metro context 3 records the actual position update reaching `allowPacket`, its grouped refusal, the delivered client Exit, and the native stop return clearing vehicle and siding to zero. The later successful car -1 check is dismount permission. The independent selection preserves all 26 original context-3 rows, with their original nanosecond values.
+
+The measured timer-arm to send interval is 1.020543239 seconds; send to admission is 4.699951 milliseconds; refusal to client Exit is 31.719989 milliseconds. This retained sequence shows a real rejected packet and delivered exit. It does not show a lost packet or an unobserved direct `movePlayer` clear.
+
+The selected native class bytes are from the exact 110,673,298-byte MTR JAR with SHA256 `ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa`. Pure Python decoding reproduced every retained disassembly byte. For an automatic unblocked stop, the native source uses the threshold `max(dwell/2, dwell-3200-1000)` and opens the target while elapsed dwell is at least 1000 and below that threshold. With the existing 10,000-millisecond platform dwell, the nominal interval is [1000,5800), or 4.8 seconds. `startUp` closes the target before checking its door cooldown; `getDoorMultiplier` reads that target and returns +1 or -1.
+
+That interval is conditional native source behavior. Blocking and other native conditions can extend the target state. It is not a measured guard-time deadline, a universal door duration, or proof of the specific false grouped operand in this run. Passive nanoseconds, client/server ticks and native dwell time remain distinct observations.
+
+The original controller's complete returned path, waypoint/replan history and actual guard-time constituents were absent. Nearby closed-door fleet samples do not replace those missing facts. The follow-on observation-only source records original call returns and bounded held guide facts without changing native authority, movement, clocks, thresholds or the original failure. No Java/JVM/javap/Gradle/native execution or duplicate original retrieval was used for this review.

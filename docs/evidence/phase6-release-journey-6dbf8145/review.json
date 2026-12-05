@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "kind": "derived_failed_rendered_journey_review",
+  "status": "FAILED_RUNTIME_AND_FAILED_ORIGINAL_STRICT_VERIFIER",
+  "run_id": 47242255457,
+  "job_id": 144786832317,
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "first_failure": {
+    "original_line": 4500,
+    "step": "walk through the actual native open doors for international_train leg1",
+    "message": "Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+    "stack": "observeRailBoarding694 -> walkIntoVehicle444",
+    "timestamp": "2026-12-04T04:16:12.1907024Z"
+  },
+  "command_vs_runtime": {
+    "gradle_step": "SUCCESS; BUILD SUCCESSFUL in31m3s is command completion only",
+    "actual_runtime_marker": "HUNTERS_GATES_MODERN_SMOKE_FAILED",
+    "original_strict_step": "FAILURE",
+    "original_strict_message": "ValueError: The modern-world run did not finish successfully.",
+    "original_strict_message_line": 4696
+  },
+  "selected_vehicle": "531152914572614321",
+  "native_route": "1752635760023450680",
+  "selected_middle_door": [
+    -776.875,
+    85.05,
+    -433
+  ],
+  "native_model": "light_rail_3r_rht",
+  "sequence": [
+    {
+      "line": 4493,
+      "client_tick": 26139,
+      "selected": "none",
+      "doors": -1,
+      "position": [
+        -769.7635918749589,
+        85,
+        -432.5131100227992
+      ],
+      "crouched": true,
+      "forward": false,
+      "center_floor": "minecraft:air"
+    },
+    {
+      "line": 4495,
+      "client_tick": 26180,
+      "selected": "531152914572614321",
+      "doors": 1,
+      "moving": false,
+      "position": [
+        -770.1374999880791,
+        85,
+        -432.780824213475
+      ],
+      "crouched": false,
+      "forward": true,
+      "center_floor": "mtr:platform"
+    },
+    {
+      "line": 4497,
+      "client_tick": 26220,
+      "selected": "531152914572614321",
+      "doors": 1,
+      "moving": false,
+      "position": [
+        -774.4096400551165,
+        85,
+        -432.914173331473
+      ],
+      "crouched": false,
+      "forward": true,
+      "center_floor": "minecraft:air"
+    },
+    {
+      "line": 4499,
+      "trigger_client_tick": 26224,
+      "trigger_position": [
+        -775.1746040327863,
+        84.23152379758702,
+        -432.9249570836964
+      ],
+      "trigger_on_ground": false,
+      "trigger_forward": false,
+      "trigger_crouch_key": true,
+      "server_tick": 26225,
+      "server_position": [
+        -775.2817839567218,
+        84,
+        -432.9249570836964
+      ],
+      "server_on_ground": true,
+      "server_native_doors": -1,
+      "nearby_original_living_bodies": []
+    }
+  ],
+  "server_native_door_samples": [
+    {
+      "server_tick": 26139,
+      "native_millis": 1796357493027,
+      "door_multiplier": -1
+    },
+    {
+      "server_tick": 26180,
+      "native_millis": 1796357495077,
+      "door_multiplier": 1
+    },
+    {
+      "server_tick": 26225,
+      "native_millis": 1796357497327,
+      "door_multiplier": -1
+    }
+  ],
+  "observation_limits": [
+    "First eligible door, uncrouch and first forward-input callbacks are not sampled exactly; they occur between the last client no-door sample26139 and first positive sample26180.",
+    "Positive native sample to negative native sample spans2250ms, but opening/closing event times and the initial remaining open interval are not recorded.",
+    "Actual runtime records real opposite-side selection, ordinary forward input, falling trigger and later feetY84. No exact collision/support/removal callback is observed.",
+    "Native first-party configured dwell10000ms is an authored duration, not measured remaining door-open time.",
+    "Nearby empty living-body query at the terminal does not exclude earlier contacts; initial drift did record nearby original targeters.",
+    "The unchanged no-door height guard is intentionally retained by reviewed candidate06a1; closure during an unfinished real crossing can still fail that guard.",
+    "Candidate06a1 addresses supported approach and identity/input ordering. These originals do not prove it can finish within this episode's open window, and do not authorize a timing/height waiver.",
+    "The separate release86 full journey pass and main86 failed journey remain separate episodes."
+  ],
+  "candidate_at_review": {
+    "source_blob": "06a1c43aa7100a55e47b015c2b4623e658e6b92c",
+    "patch_blob": "867c1268aadad170993a56011c3c4c92c78a1f7b",
+    "static_peer_review_blob": "0bcd4192bdf17e7129b6fc9cd5cbcfbd5c97f34e",
+    "state": "Unlaunched/unqualified at this review; no source delta requested from the timing uncertainty."
+  },
+  "artifact_scope": {
+    "id": 15809050213,
+    "api_size_bytes": 10919439,
+    "api_digest": "sha256:29d9191b14267388381a0ffdb559a7b898ddb96ce2df7978d1854490e7acbd87",
+    "independent_zip_hash_crc_member_inspection": false
+  },
+  "selection_provenance": {
+    "complete_original_log_blob": "de334b0ad73b4f1835012d8018e6cc8a2dcbd285",
+    "selected_lines": [
+      35,
+      107,
+      109,
+      113,
+      125,
+      3797,
+      3809,
+      4481,
+      4490,
+      4491,
+      4492,
+      4493,
+      4494,
+      4495,
+      4496,
+      4497,
+      4498,
+      4499,
+      4500,
+      4501,
+      4502,
+      4503,
+      4504,
+      4662,
+      4696
+    ],
+    "terminal_line": 4499,
+    "method": "Exact whole original log lines in ascending order joined with LF and final LF; line text unchanged."
+  }
+}

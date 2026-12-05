@@ -1,0 +1,104 @@
+[
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/original.zip",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "70f4baa5baba7614acd005e2ff905e5f0f5b1aa4"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/artifact-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d17f8afadd33333935b6b2891ded3b72322a2664"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/terminal-job-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "3d4bfa9bf6b87cbfd51d1a90932a380578c9c6df"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/original-log-tool-response.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "62b332c9db3c37123ca65d77d76cd25e84c17795"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/archive-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0ecf45ab86b94696795f4492d75fa0ac2deb60b6"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/canonical-native-modern-job.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0b71737b02179c92f2bdd22acaff997a67652e32"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/audit_originals.py",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "07ead1d8782bcd84602fdc5a8886b338b0ad643a"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/independent-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "d053e0090a8304afc7797dea4471f2c109a7d736"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/originals/full-coarse-survey-cost.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "55a462d092814fb23a6ed003158c8bbda3d4b3c6"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/originals/full-native.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "c1eec63badb2d21cd01685b21454557993e194df"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/originals/full-terrain-cost.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "95894d9048907c151298540a98acfdd0c2f53d59"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/originals/full-weapon-funds-observations.log",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "f6f2b3ea130574a876dd4824adaa194283f7daa2"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/originals/source.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1257f5d46950ad71cedd1fcbee9eb9315cac5f5e"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/originals/weapon-funds-retention.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5e810773f8e287c10c3cfe00a603fe40c394e901"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/originals/without-society-coarse-survey-cost.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "e92a9968898ba5f4cd1b09b84298ae3125e5197e"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/originals/without-society-terrain-cost.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "af3833a4a4db78835ded4a8612bcc5eb1528852d"
+  },
+  {
+    "path": "docs/evidence/phase6-current-native-modern-60b78010/originals/without-society.xml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2aabbb5aca3573c8732cca476a7038f38604abc9"
+  }
+]

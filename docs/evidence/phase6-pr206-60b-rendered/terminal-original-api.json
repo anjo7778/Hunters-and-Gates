@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "scope": "Original terminal job and artifact objects selected from supported GitHub API responses; formatting is derived.",
+  "run_id": 47300429954,
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "checkout": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "jobs": [
+    {
+      "id": 144930309767,
+      "name": "client-smoke / rendered-client",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 47300429954,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare verified complete client pack",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Assemble source-only family PR contributions",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Require current family sources and provider indexes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Inspect exact pinned SLS artwork resolver",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Exercise rendered client and real native skill connection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Require current successful client evidence",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 11
+        },
+        {
+          "name": "Assemble indexed optional visual ZIP collection",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Upload indexed optional visual ZIP collection",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Upload verified optional SLR compatibility artwork",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14
+        },
+        {
+          "name": "Upload verified optional Forgeworks materials",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15
+        },
+        {
+          "name": "Upload verified optional combat skill artwork",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16
+        },
+        {
+          "name": "Upload verified optional Hunter Society materials",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17
+        },
+        {
+          "name": "Require current weighted body geometry and appearance evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18
+        },
+        {
+          "name": "Require current Phase 3.17 history gameplay and archive evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Upload bounded client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 41
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43
+        }
+      ]
+    },
+    {
+      "id": 144930309784,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47300429954,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install native display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare verified complete runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    },
+    {
+      "id": 144930310228,
+      "name": "city-smoke / rendered-cities",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47300429954,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Prepare verified optional city fixture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify optional city runtime and existing-world isolation",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Generate physical country cities and verify real save/rejoin",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Require current successful client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Retain native city regression XML",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Upload bounded client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15824891166,
+      "name": "huntersgates-rendered-cities-d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+      "size_in_bytes": 2446265,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15824891166",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15824891166/zip",
+      "expired": false,
+      "created_at": "2026-12-04T09:00:45Z",
+      "expires_at": "2026-12-11T09:00:44Z",
+      "updated_at": "2026-12-04T09:00:45Z",
+      "digest": "sha256:a2b60d03e9426a66407adc55373ed786eb994a6bdadac746447871130a811dd8",
+      "workflow_run": {
+        "id": 47300429954,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "integration/phase6-native-closeout-20261204",
+        "head_sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+      }
+    },
+    {
+      "id": 15824393516,
+      "name": "huntersgates-modern-coastal-ferry-d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+      "size_in_bytes": 3261244,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15824393516",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15824393516/zip",
+      "expired": false,
+      "created_at": "2026-12-04T09:01:27Z",
+      "expires_at": "2026-12-18T09:01:26Z",
+      "updated_at": "2026-12-04T09:01:27Z",
+      "digest": "sha256:500cb7589e0d7a916a5ee6bbada27a47bbbc7b711412eaee946a9f445a557d53",
+      "workflow_run": {
+        "id": 47300429954,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "integration/phase6-native-closeout-20261204",
+        "head_sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+      }
+    },
+    {
+      "id": 15823889111,
+      "name": "huntersgates-rendered-client-d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+      "size_in_bytes": 106683737,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15823889111",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15823889111/zip",
+      "expired": false,
+      "created_at": "2026-12-04T09:05:07Z",
+      "expires_at": "2026-12-11T09:05:03Z",
+      "updated_at": "2026-12-04T09:05:07Z",
+      "digest": "sha256:f3f26b046463f11947e057b53429710fa651eb1b36d3532919bca254b030f305",
+      "workflow_run": {
+        "id": 47300429954,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "integration/phase6-native-closeout-20261204",
+        "head_sha": "60b78010071ae6f75c6512a1f1bd585a65ec01c9"
+      }
+    }
+  ],
+  "producer_sources": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "944440972b00657c7397815847ce51a516b1f6c0",
+      "size": 22092
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedClientSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "164ce79c57eb9e94587b02b5ca4f3699e1a3c391",
+      "size": 447762
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+      "size": 114461
+    }
+  ]
+}

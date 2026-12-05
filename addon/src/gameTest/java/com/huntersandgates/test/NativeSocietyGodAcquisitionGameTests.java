@@ -11,6 +11,7 @@ import com.huntersandgates.equipment.GateDepositLedger;
 import com.huntersandgates.equipment.GateDepositPlan;
 import com.huntersandgates.equipment.NativeAegisDiscovery;
 import com.huntersandgates.equipment.NativeExpansionDepositContext;
+import com.huntersandgates.equipment.NativeGateDepositContext;
 import com.huntersandgates.equipment.RankedCrystalContent;
 import com.huntersandgates.equipment.UniqueAegisLedger;
 import com.mojang.logging.LogUtils;
@@ -66,6 +67,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.progress.LoggerChunkProgressListener;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -104,6 +106,7 @@ import net.solocraft.dungeon.DatapackDungeonGateHandler;
 import net.solocraft.dungeon.data.DungeonDataManager;
 import net.solocraft.dungeon.runtime.DungeonInstanceSavedData;
 import net.solocraft.dungeon.runtime.DungeonMobLevelAdapter;
+import net.solocraft.dungeon.runtime.DungeonRuntimeGenerator;
 import net.solocraft.entity.DatapackGateEntity;
 import net.solocraft.init.SololevelingModGameRules;
 
@@ -127,6 +130,23 @@ public final class NativeSocietyGodAcquisitionGameTests {
     private static final ResourceKey<Level> DESTINATION = ResourceKey.create(Registries.DIMENSION,
             ResourceLocation.parse("sololeveling:dungeon_dimension_s"));
     private static final Path EVIDENCE = Path.of("god-acquisition-evidence.json");
+
+    // Only the explicitly selected disposable fixture can arm this one-shot
+    // callback. The test-only mixin is absent from the no-Society profile.
+    private static Fixture generationRetention;
+
+    public static void retainOriginalGeneratedLair(DatapackGateEntity originalGate,
+            NativeExpansionDepositContext.Binding before, ServerLevel level, ResourceLocation dungeonId,
+            Collection<ServerPlayer> entrants, DungeonRuntimeGenerator.GenerationResult generation) {
+        var fixture = generationRetention;
+        if (fixture == null || fixture.gate != originalGate || generation == null
+                || !generation.success() || generation.instanceId() == null) return;
+        // Consume the registration before force() can run existing chunk work.
+        // A failure is rethrown by the fixture's original tick/close boundary.
+        generationRetention = null;
+        try { fixture.retainOriginalGeneratedLair(before, level, dungeonId, entrants, generation); }
+        catch (RuntimeException failure) { fixture.generationRetentionFailure = failure; }
+    }
 
     @GameTestGenerator
     public static Collection<TestFunction> actualGodAcquisition() {
@@ -191,6 +211,9 @@ public final class NativeSocietyGodAcquisitionGameTests {
         final List<Runnable> cleanup = new ArrayList<>();
         final List<ItemEntity> originalDrops = new ArrayList<>();
         final Set<LivingEntity> originalNativeBosses = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+        record NativeBossJoinObservation(boolean loadedFromDisk, boolean spawnExactFrame) {}
+        final Map<LivingEntity, NativeBossJoinObservation> nativeBossFirstJoins = new java.util.IdentityHashMap<>();
+        boolean nativeBossJoinObservationOverflow, nativeBossJoinObservationUnavailable;
         NativeSocietyGateRightsGameTests.Fixture civic;
         TestHunters hunter;
         Connection connection;
@@ -198,6 +221,10 @@ public final class NativeSocietyGodAcquisitionGameTests {
         DatapackGateEntity gate;
         DungeonInstanceSavedData.Instance instance;
         DungeonInstanceSavedData.PlacedRoom lair;
+        record RetainedGenerationLair(UUID instanceId, long seed, String roomId, String structureId,
+                int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {}
+        RetainedGenerationLair retainedGenerationLair;
+        RuntimeException generationRetentionFailure;
         DungeonInstanceSavedData.EncounterState encounter;
         DungeonInstanceSavedData.EncounterMarker marker;
         LivingEntity boss;
@@ -286,6 +313,88 @@ public final class NativeSocietyGodAcquisitionGameTests {
             startedTick = stageTick = home.getGameTime();
             beforeEntry();
             observe();
+            helper.assertTrue(generationRetention == null && server.isSameThread() && !closed,
+                    "Only this exact fresh acquisition fixture registers original-lair retention");
+            generationRetention = this;
+        }
+
+        void retainOriginalGeneratedLair(NativeExpansionDepositContext.Binding before, ServerLevel level,
+                ResourceLocation dungeonId, Collection<ServerPlayer> entrants,
+                DungeonRuntimeGenerator.GenerationResult generation) {
+            helper.assertTrue(!closed && server.isSameThread() && level == dungeon && level.getServer() == server
+                            && gate.level() == home && !gate.isRemoved() && dungeonId.equals(DUNGEON)
+                            && level.dimension().equals(DESTINATION) && before != null
+                            && before.gateId().equals(gate.getUUID()) && before.pilot().dungeon().equals(DUNGEON)
+                            && before.pilot().threat() == 9 && before.destination().equals(DESTINATION)
+                            && entrants != null && entrants.size() == 1 && entrants.iterator().next() == hunter.player
+                            && hunter.player.getServer() == server,
+                    "Original-lair retention belongs only to this exact native gate, server, dungeon and entrant");
+            var generated = DungeonInstanceSavedData.get(server).getInstance(generation.instanceId()).orElseThrow();
+            helper.assertTrue(retainedGenerationLair == null && NativeGateDepositContext.matchesGeneration(generated, generation)
+                            && generated.dungeonId().equals(DUNGEON) && generated.dimension().equals(DESTINATION)
+                            && generated.participants().equals(Set.of(hunter.player.getUUID())),
+                    "Original-lair retention uses this successful native generation record exactly once");
+            var definition = DungeonDataManager.snapshot().room(LAIR).orElseThrow();
+            var rooms = generated.rooms().stream().filter(room -> room.roomId().equals(LAIR.toString())
+                    && room.structureId().equals(definition.structure())).toList();
+            helper.assertTrue(rooms.size() == 1 && definition.role().name().equalsIgnoreCase("boss"),
+                    "Early retention selects the same single original authored God boss room");
+            var room = rooms.getFirst();
+            int minX = room.bounds().min().getX() >> 4, maxX = room.bounds().max().getX() >> 4;
+            int minZ = room.bounds().min().getZ() >> 4, maxZ = room.bounds().max().getZ() >> 4;
+            long count = ((long) maxX - minX + 1) * ((long) maxZ - minZ + 1);
+            helper.assertTrue(minX <= maxX && minZ <= maxZ && count > 0 && count <= 16,
+                    "Early retention stays inside the original sixteen-chunk authored-room bound");
+            // Same map, force method, prior-state ownership and eventual close.
+            // Do not assign the later stage2 instance/lair/encounter fields.
+            for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) force(x, z);
+            retainedGenerationLair = new RetainedGenerationLair(generation.instanceId(), generation.seed(),
+                    room.roomId().toString(), room.structureId().toString(), room.bounds().min().getX(), room.bounds().min().getY(),
+                    room.bounds().min().getZ(), room.bounds().max().getX(), room.bounds().max().getY(), room.bounds().max().getZ());
+            observeOriginalLairRetention(before, generation, generated, room, minX, maxX, minZ, maxZ);
+        }
+
+        void observeOriginalLairRetention(NativeExpansionDepositContext.Binding before,
+                DungeonRuntimeGenerator.GenerationResult generation, DungeonInstanceSavedData.Instance generated,
+                DungeonInstanceSavedData.PlacedRoom room, int minX, int maxX, int minZ, int maxZ) {
+            try {
+                var chunks = new ArrayList<Map<String, Object>>();
+                for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) {
+                    long key = ChunkPos.asLong(x, z);
+                    chunks.add(Map.of("x", x, "z", z, "prior_forced", tickets.get(key)));
+                }
+                var originals = new ArrayList<Map<String, Object>>();
+                for (var original : originalNativeBosses) {
+                    if (originals.size() == 8) break;
+                    var removal = original.getRemovalReason();
+                    originals.add(Map.of("uuid", original.getStringUUID(), "tick_count", original.tickCount,
+                            "removed", original.isRemoved(), "removal_reason", removal == null ? "none" : removal.name(),
+                            "same_dungeon_object", original.level() == dungeon));
+                }
+                var row = new LinkedHashMap<String, Object>();
+                row.put("schema", 1); row.put("event", "original_successful_generation_callback_tail");
+                row.put("scope", "Same authored lair pinned through original force(); held references only; no boss lookup or substitute acceptance");
+                row.put("fresh_world_run", runId.toString()); row.put("fixture_property", runProperty());
+                row.put("gate_uuid", gate.getStringUUID()); row.put("binding_gate_uuid", before.gateId().toString());
+                row.put("entrant_uuid", hunter.player.getStringUUID()); row.put("instance_uuid", generated.id().toString());
+                row.put("generation_instance_uuid", generation.instanceId().toString());
+                row.put("dimension", dungeon.dimension().location().toString()); row.put("dungeon", generated.dungeonId().toString());
+                row.put("held_context", Map.of("same_gate", true, "same_server", true, "same_dungeon", true,
+                        "same_entrant", true, "matching_generation_record", true));
+                row.put("fixture_stage", stage); row.put("cached_started_tick", startedTick); row.put("cached_stage_tick", stageTick);
+                row.put("original_lair_min", List.of(room.bounds().min().getX(), room.bounds().min().getY(), room.bounds().min().getZ()));
+                row.put("original_lair_max", List.of(room.bounds().max().getX(), room.bounds().max().getY(), room.bounds().max().getZ()));
+                row.put("selected_chunks", chunks); row.put("all_fixture_ticket_count", tickets.size());
+                row.put("original_spawn_observer_count", originalNativeBosses.size()); row.put("held_original_spawns", originals);
+                row.put("held_original_spawns_omitted", Math.max(0, originalNativeBosses.size() - originals.size()));
+                String json = new GsonBuilder().setPrettyPrinting().create().toJson(row);
+                if (json.length() > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {
+                    LogUtils.getLogger().warn("HG_GOD_ORIGINAL_LAIR_RETENTION_UNAVAILABLE payload_bound"); return;
+                }
+                LogUtils.getLogger().info("HG_GOD_ORIGINAL_LAIR_RETAINED {}", json);
+            } catch (RuntimeException unavailable) {
+                LogUtils.getLogger().warn("HG_GOD_ORIGINAL_LAIR_RETENTION_UNAVAILABLE observation_failed");
+            }
         }
 
         String runProperty(){return PROPERTY;}
@@ -312,6 +421,17 @@ public final class NativeSocietyGodAcquisitionGameTests {
                     helper.assertTrue(originalNativeBosses.size() < 8, "The passive original-boss observer is finite");
                     originalNativeBosses.add(body);
                 }
+                // Observe only this existing event's scalar provenance. Native
+                // UUID admission happens after the event; this is not a grant.
+                try {
+                    if (!nativeBossFirstJoins.containsKey(body)) {
+                        if (nativeBossFirstJoins.size() < 8)
+                            nativeBossFirstJoins.put(body, new NativeBossJoinObservation(event.loadedFromDisk(), originalSpawn));
+                        else nativeBossJoinObservationOverflow = true;
+                    }
+                } catch (RuntimeException unavailable) {
+                    nativeBossJoinObservationUnavailable = true;
+                }
             };
             attackListener = event -> {
                 if (event.getEntity() == hunter.player && event.getTarget() == boss) {
@@ -319,11 +439,13 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 }
             };
             incomingListener = event -> {
+                NativeCoreDamageObservation.incoming(event);
                 if (event.getEntity() == boss && event.getSource().getEntity() == damageActor()) {
                     incomingEvents++; if (event.isCanceled()) canceledIncoming++;
                 }
             };
             damageListener = event -> {
+                NativeCoreDamageObservation.damagePost(event);
                 if (event.getEntity() != boss || event.getSource().getEntity() != damageActor()
                         || event.getSource().getDirectEntity() != damageActor() || !event.getSource().is(attackType())
                         || event.getNewDamage() <= 0) return;
@@ -355,10 +477,15 @@ public final class NativeSocietyGodAcquisitionGameTests {
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDropsEvent.class, dropsListener);
         }
 
+        void observeFailedEntrantGuard() {}
+
         boolean tick() throws Exception {
-            helper.assertTrue(hunter.player.isAlive() && !hunter.player.isRemoved()
+            boolean originalEntrantAccepted = hunter.player.isAlive() && !hunter.player.isRemoved()
                             && server.getPlayerList().getPlayer(hunter.player.getUUID()) == hunter.player
-                            && connection.isConnected(), "The exact registered survival entrant remains connected: " + status());
+                            && connection.isConnected();
+            String originalEntrantMessage = "The exact registered survival entrant remains connected: " + status();
+            if (!originalEntrantAccepted) observeFailedEntrantGuard();
+            helper.assertTrue(originalEntrantAccepted, originalEntrantMessage);
             long now = home.getGameTime();
             if (now % 100 == 0) LogUtils.getLogger().info("HG_GOD_ACQUISITION_PROGRESS {}", status());
             if (stage == 0) {
@@ -388,6 +515,7 @@ public final class NativeSocietyGodAcquisitionGameTests {
             }
             if (stage == 2) {
                 helper.assertTrue(now - stageTick < 1800, "Actual God generation/entry must finish: " + status());
+                if (generationRetentionFailure != null) throw generationRetentionFailure;
                 if (hunter.player.serverLevel() != dungeon || !DatapackDungeonGateHandler.isGenerated(gate)
                         || !hunter.player.getPersistentData().getBoolean("hs_active_gate_entered")) return false;
                 if(!entryAcknowledged){SanctuaryRecoveryControls.acknowledgeTravel(helper,hunter.player);entryAcknowledged=true;}
@@ -411,6 +539,14 @@ public final class NativeSocietyGodAcquisitionGameTests {
                 helper.assertTrue(rooms.size() == 1 && definition.role().name().equalsIgnoreCase("boss"),
                         "Native generation placed the original authored God boss room exactly once");
                 lair = rooms.getFirst();
+                helper.assertTrue(retainedGenerationLair != null
+                                && retainedGenerationLair.instanceId().equals(instance.id()) && retainedGenerationLair.seed() == instance.seed()
+                                && retainedGenerationLair.roomId().equals(lair.roomId().toString())
+                                && retainedGenerationLair.structureId().equals(lair.structureId().toString())
+                                && retainedGenerationLair.minX() == lair.bounds().min().getX() && retainedGenerationLair.minY() == lair.bounds().min().getY()
+                                && retainedGenerationLair.minZ() == lair.bounds().min().getZ() && retainedGenerationLair.maxX() == lair.bounds().max().getX()
+                                && retainedGenerationLair.maxY() == lair.bounds().max().getY() && retainedGenerationLair.maxZ() == lair.bounds().max().getZ(),
+                        "Later native room resolution matches the exact successful-generation identity and authored lair footprint");
                 var encounters = instance.encounters().stream().filter(value -> value.boss()
                         && value.markers().stream().anyMatch(valueMarker -> lair.bounds().contains(valueMarker.position()))).toList();
                 helper.assertTrue(encounters.size() == 1, "The original God lair owns exactly one native boss encounter");
@@ -439,13 +575,19 @@ public final class NativeSocietyGodAcquisitionGameTests {
                         "The original native God mob pool spawns That Which Made Them");
                 boss = (LivingEntity) body;
                 var tag = boss.getPersistentData();
-                helper.assertTrue(originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                boolean originalNativeSpawnAccepted = originalNativeBosses.contains(boss) && tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
                                 && tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG).equals(instance.id().toString())
                                 && tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG).equals(encounter.key())
                                 && tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())
                                 && lair.bounds().contains(boss.blockPosition()) && boss.isAlive()
-                                && boss.getHealth() == boss.getMaxHealth(),
-                        "The untouched native spawn carries its original instance/encounter/marker provenance and full health");
+                                && boss.getHealth() == boss.getMaxHealth();
+                try {
+                    if (!originalNativeSpawnAccepted) observeFailedNativeSpawnGuard(tag, now, stageTick);
+                } finally {
+                    // A diagnostic failure must never replace this original refusal.
+                    helper.assertTrue(originalNativeSpawnAccepted,
+                            "The untouched native spawn carries its original instance/encounter/marker provenance and full health");
+                }
                 initialBossHealth = boss.getHealth(); initialBossMaxHealth = boss.getMaxHealth();
                 helper.assertTrue(initialBossHealth > 20 && !UniqueAegisLedger.get(server).discovered()
                                 && ExceptionalCrystalLedger.get(server).available(instance.id())
@@ -462,6 +604,99 @@ public final class NativeSocietyGodAcquisitionGameTests {
             }
             if (stage == 5) return afterDrops(now);
             throw new IllegalStateException("Unexpected genuine acquisition stage " + stage);
+        }
+
+        void observeFailedNativeSpawnGuard(CompoundTag tag, long now, long originalStageTick) {
+            try {
+                // Failure-only post-predicate observations from the same held
+                // objects. No preassignment combat counter establishes health.
+                var body = boss;
+                var expectedInstance = instance.id().toString();
+                var expectedEncounter = encounter.key();
+                var expectedMarker = marker.id();
+                var bounds = lair.bounds();
+                var markerPosition = marker.position();
+                boolean originalObjectObserved = originalNativeBosses.contains(body);
+                boolean runtimeSpawn = tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG);
+                var observedInstance = tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG);
+                var observedEncounter = tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG);
+                var observedMarker = tag.getString(DungeonMobLevelAdapter.MARKER_TAG);
+                var position = body.position();
+                var block = body.blockPosition();
+                boolean alive = body.isAlive();
+                float health = body.getHealth(), maximum = body.getMaxHealth();
+                var removal = body.getRemovalReason();
+                var row = new LinkedHashMap<String, Object>();
+                row.put("schema", 1); row.put("status", "diagnostic_only_original_guard_failed");
+                row.put("scope", "Post-predicate scalar snapshot of existing original boss references; no world lookup");
+                row.put("frozen_original_guard_pass", false);
+                row.put("snapshot_conjuncts", Map.of(
+                        "observed_original_object", originalObjectObserved, "runtime_spawn_tag", runtimeSpawn,
+                        "instance_matches", observedInstance.equals(expectedInstance),
+                        "encounter_matches", observedEncounter.equals(expectedEncounter),
+                        "marker_matches", observedMarker.equals(expectedMarker),
+                        "inside_original_lair", bounds.contains(block), "alive", alive, "full_health", health == maximum));
+                row.put("cached_home_game_time", now); row.put("original_stage_tick", originalStageTick);
+                row.put("stage_elapsed_native_ticks", now - originalStageTick); row.put("fixture_stage", stage);
+                row.put("boss_uuid", body.getStringUUID()); row.put("boss_tick_count", body.tickCount);
+                row.put("boss_position", List.of(position.x, position.y, position.z));
+                row.put("boss_block_position", List.of(block.getX(), block.getY(), block.getZ()));
+                row.put("boss_health", Float.isFinite(health) ? (Object) health : Float.toString(health));
+                row.put("boss_max_health", Float.isFinite(maximum) ? (Object) maximum : Float.toString(maximum));
+                row.put("boss_removed", body.isRemoved());
+                row.put("boss_removal_reason", removal == null ? "none" : removal.name());
+                row.put("original_spawn_observer_count", originalNativeBosses.size());
+                row.put("first_join_observation_scope", "Passive event facts before UUID admission; not committed registration");
+                row.put("first_join_observation_limit", 8);
+                row.put("first_join_observation_overflow", nativeBossJoinObservationOverflow);
+                row.put("first_join_observation_unavailable", nativeBossJoinObservationUnavailable);
+                var selectedJoin = nativeBossFirstJoins.get(body);
+                row.put("selected_first_observed_join", selectedJoin == null ? Map.of() : selectedJoin);
+                var originals = new ArrayList<Map<String, Object>>();
+                for (var original : originalNativeBosses) {
+                    // This set already has an enforced eight-member bound.
+                    // Read only its held objects; do not resolve them in a level.
+                    var originalTag = original.getPersistentData();
+                    var originalPosition = original.position();
+                    var originalRemoval = original.getRemovalReason();
+                    float originalHealth = original.getHealth(), originalMaximum = original.getMaxHealth();
+                    var originalJoin = nativeBossFirstJoins.get(original);
+                    var member = new LinkedHashMap<String, Object>();
+                    member.put("uuid", original.getStringUUID());
+                    member.put("same_object_as_selected", original == body);
+                    member.put("same_uuid_as_selected", original.getUUID().equals(body.getUUID()));
+                    member.put("tick_count", original.tickCount); member.put("alive", original.isAlive());
+                    member.put("removed", original.isRemoved());
+                    member.put("removal_reason", originalRemoval == null ? "none" : originalRemoval.name());
+                    member.put("position", List.of(originalPosition.x, originalPosition.y, originalPosition.z));
+                    member.put("health", Float.isFinite(originalHealth) ? (Object) originalHealth : Float.toString(originalHealth));
+                    member.put("max_health", Float.isFinite(originalMaximum) ? (Object) originalMaximum : Float.toString(originalMaximum));
+                    member.put("runtime_spawn_tag", originalTag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG));
+                    member.put("provenance", Map.of(
+                            "instance", originalTag.getString(DungeonMobLevelAdapter.INSTANCE_TAG),
+                            "encounter", originalTag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG),
+                            "marker", originalTag.getString(DungeonMobLevelAdapter.MARKER_TAG)));
+                    member.put("first_observed_join", originalJoin == null ? Map.of() : originalJoin);
+                    originals.add(member);
+                }
+                row.put("held_original_spawn_members", originals);
+                row.put("expected_provenance", Map.of("instance", expectedInstance,
+                        "encounter", expectedEncounter, "marker", expectedMarker));
+                row.put("observed_provenance", Map.of("instance", observedInstance,
+                        "encounter", observedEncounter, "marker", observedMarker));
+                row.put("original_lair_min", List.of(bounds.min().getX(), bounds.min().getY(), bounds.min().getZ()));
+                row.put("original_lair_max", List.of(bounds.max().getX(), bounds.max().getY(), bounds.max().getZ()));
+                row.put("original_marker_position", List.of(markerPosition.getX(), markerPosition.getY(), markerPosition.getZ()));
+                String json = new GsonBuilder().setPrettyPrinting().create().toJson(row);
+                // Existing scrubbed collectors retain a 2 MiB tail and omit
+                // lines over 1024 characters; keep this one snapshot smaller.
+                if (json.length() > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {
+                    LogUtils.getLogger().warn("HG_GOD_NATIVE_SPAWN_GUARD_UNAVAILABLE payload_bound"); return;
+                }
+                LogUtils.getLogger().info("HG_GOD_NATIVE_SPAWN_GUARD {}", json);
+            } catch (RuntimeException unavailable) {
+                LogUtils.getLogger().warn("HG_GOD_NATIVE_SPAWN_GUARD_UNAVAILABLE observation_failed");
+            }
         }
 
         void fight(long now) throws Exception {
@@ -751,8 +986,10 @@ public final class NativeSocietyGodAcquisitionGameTests {
         }
 
         @Override public void close() {
+            if (generationRetention == this) generationRetention = null;
             if (closed) return;
             closed = true;
+            retainedGenerationLair = null; generationRetentionFailure = null;
             var failures = new ArrayList<Throwable>();
             if (damageListener != null) NeoForge.EVENT_BUS.unregister(damageListener);
             if (deathListener != null) NeoForge.EVENT_BUS.unregister(deathListener);

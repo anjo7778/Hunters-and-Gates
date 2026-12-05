@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "independent_readiness_failure_observation_review",
+  "status": "clear_static_only",
+  "reviewer": "phase6_ci_audit",
+  "base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "bytes": 16009,
+      "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "bytes": 122134,
+      "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "bytes": 22079,
+      "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948"
+    }
+  ],
+  "patch_sha256": "fbbed2a2a651dd23680fcc22065748a86695944f2c973a42be27c8c5d36cb01c",
+  "native_source_archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+  "independently_byte_matched_native_source_members": 16,
+  "findings": [
+    "Both original caller deltas freeze the existing false readiness result and original180/240 bound before invoking the observer. Literal original assertion messages and cleanup remain; finally preserves the original failure even if the diagnostic fails.",
+    "Both watched fixtures use helper.getLevel; the snapshot therefore reads the same world and exact watched chunk keys as the original guard.",
+    "Native areEntitiesLoaded, canPositionTick and inEntityTickingRange are map/scalar reads. Visible/updating holder reads use existing maps; existing futures are inspected with isDone/getNow only, with exceptional states reported. No chunk request, getChunkNow cache update, ticket mutation, wait, join or queue polling occurs.",
+    "The entity manager loadingInbox is iterated at most256 entries. Shared deserializer/IO metadata is explicitly not per-chunk completion; QueueStrictQueue is bounded via its existing queue iterator and FixedPriorityQueue.size is an atomic scalar get.",
+    "64watched chunks,4held actors,8tickets per chunk,256queue entries and128KiBoutput cap are explicit; truncation and non-atomic post-failure limits remain visible.",
+    "Generic helper has no Society import and remains in gameTest. All three failure-only source files are separate from production/runtime changes."
+  ],
+  "limits": [
+    "No Java compilation, Mixin application, native execution, new cause attribution or acceptance occurred.",
+    "Snapshot timing and any queue/future changes during its capture occur after the original bound failed.",
+    "Successful diagnostic runs would emit no failure snapshot and would not establish the old readiness failure cause."
+  ],
+  "actions": {
+    "source_edits": false,
+    "jvm_or_gradle": false,
+    "refs_or_index": false,
+    "original_log_retrieval": false
+  }
+}

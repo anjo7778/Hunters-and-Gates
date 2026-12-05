@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "scope": "Failed source-specific diagnostic originals; no acceptance or source/ref mutation",
+  "source": "aeef912c179447fe3463f0b4fd79538a823675fd",
+  "tree": "45da969344a77d592dc4aa7b24c1726e135a4b91",
+  "parent": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "run": 47288595100,
+  "job": 144891223135,
+  "artifact": 15820991037,
+  "artifact_bytes": 32069,
+  "artifact_sha256": "4d67cfaed22868028653e0254631e9c0856f5ed7c47b17fa461a2f04f577c6b5",
+  "original_zip_blob": "fedf8a0fdb02659b3afd021056363193b4185768",
+  "verdict": "1111 full-native records;1107 passed,4 failed,0 errors,0 skips; absence/isolation skipped",
+  "targeted_cases": "Original tournament and landmark cases passed. Failure-only snapshots absent; no old-cause or production-fix claim.",
+  "prefix": "docs/evidence/phase6-modern-observation-aeef912c",
+  "file_count": 14,
+  "total_payload_bytes": 274917,
+  "tree_elements_blob": "9cfbe783effa175c36c8eecbcd64a7f74d94d316",
+  "review_blob": "7b0c1df73090c8a91c6cc04bae832b6a31081c26",
+  "source_binding_blob": "e0a857ece6ae987cb5aaf119186bbb5025444f07",
+  "full_native_xml_blob": "5d1f6af5f360f19ca04e468b3ec0d2547cb6cd7b",
+  "single_log_request_blob": "02abb456b8507f309f96d5b882fbf93723269736",
+  "local_bundle": "/dev/shm/phase6-modern-work-observation-aeef912c/bundle",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 32069,
+      "sha256": "4d67cfaed22868028653e0254631e9c0856f5ed7c47b17fa461a2f04f577c6b5",
+      "sha": "fedf8a0fdb02659b3afd021056363193b4185768",
+      "actual_uploaded_blob": "fedf8a0fdb02659b3afd021056363193b4185768"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/terminal-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 19240,
+      "sha256": "31cb4d8c7cf277ff5c166f3bb6312b3a6abeae9aede6130337d064e53c772519",
+      "sha": "b4e85f4f56de9f3e53aa930f38bf4b1f1550123f",
+      "actual_uploaded_blob": "b4e85f4f56de9f3e53aa930f38bf4b1f1550123f"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/original-log-request.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 424,
+      "sha256": "1d29122f2abe0bdee2530f249d9b33299c98968b103f12b8d064fb4c0d9d641f",
+      "sha": "02abb456b8507f309f96d5b882fbf93723269736",
+      "actual_uploaded_blob": "02abb456b8507f309f96d5b882fbf93723269736"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/raw-byte-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 4877,
+      "sha256": "f9d9f41402aee846f35c819d64759df491d7a2849bd1c1983ab6fc92905e9b46",
+      "sha": "e36516b7721321965fef0e9922937b8f5239d51d",
+      "actual_uploaded_blob": "e36516b7721321965fef0e9922937b8f5239d51d"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 4554,
+      "sha256": "efb31cadd12f06e89cb5761444647dbaa09215e7bd93582b06763a4b65445f20",
+      "sha": "e0a857ece6ae987cb5aaf119186bbb5025444f07",
+      "actual_uploaded_blob": "e0a857ece6ae987cb5aaf119186bbb5025444f07"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 7179,
+      "sha256": "323c1c962a2d8a33d2078945996bbc120073227ac1c0f825ca01775758e7babf",
+      "sha": "7b0c1df73090c8a91c6cc04bae832b6a31081c26",
+      "actual_uploaded_blob": "7b0c1df73090c8a91c6cc04bae832b6a31081c26"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/archive-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1780,
+      "sha256": "f7da4d635ae04b9674259c9bb98fc9162994dac23a651ed7192871b9e6bc5b54",
+      "sha": "712c3792502b66d8d76795b2d5983ab151f5bd5b",
+      "actual_uploaded_blob": "712c3792502b66d8d76795b2d5983ab151f5bd5b"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2867,
+      "sha256": "cfec978b206480d7b56452bebc13890256ffe2ca9745aee37b9430b3c6652511",
+      "sha": "cdf198b9df4ec2e8575d1b082cca80fb1b756a27",
+      "actual_uploaded_blob": "cdf198b9df4ec2e8575d1b082cca80fb1b756a27"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1069,
+      "sha256": "0b97e7e0b4e19dd700e4c2a1d3abb85d58b7f1c2abe88d35fc3424d1ff3a4569",
+      "sha": "edaca0255381fc7bf1dddbb81f1349b8ff3568fc",
+      "actual_uploaded_blob": "edaca0255381fc7bf1dddbb81f1349b8ff3568fc"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 133898,
+      "sha256": "ebf40410506f62a41528df592f88bbe3963952c2c9a07f98a12b464a1cd745e0",
+      "sha": "5d1f6af5f360f19ca04e468b3ec0d2547cb6cd7b",
+      "actual_uploaded_blob": "5d1f6af5f360f19ca04e468b3ec0d2547cb6cd7b"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 301,
+      "sha256": "bbde6a7592f968874d3635437d231596122bc0c7b4a8937a33a6b2d59500f70c",
+      "sha": "d7a8ad1313f7465917093f2af3805d5638a597b8",
+      "actual_uploaded_blob": "d7a8ad1313f7465917093f2af3805d5638a597b8"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/full-weapon-funds-observations.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 65187,
+      "sha256": "290ddc0f94010515b980b5f77b3795aaa20a9578e964572f4941cc47e9981e74",
+      "sha": "cfbb158ba1f9919049013c87812ed713259159fc",
+      "actual_uploaded_blob": "cfbb158ba1f9919049013c87812ed713259159fc"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 167,
+      "sha256": "ade4da91036bfb9dd45ef998472305f26b77e9b2c77381e93e6d451f7640c16c",
+      "sha": "b9b54a648dfa085c0129ca4812f239185900d693",
+      "actual_uploaded_blob": "b9b54a648dfa085c0129ca4812f239185900d693"
+    },
+    {
+      "path": "docs/evidence/phase6-modern-observation-aeef912c/originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1305,
+      "sha256": "1d8953190694d4220171a9b2cb646a1d2589fe9502a72304e419fd6b70e80556",
+      "sha": "80bb4db5e53fb498cc4f6725f546747b0f9e7423",
+      "actual_uploaded_blob": "80bb4db5e53fb498cc4f6725f546747b0f9e7423"
+    }
+  ]
+}

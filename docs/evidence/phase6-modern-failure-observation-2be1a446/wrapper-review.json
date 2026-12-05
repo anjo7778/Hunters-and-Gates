@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "scope": "Unlaunched standalone copy of the complete canonical native-modern job; only diagnostic trigger/job/checkout source plumbing changes.",
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "branch": "diagnostic/phase6-modern-failure-observation-20261204",
+  "workflow_path": ".github/workflows/phase6-modern-failure-observation.yml",
+  "original_workflow_path": ".github/workflows/modern-world.yml",
+  "original_workflow": {
+    "git_blob_sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "size": 14277
+  },
+  "canonical_job": {
+    "git_blob_sha": "0b71737b02179c92f2bdd22acaff997a67652e32",
+    "sha256": "440ebc5b01a009f7726b9ab15996b1c9aa40fbee94237bcfe71e40ea5f3dc790",
+    "size": 7058
+  },
+  "workflow": {
+    "git_blob_sha": "9eb1071bbdf16ae9daa331de6756179ec0ba4454",
+    "sha256": "4782eba175365269d2bfb391e7bad392fb813b73d50769470211393f15765767",
+    "size": 7372
+  },
+  "reverse_plumbing_exactly_matches_original_job": true,
+  "job_delta": [
+    "Add exact push event/ref job condition",
+    "Add checkout ref github.sha"
+  ],
+  "unchanged": [
+    "Ubuntu runner",
+    "35-minute timeout",
+    "contents read permission",
+    "pinned checkout/Python/Java/upload actions",
+    "full-pack dependency verification",
+    "full native test/run command",
+    "city-only holder isolation",
+    "Society-absence run",
+    "restored-full holder isolation",
+    "always-run original native/funds collector",
+    "artifact name uses actual github.sha",
+    "whole modern-native-evidence directory upload",
+    "14-day retention"
+  ],
+  "no_native_execution": true,
+  "no_refs_created": true,
+  "no_normal_workflow_modified": true,
+  "no_new_global_environment_or_concurrency": true
+}

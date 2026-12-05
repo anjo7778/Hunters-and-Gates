@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "kind": "independent_static_initial_boss_observer_and_windows_wrapper_review",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "base_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "prior_original_failure_review": "f5ffb45424a2d849c2326b6300ff1dd71a0cde00",
+  "source": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "original": {
+      "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "bytes": 56894,
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f"
+    },
+    "candidate": {
+      "git_blob": "d87a6316bc13fa3388b6689a36afbfa8dc32a1d8",
+      "bytes": 61854,
+      "sha256": "dd1812014ee1011165a4c9e6393803e09c9b7691fb4e08c144c9bdc22cd4e431"
+    },
+    "patch": {
+      "git_blob": "f37f2f77e711a4bd0573e15fa5394b931fd29c34",
+      "bytes": 7089,
+      "sha256": "ebf1cbb56189c85c8a10f824404f6aa7697631733dc1ab8e9ca0830ae76f14fe"
+    }
+  },
+  "source_checks": [
+    "Independently rehashed exact local original, candidate and patch. Original matches final2be tree and original failed-run source manifest.",
+    "The entire original eight-part short-circuit predicate is byte-identical, evaluated once and frozen in a boolean.",
+    "Snapshot method is invoked only when that frozen original predicate is false. Passing execution performs no diagnostic scalar reads, JSON construction or logging.",
+    "The original assertion and exact message execute in finally. A snapshot error cannot turn failure into success or substitute its own refusal.",
+    "Removing only the new diagnostic method and replacing its guard scaffold with the original assertion reconstructs all original source bytes exactly.",
+    "Observation uses only held boss/tag/instance/encounter/marker/lair references and cached now/stageTick values. No level/entity lookup, SavedData/authority query, chunk request, schedule, motion/state write or new clock read occurs.",
+    "Snapshot fields are explicitly post-predicate facts; they do not falsely claim that every constituent was evaluated in the short-circuit expression.",
+    "Native body identity-set membership, provenance, pose, health, removal and room/marker facts remain diagnostic; no boss or helper is altered.",
+    "Gson JSON is bounded to8192 characters and512 characters per line, fitting the existing1024-character collector line rule. Nonfinite health values are rendered as diagnostic strings; runtime observation errors retain a bounded unavailable marker.",
+    "All required Java types/imports/getters are consistent with existing exact source usage; this was source review only, not compilation."
+  ],
+  "workflow": {
+    "proposed_path": ".github/workflows/phase6-windows-initial-boss-diagnostic.yml",
+    "blob": "992b03996234369f56ff976d98561d0b62ebd9ee",
+    "bytes": 8856,
+    "sha256": "25494fc3250b665f2cc6c86e303cf8816f88f520dc56b3f0407b904ca7f9b50c",
+    "canonical_preflight_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530",
+    "original_windows_job": {
+      "blob": "5b00a8765fcf172a32191b15968c8cba372019c3",
+      "bytes": 8632,
+      "sha256": "e063817ba37c6d0c558e9d7de67474a709d3f825925d20a5e885278c005f4b28"
+    },
+    "plumbing_patch": {
+      "blob": "e51635b824acdada4fdcb7faac9bc7344d8d37ee",
+      "bytes": 1318,
+      "sha256": "bc0a4371a12f0c1f2528e2088f7434e3eed099359fbf8609b1904f4204f9f5e9"
+    },
+    "exact_branch": "diagnostic/phase6-windows-initial-boss-20261204",
+    "independent_checks": [
+      "Canonical preflight blob independently matches the complete final2be Git tree.",
+      "Original8632-byte Windows job is an exact extraction of the canonical workflow suffix.",
+      "Reversing only the three authorized substitutions reproduces that job byte-for-byte: PR-only jobif to exact diagnostic-pushif; EXACT_SOURCE to github.sha; checkoutref to github.sha.",
+      "PyYAML BaseLoader comparisons independently confirm all run bodies, step conditions including always(), action pins, Java flags,40-minute job limit, provider9/native55 work, NPC strict verifier, bounded original collector and artifact settings unchanged.",
+      "Wrapper adds one Windows job, exact branch-only push trigger, contents:read, branch-local cancel-in-progress:false and no publication action. Checkout retains persist-credentials:false and exact source equality."
+    ]
+  },
+  "conclusion": "No material static source, interference, guard, API or wrapper scope blocker found for this observation-only diagnostic.",
+  "limits": [
+    "No Java compilation, native run, workflow/ref mutation or qualification occurred in this review.",
+    "This candidate does not identify or repair the old failed constituent; only actual new original evidence can resolve the observation gap.",
+    "The same original assertion still fails if the frozen conjunction is false, even if later snapshot values differ or are unavailable.",
+    "Artifact retention is bounded; actual presence/completeness of a future snapshot must be verified from originals.",
+    "Root retains final proposed-tree/parent/ref checks and launch authority. PR206 remains separately frozen at2be."
+  ]
+}

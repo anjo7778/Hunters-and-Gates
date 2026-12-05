@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "unapplied_documentation_draft",
+  "source_merged": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "qualified_candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "qualified_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "canonical_files_edited": false,
+  "refs_changed": false,
+  "publication_status": "pending_at_drafting",
+  "activation_status": "pending_at_drafting",
+  "source_acceptance_receipt_blob": "f4f68d3e274ab51f42cf4c276f1155eab334636a",
+  "retained_history": "Entire README Sans/body suffix, WORK_CONTINUATION Sans/history suffix, all Native Completion historical body content except its section label, and all Roadmap content outside its two status introductions are preserved.",
+  "files": [
+    {
+      "path": "README.md",
+      "source": {
+        "bytes": 13705,
+        "sha256": "f8f811d08561c3eae9cc5823e4ad05676a43e73d1a0789d4b305f4a1510cd5d1",
+        "git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6"
+      },
+      "draft": {
+        "bytes": 14657,
+        "sha256": "08bf061d0fa8703ef6c0d59d9c8ae630473a72f45beef91cc134592ed0bc03ac",
+        "git_blob": "43b1c755977c931f8c24aeb334b0362cb4a7ad2b"
+      }
+    },
+    {
+      "path": "WORK_CONTINUATION.md",
+      "source": {
+        "bytes": 37253,
+        "sha256": "ca0b9d29aae442ab7087a01fc2e72353ed261b8cc7b342752aed71f520f87aa4",
+        "git_blob": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372"
+      },
+      "draft": {
+        "bytes": 40060,
+        "sha256": "a4baca1871f4e87170b4542e117de0fa05591884660e1eaeae98b12e9da25790",
+        "git_blob": "dc4dd9d4a7115f4e10360c6ac130b1ca46951b23"
+      }
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "source": {
+        "bytes": 127506,
+        "sha256": "a795155c40a0c70fe62054b0b8b4d0fc329ff4531640028ebd71413c9fea5b4e",
+        "git_blob": "6e7d643ee068408c946b20851e72026d25ee1adb"
+      },
+      "draft": {
+        "bytes": 128449,
+        "sha256": "b524f18e2d962190509100010b88e26b7764b00235ec1c5ac9af3b14ac31ef77",
+        "git_blob": "ba4a79d0f3168e4ae7917cf0375f5e447729455b"
+      }
+    },
+    {
+      "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+      "source": {
+        "bytes": 40666,
+        "sha256": "aca43a3b627d0893cc0c41208eb2a5af7acb93ee16083661f051897f4a186f9f",
+        "git_blob": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7"
+      },
+      "draft": {
+        "bytes": 47744,
+        "sha256": "a8f5dac5fcbf19c09633b60fc3032d07d9acc6fb1c48f8a7e9808b455c3556b2",
+        "git_blob": "b7649eab33568fea8da9dfdb052dbb04603ecbd5"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 16742,
+    "sha256": "26af2379e12d3397bf04f278e2505549ae28a4879a0a3fa02cb3a7aceba1aa62",
+    "git_blob": "0c8b20857c603300cacb23c5a258b27fca4ff1a9"
+  }
+}

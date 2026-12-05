@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "kind": "derived_bounded_original_collector_excerpts",
+  "source": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "original_member": "diagnostic-latest.log.txt",
+  "original_identity": {
+    "bytes": 260094,
+    "sha256": "065bcbc98254a58b62293047b26f779f36e73b548314dfe5d96802cbdcb516fd",
+    "git_blob": "1bd0d685393ed0bdd4e48513dd0fd2c8ab215d32"
+  },
+  "matching_lines": 8,
+  "omitted_long_or_non_utf8_lines": 2,
+  "evicted_tail_lines": 0,
+  "limits": {
+    "scan_bytes": 8388608,
+    "single_line_bytes": 8192,
+    "first_lines": 8,
+    "first_bytes": 16384,
+    "last_lines": 40,
+    "last_bytes": 49152
+  },
+  "scope": "Exact UTF-8 original lines with byte offsets and hashes; unselected context remains in the lossless collector gzip.",
+  "first": [
+    {
+      "line": 48,
+      "byte_start": 28508,
+      "byte_end_exclusive": 28624,
+      "original_line_identity": {
+        "bytes": 116,
+        "sha256": "74b641e7198fb5fb139df5cb479f133f038425512d73966ad05ab13c5888ae62",
+        "git_blob": "33b3d42286e4b5b426ca9ce7450f54cf80949319"
+      },
+      "text": "[04Dec2026 15:11:54.384] [Render thread/ERROR] [com.mojang.text2speech.Narrator/]: Error while loading the narrator\n"
+    },
+    {
+      "line": 49,
+      "byte_start": 28624,
+      "byte_end_exclusive": 28706,
+      "original_line_identity": {
+        "bytes": 82,
+        "sha256": "70dee892027b9485ae5d9c9ab8440afb591cfc58ee61f0870d341e0ff0ce7e2b",
+        "git_blob": "3565708ccec7a02ccff0d6fe7dc42ab1e6e177de"
+      },
+      "text": "com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite\n"
+    },
+    {
+      "line": 84,
+      "byte_start": 33632,
+      "byte_end_exclusive": 33707,
+      "original_line_identity": {
+        "bytes": 75,
+        "sha256": "284213f1b87188ddd9b67818933c625d74eb43e64c2f9c854dce7edce64ab5b1",
+        "git_blob": "53b651af15bde0320e4b3052c7c408f994bdc115"
+      },
+      "text": "Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':\n"
+    },
+    {
+      "line": 224,
+      "byte_start": 89581,
+      "byte_end_exclusive": 89697,
+      "original_line_identity": {
+        "bytes": 116,
+        "sha256": "1edf63dfc30345ac29b63a35a806c3d9cc8c50149e5c3a367757aab35f363bef",
+        "git_blob": "5f41d2b0285dba11f7c48b74282b0b58647c7fda"
+      },
+      "text": "[04Dec2026 15:12:20.357] [Render thread/ERROR] [com.mojang.text2speech.Narrator/]: Error while loading the narrator\n"
+    },
+    {
+      "line": 225,
+      "byte_start": 89697,
+      "byte_end_exclusive": 89779,
+      "original_line_identity": {
+        "bytes": 82,
+        "sha256": "70dee892027b9485ae5d9c9ab8440afb591cfc58ee61f0870d341e0ff0ce7e2b",
+        "git_blob": "3565708ccec7a02ccff0d6fe7dc42ab1e6e177de"
+      },
+      "text": "com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite\n"
+    },
+    {
+      "line": 260,
+      "byte_start": 94705,
+      "byte_end_exclusive": 94780,
+      "original_line_identity": {
+        "bytes": 75,
+        "sha256": "284213f1b87188ddd9b67818933c625d74eb43e64c2f9c854dce7edce64ab5b1",
+        "git_blob": "53b651af15bde0320e4b3052c7c408f994bdc115"
+      },
+      "text": "Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':\n"
+    }
+  ],
+  "last": []
+}

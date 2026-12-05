@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "one_file_passive_terminal_observation_manifest",
+  "state": "UNLAUNCHED_NOT_SOURCE_ACCEPTANCE",
+  "parent": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "base_tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "source": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+      "old_blob": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+      "blob": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+      "bytes": 57072,
+      "sha256": "75cd3ba68803653d2360ada91650f043aa6065bd55563ef50d9cca551f3b65ff"
+    }
+  ],
+  "patch": {
+    "blob": "9230192913b5c5e724f45d781478de7a64ba3882",
+    "bytes": 9013,
+    "sha256": "2ad4db424a44b642e11f289967fd0cc770160d7a5ee6b6cb2d43dd44246eadd1",
+    "hunks": 3
+  },
+  "new_workflow": {
+    "path": ".github/workflows/phase6-rail-terminal-diagnostic.yml",
+    "blob": "27693e2f706d4dac03edb0ca23622b0a589d49da",
+    "branch": "diagnostic/phase6-rail-terminal-20261204",
+    "bytes": 2180,
+    "scope": "Exact previous diagnostic permissions/job suffix; only display name and dedicated push branch differ."
+  },
+  "required_preservation": {
+    "production_leaves": 2653,
+    "all_existing_workflows": 21,
+    "canonical_workflows_within_existing": 19,
+    "original_step_watchdog_millis": 240000,
+    "original_fixture_millis": 4500000,
+    "original_job_minutes": 90,
+    "original_command_minutes": 78,
+    "existing_diagnostic_cap_per_lane": 25,
+    "existing_diagnostic_interval_nanos": 10000000000
+  },
+  "scope": [
+    "One fixed record captures actual short-circuit operands and original position/viewpoint/lookup arguments/state; identity/boolean wrappers return original values.",
+    "No second client block lookup. Client snapshot uses the existing post-predicate diagnostic nano timestamp.",
+    "Server snapshot adds a read only from the visible holder's already completed FULL result; no request, wait, ticket or recent-chunk cache path.",
+    "New observations do not determine any original predicate or action; no teleport/click/authority/guard/timer changes.",
+    "Inherits29ce passive rail observer unchanged. No rail movement correction, integrated-site result, source qualification or release acceptance is asserted."
+  ]
+}

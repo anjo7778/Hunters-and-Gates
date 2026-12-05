@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "root_running_rail_snapshot_and_wrapper_review",
+  "conclusion": "clear_subject_to_combined_sampler_accessor_review_and_hosted_compilation",
+  "source_base": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "files": [
+    {
+      "before": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9",
+      "after": "64368730f1ec37761289e5f31a929b47c9d0b919",
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "bytes": 32725,
+      "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef"
+    },
+    {
+      "before": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "after": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "hunks": 4,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e"
+    }
+  ],
+  "terminal_method_body_exact": true,
+  "original_protocol_prefix_unchanged": true,
+  "wrapper_changed_lines": [
+    1,
+    5,
+    35
+  ],
+  "wrapper_exact_reversal": true,
+  "root_has_not_executed_java": true,
+  "source_compilation_dependency": "ModernRuntimeCostProbe.finishSlowTickObservation pending native peer source",
+  "findings": [
+    "Both immutable candidate files match strict forward application and exact reversal of all five patch hunks.",
+    "Existing terminal finishAndSnapshot method body and all pre-existing protocol recording code are byte-exact.",
+    "The new accessor copies finite retained scalar/value maps under original LOCK, then releases LOCK before Gson encoding and128KiB cap evaluation.",
+    "Existing event rows and nested operand/guide value maps are not subsequently mutated; snapshot obtains no native/world query or actor state.",
+    "The15-second client reporting branch caches the current bounded snapshot; other running/step reports reuse it with recorded captured-nanos scope.",
+    "All report invocations in this source occur in the existing client fixture lifecycle; watchdog publishes/annotates the serialized string and does not read the new field.",
+    "Original passed/failed terminal closure remains; the only coordinated dependency is the terminal-only finishSlowTickObservation call before runtime_cost snapshot.",
+    "Wrapper changes only name, exact push branch and appended diagnostic runtime property; exact reversal restores prior wrapper. Original command/steps/limits/pins unchanged."
+  ],
+  "limits": [
+    "Observer overhead is not zero and no native outcome is inferred from static review.",
+    "Current snapshot can be stale up to its existing report cadence and finite buffers/caps can omit data; unavailable/closed/cap flags remain explicit.",
+    "No Java, YAML, Python, Gradle or native runtime was executed locally."
+  ]
+}

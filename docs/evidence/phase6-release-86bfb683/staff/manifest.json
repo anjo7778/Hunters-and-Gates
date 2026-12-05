@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-release-86bfb683/staff",
+  "files": [
+    {
+      "path": "originals/gametest-results.xml",
+      "bytes": 684,
+      "sha256": "dfb51fda1a29a6f41a65a0d1b85193bb90651b2cda6858d05d003be43e44ddac",
+      "git_blob": "95809533cc831aa837b8b50d8566a9e38599f363"
+    },
+    {
+      "path": "originals/native-results.json",
+      "bytes": 2073,
+      "sha256": "cdf9d106cf7d818d8ba7439e641da17ba77dc3764944ea340d077bfd65b256dc",
+      "git_blob": "1d5ac07c5aa25d8ff3bf2032eaa33950fa560911"
+    },
+    {
+      "path": "originals/client-result.json",
+      "bytes": 49549,
+      "sha256": "da3e9bc106d8bfb6a066d80f02ffc9fd246cbc1a8fad2091cfff5a0cd1d604e0",
+      "git_blob": "14fffa39deb3a767267a10a6c0c2633ee77be104"
+    },
+    {
+      "path": "archive-review.json",
+      "bytes": 7564,
+      "sha256": "a017f614ca0e2011c60b6ed81d489155ca69d6c805dda732236eb69b49b410ce",
+      "git_blob": "4fa59e6dfa6fa167f9e2499c96861df2e96dc6c8"
+    },
+    {
+      "path": "original-data-review.json",
+      "bytes": 2489,
+      "sha256": "b9f5a97023bda7a2665331005be4d0262986f0332004d8d2034ffa80b0e45c46",
+      "git_blob": "c46a4e9bb863bb40311a14060c9811911468dfc4"
+    },
+    {
+      "path": "original-artifact-15791879354.zip",
+      "bytes": 6828489,
+      "sha256": "cfbcbb98cf060ca9b8fa82382868c8620d84afc65285d063b124c6980b351696",
+      "git_blob": "b9e892187c7898d5193f0517e2ed5ef38afbb87f"
+    },
+    {
+      "path": "api-metadata.json",
+      "bytes": 1186,
+      "sha256": "17167c7c3b7bf16b1e1c1363ae25b9464facb3386d98eba8833823df3cd4cff4",
+      "git_blob": "06a88c1fe4e6583803812b1acea3e53aa7af2b6b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1915,
+      "sha256": "b853aecb666c2b0739b9f3881013f2460a735f2fa0123e38e8434fec819af512",
+      "git_blob": "ac32db9d9c227246469bb7e7c93899f4ec868254"
+    }
+  ]
+}

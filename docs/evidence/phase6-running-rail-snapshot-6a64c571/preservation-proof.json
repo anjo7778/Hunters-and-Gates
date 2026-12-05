@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "pure_v8_source_preservation_checks",
+  "status": "PASS",
+  "base_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "helper_before": {
+    "size_bytes": 27139,
+    "sha256": "8b405f526e1db0d5b3a356f32a39dec75d0be26dd1dafa0902460c001fabbdeb",
+    "git_blob": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9"
+  },
+  "helper_after": {
+    "size_bytes": 32725,
+    "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+    "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+  },
+  "world_before": {
+    "size_bytes": 56287,
+    "sha256": "885a8a2084f658e293506e59c028feb9a67d0574a1ffe0e04f026301730ec9df",
+    "git_blob": "96df6c910ff834e25d2aa9fded7acb37e9d28793"
+  },
+  "world_after": {
+    "size_bytes": 56655,
+    "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+    "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+  },
+  "patch": {
+    "size_bytes": 10222,
+    "sha256": "f34a3397c52c6e0fba1ee9d042c135413f87a9fa655e5ee2b51eb839cad04860",
+    "git_blob": "6c6b940a2552ef6510ac96bd38524fb0db9afc57"
+  },
+  "whole_source_reversal": true,
+  "terminal_function_body_byte_identical": true,
+  "exact_forward_and_reverse_hunks": 5,
+  "original_context_event_guide_operand_output_caps_preserved": true,
+  "no_observer_state_or_buffer_mutation_in_accessor": true,
+  "new_native_world_authority_queries": false,
+  "serialization_outside_observer_lock": true,
+  "one_accessor_call_at_existing_15s_cadence": true,
+  "step_reports_reuse_captured_snapshot": true,
+  "terminal_sampler_cleanup_only": true,
+  "composition_dependency": "ModernRuntimeCostProbe.finishSlowTickObservation() supplied by separately reviewed native peer delta.",
+  "limits": "Source preservation checks only, not Java compilation, native execution, real serialization timing or a universal payload-fit guarantee.",
+  "synthetic_headroom_reference": {
+    "original_control_blob": "d7f63f3538c019be2da6c8736f36a522623cc710",
+    "prior_python_stress_bytes": 111615,
+    "new_metadata_pretty_json_bytes": 406,
+    "conservative_extra_bound_bytes": 2048,
+    "prior_plus_extra_bound_bytes": 113663,
+    "unchanged_cap": 131072,
+    "not_new_gson_execution": true,
+    "not_universal_fit_claim": true
+  }
+}

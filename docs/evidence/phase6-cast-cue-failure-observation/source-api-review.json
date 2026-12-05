@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "kind": "arsenal_and_sans_failure_observation_source_review",
+  "status": "static_candidate_no_runtime_claim",
+  "source_base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "patch": {
+    "bytes": 26206,
+    "git_blob": "808aaabd12b57bc1defa076768c03e09723d8366",
+    "sha256": "183fe5181a8722531634969ec3fdb0f452fe2bd5df69cea081515db5c57333a3"
+  },
+  "candidate_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "before": null,
+      "after": {
+        "bytes": 9771,
+        "git_blob": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+        "sha256": "41325330ef7fa3756372f809db81784523cd793523b47c25971a3d05999f2d15"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "before": {
+        "bytes": 7318,
+        "git_blob": "5b352c64254a49ffde51794030844b29ea31002a",
+        "sha256": "8de078f119150e9472b39b4fe90ee0efdb6dff9f8a0613dec76525a8bde647d9"
+      },
+      "after": {
+        "bytes": 7780,
+        "git_blob": "d05eede9efab8818eb9575598444271dc5bc8de5",
+        "sha256": "e8dd7dea8114363c70f2d9fecc5854790cdfa1ff2d83ea7f2098fa8effcd603d"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "before": null,
+      "after": {
+        "bytes": 12170,
+        "git_blob": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e",
+        "sha256": "3ad9443941fedc7a31dbe7a53d1eeadfc22a85f489909d937e97d3e2cbbe6bf9"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "before": {
+        "bytes": 9738,
+        "git_blob": "9caa2177fbb9c47aaf89ad26f395a33473ee749b",
+        "sha256": "42081f123a501de8c3ade49419896e9f1257042f0f793e64b299543d7234e9f9"
+      },
+      "after": {
+        "bytes": 9889,
+        "git_blob": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b",
+        "sha256": "ef8509d196840ae2adc2973ee4c9b79c0bd5571af85c46fe379b15e18e33cc23"
+      }
+    }
+  ],
+  "original_failure_bundle": "80cf426f4e01bcb8656f97d78e20446f1f8d9826",
+  "source_bindings": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/PowerCombat.java",
+      "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df",
+      "sha256": "c1f8a04dae3fc983307dc47ece8d9df0f575f44a3852a4f389ac5b7e8f06f0fd",
+      "bytes": 41668
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/spirit_arsenal/PowerArmamentEntity.java",
+      "git_blob": "5801f48f11591ddb2d9b246c32ef7dcdbd5fd778",
+      "sha256": "db512ad21c1b387d66a86f975b3965b6bdf8c0eb90a111d1b57d27cc959ff149",
+      "bytes": 21150
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/entity/PowerConstructEntity.java",
+      "git_blob": "f4956c800f56582f3fa5c31136bfa2c8fcbb53d4",
+      "sha256": "e5e8a45542baf2341e9c6c5ce40d62f2a321567d79130e2c734e860524a12b7c",
+      "bytes": 35353
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/families/sans/SansRemoteCues.java",
+      "git_blob": "52889e74a45e5c3668fc13516004b84abed1445c",
+      "sha256": "8a0b34fa28c4d2e227e2388bae2c3557389e72dd76d4cddcad13c8391a82de93",
+      "bytes": 19162
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/NativeCastCommits.java",
+      "git_blob": "77fcddc2e8499f57aa9a72cb50a92b7bda9e7862",
+      "sha256": "6b60f097bbcc3506e4a8a77c35fd34e9a1d511e91c370fa024c8440a286e7487",
+      "bytes": 38905
+    },
+    {
+      "path": "pack.lock.json",
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+      "bytes": 5864
+    }
+  ],
+  "native_source_archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+  "native_source_members": [
+    {
+      "member": "net/minecraft/world/phys/AABB.java",
+      "bytes": 18208,
+      "sha256": "650df9b050cc37ffbc60f46546d70008c99bdea6b0745e72d13c0167dfb592e9"
+    },
+    {
+      "member": "net/neoforged/neoforge/network/registration/ChannelAttributes.java",
+      "bytes": 3604,
+      "sha256": "78fc15eb0693573e0aec54101bc03c50105e36f0f02d08f4268d3312000cd7ec"
+    },
+    {
+      "member": "net/minecraft/world/entity/Entity.java",
+      "bytes": 139369,
+      "sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb"
+    },
+    {
+      "member": "net/minecraft/world/level/entity/EntityLookup.java",
+      "bytes": 1871,
+      "sha256": "8352e2ed44673a159c1e6468cd0db0c73cd39d8cda0cd6cc9bf9c34cedc4d91c"
+    },
+    {
+      "member": "net/neoforged/neoforge/common/extensions/ICommonPacketListener.java",
+      "bytes": 2507,
+      "sha256": "40405bd34dbf25a0992a4820f0ed9b1a25de475dbd2e36823c4102600fc4d7f3"
+    },
+    {
+      "member": "net/minecraft/world/level/entity/LevelEntityGetterAdapter.java",
+      "bytes": 1589,
+      "sha256": "c4e8b5e2036efab2712a9069c5613cb180d0e9bc2e41328a41cb97a218b1cc28"
+    },
+    {
+      "member": "net/minecraft/world/entity/LivingEntity.java",
+      "bytes": 146153,
+      "sha256": "1bbe1b37d6f73eadefdcdfe6f5822106e410fbc80d20c163a4eb5feefb317731"
+    },
+    {
+      "member": "net/neoforged/neoforge/network/registration/NetworkPayloadSetup.java",
+      "bytes": 2853,
+      "sha256": "7ab5631215bb916c6ac69e46b7013a697a16eeb0b84a22f5d3939e144e406a22"
+    },
+    {
+      "member": "net/neoforged/neoforge/network/registration/NetworkRegistry.java",
+      "bytes": 45370,
+      "sha256": "9bd813102262dfad3efa26436f200d34c824d0eb14f6321dec798ad2f0b35e29"
+    },
+    {
+      "member": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+      "bytes": 20144,
+      "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"
+    },
+    {
+      "member": "net/minecraft/server/level/ServerChunkCache.java",
+      "bytes": 22621,
+      "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"
+    },
+    {
+      "member": "net/minecraft/server/level/ServerLevel.java",
+      "bytes": 77451,
+      "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925"
+    },
+    {
+      "member": "net/minecraft/world/phys/Vec3.java",
+      "bytes": 9885,
+      "sha256": "59966d577f30a6f44f0e5d465c9fcab726f651558e8e0ae9c4c978e1608819a3"
+    }
+  ],
+  "native_signatures": {
+    "scope": "Static pinned class descriptors only; no JVM, javap or Java execution",
+    "reader_git_blob": "5e394f0155976d5835fb99c32f4ada053394c399",
+    "SLR_jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+    "classes": [
+      {
+        "owner": "net/solocraft/api/skill/HunterAbilityRegistry",
+        "class_bytes": 13375,
+        "class_sha256": "f008e74d8f197b46db198c6b7b7eefa5f4f8106e565e9b0b087b752a7bbda49a",
+        "methods": [
+          {
+            "method": "cast",
+            "descriptor": "(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;)Z",
+            "code_sha256": "483043551cc3c034879d70538959ea89662dce4bf52c572adecd9b53955363fd"
+          }
+        ]
+      },
+      {
+        "owner": "net/solocraft/api/HunterMana",
+        "class_bytes": 1958,
+        "class_sha256": "8dd9937e28d1288dbb7703d1684d78ddbc8ff6b849dce3b3b013b1b0a61c6e16",
+        "methods": [
+          {
+            "method": "current",
+            "descriptor": "(Lnet/minecraft/world/entity/Entity;)D",
+            "code_sha256": "5018bb11c85b546da5b4dbc16acc268c59ac78b0887ed3cab11d44b7e64e1c3e"
+          },
+          {
+            "method": "cost",
+            "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;)I",
+            "code_sha256": "9789d8a19859032d0a29cf09f1d98f5736a8e341af82e0d02b2dadf69cb5f239"
+          },
+          {
+            "method": "cost",
+            "descriptor": "(Lnet/minecraft/world/entity/Entity;Lnet/solocraft/api/AbilityCost;IID)I",
+            "code_sha256": "4a2332618c77dc1db3b027b0729983d3310293850e96a20429b8d36e032656a6"
+          }
+        ]
+      }
+    ]
+  },
+  "original_guard_preservation": [
+    "Arsenal retains one original HunterAbilityRegistry.cast call and merely stores its boolean return. Pinned descriptor is (Entity,String)boolean.",
+    "The same post-cast cooldown call is evaluated first; mana then cost are evaluated only when that boolean is true. Native cost int is widened to double as it already was in original before-minus-cost arithmetic.",
+    "The entire original Arsenal message expression is unchanged and evaluated before diagnostics, including its existing activeConstructs pruning call. The original frozen boolean/message is asserted in finally.",
+    "Sans calls the original canAffect(source,target,0) once in the unchanged delay7 callback; its original message is asserted in finally. Delay2 and18 callbacks, timeout90, actual transport, cleanup and geometry are unchanged."
+  ],
+  "passive_api_findings": [
+    "PowerCombat STATES and SHARED_CONSTRUCTS are read directly; no activeConstructs/sharedConstructs/constructBudget/castSession helper is invoked by the observer because those may prune or initialize native state.",
+    "Existing State session/retiring/sets and public armament source/mode/visualOwner/nodeCount/visualAge are read without valid, lease or admission queries. Shared iteration is512entries; own armaments16entries and examples16.",
+    "Entity positional/identity/added/removed/alive/health getters read existing fields or synced values. ServerLevel.getEntity(UUID) delegates through the existing visible lookup map, so a false identity comparison is not proof the hidden UUID is absent from native section storage.",
+    "Sans Source published/frame/audience/history/deliveries and private Key/Seen scalar fields match exact source52889e74. Each current/history frame retains only the requested slot from the constructor-bounded64nodes; Seen64, history16 and deliveries16 caps report truncation.",
+    "PowerConstructEntity.renderAdmitted is only PROFILE_ADMITTED plus removed-state read in the exact f4956c80 source. It is not a repeated canAffect, lease or ordinaryDistanceVisible call.",
+    "AABB inflation/containment/clipping and Vec3 arithmetic observe captured post-guard target geometry. They are labelled post-guard facts, not the branch path of the original call.",
+    "The optional getChunkNow and repeated hasChannel reads were removed during review: the former updates a native lookup cache and the latter may initialize NeoForge fallback sets. No substitute channel admission is claimed."
+  ],
+  "bounds_and_retention": [
+    "Each original failed caller closes through its unchanged failure path; no successful invocation calls an observer.",
+    "Arsenal emits at most32KiB and Sans at most64KiB of UTF8; overflow/read/write errors are explicit and the original assertion remains authoritative.",
+    "Fixed profile filenames in existing modern-native-evidence are retained by the unchanged canonical modern collector; bounded JSON is also printed with exact begin/end markers. Unexpected run directories are labelled without writing outside the known artifact path."
+  ],
+  "validation": {
+    "forward_git_apply_check": true,
+    "reverse_git_apply_check": true,
+    "exact_two_caller_baselines_match_2be_and_aeef": true,
+    "native_class_descriptors_read_without_execution": true,
+    "no_getChunkNow_hasChannel_canAffect_or_cast_in_observer_bodies": true,
+    "production_build_workflow_edits": false,
+    "local_jvm_compile_or_native_run": false,
+    "source_index_or_ref_change": false
+  },
+  "limits": [
+    "These are failure-only passive snapshots, not a production correction or proof of either old refusing predicate.",
+    "A native cast return and post-call state cannot reconstruct every earlier registry/executor branch.",
+    "Sans snapshot is not atomic; current world ticks, visual age and retained birth keys are recorded separately without assuming equivalent entity/world advancement.",
+    "Original query-channel history is not repeated; delivery and audience records supply existing evidence only.",
+    "No new test-case, gate, schedule, deadline, native authority, movement, generation or packet change is introduced."
+  ]
+}

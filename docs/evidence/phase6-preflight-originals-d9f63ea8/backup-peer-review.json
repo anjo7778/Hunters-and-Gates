@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "reviewer": "merge_native_systems",
+  "scope": "Independent static and live original-metadata review of the proposed read-only preflight ZIP backup.",
+  "workflow": {
+    "path": ".github/workflows/phase6-preflight-original-backup.yml",
+    "blob": "0be7dca2cd78b085e2e025ea367977004dcbcdc2",
+    "bytes": 13139,
+    "independently_recomputed_git_blob": true,
+    "branch": "diagnostic/phase6-preflight-original-backup-20261204",
+    "required_sole_parent": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "required_base_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47"
+  },
+  "live_metadata": {
+    "run_id": 47227833447,
+    "head": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "path": ".github/workflows/phase6-workshop-preflight.yml",
+    "event": "pull_request",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "artifacts": [
+      {
+        "id": 15785076880,
+        "name": "phase6-workshop-diagnostic-d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "size_in_bytes": 2592254,
+        "digest": "sha256:c2da3b7fd098b18660daf0516a27dd2f8fab76c28a185dea955074460f7bd89f",
+        "expired": false,
+        "workflow_run": {
+          "id": 47227833447,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-final-acceptance-20261203",
+          "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+        }
+      },
+      {
+        "id": 15784398382,
+        "name": "phase6-workshop-windows-d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "size_in_bytes": 2300982,
+        "digest": "sha256:4285cfb4d96795b6d78f975ba6615524a8c329aad66b37cfaa1ce51c3f2ae83a",
+        "expired": false,
+        "workflow_run": {
+          "id": 47227833447,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-final-acceptance-20261203",
+          "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+        }
+      }
+    ]
+  },
+  "checks": [
+    "All original run and artifact constants independently match current GitHub API metadata, including complete sizes and SHA256 digests.",
+    "Runtime requires exact diagnostic event/head/one-parent/one-added-file and exact canonical d9 base tree; repository writes are absent.",
+    "Only contents:read and actions:read permissions, with pinned existing checkout/setup-python/upload actions and no persisted checkout credentials.",
+    "Authenticated requests remain on official api.github.com; the NoRedirect handler prevents credential forwarding.",
+    "The signed storage URL must use HTTPS and an allowed public storage suffix; a fresh Request supplies no Authorization and refuses another redirect.",
+    "Both exact original archives must match size and SHA256 before bounded streaming CRC inspection; member paths are never extracted.",
+    "Original ZIP bytes are retained unchanged. Bounds cover metadata, download size, entry count, per-member expansion and total expansion.",
+    "Only successful verification of both inputs reaches the independent run/attempt-specific backup artifact upload; no partial backup is credited as complete.",
+    "No rerun, cancellation, deletion, original artifact mutation, release/ref write, Gradle, JVM or native execution is present.",
+    "Python/heredoc is coherent by static read-through; only one Python command is run, so its nonzero exit fails the step and suppresses success-only upload."
+  ],
+  "result": "No material blocker found.",
+  "limitations": [
+    "No local executor/parser was available, so no local syntax or native execution claim is made.",
+    "This review verifies current API metadata and code, not the archive bytes; the hosted backup must establish actual byte hashes and all CRCs before any original-run retry.",
+    "No permission to rerun the original Linux job is exercised by this review; root owns launch and later retry coordination.",
+    "Backup retention is separate from native test qualification; the first Linux attempt remains failed."
+  ]
+}

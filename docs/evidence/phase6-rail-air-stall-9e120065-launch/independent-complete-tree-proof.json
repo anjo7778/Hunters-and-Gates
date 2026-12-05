@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "kind": "independent_combined_diagnostic_tree_proof",
+  "verdict": "CLEAR",
+  "commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "ordered_parents": [
+    "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d"
+  ],
+  "plan": {
+    "size_bytes": 1250011,
+    "sha256": "5cf14d2da2d7675f6d07adda9112435a2f32331e6e4ef56d6e4913e9d01cc445",
+    "git_blob": "6610346774e4e744f5ef19c59dfc93f164083ad1"
+  },
+  "parent_leaves": 5998,
+  "candidate_leaves": 6050,
+  "preserved_leaves": 5995,
+  "modifications": [
+    {
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b3f808f9d55be21cb431e29f38b9fc91f8bda3b"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+      }
+    },
+    {
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "64368730f1ec37761289e5f31a929b47c9d0b919"
+      }
+    },
+    {
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96df6c910ff834e25d2aa9fded7acb37e9d28793"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+      }
+    }
+  ],
+  "source_workflow_additions": [
+    {
+      "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f2034e707a38991158fd48447658462c61ba834"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92ed8dc275135acd6e50191d166c07599bd49efe"
+    }
+  ],
+  "evidence_additions": 50,
+  "removals": 0,
+  "exact_planned_tuples": true,
+  "exact_delta_elements": 55,
+  "unchanged_production_leaves": 2653,
+  "unchanged_existing_workflows": 22,
+  "candidate_workflows": 23,
+  "reencoded_parent": {
+    "sha": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+    "directories": 689
+  },
+  "reencoded_candidate": {
+    "sha": "a63480f356db4746d90423724b29e82e8c55391c",
+    "directories": 695
+  },
+  "public_cleanup_accessor_resolves": true,
+  "terminal_only_cleanup": true,
+  "source_blobs_independently_rehashed": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "size_bytes": 32725,
+      "sha256": "c46fff6fb1a8115ce7ad57da7c2d899ab9ec065c360edcfc192a4268aea238ef",
+      "git_blob": "64368730f1ec37761289e5f31a929b47c9d0b919"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "size_bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "size_bytes": 15639,
+      "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+      "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe"
+    },
+    {
+      "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+      "size_bytes": 2238,
+      "sha256": "7431273ced1934602c0dfaf3a4761a48d851263e36c624e5ce1ae26ede4ecb22",
+      "git_blob": "2f2034e707a38991158fd48447658462c61ba834"
+    }
+  ],
+  "new_original_requests": false,
+  "no_refs_mutated": true,
+  "no_jvm_or_native_execution": true
+}

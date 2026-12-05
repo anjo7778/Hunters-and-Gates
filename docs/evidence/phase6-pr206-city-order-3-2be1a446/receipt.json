@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "independent_current_source_city_generation_order",
+  "reviewed_at_utc": "2026-12-04 07:23:58 UTC",
+  "source": {
+    "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "actual_test_merge": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "ordered_test_merge_parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    ]
+  },
+  "run_id": 47274969211,
+  "job_id": 144846977002,
+  "artifact_id": 15816328948,
+  "job_conclusion": "success",
+  "original_archive": {
+    "bytes": 2574285,
+    "sha256": "f9723ed7bd98c4777994324c124ca6163803e8c6171582e817434773da434034",
+    "git_blob": "26aeedf6c7a1fc4b77d25a689c17b6b4b412e0c0",
+    "members": 9,
+    "all_crcs_verified": true,
+    "original_bytes_uploaded": true
+  },
+  "original_log": {
+    "bytes": 747671,
+    "git_blob": "5e19af361be8f57403de2e3324b57fba98510442",
+    "sha256": "292730e99f8d38932c63090c43ac7e3c61a5413f28dc64ef51aa24c183657f4c",
+    "log_fetch_count": 1
+  },
+  "independent_verifier": {
+    "api": "verify_city_terrain_audit.verify",
+    "expected_seed": 3,
+    "expected_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "verdict": "PASS",
+    "verifier": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+    "source_files_verified": 21
+  },
+  "artifact_recovery": "Initial signed download reference expired with403 before bytes were obtained; a fresh authorized reference retrieved the same original artifact. No native rerun.",
+  "actual_result": {
+    "checks": 467,
+    "screenshots": 6,
+    "fresh_worlds": 2,
+    "matched_full_height_chunks": 98,
+    "explicit_full_requests": 196,
+    "comparison": {
+      "representatives_equal": true,
+      "matched_chunks": 98,
+      "generation_policy_equal": true,
+      "all_block_hashes_equal": true,
+      "geometry_equal": true,
+      "manifest_equal": true,
+      "all_native_metadata_equal": true,
+      "native_event_sets_complete": true,
+      "feature_pipeline_equal": true,
+      "explicit_full_requests": 196,
+      "native_site_order_reversed": true,
+      "worlds_distinct": true,
+      "scope": "two fresh normal worlds with opposite regional discovery and FULL request orders; not every internal scheduler order",
+      "request_order_reversed": true,
+      "all_block_counts_equal": true,
+      "profile_equal": true,
+      "survey_equal": true
+    }
+  },
+  "original_report_limits": {
+    "fixture": "two independent fresh normal-noise worlds; actual creation/Apply; spectator stays at spawn until ordered generation and all comparison scans finish; no fixture block writes",
+    "input": "synthetic real native-screen clicks/edits and test-only spectator positioning",
+    "hash_scope": "all block registry IDs in the complete build-height 16x16 chunk, ordered y/z/x; mutable state properties excluded",
+    "generation_order_limit": "not every internal scheduler order; native dependency chunks and spawn/client loading are separate from explicit request counts",
+    "human_visual_acceptance": "not_claimed",
+    "terrain_limit": "admission survey plus actual sampled blocks; no matched city-disabled control, complete foundation/shoreline acceptance or outside-rim smoothing proof",
+    "transport_acceptance": "not_tested"
+  },
+  "assistant_image_review": "No additional manual image inspection claimed for seed3; all six original image bytes remain CRC/hash bound and were checked by the unchanged strict API.",
+  "limits": [
+    "Source-specific original passing leaf; other failed/pending source gates remain unwaived.",
+    "No local JVM/Gradle/Minecraft, compiled-class reconstruction, publication or activation claim."
+  ]
+}

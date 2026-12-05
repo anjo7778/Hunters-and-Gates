@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "base_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "base": {
+        "bytes": 14031,
+        "sha256": "cf9d6431f54abc1e742f23bc29f9168760772ffb26d15b4162932758c277fc06",
+        "git_blob": "b813a43991c8d0c13581cf769e6fcd1c013baf17"
+      },
+      "candidate": {
+        "bytes": 30661,
+        "sha256": "62de4508c0b4319398fc82a0f6cb7b166c2c03e1be71a50613e7b3379411e68f",
+        "git_blob": "76945f869378d096109fae6f1a0b21c89fe42b10"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "base": {
+        "bytes": 9794,
+        "sha256": "2e2175619f1ce56aee4c7b251f26f31c0ad4343a68b2a409924d45f7de8001c1",
+        "git_blob": "32787084b16e73a01f67352abb9498efe1f2cf2e"
+      },
+      "candidate": {
+        "bytes": 10115,
+        "sha256": "01bba86f3b372d9d3f06e88220db6e35063dac1ffeadaf3966feea88d189a82c",
+        "git_blob": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 23848,
+    "sha256": "4ee509cd12abd7b13ff0f868a0ac340d7c98d9f24092117058beae3e3973307c",
+    "git_blob": "a1c5c3cd1a583f228c8f9aaf04b3b0a33025e17a"
+  },
+  "static_controls": {
+    "exact_fixture_baseline_recovered_after_removing_only_observation_edits": true,
+    "original_2300_2400_2301_bounds_retained": true,
+    "original_failure_condition_frozen_and_asserted_in_finally": true,
+    "no_new_native_work_driving_call": true,
+    "thread_enumeration_256_actual_pool16_stack12": true,
+    "existing_output_limit_bytes": 131072
+  },
+  "no_local_jvm_or_compilation": true
+}

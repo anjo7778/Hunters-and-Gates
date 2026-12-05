@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "state": "UNPUBLISHED_TEMPLATE_NOT_APPLIED",
+  "baseline_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "baseline_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "target_files": {
+    "README.md": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+    "WORK_CONTINUATION.md": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372",
+    "docs/PHASE6_NATIVE_COMPLETION_STATUS.md": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7",
+    "docs/ROADMAP.md": "6e7d643ee068408c946b20851e72026d25ee1adb",
+    "docs/RELEASING.md": "58bece9764390f16fbf90263f717adcb541d5299"
+  },
+  "operations": [
+    {
+      "id": "readme-current-phase6",
+      "path": "README.md",
+      "baseline_git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "start_byte": 19,
+      "end_byte_exclusive": 378,
+      "baseline_start_line": 3,
+      "baseline_end_line": 8,
+      "old_text_sha256": "25a8646d632a94fae19837a137723284d28320f00badb155aa4d08b01df26f35",
+      "old_text": "The managed pack currently selects **0.6.0-alpha.1**. The additional **Phase 6\nsource is an unreleased 0.6.0-alpha.2 candidate** in\n[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190).\nIts [completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) records the\nrequired final qualification, immutable publication and separate pack activation.\n\n",
+      "replacement_template": "The managed pack selects **{{activation.pack_version}}**, with the published\n**{{release.version}}** addon and the reviewed schema-3 city/transport runtime.\nThe [Phase 6 receipt]({{evidence.final_receipt_repo_path}}) binds its accepted\nsource, immutable publication and separate managed-pack activation. The\n[completion record](docs/PHASE6_NATIVE_COMPLETION_STATUS.md) identifies the\nverified features and their limits.\n\nSource acceptance covers 21 required execution leaves. The release separately\npassed its 12 prerequisite leaves and publisher. Activation verified the actual\npublished JAR with the released-pack server smoke and all five Windows delivery\noperations; these are separate records.\n\n",
+      "reason": "Replace the obsolete current candidate/PR190 introduction only after all final stages are evidenced."
+    },
+    {
+      "id": "readme-active-pin",
+      "path": "README.md",
+      "baseline_git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "start_byte": 2277,
+      "end_byte_exclusive": 3069,
+      "baseline_start_line": 39,
+      "baseline_end_line": 39,
+      "old_text_sha256": "dc563e627b010b1408ea089e8e911418324d00f1fd09774e85049412bb1185f2",
+      "old_text": "The repository's [manifest](manifest.json) and [lock](pack.lock.json) select the published **0.6.0-alpha.1** addon for managed installation, adding the Sans implementation and bundled original native staff provider while retaining physical tournaments, society systems and the redesigned Countries/Hunter Society/Hunter Tablet interfaces. See the [Sans playable guide](docs/SANS_PLAYABLE_GUIDE.md), [exact release and activation receipt](docs/verification/sans-0.6.0-alpha.1.json), and historical [alpha.3 civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the accepted definition from `main`.\n",
+      "replacement_template": "The repository's [manifest](manifest.json) and [lock](pack.lock.json) select the published **{{release.version}}** addon for managed installation, retaining the Sans implementation, bundled original native staff provider, physical tournaments, society systems and the redesigned Countries/Hunter Society/Hunter Tablet interfaces. See the [Sans playable guide](docs/SANS_PLAYABLE_GUIDE.md), [historical Sans alpha.1 release and activation receipt](docs/verification/sans-0.6.0-alpha.1.json), and historical [alpha.3 civic redesign and release evidence](docs/CIVIC_UI_REDESIGN.md), [settings redesign](docs/SETTINGS_UI_REDESIGN.md) and [Phase 3 verification](docs/PHASE3_VERIFICATION.md). Studio installs the selected version after **Get latest build** synchronizes the accepted definition from `main`.\n",
+      "reason": "Update the active pin with one retained-feature list; explicitly label the unchanged Sans alpha.1 receipt as historical."
+    },
+    {
+      "id": "readme-selected-addon",
+      "path": "README.md",
+      "baseline_git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "start_byte": 5675,
+      "end_byte_exclusive": 5723,
+      "baseline_start_line": 83,
+      "baseline_end_line": 83,
+      "old_text_sha256": "1e549916546009b1efba130de27699f335a6371cda1ca01d3549962564e439d5",
+      "old_text": "The selected gameplay addon is **0.6.0-alpha.1**",
+      "replacement_template": "The selected gameplay addon is **{{release.version}}**",
+      "reason": "Update current selection while preserving the family/Sans content paragraph."
+    },
+    {
+      "id": "readme-current-gate-summary",
+      "path": "README.md",
+      "baseline_git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "start_byte": 7563,
+      "end_byte_exclusive": 8594,
+      "baseline_start_line": 111,
+      "baseline_end_line": 124,
+      "old_text_sha256": "0f8c0cc1889aff32c7a40f53a8f5ba919becdf1acef61a38f9b74a91e54217b0",
+      "old_text": "See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and\nthe current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)\nfor the exact upstream APIs, and [the project roadmap](docs/ROADMAP.md) for the\naccepted systems that are still planned. The [powers workflow](.github/workflows/powers.yml)\nbuilds the addon, runs real Minecraft GameTests, and requires rendered\nsingleplayer and city-regression jobs before publication. The city gates cover\nthe optional native city runtime, real generation/save/rejoin, two independent\ngeneration-order seeds and a city-disabled diagnostic control. The standard\ndevelopment/rendered fixture uses the ten external pack mods, including WoM,\nParCool and Epic ParCool; city tests also load the pinned Lost Cities runtime.\nThe managed definition contains those ten external mods and the first-party\naddon, with its declared native staff dependency. Its separate compatibility gate\ntests the exact published addon and is required by the activation review.\n\n",
+      "replacement_template": "See [the alpha guide](docs/POWERS_ALPHA.md) for abilities, building, controls and\nthe current testing boundary, [native integration notes](docs/SLR_INTEGRATION.md)\nfor upstream APIs, and [the roadmap](docs/ROADMAP.md) for accepted future work.\nThe [powers workflow](.github/workflows/powers.yml) requires the core build,\noriginal staff, rendered client, city and modern runtime gates before publication.\nThe complete Phase 6 source receipt additionally includes the ancillary checks\nand both Linux and Windows workshop preflight/restart lanes.\n\nThe managed definition contains **13 CurseForge archives, two reviewed external\nruntime archives and one first-party addon: 16 top-level managed archives**.\nThe addon retains its declared native staff component and corresponding sources.\nThe activation receipt identifies the actual released JAR and definition used\nby the server compatibility and Windows delivery checks.\n\n",
+      "reason": "Replace stale ten-mod/current-development summary; distinguish source, release and activation evidence."
+    },
+    {
+      "id": "readme-schema3-requirement",
+      "path": "README.md",
+      "baseline_git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "start_byte": 8594,
+      "end_byte_exclusive": 8971,
+      "baseline_start_line": 125,
+      "baseline_end_line": 129,
+      "old_text_sha256": "75f0f68ecc8080016076006b461a418c24da38c911b02cc4012e8bef1f54cb41",
+      "old_text": "This pack definition includes **Epic Fight 21.17.3.1, Weapons of Miracles,\nParCool, Epic ParCool and the hunter powers addon** alongside the six-mod baseline. It requires **Minecraft Test Studio 0.5.1 or newer**. The\naddon is pinned to a permanent GitHub prerelease, including its size and SHA-256;\nStudio also verifies the JAR's mod identity and version before installation.\n\n",
+      "replacement_template": "This schema-3 pack requires **Minecraft Test Studio 0.5.2 or newer**.\nIts reviewed native city and transport runtimes retain their pinned sources,\nruntime groups and transformation provenance. The addon is pinned to its\nimmutable GitHub prerelease by filename, byte size and SHA-256; Studio also\nverifies its mod identity and version.\n\n",
+      "reason": "Use the existing published schema3-compatible Studio; do not imply that pack activation upgrades Studio itself."
+    },
+    {
+      "id": "readme-get-latest-build",
+      "path": "README.md",
+      "baseline_git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "start_byte": 8971,
+      "end_byte_exclusive": 9465,
+      "baseline_start_line": 130,
+      "baseline_end_line": 135,
+      "old_text_sha256": "a9fc24b74ebb7684c2a2cb7e79cf00d621d28351d4549533cecc8b709fe4823f",
+      "old_text": "Close Minecraft and Prism, then use Studio's\n**Hunters & Gates → Get latest build**, followed by **Launch test instance**.\nThe synchronized details should show **Pack 0.6.0-alpha.1** and **Powers 0.6.0-alpha.1**.\nThe [published addon](https://github.com/anjo7778/Hunters-and-Gates/releases/tag/huntersgates-v0.6.0-alpha.1)\nand [exact release receipt](docs/verification/sans-0.6.0-alpha.1.json) identify the\nverified build, native GameTests, rendered and city evidence, and activation checks.\n",
+      "replacement_template": "Close Minecraft and Prism. Open **Minecraft Test Studio 0.5.2 or newer**, choose\n**Hunters & Gates → Get latest build**, and confirm **Pack {{activation.pack_version}}**\nand **Powers {{release.version}}** before choosing **Launch test instance**.\nThe [published addon]({{release.url}}) and\n[exact release/activation receipt]({{evidence.final_receipt_repo_path}})\nidentify the verified bytes. Publication and activation alone do not update\nan existing local installation.\n\n",
+      "reason": "Provide current user instructions only after the selected definition and public asset are real."
+    },
+    {
+      "id": "readme-core-definition-count",
+      "path": "README.md",
+      "baseline_git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "start_byte": 10050,
+      "end_byte_exclusive": 10196,
+      "baseline_start_line": 145,
+      "baseline_end_line": 145,
+      "old_text_sha256": "317b8b6a67c34006c252296cab8b5e4300b7449e7db5f16f9f590c105056dc81",
+      "old_text": "This repository contains the pack manifest, ten pinned third-party mod references, one first-party addon release pin, and configuration overrides.",
+      "replacement_template": "This repository contains the pack manifest, thirteen pinned CurseForge references, two reviewed external runtime pins, one first-party addon release pin, and configuration overrides.",
+      "reason": "Describe the activated schema3 top-level definition without counting nested staff/source archives as additional managed pins."
+    },
+    {
+      "id": "readme-studio-selection",
+      "path": "README.md",
+      "baseline_git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "start_byte": 10295,
+      "end_byte_exclusive": 10998,
+      "baseline_start_line": 147,
+      "baseline_end_line": 147,
+      "old_text_sha256": "f49a86a2bea23a2bbe6e59f036e16ab360ab8deb47fab5c9ac9d96ee7c235299",
+      "old_text": "Select **Hunters & Gates** in Minecraft Test Studio 0.5.1 or newer and choose **Get latest build** for the complete managed pack. Studio downloads third-party mods from the official CurseForge CDN and our addon from its pinned GitHub release, then verifies every size and SHA-256 hash. External mod binaries are downloaded only to runtime caches / the dedicated test profile and are not committed here. The reviewed native staff port is built from pinned upstream source and included, with corresponding sources and notices, inside the published addon. A CurseForge import of `manifest.json` and `overrides/` contains only the third-party selection; the manifest cannot encode our GitHub addon release.\n",
+      "replacement_template": "Select **Hunters & Gates** in Minecraft Test Studio 0.5.2 or newer and choose **Get latest build** for the complete managed pack. Studio downloads each archive from its locked upstream URL and verifies every size and SHA-256 hash. External mod binaries are downloaded only to runtime caches / the dedicated test profile and are not committed here. The reviewed native staff port is built from pinned upstream source and included, with corresponding sources and notices, inside the published addon. A CurseForge import of `manifest.json` and `overrides/` contains only the CurseForge selection; it cannot encode the GitHub addon or the two externally delivered runtimes.\n",
+      "reason": "Update only active schema/selection instructions and the importer limitation; preserve staff attribution."
+    },
+    {
+      "id": "readme-lock-and-server-scope",
+      "path": "README.md",
+      "baseline_git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6",
+      "start_byte": 10999,
+      "end_byte_exclusive": 11521,
+      "baseline_start_line": 149,
+      "baseline_end_line": 149,
+      "old_text_sha256": "265c37ae6d3ba46c2c1f592ed3800ef2bf5596773f540d2c5142942ffe17707e",
+      "old_text": "`pack.lock.json` records the exact downloads, sizes, hashes and CurseForge project/file IDs, plus the separate `first_party` addon pin. All ten external mods and the first-party addon are included in the dedicated-server compatibility run, including the actual published addon JAR and its declared native staff dependency. A side field represents the tested install target, not a claim that a mod is compatible. Do not exclude a failing mod silently; report compatibility failures and deliberately review any pack change.\n",
+      "replacement_template": "`pack.lock.json` records the exact downloads, sizes, hashes and real CurseForge project/file IDs, plus the separate `external_runtime` and `first_party` pins. The released-pack compatibility receipt records the actual installed server-side archive set and the published addon, including its declared native staff dependency. A side field represents the tested install target, not a claim that a mod is compatible. Do not exclude a failing mod silently; report compatibility failures and deliberately review any pack change.\n",
+      "reason": "Avoid equating definition counts, nested archives and side-specific installed server evidence."
+    },
+    {
+      "id": "continuation-final-front",
+      "path": "WORK_CONTINUATION.md",
+      "baseline_git_blob": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372",
+      "start_byte": 0,
+      "end_byte_exclusive": 52,
+      "baseline_start_line": 1,
+      "baseline_end_line": 2,
+      "old_text_sha256": "4a0a8494beff5d209a8ef62953125c3cdfc8b9764860cbce65b9a7a174cb3e12",
+      "old_text": "# Phase 6 continuation — candidate, not released\n\n",
+      "replacement_template": "# Phase 6 delivery handoff — {{release.version}}\n\n## Accepted source, release and activation\n\nPhase 6's delivered scope is recorded in\n[the final receipt]({{evidence.final_receipt_repo_path}}) and\n[completion status](docs/PHASE6_NATIVE_COMPLETION_STATUS.md).\nThe accepted source is `{{source.head_sha}}`, tree `{{source.tree}}`,\nmerged as `{{source.merged_main_sha}}` through [the source PR]({{source.pull_request_url}}).\nAll 21 required source leaves passed on that exact qualified tree.\n\nThe separate [release]({{release.url}}) was published from\n`{{release.source_sha}}` after all 12 release prerequisites and the publisher\npassed. Its JAR is **{{release.addon.size_bytes}} bytes**, SHA-256\n`{{release.addon.sha256}}`. The publication receipt retains the actual direct tag,\npublic asset verification and source/main tree equality at publication.\n\n[Activation]({{activation.pull_request_url}}) merged as\n`{{activation.merged_main_sha}}` and selects Pack **{{activation.pack_version}}**,\nlock schema **3**. Its **13 CF + 2 external + 1 first-party = 16** top-level\narchives passed the actual released-pack server smoke and Windows\ninstall/update/rollback/resync/repair sequence. Source CI against the prior\nactive pin is not substituted for these activation checks.\n\n## Use and maintenance\n\nClose Minecraft and Prism. With **Test Studio 0.5.2 or newer**, select\n**Hunters & Gates → Get latest build**; confirm Pack **{{activation.pack_version}}**\nand Powers **{{release.version}}**, then launch the test instance.\nA direct Prism launch uses the last synchronized installation.\n\n{{scope.delivered_features}}\n\n{{scope.verified_scope_summary}}\n\nThe 225 artifact/runestone target entries are a defined source catalogue set,\nnot 225 manual playtests. Automated key input and controlled native fixtures\nestablish their recorded cases. The ranked fixtures retain\n`controlled_combat_damage=true` and `actual_portal_entry=false`.\nNo human-playtest or exhaustive visual/balance claim is added.\nConditional paths not exercised in the final receipts: {{scope.unexercised_conditional_branches}}.\n\nFuture Phase 3.16/3.17, unrelated later Phase 4 scope, Phase 7 completion and\nremaining family expansion retain their roadmap status. Maintenance begins\nfrom the actual current main/active pin and the final receipt; runtime changes\nrequire a new immutable version and the existing release procedure.\n\n## Historical source and release records\n\nEvery section below is retained from the exact pre-finalization document.\nIts words such as “current”, “remaining”, “active” and “pending” apply to the\nsource or prior release named in that section. The Sans alpha.1 instructions\nremain that release's historical record; the current instructions are above.\n\n",
+      "reason": "Replace only the document title/prefix; preserve every old Sans, failure, Phase4/5 and continuation paragraph byte-for-byte."
+    },
+    {
+      "id": "status-final-front",
+      "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+      "baseline_git_blob": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7",
+      "start_byte": 0,
+      "end_byte_exclusive": 39,
+      "baseline_start_line": 1,
+      "baseline_end_line": 2,
+      "old_text_sha256": "555f804ff0f03532d94a1aa9277024db9f304560494f51827a19d7f749f24651",
+      "old_text": "# Phase 6 native completion candidate\n\n",
+      "replacement_template": "# Phase 6 delivery and native verification — {{release.version}}\n\n## Accepted delivery — {{completed_date_toronto}}\n\nThe [final receipt]({{evidence.final_receipt_docs_path}}) binds four distinct\ndecisions. Passing a component diagnostic or publishing an addon does not\nsubstitute for the other stages.\n\n| Stage | Accepted scope | Exact binding |\n| --- | --- | --- |\n| Final source | All 21 required execution leaves | Head `{{source.head_sha}}`; tree `{{source.tree}}`; merged `{{source.merged_main_sha}}` |\n| Immutable release | 12 release prerequisites plus the publisher | Source `{{release.source_sha}}`; [published version]({{release.url}}) |\n| Managed activation | Schema 3; 13 CF + 2 external + 1 first-party = 16 top-level archives | [Activation PR]({{activation.pull_request_url}}); main `{{activation.merged_main_sha}}` |\n| Released-pack operations | Actual server boot/tick/save/shutdown and all five Windows delivery operations | Original activation receipts linked by the final receipt |\n\n### Delivered features and source-bound results\n\n{{scope.delivered_features}}\n\n{{scope.verified_scope_summary}}\n\nThe source graph's 21 leaves are listed below. Original reports, compiled/source\nbindings and applicable strict verifier outcomes remain attached to each receipt;\na metadata-only success is not a substitute.\n\n{{source.gate_rows}}\n\nThe 12 release prerequisites reran on the actual release source before the\nseparate publisher. The release JAR is **{{release.addon.size_bytes}} bytes**,\nSHA-256 `{{release.addon.sha256}}`. The public release contains the JAR and\n`SHA256SUMS`; the build artifact's `release.json` is retained as build evidence.\nPublisher verification requires source/main **tree equality at publication**;\ntheir commit IDs need not be identical.\n\n### Activation and user access\n\nThe separate activation preserves the original ten CF pins and six overrides,\nadds the reviewed city/transport entries, and selects the independently\ndownloaded public JAR. The installed-archive count refers to top-level managed\npins; the nested native staff runtime and unloaded corresponding-source archive\nare separately attributed components inside the addon.\n\nThe server receipt tests the actual released pack in a disposable world.\nThe Windows delivery job retains its terminal API record and original log with\nfive exact PASS checkpoints: previous-pack install, candidate update, rollback,\nresync and missing-addon denial/repair. Its preserved save/settings evidence uses\ndisposable byte markers; it is not a human player's world-load test.\n\nClose Minecraft and Prism; use **Test Studio 0.5.2 or newer → Hunters & Gates →\nGet latest build**. Confirm Pack **{{activation.pack_version}}** and Powers\n**{{release.version}}**, then launch. Publication and activation do not themselves\nsynchronize a user's existing installation.\n\n### Evidence boundaries\n\nThe 225 target entries comprise **60 artifacts, 100 ordinary skill runestones,\n50 ordinary equipment runestones and 15 exceptional runestones**. This is a\nparticular target set, not the entire equipment JSON row count, and does not\nestablish that every entry was manually played or exhaustively balanced.\n\nNative/rendered automation uses real engine behavior with automated key input\nand documented fixture controls. Ranked dungeon fixtures retain\n`controlled_combat_damage=true` and `actual_portal_entry=false`; their completion\ndoes not assert that a human player walked through every ranked portal.\nNo human input/visual playtest is claimed. Unexercised conditional paths:\n{{scope.unexercised_conditional_branches}}.\n\nPhase 3.16/3.17, unrelated later Phase 4 and Phase 7 scope, remaining family\nexpansion and broader balance remain separate. The final receipt distinguishes\nordinary AIR arrival from finite final-stop coverage and records actual\nsave/reopen/ownership evidence without promoting an unobserved branch.\n\n## Historical qualification records\n\nThe following original paragraphs are preserved verbatim. Their pending,\ncurrent-source and active-pack statements describe their named checkpoints.\nEarlier failures remain failures; later passing sources do not rewrite them.\n\n",
+      "reason": "Add final stage/source/coverage receipt ahead of the untouched historical qualification body."
+    },
+    {
+      "id": "roadmap-active-definition",
+      "path": "docs/ROADMAP.md",
+      "baseline_git_blob": "6e7d643ee068408c946b20851e72026d25ee1adb",
+      "start_byte": 193,
+      "end_byte_exclusive": 598,
+      "baseline_start_line": 5,
+      "baseline_end_line": 9,
+      "old_text_sha256": "e1af49b408c1a48a56c76236464ef4e57708a0f0d29ffad491011caf19044708",
+      "old_text": "The repository manifest/lock currently pin `0.6.0-alpha.1`; the\n[Sans release receipt](verification/sans-0.6.0-alpha.1.json) records its\npublication and activation. Version-specific milestone descriptions below\nretain their historical releases. The Phase 6 `0.6.0-alpha.2` candidate remains\nsubject to [final source qualification, publication and separate activation](PHASE6_NATIVE_COMPLETION_STATUS.md).\n",
+      "replacement_template": "The repository manifest/lock select **{{activation.pack_version}}**, with the\npublished **{{release.version}}** addon and the separately accepted schema-3\nruntime. The [Phase 6 receipt]({{evidence.final_receipt_docs_path}}) records its\n21-leaf source acceptance, 12 release prerequisites plus publisher, and actual\nreleased-pack activation checks. The earlier\n[Sans release receipt](verification/sans-0.6.0-alpha.1.json) retains alpha.1's\npublication and activation. Version-specific milestone and development-activation\nstatements below remain historical to their named sources; activating these\nreviewed runtime pins does not complete unrelated future Phase 4 or Phase 7 work.\n",
+      "reason": "Update active-pack summary while retaining the Sans receipt and every future-scope paragraph."
+    },
+    {
+      "id": "roadmap-phase6-delivery-status",
+      "path": "docs/ROADMAP.md",
+      "baseline_git_blob": "6e7d643ee068408c946b20851e72026d25ee1adb",
+      "start_byte": 111605,
+      "end_byte_exclusive": 112290,
+      "baseline_start_line": 1626,
+      "baseline_end_line": 1636,
+      "old_text_sha256": "00154b24d99a61a97afe6f1c6f72d33618cdf52fc5cff6f97c0c6cb6457c01e6",
+      "old_text": "## 6. Advanced gates, equipment, endgame and System services — source candidate; final qualification pending\n\nThe integrated implementation and its source-specific evidence are tracked in\n[the current completion status](PHASE6_NATIVE_COMPLETION_STATUS.md) and\n[PR #190](https://github.com/anjo7778/Hunters-and-Gates/pull/190). The latest\noriginal combined trial failed four of its twenty-one required execution leaves.\nReviewed corrections still require final-source native/rendered execution;\ncomponent results and an earlier release do not establish Phase 6 completion.\nThe scope below remains the accepted direction. Alpha.2 is not yet published\nor selected by the managed pack.\n\n",
+      "replacement_template": "## 6. Advanced gates, equipment, endgame and System services — qualified delivery scope\n\nThe delivered **{{release.version}}** scope is enumerated in\n[the completion record](PHASE6_NATIVE_COMPLETION_STATUS.md) and\n[final receipt]({{evidence.final_receipt_docs_path}}), bound to source tree\n`{{source.tree}}`, its immutable release and the separate schema-3 activation.\nIts final source passed all 21 required leaves; the release separately passed\n12 prerequisites and its publisher, followed by the actual released-pack server\nand five Windows delivery operations.\n\nThe 225 artifact/runestone target entries are catalogue/implementation coverage,\nnot 225 manual playtests or a claim of exhaustive balance. Recorded native\nfixtures include controlled combat and `actual_portal_entry=false`; automated\nkeys do not establish human input or visual acceptance. The accepted direction\nbelow is preserved; implementation claims are limited to the final receipt.\nFuture Phase 3.16/3.17, unrelated Phase 4/7 scope and family expansion retain their\nown acceptance boundaries.\n\n",
+      "reason": "Replace the obsolete current qualification paragraph; preserve the Phase6 scope table and all unrelated sections."
+    },
+    {
+      "id": "releasing-completed-phase6-receipt",
+      "path": "docs/RELEASING.md",
+      "baseline_git_blob": "58bece9764390f16fbf90263f717adcb541d5299",
+      "start_byte": 378,
+      "end_byte_exclusive": 414,
+      "baseline_start_line": 9,
+      "baseline_end_line": 9,
+      "old_text_sha256": "b769ab9ce40584968a732fb621161043b283295bca93749c459e7118fa63bc2b",
+      "old_text": "## Publish a verified addon version\n",
+      "replacement_template": "## Phase 6 delivery record\n\nThe [{{release.version}} release]({{release.url}}) and\n[final receipt]({{evidence.final_receipt_docs_path}}) record distinct completed\nstages: **21 source leaves**, **12 release prerequisites plus publisher**, and\na separate **schema-3 activation with 16 top-level archives** qualified by the\nactual released-pack operational checks. The source graph's compatibility and\ndelivery results may exercise the prior active pin; only the separately bound\nactivation runs establish delivery of the new published JAR.\n\nThe accepted source tree is `{{source.tree}}`. Publication used actual source\n`{{release.source_sha}}` with equal current-main tree at publication, a direct\ntag to that source, and independently verified public JAR/checksum bytes.\nThe public release assets are the JAR and `SHA256SUMS`; `release.json` belongs\nto the retained build artifact and is not invented as a third public asset.\n\nActivation merged as `{{activation.merged_main_sha}}`. It preserves the original\nten CF pins and six overrides and adds the reviewed pins for **13 CF + 2 external\n+ 1 first-party = 16**. Its actual server run booted, ticked, saved and shut down.\nThe Windows PR-only delivery job performed previous-pack install, candidate\nupdate, rollback, resync and missing-addon denial/repair. This workflow retains\nthose five PASS checkpoints in its original job log; it has no artifact-upload\nor JSON-receipt step. Preserved save/settings checks use disposable byte markers.\n\nThe existing **Studio 0.5.2 or newer** requirement and publication provenance\nbelow apply. Close Minecraft and Prism, then choose **Hunters & Gates → Get latest\nbuild**, confirm Pack **{{activation.pack_version}}** / Powers\n**{{release.version}}**, and launch. These instructions do not imply that\npublication alone synchronizes a local profile.\n\n## Publish a verified addon version\n",
+      "reason": "Insert actual final receipt before unchanged release procedure; do not weaken its tree/tag or immutable-asset guards."
+    },
+    {
+      "id": "releasing-current-schema",
+      "path": "docs/RELEASING.md",
+      "baseline_git_blob": "58bece9764390f16fbf90263f717adcb541d5299",
+      "start_byte": 6176,
+      "end_byte_exclusive": 6247,
+      "baseline_start_line": 99,
+      "baseline_end_line": 99,
+      "old_text_sha256": "745c7c740be57df0222cc45cf8233893ba142f56d3f382c91effdea77d900a6e",
+      "old_text": "The installed pack continues to use the existing schema-2 JAR delivery.",
+      "replacement_template": "The active Phase 6 pack uses schema 3 for the reviewed external runtime records while preserving the existing first-party JAR identity checks.",
+      "reason": "Correct the active schema clause only; preserve every Sans/native staff and Studio0.5.2 provenance paragraph."
+    }
+  ],
+  "protected_regions": [
+    {
+      "path": "README.md",
+      "baseline_lines": [
+        9,
+        37
+      ],
+      "reason": "Published society and Sans/family historical paragraphs",
+      "bytes": 1898,
+      "sha256": "95934c15cb10463feca5ac74571166ccfc5f31fa04ddc205e02cee2d38f2cdb6"
+    },
+    {
+      "path": "README.md",
+      "baseline_lines": [
+        41,
+        79
+      ],
+      "reason": "Historical Phase5 release and evidence",
+      "bytes": 2572,
+      "sha256": "88a8aa0b2ec5ea79f45e6dab1d847d72114c5852ad18838fe8b5bb87dfc22851"
+    },
+    {
+      "path": "README.md",
+      "baseline_lines": [
+        91,
+        109
+      ],
+      "reason": "Original staff attribution and separate family scope",
+      "bytes": 1391,
+      "sha256": "763a6c472de29a9856b84be15cc64cd6f6c3a2ae6a40550d2d423826d5acf2dc"
+    },
+    {
+      "path": "WORK_CONTINUATION.md",
+      "baseline_lines": [
+        3,
+        570
+      ],
+      "reason": "Entire prior continuation and Sans/Phase4/Phase5 history",
+      "bytes": 37201,
+      "sha256": "4b6be819b3c2927bd4a379b253ecef05813ab27721ad02be4728da378da0ed60"
+    },
+    {
+      "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+      "baseline_lines": [
+        3,
+        530
+      ],
+      "reason": "Entire original qualification and failure history",
+      "bytes": 40627,
+      "sha256": "73c8d3af9610c56843dc460e8a954a57736a04fae243e90ea240d176b60f49d8"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "baseline_lines": [
+        10,
+        1625
+      ],
+      "reason": "Phase3.16/3.17, Phase4 and Phase5 scope",
+      "bytes": 111007,
+      "sha256": "17eac6b1e2416782226c873ef8237e5427c2039e5ca9b00f8681983c8562b72f"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "baseline_lines": [
+        1637,
+        1848
+      ],
+      "reason": "Accepted Phase6 scope table and all Phase7/later scope",
+      "bytes": 15216,
+      "sha256": "a4f139e1205bd9ce28a7c1674d99a984a50a134b3c53bddf12a3453d7d05ac7a"
+    },
+    {
+      "path": "docs/RELEASING.md",
+      "baseline_lines": [
+        64,
+        75
+      ],
+      "reason": "Existing Studio0.5.2 publication and version requirements",
+      "bytes": 862,
+      "sha256": "6d0998b45a911c49f5d489c93ed63fe796ac45e84835d747ac42eb3cba2871ce"
+    },
+    {
+      "path": "docs/RELEASING.md",
+      "baseline_lines": [
+        101,
+        118
+      ],
+      "reason": "Sans/native staff corresponding-source and qualification paragraphs",
+      "bytes": 1221,
+      "sha256": "a401f6fda57f258c572ae1e62e0ebddbb398d998bcfcae01bbcfc7e158962e66"
+    }
+  ],
+  "placeholders": [
+    "activation.merged_main_sha",
+    "activation.pack_version",
+    "activation.pull_request_url",
+    "completed_date_toronto",
+    "evidence.final_receipt_docs_path",
+    "evidence.final_receipt_repo_path",
+    "release.addon.sha256",
+    "release.addon.size_bytes",
+    "release.source_sha",
+    "release.url",
+    "release.version",
+    "scope.delivered_features",
+    "scope.unexercised_conditional_branches",
+    "scope.verified_scope_summary",
+    "source.gate_rows",
+    "source.head_sha",
+    "source.merged_main_sha",
+    "source.pull_request_url",
+    "source.tree"
+  ],
+  "finalization": "Fill only from root-reviewed actual receipts, validate with render_final_patch.py, then review the isolated final diff before any canonical edit."
+}

@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "kind": "release6db_core_terminal_failure_metadata",
+  "recorded_at_utc": "2026-12-04T04:07:47Z",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "original_run": 47242255457,
+  "original_job": {
+    "id": 144786831593,
+    "name": "build-and-test",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 47242255457,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Validate exact release branch and addon version",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Enforce family contribution ownership",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 6
+      },
+      {
+        "name": "Assemble family PR outputs without requiring workers to commit aggregates",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Require deterministic family source and generated catalogues",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Validate pack definition",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Verify NPC acquisition evidence negative controls",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Prepare verified native dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Audit exact native gate and Forgeworks resource contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Verify asset permissions, source hashes and required notices",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Build addon and run unit tests",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Test native System integration in a disposable game world",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 15
+      },
+      {
+        "name": "Earn the authentic God discovery in a separate always-fresh native world",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 16
+      },
+      {
+        "name": "Require exactly one genuine God acquisition and original saved receipts",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 17
+      },
+      {
+        "name": "Acquire the NPC-first Aegis through its separate always-fresh native world",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18
+      },
+      {
+        "name": "Require exactly one genuine NPC acquisition and original custody receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19
+      },
+      {
+        "name": "Retain bounded original NPC acquisition receipts and scrubbed failure log",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20
+      },
+      {
+        "name": "Verify player powers with optional Hunter Society absent",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 21
+      },
+      {
+        "name": "Collect scrubbed test evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Package verified first-party addon and checksums",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 23
+      },
+      {
+        "name": "Upload addon",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 24
+      },
+      {
+        "name": "Upload test results",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25
+      },
+      {
+        "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 48
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 49
+      },
+      {
+        "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 50
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 51
+      }
+    ]
+  },
+  "original_core_artifact": {
+    "id": 15807868993,
+    "name": "huntersgates-test-results-6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+    "size_in_bytes": 2467465,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15807868993",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15807868993/zip",
+    "expired": false,
+    "created_at": "2026-12-04T04:06:33Z",
+    "expires_at": "2026-12-11T04:06:32Z",
+    "updated_at": "2026-12-04T04:06:33Z",
+    "digest": "sha256:94344f7488c7fe310fbb53e996f3294336ced822948c956cd2ee06feac1d632c",
+    "workflow_run": {
+      "id": 47242255457,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "release/huntersgates-v0.6.0-alpha.2",
+      "head_sha": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d"
+    }
+  },
+  "staff_metadata": {
+    "job": {
+      "id": 144786832254,
+      "name": "native-staff / native-staff-candidate",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47242255457,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify Wukong custody codec and dormant timer projection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Prepare exact upstream source, native assets and license notices",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Fetch existing hash-pinned dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify actual native registries, animations, stance custody and input guard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Require all original native staff tests and inspected archives",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Install virtual display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Exercise actual staff controls, native combat and held renderer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Require exact-source original native staff framebuffer evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Archive bounded build diagnostics only",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31
+        }
+      ]
+    },
+    "artifact": {
+      "id": 15806899438,
+      "name": "wukong-native-staff-diagnostics",
+      "size_in_bytes": 6901820,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15806899438",
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15806899438/zip",
+      "expired": false,
+      "created_at": "2026-12-04T04:05:36Z",
+      "expires_at": "2026-12-11T04:05:35Z",
+      "updated_at": "2026-12-04T04:05:36Z",
+      "digest": "sha256:5d55f85995d17cfd7fc7a3a6747b92c2d5de4f73d7888ff441c2398cbf5daec6",
+      "workflow_run": {
+        "id": 47242255457,
+        "repository_id": 1478437864,
+        "head_repository_id": 1478437864,
+        "head_branch": "release/huntersgates-v0.6.0-alpha.2",
+        "head_sha": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d"
+      }
+    }
+  },
+  "one_original_log_attempt": {
+    "tool": "github.fetch_workflow_job_logs",
+    "job_id": 144786831593,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+        }
+      ],
+      "isError": true
+    },
+    "returned_log_bytes": 0,
+    "repeated": false
+  },
+  "scope": {
+    "full_native_step_failed": true,
+    "secondary_strict_god_step_failed": true,
+    "failing_native_case": "uninspected",
+    "actual_xml_counts": "uninspected",
+    "actual_checkout_log_binding": "unavailable",
+    "zip_bytes_and_crc_verified": false,
+    "native_failure_cause": "not established",
+    "no_rerun_or_ref_change": true
+  },
+  "limits": "This original release attempt and its source6db are distinct from corrected27 diagnostic CORE. API metadata is preserved, not a substitute for original ZIP/XML inspection."
+}

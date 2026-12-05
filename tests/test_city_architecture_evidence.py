@@ -18,6 +18,8 @@ class CityArchitectureEvidenceTests(unittest.TestCase):
         for name in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01","hg_market_lane_homes_01"):
             checks+=[{"name":"native_original_building_blocks_and_access_path_"+name,"schematic":name,"materials":{"minecraft:polished_andesite_stairs":20,"minecraft:light_blue_bed":12,"minecraft:barrel":6},"native_path_nodes":len(initial)+len(room),"native_initial_path":initial,"native_room_path":room,"landing_goal":[7,69,0],"goal":[10,69,10],"native_path_end":[10,69,10]},
                      {"name":"native_villager_enters_and_reaches_upper_home_"+name,"server_ticks":100,"actor_ticks":98,"no_ai":False,"native_visitor":{"profession":"minecraft:nitwit","adult":True},"landing_on_ground":True,"landing_arrival":[7.5,69,.5],"start":[0.5,64,0.5],"end":[10.5,69,10.5],"goal":[10,69,10]}]
+        checks[-2]["materials"]["minecraft:light_blue_bed"]=16
+        checks[-1]["native_intact_bed_pairs"]=8;checks[-1]["native_bed_feet"]=[[i,69,0] for i in range(8)]
         return {"schema":1,"status":"passed","source":"expected","checks":checks}
     def verify(self,data,architecture=True):
         self.path.write_text(json.dumps(data),encoding="utf-8")
@@ -28,6 +30,15 @@ class CityArchitectureEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.verify(data)
     def test_earlier_two_building_receipt_cannot_certify_the_expanded_library(self):
         data=self.sample();data["checks"]=data["checks"][:8]
+        with self.assertRaises(ValueError):self.verify(data)
+
+    def test_authored_beds_cannot_substitute_for_actual_post_walk_pairs(self):
+        for value in (None,0,6,7,8.0,True):
+            data=self.sample();data["checks"][-1]["native_intact_bed_pairs"]=value
+            with self.assertRaises(ValueError):self.verify(data)
+        data=self.sample();data["checks"][-1]["native_bed_feet"][-1]=data["checks"][-1]["native_bed_feet"][0]
+        with self.assertRaises(ValueError):self.verify(data)
+        data=self.sample();data["checks"][-2]["materials"]["minecraft:light_blue_bed"]=12
         with self.assertRaises(ValueError):self.verify(data)
 
     def test_previous_four_building_receipt_cannot_certify_fifth_layout(self):

@@ -59,6 +59,7 @@ public final class CityProviderNativeProbe {
     private static final List<BlockPos> observedSteps=new ArrayList<>();
     private static Map<String,Object> architectureObservation;
     private static int walkTicks,architectureVariant;
+    private static List<BlockPos> marketBedFeet=List.of();
     private static final List<Map<String,Object>> walkTrace=new ArrayList<>();
     private static final List<Map<String,Object>> nativePathDenials=new ArrayList<>();
     private static final List<String> ARCHITECTURE=List.of("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01","hg_market_lane_homes_01");
@@ -168,6 +169,16 @@ public final class CityProviderNativeProbe {
                     if(walkLeg==0){landingArrival=walker.position();landingOnGround=walker.onGround();startRoomPath();walkLeg=1;report("running",null);return;}
                     require(walker.tickCount>=10&&walker.position().distanceToSqr(walkStart)>=25,"Actual native body movement/ticks are required");
                     var completed=new java.util.LinkedHashMap<String,Object>(Map.of("name","native_villager_enters_and_reaches_upper_home_"+ARCHITECTURE.get(architectureVariant),"server_ticks",walkTicks,"actor_ticks",walker.tickCount,"start",List.of(walkStart.x,walkStart.y,walkStart.z),"end",List.of(walker.getX(),walker.getY(),walker.getZ()),"goal",List.of(walkGoal.getX(),walkGoal.getY(),walkGoal.getZ()),"no_ai",walker.isNoAi(),"native_visitor",Map.of("profession",BuiltInRegistries.VILLAGER_PROFESSION.getKey(walker.getVillagerData().getProfession()).toString(),"adult",!walker.isBaby()),"landing_on_ground",landingOnGround,"landing_arrival",List.of(landingArrival.x,landingArrival.y,landingArrival.z)));
+                    if(ARCHITECTURE.get(architectureVariant).equals("hg_market_lane_homes_01")){
+                        require(marketBedFeet.size()==8,"The actual eight native bed feet must remain attributed");
+                        for(var at:marketBedFeet){
+                            var foot=city.getBlockState(at);
+                            require(foot.is(net.minecraft.world.level.block.Blocks.LIGHT_BLUE_BED)&&foot.getValue(net.minecraft.world.level.block.BedBlock.PART)==net.minecraft.world.level.block.state.properties.BedPart.FOOT,"A generated market-lane bed disappeared during native walking: "+at);
+                            var head=city.getBlockState(at.relative(foot.getValue(net.minecraft.world.level.block.BedBlock.FACING)));
+                            require(head.is(foot.getBlock())&&head.getValue(net.minecraft.world.level.block.BedBlock.PART)==net.minecraft.world.level.block.state.properties.BedPart.HEAD&&head.getValue(net.minecraft.world.level.block.BedBlock.FACING)==foot.getValue(net.minecraft.world.level.block.BedBlock.FACING)&&foot.canSurvive(city,at),"An actual native market-lane bed pair is incomplete: "+at);
+                        }
+                        completed.put("native_intact_bed_pairs",marketBedFeet.size());completed.put("native_bed_feet",marketBedFeet.stream().map(at->List.of(at.getX(),at.getY(),at.getZ())).toList());
+                    }
                     completed.put("actor_uuid",walker.getUUID().toString());completed.put("directed_input",STREET_ACCESS?"vanilla_brain_and_path_navigation":"vanilla_brain_walk_target");completed.put("autonomous_civic_job_claim",false);completed.put("native_path_denials",List.copyOf(nativePathDenials));completed.put("native_walk_trace",List.copyOf(walkTrace));CHECKS.add(completed);
                     clearArchitectureWalk();
                     if(++architectureVariant<ARCHITECTURE.size()){
@@ -194,18 +205,23 @@ public final class CityProviderNativeProbe {
             var at=new ChunkPos(x,z);
             if(CityWorldAPI.lotAtIfPlanned(city,at.getMiddleBlockPosition(y)).map(value->lot.schematicName().equals(value.schematicName())).orElse(false))footprint.add(at.toLong());
         }
-        var doors=new ArrayList<BlockPos>();var beds=new ArrayList<BlockPos>();var census=new TreeMap<String,Integer>();
+        var doors=new ArrayList<BlockPos>();var beds=new ArrayList<BlockPos>();var bedFeet=new ArrayList<BlockPos>();var census=new TreeMap<String,Integer>();
         for(int yy=y;yy<=y+17;yy++)for(int z=minZ;z<minZ+48;z++)for(int x=minX;x<minX+48;x++){
             if(!footprint.contains(ChunkPos.asLong(x>>4,z>>4)))continue;
             var at=new BlockPos(x,yy,z);var state=city.getBlockState(at);String id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
             if(id.equals("minecraft:polished_andesite_stairs"))observedSteps.add(at);
             if(id.equals("minecraft:polished_andesite_stairs")||id.equals("minecraft:light_blue_bed")||id.equals("minecraft:birch_door")||id.equals("minecraft:furnace")||id.equals("minecraft:barrel"))census.merge(id,1,Integer::sum);
             if(state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock&&state.getValue(net.minecraft.world.level.block.DoorBlock.HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER&&yy<=y+2)doors.add(at);
+            if(state.is(net.minecraft.world.level.block.Blocks.LIGHT_BLUE_BED)&&state.getValue(net.minecraft.world.level.block.BedBlock.PART)==net.minecraft.world.level.block.state.properties.BedPart.FOOT)bedFeet.add(at.immutable());
             if(state.getBlock() instanceof net.minecraft.world.level.block.BedBlock&&yy>=y+5)for(var direction:net.minecraft.core.Direction.Plane.HORIZONTAL){
                 var beside=at.relative(direction);if(clearStanding(beside))beds.add(beside);
             }
         }
         require(census.getOrDefault("minecraft:polished_andesite_stairs",0)>=20&&census.getOrDefault("minecraft:light_blue_bed",0)>=12&&census.getOrDefault("minecraft:barrel",0)>=6&&!doors.isEmpty()&&!beds.isEmpty(),"Native original building lacks required furniture/stairs/entrance: "+census);
+        if(lot.schematicName().equals("hg_market_lane_homes_01")){
+            require(census.getOrDefault("minecraft:light_blue_bed",0)==16&&bedFeet.size()==8,"All eight authored market-lane bed pairs must actually generate: "+census);
+            marketBedFeet=List.copyOf(bedFeet);
+        }
         // Cafe/public and residential/stair entrances have different purposes.
         // Choose the actual supported entry nearest the observed native lower flight
         // before the body is spawned; never reposition an admitted actor to force a path.
@@ -237,6 +253,9 @@ public final class CityProviderNativeProbe {
                 streetDoor=door;
             }
             architectureObserver=TestHunters.observerInLevel(city,start);
+            // Complete the genuine teleport packet emitted by the existing mock
+            // login owner; do not duplicate connection ticks or force actor flags.
+            architectureObserver.acknowledgeNativeTeleports();
             walker.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(start));
             walker.finalizeSpawn(city,city.getCurrentDifficultyAt(start),net.minecraft.world.entity.MobSpawnType.COMMAND,null);walker.setPersistenceRequired();
             // A directed visitor has no job assignment. Use vanilla's nonworking
@@ -385,7 +404,7 @@ public final class CityProviderNativeProbe {
         if(walker!=null){walker.discard();walker=null;}
         if(architectureObserver!=null){architectureObserver.close();architectureObserver=null;}
         if(city!=null)for(var chunk:architectureTickets)city.setChunkForced(chunk.x,chunk.z,false);
-        architectureTickets.clear();observedAccessChunks.clear();streetDoor=null;streetPath=List.of();
+        architectureTickets.clear();observedAccessChunks.clear();marketBedFeet=List.of();streetDoor=null;streetPath=List.of();
     }
     private static void finish(Throwable failure){
         finished=true;clearArchitectureWalk();

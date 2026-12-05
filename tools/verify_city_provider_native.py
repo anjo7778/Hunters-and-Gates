@@ -48,7 +48,7 @@ def verify_architecture(checks):
         if building.get("schematic") != name:
             raise ValueError("A different building cannot stand in for original HG architecture")
         materials=building.get("materials",{})
-        for material_id,minimum in {"minecraft:polished_andesite_stairs":20,"minecraft:light_blue_bed":12,"minecraft:barrel":6}.items():
+        for material_id,minimum in {"minecraft:polished_andesite_stairs":20,"minecraft:light_blue_bed":16 if name=="hg_market_lane_homes_01" else 12,"minecraft:barrel":6}.items():
             if type(materials.get(material_id)) is not int or not minimum<=materials[material_id]<=10000:
                 raise ValueError("Missing actual original furniture/stair blocks")
         if type(building.get("native_path_nodes")) is not int or not 8<=building["native_path_nodes"]<=4096:
@@ -61,6 +61,12 @@ def verify_architecture(checks):
         if (walk.get("no_ai") is not False or walk.get("landing_on_ground") is not True or type(walk.get("server_ticks")) is not int or not 1<=walk["server_ticks"]<=400
                 or type(walk.get("actor_ticks")) is not int or not 10<=walk["actor_ticks"]<=1000):
             raise ValueError("Native walker did not tick with ordinary AI")
+        if name=="hg_market_lane_homes_01":
+            feet=walk.get("native_bed_feet")
+            if (type(walk.get("native_intact_bed_pairs")) is not int or walk["native_intact_bed_pairs"]!=8 or not isinstance(feet,list) or len(feet)!=8
+                    or any(not isinstance(at,list) or len(at)!=3 or any(type(v) is not int for v in at) for at in feet)
+                    or len({tuple(at) for at in feet})!=8):
+                raise ValueError("All eight actual native bed pairs must remain intact after walking")
         visitor=walk.get("native_visitor",{})
         if visitor.get("profession")!="minecraft:nitwit" or visitor.get("adult") is not True:
             raise ValueError("Missing genuine adult nonworking native visitor context")

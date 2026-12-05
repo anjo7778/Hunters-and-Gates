@@ -251,12 +251,12 @@ def market_lane_homes():
      b.fill(22,24,floor,floor+3,17,17,'white_terracotta')
      b.fill(25,25,floor,floor+3,18,19,'air')
      # Four sleeping places per occupied upper level; service owners remain external.
-     for x,z in [(6,14),(10,14),(6,23),(23,16)]:
+     for x,z in [(6,14),(10,14),(6,23),(23,15)]:
       b.bed(x,floor,z)
       if x!=23:b.put(x,floor,z+2,'barrel[facing=north,open=false]')
      b.put(22,floor,12,'barrel[facing=north,open=false]');b.put(24,floor,12,'bookshelf')
      b.put(22,floor,24,'water_cauldron[level=3]');b.put(23,floor,25,'barrel[facing=north,open=false]')
-     for x,z in [(4,16),(4,25),(22,14)]:
+     for x,z in [(4,16),(4,25),(22,13)]:
       b.put(x,floor,z,'furnace[facing=south,lit=false]');b.put(x+1,floor,z,'water_cauldron[level=3]');b.put(x+2,floor,z,'crafting_table')
      b.door(26,floor,11,'north')
      for x,z in [(7,12),(7,22),(23,17),(26,18)]:b.put(x,floor+3,z,'sea_lantern')

@@ -136,7 +136,7 @@ public final class CityConstructionNativeProbe {
                 CHECKS.add(terrainPair.verify(REOPEN?previous:null));terrainPair.close();terrainPair=null;
             }
             if(NativeConstructionTrafficTrial.ENABLED&&!trafficCompleted){
-                if(trafficTrial==null)trafficTrial=NativeConstructionTrafficTrial.begin(level);
+                if(trafficTrial==null)trafficTrial=NativeConstructionTrafficTrial.begin(level,REOPEN?previous:null);
                 var actual=trafficTrial.tick();if(actual==null)return;
                 CHECKS.add(actual);trafficTrial=null;trafficCompleted=true;
             }

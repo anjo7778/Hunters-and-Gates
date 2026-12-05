@@ -50,6 +50,9 @@ def verify(result:Path,world:Path,source:str,reopen=False,original:Path|None=Non
         if traffic:
             if earlier.get('traffic_mode') is not True:raise ValueError('Original fresh world lacks generated-road traffic evidence')
             first=old.get('actual_native_bus_and_same_npc_traverse_generated_road',{});current=values['actual_native_bus_and_same_npc_traverse_generated_road']
+            retired=[first.get('vehicle_uuid'),first.get('passenger_uuid'),*first.get('hitbox_uuids',[])]
+            if current.get('previous_source_body_uuids')!=retired:raise ValueError('Reopen did not check the actual previously retired source bodies')
+            if set(retired)&{current.get('vehicle_uuid'),current.get('passenger_uuid'),*current.get('hitbox_uuids',[])}:raise ValueError('Reopen cannot reuse a retired source body')
             for field in ['road_plan','route','references','course_end','native_chunks','pavement_sha256']:
                 if first.get(field)!=current.get(field):raise ValueError('Generated native course changed across actual reopen: '+field)
         if old.get('existing_owners_and_final_native_grades_active')!=active or old.get('actual_original_hospital_constructed_and_ready')!=built or old.get('actual_native_roads_surface_constructed')!=road:raise ValueError('Actual construction or physical blocks changed across reopen')
@@ -103,6 +106,13 @@ def _traffic(record,active):
     try:ids=[UUID(x) for x in hitboxes]
     except (ValueError,TypeError,AttributeError):raise ValueError('Invalid native collision-body identity')
     if not 1<=len(ids)<=16 or len(set(ids))!=len(ids) or vehicle in ids or passenger in ids:raise ValueError('Missing distinct actual native collision bodies')
+    for key,high in [('generation_wall_ms',1_200_000),('settlement_wall_ms',30_000)]:
+        if type(record.get(key)) is not int or not 0<=record[key]<=high:raise ValueError('Missing original bounded native generation/settlement timing')
+    previous=record.get('previous_source_body_uuids')
+    if not isinstance(previous,list) or record.get('previous_source_bodies_absent') is not True:raise ValueError('Missing source-body persistence cleanup observation')
+    try:retired=[UUID(x) for x in previous]
+    except (ValueError,TypeError,AttributeError):raise ValueError('Invalid retired native source identity')
+    if len(retired)>18 or len(set(retired))!=len(retired):raise ValueError('Invalid retired native source list')
     for key,low,high in [('preparation_ticks',1,6000),('ticks',20,1750),('actor_ticks',20,1755),('native_game_ticks',20,1755),('parked_ticks',20,1750)]:
         if type(record.get(key)) is not int or not low<=record[key]<=high:raise ValueError('Invalid bounded native traffic timing: '+key)
     if record['actor_ticks']<record['ticks'] or record['native_game_ticks']!=record['ticks'] or record['parked_ticks']>record['ticks']:raise ValueError('Traffic must retain actual body and game tick continuity')

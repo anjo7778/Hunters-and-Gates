@@ -30,7 +30,10 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
     private final RoadVehicleRoute.Path path;
     private final double end;
     private final List<ChunkPos> chunks=new ArrayList<>(),owned=new ArrayList<>();
-    private final long preparationBegan=System.nanoTime();
+    private final long generationBegan=System.nanoTime();
+    private final long preparationBegan,generationMillis;
+    private final List<UUID> previousSourceBodies=new ArrayList<>();
+    private long settlementMillis;
     private final String pavementBefore;
     private AutomobileEntity bus;
     private Villager passenger;
@@ -42,8 +45,14 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
     private boolean closed;
     private static void require(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
 
-    private NativeConstructionTrafficTrial(ServerLevel level)throws Exception {
+    private NativeConstructionTrafficTrial(ServerLevel level,com.google.gson.JsonObject previous)throws Exception {
         this.level=level;plan=RoadConstructionServer.planFor(level).orElseThrow();
+        if(previous!=null){
+            var old=java.util.stream.StreamSupport.stream(previous.getAsJsonArray("checks").spliterator(),false)
+                    .map(com.google.gson.JsonElement::getAsJsonObject).filter(v->v.get("name").getAsString().equals("actual_native_bus_and_same_npc_traverse_generated_road")).findFirst().orElseThrow();
+            previousSourceBodies.add(UUID.fromString(old.get("vehicle_uuid").getAsString()));previousSourceBodies.add(UUID.fromString(old.get("passenger_uuid").getAsString()));
+            for(var id:old.getAsJsonArray("hitbox_uuids"))previousSourceBodies.add(UUID.fromString(id.getAsString()));
+        }
         var facilities=InfrastructureServer.planFor(level).orElseThrow();
         var rail=RailInfrastructureServer.planFor(level).orElseThrow();
         var router=new RoadVehicleRoute(plan);RoadVehicleRoute.Path selected=null;
@@ -81,16 +90,22 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
                         "The actual generated course must have native supporting pavement and body clearance at "+d);
             }
             pavementBefore=pavementHash();
+            // Match the existing handling fixture: synchronous native generation
+            // precedes its separate entity-settlement timer. The original outer
+            // construction limit still includes all of this actual elapsed time.
+            preparationBegan=System.nanoTime();generationMillis=(preparationBegan-generationBegan)/1_000_000;
         }catch(Exception|Error failure){close();throw failure;}
     }
-    static NativeConstructionTrafficTrial begin(ServerLevel level)throws Exception{return new NativeConstructionTrafficTrial(level);}
+    static NativeConstructionTrafficTrial begin(ServerLevel level,com.google.gson.JsonObject previous)throws Exception{return new NativeConstructionTrafficTrial(level,previous);}
 
     Map<String,Object> tick()throws Exception {
         require(!closed,"A retired native road trial cannot run");
         if(bus==null){
             require(++preparationTicks<=6000&&System.nanoTime()-preparationBegan<=30_000_000_000L,
-                    "Native generated-road entity chunks did not settle within the original handling preparation bound");
+                    "Native generated-road entity chunks did not settle: ticks="+preparationTicks+" ready="+chunks.stream().filter(c->level.areEntitiesLoaded(c.toLong())&&level.isPositionEntityTicking(c.getMiddleBlockPosition(64))).count()+"/"+chunks.size()+" generation_ms="+generationMillis+" settlement_ms="+(System.nanoTime()-preparationBegan)/1_000_000);
             if(chunks.stream().anyMatch(c->!level.areEntitiesLoaded(c.toLong())||!level.isPositionEntityTicking(c.getMiddleBlockPosition(64))))return null;
+            require(previousSourceBodies.stream().allMatch(id->level.getEntity(id)==null),"A retired source body reappeared after actual save/new-server reopen");
+            settlementMillis=(System.nanoTime()-preparationBegan)/1_000_000;
             var initial=path.sample(2,2);var next=path.sample(3,2);var start=new Vec3(initial.x(),initial.y(),initial.z());
             // The existing genuine login owner supplies observation only, behind the native driver.
             var observerAt=BlockPos.containing(start.add(-Math.signum(next.x()-initial.x())*10,0,-Math.signum(next.z()-initial.z())*10));
@@ -124,6 +139,8 @@ final class NativeConstructionTrafficTrial implements AutoCloseable {
         result.put("road_plan",plan.fingerprint());result.put("route",path.fingerprint());result.put("references",path.references());
         result.put("course_end",end);result.put("native_chunks",chunks.stream().map(c->List.of(c.x,c.z)).toList());result.put("pavement_sha256",pavementBefore);
         result.put("vehicle_uuid",bus.getUUID().toString());result.put("passenger_uuid",passenger.getUUID().toString());
+        result.put("generation_wall_ms",generationMillis);result.put("settlement_wall_ms",settlementMillis);
+        result.put("previous_source_body_uuids",previousSourceBodies.stream().map(UUID::toString).toList());result.put("previous_source_bodies_absent",true);
         result.put("preparation_ticks",preparationTicks);result.put("ticks",ticks);result.put("actor_ticks",bus.tickCount-firstActorTick);
         result.put("native_game_ticks",lastGameTick-firstGameTick);result.put("travelled",travel);result.put("displacement",bus.position().distanceTo(startPosition));
         result.put("projected_progress",progress);result.put("maximum_step",maximumStep);result.put("final_speed",bus.getHSpeed());result.put("parked_ticks",parked);

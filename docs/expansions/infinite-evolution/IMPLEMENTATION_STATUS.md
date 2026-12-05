@@ -151,6 +151,18 @@ retain each failed prerequisite and separate these local results from fresh
 published-source CI. Divine entry and the full accepted expansion remain in
 progress.
 
+Published `c010264` passed ten of twelve isolated jobs and both mining restart
+jobs. Its checkpoint passed **956 units in 119 suites and 108/110 native cases**;
+two logistics fixtures failed. Its calendar client correctly interrupted sleep
+for an actual unsafe-world condition; Divine entry failed and the earned route
+was skipped. Failure-only fixture observations now retain the missing original
+owner values without changing those acceptance conditions. The subsequent
+local transport integration passes **1,009 units in 123 suites**, both actual
+physical-ticket/refund journeys and the corrected independent reader against
+12 saved phases and 88 original files. [The exact source-specific results](RUNTIME_VERIFICATION_C010264.md)
+separate these components from the failed published checkpoint, further Divine
+transit observations and the unfinished full expansion.
+
 ## Current integration
 
 | Component | Implemented behavior | Verification boundary |
@@ -163,6 +175,7 @@ progress.
 | Family history | First observed adulthood crossing is recorded once; later birthdays no longer invent a repeated milestone or independent career choice | Focused unit and original native lineage gates |
 | [Retained defense decisions](RETAINED_DEFENSE_JOURNAL.md) | The private journal exposes an existing accepted decision after its original incident clears or advances; withdrawal preserves that exact root, causal history and other owners | Seven model cases and both actual native expiry, clearance, later-episode, original-file, portal and denial journeys pass locally; rendered interaction and broader campaign dependencies remain separate |
 | [Civil aging](NATIVE_CIVIL_AGING.md) | Explicit owner adoption preserves exact legacy fractions and same-identity family chronology; only admitted native clock progress ages living records | Both actual clock/care/file and original vacancy/reopen cases pass in the 68-case local gate; long historical simulation and physiology remain separate |
+| [Public transport calendar](PUBLIC_TRANSPORT_CALENDAR.md) | Independent default-off departure windows and service days gate fresh public passenger admission through original terminals and the phone; original money, existing tickets, refunds and elapsed vehicle motion remain authoritative | Both actual city/transport cases and independent original-file reader pass locally; 37 reader controls and a dedicated exact-profile hosted job are added; cold restart, rendered travel and full Living Time remain separate |
 | [Workshop shifts](WORKSHOP_CALENDAR_WINDOWS.md) | Original-country local windows defer new work and refueling while accepted machinery/custody settles | Actual paid stock, real closed/open/closed ticks, native machinery/output and original file/phone checks pass in the combined gate |
 | [Calendar preferences](CALENDAR_PREFERENCES.md) | Existing phone/commands show exact local date/time, explicit presets, original-country offsets, annual notices, optional national holiday closures and prospective service hours | 24 focused cases pass; four native disk/phone/command/stock cases form the native acceptance gate |
 | Integrated native waiting | Actual singleplayer client exercises completion, owner cancellation, movement interruption, original save/rejoin and native chat rendering | Published `70471a9` passed the actual client plus independent lock, original-file, tick and framebuffer verification; all three framebuffers were inspected |

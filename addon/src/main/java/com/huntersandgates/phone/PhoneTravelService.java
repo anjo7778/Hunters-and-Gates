@@ -194,6 +194,15 @@ final class PhoneTravelService {
             if(!t.materialized()||t.dispatching())offers.add(new Offer(row("Cancel ticket · "+destination,detail,t.refundable(),-1,-1,PhoneTravel.Action.CANCEL),"","",null,t));
         }
         if(viewer.level().dimension().equals(Level.OVERWORLD)){
+            var shownCountries=new java.util.HashSet<Integer>();
+            for(var departure:plan.facilities().stream().filter(f->near(viewer,f)&&readyPublic(viewer,services,f))
+                    .sorted(Comparator.comparingDouble((InfrastructurePlan.Facility f)->viewer.distanceToSqr(Vec3.atCenterOf(f.terminal())))
+                            .thenComparing(InfrastructurePlan.Facility::id))
+                    .filter(f->shownCountries.add(f.countryId())).limit(2).toList()){
+                var opening=com.huntersandgates.transport.service.TransportCalendar.atDeparture(viewer.server,departure.id());
+                if(opening.restricted())offers.add(new Offer(row("Public ticket hours · country "+departure.countryId(),
+                        opening.message()+" Existing paid tickets remain valid.",0,-1,-1,PhoneTravel.Action.NONE),"","",null,null));
+            }
             var air=PhoneAirService.aircraft(viewer);var guests=PhoneAirService.guests(viewer);
             for(var guest:guests)offers.add(new Offer(guest));
             for(var aircraft:air)offers.add(new Offer(aircraft));

@@ -150,6 +150,7 @@ sourceSets {
             java.exclude '**/NativeNpcAuthorityAcquisitionGameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
+            java.exclude '**/NativeTransportCalendarGameTests.java'
             java.exclude '**/NativeTransportNpcMtrGameTests.java'
             java.exclude '**/NativeTransportDispatchGameTests.java'
             java.exclude '**/NativeTransportWorldEventGameTests.java'

@@ -23,6 +23,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /** Fixture input and observation only. Native move/ticks own the airborne leg and its eventual landing. */
 final class NativeDivineTransitSettlement implements AutoCloseable {
     private static final int MAX_TICKS = 32;
+    private static final int MAX_JUMP_INPUTS = 3;
     private static final int MAX_NATIVE_MOVEMENT_OBSERVATIONS = 144;
     private static final double EPSILON = 1.0e-7;
     private static final Field TELEPORT = field("awaitingTeleport"), PENDING = field("awaitingPositionFromClient");
@@ -32,10 +33,10 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     private final ServerPlayer player;
     private final LivingEntity body;
     private final ServerGamePacketListenerImpl listener;
-    private final Vec3 coarse, target, start, bodyStart, airborne;
-    private final String mode;
+    private final Vec3 coarse, target, start, bodyStart;
+    private final String mode, playerMode, bodyMode;
     private final long started;
-    private final int teleport;
+    private final int teleport, startedServerTick;
     private final Map<String, Object> collision, targetPlayer, targetBody;
     private final List<Map<String, Object>> frames = new ArrayList<>();
     private final List<Map<String, Object>> nativeMovement = new ArrayList<>();
@@ -43,58 +44,95 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     private Map<String, Object> initial = Map.of(), terminal = Map.of();
     private Map<String, Object> playerPre, bodyPre;
     private Physics playerPhysics, bodyPhysics;
+    private Arc playerArc, bodyArc;
+    private boolean playerReachedTarget, bodyReachedTarget;
     private int playerSequence, bodySequence, acceptedPlayerSequence, acceptedBodySequence;
+    private int playerPreServerTick, bodyPreServerTick, lastServerTick, lastPlayerEntityTick, lastBodyEntityTick;
     private long lastInput = Long.MIN_VALUE;
     private Vec3 previousPlayer, previousBody;
     private boolean begun, closed, complete;
     private String waiting = "not_started";
     private String refusal = "";
 
-    private record Physics(long tick, int sequence, int teleport, Map<String, Object> before, Map<String, Object> after) {}
-
-    static boolean eligible(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
-                            NativeDivineTransitMotion.Result result, Vec3 coarse) {
-        return mode(fixture, result) != null;
+    private record Physics(long tick, int serverTick, String eventOwner, int sequence, int teleport,
+                           Map<String, Object> before, Map<String, Object> after) {}
+    private record Plan(String mode, String player, String body) {}
+    private static final class Arc {
+        final int input, serverTick, entityTick;
+        final long tick;
+        final Vec3 origin;
+        Physics rise, landing;
+        Arc(int input, long tick, int serverTick, int entityTick, Vec3 origin) {
+            this.input = input; this.tick = tick; this.serverTick = serverTick; this.entityTick = entityTick; this.origin = origin;
+        }
+        Map<String, Object> receipt() {
+            return Map.of("input_number", input, "tick", tick, "server_tick", serverTick, "entity_tick", entityTick,
+                    "origin", coordinates(origin), "rise_sequence", rise.sequence, "rise_server_tick", rise.serverTick,
+                    "landing_sequence", landing.sequence, "landing_server_tick", landing.serverTick);
+        }
     }
 
-    private static String mode(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
-                               NativeDivineTransitMotion.Result result) {
+    static boolean eligible(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
+                            NativeDivineTransitMotion.Result result, Vec3 coarse) throws ReflectiveOperationException {
+        return plan(fixture, result) != null;
+    }
+
+    private static Plan plan(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
+                             NativeDivineTransitMotion.Result result) throws ReflectiveOperationException {
+        if (!List.of("original_support_absent", "native_bodies_resolve_different_feet", "native_motion_short_of_node")
+                .contains(result.refusal())) return null;
         var observed = result.observation();
-        boolean ascent = true, descent = result.refusal().equals("original_support_absent");
+        var directions = new LinkedHashMap<String, String>();
         for (String key : List.of("player", "body")) {
             @SuppressWarnings("unchecked") var fact = (Map<String, Object>) observed.get(key);
             if (!Boolean.TRUE.equals(fact.get("calculated"))) return null;
-            Vec3 before = vector(fact.get("before")), allowed = vector(fact.get("allowed"));
+            Vec3 before = vector(fact.get("before")), allowed = vector(fact.get("allowed")), resolved = vector(fact.get("resolved"));
             if (result.target().distanceToSqr(before) > 16.000001) return null;
-            descent &= result.target().y < before.y - EPSILON && Math.abs(allowed.y) <= EPSILON
-                    && Boolean.TRUE.equals(fact.get("resolved_no_collision")) && Boolean.TRUE.equals(fact.get("raw_no_collision"));
-            ascent &= result.target().y > before.y + EPSILON && Boolean.TRUE.equals(fact.get("on_ground"))
-                    && fact.get("request_basis").equals("horizontal_original_step");
-        }
-        for (LivingEntity entity : List.of(fixture.hunter.player, fixture.raidBody)) {
+            String direction = direction(before, result.target()); directions.put(key, direction);
+            if (!Boolean.TRUE.equals(fact.get("resolved_no_collision"))) return null;
+            if (direction.equals("ascent")) {
+                if (!Boolean.TRUE.equals(fact.get("on_ground")) || !fact.get("request_basis").equals("horizontal_original_step")) return null;
+            } else if (!fact.get("request_basis").equals("native_ground_target")
+                    || !Boolean.TRUE.equals(fact.get("raw_no_collision")) || !horizontal(resolved, result.target())
+                    || allowed.y > EPSILON || resolved.y + EPSILON < result.target().y
+                    || direction.equals("level") && resolved.distanceToSqr(result.target()) >= 1.0e-14) return null;
+            LivingEntity entity = key.equals("player") ? fixture.hunter.player : fixture.raidBody;
             var origin = NativeDivineTransitMotion.position(entity);
             var target = NativeDivineTransitMotion.position(entity, result.target());
-            if (!Boolean.TRUE.equals(origin.get("supported")) || !Boolean.TRUE.equals(target.get("supported"))
+            if (!entity.position().equals(before) || !Boolean.TRUE.equals(origin.get("supported"))
+                    || !Boolean.TRUE.equals(origin.get("no_collision")) || !Boolean.TRUE.equals(target.get("supported"))
                     || !Boolean.TRUE.equals(target.get("no_collision"))) return null;
+            if (!direction.equals("ascent")) {
+                var desired = new Vec3(result.target().x, before.y, result.target().z);
+                var input = NativeDivineTransitMotion.horizontal(entity, desired);
+                if (!Boolean.TRUE.equals(input.get("calculated")) || !Boolean.TRUE.equals(input.get("resolved_no_collision"))
+                        || Math.abs(vector(input.get("allowed")).y) > EPSILON
+                        || vector(input.get("resolved")).distanceToSqr(desired) >= 1.0e-14) return null;
+            }
         }
-        if (descent) return "descent";
-        if (ascent && !result.accepted()) return "ascent";
-        return null;
+        boolean ascent = directions.containsValue("ascent"), descent = directions.containsValue("descent");
+        if (ascent == descent) return null; // No mixed opposite-direction leg or unnecessary level-only pending operation.
+        return new Plan(ascent ? "ascent" : "descent", directions.get("player"), directions.get("body"));
+    }
+
+    private static String direction(Vec3 origin, Vec3 target) {
+        return target.y > origin.y + EPSILON ? "ascent" : target.y < origin.y - EPSILON ? "descent" : "level";
     }
 
     NativeDivineTransitSettlement(NativeSocietyDivineReachabilityGameTests.Fixture fixture,
                                  NativeDivineTransitNavigation route, Vec3 coarse,
                                  NativeDivineTransitMotion.Result result) throws ReflectiveOperationException {
         this.fixture = fixture; this.route = route; this.coarse = coarse; target = result.target();
-        mode = mode(fixture, result);
+        var plan = plan(fixture, result);
+        fixture.helper.assertTrue(plan != null, "Only original supported per-body motion admits a bounded pending leg");
+        mode = plan.mode; playerMode = plan.player; bodyMode = plan.body;
         player = fixture.hunter.player; body = fixture.raidBody; listener = player.connection;
         start = player.position(); bodyStart = body.position(); started = fixture.home.getGameTime();
         collision = result.observation();
-        @SuppressWarnings("unchecked") var observed = (Map<String, Object>) collision.get("player");
-        airborne = vector(observed.get("resolved")); teleport = TELEPORT.getInt(listener);
+        teleport = TELEPORT.getInt(listener); startedServerTick = fixture.server.getTickCount(); lastServerTick = startedServerTick - 1;
+        lastPlayerEntityTick = player.tickCount; lastBodyEntityTick = body.tickCount;
         targetPlayer = NativeDivineTransitMotion.position(player, target);
         targetBody = NativeDivineTransitMotion.position(body, target);
-        check(mode != null, "Only an original supported floor admits actual bounded ascent or descent");
         bounded(start, target); bounded(bodyStart, target);
         live(); NeoForge.EVENT_BUS.register(this);
         observeNativeMovement("admitted", player); observeNativeMovement("admitted", body);
@@ -111,37 +149,49 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
             check(fixture.lastNavigationTick != now && player.position().equals(start) && body.position().equals(bodyStart),
                     "The captured collision starts are still the two actual bodies before movement input");
             var row = new LinkedHashMap<String, Object>(); initial = row;
-            row.put("tick", now); row.put("teleport", teleport); row.put("player_before", NativeDivineTransitMotion.position(player));
+            row.put("tick", now); row.put("server_tick", fixture.server.getTickCount()); row.put("teleport", teleport);
+            row.put("player_before", NativeDivineTransitMotion.position(player));
             row.put("body_before", NativeDivineTransitMotion.position(body));
             row.put("target_player", targetPlayer); row.put("target_body", targetBody);
-            if (mode.equals("ascent")) {
-                jump(row);
-                begun = true; waiting = "native_ticks_after_jump_input"; lastInput = now;
-                previousPlayer = player.position(); previousBody = body.position();
-                return false;
+            // Query both actual bodies before either input; neither supplies the other's height or support.
+            Vec3 playerInput = playerMode.equals("ascent") ? null : horizontalInitial(row, "player", player);
+            Vec3 bodyInput = bodyMode.equals("ascent") ? null : horizontalInitial(row, "body", body);
+            if (playerMode.equals("ascent")) playerArc = jumpPlayer(row, "player_jump", 1);
+            else {
+                boolean called = !player.position().equals(playerInput); row.put("player_initial_called", called);
+                if (called) packet(row, playerInput, player.onGround() && supported(row.get("horizontal_player")),
+                        "own_unchanged_height_initial_input");
+                else row.put("packet", Map.of());
             }
-            row.put("airborne_player", NativeDivineTransitMotion.position(player, airborne));
-            row.put("airborne_body", NativeDivineTransitMotion.position(body, airborne));
-            check(airborne.y == start.y && airborne.y == bodyStart.y
-                            && !supported(row.get("airborne_player")) && !supported(row.get("airborne_body")),
-                    "The intermediate point is explicitly unsupported; it cannot complete a node");
-            packet(row, airborne, false, "observed_unsupported_horizontal_input");
-            alignBody(row);
-            check(player.position().equals(airborne) && body.position().distanceToSqr(airborne) < 1.0e-14,
-                    "Both original movement owners reach only the observed in-flight feet");
-            begun = true; waiting = "native_ticks_before_landing"; lastInput = now;
+            if (bodyMode.equals("ascent")) bodyArc = jumpBody(row, "body_jump", 1);
+            else {
+                alignBody(row);
+                check(body.position().distanceToSqr(bodyInput) < 1.0e-14,
+                        "The helper's own initial horizontal input cannot invent a vertical displacement");
+            }
+            row.put("player_after", NativeDivineTransitMotion.position(player));
+            row.put("body_after", NativeDivineTransitMotion.position(body));
+            begun = true; waiting = "native_ticks_before_joint_arrival"; lastInput = now;
             previousPlayer = player.position(); previousBody = body.position();
             recordControlledStep(start, player.position()); return false;
         }
         Physics physics = playerPhysics, nativeBody = bodyPhysics;
         if (physics == null || nativeBody == null || physics.sequence <= acceptedPlayerSequence
                 || nativeBody.sequence <= acceptedBodySequence) { waiting = "actual_player_and_body_tick"; return false; }
+        int currentServerTick = fixture.server.getTickCount();
         check(frames.size() < MAX_TICKS && physics.teleport == teleport && nativeBody.teleport == teleport
                         && physics.tick >= started && physics.tick <= now && now - physics.tick <= 1
-                        && nativeBody.tick >= started && nativeBody.tick <= now && now - nativeBody.tick <= 1,
-                "Pending movement uses fresh original player/body physics and the same acknowledged session");
+                        && nativeBody.tick >= started && nativeBody.tick <= now && now - nativeBody.tick <= 1
+                        && physics.serverTick == nativeBody.serverTick && physics.serverTick > lastServerTick
+                        && physics.serverTick >= startedServerTick && physics.serverTick <= currentServerTick
+                        && currentServerTick - physics.serverTick <= 1
+                        && nativeBody.sequence == bodySequence
+                        && entityTick(physics.before) == entityTick(physics.after) && entityTick(physics.after) > lastPlayerEntityTick
+                        && entityTick(nativeBody.before) == entityTick(nativeBody.after) && entityTick(nativeBody.after) > lastBodyEntityTick,
+                "Pending movement consumes both fresh original bodies from one paired native server tick and the same session");
         var row = new LinkedHashMap<String, Object>(); frames.add(row);
-        row.put("tick", now); row.put("player_physics", physics(physics)); row.put("body_physics", physics(nativeBody));
+        row.put("tick", now); row.put("server_tick", currentServerTick);
+        row.put("player_physics", physics(physics)); row.put("body_physics", physics(nativeBody));
         row.put("ground_current", NativeDivineTransitGround.inspect(fixture, coarse).observation());
         Vec3 rewound = player.position(), end = vector(physics.after.get("position"));
         check(rewound.equals(vector(physics.before.get("position"))) && rewound.equals(previousPlayer)
@@ -151,9 +201,13 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         bounded(vector(nativeBody.before.get("position")), vector(nativeBody.after.get("position")));
         bounded(vector(nativeBody.after.get("position")), body.position());
         var bodyBeforeInput = body.position();
+        observeArc(playerArc, physics, playerReachedTarget); observeArc(bodyArc, nativeBody, bodyReachedTarget);
         packet(row, end, Boolean.TRUE.equals(physics.after.get("on_ground")), "observed_native_player_tick");
-        alignPlayer(row, physics.after, rewound.distanceTo(end));
-        alignBody(row);
+        var retries = new LinkedHashMap<String, Object>(); row.put("jump_retries", retries);
+        retry(retries, "player", playerArc, physics, player, playerReachedTarget);
+        retry(retries, "body", bodyArc, nativeBody, body, bodyReachedTarget);
+        alignPlayer(row, physics.after, rewound.distanceTo(end), retries.containsKey("player"));
+        alignBody(row, retries.containsKey("body"));
         double playerDistance = rewound.distanceTo(end) + end.distanceTo(player.position());
         row.put("player_tick_distance", playerDistance);
         check(playerDistance <= 4.000001, "The player's observed native tick and bounded alignment together retain the four-block leg");
@@ -163,36 +217,83 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         row.put("body_tick_distance", bodyDistance);
         check(bodyDistance <= 4.000001, "The helper's observed native tick and bounded alignment together retain the four-block leg");
         acceptedPlayerSequence = physics.sequence; acceptedBodySequence = nativeBody.sequence;
+        lastServerTick = physics.serverTick; lastPlayerEntityTick = entityTick(physics.after); lastBodyEntityTick = entityTick(nativeBody.after);
         row.put("player", NativeDivineTransitMotion.position(player)); row.put("body", NativeDivineTransitMotion.position(body));
         lastInput = now; recordControlledStep(rewound, player.position());
         previousPlayer = player.position(); previousBody = body.position();
-        boolean landed = player.position().distanceToSqr(target) < 1.0e-14
-                && body.position().distanceToSqr(target) < 1.0e-14 && player.onGround()
-                && supported(row.get("player")) && supported(row.get("body"))
-                && Boolean.TRUE.equals(physics.after.get("on_ground")) && supported(physics.after)
-                && progressed(vector(physics.after.get("position")).y, start.y)
-                && Boolean.TRUE.equals(nativeBody.after.get("on_ground")) && supported(nativeBody.after)
-                && progressed(vector(nativeBody.after.get("position")).y, bodyStart.y);
+        boolean playerArrived = arrived(physics, row.get("player"), start, playerMode) && player.onGround();
+        boolean bodyArrived = arrived(nativeBody, row.get("body"), bodyStart, bodyMode);
+        row.put("player_arrived", playerArrived); row.put("body_arrived", bodyArrived);
+        playerReachedTarget |= playerArrived; bodyReachedTarget |= bodyArrived;
+        boolean landed = playerArrived && bodyArrived;
         row.put("terminal", landed);
         if (!landed) { waiting = "native_" + mode + "_settlement"; return false; }
-        check(now > started && progressed(player.position().y, start.y),
-                "Only later actually supported native landing completes the path node");
-        terminal = Map.of("tick", now, "player", row.get("player"), "body", row.get("body"));
+        check(now > started, "Only later paired native observations and two current supported arrivals complete a path node");
+        terminal = Map.of("tick", now, "server_tick", currentServerTick, "physics_server_tick", physics.serverTick,
+                "player", row.get("player"), "body", row.get("body"));
         complete = true; waiting = "landed"; close(); return true;
     }
 
-    private boolean progressed(double y, double original) {
-        return mode.equals("ascent") ? y > original + EPSILON : y < original - EPSILON;
+    private boolean arrived(Physics physics, Object currentValue, Vec3 origin, String direction) {
+        @SuppressWarnings("unchecked") var current = (Map<String, Object>) currentValue;
+        double nativeY = vector(physics.after.get("position")).y;
+        boolean progressed = direction.equals("level") ? Math.abs(nativeY - origin.y) <= EPSILON
+                : direction.equals("ascent") ? nativeY > origin.y + EPSILON : nativeY < origin.y - EPSILON;
+        return vector(current.get("position")).distanceToSqr(target) < 1.0e-14 && supported(current)
+                && Boolean.TRUE.equals(physics.after.get("on_ground")) && supported(physics.after)
+                && Math.abs(nativeY - target.y) <= EPSILON && progressed;
     }
 
-    /** One genuine grounded input per body. The normal native tick owns all jump height and landing. */
-    private void jump(Map<String, Object> row) {
-        check(player.onGround() && body.onGround() && supported(row.get("player_before")) && supported(row.get("body_before")),
-                "Actual ascent input requires both original grounded bodies and real support");
-        observeNativeMovement("before_jump_input", player); observeNativeMovement("before_jump_input", body);
-        var playerInput = new LinkedHashMap<String, Object>(); row.put("player_jump", playerInput);
+    private Vec3 horizontalInitial(Map<String, Object> row, String key, LivingEntity entity) throws ReflectiveOperationException {
+        var desired = new Vec3(target.x, entity.getY(), target.z);
+        var calculation = NativeDivineTransitMotion.horizontal(entity, desired);
+        row.put("horizontal_collision_" + key, calculation);
+        check(Boolean.TRUE.equals(calculation.get("calculated")) && Boolean.TRUE.equals(calculation.get("resolved_no_collision"))
+                        && Math.abs(vector(calculation.get("allowed")).y) <= EPSILON
+                        && vector(calculation.get("resolved")).distanceToSqr(desired) < 1.0e-14,
+                "Each body's initial horizontal input retains its own unchanged Y and original collision result");
+        row.put("horizontal_" + key, NativeDivineTransitMotion.position(entity, desired));
+        bounded(entity.position(), desired); return desired;
+    }
+
+    /** Capture only actual later native motion; a request or velocity alone cannot establish a failed arc. */
+    private void observeArc(Arc arc, Physics physics, boolean reachedTarget) {
+        if (arc == null || reachedTarget || physics.serverTick < arc.serverTick || entityTick(physics.after) <= arc.entityTick) return;
+        double y = vector(physics.after.get("position")).y;
+        if (arc.rise == null && y > arc.origin.y + EPSILON) arc.rise = physics;
+        if (arc.landing == null && arc.rise != null && physics.sequence > arc.rise.sequence
+                && physics.serverTick > arc.rise.serverTick && y < target.y - EPSILON
+                && Boolean.TRUE.equals(physics.after.get("on_ground")) && supported(physics.after)) arc.landing = physics;
+    }
+
+    /** Retry one ended native arc, without resetting its clock or modifying any original motion state. */
+    private void retry(Map<String, Object> retries, String key, Arc arc, Physics physics, LivingEntity entity,
+                       boolean reachedTarget) throws ReflectiveOperationException {
+        if (arc == null || reachedTarget || arc.input >= MAX_JUMP_INPUTS || arc.rise == null || arc.landing == null) return;
+        var current = NativeDivineTransitMotion.position(entity);
+        if (!Boolean.TRUE.equals(physics.after.get("on_ground")) || !supported(physics.after)
+                || vector(physics.after.get("position")).y >= target.y - EPSILON
+                || !entity.onGround() || !supported(current) || !Boolean.TRUE.equals(current.get("no_collision"))
+                || entity.getY() >= target.y - EPSILON || JUMP_DELAY.getInt(entity) != 0) return;
+        live(); bounded(entity.position(), target);
+        var row = new LinkedHashMap<String, Object>(); retries.put(key, row);
+        row.put("previous_arc", arc.receipt()); row.put("current_physics_sequence", physics.sequence);
+        row.put("before", current); row.put("native_jump_delay", JUMP_DELAY.getInt(entity));
+        row.put("native_jumping", JUMPING.getBoolean(entity));
+        row.put("jump_delay_owner", "net.minecraft.world.entity.LivingEntity.noJumpDelay");
+        if (entity == player) playerArc = jumpPlayer(row, "jump", arc.input + 1);
+        else bodyArc = jumpBody(row, "jump", arc.input + 1);
+    }
+
+    /** A genuine grounded player input; its native statistic and exhaustion remain authoritative. */
+    private Arc jumpPlayer(Map<String, Object> row, String field, int input) throws ReflectiveOperationException {
+        Vec3 origin = player.position(); var before = NativeDivineTransitMotion.position(player);
+        check(player.onGround() && supported(before), "The player's actual jump requires its own original ground and support");
+        observeNativeMovement("before_jump_input", player);
+        var playerInput = new LinkedHashMap<String, Object>(); row.put(field, playerInput);
         playerInput.put("owner", "net.minecraft.world.entity.player.Player.jumpFromGround");
-        playerInput.put("before", NativeDivineTransitMotion.position(player));
+        playerInput.put("input_number", input); playerInput.put("before", before);
+        playerInput.put("native_jump_delay_before", JUMP_DELAY.getInt(player)); playerInput.put("native_jumping_before", JUMPING.getBoolean(player));
         int jumpBefore = player.getStats().getValue(Stats.CUSTOM.get(Stats.JUMP));
         playerInput.put("jump_stat_before", jumpBefore); playerInput.put("called", false);
         playerInput.put("exhaustion_before", (double) player.getFoodData().getExhaustionLevel());
@@ -200,21 +301,35 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         playerInput.put("after", NativeDivineTransitMotion.position(player));
         playerInput.put("jump_stat_after", player.getStats().getValue(Stats.CUSTOM.get(Stats.JUMP)));
         playerInput.put("exhaustion_after", (double) player.getFoodData().getExhaustionLevel());
-        check(player.position().equals(start) && player.getStats().getValue(Stats.CUSTOM.get(Stats.JUMP)) == jumpBefore + 1
+        playerInput.put("native_jump_delay_after", JUMP_DELAY.getInt(player)); playerInput.put("native_jumping_after", JUMPING.getBoolean(player));
+        check(player.position().equals(origin) && player.getStats().getValue(Stats.CUSTOM.get(Stats.JUMP)) == jumpBefore + 1
                         && player.getDeltaMovement().y > 0,
                 "The original player jump records its own statistic and positive motion without moving its feet");
-        var bodyInput = new LinkedHashMap<String, Object>(); row.put("body_jump", bodyInput);
+        observeNativeMovement("after_jump_input", player);
+        return new Arc(input, fixture.home.getGameTime(), fixture.server.getTickCount(), player.tickCount, origin);
+    }
+
+    /** One genuine helper request, independent of whether the player has already arrived. */
+    private Arc jumpBody(Map<String, Object> row, String field, int input) throws ReflectiveOperationException {
+        Vec3 origin = body.position(); var before = NativeDivineTransitMotion.position(body);
+        check(body.onGround() && supported(before), "The helper's actual jump requires its own original ground and support");
+        observeNativeMovement("before_jump_input", body);
+        var bodyInput = new LinkedHashMap<String, Object>(); row.put(field, bodyInput);
         bodyInput.put("owner", "net.minecraft.world.entity.ai.control.JumpControl.jump");
         bodyInput.put("control_class", fixture.raidBody.getJumpControl().getClass().getName());
-        bodyInput.put("before", NativeDivineTransitMotion.position(body)); bodyInput.put("called", true);
+        bodyInput.put("input_number", input); bodyInput.put("before", before); bodyInput.put("called", true);
+        bodyInput.put("native_jump_delay_before", JUMP_DELAY.getInt(body)); bodyInput.put("native_jumping_before", JUMPING.getBoolean(body));
         fixture.raidBody.getJumpControl().jump();
         bodyInput.put("after", NativeDivineTransitMotion.position(body));
-        check(body.position().equals(bodyStart), "The original helper jump request waits for its normal native tick");
-        observeNativeMovement("after_jump_input", player); observeNativeMovement("after_jump_input", body);
+        bodyInput.put("native_jump_delay_after", JUMP_DELAY.getInt(body)); bodyInput.put("native_jumping_after", JUMPING.getBoolean(body));
+        check(body.position().equals(origin), "The original helper jump request waits for its normal native tick");
+        observeNativeMovement("after_jump_input", body);
+        return new Arc(input, fixture.home.getGameTime(), fixture.server.getTickCount(), body.tickCount, origin);
     }
 
     /** Ordinary native pushing may change X/Z during the fall. Keep that actual result, then supply separate horizontal input. */
-    private void alignPlayer(Map<String, Object> parent, Map<String, Object> nativePost, double nativeDistance) throws ReflectiveOperationException {
+    private void alignPlayer(Map<String, Object> parent, Map<String, Object> nativePost, double nativeDistance,
+                             boolean justJumped) throws ReflectiveOperationException {
         Vec3 before = player.position(); var desired = new Vec3(target.x, before.y, target.z);
         bounded(before, desired);
         var row = new LinkedHashMap<String, Object>(); parent.put("player_alignment", row);
@@ -227,9 +342,10 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         boolean deferred = Math.abs(allowed.y) > EPSILON;
         // A native step calculation is evidence, not permission to add vertical packet input.
         // During ascent a clipped horizontal result remains in flight until ordinary physics clears the obstacle.
-        var destination = deferred ? before : resolved; row.put("deferred_vertical_step", deferred);
-        if (mode.equals("descent")) check(!deferred && destination.distanceToSqr(desired) < 1.0e-14,
-                "Original descent alignment cannot bypass a newly blocked native column");
+        var destination = deferred || justJumped ? before : resolved; row.put("deferred_vertical_step", deferred);
+        row.put("deferred_after_jump", justJumped);
+        if (!playerMode.equals("ascent")) check(!deferred && destination.distanceToSqr(desired) < 1.0e-14,
+                "Original player alignment cannot bypass a newly blocked native column");
         bounded(before, destination);
         var query = NativeDivineTransitMotion.position(player, destination); row.put("target", query);
         row.put("request", coordinates(destination.subtract(before)));
@@ -244,7 +360,7 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
         else row.put("packet", Map.of());
         row.put("after", NativeDivineTransitMotion.position(player));
         check(player.position().distanceToSqr(destination) < 1.0e-14 && player.position().y == before.y
-                        && (mode.equals("ascent") || horizontal(player.position(), target)),
+                        && (playerMode.equals("ascent") || horizontal(player.position(), target)),
                 "Original player alignment retains measured height and the actual collision-admitted horizontal endpoint");
     }
 
@@ -267,18 +383,21 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     }
 
     /** Horizontal input through the original public movement owner; vertical velocity/AI/grounded state are untouched by this fixture. */
-    private void alignBody(Map<String, Object> parent) {
-        Vec3 before = body.position(); var request = new Vec3(target.x - before.x, 0, target.z - before.z);
+    private void alignBody(Map<String, Object> parent) { alignBody(parent, false); }
+
+    private void alignBody(Map<String, Object> parent, boolean justJumped) {
+        Vec3 before = body.position(); var request = justJumped ? Vec3.ZERO : new Vec3(target.x - before.x, 0, target.z - before.z);
         bounded(before, before.add(request));
         var row = new LinkedHashMap<String, Object>(); row.put("owner", "net.minecraft.world.entity.Entity.move");
         parent.put("body_move", row);
-        row.put("mover", "SELF"); row.put("before", NativeDivineTransitMotion.position(body)); row.put("request", coordinates(request));
+        row.put("mover", "SELF"); row.put("deferred_after_jump", justJumped);
+        row.put("before", NativeDivineTransitMotion.position(body)); row.put("request", coordinates(request));
         boolean called = request.lengthSqr() > 1.0e-14; row.put("called", called);
         if (called) body.move(MoverType.SELF, request);
         row.put("after", NativeDivineTransitMotion.position(body));
         bounded(before, body.position());
         row.put("reached_column", horizontal(body.position(), target));
-        check((mode.equals("ascent") || horizontal(body.position(), target)) && fixture.dungeon.noCollision(body),
+        check((bodyMode.equals("ascent") || horizontal(body.position(), target)) && fixture.dungeon.noCollision(body),
                 "Original helper movement did not reach its bounded native column; actual=" + body.position());
     }
 
@@ -315,13 +434,16 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void beforePlayer(PlayerTickEvent.Pre event) {
         if (!closed && begun && event.getEntity() == player) {
-            playerPre = NativeDivineTransitMotion.position(player); observeNativeMovement("player_pre", player);
+            playerPre = NativeDivineTransitMotion.position(player); playerPreServerTick = fixture.server.getTickCount();
+            observeNativeMovement("player_pre", player);
         }
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void afterPlayer(PlayerTickEvent.Post event) {
         if (!closed && begun && event.getEntity() == player && playerPre != null) {
-            playerPhysics = new Physics(fixture.home.getGameTime(), ++playerSequence, observedTeleport(), playerPre,
+            check(playerPreServerTick == fixture.server.getTickCount(), "Player Pre/Post cannot cross a native server tick");
+            playerPhysics = new Physics(fixture.home.getGameTime(), playerPreServerTick, "net.neoforged.neoforge.event.tick.PlayerTickEvent.Post",
+                    ++playerSequence, observedTeleport(), playerPre,
                     NativeDivineTransitMotion.position(player)); playerPre = null;
             observeNativeMovement("player_post", player);
         }
@@ -329,13 +451,16 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void beforeBody(EntityTickEvent.Pre event) {
         if (!closed && begun && event.getEntity() == body) {
-            bodyPre = NativeDivineTransitMotion.position(body); observeNativeMovement("body_pre", body);
+            bodyPre = NativeDivineTransitMotion.position(body); bodyPreServerTick = fixture.server.getTickCount();
+            observeNativeMovement("body_pre", body);
         }
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void afterBody(EntityTickEvent.Post event) {
         if (!closed && begun && event.getEntity() == body && bodyPre != null) {
-            bodyPhysics = new Physics(fixture.home.getGameTime(), ++bodySequence, observedTeleport(), bodyPre,
+            check(bodyPreServerTick == fixture.server.getTickCount(), "Helper Pre/Post cannot cross a native server tick");
+            bodyPhysics = new Physics(fixture.home.getGameTime(), bodyPreServerTick, "net.neoforged.neoforge.event.tick.EntityTickEvent.Post",
+                    ++bodySequence, observedTeleport(), bodyPre,
                     NativeDivineTransitMotion.position(body)); bodyPre = null;
             observeNativeMovement("body_post", body);
         }
@@ -411,15 +536,20 @@ final class NativeDivineTransitSettlement implements AutoCloseable {
     Map<String, Object> snapshot() {
         var row = new LinkedHashMap<String, Object>(); row.put("movement_scope", "native_movement_then_tick_settlement");
         row.put("coarse_node", coordinates(coarse)); row.put("physical_target", coordinates(target)); row.put("mode", mode);
-        row.put("started_tick", started); row.put("max_ticks", MAX_TICKS);
+        row.put("body_modes", Map.of("player", playerMode, "body", bodyMode));
+        row.put("max_jump_inputs_per_body", MAX_JUMP_INPUTS);
+        row.put("jump_input_counts", Map.of("player", playerArc == null ? 0 : playerArc.input, "body", bodyArc == null ? 0 : bodyArc.input));
+        row.put("started_tick", started); row.put("started_server_tick", startedServerTick); row.put("max_ticks", MAX_TICKS);
         row.put("initial_collision", collision); row.put("initial", Map.copyOf(initial));
         row.put("frames", frames.stream().map(Map::copyOf).toList()); row.put("terminal", terminal);
         row.put("complete", complete); row.put("waiting", waiting); row.put("refusal", refusal); return Map.copyOf(row);
     }
     private static Map<String, Object> physics(Physics value) {
-        return Map.of("tick", value.tick, "sequence", value.sequence, "teleport", value.teleport,
+        return Map.of("tick", value.tick, "server_tick", value.serverTick, "event_owner", value.eventOwner,
+                "sequence", value.sequence, "teleport", value.teleport,
                 "before", value.before, "after", value.after);
     }
+    private static int entityTick(Map<String, Object> state) { return ((Number) state.get("entity_tick")).intValue(); }
     private static boolean supported(Object value) { return Boolean.TRUE.equals(((Map<?, ?>) value).get("supported")); }
     private static boolean horizontal(Vec3 first, Vec3 second) {
         return Math.abs(first.x - second.x) < EPSILON && Math.abs(first.z - second.z) < EPSILON;

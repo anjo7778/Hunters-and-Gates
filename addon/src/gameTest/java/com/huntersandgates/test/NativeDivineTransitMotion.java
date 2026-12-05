@@ -92,10 +92,12 @@ final class NativeDivineTransitMotion {
 
     private static boolean supportedHeight(Body body, Vec3 target) {
         double allowedY = ((Number) ((List<?>) body.observation.get("allowed")).get(1)).doubleValue();
-        // A genuine automatic step may finish above a coarse floor (for example a small
-        // in-cell obstacle). Merely remaining on an earlier higher platform cannot consume
-        // a lower node. Unsupported endpoints instead wait for the native descent owner.
-        return body.resolved.y - target.y <= Math.max(0, allowedY) + EPSILON;
+        // A genuine automatic step may start above the coarse floor and rise again onto
+        // an in-cell obstacle. Its original positive displacement consumes the step limit,
+        // not the total height above that floor. Merely remaining on an earlier higher
+        // platform (zero/downward displacement) still cannot consume a lower node.
+        return body.resolved.y - target.y <= Math.max(0, allowedY) + EPSILON
+                || allowedY > EPSILON && allowedY <= body.step + EPSILON;
     }
 
     /** Actual original horizontal collision query for an in-flight input, with no chosen vertical component. */

@@ -84,7 +84,7 @@ class CalendarPreferencesTest {
         assertFalse(workshop.closes(CalendarPreferences.Service.SHOPS));
         assertFalse(workshop.closes(CalendarPreferences.Service.RESTAURANTS));
         assertFalse(workshop.closes(CalendarPreferences.Service.ACADEMY));
-        for (int mask : new int[]{-1, 16, Integer.MAX_VALUE})
+        for (int mask : new int[]{-1, 32, Integer.MAX_VALUE})
             assertThrows(IllegalArgumentException.class, () -> new CalendarPreferences.AnnualNotice("holiday", 0, 8, 18, "Local Holiday", mask));
         assertThrows(IllegalArgumentException.class, () -> new CalendarPreferences.AnnualNotice("global", -1, 8, 18, "Global closure", 1));
     }

@@ -136,3 +136,12 @@ copies only. The first control run's cap-saturated coefficient mutation is
 preserved in the work record; the dedicated missing-health control now also
 checks its source-authored `0.1F` parameter rather than relying on a cap-insensitive
 damage difference.
+
+A subsequent reused-source check binds the actual base input to its independently
+observed original `hurt` input before evaluating the calculator. Its new coherent
+corruption control raises the total to **80 passing controls**. The stronger
+reader also accepted all five unchanged original NBT files and original XML
+from the same archive/source manifest. The supplemental receipt in
+`EPIC_PHYSICAL_NATIVE_ACCEPTANCE.json` records the exact new reader and readback
+hashes. This is an independent reread, with no new native execution or edited
+proof bytes.

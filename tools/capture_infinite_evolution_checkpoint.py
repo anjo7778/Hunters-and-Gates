@@ -16,6 +16,7 @@ import subprocess
 import time
 
 PROFILE = "pack-no-cities-no-transport-society-no-tacz"
+TRANSPORT_PROFILE = "pack-cities-transport-society-no-tacz"
 CLASS_ROOTS = ("addon/build/classes/java/main", "addon/build/classes/java/gameTest-" + PROFILE)
 RESOURCE_ROOTS = ("addon/build/resources/main", "addon/build/resources/gameTest")
 REQUIRED_CLASSES = (
@@ -37,6 +38,20 @@ MAX_MANIFEST_BYTES = 16 * 1024 * 1024
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise ValueError(message)
+
+
+def class_inputs(profile: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    require(profile in (PROFILE, TRANSPORT_PROFILE), "Unsupported compiled runtime profile")
+    if profile == PROFILE:
+        return CLASS_ROOTS, REQUIRED_CLASSES
+    roots = (CLASS_ROOTS[0], "addon/build/classes/java/gameTest-" + TRANSPORT_PROFILE)
+    required = (roots[0] + "/com/huntersandgates/HuntersGates.class",
+                roots[0] + "/com/huntersandgates/transport/service/TransportService.class",
+                roots[0] + "/com/huntersandgates/transport/service/TransportCalendar.class",
+                roots[0] + "/com/huntersandgates/city/ui/CityTerminalPortal.class",
+                roots[1] + "/com/huntersandgates/test/NativeTransportCalendarGameTests.class",
+                roots[1] + "/com/huntersandgates/test/RoadFurnitureGameTests.class")
+    return roots, required
 
 
 def git(repository: Path, *args: str) -> bytes:
@@ -80,7 +95,8 @@ def source_state(repository: Path, expected: str) -> dict[str, str]:
     return files
 
 
-def outputs(repository: Path, roots: tuple[str, ...], *, classes: bool) -> dict[str, str]:
+def outputs(repository: Path, roots: tuple[str, ...], *, classes: bool,
+            required: tuple[str, ...] | None = None) -> dict[str, str]:
     files = {}
     for relative_root in roots:
         directory = repository / relative_root
@@ -99,27 +115,30 @@ def outputs(repository: Path, roots: tuple[str, ...], *, classes: bool) -> dict[
                 with path.open("rb") as stream:
                     require(stream.read(4) == b"\xca\xfe\xba\xbe", "Selected output is not an actual JVM class: " + relative)
         require(count > 0, "Selected compiled output directory is empty: " + relative_root)
-    required = REQUIRED_CLASSES if classes else REQUIRED_RESOURCES
+    if required is None:
+        required = REQUIRED_CLASSES if classes else REQUIRED_RESOURCES
     require(set(required) <= files.keys(), "Selected checkpoint outputs are incomplete: " + ", ".join(sorted(set(required) - files.keys())))
     return files
 
 
-def capture(repository: Path, expected: str) -> dict:
+def capture(repository: Path, expected: str, profile: str = PROFILE) -> dict:
     repository = repository.resolve()
+    class_roots, required_classes = class_inputs(profile)
     sources = source_state(repository, expected)
-    classes = outputs(repository, CLASS_ROOTS, classes=True)
+    classes = outputs(repository, class_roots, classes=True, required=required_classes)
     resources = outputs(repository, RESOURCE_ROOTS, classes=False)
     # Detect source edits during a potentially nontrivial compiled inventory.
     require(source_state(repository, expected) == sources, "Source changed during checkpoint capture")
     return {"schema": 1, "source_mode": "published_commit", "head": expected,
             "capture_phase": "after_compilation_before_native", "captured_unix_ns": time.time_ns(),
-            "runtime_profile": PROFILE, "source_scope": "all_tracked_files", "untracked_scope": "all_nonignored_files", "class_roots": list(CLASS_ROOTS),
+            "runtime_profile": profile, "source_scope": "all_tracked_files", "untracked_scope": "all_nonignored_files", "class_roots": list(class_roots),
             "resource_roots": list(RESOURCE_ROOTS), "files": sources, "compiled_files": classes,
             "processed_resources": resources,
             "limits": "Input capture alone is not a native result. Required original XML and feature readers must pass separately."}
 
 
-def read_manifest(path: Path) -> tuple[dict, str]:
+def read_manifest(path: Path, profile: str = PROFILE) -> tuple[dict, str]:
+    class_roots, _ = class_inputs(profile)
     require(path.is_file() and not path.is_symlink() and 0 < path.stat().st_size <= MAX_MANIFEST_BYTES,
             "Missing, linked or oversized captured manifest")
     raw = path.read_bytes()
@@ -128,9 +147,9 @@ def read_manifest(path: Path) -> tuple[dict, str]:
             "runtime_profile", "source_scope", "untracked_scope", "class_roots", "resource_roots", "files", "compiled_files", "processed_resources", "limits"},
             "Captured checkpoint manifest has unknown or missing fields")
     require(type(data["schema"]) is int and data["schema"] == 1 and data["source_mode"] == "published_commit"
-            and data["capture_phase"] == "after_compilation_before_native" and data["runtime_profile"] == PROFILE,
+            and data["capture_phase"] == "after_compilation_before_native" and data["runtime_profile"] == profile,
             "Wrong checkpoint source mode, capture phase, profile or schema")
-    require(data["source_scope"] == "all_tracked_files" and data["untracked_scope"] == "all_nonignored_files" and data["class_roots"] == list(CLASS_ROOTS)
+    require(data["source_scope"] == "all_tracked_files" and data["untracked_scope"] == "all_nonignored_files" and data["class_roots"] == list(class_roots)
             and data["resource_roots"] == list(RESOURCE_ROOTS), "Captured checkpoint changed its selected input roots")
     require(type(data["captured_unix_ns"]) is int and data["captured_unix_ns"] > 0, "Invalid capture timestamp")
     for key in ("files", "compiled_files", "processed_resources"):
@@ -148,19 +167,21 @@ def compare(before: dict[str, str], after: dict[str, str]) -> list[dict]:
             for path in sorted(before.keys() | after.keys()) if before.get(path) != after.get(path)]
 
 
-def verify_unchanged(repository: Path, expected: str, manifest: Path, expected_manifest_sha256: str) -> dict:
+def verify_unchanged(repository: Path, expected: str, manifest: Path, expected_manifest_sha256: str,
+                     profile: str = PROFILE) -> dict:
     repository = repository.resolve()
-    before, manifest_hash = read_manifest(manifest)
+    class_roots, required_classes = class_inputs(profile)
+    before, manifest_hash = read_manifest(manifest, profile)
     require(type(expected_manifest_sha256) is str and re.fullmatch(r"[0-9a-f]{64}", expected_manifest_sha256) is not None
             and manifest_hash == expected_manifest_sha256, "Captured manifest changed after the pre-native capture")
     require(before["head"] == expected, "Captured manifest belongs to another published commit")
     sources = source_state(repository, expected)
-    classes = outputs(repository, CLASS_ROOTS, classes=True)
+    classes = outputs(repository, class_roots, classes=True, required=required_classes)
     resources = outputs(repository, RESOURCE_ROOTS, classes=False)
     changed = {"source": compare(before["files"], sources), "compiled": compare(before["compiled_files"], classes),
                "resources": compare(before["processed_resources"], resources)}
     return {"schema": 1, "result": "PASS" if not any(changed.values()) else "FAIL", "source_commit": expected,
-            "source_manifest_sha256": manifest_hash, "runtime_profile": PROFILE, "checked_source_files": len(sources),
+            "source_manifest_sha256": manifest_hash, "runtime_profile": profile, "checked_source_files": len(sources),
             "checked_compiled_files": len(classes), "checked_processed_resources": len(resources), "changed": changed,
             "limit": "This is an unchanged-input receipt; it does not replace actual native XML or original-owner verification."}
 
@@ -178,6 +199,8 @@ def main() -> int:
     parser.add_argument("action", choices=("capture", "verify-unchanged"))
     parser.add_argument("--repository", type=Path, default=Path.cwd())
     parser.add_argument("--source", required=True)
+    parser.add_argument("--runtime-profile", choices=(PROFILE, TRANSPORT_PROFILE), default=PROFILE,
+                        help="Exact compiled profile required independently at capture and verification")
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--expected-manifest-sha256")
     parser.add_argument("--output", type=Path, required=True)
@@ -186,11 +209,11 @@ def main() -> int:
     args = parser.parse_args()
     if args.action == "capture":
         require(args.manifest is None and args.expected_manifest_sha256 is None, "Capture does not accept an existing manifest")
-        result = capture(args.repository, args.source)
+        result = capture(args.repository, args.source, args.runtime_profile)
     else:
         require(args.manifest is not None and args.github_output is None,
                 "Post-runtime verification needs the original capture manifest and cannot replace capture step outputs")
-        result = verify_unchanged(args.repository, args.source, args.manifest, args.expected_manifest_sha256)
+        result = verify_unchanged(args.repository, args.source, args.manifest, args.expected_manifest_sha256, args.runtime_profile)
     write_new(args.output, result)
     output_sha = checksum(args.output)
     if args.github_output is not None:

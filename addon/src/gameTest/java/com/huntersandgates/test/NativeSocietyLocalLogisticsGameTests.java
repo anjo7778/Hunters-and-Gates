@@ -125,6 +125,7 @@ public final class NativeSocietyLocalLogisticsGameTests {
         final List<UUID> actors=new ArrayList<>();final List<UUID> observers=new ArrayList<>();final boolean mobs;
         GuildData guild;SocietyGuildProfile account;GuildTeam team;UUID porter;HunterEntity initialBody;
         GateMiningOperation operation;TestHunters observer;BlockPos chest;
+        SocietyServicesState claimedServices;SocietyHunterProfile claimedPorter;
         NativeGrowthState baseline,completed;long claimTick,paidBalance,initialExpenses,initialMining,initialWork,deliveredAt=-1;
         int reserve,produced,phase,batch=1;long productionAt=-1,consumerCycle=-1;boolean moved,closed,baselineSaved;
 
@@ -145,7 +146,68 @@ public final class NativeSocietyLocalLogisticsGameTests {
         NativeGrowthState growth(){return ((NativeGrowthCarrier)(Object)porter()).hg$getGrowth();}
         long now(){return base.server.overworld().getGameTime();}
         long balance(){return GuildTreasuryManager.balance(guild,base.data);}
-        void check(boolean good,String message){helper.assertTrue(good,message);}
+        void check(boolean good,String message){
+            if(!good&&!report.containsKey("failure_live_observation")){
+                try{report.put("failure_live_observation",liveObservation());}
+                catch(Exception diagnostic){report.put("failure_observation_error",diagnostic.toString());}
+            }
+            helper.assertTrue(good,message);
+        }
+
+        /** Failure-only reads. These observations cannot authorize billing, work or a replacement owner. */
+        Map<String,Object> liveObservation()throws Exception{
+            var value=new LinkedHashMap<String,Object>();
+            value.put("scope","original live state before fixture cleanup; no native callback attribution");
+            value.put("game_time",now());value.put("native_day",now()/24_000L);value.put("cycle",base.data.getSimulationCycle());
+            value.put("batch",batch);value.put("claim_tick",claimTick);value.put("production_at",productionAt);value.put("delivered_at",deliveredAt);
+            value.put("initial_reserve",reserve);value.put("paid_balance",paidBalance);value.put("initial_operating_expenses",initialExpenses);
+            value.put("initial_mining_crystals",initialMining);value.put("initial_work",initialWork);
+            var currentServices=services();var currentPorter=porter==null?null:porter();
+            value.put("claimed_services_identity",System.identityHashCode(claimedServices));
+            value.put("current_services_identity",System.identityHashCode(currentServices));
+            value.put("same_claimed_services",currentServices==claimedServices);
+            value.put("claimed_porter_identity",System.identityHashCode(claimedPorter));
+            value.put("current_porter_identity",System.identityHashCode(currentPorter));
+            value.put("same_claimed_porter",currentPorter==claimedPorter);
+            if(currentServices!=null){value.put("autonomous_mining",currentServices.autonomousMining());value.put("mining_policy_revision",currentServices.miningPolicyRevision());}
+            value.put("account",scalarFields(account));value.put("guild",scalarFields(guild));
+            if(guild!=null)value.put("native_treasury_balance",balance());
+            if(operation!=null){
+                var current=base.data.getGateMiningOperation(operation.gateId);
+                value.put("captured_operation",scalarFields(operation));value.put("current_operation",scalarFields(current));
+                value.put("captured_operation_identity",System.identityHashCode(operation));value.put("current_operation_identity",System.identityHashCode(current));
+                value.put("same_current_operation",current==operation);value.put("billing_player_is_null",operation.billingPlayerId==null);
+                var permission=((NativeNpcMiningCarrier)(Object)operation).hg$getNpcMining();
+                value.put("permission_present",permission!=null);
+                if(permission!=null){
+                    value.put("permission_absent",permission.absent());value.put("permission_quarantined",permission.quarantined());
+                    value.put("session",permission.session()==null?null:permission.session().toString());
+                    value.put("session_active",permission.session()!=null&&permission.session().active());
+                }
+                value.put("native_notice",NativeNpcMiningAdmission.status(base.server));
+                value.put("crew_count",operation.crewIds.size());
+                value.put("crew",operation.crewIds.stream().limit(64).map(id->Map.of("id",id.toString(),"profile",scalarFields(base.data.getHunterProfile(id)))).toList());
+            }
+            if(currentServices!=null&&currentPorter!=null&&currentServices.life().person(porter)!=null){
+                var life=currentServices.life().person(porter);value.put("work_days",life.workDays());value.put("last_work_cycle",life.lastWorkCycle());
+            }
+            return value;
+        }
+        static Map<String,Object> scalarFields(Object owner){
+            var value=new LinkedHashMap<String,Object>();if(owner==null)return value;
+            var fields=owner.getClass().getFields();java.util.Arrays.sort(fields,java.util.Comparator.comparing(java.lang.reflect.Field::getName));
+            int inspected=0;
+            for(var field:fields){
+                if(java.lang.reflect.Modifier.isStatic(field.getModifiers()))continue;
+                if(++inspected>128){value.put("_truncated",true);break;}
+                try{Object item=field.get(owner);
+                    if(item==null||item instanceof Number||item instanceof Boolean)value.put(field.getName(),item);
+                    else if(item instanceof UUID||item instanceof Enum<?>)value.put(field.getName(),item.toString());
+                    else if(item instanceof String text)value.put(field.getName(),text.length()>1024?text.substring(0,1024)+" [truncated]":text);
+                }catch(IllegalAccessException error){value.put(field.getName()+"_read_error",error.toString());}
+            }
+            return value;
+        }
         void option(EvolutionPolicy.Feature feature,boolean enabled){
             var view=EvolutionPolicyServer.snapshot(base.server);
             if(view.policy().enabled(feature)!=enabled)EvolutionPolicyServer.edit(base.server.createCommandSourceStack().withPermission(4),view.policy().revision(),feature,enabled);
@@ -181,6 +243,7 @@ public final class NativeSocietyLocalLogisticsGameTests {
             services().civic().observe(p.hunterId,false,p.name,0,p.rank,CivicState.LicenseStatus.ACTIVE,base.cycle());actors.add(p.hunterId);return p;
         }
         void claim(){
+            claimedServices=services();claimedPorter=porter();
             Entity gate=base.gate();long before=balance();
             check(GateOperationsManager.claimForNpc(base.server,guild,account,gate),"Only the actual successful native paid NPC claim admits a batch");
             operation=base.data.getGateMiningOperation(gate.getUUID());
@@ -219,6 +282,10 @@ public final class NativeSocietyLocalLogisticsGameTests {
             if(closed)return;
             try{if(tick()){report.put("status","passed");write();close();helper.succeed();}else later();}
             catch(Throwable failure){report.put("status","failed");report.put("failure",failure.toString());report.put("failure_tick",now());
+                try{if(!report.containsKey("failure_live_observation"))report.put("failure_live_observation",liveObservation());}
+                catch(Exception diagnostic){report.put("failure_observation_error",diagnostic.toString());failure.addSuppressed(diagnostic);}
+                try{snapshot("failure-native");}
+                catch(Exception diagnostic){report.put("failure_native_save_error",diagnostic.toString());failure.addSuppressed(diagnostic);}
                 try{write();close();}catch(Exception close){failure.addSuppressed(close);}failure.printStackTrace();
                 throw failure instanceof RuntimeException r?r:new IllegalStateException(failure);}
         });}

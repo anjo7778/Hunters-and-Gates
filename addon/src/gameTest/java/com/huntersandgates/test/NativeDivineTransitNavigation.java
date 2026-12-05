@@ -146,9 +146,10 @@ final class NativeDivineTransitNavigation {
             candidate.put("coarse_node", coordinates(point)); candidate.put("player", coordinates(from));
             candidate.put("body", coordinates(fixture.raidBody.position()));
             Vec3 result = null;
-            // The existing controlled owner cannot move the helper alone. Do not record a fake
-            // player step, consume this index, or invent a position between actual native nodes.
-            if (from.distanceToSqr(point) < .01) waiting = "native_node_occupied_by_player";
+            // An already present player may wait for a separately witnessed native helper leg.
+            // Ordinary unmoving placements still do not invent a player step or consume a node.
+            if (from.distanceToSqr(point) < .01 && fixture.raidBody.position().distanceToSqr(point) < .01)
+                waiting = "native_node_occupied_by_player";
             else result = readyNode(from, point, candidate);
             candidate.put("reason", waiting);
             // The chosen step already retains these exact observations; avoid duplicating them.
@@ -365,7 +366,10 @@ final class NativeDivineTransitNavigation {
     }
 
     void moved(Vec3 from, Vec3 to) {
-        if (from.distanceToSqr(to) < 1.0e-12) {
+        boolean helperOnlySettlement = "native_movement_then_tick_settlement".equals(selectedMotion.get("movement_scope"))
+                && Boolean.TRUE.equals(selectedMotion.get("complete"))
+                && ((Map<?, ?>) selectedMotion.get("body_modes")).get("player").equals("level");
+        if (from.distanceToSqr(to) < 1.0e-12 && !helperOnlySettlement) {
             // The original movement owner can observe an already occupied point. Consume it only
             // when both actual bodies match, even if it was pending; record no fictitious movement.
             advanceOccupiedNodes(to); return;
@@ -388,7 +392,8 @@ final class NativeDivineTransitNavigation {
         row.put("retained_route_chunks", retainedReadiness()); row.put("ticket_count", fixture.tickets.size());
         row.put("path", observedPath); row.put("node", selectedNode);
         steps.add(Map.copyOf(row));
-        // Consume only after the existing controlled-movement owner actually moved both original bodies.
+        // A helper-only settlement honestly records unchanged player from/to and the separate
+        // original helper physics. Otherwise this remains an actual two-body controlled step.
         pathCursor = selectedNode + 1; selectedNode = -1; pendingNode = null; nativePathNodes++;
         if (inConnection(to) && corridorAt < 0 && (corridorChecks.isEmpty()
                 || !inRoom(to) && corridorChecks.stream().noneMatch(c -> c.get("connection_only").equals(true)))) {
@@ -410,7 +415,7 @@ final class NativeDivineTransitNavigation {
     }
 
     private Map<String, Object> snapshot() {
-        var value = new LinkedHashMap<String, Object>(); value.put("schema", 10); value.put("instance", instance.toString());
+        var value = new LinkedHashMap<String, Object>(); value.put("schema", 12); value.put("instance", instance.toString());
         value.put("player", fixture.hunter.player.getStringUUID());
         value.put("body", fixture.raidBody.getStringUUID()); value.put("rooms", rooms.stream().map(r -> Map.of("room", r.roomId(),
                 "structure", r.structureId().toString(), "bounds", bounds(volume(r.bounds())))).toList());

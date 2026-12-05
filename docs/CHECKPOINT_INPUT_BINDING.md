@@ -12,7 +12,7 @@ tracked change, staged change or nonignored untracked input rejects the
 published-source claim. Every tracked file is hashed, including inputs outside
 the feature's immediate Java package. Empty tracked files remain legitimate.
 
-The selected native profile is exactly
+The default native profile is exactly
 `pack-no-cities-no-transport-society-no-tacz`. Class inputs come from:
 
 - `addon/build/classes/java/main`
@@ -23,6 +23,16 @@ resource directories. A guessed generic GameTest class directory is not
 accepted. The primary mod, native Epic fixture and existing PvP fixture classes,
 both mod metadata files and the required core/optional mixin resources must
 exist. Linked inputs and oversized inventories are rejected.
+
+The dedicated public transport job selects the second supported profile,
+`pack-cities-transport-society-no-tacz`, with `--runtime-profile` on both
+`capture` and `verify-unchanged`. It binds the original main output and the
+actual `gameTest-pack-cities-transport-society-no-tacz` output. The original
+transport service, calendar admission, public city terminal, native transport
+fixture and original road fixture classes must all exist. Default-profile
+classes cannot substitute for this compilation. The verifier's independently
+requested profile must match the captured manifest; the manifest cannot
+choose a different profile or arbitrary output directories.
 
 The manifest contains source mode `published_commit`, exact HEAD, original
 source hashes, all selected class hashes, and processed-resource hashes. It is
@@ -44,7 +54,11 @@ capture manifest, unchanged-input receipt and independent reader report must
 be retained together. Original compiled classes and processed resources can be
 uploaded once with the checkpoint for direct inspection.
 
-The focused 22 controls use disposable local Git repositories and bounded
+The focused 28 controls use disposable local Git repositories and bounded
 binary placeholders only to exercise source/output identity checks. They run
 no Java or native server, do not mutate the main repository, and do not establish
-a gameplay qualification claim.
+a gameplay qualification claim. Six controls cover the optional transport
+profile, required fixture presence, wrong-profile substitution and changed
+compiled inputs. The dedicated transport job still requires both actual native
+cases and independent decoding of their original ticket, route, wallet and
+physical arrival files.

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "qualification": "PASS",
+  "scope": "Actual public transport calendar admission, original physical taxi arrival, exact original refund and same-process file-factory reopen",
+  "source_mode": "working_tree_diagnostic",
+  "base_commit": "c010264a368be51d075ce4a495d898a08fa95cbe",
+  "runtime_profile": "pack-cities-transport-society-no-tacz",
+  "source_manifest_sha256": "4f4a87a363def815c0ce296ef64b8184f0dd30743df07c36caa45caeb16c4065",
+  "native_producer_sources": {
+    "addon/build.gradle": "cec1a64dfc80783f011e59dcecc06963f894ae59d8ffb9673b62e50b681c2b31",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportCalendarGameTests.java": "18d2b81daa8516992b6b1d634c168440b0455409b52886d51509d1ac89443d11",
+    "addon/src/main/java/com/huntersandgates/city/ui/CityTerminalPortal.java": "62d48c65145e5fc47a2f0adc703da7388dad9e42bae6dba6574706b8da15ba56",
+    "addon/src/main/java/com/huntersandgates/client/settings/SocietyActionForm.java": "d6a1fad92a1c6d5139d9c47bbaa234b7b8c66ef23f89963e687b06bbc1291401",
+    "addon/src/main/java/com/huntersandgates/evolution/time/CalendarInputs.java": "ccd5ffd6b8f3c98fddc30c4694824f7f471a6d2392fe1dac7427e9f1cc54c386",
+    "addon/src/main/java/com/huntersandgates/evolution/time/CalendarPhone.java": "4c73de02f47e72bb95b55e63067ba1c60020b1241f8c60360b9098367cd31e8d",
+    "addon/src/main/java/com/huntersandgates/evolution/time/CalendarPreferences.java": "f0b0272c1ff946a60b5303e2069cf816eaf3c7fead4b04c1dc433fc8173b91cc",
+    "addon/src/main/java/com/huntersandgates/evolution/time/CalendarPreferencesSavedData.java": "fb8660cd57f0aa5d4cead498215f976db217e2beb2d71d40812e5f9e38021ca3",
+    "addon/src/main/java/com/huntersandgates/phone/PhoneTravelService.java": "9f2e019e5daaf76258f3a8506934889a6cb9a49be2644ae10f096e2c954da2cf",
+    "addon/src/main/java/com/huntersandgates/transport/service/TransportCalendar.java": "ae73e370b8af763fef85f85657c2e756c11ef1f7a1279aed68f655e720fd6b6a",
+    "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java": "fcaa1347cb2405b65a7a40a72b6d76a5ca45c296f8d85ad1a64dde720a19439b"
+  },
+  "native_compiled_inputs": {
+    "addon/build/classes/java/main/com/huntersandgates/city/ui/CityTerminalPortal$1.class": "d69d3934e87bf626ef486bb9dd5801923d5e2e2797887da41ff7550d76c5fae2",
+    "addon/build/classes/java/main/com/huntersandgates/city/ui/CityTerminalPortal$TravelChoice.class": "d2c9e053a7e30eccc2da67e8e804b4cb58ad72baba9ced623bd1703a3fb1481e",
+    "addon/build/classes/java/main/com/huntersandgates/city/ui/CityTerminalPortal.class": "a436c3b0a2694a845f987ccd72a96b9c4ecf8af98f87d8d8cacc79ddd489d749",
+    "addon/build/classes/java/main/com/huntersandgates/transport/service/TransportCalendar.class": "749e95090b0c3e099d2c6b16fce2c7c3d4cf825d42ab818c9c5f2135b997e054",
+    "addon/build/classes/java/main/com/huntersandgates/transport/service/TransportService$1.class": "642ad01a6cf15662b7d7b7b647908900b1851c08981b8717d3b7baa4e2cd34b4",
+    "addon/build/classes/java/main/com/huntersandgates/transport/service/TransportService$Geometry.class": "92c24c9bd4bdc558c9177d1a895655a6eb88bf365ce4cac4372517fdfab1502c",
+    "addon/build/classes/java/main/com/huntersandgates/transport/service/TransportService$Offer.class": "3a8005a91ad7c8cb535627b7efc49662933a2c6f3daf02c12e2f749ec0142f17",
+    "addon/build/classes/java/main/com/huntersandgates/transport/service/TransportService$Quote.class": "a2deac306e240f90ae5b658fd2a2642e4679ecd3fe4b83b6de2043cfea19bfad",
+    "addon/build/classes/java/main/com/huntersandgates/transport/service/TransportService$TripResult.class": "c3c4cccfdfa3eb2560f357dd025cb913b877404e5a2b6d3b9a33e6574619291d",
+    "addon/build/classes/java/main/com/huntersandgates/transport/service/TransportService.class": "cf476d55e4f7fab0f21a7574316b705b90a40bb66664682a7f2f8efd24435ade",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeTransportCalendarGameTests$1.class": "e4cb4dfb7a4b1e6c9856a330ddc3e85b04e84a4f2a9ff6a5d7a528086aafeb6f",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeTransportCalendarGameTests$Fixture.class": "016225a4887df2f12286cd2838fba7ec77498598c53d3a8b7dc292d15b2baf26",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeTransportCalendarGameTests$Run.class": "2224cb245e4b45f89a52784727ce6db38c68e8d08426a0ba3a7c5838e1fabb1f",
+    "addon/build/classes/java/gameTest-pack-cities-transport-society-no-tacz/com/huntersandgates/test/NativeTransportCalendarGameTests.class": "e68769733c1868ac778e547d81b508360af804e11a3bdc3402b9a64919c7b7ee"
+  },
+  "source_classes_resources_and_native_jars_unchanged_during_run": true,
+  "native_cases": 2,
+  "native_process_exit": 0,
+  "native_xml_sha256": "daa8d8b3acda9f712baaa7634b4d290405181971f89d941f8b88f66246fb03cb",
+  "archive_sha256": "61a60c0cd7e4dbc4111a60baf2c9961ca6d9213226d8d70e857a6546b062a93d",
+  "archive_bytes": 8663447,
+  "reader_sha256": "07a0b337d5c34839a9788b05a3d56dbfd9d6929c66c6fadb1972669d3cc3c1c0",
+  "reader_controls": 37,
+  "corrected_reader_original_readback_sha256": "7c9694175aa55fa2a173b4a6075ece1df6f665f22db48c3c8a45d3276a095e47",
+  "reader_reread_only": true,
+  "original_files_edited": false,
+  "cases": {
+    "physical-journey": {
+      "fare": 2,
+      "route_distance": 250,
+      "native_ticks_after_booking": 1029,
+      "final_status": "ARRIVED",
+      "saved_calendar_closing": true,
+      "original_gold_conserved": true,
+      "normal_player_save_contains_native_vehicle": true,
+      "case": "physical-journey",
+      "result_sha256": "f1c9928d0d0d3aa004b1268c540d35056c567f7395f429c70a7f4ce3fb8819dd",
+      "original_phase_files": 53,
+      "phases": 7,
+      "process_restart_claimed": false,
+      "fleet_timetable_retiming_claimed": false
+    },
+    "closed-refund": {
+      "fare": 2,
+      "route_distance": 168,
+      "native_ticks_after_booking": 4,
+      "final_status": "CANCELLED",
+      "saved_calendar_closing": true,
+      "original_gold_conserved": true,
+      "case": "closed-refund",
+      "result_sha256": "40cd2b64657dfc134639b1c2cf7d041bc7feba6650851ec00f6e062d87a1fa75",
+      "original_phase_files": 35,
+      "phases": 5,
+      "process_restart_claimed": false,
+      "fleet_timetable_retiming_claimed": false
+    }
+  },
+  "prior_failures": {
+    "foundation_setup_archive_sha256": "f131fda1b5fba94255dad6726132b0cd1e637143f9b3eafaec501a89308bdcaf",
+    "first_reader_error": "Invalid SHA-256: original composite road proof was incorrectly treated as a plain digest"
+  },
+  "limitations": [
+    "No cold process restart",
+    "No rendered-client proof",
+    "No retiming of native fleet motion or booked ticket deadlines",
+    "No freight or private-car calendar gating",
+    "No whole LT-01 or25-group completion claim"
+  ]
+}

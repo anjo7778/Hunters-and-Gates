@@ -70,6 +70,14 @@ public final class TransportService {
         return new Quote(true, message, total, departure, arrival, routes);
     }
 
+    /** Public terminal preview. The lower-level planner also serves private cars and freight. */
+    public static Quote quotePublicPassenger(MinecraftServer server, String origin, String destination, long budget, Set<Mode> modes) {
+        var quote = quote(server, origin, destination, budget, modes);
+        if (!quote.available()) return quote;
+        var opening = TransportCalendar.booking(server, origin, Purpose.PERSONAL, quote.legs());
+        return opening.open() ? quote : unavailable(opening.message());
+    }
+
     public static final int PHONE_MAX_LEGS=3;
     /** Read-only verified public endpoint and route policy for exact phone
      * reservations. No remote chunk loads or route construction. */
@@ -124,6 +132,8 @@ public final class TransportService {
             long next=TransportState.departure(arrival,r.interval());if(depart<0)depart=next;
             arrival=next+r.duration();fare+=r.fare();previous=r.destination();
         }
+        var opening = TransportCalendar.booking(player.server, first.origin(), Purpose.PERSONAL, legs);
+        if (!opening.open()) return unavailable(opening.message());
         return new Quote(true,legs.size()==1?"Direct registered service":(legs.size()-1)+" registered transfer(s)",fare,depart,arrival,List.copyOf(legs));
     }
     /** One funded native ticket for the precise registered itinerary. */
@@ -131,7 +141,8 @@ public final class TransportService {
         CountryServer.requireThread(player.server);
         if(player.server.getPlayerList().getPlayer(player.getUUID())!=player)return fail("No authenticated traveler.");
         var quote=quoteRegisteredPassenger(player,expected);
-        if(!quote.available()||quote.fare()!=expectedFare)return fail("The exact public itinerary or fare changed; no charge.");
+        if(!quote.available())return fail(quote.message());
+        if(quote.fare()!=expectedFare)return fail("The exact public itinerary or fare changed; no charge.");
         var state=state(player.server);
         if(quote.legs().stream().anyMatch(r->!TravelBorder.permits(player,state,r)))return fail(TravelBorder.denial());
         var actor=new Actor(ActorKind.PLAYER,player.getUUID());long now=clock(player.server);
@@ -309,6 +320,8 @@ public final class TransportService {
             quote = new Quote(true, "Public emergency dispatch", 0, quote.departure(), quote.arrival(), List.copyOf(rescue));
         }
         if (!quote.available()) return fail(quote.message());
+        var opening = TransportCalendar.booking(server, origin, purpose, quote.legs());
+        if (!opening.open()) return fail(opening.message());
         var data = SocietyServices.nativeData(server); long cycle = clock(server);
         if (!state.canBook(actor, quote.legs(), cycle)) return fail("A traveler may have only one active trip; the bounded service registry may also be full.");
         if (kind == ActorKind.PLAYER) {

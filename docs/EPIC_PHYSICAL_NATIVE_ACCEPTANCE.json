@@ -134,5 +134,25 @@
     "Nonzero absorption is qualified only if the report explicitly records it as observed.",
     "This is a working-tree diagnostic, not published-commit or hosted acceptance.",
     "The sixth scouting case failed before its learning assertion; this receipt does not qualify it."
-  ]
+  ],
+  "supplemental_reader_recheck": {
+    "scope": "Independent strengthened-reader reread of unchanged earlier original runtime files; no new native execution",
+    "source_manifest_sha256": "bc0da38e8a81cb1c0fa1d0a275e8fbbb6965aae2897c06f1a522220a11ece5e4",
+    "archive_sha256": "8c4af589df05ca02e0e333e39709dcac60e7d694e6cb0665ecb07a5f5adf38e4",
+    "original_files": {
+      "gametest-results.xml": "d9fdf2dd5c658b927699d56f903a63a6af5983cc4d88193de46f778799b7f5a2",
+      "native-epic-physical-proof/calculators-fe8b550b-2a3a-497c-9de1-21891d3fb203.nbt": "bb293f31808848f764952a4d2f3b422333fb1e74dfe3cfd93e783502f3cd82dd",
+      "native-epic-physical-proof/offhand-407b6421-af66-41f3-81f6-01a3696aec92.nbt": "8376e572c1fad2d3ffe9fd8212de91f99ca246e5e3e13040ca2f5e4942b68b3a",
+      "native-epic-physical-proof/payment-4c027987-888a-4129-a0f7-6017544c6533.nbt": "f872b9c6a620c54af6983ec0d0e179bc9f6c69690752e16250d9b99483ebdff6",
+      "native-epic-physical-proof/refusals-4f3c5e9d-6294-4f15-b948-3aa9e511950b.nbt": "a51d89288c61ca5eaecf844e5ab13f3075b800e831c43d913f4e752e09bd860d",
+      "native-epic-physical-proof/underflow-2adcde7f-0623-4927-8674-6f0b85ab9659.nbt": "970d5e8ab3295b179286b37dc7ee0ea302a07eecc19d4214476786ed2154f905"
+    },
+    "reader_sha256": "913fff302217ba2308d6711c6994c4b476b08dae5accbf2574940d55a5186fa1",
+    "reader_controls": 80,
+    "result": "PASS",
+    "complete_five_case_acceptance": true,
+    "native_rerun": false,
+    "readback_receipt_sha256": "c2899a414da731a3613e1c9223081bfa9b18f2093486dc4b41eb4cf67b1146da",
+    "additional_check": "The reused native damage source retains its independently observed original hurt input; coherently changing the later base/calculator/health fields cannot replace it."
+  }
 }

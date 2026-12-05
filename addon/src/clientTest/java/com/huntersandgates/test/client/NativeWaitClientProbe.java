@@ -239,6 +239,54 @@ public final class NativeWaitClientProbe {
         return Map.copyOf(value);
     }
 
+    /** Failure-only terminal reads and original saves, before the unchanged acceptance checks throw. */
+    public void retainUnexpectedTerminal(ServerPlayer player,String label,ManualWaitState.Status expected,
+                                         ManualWaitState.Reason reason,Path output) {
+        check(player.server.isSameThread()&&label.matches("[a-z_]{1,48}"),"Bounded server-thread terminal observation required");
+        var value=new LinkedHashMap<String,Object>();
+        value.put("schema",1);value.put("status","unexpected_terminal_observation_only");
+        value.put("label",label);value.put("expected_status",expected.name());value.put("expected_reason",reason.name());
+        value.put("production_safety_callback_observed",false);
+        value.put("scope","Current loaded entities at the later terminal read; no inference that this is the earlier production scan");
+        var receipt=ManualWaitServer.status(player.server).state();
+        value.put("actual_receipt",receipt==null?null:receipt.toString());
+        try{value.put("current_safety_message",blocker(player));}
+        catch(Exception error){value.put("current_safety_read_error",error.toString());}
+        value.put("game_time",player.server.overworld().getGameTime());
+        value.put("player",entityObservation(player));
+        var targets=new ArrayList<Map<String,Object>>();int observed=0,active=0;boolean capacity=false;
+        audit:for(var level:player.server.getAllLevels())for(var entity:level.getAllEntities()){
+            if(observed==16_384){capacity=true;break audit;}observed++;
+            if(entity instanceof net.minecraft.world.entity.Mob mob&&mob.isAlive()){
+                var target=mob.getTarget();if(target==null)continue;active++;
+                if(targets.size()<64)targets.add(Map.of("mob",entityObservation(mob),"target",entityObservation(target),
+                        "target_is_still_current",mob.getTarget()==target));
+            }
+        }
+        value.put("loaded_entities_inspected",observed);value.put("loaded_entity_capacity_reached",capacity);
+        value.put("active_target_count",active);value.put("target_records_truncated",active>targets.size());
+        value.put("targeted_mobs",targets);
+        try{
+            if(receipt!=null&&!receipt.running())value.put("actual_native_evidence",collect(player,label,receipt.status(),output));
+        }catch(Exception error){value.put("native_evidence_read_error",error.toString());}
+        try{
+            Files.createDirectories(output);
+            Files.writeString(output.resolve("unexpected-"+label+"-terminal.json"),
+                    new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(value)+"\n",
+                    java.nio.file.StandardOpenOption.CREATE_NEW,java.nio.file.StandardOpenOption.WRITE);
+        }catch(Exception error){throw new IllegalStateException("Cannot retain unexpected native terminal originals",error);}
+    }
+
+    private static Map<String,Object> entityObservation(net.minecraft.world.entity.Entity entity){
+        var value=new LinkedHashMap<String,Object>();var point=entity.position();
+        value.put("uuid",entity.getStringUUID());value.put("type",net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
+        value.put("class",entity.getClass().getName());value.put("dimension",entity.level().dimension().location().toString());
+        value.put("position",List.of(point.x,point.y,point.z));value.put("entity_tick",entity.tickCount);
+        value.put("alive",entity.isAlive());value.put("removed",entity.isRemoved());
+        value.put("original_current_entity",entity.level() instanceof ServerLevel level&&level.getEntity(entity.getUUID())==entity);
+        return value;
+    }
+
     private static boolean shutdown(String label) { return label.equals("shutdown") || label.equals("rest_shutdown"); }
     private static Map<String, Object> actor(ServerPlayer player) {
         var food = player.getFoodData();

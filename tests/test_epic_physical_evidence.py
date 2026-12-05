@@ -320,6 +320,24 @@ class EpicNativeEvidenceTest(unittest.TestCase):
     def test_rejects_reused_source_without_actual_native_input(self):
         self.mutate("REFUSALS", ("original_reused_hit", "original_hurt_input"), 0.0)
 
+    def test_rejects_coherent_reused_base_output_and_native_health_rewrite(self):
+        def change(data, types):
+            hit = data["original_reused_hit"]
+            self.assertEqual(9.0, hit["original_hurt_input"])
+            self.assertEqual(9.0, hit["base_input"])
+            hit["base_input"] = v.f32(hit["base_input"] * 2)
+            base, _ = v.calculator(v.View(hit["base_calculator"], types,
+                                         ("original_reused_hit", "base_calculator")), hit["base_input"])
+            native, _ = v.calculator(v.View(hit["source_calculator"], types,
+                                           ("original_reused_hit", "source_calculator")), base)
+            hit["final_pre"] = hit["actual_post"] = native
+            health = v.f32(hit["target_before"]["health"] - native)
+            hit["target_after"]["health"] = hit["target_after"]["nbt"]["Health"] = health
+            data["reused_source_actual_native_base"] = base
+            data["reused_source_fixture_expected_final"] = native
+            data["reused_source_actual_health_loss"] = v.f32(hit["target_before"]["health"] - health)
+        self.reject("REFUSALS", change, "Unscoped neutral native base input")
+
     def test_rejects_offhand_identity_that_does_not_match_native_swap(self):
         data, _, _ = load("OFFHAND")
         index = next(i for i, s in enumerate(data["completed_steps"]) if s["hits"][0]["actual_offhand_item"])

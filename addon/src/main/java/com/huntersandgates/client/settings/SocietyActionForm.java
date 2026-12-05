@@ -8,7 +8,7 @@ record SocietyActionForm(Kind kind,String prompt) {
             case "calendar_offset" -> new SocietyActionForm(Kind.TEXT,"Local offset in minutes (−840 to 840)");
             case "calendar_notice" -> new SocietyActionForm(Kind.TEXT,"notice-id MM-DD Title");
             case "calendar_holiday" -> new SocietyActionForm(Kind.TEXT,"id MM-DD shops,academy Holiday title");
-            case "calendar_shops","calendar_restaurants","calendar_academy","calendar_workshops" -> new SocietyActionForm(Kind.TEXT,"09:00-17:00 weekdays, or off");
+            case "calendar_shops","calendar_restaurants","calendar_academy","calendar_workshops","calendar_transport" -> new SocietyActionForm(Kind.TEXT,"09:00-17:00 weekdays, or off");
             case "calendar_durations" -> new SocietyActionForm(Kind.TEXT,"Daylight night sunrise sunset minutes");
             case "calendar_preset","calendar_enable","calendar_disable","calendar_notice_remove" -> new SocietyActionForm(Kind.CONFIRM,"Review this exact calendar change before applying it to the world.");
             case "auction_open" -> new SocietyActionForm(Kind.GOLD,"Starting price (gold)");

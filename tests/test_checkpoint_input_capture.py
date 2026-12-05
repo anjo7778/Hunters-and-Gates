@@ -188,6 +188,58 @@ class CheckpointInputCaptureTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             capture.read_manifest(path)
 
+    def transport_inputs(self):
+        roots, required = capture.class_inputs(capture.TRANSPORT_PROFILE)
+        for relative in required:
+            self.write(relative, b"\xca\xfe\xba\xbe\0\0\0\x41synthetic-transport-checksum-input")
+        return roots, required
+
+    def test_transport_profile_binds_its_actual_city_and_vehicle_outputs(self):
+        roots, required = self.transport_inputs()
+        record = capture.capture(self.repository, self.head, capture.TRANSPORT_PROFILE)
+        self.assertEqual(capture.TRANSPORT_PROFILE, record["runtime_profile"])
+        self.assertEqual(list(roots), record["class_roots"])
+        self.assertTrue(set(required) <= record["compiled_files"].keys())
+        self.assertFalse(any(path.startswith(capture.CLASS_ROOTS[1] + "/") for path in record["compiled_files"]))
+        path = self.repository / "test-results/transport-source.json"
+        capture.write_new(path, record)
+        result = capture.verify_unchanged(self.repository, self.head, path, capture.checksum(path), capture.TRANSPORT_PROFILE)
+        self.assertEqual("PASS", result["result"])
+
+    def test_transport_profile_cannot_reuse_only_default_compilation(self):
+        with self.assertRaisesRegex(ValueError, "Selected compiled output directory"):
+            capture.capture(self.repository, self.head, capture.TRANSPORT_PROFILE)
+
+    def test_transport_native_holder_is_required_even_when_other_classes_exist(self):
+        _, required = self.transport_inputs()
+        holder = next(path for path in required if path.endswith("/NativeTransportCalendarGameTests.class"))
+        (self.repository / holder).unlink()
+        with self.assertRaisesRegex(ValueError, "outputs are incomplete"):
+            capture.capture(self.repository, self.head, capture.TRANSPORT_PROFILE)
+
+    def test_transport_manifest_cannot_change_the_independently_selected_default_profile(self):
+        self.transport_inputs()
+        record = capture.capture(self.repository, self.head, capture.TRANSPORT_PROFILE)
+        path = self.repository / "test-results/transport-source.json"
+        capture.write_new(path, record)
+        with self.assertRaisesRegex(ValueError, "profile or schema"):
+            capture.verify_unchanged(self.repository, self.head, path, capture.checksum(path))
+
+    def test_transport_class_change_after_capture_is_detected(self):
+        _, required = self.transport_inputs()
+        record = capture.capture(self.repository, self.head, capture.TRANSPORT_PROFILE)
+        path = self.repository / "test-results/transport-source.json"
+        capture.write_new(path, record)
+        holder = next(item for item in required if item.endswith("/NativeTransportCalendarGameTests.class"))
+        self.write(holder, b"\xca\xfe\xba\xbechanged-transport-holder")
+        result = capture.verify_unchanged(self.repository, self.head, path, capture.checksum(path), capture.TRANSPORT_PROFILE)
+        self.assertEqual("FAIL", result["result"])
+        self.assertEqual([holder], [row["path"] for row in result["changed"]["compiled"]])
+
+    def test_unknown_profile_cannot_select_arbitrary_output_roots(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported compiled runtime profile"):
+            capture.capture(self.repository, self.head, "pack-arbitrary")
+
 
 if __name__ == "__main__":
     unittest.main()

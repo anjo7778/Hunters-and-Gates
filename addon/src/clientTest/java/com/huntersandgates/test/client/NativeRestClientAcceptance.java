@@ -182,6 +182,13 @@ public final class NativeRestClientAcceptance {
     private void retain(String label, ManualWaitState.Status status, ManualWaitState.Reason reason) {
         client.serverAction(label + " retain original native activity and player files", p -> {
             var receipt = ManualWaitServer.status(p.server).state();
+            if(receipt==null||receipt.status()!=status||receipt.reason()!=reason){
+                try{probe.retainUnexpectedTerminal(p,label,status,reason,output);}
+                catch(Exception diagnostic){
+                    var failure=new IllegalStateException("Native activity has an unexpected terminal: "+receipt);
+                    failure.addSuppressed(diagnostic);throw failure;
+                }
+            }
             check(receipt.reason() == reason, "Native activity has an unrelated terminal cause: " + receipt);
             var collected = new LinkedHashMap<String, Object>(probe.collect(p, label, status, output));
             if (label.equals("rest_damage")) { check(damageControl != null, "Original damage control absent"); collected.put("damage_control", damageControl); }

@@ -387,12 +387,18 @@ def verify_hit(row: View, actor: str, target_id: str, player_target: bool, mode:
 
 def verify_reused(view: View, actor: str) -> dict:
     view.fields({"original_hurt_input", "base_input", "final_pre", "actual_post", "base_calculator", "source_calculator", "source", "target_before", "target_after"})
-    exact(view.child("original_hurt_input").number(low=0), 9.0, "Actual later unscoped original hit input")
+    original_input = view.child("original_hurt_input").number(low=0)
+    exact(original_input, 9.0, "Actual later unscoped original hit input")
     target_id = view.child("target_before").child("nbt").child("UUID").identity()
     require(target_id != actor, "Reused-source actual target is not separate")
     before = target(view.child("target_before"), target_id, False)
     after = target(view.child("target_after"), target_id, False)
-    base, _ = calculator(view.child("base_calculator"), view.child("base_input").number(low=0))
+    # This source-bound control uses the fixture's neutral zero-armor target and
+    # read-only base observer. Its native base input is the actual unchanged 9,
+    # independently of the later calculator/output/health diagnostics.
+    base_input = view.child("base_input").number(low=0)
+    exact(base_input, original_input, "Unscoped neutral native base input")
+    base, _ = calculator(view.child("base_calculator"), base_input)
     native, _ = calculator(view.child("source_calculator"), base)
     original = source(view.child("source"), actor)
     require(not original["extras"], "Unscoped source negative has unexpected independent extras")

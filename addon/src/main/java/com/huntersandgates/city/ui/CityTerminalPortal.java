@@ -195,7 +195,7 @@ public final class CityTerminalPortal {
                         offer.available()?List.of(new Action("Charter · "+offer.fare()+" gold","charter_buy",destination.id(),offer.aircraft()+":"+offer.fare())):List.of()));
                 continue;
             }
-            var quote=TransportService.quote(player.server,f.id(),destination.id(),PlayerGuildFunds.balance(player),selected.modes);
+            var quote=TransportService.quotePublicPassenger(player.server,f.id(),destination.id(),PlayerGuildFunds.balance(player),selected.modes);
             var actions=new ArrayList<Action>();
             if(quote.available())actions.add(new Action("Buy · "+quote.fare()+" gold","ticket",destination.id(),selected.name()+":"+quote.fare()));
             if(destination.kind()!=FacilityKind.ISLAND_ESTATE&&f.kind()!=FacilityKind.ISLAND_ESTATE)actions.add(new Action("Road directions","navigate",destination.id(),""));

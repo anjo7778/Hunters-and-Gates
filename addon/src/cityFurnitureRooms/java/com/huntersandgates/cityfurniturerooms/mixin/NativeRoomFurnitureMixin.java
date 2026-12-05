@@ -1,4 +1,6 @@
-package com.huntersandgates.cityfurniturerooms;
+package com.huntersandgates.cityfurniturerooms.mixin;
+
+import com.huntersandgates.cityfurniturerooms.NativeRoomRoles;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

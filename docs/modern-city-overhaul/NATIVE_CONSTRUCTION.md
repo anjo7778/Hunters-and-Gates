@@ -8,7 +8,7 @@ The explicit source-verified CityWorld civilization v2 codec receives HG's exist
 
 Waterway admission obtains original Tellus block columns rather than substituting CityWorld's vanilla shaper. Its existing four-block water depth and seven-block overhead checks remain intact. Existing MTR depots receive only genuinely reachable public services; no connector is invented across rejected rail geometry. Routes without a connected existing depot remain unavailable and are counted in status.
 
-The Countries creation screen reads the actual selected generator. The explicit native preset shows its city option as supplied by that world type and stages the corresponding exact-world infrastructure request. This UI code compiles; actual native-widget/rendered acceptance is pending.
+The Countries creation screen reads the actual selected generator. The explicit native preset shows its city option as supplied by that world type and stages the corresponding exact-world infrastructure request. The real creation-widget audition at `21ec8067` applied four countries and reached the actual saved native owners; its full rendered run failed later during road selection, so it is not a completed visual gate.
 
 ## Verification
 
@@ -22,6 +22,12 @@ Immutable evidence: `work/evidence/native-construction-b03-pair/receipt.json` an
 
 The native GPL-3.0-only source recipe remains separate at `vendor/cityworld-construction/`. Native JAR SHA-256: `1b641ff22cef3292a579e0afd7add77f6ebbf0f8988f5c153ee10f54629605f9`. Earlier accepted terrain and civilization v1 recipes/previews remain intact.
 
+## Native Roads correction under verification
+
+The next native preview at `d593c7b2` identified an actual RoadLot with `naturePercent=0.85`. That number describes the larger native platmap, including its wilderness. The construction preview now selects from the original HG road reservations and still requires actual asphalt, body clearance and a native framebuffer. This physical check exposed a production integration omission: the full construction coordinator invoked the old concrete-only road-builder overload. The failed saved FULL chunk contains zero Roads blocks; the observation and original failure are retained.
+
+The pending correction supplies the existing `RoadSurfacePalette` through the explicit provider planning boundary. Legacy providers retain their original material policy. The native full profile includes its Roads policy in the saved provider identity, so earlier concrete prototype worlds cannot silently switch materials on reload. Schema-two construction evidence additionally requires an actual full-layer Roads lane through the canonical committed FEATURES transaction, clear head space, and an identical sample after native save/reopen. This correction is not accepted until its native tests pass.
+
 ## Remaining gates
 
-Actual creation Apply/handoff and native rendered city/residence/rural/rejoin checks remain pending on this profile. Physical connected transport, full air/maritime requirements, NPC boarding/cargo, architectural quality, utilities/growth/reconstruction and workload/balance/performance acceptance remain required. The earlier f64 city CI run passes its city-specific jobs but its broader present-Society regression job retains two failures: native aircraft real entity-chunk IO readiness and an NPC night-vision wallet observation. No full overhaul or integration/main merge is claimed.
+Full native rendered city/residence/rural/rejoin checks and the new actual Road-surface/save/reopen regression remain pending on this profile. Physical connected transport, full air/maritime requirements, NPC boarding/cargo, architectural quality, utilities/growth/reconstruction and workload/balance/performance acceptance remain required. The earlier f64 city CI run passes its city-specific jobs but its broader present-Society regression job retains two failures: native aircraft real entity-chunk IO readiness and an NPC night-vision wallet observation. No full overhaul or integration/main merge is claimed.

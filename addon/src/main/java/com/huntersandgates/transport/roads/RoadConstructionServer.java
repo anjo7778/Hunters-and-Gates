@@ -43,7 +43,7 @@ public final class RoadConstructionServer {
     public record Diagnostics(boolean created, int terrainCoordinates, long baseHeightCalls, long terrainNanos) {
         public Diagnostics(boolean created, int terrainCoordinates, long baseHeightCalls) { this(created, terrainCoordinates, baseHeightCalls, 0); }
     }
-    private record Active(RoadConstructionPlan plan, RoadConstructionSavedData data, Diagnostics diagnostics) {}
+    private record Active(RoadConstructionPlan plan, RoadConstructionSavedData data, Diagnostics diagnostics, RoadSurfacePalette palette) {}
     private static final Map<ServerLevel, Active> ACTIVE = new ConcurrentHashMap<>();
     private RoadConstructionServer() {}
 
@@ -76,7 +76,9 @@ public final class RoadConstructionServer {
             furniture = RoadFurniturePlan.restore(saved.furniture().orElseThrow(() -> new IllegalStateException("Frozen road signs and controls are missing")),
                     plan, infrastructure, graph, terrain.countries());
         }
-        ACTIVE.put(level, new Active(plan, saved, diagnostics));
+        var palette=providerConstruction?com.huntersandgates.worldgen.provider.CityGenerationProviders.forWorld(level).orElseThrow()
+                .planning(level).orElseThrow().roadSurfacePalette(level):RoadSurfacePalette.legacy();
+        ACTIVE.put(level, new Active(plan, saved, diagnostics, java.util.Objects.requireNonNull(palette)));
         RoadFurnitureServer.initialize(level, plan, furniture);
     }
     public static Optional<RoadConstructionPlan> planFor(ServerLevel level) { return Optional.ofNullable(ACTIVE.get(level)).map(Active::plan); }
@@ -98,7 +100,7 @@ public final class RoadConstructionServer {
         if (active == null || !chunk.getPos().equals(region.getCenter()) || !active.plan.reservesChunk(chunk.getPos().x, chunk.getPos().z))
             return new RoadConstruction.Result(0, 0, 0, 0, 0);
         if (chunk.hasData(CHUNK_PROOF)) throw new IllegalStateException("A partially generated road chunk must not be reconstructed from changed terrain");
-        var result = RoadConstruction.build(chunk, active.plan);
+        var result = RoadConstruction.build(chunk, active.plan, active.palette);
         var furniture = RoadFurnitureServer.planFor(region.getLevel()).orElseThrow(() -> new IllegalStateException("Physical road furniture was not initialized"));
         RoadFurnitureGeneration.build(chunk, active.plan, furniture, region.registryAccess());
         if (result.columns() > 0) chunk.setData(CHUNK_PROOF, active.plan.fingerprint());

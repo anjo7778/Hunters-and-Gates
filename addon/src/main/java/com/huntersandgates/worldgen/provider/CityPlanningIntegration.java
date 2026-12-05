@@ -20,6 +20,10 @@ public interface CityPlanningIntegration {
     void bind(ServerLevel level, CitySitePlan plan, CityTerrainSurvey.Result terrain);
     /** Only an explicit full native codec can opt into the existing infrastructure transaction. */
     default boolean fullInfrastructure(ServerLevel level){return false;}
+    /** Explicit construction material policy; existing providers retain their original concrete roads. */
+    default com.huntersandgates.transport.roads.RoadSurfacePalette roadSurfacePalette(ServerLevel level){
+        return com.huntersandgates.transport.roads.RoadSurfacePalette.legacy();
+    }
     /** Pure final geometry from the existing construction owners, before any native lot is planned. */
     default void bindInfrastructure(ServerLevel level){throw new IllegalStateException("Native construction integration is unsupported");}
     /** Actual shifted native grade, never an unshifted logical lot height. */

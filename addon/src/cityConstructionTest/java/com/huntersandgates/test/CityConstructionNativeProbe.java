@@ -62,6 +62,7 @@ public final class CityConstructionNativeProbe {
                 require(nativeSite!=null&&nativeSite.level()==roads.cityGrade(site.countryId(),site.cityId()).orElseThrow(),"Final native city ground must use the original road owner's reconciled tier");
             }
             CHECKS.add(Map.of("name","existing_owners_and_final_native_grades_active","city_sites",geometry.siteCount(),"admitted",terrain.admittedSiteCount(),"facilities",facilities.facilities().size(),"roads",roads.fingerprint(),"rail",rail.fingerprint(),"infrastructure",facilities.fingerprint()));
+            verifyActualRoadsSurface();
             if(REOPEN){
                 byte[] previousBytes=Files.readAllBytes(FMLPaths.GAMEDIR.get().resolve("city-construction-native-result.json"));
                 previousHash=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(previousBytes));
@@ -89,7 +90,7 @@ public final class CityConstructionNativeProbe {
             for(int z=Math.floorDiv(box.minZ(),16);z<=Math.floorDiv(box.maxZ(),16);z++)for(int x=Math.floorDiv(box.minX(),16);x<=Math.floorDiv(box.maxX(),16);x++)chunks.add(new net.minecraft.world.level.ChunkPos(x,z));
             CHECKS.add(Map.of("name",REOPEN?"facility_ready_from_actual_previous_construction":"facility_is_not_ready_from_metadata","facility",hospital.id(),"required_chunks",chunks.size()));
             started=true;
-            var progress=new LinkedHashMap<String,Object>();progress.put("schema",1);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
+            var progress=new LinkedHashMap<String,Object>();progress.put("schema",2);progress.put("status","in_progress");progress.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));progress.put("checks",CHECKS);
             progress.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));write(progress);
         }catch(Throwable failure){finish(event.getServer(),failure);}
     }
@@ -123,12 +124,39 @@ public final class CityConstructionNativeProbe {
             finish(event.getServer(),null);
         }catch(Throwable failure){finish(event.getServer(),failure);}
     }
+    private static void verifyActualRoadsSurface(){
+        var roads=RoadConstructionServer.planFor(level).orElseThrow();var facilities=InfrastructureServer.planFor(level).orElseThrow();
+        var rail=com.huntersandgates.transport.service.RailInfrastructureServer.planFor(level).orElseThrow();
+        var terrain=WorldCityServer.terrainFor(level).orElseThrow();
+        for(var site:WorldCityServer.planFor(level).orElseThrow().sites())if(terrain.admitted(site.countryId(),site.cityId()))
+            for(int z=site.centerZ()-site.radius()+8;z<=site.centerZ()+site.radius()-8;z++)
+                for(int x=site.centerX()-site.radius()+8;x<=site.centerX()+site.radius()-8;x++){
+                    var column=roads.surface(x,z).orElse(null);
+                    if(column==null||column.shoulder()||column.slab()||column.distanceFromCenter()!=2
+                            ||facilities.reservesChunk(x>>4,z>>4)||rail.reservesChunk(x>>4,z>>4))continue;
+                    var at=new net.minecraft.core.BlockPos(x,column.floorY(),z);
+                    // Standard native FULL generation only: no direct builder, palette override or block injection.
+                    var actualChunk=level.getChunk(x>>4,z>>4);
+                    require(actualChunk.hasData(RoadConstructionServer.CHUNK_PROOF)&&roads.fingerprint().equals(actualChunk.getData(RoadConstructionServer.CHUNK_PROOF))
+                            &&actualChunk.hasData(InfrastructureServer.GENERATION_PROOF)&&"committed".equals(actualChunk.getData(InfrastructureServer.GENERATION_PROOF)),
+                            "Actual road lane must come through the canonical committed native FEATURES transaction");
+                    var state=level.getBlockState(at);var id=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+                    var property=state.getBlock().getStateDefinition().getProperty("layers");
+                    require(id.equals("roads:asphalt")&&property instanceof net.minecraft.world.level.block.state.properties.IntegerProperty layers
+                            &&state.getValue(layers)==16,"Actual admitted road construction must use native full-layer Roads asphalt: "+at+" "+state);
+                    require(level.getBlockState(at.above()).isAir()&&level.getBlockState(at.above(2)).isAir(),"Actual native driving lane retains full body clearance");
+                    CHECKS.add(Map.of("name","actual_native_roads_surface_constructed","sample",List.of(x,at.getY(),z),"block",id,"layers",16,
+                            "head_clear",true,"policy",com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY));
+                    return;
+                }
+        throw new IllegalStateException("No admitted finite road lane available for actual generated-block proof");
+    }
     private static void write(Map<String,Object> data)throws java.io.IOException{
         Files.writeString(FMLPaths.GAMEDIR.get().resolve(REOPEN?"city-construction-reopen-result.json":"city-construction-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
     }
     private static void finish(MinecraftServer server,Throwable failure){
         if(finished)return;finished=true;
-        var data=new LinkedHashMap<String,Object>();data.put("schema",1);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
+        var data=new LinkedHashMap<String,Object>();data.put("schema",2);data.put("native_version","7.3.1+hg.civilization.2");data.put("mode",REOPEN?"reopen":"fresh");data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("status",failure==null?"awaiting_native_stop":"failed");data.put("checks",CHECKS);data.put("elapsed_ms",(System.nanoTime()-began)/1_000_000);
         data.put("routes_without_connected_depot",com.huntersandgates.transport.service.RailInfrastructureServer.routesWithoutConnectedDepot(level));
         if(REOPEN&&previousHash!=null)data.put("previous_result_sha256",previousHash);
         if(failure!=null){data.put("error",failure.toString());failure.printStackTrace();}

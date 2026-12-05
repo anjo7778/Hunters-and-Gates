@@ -8,9 +8,10 @@ class ConstructionEvidenceTests(unittest.TestCase):
         owners={}
         for owner in M.OWNERS:
             name=owner+'.dat';(self.world/'data'/name).write_bytes(owner.encode());owners[name]=hashlib.sha256(owner.encode()).hexdigest()
-        self.result=self.root/'result.json';self.data=dict(schema=1,status='passed',mode='fresh',source='a'*40,native_version='7.3.1+hg.civilization.2',native_stop_completed=True,elapsed_ms=1000,saved_owner_sha256=owners,checks=[dict(name='existing_owners_and_final_native_grades_active',city_sites=32,admitted=19,facilities=100,roads='1'*64,rail='2'*64,infrastructure='3'*64),dict(name='facility_is_not_ready_from_metadata',facility='hospital-1',required_chunks=9),dict(name='actual_original_hospital_constructed_and_ready',facility='hospital-1',full_chunks=9,beds=8,doors=4,rooms=2,block_sha256='4'*64)])
+        self.result=self.root/'result.json';self.data=dict(schema=2,status='passed',mode='fresh',source='a'*40,native_version='7.3.1+hg.civilization.2',native_stop_completed=True,elapsed_ms=1000,saved_owner_sha256=owners,checks=[dict(name='existing_owners_and_final_native_grades_active',city_sites=32,admitted=19,facilities=100,roads='1'*64,rail='2'*64,infrastructure='3'*64),dict(name='facility_is_not_ready_from_metadata',facility='hospital-1',required_chunks=9),dict(name='actual_original_hospital_constructed_and_ready',facility='hospital-1',full_chunks=9,beds=8,doors=4,rooms=2,block_sha256='4'*64)])
         self.data['checks'].append(dict(name='original_native_water_columns_retained',matching_blocks=384,height=384,waterway_probes=20,accepted_connections=0,waterway_fingerprint='5'*64))
         self.data['checks'].append(dict(name='native_fleet_assignments_reject_disconnected_country_hubs',physical_movement_claim=False))
+        self.data['checks'].append(dict(name='actual_native_roads_surface_constructed',sample=[471170,71,-150613],block='roads:asphalt',layers=16,head_clear=True,policy='roads_2_0_layered_half_steps_v1'))
     def verify(self,reopen=False,original=None):
         self.result.write_text(json.dumps(self.data));return M.verify(self.result,self.world,'a'*40,reopen,original)
     def test_complete_reader_fixture_and_missing_original_owner(self):
@@ -47,5 +48,16 @@ class ConstructionEvidenceTests(unittest.TestCase):
         original=self.reopen_fixture();self.data['checks'][-1]['resurveyed_city_terrain']=True
         with self.assertRaises(ValueError):self.verify(True,original)
         self.data['checks'][-1]['resurveyed_city_terrain']=False;original.write_bytes(original.read_bytes()+b' ')
+        with self.assertRaises(ValueError):self.verify(True,original)
+    def test_legacy_or_incomplete_pavement_cannot_claim_native_roads(self):
+        road=self.data['checks'][-1]
+        for key,value in [('block','minecraft:gray_concrete'),('layers',8),('head_clear',False),('sample',[0,999,0]),('policy','legacy')]:
+            old=road[key];road[key]=value
+            with self.assertRaises(ValueError):self.verify()
+            road[key]=old
+    def test_reopen_must_retain_original_actual_road_sample(self):
+        original=self.reopen_fixture()
+        road=next(x for x in self.data['checks'] if x['name']=='actual_native_roads_surface_constructed')
+        road['sample'][0]+=1
         with self.assertRaises(ValueError):self.verify(True,original)
 if __name__=='__main__':unittest.main()

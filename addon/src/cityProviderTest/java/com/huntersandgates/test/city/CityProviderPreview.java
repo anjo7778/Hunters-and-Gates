@@ -206,7 +206,17 @@ public final class CityProviderPreview {
                 initialBinding=CityProviderServer.bindingFor(level).orElseThrow(()->new IllegalStateException("Native generator has no saved provider binding"));
                 if(!initialBinding.provider().equals("huntersgates:cityworld"))throw new IllegalStateException("Wrong selected provider");
                 operation=onServer(()->{if(tellus)validateGeographicOrigin(level,true);}).thenApplyAsync(ignored->{
-                    var center=CityWorldAPI.nearestCity(level,tellus?level.getSharedSpawnPos():BlockPos.ZERO,4096,120_000L).orElseThrow();
+                    BlockPos from=tellus?level.getSharedSpawnPos():BlockPos.ZERO,center;
+                    if(requestedBuilding.isEmpty())center=CityWorldAPI.nearestCity(level,from,4096,120_000L).orElseThrow();
+                    else{
+                        // A named architecture audition starts at the actual requested native lot.
+                        // Use the existing initial discovery envelope; never force its placement,
+                        // substitute another building, or enlarge the later residence search.
+                        var selected=CityWorldAPI.findLots(level,from,lot->requestedBuilding.equals(lot.schematicName()),4096,1,120_000L);
+                        if(selected.isEmpty())throw new IllegalStateException("No requested original building within the native discovery envelope: "+requestedBuilding);
+                        var nativeLot=selected.getFirst();center=nativeLot.chunk().getMiddleBlockPosition(nativeLot.streetLevel());
+                        checks.add(Map.of("step","focused original native architecture origin","requested",requestedBuilding,"actual",nativeLot.schematicName(),"native_type",nativeLot.lotClass(),"center",List.of(center.getX(),center.getY(),center.getZ()),"search_origin",List.of(from.getX(),from.getY(),from.getZ()),"max_blocks",4096,"budget_ms",120000));
+                    }
                     var roads=CityWorldAPI.findLots(level,center,this::previewRoad,256,1,30_000L);
                     if(roads.isEmpty())throw new IllegalStateException("No native downtown road for a clear camera at "+center+"; unfiltered native road observations="
                             +CityWorldAPI.findLots(level,center,LotInfo::isRoad,256,4,30_000L));

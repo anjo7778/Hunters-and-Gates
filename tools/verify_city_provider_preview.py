@@ -175,6 +175,16 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
         if len(observations)!=1:
             raise ValueError("Missing/duplicate original native architecture observation")
         observed=observations[0]
+        requested=result.get("requested_architecture_building","")
+        if requested:
+            origins=[x for x in result.get("checks",[]) if x.get("step")=="focused original native architecture origin"]
+            if len(origins)!=1 or origins[0].get("requested")!=requested or origins[0].get("actual")!=requested or origins[0].get("native_type")!="ClipboardLot" or origins[0].get("max_blocks")!=4096 or origins[0].get("budget_ms")!=120000:
+                raise ValueError("Missing exact named native lot within the original discovery envelope")
+            for field in ("center","search_origin"):
+                if not isinstance(origins[0].get(field),list) or len(origins[0][field])!=3 or any(type(v) is not int for v in origins[0][field]):
+                    raise ValueError("Invalid named native architecture discovery position")
+            if any(abs(origins[0]["center"][axis]-origins[0]["search_origin"][axis])>4112 for axis in (0,2)):
+                raise ValueError("Named native architecture exceeds the original discovery envelope")
         if (observed.get("schematic") not in ("hg_corner_apartments_01","hg_courtyard_apartments_01","hg_terraced_row_homes_01","hg_arcade_terrace_homes_01")
                 or "adapter-4-architecture-2" not in observed.get("provider","")
                 or result.get("requested_architecture_building","") not in ("",observed.get("schematic"))

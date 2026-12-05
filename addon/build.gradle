@@ -109,7 +109,7 @@ def cityFurnishingsEnabled = providers.gradleProperty('cityFurnishings').map { i
 def cityFurnishingsProof = providers.gradleProperty('cityFurnishingsProof').map { it.toBoolean() }.getOrElse(false)
 def cityFurnishingsReopen = providers.gradleProperty('cityFurnishingsReopen').map { it.toBoolean() }.getOrElse(false)
 def cityFurnishingsPalette = providers.gradleProperty('cityFurnishingsPalette').getOrElse('original')
-if (!(cityFurnishingsPalette in ['original','neutral_1']) || (cityFurnishingsPalette != 'original' && !cityFurnishingsEnabled))
+if (!(cityFurnishingsPalette in ['original','neutral_1','neutral_2']) || (cityFurnishingsPalette != 'original' && !cityFurnishingsEnabled))
     throw new GradleException('Choose a supported furniture palette only with the explicit native furniture profile.')
 if (cityFurnishingsProof && !cityFurnishingsEnabled) throw new GradleException('Furniture native proof requires its explicitly selected dependency profile.')
 if (cityFurnishingsReopen && !cityFurnishingsProof) throw new GradleException('Furniture reopen requires its original native proof profile.')
@@ -262,6 +262,11 @@ sourceSets {
     cityArchitecture {
         output.resourcesDir = layout.buildDirectory.dir('resources/cityArchitecture-' + (cityFurnishingsEnabled ? cityFurnishingsPalette : 'base')).get().asFile
         if (cityFurnishingsPalette == 'neutral_1') resources.srcDir 'src/cityFurnishingsNeutral/resources'
+        if (cityFurnishingsPalette == 'neutral_2') resources.srcDir 'src/cityFurnishingsRooms/resources'
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+    cityFurnitureRooms {
         compileClasspath += sourceSets.main.output
         runtimeClasspath += sourceSets.main.output
     }
@@ -301,6 +306,8 @@ configurations {
     localRuntime
     cityArchitectureImplementation.extendsFrom implementation
     cityArchitectureCompileOnly.extendsFrom compileOnly
+    cityFurnitureRoomsImplementation.extendsFrom implementation
+    cityFurnitureRoomsCompileOnly.extendsFrom compileOnly
     cityArchitectureRuntimeOnly.extendsFrom runtimeOnly, localRuntime
     cityProviderImplementation.extendsFrom implementation
     cityProviderCompileOnly.extendsFrom compileOnly
@@ -351,6 +358,7 @@ neoForge {
     addModdingDependenciesTo sourceSets.gameTest
     addModdingDependenciesTo sourceSets.cityProvider
     addModdingDependenciesTo sourceSets.cityArchitecture
+    addModdingDependenciesTo sourceSets.cityFurnitureRooms
     addModdingDependenciesTo sourceSets.cityProviderTest
     addModdingDependenciesTo sourceSets.clientTest
     // Workshop persistence regressions use real Minecraft NBT and BlockPos.
@@ -366,6 +374,9 @@ neoForge {
         }
         huntersgates_city_architecture {
             sourceSet sourceSets.cityArchitecture
+        }
+        huntersgates_city_furniture_rooms {
+            sourceSet sourceSets.cityFurnitureRooms
         }
         huntersgates_city_provider {
             sourceSet sourceSets.cityProvider
@@ -595,6 +606,10 @@ neoForge {
         configureEach {
             if (cityProviderPreviewEnabled) loadedMods.add(mods.huntersgates_city_provider)
             if (cityArchitectureEnabled) loadedMods.add(mods.huntersgates_city_architecture)
+            if (cityFurnishingsPalette == 'neutral_2') {
+                loadedMods.add(mods.huntersgates_city_furniture_rooms)
+                systemProperty 'huntersgates.cityFurnishingsPalette', cityFurnishingsPalette
+            }
             logLevel = org.slf4j.event.Level.INFO
         }
     }
@@ -603,6 +618,7 @@ neoForge {
 dependencies {
     if (cityProviderPreviewEnabled) gameTestCompileOnly files(providerFiles)
     cityProviderCompileOnly files(providerFiles)
+    cityFurnitureRoomsCompileOnly files(providerFiles)
     cityProviderTestCompileOnly files(providerFiles)
     if (cityProviderPreviewEnabled) localRuntime files(providerFiles)
     compileOnly files(".runtime-libs/${slr.filename}")

@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfurnitures:black_couch",
+    "mcwfurnitures:gray_couch",
+    "mcwfurnitures:light_gray_couch",
+    "mcwfurnitures:white_couch",
+    "mcwfurnitures:gray_chaise",
+    "mcwfurnitures:light_gray_chaise"
+  ]
+}

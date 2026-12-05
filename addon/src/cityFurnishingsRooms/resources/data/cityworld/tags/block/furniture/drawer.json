@@ -1,0 +1,11 @@
+{
+  "replace": true,
+  "values": [
+    "mcwfurnitures:oak_drawer",
+    "mcwfurnitures:dark_oak_drawer",
+    "mcwfurnitures:oak_double_drawer",
+    "mcwfurnitures:dark_oak_double_drawer",
+    "mcwfurnitures:oak_large_drawer",
+    "mcwfurnitures:dark_oak_large_drawer"
+  ]
+}

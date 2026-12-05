@@ -40,6 +40,21 @@ public final class CityFurnitureNativeProbe {
     private static TestHunters fixture;private static BlockPos storage,chair,storageStand,chairStand;
     private static Map<String,Integer> materials;private static LotInfo selected;
     private static UUID seat;private static long began;private static int phase,candidateIndex,seatTicks,settlementTicks;private static boolean finished,dismounted;
+    private static java.util.Map<String,Integer> observeRoomRolePools(ServerLevel level){
+        var result=new java.util.TreeMap<String,Integer>();
+        if(!net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_furniture_rooms"))return result;
+        for(String role:java.util.List.of("living_table","accent_table")){
+            var tag=net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates_city_furniture_rooms","furniture/"+role));
+            int count=net.minecraft.core.registries.BuiltInRegistries.BLOCK.getTag(tag).map(values->(int)values.stream().count()).orElse(0);
+            result.put(role,count);
+        }
+        return result;
+    }
+    private static String observeRoomRoleAdapter(){
+        return net.neoforged.fml.ModList.get().getModContainerById("huntersgates_city_furniture_rooms")
+                .map(mod->mod.getModInfo().getVersion().toString()).orElse("");
+    }
     private static String observePaletteHash(ServerLevel level)throws Exception{
         var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("huntersgates_city_architecture","furniture-palette.json");
         var selected=level.getServer().getResourceManager().getResource(id);
@@ -67,7 +82,7 @@ public final class CityFurnitureNativeProbe {
                     if(count>0)pools.put(key.toString(),count);
                 }
             });require(pools.size()>=8,"Native CityWorld must resolve the actual furniture pools, not fall back to vanilla");
-            checks.add(Map.of("name","actual_pinned_native_furniture_and_resolved_pools","mod_version",info.getVersion().toString(),"binary_sha256",binary,"configuration",configuration,"pools",pools,"furniture_palette",System.getProperty("huntersgates.cityFurnishingsPalette","original"),"palette_resource_sha256",observePaletteHash(level)));
+            checks.add(Map.of("name","actual_pinned_native_furniture_and_resolved_pools","mod_version",info.getVersion().toString(),"binary_sha256",binary,"configuration",configuration,"pools",pools,"furniture_palette",System.getProperty("huntersgates.cityFurnishingsPalette","original"),"palette_resource_sha256",observePaletteHash(level),"room_role_pools",observeRoomRolePools(level),"room_role_adapter",observeRoomRoleAdapter()));
             if(REOPEN){
                 byte[] original=Files.readAllBytes(FMLPaths.GAMEDIR.get().resolve("city-furniture-native-result.json"));previousHash=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(original));
                 previous=com.google.gson.JsonParser.parseString(new String(original,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();

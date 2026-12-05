@@ -33,4 +33,10 @@ class PaletteEvidenceTests(unittest.TestCase):
         self.data.update(status='PREVIEW_COMPLETE',architecture_mode='native_furnishings_1');self.o['step']='observed pinned native furniture preview profile';self.o.pop('name');self.assertEqual(self.verify()['kind'],'client')
     def test_original_profile_requires_its_actual_pool_baseline_and_no_neutral_manifest(self):
         e=json.loads(self.manifest.read_text(encoding='utf-8'));self.o.update(furniture_palette='original',palette_resource_sha256='',pools={'cityworld:furniture/'+k:v for k,v in e['original_pool_counts'].items()});self.path.write_text(json.dumps(self.data),encoding='utf-8');self.assertEqual(M.verify(self.path,self.manifest,'a'*40,'original')['policy'],'original')
+    def test_optional_role_adapter_cannot_leak_into_neutral_one(self):
+        self.o['room_role_adapter']='0.1.0'
+        with self.assertRaises(ValueError):self.verify()
+    def test_optional_role_pools_cannot_leak_into_neutral_one(self):
+        self.o['room_role_pools']={'living_table':2}
+        with self.assertRaises(ValueError):self.verify()
 if __name__=='__main__':unittest.main()

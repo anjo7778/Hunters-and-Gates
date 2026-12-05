@@ -54,3 +54,34 @@ A camera-only follow-up replaces the arbitrary three-block interior inset with t
 
 
 The camera-only follow-up at exact local source `bdc30c5967b2c0bb4b6fe8af88a31294ad6c82c2` compiles and passes all eleven existing furniture reader controls and source preflight, but its actual client still fails the same three-type level-view gate. The genuine body-clear candidate count rises from 143 to 247; no valid view is fabricated. Its raw result, runtime inputs, source and framebuffers are separately frozen in `work/evidence/neutral-furniture-bdc30c59-client-failed`. Neutral visual acceptance remains pending. The native furniture binary and resource pools are unchanged by that test-camera increment.
+
+
+## Explicit native room table profile (candidate)
+
+`-PcityFurnishingsPalette=neutral_2` opts into a separate development-only
+`cityFurnitureRooms` module. It keeps ordinary dining tables in CityWorld's
+existing table pool, selects native coffee tables only for the native living-room
+table role, and selects native end tables for its lamp/accent table roles. All
+other picks delegate unchanged. CityWorld still owns placement, footprint
+filtering, support, facing, connections, randomness and furniture lifecycle; the
+original Macaw's binary owns rendering, menus, inventories and seating. No
+artwork is copied into the repository. The original and neutral_1 profiles do not
+load this module.
+
+The new profile declares 38 references in the ten existing pools and four in two
+explicit room-role pools. These are material references, not new assets or
+services. The existing material identity binds the exact declared membership,
+role-policy version and adapter version before generation. Missing, extra or
+mismatched role resources reject this profile. Existing saved worlds are not
+converted or silently upgraded.
+
+The adapter wraps five exact native picker call sites in `Furniture.living` and
+four across `tableLamp`/`surfacePiece`; calls for non-table roles use the original
+operation. The exact stock and construction/terrain binary call counts are
+recorded under `work/evidence/native-room-roles-binary-api`. Static compilation
+and parser controls are not runtime injection, native generation or visual proof.
+All original native storage/seating, strict three-distinct-type level-view and
+actual save/new-server-rejoin checks remain required. A supplemental role reader
+also requires both coffee-table and accent-table roles in the actual interior
+observations before and after rejoin. This profile remains unaccepted until those
+real runs and manual framebuffer review succeed.

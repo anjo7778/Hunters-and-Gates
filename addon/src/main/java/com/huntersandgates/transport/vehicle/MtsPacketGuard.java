@@ -86,6 +86,11 @@ public final class MtsPacketGuard {
             return target instanceof PartSeat seat&&canBoard(sender,registration,body,seat);
         }
         if(packet instanceof PacketEntityInteract){
+            var interaction=(MtsInteractionPacketAccess)packet;
+            // The same native packet handles boarding and left-click damage.
+            // A driving key or public ticket never grants destructive authority.
+            if(interaction.hg$leftClick()&&!VehicleOwnershipService.mayManage(sender,registration))return false;
+            if(!mayUse&&(!interaction.hg$rightClick()||interaction.hg$leftClick()))return false;
             if(target instanceof PartSeat seat&&!canBoard(sender,registration,body,seat))return false;
             if(!(target instanceof PartSeat)&&!mayUse)return false;
             // Native tools may remove or customize parts. A named driving key

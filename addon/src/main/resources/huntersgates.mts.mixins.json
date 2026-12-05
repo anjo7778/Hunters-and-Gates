@@ -9,6 +9,7 @@
     "MtsEntityPacketAccess",
     "MtsActorPacketAccess",
     "MtsRiderPacketAccess",
+    "MtsInteractionPacketAccess",
     "MtsVariablePacketAccess",
     "MtsVariableSetAccess",
     "MtsVariableIncrementAccess",

@@ -53,6 +53,9 @@ public final class NativeMtsPacketGameTests {
                         "A packet naming the authorized driver still fails when another real connection submits it");
                 helper.assertTrue(BACKEND.board(body,driver.player)&&BACKEND.controllingOccupant(body)==driver.player,
                         "The named key holder actually occupies the native controller seat");
+                helper.assertTrue(!MtsPacketGuard.allowPacket(driver.player,new PacketEntityInteract(
+                                seat,WrapperPlayer.getWrapperFor(driver.player),seat.boundingBox,true,false)),
+                        "A named driving key cannot use its authorized seat packet to attack a managed vehicle");
                 var throttle=new PacketEntityVariableSet(vehicle.throttleVar,.5);
                 var steering=new PacketEntityVariableSet(vehicle.rudderInputVar,10);
                 helper.assertTrue(MtsPacketGuard.allowPacket(driver.player,throttle)&&MtsPacketGuard.allowPacket(driver.player,steering)
@@ -106,7 +109,8 @@ public final class NativeMtsPacketGameTests {
     }
 
     private static BuilderEntityExisting create(net.minecraft.server.level.ServerLevel level,Vec3 position,String model,String variant){
-        var item=(ItemVehicle)PackParser.getItem("mtsofficialpack",model,variant);
+        minecrafttransportsimulator.items.components.AItemPack<?> resolved=PackParser.getItem("mtsofficialpack",model,variant);
+        if(!(resolved instanceof ItemVehicle item))throw new AssertionError("Actual native packet fixture item is unavailable: "+model+variant);
         var body=BACKEND.create(level,UUID.randomUUID(),MtsRoadBackend.nativeKey(item),position,0,false);
         if(!BACKEND.publish(body))throw new AssertionError("Actual native packet fixture cannot publish");
         return body;

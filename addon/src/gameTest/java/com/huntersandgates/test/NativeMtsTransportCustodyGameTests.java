@@ -73,6 +73,13 @@ public final class NativeMtsTransportCustodyGameTests {
                 "The same native UUID, registration and serial survive real capture/restore");
         h.assertTrue(RoadTrafficServer.store(f.owner.player,id).ok(),"Restored vehicle returns to the same garage escrow");
         stored=state.vehicle(id);var bad=TagParser.parseTag(stored.nativeData());
+        var erased=bad.copy();erased.getCompound("NeoForgeData").remove(RoadVehicleBackends.PROVIDER_TAG);
+        boolean refused=false;
+        try {
+            RoadVehicleBackends.INSTANCE.restoreForModel(level,UUID.randomUUID(),"huntersgates:city_car",
+                    erased,Vec3.atBottomCenterOf(f.parking.entrance()),false);
+        } catch(IllegalArgumentException expected){refused=true;}
+        h.assertTrue(refused,"Erasing a provider tag cannot decode native MTS custody as a legacy automobile");
         bad.getCompound("NeoForgeData").putString(RoadVehicleBackends.PROVIDER_TAG,"automobility");
         state.captureVehicle(id,bad.toString(),stored.odometer(),stored.condition(),VehicleStatus.STORED);
         var quarantined=state.vehicle(id);int nativeEntities=WrapperWorld.getWrapperFor(level).allEntities.size();

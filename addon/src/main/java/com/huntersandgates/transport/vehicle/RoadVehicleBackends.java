@@ -64,6 +64,10 @@ public final class RoadVehicleBackends implements RoadVehicleBackend<Entity> {
     private static RoadVehicleBackend<Entity> savedProvider(CompoundTag saved) {
         String provider = saved.getCompound("NeoForgeData").getString(PROVIDER_TAG);
         if (provider.isEmpty() || provider.equals("automobility")) {
+            var meta=saved.getCompound("NeoForgeData");
+            if (saved.contains("entityid") || saved.contains("huntersgates_mts_factory_stage")
+                    || meta.contains("huntersgates_mts_key") || meta.contains("huntersgates_mts_entity"))
+                throw new IllegalArgumentException("Foreign native payload cannot be decoded as a legacy automobile");
             if (ModList.get().isLoaded("automobility")) return erased(AutomobilityRoadBackend.INSTANCE);
         } else if (provider.equals("mts") && mtsAvailable()) return erased(MtsRoadBackend.INSTANCE);
         throw new IllegalArgumentException("Stored vehicle requires its original native provider");

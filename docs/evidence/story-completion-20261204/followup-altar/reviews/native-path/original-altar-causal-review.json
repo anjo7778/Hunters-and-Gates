@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "source_commit": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "fixture": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+  "fixture_sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7",
+  "original_log": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/pr-build-15903673934/npc-aegis-acquisition/latest.scrubbed.log",
+  "original_log_sha256": "5cec32b7a4d7826a4d5ae633251ff4f9aa4786ddcc9f51251302003237e719eb",
+  "primary_native_sources": [
+    {
+      "path": "/workspace/scratch/2c3b3619963b/story-completion/addon/.runtime-libs/slrdungeons-0.34.1-beta.jar",
+      "sha256": "e11c44be97e7461913a83a6223432a6bf7377db1b33e27e466540ad3fe21b197",
+      "class": "fr/saruki/slrdungeons/dungeon/DivineAltars.class",
+      "class_sha256": "2276050385f2021628b0e4cafa7bdfb9695b26638c18c6225987940adb9048ff"
+    },
+    {
+      "path": "/workspace/scratch/2c3b3619963b/story-completion/addon/.runtime-libs/SLR1.3.3.jar",
+      "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+      "class": "net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Bounds.class",
+      "class_sha256": "5d04a113894df9ec42052e66d565976824cb2460feaafda4c8163ca6a5e97b85"
+    }
+  ],
+  "minecraft_player_source": {
+    "archive": "/workspace/scratch/2c3b3619963b/story-completion/addon/build/moddev/artifacts/neoforge-21.1.259-sources.jar",
+    "archive_sha256": "f16c7ad13cd51c9b124f32af783ab3443d8ca05e9a2db6cceac7c797230c1af6",
+    "member": "net/minecraft/world/entity/player/Player.java",
+    "member_sha256": "750fc78b308139047c444bf6ac766d4afa5285154b2d69c9da20bdda046515c8",
+    "first_line": 2220
+  },
+  "observed_failure": {
+    "stage": 4,
+    "custody_reached": false,
+    "first_unavailable_combat_tick": 2361,
+    "original_altar_position": [
+      3971.5,
+      97.0,
+      4080.5
+    ],
+    "original_lair_min": [
+      3958,
+      96,
+      4048
+    ],
+    "original_lair_max": [
+      3988,
+      109,
+      4078
+    ],
+    "candidate_counts": {
+      "outside_room": 27,
+      "positions": 27,
+      "outside_eye_reach": 0,
+      "player_collision": 0,
+      "eye_ray_blocked": 0,
+      "clear": 0
+    },
+    "old_min_sampled_z": 4079.3,
+    "old_min_sampled_block_z": 4079,
+    "altar_still_original_loaded": true
+  },
+  "source_findings": [
+    "The fixture samples only \u00b11.2 around altar; all27 candidates fail room membership before collision/reach/ray tests in this original observation.",
+    "fight returns immediately on null approach for index0, so subsequent original altar indices are not considered.",
+    "Native altar placement checks standable ground and sight to boss without original-lair clipping.",
+    "Native onAttack resolves the original Interaction UUID and countsFrom requires a non-spectator ServerPlayer in the same level within feet distance squared36.",
+    "Vanilla interaction uses eye-to-entity-AABB distance strictly below the unchanged interaction range squared; fixture origin-eye distance3 is a stricter proxy.",
+    "Native breakAltar removes one real altar and opens the vulnerability window only after all original remaining altars are broken.",
+    "Native room bounds are inclusive on BlockPos coordinates; NPC admission requires both actual bodies in some original instance room, excluding corridors."
+  ],
+  "recommendation": [
+    "Expand only the bounded fixture candidate search into the unchanged permitted reach region; preserve real room, collision, sight, final canInteract and hasLineOfSight checks.",
+    "Consider later original altars when an index has no candidate; after any partial controlled move return, preserving one<=4-block move per tick and one genuine Player.attack per eligible tick.",
+    "Do not move/remove an altar or boss, invoke native strike/window helpers, change health/protection/AI, or extend existing combat/attack/lifetime deadlines."
+  ],
+  "limits": [
+    "A candidate at z4078.5 passes block-coordinate room membership and original3-block eye geometry, but its real collision and ray success are unobserved.",
+    "Continuing other altar indices alone cannot finish a permanently unreachable original altar because native opening requires all remaining altars broken.",
+    "No source edit, runtime, or reproduced corrected acceptance is claimed by this review."
+  ]
+}

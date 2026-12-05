@@ -1,0 +1,6 @@
+{
+  "HG_TEST_GAME_HEAP": "1024m",
+  "HG_TEST_GRADLE_HEAP": "384m",
+  "scope": "Bounded local process allocation only; original native tick, attack, ticket and240-second wall-clock limits unchanged",
+  "prior_exit137_cause": "unproved"
+}

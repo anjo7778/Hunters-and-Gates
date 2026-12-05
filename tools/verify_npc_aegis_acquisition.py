@@ -150,9 +150,9 @@ def verify_altar_geometry(row: dict) -> None:
     buckets = ("outside_room", "outside_eye_reach", "player_collision", "eye_ray_blocked", "clear")
     require(type(counts) is dict and set(counts) == {"positions", *buckets},
             "Missing exact mutually exclusive native altar candidate rejection counts")
-    shared.integer(counts, "positions", 27, 27)
-    require(sum(shared.integer(counts, key, 0, 27) for key in buckets) == 27,
-            "An empty native altar search must account for all unchanged 27 positions")
+    shared.integer(counts, "positions", 387, 387)
+    require(sum(shared.integer(counts, key, 0, 387) for key in buckets) == 387,
+            "An empty native altar search must account for all 387 bounded original and fallback positions")
     shared.integer(counts, "clear", 0, 0)
     if recoveries:
         recovery_tick = shared.integer(row, "first_altar_geometry_recovery_elapsed_ticks", first_tick + 2, last_tick)

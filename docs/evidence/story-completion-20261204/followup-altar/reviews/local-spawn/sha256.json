@@ -1,0 +1,30 @@
+{
+  "NativeSocietyGodAcquisitionGameTests-original.java": {
+    "bytes": 59260,
+    "sha256": "d1490f2c1b6deb25c2dcf7b79d63ceacbd7297a6595a75f923e268f67110e346"
+  },
+  "findings.json": {
+    "bytes": 4461,
+    "sha256": "08a469217f825404ece47599ebe197f8be5398ca52327b15579b24236c4d06cc"
+  },
+  "layout-seed-feasibility.json": {
+    "bytes": 2225,
+    "sha256": "50a770625c4cc646ae620c220fc1298e1e3ac457de4797f295e8a2c5257e0dc7"
+  },
+  "native-seed-derivation.json": {
+    "bytes": 1761,
+    "sha256": "ef78723624770f56698ba8a8e4a37f03092e283cdca992c7f5357036120cdfb3"
+  },
+  "saved-boss-summary.json": {
+    "bytes": 996,
+    "sha256": "d0e6cf6cb0b2e1517a9f90ccdd9d9e97b3428a14a81cd3187c90d9b9384468fa"
+  },
+  "saved-world-inspection.json": {
+    "bytes": 110897,
+    "sha256": "c83ef475ab3baaf1cd172fe416b8aef4508f7d3aa5bc2f8533076d3bdd5e4ca0"
+  },
+  "supported-seed-source-excerpts.json": {
+    "bytes": 2566,
+    "sha256": "ba661fe200cfd64b94365755661cc36f4a6b0c8ecaea0245d23022af6a1192a8"
+  }
+}

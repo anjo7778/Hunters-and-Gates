@@ -1,0 +1,30 @@
+{
+  "saved_boss_uuid": "67a41a2e-6837-48f4-bef6-267b8b25e1c2",
+  "boss_pos": [
+    4104.5,
+    99.0,
+    3944.5
+  ],
+  "saved_health": 5683.43994140625,
+  "calculated_max_health_from_saved_attributes": 5683.44,
+  "calculated_float_max_health": 5683.43994140625,
+  "saved_health_equals_float_max": true,
+  "native_persistent_data": {
+    "slr_dungeon_instance": "5c45268c-70bf-45ff-b245-faae2b9eb76a",
+    "slrdungeons_cinematic_hold": 288,
+    "slr_dungeon_marker": "boss_spawn_0",
+    "dungeon_tag": "ca3ed07a-6419-4e90-a223-4e5cf439c053",
+    "slr_dungeon_encounter": "r8:boss:boss_wave",
+    "slr_dungeon_spawned": 1
+  },
+  "saved_no_ai": 1,
+  "saved_hurt_time": 0,
+  "saved_death_time": 0,
+  "entity_chunk": [
+    256,
+    246
+  ],
+  "region_slot": 704,
+  "region_chunk_save_time_utc": "2026-12-05T00:37:15+00:00",
+  "scope": "Serialized native NBT facts; not an assertion-time snapshot. Attributes calculated using recorded native additive and multiplied operations; no engine execution."
+}

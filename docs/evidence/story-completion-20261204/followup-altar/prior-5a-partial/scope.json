@@ -1,0 +1,22 @@
+{
+  "published_head": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "pr_merge": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+  "tree": "442504432c4eec0956b581e7546068ae86f5d4f4",
+  "summaries": [
+    {
+      "file": "prior-5a-partial/native-city-verification-summary.json",
+      "source_sha256": "97ffbaaec58fc9d46ec5e5c1b22d89427fd591b933d047823c6cb97e52d1a00d",
+      "original_recorded_at": null,
+      "captured_at_utc": "2026-12-05T01:15:35.637634+00:00",
+      "scope": "Prior5a component evidence only; preserves original summary scope and pending-job limits. Not an all-matrix or final-modified-source acceptance claim."
+    },
+    {
+      "file": "prior-5a-partial/rendered-independent-summary.json",
+      "source_sha256": "f6234f28fb667c5f7b543d03ca0d2d10fc333c15909e70651bca2f12adcfa0f9",
+      "original_recorded_at": "2026-12-05T00:38:05.430329+00:00",
+      "captured_at_utc": "2026-12-05T01:15:35.638086+00:00",
+      "scope": "Prior5a component evidence only; preserves original summary scope and pending-job limits. Not an all-matrix or final-modified-source acceptance claim."
+    }
+  ],
+  "final_modified_source_requires_fresh_hosted_God_and_NPC": true
+}

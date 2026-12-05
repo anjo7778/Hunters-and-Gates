@@ -1,0 +1,80 @@
+{
+  "scope": "Read-only existing-source/receipt/artifact comparison; no tests, builds, native execution or remote writes.",
+  "source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "98cd6db606742529308d14422290e6412dab06e896ed44942a74b4efaff437e0",
+    "tools/verify_npc_aegis_acquisition.py": "c1a7cb8430362cbfc7723ebe77ba6e8dfd44e6cb31fc154daa5b8bd6d68e810d",
+    "tests/test_npc_aegis_evidence.py": "389ce9b84db7123ae871005603cd65a55516db6d18751e84eab263a8a53bf99a",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "6a9a6dad87c94d7109abc027dd8f0383333fcfa7b368d3d8f8c0b6d9f28ba43a"
+  },
+  "unchanged_from_published_head": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "unchanged_production_unit_client_build_dependency_workflow_paths": [
+    "addon/src/main",
+    "addon/src/clientTest",
+    "addon/src/test",
+    "addon/build.gradle",
+    "addon/gradle.properties",
+    "addon/dependencies.lock.json",
+    "pack.lock.json",
+    ".github/workflows"
+  ],
+  "dedicated_story_scoped_source_matches": [
+    {
+      "original_result": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/pr-story-full-15901849586/full/result.json",
+      "source_commit": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+      "passed": 56,
+      "fixture_hashes_matching_current": 17,
+      "changed": []
+    },
+    {
+      "original_result": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/pr-story-without-society-15903176457/without-society/result.json",
+      "source_commit": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+      "passed": 33,
+      "fixture_hashes_matching_current": 8,
+      "changed": []
+    },
+    {
+      "original_result": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/push-story-full-15903127002/full/result.json",
+      "source_commit": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+      "passed": 56,
+      "fixture_hashes_matching_current": 17,
+      "changed": []
+    },
+    {
+      "original_result": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/push-story-without-society-15903116514/without-society/result.json",
+      "source_commit": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+      "passed": 33,
+      "fixture_hashes_matching_current": 8,
+      "changed": []
+    }
+  ],
+  "existing_14_parser_control_input_hashes_match_current": {
+    "tools/verify_npc_aegis_acquisition.py": "c1a7cb8430362cbfc7723ebe77ba6e8dfd44e6cb31fc154daa5b8bd6d68e810d",
+    "tests/test_npc_aegis_evidence.py": "389ce9b84db7123ae871005603cd65a55516db6d18751e84eab263a8a53bf99a",
+    "tools/verify_god_acquisition.py": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f"
+  },
+  "binary_identity": [
+    {
+      "path": "/workspace/scratch/2c3b3619963b/story-completion/addon/build/libs/huntersgates-0.6.0-story-dev.2.jar",
+      "bytes": 24119774,
+      "sha256": "53eeb07c5dcb7bad3c47eebd4d7a3dd15af9a92118bbd66be57a941b2f8dd476"
+    },
+    {
+      "path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/packaged-addon/push-5a75eacf/huntersgates-0.6.0-story-dev.2.jar",
+      "bytes": 24120223,
+      "sha256": "042f9b4e449ea95e1a5badcbc31a7ecb527c8abe0061fc6dc8bb683505790675"
+    }
+  ],
+  "local_vs_hosted_jar_member_differences": {
+    "local_only": [],
+    "hosted_only": [],
+    "different_member_bytes": [
+      "com/huntersandgates/client/OrcWarriorPreviewRenderer.class",
+      "com/huntersandgates/client/settings/CountryScreen$CountryList.class",
+      "com/huntersandgates/client/settings/PowerSettingsScreen$RuleList.class",
+      "com/huntersandgates/client/settings/SocietyScreen$Rows.class"
+    ]
+  },
+  "binary_scope": "Source equality does not assert cross-environment whole-JAR equality; existing local and hosted binary digests are distinct.",
+  "boundary_geometry_evidence": "/workspace/scratch/2c3b3619963b/npc-altar-review/recorded-coordinate-proof.json",
+  "boundary_physics_coverage": "Eight positions pass only offline room/reach arithmetic; no original chunk/collision/ray state exists in retained hosted record."
+}

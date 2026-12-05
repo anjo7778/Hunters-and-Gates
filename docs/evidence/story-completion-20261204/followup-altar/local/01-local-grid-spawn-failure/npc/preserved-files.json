@@ -1,0 +1,30 @@
+{
+  "runtime.log": {
+    "bytes": 71501,
+    "sha256": "98dd667c78ef72d5ff6d2d283df19c886258c5bd27142d8ec9170358a4abb3af"
+  },
+  "logs-latest.log": {
+    "bytes": 73925,
+    "sha256": "ebe08f84e5bc0acf5d5c0eb961642acb6497f72c61e2984cf6bb58d12d41cf78"
+  },
+  "npc-aegis-acquisition-source.json": {
+    "bytes": 1087267,
+    "sha256": "11960c74aaf415fecf3092c45854460fccffdb387ab7902167a8842a48a4f39c"
+  },
+  "native.xml": {
+    "bytes": 418,
+    "sha256": "4bdcd019d1bbaca633eeab9edc516124d3ec4bf9102054326967003a6c0784a9"
+  },
+  "command.json": {
+    "bytes": 237,
+    "sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9"
+  },
+  "receipt.json": {
+    "bytes": 496,
+    "sha256": "3e93cee0853a00dc8ca118ad245980f1a3a65e6496615b449f2b6022fe81db21"
+  },
+  "fresh-world.marker": {
+    "bytes": 37,
+    "sha256": "6ab00528f7940de0cb0afcfc69ef26068de7c4e45697660128060c7e4ad0f472"
+  }
+}

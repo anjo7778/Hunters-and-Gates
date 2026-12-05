@@ -1,0 +1,5 @@
+{
+  "source_log_sha256": "2580c3e2d82a39f31b9789e0522c50d7b928cf58523725e4ce1a76552237f15d",
+  "events": [],
+  "note": "Exact original raw rows plus JSON parsing; observations do not replace native acceptance."
+}

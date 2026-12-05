@@ -1,0 +1,145 @@
+{
+  "scope": "Independent strict verification of unchanged copied original saved files against all currently identical original source and compiled bytes; no native execution",
+  "elapsed_seconds": 0.6631539070003782,
+  "strict_result_fields_exactly_match_original": true,
+  "original_additional_provenance": {
+    "source_base": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+    "committed_source_clean": false,
+    "scope_note": "Original strict verifier function on stable locally modified source; not a clean-source CLI or hosted receipt."
+  },
+  "result": {
+    "schema": 1,
+    "scope": "native_npc_first_aegis_acquisition",
+    "status": "pass",
+    "test": "huntersgates:npc_aegis_native_acquisition",
+    "expected": 1,
+    "passed": 1,
+    "fresh_world_run": "2b94e797-f9a2-4c85-b083-04af9385eaab",
+    "npc_first_owner": true,
+    "original_use_and_resale": true,
+    "artifact_sha256": {
+      "native.xml": "bc2d7d79e56c90931a9abc01d038de07c050ed30bd83b9caf2c581555d806384",
+      "evidence.json": "90669f64ef7c914ff20fa6d15ac66bc01b48cf15cb422e1fc28b8eeb5fe9e9e3",
+      "fresh-world.marker": "0c37f0985d3a12b1f67fe7cebdb469f115f8862975f0d484e107ec9c4fba8da8",
+      "source-manifest.json": "377a5a912b6c2744dc01828a43b8f98d98f8fe469c1f989c09b98575e265d5b7",
+      "native-data/npc-aegis-acquired-inventory.nbt": "f271ef26d65d03f7f6526f1418c3f945401d1304e553ed0d6e7a3f53f22b819f",
+      "native-data/huntersgates_unique_aegis.dat": "a497feb34394e6f53ba669c9b45be8d0cd40a824c0e8b2effba4eb04e11d81e3",
+      "native-data/npc-aegis-funded-escrow.nbt": "5f3baa9c6463f6d7c0682a35dd16183998be8b25518f3a36c1a835233453a9ef",
+      "native-data/npc-aegis-restored-escrow.nbt": "b784f639f4926a993d253dc0d4b358c53093307bb0101166080b3fa163eb25ef",
+      "native-data/npc-aegis-restored-ledger.dat": "5fe9dfb4c78c8194bbeeded5309d010e26a657549bc727309534f58d91453710"
+    },
+    "source_manifest_sha256": "377a5a912b6c2744dc01828a43b8f98d98f8fe469c1f989c09b98575e265d5b7",
+    "runtime_profile": "pack-no-cities-no-transport-society-no-tacz",
+    "source_files": 3067,
+    "compiled_files": 3318,
+    "workspace_bytes_verified": true
+  },
+  "all_monitored_source_files": 3499,
+  "all_monitored_source_hashes_stable": true,
+  "all_monitored_source_hashes_match_current": true,
+  "expanded_altar_searches": 0,
+  "expanded_altar_selections": 0,
+  "fallback_exercised": false,
+  "historical_reload_proved": false,
+  "lifecycle": [
+    {
+      "line": 439,
+      "raw": "[20:02:20] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_NATIVE_BOSS_LIFECYCLE {\"scope\":\"OBSERVATION_ONLY_NO_ACCEPTANCE\",\"event\":\"join\",\"stage\":2,\"loaded_from_disk\":false,\"native_spawn_exact_on_stack\":true,\"same_original_object\":true,\"body\":{\"alive\":true,\"chunk_already_forced\":true,\"slr_dungeon_instance\":\"80c8ca33-8481-4486-940c-9a8efeea9ecc\",\"native_tick\":70,\"object_token\":1,\"chunk\":[267,256],\"runtime_spawn\":true,\"max_health\":5683.44,\"body_ticks\":0,\"slr_dungeon_marker\":\"boss_spawn_0\",\"position\":[4283.5,99.0,4104.5],\"body\":\"4f0e331e-f3d3-4a5d-83b0-22720257ce82\",\"removed\":false,\"slr_dungeon_encounter\":\"r9:boss:boss_wave\",\"health\":5683.44},\"callers\":[\"com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.lambda$observe$5\",\"net.neoforged.bus.ConsumerEventHandler$WithPredicate.invoke\",\"net.neoforged.bus.EventBus.post\",\"net.neoforged.bus.EventBus.post\",\"net.minecraft.world.level.entity.PersistentEntitySectionManager.addEntity\",\"net.minecraft.world.level.entity.PersistentEntitySectionManager.addNewEntity\",\"net.minecraft.server.level.ServerLevel.addEntity\",\"net.minecraft.server.level.ServerLevel.addFreshEntity\",\"net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.spawnExact\",\"net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.spawnExact\",\"net.solocraft.dungeon.runtime.DungeonEncounterRuntime.activate\",\"net.solocraft.dungeon.runtime.DungeonEncounterRuntime.onServerTick\",\"net.neoforged.bus.EventBus.post\",\"net.neoforged.bus.EventBus.post\",\"net.neoforged.neoforge.event.EventHooks.fireServerTickPost\",\"net.minecraft.server.MinecraftServer.tickServer\",\"net.minecraft.gametest.framework.GameTestServer.tickServer\",\"net.minecraft.server.MinecraftServer.runServer\",\"net.minecraft.server.MinecraftServer.lambda$spin$2\",\"java.lang.Thread.run\"]}",
+      "observation": {
+        "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+        "event": "join",
+        "stage": 2,
+        "loaded_from_disk": false,
+        "native_spawn_exact_on_stack": true,
+        "same_original_object": true,
+        "body": {
+          "alive": true,
+          "chunk_already_forced": true,
+          "slr_dungeon_instance": "80c8ca33-8481-4486-940c-9a8efeea9ecc",
+          "native_tick": 70,
+          "object_token": 1,
+          "chunk": [
+            267,
+            256
+          ],
+          "runtime_spawn": true,
+          "max_health": 5683.44,
+          "body_ticks": 0,
+          "slr_dungeon_marker": "boss_spawn_0",
+          "position": [
+            4283.5,
+            99.0,
+            4104.5
+          ],
+          "body": "4f0e331e-f3d3-4a5d-83b0-22720257ce82",
+          "removed": false,
+          "slr_dungeon_encounter": "r9:boss:boss_wave",
+          "health": 5683.44
+        },
+        "callers": [
+          "com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.lambda$observe$5",
+          "net.neoforged.bus.ConsumerEventHandler$WithPredicate.invoke",
+          "net.neoforged.bus.EventBus.post",
+          "net.neoforged.bus.EventBus.post",
+          "net.minecraft.world.level.entity.PersistentEntitySectionManager.addEntity",
+          "net.minecraft.world.level.entity.PersistentEntitySectionManager.addNewEntity",
+          "net.minecraft.server.level.ServerLevel.addEntity",
+          "net.minecraft.server.level.ServerLevel.addFreshEntity",
+          "net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.spawnExact",
+          "net.solocraft.dungeon.runtime.DungeonMobLevelAdapter.spawnExact",
+          "net.solocraft.dungeon.runtime.DungeonEncounterRuntime.activate",
+          "net.solocraft.dungeon.runtime.DungeonEncounterRuntime.onServerTick",
+          "net.neoforged.bus.EventBus.post",
+          "net.neoforged.bus.EventBus.post",
+          "net.neoforged.neoforge.event.EventHooks.fireServerTickPost",
+          "net.minecraft.server.MinecraftServer.tickServer",
+          "net.minecraft.gametest.framework.GameTestServer.tickServer",
+          "net.minecraft.server.MinecraftServer.runServer",
+          "net.minecraft.server.MinecraftServer.lambda$spin$2",
+          "java.lang.Thread.run"
+        ]
+      }
+    },
+    {
+      "line": 676,
+      "raw": "[20:02:36] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_NATIVE_BOSS_LIFECYCLE {\"scope\":\"OBSERVATION_ONLY_NO_ACCEPTANCE\",\"event\":\"leave\",\"stage\":5,\"removal_reason\":\"KILLED\",\"same_original_object\":true,\"body\":{\"alive\":false,\"chunk_already_forced\":true,\"slr_dungeon_instance\":\"80c8ca33-8481-4486-940c-9a8efeea9ecc\",\"native_tick\":3088,\"object_token\":1,\"chunk\":[267,257],\"runtime_spawn\":true,\"max_health\":5683.44,\"body_ticks\":2995,\"slr_dungeon_marker\":\"boss_spawn_0\",\"position\":[4280.8689798275245,98.0,4112.9485495090485],\"body\":\"4f0e331e-f3d3-4a5d-83b0-22720257ce82\",\"removed\":true,\"slr_dungeon_encounter\":\"r9:boss:boss_wave\",\"health\":0.0}}",
+      "observation": {
+        "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+        "event": "leave",
+        "stage": 5,
+        "removal_reason": "KILLED",
+        "same_original_object": true,
+        "body": {
+          "alive": false,
+          "chunk_already_forced": true,
+          "slr_dungeon_instance": "80c8ca33-8481-4486-940c-9a8efeea9ecc",
+          "native_tick": 3088,
+          "object_token": 1,
+          "chunk": [
+            267,
+            257
+          ],
+          "runtime_spawn": true,
+          "max_health": 5683.44,
+          "body_ticks": 2995,
+          "slr_dungeon_marker": "boss_spawn_0",
+          "position": [
+            4280.8689798275245,
+            98.0,
+            4112.9485495090485
+          ],
+          "body": "4f0e331e-f3d3-4a5d-83b0-22720257ce82",
+          "removed": true,
+          "slr_dungeon_encounter": "r9:boss:boss_wave",
+          "health": 0.0
+        }
+      }
+    }
+  ],
+  "source_snapshot_hashes": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "6a9a6dad87c94d7109abc027dd8f0383333fcfa7b368d3d8f8c0b6d9f28ba43a",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "98cd6db606742529308d14422290e6412dab06e896ed44942a74b4efaff437e0",
+    "tools/verify_npc_aegis_acquisition.py": "c1a7cb8430362cbfc7723ebe77ba6e8dfd44e6cb31fc154daa5b8bd6d68e810d",
+    "tests/test_npc_aegis_evidence.py": "389ce9b84db7123ae871005603cd65a55516db6d18751e84eab263a8a53bf99a"
+  }
+}

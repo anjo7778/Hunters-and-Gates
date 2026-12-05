@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "reviewer": "native_modern_fix",
+  "decision": "approved",
+  "scope": "Read-only final review of four locally modified files; no source edits or runtime operations performed by reviewer.",
+  "published_base_head": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "source_sha256": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": "98cd6db606742529308d14422290e6412dab06e896ed44942a74b4efaff437e0",
+    "tools/verify_npc_aegis_acquisition.py": "c1a7cb8430362cbfc7723ebe77ba6e8dfd44e6cb31fc154daa5b8bd6d68e810d",
+    "tests/test_npc_aegis_evidence.py": "389ce9b84db7123ae871005603cd65a55516db6d18751e84eab263a8a53bf99a",
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": "6a9a6dad87c94d7109abc027dd8f0383333fcfa7b368d3d8f8c0b6d9f28ba43a"
+  },
+  "prior_three_file_review_unchanged": true,
+  "god_fixture_reorder_proof": {
+    "method": "Reverse only the added retention comment and readyForBoss move in memory; compare SHA256 with previously reviewed lifecycle-diagnostic source.",
+    "reversed_sha256": "b666236c35d6e18e6bb86a76126e7f4a7cdf1496319ddaccb3429c804342d507",
+    "matches_previous_review": true
+  },
+  "retention_order_review": [
+    "The existing original instance/deposit/room/encounter/marker validation and original-lair force loop now run before native helper readiness is awaited.",
+    "The same original room chunks, sixteen-ticket union, prior forced-state restoration, exact-object spawn witness and native deadlines remain enforced.",
+    "No production class, native boss or altar health, runtime provenance, native altar window, gameplay authority, or timeout predicate changed."
+  ],
+  "passive_diagnostics_review": {
+    "original_spawn_admission": "Unchanged synchronous spawnExact stack predicate, LOWEST non-cancelled join listener, identity-based original set and existing eight-body bound.",
+    "lifecycle_bounds": {
+      "joins": 16,
+      "leaves": 16,
+      "object_tokens": 32,
+      "caller_frames": 24,
+      "json_characters": 8192
+    },
+    "failure_guard": "Original compound predicate remains exact; the bounded JSON explains each term without accepting replacement bodies.",
+    "cleanup": "Additional leave listener unregisters before fixture cleanup."
+  },
+  "altar_search_review": "The original 27 candidates are evaluated first; a deduplicated 387-total finite search is used only if they provide no valid candidate. Original room membership, three-block eye reach, native body collision/ray, final interaction/line-of-sight, move/attack cadence and native deadlines remain.",
+  "verifier_review": "Only exact candidate bucket cardinality is updated from 27 to 387, with rejecting old/invalid counts retained in negative controls.",
+  "diff_check_exit": 0,
+  "focused_native_result": {
+    "original_summary_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/summary.json",
+    "summary_sha256": "d9811c834fd8d268ac46de837b65e60098c750bca245767099a0c31fb1dd6984",
+    "source_files_unchanged": 3499,
+    "process_exit": 0,
+    "elapsed_seconds": 83.46709152100084,
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "strict_verifier": "pass",
+    "source_scope": "Locally modified stable source; not a clean-source hosted acceptance claim."
+  },
+  "remaining_limits": [
+    "The successful focused run did not exercise the expanded altar fallback and did not replay the recorded hosted outlier physics.",
+    "The helper-readiness-before-retention source gap is closed; no original failed-run unload/reload lifecycle was captured, so a historical reload cause remains unproved.",
+    "The exact-object witness intentionally continues to reject an unobserved replacement body, including any replacement before the new retention boundary.",
+    "Earlier failed and interrupted runs remain preserved; no counterpart or diagnostic pass overrides them. Fresh hosted acceptance is still required for the new committed candidate."
+  ]
+}

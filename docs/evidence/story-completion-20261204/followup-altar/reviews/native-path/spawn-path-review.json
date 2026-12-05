@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "source_trace_complete_actual_lifecycle_cause_unresolved",
+  "original_observation_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/npc/original-spawn-guard-observation.json",
+  "original_observation_sha256": "7f096ca7a25045c17f582d29f38e30d2e8880ffbc8dec6e35ba8903b08b1ee3d",
+  "adapter_jar": "/workspace/scratch/2c3b3619963b/story-completion/addon/.runtime-libs/SLR1.3.3.jar",
+  "adapter_jar_sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb",
+  "adapter_class_sha256": "b239023c99bb43dd5b7236ee119fb436a1294b92e326882dbf516a21d70d5009",
+  "adapter_javap": "DungeonMobLevelAdapter.javap.txt",
+  "minecraft_neoforge_source": "native-join-source-excerpts.json",
+  "established_source_facts": [
+    "spawnExact writes runtime provenance before direct ServerLevel.addFreshEntity; no adapter deferred callback is involved.",
+    "Fresh add calls PersistentEntitySectionManager.addEntity(entity,false), which posts EntityJoinLevelEvent synchronously before insertion.",
+    "The native spawnExact frame therefore remains on the ordinary fresh-add call stack.",
+    "Native chunk unload stores entity data and marks the old object UNLOADED_TO_CHUNK.",
+    "Native disk-load processing posts addEntity(entity,true) from processPendingLoads rather than spawnExact.",
+    "Deserialization creates a new object and restores saved UUID and NeoForgeData; provenance tags alone do not establish original object identity.",
+    "Health compatibility stabilization occurs after successful addFreshEntity and does not alone explain a missing identity witness."
+  ],
+  "evidence_limits": [
+    "The first passive diagnostic proves only that the current body is absent from the original object-identity set; it contains no complete original identity list or join/leave history.",
+    "No actual unload/reload, registration miss, cancellation or alternate insertion path is asserted as the cause yet.",
+    "Keep the original witness assertion; do not substitute matching UUID/tags for exact original object membership."
+  ],
+  "recommended_observation": "Bounded original/loaded join and leave lifecycle, exact-object tokens, UUID, loadedFromDisk, original-stack flag, native ticks, removal reason and full <=8 original identity list; no gameplay or ticket mutation."
+}

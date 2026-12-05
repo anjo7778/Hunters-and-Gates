@@ -1,0 +1,19 @@
+{
+  "scope": "Read-only native layout-seed feasibility for the first local corrected-grid spawn failure; no world recreation, native ID mutation, or runtime",
+  "failed_run": "2152ceb7-76ec-43a9-9ad2-f190e3b98c7d",
+  "original_world": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/preceding-gametest-npc-aegis-acquisition",
+  "original_instance": "5c45268c-70bf-45ff-b245-faae2b9eb76a",
+  "original_gate_uuid": "ca3ed07a-6419-4e90-a223-4e5cf439c053",
+  "world_seed": 0,
+  "layout_seed_signed_long": 7502326442733113027,
+  "layout_seed_unsigned_hex": "681d9e2690208ec3",
+  "formula": "native gate UUID mostSignificantBits XOR leastSignificantBits XOR destination ServerLevel.getSeed()",
+  "level_dat_sha256": "d7234740aa9786033f08fe7dbe3d9eed69a36b3b3a530ca67ef710176f153366",
+  "saved_gate_identity_source": "same native gate UUID in original runtime and serialized original boss dungeon_tag; original boss NBT hashes retained in saved-world-inspection.json",
+  "supported_inputs": "Current runNpcAegisAcquisitionGameTest exposes no seed override. Pinned GameTestServer creates WORLD_OPTIONS with seed0; entity UUID uses entity-local RandomSource.create, independent of world seed. Ordinary native gate entry derives layout seed from that fresh UUID.",
+  "conclusion": "A normal fresh run cannot be directed to this exact layout through an existing world/layout seed input. level-seed in server.properties does not change this GameTestServer WORLD_OPTIONS. Reusing or rewriting gate UUID/NBT, modifying native seed logic, or bypassing native entry with direct generator calls would change the experiment and is not performed.",
+  "reproduction_limit": "Even exact room-layout seed would not reproduce chunk event timing, body object replacement, boss movement or original combat geometry by itself.",
+  "hosted_failure_limit": "This seed belongs only to the retained local stage3 failure. The original PR stage4 altar failure artifact contains no native gate UUID/layout seed/world and cannot be assigned this local seed.",
+  "source_excerpts": "supported-seed-source-excerpts.json",
+  "native_seed_bytecode": "/workspace/scratch/2c3b3619963b/native-pickup-investigation/DatapackDungeonGateHandler.javap.txt"
+}

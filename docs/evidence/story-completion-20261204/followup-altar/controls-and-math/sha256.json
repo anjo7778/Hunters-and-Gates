@@ -1,0 +1,42 @@
+{
+  "after-source-hashes.json": {
+    "bytes": 509223,
+    "sha256": "6702c48b557ea8820d969aa0773f8197a766932d34fbcbe949660b752c912616"
+  },
+  "before-source-hashes.json": {
+    "bytes": 509223,
+    "sha256": "6702c48b557ea8820d969aa0773f8197a766932d34fbcbe949660b752c912616"
+  },
+  "candidate-arithmetic.json": {
+    "bytes": 479,
+    "sha256": "b96a55547579a48455c43f28181e16476d96ffcd4e0c777453df752486f2ec07"
+  },
+  "original-hosted-altar-observation.json": {
+    "bytes": 1954,
+    "sha256": "d44762e6a99b006f2fb439c55aa73436e70f54b7ebc350bd34b43610a3c08f1e"
+  },
+  "receipt.json": {
+    "bytes": 2269,
+    "sha256": "56c29f2ce4d791bba9499381b7bb91e9474ff036d74ebf84a5cbb5c3025fe1ca"
+  },
+  "recorded-coordinate-proof.json": {
+    "bytes": 3792,
+    "sha256": "ec8eada7e913694d4f6fde4c5a6c5ce6605e6d7af11fcede0dcb1416eed06adc"
+  },
+  "recorded-coordinate-proof.py": {
+    "bytes": 3468,
+    "sha256": "c065068b3c416da87e695540b7080f90eb328ce260045979aa059ae710fca3f7"
+  },
+  "review.json": {
+    "bytes": 2582,
+    "sha256": "598429f5bf3b9bba7ad00c9bcc43c165e7e1e21bc81b83dd3579e8edf9bf0ed0"
+  },
+  "reviewed.patch": {
+    "bytes": 12903,
+    "sha256": "5321f518f810441277428c543a9c946a3f830adc8df3aed7d230fdc4972bbe2c"
+  },
+  "verifier-controls.log": {
+    "bytes": 2673,
+    "sha256": "6bbaffca3594d3b0ad0753ef553d660241de8a46e1388059980e0a85c81657b4"
+  }
+}

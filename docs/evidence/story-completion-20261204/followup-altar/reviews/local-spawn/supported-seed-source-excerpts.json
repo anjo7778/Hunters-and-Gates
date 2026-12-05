@@ -1,0 +1,42 @@
+{
+  "net/minecraft/gametest/framework/GameTestServer.java :: private static final WorldOptions WORLD_OPTIONS": {
+    "source_entry_sha256": "c0ddbf8323f4205e999937e946c7d4789c5c15a8e3d8f47372717f86ac72b93d",
+    "lines": [
+      70,
+      75
+    ],
+    "text": "    private static final WorldOptions WORLD_OPTIONS = new WorldOptions(0L, false, false);\n    @Nullable\n    private MultipleTestTracker testTracker;\n\n    public static GameTestServer create(\n        Thread p_206607_, LevelStorageSource.LevelStorageAccess p_206608_, PackRepository p_206609_, Collection<TestFunction> p_206610_, BlockPos p_206611_"
+  },
+  "net/minecraft/world/entity/Entity.java :: protected final RandomSource random": {
+    "source_entry_sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+    "lines": [
+      194,
+      199
+    ],
+    "text": "    protected final RandomSource random = RandomSource.create();\n    public int tickCount;\n    private int remainingFireTicks = -this.getFireImmuneTicks();\n    protected boolean wasTouchingWater;\n    @Deprecated // Forge: Use forgeFluidTypeHeight instead\n    protected Object2DoubleMap<TagKey<Fluid>> fluidHeight = new Object2DoubleArrayMap<>(2);"
+  },
+  "net/minecraft/world/entity/Entity.java :: protected UUID uuid": {
+    "source_entry_sha256": "ca0586cb259e95dbd29524bf2db0ed7eaccfa5ca3a3c21492f5072c6ceef44bb",
+    "lines": [
+      231,
+      236
+    ],
+    "text": "    protected UUID uuid = Mth.createInsecureUUID(this.random);\n    protected String stringUUID = this.uuid.toString();\n    private boolean hasGlowingTag;\n    private final Set<String> tags = Sets.newHashSet();\n    private final double[] pistonDeltas = new double[]{0.0, 0.0, 0.0};\n    private long pistonDeltasGameTime;"
+  },
+  "net/minecraft/util/RandomSource.java :: static RandomSource create()": {
+    "source_entry_sha256": "ccb3232b29f1b7fb7210d454ee26a8b87210bd7f7b31b6d14d8afa967faf2d59",
+    "lines": [
+      14,
+      19
+    ],
+    "text": "    static RandomSource create() {\n        return create(RandomSupport.generateUniqueSeed());\n    }\n\n    @Deprecated\n    static RandomSource createThreadSafe() {"
+  },
+  "net/minecraft/server/level/ServerLevel.java :: public long getSeed()": {
+    "source_entry_sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925",
+    "lines": [
+      1595,
+      1600
+    ],
+    "text": "    public long getSeed() {\n        return this.server.getWorldData().worldGenOptions().seed();\n    }\n\n    @Nullable\n    public EndDragonFight getDragonFight() {"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "source_log_sha256": "58473c8bbf72b8c47668e920632caa122bc52993cefd75d5d454c32581db9b48",
+  "events": [
+    {
+      "line": 456,
+      "marker": "HG_NATIVE_BOSS_SPAWN_GUARD",
+      "raw": "[19:45:23] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_NATIVE_BOSS_SPAWN_GUARD {\"scope\":\"OBSERVATION_ONLY_NO_ACCEPTANCE\",\"stage\":3,\"observed_original_spawn\":false,\"instance_matches\":true,\"encounter_matches\":true,\"marker_matches\":true,\"inside_original_room\":true,\"full_health\":true,\"original_spawn\":{},\"current\":{\"body_ticks\":56,\"removed\":false,\"alive\":true,\"native_tick\":195,\"body\":\"ea7d5fec-5590-4af1-a0a5-092cfda86eba\",\"position\":[4056.5,99.0,4216.5],\"max_health\":5683.44,\"slr_dungeon_marker\":\"boss_spawn_0\",\"runtime_spawn\":true,\"health\":5683.44,\"slr_dungeon_encounter\":\"r8:boss:boss_wave\",\"slr_dungeon_instance\":\"c2d1a9a6-89f7-421b-a412-6abf010ed9dc\"},\"lair_min\":[4048,96,4201],\"lair_max\":[4078,109,4231]}",
+      "observation": {
+        "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE",
+        "stage": 3,
+        "observed_original_spawn": false,
+        "instance_matches": true,
+        "encounter_matches": true,
+        "marker_matches": true,
+        "inside_original_room": true,
+        "full_health": true,
+        "original_spawn": {},
+        "current": {
+          "body_ticks": 56,
+          "removed": false,
+          "alive": true,
+          "native_tick": 195,
+          "body": "ea7d5fec-5590-4af1-a0a5-092cfda86eba",
+          "position": [
+            4056.5,
+            99.0,
+            4216.5
+          ],
+          "max_health": 5683.44,
+          "slr_dungeon_marker": "boss_spawn_0",
+          "runtime_spawn": true,
+          "health": 5683.44,
+          "slr_dungeon_encounter": "r8:boss:boss_wave",
+          "slr_dungeon_instance": "c2d1a9a6-89f7-421b-a412-6abf010ed9dc"
+        },
+        "lair_min": [
+          4048,
+          96,
+          4201
+        ],
+        "lair_max": [
+          4078,
+          109,
+          4231
+        ]
+      }
+    }
+  ],
+  "note": "Exact original raw rows plus JSON parsing; observations do not replace native acceptance."
+}

@@ -1,0 +1,1060 @@
+[
+  {
+    "file": "hosted-pr-5a-failure/build-verification.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/pr-build-verification.json",
+    "original_bytes": 3043,
+    "original_sha256": "59ed54f80c2a06d1adb222322496fdb5cace947f5ba8e171a64d091af8aabd05",
+    "stored_bytes": 3043,
+    "stored_sha256": "59ed54f80c2a06d1adb222322496fdb5cace947f5ba8e171a64d091af8aabd05",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "hosted-pr-5a-failure/native/diagnostics.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/pr-build-15903673934/npc-aegis-acquisition/diagnostics.json",
+    "original_bytes": 1148,
+    "original_sha256": "695182d671c2c679d6875c851c0a5a4dc6a1d5ce309a50dcbefc91b60bc2ec38",
+    "stored_bytes": 1148,
+    "stored_sha256": "695182d671c2c679d6875c851c0a5a4dc6a1d5ce309a50dcbefc91b60bc2ec38",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "hosted-pr-5a-failure/native/fresh-world.marker",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/pr-build-15903673934/npc-aegis-acquisition/fresh-world.marker",
+    "original_bytes": 37,
+    "original_sha256": "ef99c819cb0f95b4c470357af1501362c46a5c7a48b28c11fa74417633e648dc",
+    "stored_bytes": 37,
+    "stored_sha256": "ef99c819cb0f95b4c470357af1501362c46a5c7a48b28c11fa74417633e648dc",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "hosted-pr-5a-failure/native/latest.scrubbed.log.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/pr-build-15903673934/npc-aegis-acquisition/latest.scrubbed.log",
+    "original_bytes": 183342,
+    "original_sha256": "5cec32b7a4d7826a4d5ae633251ff4f9aa4786ddcc9f51251302003237e719eb",
+    "stored_bytes": 15619,
+    "stored_sha256": "7470d09b4aa6f2eb7476d908c105d2104baa605a24d04fc6a69672de3ea93bd8",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "hosted-pr-5a-failure/native/native.xml",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/pr-build-15903673934/npc-aegis-acquisition/native.xml",
+    "original_bytes": 804,
+    "original_sha256": "dcecd84089a8913d2fde5fc6d60f615247323f3b92dd3df4ac8eebe1ed64af7a",
+    "stored_bytes": 804,
+    "stored_sha256": "dcecd84089a8913d2fde5fc6d60f615247323f3b92dd3df4ac8eebe1ed64af7a",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "hosted-pr-5a-failure/native/source-manifest.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/extracted/pr-build-15903673934/npc-aegis-acquisition/source-manifest.json",
+    "original_bytes": 1087267,
+    "original_sha256": "cdb2957b879cbb6cce5b98f7776e8b6d473a5f9bb811f32451632f222b94cef5",
+    "stored_bytes": 296148,
+    "stored_sha256": "3ac929893fc71b207f1e707af1ec72942d8456d731218814027b00a9a99446b4",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "hosted-pr-5a-failure/causal-review/NativeSocietyNpcAegisAcquisitionGameTests-5a75eacf.java",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/pr-npc-failure/NativeSocietyNpcAegisAcquisitionGameTests-5a75eacf.java",
+    "original_bytes": 89681,
+    "original_sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7",
+    "stored_bytes": 89681,
+    "stored_sha256": "e8e6e2629d1b2ded1a3d17007813e085876990aaa190112fc6df7b684bfb0bf7",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "hosted-pr-5a-failure/causal-review/analysis.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/pr-npc-failure/analysis.json",
+    "original_bytes": 8204,
+    "original_sha256": "4a163e753991433750f533602c06feeb05cbae81ee77a7219d25ea87228b2c1a",
+    "stored_bytes": 8204,
+    "stored_sha256": "4a163e753991433750f533602c06feeb05cbae81ee77a7219d25ea87228b2c1a",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "hosted-pr-5a-failure/causal-review/first-altar-observation.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/pr-npc-failure/first-altar-observation.json",
+    "original_bytes": 1954,
+    "original_sha256": "d44762e6a99b006f2fb439c55aa73436e70f54b7ebc350bd34b43610a3c08f1e",
+    "stored_bytes": 1954,
+    "stored_sha256": "d44762e6a99b006f2fb439c55aa73436e70f54b7ebc350bd34b43610a3c08f1e",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "hosted-pr-5a-failure/causal-review/timeline.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/build-story-monitor/pr-npc-failure/timeline.json",
+    "original_bytes": 7105,
+    "original_sha256": "09080f30c5aeb30aae275e6a80d188eaa96f018729d7f91b3d926aef1f8c3978",
+    "stored_bytes": 7105,
+    "stored_sha256": "09080f30c5aeb30aae275e6a80d188eaa96f018729d7f91b3d926aef1f8c3978",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/summary.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/summary.json",
+    "original_bytes": 760,
+    "original_sha256": "9f57e20a7a20922a5030d513ae0bc4e6a4fd141c4f85f5ecbe9a0ad1021b026f",
+    "stored_bytes": 760,
+    "stored_sha256": "9f57e20a7a20922a5030d513ae0bc4e6a4fd141c4f85f5ecbe9a0ad1021b026f",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/source-hashes-before.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/source-hashes-before.json",
+    "original_bytes": 545060,
+    "original_sha256": "65528bef089b40f3e54495636e3a2fa8d534e74ad6b3713df872e5d19054f0bf",
+    "stored_bytes": 156313,
+    "stored_sha256": "8c183514386a513c8f54e641f84b00ee351b55ce0e1b0d63bc1e9b32ec056c2d",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/source-hashes-after.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/source-hashes-after.json",
+    "original_bytes": 545060,
+    "original_sha256": "65528bef089b40f3e54495636e3a2fa8d534e74ad6b3713df872e5d19054f0bf",
+    "stored_bytes": 156313,
+    "stored_sha256": "8c183514386a513c8f54e641f84b00ee351b55ce0e1b0d63bc1e9b32ec056c2d",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/npc/command.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/npc/command.json",
+    "original_bytes": 237,
+    "original_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "stored_bytes": 237,
+    "stored_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/npc/fresh-world.marker",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/npc/fresh-world.marker",
+    "original_bytes": 37,
+    "original_sha256": "6ab00528f7940de0cb0afcfc69ef26068de7c4e45697660128060c7e4ad0f472",
+    "stored_bytes": 37,
+    "stored_sha256": "6ab00528f7940de0cb0afcfc69ef26068de7c4e45697660128060c7e4ad0f472",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/npc/logs-latest.log.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/npc/logs-latest.log",
+    "original_bytes": 73925,
+    "original_sha256": "ebe08f84e5bc0acf5d5c0eb961642acb6497f72c61e2984cf6bb58d12d41cf78",
+    "stored_bytes": 11401,
+    "stored_sha256": "224dd0cbf996248f1333e0ed8ed4170301acdd2e184f12864926830d6a31c344",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/npc/native.xml",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/npc/native.xml",
+    "original_bytes": 418,
+    "original_sha256": "4bdcd019d1bbaca633eeab9edc516124d3ec4bf9102054326967003a6c0784a9",
+    "stored_bytes": 418,
+    "stored_sha256": "4bdcd019d1bbaca633eeab9edc516124d3ec4bf9102054326967003a6c0784a9",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/npc/npc-aegis-acquisition-source.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/npc/npc-aegis-acquisition-source.json",
+    "original_bytes": 1087267,
+    "original_sha256": "11960c74aaf415fecf3092c45854460fccffdb387ab7902167a8842a48a4f39c",
+    "stored_bytes": 296151,
+    "stored_sha256": "f8dfdbee731c5b75c8340e54ff6763812abc808eef65ef863b2b00b7ba995871",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/npc/preserved-files.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/npc/preserved-files.json",
+    "original_bytes": 905,
+    "original_sha256": "ae5bc309cb1c1d7decff3b9e459b0dfc495fb67517fb8b2bbbbc0b6281d23fa1",
+    "stored_bytes": 905,
+    "stored_sha256": "ae5bc309cb1c1d7decff3b9e459b0dfc495fb67517fb8b2bbbbc0b6281d23fa1",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/npc/receipt.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/npc/receipt.json",
+    "original_bytes": 496,
+    "original_sha256": "3e93cee0853a00dc8ca118ad245980f1a3a65e6496615b449f2b6022fe81db21",
+    "stored_bytes": 496,
+    "stored_sha256": "3e93cee0853a00dc8ca118ad245980f1a3a65e6496615b449f2b6022fe81db21",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/01-local-grid-spawn-failure/npc/runtime.log.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid/npc/runtime.log",
+    "original_bytes": 71501,
+    "original_sha256": "98dd667c78ef72d5ff6d2d283df19c886258c5bd27142d8ec9170358a4abb3af",
+    "stored_bytes": 12182,
+    "stored_sha256": "df807af45d39c69f2781c08f32aaa77ff3b627d562348c8b18ba90d7ad68b7b1",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/summary.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/summary.json",
+    "original_bytes": 813,
+    "original_sha256": "4cf4b9f59315fc830eae88da2cf37eb6b84ea4d7edab3488f0afe19540aaac23",
+    "stored_bytes": 813,
+    "stored_sha256": "4cf4b9f59315fc830eae88da2cf37eb6b84ea4d7edab3488f0afe19540aaac23",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/source-hashes-before.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/source-hashes-before.json",
+    "original_bytes": 545060,
+    "original_sha256": "36417e7e4722509464231e8d65870e83f5bcce830a63adf6e28f61aff0b45e1e",
+    "stored_bytes": 156310,
+    "stored_sha256": "0039c050f0b56209d1cab97eddd442eb6ce05554c405ca3990a62d7a74e679bc",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/source-hashes-after.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/source-hashes-after.json",
+    "original_bytes": 545060,
+    "original_sha256": "36417e7e4722509464231e8d65870e83f5bcce830a63adf6e28f61aff0b45e1e",
+    "stored_bytes": 156310,
+    "stored_sha256": "0039c050f0b56209d1cab97eddd442eb6ce05554c405ca3990a62d7a74e679bc",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/npc/command.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/npc/command.json",
+    "original_bytes": 237,
+    "original_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "stored_bytes": 237,
+    "stored_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/npc/native.xml",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/npc/native.xml",
+    "original_bytes": 416,
+    "original_sha256": "b23feef804f32c26c00f8e7ad60d5138da283237ae61e8ae442c1f40ff6d5de1",
+    "stored_bytes": 416,
+    "stored_sha256": "b23feef804f32c26c00f8e7ad60d5138da283237ae61e8ae442c1f40ff6d5de1",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/npc/original-spawn-guard-observation.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/npc/original-spawn-guard-observation.json",
+    "original_bytes": 816,
+    "original_sha256": "7f096ca7a25045c17f582d29f38e30d2e8880ffbc8dec6e35ba8903b08b1ee3d",
+    "stored_bytes": 816,
+    "stored_sha256": "7f096ca7a25045c17f582d29f38e30d2e8880ffbc8dec6e35ba8903b08b1ee3d",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/npc/receipt.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/npc/receipt.json",
+    "original_bytes": 549,
+    "original_sha256": "7e51c3b87ad4a030501420f02b9ba6158b0d31b4c602c5a77cf32c6b78ec94df",
+    "stored_bytes": 549,
+    "stored_sha256": "7e51c3b87ad4a030501420f02b9ba6158b0d31b4c602c5a77cf32c6b78ec94df",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/npc/runtime.log.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/npc/runtime.log",
+    "original_bytes": 70819,
+    "original_sha256": "58473c8bbf72b8c47668e920632caa122bc52993cefd75d5d454c32581db9b48",
+    "stored_bytes": 12464,
+    "stored_sha256": "a16ff226767f309bd98cb3d2c3214f0b0f8b4ec8b74e9df9219063fd3e51ce07",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/retained-world-metadata/fresh-world.marker",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-diagnostic/preceding-gametest-npc-aegis-acquisition/fresh-world.marker",
+    "original_bytes": 37,
+    "original_sha256": "00fc8d7de923f88c05cf97d2e26631cd940a6ffc599d202e1d0846df5164fdb8",
+    "stored_bytes": 37,
+    "stored_sha256": "00fc8d7de923f88c05cf97d2e26631cd940a6ffc599d202e1d0846df5164fdb8",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/02-spawn-predicate-diagnostic-failure/retained-world-metadata/npc-aegis-acquisition-source.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-diagnostic/preceding-gametest-npc-aegis-acquisition/npc-aegis-acquisition-source.json",
+    "original_bytes": 1087267,
+    "original_sha256": "1f9b0164d4aab43e80160fc5259ff0d37e6f047282fd808cbb5794fabe1dcfdc",
+    "stored_bytes": 296152,
+    "stored_sha256": "fb3f0fd1928f7f862453887e69a1e69a42c0e41ddd06ba0f59af512af12ffa07",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/03-lifecycle-diagnostic-compiler-failure/summary.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-diagnostic/summary.json",
+    "original_bytes": 738,
+    "original_sha256": "88cfa84641f04a05d400968ab27f05c6ae9b3acab70736c88485ff8b8084e0bf",
+    "stored_bytes": 738,
+    "stored_sha256": "88cfa84641f04a05d400968ab27f05c6ae9b3acab70736c88485ff8b8084e0bf",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/03-lifecycle-diagnostic-compiler-failure/source-hashes-before.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-diagnostic/source-hashes-before.json",
+    "original_bytes": 545060,
+    "original_sha256": "208aa1306e0a628cc90cd8107fea28949a6b3f0f57324949a5ddb3805b75056e",
+    "stored_bytes": 156313,
+    "stored_sha256": "60c3bd049e9a4860ef563c3b6cb8efb47014b00fbc6d46bb671f6bfea1fe66b4",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/03-lifecycle-diagnostic-compiler-failure/source-hashes-after.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-diagnostic/source-hashes-after.json",
+    "original_bytes": 545060,
+    "original_sha256": "208aa1306e0a628cc90cd8107fea28949a6b3f0f57324949a5ddb3805b75056e",
+    "stored_bytes": 156313,
+    "stored_sha256": "60c3bd049e9a4860ef563c3b6cb8efb47014b00fbc6d46bb671f6bfea1fe66b4",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/03-lifecycle-diagnostic-compiler-failure/npc/command.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-diagnostic/npc/command.json",
+    "original_bytes": 237,
+    "original_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "stored_bytes": 237,
+    "stored_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/03-lifecycle-diagnostic-compiler-failure/npc/receipt.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-diagnostic/npc/receipt.json",
+    "original_bytes": 490,
+    "original_sha256": "d663536c745ac0f47374202a65a1f2a19b38455827231c1c64259e04ece0e360",
+    "stored_bytes": 490,
+    "stored_sha256": "d663536c745ac0f47374202a65a1f2a19b38455827231c1c64259e04ece0e360",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/03-lifecycle-diagnostic-compiler-failure/npc/runtime.log.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-diagnostic/npc/runtime.log",
+    "original_bytes": 3397,
+    "original_sha256": "ab406bf3271e928a5d24cd490687023d90b0e8d07ba0aaad4d6ecda183d4ce7b",
+    "stored_bytes": 1306,
+    "stored_sha256": "e57568e31fd369a2db557b42878314c41863bf8f250284cf1118216581250856",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/summary.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/summary.json",
+    "original_bytes": 846,
+    "original_sha256": "89f30ba9f8bdac9323840bf2ce704b86672d494e57da3a200d5da1f0bb1e80fd",
+    "stored_bytes": 846,
+    "stored_sha256": "89f30ba9f8bdac9323840bf2ce704b86672d494e57da3a200d5da1f0bb1e80fd",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/source-hashes-before.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/source-hashes-before.json",
+    "original_bytes": 545060,
+    "original_sha256": "33d2718c0883590ea958db0c6ecb398c88147bc17bc47f811a8fb4db67446bf9",
+    "stored_bytes": 156312,
+    "stored_sha256": "0595699a0783ccd3f769d9272cff2a857e21993d82afd00ccafac13cb8c20338",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/source-hashes-after.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/source-hashes-after.json",
+    "original_bytes": 545060,
+    "original_sha256": "33d2718c0883590ea958db0c6ecb398c88147bc17bc47f811a8fb4db67446bf9",
+    "stored_bytes": 156312,
+    "stored_sha256": "0595699a0783ccd3f769d9272cff2a857e21993d82afd00ccafac13cb8c20338",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/command.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/command.json",
+    "original_bytes": 237,
+    "original_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "stored_bytes": 237,
+    "stored_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/native.xml",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/native.xml",
+    "original_bytes": 262,
+    "original_sha256": "01e166e8b798bda1c3899b1a418fb39c5430fee0859486595075eb57443ed893",
+    "stored_bytes": 262,
+    "stored_sha256": "01e166e8b798bda1c3899b1a418fb39c5430fee0859486595075eb57443ed893",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/receipt.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/receipt.json",
+    "original_bytes": 578,
+    "original_sha256": "96a895419006675632f9252fb6293798616cdd21bb1db585c6434f6d9dc3b5f5",
+    "stored_bytes": 578,
+    "stored_sha256": "96a895419006675632f9252fb6293798616cdd21bb1db585c6434f6d9dc3b5f5",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/runtime.log.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/runtime.log",
+    "original_bytes": 128467,
+    "original_sha256": "25add27994ea321f08032f15b94ab1675de715768ce59dcd4499fec62a89270b",
+    "stored_bytes": 18281,
+    "stored_sha256": "8936b832bdaab440578c3d3f67aeddc3b814d9b50e4898c31f02143a5225cb38",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/evidence.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/evidence.json",
+    "original_bytes": 5884,
+    "original_sha256": "8450c7607639e65deaf20646e54ce8d88519867f29bf5177a3360bdfa51b6d82",
+    "stored_bytes": 5884,
+    "stored_sha256": "8450c7607639e65deaf20646e54ce8d88519867f29bf5177a3360bdfa51b6d82",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/fresh-world.marker",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/fresh-world.marker",
+    "original_bytes": 37,
+    "original_sha256": "481a28230c126b85d78fb14d8bb9c5ab351d4d98e098de471a4a1f8b2e2c42d1",
+    "stored_bytes": 37,
+    "stored_sha256": "481a28230c126b85d78fb14d8bb9c5ab351d4d98e098de471a4a1f8b2e2c42d1",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/huntersgates_unique_aegis.dat",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/native-data/huntersgates_unique_aegis.dat",
+    "original_bytes": 324,
+    "original_sha256": "ea67690cc177c1707077386a82159e823194563def65712206f2b69bcccf8022",
+    "stored_bytes": 324,
+    "stored_sha256": "ea67690cc177c1707077386a82159e823194563def65712206f2b69bcccf8022",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/npc-aegis-acquired-inventory.nbt",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/native-data/npc-aegis-acquired-inventory.nbt",
+    "original_bytes": 321,
+    "original_sha256": "992dc32689eacd4bb16281eca07e1d98d5fe6a0e8c3b5a2087c7b1275d0e8aed",
+    "stored_bytes": 321,
+    "stored_sha256": "992dc32689eacd4bb16281eca07e1d98d5fe6a0e8c3b5a2087c7b1275d0e8aed",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt",
+    "original_bytes": 1001674,
+    "original_sha256": "bdf4f7130610b264b163f2222bc8dd2a8cb0f771f39a9d89df7094782201d1a3",
+    "stored_bytes": 999415,
+    "stored_sha256": "f277c7c6b4e2e8fbf20b5fd52b1d03c720ae9c6e65ce41b19eaef6d83d960be0",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt",
+    "original_bytes": 1001929,
+    "original_sha256": "a88750558da40379db42625d1dcadf4384bbc67cb45cc78e5d6e5b72d654b89d",
+    "stored_bytes": 999570,
+    "stored_sha256": "058f99e053f8cb84a477267eea162c150db35a1eb9c95bc23d3c4769ed7a7a46",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native-data/npc-aegis-restored-ledger.dat",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/native-data/npc-aegis-restored-ledger.dat",
+    "original_bytes": 303,
+    "original_sha256": "8cfdca82621f2ff61640a70e35561843c3edd6165b240684e132951101a299da",
+    "stored_bytes": 303,
+    "stored_sha256": "8cfdca82621f2ff61640a70e35561843c3edd6165b240684e132951101a299da",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/native.xml",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/native.xml",
+    "original_bytes": 262,
+    "original_sha256": "01e166e8b798bda1c3899b1a418fb39c5430fee0859486595075eb57443ed893",
+    "stored_bytes": 262,
+    "stored_sha256": "01e166e8b798bda1c3899b1a418fb39c5430fee0859486595075eb57443ed893",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/result.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/result.json",
+    "original_bytes": 1794,
+    "original_sha256": "94f9f67b1ff43d210e396ea39a0c9b933c04f1bfd7b9a9801d63ffcac96b64c8",
+    "stored_bytes": 1794,
+    "stored_sha256": "94f9f67b1ff43d210e396ea39a0c9b933c04f1bfd7b9a9801d63ffcac96b64c8",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/04-lifecycle-diagnostic-pass/npc/strict-verification/source-manifest.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed/npc/strict-verification/source-manifest.json",
+    "original_bytes": 1087267,
+    "original_sha256": "a145789ab770736282ce165d4423d948bc221ba17844e816165b2f6f090ce0e1",
+    "stored_bytes": 296157,
+    "stored_sha256": "39a1f7452db042f45e987fff79f6d3cfb946a3037ca053952b0d24aae34b5028",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/05-lifecycle-reproduction-startup137/summary.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-reproduction/summary.json",
+    "original_bytes": 760,
+    "original_sha256": "66ca435ad450a74d9ef90bbfaef4930a165a9f8d09f7517e5d774e0b86009713",
+    "stored_bytes": 760,
+    "stored_sha256": "66ca435ad450a74d9ef90bbfaef4930a165a9f8d09f7517e5d774e0b86009713",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/05-lifecycle-reproduction-startup137/source-hashes-before.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-reproduction/source-hashes-before.json",
+    "original_bytes": 545060,
+    "original_sha256": "33d2718c0883590ea958db0c6ecb398c88147bc17bc47f811a8fb4db67446bf9",
+    "stored_bytes": 156312,
+    "stored_sha256": "0595699a0783ccd3f769d9272cff2a857e21993d82afd00ccafac13cb8c20338",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/05-lifecycle-reproduction-startup137/source-hashes-after.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-reproduction/source-hashes-after.json",
+    "original_bytes": 545060,
+    "original_sha256": "33d2718c0883590ea958db0c6ecb398c88147bc17bc47f811a8fb4db67446bf9",
+    "stored_bytes": 156312,
+    "stored_sha256": "0595699a0783ccd3f769d9272cff2a857e21993d82afd00ccafac13cb8c20338",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/05-lifecycle-reproduction-startup137/npc/command.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-reproduction/npc/command.json",
+    "original_bytes": 237,
+    "original_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "stored_bytes": 237,
+    "stored_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/05-lifecycle-reproduction-startup137/npc/receipt.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-reproduction/npc/receipt.json",
+    "original_bytes": 512,
+    "original_sha256": "f0a5dae96c42362f75d6fc42308fa567f8b3e1d71d72fafafe283ade3f53b664",
+    "stored_bytes": 512,
+    "stored_sha256": "f0a5dae96c42362f75d6fc42308fa567f8b3e1d71d72fafafe283ade3f53b664",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/05-lifecycle-reproduction-startup137/npc/runtime.log.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-reproduction/npc/runtime.log",
+    "original_bytes": 34370,
+    "original_sha256": "2580c3e2d82a39f31b9789e0522c50d7b928cf58523725e4ce1a76552237f15d",
+    "stored_bytes": 7685,
+    "stored_sha256": "d9d9d7e7762f6896ac613613bfcc94c88ca25b3cdb026198ee50bb2430134bfd",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/05-lifecycle-reproduction-startup137/retained-world-metadata/fresh-world.marker",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/preceding-gametest-npc-aegis-acquisition/fresh-world.marker",
+    "original_bytes": 37,
+    "original_sha256": "9e1efa740371b65d7693b9984aabeed82ed9a485c8abd7e33d508d548f72ef29",
+    "stored_bytes": 37,
+    "stored_sha256": "9e1efa740371b65d7693b9984aabeed82ed9a485c8abd7e33d508d548f72ef29",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/05-lifecycle-reproduction-startup137/retained-world-metadata/npc-aegis-acquisition-source.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/preceding-gametest-npc-aegis-acquisition/npc-aegis-acquisition-source.json",
+    "original_bytes": 1087267,
+    "original_sha256": "599f4ae56da1dcddc26496bfcbb29fd56119c0541ef913234c08d41cba0b4db0",
+    "stored_bytes": 296157,
+    "stored_sha256": "796f3753ce29ffe0d49f8bf2bdad967c816f2235f1d7cc1561759df402a362cd",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/summary.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/summary.json",
+    "original_bytes": 853,
+    "original_sha256": "d9811c834fd8d268ac46de837b65e60098c750bca245767099a0c31fb1dd6984",
+    "stored_bytes": 853,
+    "stored_sha256": "d9811c834fd8d268ac46de837b65e60098c750bca245767099a0c31fb1dd6984",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/source-hashes-before.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/source-hashes-before.json",
+    "original_bytes": 545060,
+    "original_sha256": "48b6f61f532c1cb447bc7e1e9dbfc60e424b2505a9ff58895ce665c36b6548d3",
+    "stored_bytes": 156315,
+    "stored_sha256": "4d5e047440c381be622ab987ad64e9299b391edd457428d6690fa9c9d927b0bc",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/source-hashes-after.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/source-hashes-after.json",
+    "original_bytes": 545060,
+    "original_sha256": "48b6f61f532c1cb447bc7e1e9dbfc60e424b2505a9ff58895ce665c36b6548d3",
+    "stored_bytes": 156315,
+    "stored_sha256": "4d5e047440c381be622ab987ad64e9299b391edd457428d6690fa9c9d927b0bc",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/local-runtime-env.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/local-runtime-env.json",
+    "original_bytes": 237,
+    "original_sha256": "5656ee2d0c69c8f28408675f93ee75b4b4c698d6281ad707a8a939d047a50ed9",
+    "stored_bytes": 237,
+    "stored_sha256": "5656ee2d0c69c8f28408675f93ee75b4b4c698d6281ad707a8a939d047a50ed9",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/command.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/command.json",
+    "original_bytes": 237,
+    "original_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "stored_bytes": 237,
+    "stored_sha256": "67970c9145dcaabcef940c09159847c9b4a2ef4404f7333be831a2cf35bb87f9",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/native.xml",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/native.xml",
+    "original_bytes": 261,
+    "original_sha256": "bc2d7d79e56c90931a9abc01d038de07c050ed30bd83b9caf2c581555d806384",
+    "stored_bytes": 261,
+    "stored_sha256": "bc2d7d79e56c90931a9abc01d038de07c050ed30bd83b9caf2c581555d806384",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/receipt.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/receipt.json",
+    "original_bytes": 585,
+    "original_sha256": "612bd54f1f3bd755bae7e33453b9b7634670b949c674fa4b4a38caab4352acd2",
+    "stored_bytes": 585,
+    "stored_sha256": "612bd54f1f3bd755bae7e33453b9b7634670b949c674fa4b4a38caab4352acd2",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/runtime.log.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/runtime.log",
+    "original_bytes": 122724,
+    "original_sha256": "d46afe5a069ab8d9ed0cda17852578a629e9f3c40a50471ffe0510e1bdf8e72e",
+    "stored_bytes": 17941,
+    "stored_sha256": "776fd8010e0d07c4515e64ef823e32b31e52994be5a6ccb042c362815991c6e9",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/evidence.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/evidence.json",
+    "original_bytes": 5871,
+    "original_sha256": "90669f64ef7c914ff20fa6d15ac66bc01b48cf15cb422e1fc28b8eeb5fe9e9e3",
+    "stored_bytes": 5871,
+    "stored_sha256": "90669f64ef7c914ff20fa6d15ac66bc01b48cf15cb422e1fc28b8eeb5fe9e9e3",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/fresh-world.marker",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/fresh-world.marker",
+    "original_bytes": 37,
+    "original_sha256": "0c37f0985d3a12b1f67fe7cebdb469f115f8862975f0d484e107ec9c4fba8da8",
+    "stored_bytes": 37,
+    "stored_sha256": "0c37f0985d3a12b1f67fe7cebdb469f115f8862975f0d484e107ec9c4fba8da8",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/native-data/huntersgates_unique_aegis.dat",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/native-data/huntersgates_unique_aegis.dat",
+    "original_bytes": 323,
+    "original_sha256": "a497feb34394e6f53ba669c9b45be8d0cd40a824c0e8b2effba4eb04e11d81e3",
+    "stored_bytes": 323,
+    "stored_sha256": "a497feb34394e6f53ba669c9b45be8d0cd40a824c0e8b2effba4eb04e11d81e3",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/native-data/npc-aegis-acquired-inventory.nbt",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/native-data/npc-aegis-acquired-inventory.nbt",
+    "original_bytes": 308,
+    "original_sha256": "f271ef26d65d03f7f6526f1418c3f945401d1304e553ed0d6e7a3f53f22b819f",
+    "stored_bytes": 308,
+    "stored_sha256": "f271ef26d65d03f7f6526f1418c3f945401d1304e553ed0d6e7a3f53f22b819f",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/native-data/npc-aegis-funded-escrow.nbt",
+    "original_bytes": 966397,
+    "original_sha256": "5f3baa9c6463f6d7c0682a35dd16183998be8b25518f3a36c1a835233453a9ef",
+    "stored_bytes": 963924,
+    "stored_sha256": "8cb11289e1c256d80c3cb4cd25d6a396be2693b8d7cefe4bb6e7be03b8ec77f0",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/native-data/npc-aegis-restored-escrow.nbt",
+    "original_bytes": 966617,
+    "original_sha256": "b784f639f4926a993d253dc0d4b358c53093307bb0101166080b3fa163eb25ef",
+    "stored_bytes": 964084,
+    "stored_sha256": "4bede7480601b08ea87e2fcf29fc71a928fd7e706e42e1e167b69f2b3bebdc1e",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/native-data/npc-aegis-restored-ledger.dat",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/native-data/npc-aegis-restored-ledger.dat",
+    "original_bytes": 303,
+    "original_sha256": "5fe9dfb4c78c8194bbeeded5309d010e26a657549bc727309534f58d91453710",
+    "stored_bytes": 303,
+    "stored_sha256": "5fe9dfb4c78c8194bbeeded5309d010e26a657549bc727309534f58d91453710",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/native.xml",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/native.xml",
+    "original_bytes": 261,
+    "original_sha256": "bc2d7d79e56c90931a9abc01d038de07c050ed30bd83b9caf2c581555d806384",
+    "stored_bytes": 261,
+    "stored_sha256": "bc2d7d79e56c90931a9abc01d038de07c050ed30bd83b9caf2c581555d806384",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/result.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/result.json",
+    "original_bytes": 1751,
+    "original_sha256": "601e213866d22bf757257c24a506775792dc2b0f667b556748e6cc51c456b1fd",
+    "stored_bytes": 1751,
+    "stored_sha256": "601e213866d22bf757257c24a506775792dc2b0f667b556748e6cc51c456b1fd",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "local/06-retention-corrected-pass/npc/strict-verification/source-manifest.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected/npc/strict-verification/source-manifest.json",
+    "original_bytes": 1087267,
+    "original_sha256": "377a5a912b6c2744dc01828a43b8f98d98f8fe469c1f989c09b98575e265d5b7",
+    "stored_bytes": 296161,
+    "stored_sha256": "90bba15bd4d6ef4ef4f2221d606c84749412a769e9e4bc1f35bef575e303d20f",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "controls-and-math/after-source-hashes.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/after-source-hashes.json",
+    "original_bytes": 509223,
+    "original_sha256": "6702c48b557ea8820d969aa0773f8197a766932d34fbcbe949660b752c912616",
+    "stored_bytes": 145236,
+    "stored_sha256": "4afd743ad824ef817935a0138fb2aef72fe069db611ffe04db09a84da80e5703",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "controls-and-math/before-source-hashes.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/before-source-hashes.json",
+    "original_bytes": 509223,
+    "original_sha256": "6702c48b557ea8820d969aa0773f8197a766932d34fbcbe949660b752c912616",
+    "stored_bytes": 145236,
+    "stored_sha256": "4afd743ad824ef817935a0138fb2aef72fe069db611ffe04db09a84da80e5703",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "controls-and-math/candidate-arithmetic.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/candidate-arithmetic.json",
+    "original_bytes": 479,
+    "original_sha256": "b96a55547579a48455c43f28181e16476d96ffcd4e0c777453df752486f2ec07",
+    "stored_bytes": 479,
+    "stored_sha256": "b96a55547579a48455c43f28181e16476d96ffcd4e0c777453df752486f2ec07",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "controls-and-math/original-hosted-altar-observation.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/original-hosted-altar-observation.json",
+    "original_bytes": 1954,
+    "original_sha256": "d44762e6a99b006f2fb439c55aa73436e70f54b7ebc350bd34b43610a3c08f1e",
+    "stored_bytes": 1954,
+    "stored_sha256": "d44762e6a99b006f2fb439c55aa73436e70f54b7ebc350bd34b43610a3c08f1e",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "controls-and-math/receipt.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/receipt.json",
+    "original_bytes": 2269,
+    "original_sha256": "56c29f2ce4d791bba9499381b7bb91e9474ff036d74ebf84a5cbb5c3025fe1ca",
+    "stored_bytes": 2269,
+    "stored_sha256": "56c29f2ce4d791bba9499381b7bb91e9474ff036d74ebf84a5cbb5c3025fe1ca",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "controls-and-math/recorded-coordinate-proof.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/recorded-coordinate-proof.json",
+    "original_bytes": 3792,
+    "original_sha256": "ec8eada7e913694d4f6fde4c5a6c5ce6605e6d7af11fcede0dcb1416eed06adc",
+    "stored_bytes": 3792,
+    "stored_sha256": "ec8eada7e913694d4f6fde4c5a6c5ce6605e6d7af11fcede0dcb1416eed06adc",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "controls-and-math/recorded-coordinate-proof.py",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/recorded-coordinate-proof.py",
+    "original_bytes": 3468,
+    "original_sha256": "c065068b3c416da87e695540b7080f90eb328ce260045979aa059ae710fca3f7",
+    "stored_bytes": 3468,
+    "stored_sha256": "c065068b3c416da87e695540b7080f90eb328ce260045979aa059ae710fca3f7",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "controls-and-math/review.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/review.json",
+    "original_bytes": 2582,
+    "original_sha256": "598429f5bf3b9bba7ad00c9bcc43c165e7e1e21bc81b83dd3579e8edf9bf0ed0",
+    "stored_bytes": 2582,
+    "stored_sha256": "598429f5bf3b9bba7ad00c9bcc43c165e7e1e21bc81b83dd3579e8edf9bf0ed0",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "controls-and-math/reviewed.patch",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/reviewed.patch",
+    "original_bytes": 12903,
+    "original_sha256": "5321f518f810441277428c543a9c946a3f830adc8df3aed7d230fdc4972bbe2c",
+    "stored_bytes": 12903,
+    "stored_sha256": "5321f518f810441277428c543a9c946a3f830adc8df3aed7d230fdc4972bbe2c",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "controls-and-math/sha256.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/sha256.json",
+    "original_bytes": 1365,
+    "original_sha256": "9b0d5a60c37f01b64ea28793ede5c44157958f3732e98b30dafdc7be2e9f03dc",
+    "stored_bytes": 1365,
+    "stored_sha256": "9b0d5a60c37f01b64ea28793ede5c44157958f3732e98b30dafdc7be2e9f03dc",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "controls-and-math/verifier-controls.log",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-altar-review/verifier-controls.log",
+    "original_bytes": 2673,
+    "original_sha256": "6bbaffca3594d3b0ad0753ef553d660241de8a46e1388059980e0a85c81657b4",
+    "stored_bytes": 2673,
+    "stored_sha256": "6bbaffca3594d3b0ad0753ef553d660241de8a46e1388059980e0a85c81657b4",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/local-spawn/NativeSocietyGodAcquisitionGameTests-original.java",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-review/NativeSocietyGodAcquisitionGameTests-original.java",
+    "original_bytes": 59260,
+    "original_sha256": "d1490f2c1b6deb25c2dcf7b79d63ceacbd7297a6595a75f923e268f67110e346",
+    "stored_bytes": 59260,
+    "stored_sha256": "d1490f2c1b6deb25c2dcf7b79d63ceacbd7297a6595a75f923e268f67110e346",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/local-spawn/findings.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-review/findings.json",
+    "original_bytes": 4461,
+    "original_sha256": "08a469217f825404ece47599ebe197f8be5398ca52327b15579b24236c4d06cc",
+    "stored_bytes": 4461,
+    "stored_sha256": "08a469217f825404ece47599ebe197f8be5398ca52327b15579b24236c4d06cc",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/local-spawn/layout-seed-feasibility.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-review/layout-seed-feasibility.json",
+    "original_bytes": 2225,
+    "original_sha256": "50a770625c4cc646ae620c220fc1298e1e3ac457de4797f295e8a2c5257e0dc7",
+    "stored_bytes": 2225,
+    "stored_sha256": "50a770625c4cc646ae620c220fc1298e1e3ac457de4797f295e8a2c5257e0dc7",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/local-spawn/native-seed-derivation.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-review/native-seed-derivation.json",
+    "original_bytes": 1761,
+    "original_sha256": "ef78723624770f56698ba8a8e4a37f03092e283cdca992c7f5357036120cdfb3",
+    "stored_bytes": 1761,
+    "stored_sha256": "ef78723624770f56698ba8a8e4a37f03092e283cdca992c7f5357036120cdfb3",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/local-spawn/saved-boss-summary.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-review/saved-boss-summary.json",
+    "original_bytes": 996,
+    "original_sha256": "d0e6cf6cb0b2e1517a9f90ccdd9d9e97b3428a14a81cd3187c90d9b9384468fa",
+    "stored_bytes": 996,
+    "stored_sha256": "d0e6cf6cb0b2e1517a9f90ccdd9d9e97b3428a14a81cd3187c90d9b9384468fa",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/local-spawn/saved-world-inspection.json.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-review/saved-world-inspection.json",
+    "original_bytes": 110897,
+    "original_sha256": "c83ef475ab3baaf1cd172fe416b8aef4508f7d3aa5bc2f8533076d3bdd5e4ca0",
+    "stored_bytes": 6739,
+    "stored_sha256": "23b2ccf5da9676305cc4646fb524f80e6859a805b1de9d8a1388203ce3aa6505",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "reviews/local-spawn/sha256.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-review/sha256.json",
+    "original_bytes": 999,
+    "original_sha256": "f7bd35a397631f7404908e34cd5dce7c6a4c0e489ee5a03f75f44f11167036ca",
+    "stored_bytes": 999,
+    "stored_sha256": "f7bd35a397631f7404908e34cd5dce7c6a4c0e489ee5a03f75f44f11167036ca",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/local-spawn/supported-seed-source-excerpts.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-review/supported-seed-source-excerpts.json",
+    "original_bytes": 2566,
+    "original_sha256": "ba661fe200cfd64b94365755661cc36f4a6b0c8ecaea0245d23022af6a1192a8",
+    "stored_bytes": 2566,
+    "stored_sha256": "ba661fe200cfd64b94365755661cc36f4a6b0c8ecaea0245d23022af6a1192a8",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/native-path/DungeonMobLevelAdapter.javap.txt.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/npc-spawn-review/DungeonMobLevelAdapter.javap.txt",
+    "original_bytes": 47684,
+    "original_sha256": "e84f388884d83300581335237961104bc54ee62f7ae2a6fedcf09c371b3d38fc",
+    "stored_bytes": 6132,
+    "stored_sha256": "75bf2334d73cef866e021aaac2f8c86d94f8f5a65d745e5800d47601a07b2fc8",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "reviews/native-path/final-four-file-review.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/npc-spawn-review/final-four-file-review.json",
+    "original_bytes": 4038,
+    "original_sha256": "c247db3a160d202a8fb0a9f1cf40f9cf8af3f49475ec1380bc23587ac5d5cf91",
+    "stored_bytes": 4038,
+    "stored_sha256": "c247db3a160d202a8fb0a9f1cf40f9cf8af3f49475ec1380bc23587ac5d5cf91",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/native-path/native-join-source-excerpts.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/npc-spawn-review/native-join-source-excerpts.json",
+    "original_bytes": 12062,
+    "original_sha256": "542bf50e2bd7525a1e465e5d088f71dab5f484b1ccefdcd70c220ac0000e7bad",
+    "stored_bytes": 12062,
+    "stored_sha256": "542bf50e2bd7525a1e465e5d088f71dab5f484b1ccefdcd70c220ac0000e7bad",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/native-path/spawn-path-review.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/npc-spawn-review/spawn-path-review.json",
+    "original_bytes": 2325,
+    "original_sha256": "dc25c4ebe58fbf2ef1e8a807475c5852c216914103a33973333bd625f44536c3",
+    "stored_bytes": 2325,
+    "stored_sha256": "dc25c4ebe58fbf2ef1e8a807475c5852c216914103a33973333bd625f44536c3",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "final-source/independent-strict-verification.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-altar-followup-verification/independent-final-verification.json",
+    "original_bytes": 8983,
+    "original_sha256": "5391b66b2ec68306de05483e98fd3468baa656bf118bdb054ac55ddc51763be3",
+    "stored_bytes": 8983,
+    "stored_sha256": "5391b66b2ec68306de05483e98fd3468baa656bf118bdb054ac55ddc51763be3",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "final-source/snapshot/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-completion/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "original_bytes": 65397,
+    "original_sha256": "6a9a6dad87c94d7109abc027dd8f0383333fcfa7b368d3d8f8c0b6d9f28ba43a",
+    "stored_bytes": 65397,
+    "stored_sha256": "6a9a6dad87c94d7109abc027dd8f0383333fcfa7b368d3d8f8c0b6d9f28ba43a",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "final-source/snapshot/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-completion/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+    "original_bytes": 92336,
+    "original_sha256": "98cd6db606742529308d14422290e6412dab06e896ed44942a74b4efaff437e0",
+    "stored_bytes": 92336,
+    "stored_sha256": "98cd6db606742529308d14422290e6412dab06e896ed44942a74b4efaff437e0",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "final-source/snapshot/tests/test_npc_aegis_evidence.py",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-completion/tests/test_npc_aegis_evidence.py",
+    "original_bytes": 27793,
+    "original_sha256": "389ce9b84db7123ae871005603cd65a55516db6d18751e84eab263a8a53bf99a",
+    "stored_bytes": 27793,
+    "stored_sha256": "389ce9b84db7123ae871005603cd65a55516db6d18751e84eab263a8a53bf99a",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "final-source/snapshot/tools/verify_npc_aegis_acquisition.py",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-completion/tools/verify_npc_aegis_acquisition.py",
+    "original_bytes": 24048,
+    "original_sha256": "c1a7cb8430362cbfc7723ebe77ba6e8dfd44e6cb31fc154daa5b8bd6d68e810d",
+    "stored_bytes": 24048,
+    "stored_sha256": "c1a7cb8430362cbfc7723ebe77ba6e8dfd44e6cb31fc154daa5b8bd6d68e810d",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "final-source/snapshot/tools/verify_god_acquisition.py",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-completion/tools/verify_god_acquisition.py",
+    "original_bytes": 15558,
+    "original_sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+    "stored_bytes": 15558,
+    "stored_sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+    "encoding": "original_bytes"
+  },
+  {
+    "file": "reviews/local-spawn/original-bounded-world-records/world/level.dat.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/preceding-gametest-npc-aegis-acquisition/world/level.dat",
+    "original_bytes": 4024,
+    "original_sha256": "d7234740aa9786033f08fe7dbe3d9eed69a36b3b3a530ca67ef710176f153366",
+    "stored_bytes": 4047,
+    "stored_sha256": "6dfe82aace9c85ecef164dbf61c32bed0562dc565ba93012a4bc5cfbc67f5c89",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "reviews/local-spawn/original-bounded-world-records/world/data/sololeveling_dungeon_instances.dat.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/preceding-gametest-npc-aegis-acquisition/world/data/sololeveling_dungeon_instances.dat",
+    "original_bytes": 74,
+    "original_sha256": "95fb437b06b8d2f317ba10b15c89b5742ad70288f054408098d5e1496536b024",
+    "stored_bytes": 93,
+    "stored_sha256": "525e27aa7ddc5e23a07fffd4b2eee8e1393b6aeec3dcfdb59e295393ca828f2f",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "reviews/local-spawn/original-bounded-world-records/world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.7.mca.gz",
+    "original_path": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic/preceding-gametest-npc-aegis-acquisition/world/dimensions/sololeveling/dungeon_dimension_s/entities/r.8.7.mca",
+    "original_bytes": 69632,
+    "original_sha256": "83f8de3843b9c1740daef412648a887767ae87cc1108a3f8a62744de15528f22",
+    "stored_bytes": 24349,
+    "stored_sha256": "1c507547dcabbfb969284b37fb42710ad1774e74dd5518e0b8d1de32fedefa11",
+    "encoding": "gzip_lossless"
+  },
+  {
+    "file": "reviews/native-path/candidate-integration-note.md",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/npc-spawn-review/candidate-integration-note.md",
+    "original_bytes": 8205,
+    "original_sha256": "59767de1c03f6f6ed02cab766382e874d0986d206ea2a3086cd45721acb424df",
+    "stored_bytes": 8205,
+    "stored_sha256": "59767de1c03f6f6ed02cab766382e874d0986d206ea2a3086cd45721acb424df",
+    "encoding": "original_bytes",
+    "captured_at_utc": "2026-12-05T01:15:35.636236+00:00"
+  },
+  {
+    "file": "reviews/native-path/integration-source-evidence.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/npc-spawn-review/integration-source-evidence.json",
+    "original_bytes": 4232,
+    "original_sha256": "14b3e3b65ca0d5ef11ad4c312c7cbba671b96a0e9d6dfa28ce125e731a8eac44",
+    "stored_bytes": 4232,
+    "stored_sha256": "14b3e3b65ca0d5ef11ad4c312c7cbba671b96a0e9d6dfa28ce125e731a8eac44",
+    "encoding": "original_bytes",
+    "captured_at_utc": "2026-12-05T01:15:35.636931+00:00"
+  },
+  {
+    "file": "reviews/native-path/original-altar-causal-review.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/npc-altar-review/causal-review.json",
+    "original_bytes": 4403,
+    "original_sha256": "e603a006a2400d75405dcd3f80a7366ad2f0f8adc304e38318513d7346b5ea26",
+    "stored_bytes": 4403,
+    "stored_sha256": "e603a006a2400d75405dcd3f80a7366ad2f0f8adc304e38318513d7346b5ea26",
+    "encoding": "original_bytes",
+    "captured_at_utc": "2026-12-05T01:15:35.637103+00:00"
+  },
+  {
+    "file": "prior-5a-partial/native-city-verification-summary.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/native-city/verification-summary.json",
+    "original_bytes": 5310,
+    "original_sha256": "97ffbaaec58fc9d46ec5e5c1b22d89427fd591b933d047823c6cb97e52d1a00d",
+    "stored_bytes": 5310,
+    "stored_sha256": "97ffbaaec58fc9d46ec5e5c1b22d89427fd591b933d047823c6cb97e52d1a00d",
+    "encoding": "original_bytes",
+    "captured_at_utc": "2026-12-05T01:15:35.637573+00:00"
+  },
+  {
+    "file": "prior-5a-partial/rendered-independent-summary.json",
+    "original_path": "/workspace/scratch/2c3b3619963b/story-final-5a75eacf/rendered-independent-summary.json",
+    "original_bytes": 17212,
+    "original_sha256": "f6234f28fb667c5f7b543d03ca0d2d10fc333c15909e70651bca2f12adcfa0f9",
+    "stored_bytes": 17212,
+    "stored_sha256": "f6234f28fb667c5f7b543d03ca0d2d10fc333c15909e70651bca2f12adcfa0f9",
+    "encoding": "original_bytes",
+    "captured_at_utc": "2026-12-05T01:15:35.637979+00:00"
+  }
+]

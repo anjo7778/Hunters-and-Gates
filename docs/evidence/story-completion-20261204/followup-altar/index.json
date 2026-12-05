@@ -1,0 +1,148 @@
+{
+  "scope": "Bounded immutable-original evidence and derived read-only reviews for altar/native-object fixture follow-up",
+  "created_utc": "2026-12-05T01:09:36.724911+00:00",
+  "published_base_head": "5a75eacf7f3f364475ed84f4fb21903f48664342",
+  "hosted_original_failure": {
+    "run_id": 47449008007,
+    "job_id": 145445688124,
+    "artifact_id": 15903673934,
+    "source_commit": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+    "tree": "442504432c4eec0956b581e7546068ae86f5d4f4",
+    "status": "failure",
+    "native_stage": 4,
+    "directory": "hosted-pr-5a-failure"
+  },
+  "local_runs": [
+    {
+      "directory": "local/01-local-grid-spawn-failure",
+      "original_directory": "/workspace/scratch/2c3b3619963b/npc-altar-bounded-grid",
+      "classification": "native_failure",
+      "note": "The corrected-grid attempt failed the inherited compound stage3 spawn guard before altar search; no individual failing predicate was captured.",
+      "process_exit": 1,
+      "elapsed_seconds": 63.45870992800337,
+      "native_xml": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skips": 0,
+        "case_names": [
+          "huntersgates:npc_aegis_native_acquisition"
+        ],
+        "failures_text": [
+          "(3425832, -60, -10283085) The untouched native spawn carries its original instance/encounter/marker provenance and full health"
+        ]
+      },
+      "child_exit": null,
+      "source_files_monitored": 3499,
+      "source_stability_verified": true,
+      "receipt_claims_committed_source_clean": false
+    },
+    {
+      "directory": "local/02-spawn-predicate-diagnostic-failure",
+      "original_directory": "/workspace/scratch/2c3b3619963b/npc-spawn-guard-diagnostic",
+      "classification": "native_failure",
+      "note": "A separate diagnostic failed only originalNativeBosses.contains(current object); native tags, room, life and full health were true. It does not prove the earlier failure predicate or a reload.",
+      "process_exit": 1,
+      "elapsed_seconds": 68.52367054200295,
+      "native_xml": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skips": 0,
+        "case_names": [
+          "huntersgates:npc_aegis_native_acquisition"
+        ],
+        "failures_text": [
+          "(1185797, -60, -4681092) The untouched native spawn carries its original instance/encounter/marker provenance and full health"
+        ]
+      },
+      "child_exit": null,
+      "source_files_monitored": 3499,
+      "source_stability_verified": true,
+      "receipt_claims_committed_source_clean": false
+    },
+    {
+      "directory": "local/03-lifecycle-diagnostic-compiler-failure",
+      "original_directory": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-diagnostic",
+      "classification": "compiler_failure_no_native_tests",
+      "note": "Compilation rejected a duplicate lambda parameter body in tick(); no native XML or native test result exists.",
+      "process_exit": 1,
+      "elapsed_seconds": 15.068802560999757,
+      "native_xml": null,
+      "child_exit": null,
+      "source_files_monitored": 3499,
+      "source_stability_verified": true,
+      "receipt_claims_committed_source_clean": false
+    },
+    {
+      "directory": "local/04-lifecycle-diagnostic-pass",
+      "original_directory": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-observed",
+      "classification": "diagnostic_pass",
+      "note": "One original native object joined in an already-forced room and was later KILLED; this pass did not reproduce the missing witness or exercise the expanded altar fallback.",
+      "process_exit": 0,
+      "elapsed_seconds": 79.24983817700195,
+      "native_xml": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "case_names": [
+          "huntersgates:npc_aegis_native_acquisition"
+        ],
+        "failures_text": []
+      },
+      "child_exit": null,
+      "source_files_monitored": 3499,
+      "source_stability_verified": true,
+      "receipt_claims_committed_source_clean": false,
+      "original_strict_receipt_status": "pass",
+      "expanded_altar_searches": 0,
+      "expanded_altar_selections": 0,
+      "fresh_world_run": "6f0c3a12-299f-47f4-800d-6d70a4845be8"
+    },
+    {
+      "directory": "local/05-lifecycle-reproduction-startup137",
+      "original_directory": "/workspace/scratch/2c3b3619963b/npc-spawn-lifecycle-reproduction",
+      "classification": "incomplete_startup_137_no_native_xml",
+      "note": "The native Java child exited137 during startup. Cause is unproved; no native XML or test pass is inferred.",
+      "process_exit": 1,
+      "elapsed_seconds": 113.20073477999904,
+      "native_xml": null,
+      "child_exit": 137,
+      "source_files_monitored": 3499,
+      "source_stability_verified": true,
+      "receipt_claims_committed_source_clean": false
+    },
+    {
+      "directory": "local/06-retention-corrected-pass",
+      "original_directory": "/workspace/scratch/2c3b3619963b/npc-altar-retention-corrected",
+      "classification": "corrected_local_pass",
+      "note": "Fresh stable-source acquisition1/1 and original strict saved receipts pass; same original object observed from native spawn to KILLED. Expanded altar search/selection counters remain0.",
+      "process_exit": 0,
+      "elapsed_seconds": 83.46709152100084,
+      "native_xml": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "case_names": [
+          "huntersgates:npc_aegis_native_acquisition"
+        ],
+        "failures_text": []
+      },
+      "child_exit": null,
+      "source_files_monitored": 3499,
+      "source_stability_verified": true,
+      "receipt_claims_committed_source_clean": false,
+      "original_strict_receipt_status": "pass",
+      "expanded_altar_searches": 0,
+      "expanded_altar_selections": 0,
+      "fresh_world_run": "2b94e797-f9a2-4c85-b083-04af9385eaab"
+    }
+  ],
+  "final_native_fallback_exercised": false,
+  "historical_failed_reload_proved": false,
+  "hosted_acceptance_for_final_modified_source": "pending; no commit or publication performed by reviewer",
+  "included": "Selected original artifact NPC members, raw XML/receipts/commands, losslessly compressed logs/hash manifests/escrow NBT, exact source snapshots/patch and bounded reviews. Complete original hosted download remains outside bundle. No complete world/cache or generated ZIP.",
+  "prior_component_summaries_scope": "Prior5a timestamped partial scopes only; pending jobs have no acceptance claim."
+}

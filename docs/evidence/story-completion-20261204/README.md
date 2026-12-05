@@ -8,6 +8,12 @@ of the corrected source. Current combined acceptance is reported on
 The [subsequent hosted failures and native fixture corrections](followup-native/README.md)
 retain the original results for published source `598e267053b0b743b6a6d7077454129df0151fb0`
 and distinguish each focused local correction from complete hosted acceptance.
+The [altar approach and original-object follow-up](followup-altar/README.md)
+preserves the source-matched PR failure on `5a75eacf7f3f364475ed84f4fb21903f48664342`,
+six separate local attempts, the reviewed four-file correction, and its final
+independently verified native receipt. It keeps unobserved historical reload
+causation and unexercised boundary physics explicit. Both genuine acquisitions
+still require hosted validation on the newly committed fixture sources.
 The sections below preserve the preceding correction cycle and its original scope.
 
 ## Original hosted result

@@ -89,7 +89,7 @@ def observed_altar_geometry_wait():
                    "lair_min":[4072,96,4246], "lair_max":[4102,109,4276],
                    "boss_alive":True, "boss_no_ai":False, "npc_body_loaded":True,
                    "altar_open":False, "native_window_ticks_left":0,
-                   "candidates":{"positions":27, "outside_room":9, "outside_eye_reach":0,
+                   "candidates":{"positions":387, "outside_room":9, "outside_eye_reach":360,
                                  "player_collision":7, "eye_ray_blocked":11, "clear":0},
                })
     return row
@@ -259,7 +259,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
                 row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"].update(changed)
                 with self.assertRaises(ValueError):verify_evidence(row)
 
-    def test_altar_candidate_geometry_is_finite_and_all_27_buckets_close(self):
+    def test_altar_candidate_geometry_is_finite_and_all_387_buckets_close(self):
         first=observed_altar_geometry_wait()["first_unavailable_altar_geometry"]
         for key in ("npc_position", "player_position", "boss_position", "altar_position",
                     "npc_eye", "player_eye", "boss_eye", "altar_eye", "lair_min", "lair_max",
@@ -273,7 +273,7 @@ class NpcAegisEvidenceTests(unittest.TestCase):
             with self.subTest(snapshot=changed):
                 row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"].update(changed)
                 with self.assertRaises(ValueError):verify_evidence(row)
-        for key,value in (("positions",28), ("outside_room",-1), ("outside_eye_reach",True),
+        for key,value in (("positions",27), ("positions",388), ("outside_room",-1), ("outside_eye_reach",True),
                           ("player_collision",8), ("eye_ray_blocked",10), ("clear",1), ("invented_bucket",0)):
             with self.subTest(counter=key,value=value):
                 row=observed_altar_geometry_wait();row["first_unavailable_altar_geometry"]["candidates"][key]=value

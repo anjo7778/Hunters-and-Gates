@@ -1,0 +1,162 @@
+{
+  "scope": "OFFLINE_ARITHMETIC_ONLY_NO_NATIVE_OR_SYNTHETIC_WORLD_RESULT",
+  "original_run_id": 47449008007,
+  "original_job_id": 145445688124,
+  "original_artifact_id": 15903673934,
+  "original_source_commit": "ecbc90cefa6baa0fdbfc2aa23b7c930f318fea8f",
+  "original_artifact_sha256": "147f4e3c6d36bac4540f20b6738d00e0af2226f3e14ed016ae690f95ff8640cc",
+  "original_observation_file": "original-hosted-altar-observation.json",
+  "original_observation_sha256": "d44762e6a99b006f2fb439c55aa73436e70f54b7ebc350bd34b43610a3c08f1e",
+  "original_log_sha256": "5cec32b7a4d7826a4d5ae633251ff4f9aa4786ddcc9f51251302003237e719eb",
+  "original_log_rows": [
+    540,
+    651
+  ],
+  "reviewed_patch_sha256": "5321f518f810441277428c543a9c946a3f830adc8df3aed7d230fdc4972bbe2c",
+  "observed_altar_position": [
+    3971.5,
+    97.0,
+    4080.5
+  ],
+  "observed_altar_eye": [
+    3971.5,
+    97.0,
+    4080.5
+  ],
+  "observed_player_eye_height": 1.62,
+  "observed_lair_min": [
+    3958,
+    96,
+    4048
+  ],
+  "observed_lair_max": [
+    3988,
+    109,
+    4078
+  ],
+  "grid_positions": 363,
+  "shared_original_grid_positions": 3,
+  "original_27": {
+    "positions": 27,
+    "outside_original_room": 27,
+    "inside_room_but_outside_original_eye_reach": 0,
+    "remaining_for_unknown_native_collision_and_ray_checks": 0,
+    "remaining_positions": []
+  },
+  "expanded_387": {
+    "positions": 387,
+    "outside_original_room": 321,
+    "inside_room_but_outside_original_eye_reach": 58,
+    "remaining_for_unknown_native_collision_and_ray_checks": 8,
+    "remaining_positions": [
+      {
+        "position": [
+          3970.0,
+          97.0,
+          4078.5
+        ],
+        "block_position": [
+          3970,
+          97,
+          4078
+        ],
+        "squared_eye_distance": 8.874400000000016
+      },
+      {
+        "position": [
+          3970.5,
+          97.0,
+          4078.5
+        ],
+        "block_position": [
+          3970,
+          97,
+          4078
+        ],
+        "squared_eye_distance": 7.624400000000015
+      },
+      {
+        "position": [
+          3971.0,
+          97.0,
+          4078.5
+        ],
+        "block_position": [
+          3971,
+          97,
+          4078
+        ],
+        "squared_eye_distance": 6.874400000000015
+      },
+      {
+        "position": [
+          3971.5,
+          97.0,
+          4078.0
+        ],
+        "block_position": [
+          3971,
+          97,
+          4078
+        ],
+        "squared_eye_distance": 8.874400000000016
+      },
+      {
+        "position": [
+          3971.5,
+          97.0,
+          4078.5
+        ],
+        "block_position": [
+          3971,
+          97,
+          4078
+        ],
+        "squared_eye_distance": 6.624400000000015
+      },
+      {
+        "position": [
+          3972.0,
+          97.0,
+          4078.5
+        ],
+        "block_position": [
+          3972,
+          97,
+          4078
+        ],
+        "squared_eye_distance": 6.874400000000015
+      },
+      {
+        "position": [
+          3972.5,
+          97.0,
+          4078.5
+        ],
+        "block_position": [
+          3972,
+          97,
+          4078
+        ],
+        "squared_eye_distance": 7.624400000000015
+      },
+      {
+        "position": [
+          3973.0,
+          97.0,
+          4078.5
+        ],
+        "block_position": [
+          3973,
+          97,
+          4078
+        ],
+        "squared_eye_distance": 8.874400000000016
+      }
+    ]
+  },
+  "native_collision": "unknown; no original native world or chunk data retained",
+  "native_ray": "unknown; no original native world or chunk data retained",
+  "native_interaction_and_success": "unknown; requires actual new native validation",
+  "original_hosted_failure": "unchanged; this calculation does not turn it into a passing run"
+}

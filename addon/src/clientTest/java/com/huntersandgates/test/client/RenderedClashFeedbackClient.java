@@ -152,6 +152,7 @@ final class RenderedClashFeedbackClient {
         }
         serverAction(label + " prepare original native opponent", p -> probe.prepareRound(p, label, lethal));
         waitFor(label + " actual opponent and attack position synchronize", () -> clientHunter() != null && at(.5, 6.5));
+        serverAwait(label + " original server acknowledges attack position and readiness", probe::readyForAggression);
         action(label + " ordinary connected player attack establishes native hostility", () -> {
             check(mc.gameMode != null && clientHunter() != null, "Actual attack input requires the synchronized original body");
             mc.gameMode.attack(mc.player, clientHunter()); mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);

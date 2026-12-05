@@ -61,4 +61,42 @@ class NativePassengerObservationTest {
                 NativePassengerObservation.assess(3,51,1,5,62));
     }
 
+    @Test void recordedReturnTrainPairCannotCountAsCoherentProgress(){
+        // 0b6d3561 at tick 34236: the server position moved only 0.249905m
+        // since tick 34200 while the native head was 61.940922m away. The
+        // retained native bogies/rider reconstruct about 50m of pose error.
+        // This is a deferral-only replay; no subsequent recovery was retained.
+        double headDistance=Math.sqrt(3836.677772412934);
+        assertTrue(headDistance>55);
+        assertEquals(NativePassengerObservation.Decision.DEFER_DELAYED_POSITION,
+                NativePassengerObservation.assess(50,0.2499052633356404,36,headDistance,55));
+    }
+
+    @Test void railCoherenceCannotBypassTheOriginalHeadOrJumpLimits(){
+        assertEquals(NativePassengerObservation.Decision.ACCEPT,
+                NativePassengerObservation.assess(8,20,1,55,55));
+        assertEquals(NativePassengerObservation.Decision.OUTSIDE_NATIVE_BODY,
+                NativePassengerObservation.assess(0,1,1,Math.nextUp(55d),55));
+        // A same-tick read cannot defer a coherent out-of-body failure.
+        assertEquals(NativePassengerObservation.Decision.OUTSIDE_NATIVE_BODY,
+                NativePassengerObservation.assess(0,0,0,Math.nextUp(55d),55));
+        assertEquals(NativePassengerObservation.Decision.UNEXPLAINED_JUMP,
+                NativePassengerObservation.assess(0,Math.nextUp(20d),1,5,55));
+        assertEquals(NativePassengerObservation.Decision.INVALID,
+                NativePassengerObservation.assess(Double.NaN,1,1,5,55));
+    }
+
+    @Test void persistentRailLagAndSameTickReadsEarnNoProgress(){
+        int accepted=0;
+        for(int tick=1;tick<=4800;tick++)
+            if(NativePassengerObservation.assess(50,1,tick,62,55)==NativePassengerObservation.Decision.ACCEPT)accepted++;
+        assertEquals(0,accepted);
+        assertEquals(NativePassengerObservation.Decision.DEFER_SAME_NATIVE_TICK,
+                NativePassengerObservation.assess(0,0,0,12,55));
+        // Synthetic control only: a later coherent packet is assessed against
+        // the retained original time, with no accepted sample at the delay.
+        assertEquals(NativePassengerObservation.Decision.ACCEPT,
+                NativePassengerObservation.assess(0,50,37,12,55));
+    }
+
 }

@@ -1,0 +1,411 @@
+{
+  "schema": 1,
+  "kind": "JV1_exact_failure_log_span",
+  "original": {
+    "size_bytes": 2735444,
+    "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+    "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+  },
+  "tag": "HG_RAIL_CURRENT_VISIT_FAILURE ",
+  "start_utf16": 2679156,
+  "end_utf16": 2691890,
+  "start_utf8": 2679278,
+  "end_utf8": 2692012,
+  "line_start": 6999,
+  "line_end": 7074,
+  "raw": "2026-12-06T04:59:05.1973725Z [04:59:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_RAIL_CURRENT_VISIT_FAILURE {\n2026-12-06T04:59:05.1974068Z   \"schema\": 1,\n2026-12-06T04:59:05.1974232Z   \"kind\": \"original_height_guard_current_visit_v1\",\n2026-12-06T04:59:05.1974427Z   \"status\": \"captured\",\n2026-12-06T04:59:05.1974566Z   \"sequence\": \"2014\",\n2026-12-06T04:59:05.1975013Z   \"encoding\": \"Concatenate compact_json_fragments in order, then JSON.parse exactly once. ASCII JSON escapes preserve UTF-16 units and explicit nulls. Fragment boundaries carry no value meaning.\",\n2026-12-06T04:59:05.1975451Z   \"fragment_limit_utf16\": 128,\n2026-12-06T04:59:05.1975607Z   \"compact_json_fragments\": [\n2026-12-06T04:59:05.1975944Z     \"{\\\"schema\\\":1,\\\"kind\\\":\\\"original_height_guard_current_visit_v1\\\",\\\"sequence\\\":\\\"2014\\\",\\\"trigger_client\\\":{\\\"validated_platform\\\":[290.5,85.0\",\n2026-12-06T04:59:05.1976441Z     \",-190.5],\\\"position\\\":[288.3701568617578,84.0,-190.5],\\\"crouch_key\\\":true,\\\"shift_down\\\":false,\\\"client_tick\\\":38316,\\\"jump_key\\\":false,\\\"v\",\n2026-12-06T04:59:05.1976910Z     \"elocity\\\":[-0.07144280710405634,-0.0784000015258789,6.552841365123628E-18],\\\"forward_key\\\":false,\\\"on_ground\\\":true,\\\"crouching\\\":false\",\n2026-12-06T04:59:05.1977375Z     \"},\\\"facts\\\":{\\\"entry\\\":{\\\"owner\\\":[[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.12\",\n2026-12-06T04:59:05.1978221Z     \"5\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"71d60df9-b88f-4d91-968f-c4c70a22277e\\\",\\\"metro_transfer\\\",\\\"1\\\",false],\\\"approach\\\":[\\\"22705309222724\",\n2026-12-06T04:59:05.1978671Z     \"07259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"released\\\":\",\n2026-12-06T04:59:05.1979267Z     \"[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.3931\",\n2026-12-06T04:59:05.1979746Z     \"25\\\"],\\\"path\\\":[\\\"7\\\",\\\"3\\\",[\\\"288.5\\\",\\\"84.0\\\",\\\"-190.5\\\"],[\\\"287.5\\\",\\\"84.0\\\",\\\"-190.5\\\"],[\\\"285.5\\\",\\\"85.0\\\",\\\"-191.5\\\"],true,false],\\\"prepared\\\":null},\",\n2026-12-06T04:59:05.1980175Z     \"\\\"entry_context_matches\\\":true,\\\"entry_screen_present\\\":false,\\\"scan_before_original_close\\\":[[[\\\"2270530922272407259\\\",\\\"light_rail_3r_r\",\n2026-12-06T04:59:05.1980616Z     \"ht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"71d60df9-b88f-4d91-968f-c4c70a222\",\n2026-12-06T04:59:05.1981040Z     \"77e\\\",\\\"metro_transfer\\\",\\\"1\\\",false],null,null,true],\\\"original_counts\\\":[\\\"1\\\",\\\"1\\\",\\\"1\\\",\\\"0\\\",\\\"0\\\",\\\"0\\\"],\\\"pre_reconcile\\\":{\\\"owner\\\":[[\\\"2270530\",\n2026-12-06T04:59:05.1981474Z     \"922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"71d\",\n2026-12-06T04:59:05.1981925Z     \"60df9-b88f-4d91-968f-c4c70a22277e\\\",\\\"metro_transfer\\\",\\\"1\\\",false],\\\"approach\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\"\",\n2026-12-06T04:59:05.1982355Z     \",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"released\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_\",\n2026-12-06T04:59:05.1982746Z     \"rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"path\\\":[\\\"7\\\",\\\"3\\\",[\\\"288.5\\\",\\\"84.0\\\",\\\"\",\n2026-12-06T04:59:05.1983148Z     \"-190.5\\\"],[\\\"287.5\\\",\\\"84.0\\\",\\\"-190.5\\\"],[\\\"285.5\\\",\\\"85.0\\\",\\\"-191.5\\\"],true,false],\\\"prepared\\\":null},\\\"reconcile_owner_absent\\\":false,\\\"reconc\",\n2026-12-06T04:59:05.1983594Z     \"ile_context\\\":true,\\\"reconcile_scan_context\\\":true,\\\"reconcile_owner_changed\\\":false,\\\"reconcile_current_absent\\\":true,\\\"reconcile_no_op\",\n2026-12-06T04:59:05.1984204Z     \"en_same_door\\\":true,\\\"actual_owner_reset\\\":{\\\"sequence\\\":\\\"2014\\\",\\\"reason\\\":\\\"reconcile_current_visit_gate\\\",\\\"pre_path_clear\\\":{\\\"owner\\\":[[\\\"\",\n2026-12-06T04:59:05.1984931Z     \"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\",\n2026-12-06T04:59:05.1985702Z     \"\\\"],\\\"71d60df9-b88f-4d91-968f-c4c70a22277e\\\",\\\"metro_transfer\\\",\\\"1\\\",false],\\\"approach\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",\",\n2026-12-06T04:59:05.1986448Z     \"[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"released\\\":[\\\"2270530922272407259\\\",\\\"light_r\",\n2026-12-06T04:59:05.1987124Z     \"ail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"path\\\":[\\\"7\\\",\\\"3\\\",[\\\"288.5\\\",\\\"\",\n2026-12-06T04:59:05.1988016Z     \"84.0\\\",\\\"-190.5\\\"],[\\\"287.5\\\",\\\"84.0\\\",\\\"-190.5\\\"],[\\\"285.5\\\",\\\"85.0\\\",\\\"-191.5\\\"],true,false],\\\"prepared\\\":null},\\\"evaluated_reset_gates\\\":{\\\"entry\",\n2026-12-06T04:59:05.1989291Z     \"_context_matches\\\":true,\\\"entry_screen_present\\\":false,\\\"reconcile_owner_absent\\\":false,\\\"reconcile_context\\\":true,\\\"reconcile_scan_cont\",\n2026-12-06T04:59:05.1990374Z     \"ext\\\":true,\\\"reconcile_owner_changed\\\":false,\\\"reconcile_current_absent\\\":true,\\\"reconcile_no_open_same_door\\\":true,\\\"scan_before_origin\",\n2026-12-06T04:59:05.1991313Z     \"al_close\\\":[[[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.\",\n2026-12-06T04:59:05.1992434Z     \"0\\\"],\\\"25.393125\\\"],\\\"71d60df9-b88f-4d91-968f-c4c70a22277e\\\",\\\"metro_transfer\\\",\\\"1\\\",false],null,null,true]},\\\"capture_flags\\\":[\\\"0\\\",false,\",\n2026-12-06T04:59:05.1993388Z     \"false,false]},\\\"before_owner_restriction\\\":[\\\"0\\\",\\\"0\\\",\\\"0\\\",false,null],\\\"after_owner_restriction\\\":[\\\"0\\\",\\\"0\\\",\\\"0\\\",false,null],\\\"closed_gui\",\n2026-12-06T04:59:05.1994352Z     \"de_scan_context\\\":true,\\\"closed_guide_owner_absent\\\":true,\\\"closed_return\\\":\\\"no_candidate\\\",\\\"closed_handled\\\":false,\\\"height_branch_befo\",\n2026-12-06T04:59:05.1995366Z     \"re_original_clear\\\":{\\\"owner\\\":null,\\\"approach\\\":null,\\\"released\\\":null,\\\"path\\\":[\\\"0\\\",\\\"0\\\",null,null,null,true,false],\\\"prepared\\\":null}},\\\"f\",\n2026-12-06T04:59:05.1996280Z     \"leet\\\":[{\\\"kind\\\":\\\"fleet\\\",\\\"ordinal\\\":\\\"1\\\",\\\"origin_return\\\":\\\"2330867639820704204\\\",\\\"destination_return\\\":\\\"4367397388214288322\\\",\\\"this_rout\",\n2026-12-06T04:59:05.1997212Z     \"e_return\\\":\\\"-198766831421999288\\\",\\\"multiplier_return\\\":\\\"1.0\\\",\\\"moving_return\\\":false,\\\"permission_return\\\":false,\\\"origin\\\":true,\\\"destina\",\n2026-12-06T04:59:05.1998145Z     \"tion\\\":true,\\\"route\\\":true,\\\"open\\\":false,\\\"closed_scan_context\\\":true,\\\"closed_collecting\\\":true,\\\"closed_wrong_thread\\\":false,\\\"closed_ori\",\n2026-12-06T04:59:05.1999200Z     \"gin_return\\\":\\\"2330867639820704204\\\",\\\"closed_destination_return\\\":\\\"4367397388214288322\\\",\\\"closed_this_route_return\\\":\\\"-198766831421999\",\n2026-12-06T04:59:05.2000139Z     \"288\\\",\\\"closed_moving_return\\\":false,\\\"closed_multiplier_return\\\":\\\"1.0\\\",\\\"closed_return\\\":\\\"itinerary_motion_multiplier_gate\\\"}],\\\"resourc\",\n2026-12-06T04:59:05.2001083Z     \"es\\\":[],\\\"fleet_seen\\\":\\\"1\\\",\\\"fleet_omitted\\\":\\\"0\\\",\\\"resources_seen\\\":\\\"0\\\",\\\"resources_omitted\\\":\\\"0\\\",\\\"callbacks_seen_in_scope\\\":\\\"0\\\",\\\"callback\",\n2026-12-06T04:59:05.2002020Z     \"s_excluded_before_freeze\\\":\\\"0\\\",\\\"owner_filter_original_calls\\\":\\\"0\\\",\\\"owner_filter_true_returns\\\":\\\"0\\\",\\\"current_observer_errors\\\":\\\"0\\\",\\\"c\",\n2026-12-06T04:59:05.2002985Z     \"urrent_counter_saturated\\\":false,\\\"current_text_truncated\\\":false,\\\"first_guide\\\":{\\\"sequence\\\":\\\"1995\\\",\\\"preparation_only\\\":true,\\\"door\\\":[\",\n2026-12-06T04:59:05.2003873Z     \"\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.39312\",\n2026-12-06T04:59:05.2004846Z     \"5\\\"],\\\"return_site\\\":\\\"release_posture\\\",\\\"normal_return\\\":false,\\\"capture_flags\\\":[\\\"0\\\",false,false,false]},\\\"latest_guide\\\":{\\\"sequence\\\":\\\"2\",\n2026-12-06T04:59:05.2005868Z     \"013\\\",\\\"preparation_only\\\":true,\\\"door\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\",\n2026-12-06T04:59:05.2006786Z     \"\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"12.997897282413735\\\"],\\\"entry\\\":{\\\"owner\\\":[[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\"\",\n2026-12-06T04:59:05.2007631Z     \",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"71d60df9-b88f-4d91-968f-c4c70a22277e\\\",\\\"metro_transfer\\\"\",\n2026-12-06T04:59:05.2008461Z     \",\\\"1\\\",false],\\\"approach\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85\",\n2026-12-06T04:59:05.2009434Z     \".05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"released\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"\",\n2026-12-06T04:59:05.2010283Z     \"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"path\\\":[\\\"7\\\",\\\"3\\\",[\\\"288.5\\\",\\\"84.0\\\",\\\"-190.5\\\"],[\\\"287.5\\\",\\\"84.0\\\",\\\"-190.5\\\"],[\\\"285.5\\\",\\\"85.0\\\",\",\n2026-12-06T04:59:05.2011147Z     \"\\\"-191.5\\\"],true,false],\\\"prepared\\\":null},\\\"return_site\\\":\\\"ordinary_path_input\\\",\\\"normal_return\\\":false,\\\"exit\\\":{\\\"owner\\\":[[\\\"227053092227\",\n2026-12-06T04:59:05.2012027Z     \"2407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"71d60df9\",\n2026-12-06T04:59:05.2012949Z     \"-b88f-4d91-968f-c4c70a22277e\\\",\\\"metro_transfer\\\",\\\"1\\\",false],\\\"approach\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\",\n2026-12-06T04:59:05.2013879Z     \"\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"released\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\",\n2026-12-06T04:59:05.2014687Z     \"\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"path\\\":[\\\"7\\\",\\\"3\\\",[\\\"288.5\\\",\\\"84.0\\\",\\\"-190.\",\n2026-12-06T04:59:05.2015539Z     \"5\\\"],[\\\"287.5\\\",\\\"84.0\\\",\\\"-190.5\\\"],[\\\"285.5\\\",\\\"85.0\\\",\\\"-191.5\\\"],true,false],\\\"prepared\\\":null},\\\"capture_flags\\\":[\\\"0\\\",false,false,false]},\\\"l\",\n2026-12-06T04:59:05.2016431Z     \"atest_owner_reset\\\":{\\\"sequence\\\":\\\"2014\\\",\\\"reason\\\":\\\"reconcile_current_visit_gate\\\",\\\"pre_path_clear\\\":{\\\"owner\\\":[[\\\"2270530922272407259\\\",\",\n2026-12-06T04:59:05.2017304Z     \"\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"71d60df9-b88f-4d9\",\n2026-12-06T04:59:05.2018175Z     \"1-968f-c4c70a22277e\\\",\\\"metro_transfer\\\",\\\"1\\\",false],\\\"approach\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\",\n2026-12-06T04:59:05.2019150Z     \"\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"released\\\":[\\\"2270530922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.2\",\n2026-12-06T04:59:05.2019969Z     \"5\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"path\\\":[\\\"7\\\",\\\"3\\\",[\\\"288.5\\\",\\\"84.0\\\",\\\"-190.5\\\"],[\\\"287\",\n2026-12-06T04:59:05.2020778Z     \".5\\\",\\\"84.0\\\",\\\"-190.5\\\"],[\\\"285.5\\\",\\\"85.0\\\",\\\"-191.5\\\"],true,false],\\\"prepared\\\":null},\\\"evaluated_reset_gates\\\":{\\\"entry_context_matches\\\":tru\",\n2026-12-06T04:59:05.2021680Z     \"e,\\\"entry_screen_present\\\":false,\\\"reconcile_owner_absent\\\":false,\\\"reconcile_context\\\":true,\\\"reconcile_scan_context\\\":true,\\\"reconcile_\",\n2026-12-06T04:59:05.2022649Z     \"owner_changed\\\":false,\\\"reconcile_current_absent\\\":true,\\\"reconcile_no_open_same_door\\\":true,\\\"scan_before_original_close\\\":[[[\\\"2270530\",\n2026-12-06T04:59:05.2023573Z     \"922272407259\\\",\\\"light_rail_3r_rht\\\",\\\"0\\\",[\\\"1.25\\\",\\\"1.0\\\",\\\"-0.875\\\",\\\"1.5\\\",\\\"1.0\\\",\\\"0.875\\\"],[\\\"286.125\\\",\\\"85.05\\\",\\\"-193.0\\\"],\\\"25.393125\\\"],\\\"71d\",\n2026-12-06T04:59:05.2024527Z     \"60df9-b88f-4d91-968f-c4c70a22277e\\\",\\\"metro_transfer\\\",\\\"1\\\",false],null,null,true]},\\\"capture_flags\\\":[\\\"0\\\",false,false,false]},\\\"scope\\\"\",\n2026-12-06T04:59:05.2025536Z     \":\\\"Only original returned operands and held scalar state. Missing keys are unobserved; null is observed absence. Row ceilings are\",\n2026-12-06T04:59:05.2026524Z     \" first six. Prior guide/reset sequences are not current facts; their capture_flags are errors/saturated/text_truncated/invalid_u\",\n2026-12-06T04:59:05.2027461Z     \"tf16 at capture. Current counters exclude prior traces. Callbacks after freeze are outside scope. No new native query or entry p\",\n2026-12-06T04:59:05.2028118Z     \"ermission.\\\"}\"\n2026-12-06T04:59:05.2028451Z   ]\n2026-12-06T04:59:05.2028741Z }\n",
+  "line_projection": [
+    {
+      "start_utf16": 2679156,
+      "end_utf16": 2679294,
+      "removed_prefix_units": 137
+    },
+    {
+      "start_utf16": 2679295,
+      "end_utf16": 2679338,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2679339,
+      "end_utf16": 2679419,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2679420,
+      "end_utf16": 2679472,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2679473,
+      "end_utf16": 2679523,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2679524,
+      "end_utf16": 2679749,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2679750,
+      "end_utf16": 2679809,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2679810,
+      "end_utf16": 2679868,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2679869,
+      "end_utf16": 2680047,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2680048,
+      "end_utf16": 2680223,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2680224,
+      "end_utf16": 2680395,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2680396,
+      "end_utf16": 2680585,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2680586,
+      "end_utf16": 2680766,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2680767,
+      "end_utf16": 2680958,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2680959,
+      "end_utf16": 2681148,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2681149,
+      "end_utf16": 2681340,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2681341,
+      "end_utf16": 2681514,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2681515,
+      "end_utf16": 2681703,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2681704,
+      "end_utf16": 2681892,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2681893,
+      "end_utf16": 2682083,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2682084,
+      "end_utf16": 2682263,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2682264,
+      "end_utf16": 2682451,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2682452,
+      "end_utf16": 2682650,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2682651,
+      "end_utf16": 2682833,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2682834,
+      "end_utf16": 2683006,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2683007,
+      "end_utf16": 2683187,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2683188,
+      "end_utf16": 2683376,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2683377,
+      "end_utf16": 2683556,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2683557,
+      "end_utf16": 2683746,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2683747,
+      "end_utf16": 2683943,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2683944,
+      "end_utf16": 2684128,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2684129,
+      "end_utf16": 2684301,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2684302,
+      "end_utf16": 2684474,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2684475,
+      "end_utf16": 2684663,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2684664,
+      "end_utf16": 2684841,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2684842,
+      "end_utf16": 2685023,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2685024,
+      "end_utf16": 2685198,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2685199,
+      "end_utf16": 2685379,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2685380,
+      "end_utf16": 2685562,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2685563,
+      "end_utf16": 2685741,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2685742,
+      "end_utf16": 2685918,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2685919,
+      "end_utf16": 2686093,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2686094,
+      "end_utf16": 2686270,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2686271,
+      "end_utf16": 2686457,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2686458,
+      "end_utf16": 2686638,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2686639,
+      "end_utf16": 2686816,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2686817,
+      "end_utf16": 2687006,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2687007,
+      "end_utf16": 2687187,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2687188,
+      "end_utf16": 2687375,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2687376,
+      "end_utf16": 2687562,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2687563,
+      "end_utf16": 2687747,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2687748,
+      "end_utf16": 2687937,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2687938,
+      "end_utf16": 2688127,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2688128,
+      "end_utf16": 2688322,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2688323,
+      "end_utf16": 2688502,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2688503,
+      "end_utf16": 2688693,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2688694,
+      "end_utf16": 2688874,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2688875,
+      "end_utf16": 2689062,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2689063,
+      "end_utf16": 2689260,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2689261,
+      "end_utf16": 2689445,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2689446,
+      "end_utf16": 2689625,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2689626,
+      "end_utf16": 2689815,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2689816,
+      "end_utf16": 2689998,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2689999,
+      "end_utf16": 2690187,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2690188,
+      "end_utf16": 2690384,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2690385,
+      "end_utf16": 2690566,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2690567,
+      "end_utf16": 2690740,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2690741,
+      "end_utf16": 2690913,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2690914,
+      "end_utf16": 2691104,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2691105,
+      "end_utf16": 2691280,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2691281,
+      "end_utf16": 2691446,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2691447,
+      "end_utf16": 2691611,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2691612,
+      "end_utf16": 2691776,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2691777,
+      "end_utf16": 2691825,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2691826,
+      "end_utf16": 2691858,
+      "removed_prefix_units": 29
+    },
+    {
+      "start_utf16": 2691859,
+      "end_utf16": 2691889,
+      "removed_prefix_units": 29
+    }
+  ],
+  "outer_identity": {
+    "size_bytes": 10422,
+    "sha256": "5e074f7c700bf26078818757b800b9d9efff99341149e13df4f1087ae52991ed",
+    "git_blob": "a21327c814a991ec5046c1b812fea5ae885fcba2"
+  },
+  "joined_identity": {
+    "size_bytes": 8332,
+    "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+    "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+  },
+  "fragment_count": 66,
+  "derivation": "Only each exact timestamp/log prefix is removed; decoded string fragments are concatenated in order. Values are not rewritten."
+}

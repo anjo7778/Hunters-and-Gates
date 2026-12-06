@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "kind": "JV1_actual_nearby_original_log_literals",
+  "original": {
+    "size_bytes": 2735444,
+    "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+    "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+  },
+  "current_packet": {
+    "packet_literal": {
+      "size_bytes": 12734,
+      "sha256": "1b1588be1ed915bdedd3fbae08a940942d26a209d3db090496cd01db5fb9108f",
+      "git_blob": "da13d1f06e04c2a76da8cb2dead6b64c70057ebd"
+    },
+    "packet_outer": {
+      "size_bytes": 10421,
+      "sha256": "8fd9d891786ad556c0db82484641c3015ca9839f7a62fc11eb4313da5407ad29",
+      "git_blob": "9af32e3fff23b550615c310ce0b0998935e1ca40"
+    },
+    "packet_joined": {
+      "size_bytes": 8332,
+      "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+      "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+    },
+    "packet_binding": {
+      "size_bytes": 1040,
+      "sha256": "f01d292a454a88a85d3e7c4c654cc09035e79f1b8db5acaa0cb721e392591c1c",
+      "git_blob": "77dcb46c310f6beb8d6f3e5c41ccb3e63289d38e"
+    }
+  },
+  "spans": [
+    {
+      "kind": "supported_approach",
+      "first_line": 6719,
+      "last_line": 6793,
+      "utf16_start": 2663462,
+      "utf16_end": 2667060,
+      "utf8_start": 2663584,
+      "utf8_end": 2667182,
+      "literal_identity": {
+        "size_bytes": 3598,
+        "sha256": "2422f0aa33f16d396542d87d25539ab8e682934dc6144ab745ab681740abd1ac",
+        "git_blob": "7916acee4da774eb5dbc9e2201534444ee1833f7"
+      },
+      "raw": "2026-12-06T04:59:04.1965506Z [04:59:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_RAIL_SUPPORTED_APPROACH {\n2026-12-06T04:59:04.1966111Z   \"ticket\": \"71d60df9-b88f-4d91-968f-c4c70a22277e\",\n2026-12-06T04:59:04.1966431Z   \"origin_platform\": \"2330867639820704204\",\n2026-12-06T04:59:04.1966689Z   \"leg\": 1,\n2026-12-06T04:59:04.1966873Z   \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n2026-12-06T04:59:04.1967040Z   \"car\": 0,\n2026-12-06T04:59:04.1967161Z   \"client_posture\": {\n2026-12-06T04:59:04.1967301Z     \"shift_down\": true,\n2026-12-06T04:59:04.1967440Z     \"jump_key\": false,\n2026-12-06T04:59:04.1967575Z     \"position\": [\n2026-12-06T04:59:04.1967725Z       290.5,\n2026-12-06T04:59:04.1967843Z       85.0,\n2026-12-06T04:59:04.1968357Z       -190.5\n2026-12-06T04:59:04.1968473Z     ],\n2026-12-06T04:59:04.1968587Z     \"crouching\": true,\n2026-12-06T04:59:04.1968725Z     \"client_tick\": 38297,\n2026-12-06T04:59:04.1968861Z     \"on_ground\": true,\n2026-12-06T04:59:04.1968990Z     \"crouch_key\": true,\n2026-12-06T04:59:04.1969346Z     \"velocity\": [\n2026-12-06T04:59:04.1969513Z       0.0,\n2026-12-06T04:59:04.1969635Z       -0.0784000015258789,\n2026-12-06T04:59:04.1969768Z       0.0\n2026-12-06T04:59:04.1970001Z     ],\n2026-12-06T04:59:04.1970115Z     \"forward_key\": false\n2026-12-06T04:59:04.1970245Z   },\n2026-12-06T04:59:04.1970367Z   \"phase\": \"selected_door_observed\",\n2026-12-06T04:59:04.1970539Z   \"overlapping_loaded_support\": [\n2026-12-06T04:59:04.1970762Z     {\n2026-12-06T04:59:04.1970927Z       \"center\": [\n2026-12-06T04:59:04.1971109Z         290.5,\n2026-12-06T04:59:04.1971276Z         85.0,\n2026-12-06T04:59:04.1971454Z         -190.5\n2026-12-06T04:59:04.1971573Z       ],\n2026-12-06T04:59:04.1971750Z       \"actual_collision_box\": [\n2026-12-06T04:59:04.1971952Z         290.0,\n2026-12-06T04:59:04.1972116Z         84.0,\n2026-12-06T04:59:04.1972318Z         -191.0,\n2026-12-06T04:59:04.1972490Z         291.0,\n2026-12-06T04:59:04.1972702Z         85.0,\n2026-12-06T04:59:04.1972885Z         -190.0\n2026-12-06T04:59:04.1973059Z       ],\n2026-12-06T04:59:04.1973230Z       \"block\": [\n2026-12-06T04:59:04.1973404Z         290,\n2026-12-06T04:59:04.1973582Z         84,\n2026-12-06T04:59:04.1973751Z         -191\n2026-12-06T04:59:04.1973876Z       ]\n2026-12-06T04:59:04.1973986Z     }\n2026-12-06T04:59:04.1974096Z   ],\n2026-12-06T04:59:04.1974266Z   \"world_target\": [\n2026-12-06T04:59:04.1974422Z     286.125,\n2026-12-06T04:59:04.1974530Z     85.05,\n2026-12-06T04:59:04.1974640Z     -193.0\n2026-12-06T04:59:04.1974747Z   ],\n2026-12-06T04:59:04.1974861Z   \"actual_body_box\": [\n2026-12-06T04:59:04.1975004Z     290.19999998807907,\n2026-12-06T04:59:04.1975126Z     85.0,\n2026-12-06T04:59:04.1975240Z     -190.80000001192093,\n2026-12-06T04:59:04.1975376Z     290.80000001192093,\n2026-12-06T04:59:04.1975497Z     86.5,\n2026-12-06T04:59:04.1975610Z     -190.19999998807907\n2026-12-06T04:59:04.1975729Z   ],\n2026-12-06T04:59:04.1975899Z   \"journey\": \"metro_transfer\",\n2026-12-06T04:59:04.1976080Z   \"schema\": 1,\n2026-12-06T04:59:04.1976405Z   \"native_model\": \"light_rail_3r_rht\",\n2026-12-06T04:59:04.1976580Z   \"native_route\": \"-198766831421999288\",\n2026-12-06T04:59:04.1976744Z   \"native_vehicle\": \"2270530922272407259\",\n2026-12-06T04:59:04.1976986Z   \"native_door_box\": [\n2026-12-06T04:59:04.1977111Z     1.25,\n2026-12-06T04:59:04.1977215Z     1.0,\n2026-12-06T04:59:04.1977323Z     -0.875,\n2026-12-06T04:59:04.1977460Z     1.5,\n2026-12-06T04:59:04.1977626Z     1.0,\n2026-12-06T04:59:04.1977731Z     0.875\n2026-12-06T04:59:04.1977836Z   ]\n2026-12-06T04:59:04.1977947Z }\n"
+    },
+    {
+      "kind": "supported_approach",
+      "first_line": 6794,
+      "last_line": 6868,
+      "utf16_start": 2667060,
+      "utf16_end": 2670668,
+      "utf8_start": 2667182,
+      "utf8_end": 2670790,
+      "literal_identity": {
+        "size_bytes": 3608,
+        "sha256": "bc257cf78bfbf61a38c704a186933c12f276201c76d04bd9995b26bf62c926ac",
+        "git_blob": "34b296712547ec0fb1323b70d4b23c97fe86d5e2"
+      },
+      "raw": "2026-12-06T04:59:04.1978196Z [04:59:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_RAIL_SUPPORTED_APPROACH {\n2026-12-06T04:59:04.1978501Z   \"ticket\": \"71d60df9-b88f-4d91-968f-c4c70a22277e\",\n2026-12-06T04:59:04.1978695Z   \"origin_platform\": \"2330867639820704204\",\n2026-12-06T04:59:04.1978851Z   \"leg\": 1,\n2026-12-06T04:59:04.1978984Z   \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n2026-12-06T04:59:04.1979324Z   \"car\": 0,\n2026-12-06T04:59:04.1979443Z   \"client_posture\": {\n2026-12-06T04:59:04.1979580Z     \"shift_down\": true,\n2026-12-06T04:59:04.1979714Z     \"jump_key\": false,\n2026-12-06T04:59:04.1979851Z     \"position\": [\n2026-12-06T04:59:04.1979967Z       290.5,\n2026-12-06T04:59:04.1980085Z       85.0,\n2026-12-06T04:59:04.1980197Z       -190.5\n2026-12-06T04:59:04.1980381Z     ],\n2026-12-06T04:59:04.1980553Z     \"crouching\": true,\n2026-12-06T04:59:04.1980692Z     \"client_tick\": 38297,\n2026-12-06T04:59:04.1980915Z     \"on_ground\": true,\n2026-12-06T04:59:04.1981046Z     \"crouch_key\": true,\n2026-12-06T04:59:04.1981173Z     \"velocity\": [\n2026-12-06T04:59:04.1981293Z       0.0,\n2026-12-06T04:59:04.1981410Z       -0.0784000015258789,\n2026-12-06T04:59:04.1981537Z       0.0\n2026-12-06T04:59:04.1981752Z     ],\n2026-12-06T04:59:04.1981867Z     \"forward_key\": false\n2026-12-06T04:59:04.1982000Z   },\n2026-12-06T04:59:04.1982133Z   \"phase\": \"firm_support_before_path_release\",\n2026-12-06T04:59:04.1982311Z   \"overlapping_loaded_support\": [\n2026-12-06T04:59:04.1982543Z     {\n2026-12-06T04:59:04.1982662Z       \"center\": [\n2026-12-06T04:59:04.1982781Z         290.5,\n2026-12-06T04:59:04.1982891Z         85.0,\n2026-12-06T04:59:04.1983005Z         -190.5\n2026-12-06T04:59:04.1983119Z       ],\n2026-12-06T04:59:04.1983301Z       \"actual_collision_box\": [\n2026-12-06T04:59:04.1983440Z         290.0,\n2026-12-06T04:59:04.1983553Z         84.0,\n2026-12-06T04:59:04.1983666Z         -191.0,\n2026-12-06T04:59:04.1983782Z         291.0,\n2026-12-06T04:59:04.1983892Z         85.0,\n2026-12-06T04:59:04.1984055Z         -190.0\n2026-12-06T04:59:04.1984206Z       ],\n2026-12-06T04:59:04.1984313Z       \"block\": [\n2026-12-06T04:59:04.1984427Z         290,\n2026-12-06T04:59:04.1984536Z         84,\n2026-12-06T04:59:04.1984643Z         -191\n2026-12-06T04:59:04.1984753Z       ]\n2026-12-06T04:59:04.1984858Z     }\n2026-12-06T04:59:04.1984960Z   ],\n2026-12-06T04:59:04.1985070Z   \"world_target\": [\n2026-12-06T04:59:04.1985192Z     286.125,\n2026-12-06T04:59:04.1985305Z     85.05,\n2026-12-06T04:59:04.1985414Z     -193.0\n2026-12-06T04:59:04.1985524Z   ],\n2026-12-06T04:59:04.1985692Z   \"actual_body_box\": [\n2026-12-06T04:59:04.1985854Z     290.19999998807907,\n2026-12-06T04:59:04.1985974Z     85.0,\n2026-12-06T04:59:04.1986086Z     -190.80000001192093,\n2026-12-06T04:59:04.1986220Z     290.80000001192093,\n2026-12-06T04:59:04.1986341Z     86.5,\n2026-12-06T04:59:04.1986452Z     -190.19999998807907\n2026-12-06T04:59:04.1986570Z   ],\n2026-12-06T04:59:04.1986695Z   \"journey\": \"metro_transfer\",\n2026-12-06T04:59:04.1986837Z   \"schema\": 1,\n2026-12-06T04:59:04.1986966Z   \"native_model\": \"light_rail_3r_rht\",\n2026-12-06T04:59:04.1987125Z   \"native_route\": \"-198766831421999288\",\n2026-12-06T04:59:04.1987366Z   \"native_vehicle\": \"2270530922272407259\",\n2026-12-06T04:59:04.1987529Z   \"native_door_box\": [\n2026-12-06T04:59:04.1987650Z     1.25,\n2026-12-06T04:59:04.1987757Z     1.0,\n2026-12-06T04:59:04.1987863Z     -0.875,\n2026-12-06T04:59:04.1987973Z     1.5,\n2026-12-06T04:59:04.1988083Z     1.0,\n2026-12-06T04:59:04.1988185Z     0.875\n2026-12-06T04:59:04.1988369Z   ]\n2026-12-06T04:59:04.1988473Z }\n"
+    },
+    {
+      "kind": "supported_approach",
+      "first_line": 6869,
+      "last_line": 6943,
+      "utf16_start": 2670668,
+      "utf16_end": 2674288,
+      "utf8_start": 2670790,
+      "utf8_end": 2674410,
+      "literal_identity": {
+        "size_bytes": 3620,
+        "sha256": "2b3dd1d8fc4963a3fe599a0d612db68a0e542c3cc056ca8dcc254c4bf01b0ef4",
+        "git_blob": "b0c06e6b4c5bc8b3438199947ff6bb89b8885735"
+      },
+      "raw": "2026-12-06T04:59:04.2970214Z [04:59:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_RAIL_SUPPORTED_APPROACH {\n2026-12-06T04:59:04.2971310Z   \"ticket\": \"71d60df9-b88f-4d91-968f-c4c70a22277e\",\n2026-12-06T04:59:04.2989543Z   \"origin_platform\": \"2330867639820704204\",\n2026-12-06T04:59:04.2999677Z   \"leg\": 1,\n2026-12-06T04:59:04.3017547Z   \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n2026-12-06T04:59:04.3017887Z   \"car\": 0,\n2026-12-06T04:59:04.3018088Z   \"client_posture\": {\n2026-12-06T04:59:04.3018319Z     \"shift_down\": false,\n2026-12-06T04:59:04.3018553Z     \"jump_key\": false,\n2026-12-06T04:59:04.3018773Z     \"position\": [\n2026-12-06T04:59:04.3018966Z       290.5,\n2026-12-06T04:59:04.3019462Z       85.0,\n2026-12-06T04:59:04.3019699Z       -190.5\n2026-12-06T04:59:04.3019933Z     ],\n2026-12-06T04:59:04.3020174Z     \"crouching\": false,\n2026-12-06T04:59:04.3020469Z     \"client_tick\": 38299,\n2026-12-06T04:59:04.3020752Z     \"on_ground\": true,\n2026-12-06T04:59:04.3021033Z     \"crouch_key\": false,\n2026-12-06T04:59:04.3021315Z     \"velocity\": [\n2026-12-06T04:59:04.3021567Z       0.0,\n2026-12-06T04:59:04.3021806Z       -0.0784000015258789,\n2026-12-06T04:59:04.3022093Z       0.0\n2026-12-06T04:59:04.3022320Z     ],\n2026-12-06T04:59:04.3022552Z     \"forward_key\": true\n2026-12-06T04:59:04.3022817Z   },\n2026-12-06T04:59:04.3023083Z   \"phase\": \"ordinary_path_input_requested\",\n2026-12-06T04:59:04.3023456Z   \"overlapping_loaded_support\": [\n2026-12-06T04:59:04.3023763Z     {\n2026-12-06T04:59:04.3023978Z       \"center\": [\n2026-12-06T04:59:04.3024172Z         290.5,\n2026-12-06T04:59:04.3024377Z         85.0,\n2026-12-06T04:59:04.3024566Z         -190.5\n2026-12-06T04:59:04.3024748Z       ],\n2026-12-06T04:59:04.3025306Z       \"actual_collision_box\": [\n2026-12-06T04:59:04.3025540Z         290.0,\n2026-12-06T04:59:04.3025728Z         84.0,\n2026-12-06T04:59:04.3025911Z         -191.0,\n2026-12-06T04:59:04.3026102Z         291.0,\n2026-12-06T04:59:04.3026279Z         85.0,\n2026-12-06T04:59:04.3026473Z         -190.0\n2026-12-06T04:59:04.3026654Z       ],\n2026-12-06T04:59:04.3026832Z       \"block\": [\n2026-12-06T04:59:04.3027015Z         290,\n2026-12-06T04:59:04.3027198Z         84,\n2026-12-06T04:59:04.3027464Z         -191\n2026-12-06T04:59:04.3027642Z       ]\n2026-12-06T04:59:04.3027810Z     }\n2026-12-06T04:59:04.3027964Z   ],\n2026-12-06T04:59:04.3028144Z   \"world_target\": [\n2026-12-06T04:59:04.3028333Z     286.125,\n2026-12-06T04:59:04.3028538Z     85.05,\n2026-12-06T04:59:04.3028711Z     -193.0\n2026-12-06T04:59:04.3028890Z   ],\n2026-12-06T04:59:04.3029193Z   \"actual_body_box\": [\n2026-12-06T04:59:04.3029405Z     290.19999998807907,\n2026-12-06T04:59:04.3038950Z     85.0,\n2026-12-06T04:59:04.3039295Z     -190.80000001192093,\n2026-12-06T04:59:04.3039488Z     290.80000001192093,\n2026-12-06T04:59:04.3039671Z     86.79999995231628,\n2026-12-06T04:59:04.3039861Z     -190.19999998807907\n2026-12-06T04:59:04.3040042Z   ],\n2026-12-06T04:59:04.3040233Z   \"journey\": \"metro_transfer\",\n2026-12-06T04:59:04.3040465Z   \"schema\": 1,\n2026-12-06T04:59:04.3040653Z   \"native_model\": \"light_rail_3r_rht\",\n2026-12-06T04:59:04.3040892Z   \"native_route\": \"-198766831421999288\",\n2026-12-06T04:59:04.3041140Z   \"native_vehicle\": \"2270530922272407259\",\n2026-12-06T04:59:04.3041404Z   \"native_door_box\": [\n2026-12-06T04:59:04.3041599Z     1.25,\n2026-12-06T04:59:04.3041767Z     1.0,\n2026-12-06T04:59:04.3041922Z     -0.875,\n2026-12-06T04:59:04.3042088Z     1.5,\n2026-12-06T04:59:04.3042253Z     1.0,\n2026-12-06T04:59:04.3042386Z     0.875\n2026-12-06T04:59:04.3042492Z   ]\n2026-12-06T04:59:04.3042598Z }\n"
+    },
+    {
+      "kind": "supported_approach",
+      "first_line": 6944,
+      "last_line": 6997,
+      "utf16_start": 2674288,
+      "utf16_end": 2677075,
+      "utf8_start": 2674410,
+      "utf8_end": 2677197,
+      "literal_identity": {
+        "size_bytes": 2787,
+        "sha256": "857cc4ff33ce113db554bc6dbca8ab84d0ed883e56cb8dd2714152f7a5575e8b",
+        "git_blob": "fd922db5b18c699827dfb7b8c99d04da8613a67f"
+      },
+      "raw": "2026-12-06T04:59:04.9965669Z [04:59:04] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: HG_RAIL_SUPPORTED_APPROACH {\n2026-12-06T04:59:04.9966076Z   \"ticket\": \"71d60df9-b88f-4d91-968f-c4c70a22277e\",\n2026-12-06T04:59:04.9966289Z   \"origin_platform\": \"2330867639820704204\",\n2026-12-06T04:59:04.9966577Z   \"leg\": 1,\n2026-12-06T04:59:04.9966738Z   \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n2026-12-06T04:59:04.9967278Z   \"car\": 0,\n2026-12-06T04:59:04.9967401Z   \"client_posture\": {\n2026-12-06T04:59:04.9967542Z     \"shift_down\": false,\n2026-12-06T04:59:04.9967685Z     \"jump_key\": false,\n2026-12-06T04:59:04.9967893Z     \"position\": [\n2026-12-06T04:59:04.9968032Z       288.45235014387345,\n2026-12-06T04:59:04.9968167Z       84.53584062504456,\n2026-12-06T04:59:04.9968308Z       -190.5\n2026-12-06T04:59:04.9968463Z     ],\n2026-12-06T04:59:04.9968657Z     \"crouching\": false,\n2026-12-06T04:59:04.9968800Z     \"client_tick\": 38312,\n2026-12-06T04:59:04.9968944Z     \"on_ground\": false,\n2026-12-06T04:59:04.9969263Z     \"crouch_key\": false,\n2026-12-06T04:59:04.9969400Z     \"velocity\": [\n2026-12-06T04:59:04.9969537Z       0.04763287451188464,\n2026-12-06T04:59:04.9969680Z       -0.30431682745754424,\n2026-12-06T04:59:04.9969821Z       0.0\n2026-12-06T04:59:04.9969935Z     ],\n2026-12-06T04:59:04.9970055Z     \"forward_key\": true\n2026-12-06T04:59:04.9970188Z   },\n2026-12-06T04:59:04.9970327Z   \"phase\": \"airborne_path_input_requested\",\n2026-12-06T04:59:04.9970512Z   \"overlapping_loaded_support\": [],\n2026-12-06T04:59:04.9970675Z   \"world_target\": [\n2026-12-06T04:59:04.9970809Z     286.125,\n2026-12-06T04:59:04.9970922Z     85.05,\n2026-12-06T04:59:04.9971042Z     -193.0\n2026-12-06T04:59:04.9971151Z   ],\n2026-12-06T04:59:04.9971262Z   \"actual_body_box\": [\n2026-12-06T04:59:04.9971399Z     288.1523501319525,\n2026-12-06T04:59:04.9971522Z     84.53584062504456,\n2026-12-06T04:59:04.9971685Z     -190.80000001192093,\n2026-12-06T04:59:04.9971816Z     288.7523501557944,\n2026-12-06T04:59:04.9971942Z     86.33584057736084,\n2026-12-06T04:59:04.9972067Z     -190.19999998807907\n2026-12-06T04:59:04.9972194Z   ],\n2026-12-06T04:59:04.9972318Z   \"journey\": \"metro_transfer\",\n2026-12-06T04:59:04.9972574Z   \"schema\": 1,\n2026-12-06T04:59:04.9972741Z   \"native_model\": \"light_rail_3r_rht\",\n2026-12-06T04:59:04.9972909Z   \"native_route\": \"-198766831421999288\",\n2026-12-06T04:59:04.9973074Z   \"native_vehicle\": \"2270530922272407259\",\n2026-12-06T04:59:04.9973227Z   \"native_door_box\": [\n2026-12-06T04:59:04.9973386Z     1.25,\n2026-12-06T04:59:04.9973497Z     1.0,\n2026-12-06T04:59:04.9973614Z     -0.875,\n2026-12-06T04:59:04.9973730Z     1.5,\n2026-12-06T04:59:04.9973840Z     1.0,\n2026-12-06T04:59:04.9974025Z     0.875\n2026-12-06T04:59:04.9974135Z   ]\n2026-12-06T04:59:04.9974251Z }\n"
+    },
+    {
+      "kind": "last_periodic_decision",
+      "first_line": 6717,
+      "last_line": 6717,
+      "utf16_start": 2660814,
+      "utf16_end": 2662627,
+      "utf8_start": 2660936,
+      "utf8_end": 2662749,
+      "literal_identity": {
+        "size_bytes": 1813,
+        "sha256": "48f69ab77496c2de4cceb3ed70804da768688c5986c2ec5f65c23550832d730f",
+        "git_blob": "16ba6a46e7e40ea27a47e26d3ce07c5683ab1b9d"
+      },
+      "raw": "2026-12-06T04:59:03.8969424Z [04:59:03] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native passenger boarding diagnostic {\"journey\":\"metro_transfer\",\"sample\":50,\"client_tick\":38291,\"player\":[290.5,85.0,-190.5],\"origin_platform\":\"2330867639820704204\",\"destination_platform\":\"4367397388214288322\",\"route\":\"-198766831421999288\",\"counts\":[1,1,1,0,0,0],\"counts_order\":[\"visible_vehicles\",\"at_origin\",\"matching_itinerary\",\"open_stopped_fleet\",\"native_door_boxes\",\"platform_valid_boxes\"],\"fleet\":[{\"vehicle\":\"2270530922272407259\",\"route\":\"-198766831421999288\",\"native_doors_open\":false,\"next_route\":\"-198766831421999288\",\"head\":[287.5,84.0,-204.34904351479145],\"moving\":true,\"origin\":\"2330867639820704204\",\"destination\":\"4367397388214288322\",\"door_multiplier\":-1}],\"doors\":[],\"selected\":\"none\",\"on_ground\":true,\"horizontal_collision\":false,\"below_player\":\"Block{mtr:platform}[door_type\\u003dnone,facing\\u003dnorth,side\\u003d0]\",\"actual_waiting_input\":{\"shift_down\":true,\"jump_key\":false,\"position\":[290.5,85.0,-190.5],\"crouching\":true,\"client_tick\":38291,\"on_ground\":true,\"crouch_key\":true,\"velocity\":[0.0,-0.0784000015258789,0.0],\"forward_key\":false},\"last_server_tick\":38251,\"last_native_millis\":1796532944103,\"last_native_fleet\":[{\"vehicle\":\"-8808916892212893786\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5301388946232579009\",\"current_route\":\"0\",\"siding\":\"3511182012949760392\",\"current_platform\":\"-5301388946232579009\",\"door_multiplier\":-1},{\"vehicle\":\"2270530922272407259\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[287.5,84.0,-194.29362173504796],\"next_platform\":\"4367397388214288322\",\"current_route\":\"-198766831421999288\",\"siding\":\"4759321585326973304\",\"current_platform\":\"2330867639820704204\",\"door_multiplier\":-1}]}\n"
+    },
+    {
+      "kind": "later_boarding_diagnostic",
+      "first_line": 6998,
+      "last_line": 6998,
+      "utf16_start": 2677075,
+      "utf16_end": 2679156,
+      "utf8_start": 2677197,
+      "utf8_end": 2679278,
+      "literal_identity": {
+        "size_bytes": 2081,
+        "sha256": "3efb9807936d77e388d8d294550804dfbb406a0259ef8a97dd3fda8938546aa9",
+        "git_blob": "785fb2ba8b5666f67e29ceb83c144ed1820db909"
+      },
+      "raw": "2026-12-06T04:59:05.0986634Z [04:59:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"fleet\":[{\"vehicle\":\"-8808916892212893786\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5301388946232579009\",\"current_route\":\"0\",\"siding\":\"3511182012949760392\",\"current_platform\":\"-5301388946232579009\",\"door_multiplier\":-1},{\"vehicle\":\"2270530922272407259\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[287.5,84.0,-204.5],\"next_platform\":\"4367397388214288322\",\"current_route\":\"-198766831421999288\",\"siding\":\"4759321585326973304\",\"current_platform\":\"2330867639820704204\",\"door_multiplier\":-1}],\"server_tick\":38313,\"client_tick\":38314,\"native_client\":{\"component_vehicle_visibility\":[{\"vehicle\":\"-8808916892212893786\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false,\"pending_native_update\":false},{\"vehicle\":\"2270530922272407259\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true,\"pending_native_update\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191],\"registered\":true,\"update_radius\":80.0},\"client_vehicle_ids\":[\"2270530922272407259\"],\"client_player\":[288.56116493590287,84.0,-190.5],\"client_visible_vehicles\":1,\"sample\":12,\"client_posture\":{\"shift_down\":false,\"jump_key\":false,\"position\":[288.56116493590287,84.0,-190.5],\"crouching\":false,\"client_tick\":38314,\"on_ground\":true,\"crouch_key\":false,\"velocity\":[0.03783954608301799,-0.0784000015258789,2.1842801829110955E-18],\"forward_key\":true},\"server_player\":{\"on_ground\":false,\"crouching\":false,\"entity_invulnerable\":false,\"position\":[288.5195830183287,84.23152379758702,-190.5],\"shift_down\":false,\"flying\":false,\"server_tick\":38313,\"velocity\":[0.0,-0.37663049823865513,0.0],\"game_mode\":\"survival\",\"no_gravity\":false,\"no_physics\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\",\"pose\":\"STANDING\"},\"native_millis\":1796532947203,\"observation_reason\":\"periodic_wait_posture\"}\n"
+    },
+    {
+      "kind": "later_boarding_diagnostic",
+      "first_line": 7075,
+      "last_line": 7075,
+      "utf16_start": 2691890,
+      "utf16_end": 2694266,
+      "utf8_start": 2692012,
+      "utf8_end": 2694388,
+      "literal_identity": {
+        "size_bytes": 2376,
+        "sha256": "d23aec1fe704e1c008ab7b36917f604bbbdcfcb552732cc6330e605678145f80",
+        "git_blob": "70a0b632086558c507d7970626be349c281814d1"
+      },
+      "raw": "2026-12-06T04:59:05.2987604Z [04:59:05] [Render thread/INFO] [co.hu.te.cl.RenderedModernTransitJourneys/]: Native rail boarding diagnostic metro_transfer {\"sample\":13,\"client_posture\":{\"shift_down\":true,\"jump_key\":false,\"position\":[288.259706277444,84.0,-190.5],\"crouching\":true,\"client_tick\":38318,\"on_ground\":true,\"crouch_key\":true,\"velocity\":[-0.021298248830327705,-0.0784000015258789,0.0],\"forward_key\":false},\"client_visible_vehicles\":1,\"client_vehicle_ids\":[\"2270530922272407259\"],\"native_millis\":1796532947403,\"native_client\":{\"component_vehicle_visibility\":[{\"vehicle\":\"-8808916892212893786\",\"kept_this_native_frame\":false,\"in_server_existing_view\":false,\"pending_native_update\":false},{\"vehicle\":\"2270530922272407259\",\"kept_this_native_frame\":false,\"in_server_existing_view\":true,\"pending_native_update\":false}],\"scope\":\"Native server client-registration/view state; delivery is compared with the independent client vehicle sample.\",\"position\":[290,86,-191],\"registered\":true,\"update_radius\":80.0},\"server_tick\":38317,\"client_player\":[288.259706277444,84.0,-190.5],\"observation_reason\":\"platform_height_lost\",\"server_player\":{\"position\":[288.2987140546537,84.0,-190.5],\"flying\":false,\"no_gravity\":false,\"shift_down\":true,\"velocity\":[0.0,-0.0784000015258789,0.0],\"pose\":\"STANDING\",\"nearby_original_bodies\":[],\"game_mode\":\"survival\",\"server_tick\":38317,\"on_ground\":true,\"crouching\":false,\"no_physics\":false,\"entity_invulnerable\":false,\"uuid\":\"2c6c04d7-358b-3034-a651-77d6014b06da\"},\"trigger_client\":{\"validated_platform\":[290.5,85.0,-190.5],\"position\":[288.3701568617578,84.0,-190.5],\"crouch_key\":true,\"shift_down\":false,\"client_tick\":38316,\"jump_key\":false,\"velocity\":[-0.07144280710405634,-0.0784000015258789,6.552841365123628E-18],\"forward_key\":false,\"on_ground\":true,\"crouching\":false},\"fleet\":[{\"vehicle\":\"-8808916892212893786\",\"on_route\":false,\"next_route\":\"1752635760023450680\",\"head\":[-653.0,84.0,-191.5],\"next_platform\":\"-5301388946232579009\",\"current_route\":\"0\",\"siding\":\"3511182012949760392\",\"current_platform\":\"-5301388946232579009\",\"door_multiplier\":-1},{\"vehicle\":\"2270530922272407259\",\"on_route\":true,\"next_route\":\"-198766831421999288\",\"head\":[287.5,84.0,-204.5],\"next_platform\":\"4367397388214288322\",\"current_route\":\"-198766831421999288\",\"siding\":\"4759321585326973304\",\"current_platform\":\"2330867639820704204\",\"door_multiplier\":1}],\"client_tick\":38318}\n"
+    },
+    {
+      "kind": "milestone_or_failure",
+      "first_line": 3817,
+      "last_line": 3817,
+      "utf16_start": 783285,
+      "utf16_end": 783480,
+      "utf8_start": 783393,
+      "utf8_end": 783588,
+      "literal_identity": {
+        "size_bytes": 195,
+        "sha256": "d7c4cb78952eb75cc31f84de23f4205c92ea8e3ddf81a69be2d0211a85834da0",
+        "git_blob": "69874fd6b8155cccc3f5c73885377d10b7feb0c3"
+      },
+      "raw": "2026-12-06T04:37:55.8970681Z [04:37:55] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for international_train leg 1\n"
+    },
+    {
+      "kind": "milestone_or_failure",
+      "first_line": 4942,
+      "last_line": 4945,
+      "utf16_start": 1414149,
+      "utf16_end": 1414850,
+      "utf8_start": 1414261,
+      "utf8_end": 1414962,
+      "literal_identity": {
+        "size_bytes": 701,
+        "sha256": "dce8b2be2b77a7ab903b0094cd124560b3d5430f6d59210d34b2f72a42985e92",
+        "git_blob": "959702853a49db3df8bb403d9103790bcbbf241c"
+      },
+      "raw": "2026-12-06T04:44:52.6990277Z [04:44:52] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: international_train_leg1_arrival screenshot captured\n2026-12-06T04:44:53.6030484Z [04:44:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern framebuffer international_train_leg1_arrival: 1280x720, sampled colors=664\n2026-12-06T04:44:53.6059986Z [04:44:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed international_train itinerary\n2026-12-06T04:44:53.6984302Z [04:44:53] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore normal camera after international_train\n"
+    },
+    {
+      "kind": "milestone_or_failure",
+      "first_line": 4990,
+      "last_line": 4990,
+      "utf16_start": 1423924,
+      "utf16_end": 1424112,
+      "utf8_start": 1424036,
+      "utf8_end": 1424224,
+      "literal_identity": {
+        "size_bytes": 188,
+        "sha256": "4ce38f935e6ad04a67ffb6f321c945a297e8e51e20a7c5e6660fae811653748c",
+        "git_blob": "ca35dc445250519bf43cc51ff9132ad374b1a7fd"
+      },
+      "raw": "2026-12-06T04:44:56.9990780Z [04:44:56] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for return_train leg 1\n"
+    },
+    {
+      "kind": "milestone_or_failure",
+      "first_line": 6550,
+      "last_line": 6554,
+      "utf16_start": 2497688,
+      "utf16_end": 2498531,
+      "utf8_start": 2497810,
+      "utf8_end": 2498653,
+      "literal_identity": {
+        "size_bytes": 843,
+        "sha256": "47d56dc8e31c357f23d83edc943366b7c45a91e903a9bfbc59efa5a51dd3ba10",
+        "git_blob": "76a6dcc6431df10b93c7d6e52e024c4f369afbea"
+      },
+      "raw": "2026-12-06T04:57:18.4969350Z [04:57:18] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: return_train_leg1_arrival screenshot captured\n2026-12-06T04:57:19.4980527Z [04:57:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern framebuffer return_train_leg1_arrival: 1280x720, sampled colors=756\n2026-12-06T04:57:19.5010022Z [04:57:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: verify completed return_train itinerary\n2026-12-06T04:57:19.5965790Z [04:57:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: restore normal camera after return_train\n2026-12-06T04:57:19.5979984Z [04:57:19] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: select normally generated metro_transfer stops\n"
+    },
+    {
+      "kind": "milestone_or_failure",
+      "first_line": 6600,
+      "last_line": 6603,
+      "utf16_start": 2509398,
+      "utf16_end": 2510104,
+      "utf8_start": 2509520,
+      "utf8_end": 2510226,
+      "literal_identity": {
+        "size_bytes": 706,
+        "sha256": "f25c40e7f32416dc83b7c601b0d02fbe1b74c4fa65dc277231f9c6356e209fa3",
+        "git_blob": "76f6457f4aad48bfa16a74afb3f43f4ecf066ae8"
+      },
+      "raw": "2026-12-06T04:57:24.3977518Z [04:57:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: approach the generated metro_transfer origin platform\n2026-12-06T04:57:24.3979397Z [04:57:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: metro_transfer actual platform synchronized\n2026-12-06T04:57:24.4966421Z [04:57:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: wait for the paid metro_transfer leg 1 departure\n2026-12-06T04:57:24.4967283Z [04:57:24] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: Modern verification: walk through the actual native open doors for metro_transfer leg 1\n"
+    },
+    {
+      "kind": "milestone_or_failure",
+      "first_line": 7076,
+      "last_line": 7082,
+      "utf16_start": 2694266,
+      "utf16_end": 2695813,
+      "utf8_start": 2694388,
+      "utf8_end": 2695935,
+      "literal_identity": {
+        "size_bytes": 1547,
+        "sha256": "6196e7f960c5695f493d6ff9073f38bc4ea43d0ccd058f07bf3bff82c883e577",
+        "git_blob": "d30099415335b541808809f63ba9cbcdff138fc0"
+      },
+      "raw": "2026-12-06T04:59:05.2997381Z [04:59:05] [Render thread/ERROR] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_FAILED at walk through the actual native open doors for metro_transfer leg 1\n2026-12-06T04:59:05.3039902Z java.lang.IllegalStateException: Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded\n2026-12-06T04:59:05.3050000Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.require(RenderedModernTransitJourneys.java:2508) ~[%23180!/:?] {re:classloading}\n2026-12-06T04:59:05.3055466Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.observeRailBoarding(RenderedModernTransitJourneys.java:2033) ~[%23180!/:?] {re:classloading}\n2026-12-06T04:59:05.3056960Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.walkIntoVehicle(RenderedModernTransitJourneys.java:837) ~[%23180!/:?] {re:classloading}\n2026-12-06T04:59:05.3058764Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernTransitJourneys.lambda$appendLeg$31(RenderedModernTransitJourneys.java:654) ~[%23180!/:?] {re:classloading}\n2026-12-06T04:59:05.3060252Z \tat TRANSFORMER/huntersgates_client_test@0.6.0-alpha.2/com.huntersandgates.test.client.RenderedModernWorldSmoke.tick(RenderedModernWorldSmoke.java:557) ~[%23180!/:?] {re:classloading}\n"
+    },
+    {
+      "kind": "milestone_or_failure",
+      "first_line": 7256,
+      "last_line": 7273,
+      "utf16_start": 2727283,
+      "utf16_end": 2729474,
+      "utf8_start": 2727405,
+      "utf8_end": 2729596,
+      "literal_identity": {
+        "size_bytes": 2191,
+        "sha256": "24186ddc730e65be42b3e6c0d585b01bc807339aa499eace626f7c33d3cd2aed",
+        "git_blob": "491451aff635a8d9cc6a9ee4cf711873cb0eddd6"
+      },
+      "raw": "2026-12-06T04:59:08.2439152Z Traceback (most recent call last):\n2026-12-06T04:59:08.2439815Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py\", line 546, in <module>\n2026-12-06T04:59:08.2440229Z     main()\n2026-12-06T04:59:08.2443425Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py\", line 542, in main\n2026-12-06T04:59:08.2444407Z     print(json.dumps(verify(args.evidence, args.expected_source, args.expected_seed, args.expected_country_size), indent=2))\n2026-12-06T04:59:08.2444998Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-06T04:59:08.2445824Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_journeys.py\", line 522, in verify\n2026-12-06T04:59:08.2446515Z     facts = foundation.verify(evidence, expected_source, expected_seed, expected_country_size)\n2026-12-06T04:59:08.2447008Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-06T04:59:08.2447569Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_smoke.py\", line 210, in verify\n2026-12-06T04:59:08.2448373Z     facts = validate(mapping(result, \"Modern-world report\"), expected_source or os.environ.get(\"GITHUB_SHA\"), expected_seed, expected_country_size)\n2026-12-06T04:59:08.2449159Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n2026-12-06T04:59:08.2449744Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_modern_smoke.py\", line 71, in validate\n2026-12-06T04:59:08.2450308Z     require(result.get(\"schema\") == 1 and type(result.get(\"schema\")) is int\n2026-12-06T04:59:08.2450864Z   File \"/home/runner/work/Hunters-and-Gates/Hunters-and-Gates/tools/verify_city_smoke.py\", line 89, in require\n2026-12-06T04:59:08.2451330Z     raise ValueError(message)\n2026-12-06T04:59:08.2451640Z ValueError: The modern-world run did not finish successfully.\n2026-12-06T04:59:08.2601861Z ##[error]Process completed with exit code 1.\n"
+    }
+  ],
+  "scope": "Exact unmodified source-log substrings. Derived decoded values are kept separately; independent original counters/timestamps are not merged."
+}

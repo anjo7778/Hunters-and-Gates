@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "status": "ACTUAL_CURRENT_VISIT_CLASSIFICATION_GAP_IDENTIFIED",
+  "reviewer": "/root/phase6_ci_audit",
+  "original": {
+    "size_bytes": 2735444,
+    "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+    "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+  },
+  "custody": {
+    "size_bytes": 1435,
+    "sha256": "a4c2c60cbc441271557e694d5e074887b8fbe21afeea9a65c4df6df1b202c1ed",
+    "git_blob": "cc198703dd5554143377b7e7e05499f194a4eb4e"
+  },
+  "terminal": {
+    "size_bytes": 20159,
+    "sha256": "c855e2f82124db64879bf9f796a63b30f8ae52039f27fba1e77743ec26227faa",
+    "git_blob": "72591af4b801858720b6806674109a50783302fb"
+  },
+  "source_binding": {
+    "size_bytes": 2260,
+    "sha256": "55310c99b4e6b2c2738880b69abc397113cbe178c64c9d2d22a8cb9fe1ba5457",
+    "git_blob": "288805f9518094905d9118ad2f29b7118353a3c6"
+  },
+  "source": {
+    "size_bytes": 203023,
+    "sha256": "919467cf7d97b36cec953456297432222c065b6a74449d565c1aa08396faa0bc",
+    "git_blob": "2824b62d6e7771bae2fde96ce0e8d3b32f73e105"
+  },
+  "raw_packet_span": {
+    "size_bytes": 24263,
+    "sha256": "241c06b7e1e1ce8491c9b59c19ab22b9e1c0867c67e17500d611f481ff1b59fa",
+    "git_blob": "5787c6fada61fc7d476808c963f1cb14b8207ad8"
+  },
+  "exact_outer": {
+    "size_bytes": 10422,
+    "sha256": "5e074f7c700bf26078818757b800b9d9efff99341149e13df4f1087ae52991ed",
+    "git_blob": "a21327c814a991ec5046c1b812fea5ae885fcba2"
+  },
+  "exact_joined_payload": {
+    "size_bytes": 8332,
+    "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+    "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+  },
+  "decode_receipt": {
+    "size_bytes": 1680,
+    "sha256": "8be98946ea1774fa7cb914e4f6d650b416b29dd7b6c468cc60aabbfa9a513018",
+    "git_blob": "f361dfb3ae1f1a953029354078073ab2689e0de4"
+  },
+  "literals": {
+    "size_bytes": 44217,
+    "sha256": "59992303ba5555776288f57428f0970bb89904f28b1b37f7d4465c2d0e929160",
+    "git_blob": "7971a9b9c528fd8bf75d52342e6c7264840b8e93"
+  },
+  "proof": {
+    "size_bytes": 3807,
+    "sha256": "35e54d38601f595bb87768f47b1c096285287a954162d13f8d2b7e9a712d1c6b",
+    "git_blob": "bc8ce1aad06e6f9edb8351b90de1454def4c1f0a"
+  },
+  "checker": {
+    "size_bytes": 10150,
+    "sha256": "1e6764047eed30e4261ca605129398b25d51f64bd12f465d7d91b8bd76b28184",
+    "git_blob": "1e77683015efbeca4932b070329effa89a0accfd"
+  },
+  "inputs": {
+    "size_bytes": 2555,
+    "sha256": "ba57e3f5d31ecba056558ef49e0280f97fcc5249dca9226ca27ebedfde4229f3",
+    "git_blob": "affe06c533e37d3a06e362340e32a9c7c7fc7884"
+  },
+  "outcome": {
+    "run_id": 47607612953,
+    "job_id": 145949715242,
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "native_step7": "success",
+    "strict_step8": "failure",
+    "fixture_failure": "platform_height_lost during metro_transfer leg1",
+    "qualifying": false
+  },
+  "capture": {
+    "marker_count": 1,
+    "log_lines": [
+      6999,
+      7074
+    ],
+    "status": "captured",
+    "sequence": "2014",
+    "fragments": 66,
+    "joined_bytes": 8332,
+    "fleet_rows": 1,
+    "resource_rows": 0,
+    "fleet_omitted": "0",
+    "resource_omitted": "0",
+    "observer_errors": "0",
+    "counter_saturated": false,
+    "text_truncated": false,
+    "carried_capture_flags": [
+      "0",
+      false,
+      false,
+      false
+    ],
+    "joined_payload_parses": 1
+  },
+  "current_boundary": [
+    {
+      "source_lines": [
+        878,
+        885
+      ],
+      "packet": "fleet[0]",
+      "finding": "The original main reads return matching origin/destination/route, multiplier1.0, moving=false and checkCanOpenDoors=false. Thus eligible-open is false specifically at the reached permission operand. This is not a moving or nonpositive-multiplier rejection."
+    },
+    {
+      "source_lines": [
+        1504,
+        1508
+      ],
+      "packet": "fleet[0].closed_*",
+      "finding": "The separate closed scan passes scan/context/thread and itinerary tests, then returns moving=false and multiplier1.0. Its <=0 requirement rejects before cars/resource/door geometry. Both current and nearest remain null; resources_seen=0 is not evidence that current geometry was checked and failed."
+    },
+    {
+      "source_lines": [
+        1545,
+        1549
+      ],
+      "packet": "facts.reconcile_* and facts.actual_owner_reset",
+      "finding": "Owner and scan contexts match; scan.owner is unchanged. The evaluated final conjunction is current_absent=true and no_open_same_door=true. Reset reason reconcile_current_visit_gate is captured in the current sequence2014, with the pre-clear owner/path retained."
+    },
+    {
+      "source_lines": [
+        948,
+        956
+      ],
+      "packet": "facts.before_owner_restriction and after_owner_restriction",
+      "finding": "Both selections are [0,0,0,false,null]. The open list is empty and no same-owner filter ran; selection was not lost through an observed failing owner filter."
+    },
+    {
+      "source_lines": [
+        1554,
+        1558
+      ],
+      "packet": "facts.closed_return",
+      "finding": "After reset, scan context still matches but owner is absent and nearest is null. The handler returns no_candidate/false. Owner-context, same-door and inner-guide checks after that return are not invoked in this callback."
+    },
+    {
+      "source_lines": [
+        991,
+        1008
+      ],
+      "packet": "facts.height_branch_before_original_clear and trigger_client",
+      "finding": "The callback therefore reaches the unchanged waiting-height path. Owner/approach/released are null and path is cleared. Trigger client38316 is atY84 against validated originY85, satisfying Y<85-.65."
+    }
+  ],
+  "time_and_state_precision": [
+    "First guide sequence1995 is preparation_only=true, return_site=release_posture, normal_return=false. Latest guide2013 is preparation_only=true, ordinary_path_input, normal_return=false. These are prior callbacks; false is the method's normal returned Boolean, not an abrupt completion or automatically failed movement.",
+    "The latest prior guide exit and current2014 entry carry the same seven-node path at index3, from[288.5,84,-190.5] toward[287.5,84,-190.5], final goal[285.5,85,-191.5]. Trigger[288.3701568617578,84,-190.5] lies on that retained lower segment. This is a coordinate/state relationship, not a fresh support query or proof every physical predicate still passes.",
+    "Stored released door describes ordinary path/posture release at source1658. It is not native boarding permission. The path state says height-changing=true, entering=false; prepared is null and the stored owner's prepared flag is false.",
+    "Latest owner reset is sequence2014 and equals facts.actual_owner_reset. It is current, unlike guide sequences1995/2013. None of these sequence values is a client tick or duration.",
+    "The forced trigger client tick38316 is carried into the later independent posture sample. That later sample has server_tick38317 and client_tick38318; its native/client/body observations cannot replace the current callback operands."
+  ],
+  "identity_and_absence_limits": [
+    "The current fleet row has no original_vehicle_id. It cannot be equated to stored owner2270530922272407259 merely because one fleet row was seen. No current car/model/box/target was evaluated in the rejected resource branch.",
+    "The absent next_route_return and closed_next_route_return are consistent with, and source-qualified by, the successful first route comparisons. Other absent operands remain unobserved unless their exact source branch proves they were unreached; absence is never converted to false.",
+    "The reason checkCanOpenDoors returned false is not recorded by this packet. No native-door bug, permission override, admission failure cause or fixed dwell is inferred.",
+    "This episode advanced beyond the earlier international failure location, but this receipt does not claim all prior or remaining Journey acceptance gates passed, nor repair the earlier canonical run retroactively."
+  ],
+  "supported_correction_domain": [
+    "The source partitions eligible-open by positive multiplier AND stationary AND native permission, while the preparation scan accepts only nonpositive multiplier. The observed positive/stationary/permission-denied state falls between those paths and provides no geometry for an existing owner before reconciliation resets it.",
+    "A narrow continuation correction may revalidate current geometry for an already-owned matching-itinerary stationary doorway after the original lazy permission operand actually returns false. It must prove exact owner/player/level/ticket/leg and same vehicle/car/model/box/target at that callback; the absent current ID/geometry cannot be assumed from this packet.",
+    "Positive denied candidates must be eligible only for scan.current belonging to that exact owner. They must never populate nearest or create/switch ownership, including after a reset. Original nonpositive candidates remain unchanged.",
+    "Preserve eligible-open collection, leg.vehicle/entryReached publication, loaded-support/floor/crouch/path checks, observed nonpositive same-body closure and held/closed/same-door fresh-opening release. Preparation grants no entry permission. Preserve all actors, original clocks, limits and deadlines.",
+    "Capture the existing lazy permission result without a second query, and use the one existing closed-scan multiplier result to distinguish a genuinely positive value. Merely negating <=0 must not admit an unobserved NaN case.",
+    "Root authorized source preparation; a corrected source still needs exact source review and native qualification. This evidence does not establish that current geometry would have revalidated or that a future run will complete."
+  ],
+  "actions": {
+    "original_endpoint_requests": 0,
+    "new_native_or_JVM_execution": 0,
+    "source_edits": 0,
+    "tree_or_ref_actions": 0,
+    "raw_log_saved_Git_reads": 1
+  },
+  "blockers_to_analysis": []
+}

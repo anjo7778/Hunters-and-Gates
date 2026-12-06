@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "JV1_ordered_fragment_decode_receipt",
+  "original": {
+    "size_bytes": 2735444,
+    "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+    "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+  },
+  "raw_span": {
+    "size_bytes": 24263,
+    "sha256": "241c06b7e1e1ce8491c9b59c19ab22b9e1c0867c67e17500d611f481ff1b59fa",
+    "git_blob": "5787c6fada61fc7d476808c963f1cb14b8207ad8"
+  },
+  "outer": {
+    "size_bytes": 10422,
+    "sha256": "5e074f7c700bf26078818757b800b9d9efff99341149e13df4f1087ae52991ed",
+    "git_blob": "a21327c814a991ec5046c1b812fea5ae885fcba2"
+  },
+  "joined": {
+    "size_bytes": 8332,
+    "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+    "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+  },
+  "fragments": 66,
+  "max_fragment_utf16": 128,
+  "all_ascii": true,
+  "joined_payload_parse_count": 1,
+  "recipe": "O = JSON.parse(exact timestamp-stripped outer text); S = O.compact_json_fragments.join(''); D = JSON.parse(S) exactly once. No fragment is parsed separately.",
+  "normalized_outer_identity": {
+    "size_bytes": 10059,
+    "sha256": "0ce07c95ba553eba5d673a1375ce3038dd35f7e26c791f4645a1ac4cd1441f7f",
+    "git_blob": "dfe585e9a1ecafcb6f215129651e8a7a8e53c563"
+  },
+  "normalized_packet_identity": {
+    "size_bytes": 8328,
+    "sha256": "2601a1c66f2046c906becf0a95f82ab0b652ff7d6f883765038a78b60de0b582",
+    "git_blob": "87d43afa2a9f088a6a6306a20aaaeb628cc9e7ba"
+  },
+  "normalization_scope": "These two identity fields bind in-memory parsed values for reproducible checks; original and joined lexemes remain unchanged in their separate saved blobs."
+}

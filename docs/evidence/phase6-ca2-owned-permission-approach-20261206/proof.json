@@ -1,0 +1,789 @@
+{
+  "schema": 1,
+  "kind": "CA2_owned_permission_gap_static_proof",
+  "status": "SOURCE_ONLY_CLEAR_NO_NATIVE_VALIDATION",
+  "baseline": {
+    "size_bytes": 175374,
+    "sha256": "18883fb2b24d0da1615eb06a005829ef4c3e0e671a7f814cb0d6f57c549d96a3",
+    "git_blob": "119961b5e91bf9f214569ef95bcdb0183ae30da0"
+  },
+  "candidate": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "indexed_spans": 6,
+  "unified_hunks": 4,
+  "protected_complete_definitions": [
+    {
+      "signature": "private record Candidate(InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,long distance)",
+      "git_blob": "4ed182dde43135da854c70e5c6d781fb78975945",
+      "size_bytes": 109
+    },
+    {
+      "signature": "private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance)",
+      "git_blob": "fc4cf56621e29e0ac856f2165bc2e3c2878b06f5",
+      "size_bytes": 97
+    },
+    {
+      "signature": "private record FerryVisitCandidate(Door door,double multiplier)",
+      "git_blob": "1a6dbc4392ea291bc1896e6a380fbe61a7e7d639",
+      "size_bytes": 70
+    },
+    {
+      "signature": "private record RailBoardingObservation(NativeTimetableObservation.Reading reading,\n            Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient,\n            long requestedVehicle,RailBoardingControllerObservation.Scope controllerScope)",
+      "git_blob": "b355e788cff890fc67333bed7a499fe803a80895",
+      "size_bytes": 271
+    },
+    {
+      "signature": "private record EndpointRequest(ServerLevel level,ChunkPos position,UUID owner,\n            CompletableFuture<ChunkResult<ChunkAccess>> future,long tick,long started)",
+      "git_blob": "dc8f55f68b668448d7ec946c3f8b12d7e322d353",
+      "size_bytes": 171
+    },
+    {
+      "signature": "private void verifyAirPoseMath()",
+      "git_blob": "a8cd3be734a84e43c60200b22e86794763da2d01",
+      "size_bytes": 2476
+    },
+    {
+      "signature": "public void appendJourneys()",
+      "git_blob": "210ef69fc24922d06677672c55952b64de3752fa",
+      "size_bytes": 155
+    },
+    {
+      "signature": "public void appendFerryJourneys()",
+      "git_blob": "1b81fc7d102f7cd8c17d236073878eefef340955",
+      "size_bytes": 84
+    },
+    {
+      "signature": "public void appendReloadVerification()",
+      "git_blob": "1c5c3e5b3721e111ebea2e6dd50912eecc83fc9d",
+      "size_bytes": 967
+    },
+    {
+      "signature": "private void append(Ride ride,Ride reverse)",
+      "git_blob": "6954a1e420265558fb282589e04e5a5f5e057f6c",
+      "size_bytes": 7089
+    },
+    {
+      "signature": "private void appendLeg(Ride ride,int index)",
+      "git_blob": "b8332994930ca90fbf10edd8f52ebedb3cf8382c",
+      "size_bytes": 5090
+    },
+    {
+      "signature": "private void select(ServerPlayer p,Ride ride,Ride reverse)",
+      "git_blob": "a5dfb75a70a73b916b575c990a75bd4647034c14",
+      "size_bytes": 3628
+    },
+    {
+      "signature": "private boolean exploreFerry(ServerPlayer p)",
+      "git_blob": "deacb7acc400cea1aea099cd41e92871146f2445",
+      "size_bytes": 1441
+    },
+    {
+      "signature": "private boolean explore(ServerPlayer p)",
+      "git_blob": "a8784fe16827ecedad5fb7be98b4b73073893898",
+      "size_bytes": 3087
+    },
+    {
+      "signature": "private void releaseEndpoint()",
+      "git_blob": "ac01f942b04c6297c42e9f32b6f6e72954898f32",
+      "size_bytes": 388
+    },
+    {
+      "signature": "private record RailSupport(BlockPos block,AABB top,Vec3 center)",
+      "git_blob": "4d7dca17a9e71c5691340dfa177e36bd1c8c8329",
+      "size_bytes": 70
+    },
+    {
+      "signature": "private boolean ferryContextMatches(Ride ride,Leg leg,FerryPreparation prepared)",
+      "git_blob": "36d268b11189b247151c4a380e51eb82c44e1645",
+      "size_bytes": 329
+    },
+    {
+      "signature": "private void resetFerryPreparation(Ride ride,Leg leg,String reason)",
+      "git_blob": "1cec6a30e760f74f5201fcffa38d30ecdfb2d78b",
+      "size_bytes": 331
+    },
+    {
+      "signature": "private static void resetFerryPath(FerryPreparation prepared)",
+      "git_blob": "36b4bdefba7da45749e4af4b1343bd8b9ebd9462",
+      "size_bytes": 190
+    },
+    {
+      "signature": "private boolean ferrySupportMatches(FerryPreparation prepared)",
+      "git_blob": "7a8fee12756b05a2c7e2df8763ff4fbaedce578f",
+      "size_bytes": 726
+    },
+    {
+      "signature": "private boolean holdFerryPreparation(Ride ride,Leg leg)",
+      "git_blob": "39ca26e029e910c994a6c7104e8b24985bba19d3",
+      "size_bytes": 1755
+    },
+    {
+      "signature": "private boolean ferryRecenteringGoalValid(FerryPreparation prepared)",
+      "git_blob": "db9e47287bc14c508dcb77f9f63d26631221d39e",
+      "size_bytes": 1130
+    },
+    {
+      "signature": "private void observePreparedFerryClosure(Ride ride,Leg leg,VehicleExtension vehicle)",
+      "git_blob": "5707b17ab5284cbf352e487ddb9d6896da833860",
+      "size_bytes": 2419
+    },
+    {
+      "signature": "private boolean ferryVisitScanMatches(Ride ride,Leg leg,FerryVisitScan scan)",
+      "git_blob": "f9013deaadf02d46ced8279350952b7e1890edbb",
+      "size_bytes": 297
+    },
+    {
+      "signature": "private void recordFerryVisitClosure(Ride ride,Leg leg,FerryPreparation prepared,double multiplier)",
+      "git_blob": "0189fa43d15c294f0cd3e5e530732a18ad59fcef",
+      "size_bytes": 334
+    },
+    {
+      "signature": "private void reconcileFerryVisit(Ride ride,Leg leg,List<Door> doors,FerryVisitScan scan)",
+      "git_blob": "a19462eb99672fe2e2d2d7873055eaf89e042bfe",
+      "size_bytes": 1130
+    },
+    {
+      "signature": "private boolean releaseFerryEntry(Ride ride,Leg leg,FerryPreparation prepared)",
+      "git_blob": "5ec730a88820715df5cc67d77ab6878fca703b1c",
+      "size_bytes": 1005
+    },
+    {
+      "signature": "private boolean guideFerryPreparation(Ride ride,Leg leg,Door door)",
+      "git_blob": "42ffa6c45a67fe43eb17f5b69de65b2ea0bb9a50",
+      "size_bytes": 140
+    },
+    {
+      "signature": "private boolean guideFerryPreparation(Ride ride,Leg leg,Door door,boolean currentEligible,Double closedMultiplier)",
+      "git_blob": "8d7b3799b0ab9e1e0e888c730063670a2984b14e",
+      "size_bytes": 6920
+    },
+    {
+      "signature": "private void recordFerryPreparation(Ride ride,Leg leg,FerryPreparation prepared,String phase,Double multiplier)",
+      "git_blob": "cc07a1854c0ffec1c3e508b9705cdbbbb5ea8071",
+      "size_bytes": 3387
+    },
+    {
+      "signature": "private void continueRailRiderInput(Ride ride,Leg leg,RailBoardingControllerObservation.Frame frame)",
+      "git_blob": "047085d73241f1e1d851e6752554b9b278fecce9",
+      "size_bytes": 7496
+    },
+    {
+      "signature": "private static boolean railFloorSegment(Iterable<AABB> floors,AABB goalFloor,Vec3 from,Vec3 to)",
+      "git_blob": "2c343ee431d34201f2b19e24ca76f654aa477ef2",
+      "size_bytes": 1880
+    },
+    {
+      "signature": "private void recordRailRiderInput(Ride ride,Leg leg,String phase,Vec3 local,Vec3 target)",
+      "git_blob": "ba6fb881d4c2c99bd32f63dac262b19485edb6b1",
+      "size_bytes": 1551
+    },
+    {
+      "signature": "private boolean railClosedContextMatches(Ride ride,Leg leg,RailClosedApproach owner)",
+      "git_blob": "3187f06255c47602d193c5ebf3ed53dd9479aca6",
+      "size_bytes": 312
+    },
+    {
+      "signature": "private boolean railClosedScanMatches(Ride ride,Leg leg,RailClosedVisitScan scan)",
+      "git_blob": "6cb0a361ec84c79b8ba70ada7c31e146332cfff0",
+      "size_bytes": 302
+    },
+    {
+      "signature": "private void resetClosedRailApproach(Leg leg)",
+      "git_blob": "4d13618500348ff333490495d93c5c04ecf467f7",
+      "size_bytes": 460
+    },
+    {
+      "signature": "private void reconcileClosedRailVisit(Ride ride,Leg leg,List<Door> doors,RailClosedVisitScan scan)",
+      "git_blob": "bd8940288588d6233cd9f6a7390155de78c7df66",
+      "size_bytes": 538
+    },
+    {
+      "signature": "private boolean guideClosedRailApproach(Ride ride,Leg leg,RailClosedVisitScan scan)",
+      "git_blob": "2daccde21d0713098111cd85c4b3a55dfa1e36c4",
+      "size_bytes": 916
+    },
+    {
+      "signature": "private boolean guideRailApproach(Ride ride,Leg leg,Door door)",
+      "git_blob": "72bb2210bbb4637ef9b33ad23c71d985594200a0",
+      "size_bytes": 128
+    },
+    {
+      "signature": "private boolean guideRailApproach(Ride ride,Leg leg,Door door,boolean preparationOnly)",
+      "git_blob": "e8f97fa7285fcc97c82dc552758f2b35e3a5258f",
+      "size_bytes": 9219
+    },
+    {
+      "signature": "private void holdRailPreparedWindow(Ride ride,Leg leg)",
+      "git_blob": "d9a2682d6eba16dd102b1edd860347c3aea51853",
+      "size_bytes": 1295
+    },
+    {
+      "signature": "private void observePreparedRailClosure(Ride ride,Leg leg,VehicleExtension vehicle)",
+      "git_blob": "3fa9b91470989c940ab09ee554cdca108dc5f6a5",
+      "size_bytes": 486
+    },
+    {
+      "signature": "private void recordRailPreparation(Ride ride,Leg leg,RailPreparedWindow prepared,String phase,Double multiplier)",
+      "git_blob": "ce897636a03a0b1a96a504e428bf0a2f61ed3fd1",
+      "size_bytes": 2576
+    },
+    {
+      "signature": "private void observeRailGuide(Ride ride,Leg leg,Door door,String phase,AABB body,Boolean supported,Boolean firm)",
+      "git_blob": "dd08678ea564f3ba79b575948f1031be1bc16226",
+      "size_bytes": 636
+    },
+    {
+      "signature": "private boolean railReleaseMatches(Leg leg,Door door)",
+      "git_blob": "45a07294e04cd300b01a06b1798ca51c1b4f01fc",
+      "size_bytes": 155
+    },
+    {
+      "signature": "private static boolean sameRailDoor(Door a,Door b)",
+      "git_blob": "909c589c974d4f640a056334c99605d49fb3cc51",
+      "size_bytes": 220
+    },
+    {
+      "signature": "private static void invalidateRailPath(Leg leg)",
+      "git_blob": "63d6546c59affaad0ed7f4883d151671ff877f69",
+      "size_bytes": 266
+    },
+    {
+      "signature": "private static boolean onRailApproachSegment(Vec3 actual,Vec3 from,Vec3 to)",
+      "git_blob": "67c72836b65656a6d16f4eab02a46350b46653b2",
+      "size_bytes": 516
+    },
+    {
+      "signature": "private List<RailSupport> railSupports()",
+      "git_blob": "9af3f8d6a71df0e27ebdeb8d631ed3bd8b5ad7c4",
+      "size_bytes": 1825
+    },
+    {
+      "signature": "private void recordRailApproach(Ride ride,Leg leg,Door door,String phase,List<RailSupport> supports)",
+      "git_blob": "1ebc4b48e9b7892636f943afc44e331b54b45137",
+      "size_bytes": 1985
+    },
+    {
+      "signature": "private static boolean airMode(Ride ride)",
+      "git_blob": "3db0f7e36bfd80b084a01659f0d93656a44d09c9",
+      "size_bytes": 114
+    },
+    {
+      "signature": "private boolean atAirDoorPad(Vec3 door)",
+      "git_blob": "739719bb8688d26f5ede7039b5d2a01fe91d6261",
+      "size_bytes": 434
+    },
+    {
+      "signature": "private boolean guideAirApproach(Ride ride,Leg leg,Vec3 actualOpenDoor)",
+      "git_blob": "5a4a3ad0201a8573b178b660349ac05d91b4c667",
+      "size_bytes": 5738
+    },
+    {
+      "signature": "private RailBoardingControllerObservation.Frame observeRailController(Ride ride,Leg leg,String point,boolean evaluated,long requested,boolean result)",
+      "git_blob": "2d798865be856ddfd643347e8a53128901b870d1",
+      "size_bytes": 3073
+    },
+    {
+      "signature": "private static Object controllerPoint(RailBoardingControllerObservation.Frame frame,Vec3 point)",
+      "git_blob": "dd476826544b107428b4b27c78fd90f790134c33",
+      "size_bytes": 333
+    },
+    {
+      "signature": "private static Object controllerBox(RailBoardingControllerObservation.Frame frame,AABB box)",
+      "git_blob": "343ce97a2288d0a850a5122bfef90986363fc7ae",
+      "size_bytes": 535
+    },
+    {
+      "signature": "private static Object controllerSupport(RailBoardingControllerObservation.Frame frame,RailSupport support)",
+      "git_blob": "3dd013009622837a14791bc6c37a7e30a42e7d30",
+      "size_bytes": 408
+    },
+    {
+      "signature": "private static Object controllerDoor(RailBoardingControllerObservation.Frame frame,Door door)",
+      "git_blob": "e39846326bf5f7e343bb1bbb0e155edb4ab7fb03",
+      "size_bytes": 377
+    },
+    {
+      "signature": "private RailBoardingControllerObservation.Scope controllerPostureScope(Ride ride,Leg leg)",
+      "git_blob": "2ddb7c5e57c3b3f5d56d19e9e94983a50e3dcd9d",
+      "size_bytes": 448
+    },
+    {
+      "signature": "private void observeRailControllerReading(Ride ride,Leg leg,Map<String,Object> sample,RailBoardingObservation observed)",
+      "git_blob": "67aff15ed270558964cbcb14a6108dd794b0f9c7",
+      "size_bytes": 809
+    },
+    {
+      "signature": "private void observeRailBoarding(Ride ride,Leg leg)",
+      "git_blob": "f0e9fa2fff6e7ad7f96c1d8ce9d74e2eb9f24318",
+      "size_bytes": 4778
+    },
+    {
+      "signature": "private void setRailWaitingCrouch(boolean down)",
+      "git_blob": "f35c447cea0d12f784ccb25cac29391ecd40ff4e",
+      "size_bytes": 336
+    },
+    {
+      "signature": "private Map<String,Object> railClientPosture()",
+      "git_blob": "cffc04fb0a3acb021f01071b5f757cfb38378e62",
+      "size_bytes": 693
+    },
+    {
+      "signature": "private static Map<String,Object> railServerPosture(ServerPlayer player,boolean nearby)",
+      "git_blob": "7e4c1c56a1639a7085e80899162c8ef4029f66b9",
+      "size_bytes": 1873
+    },
+    {
+      "signature": "private boolean charterOffer(Ride ride)",
+      "git_blob": "90b30f7259ba9abcf83dfda7cbb51b46d44e0ab0",
+      "size_bytes": 3444
+    },
+    {
+      "signature": "private boolean nativeWait(Ride ride,Leg leg)",
+      "git_blob": "2662929c7cd6575cf015c09b1839095459f54c8b",
+      "size_bytes": 7605
+    },
+    {
+      "signature": "private static boolean boundedNativeWait(Ride ride)",
+      "git_blob": "35810f56a14cf253865556ac59c30031efc0757b",
+      "size_bytes": 164
+    },
+    {
+      "signature": "private void stopWalking()",
+      "git_blob": "87d90d59cf885588b87aa7e4e8a2c8127e32f9a6",
+      "size_bytes": 147
+    },
+    {
+      "signature": "private boolean nativeScene(Leg leg)",
+      "git_blob": "e4f60153b926ddbcf7f28cd96f5b0f0a4641cc23",
+      "size_bytes": 1776
+    },
+    {
+      "signature": "private boolean observe(ServerPlayer p,Ride ride,int index,double checkpoint)",
+      "git_blob": "f6b0aefbd35f1d2dec9dc121e62e8a75e23bf5c5",
+      "size_bytes": 505
+    },
+    {
+      "signature": "private boolean observePassenger(ServerPlayer p,Ride ride,int index,double checkpoint)",
+      "git_blob": "8762d3ef7c58ed9f8ccd16c8449f95eb8873336b",
+      "size_bytes": 4381
+    },
+    {
+      "signature": "private static Vec3 nativeAirRiderPose(org.mtr.core.data.Vehicle vehicle,UUID identity)",
+      "git_blob": "fb62376cfc7b07aec67514c3b56298431b021df0",
+      "size_bytes": 999
+    },
+    {
+      "signature": "private void observeMovement(ServerPlayer p,Ride ride,int index,boolean force)",
+      "git_blob": "9f28d331bc2c698e063085a00d56203bffd110ad",
+      "size_bytes": 271
+    },
+    {
+      "signature": "private void observeMovementState(ServerPlayer p,Ride ride,int index,boolean force)",
+      "git_blob": "471e3ae38c30c346b7ebcb8c689205ea98717cda",
+      "size_bytes": 9002
+    },
+    {
+      "signature": "private static Map<String,Object> nativeFinalPlatformWitness(org.mtr.core.data.Vehicle vehicle,Platform platform,long destination)",
+      "git_blob": "8ffb39019c90d18897ecea9f18f75ddb1adde01d",
+      "size_bytes": 1776
+    },
+    {
+      "signature": "private static List<Map<String,Object>> nativeCarPoseInputs(org.mtr.core.data.Vehicle vehicle)",
+      "git_blob": "733802525c65f95160a9d12a478036796f444c2d",
+      "size_bytes": 1149
+    },
+    {
+      "signature": "private static Map<String,Object> nativeVehicleObservation(org.mtr.core.data.Vehicle vehicle,boolean detailed)",
+      "git_blob": "44a3dddcb282dbcb3941d8167d724c1c495cf287",
+      "size_bytes": 1874
+    },
+    {
+      "signature": "private void sample(ServerPlayer p,Leg leg)",
+      "git_blob": "754f19e0ab579731cf5d3fac4dd3a7ddb7c596b1",
+      "size_bytes": 342
+    },
+    {
+      "signature": "private Map<String,Object> receipt(Ride ride)",
+      "git_blob": "d184ad339fd12d750e241e2c05229ed3371eee8c",
+      "size_bytes": 2628
+    },
+    {
+      "signature": "private static boolean ready(ServerPlayer p,InfrastructurePlan.Facility f)",
+      "git_blob": "e9ee0b6db69dbb3feb2a6fea96e057b5c4f2d80a",
+      "size_bytes": 140
+    },
+    {
+      "signature": "private static Platform platform(org.mtr.core.simulation.Simulator simulator,RailInfrastructurePlan.Stop stop)",
+      "git_blob": "2488af7a0a7f7b50154d6f2dadeb6731357fb806",
+      "size_bytes": 249
+    },
+    {
+      "signature": "private static List<Double> point(Vec3 p)",
+      "git_blob": "32324616bdeabe461b7208d8e13d35bd6dc9220a",
+      "size_bytes": 75
+    },
+    {
+      "signature": "private static void require(boolean condition,String message)",
+      "git_blob": "dcb5227c3c5ea7b77474e6b3f29995ed756307e1",
+      "size_bytes": 122
+    }
+  ],
+  "protected_count": 83,
+  "passed": 341,
+  "checks": [
+    "exact canonical baseline",
+    "exact proposed candidate",
+    "six sequential UTF16 edits",
+    "indexed forward 0",
+    "indexed forward 1",
+    "indexed forward 2",
+    "indexed forward 3",
+    "indexed forward 4",
+    "indexed forward 5",
+    "whole indexed forward",
+    "indexed reverse 0",
+    "indexed reverse 1",
+    "indexed reverse 2",
+    "indexed reverse 3",
+    "indexed reverse 4",
+    "indexed reverse 5",
+    "whole indexed reverse",
+    "unified file header",
+    "unified file header",
+    "four unified hunks",
+    "ordered hunk false/0",
+    "exact patch line false/227",
+    "exact patch line false/228",
+    "exact patch line false/229",
+    "exact patch line false/230",
+    "exact patch line false/231",
+    "exact patch line false/232",
+    "exact patch line false/233",
+    "exact patch line false/234",
+    "exact patch line false/235",
+    "hunk lengths false/0",
+    "ordered hunk false/1",
+    "exact patch line false/642",
+    "exact patch line false/643",
+    "exact patch line false/644",
+    "exact patch line false/645",
+    "exact patch line false/646",
+    "exact patch line false/647",
+    "exact patch line false/648",
+    "exact patch line false/649",
+    "exact patch line false/650",
+    "exact patch line false/651",
+    "hunk lengths false/1",
+    "ordered hunk false/2",
+    "exact patch line false/1248",
+    "exact patch line false/1249",
+    "exact patch line false/1250",
+    "exact patch line false/1251",
+    "exact patch line false/1252",
+    "exact patch line false/1253",
+    "exact patch line false/1254",
+    "exact patch line false/1255",
+    "exact patch line false/1256",
+    "exact patch line false/1257",
+    "exact patch line false/1258",
+    "exact patch line false/1259",
+    "exact patch line false/1260",
+    "hunk lengths false/2",
+    "ordered hunk false/3",
+    "exact patch line false/1272",
+    "exact patch line false/1273",
+    "exact patch line false/1274",
+    "exact patch line false/1275",
+    "exact patch line false/1276",
+    "exact patch line false/1277",
+    "exact patch line false/1278",
+    "hunk lengths false/3",
+    "whole unified forward",
+    "ordered hunk true/0",
+    "exact patch line true/227",
+    "exact patch line true/228",
+    "exact patch line true/229",
+    "exact patch line true/230",
+    "exact patch line true/231",
+    "exact patch line true/232",
+    "exact patch line true/233",
+    "exact patch line true/234",
+    "exact patch line true/235",
+    "exact patch line true/236",
+    "exact patch line true/237",
+    "hunk lengths true/0",
+    "ordered hunk true/1",
+    "exact patch line true/644",
+    "exact patch line true/645",
+    "exact patch line true/646",
+    "exact patch line true/647",
+    "exact patch line true/648",
+    "exact patch line true/649",
+    "exact patch line true/650",
+    "exact patch line true/651",
+    "exact patch line true/652",
+    "exact patch line true/653",
+    "exact patch line true/654",
+    "hunk lengths true/1",
+    "ordered hunk true/2",
+    "exact patch line true/1251",
+    "exact patch line true/1252",
+    "exact patch line true/1253",
+    "exact patch line true/1254",
+    "exact patch line true/1255",
+    "exact patch line true/1256",
+    "exact patch line true/1257",
+    "exact patch line true/1258",
+    "exact patch line true/1259",
+    "exact patch line true/1260",
+    "exact patch line true/1261",
+    "exact patch line true/1262",
+    "exact patch line true/1263",
+    "exact patch line true/1264",
+    "exact patch line true/1265",
+    "exact patch line true/1266",
+    "exact patch line true/1267",
+    "exact patch line true/1268",
+    "exact patch line true/1269",
+    "hunk lengths true/2",
+    "ordered hunk true/3",
+    "exact patch line true/1281",
+    "exact patch line true/1282",
+    "exact patch line true/1283",
+    "exact patch line true/1284",
+    "exact patch line true/1285",
+    "exact patch line true/1286",
+    "exact patch line true/1287",
+    "hunk lengths true/3",
+    "whole unified reverse",
+    "same top-level method count",
+    "same declaration order 0",
+    "protected complete definition private record Candidate(InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,long distance)",
+    "same declaration order 1",
+    "protected complete definition private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance)",
+    "same declaration order 2",
+    "protected complete definition private record FerryVisitCandidate(Door door,double multiplier)",
+    "same declaration order 3",
+    "protected complete definition private record RailBoardingObservation(NativeTimetableObservation.Reading reading,\n            Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient,\n            long requestedVehicle,RailBoardingControllerObservation.Scope controllerScope)",
+    "same declaration order 4",
+    "protected complete definition private record EndpointRequest(ServerLevel level,ChunkPos position,UUID owner,\n            CompletableFuture<ChunkResult<ChunkAccess>> future,long tick,long started)",
+    "same declaration order 5",
+    "protected complete definition private void verifyAirPoseMath()",
+    "same declaration order 6",
+    "protected complete definition public void appendJourneys()",
+    "same declaration order 7",
+    "protected complete definition public void appendFerryJourneys()",
+    "same declaration order 8",
+    "protected complete definition public void appendReloadVerification()",
+    "same declaration order 9",
+    "protected complete definition private void append(Ride ride,Ride reverse)",
+    "same declaration order 10",
+    "protected complete definition private void appendLeg(Ride ride,int index)",
+    "same declaration order 11",
+    "protected complete definition private void select(ServerPlayer p,Ride ride,Ride reverse)",
+    "same declaration order 12",
+    "protected complete definition private boolean exploreFerry(ServerPlayer p)",
+    "same declaration order 13",
+    "protected complete definition private boolean explore(ServerPlayer p)",
+    "same declaration order 14",
+    "protected complete definition private void releaseEndpoint()",
+    "same declaration order 15",
+    "same declaration order 16",
+    "protected complete definition private record RailSupport(BlockPos block,AABB top,Vec3 center)",
+    "same declaration order 17",
+    "protected complete definition private boolean ferryContextMatches(Ride ride,Leg leg,FerryPreparation prepared)",
+    "same declaration order 18",
+    "protected complete definition private void resetFerryPreparation(Ride ride,Leg leg,String reason)",
+    "same declaration order 19",
+    "protected complete definition private static void resetFerryPath(FerryPreparation prepared)",
+    "same declaration order 20",
+    "protected complete definition private boolean ferrySupportMatches(FerryPreparation prepared)",
+    "same declaration order 21",
+    "protected complete definition private boolean holdFerryPreparation(Ride ride,Leg leg)",
+    "same declaration order 22",
+    "protected complete definition private boolean ferryRecenteringGoalValid(FerryPreparation prepared)",
+    "same declaration order 23",
+    "protected complete definition private void observePreparedFerryClosure(Ride ride,Leg leg,VehicleExtension vehicle)",
+    "same declaration order 24",
+    "protected complete definition private boolean ferryVisitScanMatches(Ride ride,Leg leg,FerryVisitScan scan)",
+    "same declaration order 25",
+    "protected complete definition private void recordFerryVisitClosure(Ride ride,Leg leg,FerryPreparation prepared,double multiplier)",
+    "same declaration order 26",
+    "protected complete definition private void reconcileFerryVisit(Ride ride,Leg leg,List<Door> doors,FerryVisitScan scan)",
+    "same declaration order 27",
+    "protected complete definition private boolean releaseFerryEntry(Ride ride,Leg leg,FerryPreparation prepared)",
+    "same declaration order 28",
+    "protected complete definition private boolean guideFerryPreparation(Ride ride,Leg leg,Door door)",
+    "same declaration order 29",
+    "protected complete definition private boolean guideFerryPreparation(Ride ride,Leg leg,Door door,boolean currentEligible,Double closedMultiplier)",
+    "same declaration order 30",
+    "protected complete definition private void recordFerryPreparation(Ride ride,Leg leg,FerryPreparation prepared,String phase,Double multiplier)",
+    "same declaration order 31",
+    "protected complete definition private void continueRailRiderInput(Ride ride,Leg leg,RailBoardingControllerObservation.Frame frame)",
+    "same declaration order 32",
+    "protected complete definition private static boolean railFloorSegment(Iterable<AABB> floors,AABB goalFloor,Vec3 from,Vec3 to)",
+    "same declaration order 33",
+    "protected complete definition private void recordRailRiderInput(Ride ride,Leg leg,String phase,Vec3 local,Vec3 target)",
+    "same declaration order 34",
+    "protected complete definition private boolean railClosedContextMatches(Ride ride,Leg leg,RailClosedApproach owner)",
+    "same declaration order 35",
+    "protected complete definition private boolean railClosedScanMatches(Ride ride,Leg leg,RailClosedVisitScan scan)",
+    "same declaration order 36",
+    "same declaration order 37",
+    "protected complete definition private void resetClosedRailApproach(Leg leg)",
+    "same declaration order 38",
+    "protected complete definition private void reconcileClosedRailVisit(Ride ride,Leg leg,List<Door> doors,RailClosedVisitScan scan)",
+    "same declaration order 39",
+    "protected complete definition private boolean guideClosedRailApproach(Ride ride,Leg leg,RailClosedVisitScan scan)",
+    "same declaration order 40",
+    "protected complete definition private boolean guideRailApproach(Ride ride,Leg leg,Door door)",
+    "same declaration order 41",
+    "protected complete definition private boolean guideRailApproach(Ride ride,Leg leg,Door door,boolean preparationOnly)",
+    "same declaration order 42",
+    "protected complete definition private void holdRailPreparedWindow(Ride ride,Leg leg)",
+    "same declaration order 43",
+    "protected complete definition private void observePreparedRailClosure(Ride ride,Leg leg,VehicleExtension vehicle)",
+    "same declaration order 44",
+    "protected complete definition private void recordRailPreparation(Ride ride,Leg leg,RailPreparedWindow prepared,String phase,Double multiplier)",
+    "same declaration order 45",
+    "protected complete definition private void observeRailGuide(Ride ride,Leg leg,Door door,String phase,AABB body,Boolean supported,Boolean firm)",
+    "same declaration order 46",
+    "protected complete definition private boolean railReleaseMatches(Leg leg,Door door)",
+    "same declaration order 47",
+    "protected complete definition private static boolean sameRailDoor(Door a,Door b)",
+    "same declaration order 48",
+    "protected complete definition private static void invalidateRailPath(Leg leg)",
+    "same declaration order 49",
+    "protected complete definition private static boolean onRailApproachSegment(Vec3 actual,Vec3 from,Vec3 to)",
+    "same declaration order 50",
+    "protected complete definition private List<RailSupport> railSupports()",
+    "same declaration order 51",
+    "protected complete definition private void recordRailApproach(Ride ride,Leg leg,Door door,String phase,List<RailSupport> supports)",
+    "same declaration order 52",
+    "protected complete definition private static boolean airMode(Ride ride)",
+    "same declaration order 53",
+    "protected complete definition private boolean atAirDoorPad(Vec3 door)",
+    "same declaration order 54",
+    "protected complete definition private boolean guideAirApproach(Ride ride,Leg leg,Vec3 actualOpenDoor)",
+    "same declaration order 55",
+    "protected complete definition private RailBoardingControllerObservation.Frame observeRailController(Ride ride,Leg leg,String point,boolean evaluated,long requested,boolean result)",
+    "same declaration order 56",
+    "protected complete definition private static Object controllerPoint(RailBoardingControllerObservation.Frame frame,Vec3 point)",
+    "same declaration order 57",
+    "protected complete definition private static Object controllerBox(RailBoardingControllerObservation.Frame frame,AABB box)",
+    "same declaration order 58",
+    "protected complete definition private static Object controllerSupport(RailBoardingControllerObservation.Frame frame,RailSupport support)",
+    "same declaration order 59",
+    "protected complete definition private static Object controllerDoor(RailBoardingControllerObservation.Frame frame,Door door)",
+    "same declaration order 60",
+    "protected complete definition private RailBoardingControllerObservation.Scope controllerPostureScope(Ride ride,Leg leg)",
+    "same declaration order 61",
+    "protected complete definition private void observeRailControllerReading(Ride ride,Leg leg,Map<String,Object> sample,RailBoardingObservation observed)",
+    "same declaration order 62",
+    "protected complete definition private void observeRailBoarding(Ride ride,Leg leg)",
+    "same declaration order 63",
+    "protected complete definition private void setRailWaitingCrouch(boolean down)",
+    "same declaration order 64",
+    "protected complete definition private Map<String,Object> railClientPosture()",
+    "same declaration order 65",
+    "protected complete definition private static Map<String,Object> railServerPosture(ServerPlayer player,boolean nearby)",
+    "same declaration order 66",
+    "protected complete definition private boolean charterOffer(Ride ride)",
+    "same declaration order 67",
+    "protected complete definition private boolean nativeWait(Ride ride,Leg leg)",
+    "same declaration order 68",
+    "protected complete definition private static boolean boundedNativeWait(Ride ride)",
+    "same declaration order 69",
+    "protected complete definition private void stopWalking()",
+    "same declaration order 70",
+    "protected complete definition private boolean nativeScene(Leg leg)",
+    "same declaration order 71",
+    "protected complete definition private boolean observe(ServerPlayer p,Ride ride,int index,double checkpoint)",
+    "same declaration order 72",
+    "protected complete definition private boolean observePassenger(ServerPlayer p,Ride ride,int index,double checkpoint)",
+    "same declaration order 73",
+    "protected complete definition private static Vec3 nativeAirRiderPose(org.mtr.core.data.Vehicle vehicle,UUID identity)",
+    "same declaration order 74",
+    "protected complete definition private void observeMovement(ServerPlayer p,Ride ride,int index,boolean force)",
+    "same declaration order 75",
+    "protected complete definition private void observeMovementState(ServerPlayer p,Ride ride,int index,boolean force)",
+    "same declaration order 76",
+    "protected complete definition private static Map<String,Object> nativeFinalPlatformWitness(org.mtr.core.data.Vehicle vehicle,Platform platform,long destination)",
+    "same declaration order 77",
+    "protected complete definition private static List<Map<String,Object>> nativeCarPoseInputs(org.mtr.core.data.Vehicle vehicle)",
+    "same declaration order 78",
+    "protected complete definition private static Map<String,Object> nativeVehicleObservation(org.mtr.core.data.Vehicle vehicle,boolean detailed)",
+    "same declaration order 79",
+    "protected complete definition private void sample(ServerPlayer p,Leg leg)",
+    "same declaration order 80",
+    "protected complete definition private Map<String,Object> receipt(Ride ride)",
+    "same declaration order 81",
+    "protected complete definition private static boolean ready(ServerPlayer p,InfrastructurePlan.Facility f)",
+    "same declaration order 82",
+    "protected complete definition private static Platform platform(org.mtr.core.simulation.Simulator simulator,RailInfrastructurePlan.Stop stop)",
+    "same declaration order 83",
+    "protected complete definition private static List<Double> point(Vec3 p)",
+    "same declaration order 84",
+    "protected complete definition private static void require(boolean condition,String message)",
+    "exactly two changed top-level methods",
+    "unique method walkIntoVehicle",
+    "unique method walkIntoVehicle",
+    "unique method observeClosedRailVisit",
+    "unique method observeClosedRailVisit",
+    "walk exact changed span retain original lazy permission result without requery",
+    "walk exact changed span pass actual denial to preparation collector",
+    "complete walk original after transparent capture erasure",
+    "collector exact changed span collector explicit denial argument",
+    "collector exact changed span retain closed visits and admit only valid existing-owner positive denied continuation",
+    "collector exact changed span derived visit mode controls current-only acceptance",
+    "complete collector original after intended-domain inverse",
+    "original collector guard call order",
+    "single additional pure context call in extension",
+    "unchanged syntactic original call sites getThisPlatformId",
+    "unchanged syntactic original call sites getNextPlatformId",
+    "unchanged syntactic original call sites getThisRouteId",
+    "unchanged syntactic original call sites getNextRouteId",
+    "unchanged syntactic original call sites getDoorMultiplier",
+    "unchanged syntactic original call sites isMoving",
+    "unchanged syntactic original call sites checkCanOpenDoors",
+    "unchanged syntactic original call sites getVehicleCarsAndPositions",
+    "unchanged syntactic original call sites getVehicleById",
+    "unchanged syntactic original call sites getCachedVehicleResource",
+    "unchanged syntactic original call sites canOpenDoors",
+    "unchanged syntactic original call sites getId",
+    "unchanged syntactic original call sites System.nanoTime",
+    "unchanged syntactic original call sites System.currentTimeMillis",
+    "unchanged syntactic original call sites getGameTime",
+    "unchanged syntactic original call sites startRiding",
+    "unchanged syntactic original call sites isRiding",
+    "unchanged syntactic original call sites getRidingVehicleCarNumberAndOffset",
+    "accept same original collection/thread gate",
+    "current exact same-door gate",
+    "positive mode returns before nearest",
+    "positive never nearest override",
+    "material exact gate boolean doorPermissionDenied=false;",
+    "material exact gate &&!(doorPermissionDenied=!vehicle.persistentVehicleData.checkCanOpenDoors())",
+    "material exact gate double multiplier=extra.getDoorMultiplier();",
+    "material exact gate boolean closedVisit=multiplier<=0;",
+    "material exact gate if(!closedVisit&&(!doorPermissionDenied||!(multiplier>0)||scan.owner==null",
+    "material exact gate scan.owner!=leg.railClosedApproach||!railClosedContextMatches(ride,leg,scan.owner)",
+    "material exact gate scan.accept(new Door(vehicle.getId(),model.getId(),car,box,target,distance),closedVisit);",
+    "collector cannot write native-selected vehicle",
+    "collector cannot write entry receipt",
+    "no observation-only packet copied",
+    "no added time/input/authority invocation in spans"
+  ],
+  "semantic_scope": {
+    "main_boolean": "For an invoked permission result P, !(denied=!P)==P; when the lazy RHS is skipped denied remains false. Exceptions from the original call still propagate before later code.",
+    "closed_mode": "For multiplier<=0 the extension guard short-circuits and accept's nearest logic remains original.",
+    "positive_mode": "Only actual original permission false + explicit multiplier>0 + current context-valid owner can reach preparation geometry; exact sameRailDoor assigns current, never nearest.",
+    "query_qualification": "Call-site counts and original evaluation order are preserved. Additional geometry/resource evaluations are intentional in the newly admitted positive-denied continuation state; no blanket unchanged-runtime-query-count claim.",
+    "unchanged": "All original top-level methods except walkIntoVehicle and observeClosedRailVisit are byte-identical, including reconciliation, guide, support, closure, entry/admission/authority and deadlines."
+  },
+  "native_execution": false,
+  "compile_claim": false,
+  "ref_or_workflow_action": false
+}

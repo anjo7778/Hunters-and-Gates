@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "CA2_existing_owned_approach_permission_gap_rationale",
+  "status": "SOURCE_PROPOSAL_PENDING_PEER_AND_CANONICAL_VALIDATION",
+  "baseline": {
+    "size_bytes": 175374,
+    "sha256": "18883fb2b24d0da1615eb06a005829ef4c3e0e671a7f814cb0d6f57c549d96a3",
+    "git_blob": "119961b5e91bf9f214569ef95bcdb0183ae30da0"
+  },
+  "candidate": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "file": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "observed_evidence": {
+    "actual_source": "91f54766fb9a1f56582fb7d42d179747603873be",
+    "actual_code": "2824b62d6e7771bae2fde96ce0e8d3b32f73e105",
+    "original_log": {
+      "size_bytes": 2735444,
+      "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+      "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+    },
+    "joined_packet": {
+      "size_bytes": 8332,
+      "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+      "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+    },
+    "author_analysis": {
+      "size_bytes": 8557,
+      "sha256": "8eb288bbd60f057cbe8c2998ed15a5efc0b60567ef3575e8e7029454ece2fb2e",
+      "git_blob": "36bfe2e68dc5c88bc4867b7779810fe735641f64"
+    },
+    "author_map": {
+      "size_bytes": 4441,
+      "sha256": "7ab96150ce9b5c1887df58db176d82272ac82d4d14466808789e5a4d9defc674",
+      "git_blob": "d8b27d2613e40f46c4456b86ebc1a2064996b228"
+    },
+    "independent_analysis": {
+      "size_bytes": 9990,
+      "sha256": "d7e2247119ee6cdaa3166353d8f6d7958fc372496a2b8a0451d96df019be02fe",
+      "git_blob": "c9c3b965dd7abbf71ef43b318aa23c76a0117acf"
+    },
+    "native_permission_boundary": {
+      "size_bytes": 4858,
+      "sha256": "b1547a2357f84d9d932d35c291bef1d8f35c894785082562f9f2b0edf6680678",
+      "git_blob": "3667a7928fe50e5613d510620926ff2a03d81a9e"
+    },
+    "conclusion": "In current packet sequence2014 the original main open test fails only at permission=false after multiplier1 and stationary; the separate preparation scan rejects multiplier1, leaving no current candidate and causing the recorded owner reset/height assertion on a stored lower approach segment.",
+    "limits": "Current loop identity/geometry is absent. This does not prove that a prospective exact same-door continuation would have succeeded, why native permission was false, or that the whole journey suite passes."
+  },
+  "change": {
+    "permission_capture": {
+      "line": 648,
+      "semantics": "The original lazy native permission call remains once and its Boolean/exception unchanged. The local denied flag becomes true only after that original call normally returns false; a skipped call leaves it false."
+    },
+    "collector": {
+      "line": 1255,
+      "positive_gate_line": 1266,
+      "semantics": "Original itinerary, motion and single multiplier evaluation retain order. Nonpositive values follow the original path. The new positive path requires actual original denial, multiplier>0, a nonnull still-current scan.owner and existing exact player/level/ticket/journey/leg context. NaN fails both classification paths."
+    },
+    "acceptance": {
+      "line": 231,
+      "call_line": 1285,
+      "semantics": "Existing resource/model/cache, distance/vertical/platform checks produce a fresh native Door. Only exact sameRailDoor(owner.door,door) can update current. Positive denied mode returns before nearest is evaluated or written; it cannot create new ownership."
+    },
+    "geometry_queries": "Fresh resource/geometry evaluations are intentionally performed in the newly admitted positive-denied continuation state, which previously returned early. Existing syntactic call counts/order and all old nonpositive-path native queries remain preserved; this is not an unchanged-runtime-query-count claim."
+  },
+  "preserved": [
+    "Original eligible-open expression result and lazy native permission requirement; original open doors list and selection.",
+    "Original owner/context matching, postscan reconciliation, reset behavior and sameRailDoor vehicle/car/model/AABB/target equality.",
+    "Original preparation-only guide mode, loaded support/path/crouch/floor protections and ordinary-input generation.",
+    "Original held-support validation, actual same-body nonpositive closure and fresh eligible-open entry gate.",
+    "All leg.vehicle, entry_reached and local/server/native authority mutations remain outside the new preparation branch and exact.",
+    "All clocks, native timetable, deadlines, caps, seed, actor state and workflow workload remain unchanged.",
+    "Canonical source is the baseline; the JV1 observation-only packet and wrapper are not copied into this candidate."
+  ],
+  "verification": {
+    "author_proof": {
+      "size_bytes": 37375,
+      "sha256": "559d288f32f0df7573ff9e4531fc1b86fd673e16fa5e5f26c191e3d790d138cb",
+      "git_blob": "acf5c353fabe2d42ecf696fb73903d010a157ab2"
+    },
+    "checker": {
+      "size_bytes": 8578,
+      "sha256": "1f52b4a6fe56d4f2b9c1ba2a488ab8a67f1d432cdac1bbebfd9c99ef361f27dd",
+      "git_blob": "89a5035b4f8abdb4242335092b81675ed1e2067a"
+    },
+    "indexed_spans": 6,
+    "unified_hunks": 4,
+    "protected_complete_top_level_definitions": 83,
+    "checks": 341,
+    "java_compilation": false,
+    "native_execution": false
+  },
+  "validation_route": "One fresh mandatory canonical21 qualification only after source and concrete combined-tree reviews. No optional isolated Journey diagnostic is proposed.",
+  "source_only": true,
+  "ready": false,
+  "ref_actions": 0,
+  "launch_actions": 0
+}

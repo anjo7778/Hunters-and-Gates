@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "kind": "CA2_independent_owner_and_entry_source_proof",
+  "status": "PASS_SOURCE_ONLY",
+  "base": {
+    "size_bytes": 175374,
+    "sha256": "18883fb2b24d0da1615eb06a005829ef4c3e0e671a7f814cb0d6f57c549d96a3",
+    "git_blob": "119961b5e91bf9f214569ef95bcdb0183ae30da0"
+  },
+  "source": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "derivation": {
+    "size_bytes": 4253,
+    "sha256": "9f2bcee377e4f65ee8f75ab0908e8967edb7efaef16147e7f51274811786b7dc",
+    "git_blob": "286a7b1763d35038b27d366d688209a288e988f1"
+  },
+  "checks": 49,
+  "passed": [
+    "complete input base",
+    "complete input source",
+    "complete input derivation",
+    "complete input actual_analysis",
+    "six sequential source spans",
+    "forward positive-denied candidates may update current only",
+    "forward retain original lazy permission result without requery",
+    "forward pass actual denial to preparation collector",
+    "forward collector explicit denial argument",
+    "forward retain closed visits and admit only valid existing-owner positive denied continuation",
+    "forward derived visit mode controls current-only acceptance",
+    "whole forward",
+    "reverse derived visit mode controls current-only acceptance",
+    "reverse retain closed visits and admit only valid existing-owner positive denied continuation",
+    "reverse collector explicit denial argument",
+    "reverse pass actual denial to preparation collector",
+    "reverse retain original lazy permission result without requery",
+    "reverse positive-denied candidates may update current only",
+    "whole reverse",
+    "whole preserved private boolean railClosedContextMatches(",
+    "whole preserved private boolean railClosedScanMatches(",
+    "whole preserved private void resetClosedRailApproach(",
+    "whole preserved private void reconcileClosedRailVisit(",
+    "whole preserved private boolean guideClosedRailApproach(",
+    "whole preserved private boolean guideRailApproach(Ride ride,Leg leg,Door door){",
+    "whole preserved private boolean guideRailApproach(Ride ride,Leg leg,Door door,boolean preparationOnly){",
+    "whole preserved private void holdRailPreparedWindow(",
+    "whole preserved private void observePreparedRailClosure(",
+    "whole preserved private static boolean sameRailDoor(",
+    "whole preserved private static void invalidateRailPath(",
+    "whole preserved private static boolean onRailApproachSegment(",
+    "exact lazy assignment erases to original open expression",
+    "permission and multiplier call-site counts retained",
+    "no second permission query in collector",
+    "collector does not query permission",
+    "original closed gate getter order retained",
+    "positive extension needs actual denial, positivity and current valid owner",
+    "closed geometry body changes only accept-mode argument",
+    "accept retains original thread and exact owner match",
+    "positive current-only returns before nearest",
+    "closed-mode accept is complete original body",
+    "only one updated accept caller",
+    "mode effectively final in resource callback",
+    "same door preserves full identity excluding refreshed distance",
+    "whole original boarding method restores after two local edits",
+    "same scan finally cleanup retained",
+    "preparation collector cannot publish entry or vehicle",
+    "canonical source has no JV1 packet insertion",
+    "NaN cannot satisfy either multiplier classification"
+  ],
+  "whole_source_forward_inverse": true,
+  "protected_complete_definitions": [
+    {
+      "signature": "private boolean railClosedContextMatches(",
+      "identity": {
+        "size_bytes": 312,
+        "sha256": "6ff296869561cde0a6109f3c5287668dcf1679a7387ac93a215eacaf316dbadb",
+        "git_blob": "3187f06255c47602d193c5ebf3ed53dd9479aca6"
+      }
+    },
+    {
+      "signature": "private boolean railClosedScanMatches(",
+      "identity": {
+        "size_bytes": 302,
+        "sha256": "f4aed3764893af2eed85552d7357d5857a57be7b8ecb17656f0207f27cf34ad6",
+        "git_blob": "6cb0a361ec84c79b8ba70ada7c31e146332cfff0"
+      }
+    },
+    {
+      "signature": "private void resetClosedRailApproach(",
+      "identity": {
+        "size_bytes": 460,
+        "sha256": "b76f3e664a1a0834c515b5c8c7aa5d6a131be0a3228ea9afe3c44f19acd4eb2e",
+        "git_blob": "4d13618500348ff333490495d93c5c04ecf467f7"
+      }
+    },
+    {
+      "signature": "private void reconcileClosedRailVisit(",
+      "identity": {
+        "size_bytes": 538,
+        "sha256": "c345766d656d3f6af71241c6318d0d1b72ec49b7f1bc316ab668d58999ba7dde",
+        "git_blob": "bd8940288588d6233cd9f6a7390155de78c7df66"
+      }
+    },
+    {
+      "signature": "private boolean guideClosedRailApproach(",
+      "identity": {
+        "size_bytes": 916,
+        "sha256": "907b0e8bbd4894ef85cf0d2dd40cd6f59873f7a941b53210d5bc4a1c0b23b31e",
+        "git_blob": "2daccde21d0713098111cd85c4b3a55dfa1e36c4"
+      }
+    },
+    {
+      "signature": "private boolean guideRailApproach(Ride ride,Leg leg,Door door){",
+      "identity": {
+        "size_bytes": 128,
+        "sha256": "cbd7fb85d70a127285e24156402195a84af9b212e7af682dc52ad2040ededfcc",
+        "git_blob": "72bb2210bbb4637ef9b33ad23c71d985594200a0"
+      }
+    },
+    {
+      "signature": "private boolean guideRailApproach(Ride ride,Leg leg,Door door,boolean preparationOnly){",
+      "identity": {
+        "size_bytes": 9219,
+        "sha256": "d2b96988e74f587b8cc7d2a95bff1a7a22e5e56b81a1ef97498d3d1583773f78",
+        "git_blob": "e8f97fa7285fcc97c82dc552758f2b35e3a5258f"
+      }
+    },
+    {
+      "signature": "private void holdRailPreparedWindow(",
+      "identity": {
+        "size_bytes": 1295,
+        "sha256": "3f2ee4d5d146868c270f7fdac7e1cd12cd1ada70835157bae36784be7e982794",
+        "git_blob": "d9a2682d6eba16dd102b1edd860347c3aea51853"
+      }
+    },
+    {
+      "signature": "private void observePreparedRailClosure(",
+      "identity": {
+        "size_bytes": 486,
+        "sha256": "1f43a3f449a82931913b24a2b8b2a78bab1764b2ae7a09be69f9eca2623b9cd0",
+        "git_blob": "3fa9b91470989c940ab09ee554cdca108dc5f6a5"
+      }
+    },
+    {
+      "signature": "private static boolean sameRailDoor(",
+      "identity": {
+        "size_bytes": 220,
+        "sha256": "9f9457b3c8c8ea5ee92e517b5ecb0e4954adbf3eaf00eb813f707569fbc7c643",
+        "git_blob": "909c589c974d4f640a056334c99605d49fb3cc51"
+      }
+    },
+    {
+      "signature": "private static void invalidateRailPath(",
+      "identity": {
+        "size_bytes": 266,
+        "sha256": "1665a21046ed2850ad98b2d7a006cfcdd4bb0baeedcc232bf34bbf1eb43b0dc1",
+        "git_blob": "63d6546c59affaad0ed7f4883d151671ff877f69"
+      }
+    },
+    {
+      "signature": "private static boolean onRailApproachSegment(",
+      "identity": {
+        "size_bytes": 516,
+        "sha256": "9b2e9eef3f79c9df8a6336fd90e27e945ae23de26d85202ed396b024e9143e95",
+        "git_blob": "67c72836b65656a6d16f4eab02a46350b46653b2"
+      }
+    }
+  ],
+  "classification": [
+    {
+      "range": "multiplier<=0 (including both zero signs)",
+      "closed": true,
+      "extension_evaluated": false,
+      "result": "unchanged original closed path"
+    },
+    {
+      "range": "multiplier>0",
+      "closed": false,
+      "extension_evaluated": true,
+      "result": "actual denial AND nonnull still-current valid owner; exact current door only"
+    },
+    {
+      "range": "NaN",
+      "closed": false,
+      "extension_evaluated": true,
+      "result": "explicit multiplier>0 is false; rejected"
+    }
+  ],
+  "logical_permission_identity": "For an evaluated primitive p, !(doorPermissionDenied=!p) returns p and records !p. The existing && reaches that expression at exactly the original lazy point; a throw propagates before an assignment completes.",
+  "limits": "No Java/JVM/native execution. Counts are source call sites, not a claim of unchanged runtime geometry/resource queries on the newly admitted continuation path.",
+  "native_qualification": false
+}

@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kind": "CA2_owned_permission_gap_peer_bound_author_handoff",
+  "status": "BOTH_SOURCE_PEERS_CLEAR_CANONICAL_VALIDATION_PENDING",
+  "ready": false,
+  "source_map": {
+    "size_bytes": 1116,
+    "sha256": "cbfeef66ef62ef182c74d1a6a1c17a8245fb02f90801ea25d7392186ea8a185e",
+    "git_blob": "0356c1b2e4085a4938f664053c700e647b72a7f6"
+  },
+  "baseline": {
+    "size_bytes": 175374,
+    "sha256": "18883fb2b24d0da1615eb06a005829ef4c3e0e671a7f814cb0d6f57c549d96a3",
+    "git_blob": "119961b5e91bf9f214569ef95bcdb0183ae30da0"
+  },
+  "candidate": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "derivation": {
+    "size_bytes": 4253,
+    "sha256": "9f2bcee377e4f65ee8f75ab0908e8967edb7efaef16147e7f51274811786b7dc",
+    "git_blob": "286a7b1763d35038b27d366d688209a288e988f1"
+  },
+  "patch": {
+    "size_bytes": 4109,
+    "sha256": "36dd0f953b02620f12793c1f033a2ec4869127d791eff0133ddd663b026faf95",
+    "git_blob": "e8b81417c38e10c946d782b4b2926450b7063d9a"
+  },
+  "rationale": {
+    "size_bytes": 5716,
+    "sha256": "bd71798919f16ace4ff845071bc99229f20fc981555ee4662cc1a8fd9c5fe373",
+    "git_blob": "3b064464b510f13a7f0cf29e57f073913ffedc48"
+  },
+  "author_proof": {
+    "size_bytes": 37375,
+    "sha256": "559d288f32f0df7573ff9e4531fc1b86fd673e16fa5e5f26c191e3d790d138cb",
+    "git_blob": "acf5c353fabe2d42ecf696fb73903d010a157ab2"
+  },
+  "author_checker": {
+    "size_bytes": 8578,
+    "sha256": "1f52b4a6fe56d4f2b9c1ba2a488ab8a67f1d432cdac1bbebfd9c99ef361f27dd",
+    "git_blob": "89a5035b4f8abdb4242335092b81675ed1e2067a"
+  },
+  "inputs": {
+    "size_bytes": 3700,
+    "sha256": "ab05bf9c998addbcbe857fca4e67087c0a5d74bad7b87df7c837c9b48252ed77",
+    "git_blob": "9481d439ef53d8a472f2ed92019b888e117bb2af"
+  },
+  "validation_proposal": {
+    "size_bytes": 1880,
+    "sha256": "80cf4bc4921633926a0cc3600dcb17e9fad7834bf0102156721173b99d0fba1c",
+    "git_blob": "e121d55088a5905a8be85c81f2cce0c59da2eb3f"
+  },
+  "observed_evidence": {
+    "analysis": {
+      "size_bytes": 8557,
+      "sha256": "8eb288bbd60f057cbe8c2998ed15a5efc0b60567ef3575e8e7029454ece2fb2e",
+      "git_blob": "36bfe2e68dc5c88bc4867b7779810fe735641f64"
+    },
+    "map": {
+      "size_bytes": 4441,
+      "sha256": "7ab96150ce9b5c1887df58db176d82272ac82d4d14466808789e5a4d9defc674",
+      "git_blob": "d8b27d2613e40f46c4456b86ebc1a2064996b228"
+    },
+    "packet": {
+      "size_bytes": 8332,
+      "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+      "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+    },
+    "original_log": {
+      "size_bytes": 2735444,
+      "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+      "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+    }
+  },
+  "independent_peers": [
+    {
+      "review": {
+        "size_bytes": 4501,
+        "sha256": "cd63f544da22b6f2192544cc8efaaae3a134a9f3ad47853676334135ea8ac2ac",
+        "git_blob": "247dc4e1a205fcde4f29af82e1a6f091c3d632ce"
+      },
+      "map": {
+        "size_bytes": 1292,
+        "sha256": "006196fa195bde75f3975925666a6c6c5cc4d2cede4a42e6efd2d69f0c129ace",
+        "git_blob": "83fcc681e0a325b9114739c5dd62a5cb45dc8668"
+      },
+      "status": "CLEAR_CA2_SOURCE_ONLY",
+      "checks": 136,
+      "focus": "Original-operation/native-entry boundary, complete changed-definition erasure, original nonpositive path and intentional added preparation geometry."
+    },
+    {
+      "review": {
+        "size_bytes": 5863,
+        "sha256": "bf26204208620984d7328537caca4768f785e752273f5e4edd2672280c2f1098",
+        "git_blob": "cd4c29f018bc751988c72a35a1200c14c7a8932b"
+      },
+      "map": {
+        "size_bytes": 1469,
+        "sha256": "05c2af83745222b9df1bb3e11ad76cf942a16a14b7d81a4ac0c659c6f8ca63b0",
+        "git_blob": "42f01ba51b797ed3ba60a1554cc546ddcc5734eb"
+      },
+      "status": "CLEAR_SOURCE_ONLY",
+      "checks": 49,
+      "focus": "Existing owner/current-only acceptance, exact lazy permission/NaN behavior and unchanged reset/guide/closure/fresh-entry definitions."
+    }
+  ],
+  "integrity": "All eight peer payloads were freshly fetched and fully rehashed; their exact original mapped paths and bytes are included unchanged. Candidate source has not changed since the six-span freeze.",
+  "scope": "One canonical client-test source replacement, +691 bytes. Original lazy native permission call/value remains; existing-owner stationary explicit-positive permission-denied visits may revalidate physical geometry and update same-door current only. Nonpositive nearest/new-owner behavior and all original entry/closure/input/clock/bound rules remain.",
+  "preserved_query_boundary": "Original native call sites/order are preserved, while additional actual resource/geometry evaluations are intentional in the newly admitted continuation state. No second permission query and no blanket unchanged-runtime-query-count claim.",
+  "limitations": [
+    "The actual current fleet ID/geometry in JV1 was unobserved; this source change requires fresh exact equivalence and does not assume it.",
+    "Installed permission implementation/reason/duration remains unbound.",
+    "No compilation, native run, counterfactual success, full-workload acceptance or new qualification pass is claimed."
+  ],
+  "next_root_gate": "Compose and independently review the actual changed canonical tree, preserving other source/workflow requirements, then register one fresh required21-job qualification. No optional isolated Journey run is proposed.",
+  "actions_by_author": {
+    "source_artifacts_saved_and_read_back": true,
+    "java_or_native_processes": 0,
+    "original_endpoints": 0,
+    "tree_composition": 0,
+    "ref_actions": 0,
+    "workflow_launches": 0
+  }
+}

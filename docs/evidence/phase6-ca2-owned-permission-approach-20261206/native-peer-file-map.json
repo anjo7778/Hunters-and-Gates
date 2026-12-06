@@ -1,0 +1,37 @@
+{
+  "schema": "phase6.evidence_map.v1",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ca2-native-boundary-peer-20261206/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "247dc4e1a205fcde4f29af82e1a6f091c3d632ce",
+      "size_bytes": 4501,
+      "sha256": "cd63f544da22b6f2192544cc8efaaae3a134a9f3ad47853676334135ea8ac2ac"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-native-boundary-peer-20261206/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ec50c5270259cb24763530bb22756db644197a8",
+      "size_bytes": 9807,
+      "sha256": "f783ca54d4141b58e59cb4bd9b69de7257179ba1f9516b249749a150cb77b1f0"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-native-boundary-peer-20261206/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "778f35b4a03e9cacd2433b86d9820a450214baad",
+      "size_bytes": 9432,
+      "sha256": "5ff5a9a15735b67bd70726c684d2b1dca61c3fed7bb265a1f3ca786aabd8af62"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-native-boundary-peer-20261206/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eea720d155fcb9201192424f8762df4878e418c5",
+      "size_bytes": 1575,
+      "sha256": "8c5909bf2362187c86d5d656dd9ae35e7540247c0dd53f8510a9a17d697f4c96"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "JV1_checkCanOpenDoors_retained_native_contract_boundary",
+  "status": "BOUNDED_SOURCE_FINDING_NO_INSTALLED_IMPLEMENTATION_BOUND",
+  "literal_binding": {
+    "size_bytes": 11531,
+    "sha256": "aad1ee64747daf801575948b38085be3bb7b27c80c43c4137e05c2f15f9abacf",
+    "git_blob": "8746524b93b79f1e060d6292c33b5ad5698d2023"
+  },
+  "current_transit": {
+    "size_bytes": 203023,
+    "sha256": "919467cf7d97b36cec953456297432222c065b6a74449d565c1aa08396faa0bc",
+    "git_blob": "2824b62d6e7771bae2fde96ce0e8d3b32f73e105"
+  },
+  "prior_native_entry_boundary": {
+    "size_bytes": 10855,
+    "sha256": "3e944f81f25f3d9d4fcac9687651f09dc5f74aed1066bd0e7e7cabeb8a3477c9",
+    "git_blob": "110ffa615e10c22653cf46aebb421630e607649c"
+  },
+  "retained_installed_selected": {
+    "size_bytes": 159786,
+    "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+    "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+  },
+  "retained_installed_binding": {
+    "size_bytes": 24752,
+    "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+    "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+  },
+  "qualified_upstream_bundle": {
+    "size_bytes": 225210,
+    "sha256": "22638008ff583936dabab08e8f6b7819d9ee0bf8bf85932d3a90e5762de3185e",
+    "git_blob": "017dcb4cf103a5c989505bc1a1c03abe95860e0f"
+  },
+  "finding": "No exact installed checkCanOpenDoors implementation or PersistentVehicleData class body is present in the examined14-class selected-method package. Neither that package nor the qualified upstream bundle establishes the implementation's state source, false-result cause, transition duration, or equality to a positive door multiplier.",
+  "source_logic": [
+    "Current Transit2824 preserves the original lazy eligible-open conjunction: positive returned multiplier, not moving, and normally returned checkCanOpenDoors permission. A false permission excludes that fleet element from the original eligible-open car/resource path.",
+    "The separate physical-preparation collector requires current itinerary, stopped movement and a nonpositive returned multiplier before requesting car/resource geometry. Therefore a positive multiplier plus false permission is outside both candidate branches in the current fixture source.",
+    "Qualified upstream RenderVehicles0b8b3e selects an empty openDoorways list when checkCanOpenDoors is false. That is supporting caller evidence only. The retained upstream bundle explicitly does not establish installed-JAR equivalence or provide the implementation body."
+  ],
+  "proposal_limits": [
+    "Preserve the original eligible-open permission predicate and original native admission/update paths. Do not translate positive multiplier into permission to enter or claim the false result means doors are physically closed.",
+    "The retained native evidence does not establish that physical approach must stop solely because this permission is false. A continuity proposal still needs the actual current same owner/body/car/model/box/world target and original actor, support, distance and height checks.",
+    "A singleton visible fleet count and a previously stored owner ID do not identify an unobserved current fleet ID. Fresh direct identity/geometry validation is required; the current packet cannot substitute for it.",
+    "Preparation-only fixture return suppression does not disable native ticks or itself prove that unrelated native attachment cannot occur. No forced pose/mount or weakened entry/admission is supported.",
+    "No new JV1 original/report decode was performed for this source receipt. Client/CI own the actual packet and branch interpretation."
+  ],
+  "verification": {
+    "checks": 14,
+    "checks_passed": [
+      "native_entry_contract exact full saved-body identity",
+      "retained_inspection exact full saved-body identity",
+      "qualified_upstream exact full saved-body identity",
+      "installed_selected exact full saved-body identity",
+      "installed_binding exact full saved-body identity",
+      "exact14 installed selected class bindings",
+      "no selected text symbol",
+      "no selected installed method or class definition",
+      "exact retained qualified source",
+      "no qualified implementation body",
+      "exact current Transit local full hash",
+      "current original entry permission retained",
+      "separate positive-multiplier preparation rejection",
+      "qualified render false branch empty list"
+    ],
+    "new_jar_or_source_archive_acquisitions": 0,
+    "native_or_jvm_calls": 0,
+    "original_endpoint_calls": 0,
+    "source_edits": 0
+  },
+  "scope": "Absent means absent from the exact examined retained selected-method package, not absent from the installed JAR or every historical artifact. Existing complete Git bodies and exact local current source only."
+}

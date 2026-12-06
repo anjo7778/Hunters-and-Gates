@@ -1,0 +1,784 @@
+{
+  "schema": 1,
+  "kind": "JV1_actual_current_visit_findings",
+  "status": "ACTUAL_LOG_BOUND_FAILURE_NO_REPAIR_VALIDATION",
+  "source": "91f54766fb9a1f56582fb7d42d179747603873be",
+  "source_code": "2824b62d6e7771bae2fde96ce0e8d3b32f73e105",
+  "run_id": 47607612953,
+  "job_id": 145949715242,
+  "attempt": 1,
+  "terminal": {
+    "run": "failure",
+    "job": "failure",
+    "native_step7": "success",
+    "strict_step8": "failure",
+    "collect9": "success",
+    "upload10": "success"
+  },
+  "original": {
+    "size_bytes": 2735444,
+    "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+    "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+  },
+  "custody": {
+    "size_bytes": 1435,
+    "sha256": "a4c2c60cbc441271557e694d5e074887b8fbe21afeea9a65c4df6df1b202c1ed",
+    "git_blob": "cc198703dd5554143377b7e7e05499f194a4eb4e"
+  },
+  "terminal_record": {
+    "size_bytes": 20159,
+    "sha256": "c855e2f82124db64879bf9f796a63b30f8ae52039f27fba1e77743ec26227faa",
+    "git_blob": "72591af4b801858720b6806674109a50783302fb"
+  },
+  "source_binding": {
+    "size_bytes": 2260,
+    "sha256": "55310c99b4e6b2c2738880b69abc397113cbe178c64c9d2d22a8cb9fe1ba5457",
+    "git_blob": "288805f9518094905d9118ad2f29b7118353a3c6"
+  },
+  "packet": {
+    "packet_literal": {
+      "size_bytes": 12734,
+      "sha256": "1b1588be1ed915bdedd3fbae08a940942d26a209d3db090496cd01db5fb9108f",
+      "git_blob": "da13d1f06e04c2a76da8cb2dead6b64c70057ebd"
+    },
+    "packet_outer": {
+      "size_bytes": 10421,
+      "sha256": "8fd9d891786ad556c0db82484641c3015ca9839f7a62fc11eb4313da5407ad29",
+      "git_blob": "9af32e3fff23b550615c310ce0b0998935e1ca40"
+    },
+    "packet_joined": {
+      "size_bytes": 8332,
+      "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+      "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+    },
+    "packet_binding": {
+      "size_bytes": 1040,
+      "sha256": "f01d292a454a88a85d3e7c4c654cc09035e79f1b8db5acaa0cb721e392591c1c",
+      "git_blob": "77dcb46c310f6beb8d6f3e5c41ccb3e63289d38e"
+    }
+  },
+  "failure": {
+    "journey": "metro_transfer",
+    "leg": 1,
+    "kind": "platform_height_lost",
+    "sequence": "2014",
+    "trigger_client": {
+      "validated_platform": [
+        290.5,
+        85,
+        -190.5
+      ],
+      "position": [
+        288.3701568617578,
+        84,
+        -190.5
+      ],
+      "crouch_key": true,
+      "shift_down": false,
+      "client_tick": 38316,
+      "jump_key": false,
+      "velocity": [
+        -0.07144280710405634,
+        -0.0784000015258789,
+        6.552841365123628e-18
+      ],
+      "forward_key": false,
+      "on_ground": true,
+      "crouching": false
+    },
+    "logged_at": "2026-12-06T04:59:05.2997381Z",
+    "error": "Disposable rail observer lost its validated waiting platform height; original client/server posture and nearby bodies recorded",
+    "total_or_step_watchdog": false
+  },
+  "actual_chain": [
+    {
+      "stage": "entry",
+      "observed": {
+        "entry_context_matches": true,
+        "entry_screen_present": false,
+        "owner": [
+          [
+            "2270530922272407259",
+            "light_rail_3r_rht",
+            "0",
+            [
+              "1.25",
+              "1.0",
+              "-0.875",
+              "1.5",
+              "1.0",
+              "0.875"
+            ],
+            [
+              "286.125",
+              "85.05",
+              "-193.0"
+            ],
+            "25.393125"
+          ],
+          "71d60df9-b88f-4d91-968f-c4c70a22277e",
+          "metro_transfer",
+          "1",
+          false
+        ],
+        "path": [
+          "7",
+          "3",
+          [
+            "288.5",
+            "84.0",
+            "-190.5"
+          ],
+          [
+            "287.5",
+            "84.0",
+            "-190.5"
+          ],
+          [
+            "285.5",
+            "85.0",
+            "-191.5"
+          ],
+          true,
+          false
+        ],
+        "prepared": null
+      },
+      "meaning": "Existing owner and stored ordinary path were present before current scan/reconcile."
+    },
+    {
+      "stage": "open_scan",
+      "observed": {
+        "kind": "fleet",
+        "ordinal": "1",
+        "origin_return": "2330867639820704204",
+        "destination_return": "4367397388214288322",
+        "this_route_return": "-198766831421999288",
+        "multiplier_return": "1.0",
+        "moving_return": false,
+        "permission_return": false,
+        "origin": true,
+        "destination": true,
+        "route": true,
+        "open": false,
+        "closed_scan_context": true,
+        "closed_collecting": true,
+        "closed_wrong_thread": false,
+        "closed_origin_return": "2330867639820704204",
+        "closed_destination_return": "4367397388214288322",
+        "closed_this_route_return": "-198766831421999288",
+        "closed_moving_return": false,
+        "closed_multiplier_return": "1.0",
+        "closed_return": "itinerary_motion_multiplier_gate"
+      },
+      "meaning": "Itinerary matched; positive multiplier and stationary result reached the actual permission call, which returned false. No current fleet ID was captured."
+    },
+    {
+      "stage": "closed_scan",
+      "observed": {
+        "return": "itinerary_motion_multiplier_gate",
+        "moving": false,
+        "multiplier": "1.0",
+        "scan": [
+          [
+            [
+              "2270530922272407259",
+              "light_rail_3r_rht",
+              "0",
+              [
+                "1.25",
+                "1.0",
+                "-0.875",
+                "1.5",
+                "1.0",
+                "0.875"
+              ],
+              [
+                "286.125",
+                "85.05",
+                "-193.0"
+              ],
+              "25.393125"
+            ],
+            "71d60df9-b88f-4d91-968f-c4c70a22277e",
+            "metro_transfer",
+            "1",
+            false
+          ],
+          null,
+          null,
+          true
+        ],
+        "resources_seen": "0"
+      },
+      "meaning": "All earlier closed-scan gates pass; its nonpositive multiplier condition is the rejecting conjunct. No resource request/door row was attempted in the observed scope."
+    },
+    {
+      "stage": "reconcile",
+      "observed": {
+        "sequence": "2014",
+        "reason": "reconcile_current_visit_gate",
+        "evaluated_reset_gates": {
+          "entry_context_matches": true,
+          "entry_screen_present": false,
+          "reconcile_owner_absent": false,
+          "reconcile_context": true,
+          "reconcile_scan_context": true,
+          "reconcile_owner_changed": false,
+          "reconcile_current_absent": true,
+          "reconcile_no_open_same_door": true
+        },
+        "capture_flags": [
+          "0",
+          false,
+          false,
+          false
+        ],
+        "full_value": "decoded packet /facts/actual_owner_reset"
+      },
+      "meaning": "Current sequence2014 reset because current was absent and there was no open same door; owner/context mismatch did not cause this reset."
+    },
+    {
+      "stage": "selection",
+      "observed": {
+        "before": [
+          "0",
+          "0",
+          "0",
+          false,
+          null
+        ],
+        "after": [
+          "0",
+          "0",
+          "0",
+          false,
+          null
+        ],
+        "closed_return": "no_candidate",
+        "closed_handled": false
+      },
+      "meaning": "No eligible open door, no remaining owner, no closed candidate; current handler returns false."
+    },
+    {
+      "stage": "height_guard",
+      "observed": {
+        "owner": null,
+        "approach": null,
+        "released": null,
+        "path": [
+          "0",
+          "0",
+          null,
+          null,
+          null,
+          true,
+          false
+        ],
+        "prepared": null
+      },
+      "meaning": "Original selected-null branch clears/stops and compares current Y84 to anchorY85 minus0.65."
+    }
+  ],
+  "prior_summaries": {
+    "first_guide": {
+      "sequence": "1995",
+      "preparation_only": true,
+      "door": [
+        "2270530922272407259",
+        "light_rail_3r_rht",
+        "0",
+        [
+          "1.25",
+          "1.0",
+          "-0.875",
+          "1.5",
+          "1.0",
+          "0.875"
+        ],
+        [
+          "286.125",
+          "85.05",
+          "-193.0"
+        ],
+        "25.393125"
+      ],
+      "return_site": "release_posture",
+      "normal_return": false,
+      "capture_flags": [
+        "0",
+        false,
+        false,
+        false
+      ]
+    },
+    "latest_guide": {
+      "sequence": "2013",
+      "preparation_only": true,
+      "door": [
+        "2270530922272407259",
+        "light_rail_3r_rht",
+        "0",
+        [
+          "1.25",
+          "1.0",
+          "-0.875",
+          "1.5",
+          "1.0",
+          "0.875"
+        ],
+        [
+          "286.125",
+          "85.05",
+          "-193.0"
+        ],
+        "12.997897282413735"
+      ],
+      "return_site": "ordinary_path_input",
+      "normal_return": false,
+      "path": [
+        "7",
+        "3",
+        [
+          "288.5",
+          "84.0",
+          "-190.5"
+        ],
+        [
+          "287.5",
+          "84.0",
+          "-190.5"
+        ],
+        [
+          "285.5",
+          "85.0",
+          "-191.5"
+        ],
+        true,
+        false
+      ],
+      "prepared": null,
+      "capture_flags": [
+        "0",
+        false,
+        false,
+        false
+      ]
+    },
+    "latest_owner_reset": {
+      "sequence": "2014",
+      "reason": "reconcile_current_visit_gate",
+      "capture_flags": [
+        "0",
+        false,
+        false,
+        false
+      ],
+      "full_value": "decoded packet /latest_owner_reset"
+    },
+    "distinction": "First guide1995 and latest guide2013 precede packet2014; reset2014 is current. Ordinary released posture is not native entry."
+  },
+  "nearby_original_values": [
+    {
+      "kind": "supported_approach",
+      "first_line": 6719,
+      "last_line": 6793,
+      "phase": "selected_door_observed",
+      "ticket": "71d60df9-b88f-4d91-968f-c4c70a22277e",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "native_vehicle": "2270530922272407259",
+      "target": [
+        286.125,
+        85.05,
+        -193
+      ],
+      "client_posture": {
+        "shift_down": true,
+        "jump_key": false,
+        "position": [
+          290.5,
+          85,
+          -190.5
+        ],
+        "crouching": true,
+        "client_tick": 38297,
+        "on_ground": true,
+        "crouch_key": true,
+        "velocity": [
+          0,
+          -0.0784000015258789,
+          0
+        ],
+        "forward_key": false
+      },
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "actual_collision_box": [
+            290,
+            84,
+            -191,
+            291,
+            85,
+            -190
+          ],
+          "block": [
+            290,
+            84,
+            -191
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "supported_approach",
+      "first_line": 6794,
+      "last_line": 6868,
+      "phase": "firm_support_before_path_release",
+      "ticket": "71d60df9-b88f-4d91-968f-c4c70a22277e",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "native_vehicle": "2270530922272407259",
+      "target": [
+        286.125,
+        85.05,
+        -193
+      ],
+      "client_posture": {
+        "shift_down": true,
+        "jump_key": false,
+        "position": [
+          290.5,
+          85,
+          -190.5
+        ],
+        "crouching": true,
+        "client_tick": 38297,
+        "on_ground": true,
+        "crouch_key": true,
+        "velocity": [
+          0,
+          -0.0784000015258789,
+          0
+        ],
+        "forward_key": false
+      },
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "actual_collision_box": [
+            290,
+            84,
+            -191,
+            291,
+            85,
+            -190
+          ],
+          "block": [
+            290,
+            84,
+            -191
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "supported_approach",
+      "first_line": 6869,
+      "last_line": 6943,
+      "phase": "ordinary_path_input_requested",
+      "ticket": "71d60df9-b88f-4d91-968f-c4c70a22277e",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "native_vehicle": "2270530922272407259",
+      "target": [
+        286.125,
+        85.05,
+        -193
+      ],
+      "client_posture": {
+        "shift_down": false,
+        "jump_key": false,
+        "position": [
+          290.5,
+          85,
+          -190.5
+        ],
+        "crouching": false,
+        "client_tick": 38299,
+        "on_ground": true,
+        "crouch_key": false,
+        "velocity": [
+          0,
+          -0.0784000015258789,
+          0
+        ],
+        "forward_key": true
+      },
+      "overlapping_loaded_support": [
+        {
+          "center": [
+            290.5,
+            85,
+            -190.5
+          ],
+          "actual_collision_box": [
+            290,
+            84,
+            -191,
+            291,
+            85,
+            -190
+          ],
+          "block": [
+            290,
+            84,
+            -191
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "supported_approach",
+      "first_line": 6944,
+      "last_line": 6997,
+      "phase": "airborne_path_input_requested",
+      "ticket": "71d60df9-b88f-4d91-968f-c4c70a22277e",
+      "owner": "2c6c04d7-358b-3034-a651-77d6014b06da",
+      "native_vehicle": "2270530922272407259",
+      "target": [
+        286.125,
+        85.05,
+        -193
+      ],
+      "client_posture": {
+        "shift_down": false,
+        "jump_key": false,
+        "position": [
+          288.45235014387345,
+          84.53584062504456,
+          -190.5
+        ],
+        "crouching": false,
+        "client_tick": 38312,
+        "on_ground": false,
+        "crouch_key": false,
+        "velocity": [
+          0.04763287451188464,
+          -0.30431682745754424,
+          0
+        ],
+        "forward_key": true
+      },
+      "overlapping_loaded_support": []
+    },
+    {
+      "kind": "last_periodic_decision",
+      "first_line": 6717,
+      "last_line": 6717,
+      "sample": 50,
+      "client_tick": 38291,
+      "player": [
+        290.5,
+        85,
+        -190.5
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "selected": "none",
+      "fleet": [
+        {
+          "vehicle": "2270530922272407259",
+          "route": "-198766831421999288",
+          "native_doors_open": false,
+          "next_route": "-198766831421999288",
+          "head": [
+            287.5,
+            84,
+            -204.34904351479145
+          ],
+          "moving": true,
+          "origin": "2330867639820704204",
+          "destination": "4367397388214288322",
+          "door_multiplier": -1
+        }
+      ]
+    },
+    {
+      "kind": "later_boarding_diagnostic",
+      "first_line": 6998,
+      "last_line": 6998,
+      "sample": 12,
+      "reason": "periodic_wait_posture",
+      "client_tick": 38314,
+      "server_tick": 38313,
+      "native_millis": 1796532947203,
+      "client_vehicle_ids": [
+        "2270530922272407259"
+      ],
+      "client_posture": {
+        "shift_down": false,
+        "jump_key": false,
+        "position": [
+          288.56116493590287,
+          84,
+          -190.5
+        ],
+        "crouching": false,
+        "client_tick": 38314,
+        "on_ground": true,
+        "crouch_key": false,
+        "velocity": [
+          0.03783954608301799,
+          -0.0784000015258789,
+          2.1842801829110955e-18
+        ],
+        "forward_key": true
+      },
+      "server_player": {
+        "on_ground": false,
+        "crouching": false,
+        "entity_invulnerable": false,
+        "position": [
+          288.5195830183287,
+          84.23152379758702,
+          -190.5
+        ],
+        "shift_down": false,
+        "flying": false,
+        "server_tick": 38313,
+        "velocity": [
+          0,
+          -0.37663049823865513,
+          0
+        ],
+        "game_mode": "survival",
+        "no_gravity": false,
+        "no_physics": false,
+        "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da",
+        "pose": "STANDING"
+      }
+    },
+    {
+      "kind": "later_boarding_diagnostic",
+      "first_line": 7075,
+      "last_line": 7075,
+      "sample": 13,
+      "reason": "platform_height_lost",
+      "client_tick": 38318,
+      "server_tick": 38317,
+      "native_millis": 1796532947403,
+      "client_vehicle_ids": [
+        "2270530922272407259"
+      ],
+      "client_posture": {
+        "shift_down": true,
+        "jump_key": false,
+        "position": [
+          288.259706277444,
+          84,
+          -190.5
+        ],
+        "crouching": true,
+        "client_tick": 38318,
+        "on_ground": true,
+        "crouch_key": true,
+        "velocity": [
+          -0.021298248830327705,
+          -0.0784000015258789,
+          0
+        ],
+        "forward_key": false
+      },
+      "server_player": {
+        "position": [
+          288.2987140546537,
+          84,
+          -190.5
+        ],
+        "flying": false,
+        "no_gravity": false,
+        "shift_down": true,
+        "velocity": [
+          0,
+          -0.0784000015258789,
+          0
+        ],
+        "pose": "STANDING",
+        "nearby_original_bodies": [],
+        "game_mode": "survival",
+        "server_tick": 38317,
+        "on_ground": true,
+        "crouching": false,
+        "no_physics": false,
+        "entity_invulnerable": false,
+        "uuid": "2c6c04d7-358b-3034-a651-77d6014b06da"
+      },
+      "trigger_client": {
+        "validated_platform": [
+          290.5,
+          85,
+          -190.5
+        ],
+        "position": [
+          288.3701568617578,
+          84,
+          -190.5
+        ],
+        "crouch_key": true,
+        "shift_down": false,
+        "client_tick": 38316,
+        "jump_key": false,
+        "velocity": [
+          -0.07144280710405634,
+          -0.0784000015258789,
+          6.552841365123628e-18
+        ],
+        "forward_key": false,
+        "on_ground": true,
+        "crouching": false
+      }
+    }
+  ],
+  "completeness": {
+    "fleet_seen": "1",
+    "fleet_omitted": "0",
+    "resources_seen": "0",
+    "resources_omitted": "0",
+    "callbacks_seen": "0",
+    "callbacks_excluded": "0",
+    "current_observer_errors": "0",
+    "counter_saturated": false,
+    "text_truncated": false,
+    "captured_not_refused": true
+  },
+  "prospective_correction": {
+    "state": "PROPOSAL_ONLY_ROOT_AUTHORIZED_PREPARATION_NO_SOURCE_IMPLEMENTED_IN_THIS_ANALYSIS",
+    "baseline": "119961b5e91bf9f214569ef95bcdb0183ae30da0",
+    "scope": "For an already-owned valid stopped itinerary, allow fresh same-door preparation geometry while the original positive-multiplier/stationary check reaches checkCanOpenDoors and returns false.",
+    "safety": [
+      "Record the original lazy permission false without a second permission query.",
+      "Positive denied branch may populate scan.current only after existing owner-context and exact vehicle/car/model/AABB/target checks; never scan.nearest or a new owner.",
+      "Retain existing nonpositive closed candidates unchanged.",
+      "Retain original open-entry list, held-support/closure/fresh-opening checks, leg.vehicle and entryReached writes, native guard/authority, ordinary input protections, actor state, clocks, timetable and bounds."
+    ],
+    "remaining_unknowns": [
+      "Current loop ordinal1 has no captured native vehicle ID; no claim that it was the stored owner or that its geometry would have matched.",
+      "The reason checkCanOpenDoors returned false and its future duration are not established.",
+      "Counterfactual success, full-workload completion and the earlier71df failure cause remain unproved."
+    ],
+    "artifact_report_needed_for_this_branch": false
+  }
+}

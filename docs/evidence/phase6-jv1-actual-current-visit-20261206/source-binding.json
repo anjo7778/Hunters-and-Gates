@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "JV1_actual_terminal_immutable_source_binding",
+  "source": "91f54766fb9a1f56582fb7d42d179747603873be",
+  "tree": "89d3c49987ae59758fa45368da1d91e878fe6ace",
+  "sole_parent": "71dfc30da754e0d01956d42e02e4417acc7a2ac3",
+  "parent_tree": "1cc845561ed9754b5bc19213c3458c805b6e55d7",
+  "parent_sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "diagnostic_ref": "refs/heads/diagnostic/phase6-journey-current-visit-20261206",
+  "diagnostic_ref_sha": "91f54766fb9a1f56582fb7d42d179747603873be",
+  "run_id": 47607612953,
+  "job_id": 145949715242,
+  "run_attempt": 1,
+  "event": "push",
+  "workflow": ".github/workflows/phase6-journey-current-visit.yml",
+  "metadata": {
+    "candidate": {
+      "size_bytes": 3436,
+      "sha256": "32c335351c8e661eee376195fe15ea56a5f89b5bbf405a6a4bdd0a3158959550",
+      "git_blob": "4e4ede596fdf4237cf6f9f88569e2d69cde6cf98"
+    },
+    "parent": {
+      "size_bytes": 3436,
+      "sha256": "0a4c6d17f1ccacd9e5a8b44fb07a9098c6fe76e1d01e6bf5e84aafe1f518c6e0",
+      "git_blob": "c7d271d7063450d9b7289accbeb700e54ee17197"
+    },
+    "ref": {
+      "size_bytes": 1879,
+      "sha256": "49d99716ce5152dded7490fd8a965e8d4ee2ba0422a6347a789c6f4ece510d5f",
+      "git_blob": "320721cdee13bd1fda36f75454f323121e8671da"
+    }
+  },
+  "terminal": {
+    "size_bytes": 20159,
+    "sha256": "c855e2f82124db64879bf9f796a63b30f8ae52039f27fba1e77743ec26227faa",
+    "git_blob": "72591af4b801858720b6806674109a50783302fb"
+  },
+  "registration": {
+    "size_bytes": 20766,
+    "sha256": "ffac178aca4254f8393f0b68d211a87ca07387b32bc9a596400274d003f2a792",
+    "git_blob": "52ee914a0d079a2322c201a053455509246c36fb"
+  },
+  "full_plan": {
+    "size_bytes": 3301402,
+    "sha256": "83d5dca887a2c06a20c7397e84f06ef16b21a923a37bb5508e3e66ac9c05baf9",
+    "git_blob": "738d175402806ebee66a6cc297ddeecd73a4324f"
+  },
+  "concrete_peer": {
+    "size_bytes": 6842,
+    "sha256": "473da06edc162a27bcc027d5b17b4ac3ac098a855f1981f951548a9aeb2f9808",
+    "git_blob": "22286948b2543a7c70ccea586398c7a9e445cbd3"
+  },
+  "source_code": {
+    "size_bytes": 203023,
+    "sha256": "919467cf7d97b36cec953456297432222c065b6a74449d565c1aa08396faa0bc",
+    "git_blob": "2824b62d6e7771bae2fde96ce0e8d3b32f73e105"
+  },
+  "qualifying": false
+}

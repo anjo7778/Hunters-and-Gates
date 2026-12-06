@@ -1,0 +1,38 @@
+{
+  "schema": "phase6.evidence_map.v1",
+  "scope": "CA2 independent source-only existing-owner continuation peer; no runtime, qualification, ref or original action",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ca2-owned-door-continuation-20261206/ci-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd4c29f018bc751988c72a35a1200c14c7a8932b",
+      "size_bytes": 5863,
+      "sha256": "bf26204208620984d7328537caca4768f785e752273f5e4edd2672280c2f1098"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-owned-door-continuation-20261206/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a93abb14a189d60f28be1a5743c170d55e31e05c",
+      "size_bytes": 8084,
+      "sha256": "30f6f78ba199e3318ec07f6d6ad9ba933b777e1e6df6f270544d65c5bf928e24"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-owned-door-continuation-20261206/ci-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ed6c9f58429622d899c41036a6ed35586e3c7a8",
+      "size_bytes": 8341,
+      "sha256": "e827b2a88ff213d6fbccd536998456334938bdc34912ea59475a37df7dce7f72"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-owned-door-continuation-20261206/ci-source-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25d62f50a1113bcaf9bd4410b1e6f766fa54606e",
+      "size_bytes": 995,
+      "sha256": "6ffe53e04bb45b18eb93363259c70ea35b3c2e282042b9207efe0071781d2176"
+    }
+  ]
+}

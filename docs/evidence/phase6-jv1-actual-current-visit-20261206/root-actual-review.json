@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "root_JV1_actual_branch_evidence_review",
+  "status": "ACTUAL_CLASSIFICATION_GAP_SUPPORTS_NARROW_SOURCE_CORRECTION_REVIEW",
+  "original": {
+    "size_bytes": 2735444,
+    "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+    "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+  },
+  "custody": {
+    "size_bytes": 1435,
+    "sha256": "a4c2c60cbc441271557e694d5e074887b8fbe21afeea9a65c4df6df1b202c1ed",
+    "git_blob": "cc198703dd5554143377b7e7e05499f194a4eb4e"
+  },
+  "terminal": {
+    "size_bytes": 20159,
+    "sha256": "c855e2f82124db64879bf9f796a63b30f8ae52039f27fba1e77743ec26227faa",
+    "git_blob": "72591af4b801858720b6806674109a50783302fb"
+  },
+  "source_binding": {
+    "size_bytes": 2260,
+    "sha256": "55310c99b4e6b2c2738880b69abc397113cbe178c64c9d2d22a8cb9fe1ba5457",
+    "git_blob": "288805f9518094905d9118ad2f29b7118353a3c6"
+  },
+  "exact_raw_span": {
+    "size_bytes": 12734,
+    "sha256": "1b1588be1ed915bdedd3fbae08a940942d26a209d3db090496cd01db5fb9108f",
+    "git_blob": "da13d1f06e04c2a76da8cb2dead6b64c70057ebd"
+  },
+  "packet_outer": {
+    "size_bytes": 10421,
+    "sha256": "8fd9d891786ad556c0db82484641c3015ca9839f7a62fc11eb4313da5407ad29",
+    "git_blob": "9af32e3fff23b550615c310ce0b0998935e1ca40"
+  },
+  "packet_joined": {
+    "size_bytes": 8332,
+    "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+    "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+  },
+  "root_complete_outer_reconstructed_from_original": true,
+  "root_outer_parses": 1,
+  "root_joined_parses": 1,
+  "client_analysis": {
+    "size_bytes": 8557,
+    "sha256": "8eb288bbd60f057cbe8c2998ed15a5efc0b60567ef3575e8e7029454ece2fb2e",
+    "git_blob": "36bfe2e68dc5c88bc4867b7779810fe735641f64"
+  },
+  "client_proof": {
+    "size_bytes": 10281,
+    "sha256": "2288f73625c4d2355bf490acbd5cabd5d057721dd0fe2def9da56356c634d742",
+    "git_blob": "14c83e3538a43c9cb5d3b3d5e08f2d5b043856e5"
+  },
+  "ci_analysis": {
+    "size_bytes": 9990,
+    "sha256": "d7e2247119ee6cdaa3166353d8f6d7958fc372496a2b8a0451d96df019be02fe",
+    "git_blob": "c9c3b965dd7abbf71ef43b318aa23c76a0117acf"
+  },
+  "ci_proof": {
+    "size_bytes": 3807,
+    "sha256": "35e54d38601f595bb87768f47b1c096285287a954162d13f8d2b7e9a712d1c6b",
+    "git_blob": "bc8ce1aad06e6f9edb8351b90de1454def4c1f0a"
+  },
+  "native_permission_contract_limit": {
+    "size_bytes": 4858,
+    "sha256": "b1547a2357f84d9d932d35c291bef1d8f35c894785082562f9f2b0edf6680678",
+    "git_blob": "3667a7928fe50e5613d510620926ff2a03d81a9e"
+  },
+  "findings": [
+    "Current original permission operand returned false after positive multiplier and stationary matching itinerary.",
+    "Separate preparation scan rejected its own positive multiplier before geometry.",
+    "Current same-owner reconciliation reset at sequence2014 because no current preparation candidate and no eligible-open same door; handler then returned false and original height guard fired.",
+    "Prior guide sequence2013 is distinct from current2014 and later client38318/server38317; current fleet ID and geometry remain unobserved.",
+    "Only guarded current-only continuation of an existing owner under actual denial is supported for source preparation; no counterfactual success or earlier71df cause is inferred."
+  ],
+  "correction_proposal": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "correction_derivation": {
+    "size_bytes": 4253,
+    "sha256": "9f2bcee377e4f65ee8f75ab0908e8967edb7efaef16147e7f51274811786b7dc",
+    "git_blob": "286a7b1763d35038b27d366d688209a288e988f1"
+  },
+  "exact_six_span_forward_and_inverse": true,
+  "source_peer_pending": true,
+  "new_native_runs": 0,
+  "artifact_ZIP_budget_allocated": false,
+  "canonical_qualification": false
+}

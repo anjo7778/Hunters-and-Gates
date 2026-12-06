@@ -228,9 +228,11 @@ public final class RenderedModernTransitJourneys {
             this.player=player;this.level=level;this.ticket=ride.ticket;this.journey=ride.name;
             this.leg=ride.legs.indexOf(leg)+1;this.owner=leg.railClosedApproach;
         }
-        void accept(Door door){
+        void accept(Door door,boolean closedVisit){
             if(!collecting||Thread.currentThread()!=thread)return;
             if(owner!=null&&sameRailDoor(owner.door,door))current=door;
+            // A denied positive-door visit may continue only the existing owner.
+            if(!closedVisit)return;
             int distance=nearest==null?-1:Double.compare(door.distance,nearest.distance);
             if(nearest==null||distance<0||distance==0&&door.vehicle<nearest.vehicle)nearest=door;
         }
@@ -643,10 +645,11 @@ public final class RenderedModernTransitJourneys {
             boolean origin=extra.getThisPlatformId()==leg.originPlatform;
             boolean destination=extra.getNextPlatformId()==leg.destinationPlatform;
             boolean route=extra.getThisRouteId()==leg.nativeRoute||extra.getNextRouteId()==leg.nativeRoute;
-            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();
+            boolean doorPermissionDenied=false;
+            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&!(doorPermissionDenied=!vehicle.persistentVehicleData.checkCanOpenDoors());
             if(rail&&!open){
                 observePreparedRailClosure(ride,leg,vehicle);
-                observeClosedRailVisit(ride,leg,vehicle);
+                observeClosedRailVisit(ride,leg,vehicle,doorPermissionDenied);
             }
             if(ferry&&!open)observePreparedFerryClosure(ride,leg,vehicle);
             if(origin)counts[1]++;
@@ -1249,13 +1252,19 @@ public final class RenderedModernTransitJourneys {
                 &&scan.journey.equals(ride.name)&&scan.leg==ride.legs.indexOf(leg)+1;
     }
     /** No candidate from this branch is appended to the original eligible-open list. */
-    private void observeClosedRailVisit(Ride ride,Leg leg,VehicleExtension vehicle){
+    private void observeClosedRailVisit(Ride ride,Leg leg,VehicleExtension vehicle,boolean doorPermissionDenied){
         var scan=leg.railClosedVisitScan;
         if(!railClosedScanMatches(ride,leg,scan)||!scan.collecting||Thread.currentThread()!=scan.thread)return;
         var extra=vehicle.vehicleExtraData;
         if(extra.getThisPlatformId()!=leg.originPlatform||extra.getNextPlatformId()!=leg.destinationPlatform
                 ||extra.getThisRouteId()!=leg.nativeRoute&&extra.getNextRouteId()!=leg.nativeRoute
-                ||vehicle.isMoving()||!(extra.getDoorMultiplier()<=0))return;
+                ||vehicle.isMoving())return;
+        double multiplier=extra.getDoorMultiplier();
+        boolean closedVisit=multiplier<=0;
+        // Entry still requires the original open predicate. This branch only
+        // revalidates the same owned physical approach while permission is denied.
+        if(!closedVisit&&(!doorPermissionDenied||!(multiplier>0)||scan.owner==null
+                ||scan.owner!=leg.railClosedApproach||!railClosedContextMatches(ride,leg,scan.owner)))return;
         var cars=vehicle.getVehicleCarsAndPositions();
         for(int index=0;index<cars.size();index++){
             var pair=cars.get(index);var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;
@@ -1273,7 +1282,7 @@ public final class RenderedModernTransitJourneys {
                     double distance=mc.player.position().distanceToSqr(target);
                     if(distance<=64*64&&Math.abs(target.y-mc.player.getY())<=2
                             &&RenderVehicleHelper.canOpenDoors(box,pose,ignored->{}))
-                        scan.accept(new Door(vehicle.getId(),model.getId(),car,box,target,distance));
+                        scan.accept(new Door(vehicle.getId(),model.getId(),car,box,target,distance),closedVisit);
                 }
             });
         }

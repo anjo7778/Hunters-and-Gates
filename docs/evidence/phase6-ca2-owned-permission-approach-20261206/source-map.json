@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "CA2_single_canonical_source_proposal_map",
+  "status": "READY_FALSE_NOT_COMPOSED",
+  "ready": false,
+  "base_source": "71dfc30da754e0d01956d42e02e4417acc7a2ac3",
+  "source_changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "beforeSha": "119961b5e91bf9f214569ef95bcdb0183ae30da0",
+      "sha": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b",
+      "size_bytes": 176065,
+      "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+      "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+    }
+  ],
+  "exact_derivation": {
+    "size_bytes": 4253,
+    "sha256": "9f2bcee377e4f65ee8f75ab0908e8967edb7efaef16147e7f51274811786b7dc",
+    "git_blob": "286a7b1763d35038b27d366d688209a288e988f1"
+  },
+  "exact_patch": {
+    "size_bytes": 4109,
+    "sha256": "36dd0f953b02620f12793c1f033a2ec4869127d791eff0133ddd663b026faf95",
+    "git_blob": "e8b81417c38e10c946d782b4b2926450b7063d9a"
+  },
+  "other_source_changes": 0,
+  "workflow_changes": 0
+}

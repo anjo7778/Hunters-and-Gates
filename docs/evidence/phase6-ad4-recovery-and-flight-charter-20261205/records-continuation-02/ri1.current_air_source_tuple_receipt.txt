@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "phase6_ad4_current_air_source_tuple_receipt",
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "complete_plan": {
+    "size_bytes": 3297025,
+    "sha256": "5fde9cecdfa348047923bede14cbf07adfe27d70363a6f589976a4896c0a0cc5",
+    "git_blob": "06f465f2bf641e3a2a2fa635a620626ac425058f"
+  },
+  "root_tree_proof": {
+    "size_bytes": 2247,
+    "sha256": "95a3091ee0906a87c0e0a67268fce77e0c235bc208b2737535ccdc562d03c553",
+    "git_blob": "df83b1db73bd6724d020ac11c2eb86c7cffd71a4"
+  },
+  "scope": "Exact bounded tuple fragments from the existing complete reviewed composition plan; all occurrences for each path agree. No new tree read or original endpoint.",
+  "rows": [
+    {
+      "name": "PrivateAirService.java",
+      "occurrences": [
+        {
+          "start_utf16": 328854,
+          "end_utf16_exclusive": 329061,
+          "tuple": {
+            "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "21119d11d1f64d3eb1102fec710239353daefe9e"
+          }
+        },
+        {
+          "start_utf16": 1877589,
+          "end_utf16_exclusive": 1877796,
+          "tuple": {
+            "path": "addon/src/main/java/com/huntersandgates/transport/service/PrivateAirService.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "21119d11d1f64d3eb1102fec710239353daefe9e"
+          }
+        }
+      ]
+    },
+    {
+      "name": "NativeAirTimetableObservation.java",
+      "occurrences": [
+        {
+          "start_utf16": 25314,
+          "end_utf16_exclusive": 25533,
+          "tuple": {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0ecd16a661aa1f3554c35043f1de980e54eb01d4"
+          }
+        },
+        {
+          "start_utf16": 1574049,
+          "end_utf16_exclusive": 1574268,
+          "tuple": {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeAirTimetableObservation.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0ecd16a661aa1f3554c35043f1de980e54eb01d4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "NativeTimetableBound.java",
+      "occurrences": [
+        {
+          "start_utf16": 731171,
+          "end_utf16_exclusive": 731375,
+          "tuple": {
+            "path": "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+          }
+        },
+        {
+          "start_utf16": 2279906,
+          "end_utf16_exclusive": 2280110,
+          "tuple": {
+            "path": "addon/src/testSupport/java/com/huntersandgates/test/NativeTimetableBound.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ModernRuntimeCostProbe.java",
+      "occurrences": [
+        {
+          "start_utf16": 24437,
+          "end_utf16_exclusive": 24649,
+          "tuple": {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+          }
+        },
+        {
+          "start_utf16": 1573172,
+          "end_utf16_exclusive": 1573384,
+          "tuple": {
+            "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0"
+          }
+        }
+      ]
+    }
+  ]
+}

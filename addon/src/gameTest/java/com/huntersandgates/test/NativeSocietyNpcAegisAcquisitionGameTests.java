@@ -2519,6 +2519,11 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                     &&!UniqueAegisLedger.get(server).issued(),
                     "The NPC physically collects the sole original before the player; the raid body cannot restore it from a nonexistent home lease");
                 if(corePickupTick==0)corePickupTick=home.getGameTime();
+                // BEGIN NPC_ASSISTANCE_DECISION_DIAGNOSTIC
+                // Retain the same bounded accounting when native collection
+                // succeeds before the deadline; the observer emits only once.
+                observeAssistanceDecisions(now);
+                // END NPC_ASSISTANCE_DECISION_DIAGNOSTIC
                 // The native instance owns its exit. A generated boss room may
                 // lie beyond an arbitrary player-centered 192-block query.
                 var exit=instance.exit().orElseThrow();

@@ -39,21 +39,32 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Verify original generator and pack bytes
+        id: native_dependencies
         run: |
           python tools/fetch_addon_dependencies.py --full-pack
           python tools/fetch_city_provider_dependencies.py
       - name: Verify original architecture is reproducible
+        id: native_assets
         run: python tools/build_city_architecture.py --check
       - name: Run Python regressions
         if: matrix.society == 'present'
         run: python -m unittest discover -s tests
+      - name: Compile native provider and test fixtures
+        id: native_compile
+        if: ${{ !cancelled() && steps.native_dependencies.outcome == 'success' && steps.native_assets.outcome == 'success' }}
+        working-directory: addon
+        shell: bash
+        run: |
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :compileGameTestJava :compileCityProviderJava :compileCityProviderTestJava
       - name: Run JVM and real native regressions with replacement generators loaded
         working-directory: addon
         shell: bash
         run: |
           ABSENT=false
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
-          ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test :compileCityProviderJava :compileCityProviderTestJava :runCityProviderNative :runGameTestServer
+          ./gradlew --no-daemon -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test :runCityProviderNative :runGameTestServer
       - name: Independently verify the native physical provider component
         run: python tools/verify_city_provider_native.py addon/build/city-provider-native/city-provider-native-result.json --source "$GITHUB_SHA"
       - name: Independently require real native Roads movement and obstruction proof
@@ -63,6 +74,7 @@ jobs:
           if [ "${{ matrix.society }}" = absent ]; then WORLD=addon/build/gametest-without-society; fi
           python tools/verify_roads_native.py "$WORLD" --source "$GITHUB_SHA"
       - name: Verify actual original buildings and native upstairs navigation
+        if: ${{ !cancelled() && steps.native_compile.outcome == 'success' }}
         working-directory: addon
         shell: bash
         run: |
@@ -71,6 +83,7 @@ jobs:
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture :runCityProviderNative
           python ../tools/verify_city_provider_native.py build/city-provider-native-architecture/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --market-frontage
       - name: Walk from actual native asphalt through original doors to upper homes
+        if: ${{ !cancelled() && steps.native_compile.outcome == 'success' }}
         working-directory: addon
         shell: bash
         run: |
@@ -79,6 +92,7 @@ jobs:
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityArchitectureStreetProof=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture-street :runCityProviderNative
           python ../tools/verify_city_provider_native.py build/city-provider-native-architecture-street/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --street-access --market-frontage
       - name: Reserve native facility space and reopen its real saved world
+        if: ${{ !cancelled() && steps.native_compile.outcome == 'success' }}
         working-directory: addon
         shell: bash
         run: |

@@ -11,9 +11,10 @@ import static org.junit.jupiter.api.Assertions.*;
 final class RepairMaterialConservationTest {
     private static CityLifeState populated(){
         var state=new CityLifeState();assertTrue(state.bind("a".repeat(64)));
-        state.registerFacility("f/0/0/house/0","HOUSE",0,0,"Home");
+        state.registerFacility("f/0/0/house/1","HOUSE",0,0,"Home");
         state.registerFacility("f/0/0/shop/0","SHOP",0,0,"Shop");
         state.registerFacility("f/0/0/workshop/0","WORKSHOP",0,0,"Workshop");
+        assertFalse(state.civilians().isEmpty(),"The original populated home supplies a real existing carrier identity");
         return state;
     }
     @Test void explicitOriginalShapeQuotesRetainExistingPricesAndHaveNoUniversalFallback(){

@@ -44,6 +44,17 @@ if (!slrAddonRoles.containsKey(slrAddonTrial)) throw new GradleException('Unknow
 def slrAddonFiles = ['Auras': 'SLR Aura - 1.0.0.jar', 'HunterLife': 'SLR-HunterLife-1.3.0.jar']
 def slrAddonProjects = ['Auras': 1679372, 'HunterLife': 1755377]
 def slrAddonFileIds = ['Auras': 8794713, 'HunterLife': 10027175]
+// The archived successful CDN audit is a trial pin, not a managed pack pin.
+def slrTrialAudit = slrAddonTrial == 'off' ? null : new JsonSlurper().parse(file('slr-addon-trial.audit.json'))
+if (slrTrialAudit != null && (slrTrialAudit.schema != 1 ||
+        slrTrialAudit.scope != 'isolated-slr-addon-metadata-only' ||
+        slrTrialAudit.approvedForRuntime != false || slrTrialAudit.managedPackChanged != false ||
+        slrTrialAudit.nativeGameplayPassed != false))
+    throw new GradleException('Invalid isolated SLR audit receipt.')
+// The observed HunterLife archive has three additional required gameplay
+// providers. Do not silently load a known incomplete graph or spoof mod IDs.
+if ('HunterLife' in slrAddonRoles[slrAddonTrial])
+    throw new GradleException('HunterLife trial blocked: review mcacrime, restaurantsandtaverns, playerrevive and their transitive dependencies before loading.')
 def slrAddonCandidates = []
 slrAddonFiles.each { role, filename ->
     def path = providers.gradleProperty("slr${role}TrialJar").orNull
@@ -60,12 +71,19 @@ slrAddonFiles.each { role, filename ->
         if (ids.size() > 8 || ids.toSet().size() != ids.size() ||
                 ids.any { it in ['minecraft', 'neoforge', 'huntersgates', 'huntersgates_test', 'huntersgates_client_test'] })
             throw new GradleException("Duplicate or reserved trial mod identity: ${role}.")
+        def audited = slrTrialAudit.artifacts.findAll { it.role == role.toLowerCase(java.util.Locale.ROOT) }
+        if (audited.size() != 1 || audited[0].projectID != slrAddonProjects[role] ||
+                audited[0].fileID != slrAddonFileIds[role] || audited[0].filename != filename ||
+                audited[0].observationSource != 'official-cdn-observed' || audited[0].sha256 != hash ||
+                audited[0].modIds.keySet().toSet() != ids.toSet())
+            throw new GradleException("Trial arguments do not match the retained official archive audit: ${role}.")
         def candidate = file(path)
         if (candidate.name != filename)
             throw new GradleException("Unexpected ${role} trial filename; expected ${filename}.")
         if (allMods.any { it.projectID == slrAddonProjects[role] || it.filename.equalsIgnoreCase(filename) })
             throw new GradleException("The ${role} candidate is already present in the pack/dependency locks.")
-        slrAddonCandidates.add([role: role, artifact: candidate, sha256: hash, fileID: slrAddonFileIds[role], modIds: ids])
+        slrAddonCandidates.add([role: role, artifact: candidate, sha256: hash, size: audited[0].size,
+                fileID: slrAddonFileIds[role], modIds: ids])
     } else if (path != null || hash != null || reviewedIds != null) {
         throw new GradleException("Unexpected ${role} trial arguments for profile ${slrAddonTrial}.")
     }
@@ -575,7 +593,7 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
         slrAddonCandidates.each { candidate ->
             def artifact = candidate.artifact
             if (!artifact.isFile() || java.nio.file.Files.isSymbolicLink(artifact.toPath()) ||
-                    artifact.length() == 0 || artifact.length() > 32L * 1024L * 1024L)
+                    artifact.length() == 0 || artifact.length() > 32L * 1024L * 1024L || artifact.length() != candidate.size)
                 throw new GradleException("Missing, unsafe or oversized SLR trial artifact: ${candidate.role}.")
             def digest = MessageDigest.getInstance('SHA-256')
             artifact.withInputStream { stream ->

@@ -1,6 +1,6 @@
 # SLR addon integration — isolated qualification lane
 
-Status: initial source implementation, **not native-tested, not approved for release or pack activation**.
+Status: official archive audit passed; Auras-only native qualification prepared; **not native-tested, not approved for release or pack activation**.
 
 ## Baseline and dependency decisions
 
@@ -176,3 +176,32 @@ optionally `--presentation prefer-sls` selects the isolated alternative client.
 Set GITHUB_SHA to that exact commit for local test execution and retain clean logs.
 A successful result qualifies baseline regression and candidate loading only, not
 Monarch aura selection, HunterLife relationship gameplay, or deployment.
+
+## Successful official archive audit and dependency decisions (December 6, 2026)
+
+The successful run [47690817702](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47690817702)
+recorded both exact archives. `addon/slr-addon-trial.audit.json` retains the original metadata,
+byte sizes, SHA-256/SHA-512 and CI provenance. These are trial-only pins. The audit identifies
+Auras native ID `slr_aura` version `1.2.3` (file advertised 1.0.0), 56,503 bytes; HunterLife
+native ID `hunterbond` version `4.17.0-beta1` (file advertised 1.3.0), 1,545,940 bytes.
+Auras declares MIT internally and no mixins; this is not by itself permission to extract
+assets or redistribute the archive if the publication license differs. HunterLife is ARR.
+
+HunterLife requires `mcacrime [0.7.9,1)`, `restaurantsandtaverns [1.0.0-beta1,)`,
+`playerrevive [2.1.2,3)`, and native Hunter Society `[0.17.0.14,)` (compare the actual
+native metadata rather than CurseForge filename). Its required mixin configurations
+cover crime responders, NPC friendly fire, downed-state, encounters, rescue, gate contacts,
+and gender rendering. Do not guess at transitive dependencies or disable required mixins.
+The HunterLife and both profiles are deliberately blocked pending closure review. Public
+candidate listings for metadata review only: [MCA Crime 0.7.9](https://www.curseforge.com/minecraft/mc-mods/mca-crime/files/9131751)
+and [PlayerRevive 2.1.3](https://www.curseforge.com/minecraft/mc-mods/playerrevive/files/9790494).
+Neither is a selected runtime pin. Inspect their actual dependency metadata and identify
+the Restaurants & Taverns provider before making any integration decision.
+
+The checkpoint branch now contains a branch-only Auras native trial workflow. It repeats
+independent CDN retrieval with both observed hashes, collects public Java signatures using
+javap without executing the mod, runs the baseline and Auras native GameTests on the same
+commit, and requires the original native coverage plus the exact loaded artifact. It
+publishes only API metadata and a native regression receipt; no external JAR is uploaded.
+A successful native trial still needs full rendered acceptance and actual aura behavior
+integration. Run `--native-only` for the native stage, not a replacement for the final verifier.

@@ -135,24 +135,36 @@ def compare_native(baseline: bytes, trial: bytes) -> int:
     return sum(status == "passed" for status in candidate.values())
 
 
-def verify_trial(audit: dict, profile: str, presentation: str, source: str) -> dict:
-    # Reuse the strict existing verifiers; this does not substitute for them.
+def verify_native_trial(audit: dict, profile: str, source: str) -> dict:
     from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
-    from verify_client_smoke import verify as verify_rendered
 
     if not re.fullmatch(r"[a-f0-9]{40}", source):
         raise ValueError("Provide the exact Git commit used by both baseline and trial")
     items = reviewed_candidates(audit, profile)
-    native_dir, client_dir = directories(items, profile, presentation)
+    native_dir, _ = directories(items, profile, "pinned")
     build = ROOT / "addon/build"
     baseline = build / "gametest-world"
     trial = build / native_dir
-    client = build / client_dir
     for run in (baseline, trial):
         verify_gameplay(catalog_at(ROOT), json.loads(bounded(run / "family-evidence.json")),
                         source, catalog_hash_at(ROOT))
     passed = compare_native(bounded(baseline / "gametest-results.xml"), bounded(trial / "gametest-results.xml"))
     check_runtime_log(bounded(trial / "logs/latest.log").decode("utf-8"), items, ("native-server",))
+    return {"schema": 1, "scope": "isolated-slr-addon-native-regression",
+            "source_commit": source, "profile": profile, "native_passed": passed,
+            "runtime_mod_ids": sorted(expected_ids(items)), "rendered_regression_passed": False,
+            "addon_specific_gameplay_passed": False, "approved_for_activation": False}
+
+
+def verify_trial(audit: dict, profile: str, presentation: str, source: str) -> dict:
+    # Reuse the strict existing verifiers; this does not substitute for them.
+    from verify_client_smoke import verify as verify_rendered
+
+    native = verify_native_trial(audit, profile, source)
+    items = reviewed_candidates(audit, profile)
+    _, client_dir = directories(items, profile, presentation)
+    client = ROOT / "addon/build" / client_dir
+    passed = native["native_passed"]
     check_runtime_log(bounded(client / "logs/latest.log").decode("utf-8"), items,
                       ("client-title", "client-reconnected", "client-completed"))
     check_client(json.loads(bounded(client / "client-evidence/result.json")), items, source)
@@ -170,8 +182,12 @@ def main() -> None:
     parser.add_argument("--profile", choices=PROFILES, required=True)
     parser.add_argument("--presentation", choices=("pinned", "prefer-sls"), default="pinned")
     parser.add_argument("--source", required=True)
+    parser.add_argument("--native-only", action="store_true", help="Do not claim rendered or addon-specific gameplay acceptance")
     args = parser.parse_args()
-    print(json.dumps(verify_trial(json.loads(bounded(args.audit)), args.profile, args.presentation, args.source), indent=2))
+    audit = json.loads(bounded(args.audit))
+    result = (verify_native_trial(audit, args.profile, args.source) if args.native_only
+              else verify_trial(audit, args.profile, args.presentation, args.source))
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

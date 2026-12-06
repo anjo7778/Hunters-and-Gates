@@ -1,0 +1,140 @@
+package com.huntersandgates.test.client;
+
+import com.huntersandgates.test.FerryBoardingPolicy;
+import com.huntersandgates.test.FerryBoardingPolicy.*;
+import com.huntersandgates.transport.service.TransportPassengerClient;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicReference;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.mtr.core.data.TransportMode;
+import org.mtr.data.VehicleExtension;
+import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import org.mtr.render.PositionAndRotation;
+
+/** Test-only copies of the original render call, never a second smoothing,
+ * boarding or packet operation. Server rejections are copied on their owning
+ * thread; the client consumes immutable records. */
+public final class NativeFerryBoardingObservation {
+    private static final int MAX_ROWS=16, MAX_CARS=8, MAX_DOORS=4;
+    private static final AtomicReference<Session> ACTIVE=new AtomicReference<>();
+    private NativeFerryBoardingObservation() {}
+    public record Reading(long tick,long vehicle,int car,String model,boolean open,List<Box> doors,
+            Frame frame,Point localPlayer,Point rawHead,boolean before,boolean after,
+            boolean vanillaPassenger,boolean spectator,boolean mountBlocked) {
+        public Reading { doors=List.copyOf(doors); }
+    }
+    private record Key(long vehicle,int car) {}
+    private static final class Session {
+        final Object level,server;final UUID player;final long origin,destination,route;
+        final Map<Key,Reading> cars=new LinkedHashMap<>();
+        final ArrayDeque<Map<String,Object>> history=new ArrayDeque<>();
+        long calls,rows,rejections,mounts;String fault;
+        Session(Object level,Object server,UUID player,long origin,long destination,long route) {
+            this.level=level;this.server=server;this.player=player;this.origin=origin;this.destination=destination;this.route=route;
+        }
+        synchronized void append(Map<String,Object> row) {
+            if(history.size()==MAX_ROWS)history.removeFirst();history.addLast(Map.copyOf(row));rows++;
+        }
+        synchronized void fail(RuntimeException error) {
+            if(fault!=null)return;
+            String detail=error.getClass().getSimpleName();String message=error.getMessage();
+            if(message!=null&&!message.isBlank())detail+=": "+message;
+            detail=detail.replace('\r',' ').replace('\n',' ');
+            fault=detail.substring(0,Math.min(detail.length(),256));
+        }
+    }
+    public static void watch(Object level,Object server,UUID player,long origin,long destination,long route) {
+        Session current=ACTIVE.get();
+        if(current==null||current.level!=level||current.server!=server||!current.player.equals(player)
+                ||current.origin!=origin||current.destination!=destination||current.route!=route)
+            ACTIVE.set(new Session(level,server,player,origin,destination,route));
+    }
+    public static boolean active() { return ACTIVE.get()!=null; }
+    public static void stop() { ACTIVE.set(null); }
+
+    /** Called after exactly one original startRiding invocation. Its arguments
+     * and original car pose are already selected by the native renderer. */
+    public static void rendered(VehicleExtension vehicle,PositionAndRotation pose,ObjectArrayList<AABB> boxes,
+            long id,int car,double x,double y,double z,boolean before,boolean after) {
+        Session session=ACTIVE.get();if(session==null)return;
+        try {
+            var mc=Minecraft.getInstance();
+            if(mc.level!=session.level||mc.player==null||!mc.player.getUUID().equals(session.player)
+                    ||vehicle.getTransportMode()!=TransportMode.BOAT)return;
+            if(id!=vehicle.getId())throw new IllegalStateException("Original rendered vehicle changed");
+            var extra=vehicle.vehicleExtraData;
+            boolean matching=extra.getThisPlatformId()==session.origin&&extra.getNextPlatformId()==session.destination
+                    &&(extra.getThisRouteId()==session.route||extra.getNextRouteId()==session.route);
+            Key key=new Key(id,car);
+            synchronized(session) {
+                long tick=mc.level.getGameTime();
+                session.cars.entrySet().removeIf(entry->tick<entry.getValue().tick()
+                        ||tick-entry.getValue().tick()>FerryBoardingPolicy.MAX_POSE_AGE_TICKS);
+                if(!matching&&!session.cars.containsKey(key))return;
+                if(!session.cars.containsKey(key)&&session.cars.size()==MAX_CARS)
+                    throw new IllegalStateException("Bounded rendered car inventory exceeded");
+                if(boxes.size()>MAX_DOORS)throw new IllegalStateException("Bounded original boat doors exceeded");
+                Point origin=transform(pose,Vec3.ZERO);
+                Frame frame=new Frame(origin,transform(pose,new Vec3(1,0,0)).subtract(origin),
+                        transform(pose,new Vec3(0,1,0)).subtract(origin),transform(pose,new Vec3(0,0,1)).subtract(origin));
+                var head=vehicle.getHeadPositionAndTiltAngle().position();
+                Reading reading=new Reading(tick,id,car,extra.immutableVehicleCars.get(car).getVehicleId(),
+                        matching&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0&&!boxes.isEmpty(),
+                        boxes.stream().map(NativeFerryBoardingObservation::box).toList(),frame,new Point(x,y,z),
+                        new Point(head.x(),head.y(),head.z()),before,after,mc.player.isPassenger(),mc.player.isSpectator(),
+                        TransportPassengerClient.mountBlocked(id));
+                session.cars.put(key,reading);session.calls++;
+                if(!before&&after){session.mounts++;var row=new LinkedHashMap<>(facts(reading));row.put("event","original_native_mount");session.append(row);}
+            }
+        } catch(RuntimeException error) { session.fail(error); }
+    }
+    public static void rejected(ServerPlayer player,long vehicle,String reason) {
+        Session session=ACTIVE.get();if(session==null||session.server!=player.server||!session.player.equals(player.getUUID()))return;
+        try {
+            String bounded=reason==null?"":reason.substring(0,Math.min(reason.length(),256));
+            synchronized(session) {
+                session.rejections++;
+                session.append(Map.of("event","original_server_rejection","server_tick",player.serverLevel().getGameTime(),
+                        "vehicle",Long.toString(vehicle),"player",player.getUUID().toString(),"reason",bounded));
+            }
+        } catch(RuntimeException error) { session.fail(error); }
+    }
+    public static List<Reading> readings() {
+        Session session=ACTIVE.get();if(session==null)return List.of();
+        synchronized(session) { return List.copyOf(session.cars.values()); }
+    }
+    public static void decision(Map<String,Object> row) { Session session=ACTIVE.get();if(session!=null)session.append(row); }
+    public static Map<String,Object> evidence() {
+        Session session=ACTIVE.get();if(session==null)return Map.of();
+        synchronized(session) {
+            return Map.of("schema",1,"kind","original_rendered_ferry_boarding_v1","history_limit",MAX_ROWS,
+                    "observations_total",session.rows,"original_calls",session.calls,"native_mount_transitions",session.mounts,
+                    "server_rejections",session.rejections,"observer_fault",session.fault==null?"":session.fault,
+                    "history",List.copyOf(session.history),
+                    "scope","Original rendered boarding-call geometry and server rejections; bounded recent observations, not every native call");
+        }
+    }
+    public static String fault() { Session session=ACTIVE.get();if(session==null)return "";synchronized(session){return session.fault==null?"":session.fault;} }
+    public static Map<String,Object> facts(Reading reading) {
+        var result=new LinkedHashMap<String,Object>();
+        result.put("client_tick",reading.tick);result.put("vehicle",Long.toString(reading.vehicle));result.put("car",reading.car);
+        result.put("model",reading.model);result.put("open_itinerary_door",reading.open);
+        result.put("original_allowed_door_boxes",reading.doors.stream().map(NativeFerryBoardingObservation::bounds).toList());
+        result.put("derived_native_contains_passed_tuple",reading.doors.stream().map(box->box.containsNative(reading.localPlayer)).toList());
+        result.put("rendered_frame",List.of(point(reading.frame.origin()),point(reading.frame.xAxis()),point(reading.frame.yAxis()),point(reading.frame.zAxis())));
+        result.put("original_local_player",point(reading.localPlayer));result.put("raw_native_head",point(reading.rawHead));
+        result.put("native_rider_before",reading.before);result.put("native_rider_after",reading.after);
+        result.put("vanilla_passenger",reading.vanillaPassenger);result.put("spectator",reading.spectator);result.put("mount_blocked",reading.mountBlocked);
+        return Map.copyOf(result);
+    }
+    public static Box box(AABB b) { return new Box(b.minX,b.minY,b.minZ,b.maxX,b.maxY,b.maxZ); }
+    public static Point point(Vec3 p) { return new Point(p.x,p.y,p.z); }
+    public static List<Double> point(Point p) { return List.of(p.x(),p.y(),p.z()); }
+    public static List<Double> bounds(Box b) { return List.of(b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()); }
+    private static Point transform(PositionAndRotation pose,Vec3 point) {
+        return point(pose.transformForwards(point,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add));
+    }
+}

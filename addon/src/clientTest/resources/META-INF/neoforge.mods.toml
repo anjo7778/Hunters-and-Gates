@@ -17,6 +17,9 @@ config="huntersgates.client_test.city.mixins.json"
 [[mixins]]
 config="huntersgates.client_test.modern_cost.mixins.json"
 
+[[mixins]]
+config="huntersgates.client_test.ferry.mixins.json"
+
 [[dependencies.huntersgates_client_test]]
 modId="huntersgates"
 type="required"

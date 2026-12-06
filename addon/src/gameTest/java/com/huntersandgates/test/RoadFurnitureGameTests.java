@@ -104,7 +104,7 @@ public final class RoadFurnitureGameTests {
         var vehicle=new BlockPos(head.point().x(),head.groundY()+4,head.point().z());var pedestrian=vehicle.below();var position=new ChunkPos(vehicle);
         var field=RoadFurnitureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
         var active=(Map<ServerLevel,Object>)field.get(null);var previous=active.get(level);
-        boolean[] finished={false},cleaned={false};int[] ticks={0},phase={0},readyWait={0},liveTicks={0};boolean[] green={false},walk={false};
+        boolean[] finished={false},cleaned={false};int[] ticks={0},phase={0},readyWait={0},liveTicks={0},fullRequests={0};boolean[] green={false},walk={false};
         helper.assertTrue(!level.getForcedChunks().contains(position.toLong()),"The remote signal fixture starts outside all forced simulation chunks");
         Runnable cleanup=()->{
             if(cleaned[0])return;cleaned[0]=true;
@@ -138,13 +138,26 @@ public final class RoadFurnitureGameTests {
                     if(ticks[0]>RoadFurnitureServer.CYCLE_TICKS){
                         com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_COLD_PASSED game_tick={} fixture_ticks={} chunk={} entity_ticking=false",level.getGameTime(),ticks[0],position);
                         level.setChunkForced(position.x,position.z,true);phase[0]=1;
+                        // Native entity-ticking admission needs the radius-two FULL
+                        // neighbourhood. Prepare it only after the complete cold proof
+                        // and the original single forced ticket; readiness stays native.
+                        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_PREPARATION stage=begin {}",
+                                signalReadiness(helper,vehicle,position,ticks[0],readyWait[0],fullRequests[0]));
+                        for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++){
+                            level.getChunk(position.x+dx,position.z+dz,ChunkStatus.FULL,true);fullRequests[0]++;
+                        }
+                        com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_PREPARATION stage=full_complete {}",
+                                signalReadiness(helper,vehicle,position,ticks[0],readyWait[0],fullRequests[0]));
                     }
                     return;
                 }
                 if(!level.isPositionEntityTicking(vehicle)||!level.areEntitiesLoaded(position.toLong())){
-                    if(++readyWait[0]>=4000)helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket");
+                    if(++readyWait[0]>=4000)helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket; "
+                            +signalReadiness(helper,vehicle,position,ticks[0],readyWait[0],fullRequests[0]));
                     return;
                 }
+                if(phase[0]==1)com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_PREPARATION stage=entity_ready {}",
+                        signalReadiness(helper,vehicle,position,ticks[0],readyWait[0],fullRequests[0]));
                 phase[0]=2;liveTicks[0]++;RoadFurnitureServer.tick(level);
                 boolean allowVehicle=RoadFurnitureServer.signalAllows(level.getGameTime(),head.eastWest()),allowWalk=RoadFurnitureServer.walkAllows(level.getGameTime());
                 helper.assertTrue(level.getBlockState(vehicle).is(allowVehicle?Blocks.LIME_STAINED_GLASS:Blocks.RED_STAINED_GLASS)
@@ -158,6 +171,14 @@ public final class RoadFurnitureGameTests {
                 }
             }catch(RuntimeException|Error failure){finished[0]=true;cleanup.run();throw failure;}
         });
+    }
+
+    private static String signalReadiness(GameTestHelper helper,BlockPos vehicle,ChunkPos position,int fixtureTicks,int readyWait,int fullRequests){
+        var level=helper.getLevel();
+        return "game_tick="+level.getGameTime()+" helper_tick="+helper.getTick()+" fixture_ticks="+fixtureTicks
+                +" readiness_wait="+readyWait+" chunk="+position+" full_requests_completed="+fullRequests+"/25"
+                +" forced="+level.getForcedChunks().contains(position.toLong())
+                +" entity_ticking="+level.isPositionEntityTicking(vehicle)+" entities_loaded="+level.areEntitiesLoaded(position.toLong());
     }
 
     static Fixture fixture(long seed, int originX, int originZ) {

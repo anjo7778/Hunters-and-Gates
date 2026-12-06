@@ -233,3 +233,27 @@ custody, companions and downed/revive transitions. Do not bypass required
 dependencies or mixins. Keep the HunterLife/both runtime profiles blocked until
 that review is complete. This independent checkpoint avoids cancelling the
 Auras native trial on the sibling evidence-verifier branch.
+
+
+### First dependency audit results and correction
+
+Run [47694380432](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47694380432)
+passed all seven archive retrievals and all four offline controls.
+The exact observed archive metadata is retained in
+`docs/verification/hunterlife-first-dependency-audit.json`; the original full
+artifact is 16005484818. The pinned Hunter Society JAR actually declares
+`hunter_society 0.17.0.14`, satisfying HunterLife's declared minimum;
+SLR declares `sololeveling 1.3.3`. The first report's missing-provider set
+included GeckoLib (already pinned but not in that subset), GreenhouseConfig
+(declared inside Brewin' and Chewin'), and Refurbished Furniture. Restaurants
+and Taverns actually requires `refurbished_furniture [1.0.22,1.1)`, NOT Paladin's
+Furniture. Remove Paladin solely from this candidate set. Select Refurbished
+Furniture 1.0.22 file 7473565 and Framework 0.13.11 file 7530361 as official
+1.21.1 NeoForge inspection candidates, not active pins.
+
+The follow-up re-verifies the existing GeckoLib and staged Farmer's Delight
+archives, inspects immediate Jar-in-Jar metadata to identify the actual nested
+GreenhouseConfig provider, and adds the two official corrected candidates.
+A provider listed in a nested archive is still only an observation until
+NeoForge resolves it; the range and runtime acceptance remain open.
+No HunterLife profile is enabled by this audit.

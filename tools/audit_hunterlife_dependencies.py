@@ -26,7 +26,8 @@ CANDIDATES = (
     ("creativecore", 257814, 9542277, "CreativeCore_NEOFORGE_v2.13.54_mc1.21.1.jar"),
     ("minecraft-comes-alive-reborn", 535291, 8658484, "mca-neoforge-7.7.36-beta.3+1.21.1.jar"),
     ("brewin-and-chewin", 637808, 8309583, "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar"),
-    ("paladins-furniture", 663141, 6422552, "paladin-furniture-mod-1.4.3-neoforge-mc1.21.1.jar"),
+    ("refurbished-furniture", 897116, 7473565, "refurbished_furniture-neoforge-1.21.1-1.0.22.jar"),
+    ("framework", 549225, 7530361, "framework-neoforge-1.21.1-0.13.11.jar"),
 )
 
 
@@ -63,6 +64,40 @@ def retrieve(file_id, name):
     return raw
 
 
+def nested_providers(jar, declarations):
+    """Read declared embedded metadata without extracting or executing any class."""
+    providers = []
+    seen = set()
+    if len(declarations) > 32:
+        raise ValueError("Excessive nested dependency declarations")
+    for declaration in declarations:
+        path = declaration["path"]
+        if (not path.startswith("META-INF/") or ".." in path.split("/")
+                or not path.endswith(".jar") or path in seen):
+            raise ValueError("Unsafe or ambiguous declared nested archive")
+        seen.add(path)
+        entries = [entry for entry in jar.infolist() if entry.filename == path]
+        if len(entries) != 1 or not 0 < entries[0].file_size <= MAX_JAR:
+            raise ValueError("Missing or oversized declared nested archive")
+        raw = jar.read(entries[0])
+        with zipfile.ZipFile(io.BytesIO(raw)) as nested:
+            ids = {}
+            dependencies = {}
+            if "META-INF/neoforge.mods.toml" in nested.namelist():
+                metadata = tomllib.loads(read_metadata(nested, "META-INF/neoforge.mods.toml"))
+                mods = metadata.get("mods", [])
+                ids = {mod["modId"]: mod["version"] for mod in mods}
+                if len(ids) != len(mods):
+                    raise ValueError("Duplicate nested mod ID")
+                dependencies = metadata.get("dependencies", {})
+            # Jar-in-Jar may contain a library rather than a loader-visible mod.
+            providers.append({"path": path, "identifier": declaration.get("identifier"),
+                              "artifactVersion": declaration.get("version", {}).get("artifactVersion"),
+                              "sha256": hashlib.sha256(raw).hexdigest(), "size": len(raw),
+                              "modIds": ids, "dependencies": dependencies})
+    return providers
+
+
 def inspect(raw):
     if not 0 < len(raw) <= MAX_JAR:
         raise ValueError("Invalid candidate archive size")
@@ -91,7 +126,7 @@ def inspect(raw):
                 "sha512": hashlib.sha512(raw).hexdigest(), "modIds": ids,
                 "license": data.get("license"), "loaderVersion": data.get("loaderVersion"),
                 "dependencies": data.get("dependencies", {}), "mixins": mixins,
-                "nestedJarDeclarations": nested}
+                "nestedJarDeclarations": nested, "nestedProviders": nested_providers(jar, nested)}
 
 
 def required_edges(artifacts, active_ids, staged_ids):
@@ -103,9 +138,16 @@ def required_edges(artifacts, active_ids, staged_ids):
     for item in artifacts:
         for mod_id, version in item["modIds"].items():
             providers.setdefault(mod_id, []).append({"source": item["role"], "version": version})
+    for item in artifacts:
+        for nested in item.get("nestedProviders", []):
+            for mod_id, version in nested["modIds"].items():
+                providers.setdefault(mod_id, []).append({
+                    "source": item["role"] + ":nested", "version": version,
+                    "sha256": nested["sha256"]})
     edges = []
     for item in artifacts:
-        for owner, declarations in item["dependencies"].items():
+        groups = [item["dependencies"]] + [entry["dependencies"] for entry in item.get("nestedProviders", [])]
+        for owner, declarations in ((owner, declarations) for group in groups for owner, declarations in group.items()):
             for dep in declarations:
                 if dep.get("type") != "required" and dep.get("mandatory") is not True:
                     continue
@@ -126,7 +168,7 @@ def run():
     active = {"minecraft": pack["minecraft"], "neoforge": pack["neoforge"]}
     baseline = []
     # Compare the actual archive version, not the version in the filename.
-    for project in (1003429, 1686831):
+    for project in (1003429, 1686831, 388172):
         pin, = [m for m in pack["mods"] if m.get("projectID") == project]
         raw = retrieve(pin["fileID"], pin["filename"])
         if len(raw) != pin["size"] or hashlib.sha256(raw).hexdigest() != pin["sha256"]:
@@ -135,9 +177,20 @@ def run():
         baseline.append({"role": "baseline", "filename": pin["filename"], **observed})
         active.update(observed["modIds"])
     staged = {}
+    staged_observations = []
+    # Verify the already staged Farmer's Delight rather than silently substitute
+    # a different release or treat staged mods as part of the active pack.
+    import packlib
     for mod in deps["mods"]:
         if mod.get("modId") == "farmersdelight":
-            staged["farmersdelight"] = mod["modVersion"]
+            raw = packlib.download(mod["url"])
+            if len(raw) != mod["size"] or hashlib.sha256(raw).hexdigest() != mod["sha256"]:
+                raise ValueError("Staged food artifact no longer matches its existing pin")
+            observed = inspect(raw)
+            if observed["modIds"].get("farmersdelight") != mod["modVersion"]:
+                raise ValueError("Staged Farmer's Delight native version differs from pin")
+            staged.update(observed["modIds"])
+            staged_observations.append({"role": "staged-food", "filename": mod["filename"], **observed})
     # Preserve each successful observation if a single provider has bad metadata.
     observations = [hunter]
     failures = []
@@ -151,12 +204,14 @@ def run():
         except Exception as exc:
             failures.append({**identity, "error": type(exc).__name__ + ": " + str(exc)})
     edges = required_edges(observations, active, staged)
+    # Retain the baseline versions and staged artifact evidence, not just their filenames.
     return {"schema": 1, "scope": "hunterlife-read-only-dependency-discovery",
             "sourceAudit": receipt["auditEvidence"], "baseline": baseline,
             "activeProviderSubset": active, "stagedProviders": staged,
+            "stagedObservations": staged_observations,
             "artifacts": observations, "failures": failures, "requiredEdges": edges,
             "unresolvedProviders": sorted({e["target"] for e in edges if e["status"] == "missing-provider"}),
-            "coverage": "selected provider subset; nested jars, Maven ranges, full pack and runtime remain unverified",
+            "coverage": "selected providers and immediate declared nested metadata; Maven ranges, nested selection, full pack and runtime remain unverified",
             "dependencyClosureApproved": False, "nativeGameplayPassed": False, "approvedForActivation": False}
 
 

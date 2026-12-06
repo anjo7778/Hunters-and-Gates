@@ -10,6 +10,7 @@
     "ModernRuntimeTransportCostMixin",
     "ModernRuntimeWorkCostMixin",
     "NativeGarageStorageObservationMixin",
+    "NativeAircraftCollectionObservationMixin",
     "NativeFerryBoardingPoseObservationMixin",
     "NativeBoardingMovementObservationMixin",
     "NativeBoardingPacketObservationMixin",

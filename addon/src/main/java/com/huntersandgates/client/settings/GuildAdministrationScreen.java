@@ -1,5 +1,7 @@
 package com.huntersandgates.client.settings;
 
+import com.huntersandgates.currency.client.CurrencyClientLabels;
+
 import com.huntersandgates.society.network.SocietyView.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -62,7 +64,7 @@ public final class GuildAdministrationScreen extends Screen {
                 append(wrapped,"Native guild treasury: "+gold(guild.treasury()));
                 append(wrapped,"Recorded daily salaries of listed living NPCs: "+gold(admin.dailySalary()));
                 append(wrapped,"Scheduled funded regional-office upkeep: "+gold(admin.officeUpkeep())+" per society day.");
-                append(wrapped,"New regional office setup: 500 guild gold; funded days cost 25 per office.");
+                append(wrapped,CurrencyClientLabels.text("New regional office setup: 500 guild Credits; funded days cost 25 per office."));
                 append(wrapped,"These are recorded amounts, not a predicted balance. Recruitment bonuses, native contracts and other debits remain native.");
             }
             case LOGISTICS -> {
@@ -105,7 +107,7 @@ public final class GuildAdministrationScreen extends Screen {
                 else{
                     var region=admin.regions().get(regionIndex);
                     button("Review office opening",8,top+22,w-16,()->openRegion(region),current()&&region.mayOpen(),false,
-                            "Review 500 guild gold setup and 25 per funded day");
+                            CurrencyClientLabels.text("Review 500 guild Credits setup and 25 per funded day"));
                     append(wrapped,"Region "+(regionIndex+1)+"/"+admin.regions().size()+": "+region.name());
                     append(wrapped,"Recorded national relation: "+human(region.relation()));
                     append(wrapped,"Ordinary reciprocal travel: "+(region.travel()?"Allowed":"Restricted"));
@@ -123,7 +125,7 @@ public final class GuildAdministrationScreen extends Screen {
         button("More",12+third,h-26,third,()->{page++;rebuildWidgets();},page+1<reading.pages,false,"More details");
         button("Back",w-third-8,h-26,third,this::onClose,true,false,"Return without submitting");
     }
-    private static String gold(long amount){return String.format(Locale.ROOT,"%,d gold",amount);}
+    private static String gold(long amount){return String.format(Locale.ROOT,CurrencyClientLabels.text("%,d Credits"),amount);}
     private static String human(String value){return value.isBlank()?"Unavailable":value.replace('_',' ').toLowerCase(Locale.ROOT);}
     private void append(List<FormattedCharSequence> out,String text){out.addAll(font.split(Component.literal(text),w-20));}
     private Button button(String label,int xx,int yy,int ww,Runnable run,boolean active,boolean selected,String hint){
@@ -146,7 +148,7 @@ public final class GuildAdministrationScreen extends Screen {
         if(minecraft==null||!current()||!admin.regions().contains(region)||!region.mayOpen())return;
         var action=new Action("branch_open_region","Open regional office","Actual native costs, lawful travel and available office capacity are rechecked.");
         minecraft.setScreen(new SocietyActionScreen(parent,action,row.id()+"/"+region.country(),region.name(),
-                List.of("Guild: "+row.title(),"Setup: 500 native guild gold","Funded upkeep: 25 gold per society day",
+                List.of("Guild: "+row.title(),CurrencyClientLabels.text("Setup: 500 native guild Credits"),CurrencyClientLabels.text("Funded upkeep: 25 Credits per society day"),
                         "Recruitment salaries and signing bonuses are additional."),SocietyActionForm.of(action.verb()),guild));
     }
     @Override public void renderBackground(GuiGraphics g,int mx,int my,float delta){

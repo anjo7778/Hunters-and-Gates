@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "kind": "independent-static-review",
+  "decision": "approved_for_focused_hosted_verification",
+  "reviewed_at_utc": "2026-12-04 14:48:35 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "tree": "904bae4b3968f91668b92390ecc4a5009e8f8c68",
+  "base_tree": "c9c7d138ca1fce9af6ac2908dd77557522eec953",
+  "base_native_source": "90403c939215f639acfd0e14dda4e45c757682ab",
+  "previous_recovery_review": "89ab28c09fcc49d64a18aabbeff1b8f418e9c56b",
+  "files": [
+    {
+      "kind": "java",
+      "bytes": 181200,
+      "sha256": "3c20c1bb093261a46859dd397685f054a5762a1d615f17dd6bfa167045d5f425",
+      "git_blob": "415a9d48fb35aff1400aab6048645a603b19e12c",
+      "sha1": "8072deaa9038573e81e0bb033a0166e977f9bdbf"
+    },
+    {
+      "kind": "validator",
+      "bytes": 13988,
+      "sha256": "724e475b5d958a0c4211df1b43e811aada88f3423bcf87ac14d043832e5b3029",
+      "git_blob": "43fbf7e365fc15675bbbbe8735e10bc743a0f852",
+      "sha1": "8c59fe1499cdef269ef504b607fb2afb8be2626e"
+    },
+    {
+      "kind": "tests",
+      "bytes": 8670,
+      "sha256": "defa50631cfdef7f78bd1b532d42aa74a347e02be4089d54cee57064efd167ff",
+      "git_blob": "aa7276126cceeafd2015269342c10c44e08024f9",
+      "sha1": "a455b5f0abb080a298db875fd077ea9c202950e7"
+    },
+    {
+      "kind": "workflow",
+      "bytes": 34478,
+      "sha256": "3bc35726ad399fd6dfb80c88d49b5c690657b07bdca5b1c29889dd21c2ca70c9",
+      "git_blob": "45d03cf266604ddb4143e66d8ae380fc575ea442",
+      "sha1": "0f6853346df370c9a521298256573a7b4693e6a1"
+    },
+    {
+      "kind": "patch",
+      "bytes": 58912,
+      "sha256": "e192edb6adf6b487c0f7199fc7d6d2ed9cb483deca7cab62d58c3af8018a41a1",
+      "git_blob": "fa9ea46d7efa41bbd9597559e74825aa624dada2",
+      "sha1": "2102f6bee778d6c4473bf6ea77963c06ae835f73"
+    }
+  ],
+  "tree_authentication": {
+    "base_tree": "c9c7d138ca1fce9af6ac2908dd77557522eec953",
+    "proposal_tree": "904bae4b3968f91668b92390ecc4a5009e8f8c68",
+    "base_entries": 5774,
+    "entries": 5776,
+    "changed": [
+      {
+        "path": ".github/workflows/food-credits-native-diagnostic.yml",
+        "prior": "d7da3f2f58aa04d7fbdeaede2cd66bfbc69a09a8",
+        "blob": "45d03cf266604ddb4143e66d8ae380fc575ea442",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "prior": "9bbc34ade68aac40af8208a77380f2c0468def71",
+        "blob": "415a9d48fb35aff1400aab6048645a603b19e12c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "tests/test_npc_entrant_approach.py",
+        "prior": null,
+        "blob": "aa7276126cceeafd2015269342c10c44e08024f9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "tools/verify_npc_entrant_approach.py",
+        "prior": null,
+        "blob": "43fbf7e365fc15675bbbbe8735e10bc743a0f852",
+        "mode": "100644",
+        "type": "blob"
+      }
+    ],
+    "removed": []
+  },
+  "patch_reapplied_exactly": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "base_blob": "9bbc34ade68aac40af8208a77380f2c0468def71",
+      "candidate_blob": "415a9d48fb35aff1400aab6048645a603b19e12c",
+      "exact": true
+    },
+    {
+      "path": "tools/verify_npc_entrant_approach.py",
+      "base_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "candidate_blob": "43fbf7e365fc15675bbbbe8735e10bc743a0f852",
+      "exact": true
+    },
+    {
+      "path": "tests/test_npc_entrant_approach.py",
+      "base_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "candidate_blob": "aa7276126cceeafd2015269342c10c44e08024f9",
+      "exact": true
+    },
+    {
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "base_blob": "d7da3f2f58aa04d7fbdeaede2cd66bfbc69a09a8",
+      "candidate_blob": "45d03cf266604ddb4143e66d8ae380fc575ea442",
+      "exact": true
+    }
+  ],
+  "protected_methods": [
+    {
+      "name": "@Override void fight(",
+      "byte_identical": true,
+      "bytes": 3049,
+      "sha256": "9fc49c1bfdb8cd3061f3bd2558ec41922b7393dd12bfa06d5c85ca30dcc2b754"
+    },
+    {
+      "name": "@Override boolean afterDrops(",
+      "byte_identical": true,
+      "bytes": 18820,
+      "sha256": "8f2e82e5325bb581ee7b0ee7fc47ce15020a3dcf9179c3965006a3b22eaab040"
+    },
+    {
+      "name": "AltarChoice altarApproach(",
+      "byte_identical": true,
+      "bytes": 8378,
+      "sha256": "3042f4ac3810480f9de6b29360d08f56f141533b0429e49af8d56ffc147fb8a8"
+    },
+    {
+      "name": "AltarRay originalAltarRay(",
+      "byte_identical": true,
+      "bytes": 1823,
+      "sha256": "decb63286ef11bb45ff092941308fd535d8caf79c40c5a6939b565f24db71d6d"
+    },
+    {
+      "name": "boolean moveToOriginalAltar(",
+      "byte_identical": true,
+      "bytes": 1048,
+      "sha256": "427c19914b9a732b91a190ab900af33de3fe1bcc0f38ba74856dd2ecbe10f014"
+    },
+    {
+      "name": "void advanceAltarGroundTransition(",
+      "byte_identical": true,
+      "bytes": 5193,
+      "sha256": "3e87d8a28f6b8413d57d99a1bdf94ed9ec6365cf2d582d72f3e651fc76b53e40"
+    },
+    {
+      "name": "void ordinaryAltarGroundRoute(",
+      "byte_identical": true,
+      "bytes": 1065,
+      "sha256": "164c32344643f641a0ea91d5de356c11fbdbcab3c9d125ed09681adae951f0b1"
+    },
+    {
+      "name": "List<Vec3> altarGroundSegments(",
+      "byte_identical": true,
+      "bytes": 822,
+      "sha256": "9f9d3c0a4c3a3dd7721459991191153895ab9b1827e2cb40c5d6996faa339740"
+    },
+    {
+      "name": "void planAltarGroundRoute(",
+      "byte_identical": true,
+      "bytes": 4842,
+      "sha256": "935b660d79afd6e276941ce66db5ee92e73e5278796f18c0b35f60b07eb5c1aa"
+    },
+    {
+      "name": "void keepPlayerClearOfOriginalCore(",
+      "byte_identical": true,
+      "bytes": 3708,
+      "sha256": "14f7a07040c4d3da71b5b922618f2fc603dd443ac770d9d5bb1d678dd817171c"
+    },
+    {
+      "name": "void resumeOriginalCompanions(",
+      "byte_identical": true,
+      "bytes": 6380,
+      "sha256": "c29ddd8638beb18c8dad2cae9e862fbc06044c09691b2e68956d162394f55752"
+    },
+    {
+      "name": "boolean clearAltarGroundSegment(",
+      "byte_identical": true,
+      "bytes": 246,
+      "sha256": "6f59b2bd3015d80c3228d5e412dd547e95a7996588d495ed397660f82ac12f45"
+    },
+    {
+      "name": "boolean horizontallyClearOfOriginalCore(",
+      "byte_identical": true,
+      "bytes": 506,
+      "sha256": "456c6c883090c714ea73a5339dd9351e06e19ed0499fa489db985816ccee75fb"
+    },
+    {
+      "name": "boolean recoverAltarGroundStart(",
+      "byte_identical": true,
+      "bytes": 1619,
+      "sha256": "1a968d9ab2dc256a63529a9b06be7d7e02b5cde53ddba7f30b77cc5289986561"
+    }
+  ],
+  "combat_caller": {
+    "original_hash": {
+      "bytes": 4472,
+      "sha256": "7beecf5790ad276635c1ba6fcb4461e566a92a623496da3212a6f0d1ab72ba02",
+      "git_blob": "5f25f2e17794f56eb6b67a1de21ee07b738821f3",
+      "sha1": "c5b69ecc065c6a108abc8a6f46a25ff9af80274b"
+    },
+    "candidate_hash": {
+      "bytes": 4476,
+      "sha256": "476671f64c362ee4f6f99614dc495e91c621d371adcaa2f0c474c34605238fff",
+      "git_blob": "651112f830fa6f690aa23e14b7f83d5ff66b7677",
+      "sha1": "6208ae1b3c6d8a078a8e01cc8f06e38b7c665f72"
+    },
+    "only_change": "Pass already-available now to observation; original gameplay remains unchanged."
+  },
+  "findings": [
+    "The original three heights and eight offsets, candidate construction, native AABB-range predicate, endpoint-volume then whole-sweep evaluation, single original COLLIDER/NONE clip, and minimum-distance selected result retain the original order and operands.",
+    "Each existing room/core/load/ticking/noCollision result is evaluated before the identity-return observation wrapper. Native query exceptions are not caught by the observer, and observation exceptions increment diagnostic errors without replacing native returns.",
+    "The scope is confined to one entrantApproach invocation and is cleared in finally. A call that exits before completion is distinguished from completed calls; the validator refuses missing/invented accounting and nonzero observation errors.",
+    "The final enhancement adds exactly 12 fixed endpoint/sweep false-guard counters, per completed call and globally, plus the first actual non-MISS original clip for each retained failed call. It reads existing results only and does not retry range, collision, readiness or clip queries.",
+    "Only first and last completed no-candidate call facts are retained. Each has first/last rejected candidates and at most one blocked clip. The global and per-call maps have fixed keys; no unbounded per-tick or per-candidate history is retained.",
+    "The writer uses verified EXACT_SOURCE before GITHUB_SHA/local, the original fresh-world UUID, compact UTF-8 JSON and a final newline. The 16,384-byte cap includes that newline and refuses overflow rather than truncating facts.",
+    "The reader requires a regular non-symlink receipt and original regular sibling fresh-world.marker, bounded 128-byte marker data, canonical matching UUID, exact 40-hex source identity and fixed caps. Its success message explicitly leaves acquisition separately required.",
+    "The reader preserves the distinction between a valid stage4 zero-call diagnostic and actual post-boss approach calls. It checks completed 24-candidate accounting, exclusive outcome and endpoint/sweep false-guard totals, first/last failed-call ordering, actual range/room/core geometry, original short-circuit query counts and required blocked-clip facts.",
+    "The six new unittest methods include valid zero-call/core-refusal/blocked-clip examples and negative controls for counts, short-circuit and core geometry, missing clip/wrong indices, source/stage/caps/errors, original marker binding, UTF-8 and exact newline-inclusive byte boundary. These tests were read, not executed."
+  ],
+  "workflow": {
+    "base_blob": "d7da3f2f58aa04d7fbdeaede2cd66bfbc69a09a8",
+    "candidate_blob": "45d03cf266604ddb4143e66d8ae380fc575ea442",
+    "exact_reversal_to_original": true,
+    "unchanged_steps": [
+      {
+        "name": "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+        "sha256": "688016ca12725d03362180fcb69c4020406b9ac0984b0f43182a6340acaab9d4",
+        "bytes": 148
+      },
+      {
+        "name": "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "sha256": "c2049f69635212f9d8dbc8a96c332a820d0d23b4c1db6c74b90f2bf9eeaf5073",
+        "bytes": 117
+      },
+      {
+        "name": "actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+        "sha256": "32341da1aa0000e35644efcb8d3b23178ebbabf9b2343850559ff58d7a989398",
+        "bytes": 141
+      },
+      {
+        "name": "Require the exact pushed source",
+        "sha256": "ea34aeab6ae3e25d2bf6e7635cc717e1485e405ed0cbad80ad3bacaa5ac29145",
+        "bytes": 238
+      },
+      {
+        "name": "Verify strict NPC evidence schema regressions",
+        "sha256": "55ca2c1a5d3dc1c0a11ea6ec61852b7ba267fe392c4dd2dd8d679441e66eff09",
+        "bytes": 139
+      },
+      {
+        "name": "Verify bounded supported ground-route evidence regressions",
+        "sha256": "3b1e5e4442c1ed5c1b22fee82f6c9cd1c7d348d7bde7fdf12d3f1db4bc12eec6",
+        "bytes": 156
+      },
+      {
+        "name": "Prepare verified native dependencies",
+        "sha256": "e78a3432e8ce0b888e641fd983fe8bfce54f8a7eeafa5fb7971c85b30a5ba1b4",
+        "bytes": 113
+      },
+      {
+        "name": "Run only the original fresh-world NPC acquisition",
+        "sha256": "bb83522d4eade719a0028111dc36297f3f9f7767c3aa6d51f428c9f2fd88fe17",
+        "bytes": 669
+      },
+      {
+        "name": "Require the original single NPC acquisition and custody receipts",
+        "sha256": "875177d45dfc9ba037da63c8bcc913b98bf6657f1c702be56b44e95e2b3dadc0",
+        "bytes": 368
+      },
+      {
+        "name": "Require original-world supported ground-route evidence",
+        "sha256": "4da1593bfdcbaa02a3f9d191c57cfeead4f1d97b4bba965728030d43375ed8fb",
+        "bytes": 453
+      },
+      {
+        "name": "Require bounded original target health and native damage observations",
+        "sha256": "23b454c2998a917023886c447195c2e40e23d2214859ad05470a9e18a98f3132",
+        "bytes": 4046
+      },
+      {
+        "name": "Require and retain exact original companion restoration observations",
+        "sha256": "d02e476fb9eca7e365b332233a6cd05579ddc83995062c2b3d77b9875ba84169",
+        "bytes": 4173
+      },
+      {
+        "name": "Require and retain original native spawn provenance",
+        "sha256": "bb79b3538293e9376ea7dc6de52ef15fdc18e1f851c98d620104b8fcb9f7f5ac",
+        "bytes": 5429
+      },
+      {
+        "name": "Require and retain bounded original entrant combat observations",
+        "sha256": "5d0265dadc5de13241804c21e242122daa7491b7f7153bc564a52123a7ea6f6d",
+        "bytes": 9379
+      },
+      {
+        "name": "Upload bounded NPC diagnostic evidence",
+        "sha256": "f99cb39ebf9662e904bb3c7d982c7a4a2705c5cd33999afef8f332296c1383d8",
+        "bytes": 342
+      }
+    ],
+    "new_steps": [
+      {
+        "name": "Verify bounded original entrant-approach evidence regressions",
+        "hash": {
+          "bytes": 157,
+          "sha256": "b33c48ca0a1e441e18e8383f848742d8db4c819eabc58604edeb394e32e139e1",
+          "git_blob": "f7b2d7d71abf0dc43791edee17804ca05ae96946",
+          "sha1": "7e41ac5ff4b5293af98d766e65fa7ce8f9bb538d"
+        }
+      },
+      {
+        "name": "Require original-world entrant approach diagnostics",
+        "hash": {
+          "bytes": 424,
+          "sha256": "eebccc69936973f42e440f1ae893a83ca9e50e23ec9022ba7debd0c8162706f7",
+          "git_blob": "e9077840e1044a630b5b52946a3206ba093a4c79",
+          "sha1": "d8ae33539f3de6dcea070f9110f4801e922aac00"
+        }
+      }
+    ],
+    "allowed_retention_delta": "One fixed 16 KiB entrant-approach receipt and two exact source-inventory paths.",
+    "unchanged_contract": "Original 20 evidence controls, separate 12 route controls, native task/profile/providers, native/custody/require-complete outcomes, four observer steps, pinned actions, contents:read, exact checkout guard, 30-minute jobs, original native bounds and artifact retention.",
+    "trigger_scope": "Push on diagnostic/food-credits-npc-recovery-approach-20261204; two original OS matrix jobs only.",
+    "failure_preservation": "New diagnostic CLI is always-run. It neither suppresses nor substitutes for failed native/strict custody/route gates."
+  },
+  "limits": [
+    "Static text/source/API review only. No local executor, Python tests, Java compilation, Minecraft/native run or workflow run was invoked.",
+    "The already approved recovery observer includes one additional bounded read-only collision-shape query after an actual original noCollision=false; this entrant delta adds no native world queries.",
+    "Runtime compilation and actual hosted results remain required. No old source pass or audit pass carries into combined acceptance.",
+    "This review grants no authority to change player/NPC movement, attacks, AI, target, inventory, native membership or original deadlines."
+  ],
+  "blockers": []
+}

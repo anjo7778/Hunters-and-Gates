@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "approved_for_final_combined_qualification": true,
+  "donor_source": "65d923ce7fd6adbd67a650cd611aa0bcd96c400c",
+  "review_tree": "f093bb454912dd7f53a7887e6584472a31531f15",
+  "native_union_blob": "578d00dda19b496efa219b1871071d6ed1d84173",
+  "root_reviewed_all_ten_file_deltas": true,
+  "root_verified_complete_tree": true,
+  "source_fixes": [
+    "Immediate original native entry update after actual first local mount",
+    "Exact native body rejection with connection/dimension guards",
+    "Retire only matching or unmounted client replay, preserve unrelated registered passenger",
+    "Reject to current authoritative server position, no destination travel"
+  ],
+  "test_order_correction": {
+    "source": "65d923ce7fd6adbd67a650cd611aa0bcd96c400c",
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+    "finding": "New unrelated-rider control cleanup occurs before the original unpaid native packet registry assertion, which could conceal a bad registration.",
+    "required_correction": "Retain the exact original actual-packet assertion immediately after native packet handling and ridersField lookup, before manually registering the control rider; keep separate control cleanup.",
+    "production_delta_affected": false
+  },
+  "kept": [
+    "Original fare/ticket/route/open-door/world-border admission",
+    "All existing original native assertions",
+    "Full AIR diagnostics and deadlines",
+    "All current Credits/refund escrow/revision guards",
+    "Existing TRAIN/ferry pose fixes"
+  ],
+  "prelaunch": {
+    "selected": true,
+    "blob": "f0305bcb2ff29bc0d58231bc2a04ec1b9a397f96",
+    "four_additions_only": true,
+    "compile_preparation_limit_minutes": 8,
+    "original_native_process_minutes": 78,
+    "original_fixture_minutes": 75,
+    "original_job_minutes": 90,
+    "extra_game_launch": false
+  },
+  "qualification": "New client Mixin, actual negative server path and whole assembled source require hosted native/rendered tests. Donor local claims are not independently accepted.",
+  "exact_admission_source_check": {
+    "allowPacket": true,
+    "exit_and_suffix": true
+  },
+  "complete_tree_check": {
+    "base": "7e01ec3bae412670fc0a725f9fea491aeb8ab607",
+    "tree": "f093bb454912dd7f53a7887e6584472a31531f15",
+    "files": 5839,
+    "exact_changed_paths": 10,
+    "no_other_changes": true
+  }
+}

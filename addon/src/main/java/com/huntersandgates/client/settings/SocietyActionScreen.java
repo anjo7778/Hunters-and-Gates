@@ -1,5 +1,6 @@
 package com.huntersandgates.client.settings;
 
+import com.huntersandgates.currency.client.CurrencyClientLabels;
 import com.huntersandgates.society.network.SocietyView.Action;
 import com.huntersandgates.society.network.SocietyView.Card;
 import com.huntersandgates.society.network.SocietyView.ItemPreview;
@@ -107,7 +108,7 @@ public final class SocietyActionScreen extends Screen {
         boolean icon=SocietyCardPresentation.icon(g,card,x+w-28,y+8);
         CivicTheme.line(g,font,title,x+10,y+27,w-(icon?40:20),CivicTheme.BLUE);
         String heading=card instanceof QuotePreview quote
-                ?String.format(java.util.Locale.ROOT,"%,d gold · %d society days",quote.gold(),quote.days())
+                ?String.format(java.util.Locale.ROOT,CurrencyClientLabels.text("%,d Credits · %d society days"),quote.gold(),quote.days())
                 :form.hasInput()?"ACTION DETAILS":"ACTION REVIEW";
         CivicTheme.line(g,font,heading,x+10,y+43,w-20,card instanceof QuotePreview?CivicTheme.GOLD:CivicTheme.MUTED);
         int start=detailPage*visibleLines;

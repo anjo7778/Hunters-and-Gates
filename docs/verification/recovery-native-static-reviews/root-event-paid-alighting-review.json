@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "root_event_paid_alighting_review",
+  "candidate_tree": "af93a10321a0d892252d4b46b8b7c29c28208306",
+  "tree_check": {
+    "base": 5862,
+    "total": 5862,
+    "changed": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+        "prior": "0e29116ca272d84351c3d9205a76e6a4403bb88b",
+        "sha": "cc58ea346f429796fcb7719caff1c483893dcebb"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "prior": "d1accebc6285489b419e07f9eb1afdbe7b684942",
+        "sha": "4430d4f5c9ee27359c2e24fb7be47050cb616c65"
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "prior": "88fa9927d5522bc83e7281178e65fc33ee4a7ba9",
+        "sha": "0272d95f95817ac17620c11b22aec7ba5d1ea19e"
+      },
+      {
+        "path": "tests/test_native_boarding_rejection.py",
+        "prior": "99984e772e737df3398bb5d06356797d4d0f4ac1",
+        "sha": "ae9abff73b83a277e64d11377dc749921be1e022"
+      },
+      {
+        "path": "tools/verify_native_boarding_rejection.py",
+        "prior": "5d3b7f3db94db53b16a59f0b3fe0ed1b4b3483f3",
+        "sha": "8d06cae6722a4e7e7773d17788b799befee567f9"
+      }
+    ],
+    "removed": []
+  },
+  "reversible_operations": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+      "base": "0e29116ca272d84351c3d9205a76e6a4403bb88b",
+      "blob": "cc58ea346f429796fcb7719caff1c483893dcebb",
+      "exact_forward_and_reverse": true,
+      "operations": 24
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "base": "d1accebc6285489b419e07f9eb1afdbe7b684942",
+      "blob": "4430d4f5c9ee27359c2e24fb7be47050cb616c65",
+      "exact_forward_and_reverse": true,
+      "operations": 10
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "base": "88fa9927d5522bc83e7281178e65fc33ee4a7ba9",
+      "blob": "0272d95f95817ac17620c11b22aec7ba5d1ea19e",
+      "exact_forward_and_reverse": true,
+      "operations": 1
+    },
+    {
+      "path": "tools/verify_native_boarding_rejection.py",
+      "base": "5d3b7f3db94db53b16a59f0b3fe0ed1b4b3483f3",
+      "blob": "8d06cae6722a4e7e7773d17788b799befee567f9",
+      "exact_forward_and_reverse": true,
+      "operations": 14
+    },
+    {
+      "path": "tests/test_native_boarding_rejection.py",
+      "base": "99984e772e737df3398bb5d06356797d4d0f4ac1",
+      "blob": "ae9abff73b83a277e64d11377dc749921be1e022",
+      "exact_forward_and_reverse": true,
+      "operations": 8
+    }
+  ],
+  "independent_review_blob": "7602b8e0bbf834fc4e59e8f79f28f6605bc0ccd5",
+  "findings": [
+    "Actual first ARRIVED is witnessed once because observe returns early for an already-arrived leg.",
+    "The existing client tick observes the native client and queues at most one server readiness future. Original paid client and server predicates execute once before new input, and the original queued named steps confirm those immutable witnesses.",
+    "The exact original paid expressions and within-body order remain. Their first-train evaluation intentionally occurs earlier; all other journeys use the same extracted bodies at the prior queued steps.",
+    "Wallet and whole ticket set, authoritative position, native body and movement flags are sampled at actual arm; paid distance/end tick are frozen and rechecked after unpaid rejection.",
+    "The source/owner/body/platform/clock/connection, unchanged arrival window, original guard/receiver/unmount/position acknowledgement and same-call remount refusal remain strict. All seven wrappers and production code are byte-identical.",
+    "A private lifecycle guard prevents late arrival/arm publication after abandonment. Snapshot locks are taken outside that lifecycle guard; no reverse lock edge or native future cancellation is introduced.",
+    "The receipt stays within64KiB and48wire rows, with original17kinds and bounded first/last readiness witnesses. The reader requires both paid predicate times before input and first mount/update.",
+    "The actual pinned source and bytecode audit supports observing native door-target and movement fields. Its historical false conjunct remains unknown."
+  ],
+  "limits": [
+    "Static source, full-tree, exact hash and reversible-operation review only.",
+    "No Python/Java/native execution on these final five changed blobs is claimed. Previous b0de compile and178011 original journey passes apply only to their own sources.",
+    "All original28 final-source gates, including full rendered journey and legacy aircraft return, remain required."
+  ]
+}

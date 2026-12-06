@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "root_actual_java_ground_columns_controls_and_workflow_review",
+  "helper": "06caf975259cb992afe90432df4f5c830b2e01c6",
+  "test_module": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+  "eight_controls": [
+    "actual recorded-fraction synthetic corridor route",
+    "independent blocked full sweep despite clear endpoints",
+    "centered eight-neighbor topology/order/uniqueness",
+    "negative coordinate floor",
+    "actual unchanged mover dead zone plus epsilon margin",
+    "finite representable centers and existing horizontal bound",
+    "nonfinite/unrepresentable failure",
+    "immutable result"
+  ],
+  "actual_jdk_helper_compilation_required": true,
+  "skip_when_java_missing": false,
+  "separate_child_jvm_cases": true,
+  "java_release": 21,
+  "independent_full_block_geometry": true,
+  "historical_actual_missing_route_claim": false,
+  "python_reimplementation_of_subject": false,
+  "workflows": [
+    {
+      "file": "focused",
+      "exact_base": "5c726ad37712dddab4bac89747872b3c001822fd",
+      "candidate": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+      "operations": 2
+    },
+    {
+      "file": "powers",
+      "exact_base": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+      "candidate": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+      "operations": 1
+    },
+    {
+      "file": "workshop",
+      "exact_base": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+      "candidate": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+      "operations": 3
+    }
+  ],
+  "original_complete_workflow_bytes_reproduced_by_reversing_only_six_additions": true,
+  "original_unit_native_strict_retention_commands_and_budgets_unchanged": true,
+  "required_28_identities_unchanged": true,
+  "java_or_python_execution_performed": false,
+  "decision": "approved_static_pending_hosted_execution_and_independent_final_review"
+}

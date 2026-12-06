@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   native-process-restart:
-    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'integration/phase6-')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'integration/phase6-') || github.head_ref == 'integration/phase4-food-credits-20261203')
     strategy:
       fail-fast: false
       matrix:

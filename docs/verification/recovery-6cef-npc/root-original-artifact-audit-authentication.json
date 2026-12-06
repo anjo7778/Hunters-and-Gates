@@ -1,0 +1,36 @@
+{
+  "source": "032f8c0100b85a873e62c61365b774d0c38e7c5a",
+  "run": 47384911648,
+  "job": 145222610386,
+  "log": {
+    "sha256": "4483b34675ae541baf1d4d34055a2372c3ad4bf5eae337201cfadac5b5f3cf41",
+    "bytes": 130759
+  },
+  "records": [
+    {
+      "kind": "summary",
+      "marker": "HG_NPC_6CEF_UBUNTU_COMBAT_AUDIT",
+      "record": "a10d72991e8f85e8d5d70acbdaa70b6d140f6bfa",
+      "sha256": "d058161e4d0c259df824e8781edd6c394e413841e02d34dd81581b426fd5f3c7",
+      "bytes": 5628,
+      "actual_log_json_deep_equal": true
+    },
+    {
+      "kind": "spawn",
+      "marker": "HG_NPC_6CEF_UBUNTU_NATIVE_SPAWN_RECEIPT",
+      "record": "c465bcbfb0b91fe0dc296417f933cc2d3f146f7b",
+      "sha256": "5f5b9fd7b1ece8fdea2343c07811e45a8b8098b9687efea888a93e2311f142a0",
+      "bytes": 24388,
+      "actual_log_json_deep_equal": true
+    },
+    {
+      "kind": "entrant",
+      "marker": "HG_NPC_6CEF_UBUNTU_ENTRANT_RECEIPT",
+      "record": "26f944f6cfecc3bb0986fb69ec0e53008f7bdb56",
+      "sha256": "aa6bb1d1d05c125b7c92ee2879af3ee43cdcac53d36c89eb33e88ae091ca087a",
+      "bytes": 30519,
+      "actual_log_json_deep_equal": true
+    }
+  ],
+  "original_native_failure_preserved": true
+}

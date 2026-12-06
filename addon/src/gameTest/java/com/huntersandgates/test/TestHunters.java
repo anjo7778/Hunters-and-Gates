@@ -127,6 +127,21 @@ public final class TestHunters implements AutoCloseable {
             player.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket(move.getId()));
     }
 
+    /** Reply only to keep-alive challenges actually sent by the native listener.
+     * Long-running registered connections need the client's normal protocol
+     * response. Other outbound packets remain available to their observers. */
+    void acknowledgeNativeKeepAlives(){
+        channel.runPendingTasks();
+        channel.checkException();
+        var pending=channel.outboundMessages().iterator();
+        while(pending.hasNext()){
+            if(pending.next() instanceof net.minecraft.network.protocol.common.ClientboundKeepAlivePacket challenge){
+                pending.remove();
+                player.connection.handleKeepAlive(new net.minecraft.network.protocol.common.ServerboundKeepAlivePacket(challenge.getId()));
+            }
+        }
+    }
+
     @Override
     public void close() {
         if(observing){player.server.getPlayerList().remove(player);observing=false;}

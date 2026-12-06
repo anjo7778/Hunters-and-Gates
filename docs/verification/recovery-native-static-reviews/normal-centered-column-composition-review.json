@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "kind": "independent_normal_44da_composition_review",
+  "verdict": "APPROVED for static composition; runtime qualification remains pending",
+  "reviewer": "currency_acceptance_watch",
+  "compared": {
+    "approved_predecessor": "4ac7cb0d1e00189c06c87f734094f73abae74438",
+    "predecessor_files": 5937,
+    "candidate": "44da677a3a5f00f2f25d05bd50b44f789cb9a57f",
+    "candidate_files": 5970,
+    "original_base": "633c17c9c30366b26fc8133308a2b46b0cc8bcda",
+    "original_base_head": "2abcac58c6f1dd71192695641b52b9aff8454bac",
+    "original_base_files": 5768,
+    "all_recursive_trees_complete_and_untruncated": true
+  },
+  "incremental": {
+    "changed_paths": 39,
+    "source_paths": 5,
+    "documentation_paths": 34,
+    "new_paths": 33,
+    "deleted_paths": 0,
+    "source_changes": [
+      {
+        "path": ".github/workflows/phase6-workshop-preflight.yml",
+        "before": {
+          "sha": "96d584dcae6914ca3d1eaf5a6b7083e1a76123dd",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": ".github/workflows/powers.yml",
+        "before": {
+          "sha": "084d7c8a97876e1e8312ccf5bc14220005b25033",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "before": {
+          "sha": "305e3bed365e7b460554f041f7e6344a8c3f532d",
+          "mode": "100644",
+          "type": "blob"
+        },
+        "after": {
+          "sha": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcGroundColumns.java",
+        "before": null,
+        "after": {
+          "sha": "06caf975259cb992afe90432df4f5c830b2e01c6",
+          "mode": "100644",
+          "type": "blob"
+        }
+      },
+      {
+        "path": "tests/test_npc_ground_columns.py",
+        "before": null,
+        "after": {
+          "sha": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+          "mode": "100644",
+          "type": "blob"
+        }
+      }
+    ],
+    "all_other_source_mode_type_and_blob_entries_identical": true
+  },
+  "original_delta": {
+    "changed_paths": 230,
+    "source_and_workflows": 63,
+    "new_documentation": 166,
+    "existing_integration_link": {
+      "path": "docs/PHASE419_PHASE4_INTEGRATION.md",
+      "blob": "5714184263ea6276ad28a5e29a1106e01c684ae0"
+    },
+    "deleted_paths": 0
+  },
+  "source_composition": {
+    "focused_fixture": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+    "normal_fixture": {
+      "bytes": 215864,
+      "sha256": "6fe7b7ffaafea06b5769b39b8242f741bd665396ed92a37df1289cbbcc7bf68e",
+      "git_blob": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a",
+      "sha1": "e34784d9f30c061777d697a2aa390c65978a36de"
+    },
+    "exact_reconstruction": "Replacing two original System.getenv().getOrDefault(\"GITHUB_SHA\",\"local\") expressions and one original GITHUB_SHA-null ternary with the previously reviewed EXACT_SOURCE-first expression reproduces a333 byte-for-byte. There are no additional differences.",
+    "source_label_replacements": 3,
+    "gameplay_changes_in_label_composition": false,
+    "centered_source_helper": "06caf975259cb992afe90432df4f5c830b2e01c6",
+    "actual_helper_controls": "1d45a4d612b37b78ece3d80edc47c1e2084bff52",
+    "powers": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+    "workshop": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+    "normal_workflow_semantic_operations": "d33c5e42f150ce0de644bafb70d3bb85c9449ca5",
+    "source_controls_manifest": "a677bf346bb66e7852cf1b8cddf43d70379a3faf",
+    "independent_control_reviews": [
+      "499d7b99766f75e63496f685c00bca9f58aec0bc",
+      "ffd136218974578c1772b8cd95a0d2aee8356dab"
+    ],
+    "preserved_original_npc_controls": 59,
+    "new_actual_jdk_controls_declared": 8,
+    "new_controls_executed": false,
+    "all_production_entries_unchanged": 2737,
+    "event_five_files": [
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeBoardingRejectionObservation.java",
+        "blob": "cc58ea346f429796fcb7719caff1c483893dcebb",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "blob": "4430d4f5c9ee27359c2e24fb7be47050cb616c65",
+        "unchanged": true
+      },
+      {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+        "blob": "0272d95f95817ac17620c11b22aec7ba5d1ea19e",
+        "unchanged": true
+      },
+      {
+        "path": "tools/verify_native_boarding_rejection.py",
+        "blob": "8d06cae6722a4e7e7773d17788b799befee567f9",
+        "unchanged": true
+      },
+      {
+        "path": "tests/test_native_boarding_rejection.py",
+        "blob": "ae9abff73b83a277e64d11377dc749921be1e022",
+        "unchanged": true
+      }
+    ],
+    "currency_and_food_production_preserved_from_predecessor": true
+  },
+  "evidence_bindings": {
+    "manifest": {
+      "bytes": 40898,
+      "sha256": "367fa1fc23f432c9e97f4456bfe418ecbdf7fad61d9b31657873ada353102cf4",
+      "git_blob": "b820cd6d89dccad9b83a4c6e357d7e59d45c6d9d",
+      "sha1": "64aebdb9578d419c6d8cc0f06196b6a873e0945f"
+    },
+    "preceding_manifest": {
+      "bytes": 27144,
+      "sha256": "6e9052799e5d568fd5761d6d08903cc2d027248ba9a6f9a1708b3ee266aeeb8b",
+      "git_blob": "eb4955dffaa11f2569a4bdc96970d0b6b12609d6",
+      "sha1": "7ec38d898c1fc39189726f0b8eeab981a36885a9"
+    },
+    "evidence_files": 109,
+    "documentation_files": 4,
+    "unique_paths": true,
+    "all_paths_git_blobs_sizes_regular_modes_and_types_match_candidate_tree": true,
+    "old_evidence_records": 70,
+    "old_evidence_hash_records_and_tree_blob_bytes_unchanged_from_approved_predecessor": true,
+    "new_or_newly_bound_evidence_records_rehashed_from_actual_git_blob_content": 39,
+    "rehashed_evidence_bytes": 766407,
+    "new_documentation_records_rehashed": 2,
+    "unchanged_historical_description_records": 2,
+    "all_new_bytes_sha256_and_git_blob_hashes_match_manifest": true,
+    "canonical_113_binding_projection_sha256": "963a7a0cc62820295f59210da24b1497e29ee224992e3443e0222c80e163b029",
+    "index_durable_evidence_entries_match_manifest_in_order": true,
+    "history": {
+      "index": {
+        "bytes": 86913,
+        "sha256": "f1da11e5bac1d1223ad8c02a99682e8f126a422d195a03f7aad1d0c486bea11c",
+        "git_blob": "d165456868ab57cfa322f3574f391b7719e7eb57",
+        "sha1": "eb9b5e2731f4b1ee8e58a15f9d0904c007ea9cfe"
+      },
+      "old_run_records": 22,
+      "new_run_records": 23,
+      "first17_raw_json_run_records_byte_identical": true,
+      "old_base22_success6_failure_and_not_accepted_flags_unchanged": true,
+      "only_modified_existing_run_record": 22,
+      "modified_existing_run_scope": "deaa original native/wallet success and separate observer-only failure refined using authenticated retained-artifact audit; whole job remains failed.",
+      "new_run_scope": "Both6cef providers actually executed and failed; actual guard recovery is pending."
+    }
+  },
+  "remaining_boundary": "This unreferenced checkpoint is not compiled, run, accepted, merged, published or activated by this review. The current6cef audit032f remains a separate read-only evidence recovery; no new native verdict is inferred. Final corrected source still needs fresh28 acceptance, normal release qualification and separately verified pack activation.",
+  "activity": {
+    "python": false,
+    "jdk": false,
+    "minecraft_gradle": false,
+    "source_edits": false,
+    "ref_commit_pr_mutation": false,
+    "artifact_download_or_replay": false,
+    "github_read_and_unreferenced_review_blob_only": true
+  }
+}

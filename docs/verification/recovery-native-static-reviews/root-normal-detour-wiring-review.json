@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "root_static_normal_detour_wiring_review",
+  "proposal_tree": "3c53ad5f36c37c88c4c4fe163645437b0c160ebb",
+  "operations": "18c986d1e64272b0117887fef4fceac3ff923d4d",
+  "execution": false,
+  "files": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "before": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+      "after": "e40f4a38327d0dad487e3b044618f6b6759911f9",
+      "exact_operations": 5,
+      "reverse_exact": true,
+      "sha256": "363a234c70d62467511e25adec49847590703f598703be574937f226a6342474",
+      "bytes": 20543
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "before": "15922419bb060d6b3be534fc341ea484b3cce1ad",
+      "after": "84fd8a1bfe79d323fe8639c55429dd4352488847",
+      "exact_operations": 8,
+      "reverse_exact": true,
+      "sha256": "b39a7c1d99bd09558c4584f199e6fe45b8770f59cba16d868204817f4b47a1c5",
+      "bytes": 23273
+    }
+  ]
+}

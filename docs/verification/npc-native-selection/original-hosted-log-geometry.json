@@ -1,0 +1,2674 @@
+{
+  "schema": 1,
+  "scope": "Exact original hosted NPC failure logs and unchanged-source numerical geometry",
+  "source_commit": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+  "run_id": 47339196601,
+  "providers": {
+    "linux": {
+      "job": 145062340123,
+      "artifact": 15844065869,
+      "zip_bytes": 632082,
+      "zip_sha256": "47b7f22dd7a88948ae2ac92a03fe8c61c2919644e00ef5e2b8d64800f95cd021",
+      "source_commit": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+      "run_id": 47339196601,
+      "log": {
+        "decoded_utf8_bytes": 403581,
+        "decoded_utf8_sha256": "3b3b35e274fbac0c7d6de943c6c28e3f4f7b10dbdd130ea23e9c8a3deaf50a14",
+        "git_blob": "e62eb58fb3ba6e8f581fd1e5716db06fb059a540",
+        "scope": "Exact decoded tool text re-encoded as UTF-8; raw line endings/BOM preserved in this digest",
+        "failure_line": "2026-12-04T13:02:26.3085509Z net.minecraft.gametest.framework.GameTestAssertException: Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=14a9feed-04e9-40ab-bb65-dcf4d66f850a boss=5672.8/5672.8 attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=10 helpers=8 altarGeometryUnavailable=4986 altarGeometryRecoveries=0 raidBody=c30d41cd-29b7-489b-a97f-a5662d249518 health=616.1176 removed=null nativeBodyLoaded=true",
+        "unit_test_result_line": "2026-12-04T12:58:27.5906589Z Ran 20 tests in 0.104s",
+        "artifact_upload_line": "2026-12-04T13:02:31.9979018Z SHA256 digest of uploaded artifact zip is 47b7f22dd7a88948ae2ac92a03fe8c61c2919644e00ef5e2b8d64800f95cd021"
+      },
+      "original_first_geometry": {
+        "marker": "HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY",
+        "original_start_line": 1405,
+        "original_end_line": 1556,
+        "data": {
+          "elapsed_ticks": 148,
+          "combat_elapsed_ticks": 28,
+          "instance": "14a9feed-04e9-40ab-bb65-dcf4d66f850a",
+          "npc_body": "c30d41cd-29b7-489b-a97f-a5662d249518",
+          "player": "a64ad4b5-c6b5-4d67-876e-a9ab88527407",
+          "boss": "7766e560-e17e-4223-a128-673d60d00032",
+          "altar": "d0766247-9ed6-4b19-8d0d-25bdf50fee74",
+          "altar_index": 0,
+          "altar_count": 2,
+          "original_altar": true,
+          "altar_loaded": true,
+          "altar_removed": false,
+          "npc_position": [
+            4104.704929915146,
+            98,
+            3935.205174959569
+          ],
+          "player_position": [
+            4101.099999976158,
+            97.75,
+            3938.5
+          ],
+          "boss_position": [
+            4104.5,
+            99,
+            3931.5
+          ],
+          "altar_position": [
+            4110.5,
+            98,
+            3924.5
+          ],
+          "npc_eye": [
+            4104.704929915146,
+            99.52999997138977,
+            3935.205174959569
+          ],
+          "player_eye": [
+            4101.099999976158,
+            99.37000000476837,
+            3938.5
+          ],
+          "boss_eye": [
+            4104.5,
+            104.71028280258179,
+            3931.5
+          ],
+          "altar_eye": [
+            4110.5,
+            98,
+            3924.5
+          ],
+          "npc_bounds": [
+            4104.404929903225,
+            98,
+            3934.905174947648,
+            4105.004929927067,
+            99.79999995231628,
+            3935.50517497149
+          ],
+          "player_bounds": [
+            4100.799999964237,
+            97.75,
+            3938.199999988079,
+            4101.399999988079,
+            99.54999995231628,
+            3938.800000011921
+          ],
+          "boss_bounds": [
+            4102.420625448227,
+            99,
+            3929.420625448227,
+            4106.579374551773,
+            105.71797943115234,
+            3933.579374551773
+          ],
+          "altar_bounds": [
+            4109.850000023842,
+            98,
+            3923.850000023842,
+            4111.149999976158,
+            100.20000004768372,
+            3925.149999976158
+          ],
+          "player_pose": "STANDING",
+          "npc_eye_height": 1.53,
+          "player_eye_height": 1.62,
+          "native_player_range": 3,
+          "original_capped_range": 3,
+          "lair_min": [
+            4089,
+            96,
+            3923
+          ],
+          "lair_max": [
+            4119,
+            109,
+            3953
+          ],
+          "boss_alive": true,
+          "boss_no_ai": true,
+          "npc_body_loaded": true,
+          "altar_open": false,
+          "native_window_ticks_left": 0,
+          "selection_policy": "original_native_body_pick_and_bounded_ordinary_navigation",
+          "candidates": {
+            "unclear_candidate": 48,
+            "selectable": 0,
+            "positions": 98,
+            "ray_pairs_max": 392,
+            "unready_altars": 0,
+            "outside_native_reach": 18,
+            "native_pick_blocked": 0,
+            "unclear_swept_path": 32,
+            "ray_pairs": 0,
+            "positions_per_altar_max": 49
+          },
+          "live_altar_count": 2,
+          "ready_altar_count": 2,
+          "altar_scans": [
+            {
+              "altar_index": 0,
+              "ready": true,
+              "altar": "d0766247-9ed6-4b19-8d0d-25bdf50fee74",
+              "candidates": {
+                "positions": 49,
+                "selectable": 0,
+                "unclear_candidate": 24,
+                "native_pick_blocked": 0,
+                "ray_pairs": 0,
+                "unclear_swept_path": 16,
+                "outside_native_reach": 9
+              }
+            },
+            {
+              "altar_index": 1,
+              "ready": true,
+              "altar": "ea09a1c1-1d0c-4f45-a47d-3f5cfc4296fa",
+              "candidates": {
+                "positions": 49,
+                "selectable": 0,
+                "unclear_candidate": 24,
+                "native_pick_blocked": 0,
+                "ray_pairs": 0,
+                "unclear_swept_path": 16,
+                "outside_native_reach": 9
+              }
+            }
+          ],
+          "first_blocked_native_returns": []
+        },
+        "original_json": "{\n  \"elapsed_ticks\": 148,\n  \"combat_elapsed_ticks\": 28,\n  \"instance\": \"14a9feed-04e9-40ab-bb65-dcf4d66f850a\",\n  \"npc_body\": \"c30d41cd-29b7-489b-a97f-a5662d249518\",\n  \"player\": \"a64ad4b5-c6b5-4d67-876e-a9ab88527407\",\n  \"boss\": \"7766e560-e17e-4223-a128-673d60d00032\",\n  \"altar\": \"d0766247-9ed6-4b19-8d0d-25bdf50fee74\",\n  \"altar_index\": 0,\n  \"altar_count\": 2,\n  \"original_altar\": true,\n  \"altar_loaded\": true,\n  \"altar_removed\": false,\n  \"npc_position\": [\n    4104.704929915146,\n    98.0,\n    3935.205174959569\n  ],\n  \"player_position\": [\n    4101.099999976158,\n    97.75,\n    3938.5\n  ],\n  \"boss_position\": [\n    4104.5,\n    99.0,\n    3931.5\n  ],\n  \"altar_position\": [\n    4110.5,\n    98.0,\n    3924.5\n  ],\n  \"npc_eye\": [\n    4104.704929915146,\n    99.52999997138977,\n    3935.205174959569\n  ],\n  \"player_eye\": [\n    4101.099999976158,\n    99.37000000476837,\n    3938.5\n  ],\n  \"boss_eye\": [\n    4104.5,\n    104.71028280258179,\n    3931.5\n  ],\n  \"altar_eye\": [\n    4110.5,\n    98.0,\n    3924.5\n  ],\n  \"npc_bounds\": [\n    4104.404929903225,\n    98.0,\n    3934.905174947648,\n    4105.004929927067,\n    99.79999995231628,\n    3935.50517497149\n  ],\n  \"player_bounds\": [\n    4100.799999964237,\n    97.75,\n    3938.199999988079,\n    4101.399999988079,\n    99.54999995231628,\n    3938.800000011921\n  ],\n  \"boss_bounds\": [\n    4102.420625448227,\n    99.0,\n    3929.420625448227,\n    4106.579374551773,\n    105.71797943115234,\n    3933.579374551773\n  ],\n  \"altar_bounds\": [\n    4109.850000023842,\n    98.0,\n    3923.850000023842,\n    4111.149999976158,\n    100.20000004768372,\n    3925.149999976158\n  ],\n  \"player_pose\": \"STANDING\",\n  \"npc_eye_height\": 1.53,\n  \"player_eye_height\": 1.62,\n  \"native_player_range\": 3.0,\n  \"original_capped_range\": 3.0,\n  \"lair_min\": [\n    4089,\n    96,\n    3923\n  ],\n  \"lair_max\": [\n    4119,\n    109,\n    3953\n  ],\n  \"boss_alive\": true,\n  \"boss_no_ai\": true,\n  \"npc_body_loaded\": true,\n  \"altar_open\": false,\n  \"native_window_ticks_left\": 0,\n  \"selection_policy\": \"original_native_body_pick_and_bounded_ordinary_navigation\",\n  \"candidates\": {\n    \"unclear_candidate\": 48,\n    \"selectable\": 0,\n    \"positions\": 98,\n    \"ray_pairs_max\": 392,\n    \"unready_altars\": 0,\n    \"outside_native_reach\": 18,\n    \"native_pick_blocked\": 0,\n    \"unclear_swept_path\": 32,\n    \"ray_pairs\": 0,\n    \"positions_per_altar_max\": 49\n  },\n  \"live_altar_count\": 2,\n  \"ready_altar_count\": 2,\n  \"altar_scans\": [\n    {\n      \"altar_index\": 0,\n      \"ready\": true,\n      \"altar\": \"d0766247-9ed6-4b19-8d0d-25bdf50fee74\",\n      \"candidates\": {\n        \"positions\": 49,\n        \"selectable\": 0,\n        \"unclear_candidate\": 24,\n        \"native_pick_blocked\": 0,\n        \"ray_pairs\": 0,\n        \"unclear_swept_path\": 16,\n        \"outside_native_reach\": 9\n      }\n    },\n    {\n      \"altar_index\": 1,\n      \"ready\": true,\n      \"altar\": \"ea09a1c1-1d0c-4f45-a47d-3f5cfc4296fa\",\n      \"candidates\": {\n        \"positions\": 49,\n        \"selectable\": 0,\n        \"unclear_candidate\": 24,\n        \"native_pick_blocked\": 0,\n        \"ray_pairs\": 0,\n        \"unclear_swept_path\": 16,\n        \"outside_native_reach\": 9\n      }\n    }\n  ],\n  \"first_blocked_native_returns\": []\n}"
+      },
+      "original_terminal_navigation": {
+        "marker": "HG_NPC_ALTAR_NAVIGATION_OBSERVATION",
+        "original_start_line": 2203,
+        "original_end_line": 2452,
+        "data": {
+          "source_commit": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+          "fresh_world_run": "1c95d859-c191-4084-b9f0-2b6b5e0d3b07",
+          "scope": "original_native_altar_navigation",
+          "unavailable_observations": 4986,
+          "recoveries": 0,
+          "stand_off_moves": 3,
+          "maximum_player_stand_off_step": 4,
+          "maximum_finder_stand_off_step": 7.07068186622203,
+          "first_unavailable": {
+            "npc_bounds": [
+              4104.404929903225,
+              98,
+              3934.905174947648,
+              4105.004929927067,
+              99.79999995231628,
+              3935.50517497149
+            ],
+            "altar": "d0766247-9ed6-4b19-8d0d-25bdf50fee74",
+            "original_capped_range": 3,
+            "first_blocked_native_returns": [],
+            "live_altar_count": 2,
+            "player_pose": "STANDING",
+            "selection_policy": "original_native_body_pick_and_bounded_ordinary_navigation",
+            "combat_elapsed_ticks": 28,
+            "player_eye": [
+              4101.099999976158,
+              99.37000000476837,
+              3938.5
+            ],
+            "npc_eye_height": 1.53,
+            "altar_bounds": [
+              4109.850000023842,
+              98,
+              3923.850000023842,
+              4111.149999976158,
+              100.20000004768372,
+              3925.149999976158
+            ],
+            "altar_position": [
+              4110.5,
+              98,
+              3924.5
+            ],
+            "npc_eye": [
+              4104.704929915146,
+              99.52999997138977,
+              3935.205174959569
+            ],
+            "altar_loaded": true,
+            "elapsed_ticks": 148,
+            "altar_index": 0,
+            "altar_open": false,
+            "boss_position": [
+              4104.5,
+              99,
+              3931.5
+            ],
+            "native_player_range": 3,
+            "candidates": {
+              "unclear_candidate": 48,
+              "selectable": 0,
+              "positions": 98,
+              "ray_pairs_max": 392,
+              "unready_altars": 0,
+              "outside_native_reach": 18,
+              "native_pick_blocked": 0,
+              "unclear_swept_path": 32,
+              "ray_pairs": 0,
+              "positions_per_altar_max": 49
+            },
+            "npc_body": "c30d41cd-29b7-489b-a97f-a5662d249518",
+            "native_window_ticks_left": 0,
+            "boss_alive": true,
+            "boss_eye": [
+              4104.5,
+              104.71028280258179,
+              3931.5
+            ],
+            "npc_body_loaded": true,
+            "player_eye_height": 1.62,
+            "original_altar": true,
+            "altar_removed": false,
+            "altar_scans": [
+              {
+                "altar_index": 0,
+                "ready": true,
+                "altar": "d0766247-9ed6-4b19-8d0d-25bdf50fee74",
+                "candidates": {
+                  "positions": 49,
+                  "selectable": 0,
+                  "unclear_candidate": 24,
+                  "native_pick_blocked": 0,
+                  "ray_pairs": 0,
+                  "unclear_swept_path": 16,
+                  "outside_native_reach": 9
+                }
+              },
+              {
+                "altar_index": 1,
+                "ready": true,
+                "altar": "ea09a1c1-1d0c-4f45-a47d-3f5cfc4296fa",
+                "candidates": {
+                  "positions": 49,
+                  "selectable": 0,
+                  "unclear_candidate": 24,
+                  "native_pick_blocked": 0,
+                  "ray_pairs": 0,
+                  "unclear_swept_path": 16,
+                  "outside_native_reach": 9
+                }
+              }
+            ],
+            "lair_max": [
+              4119,
+              109,
+              3953
+            ],
+            "player_bounds": [
+              4100.799999964237,
+              97.75,
+              3938.199999988079,
+              4101.399999988079,
+              99.54999995231628,
+              3938.800000011921
+            ],
+            "npc_position": [
+              4104.704929915146,
+              98,
+              3935.205174959569
+            ],
+            "instance": "14a9feed-04e9-40ab-bb65-dcf4d66f850a",
+            "ready_altar_count": 2,
+            "boss_bounds": [
+              4102.420625448227,
+              99,
+              3929.420625448227,
+              4106.579374551773,
+              105.71797943115234,
+              3933.579374551773
+            ],
+            "altar_count": 2,
+            "player_position": [
+              4101.099999976158,
+              97.75,
+              3938.5
+            ],
+            "boss_no_ai": true,
+            "lair_min": [
+              4089,
+              96,
+              3923
+            ],
+            "altar_eye": [
+              4110.5,
+              98,
+              3924.5
+            ],
+            "boss": "7766e560-e17e-4223-a128-673d60d00032",
+            "player": "a64ad4b5-c6b5-4d67-876e-a9ab88527407"
+          },
+          "first_stand_off": {
+            "player": "a64ad4b5-c6b5-4d67-876e-a9ab88527407",
+            "game_time": 172,
+            "boss_alive": true,
+            "combat_elapsed_ticks": 30,
+            "finder_after": [
+              4101.099999976158,
+              97.75,
+              3942.5
+            ],
+            "boss": "7766e560-e17e-4223-a128-673d60d00032",
+            "player_after": [
+              4101.099999976158,
+              97.75,
+              3942.5
+            ],
+            "player_displacement": 4,
+            "boss_position": [
+              4104.5,
+              99,
+              3931.5
+            ],
+            "instance": "14a9feed-04e9-40ab-bb65-dcf4d66f850a",
+            "player_before": [
+              4101.099999976158,
+              97.75,
+              3938.5
+            ],
+            "finder_before": [
+              4103.626757153804,
+              98,
+              3935.900943990347
+            ],
+            "finder_displacement": 7.07068186622203,
+            "move": 1,
+            "elapsed_ticks": 150,
+            "ticket_count": 10,
+            "altar_distance_score_after": 304.8875008273117,
+            "altar_distance_score_before": 182.0875006365769,
+            "player_step_cap": 4,
+            "npc_body": "c30d41cd-29b7-489b-a97f-a5662d249518",
+            "finder_step_claimed_to_obey_player_cap": false,
+            "native_window_open": false
+          },
+          "last_stand_off": {
+            "player": "a64ad4b5-c6b5-4d67-876e-a9ab88527407",
+            "game_time": 212,
+            "boss_alive": true,
+            "combat_elapsed_ticks": 70,
+            "finder_after": [
+              4098.271572851412,
+              97.75,
+              3949.328427124746
+            ],
+            "boss": "7766e560-e17e-4223-a128-673d60d00032",
+            "player_after": [
+              4098.271572851412,
+              97.75,
+              3949.328427124746
+            ],
+            "player_displacement": 4,
+            "boss_position": [
+              4104.5,
+              99,
+              3931.5
+            ],
+            "instance": "14a9feed-04e9-40ab-bb65-dcf4d66f850a",
+            "player_before": [
+              4098.271572851412,
+              97.75,
+              3945.328427124746
+            ],
+            "finder_before": [
+              4096.871846492012,
+              97,
+              3944.8114714486505
+            ],
+            "finder_displacement": 4.7879664222937555,
+            "move": 3,
+            "elapsed_ticks": 190,
+            "ticket_count": 10,
+            "altar_distance_score_after": 584.6588393795806,
+            "altar_distance_score_before": 407.2314221908761,
+            "player_step_cap": 4,
+            "npc_body": "c30d41cd-29b7-489b-a97f-a5662d249518",
+            "finder_step_claimed_to_obey_player_cap": false,
+            "native_window_open": false
+          }
+        },
+        "original_json": "{\n  \"source_commit\": \"ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1\",\n  \"fresh_world_run\": \"1c95d859-c191-4084-b9f0-2b6b5e0d3b07\",\n  \"scope\": \"original_native_altar_navigation\",\n  \"unavailable_observations\": 4986,\n  \"recoveries\": 0,\n  \"stand_off_moves\": 3,\n  \"maximum_player_stand_off_step\": 4.0,\n  \"maximum_finder_stand_off_step\": 7.07068186622203,\n  \"first_unavailable\": {\n    \"npc_bounds\": [\n      4104.404929903225,\n      98.0,\n      3934.905174947648,\n      4105.004929927067,\n      99.79999995231628,\n      3935.50517497149\n    ],\n    \"altar\": \"d0766247-9ed6-4b19-8d0d-25bdf50fee74\",\n    \"original_capped_range\": 3.0,\n    \"first_blocked_native_returns\": [],\n    \"live_altar_count\": 2,\n    \"player_pose\": \"STANDING\",\n    \"selection_policy\": \"original_native_body_pick_and_bounded_ordinary_navigation\",\n    \"combat_elapsed_ticks\": 28,\n    \"player_eye\": [\n      4101.099999976158,\n      99.37000000476837,\n      3938.5\n    ],\n    \"npc_eye_height\": 1.53,\n    \"altar_bounds\": [\n      4109.850000023842,\n      98.0,\n      3923.850000023842,\n      4111.149999976158,\n      100.20000004768372,\n      3925.149999976158\n    ],\n    \"altar_position\": [\n      4110.5,\n      98.0,\n      3924.5\n    ],\n    \"npc_eye\": [\n      4104.704929915146,\n      99.52999997138977,\n      3935.205174959569\n    ],\n    \"altar_loaded\": true,\n    \"elapsed_ticks\": 148,\n    \"altar_index\": 0,\n    \"altar_open\": false,\n    \"boss_position\": [\n      4104.5,\n      99.0,\n      3931.5\n    ],\n    \"native_player_range\": 3.0,\n    \"candidates\": {\n      \"unclear_candidate\": 48,\n      \"selectable\": 0,\n      \"positions\": 98,\n      \"ray_pairs_max\": 392,\n      \"unready_altars\": 0,\n      \"outside_native_reach\": 18,\n      \"native_pick_blocked\": 0,\n      \"unclear_swept_path\": 32,\n      \"ray_pairs\": 0,\n      \"positions_per_altar_max\": 49\n    },\n    \"npc_body\": \"c30d41cd-29b7-489b-a97f-a5662d249518\",\n    \"native_window_ticks_left\": 0,\n    \"boss_alive\": true,\n    \"boss_eye\": [\n      4104.5,\n      104.71028280258179,\n      3931.5\n    ],\n    \"npc_body_loaded\": true,\n    \"player_eye_height\": 1.62,\n    \"original_altar\": true,\n    \"altar_removed\": false,\n    \"altar_scans\": [\n      {\n        \"altar_index\": 0,\n        \"ready\": true,\n        \"altar\": \"d0766247-9ed6-4b19-8d0d-25bdf50fee74\",\n        \"candidates\": {\n          \"positions\": 49,\n          \"selectable\": 0,\n          \"unclear_candidate\": 24,\n          \"native_pick_blocked\": 0,\n          \"ray_pairs\": 0,\n          \"unclear_swept_path\": 16,\n          \"outside_native_reach\": 9\n        }\n      },\n      {\n        \"altar_index\": 1,\n        \"ready\": true,\n        \"altar\": \"ea09a1c1-1d0c-4f45-a47d-3f5cfc4296fa\",\n        \"candidates\": {\n          \"positions\": 49,\n          \"selectable\": 0,\n          \"unclear_candidate\": 24,\n          \"native_pick_blocked\": 0,\n          \"ray_pairs\": 0,\n          \"unclear_swept_path\": 16,\n          \"outside_native_reach\": 9\n        }\n      }\n    ],\n    \"lair_max\": [\n      4119,\n      109,\n      3953\n    ],\n    \"player_bounds\": [\n      4100.799999964237,\n      97.75,\n      3938.199999988079,\n      4101.399999988079,\n      99.54999995231628,\n      3938.800000011921\n    ],\n    \"npc_position\": [\n      4104.704929915146,\n      98.0,\n      3935.205174959569\n    ],\n    \"instance\": \"14a9feed-04e9-40ab-bb65-dcf4d66f850a\",\n    \"ready_altar_count\": 2,\n    \"boss_bounds\": [\n      4102.420625448227,\n      99.0,\n      3929.420625448227,\n      4106.579374551773,\n      105.71797943115234,\n      3933.579374551773\n    ],\n    \"altar_count\": 2,\n    \"player_position\": [\n      4101.099999976158,\n      97.75,\n      3938.5\n    ],\n    \"boss_no_ai\": true,\n    \"lair_min\": [\n      4089,\n      96,\n      3923\n    ],\n    \"altar_eye\": [\n      4110.5,\n      98.0,\n      3924.5\n    ],\n    \"boss\": \"7766e560-e17e-4223-a128-673d60d00032\",\n    \"player\": \"a64ad4b5-c6b5-4d67-876e-a9ab88527407\"\n  },\n  \"first_stand_off\": {\n    \"player\": \"a64ad4b5-c6b5-4d67-876e-a9ab88527407\",\n    \"game_time\": 172,\n    \"boss_alive\": true,\n    \"combat_elapsed_ticks\": 30,\n    \"finder_after\": [\n      4101.099999976158,\n      97.75,\n      3942.5\n    ],\n    \"boss\": \"7766e560-e17e-4223-a128-673d60d00032\",\n    \"player_after\": [\n      4101.099999976158,\n      97.75,\n      3942.5\n    ],\n    \"player_displacement\": 4.0,\n    \"boss_position\": [\n      4104.5,\n      99.0,\n      3931.5\n    ],\n    \"instance\": \"14a9feed-04e9-40ab-bb65-dcf4d66f850a\",\n    \"player_before\": [\n      4101.099999976158,\n      97.75,\n      3938.5\n    ],\n    \"finder_before\": [\n      4103.626757153804,\n      98.0,\n      3935.900943990347\n    ],\n    \"finder_displacement\": 7.07068186622203,\n    \"move\": 1,\n    \"elapsed_ticks\": 150,\n    \"ticket_count\": 10,\n    \"altar_distance_score_after\": 304.8875008273117,\n    \"altar_distance_score_before\": 182.0875006365769,\n    \"player_step_cap\": 4,\n    \"npc_body\": \"c30d41cd-29b7-489b-a97f-a5662d249518\",\n    \"finder_step_claimed_to_obey_player_cap\": false,\n    \"native_window_open\": false\n  },\n  \"last_stand_off\": {\n    \"player\": \"a64ad4b5-c6b5-4d67-876e-a9ab88527407\",\n    \"game_time\": 212,\n    \"boss_alive\": true,\n    \"combat_elapsed_ticks\": 70,\n    \"finder_after\": [\n      4098.271572851412,\n      97.75,\n      3949.328427124746\n    ],\n    \"boss\": \"7766e560-e17e-4223-a128-673d60d00032\",\n    \"player_after\": [\n      4098.271572851412,\n      97.75,\n      3949.328427124746\n    ],\n    \"player_displacement\": 4.0,\n    \"boss_position\": [\n      4104.5,\n      99.0,\n      3931.5\n    ],\n    \"instance\": \"14a9feed-04e9-40ab-bb65-dcf4d66f850a\",\n    \"player_before\": [\n      4098.271572851412,\n      97.75,\n      3945.328427124746\n    ],\n    \"finder_before\": [\n      4096.871846492012,\n      97.0,\n      3944.8114714486505\n    ],\n    \"finder_displacement\": 4.7879664222937555,\n    \"move\": 3,\n    \"elapsed_ticks\": 190,\n    \"ticket_count\": 10,\n    \"altar_distance_score_after\": 584.6588393795806,\n    \"altar_distance_score_before\": 407.2314221908761,\n    \"player_step_cap\": 4,\n    \"npc_body\": \"c30d41cd-29b7-489b-a97f-a5662d249518\",\n    \"finder_step_claimed_to_obey_player_cap\": false,\n    \"native_window_open\": false\n  }\n}"
+      },
+      "numerical_geometry": {
+        "basis": "Pure numerical reconstruction from original first-altar AABB/player AABB/eye/lair bounds and exact49-point source; no block, native collision, readiness, or ray query replay.",
+        "positions": 49,
+        "range_rejected": 9,
+        "endpoint_outside_room_among_in_reach": 15,
+        "endpoint_inside_room_among_in_reach": 25,
+        "all_whole_hulls_inside_room_for_in_room_endpoints": true,
+        "in_room_distance_range": [
+          13.090085865788986,
+          19.131126469708992
+        ],
+        "candidates": [
+          {
+            "index": 0,
+            "point": [
+              4101.099999976158,
+              97.75,
+              3938.5
+            ],
+            "eye_aabb_distance_squared": 254.7850014710458,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 0,
+            "swept_dimensions": [
+              0.6000000238418579,
+              1.7999999523162842,
+              0.6000000238418579
+            ]
+          },
+          {
+            "index": 1,
+            "point": [
+              4112.649999976158,
+              98,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 2.25,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 18.15117076113836,
+            "swept_dimensions": [
+              12.15000002384204,
+              2.049999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 2,
+            "point": [
+              4108.350000023842,
+              98,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 2.25,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.767847053146363,
+            "swept_dimensions": [
+              7.850000071525756,
+              2.049999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 3,
+            "point": [
+              4110.5,
+              98,
+              3926.649999976158
+            ],
+            "eye_aabb_distance_squared": 2.25,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.127623772862753,
+            "swept_dimensions": [
+              10.000000047683898,
+              2.049999952316284,
+              12.450000047683716
+            ]
+          },
+          {
+            "index": 4,
+            "point": [
+              4110.5,
+              98,
+              3922.350000023842
+            ],
+            "eye_aabb_distance_squared": 2.25,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.68809780791342,
+            "swept_dimensions": [
+              10.000000047683898,
+              2.049999952316284,
+              16.75
+            ]
+          },
+          {
+            "index": 5,
+            "point": [
+              4112.210660147938,
+              98,
+              3926.210660147938
+            ],
+            "eye_aabb_distance_squared": 2.25000000000076,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 16.569162424584356,
+            "swept_dimensions": [
+              11.71066019562204,
+              2.049999952316284,
+              12.889339875903715
+            ]
+          },
+          {
+            "index": 6,
+            "point": [
+              4108.789339852062,
+              98,
+              3926.210660147938
+            ],
+            "eye_aabb_distance_squared": 2.25000000000076,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 14.498838633719652,
+            "swept_dimensions": [
+              8.289339899745755,
+              2.049999952316284,
+              12.889339875903715
+            ]
+          },
+          {
+            "index": 7,
+            "point": [
+              4112.210660147938,
+              98,
+              3922.789339852062
+            ],
+            "eye_aabb_distance_squared": 2.25000000000076,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 19.24406692299718,
+            "swept_dimensions": [
+              11.71066019562204,
+              2.049999952316284,
+              16.31066017178
+            ]
+          },
+          {
+            "index": 8,
+            "point": [
+              4108.789339852062,
+              98,
+              3922.789339852062
+            ],
+            "eye_aabb_distance_squared": 2.25000000000076,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.493235550097,
+            "swept_dimensions": [
+              8.289339899745755,
+              2.049999952316284,
+              16.31066017178
+            ]
+          },
+          {
+            "index": 9,
+            "point": [
+              4114.099999976158,
+              98,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 8.702499999998928,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 19.106608804285496,
+            "swept_dimensions": [
+              13.600000023841858,
+              2.049999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 10,
+            "point": [
+              4106.900000023842,
+              98,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 8.702499999998928,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.155939448055845,
+            "swept_dimensions": [
+              6.4000000715259375,
+              2.049999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 11,
+            "point": [
+              4110.5,
+              98,
+              3928.099999976158
+            ],
+            "eye_aabb_distance_squared": 8.702499999998928,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 14.020788171288544,
+            "swept_dimensions": [
+              10.000000047683898,
+              2.049999952316284,
+              11.000000047683898
+            ]
+          },
+          {
+            "index": 12,
+            "point": [
+              4110.5,
+              98,
+              3920.900000023842
+            ],
+            "eye_aabb_distance_squared": 8.702499999998928,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 19.954510758447338,
+            "swept_dimensions": [
+              10.000000047683898,
+              2.049999952316284,
+              18.199999999999818
+            ]
+          },
+          {
+            "index": 13,
+            "point": [
+              4113.2359649806585,
+              98,
+              3927.2359649806585
+            ],
+            "eye_aabb_distance_squared": 8.702500000000663,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 16.559668822395377,
+            "swept_dimensions": [
+              12.735965028342434,
+              2.049999952316284,
+              11.864035043183321
+            ]
+          },
+          {
+            "index": 14,
+            "point": [
+              4107.7640350193415,
+              98,
+              3927.2359649806585
+            ],
+            "eye_aabb_distance_squared": 8.702500000000663,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.090085865788986,
+            "swept_dimensions": [
+              7.264035067025361,
+              2.049999952316284,
+              11.864035043183321
+            ]
+          },
+          {
+            "index": 15,
+            "point": [
+              4113.2359649806585,
+              98,
+              3921.7640350193415
+            ],
+            "eye_aabb_distance_squared": 8.702500000000663,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 20.674541601309848,
+            "swept_dimensions": [
+              12.735965028342434,
+              2.049999952316284,
+              17.335965004500395
+            ]
+          },
+          {
+            "index": 16,
+            "point": [
+              4107.7640350193415,
+              98,
+              3921.7640350193415
+            ],
+            "eye_aabb_distance_squared": 8.702500000000663,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.015670592309537,
+            "swept_dimensions": [
+              7.264035067025361,
+              2.049999952316284,
+              17.335965004500395
+            ]
+          },
+          {
+            "index": 17,
+            "point": [
+              4112.649999976158,
+              98.75,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 2.278899985408785,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 18.17697719644287,
+            "swept_dimensions": [
+              12.15000002384204,
+              2.799999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 18,
+            "point": [
+              4108.350000023842,
+              98.75,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 2.278899985408785,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.797547299863247,
+            "swept_dimensions": [
+              7.850000071525756,
+              2.799999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 19,
+            "point": [
+              4110.5,
+              98.75,
+              3926.649999976158
+            ],
+            "eye_aabb_distance_squared": 2.278899985408785,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.1585784628138,
+            "swept_dimensions": [
+              10.000000047683898,
+              2.799999952316284,
+              12.450000047683716
+            ]
+          },
+          {
+            "index": 20,
+            "point": [
+              4110.5,
+              98.75,
+              3922.350000023842
+            ],
+            "eye_aabb_distance_squared": 2.278899985408785,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.71316380728118,
+            "swept_dimensions": [
+              10.000000047683898,
+              2.799999952316284,
+              16.75
+            ]
+          },
+          {
+            "index": 21,
+            "point": [
+              4112.210660147938,
+              98.75,
+              3926.210660147938
+            ],
+            "eye_aabb_distance_squared": 2.2788999854095446,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 16.597428820520914,
+            "swept_dimensions": [
+              11.71066019562204,
+              2.799999952316284,
+              12.889339875903715
+            ]
+          },
+          {
+            "index": 22,
+            "point": [
+              4108.789339852062,
+              98.75,
+              3926.210660147938
+            ],
+            "eye_aabb_distance_squared": 2.2788999854095446,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 14.531132843885281,
+            "swept_dimensions": [
+              8.289339899745755,
+              2.799999952316284,
+              12.889339875903715
+            ]
+          },
+          {
+            "index": 23,
+            "point": [
+              4112.210660147938,
+              98.75,
+              3922.789339852062
+            ],
+            "eye_aabb_distance_squared": 2.2788999854095446,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 19.268409683645256,
+            "swept_dimensions": [
+              11.71066019562204,
+              2.799999952316284,
+              16.31066017178
+            ]
+          },
+          {
+            "index": 24,
+            "point": [
+              4108.789339852062,
+              98.75,
+              3922.789339852062
+            ],
+            "eye_aabb_distance_squared": 2.2788999854095446,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.520011130452442,
+            "swept_dimensions": [
+              8.289339899745755,
+              2.799999952316284,
+              16.31066017178
+            ]
+          },
+          {
+            "index": 25,
+            "point": [
+              4114.099999976158,
+              98.75,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 8.731399985407712,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 19.131126469708992,
+            "swept_dimensions": [
+              13.600000023841858,
+              2.799999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 26,
+            "point": [
+              4106.900000023842,
+              98.75,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 8.731399985407712,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.186836423466715,
+            "swept_dimensions": [
+              6.4000000715259375,
+              2.799999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 27,
+            "point": [
+              4110.5,
+              98.75,
+              3928.099999976158
+            ],
+            "eye_aabb_distance_squared": 8.731399985407712,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 14.054180906198154,
+            "swept_dimensions": [
+              10.000000047683898,
+              2.799999952316284,
+              11.000000047683898
+            ]
+          },
+          {
+            "index": 28,
+            "point": [
+              4110.5,
+              98.75,
+              3920.900000023842
+            ],
+            "eye_aabb_distance_squared": 8.731399985407712,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 19.977987876885663,
+            "swept_dimensions": [
+              10.000000047683898,
+              2.799999952316284,
+              18.199999999999818
+            ]
+          },
+          {
+            "index": 29,
+            "point": [
+              4113.2359649806585,
+              98.75,
+              3927.2359649806585
+            ],
+            "eye_aabb_distance_squared": 8.731399985409448,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 16.587951395739427,
+            "swept_dimensions": [
+              12.735965028342434,
+              2.799999952316284,
+              11.864035043183321
+            ]
+          },
+          {
+            "index": 30,
+            "point": [
+              4107.7640350193415,
+              98.75,
+              3927.2359649806585
+            ],
+            "eye_aabb_distance_squared": 8.731399985409448,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.125846562173756,
+            "swept_dimensions": [
+              7.264035067025361,
+              2.799999952316284,
+              11.864035043183321
+            ]
+          },
+          {
+            "index": 31,
+            "point": [
+              4113.2359649806585,
+              98.75,
+              3921.7640350193415
+            ],
+            "eye_aabb_distance_squared": 8.731399985409448,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 20.69720199505942,
+            "swept_dimensions": [
+              12.735965028342434,
+              2.799999952316284,
+              17.335965004500395
+            ]
+          },
+          {
+            "index": 32,
+            "point": [
+              4107.7640350193415,
+              98.75,
+              3921.7640350193415
+            ],
+            "eye_aabb_distance_squared": 8.731399985409448,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.041670845312712,
+            "swept_dimensions": [
+              7.264035067025361,
+              2.799999952316284,
+              17.335965004500395
+            ]
+          },
+          {
+            "index": 33,
+            "point": [
+              4112.649999976158,
+              99.5,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 3.0963999210357684,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 18.23362278868366,
+            "swept_dimensions": [
+              12.15000002384204,
+              3.549999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 34,
+            "point": [
+              4108.350000023842,
+              99.5,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 3.0963999210357684,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.8626921010091,
+            "swept_dimensions": [
+              7.850000071525756,
+              3.549999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 35,
+            "point": [
+              4110.5,
+              99.5,
+              3926.649999976158
+            ],
+            "eye_aabb_distance_squared": 3.0963999210357684,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.226457270595889,
+            "swept_dimensions": [
+              10.000000047683898,
+              3.549999952316284,
+              12.450000047683716
+            ]
+          },
+          {
+            "index": 36,
+            "point": [
+              4110.5,
+              99.5,
+              3922.350000023842
+            ],
+            "eye_aabb_distance_squared": 3.0963999210357684,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.76819116692225,
+            "swept_dimensions": [
+              10.000000047683898,
+              3.549999952316284,
+              16.75
+            ]
+          },
+          {
+            "index": 37,
+            "point": [
+              4112.210660147938,
+              99.5,
+              3926.210660147938
+            ],
+            "eye_aabb_distance_squared": 3.0963999210365283,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 16.659446072791802,
+            "swept_dimensions": [
+              11.71066019562204,
+              3.549999952316284,
+              12.889339875903715
+            ]
+          },
+          {
+            "index": 38,
+            "point": [
+              4108.789339852062,
+              99.5,
+              3926.210660147938
+            ],
+            "eye_aabb_distance_squared": 3.0963999210365283,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 14.60192869886172,
+            "swept_dimensions": [
+              8.289339899745755,
+              3.549999952316284,
+              12.889339875903715
+            ]
+          },
+          {
+            "index": 39,
+            "point": [
+              4112.210660147938,
+              99.5,
+              3922.789339852062
+            ],
+            "eye_aabb_distance_squared": 3.0963999210365283,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 19.321855804678652,
+            "swept_dimensions": [
+              11.71066019562204,
+              3.549999952316284,
+              16.31066017178
+            ]
+          },
+          {
+            "index": 40,
+            "point": [
+              4108.789339852062,
+              99.5,
+              3922.789339852062
+            ],
+            "eye_aabb_distance_squared": 3.0963999210365283,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.578773848342706,
+            "swept_dimensions": [
+              8.289339899745755,
+              3.549999952316284,
+              16.31066017178
+            ]
+          },
+          {
+            "index": 41,
+            "point": [
+              4114.099999976158,
+              99.5,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 9.548899921034696,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 19.18495504294967,
+            "swept_dimensions": [
+              13.600000023841858,
+              3.549999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 42,
+            "point": [
+              4106.900000023842,
+              99.5,
+              3924.5
+            ],
+            "eye_aabb_distance_squared": 9.548899921034696,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.254589491465685,
+            "swept_dimensions": [
+              6.4000000715259375,
+              3.549999952316284,
+              14.600000023841858
+            ]
+          },
+          {
+            "index": 43,
+            "point": [
+              4110.5,
+              99.5,
+              3928.099999976158
+            ],
+            "eye_aabb_distance_squared": 9.548899921034696,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 14.127367091717577,
+            "swept_dimensions": [
+              10.000000047683898,
+              3.549999952316284,
+              11.000000047683898
+            ]
+          },
+          {
+            "index": 44,
+            "point": [
+              4110.5,
+              99.5,
+              3920.900000023842
+            ],
+            "eye_aabb_distance_squared": 9.548899921034696,
+            "native_reach": false,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 20.029540673939344,
+            "swept_dimensions": [
+              10.000000047683898,
+              3.549999952316284,
+              18.199999999999818
+            ]
+          },
+          {
+            "index": 45,
+            "point": [
+              4113.2359649806585,
+              99.5,
+              3927.2359649806585
+            ],
+            "eye_aabb_distance_squared": 9.548899921036432,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 16.650003949171108,
+            "swept_dimensions": [
+              12.735965028342434,
+              3.549999952316284,
+              11.864035043183321
+            ]
+          },
+          {
+            "index": 46,
+            "point": [
+              4107.7640350193415,
+              99.5,
+              3927.2359649806585
+            ],
+            "eye_aabb_distance_squared": 9.548899921036432,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.204179185914155,
+            "swept_dimensions": [
+              7.264035067025361,
+              3.549999952316284,
+              11.864035043183321
+            ]
+          },
+          {
+            "index": 47,
+            "point": [
+              4113.2359649806585,
+              99.5,
+              3921.7640350193415
+            ],
+            "eye_aabb_distance_squared": 9.548899921036432,
+            "native_reach": false,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 20.74696774047455,
+            "swept_dimensions": [
+              12.735965028342434,
+              3.549999952316284,
+              17.335965004500395
+            ]
+          },
+          {
+            "index": 48,
+            "point": [
+              4107.7640350193415,
+              99.5,
+              3921.7640350193415
+            ],
+            "eye_aabb_distance_squared": 9.548899921036432,
+            "native_reach": false,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.098739925492236,
+            "swept_dimensions": [
+              7.264035067025361,
+              3.549999952316284,
+              17.335965004500395
+            ]
+          }
+        ]
+      }
+    },
+    "windows": {
+      "job": 145062339695,
+      "artifact": 15844291982,
+      "zip_bytes": 632081,
+      "zip_sha256": "b7ca56180ae0867d381d3753c5e8a826e5d473fdc49a42c1342072990c6ddeff",
+      "source_commit": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+      "run_id": 47339196601,
+      "log": {
+        "decoded_utf8_bytes": 405965,
+        "decoded_utf8_sha256": "44ff3baea28ce472a467b8e2768e4efe4f668d542988d8856501f0805316c76d",
+        "git_blob": "5eed2670ca747e2f0068cb4ef96ee74a1687bc0e",
+        "scope": "Exact decoded tool text re-encoded as UTF-8; raw line endings/BOM preserved in this digest",
+        "failure_line": "2026-12-04T13:04:13.7373325Z net.minecraft.gametest.framework.GameTestAssertException: Real native NPC combat is finite: stage=4 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=67212330-8f0d-43e5-bfaa-4477b1ea3a49 boss=5672.8/5672.8 attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=10 helpers=8 altarGeometryUnavailable=4986 altarGeometryRecoveries=0 raidBody=b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe health=616.41394 removed=null nativeBodyLoaded=true",
+        "unit_test_result_line": "2026-12-04T12:58:37.0433302Z Ran 20 tests in 0.182s",
+        "artifact_upload_line": "2026-12-04T13:04:23.4103205Z SHA256 digest of uploaded artifact zip is b7ca56180ae0867d381d3753c5e8a826e5d473fdc49a42c1342072990c6ddeff"
+      },
+      "original_first_geometry": {
+        "marker": "HG_NPC_FIRST_UNAVAILABLE_ALTAR_GEOMETRY",
+        "original_start_line": 1423,
+        "original_end_line": 1574,
+        "data": {
+          "elapsed_ticks": 116,
+          "combat_elapsed_ticks": 29,
+          "instance": "67212330-8f0d-43e5-bfaa-4477b1ea3a49",
+          "npc_body": "b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe",
+          "player": "3c74c998-b405-442c-87a3-a21f8e0652c4",
+          "boss": "24f22e5a-180c-418e-9921-a82437b4e1a6",
+          "altar": "7c1e2ac5-e677-44db-8d42-f4a72ff115b8",
+          "altar_index": 0,
+          "altar_count": 2,
+          "original_altar": true,
+          "altar_loaded": true,
+          "altar_removed": false,
+          "npc_position": [
+            4233.416108277147,
+            97,
+            4115.711091986838
+          ],
+          "player_position": [
+            4235.5,
+            97.75,
+            4124.900000023842
+          ],
+          "boss_position": [
+            4243.5,
+            99,
+            4121.5
+          ],
+          "altar_position": [
+            4250.5,
+            98,
+            4127.5
+          ],
+          "npc_eye": [
+            4233.416108277147,
+            98.52999997138977,
+            4115.711091986838
+          ],
+          "player_eye": [
+            4235.5,
+            99.37000000476837,
+            4124.900000023842
+          ],
+          "boss_eye": [
+            4243.5,
+            104.79123973846436,
+            4121.5
+          ],
+          "altar_eye": [
+            4250.5,
+            98,
+            4127.5
+          ],
+          "npc_bounds": [
+            4233.116108265226,
+            97,
+            4115.411091974917,
+            4233.716108289068,
+            98.79999995231628,
+            4116.011091998759
+          ],
+          "player_bounds": [
+            4235.199999988079,
+            97.75,
+            4124.600000011921,
+            4235.800000011921,
+            99.54999995231628,
+            4125.200000035763
+          ],
+          "boss_bounds": [
+            4241.39114522934,
+            99,
+            4119.39114522934,
+            4245.60885477066,
+            105.813223361969,
+            4123.60885477066
+          ],
+          "altar_bounds": [
+            4249.850000023842,
+            98,
+            4126.850000023842,
+            4251.149999976158,
+            100.20000004768372,
+            4128.149999976158
+          ],
+          "player_pose": "STANDING",
+          "npc_eye_height": 1.53,
+          "player_eye_height": 1.62,
+          "native_player_range": 3,
+          "original_capped_range": 3,
+          "lair_min": [
+            4221,
+            96,
+            4106
+          ],
+          "lair_max": [
+            4251,
+            109,
+            4136
+          ],
+          "boss_alive": true,
+          "boss_no_ai": true,
+          "npc_body_loaded": true,
+          "altar_open": false,
+          "native_window_ticks_left": 0,
+          "selection_policy": "original_native_body_pick_and_bounded_ordinary_navigation",
+          "candidates": {
+            "ray_pairs_max": 392,
+            "unready_altars": 0,
+            "outside_native_reach": 18,
+            "native_pick_blocked": 0,
+            "unclear_swept_path": 32,
+            "ray_pairs": 0,
+            "positions_per_altar_max": 49,
+            "unclear_candidate": 48,
+            "selectable": 0,
+            "positions": 98
+          },
+          "live_altar_count": 2,
+          "ready_altar_count": 2,
+          "altar_scans": [
+            {
+              "ready": true,
+              "altar": "7c1e2ac5-e677-44db-8d42-f4a72ff115b8",
+              "candidates": {
+                "selectable": 0,
+                "unclear_candidate": 24,
+                "native_pick_blocked": 0,
+                "ray_pairs": 0,
+                "unclear_swept_path": 16,
+                "outside_native_reach": 9,
+                "positions": 49
+              },
+              "altar_index": 0
+            },
+            {
+              "ready": true,
+              "altar": "322545a1-3024-44a7-92cc-cbb88e07adc1",
+              "candidates": {
+                "selectable": 0,
+                "unclear_candidate": 24,
+                "native_pick_blocked": 0,
+                "ray_pairs": 0,
+                "unclear_swept_path": 16,
+                "outside_native_reach": 9,
+                "positions": 49
+              },
+              "altar_index": 1
+            }
+          ],
+          "first_blocked_native_returns": []
+        },
+        "original_json": "{\n  \"elapsed_ticks\": 116,\n  \"combat_elapsed_ticks\": 29,\n  \"instance\": \"67212330-8f0d-43e5-bfaa-4477b1ea3a49\",\n  \"npc_body\": \"b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe\",\n  \"player\": \"3c74c998-b405-442c-87a3-a21f8e0652c4\",\n  \"boss\": \"24f22e5a-180c-418e-9921-a82437b4e1a6\",\n  \"altar\": \"7c1e2ac5-e677-44db-8d42-f4a72ff115b8\",\n  \"altar_index\": 0,\n  \"altar_count\": 2,\n  \"original_altar\": true,\n  \"altar_loaded\": true,\n  \"altar_removed\": false,\n  \"npc_position\": [\n    4233.416108277147,\n    97.0,\n    4115.711091986838\n  ],\n  \"player_position\": [\n    4235.5,\n    97.75,\n    4124.900000023842\n  ],\n  \"boss_position\": [\n    4243.5,\n    99.0,\n    4121.5\n  ],\n  \"altar_position\": [\n    4250.5,\n    98.0,\n    4127.5\n  ],\n  \"npc_eye\": [\n    4233.416108277147,\n    98.52999997138977,\n    4115.711091986838\n  ],\n  \"player_eye\": [\n    4235.5,\n    99.37000000476837,\n    4124.900000023842\n  ],\n  \"boss_eye\": [\n    4243.5,\n    104.79123973846436,\n    4121.5\n  ],\n  \"altar_eye\": [\n    4250.5,\n    98.0,\n    4127.5\n  ],\n  \"npc_bounds\": [\n    4233.116108265226,\n    97.0,\n    4115.411091974917,\n    4233.716108289068,\n    98.79999995231628,\n    4116.011091998759\n  ],\n  \"player_bounds\": [\n    4235.199999988079,\n    97.75,\n    4124.600000011921,\n    4235.800000011921,\n    99.54999995231628,\n    4125.200000035763\n  ],\n  \"boss_bounds\": [\n    4241.39114522934,\n    99.0,\n    4119.39114522934,\n    4245.60885477066,\n    105.813223361969,\n    4123.60885477066\n  ],\n  \"altar_bounds\": [\n    4249.850000023842,\n    98.0,\n    4126.850000023842,\n    4251.149999976158,\n    100.20000004768372,\n    4128.149999976158\n  ],\n  \"player_pose\": \"STANDING\",\n  \"npc_eye_height\": 1.53,\n  \"player_eye_height\": 1.62,\n  \"native_player_range\": 3.0,\n  \"original_capped_range\": 3.0,\n  \"lair_min\": [\n    4221,\n    96,\n    4106\n  ],\n  \"lair_max\": [\n    4251,\n    109,\n    4136\n  ],\n  \"boss_alive\": true,\n  \"boss_no_ai\": true,\n  \"npc_body_loaded\": true,\n  \"altar_open\": false,\n  \"native_window_ticks_left\": 0,\n  \"selection_policy\": \"original_native_body_pick_and_bounded_ordinary_navigation\",\n  \"candidates\": {\n    \"ray_pairs_max\": 392,\n    \"unready_altars\": 0,\n    \"outside_native_reach\": 18,\n    \"native_pick_blocked\": 0,\n    \"unclear_swept_path\": 32,\n    \"ray_pairs\": 0,\n    \"positions_per_altar_max\": 49,\n    \"unclear_candidate\": 48,\n    \"selectable\": 0,\n    \"positions\": 98\n  },\n  \"live_altar_count\": 2,\n  \"ready_altar_count\": 2,\n  \"altar_scans\": [\n    {\n      \"ready\": true,\n      \"altar\": \"7c1e2ac5-e677-44db-8d42-f4a72ff115b8\",\n      \"candidates\": {\n        \"selectable\": 0,\n        \"unclear_candidate\": 24,\n        \"native_pick_blocked\": 0,\n        \"ray_pairs\": 0,\n        \"unclear_swept_path\": 16,\n        \"outside_native_reach\": 9,\n        \"positions\": 49\n      },\n      \"altar_index\": 0\n    },\n    {\n      \"ready\": true,\n      \"altar\": \"322545a1-3024-44a7-92cc-cbb88e07adc1\",\n      \"candidates\": {\n        \"selectable\": 0,\n        \"unclear_candidate\": 24,\n        \"native_pick_blocked\": 0,\n        \"ray_pairs\": 0,\n        \"unclear_swept_path\": 16,\n        \"outside_native_reach\": 9,\n        \"positions\": 49\n      },\n      \"altar_index\": 1\n    }\n  ],\n  \"first_blocked_native_returns\": []\n}"
+      },
+      "original_terminal_navigation": {
+        "marker": "HG_NPC_ALTAR_NAVIGATION_OBSERVATION",
+        "original_start_line": 2218,
+        "original_end_line": 2467,
+        "data": {
+          "source_commit": "ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1",
+          "fresh_world_run": "65f3edc9-ffac-412a-a624-7c8a30583c57",
+          "scope": "original_native_altar_navigation",
+          "unavailable_observations": 4986,
+          "recoveries": 0,
+          "stand_off_moves": 3,
+          "maximum_player_stand_off_step": 4,
+          "maximum_finder_stand_off_step": 5.606179701607743,
+          "first_unavailable": {
+            "selection_policy": "original_native_body_pick_and_bounded_ordinary_navigation",
+            "combat_elapsed_ticks": 29,
+            "player_eye": [
+              4235.5,
+              99.37000000476837,
+              4124.900000023842
+            ],
+            "npc_eye_height": 1.53,
+            "altar_bounds": [
+              4249.850000023842,
+              98,
+              4126.850000023842,
+              4251.149999976158,
+              100.20000004768372,
+              4128.149999976158
+            ],
+            "altar_position": [
+              4250.5,
+              98,
+              4127.5
+            ],
+            "npc_eye": [
+              4233.416108277147,
+              98.52999997138977,
+              4115.711091986838
+            ],
+            "altar_loaded": true,
+            "elapsed_ticks": 116,
+            "altar_index": 0,
+            "altar_open": false,
+            "boss_position": [
+              4243.5,
+              99,
+              4121.5
+            ],
+            "native_player_range": 3,
+            "candidates": {
+              "ray_pairs_max": 392,
+              "unready_altars": 0,
+              "outside_native_reach": 18,
+              "native_pick_blocked": 0,
+              "unclear_swept_path": 32,
+              "ray_pairs": 0,
+              "positions_per_altar_max": 49,
+              "unclear_candidate": 48,
+              "selectable": 0,
+              "positions": 98
+            },
+            "npc_body": "b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe",
+            "native_window_ticks_left": 0,
+            "boss_alive": true,
+            "boss_eye": [
+              4243.5,
+              104.79123973846436,
+              4121.5
+            ],
+            "npc_body_loaded": true,
+            "player_eye_height": 1.62,
+            "original_altar": true,
+            "altar_removed": false,
+            "altar_scans": [
+              {
+                "ready": true,
+                "altar": "7c1e2ac5-e677-44db-8d42-f4a72ff115b8",
+                "candidates": {
+                  "selectable": 0,
+                  "unclear_candidate": 24,
+                  "native_pick_blocked": 0,
+                  "ray_pairs": 0,
+                  "unclear_swept_path": 16,
+                  "outside_native_reach": 9,
+                  "positions": 49
+                },
+                "altar_index": 0
+              },
+              {
+                "ready": true,
+                "altar": "322545a1-3024-44a7-92cc-cbb88e07adc1",
+                "candidates": {
+                  "selectable": 0,
+                  "unclear_candidate": 24,
+                  "native_pick_blocked": 0,
+                  "ray_pairs": 0,
+                  "unclear_swept_path": 16,
+                  "outside_native_reach": 9,
+                  "positions": 49
+                },
+                "altar_index": 1
+              }
+            ],
+            "lair_max": [
+              4251,
+              109,
+              4136
+            ],
+            "player_bounds": [
+              4235.199999988079,
+              97.75,
+              4124.600000011921,
+              4235.800000011921,
+              99.54999995231628,
+              4125.200000035763
+            ],
+            "npc_position": [
+              4233.416108277147,
+              97,
+              4115.711091986838
+            ],
+            "instance": "67212330-8f0d-43e5-bfaa-4477b1ea3a49",
+            "ready_altar_count": 2,
+            "boss_bounds": [
+              4241.39114522934,
+              99,
+              4119.39114522934,
+              4245.60885477066,
+              105.813223361969,
+              4123.60885477066
+            ],
+            "altar_count": 2,
+            "player_position": [
+              4235.5,
+              97.75,
+              4124.900000023842
+            ],
+            "boss_no_ai": true,
+            "lair_min": [
+              4221,
+              96,
+              4106
+            ],
+            "altar_eye": [
+              4250.5,
+              98,
+              4127.5
+            ],
+            "boss": "24f22e5a-180c-418e-9921-a82437b4e1a6",
+            "player": "3c74c998-b405-442c-87a3-a21f8e0652c4",
+            "npc_bounds": [
+              4233.116108265226,
+              97,
+              4115.411091974917,
+              4233.716108289068,
+              98.79999995231628,
+              4116.011091998759
+            ],
+            "altar": "7c1e2ac5-e677-44db-8d42-f4a72ff115b8",
+            "original_capped_range": 3,
+            "first_blocked_native_returns": [],
+            "live_altar_count": 2,
+            "player_pose": "STANDING"
+          },
+          "first_stand_off": {
+            "finder_after": [
+              4232.671572875254,
+              97.75,
+              4122.071572899096
+            ],
+            "boss": "24f22e5a-180c-418e-9921-a82437b4e1a6",
+            "player_after": [
+              4232.671572875254,
+              97.75,
+              4122.071572899096
+            ],
+            "player_displacement": 3.999999999999389,
+            "boss_position": [
+              4243.5,
+              99,
+              4121.5
+            ],
+            "instance": "67212330-8f0d-43e5-bfaa-4477b1ea3a49",
+            "player_before": [
+              4235.5,
+              97.75,
+              4124.900000023842
+            ],
+            "finder_before": [
+              4232.374574296993,
+              97.4375,
+              4116.481994521327
+            ],
+            "finder_displacement": 5.606179701607743,
+            "move": 1,
+            "elapsed_ticks": 118,
+            "ticket_count": 10,
+            "altar_distance_score_after": 317.9942250858363,
+            "altar_distance_score_before": 209.7875006842606,
+            "player_step_cap": 4,
+            "npc_body": "b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe",
+            "finder_step_claimed_to_obey_player_cap": false,
+            "native_window_open": false,
+            "player": "3c74c998-b405-442c-87a3-a21f8e0652c4",
+            "game_time": 140,
+            "boss_alive": true,
+            "combat_elapsed_ticks": 31
+          },
+          "last_stand_off": {
+            "finder_after": [
+              4224.671572875254,
+              97.75,
+              4122.071572899096
+            ],
+            "boss": "24f22e5a-180c-418e-9921-a82437b4e1a6",
+            "player_after": [
+              4224.671572875254,
+              97.75,
+              4122.071572899096
+            ],
+            "player_displacement": 4,
+            "boss_position": [
+              4234.107457103469,
+              97.4375,
+              4115.210884065933
+            ],
+            "instance": "67212330-8f0d-43e5-bfaa-4477b1ea3a49",
+            "player_before": [
+              4228.671572875254,
+              97.75,
+              4122.071572899096
+            ],
+            "finder_before": [
+              4229.011402387313,
+              97,
+              4119.143577368425
+            ],
+            "finder_displacement": 5.288646142574253,
+            "move": 3,
+            "elapsed_ticks": 522,
+            "ticket_count": 10,
+            "altar_distance_score_after": 656.8490594632382,
+            "altar_distance_score_before": 471.42164227453725,
+            "player_step_cap": 4,
+            "npc_body": "b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe",
+            "finder_step_claimed_to_obey_player_cap": false,
+            "native_window_open": false,
+            "player": "3c74c998-b405-442c-87a3-a21f8e0652c4",
+            "game_time": 544,
+            "boss_alive": true,
+            "combat_elapsed_ticks": 435
+          }
+        },
+        "original_json": "{\n  \"source_commit\": \"ea8f65dde6de9a3f7eeb177d5b7a26a24f791af1\",\n  \"fresh_world_run\": \"65f3edc9-ffac-412a-a624-7c8a30583c57\",\n  \"scope\": \"original_native_altar_navigation\",\n  \"unavailable_observations\": 4986,\n  \"recoveries\": 0,\n  \"stand_off_moves\": 3,\n  \"maximum_player_stand_off_step\": 4.0,\n  \"maximum_finder_stand_off_step\": 5.606179701607743,\n  \"first_unavailable\": {\n    \"selection_policy\": \"original_native_body_pick_and_bounded_ordinary_navigation\",\n    \"combat_elapsed_ticks\": 29,\n    \"player_eye\": [\n      4235.5,\n      99.37000000476837,\n      4124.900000023842\n    ],\n    \"npc_eye_height\": 1.53,\n    \"altar_bounds\": [\n      4249.850000023842,\n      98.0,\n      4126.850000023842,\n      4251.149999976158,\n      100.20000004768372,\n      4128.149999976158\n    ],\n    \"altar_position\": [\n      4250.5,\n      98.0,\n      4127.5\n    ],\n    \"npc_eye\": [\n      4233.416108277147,\n      98.52999997138977,\n      4115.711091986838\n    ],\n    \"altar_loaded\": true,\n    \"elapsed_ticks\": 116,\n    \"altar_index\": 0,\n    \"altar_open\": false,\n    \"boss_position\": [\n      4243.5,\n      99.0,\n      4121.5\n    ],\n    \"native_player_range\": 3.0,\n    \"candidates\": {\n      \"ray_pairs_max\": 392,\n      \"unready_altars\": 0,\n      \"outside_native_reach\": 18,\n      \"native_pick_blocked\": 0,\n      \"unclear_swept_path\": 32,\n      \"ray_pairs\": 0,\n      \"positions_per_altar_max\": 49,\n      \"unclear_candidate\": 48,\n      \"selectable\": 0,\n      \"positions\": 98\n    },\n    \"npc_body\": \"b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe\",\n    \"native_window_ticks_left\": 0,\n    \"boss_alive\": true,\n    \"boss_eye\": [\n      4243.5,\n      104.79123973846436,\n      4121.5\n    ],\n    \"npc_body_loaded\": true,\n    \"player_eye_height\": 1.62,\n    \"original_altar\": true,\n    \"altar_removed\": false,\n    \"altar_scans\": [\n      {\n        \"ready\": true,\n        \"altar\": \"7c1e2ac5-e677-44db-8d42-f4a72ff115b8\",\n        \"candidates\": {\n          \"selectable\": 0,\n          \"unclear_candidate\": 24,\n          \"native_pick_blocked\": 0,\n          \"ray_pairs\": 0,\n          \"unclear_swept_path\": 16,\n          \"outside_native_reach\": 9,\n          \"positions\": 49\n        },\n        \"altar_index\": 0\n      },\n      {\n        \"ready\": true,\n        \"altar\": \"322545a1-3024-44a7-92cc-cbb88e07adc1\",\n        \"candidates\": {\n          \"selectable\": 0,\n          \"unclear_candidate\": 24,\n          \"native_pick_blocked\": 0,\n          \"ray_pairs\": 0,\n          \"unclear_swept_path\": 16,\n          \"outside_native_reach\": 9,\n          \"positions\": 49\n        },\n        \"altar_index\": 1\n      }\n    ],\n    \"lair_max\": [\n      4251,\n      109,\n      4136\n    ],\n    \"player_bounds\": [\n      4235.199999988079,\n      97.75,\n      4124.600000011921,\n      4235.800000011921,\n      99.54999995231628,\n      4125.200000035763\n    ],\n    \"npc_position\": [\n      4233.416108277147,\n      97.0,\n      4115.711091986838\n    ],\n    \"instance\": \"67212330-8f0d-43e5-bfaa-4477b1ea3a49\",\n    \"ready_altar_count\": 2,\n    \"boss_bounds\": [\n      4241.39114522934,\n      99.0,\n      4119.39114522934,\n      4245.60885477066,\n      105.813223361969,\n      4123.60885477066\n    ],\n    \"altar_count\": 2,\n    \"player_position\": [\n      4235.5,\n      97.75,\n      4124.900000023842\n    ],\n    \"boss_no_ai\": true,\n    \"lair_min\": [\n      4221,\n      96,\n      4106\n    ],\n    \"altar_eye\": [\n      4250.5,\n      98.0,\n      4127.5\n    ],\n    \"boss\": \"24f22e5a-180c-418e-9921-a82437b4e1a6\",\n    \"player\": \"3c74c998-b405-442c-87a3-a21f8e0652c4\",\n    \"npc_bounds\": [\n      4233.116108265226,\n      97.0,\n      4115.411091974917,\n      4233.716108289068,\n      98.79999995231628,\n      4116.011091998759\n    ],\n    \"altar\": \"7c1e2ac5-e677-44db-8d42-f4a72ff115b8\",\n    \"original_capped_range\": 3.0,\n    \"first_blocked_native_returns\": [],\n    \"live_altar_count\": 2,\n    \"player_pose\": \"STANDING\"\n  },\n  \"first_stand_off\": {\n    \"finder_after\": [\n      4232.671572875254,\n      97.75,\n      4122.071572899096\n    ],\n    \"boss\": \"24f22e5a-180c-418e-9921-a82437b4e1a6\",\n    \"player_after\": [\n      4232.671572875254,\n      97.75,\n      4122.071572899096\n    ],\n    \"player_displacement\": 3.999999999999389,\n    \"boss_position\": [\n      4243.5,\n      99.0,\n      4121.5\n    ],\n    \"instance\": \"67212330-8f0d-43e5-bfaa-4477b1ea3a49\",\n    \"player_before\": [\n      4235.5,\n      97.75,\n      4124.900000023842\n    ],\n    \"finder_before\": [\n      4232.374574296993,\n      97.4375,\n      4116.481994521327\n    ],\n    \"finder_displacement\": 5.606179701607743,\n    \"move\": 1,\n    \"elapsed_ticks\": 118,\n    \"ticket_count\": 10,\n    \"altar_distance_score_after\": 317.9942250858363,\n    \"altar_distance_score_before\": 209.7875006842606,\n    \"player_step_cap\": 4,\n    \"npc_body\": \"b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe\",\n    \"finder_step_claimed_to_obey_player_cap\": false,\n    \"native_window_open\": false,\n    \"player\": \"3c74c998-b405-442c-87a3-a21f8e0652c4\",\n    \"game_time\": 140,\n    \"boss_alive\": true,\n    \"combat_elapsed_ticks\": 31\n  },\n  \"last_stand_off\": {\n    \"finder_after\": [\n      4224.671572875254,\n      97.75,\n      4122.071572899096\n    ],\n    \"boss\": \"24f22e5a-180c-418e-9921-a82437b4e1a6\",\n    \"player_after\": [\n      4224.671572875254,\n      97.75,\n      4122.071572899096\n    ],\n    \"player_displacement\": 4.0,\n    \"boss_position\": [\n      4234.107457103469,\n      97.4375,\n      4115.210884065933\n    ],\n    \"instance\": \"67212330-8f0d-43e5-bfaa-4477b1ea3a49\",\n    \"player_before\": [\n      4228.671572875254,\n      97.75,\n      4122.071572899096\n    ],\n    \"finder_before\": [\n      4229.011402387313,\n      97.0,\n      4119.143577368425\n    ],\n    \"finder_displacement\": 5.288646142574253,\n    \"move\": 3,\n    \"elapsed_ticks\": 522,\n    \"ticket_count\": 10,\n    \"altar_distance_score_after\": 656.8490594632382,\n    \"altar_distance_score_before\": 471.42164227453725,\n    \"player_step_cap\": 4,\n    \"npc_body\": \"b53b7a5f-e35e-4ebd-93b8-7371efa5d5fe\",\n    \"finder_step_claimed_to_obey_player_cap\": false,\n    \"native_window_open\": false,\n    \"player\": \"3c74c998-b405-442c-87a3-a21f8e0652c4\",\n    \"game_time\": 544,\n    \"boss_alive\": true,\n    \"combat_elapsed_ticks\": 435\n  }\n}"
+      },
+      "numerical_geometry": {
+        "basis": "Pure numerical reconstruction from original first-altar AABB/player AABB/eye/lair bounds and exact49-point source; no block, native collision, readiness, or ray query replay.",
+        "positions": 49,
+        "range_rejected": 9,
+        "endpoint_outside_room_among_in_reach": 15,
+        "endpoint_inside_room_among_in_reach": 25,
+        "all_whole_hulls_inside_room_for_in_room_endpoints": true,
+        "in_room_distance_range": [
+          11.695405098568408,
+          16.261611218102512
+        ],
+        "candidates": [
+          {
+            "index": 0,
+            "point": [
+              4235.5,
+              97.75,
+              4124.900000023842
+            ],
+            "eye_aabb_distance_squared": 209.7250006842606,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 0,
+            "swept_dimensions": [
+              0.6000000238418579,
+              1.7999999523162842,
+              0.6000000238418579
+            ]
+          },
+          {
+            "index": 1,
+            "point": [
+              4252.649999976158,
+              98,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 2.25,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.347766399690933,
+            "swept_dimensions": [
+              17.75,
+              2.049999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 2,
+            "point": [
+              4248.350000023842,
+              98,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 2.25,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.112780044245275,
+            "swept_dimensions": [
+              13.450000047683716,
+              2.049999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 3,
+            "point": [
+              4250.5,
+              98,
+              4129.649999976158
+            ],
+            "eye_aabb_distance_squared": 2.25,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.736104967462657,
+            "swept_dimensions": [
+              15.600000023841858,
+              2.049999952316284,
+              5.34999997615796
+            ]
+          },
+          {
+            "index": 4,
+            "point": [
+              4250.5,
+              98,
+              4125.350000023842
+            ],
+            "eye_aabb_distance_squared": 2.25,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.008830733937932,
+            "swept_dimensions": [
+              15.600000023841858,
+              2.049999952316284,
+              1.050000023841676
+            ]
+          },
+          {
+            "index": 5,
+            "point": [
+              4252.210660147938,
+              98,
+              4129.210660147938
+            ],
+            "eye_aabb_distance_squared": 2.25000000000076,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.25950327458355,
+            "swept_dimensions": [
+              17.31066017178,
+              2.049999952316284,
+              4.910660147937961
+            ]
+          },
+          {
+            "index": 6,
+            "point": [
+              4248.789339852062,
+              98,
+              4129.210660147938
+            ],
+            "eye_aabb_distance_squared": 2.25000000000076,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.973218827781652,
+            "swept_dimensions": [
+              13.889339875903715,
+              2.049999952316284,
+              4.910660147937961
+            ]
+          },
+          {
+            "index": 7,
+            "point": [
+              4252.210660147938,
+              98,
+              4125.789339852062
+            ],
+            "eye_aabb_distance_squared": 2.25000000000076,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 16.736176024108556,
+            "swept_dimensions": [
+              17.31066017178,
+              2.049999952316284,
+              1.4893398520616756
+            ]
+          },
+          {
+            "index": 8,
+            "point": [
+              4248.789339852062,
+              98,
+              4125.789339852062
+            ],
+            "eye_aabb_distance_squared": 2.25000000000076,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.321410549699966,
+            "swept_dimensions": [
+              13.889339875903715,
+              2.049999952316284,
+              1.4893398520616756
+            ]
+          },
+          {
+            "index": 9,
+            "point": [
+              4254.099999976158,
+              98,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 8.702499999998928,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.78250513081515,
+            "swept_dimensions": [
+              19.199999999999818,
+              2.049999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 10,
+            "point": [
+              4246.900000023842,
+              98,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 8.702499999998928,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 11.695405098568408,
+            "swept_dimensions": [
+              12.000000047683898,
+              2.049999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 11,
+            "point": [
+              4250.5,
+              98,
+              4131.099999976158
+            ],
+            "eye_aabb_distance_squared": 8.702499999998928,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 16.2327600674906,
+            "swept_dimensions": [
+              15.600000023841858,
+              2.049999952316284,
+              6.799999976157778
+            ]
+          },
+          {
+            "index": 12,
+            "point": [
+              4250.5,
+              98,
+              4123.900000023842
+            ],
+            "eye_aabb_distance_squared": 8.702499999998928,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.035374953754895,
+            "swept_dimensions": [
+              15.600000023841858,
+              2.049999952316284,
+              1.600000023841858
+            ]
+          },
+          {
+            "index": 13,
+            "point": [
+              4253.2359649806585,
+              98,
+              4130.2359649806585
+            ],
+            "eye_aabb_distance_squared": 8.702500000000663,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.522944577348376,
+            "swept_dimensions": [
+              18.335965004500395,
+              2.049999952316284,
+              5.935964980658355
+            ]
+          },
+          {
+            "index": 14,
+            "point": [
+              4247.7640350193415,
+              98,
+              4130.2359649806585
+            ],
+            "eye_aabb_distance_squared": 8.702500000000663,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.376904611157524,
+            "swept_dimensions": [
+              12.864035043183321,
+              2.049999952316284,
+              5.935964980658355
+            ]
+          },
+          {
+            "index": 15,
+            "point": [
+              4253.2359649806585,
+              98,
+              4124.7640350193415
+            ],
+            "eye_aabb_distance_squared": 8.702500000000663,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.738247948362737,
+            "swept_dimensions": [
+              18.335965004500395,
+              2.049999952316284,
+              0.7359650283424344
+            ]
+          },
+          {
+            "index": 16,
+            "point": [
+              4247.7640350193415,
+              98,
+              4124.7640350193415
+            ],
+            "eye_aabb_distance_squared": 8.702500000000663,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 12.267336362800304,
+            "swept_dimensions": [
+              12.864035043183321,
+              2.049999952316284,
+              0.7359650283424344
+            ]
+          },
+          {
+            "index": 17,
+            "point": [
+              4252.649999976158,
+              98.75,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 2.278899985408785,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.374766158375937,
+            "swept_dimensions": [
+              17.75,
+              2.799999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 18,
+            "point": [
+              4248.350000023842,
+              98.75,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 2.278899985408785,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.14847901807495,
+            "swept_dimensions": [
+              13.450000047683716,
+              2.799999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 19,
+            "point": [
+              4250.5,
+              98.75,
+              4129.649999976158
+            ],
+            "eye_aabb_distance_squared": 2.278899985408785,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.765865011061175,
+            "swept_dimensions": [
+              15.600000023841858,
+              2.799999952316284,
+              5.34999997615796
+            ]
+          },
+          {
+            "index": 20,
+            "point": [
+              4250.5,
+              98.75,
+              4125.350000023842
+            ],
+            "eye_aabb_distance_squared": 2.278899985408785,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.040029920183,
+            "swept_dimensions": [
+              15.600000023841858,
+              2.799999952316284,
+              1.050000023841676
+            ]
+          },
+          {
+            "index": 21,
+            "point": [
+              4252.210660147938,
+              98.75,
+              4129.210660147938
+            ],
+            "eye_aabb_distance_squared": 2.2788999854095446,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.286640890738727,
+            "swept_dimensions": [
+              17.31066017178,
+              2.799999952316284,
+              4.910660147937961
+            ]
+          },
+          {
+            "index": 22,
+            "point": [
+              4248.789339852062,
+              98.75,
+              4129.210660147938
+            ],
+            "eye_aabb_distance_squared": 2.2788999854095446,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 14.006724970851385,
+            "swept_dimensions": [
+              13.889339875903715,
+              2.799999952316284,
+              4.910660147937961
+            ]
+          },
+          {
+            "index": 23,
+            "point": [
+              4252.210660147938,
+              98.75,
+              4125.789339852062
+            ],
+            "eye_aabb_distance_squared": 2.2788999854095446,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 16.764160817349197,
+            "swept_dimensions": [
+              17.31066017178,
+              2.799999952316284,
+              1.4893398520616756
+            ]
+          },
+          {
+            "index": 24,
+            "point": [
+              4248.789339852062,
+              98.75,
+              4125.789339852062
+            ],
+            "eye_aabb_distance_squared": 2.2788999854095446,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.356551914085369,
+            "swept_dimensions": [
+              13.889339875903715,
+              2.799999952316284,
+              1.4893398520616756
+            ]
+          },
+          {
+            "index": 25,
+            "point": [
+              4254.099999976158,
+              98.75,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 8.731399985407712,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.807445307353618,
+            "swept_dimensions": [
+              19.199999999999818,
+              2.799999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 26,
+            "point": [
+              4246.900000023842,
+              98.75,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 8.731399985407712,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 11.735416499622836,
+            "swept_dimensions": [
+              12.000000047683898,
+              2.799999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 27,
+            "point": [
+              4250.5,
+              98.75,
+              4131.099999976158
+            ],
+            "eye_aabb_distance_squared": 8.731399985407712,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 16.261611218102512,
+            "swept_dimensions": [
+              15.600000023841858,
+              2.799999952316284,
+              6.799999976157778
+            ]
+          },
+          {
+            "index": 28,
+            "point": [
+              4250.5,
+              98.75,
+              4123.900000023842
+            ],
+            "eye_aabb_distance_squared": 8.731399985407712,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.066519173319366,
+            "swept_dimensions": [
+              15.600000023841858,
+              2.799999952316284,
+              1.600000023841858
+            ]
+          },
+          {
+            "index": 29,
+            "point": [
+              4253.2359649806585,
+              98.75,
+              4130.2359649806585
+            ],
+            "eye_aabb_distance_squared": 8.731399985409448,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.54823376538908,
+            "swept_dimensions": [
+              18.335965004500395,
+              2.799999952316284,
+              5.935964980658355
+            ]
+          },
+          {
+            "index": 30,
+            "point": [
+              4247.7640350193415,
+              98.75,
+              4130.2359649806585
+            ],
+            "eye_aabb_distance_squared": 8.731399985409448,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.411900572849751,
+            "swept_dimensions": [
+              12.864035043183321,
+              2.799999952316284,
+              5.935964980658355
+            ]
+          },
+          {
+            "index": 31,
+            "point": [
+              4253.2359649806585,
+              98.75,
+              4124.7640350193415
+            ],
+            "eye_aabb_distance_squared": 8.731399985409448,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.764654240305237,
+            "swept_dimensions": [
+              18.335965004500395,
+              2.799999952316284,
+              0.7359650283424344
+            ]
+          },
+          {
+            "index": 32,
+            "point": [
+              4247.7640350193415,
+              98.75,
+              4124.7640350193415
+            ],
+            "eye_aabb_distance_squared": 8.731399985409448,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 12.305488264919951,
+            "swept_dimensions": [
+              12.864035043183321,
+              2.799999952316284,
+              0.7359650283424344
+            ]
+          },
+          {
+            "index": 33,
+            "point": [
+              4252.649999976158,
+              99.5,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 3.0963999210357684,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.43401844263811,
+            "swept_dimensions": [
+              17.75,
+              3.549999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 34,
+            "point": [
+              4248.350000023842,
+              99.5,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 3.0963999210357684,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.22667760583727,
+            "swept_dimensions": [
+              13.450000047683716,
+              3.549999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 35,
+            "point": [
+              4250.5,
+              99.5,
+              4129.649999976158
+            ],
+            "eye_aabb_distance_squared": 3.0963999210357684,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.831140184680413,
+            "swept_dimensions": [
+              15.600000023841858,
+              3.549999952316284,
+              5.34999997615796
+            ]
+          },
+          {
+            "index": 36,
+            "point": [
+              4250.5,
+              99.5,
+              4125.350000023842
+            ],
+            "eye_aabb_distance_squared": 3.0963999210357684,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.108441349126647,
+            "swept_dimensions": [
+              15.600000023841858,
+              3.549999952316284,
+              1.050000023841676
+            ]
+          },
+          {
+            "index": 37,
+            "point": [
+              4252.210660147938,
+              99.5,
+              4129.210660147938
+            ],
+            "eye_aabb_distance_squared": 3.0963999210365283,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.34619420176542,
+            "swept_dimensions": [
+              17.31066017178,
+              3.549999952316284,
+              4.910660147937961
+            ]
+          },
+          {
+            "index": 38,
+            "point": [
+              4248.789339852062,
+              99.5,
+              4129.210660147938
+            ],
+            "eye_aabb_distance_squared": 3.0963999210365283,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 14.080157826142138,
+            "swept_dimensions": [
+              13.889339875903715,
+              3.549999952316284,
+              4.910660147937961
+            ]
+          },
+          {
+            "index": 39,
+            "point": [
+              4252.210660147938,
+              99.5,
+              4125.789339852062
+            ],
+            "eye_aabb_distance_squared": 3.0963999210365283,
+            "native_reach": true,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 16.825563524290832,
+            "swept_dimensions": [
+              17.31066017178,
+              3.549999952316284,
+              1.4893398520616756
+            ]
+          },
+          {
+            "index": 40,
+            "point": [
+              4248.789339852062,
+              99.5,
+              4125.789339852062
+            ],
+            "eye_aabb_distance_squared": 3.0963999210365283,
+            "native_reach": true,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.433539333833712,
+            "swept_dimensions": [
+              13.889339875903715,
+              3.549999952316284,
+              1.4893398520616756
+            ]
+          },
+          {
+            "index": 41,
+            "point": [
+              4254.099999976158,
+              99.5,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 9.548899921034696,
+            "native_reach": false,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.862197618228304,
+            "swept_dimensions": [
+              19.199999999999818,
+              3.549999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 42,
+            "point": [
+              4246.900000023842,
+              99.5,
+              4127.5
+            ],
+            "eye_aabb_distance_squared": 9.548899921034696,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 11.82296495891026,
+            "swept_dimensions": [
+              12.000000047683898,
+              3.549999952316284,
+              3.199999999999818
+            ]
+          },
+          {
+            "index": 43,
+            "point": [
+              4250.5,
+              99.5,
+              4131.099999976158
+            ],
+            "eye_aabb_distance_squared": 9.548899921034696,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 16.32490426951158,
+            "swept_dimensions": [
+              15.600000023841858,
+              3.549999952316284,
+              6.799999976157778
+            ]
+          },
+          {
+            "index": 44,
+            "point": [
+              4250.5,
+              99.5,
+              4123.900000023842
+            ],
+            "eye_aabb_distance_squared": 9.548899921034696,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 15.134810867665312,
+            "swept_dimensions": [
+              15.600000023841858,
+              3.549999952316284,
+              1.600000023841858
+            ]
+          },
+          {
+            "index": 45,
+            "point": [
+              4253.2359649806585,
+              99.5,
+              4130.2359649806585
+            ],
+            "eye_aabb_distance_squared": 9.548899921036432,
+            "native_reach": false,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 18.603748972062583,
+            "swept_dimensions": [
+              18.335965004500395,
+              3.549999952316284,
+              5.935964980658355
+            ]
+          },
+          {
+            "index": 46,
+            "point": [
+              4247.7640350193415,
+              99.5,
+              4130.2359649806585
+            ],
+            "eye_aabb_distance_squared": 9.548899921036432,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 13.488572088105078,
+            "swept_dimensions": [
+              12.864035043183321,
+              3.549999952316284,
+              5.935964980658355
+            ]
+          },
+          {
+            "index": 47,
+            "point": [
+              4253.2359649806585,
+              99.5,
+              4124.7640350193415
+            ],
+            "eye_aabb_distance_squared": 9.548899921036432,
+            "native_reach": false,
+            "endpoint_inside_observed_room": false,
+            "whole_hull_inside_observed_room": false,
+            "distance_from_actual_player": 17.822610366542687,
+            "swept_dimensions": [
+              18.335965004500395,
+              3.549999952316284,
+              0.7359650283424344
+            ]
+          },
+          {
+            "index": 48,
+            "point": [
+              4247.7640350193415,
+              99.5,
+              4124.7640350193415
+            ],
+            "eye_aabb_distance_squared": 9.548899921036432,
+            "native_reach": false,
+            "endpoint_inside_observed_room": true,
+            "whole_hull_inside_observed_room": true,
+            "distance_from_actual_player": 12.389008896521247,
+            "swept_dimensions": [
+              12.864035043183321,
+              3.549999952316284,
+              0.7359650283424344
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "observations": [
+    "Both providers fail stage4 at the original finite native combat bound before original boss damage or phase5.",
+    "Both first complete failed scans have two ready original altars,98candidates,18reach/48candidate/32swept rejections and zero ray pairs.",
+    "Both original first snapshots report boss_no_ai=true; later boss AI is not recorded.",
+    "Both retain three stand-off moves and zero search recoveries. Windows boss position changes by its last retained stand-off; a permanently stationary boss is not established."
+  ],
+  "limits": [
+    "Original archive authentication/replay is owned by Currency's pending read-only auditor; uploaded ZIP digest is matched here only to original job-log upload lines and supplied official metadata.",
+    "The particular block/readiness predicate causing a swept-volume refusal is unobserved.",
+    "A whole AABB hull can reject an indirect walkable path; no alternate actual native route has yet been demonstrated.",
+    "No source edits, native rerun, ref updates, player privileges or gameplay-bound changes."
+  ]
+}

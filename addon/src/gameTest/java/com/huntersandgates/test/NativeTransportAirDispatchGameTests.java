@@ -189,7 +189,7 @@ public final class NativeTransportAirDispatchGameTests {
     }
     private record PreviewKey(long siding,long platform) {}
     private static final class Progress {int stage;double minX=Double.POSITIVE_INFINITY,maxX=Double.NEGATIVE_INFINITY,maxY=Double.NEGATIVE_INFINITY;}
-    @GameTest(template="empty",batch="huntersgates_native_air_rider_denial",timeoutTicks=100)
+    @GameTest(template="empty",batch="huntersgates_native_air_rider_denial",timeoutTicks=2000)
     @SuppressWarnings("unchecked")
     public static void nativeRiderRegistryWithoutPassengerRecordsCannotOverrideVanillaCollision(GameTestHelper helper)throws Exception {
         var fixture=new Fixture(helper);var observer=TestHunters.unawakened(helper);var player=observer.player;
@@ -208,7 +208,13 @@ public final class NativeTransportAirDispatchGameTests {
             public void testAddedForRerun(GameTestInfo a,GameTestInfo b,GameTestRunner runner){cleanup.run();}
         });
         org.mtr.MTR.updateRidingEntity(player,false);
-        helper.startSequence().thenIdle(2).thenExecute(()->{
+        // MTR processes registration asynchronously. Closing while UPDATE_DATA
+        // is queued can install these exact depot identities after deletion.
+        // Observe completion through the original owner before testing/retiring it.
+        helper.startSequence().thenWaitUntil(()->helper.assertTrue(
+                RailInfrastructureServer.nativeReady(fixture.level),
+                "The original managed native registration must complete before rider denial"))
+                .thenExecute(()->{
             helper.assertTrue(RailInfrastructureServer.planFor(fixture.level).isPresent()
                             &&com.huntersandgates.transport.service.mixin.MtrMainAccessor.huntersgates$ridingPlayers().containsKey(player.getUUID()),
                     "The real managed native network and MTR rider registry exist before testing denial");
@@ -218,7 +224,13 @@ public final class NativeTransportAirDispatchGameTests {
             helper.assertTrue(!player.noPhysics,"A current native registry entry without an admitted canonical passenger record cannot override vanilla collision");
             org.mtr.MTR.updateRidingEntity(player,true);player.doTick();
             helper.assertTrue(!player.noPhysics&&!player.isNoGravity(),"Original native dismissal restores ordinary movement without a private cleanup owner");
-        }).thenExecute(fixture::close).thenWaitUntil(()->fixture.assertCleaned(helper)).thenSucceed();
+            long nativeClock=MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis();
+            cleanup.run();
+            helper.assertTrue(nativeClock==MtrNativeAdapter.simulator(fixture.level).orElseThrow().getCurrentMillis(),
+                    "Exact native cleanup cannot advance the simulator clock");
+        }).thenWaitUntil(()->fixture.assertCleaned(helper))
+                .thenExecute(()->fixture.assertRetired(helper)).thenIdle(2)
+                .thenExecute(()->fixture.assertRetired(helper)).thenSucceed();
     }
 
     private static final class Fixture implements AutoCloseable {
@@ -230,7 +242,7 @@ public final class NativeTransportAirDispatchGameTests {
         final String linkId;final long publicRoute;
         final Map<ServerLevel,Object> active;final Object previous,installed;
         final Map<ServerLevel,Map<Long,Vehicle>> fleetCache;final Map<Long,Vehicle> previousFleet;
-        final Map<String,TransportState.Route> routes;boolean closed,cleanupComplete;
+        final Map<String,TransportState.Route> routes;boolean closed,cleanupComplete,cleanupClockUnchanged;
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper)throws Exception {
             // Every invocation owns separate real native geometry and IDs,
             // including reruns. A previous operation may still be in MTR's
@@ -295,7 +307,9 @@ public final class NativeTransportAirDispatchGameTests {
                 var head=vehicle.getHeadPositionAndTiltAngle().position();var p=progress.get(vehicle.getId());
                 values.add(Map.of("id",Long.toString(vehicle.getId()),"on_route",vehicle.getIsOnRoute(),"moving",vehicle.isMoving(),
                         "head",List.of(head.x(),head.y(),head.z()),"stage",p==null?0:p.stage,
-                        "platform",Long.toString(vehicle.vehicleExtraData.getThisPlatformId()),"doors",vehicle.vehicleExtraData.getDoorMultiplier()));
+                        "platform",Long.toString(vehicle.vehicleExtraData.getThisPlatformId()),"doors",vehicle.vehicleExtraData.getDoorMultiplier(),
+                        "siding",Long.toString(vehicle.vehicleExtraData.getSidingId()),"this_route",Long.toString(vehicle.vehicleExtraData.getThisRouteId()),
+                        "next_route",Long.toString(vehicle.vehicleExtraData.getNextRouteId())));
             }
             com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_AIR_START tick={} native_millis={} registration={} fleet={}",
                     tick,simulator.getCurrentMillis(),RailInfrastructureServer.status(level),values);
@@ -304,8 +318,24 @@ public final class NativeTransportAirDispatchGameTests {
             close();
             helper.startSequence().thenWaitUntil(()->assertCleaned(helper)).thenSucceed();
         }
+        void assertRetired(GameTestHelper helper) {
+            helper.assertTrue(closed&&active.get(level)==previous,
+                    "Cleanup restores the exact previous managed network owner");
+            var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
+            for(var stop:plan.stops())if(stop.depot()) {
+                long id=MtrNativeAdapter.stableId("depot/"+stop.id());
+                helper.assertTrue(!simulator.depotIdMap.containsKey(id)
+                                &&simulator.depots.stream().noneMatch(depot->depot.getId()==id),
+                        "Retired fixture depots stay absent from native storage and its index");
+                helper.assertTrue(simulator.sidings.stream().noneMatch(siding->siding.containsPos(stop.inside())&&siding.containsPos(stop.entrance())),
+                        "Retired fixture sidings cannot remain in the native simulator");
+            }
+            helper.assertTrue(!simulator.routeIdMap.containsKey(publicRoute),
+                    "Retired fixture passenger route stays absent");
+        }
         void assertCleaned(GameTestHelper helper) {
             helper.assertTrue(cleanupComplete,"Original queued native registration and owned cleanup must complete");
+            helper.assertTrue(cleanupClockUnchanged,"Exact native cleanup cannot advance the simulator clock");
             var simulator=MtrNativeAdapter.simulator(level).orElseThrow();
             helper.assertTrue(!simulator.routeIdMap.containsKey(publicRoute)
                             &&plan.tracks().stream().noneMatch(t->simulator.railIdMap.containsKey(t.rail().getHexId())),
@@ -331,6 +361,7 @@ public final class NativeTransportAirDispatchGameTests {
                 // This empty original native operation is an ordering barrier,
                 // not a tick/clock advance. At its response, capture and delete
                 // only the exact objects in our previously empty owned region.
+                long nativeClock=simulator.getCurrentMillis();
                 var remove=new DeleteDataRequest();
                 for(var stop:plan.stops())if(stop.depot()) {
                     long id=MtrNativeAdapter.stableId("depot/"+stop.id());var depot=simulator.depotIdMap.get(id);
@@ -342,6 +373,7 @@ public final class NativeTransportAirDispatchGameTests {
                     simulator.platforms.stream().filter(p->p.containsPos(stop.inside())&&p.containsPos(stop.entrance())).forEach(p->remove.addPlatformId(p.getId()));
                 }
                 remove.addRouteId(publicRoute);plan.tracks().forEach(t->remove.addRailId(t.rail().getHexId()));remove.delete(simulator);
+                cleanupClockUnchanged=nativeClock==simulator.getCurrentMillis();
                 cleanupComplete=true;
             },DeleteDataResponse.class));
             if(routes!=null)for(var id:List.of(linkId+"/0",linkId+"/1")) {

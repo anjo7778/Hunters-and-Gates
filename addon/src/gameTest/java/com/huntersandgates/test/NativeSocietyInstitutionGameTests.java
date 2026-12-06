@@ -34,15 +34,19 @@ public final class NativeSocietyInstitutionGameTests {
             var opened=CityTerminalPortal.handle(actor.player,new CityTerminalNetwork.Request(1,counter.id(),CityTerminalNetwork.Section.SERVICES,0,"read","","",0));
             helper.assertTrue(opened.rows().stream().flatMap(r->r.actions().stream()).anyMatch(a->a.verb().equals("institution_open")),
                     "The real physical terminal exposes its existing insurance service");
+            var browsed=CityInstitutionService.handle(actor.player,counter.id(),request(Page.SERVICES,"browse","contracts",""));
+            var forbiddenBrowse=CityInstitutionService.handle(actor.player,counter.id(),request(Page.SETTINGS,"browse","all",""));
+            helper.assertTrue(browsed.status().equals("loaded")&&forbiddenBrowse.status().equals("denied")&&actor.state().golds==1000,
+                    "Typed native directory browsing remains read-only and cannot expand a physical counter's advertised pages");
             var quoted=CityInstitutionService.handle(actor.player,counter.id(),request(Page.SERVICES,"insurance","insurance",""));
             var offer=quoted.rows().stream().filter(r->r.actions().stream().anyMatch(a->a.verb().equals("accept_offer"))).findFirst().orElseThrow();
             helper.assertTrue(quoted.status().equals("applied")&&actor.state().golds==1000,
                     "The facility requests the original priced quote without charging before acceptance");
             helper.assertTrue(offer.card() instanceof QuotePreview preview&&preview.gold()==350&&preview.days()==7,
                     "The physical counter retains the priced native quote card and its location binding");
-            var browsed=CityInstitutionService.handle(actor.player,counter.id(),
+            var filteredQuote=CityInstitutionService.handle(actor.player,counter.id(),
                     request(Page.SERVICES,"browse","insurance","no matching policy text"));
-            helper.assertTrue(browsed.status().equals("loaded")&&browsed.rows().stream().anyMatch(r->r.id().equals(offer.id())
+            helper.assertTrue(filteredQuote.status().equals("loaded")&&filteredQuote.rows().stream().anyMatch(r->r.id().equals(offer.id())
                     &&r.card() instanceof QuotePreview)&&actor.state().golds==1000,
                     "A permitted directory browse retains the pending physical quote despite section search without charging");
             actor.player.setPos(Vec3.atCenterOf(fixture.workshop.terminal()));

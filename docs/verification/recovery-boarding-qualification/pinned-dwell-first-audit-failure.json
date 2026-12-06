@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "kind": "failed_read_only_mtr_dwell_selector_record",
+  "workflow_commit": "d745a30cc0ea316db0f6ebc3a0e4497ad2d6722b",
+  "run_id": 47362090837,
+  "job_id": 145142044658,
+  "conclusion": "failure",
+  "log": {
+    "size": 56487,
+    "sha256": "fb57e33c5223faa96feb179f0fb797c50f16f3371ecdbfb544302517c1ad60ee"
+  },
+  "summary": {
+    "schema": 1,
+    "kind": "pinned_mtr_dwell_contract_v1",
+    "source_commit": "45577f024d52feb2871c95f86ac47dce8ab17114",
+    "source_tree": "a14538cf93ae9960f059bee474c068c71775076a",
+    "workflow_commit": "d745a30cc0ea316db0f6ebc3a0e4497ad2d6722b",
+    "workflow_run_id": "47362090837",
+    "workflow_run_attempt": "1",
+    "minecraft_execution_performed": false,
+    "gradle_execution_performed": false,
+    "hypothesis": "Inspect exact native arrival, door, dwell and movement contracts. The false conjunct at the failed arming call was not recorded; no historical cause is asserted.",
+    "authenticated": false,
+    "classes": {
+      "org.mtr.core.data.Vehicle": {
+        "entry": "org/mtr/core/data/Vehicle.class",
+        "bytes": 33172,
+        "sha256": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+        "javap_sha256": "82237e677fe70d875bfe2e44489f5da29886b10db6a6018f524c703311900bba",
+        "javap_bytes": 131626
+      },
+      "org.mtr.core.data.VehicleExtraData": {
+        "entry": "org/mtr/core/data/VehicleExtraData.class",
+        "bytes": 24769,
+        "sha256": "39bc76afaaa57b3d3837f4b4d4abd5a9e68da716428c2624625b38a458feeb4b",
+        "javap_sha256": "8f4fb5d96162ed42455edaa71d3ba8f7813195c190271363969c928d5174abf9",
+        "javap_bytes": 70842
+      },
+      "org.mtr.core.data.Platform": {
+        "entry": "org/mtr/core/data/Platform.class",
+        "bytes": 6454,
+        "sha256": "51e46c377199d1af7788353fa2dd36fc9a412998b293afb25dfa117b84c3334c",
+        "javap_sha256": "1230214796254905c2b0c5f6a7e8666f6db7782fafe8ff8f2b5148624ca8a790",
+        "javap_bytes": 13638
+      },
+      "org.mtr.core.generated.data.VehicleSchema": {
+        "entry": "org/mtr/core/generated/data/VehicleSchema.class",
+        "bytes": 5538,
+        "sha256": "0be7025b1708c05a7294506a90c6831d03acab85ffcc22e2d480421e13b192f5",
+        "javap_sha256": "7d6d106224ac3d196039f5340626eb6a9da5cf5ed25ec1364157700da804c904",
+        "javap_bytes": 14040
+      },
+      "org.mtr.core.generated.data.VehicleExtraDataSchema": {
+        "entry": "org/mtr/core/generated/data/VehicleExtraDataSchema.class",
+        "bytes": 20728,
+        "sha256": "f5a95618e8848a6e8ca6af7d833fe035528ec4d250948207b0d208e89ef9171c",
+        "javap_sha256": "b07a9293bfa831ed96416d35bb59316134b4480df0b1dd55401b58f19be5cbad",
+        "javap_bytes": 92505
+      },
+      "org.mtr.core.generated.data.PlatformSchema": {
+        "entry": "org/mtr/core/generated/data/PlatformSchema.class",
+        "bytes": 2859,
+        "sha256": "6966a95f2b72dbc9319acd7c4e54683e196f7d01627bc4f1d516fbbff4f2d6a5",
+        "javap_sha256": "aba62131353c97d55f8e815dc0deeccd8c7806c7ffd5671bd8ee13ea8ae61b61",
+        "javap_bytes": 3945
+      }
+    },
+    "source_files": {
+      "addon/dependencies.lock.json": {
+        "sha256": "f6fd71c4627bcaf679f0d6b03765e47e72b2dc3335085a3c7fb35073fb543fe7",
+        "bytes": 13443
+      },
+      "docs/release-candidates/0.6.0-alpha.4/pack.lock.template.json": {
+        "sha256": "21fb5170dada895892f6f89de9871a395c9f9d092ba4c0cad84216e014e9636b",
+        "bytes": 17702
+      }
+    },
+    "jar": {
+      "projectID": 266707,
+      "fileID": 8371973,
+      "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "size": 110673298,
+      "side": "both",
+      "actual_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "actual_size": 110673298
+    },
+    "javap_version": "21.0.13.1",
+    "method_inventory": {
+      "bytes": 76769,
+      "sha256": "8391b1f08ed8d61022478de1f000959c95b7d6e92431e513d5eb8b66cfc4a99a",
+      "classes": 6,
+      "members": 244,
+      "direct_parents": {
+        "org.mtr.core.data.Vehicle": "org.mtr.core.generated.data.VehicleSchema",
+        "org.mtr.core.data.VehicleExtraData": "org.mtr.core.generated.data.VehicleExtraDataSchema",
+        "org.mtr.core.data.Platform": "org.mtr.core.generated.data.PlatformSchema"
+      }
+    },
+    "original_apis": [
+      {
+        "owner": "org.mtr.core.data.Vehicle",
+        "declaration": "public boolean isMoving();",
+        "descriptor": "()Z"
+      },
+      {
+        "owner": "org.mtr.core.data.VehicleExtraData",
+        "declaration": "public long getThisPlatformId();",
+        "descriptor": "()J"
+      },
+      {
+        "owner": "org.mtr.core.data.VehicleExtraData",
+        "declaration": "public int getDoorMultiplier();",
+        "descriptor": "()I"
+      },
+      {
+        "owner": "org.mtr.core.data.Platform",
+        "declaration": "public long getDwellTime();",
+        "descriptor": "()J"
+      }
+    ],
+    "error": {
+      "type": "ValueError",
+      "message": "Derived contract member inventory exceeds its bound."
+    }
+  },
+  "artifact": {
+    "id": 15856087506,
+    "name": "mtr-dwell-contract-d745a30cc0ea316db0f6ebc3a0e4497ad2d6722b",
+    "size_in_bytes": 56414,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15856087506",
+    "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15856087506/zip",
+    "expired": false,
+    "created_at": "2026-12-04T15:12:04Z",
+    "expires_at": "2026-12-18T15:12:03Z",
+    "updated_at": "2026-12-04T15:12:04Z",
+    "digest": "sha256:ae2bfb03648aa9c58bef7a63a0fc2b3260c3834824433c608fc347cd3656d483",
+    "workflow_run": {
+      "id": 47362090837,
+      "repository_id": 1478437864,
+      "head_repository_id": 1478437864,
+      "head_branch": "diagnostic/food-credits-mtr-dwell-contract-20261204",
+      "head_sha": "d745a30cc0ea316db0f6ebc3a0e4497ad2d6722b"
+    }
+  },
+  "limits": "The exact binary and six class dumps were authenticated, but the derived member bound failed before method bodies were logged. No timing/native interpretation from this failed record; no ZIP replay."
+}

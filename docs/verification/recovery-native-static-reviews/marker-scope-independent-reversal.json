@@ -1,0 +1,68 @@
+{
+  "exact_file_proofs": [
+    {
+      "scope": "normal",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before_blob": "a3333abe5f89f7563c0cd1fc1d0aa6d7f387c25a",
+      "after_blob": "35b56d46219af71522126dd272dac7201dea5858",
+      "operation_count": 2,
+      "replay_and_reversal_exact": true
+    },
+    {
+      "scope": "focused",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before_blob": "286f6922a54bbc2d964a9f8d7fcb6ab9b416dcac",
+      "after_blob": "97ebe2e5784be4bee5f023b0e2b334be0e5586de",
+      "operation_count": 2,
+      "replay_and_reversal_exact": true
+    },
+    {
+      "scope": "normal",
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "before_blob": "d0b8dc59646d8518608c9086b0b8d710f48b3517",
+      "after_blob": "532161c1befca742a83ae02de5db23774f4c7c0f",
+      "operation_count": 1,
+      "replay_and_reversal_exact": true
+    },
+    {
+      "scope": "normal",
+      "path": "tests/test_npc_aegis_evidence.py",
+      "before_blob": "df3ce75128dcfce558dedc24c951c5eb40b04618",
+      "after_blob": "00b19ea99d2f1874c5dab92fe37a96f0e339f2b4",
+      "operation_count": 2,
+      "replay_and_reversal_exact": true
+    },
+    {
+      "scope": "normal",
+      "path": ".github/workflows/powers.yml",
+      "before_blob": "1885cdf0c0696ba0b9e424a971fae8eb6a5b9f00",
+      "after_blob": "bd1259e5923a590308853004a9dc48a02e197f9e",
+      "operation_count": 2,
+      "replay_and_reversal_exact": true
+    },
+    {
+      "scope": "normal",
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "before_blob": "f4582b11f82d624557cd59a0495aadbb48eefa46",
+      "after_blob": "a468a3cf0e6b5312adbae7e262f1e637b9575ee3",
+      "operation_count": 2,
+      "replay_and_reversal_exact": true
+    },
+    {
+      "scope": "focused",
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "before_blob": "aef81b50f80117e76eb564c317c7eecef780a7a1",
+      "after_blob": "ad35814cdf1fc11d7c70db28dd39678578f089f0",
+      "operation_count": 1,
+      "replay_and_reversal_exact": true
+    }
+  ],
+  "focused_shared_verifier_and_tests_identical": true,
+  "normal_fixture_exact_three_source_label_substitutions": true,
+  "native_java_change": "Only birth-marker location eligibility conjunct removed; actual location read/output unchanged plus explanatory comment.",
+  "operations": {
+    "bytes": 28676,
+    "sha256": "d127fe56718ebf083ccbd89fb34dfc92059440a953963c055f6e106c5065503a",
+    "git_blob": "997b7a2497eed8ea5ac225878829dfee81279eef"
+  }
+}

@@ -57,3 +57,20 @@ from final-main checks, which already contain accepted Windows corrections.
 No actual flight, full journey or release is accepted by these unit receipts.
 The user's target of 08:00 Toronto does not waive any gate. Phase 8 is authorized
 only after Phase 4 is finished and merged; other chats remain paused.
+
+
+### Charter availability is the same boarding window
+
+The first full local run completed the paid public flight, then failed its
+ordinary 240-second poll for an empty charter aircraft at an open native gate.
+That pre-purchase availability predicate is the same original door/aircraft
+window needed to board. The approved AIR-only observer now starts at that poll,
+using the actual quoted origin, destination, route and existing native pools.
+Its original entry, immutable native deadline, 45-minute wall start and complete
+history remain the same through ordinary menu actions, payment and boarding.
+There is no second allowance or rebased schedule after purchase. No ticket or
+native wallet mutation happens during observation; actual purchase and native
+boarding still perform their existing checks. A fresh read timestamp is needed
+when the exact watchdog step changes; old pending read handles cannot refresh
+that new step. A deadline regression checks both stale-callback rejection and
+expiry of the original partly spent native bound across the two phases.

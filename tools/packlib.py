@@ -28,7 +28,7 @@ FIRST_PARTY_MOD_ID = 'huntersgates'
 # External runtimes are a reviewed, closed set. Their project IDs identify the
 # same optional development dependencies; they are not invented CurseForge file
 # IDs and are never emitted into the CurseForge manifest.
-RUNTIME_GROUPS = {269024: 'cities', 266707: 'transport', 658286: 'transport', 388908: 'transport'}
+RUNTIME_GROUPS = {269024: 'cities', 266707: 'transport', 658286: 'transport', 388908: 'transport', 472521: 'currency'}
 REVIEWED_EXTERNAL_RUNTIME = {
     658286: {
         'name': 'Automobility', 'projectID': 658286,
@@ -56,7 +56,163 @@ REVIEWED_EXTERNAL_RUNTIME = {
         'sourceCommit': '3b1617cbdd6a88c645f9af6fb1ebad6714fbc798', 'license': 'LGPL-3.0',
         'modrinthProjectID': '74piZbBF', 'modrinthVersionID': 'tGW6Zlf9',
     },
+    472521: {
+        'name': "Lightman's Currency", 'projectID': 472521,
+        'filename': 'lightmanscurrency-1.21-2.3.0.6.jar',
+        'url': 'https://cdn.modrinth.com/data/wvMc8AJt/versions/XMHRtEIk/lightmanscurrency-1.21-2.3.0.6.jar',
+        'sha256': 'eab499cef7a837020e16ce61493ff07d15fd5b43e54e18a77bfa6c4ffcea05f4',
+        'size': 8073221, 'side': 'both', 'runtimeGroup': 'currency',
+        'source': 'https://modrinth.com/mod/lightmans-currency/version/XMHRtEIk',
+        'sourceRepository': 'https://github.com/Lightman314/LightmansCurrency',
+        'sourceCommit': '4d9579a572d2238004f6be621b68845e730c3c11',
+        'license': 'Apache-2.0', 'modrinthProjectID': 'wvMc8AJt',
+        'modrinthVersionID': 'XMHRtEIk',
+    },
 }
+# These identities are actual Modrinth project IDs, with no invented CurseForge IDs.
+REVIEWED_FOOD_RUNTIME = {'R2OftAxM': {'name': "Farmer's Delight",
+              'modId': 'farmersdelight',
+              'modVersion': '1.3.4',
+              'filename': 'FarmersDelight-1.21.1-1.3.4.jar',
+              'url': 'https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar',
+              'sha256': '139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c',
+              'size': 3160490,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/farmers-delight/version/XTVZDOol',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'R2OftAxM',
+              'modrinthVersionID': 'XTVZDOol',
+              'projectSource': 'https://github.com/vectorwing/FarmersDelight',
+              'projectLicense': {'id': 'MIT', 'name': 'MIT License', 'url': None},
+              'artifactLicense': 'MIT License'},
+ '7RX5NJsV': {'name': 'korean-delight',
+              'modId': 'korean_food',
+              'modVersion': '2.0.0-b1',
+              'filename': 'KRdelight-neoforge-2.0.0-b1.jar',
+              'url': 'https://cdn.modrinth.com/data/7RX5NJsV/versions/9L2bKSjm/KRdelight-neoforge-2.0.0-b1.jar',
+              'sha256': 'a0b1e8532d857b3504badc5022669b5b43eb167bf30146fcf1f2833269eea633',
+              'size': 601255,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/korean-delight/version/9L2bKSjm',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': '7RX5NJsV',
+              'modrinthVersionID': '9L2bKSjm',
+              'projectSource': 'https://github.com/sacomo1357/korean-delight',
+              'projectLicense': {'id': 'MIT', 'name': 'MIT License', 'url': 'https://opensource.org/license/mit'},
+              'artifactLicense': 'All Rights Reserved'},
+ 'YttyNOFA': {'name': 'Cultural Delights',
+              'modId': 'culturaldelights',
+              'modVersion': '0.19.8',
+              'filename': 'culturaldelights-1.21.1-0.19.8.jar',
+              'url': 'https://cdn.modrinth.com/data/YttyNOFA/versions/LYCtSz7r/culturaldelights-1.21.1-0.19.8.jar',
+              'sha256': '3d9a370d90faa6d9e9437f6aefd87158fa8890ef60a16037b565fe3d4f2e77fc',
+              'size': 1004043,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/cultural-delights/version/LYCtSz7r',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'YttyNOFA',
+              'modrinthVersionID': 'LYCtSz7r',
+              'projectSource': 'https://github.com/Baisylia/Cultural-Delights-1.19.2',
+              'projectLicense': {'id': 'LicenseRef-All-Rights-Reserved', 'name': '', 'url': None},
+              'artifactLicense': 'All Rights Reserved'},
+ 'Ohy0TgO2': {'name': "Gensokyo Delight ~ Youkais' Feasts",
+              'modId': 'youkaisfeasts',
+              'modVersion': '1.1.3',
+              'filename': 'youkaisfeasts-1.1.3.jar',
+              'url': 'https://cdn.modrinth.com/data/Ohy0TgO2/versions/wO1Dq6PM/youkaisfeasts-1.1.3.jar',
+              'sha256': 'c4fbea8bea0ab8b2f412dc0cf98c1d36f9581e5c25d63d389c4759003ad0c747',
+              'size': 3964237,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/gensokyo-delight-youkais-feasts/version/wO1Dq6PM',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'Ohy0TgO2',
+              'modrinthVersionID': 'wO1Dq6PM',
+              'projectSource': 'https://github.com/Minecraft-LightLand/Youkai-Homecoming/tree/1.20/lite',
+              'projectLicense': {'id': 'LGPL-2.1-only',
+                                 'name': 'GNU Lesser General Public License v2.1 only',
+                                 'url': None},
+              'artifactLicense': 'LGPL-2.1'},
+ 'LBa22RMa': {'name': 'Roll Delight',
+              'modId': 'roll_delight',
+              'modVersion': '1.3.0',
+              'filename': '[1.21.1] Roll Delight-1.3.0-neoforge.jar',
+              'url': 'https://cdn.modrinth.com/data/LBa22RMa/versions/DvPAwojw/%5B1.21.1%5D%20Roll%20Delight-1.3.0-neoforge.jar',
+              'sha256': 'ac3a36ab3d214f6eb2cf1cdab5a656d2ac159b663c65cd1ab9dadcd8fca22f9a',
+              'size': 143358,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/roll-delight/version/DvPAwojw',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'LBa22RMa',
+              'modrinthVersionID': 'DvPAwojw',
+              'projectSource': None,
+              'projectLicense': {'id': 'LicenseRef-All-Rights-Reserved', 'name': '', 'url': None},
+              'artifactLicense': 'All Rights Reserved'},
+ 'oNB5jhlA': {'name': "[Let's Do] Bakery - Farm&Charm Compat",
+              'modId': 'bakery',
+              'modVersion': '2.1.12',
+              'filename': 'letsdo-bakery-neoforge-2.1.12.jar',
+              'url': 'https://cdn.modrinth.com/data/oNB5jhlA/versions/DCBD28KS/letsdo-bakery-neoforge-2.1.12.jar',
+              'sha256': 'd7d433ff15b8cd1d721d67d3c51f07b1b6ba9e366db75387573e14b1729b7231',
+              'size': 1087926,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/lets-do-bakery-farmcharm-compat/version/DCBD28KS',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'oNB5jhlA',
+              'modrinthVersionID': 'DCBD28KS',
+              'projectSource': 'https://github.com/Let-s-Do-Collection/Bakery',
+              'projectLicense': {'id': 'LicenseRef-Custom',
+                                 'name': '',
+                                 'url': 'https://github.com/satisfyu/Bakery/blob/1.20.1/License'},
+              'artifactLicense': 'Custom'},
+ 'lhGA9TYQ': {'name': 'Architectury API',
+              'modId': 'architectury',
+              'modVersion': '13.0.12',
+              'filename': 'architectury-13.0.12-neoforge.jar',
+              'url': 'https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar',
+              'sha256': 'aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0',
+              'size': 584731,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/architectury-api/version/xGfBrBzj',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'lhGA9TYQ',
+              'modrinthVersionID': 'xGfBrBzj',
+              'projectSource': 'https://github.com/architectury/architectury',
+              'projectLicense': {'id': 'LGPL-3.0-only',
+                                 'name': 'GNU Lesser General Public License v3.0 only',
+                                 'url': None},
+              'artifactLicense': 'GNU LGPLv3'},
+ 'HJetCzWo': {'name': "[Let's Do] Farm & Charm",
+              'modId': 'farm_and_charm',
+              'modVersion': '1.1.30',
+              'filename': 'letsdo-farm_and_charm-neoforge-1.1.30.jar',
+              'url': 'https://cdn.modrinth.com/data/HJetCzWo/versions/MHwqmUI6/letsdo-farm_and_charm-neoforge-1.1.30.jar',
+              'sha256': '4348494ee4b746952eb2b5d835c3f2e83f84b49eb9033ce2f7645107fe3248cd',
+              'size': 2875644,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/lets-do-farm-charm/version/MHwqmUI6',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'HJetCzWo',
+              'modrinthVersionID': 'MHwqmUI6',
+              'projectSource': 'https://github.com/Let-s-Do-Collection/FarmAndCharm',
+              'projectLicense': {'id': 'LicenseRef-Custom',
+                                 'name': '',
+                                 'url': 'https://github.com/satisfyu/FarmAndCharm/blob/main/License'},
+              'artifactLicense': 'Custom'},
+ 'fUmGbGfK': {'name': "[Let's Do] Foundation",
+              'modId': 'foundation',
+              'modVersion': '1.1.0',
+              'filename': 'letsdo-foundation-neoforge-1.1.0.jar',
+              'url': 'https://cdn.modrinth.com/data/fUmGbGfK/versions/eJNr3phb/letsdo-foundation-neoforge-1.1.0.jar',
+              'sha256': 'd791a82c8dc26e7c9194de82b5fa6d918adbd5cd219e6d962e354df1f0e6ace1',
+              'size': 784047,
+              'side': 'both',
+              'source': 'https://modrinth.com/mod/lets-do-foundation/version/eJNr3phb',
+              'runtimeGroup': 'food',
+              'modrinthProjectID': 'fUmGbGfK',
+              'modrinthVersionID': 'eJNr3phb',
+              'projectSource': 'https://github.com/Let-s-Do-Collection/Foundation',
+              'projectLicense': {'id': 'LicenseRef-All-Rights-Reserved', 'name': '', 'url': None},
+              'artifactLicense': 'Custom'}}
 # NeoForge can rewrite these exact loader files on startup. Pack overrides
 # supply initial defaults only; do not mistake normal runtime writes for
 # tampering or overwrite a user's loader settings during an upgrade.
@@ -64,6 +220,32 @@ RUNTIME_CONFIGS = frozenset({
     'config/fml.toml', 'config/neoforge-client.toml',
     'config/neoforge-common.toml', 'config/neoforge-server.toml',
 })
+NATIVE_TEXT_CONFIG_OVERRIDES = frozenset({
+    'overrides/config/lightmanscurrency-common.txt',
+    'overrides/config/lightmanscurrency-server.txt',
+})
+# ConfigFile.reload() in the exact reviewed Lightman source always rewrites its
+# .txt files, expanding defaults and using native comments/tabs/line endings.
+# These two files are therefore verified by their required economic settings
+# after launch. This is not the unrestricted loader-default exemption above.
+CURRENCY_TEXT_SETTINGS = {
+    'config/lightmanscurrency-common.txt': dict.fromkeys((
+        'crafting.coin_mint.canCraftCoinMint', 'crafting.coin_mint.canMint',
+        'crafting.coin_mint.canMelt', 'loot.entities.enabled',
+        'loot.entities.allowSpawnedDrops', 'loot.entities.allowFakePlayerDrops',
+        'loot.chests.enabled', 'events.chocolate', 'events.startingRewards',
+        'events.lootReplacements', 'villagers.piglinsBarterCoins',
+        'villagers.addCustomWanderingTrades', 'villagers.addBanker',
+        'villagers.addCashier', 'villagers.modification.changeVanillaTrades',
+        'villagers.modification.changeModdedTrades',
+        'villagers.modification.changeWanderingTrades', 'compat.impactorModule',
+    ), 'false'),
+    'config/lightmanscurrency-server.txt': {
+        'bank_accounts.interest': '0.0', 'bank_accounts.forceInterest': 'false',
+    },
+}
+CURRENCY_COIN_CONFIG = 'config/lightmanscurrency/MasterCoinList.json'
+CURRENCY_COIN_SHA256 = 'dec543d27e50012b0e3cbfd1640e22922a549b85dd178142c792203ee3a5c598'
 SEMVER = re.compile(
     r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)'
     r'(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)'
@@ -86,6 +268,65 @@ def file_hash(path):
 
 def read_json(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def _currency_text_paths(record):
+    """Only the exact reviewed installed/runtime pin enables native text writes."""
+    reviewed = REVIEWED_EXTERNAL_RUNTIME[472521]
+    entries = record.get('external_runtime', [])
+    return frozenset(CURRENCY_TEXT_SETTINGS) if isinstance(entries, list) and reviewed in entries else frozenset()
+
+
+def _currency_receipt_paths(record):
+    """A mutable ownership receipt cannot authorize a different coin chain."""
+    paths = _currency_text_paths(record)
+    files = record.get('files')
+    if paths and (not isinstance(files, dict) or files.get(CURRENCY_COIN_CONFIG) != CURRENCY_COIN_SHA256):
+        raise PackError('Currency denomination chain receipt must retain its reviewed hash.')
+    return paths
+
+
+def _currency_text_settings(name, data):
+    """Accept native formatting/default expansion, while retaining money policy.
+
+    Match the pinned ConfigFile parser's section/option semantics. In particular,
+    spaces before '=' are not stripped from the option name: upstream would fail
+    to recognize that option and could fall back to an unsafe native default.
+    Duplicate assignments are rejected instead of accepting a later override.
+    """
+    if not isinstance(data, bytes) or not 0 < len(data) <= 2 * 1024 * 1024:
+        raise PackError('Missing or oversized native currency configuration: ' + name)
+    try:
+        text = data.decode('utf-8')
+    except UnicodeDecodeError as failure:
+        raise PackError('Native currency configuration must be UTF-8: ' + name) from failure
+    section, values = '', {}
+    for raw in text.replace('\r\n', '\n').replace('\r', '\n').split('\n'):
+        line = raw.lstrip(' \t\f')
+        if not line or line.startswith('#'):
+            continue
+        if re.fullmatch(r'\[[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\][ \t\f]*', line):
+            section = line.rstrip(' \t\f')[1:-1]
+            continue
+        option, separator, value = line.partition('=')
+        if not separator or not re.fullmatch(r'[A-Za-z0-9_]+', option):
+            raise PackError('Ambiguous native currency option or section: ' + name)
+        key = (section + '.' if section else '') + option
+        if key in values:
+            raise PackError('Duplicate native currency option: ' + key)
+        values[key] = value.strip(' \t\f')
+    for key, expected in CURRENCY_TEXT_SETTINGS[name].items():
+        if values.get(key) != expected:
+            raise PackError('Native currency issuance setting must remain ' + expected + ': ' + key)
+
+
+def _currency_file_matches(name, path, expected, native_paths):
+    if name in native_paths:
+        if not path.is_file() or not 0 < path.stat().st_size <= 2 * 1024 * 1024:
+            return False
+        _currency_text_settings(name, path.read_bytes())
+        return True
+    return path.is_file() and file_hash(path) == expected
 
 
 def linked(path):
@@ -189,7 +430,7 @@ def _artifact(mod, filenames=None):
         raise PackError('Missing mod hash / size.')
     if not isinstance(mod.get('side'), str) or mod['side'] not in {'both', 'client', 'server'}:
         raise PackError('Unknown mod side.')
-    if 'runtimeGroup' in mod and (not isinstance(mod['runtimeGroup'], str) or mod['runtimeGroup'] not in {'cities', 'transport'}):
+    if 'runtimeGroup' in mod and (not isinstance(mod['runtimeGroup'], str) or mod['runtimeGroup'] not in {'cities', 'transport', 'currency', 'food'}):
         raise PackError('Unknown optional runtime group.')
 
 
@@ -209,7 +450,9 @@ def _curseforge(mod, filenames=None):
 def _external_runtime(mod, filenames=None):
     _artifact(mod, filenames)
     identity = mod.get('projectID')
-    reviewed = REVIEWED_EXTERNAL_RUNTIME.get(identity) if type(identity) is int else None
+    modrinth = mod.get('modrinthProjectID')
+    reviewed = (REVIEWED_EXTERNAL_RUNTIME.get(identity) if type(identity) is int else
+                REVIEWED_FOOD_RUNTIME.get(modrinth) if isinstance(modrinth, str) and 'projectID' not in mod else None)
     if reviewed is None or mod != reviewed:
         raise PackError('Unreviewed external runtime identity, artifact, or transformation.')
     source = mod.get('sourceArtifact')
@@ -220,16 +463,26 @@ def _external_runtime(mod, filenames=None):
     checked_url(mod['url'], FIRST_PARTY_HOSTS | MODRINTH_HOSTS)
 
 
+def dependency_identity(mod):
+    """Keep real CurseForge and Modrinth namespaces distinct during merges."""
+    if type(mod.get('projectID')) is int:
+        return ('curseforge', mod['projectID'])
+    if isinstance(mod.get('modrinthProjectID'), str):
+        return ('modrinth', mod['modrinthProjectID'])
+    raise PackError('A dependency needs its actual project identity.')
+
+
 def _external_runtime_list(entries, filenames=None, projects=None):
-    if not isinstance(entries, list) or len(entries) > len(REVIEWED_EXTERNAL_RUNTIME):
+    if not isinstance(entries, list) or len(entries) > len(REVIEWED_EXTERNAL_RUNTIME) + len(REVIEWED_FOOD_RUNTIME):
         raise PackError('Invalid external runtime list.')
-    projects = set() if projects is None else projects
+    projects = set() if projects is None else {('curseforge', project) for project in projects}
     filenames = set() if filenames is None else filenames
     for mod in entries:
         _external_runtime(mod, filenames)
-        if mod['projectID'] in projects:
+        identity = dependency_identity(mod)
+        if identity in projects:
             raise PackError('Duplicate external runtime project.')
-        projects.add(mod['projectID'])
+        projects.add(identity)
 
 
 def _first_party(mod, filenames=None):
@@ -278,13 +531,22 @@ def validate(root):
     if len(configs) > 2000: raise PackError('Too many overrides.')
     for name, sha in configs.items():
         p = relative(name)
-        if len(p.parts) < 3 or p.parts[:2] not in {('overrides', 'config'), ('overrides', 'defaultconfigs')} or p.suffix not in {'.json', '.toml', '.properties', '.cfg', '.snbt'}:
+        if len(p.parts) < 3 or p.parts[:2] not in {('overrides', 'config'), ('overrides', 'defaultconfigs')} or (p.suffix not in {'.json', '.toml', '.properties', '.cfg', '.snbt'} and name not in NATIVE_TEXT_CONFIG_OVERRIDES):
             raise PackError('Only configuration overrides are allowed.')
         f = inside(root, root.joinpath(*p.parts))
         if not HEX.fullmatch(sha) or not f.is_file() or f.stat().st_size > 2*1024*1024 or file_hash(f) != sha:
             raise PackError('Override hash mismatch.')
     actual = {p.relative_to(root).as_posix() for p in (root/'overrides').rglob('*') if p.is_file()}
     if actual != set(configs): raise PackError('Unlisted configuration file.')
+    currency_paths = _currency_text_paths(lock)
+    if currency_paths:
+        required = currency_paths | {CURRENCY_COIN_CONFIG}
+        if not {'overrides/' + name for name in required}.issubset(configs):
+            raise PackError('The pinned currency runtime requires every reviewed monetary configuration.')
+        for name in currency_paths:
+            _currency_text_settings(name, (root/'overrides'/name).read_bytes())
+        if configs['overrides/' + CURRENCY_COIN_CONFIG] != CURRENCY_COIN_SHA256:
+            raise PackError('The currency denomination chain must retain its reviewed hash.')
     return m, lock
 
 
@@ -313,11 +575,12 @@ def _first_party_metadata(data, mod):
 
 
 def mod_bytes(mod, cache, fetch=download):
-    first_party = 'repository' in mod or 'modId' in mod
+    first_party = 'repository' in mod or 'modId' in mod and 'modrinthProjectID' not in mod
     if first_party: _first_party(mod)
     external = (type(mod.get('projectID')) is int and mod['projectID'] in REVIEWED_EXTERNAL_RUNTIME
                 or any(key in mod for key in ('sourceArtifact', 'compatibilityPatch', 'modrinthProjectID', 'modrinthVersionID')))
     if external: _external_runtime(mod)
+    food = external and mod.get('runtimeGroup') == 'food'
     if (not isinstance(mod.get('sha256'), str) or not HEX.fullmatch(mod['sha256'])
             or type(mod.get('size')) is not int or not 0 < mod['size'] <= MAX_FILE):
         raise PackError('Missing mod hash / size.')
@@ -329,6 +592,7 @@ def mod_bytes(mod, cache, fetch=download):
         if not zipfile.is_zipfile(io.BytesIO(data)):
             raise PackError('Cached mod failed ZIP validation: '+mod.get('name', mod['filename']))
         if first_party: _first_party_metadata(data, mod)
+        if food: _food_runtime_metadata(data, mod)
         return data
     if external and 'compatibilityPatch' in mod:
         # The source and transformed output have separate content-addressed
@@ -348,8 +612,16 @@ def mod_bytes(mod, cache, fetch=download):
     if not isinstance(data, bytes) or len(data) != mod['size'] or digest(data) != mod['sha256'] or not zipfile.is_zipfile(io.BytesIO(data)):
         raise PackError('Mod download failed SHA-256 / size / ZIP validation: '+mod.get('name', mod['filename']))
     if first_party: _first_party_metadata(data, mod)
+    if food: _food_runtime_metadata(data, mod)
     atomic(path, data)
     return data
+
+
+def _food_runtime_metadata(data, mod):
+    try:
+        _first_party_metadata(data, {'modId': mod['modId'], 'version': mod['modVersion']})
+    except PackError as failure:
+        raise PackError('Reviewed food runtime has invalid native mod identity/version: ' + mod['name']) from failure
 
 
 @contextmanager
@@ -414,13 +686,16 @@ def _sync(root, definition, commit, fetch, *, instance=None):
     meta = inside(inst, inst/'.mts-pack.json')
     old = read_json(meta) if meta.is_file() else {'files': {}, 'commit': None}
     if old.get('schema', 1) != 1 or not isinstance(old.get('files'), dict): raise PackError('Invalid pack ownership record.')
+    old_currency_paths = _currency_receipt_paths(old)
+    currency_paths = _currency_text_paths(lock)
     if (inst/'instance.cfg').exists() and not meta.exists(): raise PackError('Existing unmanaged instance will not be changed.')
     # Validate ownership and detect manual changes before downloading or overwriting anything.
     for name, sha in old['files'].items():
         p = relative(name)
         if p.parts[0] not in {'mods', 'config', 'defaultconfigs'}: raise PackError('Unsafe ownership record.')
         f = inside(inst, game.joinpath(*p.parts))
-        if name not in RUNTIME_CONFIGS and f.exists() and file_hash(f) != sha: raise PackError('Local file changed; resolve it before sync: '+name)
+        if name not in RUNTIME_CONFIGS and f.exists() and not _currency_file_matches(name, f, sha, old_currency_paths):
+            raise PackError('Local file changed; resolve it before sync: '+name)
     for f in (game/'mods').glob('*.jar'):
         if 'mods/'+f.name not in old['files']: raise PackError('Unmanaged mod in dedicated profile: '+f.name)
     desired = {}
@@ -463,6 +738,8 @@ def _sync(root, definition, commit, fetch, *, instance=None):
             path = inside(inst, game/name)
             if name in RUNTIME_CONFIGS and (path.exists() or name not in desired):
                 continue  # Seed absent runtime configs; never replace or delete them.
+            if name in currency_paths and name in old_currency_paths and path.is_file():
+                continue  # Keep verified native formatting and non-monetary settings.
             if name in desired: atomic(path, desired[name])
             else: path.unlink(missing_ok=True)
         if not (inst/'instance.cfg').exists():
@@ -522,6 +799,7 @@ def _backup_contents(root, tx, journal):
         if not isinstance(previous.get('files'), dict): raise PackError('Invalid previous ownership record.')
         if journal['had_meta'] and 'previous' in journal and previous != journal['previous']:
             raise PackError('Backup ownership record disagrees with its transaction.')
+        previous_currency_paths = _currency_receipt_paths(previous)
         # Older schema1 transactions predate backup_hashes; their ownership hashes
         # still authenticate every backed-up managed mod and configuration file.
         for name, exists in flags.items():
@@ -529,6 +807,9 @@ def _backup_contents(root, tx, journal):
                 # New journals independently hash the actual before-image of
                 # runtime settings, which may differ from the shipped default.
                 if name in RUNTIME_CONFIGS and hashes is not None:
+                    continue
+                if name in previous_currency_paths and hashes is not None:
+                    _currency_text_settings(name, contents[name])
                     continue
                 expected = previous['files'].get(name)
                 if not isinstance(expected, str) or not HEX.fullmatch(expected) or digest(contents[name]) != expected:
@@ -575,10 +856,12 @@ def rollback(root, *, instance=None):
         if game_running(inst): raise PackError('Close Hunters & Gates before rollback.')
         recover(root, instance=inst)
         meta = inside(inst, inst/'.mts-pack.json'); current = read_json(meta)
+        currency_paths = _currency_receipt_paths(current)
         for name,sha in current['files'].items():
             relative(name)
             f=inside(inst,inst/'.minecraft'/name)
-            if name not in RUNTIME_CONFIGS and f.is_file() and file_hash(f)!=sha:raise PackError('Local file changed; resolve it before rollback: '+name)
+            if name not in RUNTIME_CONFIGS and f.exists() and not _currency_file_matches(name, f, sha, currency_paths):
+                raise PackError('Local file changed; resolve it before rollback: '+name)
         backup = current.get('backup', '')
         if not re.fullmatch(r'[a-f0-9]{32}', backup): raise PackError('No valid rollback backup.')
         tx = inside(root, root/'backups'/backup); journal = read_json(tx/'transaction.json')
@@ -649,6 +932,9 @@ def verify_installed(root, *, instance=None):
         recover(root, instance=inst)
         record=read_json(inside(inst,inst/'.mts-pack.json'))
         _external_runtime_list(record.get('external_runtime', []))
+        currency_paths = _currency_receipt_paths(record)
+        if currency_paths and not (currency_paths | {CURRENCY_COIN_CONFIG}).issubset(record['files']):
+            raise PackError('Installed currency configuration receipt is incomplete.')
         for mod in record.get('external_runtime', []):
             if record['files'].get('mods/'+mod['filename']) != mod['sha256']:
                 raise PackError('External runtime receipt disagrees with the managed files.')
@@ -656,7 +942,8 @@ def verify_installed(root, *, instance=None):
             relative(name)
             if name.split('/')[0] not in {'mods','config','defaultconfigs'}:raise PackError('Unsafe install record.')
             f=inside(inst,inst/'.minecraft'/name)
-            if name not in RUNTIME_CONFIGS and (not f.is_file() or file_hash(f)!=sha):raise PackError('Managed pack file is missing or changed: '+name)
+            if name not in RUNTIME_CONFIGS and not _currency_file_matches(name, f, sha, currency_paths):
+                raise PackError('Managed pack file is missing or changed: '+name)
         mods={f.name for f in (inst/'.minecraft/mods').glob('*.jar')}
         if mods!={Path(n).name for n in record['files'] if n.startswith('mods/')}:
             raise PackError('Unmanaged mod found; synchronize or resolve the conflict before launching.')

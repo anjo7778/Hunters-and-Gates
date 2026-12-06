@@ -142,7 +142,16 @@ public final class RoadFurnitureGameTests {
                     return;
                 }
                 if(!level.isPositionEntityTicking(vehicle)||!level.areEntitiesLoaded(position.toLong())){
-                    if(++readyWait[0]>=4000)helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket");
+                    if(++readyWait[0]>=4000)helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket"
+                            +"; polls="+readyWait[0]+", entity_ticking="+level.isPositionEntityTicking(vehicle)
+                            +", entities_loaded="+level.areEntitiesLoaded(position.toLong())
+                            +", forced="+level.getForcedChunks().contains(position.toLong()));
+                    // Unpaced GameTest ticks can outrun native entity IO. Service native
+                    // tasks for at most one ordinary tick, then allow the normal entity
+                    // manager tick to consume completed work. Keep the original poll limit.
+                    long sliceEnd=System.nanoTime()+50_000_000L;
+                    level.getServer().managedBlock(()->(level.isPositionEntityTicking(vehicle)
+                            &&level.areEntitiesLoaded(position.toLong()))||System.nanoTime()>=sliceEnd);
                     return;
                 }
                 phase[0]=2;liveTicks[0]++;RoadFurnitureServer.tick(level);

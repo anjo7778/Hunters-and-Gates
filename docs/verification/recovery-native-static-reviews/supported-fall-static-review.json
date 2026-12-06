@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "kind": "independent_supported_fall_recovery_review",
+  "decision": "approved_for_original_focused_qualification",
+  "base_commit": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+  "base_tree": "904bae4b3968f91668b92390ecc4a5009e8f8c68",
+  "proposal_tree": "538c292a62719b6bb23a6068f3a6a31aaae52cde",
+  "files": [
+    {
+      "kind": "java",
+      "bytes": 192760,
+      "sha256": "67d32383a7385a3fe66effeb83fffa9c01804d8b744da417b6430218aa778ccb",
+      "git_blob": "6b3d28157d9fdfa2332980cd47e52e927c99d886",
+      "sha1": "679c4072ea3bf8f6691d7b03b620bba6d3c8bd14"
+    },
+    {
+      "kind": "validator",
+      "bytes": 25006,
+      "sha256": "d404d8491503ee118ecbf67779b775cea37ec8b100bdd1d741dcffc3a95c857c",
+      "git_blob": "0681672585455b58218a6f464dc37d80cc7445ec",
+      "sha1": "b2aee489ad6db258d9a37133fab9c4e9b6d1a589"
+    },
+    {
+      "kind": "tests",
+      "bytes": 16474,
+      "sha256": "cfd5494d70d3d620a77d3b2124479f1637db92fc76dbac36ce0b5dff34334c66",
+      "git_blob": "408451a41892ef2db60474c5db4431d955e2edaa",
+      "sha1": "4776167c2cdadf7df2e68ba722299745a6b25fba"
+    },
+    {
+      "kind": "workflow",
+      "bytes": 34467,
+      "sha256": "6629e317f4e6db83687eeaa06aaa282c8be12e17f6fa11b7d9aa8888bee6e4d1",
+      "git_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+      "sha1": "81647d83cd69f7b58b5dfdeba8f1ea6f02c68168"
+    },
+    {
+      "kind": "patch",
+      "bytes": 36199,
+      "sha256": "3c872d3e7a4f857b0d656cc4f9a33061ac05b9dd3e92e34a7865972f5e748b1b",
+      "git_blob": "4913af8dac42350fc701a2ff905412ea358d21bb",
+      "sha1": "efe75cf43c6acc171695bd0d2cd6019363689bd1"
+    }
+  ],
+  "independent_proof": {
+    "protected_methods": [
+      {
+        "name": "AltarChoice altarApproach(",
+        "byte_identical": true,
+        "bytes": 8378,
+        "sha256": "3042f4ac3810480f9de6b29360d08f56f141533b0429e49af8d56ffc147fb8a8"
+      },
+      {
+        "name": "AltarRay originalAltarRay(",
+        "byte_identical": true,
+        "bytes": 1823,
+        "sha256": "decb63286ef11bb45ff092941308fd535d8caf79c40c5a6939b565f24db71d6d"
+      },
+      {
+        "name": "boolean moveToOriginalAltar(",
+        "byte_identical": true,
+        "bytes": 1048,
+        "sha256": "427c19914b9a732b91a190ab900af33de3fe1bcc0f38ba74856dd2ecbe10f014"
+      },
+      {
+        "name": "void advanceAltarGroundTransition(",
+        "byte_identical": true,
+        "bytes": 5193,
+        "sha256": "3e87d8a28f6b8413d57d99a1bdf94ed9ec6365cf2d582d72f3e651fc76b53e40"
+      },
+      {
+        "name": "void ordinaryAltarGroundRoute(",
+        "byte_identical": true,
+        "bytes": 1065,
+        "sha256": "164c32344643f641a0ea91d5de356c11fbdbcab3c9d125ed09681adae951f0b1"
+      },
+      {
+        "name": "List<Vec3> altarGroundSegments(",
+        "byte_identical": true,
+        "bytes": 822,
+        "sha256": "9f9d3c0a4c3a3dd7721459991191153895ab9b1827e2cb40c5d6996faa339740"
+      },
+      {
+        "name": "void planAltarGroundRoute(",
+        "byte_identical": true,
+        "bytes": 4842,
+        "sha256": "935b660d79afd6e276941ce66db5ee92e73e5278796f18c0b35f60b07eb5c1aa"
+      },
+      {
+        "name": "void keepPlayerClearOfOriginalCore(",
+        "byte_identical": true,
+        "bytes": 3708,
+        "sha256": "14f7a07040c4d3da71b5b922618f2fc603dd443ac770d9d5bb1d678dd817171c"
+      },
+      {
+        "name": "void resumeOriginalCompanions(",
+        "byte_identical": true,
+        "bytes": 6380,
+        "sha256": "c29ddd8638beb18c8dad2cae9e862fbc06044c09691b2e68956d162394f55752"
+      },
+      {
+        "name": "boolean clearAltarGroundSegment(",
+        "byte_identical": true,
+        "bytes": 246,
+        "sha256": "6f59b2bd3015d80c3228d5e412dd547e95a7996588d495ed397660f82ac12f45"
+      },
+      {
+        "name": "boolean horizontallyClearOfOriginalCore(",
+        "byte_identical": true,
+        "bytes": 506,
+        "sha256": "456c6c883090c714ea73a5339dd9351e06e19ed0499fa489db985816ccee75fb"
+      },
+      {
+        "name": "boolean moveWithinOriginalParty(Vec3 position,boolean moveOriginalBody)",
+        "byte_identical": true,
+        "bytes": 2840,
+        "sha256": "366f43d5c87e85ced2274e258c34b4dbe3b73fd1c9ad898715295d49fffcc231"
+      },
+      {
+        "name": "MeleeApproach npcMeleeApproach(",
+        "byte_identical": true,
+        "bytes": 5095,
+        "sha256": "59f15254394728c6fc9fbb4346bc512798791ea3df5463072836bebbdbc28325"
+      },
+      {
+        "name": "boolean approachForNpcMelee(",
+        "byte_identical": true,
+        "bytes": 3395,
+        "sha256": "8235169765541ecfd58ff03178ba1018ef15c31f85db100281e6d17fe96c70f4"
+      },
+      {
+        "name": "GroundSupport altarGroundSupport(",
+        "byte_identical": true,
+        "bytes": 257,
+        "sha256": "47eceb27ae710fbb05fe6a252993d0bd9893f3cb45f2053e195dd660d2d32714"
+      },
+      {
+        "name": "List<GroundSupport> altarGroundSupports(",
+        "byte_identical": true,
+        "bytes": 2234,
+        "sha256": "808bb44c910961882fc0b97dc54fca6c8456b8691cb321f28ec0ad1f9d634bf9"
+      }
+    ],
+    "original_test_methods": [
+      {
+        "name": "test_valid_zero_activity_and_pending_native_step",
+        "byte_identical": true,
+        "sha256": "7ffa67ae99df6fc7e0a5dba21441b2e10dee9369258600aef04cc64f19f04a66"
+      },
+      {
+        "name": "test_explicit_downward_projection_is_valid_but_not_upward_or_horizontal",
+        "byte_identical": true,
+        "sha256": "35629a27d807a6a7038d35c412d87bc5d23a469ab0c02f0e5ac129e1a2c628ab"
+      },
+      {
+        "name": "test_rise_requires_actual_native_step_height",
+        "byte_identical": true,
+        "sha256": "2854ccd3cc6231760b9c825ab7590a821d4750cc570e98e7b03e64fe4a646343"
+      },
+      {
+        "name": "test_intermediate_rise_cannot_be_silently_undone",
+        "byte_identical": true,
+        "sha256": "36ce3ba85080e7ea6c065c7de9c99a80d2c4c2d9922349154a8594f39aea2c25"
+      },
+      {
+        "name": "test_diagonal_teleport_cannot_replace_vertical_then_horizontal_segments",
+        "byte_identical": true,
+        "sha256": "39565051c1b57930cb2b13e682c2293fa49f2e6384a5033d9fc772ada3ecec28"
+      },
+      {
+        "name": "test_missing_support_collision_or_original_npc_state_fails",
+        "byte_identical": true,
+        "sha256": "007a8115484e56a71d139a46bdc69332ee636dd1c1bd76b8d7d87607147df874"
+      },
+      {
+        "name": "test_source_policy_pick_rays_and_search_caps_are_strict",
+        "byte_identical": true,
+        "sha256": "00387ac5815d59f60b1050a975b7b10cc0bd9a49ef910471ce02d66bd5dc7c0f"
+      },
+      {
+        "name": "test_step_cadence_and_finite_clock_are_not_extended",
+        "byte_identical": true,
+        "sha256": "0a85c0d895e06d0e7832c4513d9d92684f8f0ae0404b5bfaef1ff6686fa627a6"
+      },
+      {
+        "name": "test_pending_and_retained_sequence_accounting_are_exact",
+        "byte_identical": true,
+        "sha256": "6a31b821945efc8dbeea18a19d31a59b481d99e6feff357b0458f625fcc92f40"
+      },
+      {
+        "name": "test_room_body_and_displacement_cannot_be_forged",
+        "byte_identical": true,
+        "sha256": "db88d881168bec5632a89f7205f4332c71df50200c6f80cbe5d9c8fb90a67908"
+      },
+      {
+        "name": "test_original_fresh_world_marker_is_required_and_exact",
+        "byte_identical": true,
+        "sha256": "1d49458d5829ae049f68aefa0a79b26493ddd182b924bad362f4faddda6aab2d"
+      },
+      {
+        "name": "test_byte_cap_includes_the_final_newline",
+        "byte_identical": true,
+        "sha256": "ba2e1296ffea35ec22b415793ece805e237d8786b18bb54a7f6006f743260f75"
+      }
+    ],
+    "test_method_counts": {
+      "old": 12,
+      "new": 17
+    },
+    "fight_normalization_exact": true,
+    "after_drops_normalization_exact": true,
+    "legacy_validator_suffix_normalization_exact": true,
+    "workflow_normalization_exact": true,
+    "tree": {
+      "base": "904bae4b3968f91668b92390ecc4a5009e8f8c68",
+      "proposal": "538c292a62719b6bb23a6068f3a6a31aaae52cde",
+      "base_entries": 5776,
+      "entries": 5776,
+      "changes": [
+        {
+          "path": ".github/workflows/food-credits-native-diagnostic.yml",
+          "prior": "45d03cf266604ddb4143e66d8ae380fc575ea442",
+          "sha": "ef288560314d9847db9c0deee4c36704088e7bf5"
+        },
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "prior": "415a9d48fb35aff1400aab6048645a603b19e12c",
+          "sha": "6b3d28157d9fdfa2332980cd47e52e927c99d886"
+        },
+        {
+          "path": "tests/test_npc_altar_ground_route.py",
+          "prior": "8bfe2fa1e79ef2bf025c5d0f8a6c8f0da3afd845",
+          "sha": "408451a41892ef2db60474c5db4431d955e2edaa"
+        },
+        {
+          "path": "tools/verify_npc_altar_ground_route.py",
+          "prior": "a870394459da9b3c8c49ddec4e5a726d8645207b",
+          "sha": "0681672585455b58218a6f464dc37d80cc7445ec"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "findings": [
+    "The first nearby support query remains the original <=1-metre query and is evaluated once. The new recovery search runs only after its returned list is empty, with a twenty-tick search cadence and at most16 consecutive original-height windows inside the original room.",
+    "The original support helper returns actual native block collision tops in descending order. The search stops at the first nonempty window and takes its highest returned support; it does not skip a refused nearby landing to authorize movement through it.",
+    "No movement occurs until a real landing has been retained. The pending recovery owns immutable start/landing/segment data and at most16 purely downward segments; each original player-only adapter call moves at most one metre.",
+    "Every turn revalidates exact expected player position, actual landing support and every remaining segment through the unchanged room/readiness/body/sweep/pickable guards. An unavailable expected position or landing invalidates the pending recovery; blocked remaining sweeps wait without movement.",
+    "The existing shared adapter still owns native travel acknowledgement, original ticket/readiness checks and one-step-per-tick behavior. Recovery asserts unchanged original NPC position, motion, target and AI; no NPC movement or authority mutation is added.",
+    "GroundFallRecovery is separate from the unchanged supported GroundTransition. Its unsupported intermediate points are not counted as completed standing-edge transitions. Native fight progression and custody explicitly reject a pending fall; completed recovery must reach the actual supported landing.",
+    "All16 independently compared original movement, melee-selection, altar-selection, support-query and standing-route methods are byte-identical. The fight/custody method bodies normalize exactly after removing only their explicit pending-fall guards.",
+    "The expanded reader keeps the original standing-route limits, source/fresh-world marker and32KiB newline-inclusive cap. It requires vertical-recovery accounting, exact finite landing/segment geometry, original guard witnesses, unchanged NPC state, ordered first/latest samples and no pending fall for completed acquisition.",
+    "The original reader suffix is byte-identical after removing the one new mandatory vertical validation call and its necessary if-block split. The12 old test method bodies are byte-identical; five additional controls cover a supported multi-step fall, pending completion refusal, no rise/sideways/overlong step, native guard/support invariants, finite counters and captured-landing substitution.",
+    "The focused workflow changes only its title and isolated push branch. Native task/providers, existing20 custody controls, entrant6 controls, route command/require-complete, evidence retention, original bounds and both OS jobs remain unchanged."
+  ],
+  "validation_limits": [
+    "Static source, hash, whole-tree and exact text normalization review only; no Python execution, Java compile or native runtime was performed by this review.",
+    "The proposed behavior is a recovery-only bounded descent toward an actual native landing. It does not establish which older direct movement wrote the historically unsupported positions.",
+    "An empty support list may also represent the helper's original readiness/cap refusal; the mandatory remaining native body/sweep/readiness/pickable checks still fail closed before movement.",
+    "The receipt retains bounded first/latest observations, not complete runtime history. Original native and custody gates remain independently required.",
+    "No game/wall deadline, original native attack/reach/selection condition, production source or full28 acceptance claim is changed."
+  ],
+  "blockers": []
+}

@@ -37,6 +37,13 @@ public final class NativeTransportTrafficSpacingGameTests {
         Vec3 direction=new Vec3(1,0,1).normalize(),across=new Vec3(-direction.z,0,direction.x),origin=new Vec3(x+.5,y,z+.5);
         AutomobileEntity[] cars=new AutomobileEntity[2];int[] setupTicks={0},ticks={0};boolean[] done={false},broadOverlap={false};
         var trace=new java.util.ArrayList<String>();long started=System.nanoTime();
+        java.util.function.BooleanSupplier entityRegionReady=()->{
+            boolean ready=true;
+            for(int cx=minX;cx<=maxX;cx++)for(int cz=minZ;cz<=maxZ;cz++)
+                ready&=level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(cx,cz))
+                        &&level.isPositionEntityTicking(new BlockPos(cx*16+8,y,cz*16+8));
+            return ready;
+        };
         Runnable cleanup=()->{
             for(var car:cars)if(car!=null){car.hitboxes.forEach(Entity::discard);car.discard();}
             for(int cx=minX;cx<=maxX;cx++)for(int cz=minZ;cz<=maxZ;cz++)level.setChunkForced(cx,cz,false);
@@ -45,12 +52,15 @@ public final class NativeTransportTrafficSpacingGameTests {
             if(done[0])return;
             try{
                 if(cars[0]==null){
-                    boolean ready=true;
-                    for(int cx=minX;cx<=maxX;cx++)for(int cz=minZ;cz<=maxZ;cz++)
-                        ready&=level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(cx,cz))
-                                &&level.isPositionEntityTicking(new BlockPos(cx*16+8,y,cz*16+8));
-                    if(!ready){
-                        if(++setupTicks[0]>=4000||System.nanoTime()-started>=java.util.concurrent.TimeUnit.SECONDS.toNanos(30))helper.fail("Diagonal native traffic entity IO did not become ready");
+                    if(!entityRegionReady.getAsBoolean()){
+                        if(++setupTicks[0]>=4000||System.nanoTime()-started>=java.util.concurrent.TimeUnit.SECONDS.toNanos(30))
+                            helper.fail("Diagonal native traffic entity IO did not become ready; polls="+setupTicks[0]
+                                    +", wallMillis="+(System.nanoTime()-started)/1_000_000L);
+                        // Unpaced GameTest ticks can exhaust readiness polls before entity IO completes.
+                        // Service native work for at most one ordinary 50 ms tick, then let the
+                        // next normal entity-manager tick consume it. Keep the original wall cap.
+                        long sliceEnd=Math.min(started+java.util.concurrent.TimeUnit.SECONDS.toNanos(30),System.nanoTime()+50_000_000L);
+                        level.getServer().managedBlock(()->entityRegionReady.getAsBoolean()||System.nanoTime()>=sliceEnd);
                         return;
                     }
                     cars[0]=AutomobilityAdapter.create(level,UUID.randomUUID(),"huntersgates:city_taxi",origin.add(direction.scale(4)).add(across.scale(-2)),-45,true);

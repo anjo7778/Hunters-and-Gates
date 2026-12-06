@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "review_only_not_executed",
+  "scope": "Read-only authentication of an existing failed Windows artifact; no Minecraft, Gradle, native rerun, custody receipt regeneration or gameplay acceptance.",
+  "base_source": "aa2ecefc3029ef54132e794e324ac6ed4caa6558",
+  "base_tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+  "proposed_branch": "diagnostic/food-credits-npc-windows-combat-audit-20261204",
+  "path": ".github/workflows/food-credits-npc-windows-combat-artifact-audit.yml",
+  "workflow": {
+    "git_blob": "2c0695b36649248496ed93765b107acc7366e71b",
+    "bytes": 32714,
+    "sha256": "53feccb38f833f1dfe7f2d5d6a322e7ea112520350ed970060c7dd6cf372b02d"
+  },
+  "python": {
+    "git_blob": "0d86391ad40f26894ea766f5ffa969d5177cabed",
+    "bytes": 29360,
+    "sha256": "cb32cc7056497d71ad5e7690e18e43b1e1afdd647093bdc043ff17020d7cfba6"
+  },
+  "template": {
+    "workflow_blob": "ef1e38e0a5eeac2223283456e31ef99a958d759b",
+    "commit": "eedf8ccf9b06ba1acccd91ec31231af541933ace",
+    "security_helpers_unchanged": true
+  },
+  "original_run": 47365386916,
+  "attempt": 1,
+  "job": 145153684426,
+  "artifact": {
+    "id": 15857630381,
+    "size": 663348,
+    "sha256": "db1a8b31eb7048c5138d6a9db1eb83ca7b414487b0eccf766d4b1af7019b1e88"
+  },
+  "exact_original_python_steps": {
+    "Require and retain original native spawn provenance": {
+      "bytes": 5225,
+      "sha256": "8a9668f9d7a735bc1b61c9e5af549e9698e651fbb64c53c0142299261639bb0b"
+    },
+    "Require and retain bounded original entrant combat observations": {
+      "bytes": 9114,
+      "sha256": "e398563db599e92d15efad7cae911baf09589e002734e3683f3a6ec135331c9d"
+    }
+  },
+  "bounds": {
+    "job_minutes": 8,
+    "zip_entries": 128,
+    "zip_download_bytes": 33554432,
+    "expanded_bytes": 67108864,
+    "summary_bytes": 32768,
+    "spawn_original_json_bytes": 65536,
+    "entrant_original_json_bytes": 32768
+  },
+  "decisions": [
+    "Source checkout fixed to original aa2; Git HEAD/tree and original workflow/reader blobs verified.",
+    "Exact terminal run/job/attempt/source/branch and original failed native plus failed strict custody steps required.",
+    "Official artifact identity, size and SHA256 authenticated before extraction; signed redirect strips credentials.",
+    "Exact original diagnostic source inventory and native selected source inventory rehashed, including new entrant-approach tool/test paths.",
+    "Original clean8fab Wukong and25 available-cache pin records verified; no assertion that25 were loaded or JAR bytes re-downloaded.",
+    "Native class hash inventories cross-checked but class bytes absent; no class byte replay claim.",
+    "Only two exact frozen observer Python steps replayed on retained inputs, with original source-code SHA checks; no original custody CLI regeneration.",
+    "Original fresh marker and failure XML preserved; original native failure must remain failed.",
+    "Only bounded binding and the two original JSON values emitted, no raw job/native log.",
+    "Cap omissions remain explicit; no omitted target/attack or final census reconstructed."
+  ],
+  "validation": {
+    "json_roundtrip": true,
+    "python_compilation": false,
+    "reason": "Executor unavailable; program derived and statically reviewed in memory. Hosted Python parse/verification remains required."
+  }
+}

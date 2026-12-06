@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "head": "02934e736eb05df29489bd3def1dc10175a3d0f6",
+  "tree": "589baa4ef7673a5f8bc1bba283aa04e4fc1a8092",
+  "parent": "e2c09d8334a04125ec740811ee6b1b8103ca2f7d",
+  "branch": "diagnostic/food-credits-npc-entrant-20261204",
+  "event": "push",
+  "run_id": 47325138205,
+  "run_attempt": 1,
+  "workflow_path": ".github/workflows/food-credits-native-diagnostic.yml",
+  "workflow_blob_expected": "ed386878ee8cba8d3f6d699722ec4da0d9f4bd1d",
+  "jobs": [
+    {
+      "id": 145014237172,
+      "name": "npc-aegis-original (windows-latest)",
+      "run_id": 47325138205
+    },
+    {
+      "id": 145014237657,
+      "name": "npc-aegis-original (ubuntu-latest)",
+      "run_id": 47325138205
+    }
+  ],
+  "observed_at": "2026-12-04 11:26:49 UTC"
+}

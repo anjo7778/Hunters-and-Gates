@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "kind": "static_review_followup_correction",
+  "historical_review_blob": "10ef7c473d15de51b34f309b0876a51c2cbd5799",
+  "historical_review_preserved_unchanged": true,
+  "source": {
+    "head": "7c0a346224596cc393c461975fdf9851b160afb0",
+    "tree": "538c292a62719b6bb23a6068f3a6a31aaae52cde",
+    "parent": "73601bf0bbd9eb8f097b2dcbcf9dbd5264dfeb37",
+    "branch": "diagnostic/food-credits-npc-supported-fall-20261204",
+    "run_id": 47362906121,
+    "attempt": 1,
+    "workflow_blob": "ef288560314d9847db9c0deee4c36704088e7bf5",
+    "workflow_path": ".github/workflows/food-credits-native-diagnostic.yml",
+    "jobs": {
+      "windows": 145144907749,
+      "ubuntu": 145144908371
+    }
+  },
+  "status": "The source failed Java compilation before native gameplay execution.",
+  "missed_issue": "The independent static review missed the duplicate Fixture field name lastGroundFallSearch, used for both a long timer and a Map snapshot. The historical approval was explicitly uncompiled; its no-blocker conclusion did not establish compilation success.",
+  "independently_read_source_declarations": [
+    {
+      "line": 176,
+      "text": "        long lastGroundFallSearch=Long.MIN_VALUE,lastGroundFallMove=Long.MIN_VALUE,minimumGroundFallSearch=Long.MAX_VALUE,minimumGroundFallMove=Long.MAX_VALUE;"
+    },
+    {
+      "line": 178,
+      "text": "        java.util.Map<String,Object> firstGroundFallSearch=java.util.Map.of(),lastGroundFallSearch=java.util.Map.of();"
+    }
+  ],
+  "source_fixture_blob": "6b3d28157d9fdfa2332980cd47e52e927c99d886",
+  "original_failure_evidence": {
+    "blob": "9246beb7b3a919b063f1d5e9210d63234cfb2648",
+    "bytes": 6032,
+    "sha256": "33c64ea565c6d7182241595bd5cbac68750d6ebea61c6a0df9e3b01a62a7650c",
+    "git_blob": "9246beb7b3a919b063f1d5e9210d63234cfb2648",
+    "sha1": "99a1acf07f5b507f1e7797eeb947cfb3a4888534"
+  },
+  "reported_hosted_outcomes": [
+    {
+      "provider": "ubuntu",
+      "job_id": 145144908371,
+      "conclusion": "failure",
+      "compiled_fixture": false,
+      "original_native_world_started": false,
+      "unit_suite_counts": [
+        20,
+        17,
+        6
+      ],
+      "artifact": {
+        "id": 15856481443,
+        "bytes": 292416,
+        "official_sha256": "8c8bd4ea45eb7650f2b8357675ce1ddcc2672f07cd2de4aa804e28868c1e40b6",
+        "upload_digest_matches": true,
+        "source": "7c0a346224596cc393c461975fdf9851b160afb0",
+        "run": 47362906121
+      }
+    },
+    {
+      "provider": "windows",
+      "job_id": 145144907749,
+      "conclusion": "failure",
+      "compiled_fixture": false,
+      "original_native_world_started": false,
+      "unit_suite_counts": [
+        20,
+        17,
+        6
+      ],
+      "artifact": {
+        "id": 15854728244,
+        "bytes": 292766,
+        "official_sha256": "ee4ccef54ff8434afec451b0c1ac5414d42ced06b5c3a727a12994ad9de198e6",
+        "upload_digest_matches": true,
+        "source": "7c0a346224596cc393c461975fdf9851b160afb0",
+        "run": 47362906121
+      }
+    }
+  ],
+  "correction": {
+    "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+    "java": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+    "patch": "ec5d46089e05d376127eafeffd10940122349a0a",
+    "scope": "Only six timer identifier uses renamed to lastGroundFallSearchTick; map and every other byte unchanged.",
+    "tree_verification": {
+      "base_tree": "538c292a62719b6bb23a6068f3a6a31aaae52cde",
+      "tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+      "before_entries": 5776,
+      "after_entries": 5776,
+      "changes": [
+        {
+          "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+          "before": "6b3d28157d9fdfa2332980cd47e52e927c99d886",
+          "after": "201125a3384fbebd61a27bc3bd332b4dca0363cc"
+        }
+      ]
+    }
+  },
+  "validation_limits": [
+    "This note independently authenticates the failure-record blob and reads the two conflicting declarations; it does not duplicate the original job-log or ZIP retrieval.",
+    "Original and root own the authenticated compiler logs and source-only identifier correction.",
+    "The failed run is a pre-world compilation failure, not a native recovery/approach/custody failure.",
+    "The existing 20,17,6 control suites passed on each provider, but no native behavior was executed.",
+    "The scalar-only corrected201125 fixture is the new review baseline. Its compilation and runtime remain subject to fresh hosted results; no source pass is carried forward.",
+    "No prior review/failure record was overwritten, and no ref, PR, workflow run or native retry was initiated by this note."
+  ]
+}

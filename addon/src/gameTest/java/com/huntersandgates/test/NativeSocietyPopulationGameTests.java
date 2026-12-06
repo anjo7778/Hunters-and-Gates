@@ -73,6 +73,13 @@ public final class NativeSocietyPopulationGameTests {
                     if (!fixture.arenaReady()) {
                         if (fixture.age() >= PREPARATION_TIMEOUT)
                             helper.assertTrue(false, fixture.preparationDiagnostic());
+                        // Unpaced GameTest ticks may outrun native chunk/entity IO.
+                        // Service the original queued tasks for at most one ordinary tick,
+                        // then let the normal entity manager advance. Keep all 25 chunks
+                        // and the original preparation and workload tick limits.
+                        long sliceEnd = System.nanoTime() + 50_000_000L;
+                        fixture.level.getServer().managedBlock(() ->
+                                fixture.arenaReady() || System.nanoTime() >= sliceEnd);
                         return;
                     }
                     fixture.populate();

@@ -508,7 +508,7 @@ public final class CityLifeService {
             return fail("This listing has changed or is no longer available.");
         if (state.publicBalance(p.country) > CityLifeState.MAX_MONEY - p.price || state.externalInflow > CityLifeState.MAX_MONEY - p.price)
             return fail("The property account cannot receive this payment.");
-        if (!PlayerGuildFunds.spend(player,p.price)) return fail("The completed property costs " + p.price + " native gold.");
+        if (!PlayerGuildFunds.spend(player,p.price)) return fail("The completed property costs " + p.price + money(player, " Credits."));
         state.creditPublic(p.country,p.price); p.owner = Owner.player(player.getUUID()); p.listed = false;
         p.renter=null;p.rentalUntil=-1;
         p.guests.clear(); p.locked = true; p.version++; state.changed(); SocietyServices.changed(player.server);
@@ -526,7 +526,7 @@ public final class CityLifeService {
         state.spendPublic(p.country,price); p.owner = Owner.publicOwner(p.country); p.listed = true; p.guests.clear(); p.locked = true;
         p.renter=null;p.rentalUntil=-1;
         p.version++; state.changed(); SocietyServices.changed(player.server);
-        return ok("Sold for " + price + " native gold. Ownership of the building and its remaining contents transferred together.",id);
+        return ok("Sold for " + price + money(player, " Credits. Ownership of the building and its remaining contents transferred together."),id);
     }
     public static Outcome rent(ServerPlayer player, String id, int days, long expectedVersion) {
         CityLifeState state = state(player.server); Property p = state == null ? null : state.property(id); long cycle = cycle(player.server);
@@ -535,7 +535,7 @@ public final class CityLifeService {
             return fail("Choose an available furnished rental for 1–30 society days.");
         long fee = p.nightlyRent * days;
         if (cycle > Long.MAX_VALUE-days || state.publicBalance(p.country) > CityLifeState.MAX_MONEY-fee
-                || state.externalInflow > CityLifeState.MAX_MONEY-fee || !PlayerGuildFunds.spend(player,fee)) return fail("This stay costs " + fee + " native gold.");
+                || state.externalInflow > CityLifeState.MAX_MONEY-fee || !PlayerGuildFunds.spend(player,fee)) return fail("This stay costs " + fee + money(player, " Credits."));
         state.creditPublic(p.country,fee); p.renter = player.getUUID(); p.rentalUntil = cycle + days; p.version++;
         state.changed(); SocietyServices.changed(player.server); giveKeycard(player,p);
         return ok("Rental access lasts until society day " + p.rentalUntil + ". Stored belongings are never deleted when the stay ends.",id);
@@ -581,7 +581,7 @@ public final class CityLifeService {
         if (grade.ordinal() > property.grade.ordinal()+1) return fail("Install facility containment one grade at a time.");
         if (property.equipment.contains(equipment) && grade.ordinal() <= property.grade.ordinal()) return fail("This equipment and containment grade are already installed.");
         long fee = (grade.ordinal()+1L)*1_000;
-        if (state.publicBalance(property.country)>CityLifeState.MAX_MONEY-fee || state.externalInflow>CityLifeState.MAX_MONEY-fee || !PlayerGuildFunds.spend(player,fee)) return fail("The professional installation costs " + fee + " native gold.");
+        if (state.publicBalance(property.country)>CityLifeState.MAX_MONEY-fee || state.externalInflow>CityLifeState.MAX_MONEY-fee || !PlayerGuildFunds.spend(player,fee)) return fail("The professional installation costs " + fee + money(player, " Credits."));
         state.creditPublic(property.country,fee); property.equipment.add(equipment);
         if (grade.ordinal()>property.grade.ordinal()) property.grade=grade;
         property.version++; state.changed(); SocietyServices.changed(player.server);
@@ -633,10 +633,10 @@ public final class CityLifeService {
         if(item==Items.AIR||count>new ItemStack(item).getMaxStackSize())return fail("The original shop item is unavailable.");
         int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");
         long cost=good.price()*count;if(shop.cash>CityLifeState.MAX_MONEY-cost||shop.totalSales>Long.MAX_VALUE-cost
-                ||state.externalInflow>CityLifeState.MAX_MONEY-cost||!PlayerGuildFunds.spend(player,cost))return fail("This purchase costs "+cost+" native gold.");
+                ||state.externalInflow>CityLifeState.MAX_MONEY-cost||!PlayerGuildFunds.spend(player,cost))return fail("This purchase costs "+cost+money(player, " Credits."));
         player.getInventory().setItem(slot,new ItemStack(item,count));shop.stock.put(good,shop.stock.get(good)-count);shop.cash+=cost;shop.totalSales+=cost;
         state.externalInflow+=cost;state.changed();SocietyServices.changed(player.server);
-        return ok("Purchased "+count+" "+good.label()+" for "+cost+" native gold.",id);
+        return ok("Purchased "+count+" "+good.label()+" for "+cost+money(player, " Credits."),id);
     }
     public static Outcome medicalCare(ServerPlayer player,String id){
         CountryServer.requireThread(player.server);
@@ -661,7 +661,7 @@ public final class CityLifeService {
         if(state.recoveryUsedCycle.size()>=4_096&&!state.recoveryUsedCycle.containsKey(player.getUUID())
                 ||!state.publicFunds.containsKey(property.country)||state.publicBalance(property.country)>CityLifeState.MAX_MONEY-fee
                 ||state.externalInflow>CityLifeState.MAX_MONEY-fee||!PlayerGuildFunds.spend(player,fee))
-            return fail("Medical treatment costs 40 native gold.");
+            return fail(money(player, "Medical treatment costs 40 Credits."));
         if(!state.creditPublic(property.country,fee))throw new IllegalStateException("Preflighted medical settlement changed on the server thread");
         state.recoveryUsedCycle.put(player.getUUID(),cycle);
         player.heal(Math.min(8,player.getMaxHealth()-player.getHealth()));state.changed();SocietyServices.changed(player.server);
@@ -977,4 +977,10 @@ public final class CityLifeService {
     private static long safeAdd(long value,long amount) { return value>Long.MAX_VALUE-amount?Long.MAX_VALUE:value+amount; }
     static Outcome fail(String message) { return new Outcome(false,message,null); }
     static Outcome ok(String message,String id) { return new Outcome(true,message,id); }
+    /** Currency-only literal fragments are formatted before names, addresses or item text are joined. */
+    private static String money(ServerPlayer player, String template) {
+        return com.huntersandgates.society.WorldCurrencyLabels.forCurrency(template,
+                com.huntersandgates.currency.WorldCredits.displaysCredits(player));
+    }
+
 }

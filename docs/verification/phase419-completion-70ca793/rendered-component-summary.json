@@ -1,0 +1,29 @@
+{
+  "scope": "Original hosted job-log summary; no artifact download or visual inspection performed",
+  "run_id": 47412136422,
+  "job_id": 145318170399,
+  "source_commit": "2b0c9635f19014d9c2a01eab6c806985ccdef16c",
+  "source_parent": "920a3767c3c9948e2a48d4622553fe4aa6961127",
+  "wrapper_only_change": ".github/workflows/phase419-live-site-qualification.yml",
+  "checks": 5687,
+  "screenshots": 653,
+  "abilities": 322,
+  "artifact": {
+    "id": 15883624011,
+    "bytes": 113607803,
+    "upload_reported_zip_sha256": "dd4fd01efb53d7c1526c36c7623fcb1ee0fccbe1a626003ff015b0580e379bde"
+  },
+  "retained_original_log_lines": [
+    "2026-12-04T20:18:57.2733840Z [20:18:57] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_LIVE_SITE_SELECTED rank=D attempt=1 origin=BlockPos{x=4096, y=96, z=4096} snapshot=3553",
+    "2026-12-04T20:19:00.0730023Z [20:18:59] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_LIVE_SITE_SELECTED rank=C attempt=1 origin=BlockPos{x=4096, y=96, z=4096} snapshot=6877",
+    "2026-12-04T20:19:02.7720456Z [20:19:02] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_LIVE_SITE_SELECTED rank=B attempt=1 origin=BlockPos{x=4096, y=96, z=4096} snapshot=10125",
+    "2026-12-04T20:19:05.3739716Z [20:19:05] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_LIVE_SITE_SELECTED rank=A attempt=1 origin=BlockPos{x=4096, y=96, z=4096} snapshot=17081",
+    "2026-12-04T20:19:08.1740068Z [20:19:08] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_LIVE_SITE_REJECT rank=S attempt=1 origin=BlockPos{x=6144, y=96, z=4096} reason=existing_block_entity position=BlockPos{x=6152, y=97, z=4120}",
+    "2026-12-04T20:19:08.6729806Z [20:19:08] [Server thread/INFO] [co.hu.te.cl.NativeOreTrialLiveProbe/]: HG_PHASE6_LIVE_SITE_SELECTED rank=S attempt=2 origin=BlockPos{x=10240, y=96, z=4096} snapshot=17391",
+    "2026-12-04T20:19:53.4728664Z [20:19:53] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_PASSED: 5687 checks, 653 screenshots",
+    "2026-12-04T20:19:54.1509586Z BUILD SUCCESSFUL in 18m 38s",
+    "2026-12-04T20:19:54.6341254Z Rendered client passed 5687 steps; 322 abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence.",
+    "2026-12-04T20:20:04.1915153Z Verified source-matched Studio import, native contour submissions, first/third person, armor fallback, fresh saved texture/shape and native traversal.",
+    "2026-12-04T20:20:04.2521150Z Phase 3.17 connected-client history, scout, native defense and save/rejoin verification passed."
+  ]
+}

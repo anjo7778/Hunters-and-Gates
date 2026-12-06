@@ -2,6 +2,9 @@
 
 Original max-two native pools may be lazily populated by MTR. They are never
 represented as one-car sidings and cannot extend the original frozen deadline.
+Native finite pools may retire a completed aircraft before the final save; the
+boarded body must instead match the original active boarding fleet, route, model
+and native alighting record. Final-save fleet equality is checked on reopen.
 Synthetic unit fixtures do not accept an actual rendered/paid flight.
 """
 import math

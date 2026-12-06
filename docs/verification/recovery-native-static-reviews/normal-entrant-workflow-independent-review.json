@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "independent_normal_npc_entrant_workflow_review",
+  "base_tree": "3eee4afc8a466dde086120988c4cd6fafd7f9949",
+  "proposal_tree": "edd99fee3e5064535629b59be2a652ae2c893a5d",
+  "manifest_blob": "cdfdb91d9a3df785995bdd221c157e452339efe6",
+  "verifier_blob": "43fbf7e365fc15675bbbbe8735e10bc743a0f852",
+  "tests_blob": "aa7276126cceeafd2015269342c10c44e08024f9",
+  "checks": [
+    {
+      "path": ".github/workflows/powers.yml",
+      "base": "092345d0bd62e9da0dd01081e2628e6c0fe77bac",
+      "candidate": "bd54254c35ade000feb7e3d0f1c7aa818b6f5de7",
+      "exact_forward_and_reverse": true,
+      "original_step_blocks_unchanged": 31,
+      "old_collector_changes": "One new fixed filename with16KiB cap per existing NPC collector",
+      "new_units": [
+        {
+          "job": "build-and-test",
+          "source": "      - name: Verify original NPC entrant-approach evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v"
+        }
+      ],
+      "new_cli": [
+        {
+          "job": "build-and-test",
+          "source": "      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"${{ github.sha }}\""
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "base": "8f861b272743902c28c31ee1b4267fdb1aaaa282",
+      "candidate": "15922419bb060d6b3be534fc341ea484b3cce1ad",
+      "exact_forward_and_reverse": true,
+      "original_step_blocks_unchanged": 31,
+      "old_collector_changes": "One new fixed filename with16KiB cap per existing NPC collector",
+      "new_units": [
+        {
+          "job": "exact-workshop-preflight",
+          "source": "      - name: Verify original NPC entrant-approach evidence controls\n        run: python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v"
+        },
+        {
+          "job": "windows-workshop-qualification",
+          "source": "      - name: Verify original NPC entrant-approach evidence controls\n        run: |\n          python -B -m unittest discover -s tests -p test_npc_entrant_approach.py -v\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }"
+        }
+      ],
+      "new_cli": [
+        {
+          "job": "exact-workshop-preflight",
+          "source": "      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"$EXACT_SOURCE\""
+        },
+        {
+          "job": "windows-workshop-qualification",
+          "source": "      - name: Require original-world NPC entrant approach diagnostics\n        if: always()\n        run: >-\n          python -B tools/verify_npc_entrant_approach.py\n          addon/build/gametest-npc-aegis-acquisition/npc-entrant-approach-observation.json\n          --source-sha \"$env:EXACT_SOURCE\""
+        }
+      ]
+    }
+  ],
+  "unit_cases": [
+    "test_zero_calls_and_actual_refusal_diagnostics_are_valid",
+    "test_candidate_and_false_guard_totals_cannot_be_invented",
+    "test_original_short_circuit_and_core_geometry_are_enforced",
+    "test_first_blocked_clip_and_exact_candidate_indices_are_required",
+    "test_source_caps_errors_and_original_stage_are_strict",
+    "test_original_marker_and_utf8_newline_byte_bound"
+  ],
+  "scope": "Static workflow/CLI/receipt review only. Original acquisition and route completion remain authoritative; entrant diagnostic allows zero calls and does not replace them.",
+  "finding": "approved",
+  "reason": "Correct actual checkout source for3 jobs, regular bounded receipt plus original sibling marker, unchanged original native/dependency/custody/route commands and budgets, explicit16KiB limits; both late Powers collectors and boarding trigger retained.",
+  "execution": {
+    "python": false,
+    "java": false,
+    "native": false,
+    "workflow": false
+  }
+}

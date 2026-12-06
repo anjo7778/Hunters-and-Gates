@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 import org.mtr.MTR;
+import com.huntersandgates.transport.service.mixin.MtrMainAccessor;
 import org.mtr.core.data.Vehicle;
 import org.mtr.core.data.VehicleRidingEntity;
 import org.mtr.core.operation.UpdateVehicleRidingEntities;
@@ -70,15 +71,39 @@ public final class MtrTicketGuard {
         }catch(RuntimeException malformed){return reject(player,vehicleId,"Invalid native passenger request.");}
     }
     private static boolean reject(ServerPlayer player,long vehicleId,String reason){
-        var plan=RailInfrastructureServer.planFor(player.serverLevel()).orElse(null);var simulator=MtrNativeAdapter.simulator(player.serverLevel()).orElse(null);
-        if(plan!=null&&simulator!=null){Vehicle vehicle=MtrJourneyServer.fleet(simulator,plan).get(vehicleId);
-            if(vehicle!=null&&vehicle.vehicleExtraData.getDoorMultiplier()>0){var platform=simulator.platformIdMap.get(vehicle.vehicleExtraData.getThisPlatformId());
-                if(platform!=null)for(var stop:plan.stops())if(!stop.depot()&&platform.containsPos(stop.inside())&&platform.containsPos(stop.entrance())){
-                    exit(player,vehicle,stop);break;
+        var plan=RailInfrastructureServer.planFor(player.serverLevel()).orElse(null);
+        var simulator=MtrNativeAdapter.simulator(player.serverLevel()).orElse(null);
+        Vehicle vehicle=plan==null||simulator==null?null:MtrJourneyServer.fleet(simulator,plan).get(vehicleId);
+        boolean registered=MtrMainAccessor.huntersgates$ridingPlayers().containsKey(player.getUUID());
+        boolean matching=registered&&vehicle!=null&&simulator.isRiding(player.getUUID(),vehicleId);
+        // Never revoke a different existing native passenger or overwrite its
+        // movement flags because a stale/foreign vehicle packet was rejected.
+        if(!registered||matching){
+            boolean relocated=false;
+            if(matching&&vehicle!=null){
+                if(vehicle.vehicleExtraData.getDoorMultiplier()>0){
+                    var platform=simulator.platformIdMap.get(vehicle.vehicleExtraData.getThisPlatformId());
+                    if(platform!=null)for(var stop:plan.stops())if(!stop.depot()
+                            &&platform.containsPos(stop.inside())&&platform.containsPos(stop.entrance())
+                            &&player.distanceToSqr(Vec3.atCenterOf(stop.boarding()))<=64*64){
+                        relocated=exit(player,vehicle,stop);break;
+                    }
                 }
+                if(!relocated){
+                    var update=new UpdateVehicleRidingEntities(vehicle.vehicleExtraData.getSidingId(),vehicle.getId());
+                    update.add(new VehicleRidingEntity(player.getUUID(),-1,0,0,0,false,false,false,false,false,false,false));
+                    MTR.sendMessageC2S(OperationProcessor.UPDATE_RIDING_ENTITIES,player.server,player.serverLevel(),update,null,null);
+                }
+                MTR.updateRidingEntity(player,true);
             }
+            TransportPassengerNetwork.rejected(player,vehicleId);
+            // Clear unacknowledged client-only cabin movement through the
+            // vanilla position protocol. This is the current authoritative
+            // position, never a requested destination or free return journey.
+            if(!relocated&&player.connection!=null)player.connection.teleport(
+                    player.getX(),player.getY(),player.getZ(),player.getYRot(),player.getXRot());
         }
-        MTR.updateRidingEntity(player,true);TransportPassengerNetwork.disembark(player,vehicleId);player.displayClientMessage(Component.literal(reason),true);return false;
+        player.displayClientMessage(Component.literal(reason),true);return false;
     }
     public static boolean exit(ServerPlayer player,Vehicle vehicle,RailInfrastructurePlan.Stop stop){
         var level=player.serverLevel();var p=Vec3.atBottomCenterOf(stop.boarding());

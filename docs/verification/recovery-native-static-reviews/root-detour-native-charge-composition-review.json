@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "root_native_charge_component_static_review",
+  "execution": false,
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before": "4ea10d1e30d2cb8c554fc6645f3f2154e85ee1ff",
+      "after": "8649392c2bfa904eaf32580fb385b7fd478b5adf",
+      "exact_operations": 2,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+      "before": "c654acfeff5b916cdaa72019fe03983ff93dddc2",
+      "after": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4",
+      "exact_operations": 3,
+      "reverse_exact": true
+    }
+  ],
+  "findings": [
+    "Actual finite full native charge and strictly later actual game tick replace the fixture-added twenty-tick throttle.",
+    "Same current actor, items, target provenance, movement, sole-NPC boss kill and original custody bounds are preserved.",
+    "All admitted charge/tick observations are aggregated before row truncation; ordinary native refusals and zero damage remain valid."
+  ],
+  "workflow": {
+    "before": "46501b2dc067d3c82a77a2d23e6249e11edaaceb",
+    "after": "5c726ad37712dddab4bac89747872b3c001822fd",
+    "exact_operations": 5,
+    "observer_changes": 7,
+    "reverse_exact": true
+  },
+  "base_tree": "4b25e1990e7f210854a61f708f2eb68c209b81b5",
+  "tree": "5e87028c0da823d2d5756df28db3db0f168b43fb",
+  "entries_before": 5776,
+  "entries_after": 5780,
+  "changes": [
+    {
+      "path": ".github/workflows/food-credits-native-diagnostic.yml",
+      "before": "ef288560314d9847db9c0deee4c36704088e7bf5",
+      "after": "5c726ad37712dddab4bac89747872b3c001822fd"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "before": "201125a3384fbebd61a27bc3bd332b4dca0363cc",
+      "after": "8649392c2bfa904eaf32580fb385b7fd478b5adf"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NpcEntrantCombatObservation.java",
+      "before": "c654acfeff5b916cdaa72019fe03983ff93dddc2",
+      "after": "d669aa2c4daea8a8d17e18f4f88cbe19bfa200a4"
+    },
+    {
+      "path": "tests/test_npc_entrant_cadence.py",
+      "before": null,
+      "after": "1cea68908a9ed4ee28e972185e4a9150feaff66a"
+    },
+    {
+      "path": "tests/test_npc_entrant_detour.py",
+      "before": null,
+      "after": "56e6cb0c045b7500c559f540989ba0ad69977e62"
+    },
+    {
+      "path": "tools/verify_npc_entrant_cadence.py",
+      "before": null,
+      "after": "c0ea149caf6eef0b269036a6e5102d95c5ab2a37"
+    },
+    {
+      "path": "tools/verify_npc_entrant_detour.py",
+      "before": null,
+      "after": "d1478d3ec695fc31e88e198464722f66a19ea8e1"
+    }
+  ],
+  "no_removals": true,
+  "branch_absent": true,
+  "decision": "approved_for_one_combined_two_provider_original_npc_qualification"
+}

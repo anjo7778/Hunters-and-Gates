@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "reviewer": "original_acceptance_watch",
+  "verdict": "APPROVED_for_final_composition_as_read_only_observation_extension",
+  "source": {
+    "base_source": "423730037b2be54a4918c34c89f76c3ba179fdcd",
+    "base_tree": "d21b546fd7563659aac923734c36c392959b9600",
+    "proposal_tree": "b5d40f42718bf46cace32eb73aaeeffc8766c51d",
+    "base_blob": "21be4423b9467fa075ae76e59a9b7418e86d27a3",
+    "proposal_blob": "6526b368a431263c70acfcdd81408414da867c90",
+    "base_non_tree": 5769,
+    "proposal_non_tree": 5769,
+    "only_changed_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+    "patch_exactly_reapplies": true,
+    "added_lines": 27,
+    "removed_lines": 5
+  },
+  "reviewed_patch_blob": "a92a23f0ea563db700e3a9d4026da84b19058d73",
+  "reviewed_source_manifest_blob": "ee5ebb17e66eb67da65451b1076753f1ca9ecc09",
+  "independent_checks": {
+    "original_gameplay_before_observer_byte_identical_after_removing_exact_two_notifications": true,
+    "every_test_and_native_operation_after_observer_byte_identical": true,
+    "original_changed_key_or_200_tick_or_deadline_sample_trigger_identical": true,
+    "original_utf8_json_plus_newline_encoder_identical": true,
+    "complete_recursive_tree_only_one_file_changed": true,
+    "patch_reapplies_to_exact_base": true,
+    "new_native_reads": "Only existing level.getGameTime() and simulator.getCurrentMillis() scalar getters."
+  },
+  "event_semantics": [
+    "First path-ready marker is inside the original accepted stage1/depot SUCCESSFUL/nonempty-path branch and precedes the unchanged original instant-deploy request.",
+    "The second marker follows that original request's return and existing stage2 assignment. Both code comment and receipt explicitly state request return, not native completion acknowledgement.",
+    "The first vehicle callback timing is captured before the original sample-throttling condition, without another vehicle/head/arrival evaluation."
+  ],
+  "unchanged_contract": {
+    "original_native_call_order_count_arguments": true,
+    "original_arrival_predicates_and_outcome_booleans": true,
+    "original_success_and_failure_conditions": true,
+    "original_air_callback_bound": 6900,
+    "original_air_gametest_timeout": 7000,
+    "timetable_route_mode_fleet_configuration": true,
+    "thread_or_simulation_schedule_changes": false,
+    "task_profile_provider_workflow_changes": false,
+    "non_air_fixtures_unchanged": true
+  },
+  "bounded_retention": {
+    "max_samples": 64,
+    "first_samples_preserved": 4,
+    "latest_sample_tail_maximum": 60,
+    "on_full_buffer": "Remove index4 then append, preserving original first four and latest sixty.",
+    "max_paths": 4,
+    "max_segments_per_path": 48,
+    "max_utf8_bytes_including_newline": 65536,
+    "byte_pressure": "Remove oldest tail at index4 while more than first4 plus newest1 remain. If still oversized, emit the existing unavailable marker and no oversized file.",
+    "discarded_rows_reported": true,
+    "output_path_and_schema_identifier_unchanged": true,
+    "capture_errors": "Existing guarded observer error counter records failed captures without changing original fixture decisions."
+  },
+  "limitations": [
+    "No Java compile, native execution, retry, or reference mutation performed.",
+    "First markers are usable as complete observations only with the recorded error state considered.",
+    "A request-return timestamp is not an asynchronous deployment completion or readiness acknowledgement.",
+    "The additional observations do not establish the cause of any historical AIR return failure."
+  ]
+}

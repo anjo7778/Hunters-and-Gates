@@ -21,7 +21,11 @@ do not bundle or republish their binaries or extract assets without permission):
 
 These are published 1.21.1 NeoForge releases, not verified against the pinned SLR
 or Hunter Society ABIs. No SHA-256 or exact JAR sizes have yet been measured here;
-the archive bytes and dependency metadata could not be accessed in this session.
+the archive bytes and dependency metadata could not be accessed directly. The branch-only
+[metadata audit](../.github/workflows/slr-addon-audit.yml) now runs offline regression
+controls and inspects both exact official CDN archives without executing them or
+publishing their binaries. Review its JSON hashes, native IDs, dependency ranges and
+mixin targets before the first runtime trial. Observed CDN hashes alone are not approval.
 
 ## Implemented runtime qualification profile
 
@@ -43,7 +47,9 @@ from the file pages above outside any actual Minecraft instance. Inspect their
 META-INF/neoforge.mods.toml (IDs, version ranges, required dependencies and mixins),
 verify source/file identity, hash the downloaded bytes independently and record sizes
 and SHA-256. A hash computed from an untrusted local file is not source authentication.
-Do not invent missing pins or modify the JARs.
+Do not invent missing pins or modify the JARs. For manual read-only inspection,
+run `python tools/audit_slr_addons.py --local-dir <candidate-directory> --output <new-report.json>`.
+The local result is explicitly marked unverified; the audit never approves runtime.
 
 From repository root run the existing dependency fetch:
 ```sh

@@ -27,20 +27,25 @@ public final class ArsenalMasteryPlaythrough {
         final GameTestHelper h;FamilyTestFixture fixture;Husk witness;PowerArmamentEntity dominion;
         int outcomes;boolean closed,system;double level,manaAfterTranscendence;String rank;
         net.minecraft.world.phys.Vec3 origin;
+        Object lifecycleObservation;
         Trial(GameTestHelper h){this.h=h;}
-        void later(int delay,Runnable action){h.runAfterDelay(delay,()->{if(closed)return;try{action.run();}catch(RuntimeException|Error failure){close();throw failure;}});}
+        void armObservation(){try{lifecycleObservation=ArsenalPlayerLifecycleObservation.arm(h,fixture.player);}catch(Throwable ignored){}}
+        void observe(String phase,String ability){try{ArsenalPlayerLifecycleObservation.boundary(lifecycleObservation,phase,ability,outcomes);}catch(Throwable ignored){}}
+        void closeObservation(){try{ArsenalPlayerLifecycleObservation.close(lifecycleObservation,"original_trial_close");}catch(Throwable ignored){}finally{lifecycleObservation=null;}}
+        void later(int delay,Runnable action){h.runAfterDelay(delay,()->{if(closed)return;try{observe("scheduled_callback",null);action.run();}catch(RuntimeException|Error failure){close();throw failure;}});}
         FamilyProgress progress(){return PowerProgression.get(fixture.player).orElseThrow().families().get("spirit_arsenal");}
         void start(){
-            fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId("spirit_arsenal").orElseThrow());
+            fixture=FamilyTestFixture.formationArena(h,PowerMastery.BEGINNER);armObservation();PowerProfiles.assignForTest(fixture.player,PowerFamily.fromId("spirit_arsenal").orElseThrow());
             h.assertTrue(progress().equals(FamilyProgress.BEGINNER),"Arsenal begins without seeded stages, challenge witnesses or legacy grants");
             fixture.state().Intelligence=100;net.solocraft.util.CooldownManager.set(fixture.player,"mana_refresh",1000000);
             origin=fixture.player.position();
-            h.onEachTick(()->{if(!closed){fixture.player.tick();fixture.player.doTick();}});
+            h.onEachTick(()->{if(!closed){observe("tick_entry",null);fixture.player.tick();observe("tick_return_doTick_entry",null);fixture.player.doTick();observe("doTick_return",null);}});
             level=fixture.state().Level;rank=NativeHunterAccess.rank(fixture.player);system=fixture.state().Player;next();
         }
         void reserve(){fixture.state().MP=HunterMana.maximum(fixture.player);}
         void opponent(){witness=EntityType.HUSK.create(h.getLevel());witness.setNoAi(true);witness.setNoGravity(true);witness.setPos(fixture.player.position().add(0,0,3));witness.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);witness.setHealth(1000);h.assertTrue(h.getLevel().addFreshEntity(witness),"A fresh eligible combat witness enters the loaded arena");}
         void cast(String id){
+            observe("cast_entry",id);
             var skill=PowerAbilities.byId(id);double before=HunterMana.current(fixture.player);
             h.assertTrue(!AbilityCooldowns.isOnCooldown(fixture.player,"huntersgates",id)&&NativeHunterAccess.hasLearned(fixture.player,skill.name()),"Native learning and elapsed cooldown admit the earned weapon technique: "+id);
             boolean nativeCastReturned=HunterAbilityRegistry.cast(fixture.player,skill.name());
@@ -53,6 +58,7 @@ public final class ArsenalMasteryPlaythrough {
         }
         void arrow(){var arrow=new Arrow(EntityType.ARROW,h.getLevel());arrow.setOwner(witness);arrow.setNoGravity(true);arrow.setPos(fixture.player.getEyePosition().add(0,0,2));arrow.setDeltaMovement(0,0,-.7);h.getLevel().addFreshEntity(arrow);}
         void next(){
+            observe("next_entry",null);
             // Native fixture recovery only between quiet encounters; no refill
             // or deadline reset inside a combination or autonomous observation.
             // Reset only the independent encounter fixture, after the former
@@ -67,12 +73,14 @@ public final class ArsenalMasteryPlaythrough {
             later(110,this::verifyOutcome);
         }
         void verifyOutcome(){
+            observe("outcome_entry",null);
             outcomes++;int stage=outcomes>=33?5:outcomes>=21?4:outcomes>=13?3:outcomes>=7?2:outcomes>=3?1:0;
             h.assertTrue(progress().earned().ordinal()==stage&&progress().completed().size()==stage,"Actual useful weapon outcome "+outcomes+" earns the consecutive stage: "+progress());
             PowerProfiles.ensureAwakening(fixture.player);PowerCombat.clear(fixture.player);witness.discard();witness=null;
             if(outcomes==33)later(30,this::transcend);else later(590,this::next);
         }
         void transcend(){
+            observe("transcend_entry",null);
             reserve();opponent();cast("arsenal_infinite_blade_dominion");manaAfterTranscendence=HunterMana.current(fixture.player);
             dominion=h.getLevel().getEntitiesOfClass(PowerArmamentEntity.class,fixture.player.getBoundingBox().inflate(24),c->c.ownedBy(fixture.player)).getFirst();
             later(30,this::arrow);later(125,()->{
@@ -82,6 +90,6 @@ public final class ArsenalMasteryPlaythrough {
                 close();h.succeed();
             });
         }
-        void close(){if(closed)return;closed=true;if(witness!=null)witness.discard();if(fixture!=null){PowerCombat.clear(fixture.player);fixture.close();}}
+        void close(){if(closed)return;closed=true;closeObservation();if(witness!=null)witness.discard();if(fixture!=null){PowerCombat.clear(fixture.player);fixture.close();}}
     }
 }

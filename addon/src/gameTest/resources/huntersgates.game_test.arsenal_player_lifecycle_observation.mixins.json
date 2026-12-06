@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.huntersandgates.test.mixin",
+  "plugin": "com.huntersandgates.test.mixin.ArsenalPlayerLifecycleObservationPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ArsenalPlayerDeathObservationMixin",
+    "ArsenalPlayerRemovalObservationMixin",
+    "ArsenalPlayerTestFinishObservationMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -109,12 +109,12 @@ final class NativeEntityReadinessFailureObservation {
                 row.put("existing_tickets", read(() -> tickets(distance, key)));
                 ChunkMap map = level.getChunkSource().chunkMap;
                 ChunkHolder visible = map.getVisibleChunkIfPresent(key);
-                row.put("visible_holder", holder(visible));
+                row.put("visible_holder", holder(helper, key, true, visible));
                 row.put("updating_holder", read(() -> {
                     var method = ChunkMap.class.getDeclaredMethod("getUpdatingChunkIfPresent", long.class);
                     method.setAccessible(true);
                     ChunkHolder updating = (ChunkHolder)method.invoke(map, key);
-                    return Map.of("same_as_visible", updating == visible, "state", holder(updating));
+                    return Map.of("same_as_visible", updating == visible, "state", holder(helper, key, false, updating));
                 }));
                 chunks.add(row);
             }
@@ -147,10 +147,13 @@ final class NativeEntityReadinessFailureObservation {
         }
     }
 
-    private static Map<String, Object> holder(ChunkHolder holder) {
+    private static Map<String, Object> holder(GameTestHelper helper, long key, boolean visible, ChunkHolder holder) {
         var row = new LinkedHashMap<String, Object>();
         row.put("present", holder != null);
-        if (holder == null) return row;
+        if (holder == null) {
+            try { NativeEntityPromotionObservation.visibleHolder(helper, key, visible, null, null, "absent_holder"); } catch (Throwable ignored) {}
+            return row;
+        }
         row.put("ticket_level", holder.getTicketLevel());
         row.put("queue_level", holder.getQueueLevel());
         row.put("generation_references", holder.getGenerationRefCount());
@@ -159,7 +162,10 @@ final class NativeEntityReadinessFailureObservation {
         row.put("persisted_status", read(() -> String.valueOf(holder.getPersistedStatus())));
         row.put("full_future", future(holder.getFullChunkFuture()));
         row.put("ticking_future", future(holder.getTickingChunkFuture()));
-        row.put("entity_ticking_future", future(holder.getEntityTickingChunkFuture()));
+        var entityFuture = holder.getEntityTickingChunkFuture();
+        String entityState = future(entityFuture);
+        row.put("entity_ticking_future", entityState);
+        try { NativeEntityPromotionObservation.visibleHolder(helper, key, visible, holder, entityFuture, entityState); } catch (Throwable ignored) {}
         return row;
     }
 

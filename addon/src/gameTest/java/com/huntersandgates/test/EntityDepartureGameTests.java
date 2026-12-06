@@ -87,6 +87,8 @@ public final class EntityDepartureGameTests {
             h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Saved native return crosses a real section boundary");
             var floor = BlockPos.containing(destination).below();
             f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
+            h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor, destination),
+                    "The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds");
             var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
             saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
             f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
@@ -99,12 +101,25 @@ public final class EntityDepartureGameTests {
             f.visibility(Visibility.TICKING);
             h.runAfterDelay(1, () -> {
                 try {
-                    boolean safeReturn = f.actor.position().distanceToSqr(destination) < .001
-                                    && !f.actor.getPersistentData().contains("huntersgates:tournament_return")
-                                    && !EntityDepartureCleanup.pending(f.actor) && f.actor.getHealth() <= health
-                                    && witnesses.stream().noneMatch(Entity::isRemoved);
+                    boolean distanceEvaluated = false, returnTagEvaluated = false, pendingEvaluated = false;
+                    boolean healthEvaluated = false, witnessesEvaluated = false;
+                    double guardDistanceSquared = Double.NaN;
+                    boolean guardReturnTagPresent = false, guardPending = false, guardWitnessesPresent = false;
+                    float guardHealth = Float.NaN;
+                    // Flags are consumed only after this expression returned normally. Every flag factor is true.
+                    boolean safeReturn = (distanceEvaluated = true)
+                                    && (guardDistanceSquared = f.actor.position().distanceToSqr(destination)) < .001
+                                    && (returnTagEvaluated = true)
+                                    && !(guardReturnTagPresent = f.actor.getPersistentData().contains("huntersgates:tournament_return"))
+                                    && (pendingEvaluated = true) && !(guardPending = EntityDepartureCleanup.pending(f.actor))
+                                    && (healthEvaluated = true) && (guardHealth = f.actor.getHealth()) <= health
+                                    && (witnessesEvaluated = true)
+                                    && (guardWitnessesPresent = witnesses.stream().noneMatch(Entity::isRemoved));
                     try {
-                        if (!safeReturn) observeTournamentReturnFailure(f, start, destination, health, witnesses);
+                        if (!safeReturn) observeTournamentReturnFailure(start, destination, health,
+                                distanceEvaluated, guardDistanceSquared, returnTagEvaluated, guardReturnTagPresent,
+                                pendingEvaluated, guardPending, healthEvaluated, guardHealth,
+                                witnessesEvaluated, guardWitnessesPresent);
                     } finally {
                         h.assertTrue(safeReturn,
                                 "Safe departure restores only the owned return, grants no health and preserves other section occupants");
@@ -119,89 +134,79 @@ public final class EntityDepartureGameTests {
         } catch (RuntimeException | Error failure) { f.close(); throw failure; }
     }
 
-    /** Terminal held-reference reads only; the original frozen assertion still fails. */
-    private static void observeTournamentReturnFailure(Fixture f, Vec3 start, Vec3 destination,
-            float originalHealth, List<Entity> witnesses) {
+    /** Original normal-return operands only; later short-circuited operands remain unobserved. */
+    private static void observeTournamentReturnFailure(Vec3 start, Vec3 destination, float originalHealth,
+            boolean distanceEvaluated, double distanceSquared, boolean returnTagEvaluated, boolean returnTagPresent,
+            boolean pendingEvaluated, boolean pending, boolean healthEvaluated, float currentHealth,
+            boolean witnessesEvaluated, boolean witnessesPresent) {
         try {
-            var actor = f.actor;
-            var position = actor.position();
-            float currentHealth = actor.getHealth();
-            boolean pending = EntityDepartureCleanup.pending(actor);
-            var data = actor.getPersistentData();
-            boolean returnPresent = data.contains("huntersgates:tournament_return");
             var report = new java.util.LinkedHashMap<String, Object>();
-            report.put("kind", "read_only_tournament_return_failure_v1");
+            report.put("kind", "read_only_tournament_return_guard_failure_v2");
             report.put("source_commit", boundedObservationText(System.getenv("GITHUB_SHA")));
             report.put("frozen_original_guard_pass", false);
-            report.put("scope", "Held original actor, destination, witnesses and existing tag/queue scalars after the unchanged one-delay assertion failed");
-            report.put("snapshot_reads_are_not_atomic", true);
-            report.put("snapshot_conjuncts_are_post_predicate_reads", true);
+            report.put("scope", "Original returned guard operands from the held fixture actor and original witness stream; no diagnostic entity queries");
+            report.put("guard_completed_normally", true);
+            report.put("operand_reads_are_not_atomic", true);
+            report.put("later_short_circuited_operands_are_unobserved", true);
             report.put("original_test_timeout_ticks", 100);
             report.put("original_observation_delay_ticks", 1);
             report.put("original_start", observationPosition(start));
             report.put("saved_destination", observationPosition(destination));
-            report.put("actor_uuid", actor.getUUID().toString());
-            report.put("actor_tick_count", actor.tickCount);
-            report.put("actor_position", observationPosition(position));
-            report.put("actor_removed", actor.isRemoved());
-            report.put("actor_removal_reason", String.valueOf(actor.getRemovalReason()));
-            report.put("actor_health", observationNumber(currentHealth));
-            report.put("actor_max_health", observationNumber(actor.getMaxHealth()));
             report.put("original_health", observationNumber(originalHealth));
-            report.put("destination_distance_squared", observationNumber(position.distanceToSqr(destination)));
-            report.put("return_tag_present", returnPresent);
-            if (returnPresent) {
-                var tag = data.getCompound("huntersgates:tournament_return");
-                report.put("remaining_return", java.util.Map.of(
-                        "dimension", boundedObservationText(tag.getString("dimension")),
-                        "position", List.of(observationNumber(tag.getDouble("x")),
-                                observationNumber(tag.getDouble("y")), observationNumber(tag.getDouble("z")))));
-            }
-            report.put("pending_any", pending);
-            report.put("pending_combat", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.COMBAT));
-            report.put("pending_tournament", EntityDepartureCleanup.pending(actor, EntityDepartureCleanup.Owner.TOURNAMENT));
-            var rows = new ArrayList<java.util.Map<String, Object>>();
-            boolean witnessesPresent = true;
-            for (int i = 0; i < Math.min(2, witnesses.size()); i++) {
-                Entity witness = witnesses.get(i);
-                boolean removed = witness.isRemoved();
-                witnessesPresent &= !removed;
-                rows.add(java.util.Map.of("uuid", witness.getUUID().toString(), "removed", removed,
-                        "removal_reason", String.valueOf(witness.getRemovalReason()),
-                        "tick_count", witness.tickCount, "position", observationPosition(witness.position())));
-            }
-            report.put("witness_count", witnesses.size());
-            report.put("witnesses", rows);
-            report.put("witnesses_omitted", Math.max(0, witnesses.size() - rows.size()));
-            report.put("snapshot_conjuncts", java.util.Map.of(
-                    "at_saved_destination", position.distanceToSqr(destination) < .001,
-                    "return_tag_absent", !returnPresent, "pending_absent", !pending,
-                    "no_health_increase", currentHealth <= originalHealth,
-                    "original_witnesses_not_removed", witnesses.size() == rows.size() && witnessesPresent));
-            report.put("not_measured", List.of("destination load/collision/liquid/support at restoration",
+            var operands = new java.util.LinkedHashMap<String, Object>();
+            operands.put("destination_distance_squared", observedGuardOperand(distanceEvaluated,
+                    distanceEvaluated ? observationNumber(distanceSquared) : null));
+            operands.put("return_tag_present", observedGuardOperand(returnTagEvaluated,
+                    returnTagEvaluated ? returnTagPresent : null));
+            operands.put("cleanup_pending", observedGuardOperand(pendingEvaluated,
+                    pendingEvaluated ? pending : null));
+            operands.put("actor_health", observedGuardOperand(healthEvaluated,
+                    healthEvaluated ? observationNumber(currentHealth) : null));
+            operands.put("original_witness_stream_none_removed", observedGuardOperand(witnessesEvaluated,
+                    witnessesEvaluated ? witnessesPresent : null));
+            report.put("original_guard_operands", operands);
+            report.put("original_predicates", List.of("distance_squared < 0.001", "return_tag_present == false",
+                    "cleanup_pending == false", "actor_health <= original_health", "witness_stream_none_removed == true"));
+            report.put("not_measured", List.of("later short-circuited guard operands",
+                    "individual witness predicate calls", "destination load/collision/liquid/support at restoration",
                     "actor pose or health at the earlier Post drain", "intermediate actor changes"));
             String json = new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create().toJson(report) + "\n";
             byte[] bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);
             if (bytes.length > 8192 || json.lines().anyMatch(line -> line.length() > 512)) {
-                System.out.println("HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE payload_bound"); return;
+                com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE payload_bound"); return;
             }
-            var cwd = java.nio.file.Path.of("").toAbsolutePath().normalize();
-            String profile = switch (cwd.getFileName().toString()) {
-                case "gametest-world" -> "full";
-                case "gametest-without-society" -> "without-society";
-                default -> null;
-            };
-            if (profile != null) {
-                var directory = cwd.getParent().resolve("modern-native-evidence");
-                java.nio.file.Files.createDirectories(directory);
-                java.nio.file.Files.write(directory.resolve(profile + "-tournament-return-failure-observation.json"), bytes);
-            } else System.out.println("HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE unexpected_working_directory");
-            System.out.println("HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN");
-            System.out.print(json);
-            System.out.println("HG_NATIVE_TOURNAMENT_RETURN_FAILURE_END");
+            try {
+                var cwd = java.nio.file.Path.of("").toAbsolutePath().normalize();
+                String profile = switch (cwd.getFileName().toString()) {
+                    case "gametest-world" -> "full";
+                    case "gametest-without-society" -> "without-society";
+                    default -> null;
+                };
+                if (profile != null) {
+                    var directory = cwd.getParent().resolve("modern-native-evidence");
+                    java.nio.file.Files.createDirectories(directory);
+                    java.nio.file.Files.write(directory.resolve(profile + "-tournament-return-failure-observation.json"), bytes);
+                } else com.mojang.logging.LogUtils.getLogger().error(
+                        "HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE unexpected_working_directory");
+            } catch (Exception | LinkageError unavailable) {
+                com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_TOURNAMENT_RETURN_FILE_UNAVAILABLE {}",
+                        unavailable.getClass().getSimpleName());
+            }
+            var logger = com.mojang.logging.LogUtils.getLogger();
+            logger.error("HG_NATIVE_TOURNAMENT_RETURN_FAILURE_BEGIN");
+            json.lines().forEach(line -> logger.error("{}", line));
+            logger.error("HG_NATIVE_TOURNAMENT_RETURN_FAILURE_END");
         } catch (Exception | LinkageError unavailable) {
-            System.out.println("HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE " + unavailable.getClass().getSimpleName());
+            com.mojang.logging.LogUtils.getLogger().error("HG_NATIVE_TOURNAMENT_RETURN_UNAVAILABLE {}",
+                    unavailable.getClass().getSimpleName());
         }
+    }
+
+    private static java.util.Map<String, Object> observedGuardOperand(boolean evaluated, Object value) {
+        var row = new java.util.LinkedHashMap<String, Object>();
+        row.put("evaluated", evaluated);
+        row.put("value", evaluated ? value : null);
+        return row;
     }
 
     private static List<Object> observationPosition(Vec3 position) {

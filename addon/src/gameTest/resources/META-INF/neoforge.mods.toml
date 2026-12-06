@@ -46,3 +46,9 @@ requiredMods=["hunter_society", "slrdungeons"]
 
 [[mixins]]
 config="huntersgates.game_test.async_readiness.mixins.json"
+
+[[mixins]]
+config="huntersgates.game_test.arsenal_player_lifecycle_observation.mixins.json"
+
+[[mixins]]
+config="huntersgates.game_test.entity_promotion_observation.mixins.json"

@@ -1,6 +1,7 @@
 package com.huntersandgates.test.client.mixin;
 
 import com.huntersandgates.test.client.JourneyVehicleTickingObservation;
+import com.huntersandgates.test.client.RoadDriverDecisionObservation;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -76,7 +77,10 @@ public abstract class JourneyVehicleTickMixin {
         var scope=JourneyVehicleTickingObservation.nativeCall(loopEntity,6,true,chunkKey);
         boolean returned=false,value=false;
         try{value=original.call(manager,chunkKey);returned=true;return value;}
-        finally{JourneyVehicleTickingObservation.finish(scope,returned,returned?value:null,loopEntity,null);}
+        finally{
+            JourneyVehicleTickingObservation.finish(scope,returned,returned?value:null,loopEntity,null);
+            RoadDriverDecisionObservation.range(loopEntity,chunkKey,returned,value);
+        }
     }
 
     @WrapMethod(method="tickNonPassenger(Lnet/minecraft/world/entity/Entity;)V",remap=false,require=1,allow=1)

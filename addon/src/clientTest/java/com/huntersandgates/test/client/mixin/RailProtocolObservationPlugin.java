@@ -16,8 +16,11 @@ public final class RailProtocolObservationPlugin implements IMixinConfigPlugin {
             PREFIX+"RailPacketContentAccess","org.mtr.packet.PacketRequestResponseBase",
             PREFIX+"RailPacketDispatchObservationMixin","org.mtr.registry.RegistryClient",
             PREFIX+"RailTicketAdmissionObservationMixin","com.huntersandgates.transport.service.MtrTicketGuard",
-            PREFIX+"RailExitObservationMixin","com.huntersandgates.transport.service.TransportPassengerNetwork");
+            PREFIX+"RailExitObservationMixin","com.huntersandgates.transport.service.TransportPassengerNetwork",
+            PREFIX+"RailAdmissionBoundaryObservationMixin","com.huntersandgates.transport.service.MtrTicketGuard",
+            PREFIX+"RailSimulatorRideObservationMixin","org.mtr.core.simulation.Simulator");
     private boolean enabled;
+    private boolean boundary;
     @Override public void onLoad(String packageName){
         boolean ferry=Boolean.getBoolean("huntersgates.modernFerrySmoke");
         boolean selected=ferry?Boolean.getBoolean("huntersgates.ferryProtocolObservation"):
@@ -29,11 +32,13 @@ public final class RailProtocolObservationPlugin implements IMixinConfigPlugin {
         if(nativeMod.isEmpty())return;
         if(!"4.1.0-beta.2".equals(nativeMod.get().getVersion().toString()))
             throw new IllegalStateException("Rail protocol observation requires pinned MTR 4.1.0-beta.2");
+        boundary=!ferry&&Boolean.getBoolean("huntersgates.railAdmissionBoundaryObservation");
         enabled=true;
     }
     @Override public boolean shouldApplyMixin(String target,String mixin){
         if(!enabled)return false;
         if(!target.equals(TARGETS.get(mixin)))throw new IllegalStateException("Unexpected rail protocol observation target");
+        if(mixin.equals(PREFIX+"RailAdmissionBoundaryObservationMixin")||mixin.equals(PREFIX+"RailSimulatorRideObservationMixin"))return boundary;
         return true;
     }
     @Override public String getRefMapperConfig(){return null;}

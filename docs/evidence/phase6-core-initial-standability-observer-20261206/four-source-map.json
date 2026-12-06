@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "Core_initial_standability_four_source_map_pending_review",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176",
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/PowerCombat.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df",
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "20d185b9eb119f73d64054209d195798aa3f29c9",
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/StandableObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+    }
+  ]
+}

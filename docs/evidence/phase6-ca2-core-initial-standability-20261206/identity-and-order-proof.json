@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "status": "PASS_BOUNDED_ORIGINAL_SOURCE_BINDING",
+  "checks": 61,
+  "check_names": [
+    "fixture_complete_readback",
+    "fixture_full_identity",
+    "fixture_exact_git",
+    "targets_complete_readback",
+    "targets_full_identity",
+    "targets_exact_git",
+    "combat_complete_readback",
+    "combat_full_identity",
+    "combat_exact_git",
+    "xml_complete_readback",
+    "xml_full_identity",
+    "xml_exact_git",
+    "result_complete_readback",
+    "result_full_identity",
+    "result_exact_git",
+    "inventory_complete_readback",
+    "inventory_full_identity",
+    "custody_complete_readback",
+    "custody_full_identity",
+    "xml_1011",
+    "xml_one_failing_case",
+    "xml_one_failure",
+    "xml_literal_case",
+    "literal_failure_count",
+    "literal_no_error",
+    "raw_xml_case_count",
+    "result_exact_checkout",
+    "result_native_1011_one_failed",
+    "result_units951",
+    "later_profile_not_run",
+    "sidecars_reported_missing",
+    "no_sidecar_archive_entry",
+    "inventory_safe_allcrc",
+    "fixture_actual_source_tuple",
+    "fixture_unchanged_from71df",
+    "targets_actual_source_tuple",
+    "targets_unchanged_from71df",
+    "combat_actual_source_tuple",
+    "combat_unchanged_from71df",
+    "ordered_var start = f.actor.position();",
+    "ordered_var destination = start.add(",
+    "ordered_f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);",
+    "ordered_PowerTargets.standable(f.actor, destination)",
+    "ordered_var saved = new CompoundTag();",
+    "ordered_var witnesses = List.of(f.witness(), f.witness());",
+    "ordered_f.visibility(Visibility.HIDDEN);",
+    "ordered_h.runAfterDelay(1, () -> {",
+    "ordered_if (!safeReturn) observeTournamentReturnFailure",
+    "standable_lazy_original_chain",
+    "sturdy_original_final",
+    "area_collision_lazy",
+    "all_body_chunks_no_load",
+    "build_border_gate",
+    "out_of_view_collision_barrier",
+    "fixture_excerpt_81",
+    "fixture_excerpt_137",
+    "fixture_excerpt_230",
+    "targets_excerpt_63",
+    "combat_excerpt_398",
+    "combat_excerpt_578",
+    "xml_failure_literal_bound"
+  ],
+  "xml_parser": {
+    "method": "Python standard-library xml.etree.ElementTree; local original fully hash-verified before parse",
+    "execution_result": {
+      "chunk_id": "0048f2",
+      "wall_time_seconds": 0.000057716,
+      "exit_code": 0,
+      "original_token_count": 142,
+      "output": "{\"root_tag\": \"testsuite\", \"root_attributes\": {}, \"suite_attributes\": [{}, {\"time\": \"363.582\", \"timestamp\": \"2026-12-06T05:36:40.439526085Z\"}], \"case_count\": 1011, \"distinct_case_pairs\": 1002, \"issues\": [{\"attributes\": {\"classname\": \"huntersgates:formation_arena\", \"name\": \"nativetournamentreturnmovesonlyaftersectiontraversal\", \"time\": \"0.002\"}, \"issues\": [{\"tag\": \"failure\", \"attributes\": {\"message\": \"(-4595505, -60, -9049934) The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds\"}, \"text\": null}]}]}\n"
+    },
+    "original": {
+      "size_bytes": 120580,
+      "sha256": "1c961a1232029d96ea50ebbf4fefda09fad4bec89a4f2d19a9c78d6944c62bec",
+      "git_blob": "0a4054b79a1b67e2e0b9b18d1f7aa7002813ec72"
+    }
+  },
+  "input_identities": {
+    "fixture": {
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    },
+    "targets": {
+      "size_bytes": 10106,
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+    },
+    "combat": {
+      "size_bytes": 41668,
+      "sha256": "c1f8a04dae3fc983307dc47ece8d9df0f575f44a3852a4f389ac5b7e8f06f0fd",
+      "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df"
+    },
+    "xml": {
+      "size_bytes": 120580,
+      "sha256": "1c961a1232029d96ea50ebbf4fefda09fad4bec89a4f2d19a9c78d6944c62bec",
+      "git_blob": "0a4054b79a1b67e2e0b9b18d1f7aa7002813ec72"
+    },
+    "result": {
+      "size_bytes": 18405,
+      "sha256": "42c2911e4d229a2bf8db270b0f7c96bd6defb68b4de32e8b0eba21a412031f0b",
+      "git_blob": "1926f79a78d754c080f7fc524d051436800e3a7b"
+    },
+    "inventory": {
+      "size_bytes": 137384,
+      "sha256": "950ee68dd931e9d6268f2eac28b24486c41e28874d4cdee675d65bbe13dbae61",
+      "git_blob": "723179acd736448723750b0daaeef0051c5c3b73"
+    },
+    "custody": {
+      "size_bytes": 1808,
+      "sha256": "61e9d95aac55d57966b4058c8d7110ef0e3c0066efe0ec7dd43b4e5822f9bdb9",
+      "git_blob": "a9b07c95a6e94766091605cbead4679d0a26595d"
+    }
+  },
+  "source_plan": {
+    "size_bytes": 3323360,
+    "sha256": "3be5a01b47226e195462056a7e1c230b1a05310e4320ff49ba43b5554a3375ee",
+    "git_blob": "6f1967863b70e0bd42981d6fa5a2ed0fc57304cf"
+  },
+  "no_original_endpoint": true,
+  "no_native_execution": true,
+  "no_source_mutation": true
+}

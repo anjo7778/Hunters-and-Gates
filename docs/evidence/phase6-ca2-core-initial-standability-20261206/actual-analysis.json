@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "CA2_Core_original_initial_standability_failure_analysis",
+  "status": "ACTUAL_FAILURE_BOUND_NO_BEHAVIOR_CORRECTION_SELECTED",
+  "source": {
+    "head": "e210d901071405b682af9888d9efe6c5acc4f430",
+    "tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+    "actual_checkout": "4249c1af89252c315faf63b328c1b3ab01365184",
+    "run_id": 47613277149,
+    "job_id": 145967598868,
+    "artifact_id": 15972334030,
+    "source_binding": {
+      "size_bytes": 3567,
+      "sha256": "ee22eb8248c3c463ca9c9ed979b4c828495b8f4a96ab4403dafac43d7ac83e46",
+      "git_blob": "43a4d7c7b9e0c3bf524fe3b318c5362b8ada4e7d"
+    }
+  },
+  "custody": {
+    "archive_receipt": {
+      "size_bytes": 1636,
+      "sha256": "fa5043d4578dac5dfc45d34044d3d12db8ec6e6f4c19ee32530fbeabfd2ae4a9",
+      "git_blob": "7f59f48217187a0dc52ac20db127cdc5a337a4de"
+    },
+    "complete_inventory": {
+      "size_bytes": 137384,
+      "sha256": "950ee68dd931e9d6268f2eac28b24486c41e28874d4cdee675d65bbe13dbae61",
+      "git_blob": "723179acd736448723750b0daaeef0051c5c3b73"
+    },
+    "original_members": {
+      "size_bytes": 1808,
+      "sha256": "61e9d95aac55d57966b4058c8d7110ef0e3c0066efe0ec7dd43b4e5822f9bdb9",
+      "git_blob": "a9b07c95a6e94766091605cbead4679d0a26595d"
+    },
+    "native_xml": {
+      "size_bytes": 120580,
+      "sha256": "1c961a1232029d96ea50ebbf4fefda09fad4bec89a4f2d19a9c78d6944c62bec",
+      "git_blob": "0a4054b79a1b67e2e0b9b18d1f7aa7002813ec72"
+    },
+    "result": {
+      "size_bytes": 18405,
+      "sha256": "42c2911e4d229a2bf8db270b0f7c96bd6defb68b4de32e8b0eba21a412031f0b",
+      "git_blob": "1926f79a78d754c080f7fc524d051436800e3a7b"
+    },
+    "parent_run_still_active_at_analysis": true,
+    "owned_original_job_log_unconsumed": true
+  },
+  "evidence": {
+    "literals": {
+      "size_bytes": 24374,
+      "sha256": "e07ad278cf34dc858950747b2f3ddd75d1419fc25c470fc230063d3d81ce64d6",
+      "git_blob": "222a97754b8ef62c403c29e2069637ea99d290e8"
+    },
+    "proof": {
+      "size_bytes": 4918,
+      "sha256": "ea60d9ac6924fc4316a8efb9984a638510a75231bc6866980cafc30cb08efc65",
+      "git_blob": "7d4610c2a9b8bae5c686c3cf3a4c57c14bc958ac"
+    },
+    "original_xml_cases": 1011,
+    "distinct_class_name_pairs": 1002,
+    "failed_cases": 1,
+    "unit_tests": {
+      "tests": 951,
+      "failed": 0
+    },
+    "without_optional_society": "not_run",
+    "failing_case": "huntersgates:formation_arena / nativetournamentreturnmovesonlyaftersectiontraversal",
+    "failure_message": "(-4595505, -60, -9049934) The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds",
+    "coordinate_limit": "The coordinates are retained exactly as part of the assertion message. They are not identified here as the actor start, destination, floor or body position."
+  },
+  "findings": [
+    {
+      "claim": "The failing assertion is the initial normal-return PowerTargets.standable result, at fixture lines90–91.",
+      "support": "The exact message is unique in the bound complete fixture. The XML reports that assertion, rather than an exception from a constituent predicate."
+    },
+    {
+      "claim": "Failure occurs before saved return state, witnesses, section hiding and the one-tick deferred return are established by this method.",
+      "support": "Complete original method order: initial destination/floor setup; standable assertion; saved tag; witnesses; HIDDEN; TICKING; delayed safeReturn."
+    },
+    {
+      "claim": "The existing tournament-return sidecar observes only a later safeReturn failure and does not cover the failed initial precondition.",
+      "support": "Its only call in this method is inside the delayed callback after a normally completed false safeReturn. The result records both sidecars missing and the complete archive contains no tournament-return sidecar member. This earlier path never reaches that call."
+    },
+    {
+      "claim": "The false standable result does not identify the failed safety condition.",
+      "support": "Original lazy chain checks server-level/finite destination; translated actual actor body; loaded/unobstructed body; floor chunk; liquid; sturdy upward support. PowerCombat first tests build-height/world-border and every covered chunk via getChunkNow, then native noCollision. Later short-circuited conditions can be unobserved."
+    },
+    {
+      "claim": "One stone floor assignment does not establish all body safety conditions.",
+      "support": "The original setBlock return is discarded; its requested state and single position are known from source. No actual return, translated bounds, chunk availability, collision, liquid or final support result is retained."
+    },
+    {
+      "claim": "The archive establishes a new Core native test failure, while the full job-log attribution of other failing verifier steps remains pending.",
+      "support": "XML/result native counts agree. The original job-log gate still requires both run and job completed; no new log request has been made."
+    }
+  ],
+  "repair_decision": {
+    "selected": false,
+    "reason": "No actual constituent safety operand or body/terrain witness supports a specific loading, collision, floor, pose, timing or cleanup correction. Preserve the production standability guard and fixture semantics.",
+    "smallest_missing_discriminator": "Capture one original initial standable invocation's evaluated predicate returns and exact already-computed body/feet/destination, with first false boundary and explicit unevaluated/abrupt states; preserve the initial assertion and lazy order."
+  },
+  "limits": [
+    "No claim that the printed test coordinate is the destination.",
+    "No conclusion that the adjacent chunk was unavailable, that any entity obstructed it, that liquid was present, or that support placement failed.",
+    "No observed deferred-return defect: this episode fails before that section of the test.",
+    "No inference from missing later sidecar to observer malfunction.",
+    "No rerun, native execution, additional original endpoint, source mutation, actor move, deadline change or gameplay repair occurred."
+  ]
+}

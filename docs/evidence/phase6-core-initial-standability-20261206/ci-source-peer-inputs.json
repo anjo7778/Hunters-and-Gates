@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "kind": "Core_initial_standability_independent_peer_saved_inputs",
+  "hash_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "inputs": [
+    {
+      "role": "helper",
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402",
+      "full_readback": true
+    },
+    {
+      "role": "targets",
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26",
+      "full_readback": true
+    },
+    {
+      "role": "combat",
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed",
+      "full_readback": true
+    },
+    {
+      "role": "fixture",
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8",
+      "full_readback": true
+    },
+    {
+      "role": "initial_helper",
+      "size_bytes": 14172,
+      "sha256": "c0460aea5244c33153ed48f271e52add4b1a860d6711faeb511a180ac74af095",
+      "git_blob": "1d8a9c26481844765f358ccaaebd9cfeba9aed48",
+      "full_readback": true
+    },
+    {
+      "role": "helper_correction",
+      "size_bytes": 1390,
+      "sha256": "14c6be1db31f9e46ded1fd7c9977807b00dbca30a6ec5f5be94a79677254503c",
+      "git_blob": "1be87827a5724abc3dd3e41888aef1da96a7606a",
+      "full_readback": true
+    },
+    {
+      "role": "derivation",
+      "size_bytes": 30382,
+      "sha256": "795997284e9f7616155c3cf08b1d14d9e1d46660494eff31e671a452bdc34ea4",
+      "git_blob": "b2418cb50963856c8a7c47a46bfa8448e7877f17",
+      "full_readback": true
+    },
+    {
+      "role": "source_map",
+      "size_bytes": 1583,
+      "sha256": "9bf4b423be7d04070a41c79c749af8e4142ea0289ff3593951fc9c0d1e561dfa",
+      "git_blob": "e6211a924019e91b8fc530e13a2ebabaa7ca9146",
+      "full_readback": true
+    },
+    {
+      "role": "author_checker",
+      "size_bytes": 12747,
+      "sha256": "a37782077b972907ee563d3748564ef0bdf1da4263e041f0057e7169d2f68b15",
+      "git_blob": "84a7e12236ee4d730fea403f21ff877766d01d35",
+      "full_readback": true
+    },
+    {
+      "role": "author_proof",
+      "size_bytes": 7949,
+      "sha256": "9874650c1578db0c1f60a1e31f486b721f02968dab0a7244ed04b65b2912238a",
+      "git_blob": "aa69164d76a15280ed5cf4c6754c7dda48e1fde4",
+      "full_readback": true
+    },
+    {
+      "role": "output_script",
+      "size_bytes": 7510,
+      "sha256": "4bf03ef35cc22aaf3eed501f04d77bd2140642e3fb5b1fa248e60ff80518d73a",
+      "git_blob": "65efd3b0935211ed7ab428286159f4d3dbb4abad",
+      "full_readback": true
+    },
+    {
+      "role": "output_proof",
+      "size_bytes": 33569,
+      "sha256": "0fa6bf6194b2a9986b406171fb4a2f49dded763652214835dcc49ae648abb853",
+      "git_blob": "a5ca5fd0b07745a916eecddbab214fc12a5b1f3b",
+      "full_readback": true
+    },
+    {
+      "role": "output_precision",
+      "size_bytes": 1197,
+      "sha256": "37e271d857360fb64c0a609e0764ac78778cd5319987b5e5f840b98f16a724c0",
+      "git_blob": "7105e0bf0e3dfffc3c94e6a2d959afd74eee89b4",
+      "full_readback": true
+    },
+    {
+      "role": "rationale",
+      "size_bytes": 11594,
+      "sha256": "045fb4d7ed7b93de336246d96420c46a436f21bedd11d02ead57725bb73a80b7",
+      "git_blob": "60fe84416c24c9e83ebbefbeb85393256ab0c82d",
+      "full_readback": true
+    },
+    {
+      "role": "base_targets",
+      "size_bytes": 10106,
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176",
+      "full_readback": true
+    },
+    {
+      "role": "base_combat",
+      "size_bytes": 41668,
+      "sha256": "c1f8a04dae3fc983307dc47ece8d9df0f575f44a3852a4f389ac5b7e8f06f0fd",
+      "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df",
+      "full_readback": true
+    },
+    {
+      "role": "base_fixture",
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9",
+      "full_readback": true
+    }
+  ],
+  "invoke": "Instantiate H from the exact pinned hash-helper raw; call verifyCoreInitialStandabilityPeer(records,H), where each role is {content,identity,full_readback:true}. Only pure saved-source and projection checker bodies execute. No Java/runtime/native/original/ref action."
+}

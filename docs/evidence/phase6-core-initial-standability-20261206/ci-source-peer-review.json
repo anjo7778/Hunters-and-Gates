@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "status": "CLEAR_CORE_INITIAL_STANDABILITY_SOURCE_ONLY",
+  "reviewer": "/root/phase6_ci_audit",
+  "ready": false,
+  "selected": false,
+  "source": {
+    "helper": {
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+    },
+    "targets": {
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+    },
+    "combat": {
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+    },
+    "fixture": {
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+    }
+  },
+  "source_map": {
+    "size_bytes": 1583,
+    "sha256": "9bf4b423be7d04070a41c79c749af8e4142ea0289ff3593951fc9c0d1e561dfa",
+    "git_blob": "e6211a924019e91b8fc530e13a2ebabaa7ca9146"
+  },
+  "base": {
+    "targets": {
+      "size_bytes": 10106,
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+    },
+    "combat": {
+      "size_bytes": 41668,
+      "sha256": "c1f8a04dae3fc983307dc47ece8d9df0f575f44a3852a4f389ac5b7e8f06f0fd",
+      "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df"
+    },
+    "fixture": {
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    }
+  },
+  "derivation": {
+    "size_bytes": 30382,
+    "sha256": "795997284e9f7616155c3cf08b1d14d9e1d46660494eff31e671a452bdc34ea4",
+    "git_blob": "b2418cb50963856c8a7c47a46bfa8448e7877f17"
+  },
+  "closed_parent_correction": {
+    "size_bytes": 1390,
+    "sha256": "14c6be1db31f9e46ded1fd7c9977807b00dbca30a6ec5f5be94a79677254503c",
+    "git_blob": "1be87827a5724abc3dd3e41888aef1da96a7606a"
+  },
+  "review_scope": "Complete four-source read, original lazy operation/exception preservation, same-thread exact-reference ownership and cleanup, fixed scalar output and complete source-derived serialization projection.",
+  "findings": [
+    "All nine sequential spans replay forward and inverse over the complete bodies. The helper-only two-span correction also restores the old helper exactly; all three modified existing files remain bound to their exact canonical bases.",
+    "The original standable, loaded-body, area-availability, collision-view and complete fixture method token sequences reconstruct after removal of observation-only frames and identity taps. Original argument order, lazy &&/||, repeated getters, exception path and all three feet.below calls remain exact; the liquid operation remains level.containsAnyLiquid.",
+    "The fixture's original support write result is copied once and never replaces the original final sturdy predicate. The initial assertion still consumes the exact original Boolean with its original message; actors, positions, timeout, delayed work and cleanup remain unchanged.",
+    "Scope capture requires the exact actor/destination and current thread. The body arm is one-use and matches original actor, level and AABB references; terrain evidence is bound to that explicit token. Unrelated calls are capture-inactive without a caller scope.",
+    "Begin drops closed or foreign parents. Release closes capture, clears every retained native reference and parent/thread before TLS restoration, and never restores a closed or foreign parent. Publication is claimed before allocation; normal return and abrupt-finally paths cannot retry an attempted publication.",
+    "The corrected projection includes default Gson HTML-safe escaping of the fixed equals sign. Exact pure replay gives the complete 3394-byte envelope and 3063-byte partial model, maximum retained line 103 UTF-16 units; artificial over-width models explicitly refuse at 181/180 bytes under unchanged 8192-byte/512-unit caps.",
+    "The output contains fixed scalars, strings, arrays and maps only. Capture=false means no successful capture, scope_ended is cleanup rather than normal native return, and unavailable-neighbor decisions identify the view fallback rather than a real blocker."
+  ],
+  "correction": {
+    "kind": "projection_only_Gson_HTML_escaping_precision",
+    "receipt": {
+      "size_bytes": 1197,
+      "sha256": "37e271d857360fb64c0a609e0764ac78778cd5319987b5e5f840b98f16a724c0",
+      "git_blob": "7105e0bf0e3dfffc3c94e6a2d959afd74eee89b4"
+    },
+    "corrected_script": {
+      "size_bytes": 7510,
+      "sha256": "4bf03ef35cc22aaf3eed501f04d77bd2140642e3fb5b1fa248e60ff80518d73a",
+      "git_blob": "65efd3b0935211ed7ab428286159f4d3dbb4abad"
+    },
+    "corrected_proof": {
+      "size_bytes": 33569,
+      "sha256": "0fa6bf6194b2a9986b406171fb4a2f49dded763652214835dcc49ae648abb853",
+      "git_blob": "a5ca5fd0b07745a916eecddbab214fc12a5b1f3b"
+    },
+    "java_changed": false
+  },
+  "validation": {
+    "independent_checks": 118,
+    "author_source_checks_replayed_exactly": 143,
+    "source_output_checks_replayed_exactly": 36,
+    "checker": {
+      "size_bytes": 10998,
+      "sha256": "9fa7d018e109cbc01998576d30f94a032ea3f752a43b948a8d2b1480d6e4f20d",
+      "git_blob": "7d4c6a174f9bde9cb0515ba0d24f1e8509227163"
+    },
+    "proof": {
+      "size_bytes": 9383,
+      "sha256": "0e51a13d52bbfb5ef451f5d431cce64b7236b53c5de213ffee7be77f5ff47adc",
+      "git_blob": "e5874124b312dea8dd5afe8a6ebbd816375c980c"
+    },
+    "inputs": {
+      "size_bytes": 4704,
+      "sha256": "05f03ea35f9b23e1271de1a3c450a00f939d2d85a6b5c2eddfa374c9887b9304",
+      "git_blob": "6b5d248768ebff6d364af53b0cb90e573570edb7"
+    }
+  },
+  "limits": [
+    "No Boolean/property gate exists: the patched diagnostic fixture explicitly opens one scope per original invocation.",
+    "A missing/refused/error capture is not predicate false; original source snapshots are sequential, not atomic terrain state.",
+    "No Java compilation, JVM/native workload, original endpoint, archive, tree/ref or launch occurred. The separate disabled full-Core wrapper still requires its own independent gate and root selection.",
+    "The current failed episode's first rejected native predicate remains unknown. This source-only clearance does not select a gameplay correction or qualify any lane."
+  ]
+}

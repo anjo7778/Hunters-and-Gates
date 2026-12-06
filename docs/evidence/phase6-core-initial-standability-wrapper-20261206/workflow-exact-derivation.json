@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "initial_standability_disabled_workflow_exact_derivation",
+  "baseline": {
+    "size_bytes": 12714,
+    "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+    "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+  },
+  "candidate": {
+    "size_bytes": 13280,
+    "sha256": "611d3013049e2e2772122fc317a774234953652ceadec45d6ee9b7b8db95410e",
+    "git_blob": "0d3cc06cb6ff149c056af8858648d8bbe1816d5d"
+  },
+  "sidecar_collector": {
+    "size_bytes": 3178,
+    "sha256": "a0475a5daba33072748615dd20435360e3b2a810bcf64a465131bc878f911256",
+    "git_blob": "ee64ec3c6a74ef88b4b3a2471a8aa8b21e401603"
+  },
+  "position_semantics": "Sequential UTF-16 offsets after preceding edits; complete ASCII source.",
+  "spans": [
+    {
+      "index": 0,
+      "label": "diagnostic name and preparation scope",
+      "start_utf16": 0,
+      "before": "name: Hunter powers addon\n",
+      "after": "# Source-only preparation. This isolated full-Core diagnostic is disabled until separately selected.\nname: Phase 6 initial standability observation\n"
+    },
+    {
+      "index": 1,
+      "label": "single exact diagnostic push trigger",
+      "start_utf16": 149,
+      "before": "on:\n  push:\n    branches: [main, 'feature/**', 'release/huntersgates-v*']\n  pull_request:\n    paths:\n      - 'addon/**'\n      - 'powers/**'\n      - 'tools/family_content.py'\n      - 'tools/family_research.py'\n      - 'tools/fetch_addon_dependencies.py'\n      - 'tools/audit_phase6_native_resources.py'\n      - 'tools/verify_god_acquisition.py'\n      - 'tools/verify_npc_aegis_acquisition.py'\n      - 'tools/verify_city_smoke.py'\n      - 'tools/verify_city_terrain_audit.py'\n      - 'tools/summarize_city_generation_failures.py'\n      - 'tools/city_terrain_evidence.py'\n      - 'tools/city_physical_evidence.py'\n      - '.github/workflows/city-client.yml'\n      - '.github/workflows/modern-world.yml'\n      - 'tools/verify_modern_smoke.py'\n      - 'tools/verify_modern_journeys.py'\n      - 'tools/verify_modern_ferry.py'\n      - 'tools/compare_modern_generation_order.py'\n      - 'tools/collect_addon_results.py'\n      - 'tools/publish_power_release.py'\n      - 'tools/wukong_provider.py'\n      - 'tools/prepare_wukong_provider.py'\n      - 'tools/prepare_wukong_staff*.mjs'\n      - 'tools/migrate_wukong_staff_runtime.mjs'\n      - 'tools/verify_wukong_staff_client.py'\n      - 'wukong-port-compile/**'\n      - '.github/workflows/wukong-staff-port.yml'\n      - 'tools/packlib.py'\n      - 'tools/patch_automobility.py'\n      - 'tests/**'\n      - 'manifest.json'\n      - 'pack.lock.json'\n      - 'overrides/**'\n      - '.github/workflows/powers.yml'\n      - '.github/workflows/client.yml'\n      - 'tools/verify_client_smoke.py'\n      - 'tools/verify_interface_journeys.py'\n      - 'tools/verify_tournament_enrollment.py'\n      - 'tools/verify_asset_library.py'\n      - 'tools/convert_spirit_mesh.py'\n      - 'asset-library/**'\n      - 'visuals/generate_city_packs.py'\n      - 'visuals/generate_dungeon_pack.py'\n      - 'visuals/generate_slr_compat_pack.py'\n      - 'visuals/generate_forgeworks_pack.py'\n      - 'visuals/generate_combat_compat_packs.py'\n      - 'visuals/generate_hunter_society_pack.py'\n      - 'tools/inspect_sls_icons.py'\n  workflow_dispatch:\n",
+      "after": "on:\n  push:\n    branches: [diagnostic/phase6-tournament-initial-standability-20261206]\n"
+    },
+    {
+      "index": 2,
+      "label": "isolated noncancelling concurrency",
+      "start_utf16": 281,
+      "before": "  group: hunter-powers-${{ github.ref }}\n  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/heads/release/') }}",
+      "after": "  group: phase6-initial-standability-${{ github.ref }}\n  cancel-in-progress: false"
+    },
+    {
+      "index": 3,
+      "label": "retain only original Core job",
+      "start_utf16": 371,
+      "before": "  native-staff:\n    uses: ./.github/workflows/wukong-staff-port.yml\n\n  client-smoke:\n    uses: ./.github/workflows/client.yml\n\n  city-smoke:\n    uses: ./.github/workflows/city-client.yml\n\n  modern-smoke:\n    uses: ./.github/workflows/modern-world.yml\n\n",
+      "after": ""
+    },
+    {
+      "index": 4,
+      "label": "disabled readiness",
+      "start_utf16": 371,
+      "before": "  build-and-test:\n    runs-on: ubuntu-latest\n",
+      "after": "  build-and-test:\n    if: false\n    runs-on: ubuntu-latest\n"
+    },
+    {
+      "index": 5,
+      "label": "explicit exact source checkout",
+      "start_utf16": 732,
+      "before": "        with:\n          persist-credentials: false\n          fetch-depth: 0\n",
+      "after": "        with:\n          ref: ${{ github.sha }}\n          persist-credentials: false\n          fetch-depth: 0\n"
+    },
+    {
+      "index": 6,
+      "label": "bounded two-sidecar collection after original collector",
+      "start_utf16": 8413,
+      "before": "      - name: Collect scrubbed test evidence\n        if: always()\n        run: python tools/collect_addon_results.py\n",
+      "after": "      - name: Collect scrubbed test evidence\n        if: always()\n        run: python tools/collect_addon_results.py\n      - name: Retain exact bounded initial standability observations\n        if: always()\n        shell: python {0}\n        run: |\n          \"\"\"Retain exactly two bounded initial-standability sidecars; no acceptance decision.\"\"\"\n          import hashlib\n          import json\n          import os\n          from pathlib import Path\n          import re\n          \n          commit = os.environ.get(\"GITHUB_SHA\", \"\")\n          if not re.fullmatch(r\"[0-9a-f]{40}\", commit):\n              raise ValueError(\"Exact source commit is required\")\n          source_root = Path(\"addon/build/modern-native-evidence\")\n          output = Path(\"test-results/powers/modern-native-evidence\")\n          output.mkdir(parents=True, exist_ok=True)\n          records = {}\n          for profile in (\"full\", \"without-society\"):\n              name = f\"{profile}-tournament-initial-standability-observation.json\"\n              source = source_root / name\n              target = output / name\n              record = {\"status\": \"missing\", \"source\": source.as_posix()}\n              records[profile] = record\n              try:\n                  if any(p.is_symlink() for p in (Path(\"addon\"), Path(\"addon/build\"), source_root, source)):\n                      record.update(status=\"unavailable\", reason=\"linked_source\")\n                      continue\n                  if not source.is_file():\n                      continue\n                  with source.open(\"rb\") as stream:\n                      data = stream.read(8193)\n                  if len(data) > 8192:\n                      record.update(status=\"omitted\", reason=\"exceeds_8192_byte_bound\",\n                                    read_prefix_bytes=len(data), complete_original_retained=False)\n                      continue\n                  text = data.decode(\"utf-8\", errors=\"strict\")\n                  if any(len(line.encode(\"utf-16-le\")) // 2 > 512 for line in re.split(r\"\\r\\n|\\r|\\n\", text)):\n                      record.update(status=\"omitted\", reason=\"exceeds_512_UTF16_units_per_line\",\n                                    original_bytes=len(data), complete_original_retained=False)\n                      continue\n                  if target.is_symlink():\n                      record.update(status=\"unavailable\", reason=\"linked_target\")\n                      continue\n                  target.write_bytes(data)\n                  if target.read_bytes() != data:\n                      raise OSError(\"Exact sidecar copy readback mismatch\")\n                  record.update(status=\"copied_original\", target=target.as_posix(),\n                                original_bytes=len(data), copied_bytes=len(data),\n                                sha256=hashlib.sha256(data).hexdigest(),\n                                complete_original_retained=True, byte_identical=True)\n              except (OSError, UnicodeError) as error:\n                  record.update(status=\"unavailable\", error_class=type(error).__name__[:80],\n                                complete_original_retained=False)\n          manifest = {\n              \"schema\": 1,\n              \"kind\": \"initial_standability_sidecar_collection\",\n              \"source_commit\": commit,\n              \"status\": \"diagnostic_only_not_acceptance\",\n              \"acceptance\": False,\n              \"member_limit_bytes\": 8192,\n              \"max_line_utf16_units\": 512,\n              \"exact_requested_profiles\": [\"full\", \"without-society\"],\n              \"missing_profile_does_not_imply_test_execution\": True,\n              \"existing_result_and_later_observations_unchanged\": True,\n              \"files\": records,\n          }\n          payload = (json.dumps(manifest, indent=2) + \"\\n\").encode(\"utf-8\")\n          if len(payload) > 4096 or any(len(line) > 512 for line in payload.decode(\"utf-8\").splitlines()):\n              raise ValueError(\"Fixed collection manifest exceeded its bound\")\n          (output / \"initial-standability-collection.json\").write_bytes(payload)\n          print(payload.decode(\"utf-8\"), end=\"\")\n"
+    },
+    {
+      "index": 7,
+      "label": "exclude release publisher from diagnostic",
+      "start_utf16": 13279,
+      "before": "\n  publish-prerelease:\n    needs: [build-and-test, client-smoke, city-smoke, modern-smoke, native-staff]\n    if: github.event_name == 'push' && github.repository == 'anjo7778/Hunters-and-Gates' && startsWith(github.ref, 'refs/heads/release/huntersgates-v')\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: write\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          ref: ${{ github.sha }}\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - name: Download this successful build's exact addon artifact\n        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6\n        with:\n          artifact-ids: ${{ needs.build-and-test.outputs.artifact-id }}\n          path: addon/build/release/\n      - name: Verify and publish a new first-party prerelease\n        env:\n          GH_TOKEN: ${{ github.token }}\n          EXPECTED_SHA256: ${{ needs.build-and-test.outputs.sha256 }}\n          EXPECTED_SIZE: ${{ needs.build-and-test.outputs.size }}\n        run: >-\n          python tools/publish_power_release.py publish\n          --expected-sha256 \"$EXPECTED_SHA256\"\n          --expected-size \"$EXPECTED_SIZE\"\n",
+      "after": "\n"
+    }
+  ],
+  "forward_complete_exact": true,
+  "reverse_complete_exact": true,
+  "selected": false,
+  "ready": false
+}

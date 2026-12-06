@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "CA2_Core_initial_standability_analysis_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/actual-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6154,
+      "sha256": "4c02e2d1941054b608bb4b662249a5ed757884b2f2dbf7c22332a2ec2cb85667",
+      "git_blob": "a26a9ad1d7a65336d0d465ad8d3e70cd017eb965"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/exact-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 24374,
+      "sha256": "e07ad278cf34dc858950747b2f3ddd75d1419fc25c470fc230063d3d81ce64d6",
+      "git_blob": "222a97754b8ef62c403c29e2069637ea99d290e8"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/identity-and-order-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4918,
+      "sha256": "ea60d9ac6924fc4316a8efb9984a638510a75231bc6866980cafc30cb08efc65",
+      "git_blob": "7d4610c2a9b8bae5c686c3cf3a4c57c14bc958ac"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/minimum-observation-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4804,
+      "sha256": "efe395b3a1fb371d34f4a7c9e5641c40cd64096b49da9fd0f97097c7feec2bf8",
+      "git_blob": "c605278745baf6462d4e98dfc841cd2db5218547"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "CLEAR_DISABLED_CORE_WRAPPER_SOURCE_ONLY",
+  "checks": 50,
+  "check_names": [
+    "base_full_readback",
+    "base_whole_identity",
+    "workflow_full_readback",
+    "workflow_whole_identity",
+    "collector_full_readback",
+    "collector_whole_identity",
+    "derivation_full_readback",
+    "derivation_whole_identity",
+    "forward_0",
+    "forward_1",
+    "forward_2",
+    "forward_3",
+    "forward_4",
+    "forward_5",
+    "forward_6",
+    "forward_7",
+    "complete_candidate",
+    "reverse_0",
+    "reverse_1",
+    "reverse_2",
+    "reverse_3",
+    "reverse_4",
+    "reverse_5",
+    "reverse_6",
+    "reverse_7",
+    "complete_baseline",
+    "collector_unique",
+    "complete_embedded_collector",
+    "original_job_exact_except_final_LF",
+    "24_original_steps",
+    "25_candidate_steps",
+    "single_job_only",
+    "disabled",
+    "exact_branch",
+    "no_workflow_dispatch_or_release",
+    "unchanged30minute_native_bound",
+    "collector_always_after_old",
+    "no_new_property",
+    "fixed_two_members",
+    "bounded_read",
+    "strict_utf8",
+    "exact_line_semantics",
+    "utf16_units",
+    "raw_copy_and_full_readback",
+    "no_payload_rewrite",
+    "symlink_source_and_leaf_target_refused",
+    "explicit_missing_unavailable_omitted",
+    "manifest_diagnostic_only",
+    "bounded_manifest",
+    "collector_not_invoked"
+  ],
+  "inputs": {
+    "baseline": {
+      "size_bytes": 12714,
+      "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+      "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+    },
+    "workflow": {
+      "size_bytes": 13280,
+      "sha256": "611d3013049e2e2772122fc317a774234953652ceadec45d6ee9b7b8db95410e",
+      "git_blob": "0d3cc06cb6ff149c056af8858648d8bbe1816d5d"
+    },
+    "collector": {
+      "size_bytes": 3178,
+      "sha256": "a0475a5daba33072748615dd20435360e3b2a810bcf64a465131bc878f911256",
+      "git_blob": "ee64ec3c6a74ef88b4b3a2471a8aa8b21e401603"
+    },
+    "derivation": {
+      "size_bytes": 11006,
+      "sha256": "45f93d08fa44485d4081efa5b6fd6f241810b1b96cfb42d0e2147836c72c7686",
+      "git_blob": "4c31213d1cd0babb24429d4a73317c06da23b1cb"
+    }
+  },
+  "complete_original_job_bytes": 8873,
+  "complete_recovered_job_bytes": 8873,
+  "complete_collector_bytes": 3178,
+  "limits": "Source-only whole-workload/collector review; no workflow, Python collector, native command, original endpoint, branch or ref operation invoked."
+}

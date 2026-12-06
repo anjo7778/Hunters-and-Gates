@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "kind": "root_IS1_passive_initial_standability_source_selection",
+  "status": "SOURCE_SELECTED_ACTUAL_COMPOSITION_AND_PEER_REQUIRED",
+  "base_commit": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "base_tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+  "base_ordered_parents": [
+    "71dfc30da754e0d01956d42e02e4417acc7a2ac3"
+  ],
+  "canonical_qualification": {
+    "terminal_counts": {
+      "pass": 18,
+      "fail": 3,
+      "pending": 0
+    },
+    "metadata": {
+      "size_bytes": 173726,
+      "sha256": "2ba78173be219c72ee18564f1cd7e1bee9a426536bd46df9528e5c20d80941bd",
+      "git_blob": "07ee0eaf5b698aa15547f8518b6bac831365ef5f"
+    },
+    "native_acceptance": false
+  },
+  "original_failure": {
+    "analysis": {
+      "size_bytes": 6154,
+      "sha256": "4c02e2d1941054b608bb4b662249a5ed757884b2f2dbf7c22332a2ec2cb85667",
+      "git_blob": "a26a9ad1d7a65336d0d465ad8d3e70cd017eb965"
+    },
+    "complete_xml": {
+      "size_bytes": 120580,
+      "sha256": "1c961a1232029d96ea50ebbf4fefda09fad4bec89a4f2d19a9c78d6944c62bec",
+      "git_blob": "0a4054b79a1b67e2e0b9b18d1f7aa7002813ec72"
+    },
+    "result": {
+      "size_bytes": 18405,
+      "sha256": "42c2911e4d229a2bf8db270b0f7c96bd6defb68b4de32e8b0eba21a412031f0b",
+      "git_blob": "1926f79a78d754c080f7fc524d051436800e3a7b"
+    },
+    "archive_inventory": {
+      "size_bytes": 137384,
+      "sha256": "950ee68dd931e9d6268f2eac28b24486c41e28874d4cdee675d65bbe13dbae61",
+      "git_blob": "723179acd736448723750b0daaeef0051c5c3b73"
+    },
+    "archive_receipt": {
+      "size_bytes": 1636,
+      "sha256": "fa5043d4578dac5dfc45d34044d3d12db8ec6e6f4c19ee32530fbeabfd2ae4a9",
+      "git_blob": "7f59f48217187a0dc52ac20db127cdc5a337a4de"
+    },
+    "unavailable_original_job_log": {
+      "size_bytes": 861,
+      "sha256": "1e856d81f9d6093d0f7cf22c9c3e96706fe80a06f6684d602696b90fb7376fa4",
+      "git_blob": "9c9cf9f851f3bc0f6d88aee9cbee90b7f22eab2d"
+    },
+    "source_gap": "Initial standable assertion failed before later return witnesses. The archive does not identify which constituent safety predicate failed."
+  },
+  "selected_four_source_files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176",
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/PowerCombat.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df",
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "20d185b9eb119f73d64054209d195798aa3f29c9",
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/StandableObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+    }
+  ],
+  "complete_source_and_evidence_map": {
+    "size_bytes": 14648,
+    "sha256": "9fad22831c25883b9fa402699ca80017a5a2141c34a33d0ffdc67336cc8c224e",
+    "git_blob": "7385e3ed0152ac1b64ad84b036178ca00d3036ee"
+  },
+  "source_derivation": {
+    "size_bytes": 30382,
+    "sha256": "795997284e9f7616155c3cf08b1d14d9e1d46660494eff31e671a452bdc34ea4",
+    "git_blob": "b2418cb50963856c8a7c47a46bfa8448e7877f17"
+  },
+  "independent_java_peer": {
+    "size_bytes": 6538,
+    "sha256": "4d5d85abd91637d438a69518bb4683107b004bfe741979ded915bdcffed0b670",
+    "git_blob": "fa7867bc75e0a0c0755115629f28ef77b23c44fe"
+  },
+  "independent_disabled_wrapper_peer": {
+    "size_bytes": 2450,
+    "sha256": "4285a134f35c2d8102a69b4e957a421f13b63fddb8dbc524f9e6a896f064be84",
+    "git_blob": "896559dcb8ead5aa47a9f7d65727177a6dc0f1bf"
+  },
+  "root_exact_source_replay": {
+    "size_bytes": 7949,
+    "sha256": "9874650c1578db0c1f60a1e31f486b721f02968dab0a7244ed04b65b2912238a",
+    "git_blob": "aa69164d76a15280ed5cf4c6754c7dda48e1fde4"
+  },
+  "root_preliminary_review": {
+    "size_bytes": 4234,
+    "sha256": "fa27bcc43c5f862099d62f51c52e83611c6661420386468df00e17ca6eadce17",
+    "git_blob": "0f09b6dd5e8549e30997200837fb030fe3dc0105"
+  },
+  "readiness": {
+    "disabled_wrapper": {
+      "size_bytes": 13280,
+      "sha256": "611d3013049e2e2772122fc317a774234953652ceadec45d6ee9b7b8db95410e",
+      "git_blob": "0d3cc06cb6ff149c056af8858648d8bbe1816d5d"
+    },
+    "enabled_wrapper": {
+      "size_bytes": 13279,
+      "sha256": "6bc0f4e9e6a9e5efff12be729bff425a2c35f1fab83ac060948d90858356f654",
+      "git_blob": "a2e1adc127b68abb126ba61abe3996773b1d48a4"
+    },
+    "exact_single_span_derivation": {
+      "size_bytes": 1769,
+      "sha256": "1575e47f94c53314f98ba519cadf3441cee497fcfed80496398fd0f074363159",
+      "git_blob": "8601d56abc2dd9a6bc5134d9399fba11e3d36002"
+    }
+  },
+  "parent_workflows": {
+    "size_bytes": 21033,
+    "sha256": "d02e12ad66c79d6edae5573a80211c961b2b01a878597a82b81bb6494cd4abfb",
+    "git_blob": "70bd8bf48135abfea7a4e42305e8968d96e7febe"
+  },
+  "proposed_branch": "diagnostic/phase6-tournament-initial-standability-20261206",
+  "workflow_path": ".github/workflows/phase6-tournament-initial-standability.yml",
+  "job": "build-and-test",
+  "scope": "One full original Core job with 24 original steps, all original Gradle commands and native profiles, unchanged 30-minute bound, and one bounded additive evidence collector. The caller-owned observer captures only already-evaluated values before the original assertion; it does not change safety, terrain, actors, deadlines, native calls, or their lazy/exception behavior. No property opt-in. Original production safety remains authoritative.",
+  "cause_limit": "No constituent failure is known, no behavior repair is selected, and source proof is not native acceptance.",
+  "ref_actions": 0,
+  "original_requests": 0,
+  "original_budget_allocated": 0,
+  "archive_budget_allocated": 0,
+  "remaining_gates": [
+    "Actual complete candidate API tree/ordered sole-parent and unchanged baseline leaves",
+    "Independent saved-only actual composition peer",
+    "Fresh canonical leases and absent diagnostic branch",
+    "One diagnostic branch launch and exact emitted run/job registration",
+    "Both run and job terminal before once-only root original log preservation"
+  ]
+}

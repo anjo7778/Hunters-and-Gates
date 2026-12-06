@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "Core_observer_closed_parent_cleanup_correction",
+  "sequential_utf16_indices": true,
+  "base": {
+    "size_bytes": 14172,
+    "sha256": "c0460aea5244c33153ed48f271e52add4b1a860d6711faeb511a180ac74af095",
+    "git_blob": "1d8a9c26481844765f358ccaaebd9cfeba9aed48"
+  },
+  "after": {
+    "size_bytes": 14357,
+    "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+    "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+  },
+  "edits": [
+    {
+      "label": "discard_stale_parent_before_open",
+      "index": 3692,
+      "old": "            parent = CURRENT.get();\n            scope = new Scope(parent, actor, destination);",
+      "new": "            parent = CURRENT.get();\n            if (parent != null && (parent.closed || parent.thread != Thread.currentThread())) parent = null;\n            scope = new Scope(parent, actor, destination);"
+    },
+    {
+      "label": "never_restore_closed_or_foreign_parent",
+      "index": 14101,
+      "old": "                if (parent == null) CURRENT.remove(); else CURRENT.set(parent);",
+      "new": "                if (parent == null || parent.closed || parent.thread != Thread.currentThread()) CURRENT.remove();\n                else CURRENT.set(parent);"
+    }
+  ],
+  "scope": "Observer lifetime only. Original native expressions and the three other source bodies remain exact."
+}

@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "disabled_initial_standability_full_core_workflow_author_review",
+  "status": "SOURCE_READY_DISABLED_REQUIRES_INDEPENDENT_REVIEW_AND_ACTUAL_SOURCE_SELECTION",
+  "reviewer": "/root/phase6_ci_audit",
+  "source": {
+    "size_bytes": 13280,
+    "sha256": "611d3013049e2e2772122fc317a774234953652ceadec45d6ee9b7b8db95410e",
+    "git_blob": "0d3cc06cb6ff149c056af8858648d8bbe1816d5d"
+  },
+  "collector": {
+    "size_bytes": 3178,
+    "sha256": "a0475a5daba33072748615dd20435360e3b2a810bcf64a465131bc878f911256",
+    "git_blob": "ee64ec3c6a74ef88b4b3a2471a8aa8b21e401603"
+  },
+  "baseline_workflow": {
+    "size_bytes": 12714,
+    "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+    "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+  },
+  "derivation": {
+    "size_bytes": 11006,
+    "sha256": "45f93d08fa44485d4081efa5b6fd6f241810b1b96cfb42d0e2147836c72c7686",
+    "git_blob": "4c31213d1cd0babb24429d4a73317c06da23b1cb"
+  },
+  "proof": {
+    "size_bytes": 3004,
+    "sha256": "1889903240cf2ae032a0af3bdfa10df8dced011a59e62826d5ce0a826a5ab7b5",
+    "git_blob": "c7e66b660f5a2bfb74e696ed7c72b528645a372c"
+  },
+  "checker": {
+    "size_bytes": 7151,
+    "sha256": "ea46ad19c49ccb245e9494077d9dc313198279d5e5e65263dcf8a2f90d0899f2",
+    "git_blob": "91f5f1a3fc807ec2ea32282fcec3b774a1209f01"
+  },
+  "inputs": {
+    "size_bytes": 2329,
+    "sha256": "2227bb65446bc251c72486497e974749768a6be4b4b66bd802c3869cd7e706d3",
+    "git_blob": "028d8e23c488551aaee3713e738fffc39a5845fc"
+  },
+  "syntax": {
+    "size_bytes": 502,
+    "sha256": "6d887ef2532f9795a69c650d33db9b108cbad450026ba449bd91adfc05e5b588",
+    "git_blob": "53efa9c2eef4bc65143ef4c4db48b0e61e900eff"
+  },
+  "ready": false,
+  "selected": false,
+  "proposed": {
+    "branch": "diagnostic/phase6-tournament-initial-standability-20261206",
+    "path": ".github/workflows/phase6-tournament-initial-standability.yml",
+    "job": "build-and-test",
+    "parent_source_basis": "e210d901071405b682af9888d9efe6c5acc4f430",
+    "actual_candidate_commit": null,
+    "actual_run_id": null,
+    "actual_job_id": null
+  },
+  "workload_preservation": {
+    "all_original_core_steps": 24,
+    "additional_observation_collector_steps": 1,
+    "original_job_bytes": 8872,
+    "normalization": "Removing only disabled job-if, explicit checkout ref and the inserted collector reconstructs the complete original8872-byte Core job plus one final file separator LF.",
+    "unchanged_native_commands": 5,
+    "includes": "All original unit/dependency/resource checks, build, full native tests, authentic God world/verifier, NPC-first world/verifier/receipt retention, without-Society profile, original collector, bundle packaging and artifact uploads; original order/conditions/actions/runner/30-minute bound remain exact.",
+    "no_filter_narrowing": true,
+    "no_new_native_property": true,
+    "predecessor_jobs": "Original Core has no needs. The other reusable Powers jobs and release publisher are excluded only from this dedicated diagnostic workflow.",
+    "source": "Explicit github.sha checkout with unchanged fetch-depth0 and persist-credentialsfalse; no canonical workflow is edited."
+  },
+  "collector_contract": {
+    "source_directory": "addon/build/modern-native-evidence",
+    "output_directory": "test-results/powers/modern-native-evidence",
+    "source_names": [
+      "full-tournament-initial-standability-observation.json",
+      "without-society-tournament-initial-standability-observation.json"
+    ],
+    "manifest_name": "initial-standability-collection.json",
+    "per_member_bytes": 8192,
+    "per_line_utf16_units": 512,
+    "manifest_bytes": 4096,
+    "maximum_new_retained_bytes": 20480,
+    "scope": "Only two exact source-owned sidecars. Complete unchanged bytes, strict UTF8, CR/LF line semantics, symlink refusal, copied-byte readback and SHA256; no JSON value rewrite, scrub, file glob or world/JAR copy. Missing/omitted/error states remain explicit. No profile execution or acceptance is inferred from absence.",
+    "placement": "After the exact existing collect_addon_results.py step, before original package/upload. Existing result.json, existing later tournament-return observations and all original collector behavior remain unchanged.",
+    "source_bindings": {
+      "current_build": {
+        "size_bytes": 72488,
+        "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+        "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+      },
+      "current_collector": {
+        "size_bytes": 12165,
+        "sha256": "4d6dda322ca9c45c29855f4a37317a4e74ce13bcbe1f3510a90541c9e1b64fcc",
+        "git_blob": "fdb5b6592d7d8424f95c1ff4ae8089145b3b252a"
+      },
+      "fresh_build_response": {
+        "size_bytes": 74199,
+        "sha256": "5a14da1ad33b4aef8a447abce6d17fc59bf6f64909b4074a63f7fc966435af37",
+        "git_blob": "3558246b5f73ba33a7bd5cdd23db6e9bab67f143"
+      },
+      "fresh_collector_response": {
+        "size_bytes": 13195,
+        "sha256": "7dcfce63e05a121c13ce9b4573ff145d2d5001d17d2b4f9e44c5c9fb5477bd3c",
+        "git_blob": "a5a88b16f3ac3abc5d777ffe9dfd658b1ae1075f"
+      }
+    },
+    "writer_dependency": "Native's final caller-scoped initial observer must write these same two source-derived profile paths. Its Java source peer and whole output projection remain a separate gate; this wrapper creates no Boolean/property opt-in."
+  },
+  "validation": {
+    "source_checks": 50,
+    "full_forward_and_reverse_spans": 8,
+    "python_AST_syntax_only": true,
+    "YAML_parsed_single_disabled_job": true,
+    "collector_or_native_invoked": false
+  },
+  "superseded_preparation": {
+    "workflow": {
+      "size_bytes": 13268,
+      "sha256": "d01fe14ecbc10426fd96fca6499195fc854734304cfad083e215169edfc6b686",
+      "git_blob": "c6c70bb002f045481f75864ad4f3d0d643521588"
+    },
+    "collector": {
+      "size_bytes": 3166,
+      "sha256": "8702ca7835277dcb9fafea9a52eac5b0e99926dc4c82ef88318d252ee052c62b",
+      "git_blob": "ea7d9a92282d3bedaeb85d0e4e927eb90c8d333b"
+    },
+    "reason": "Only the line-validation splitter was corrected to CRLF/CR/LF to match Java String.lines; raw payload bytes and all workload semantics remain unchanged."
+  },
+  "remaining_gates": [
+    "Independent exact wrapper/collector source review.",
+    "Final Java observer source, API/lifetime and complete bounded output review.",
+    "Root source selection, actual full candidate tree/commit/parent/trigger gate and separately reviewed ready-only Boolean before any one diagnostic launch.",
+    "Actual run/job registration and root original custody; no current or future original/archive budget is allocated here."
+  ],
+  "actions": {
+    "native_invocations": 0,
+    "workflow_invocations": 0,
+    "collector_executions": 0,
+    "tree_or_ref_mutations": 0,
+    "original_requests": 0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "IS1_initial_standability_peer_bound_source_contract",
+  "status": "SOURCE_CLEARED_READY_FALSE_ROOT_GATES_REMAIN",
+  "ready": false,
+  "selected": false,
+  "source_map": {
+    "size_bytes": 1583,
+    "sha256": "9bf4b423be7d04070a41c79c749af8e4142ea0289ff3593951fc9c0d1e561dfa",
+    "git_blob": "e6211a924019e91b8fc530e13a2ebabaa7ca9146"
+  },
+  "source_derivation": {
+    "size_bytes": 30382,
+    "sha256": "795997284e9f7616155c3cf08b1d14d9e1d46660494eff31e671a452bdc34ea4",
+    "git_blob": "b2418cb50963856c8a7c47a46bfa8448e7877f17"
+  },
+  "source_peer": {
+    "size_bytes": 6538,
+    "sha256": "4d5d85abd91637d438a69518bb4683107b004bfe741979ded915bdcffed0b670",
+    "git_blob": "fa7867bc75e0a0c0755115629f28ef77b23c44fe"
+  },
+  "wrapper": {
+    "size_bytes": 13280,
+    "sha256": "611d3013049e2e2772122fc317a774234953652ceadec45d6ee9b7b8db95410e",
+    "git_blob": "0d3cc06cb6ff149c056af8858648d8bbe1816d5d"
+  },
+  "wrapper_peer": {
+    "size_bytes": 2450,
+    "sha256": "4285a134f35c2d8102a69b4e957a421f13b63fddb8dbc524f9e6a896f064be84",
+    "git_blob": "896559dcb8ead5aa47a9f7d65727177a6dc0f1bf"
+  },
+  "scope": "One unchanged full-Core diagnostic with passive initial-standability capture. The diagnostic fixture opens its caller scope explicitly; there is no property opt-in. Original production safety and all native calls remain authoritative.",
+  "original_failure": {
+    "size_bytes": 6154,
+    "sha256": "4c02e2d1941054b608bb4b662249a5ed757884b2f2dbf7c22332a2ec2cb85667",
+    "git_blob": "a26a9ad1d7a65336d0d465ad8d3e70cd017eb965"
+  },
+  "runtime_validation": false,
+  "launch_authority": "Root only, after separately reviewed ready-only wrapper, actual complete candidate tree/parent/source/trigger gates and registered original custody.",
+  "budgets": "This source package allocates or consumes no original log, archive or native run. Existing Native7 ownership remains separate.",
+  "cause_limit": "No actual standable constituent failure has been observed; no terrain, pose, timing, safety or actor correction is selected."
+}

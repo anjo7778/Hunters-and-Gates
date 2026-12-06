@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "original_retrieval_failed_spent",
+  "owner": "/root/merge_native_systems",
+  "run_id": 47613277149,
+  "job_id": 145967598868,
+  "classification": "tool_error_or_non_timestamped_response_not_a_job_log",
+  "response_envelope": {
+    "size_bytes": 172,
+    "sha256": "f17644bd5e5f374eb25ef322140a3d3db1094d1561845dc7f81f5395172ebb79",
+    "git_blob": "66ff63aae4979928456e0e327a395a45ee9a43a2"
+  },
+  "intent": {
+    "size_bytes": 1359,
+    "sha256": "b0c451e2cd110e3eb8eb7165f5e51fcc9c065b31ff42f33df3b36b0c20554d53",
+    "git_blob": "fa53a6eb9c94e8f4e665e1bc430b43a7e86a1fba"
+  },
+  "consumed": {
+    "size_bytes": 450,
+    "sha256": "addd0dd023669d2efeb76f3480f53df1a0da7568493b0799fec7546fd2dba6cb",
+    "git_blob": "66e8767022064402e3804ddb83fc1f4b46872925"
+  },
+  "endpoint_requests": 1,
+  "retry": false,
+  "no_analysis": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "Core_initial_standability_independent_CI_peer_map",
+  "status": "CLEAR_CORE_INITIAL_STANDABILITY_SOURCE_ONLY",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-20261206/ci-source-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6538,
+      "sha256": "4d5d85abd91637d438a69518bb4683107b004bfe741979ded915bdcffed0b670",
+      "git_blob": "fa7867bc75e0a0c0755115629f28ef77b23c44fe"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-20261206/ci-source-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9383,
+      "sha256": "0e51a13d52bbfb5ef451f5d431cce64b7236b53c5de213ffee7be77f5ff47adc",
+      "git_blob": "e5874124b312dea8dd5afe8a6ebbd816375c980c"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-20261206/ci-source-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10998,
+      "sha256": "9fa7d018e109cbc01998576d30f94a032ea3f752a43b948a8d2b1480d6e4f20d",
+      "git_blob": "7d4c6a174f9bde9cb0515ba0d24f1e8509227163"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-20261206/ci-source-peer-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4704,
+      "sha256": "05f03ea35f9b23e1271de1a3c450a00f939d2d85a6b5c2eddfa374c9887b9304",
+      "git_blob": "6b5d248768ebff6d364af53b0cb90e573570edb7"
+    }
+  ],
+  "scope": "Exact immutable source-only peer payloads; no workflow/source/ref selection, native execution or original budget."
+}

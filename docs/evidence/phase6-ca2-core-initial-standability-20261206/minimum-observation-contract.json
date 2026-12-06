@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "CA2_Core_initial_standable_minimum_passive_observation_contract",
+  "status": "SOURCE_PREPARATION_ONLY_NOT_SELECTED",
+  "baseline_sources": {
+    "fixture": {
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    },
+    "power_targets": {
+      "size_bytes": 10106,
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+    },
+    "power_combat": {
+      "size_bytes": 41668,
+      "sha256": "c1f8a04dae3fc983307dc47ece8d9df0f575f44a3852a4f389ac5b7e8f06f0fd",
+      "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df"
+    }
+  },
+  "analysis": {
+    "size_bytes": 6154,
+    "sha256": "4c02e2d1941054b608bb4b662249a5ed757884b2f2dbf7c22332a2ec2cb85667",
+    "git_blob": "a26a9ad1d7a65336d0d465ad8d3e70cd017eb965"
+  },
+  "purpose": "Distinguish the original first failing standability predicate at the initial assertion without re-evaluating safety or reaching deferred-return work.",
+  "fixed_scope": {
+    "caller": "Only the existing nativeTournamentReturnMovesOnlyAfterSectionTraversal initial standable invocation",
+    "invocations": 1,
+    "native_query_additions": 0,
+    "extra_chunk_loads": 0,
+    "extra_collision_or_entity_scans": 0,
+    "extra_native_getters": 0,
+    "placement_or_movement_changes": 0,
+    "deadline_or_threshold_changes": 0,
+    "per_tick_observation": false
+  },
+  "capture_contract": [
+    {
+      "stage": "fixture initial",
+      "capture": "Already-held original start/destination/floor plus the original setBlock returned Boolean if transparently captured. Preserve the existing call and all arguments exactly."
+    },
+    {
+      "stage": "standable entry",
+      "capture": "Original evaluated server-level and finite-destination returns, original translated AABB and feet computed by the existing code. Scalar copies only; no second actor pose/body read."
+    },
+    {
+      "stage": "body availability",
+      "capture": "Original build-height/world-border and covered-chunk checks where already evaluated. One bounded visited count and first unavailable x/z suffice; no per-chunk output list or second getChunkNow call."
+    },
+    {
+      "stage": "body collision",
+      "capture": "The original noCollision Boolean only after the unchanged areaAvailable short-circuit admits it; no diagnostic collision rerun or blocker entity query."
+    },
+    {
+      "stage": "floor/liquid/support",
+      "capture": "Original hasChunkAt(feet.below), containsAnyLiquid(body) and isFaceSturdy(...UP) returns at the unchanged lazy operands. Record evaluated/returned independently; preserve all original arguments and repeats."
+    },
+    {
+      "stage": "return or abrupt",
+      "capture": "Record the original standable result or abrupt completion with successfully captured predecessor values; finally/publication must be no-throw and cannot replace the original return/exception or assertion."
+    }
+  ],
+  "ownership": "A caller-owned invocation token must be unavailable by default, bound to this initial call and current thread, explicitly propagated or exactly matched through the existing helper. Nested or unrelated calls must mask/decline instead of contaminating the outer record; no retained native references beyond the synchronous scope.",
+  "publication": "One bounded scalar-only record with source/run/profile/role and explicit unavailable/refused/partial states, emitted before the original initial assertion and to a dedicated fixed existing-artifact sidecar path. Keep the existing later sidecar and its schema exact. Define the full serialized byte/line/field cap and prove complete worst-case retention/refusal before source clearance.",
+  "preservation": "A diagnostic wrapper must preserve the complete original Core workload and predecessor order and collect the new initial-precondition sidecar explicitly with bounded path/count/size handling. Root owns selection, actual-tree/ref/launch and any original archive/log allocation.",
+  "non_changes": [
+    "Original standable call once, exact order and lazy predicates.",
+    "Initial assertion expression/result, message and throwing behavior.",
+    "Fixture actor, initial placement, target destination formula, stone assignment, witnesses, timings100/1, bounds/thresholds and cleanup.",
+    "Production authority, safety decisions and native loading behavior.",
+    "No assumed failure operand or forced-safe destination."
+  ],
+  "implementation_gate": "This contract specifies the missing observation; it is not a launchable implementation. Exact source-only proposal, reversible edits, complete output proof and independent peers remain required."
+}

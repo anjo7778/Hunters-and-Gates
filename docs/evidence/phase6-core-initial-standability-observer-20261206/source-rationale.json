@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "kind": "Core_initial_standability_passive_observer_author_rationale",
+  "status": "SOURCE_PREPARATION_PENDING_INDEPENDENT_PEER_AND_ROOT_SELECTION",
+  "ready": false,
+  "selected": false,
+  "base": {
+    "head": "e210d901071405b682af9888d9efe6c5acc4f430",
+    "tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+    "actual_test_checkout": "4249c1af89252c315faf63b328c1b3ab01365184",
+    "complete_plan": {
+      "size_bytes": 3323360,
+      "sha256": "3be5a01b47226e195462056a7e1c230b1a05310e4320ff49ba43b5554a3375ee",
+      "git_blob": "6f1967863b70e0bd42981d6fa5a2ed0fc57304cf"
+    }
+  },
+  "actual_evidence": {
+    "analysis": {
+      "size_bytes": 6154,
+      "sha256": "4c02e2d1941054b608bb4b662249a5ed757884b2f2dbf7c22332a2ec2cb85667",
+      "git_blob": "a26a9ad1d7a65336d0d465ad8d3e70cd017eb965"
+    },
+    "exact_literals": {
+      "size_bytes": 24374,
+      "sha256": "e07ad278cf34dc858950747b2f3ddd75d1419fc25c470fc230063d3d81ce64d6",
+      "git_blob": "222a97754b8ef62c403c29e2069637ea99d290e8"
+    },
+    "initial_contract": {
+      "size_bytes": 4804,
+      "sha256": "efe395b3a1fb371d34f4a7c9e5641c40cd64096b49da9fd0f97097c7feec2bf8",
+      "git_blob": "c605278745baf6462d4e98dfc841cd2db5218547"
+    },
+    "independent_source_gap_note": {
+      "size_bytes": 5021,
+      "sha256": "5e29b560baa75b381f4c6402708feb9e44d53b33548d6b02be99af49eaa9338b",
+      "git_blob": "f1d3d50f9acdb16b1a3729e0e2b606c502c903e6"
+    }
+  },
+  "source": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176",
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/PowerCombat.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df",
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "20d185b9eb119f73d64054209d195798aa3f29c9",
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/StandableObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+    }
+  ],
+  "enablement": {
+    "property_gate": false,
+    "diagnostic_fixture_scope": "The proposed diagnostic fixture explicitly opens one scope on each original test invocation. No separate Boolean/property opt-in exists.",
+    "unrelated_calls": "Without a caller scope the production taps return their original inputs and capture no trace. 'Inactive by default' refers only to this absence of a caller scope.",
+    "registration_or_runtime": "No workflow/run/job has been selected or invoked by this author."
+  },
+  "observed_boundary": {
+    "scope": "Only the initial standable call after the unchanged cross-section assertion and original one-block support write.",
+    "predicates": [
+      "original support setBlock Boolean",
+      "original level return's ServerLevel type result",
+      "original finite-destination result",
+      "already-returned translated body bounds",
+      "successful original feet construction marker",
+      "original below-min/above-max/world-border predicates",
+      "original getChunkNow returns: saturated count and first null x/z only",
+      "original areaAvailable and lazy noCollision results",
+      "original loaded-and-unobstructed result",
+      "original feet-below chunk availability",
+      "original level.containsAnyLiquid result",
+      "original upward sturdy result",
+      "normal outer call Boolean or no captured normal return"
+    ],
+    "collision_limit": "Collision-view fallback decisions are separately counted. A null view neighbor causes the original BARRIER fallback; neither noCollision=false nor that fallback identifies a real solid block or blocker UUID."
+  },
+  "ownership": {
+    "actor_destination": "Initial enter matches the held actor and destination by exact reference and current Java thread; each scope claims at most one standable invocation.",
+    "body": "An identity tap at the original helper's last argument arms one exact body object. The original helper consumes that arm and matches actor, original level reference and body. A mismatch declines capture.",
+    "nested_calls": "Declined nested standable calls receive no trace. Body arming is explicit and one-use; unrelated body calls cannot produce outer predicate evidence. A nested caller scope masks its parent.",
+    "closure": "Publication is claimed before snapshot allocation. Normal return is observed before the unchanged assertion; finally closes abrupt paths and never retries an earlier publication. All methods used on cleanup/publication paths catch Throwable.",
+    "parent_correction": "Begin drops closed/foreign parents; release drops closed/foreign parents instead of restoring them. Native references, parent and thread are cleared before ThreadLocal restoration. Out-of-order closure may omit observer evidence; it cannot reactivate a closed scope.",
+    "retention": "After release, the returned snapshot consists only of booleans, strings, nulls, new string arrays and scalar maps. No native entity/level/box/position reference is retained in that snapshot."
+  },
+  "preservation": {
+    "native_queries_added": 0,
+    "native_getter_repetitions_added": 0,
+    "BlockPos_getters_added": 0,
+    "feet_below_original_calls": 3,
+    "extra_terrain_or_collision_samples": 0,
+    "original_guard_calls_and_lazy_order": "Complete original standable, body helper, areaAvailable, collision-view getBlockState and fixture method token sequences reconstruct after removal of only observation wrappers/envelopes.",
+    "original_assertion": "Same returned Boolean, message, relative native ordering and exception path. All fixture actors/placement/destination/stone arguments,100-tick timeout,one-tick delayed observation and cleanup remain exact.",
+    "late_observer": "The entire existing later safeReturn sidecar implementation and fixture lifecycle are unchanged.",
+    "clarified_contract": "To avoid added BlockPos getters, feet construction is represented only by a successful-capture marker; original destination scalars and first missing chunk x/z remain exact original values. No inferred feet coordinates are serialized."
+  },
+  "output": {
+    "path_profiles": [
+      "addon/build/modern-native-evidence/full-tournament-initial-standability-observation.json",
+      "addon/build/modern-native-evidence/without-society-tournament-initial-standability-observation.json"
+    ],
+    "payload_bytes": 8192,
+    "line_utf16_units": 512,
+    "fixed_predicates": 11,
+    "full_scalar_width_model_bytes": 3394,
+    "partial_model_bytes": 3063,
+    "max_full_model_line": 103,
+    "byte_refusal_bytes": 181,
+    "line_refusal_bytes": 180,
+    "scope": "Full JSON payload plus final LF; logger prefixes are outside this cap. Projection values are explicit source-derived stress models, never invented native observations.",
+    "unavailable": "A failed capture/publication can leave no sidecar; collector distinguishes missing/unavailable/refused. Captured=false is not proof that a native getter was uninvoked. No capture is retried.",
+    "normality": "*_scope_ended records scope cleanup only, not proof that an underlying native call returned normally. Original call normality and result are explicit separate fields.",
+    "sidecar_attempts": "One publication attempt per explicit fixture scope. A later distinct fixture invocation can replace the same fixed profile sidecar; no episode/UUID association is inferred from that path alone.",
+    "serialization": "Default Gson HTML-safe string escaping is included in the projection; the one fixed equals sign adds five bytes. Java source remains unchanged."
+  },
+  "validation": {
+    "full_sequential_spans": 9,
+    "cleanup_spans": 2,
+    "source_checks": 143,
+    "source_checker": {
+      "size_bytes": 12747,
+      "sha256": "a37782077b972907ee563d3748564ef0bdf1da4263e041f0057e7169d2f68b15",
+      "git_blob": "84a7e12236ee4d730fea403f21ff877766d01d35"
+    },
+    "source_proof": {
+      "size_bytes": 7949,
+      "sha256": "9874650c1578db0c1f60a1e31f486b721f02968dab0a7244ed04b65b2912238a",
+      "git_blob": "aa69164d76a15280ed5cf4c6754c7dda48e1fde4"
+    },
+    "output_checks": 36,
+    "projection_script": {
+      "size_bytes": 7510,
+      "sha256": "4bf03ef35cc22aaf3eed501f04d77bd2140642e3fb5b1fa248e60ff80518d73a",
+      "git_blob": "65efd3b0935211ed7ab428286159f4d3dbb4abad"
+    },
+    "projection_proof": {
+      "size_bytes": 33569,
+      "sha256": "0fa6bf6194b2a9986b406171fb4a2f49dded763652214835dcc49ae648abb853",
+      "git_blob": "a5ca5fd0b07745a916eecddbab214fc12a5b1f3b"
+    },
+    "replay_inputs": {
+      "size_bytes": 3615,
+      "sha256": "9864f72542980bf5942ad0083ccde4efbba904185508508400242051df660fee",
+      "git_blob": "728f2e0869fa5bbb7ea6aff536089f3fb77eea94"
+    },
+    "Java_compilation": false,
+    "native_execution": false,
+    "projection_precision": {
+      "size_bytes": 1197,
+      "sha256": "37e271d857360fb64c0a609e0764ac78778cd5319987b5e5f840b98f16a724c0",
+      "git_blob": "7105e0bf0e3dfffc3c94e6a2d959afd74eee89b4"
+    }
+  },
+  "workflow": {
+    "source": {
+      "size_bytes": 13280,
+      "sha256": "611d3013049e2e2772122fc317a774234953652ceadec45d6ee9b7b8db95410e",
+      "git_blob": "0d3cc06cb6ff149c056af8858648d8bbe1816d5d"
+    },
+    "collector": {
+      "size_bytes": 3178,
+      "sha256": "a0475a5daba33072748615dd20435360e3b2a810bcf64a465131bc878f911256",
+      "git_blob": "ee64ec3c6a74ef88b4b3a2471a8aa8b21e401603"
+    },
+    "derivation": {
+      "size_bytes": 11006,
+      "sha256": "45f93d08fa44485d4081efa5b6fd6f241810b1b96cfb42d0e2147836c72c7686",
+      "git_blob": "4c31213d1cd0babb24429d4a73317c06da23b1cb"
+    },
+    "author_review": {
+      "size_bytes": 6858,
+      "sha256": "ef931141acb0a80d0bbf1e3467cc787cc0a0fd6466a7719ec49c9c06de78aa03",
+      "git_blob": "687c3a8a3f9900824a8bcf329acef80e1caf0105"
+    },
+    "status": "Separate disabled exact full-Core wrapper, no property opt-in; independent/root review and ready-only selection remain."
+  },
+  "remaining": [
+    "Independent corrected four-source/native-order/lifetime/output peer.",
+    "Root complete source/workflow selection and actual candidate tuple/tree/parent proof.",
+    "Separately selected ready-only workflow gate, exact run registration and original custody.",
+    "Actual original evaluated operands before considering any geometry/loading/collision correction."
+  ],
+  "changes_not_made": [
+    "No destination repair or assumed first failed predicate.",
+    "No chunk load, actor teleport, forced-safe return, collision bypass or native getter re-evaluation.",
+    "No test selection/filter narrowing, timeout/bound alteration, source/ref/native launch or original endpoint call."
+  ]
+}

@@ -85,10 +85,18 @@ public final class EntityDepartureGameTests {
             var start = f.actor.position();
             var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);
             h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Saved native return crosses a real section boundary");
-            var floor = BlockPos.containing(destination).below();
-            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
-            h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor, destination),
-                    "The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds");
+            var initialObservation = com.huntersandgates.platform.StandableObservation.begin(f.actor, destination);
+            try {
+                var floor = BlockPos.containing(destination).below();
+                f.floor = floor; f.oldFloor = f.level.getBlockState(floor);
+                com.huntersandgates.platform.StandableObservation.supportWrite(initialObservation,
+                        f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2));
+                h.assertTrue(observeInitialStandableReturn(initialObservation,
+                                com.huntersandgates.platform.PowerTargets.standable(f.actor, destination), start, destination),
+                        "The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds");
+            } finally {
+                publishInitialStandability(initialObservation, false, false, start, destination);
+            }
             var saved = new CompoundTag(); saved.putString("dimension", f.level.dimension().location().toString());
             saved.putDouble("x", destination.x); saved.putDouble("y", destination.y); saved.putDouble("z", destination.z);
             f.actor.getPersistentData().put("huntersgates:tournament_return", saved);
@@ -132,6 +140,79 @@ public final class EntityDepartureGameTests {
                 } catch (RuntimeException | Error failure) { f.close(); throw failure; }
             });
         } catch (RuntimeException | Error failure) { f.close(); throw failure; }
+    }
+
+    /** Identity tap: publication is bounded and cannot replace the original Boolean. */
+    private static boolean observeInitialStandableReturn(
+            com.huntersandgates.platform.StandableObservation.Scope scope, boolean original,
+            Vec3 start, Vec3 destination) {
+        try { publishInitialStandability(scope, true, original, start, destination); }
+        catch (Throwable unavailable) {}
+        return original;
+    }
+
+    /** Called again from finally only to close an uncompleted original call; never retries publication. */
+    private static void publishInitialStandability(
+            com.huntersandgates.platform.StandableObservation.Scope scope,
+            boolean originalReturned, boolean originalValue, Vec3 start, Vec3 destination) {
+        try {
+            var original = com.huntersandgates.platform.StandableObservation.finish(scope, originalReturned, originalValue);
+            if (original == null) return;
+            var report = new java.util.LinkedHashMap<String, Object>();
+            report.put("kind", "read_only_tournament_initial_standability_v1");
+            report.put("scope", "One current fixture invocation; original lazy predicates only; no additional native query");
+            String commit = System.getenv("GITHUB_SHA");
+            report.put("source_commit", commit != null && commit.matches("[0-9a-f]{40}") ? commit : null);
+            report.put("original_test_timeout_ticks", "100");
+            report.put("original_start", new String[] {
+                    Double.toString(start.x), Double.toString(start.y), Double.toString(start.z) });
+            report.put("original_destination", new String[] {
+                    Double.toString(destination.x), Double.toString(destination.y), Double.toString(destination.z) });
+            report.put("observation", original);
+            report.put("limits", List.of(
+                    "Captured=false means no successful capture, not proof that a getter was uninvoked",
+                    "Predicates are sequential and not an atomic terrain snapshot",
+                    "A support-setBlock Boolean is not a replacement for the original sturdy result",
+                    "Unavailable collision-view neighbors use the original barrier fallback",
+                    "A zero counter with an unobserved enclosing stage is not proof that stage ran",
+                    "Feet construction is marked without adding BlockPos getters",
+                    "No blocker identity, collision shape or later deferred-return outcome is measured"));
+            var gson = new com.google.gson.GsonBuilder().setPrettyPrinting().serializeNulls().create();
+            String json = gson.toJson(report) + "\n";
+            byte[] bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            boolean longLine = json.lines().anyMatch(line -> line.length() > 512);
+            if (bytes.length > 8192 || longLine) {
+                var refusal = new java.util.LinkedHashMap<String, Object>();
+                refusal.put("kind", "read_only_tournament_initial_standability_v1");
+                refusal.put("status", "refused");
+                refusal.put("reason", "payload_bound");
+                refusal.put("original_payload_bytes", Integer.toString(bytes.length));
+                refusal.put("line_limit_exceeded", longLine);
+                json = gson.toJson(refusal) + "\n";
+                bytes = json.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if (bytes.length > 8192 || json.lines().anyMatch(line -> line.length() > 512)) return;
+            }
+            try {
+                var cwd = java.nio.file.Path.of("").toAbsolutePath().normalize();
+                String profile = switch (cwd.getFileName().toString()) {
+                    case "gametest-world" -> "full";
+                    case "gametest-without-society" -> "without-society";
+                    default -> null;
+                };
+                if (profile != null) {
+                    var directory = cwd.getParent().resolve("modern-native-evidence");
+                    java.nio.file.Files.createDirectories(directory);
+                    var path = directory.resolve(profile + "-tournament-initial-standability-observation.json");
+                    java.nio.file.Files.write(path, bytes);
+                    if (!java.util.Arrays.equals(bytes, java.nio.file.Files.readAllBytes(path))) return;
+                }
+            } catch (Throwable fileUnavailable) {}
+            var logger = com.mojang.logging.LogUtils.getLogger();
+            logger.error("HG_NATIVE_TOURNAMENT_INITIAL_STANDABILITY_BEGIN");
+            String capturedJson = json;
+            capturedJson.lines().forEach(line -> logger.error("{}", line));
+            logger.error("HG_NATIVE_TOURNAMENT_INITIAL_STANDABILITY_END");
+        } catch (Throwable unavailable) {}
     }
 
     /** Original normal-return operands only; later short-circuited operands remain unobserved. */

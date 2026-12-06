@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "Core_initial_standability_projection_HTML_escape_precision",
+  "source_changed": false,
+  "old_script": {
+    "size_bytes": 7200,
+    "sha256": "da72b415aca50e5fb76414450ef8c0b23e32b68dce6468c29eab866a5aac138c",
+    "git_blob": "5ec8b4fbe320237e98cf580a018265aa820588c2"
+  },
+  "old_proof": {
+    "size_bytes": 33456,
+    "sha256": "b5f893931c02721eb936ba077e3d4bdec145130deb5f1eb67e94f02ff0ba31f4",
+    "git_blob": "2943e93ad1cb5bcfa8b6d67b0e3f35d36b7fc82b"
+  },
+  "new_script": {
+    "size_bytes": 7510,
+    "sha256": "4bf03ef35cc22aaf3eed501f04d77bd2140642e3fb5b1fa248e60ff80518d73a",
+    "git_blob": "65efd3b0935211ed7ab428286159f4d3dbb4abad"
+  },
+  "new_proof": {
+    "size_bytes": 33569,
+    "sha256": "0fa6bf6194b2a9986b406171fb4a2f49dded763652214835dcc49ae648abb853",
+    "git_blob": "a5ca5fd0b07745a916eecddbab214fc12a5b1f3b"
+  },
+  "reason": "Default Gson HTML-safe string serialization escapes the fixed equals sign as six ASCII characters; the previous plain JSON.stringify model understated each complete candidate payload by five bytes.",
+  "original_model_not_runtime_evidence": true,
+  "caps_unchanged": {
+    "bytes": 8192,
+    "line_utf16": 512
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "CA2_Core_original_artifact_download_and_verified_host_copy",
+  "owner": "/root",
+  "artifact_id": 15972334030,
+  "run_id": 47613277149,
+  "job_id": 145967598868,
+  "head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "test_merge": "4249c1af89252c315faf63b328c1b3ab01365184",
+  "intent": {
+    "size_bytes": 3353,
+    "sha256": "4dd3dc5893678851346ede13a4976efe9250b3e3be4b4c33ffdb418612d886ad",
+    "git_blob": "1ca13aec22f451629604fbd48117deab1bace21b"
+  },
+  "consumed": {
+    "size_bytes": 399,
+    "sha256": "453422b444501a435c53175032eb73aed98da124edba4e843f99c35e204f105a",
+    "git_blob": "0cb27c747b2014a89aeed463b778e2cc7187c748"
+  },
+  "budget_reconciliation": {
+    "size_bytes": 1497,
+    "sha256": "a46db7aa5f12cc85afb76f66be694ba2dd32a789ed96615c3090cb055f055604",
+    "git_blob": "c9b9402d9aac59de330ed9628ef150c45fd98cc5"
+  },
+  "host_file_reference": {
+    "file_id": "file_00000000d09881f9b14693c09d4aebd5",
+    "file_name": "phase6-ca2-core-original.zip",
+    "mime_type": "application/zip"
+  },
+  "archive": {
+    "path": "/workspace/scratch/0cdc2a3b60e1/phase6-ca2-core-original.zip",
+    "size_bytes": 2472374,
+    "sha256": "43eb2cbc57c773885b5901a9f5bcf9e4c845597917219c3e001d656d2cd52534"
+  },
+  "inventory": {
+    "size_bytes": 137384,
+    "sha256": "950ee68dd931e9d6268f2eac28b24486c41e28874d4cdee675d65bbe13dbae61",
+    "git_blob": "723179acd736448723750b0daaeef0051c5c3b73"
+  },
+  "all_member_CRCs_before_extraction": true,
+  "original_GitHub_endpoint_calls": 1,
+  "temporary_signed_URL_not_persisted": true,
+  "native_analysis_started": false,
+  "parent_run_terminal": false
+}

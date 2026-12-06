@@ -397,8 +397,16 @@ public final class PowerCombat {
 
     /** Whole-volume availability check for a temporary construct or destination. */
     public static boolean isLoadedAndUnobstructed(ServerLevel level, Entity context, AABB box) {
-        LoadedTerrain terrain = new LoadedTerrain(level);
-        return terrain.areaAvailable(box) && terrain.noCollision(context, box);
+        var observation = com.huntersandgates.platform.StandableObservation.enterBody(level, context, box);
+        try {
+            LoadedTerrain terrain = new LoadedTerrain(level, observation);
+            return com.huntersandgates.platform.StandableObservation.terrainPredicate(observation,
+                            com.huntersandgates.platform.StandableObservation.BODY_AREA_AVAILABLE, terrain.areaAvailable(box))
+                    && com.huntersandgates.platform.StandableObservation.terrainPredicate(observation,
+                            com.huntersandgates.platform.StandableObservation.BODY_NO_COLLISION, terrain.noCollision(context, box));
+        } finally {
+            com.huntersandgates.platform.StandableObservation.endBody(observation);
+        }
     }
 
     /** Finds a loaded, supported, unobstructed destination; never generates chunks. */
@@ -577,8 +585,12 @@ public final class PowerCombat {
      */
     private static final class LoadedTerrain implements CollisionGetter {
         private final ServerLevel level;
+        private final com.huntersandgates.platform.StandableObservation.Trace observation;
 
-        LoadedTerrain(ServerLevel level) { this.level = level; }
+        LoadedTerrain(ServerLevel level) { this(level, null); }
+        LoadedTerrain(ServerLevel level, com.huntersandgates.platform.StandableObservation.Trace observation) {
+            this.level = level; this.observation = observation;
+        }
 
         private LevelChunk chunk(BlockPos position) {
             if (level.isOutsideBuildHeight(position) || !level.getWorldBorder().isWithinBounds(position)) return null;
@@ -589,15 +601,20 @@ public final class PowerCombat {
         boolean available(BlockPos position) { return chunk(position) != null; }
 
         boolean areaAvailable(AABB box) {
-            if (box.minY < level.getMinBuildHeight() || box.maxY > level.getMaxBuildHeight()
-                    || !level.getWorldBorder().isWithinBounds(box)) return false;
+            if (com.huntersandgates.platform.StandableObservation.terrainPredicate(observation,
+                            com.huntersandgates.platform.StandableObservation.BODY_BELOW_MIN_HEIGHT, box.minY < level.getMinBuildHeight())
+                    || com.huntersandgates.platform.StandableObservation.terrainPredicate(observation,
+                            com.huntersandgates.platform.StandableObservation.BODY_ABOVE_MAX_HEIGHT, box.maxY > level.getMaxBuildHeight())
+                    || com.huntersandgates.platform.StandableObservation.terrainPredicate(observation,
+                            com.huntersandgates.platform.StandableObservation.BODY_OUTSIDE_WORLD_BORDER, !level.getWorldBorder().isWithinBounds(box))) return false;
             int minX = SectionPos.blockToSectionCoord((int) Math.floor(box.minX));
             int maxX = SectionPos.blockToSectionCoord((int) Math.floor(Math.nextDown(box.maxX)));
             int minZ = SectionPos.blockToSectionCoord((int) Math.floor(box.minZ));
             int maxZ = SectionPos.blockToSectionCoord((int) Math.floor(Math.nextDown(box.maxZ)));
             for (int x = minX; x <= maxX; x++) {
                 for (int z = minZ; z <= maxZ; z++) {
-                    if (level.getChunkSource().getChunkNow(x, z) == null) return false;
+                    if (com.huntersandgates.platform.StandableObservation.chunk(observation, x, z,
+                            level.getChunkSource().getChunkNow(x, z)) == null) return false;
                 }
             }
             return true;
@@ -614,7 +631,8 @@ public final class PowerCombat {
 
         @Override public BlockState getBlockState(BlockPos position) {
             LevelChunk chunk = chunk(position);
-            return chunk == null ? Blocks.BARRIER.defaultBlockState() : chunk.getBlockState(position);
+            return com.huntersandgates.platform.StandableObservation.unavailableNeighbour(observation, chunk == null)
+                    ? Blocks.BARRIER.defaultBlockState() : chunk.getBlockState(position);
         }
         @Override public FluidState getFluidState(BlockPos position) {
             LevelChunk chunk = chunk(position);

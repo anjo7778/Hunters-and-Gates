@@ -61,10 +61,25 @@ public final class PowerTargets {
         return result;
     }
     public static boolean standable(LivingEntity actor,Vec3 destination){
-        if(!(actor.level() instanceof ServerLevel level)||!Double.isFinite(destination.lengthSqr()))return false;
-        AABB body=actor.getBoundingBox().move(destination.subtract(actor.position()));BlockPos feet=BlockPos.containing(destination);
-        if(!PowerCombat.isLoadedAndUnobstructed(level,actor,body)||!level.hasChunkAt(feet.below())||level.containsAnyLiquid(body))return false;
-        return level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP);
+        var observation = StandableObservation.enter(actor, destination);
+        try {
+            if(!(StandableObservation.level(observation, actor.level()) instanceof ServerLevel level)
+                    ||!StandableObservation.predicate(observation, StandableObservation.FINITE_DESTINATION,
+                            Double.isFinite(destination.lengthSqr())))return false;
+            AABB body=StandableObservation.body(observation,
+                    actor.getBoundingBox().move(destination.subtract(actor.position())));
+            BlockPos feet=StandableObservation.feet(observation, BlockPos.containing(destination));
+            if(!StandableObservation.predicate(observation, StandableObservation.BODY_LOADED_AND_UNOBSTRUCTED,
+                            PowerCombat.isLoadedAndUnobstructed(level,actor,StandableObservation.bodyArgument(observation, body)))
+                    ||!StandableObservation.predicate(observation, StandableObservation.FLOOR_CHUNK_PRESENT,
+                            level.hasChunkAt(feet.below()))
+                    ||StandableObservation.predicate(observation, StandableObservation.BODY_CONTAINS_LIQUID,
+                            level.containsAnyLiquid(body)))return false;
+            return StandableObservation.predicate(observation, StandableObservation.FLOOR_STURDY_UP,
+                    level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP));
+        } finally {
+            StandableObservation.end(observation);
+        }
     }
     public static boolean safeTeleport(LivingEntity actor,Vec3 destination){
         return safeTeleportAttributed(actor,destination,PowerEngine.currentAbility(actor),null);

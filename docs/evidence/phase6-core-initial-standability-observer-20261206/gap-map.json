@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "core_initial_standable_source_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/initial-standability-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5021,
+      "sha256": "5e29b560baa75b381f4c6402708feb9e44d53b33548d6b02be99af49eaa9338b",
+      "git_blob": "f1d3d50f9acdb16b1a3729e0e2b606c502c903e6"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/initial-standability-source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 15808,
+      "sha256": "1cc22f6b08139258912717391ca2f7d235580201caa70d67e3dc46d3c2dc3b9a",
+      "git_blob": "162d3b0a2679e3d7013c12313689cce874f3a6ff"
+    }
+  ]
+}

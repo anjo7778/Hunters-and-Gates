@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "core_initial_standable_independent_source_limits",
+  "status": "SOURCE_BOUND_OBSERVATION_CONTRACT_NO_CAUSE_OR_FIX",
+  "reviewer": "/root/phase6_ci_audit",
+  "source_bindings": [
+    {
+      "role": "fixture",
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    },
+    {
+      "role": "targets",
+      "size_bytes": 10106,
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+    },
+    {
+      "role": "combat",
+      "size_bytes": 41668,
+      "sha256": "c1f8a04dae3fc983307dc47ece8d9df0f575f44a3852a4f389ac5b7e8f06f0fd",
+      "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df"
+    }
+  ],
+  "literals": {
+    "size_bytes": 15808,
+    "sha256": "1cc22f6b08139258912717391ca2f7d235580201caa70d67e3dc46d3c2dc3b9a",
+    "git_blob": "162d3b0a2679e3d7013c12313689cce874f3a6ff"
+  },
+  "source_findings": [
+    "The failing initial assertion calls PowerTargets.standable before saved return tag creation, witnesses, HIDDEN visibility, delayed traversal and the existing later failure sidecar. That later observer cannot retain operands for an earlier initial-standability failure.",
+    "Fixture initially positions the admitted Hunter at its current chunk minimum plus8.5 X/Z with NoAi/NoGravity, and calls entity-manager visibility only for f.chunk. The subsequent destination chooses plus/minus10 X from the held start and asserts it is in a different horizontal chunk. Neither the visibility call nor that crossing assertion proves destination terrain/body availability.",
+    "The fixture reads one old floor block and invokes one Stone setBlock before standable. It ignores the setter Boolean and does not clear/prove the whole moved body volume. A recorded setter Boolean would be an original returned scalar, not by itself a support or failure conclusion.",
+    "standable lazily requires ServerLevel and finite destination length squared, then constructs the original moved actor AABB and feet position. It tests isLoadedAndUnobstructed, feet-below hasChunkAt and level.containsAnyLiquid in order; only then returns the original getBlockState(...).isFaceSturdy result.",
+    "isLoadedAndUnobstructed returns LoadedTerrain.areaAvailable(box) && terrain.noCollision(context,box). Area availability first checks Y limits and world border, then each body chunk via getChunkNow; collision is uninvoked if area availability is false.",
+    "LoadedTerrain protects later shape-neighbor reads too: unavailable block state becomes BARRIER. Therefore areaAvailable=true/noCollision=false would locate the native collision predicate but would not by itself identify a real solid block, entity collision, or unavailable neighbor fallback.",
+    "No complete setup invariant in these three source bodies proves standable. No specific original predicate result, current destination/body coordinates or correction is established by this source-only read."
+  ],
+  "minimal_observation_contract": {
+    "scope": "One exact caller-owned initial standable invocation, before cleanup, with the held actor/destination/start/floor and strict same-thread/token lifetime. No new actors, world probes, native queries, preloads, position changes, waits, thresholds or test filters.",
+    "values": [
+      "Existing start/destination and moved AABB/feet result primitives when originally available",
+      "Original ServerLevel/finite predicate outcomes with evaluated/uninvoked/abrupt distinction",
+      "Original areaAvailable result plus its already-evaluated height/border or first-null getChunkNow cause/key, with bounded attempted count",
+      "Original noCollision result only when reached; do not call it again",
+      "Original feet-below hasChunkAt, level.containsAnyLiquid and final sturdy result only when reached",
+      "Optional original floor setBlock return Boolean, without assigning native setter semantics",
+      "Final normal standable return or abrupt original completion, and caller assertion outcome"
+    ],
+    "preservation": [
+      "Original getter/call/short-circuit order and counts, including separate repeated feet.below calls",
+      "Original exception propagation and assertion text",
+      "No observer change to any return or branch; no-throw bounded publication",
+      "All new terminal data copied before fixture cleanup; no delayed repair query",
+      "Any optional missing-neighbor collision observation may only summarize already-executed LoadedTerrain reads, never replay them"
+    ],
+    "remaining_limits": "A single composite native collision false result does not classify the colliding object. Unobserved later predicates must remain absent/uninvoked, never false."
+  },
+  "actions": {
+    "source_edits": 0,
+    "native_calls": 0,
+    "original_endpoint_requests": 0,
+    "helper_or_parser_invocations": 0,
+    "release_allocations": 0
+  }
+}

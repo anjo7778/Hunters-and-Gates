@@ -1,0 +1,7 @@
+{
+  "chunk_id": "d874de",
+  "wall_time_seconds": 0.021418627,
+  "exit_code": 0,
+  "original_token_count": 86,
+  "output": "{\"python_syntax_only\": true, \"collector_executed\": false, \"collector_blob\": \"ee64ec3c6a74ef88b4b3a2471a8aa8b21e401603\", \"workflow_blob\": \"0d3cc06cb6ff149c056af8858648d8bbe1816d5d\", \"jobs\": [\"build-and-test\"], \"readiness\": \"false\", \"steps\": 25, \"triggers\": {\"push\": {\"branches\": [\"diagnostic/phase6-tournament-initial-standability-20261206\"]}}}\n"
+}

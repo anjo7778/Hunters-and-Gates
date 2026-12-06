@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "CA2_Core_complete_original_selected_text_members",
+  "archive_intent": {
+    "size_bytes": 3353,
+    "sha256": "4dd3dc5893678851346ede13a4976efe9250b3e3be4b4c33ffdb418612d886ad",
+    "git_blob": "1ca13aec22f451629604fbd48117deab1bace21b"
+  },
+  "archive_receipt": {
+    "size_bytes": 1636,
+    "sha256": "fa5043d4578dac5dfc45d34044d3d12db8ec6e6f4c19ee32530fbeabfd2ae4a9",
+    "git_blob": "7f59f48217187a0dc52ac20db127cdc5a337a4de"
+  },
+  "archive_inventory": {
+    "size_bytes": 137384,
+    "sha256": "950ee68dd931e9d6268f2eac28b24486c41e28874d4cdee675d65bbe13dbae61",
+    "git_blob": "723179acd736448723750b0daaeef0051c5c3b73"
+  },
+  "original_member_bodies": [
+    {
+      "path": "gametest-world/gametest-results.xml",
+      "key": "qualification_ca2.core_zip.member.gametest_world_gametest_results_xml",
+      "identity": {
+        "size_bytes": 120580,
+        "sha256": "1c961a1232029d96ea50ebbf4fefda09fad4bec89a4f2d19a9c78d6944c62bec",
+        "git_blob": "0a4054b79a1b67e2e0b9b18d1f7aa7002813ec72"
+      },
+      "readback_exact": true
+    },
+    {
+      "path": "result.json",
+      "key": "qualification_ca2.core_zip.member.result_json",
+      "identity": {
+        "size_bytes": 18405,
+        "sha256": "42c2911e4d229a2bf8db270b0f7c96bd6defb68b4de32e8b0eba21a412031f0b",
+        "git_blob": "1926f79a78d754c080f7fc524d051436800e3a7b"
+      },
+      "readback_exact": true
+    }
+  ],
+  "all_member_CRCs_before_extraction": true,
+  "source_binding": {
+    "size_bytes": 3567,
+    "sha256": "ee22eb8248c3c463ca9c9ed979b4c828495b8f4a96ab4403dafac43d7ac83e46",
+    "git_blob": "43a4d7c7b9e0c3bf524fe3b318c5362b8ada4e7d"
+  },
+  "parent_run_terminal": false,
+  "Native_owned_original_job_log_not_consumed": true,
+  "whole_member_text_saved_before_semantic_analysis": true
+}

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "IS1_initial_standability_source_and_evidence_handoff",
+  "status": "COMPLETE_SOURCE_ONLY_PEER_CLEARED",
+  "source_pins": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176",
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/PowerCombat.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df",
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "20d185b9eb119f73d64054209d195798aa3f29c9",
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/StandableObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+    }
+  ],
+  "source_checks": 143,
+  "independent_source_checks": 118,
+  "output_checks": 36,
+  "wrapper_checks": {
+    "author": 50,
+    "independent": 50
+  },
+  "projection": {
+    "complete_bytes": 3394,
+    "partial_bytes": 3063,
+    "max_retained_line": 103,
+    "cap_bytes": 8192,
+    "cap_line_utf16": 512,
+    "proof": {
+      "size_bytes": 33569,
+      "sha256": "0fa6bf6194b2a9986b406171fb4a2f49dded763652214835dcc49ae648abb853",
+      "git_blob": "a5ca5fd0b07745a916eecddbab214fc12a5b1f3b"
+    }
+  },
+  "rationale": {
+    "size_bytes": 11594,
+    "sha256": "045fb4d7ed7b93de336246d96420c46a436f21bedd11d02ead57725bb73a80b7",
+    "git_blob": "60fe84416c24c9e83ebbefbeb85393256ab0c82d"
+  },
+  "contract": {
+    "size_bytes": 2067,
+    "sha256": "e9f031ccc68cc7978fab7dc0f28c3454992c0ea8eeffb64ab5a5a97ae925405e",
+    "git_blob": "c94de5f1451ccb92169679e10cca4e8c20c1710c"
+  },
+  "source_peer": {
+    "size_bytes": 6538,
+    "sha256": "4d5d85abd91637d438a69518bb4683107b004bfe741979ded915bdcffed0b670",
+    "git_blob": "fa7867bc75e0a0c0755115629f28ef77b23c44fe"
+  },
+  "wrapper_peer": {
+    "size_bytes": 2450,
+    "sha256": "4285a134f35c2d8102a69b4e957a421f13b63fddb8dbc524f9e6a896f064be84",
+    "git_blob": "896559dcb8ead5aa47a9f7d65727177a6dc0f1bf"
+  },
+  "preserved_peer_paths": true,
+  "superseded_inputs_retained": true,
+  "no_native_execution": true,
+  "no_original_request": true,
+  "no_tree_ref_or_source_selection": true,
+  "remaining": "Root ready-only/actual composition/source registration and one selected measurement. Actual outcome and initial failed predicate remain unknown."
+}

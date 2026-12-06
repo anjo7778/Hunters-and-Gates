@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "kind": "IS1_complete_peer_bound_source_evidence_map",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/StandableObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/power/PowerCombat.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/actual-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6154,
+      "sha256": "4c02e2d1941054b608bb4b662249a5ed757884b2f2dbf7c22332a2ec2cb85667",
+      "git_blob": "a26a9ad1d7a65336d0d465ad8d3e70cd017eb965"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/exact-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 24374,
+      "sha256": "e07ad278cf34dc858950747b2f3ddd75d1419fc25c470fc230063d3d81ce64d6",
+      "git_blob": "222a97754b8ef62c403c29e2069637ea99d290e8"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/identity-and-order-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4918,
+      "sha256": "ea60d9ac6924fc4316a8efb9984a638510a75231bc6866980cafc30cb08efc65",
+      "git_blob": "7d4610c2a9b8bae5c686c3cf3a4c57c14bc958ac"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/initial-standability-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5021,
+      "sha256": "5e29b560baa75b381f4c6402708feb9e44d53b33548d6b02be99af49eaa9338b",
+      "git_blob": "f1d3d50f9acdb16b1a3729e0e2b606c502c903e6"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/initial-standability-source-spans.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 15808,
+      "sha256": "1cc22f6b08139258912717391ca2f7d235580201caa70d67e3dc46d3c2dc3b9a",
+      "git_blob": "162d3b0a2679e3d7013c12313689cce874f3a6ff"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-core-initial-standability-20261206/minimum-observation-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4804,
+      "sha256": "efe395b3a1fb371d34f4a7c9e5641c40cd64096b49da9fd0f97097c7feec2bf8",
+      "git_blob": "c605278745baf6462d4e98dfc841cd2db5218547"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-20261206/ci-source-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10998,
+      "sha256": "9fa7d018e109cbc01998576d30f94a032ea3f752a43b948a8d2b1480d6e4f20d",
+      "git_blob": "7d4c6a174f9bde9cb0515ba0d24f1e8509227163"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-20261206/ci-source-peer-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4704,
+      "sha256": "05f03ea35f9b23e1271de1a3c450a00f939d2d85a6b5c2eddfa374c9887b9304",
+      "git_blob": "6b5d248768ebff6d364af53b0cb90e573570edb7"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-20261206/ci-source-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9383,
+      "sha256": "0e51a13d52bbfb5ef451f5d431cce64b7236b53c5de213ffee7be77f5ff47adc",
+      "git_blob": "e5874124b312dea8dd5afe8a6ebbd816375c980c"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-20261206/ci-source-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6538,
+      "sha256": "4d5d85abd91637d438a69518bb4683107b004bfe741979ded915bdcffed0b670",
+      "git_blob": "fa7867bc75e0a0c0755115629f28ef77b23c44fe"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/actual-analysis-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1425,
+      "sha256": "0ba22447f8fb4cee494265360b86778ca40446b746e9086226d4b953eb8ac9e1",
+      "git_blob": "ea1aca602c55ab7b265a845e26f2aadd877612e6"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/closed-parent-correction.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1390,
+      "sha256": "14c6be1db31f9e46ded1fd7c9977807b00dbca30a6ec5f5be94a79677254503c",
+      "git_blob": "1be87827a5724abc3dd3e41888aef1da96a7606a"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/four-source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1583,
+      "sha256": "9bf4b423be7d04070a41c79c749af8e4142ea0289ff3593951fc9c0d1e561dfa",
+      "git_blob": "e6211a924019e91b8fc530e13a2ebabaa7ca9146"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/gap-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 781,
+      "sha256": "1192e209b5f13f355e5a6ddc5d49069db899290190999cb3065070b0c9a6f504",
+      "git_blob": "923977ef7b5b0eb9f81a3cdc7d2bf611cdf80964"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3226,
+      "sha256": "e64209f368799b6dedb88a383d740004339e34e688bed0c84613161bd1647e1b",
+      "git_blob": "88a90c926a25e48ed085fa9dd75553bce60186e6"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/java-peer-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1604,
+      "sha256": "bdb60347de223b6046ea89341c8398156c46634afc00735cea8d7371b35e55fd",
+      "git_blob": "dd0d212d7aa93ea831fc5135dd4667a488341103"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/native-wrapper-peer.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2450,
+      "sha256": "4285a134f35c2d8102a69b4e957a421f13b63fddb8dbc524f9e6a896f064be84",
+      "git_blob": "896559dcb8ead5aa47a9f7d65727177a6dc0f1bf"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/output-escaping-precision.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1197,
+      "sha256": "37e271d857360fb64c0a609e0764ac78778cd5319987b5e5f840b98f16a724c0",
+      "git_blob": "7105e0bf0e3dfffc3c94e6a2d959afd74eee89b4"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/output-projection-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 33569,
+      "sha256": "0fa6bf6194b2a9986b406171fb4a2f49dded763652214835dcc49ae648abb853",
+      "git_blob": "a5ca5fd0b07745a916eecddbab214fc12a5b1f3b"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/output-projection.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7510,
+      "sha256": "4bf03ef35cc22aaf3eed501f04d77bd2140642e3fb5b1fa248e60ff80518d73a",
+      "git_blob": "65efd3b0935211ed7ab428286159f4d3dbb4abad"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/peer-bound-source-contract.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2067,
+      "sha256": "e9f031ccc68cc7978fab7dc0f28c3454992c0ea8eeffb64ab5a5a97ae925405e",
+      "git_blob": "c94de5f1451ccb92169679e10cca4e8c20c1710c"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/replay-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3615,
+      "sha256": "9864f72542980bf5942ad0083ccde4efbba904185508508400242051df660fee",
+      "git_blob": "728f2e0869fa5bbb7ea6aff536089f3fb77eea94"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 12747,
+      "sha256": "a37782077b972907ee563d3748564ef0bdf1da4263e041f0057e7169d2f68b15",
+      "git_blob": "84a7e12236ee4d730fea403f21ff877766d01d35"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/source-full-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 30382,
+      "sha256": "795997284e9f7616155c3cf08b1d14d9e1d46660494eff31e671a452bdc34ea4",
+      "git_blob": "b2418cb50963856c8a7c47a46bfa8448e7877f17"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7949,
+      "sha256": "9874650c1578db0c1f60a1e31f486b721f02968dab0a7244ed04b65b2912238a",
+      "git_blob": "aa69164d76a15280ed5cf4c6754c7dda48e1fde4"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/source-rationale.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11594,
+      "sha256": "045fb4d7ed7b93de336246d96420c46a436f21bedd11d02ead57725bb73a80b7",
+      "git_blob": "60fe84416c24c9e83ebbefbeb85393256ab0c82d"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/superseded-output-projection.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7200,
+      "sha256": "da72b415aca50e5fb76414450ef8c0b23e32b68dce6468c29eab866a5aac138c",
+      "git_blob": "5ec8b4fbe320237e98cf580a018265aa820588c2"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/superseded-output-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 33456,
+      "sha256": "b5f893931c02721eb936ba077e3d4bdec145130deb5f1eb67e94f02ff0ba31f4",
+      "git_blob": "2943e93ad1cb5bcfa8b6d67b0e3f35d36b7fc82b"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/superseded-source-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 30212,
+      "sha256": "4782fafad8089965017a79a8b54c42da5c3c6f30fff90edea77bbccbe2746449",
+      "git_blob": "51718a31c7556bf3b9c5cac6fb62a8e48f1b3172"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/superseded-StandableObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 14172,
+      "sha256": "c0460aea5244c33153ed48f271e52add4b1a860d6711faeb511a180ac74af095",
+      "git_blob": "1d8a9c26481844765f358ccaaebd9cfeba9aed48"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-observer-20261206/wrapper-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2869,
+      "sha256": "0fba6fdf4ef398c1c019c556021c8385b4f3f2d1edd00f825cf49b0bfcbc0260",
+      "git_blob": "778f35cb598405c84155883f75622a1f3c748514"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-wrapper-20261206/collect-initial-standability.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3178,
+      "sha256": "a0475a5daba33072748615dd20435360e3b2a810bcf64a465131bc878f911256",
+      "git_blob": "ee64ec3c6a74ef88b4b3a2471a8aa8b21e401603"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-wrapper-20261206/phase6-tournament-initial-standability.yml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 13280,
+      "sha256": "611d3013049e2e2772122fc317a774234953652ceadec45d6ee9b7b8db95410e",
+      "git_blob": "0d3cc06cb6ff149c056af8858648d8bbe1816d5d"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-wrapper-20261206/workflow-author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6858,
+      "sha256": "ef931141acb0a80d0bbf1e3467cc787cc0a0fd6466a7719ec49c9c06de78aa03",
+      "git_blob": "687c3a8a3f9900824a8bcf329acef80e1caf0105"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-wrapper-20261206/workflow-exact-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11006,
+      "sha256": "45f93d08fa44485d4081efa5b6fd6f241810b1b96cfb42d0e2147836c72c7686",
+      "git_blob": "4c31213d1cd0babb24429d4a73317c06da23b1cb"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-wrapper-20261206/workflow-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7151,
+      "sha256": "ea46ad19c49ccb245e9494077d9dc313198279d5e5e65263dcf8a2f90d0899f2",
+      "git_blob": "91f5f1a3fc807ec2ea32282fcec3b774a1209f01"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-wrapper-20261206/workflow-source-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2329,
+      "sha256": "2227bb65446bc251c72486497e974749768a6be4b4b66bd802c3869cd7e706d3",
+      "git_blob": "028d8e23c488551aaee3713e738fffc39a5845fc"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-wrapper-20261206/workflow-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3004,
+      "sha256": "1889903240cf2ae032a0af3bdfa10df8dced011a59e62826d5ce0a826a5ab7b5",
+      "git_blob": "c7e66b660f5a2bfb74e696ed7c72b528645a372c"
+    },
+    {
+      "path": "docs/evidence/phase6-core-initial-standability-wrapper-20261206/workflow-syntax-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 502,
+      "sha256": "6d887ef2532f9795a69c650d33db9b108cbad450026ba449bd91adfc05e5b588",
+      "git_blob": "53efa9c2eef4bc65143ef4c4db48b0e61e900eff"
+    }
+  ],
+  "all_complete_bodies_rehashed_and_full_readback": true,
+  "ready": false,
+  "selected": false,
+  "canonical_source_paths": 4
+}

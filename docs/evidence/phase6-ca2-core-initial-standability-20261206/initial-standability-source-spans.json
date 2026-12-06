@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "kind": "core_initial_standable_exact_source_spans",
+  "source_head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "current_source_binding": {
+    "size_bytes": 3567,
+    "sha256": "ee22eb8248c3c463ca9c9ed979b4c828495b8f4a96ab4403dafac43d7ac83e46",
+    "git_blob": "43a4d7c7b9e0c3bf524fe3b318c5362b8ada4e7d"
+  },
+  "scope": "Exact supplied current immutable source bodies, rehashed; no runtime predicate values acquired or constructed.",
+  "spans": [
+    {
+      "label": "complete initial assertion through original later continuation",
+      "source_role": "fixture",
+      "source": {
+        "size_bytes": 19255,
+        "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+        "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+      },
+      "start_utf16": 5301,
+      "end_utf16_exclusive": 9717,
+      "start_byte": 5301,
+      "end_byte_exclusive": 9717,
+      "start_line": 82,
+      "raw": "    public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h) {\n        var f = new Fixture(h);\n        try {\n            var start = f.actor.position();\n            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);\n            h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), \"Saved native return crosses a real section boundary\");\n            var floor = BlockPos.containing(destination).below();\n            f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);\n            h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor, destination),\n                    \"The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds\");\n            var saved = new CompoundTag(); saved.putString(\"dimension\", f.level.dimension().location().toString());\n            saved.putDouble(\"x\", destination.x); saved.putDouble(\"y\", destination.y); saved.putDouble(\"z\", destination.z);\n            f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved);\n            var witnesses = List.of(f.witness(), f.witness());\n            float health = f.actor.getHealth();\n            f.visibility(Visibility.HIDDEN);\n            h.assertTrue(f.actor.position().equals(start) && EntityDepartureCleanup.pending(f.actor, EntityDepartureCleanup.Owner.TOURNAMENT)\n                            && f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                    \"The native leave callback retains the saved return without moving its current section entry\");\n            f.visibility(Visibility.TICKING);\n            h.runAfterDelay(1, () -> {\n                try {\n                    boolean distanceEvaluated = false, returnTagEvaluated = false, pendingEvaluated = false;\n                    boolean healthEvaluated = false, witnessesEvaluated = false;\n                    double guardDistanceSquared = Double.NaN;\n                    boolean guardReturnTagPresent = false, guardPending = false, guardWitnessesPresent = false;\n                    float guardHealth = Float.NaN;\n                    // Flags are consumed only after this expression returned normally. Every flag factor is true.\n                    boolean safeReturn = (distanceEvaluated = true)\n                                    && (guardDistanceSquared = f.actor.position().distanceToSqr(destination)) < .001\n                                    && (returnTagEvaluated = true)\n                                    && !(guardReturnTagPresent = f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"))\n                                    && (pendingEvaluated = true) && !(guardPending = EntityDepartureCleanup.pending(f.actor))\n                                    && (healthEvaluated = true) && (guardHealth = f.actor.getHealth()) <= health\n                                    && (witnessesEvaluated = true)\n                                    && (guardWitnessesPresent = witnesses.stream().noneMatch(Entity::isRemoved));\n                    try {\n                        if (!safeReturn) observeTournamentReturnFailure(start, destination, health,\n                                distanceEvaluated, guardDistanceSquared, returnTagEvaluated, guardReturnTagPresent,\n                                pendingEvaluated, guardPending, healthEvaluated, guardHealth,\n                                witnessesEvaluated, guardWitnessesPresent);\n                    } finally {\n                        h.assertTrue(safeReturn,\n                                \"Safe departure restores only the owned return, grants no health and preserves other section occupants\");\n                    }\n                    f.actor.getPersistentData().put(\"huntersgates:tournament_return\", saved.copy());\n                    TournamentService.departed(f.actor);\n                    h.assertTrue(!f.actor.getPersistentData().contains(\"huntersgates:tournament_return\"),\n                            \"Explicit tournament departure remains synchronous outside native traversal\");\n                    f.close(); h.succeed();\n                } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n            });\n        } catch (RuntimeException | Error failure) { f.close(); throw failure; }\n    }\n\n",
+      "raw_identity": {
+        "size_bytes": 4416,
+        "sha256": "63455cb86829b39a2f864b22aa9d2ccf03a890805f0e40538317888077d42bab",
+        "git_blob": "4ede026ed7e5cd9e93bde6bce9debe01ee1f707d"
+      }
+    },
+    {
+      "label": "fixture constructor and current-chunk visibility",
+      "source_role": "fixture",
+      "source": {
+        "size_bytes": 19255,
+        "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+        "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+      },
+      "start_utf16": 16054,
+      "end_utf16_exclusive": 19255,
+      "start_byte": 16054,
+      "end_byte_exclusive": 19255,
+      "start_line": 230,
+      "raw": "    private static final class Fixture implements AutoCloseable {\n        final GameTestHelper h;\n        final ServerLevel level;\n        final HunterEntity actor;\n        final ChunkPos chunk;\n        final List<Entity> bodies = new ArrayList<>();\n        boolean closed;\n        BlockPos floor;\n        net.minecraft.world.level.block.state.BlockState oldFloor;\n        Fixture(GameTestHelper h) {\n            this.h = h; level = h.getLevel();\n            var point = h.absolutePos(new BlockPos(16, 2, 16)); chunk = new ChunkPos(point);\n            actor = (HunterEntity) SololevelingModEntities.HUNTER.get().create(level);\n            h.assertTrue(actor != null, \"The pinned native Hunter entity exists\");\n            actor.setPos(chunk.getMinBlockX() + 8.5, point.getY(), chunk.getMinBlockZ() + 8.5);\n            actor.setNoAi(true); actor.setNoGravity(true);\n            h.testInfo.addListener(new GameTestListener() {\n                @Override public void testStructureLoaded(GameTestInfo test) {}\n                @Override public void testPassed(GameTestInfo test, GameTestRunner runner) { close(); }\n                @Override public void testFailed(GameTestInfo test, GameTestRunner runner) { close(); }\n                @Override public void testAddedForRerun(GameTestInfo oldTest, GameTestInfo newTest, GameTestRunner runner) { close(); }\n            });\n            actor.getPersistentData().putString(\"huntersgates_family_v1\", PowerFamily.SANS.id());\n            NpcPowerProfiles.ensure(actor);\n            h.assertTrue(level.addFreshEntity(actor), \"Native Hunter is admitted to the actual section manager\");\n            bodies.add(actor); visibility(Visibility.TICKING);\n            h.assertTrue(level.getEntity(actor.getUUID()) == actor && PowerCombat.canUseAbility(actor, \"bone_barrage\"),\n                    \"The original unmanaged starter permission is available in the loaded native section\");\n        }\n        PowerEffectEntity effect() {\n            var effect = PowerEffectEntity.spawn(actor, \"bone_barrage\", PowerEffectEntity.SIGIL, actor.position(), actor.position(), .2f, 100);\n            h.assertTrue(effect != null && !effect.isRemoved(), \"Original owned effect enters the same native entity section\");\n            bodies.add(effect); return effect;\n        }\n        Entity witness() {\n            var entity = EntityType.HUSK.create(level); h.assertTrue(entity != null, \"Native section witness exists\");\n            entity.setNoAi(true); entity.setNoGravity(true); entity.setPos(actor.position().add(0, 0, 2));\n            h.assertTrue(level.addFreshEntity(entity), \"Independent witness is admitted after the owner in the same live section\");\n            bodies.add(entity); return entity;\n        }\n        void visibility(Visibility visibility) { manager(level).updateChunkStatus(chunk, visibility); }\n        @Override public void close() {\n            if (closed) return; closed = true;\n            visibility(Visibility.TICKING); PowerCombat.clear(actor);\n            actor.getPersistentData().remove(\"huntersgates:tournament_return\");\n            bodies.forEach(Entity::discard);\n            if (floor != null) level.setBlock(floor, oldFloor, 2);\n        }\n    }\n}\n",
+      "raw_identity": {
+        "size_bytes": 3201,
+        "sha256": "7551835a101ddf5fd75088659265f57a3520fc4942231d768788b31e5258ac36",
+        "git_blob": "41fd5123e00ae01d02770379fe55baa06141af8c"
+      }
+    },
+    {
+      "label": "complete original standable",
+      "source_role": "targets",
+      "source": {
+        "size_bytes": 10106,
+        "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+        "git_blob": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176"
+      },
+      "start_utf16": 4396,
+      "end_utf16_exclusive": 4964,
+      "start_byte": 4396,
+      "end_byte_exclusive": 4964,
+      "start_line": 63,
+      "raw": "    public static boolean standable(LivingEntity actor,Vec3 destination){\n        if(!(actor.level() instanceof ServerLevel level)||!Double.isFinite(destination.lengthSqr()))return false;\n        AABB body=actor.getBoundingBox().move(destination.subtract(actor.position()));BlockPos feet=BlockPos.containing(destination);\n        if(!PowerCombat.isLoadedAndUnobstructed(level,actor,body)||!level.hasChunkAt(feet.below())||level.containsAnyLiquid(body))return false;\n        return level.getBlockState(feet.below()).isFaceSturdy(level,feet.below(),Direction.UP);\n    }\n",
+      "raw_identity": {
+        "size_bytes": 568,
+        "sha256": "28699a6207b90b5722f6d05194f15327c96d46d348b3996efc0a8a2248867528",
+        "git_blob": "d9544e0cdbe0de79ff097e3af38e74221c4e4bbc"
+      }
+    },
+    {
+      "label": "complete original loaded and collision conjunction",
+      "source_role": "combat",
+      "source": {
+        "size_bytes": 41668,
+        "sha256": "c1f8a04dae3fc983307dc47ece8d9df0f575f44a3852a4f389ac5b7e8f06f0fd",
+        "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df"
+      },
+      "start_utf16": 26155,
+      "end_utf16_exclusive": 26397,
+      "start_byte": 26155,
+      "end_byte_exclusive": 26397,
+      "start_line": 399,
+      "raw": "    public static boolean isLoadedAndUnobstructed(ServerLevel level, Entity context, AABB box) {\n        LoadedTerrain terrain = new LoadedTerrain(level);\n        return terrain.areaAvailable(box) && terrain.noCollision(context, box);\n    }\n\n",
+      "raw_identity": {
+        "size_bytes": 242,
+        "sha256": "4558ba431f107b7eb822bb646ad5cd800de3e14277d7729480c20ca62e7371da",
+        "git_blob": "e16fbfc0b01fa37da8567233dae70334ff677867"
+      }
+    },
+    {
+      "label": "complete LoadedTerrain",
+      "source_role": "combat",
+      "source": {
+        "size_bytes": 41668,
+        "sha256": "c1f8a04dae3fc983307dc47ece8d9df0f575f44a3852a4f389ac5b7e8f06f0fd",
+        "git_blob": "0c02e9bfac0325fd81cb2ff3720f0597306dc6df"
+      },
+      "start_utf16": 36839,
+      "end_utf16_exclusive": 40093,
+      "start_byte": 36839,
+      "end_byte_exclusive": 40093,
+      "start_line": 578,
+      "raw": "    private static final class LoadedTerrain implements CollisionGetter {\n        private final ServerLevel level;\n\n        LoadedTerrain(ServerLevel level) { this.level = level; }\n\n        private LevelChunk chunk(BlockPos position) {\n            if (level.isOutsideBuildHeight(position) || !level.getWorldBorder().isWithinBounds(position)) return null;\n            return level.getChunkSource().getChunkNow(\n                    SectionPos.blockToSectionCoord(position.getX()), SectionPos.blockToSectionCoord(position.getZ()));\n        }\n\n        boolean available(BlockPos position) { return chunk(position) != null; }\n\n        boolean areaAvailable(AABB box) {\n            if (box.minY < level.getMinBuildHeight() || box.maxY > level.getMaxBuildHeight()\n                    || !level.getWorldBorder().isWithinBounds(box)) return false;\n            int minX = SectionPos.blockToSectionCoord((int) Math.floor(box.minX));\n            int maxX = SectionPos.blockToSectionCoord((int) Math.floor(Math.nextDown(box.maxX)));\n            int minZ = SectionPos.blockToSectionCoord((int) Math.floor(box.minZ));\n            int maxZ = SectionPos.blockToSectionCoord((int) Math.floor(Math.nextDown(box.maxZ)));\n            for (int x = minX; x <= maxX; x++) {\n                for (int z = minZ; z <= maxZ; z++) {\n                    if (level.getChunkSource().getChunkNow(x, z) == null) return false;\n                }\n            }\n            return true;\n        }\n\n        boolean containsLiquid(AABB box) {\n            BlockPos min = BlockPos.containing(box.minX, box.minY, box.minZ);\n            BlockPos max = BlockPos.containing(Math.nextDown(box.maxX), Math.nextDown(box.maxY), Math.nextDown(box.maxZ));\n            for (BlockPos position : BlockPos.betweenClosed(min, max)) {\n                if (!getFluidState(position).isEmpty()) return true;\n            }\n            return false;\n        }\n\n        @Override public BlockState getBlockState(BlockPos position) {\n            LevelChunk chunk = chunk(position);\n            return chunk == null ? Blocks.BARRIER.defaultBlockState() : chunk.getBlockState(position);\n        }\n        @Override public FluidState getFluidState(BlockPos position) {\n            LevelChunk chunk = chunk(position);\n            return chunk == null ? Fluids.EMPTY.defaultFluidState() : chunk.getFluidState(position);\n        }\n        @Override public BlockEntity getBlockEntity(BlockPos position) {\n            LevelChunk chunk = chunk(position);\n            return chunk == null ? null : chunk.getBlockEntity(position);\n        }\n        @Override public int getHeight() { return level.getHeight(); }\n        @Override public int getMinBuildHeight() { return level.getMinBuildHeight(); }\n        @Override public WorldBorder getWorldBorder() { return level.getWorldBorder(); }\n        @Override public BlockGetter getChunkForCollisions(int chunkX, int chunkZ) {\n            // Keep shape-neighbor reads inside this view. Returning a raw chunk\n            // would let shapes query Level again at its unloaded boundary.\n            return this;\n        }\n        @Override public List<VoxelShape> getEntityCollisions(Entity context, AABB box) {\n            return level.getEntityCollisions(context, box);\n        }\n    }\n\n",
+      "raw_identity": {
+        "size_bytes": 3254,
+        "sha256": "ebc69b753b526cf94494ee3b5aaf7abad747b23ad223638a2b3f4cfe297a45c2",
+        "git_blob": "c89e684b23d27ddc09315bc7d1d0251f62ab687a"
+      }
+    }
+  ]
+}

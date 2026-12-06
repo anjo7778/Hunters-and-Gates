@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "kind": "IS1_root_complete_source_and_wrapper_static_review",
+  "status": "SOURCE_STATIC_CLEAR_PENDING_INDEPENDENT_PEERS_AND_ACTUAL_COMPOSITION",
+  "source_commit": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "four_source_map": {
+    "size_bytes": 1583,
+    "sha256": "9bf4b423be7d04070a41c79c749af8e4142ea0289ff3593951fc9c0d1e561dfa",
+    "git_blob": "e6211a924019e91b8fc530e13a2ebabaa7ca9146"
+  },
+  "complete_nine_span_derivation": {
+    "size_bytes": 30382,
+    "sha256": "795997284e9f7616155c3cf08b1d14d9e1d46660494eff31e671a452bdc34ea4",
+    "git_blob": "b2418cb50963856c8a7c47a46bfa8448e7877f17"
+  },
+  "root_replayed_source_proof": {
+    "size_bytes": 7949,
+    "sha256": "9874650c1578db0c1f60a1e31f486b721f02968dab0a7244ed04b65b2912238a",
+    "git_blob": "aa69164d76a15280ed5cf4c6754c7dda48e1fde4"
+  },
+  "source_checks": 143,
+  "output_projection": {
+    "size_bytes": 7510,
+    "sha256": "4bf03ef35cc22aaf3eed501f04d77bd2140642e3fb5b1fa248e60ff80518d73a",
+    "git_blob": "65efd3b0935211ed7ab428286159f4d3dbb4abad"
+  },
+  "corrected_output_proof": {
+    "size_bytes": 33569,
+    "sha256": "0fa6bf6194b2a9986b406171fb4a2f49dded763652214835dcc49ae648abb853",
+    "git_blob": "a5ca5fd0b07745a916eecddbab214fc12a5b1f3b"
+  },
+  "output_precision_receipt": {
+    "size_bytes": 1197,
+    "sha256": "37e271d857360fb64c0a609e0764ac78778cd5319987b5e5f840b98f16a724c0",
+    "git_blob": "7105e0bf0e3dfffc3c94e6a2d959afd74eee89b4"
+  },
+  "wrapper": {
+    "size_bytes": 13280,
+    "sha256": "611d3013049e2e2772122fc317a774234953652ceadec45d6ee9b7b8db95410e",
+    "git_blob": "0d3cc06cb6ff149c056af8858648d8bbe1816d5d"
+  },
+  "wrapper_derivation": {
+    "size_bytes": 11006,
+    "sha256": "45f93d08fa44485d4081efa5b6fd6f241810b1b96cfb42d0e2147836c72c7686",
+    "git_blob": "4c31213d1cd0babb24429d4a73317c06da23b1cb"
+  },
+  "all_wrapper_eight_spans_forward_and_inverse_exact": true,
+  "collector": {
+    "size_bytes": 3178,
+    "sha256": "a0475a5daba33072748615dd20435360e3b2a810bcf64a465131bc878f911256",
+    "git_blob": "ee64ec3c6a74ef88b4b3a2471a8aa8b21e401603"
+  },
+  "parent19_trigger_isolation": {
+    "size_bytes": 21033,
+    "sha256": "d02e12ad66c79d6edae5573a80211c961b2b01a878597a82b81bb6494cd4abfb",
+    "git_blob": "70bd8bf48135abfea7a4e42305e8968d96e7febe"
+  },
+  "findings": [
+    "The unchanged original standable expressions, body helper, terrain availability and fallback, initial fixture method and cleanup reconstruct exactly after transparent taps/frames are erased.",
+    "Only the diagnostic fixture explicitly opens one caller-owned scope. No property switch exists. All unrelated production callers have no active token.",
+    "Actor/destination/thread/level/body identity and last-argument arming bind the original body call. Later short-circuited or abrupt operands are explicitly unobserved; scope-ended does not claim normal completion.",
+    "The final observer cleanup clears native references and never restores a closed or foreign-thread parent.",
+    "No new native getter, terrain/chunk/collision/entity query or actor/geometry/clock/deadline mutation is present.",
+    "The existing late-return observer and lifecycle remain exact. The original initial Boolean/assertion remains authoritative; observer failures cannot replace it.",
+    "The corrected source-derived JSON model includes Gson HTML escaping. Runtime full8192-byte/512-UTF16-line bounds and explicit complete refusal remain authoritative; modeled records are not native results.",
+    "The disabled dedicated wrapper preserves the complete24 original Core steps, runner/actions/conditions/30-minute bound and all five Gradle commands, with one bounded extra collector. No native scope is reduced.",
+    "All19 exact existing parent workflows exclude the proposed push branch; only a separately enabled new wrapper can run."
+  ],
+  "no_native_or_JVM_execution": true,
+  "source_selection": false,
+  "original_budgets_allocated": false,
+  "remaining": [
+    "Independent final Java and wrapper reviews.",
+    "Root separately selects only the ready Boolean, composes actual source with sole CA2 parent, and obtains complete actual-tree peer.",
+    "Exact new run/job/source registration after one selected launch."
+  ]
+}

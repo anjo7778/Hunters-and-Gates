@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "kind": "ra4_terminal_peer_bound_pending_source_contract",
+  "ready": false,
+  "selected": false,
+  "state": "TERMINAL_BOUND_SOURCE_CLEAR_READY_PROPOSAL_UNSELECTED",
+  "source": {
+    "commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "tree": "15c459566f0d7ca062353745132aa289043fa442",
+    "parents": [
+      "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+    ]
+  },
+  "original_execution": {
+    "run_id": 47562980461,
+    "job_id": 145808269739,
+    "job_name": "rendered-journeys",
+    "attempt": 1,
+    "event": "push",
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "native_step_7": "failure",
+    "strict_step_8": "skipped",
+    "collector_step_9": "success",
+    "upload_step_10": "success"
+  },
+  "saved_metadata": {
+    "terminal": {
+      "size_bytes": 21973,
+      "sha256": "bf3c696e18d8fe2ec100c6836af30d5f832d929b0372971fc0c4be321e0837d2",
+      "git_blob": "bac6eb3fcf95cb6847d2ea5c903cd5ed7ff4874e"
+    },
+    "source": {
+      "size_bytes": 4397,
+      "sha256": "b12db1bfe2390e97a73af83f0a1234633747611c355aacdb8a6e241ced917a81",
+      "git_blob": "c0c31f19bc0c1803c71ff250bd705468278e76b2"
+    },
+    "artifact": {
+      "size_bytes": 1334,
+      "sha256": "01501e7520036b920ec93d1e657f97dee2d0c68f2fe042b60005927c8f4a9b95",
+      "git_blob": "2aa142fa5460807503f854fe25889d514685c899"
+    }
+  },
+  "original_artifact": {
+    "id": 15954425877,
+    "name": "huntersgates-modern-journeys-ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "size_bytes": 15697824,
+    "sha256": "eb244da65d2bb017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f",
+    "expired": false,
+    "expires_at": "2026-12-19T21:19:41Z",
+    "state_in_saved_metadata": "unallocated",
+    "fresh_availability_and_allocation_owner": "root"
+  },
+  "original_full_job_log": {
+    "git_blob": "46fea3144f26ede0b8b30ca195f62cdc3ef56d00",
+    "bytes": 5067979,
+    "sha256": "c53648644ad59946f5b5f31b916bd3d9277598fc3932b8ea32a18d9aa3eb0b4a",
+    "scope": "Complete untouched BOM-preserved original job log was saved by root and fully read back through 21 contiguous verified UTF-8 parts, manifest 9f9a58997a2836ab812f57665d2939aeaadcd4ee; no whole-blob readback was attempted, and fetching that whole original blob is forbidden. Its sole original endpoint is permanently consumed. This helper makes no job-log request.",
+    "retrieval_receipt_blob": "6626b195cab993a75659095a137c406c748518f7"
+  },
+  "original_log_provenance": {
+    "custody": {
+      "size_bytes": 1873,
+      "sha256": "236e8cd2e54bed4f0b3e5cb0d165068d70ccd857c54331ce2b9cc639c4675ff8",
+      "git_blob": "6626b195cab993a75659095a137c406c748518f7"
+    },
+    "part_manifest": {
+      "size_bytes": 10563,
+      "sha256": "d521bf1dff18094b386b8868672e07a88bb9df872ff1dbc892c423cfdb2c345f",
+      "git_blob": "9f9a58997a2836ab812f57665d2939aeaadcd4ee"
+    },
+    "root_complete_content_readback": "21 contiguous verified UTF-8 parts, preserving the original BOM and every byte",
+    "whole_blob_fetch_forbidden": true,
+    "this_author_log_or_part_fetches": 0,
+    "this_author_independent_log_reassembly": false,
+    "original_endpoint_already_consumed": true
+  },
+  "final_pending_quartet": {
+    "producer": {
+      "size_bytes": 32928,
+      "sha256": "3a41fcf8a9e9e97a721d29047af32fe9e7146abf25b4715bc1ac12b502f48e49",
+      "git_blob": "f5ae7dbd1ed54d6385af7fc5aa3e3ed2ed1ea154"
+    },
+    "workflow": {
+      "size_bytes": 41780,
+      "sha256": "8484159deb7e369eaae0da333386dedb92d2716d64e514efcd7247e3ac68376f",
+      "git_blob": "9a2194ec8eb208299f2e9345e139dfbd1aaeadfe"
+    },
+    "spec": {
+      "size_bytes": 1954,
+      "sha256": "2bd713986167ca56c3b8aebc27a0d3acf4a4e9c8c32039633eefe1748424ca90",
+      "git_blob": "7febab5ae5539b60491e3b808acddd3d5800efff"
+    },
+    "decoder": {
+      "size_bytes": 35954,
+      "sha256": "35b3303c389bb7b4bf58176e86b9548de9165e84e7fd570f5772b153dcf63620",
+      "git_blob": "ef33fc4b69dcd88a04f14ec5e94b8f251dab07dc"
+    }
+  },
+  "terminal_fill": {
+    "indexed": {
+      "size_bytes": 93836,
+      "sha256": "e3302838bca87cb92d45019841060d02e634c0dade4eb8041a41622d0a5cf65d",
+      "git_blob": "dc1d75c916f7fb47c8255f56bcc11b30bebd6086"
+    },
+    "patch": {
+      "size_bytes": 25885,
+      "sha256": "4784de11474a8fceeedbf4a67230ca74585ae22c2064e1449d978554762c617d",
+      "git_blob": "527c4ff79e16a9471b37ade1b17e404f93cb68d1"
+    },
+    "indexed_spans": 14,
+    "unified_hunks": 11,
+    "all_25_FIXED_values_and_types_bound": true,
+    "whole_producer_embedding_exact": true,
+    "all_39_source_pins_unchanged": true,
+    "outcome_predicates_and_tags_unchanged": true
+  },
+  "historical_preparation": {
+    "map": "bf41c6148106e566db8e6512df342e2fa289ca8b",
+    "contract": "c4a5d0fc8f4303885967a3f212a262a0163b98f7",
+    "handoff": "77d7dd9bf06b007288686a029a6d49a716ee0d67",
+    "scope": "Historical ready-false and terminal-unbound package, retained unchanged. The terminal-bound quartet above supersedes its active source role."
+  },
+  "author_static": {
+    "checks": 256,
+    "checker": {
+      "size_bytes": 11175,
+      "sha256": "6a08b4dfcb1455d877f327ac3b55cae50e72bf73abf6e326834783725be3a7b4",
+      "git_blob": "cd8e806afa72680aae260518a717f0ff3bf3113a"
+    },
+    "proof": {
+      "size_bytes": 15152,
+      "sha256": "184fa0c86fbdfd7fade005ae7c9f01decb456e829fd380cb7efa5759fb8a115b",
+      "git_blob": "34beee566d3f881dfa82dffde2cc934939c63679"
+    },
+    "inputs": {
+      "size_bytes": 3808,
+      "sha256": "65f6c5fcf7ec8e96b5fd21e98213216b46b5708cfcb5d100dce221b2bc4107a1",
+      "git_blob": "b2044bf9ce3385a1f05d8bd9e7fac3e8cb458b67"
+    },
+    "binding": {
+      "size_bytes": 11275,
+      "sha256": "5e7ce63080f1ddd390f16ee1fe94c2d190a8e8e6c582447e8cbb348e36dc2fe7",
+      "git_blob": "d0df72620277b863a7181a2a49b8a684221d6adc"
+    }
+  },
+  "peers": {
+    "producer_source_custody": {
+      "verdict": "CLEAR",
+      "checks": 285,
+      "review": {
+        "size_bytes": 5969,
+        "sha256": "e4491f2a567061d3c2bd541437cbdcf65cdec1e6dad3cce582925d5d18aac7d1",
+        "git_blob": "31be58ed1e5cb6895357c86fae2ad7c65e6478ff"
+      },
+      "proof": {
+        "size_bytes": 16594,
+        "sha256": "b06ca51b31950c2f0b35e7add2fa94f894da3b4e8b9bd731f3e6845b1a96ca56",
+        "git_blob": "7c688e2ae337ceeb86f6e43ec149510a3da645b4"
+      },
+      "checker": {
+        "size_bytes": 16167,
+        "sha256": "47c0bbb6aeda75fc4925c9f25432c0d82d57e44bb324fc6414b4d2e53cc4a79d",
+        "git_blob": "dcf1b3de68684cf4e90591cb40e6c7314c844aa3"
+      },
+      "inputs": {
+        "size_bytes": 5466,
+        "sha256": "b0ca70fe253a7ef482847750c867d8bc0849103843035e45bf3f95dd3006d0ab",
+        "git_blob": "a570db914d3beb48080cdf1a4f4af501127f2ba7"
+      },
+      "binding": {
+        "size_bytes": 19434,
+        "sha256": "57b251d30df34824899fd6e46086625aa111c899c46394ebb3a8d3ce1ad91f46",
+        "git_blob": "34d72716bead2300466ac866e9da639a4f8f2007"
+      },
+      "map": {
+        "size_bytes": 2891,
+        "sha256": "9055a216fe288ab7ec180aad134e4b931cfef2f3dd74af4dce4ed903f69ee7f3",
+        "git_blob": "bd68cbb519df904e1d4e887cb89a40bc71347bff"
+      }
+    },
+    "decoder_spec_pairing": {
+      "verdict": "CLEAR",
+      "checks": 507,
+      "review": {
+        "size_bytes": 8082,
+        "sha256": "c737b1755409a7c27707564345bdd6b2833afee2b3daf6f0a31d4865ec1873a4",
+        "git_blob": "9438b46274f41ace7811d22ebfcdf8e49aafda34"
+      },
+      "proof": {
+        "size_bytes": 11062,
+        "sha256": "c32bd6aebba68e435fd3ffdf4efb2503ac73d3fa230a95e87f7306b12f6886a9",
+        "git_blob": "690575972ae9a00297ebeabf20b66e38555d4c50"
+      },
+      "checker": {
+        "size_bytes": 16314,
+        "sha256": "0803ced826d3656a21d7930cd00ea25552969a47727e82fb3433ef2b2f8f4c3e",
+        "git_blob": "81f37e0eabd79afa74f771ac3f1645990c56d709"
+      },
+      "inputs": {
+        "size_bytes": 4706,
+        "sha256": "d22716cf1214825f0ea76c35eabad3774d974e4aae20286bcd8b2f0eca0738c8",
+        "git_blob": "fda483148e791c48dac923c57a29365c05d66b01"
+      },
+      "map": {
+        "size_bytes": 1354,
+        "sha256": "8b0ee57c4124502f4af9873b3a46ea56078c34be1fb752cf85bbf2af7e0792f4",
+        "git_blob": "ca4322cad27974cfc4a2c86e8286504cb9035955"
+      }
+    }
+  },
+  "root_independent_replay": {
+    "size_bytes": 3815,
+    "sha256": "1ceec19c493632710f508fc15394ba0c102b856cb10569c2cc58db9e7a4a3f91",
+    "git_blob": "62177eafc1629c665712d88d032f2541930c4f6d"
+  },
+  "separate_readiness_proposal": {
+    "selected": false,
+    "spec": {
+      "size_bytes": 1953,
+      "sha256": "4920c847b467412cb01529658f1678d37b6e41070779b0724880826f9af90d5a",
+      "git_blob": "9002be226a55513fbea5043eb2aa8f19283028e5"
+    },
+    "workflow": {
+      "size_bytes": 41782,
+      "sha256": "d62eef29467de143f59c90565a86bcdf26ec8900dfd4a738be21ab7b15331ee3",
+      "git_blob": "6934210dc21441194fa85ff30c28ac254563eab7"
+    },
+    "derivation": {
+      "size_bytes": 5970,
+      "sha256": "24c32751dd41952a94c18a99b05304403a1961a0dbbe8cffddf78614fdf25e4b",
+      "git_blob": "2e00b265fa0195f0e565ba193156e71d46b7a8ca"
+    },
+    "spans": 3,
+    "changes": [
+      "standalone ready Boolean",
+      "embedded ready Boolean",
+      "one explanatory workflow comment"
+    ],
+    "producer_unchanged": true,
+    "decoder_unchanged": true,
+    "inherited_job_if_gate_present": false,
+    "allocation_or_launch_authority": false
+  },
+  "root_composition_source_proposal": {
+    "size_bytes": 889,
+    "sha256": "044a1b75f44117ae59e4519fed5aa68d35cb269c6dd041bcec54bb9e6adb376a",
+    "git_blob": "a5b366122b96b5218e93090c9bb1c0118077dac4"
+  },
+  "proposed_helper": {
+    "branch": "diagnostic/phase6-ad4e80-rider-originals-20261205",
+    "workflow": ".github/workflows/phase6-ad4e80-rider-originals.yml",
+    "job": "inspect-original-ad4e80-rider",
+    "sole_parent": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+    "candidate_commit": null,
+    "candidate_tree": null,
+    "run_id": null,
+    "job_id": null
+  },
+  "preserved_transport": {
+    "whole_original_report": true,
+    "optional_whole_watchdog": true,
+    "existing_opaque_movement_section": true,
+    "new_bespoke_prefix_extraction": false,
+    "selectors_caps_strict_parsing_framing_validation_and_acquisition_logic": "unchanged"
+  },
+  "correction": {
+    "superseded_derivation": "81a6c1755d307db783b5ee861c8a76761e7c66d7",
+    "corrected_derivation": "dc1d75c916f7fb47c8255f56bcc11b30bebd6086",
+    "scope": "Only the third sequential workflow embedding index is corrected from 3690 to 3742 after the preceding 52-byte embedded-spec prose addition. Final quartet and unified patch are unchanged by this index correction."
+  },
+  "remaining_root_gates": [
+    "select and compose the exact ready-only source proposal without relabeling pending evidence",
+    "independently verify the complete actual candidate tree and ordered parent",
+    "freshly verify original source/run/job/artifact metadata and branch absence",
+    "allocate the one original ZIP budget and durably mark consumed before its endpoint",
+    "preserve complete original bytes and exact transport before report-content analysis"
+  ],
+  "authority": {
+    "this_package_allocates_originals": false,
+    "this_package_authorizes_ref_or_launch": false,
+    "root_exclusively_owns_composition_ref_budget_and_launch": true,
+    "static_getter_adapter_selected": false
+  },
+  "limitations": [
+    "The report remains unrecovered at this source review. No charter duration, earlier route acceptance, gameplay cause, repair or native acceptance is inferred.",
+    "Root's original-log custody and full contiguous-part content readback are attributed; only their metadata was independently rehashed here.",
+    "Source and static preservation proofs do not establish a future helper execution or archive availability."
+  ]
+}

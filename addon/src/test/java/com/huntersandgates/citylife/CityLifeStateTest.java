@@ -180,6 +180,25 @@ final class CityLifeStateTest {
         assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
         assertThrows(IllegalArgumentException.class,()->new RepairCargo(source,worker.id(),"minecraft:diamond",0));
     }
+    @Test void finiteOreReceiptRetainsSingleOriginalSourceAndRejectsReplay(){
+        var state=populated();String source="f/0/0/workshop/0",other="f/0/0/workshop/1";
+        state.registerFacility(source,"WORKSHOP",0,0,"Original public supplier");
+        state.registerFacility(other,"WORKSHOP",0,0,"Unrelated workshop");
+        assertTrue(state.recordMunicipalOre(source,0));assertTrue(state.recordMunicipalOre(source,47));
+        assertFalse(state.recordMunicipalOre(source,0));assertFalse(state.recordMunicipalOre(other,1));
+        String saved=CityLifeCodec.encode(state);var restored=CityLifeCodec.decode(saved);
+        assertEquals(1L|(1L<<47),restored.municipalOreMask(source));
+        assertFalse(restored.recordMunicipalOre(source,47));
+        assertEquals(saved,CityLifeCodec.encode(restored));
+        var invalid=JsonParser.parseString(saved).getAsJsonObject();
+        invalid.getAsJsonObject("municipalOre").addProperty("mask",1L<<48);
+        String invalidMask=invalid.toString();
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(invalidMask));
+        invalid=JsonParser.parseString(saved).getAsJsonObject();
+        invalid.getAsJsonObject("municipalOre").addProperty("source","missing");
+        String malformed=invalid.toString();
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(malformed));
+    }
     @Test void workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock(){
         var state=populated();String workshop="f/0/0/workshop/0",shop="f/0/0/shop/0";
         assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));

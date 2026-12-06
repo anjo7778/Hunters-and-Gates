@@ -46,6 +46,10 @@ public final class CityLifeCodec {
                 JsonObject row=new JsonObject();row.addProperty("facility",facility);row.addProperty("value",value);observations.add(row);
             });root.add("waterObservations",observations);
         }
+        if(!s.municipalOreSource.isEmpty()){
+            JsonObject ore=new JsonObject();ore.addProperty("source",s.municipalOreSource);ore.addProperty("mask",s.municipalOreMask);
+            root.add("municipalOre",ore);
+        }
         root.add("parcels",JSON.toJsonTree(s.parcels.values()));
         root.add("hunterJourneys",JSON.toJsonTree(s.hunterJourneys.values()));
         JsonArray funds = new JsonArray(); s.publicFunds.forEach((country, amount) -> {
@@ -63,7 +67,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        optionalFields(root,Set.of("powerObservations","waterObservations"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        optionalFields(root,Set.of("powerObservations","waterObservations","municipalOre"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -214,6 +218,11 @@ public final class CityLifeCodec {
             if(!CityLifeState.validWaterObservation(s.property(id),value))throw invalid();
             put(s.waterObservations,id,value);
         }
+        if(root.has("municipalOre")){
+            var ore=object(root.get("municipalOre"));fields(ore,"source","mask");
+            s.municipalOreSource=text(ore,"source",128,false);
+            s.municipalOreMask=number(ore,"mask",1,MunicipalOrePolicy.MASK);
+        }
         validate(s); return s;
     }
     static void validate(CityLifeState s) {
@@ -249,6 +258,13 @@ public final class CityLifeCodec {
         }
         for (TrainingReport report : s.reports.values()) if (!s.properties.containsKey(report.facility())) throw invalid();
         for (TrainingReservation reservation:s.trainingSessions.values()) if(!s.properties.containsKey(reservation.facility())||s.reports.containsKey(reservation.id())) throw invalid();
+        if(s.municipalOreSource.isEmpty()){
+            if(s.municipalOreMask!=0)throw invalid();
+        }else{
+            var source=s.property(s.municipalOreSource);
+            if(source==null||!source.kind.equals("WORKSHOP")||s.business(source.id)==null
+                    ||s.municipalOreMask==0||!MunicipalOrePolicy.validMask(s.municipalOreMask))throw invalid();
+        }
         Set<UUID> repairCrew=new HashSet<>();
         for(RepairJob job:s.repairs.values()){
             if(!s.properties.containsKey(job.facility))throw invalid();

@@ -31,6 +31,8 @@ public final class CityReconstruction {
         for(BlockPos pos:threatened){
             if(++inspected>512)break;if(!level.hasChunkAt(pos))continue;
             var facility=plan.at(pos.getX(),pos.getY(),pos.getZ()).orElse(null);if(facility==null)continue;
+            // Finite public ore is stock, never a repairable construction asset.
+            if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null)continue;
             var property=state.property(facility.id());if(property==null||property.owner.kind()!=OwnerKind.PUBLIC
                     ||property.renter!=null||CityLifeState.RESIDENTIAL.contains(property.kind))continue;
             BlockState previous=level.getBlockState(pos);if(previous.isAir()||previous.hasBlockEntity()||!previous.getFluidState().isEmpty())continue;
@@ -75,6 +77,7 @@ public final class CityReconstruction {
                 // explosion drops for an occupied room or delete those item entities.
                 if(!level.getEntities((net.minecraft.world.entity.Entity)null,new net.minecraft.world.phys.AABB(pos),entity->
                         entity instanceof net.minecraft.world.entity.LivingEntity||entity.canBeCollidedWith()).isEmpty())break;
+                if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null){job.cursor++;state.changed();continue;}
                 BlockState previous=restore(repair);if(previous==null||previous.hasBlockEntity()){job.cursor++;state.changed();continue;}
                 String workshop=CityLifeService.nearest(state,property.country,property.city,java.util.Set.of("WORKSHOP"),"");
                 boolean materialBacked=MunicipalRepairSupply.required(facility,pos);
@@ -122,6 +125,7 @@ public final class CityReconstruction {
         if(!facility.footprint().contains(point.x(),point.z())||point.y()<facility.minimumY()||
                 point.y()>facility.maximumY()||!level.getWorldBorder().isWithinBounds(pos)||!level.hasChunkAt(pos)||
                 !level.getBlockState(pos).isAir()||level.getBlockEntity(pos)!=null)return null;
+        if(com.huntersandgates.city.infrastructure.MunicipalOreYard.cell(facility,pos)!=null)return null;
         var previous=restore(repair);
         if(previous==null||previous.isAir()||previous.hasBlockEntity()||!previous.getFluidState().isEmpty())return null;
         String workshop=CityLifeService.nearest(state,property.country,property.city,java.util.Set.of("WORKSHOP"),"");

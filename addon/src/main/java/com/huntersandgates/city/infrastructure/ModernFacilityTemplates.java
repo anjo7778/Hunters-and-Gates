@@ -24,6 +24,11 @@ public final class ModernFacilityTemplates {
         var water=MunicipalWaterFixtures.block(f,x,h,z);if(water!=null)return water;
         // A separate, explicitly authored and initially empty construction stock locker.
         if(f.municipalRepairSupplier()&&x==6&&h==1&&z==12)return Blocks.BARREL.defaultBlockState();
+        if(f.municipalOreSupplier()&&h==1){
+            if(x==10&&z==12)return Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING,Direction.NORTH);
+            var ore=MunicipalOreYard.cell(f,new BlockPos(worldX,y,worldZ));
+            if(ore!=null)return ore.resource().block.defaultBlockState();
+        }
         if(f.kind()==FacilityKind.ISLAND_ESTATE)return island(f,x,h,z);
         if(f.kind().training()&&(x==5||x==6)&&z>=4&&z<=14){
             int stairH=4-z;

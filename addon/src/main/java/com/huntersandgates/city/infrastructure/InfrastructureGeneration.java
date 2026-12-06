@@ -48,7 +48,17 @@ public final class InfrastructureGeneration {
             for(int y=f.minimumY();y<=f.maximumY();y++){
                 pos.set(c.x,y,c.z);BlockState state=ModernFacilityTemplates.block(f,c.x,y,c.z);if(state==null)continue;
                 chunk.setBlockState(pos,state,false);
-                if(state.getBlock() instanceof EntityBlock entityBlock){var blockEntity=entityBlock.newBlockEntity(pos.immutable(),state);if(blockEntity!=null)chunk.setBlockEntity(blockEntity);}
+                if(state.getBlock() instanceof EntityBlock entityBlock){
+                    var blockEntity=entityBlock.newBlockEntity(pos.immutable(),state);
+                    if(blockEntity!=null){
+                        // One finite commissioned iron pickaxe, only in the fresh
+                        // ore-supplier's authored barrel. Never refill on load.
+                        if(f.municipalOreSupplier()&&pos.equals(MunicipalOreYard.stock(f))
+                                &&blockEntity instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity barrel)
+                            barrel.setItem(0,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE));
+                        chunk.setBlockEntity(blockEntity);
+                    }
+                }
             }
         }
         chunk.setData(InfrastructureServer.CHUNK_PROOF,plan.fingerprint());chunk.setUnsaved(true);

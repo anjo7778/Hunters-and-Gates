@@ -853,6 +853,96 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    public static void municipalRawSupplyUsesFiniteNativeLootAndLoadsOrdinaryFurnace(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,true,FacilityKind.GOVERNMENT)){
+            var level=fixture.level;var state=fixture.state;var server=level.getServer();
+            var plan=InfrastructureServer.planFor(level).orElseThrow();var source=plan.repairSupplier().orElseThrow();
+            var civic=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            var oreType=com.huntersandgates.city.infrastructure.MunicipalOreYard.Resource.REDSTONE;
+            var cell=com.huntersandgates.city.infrastructure.MunicipalOreYard.cells(source).stream().filter(c->c.resource()==oreType).findFirst().orElseThrow();
+            var ore=cell.position();
+            var machine=com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(source);
+            var stockPos=com.huntersandgates.citylife.MunicipalRepairSupply.locker(source);
+            for(var f:List.of(source,civic)){
+                var pos=com.huntersandgates.citylife.MunicipalRepairSupply.locker(f);
+                level.setBlock(pos,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ()),3);
+            }
+            var stock=(net.minecraft.world.level.block.entity.BarrelBlockEntity)level.getBlockEntity(stockPos);
+            stock.clearContent();stock.setItem(0,new ItemStack(Items.IRON_PICKAXE));
+            level.setBlock(ore,oreType.block.defaultBlockState(),3);
+            level.setBlock(machine,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(source,machine.getX(),machine.getY(),machine.getZ()),3);
+            var furnace=(net.minecraft.world.level.block.entity.FurnaceBlockEntity)level.getBlockEntity(machine);
+            furnace.clearContent();
+            var red=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(civic).stream().filter(c->c.block()==Blocks.REDSTONE_BLOCK).findFirst().orElseThrow().position();
+            var copper=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(civic).stream().filter(c->c.block()==Blocks.COPPER_BLOCK).findFirst().orElseThrow().position();
+            level.setBlock(red,Blocks.REDSTONE_BLOCK.defaultBlockState(),3);CityReconstruction.observe(level,List.of(red));level.setBlock(red,Blocks.AIR.defaultBlockState(),3);
+            var job=state.repairs().stream().filter(j->!j.complete()).findFirst().orElseThrow();
+            var worker=state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.workplace().isEmpty()).findFirst().orElseThrow();
+            helper.assertTrue(state.employ(worker.id(),source.id()),"Existing engineer is employed at the finite public supplier");
+            setCityField(worker,"location",source.id());setCityField(worker,"routine",CityLifeState.Routine.WORKING);
+            var rule=level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING);
+            boolean oldRule=rule.get();
+            try{
+                rule.set(true,server);
+                long cycle=CityLifeService.cycle(server),money=state.totalGold();
+                CityReconstruction.advance(level,state,cycle+1,8);
+                helper.assertTrue(worker.id().equals(job.repairWorker()),"Actual native ore and stock tool admit an existing repair assignment");
+                var body=EntityType.VILLAGER.create(level);body.setUUID(worker.id());body.setNoAi(true);body.setNoGravity(true);
+                body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+                for(var endpoint:List.of(ore,machine)){
+                    var stand=endpoint.offset(0,0,-2);level.setBlock(stand.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    for(int i=0;i<2;i++){
+                        level.setBlock(stand.offset(0,i,0),Blocks.AIR.defaultBlockState(),3);
+                        level.setBlock(stand.offset(0,i,1),Blocks.AIR.defaultBlockState(),3);
+                    }
+                }
+                body.setPos(Vec3.atBottomCenterOf(ore.offset(0,0,-2)));
+                helper.assertTrue(level.addFreshEntity(body),"Existing native worker attends the authored stockpile");
+                var duty=Class.forName("com.huntersandgates.citylife.CityRepairCrew").getDeclaredMethod("duty",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class);
+                duty.setAccessible(true);
+                for(int i=0;i<80;i++)duty.invoke(null,level,state,worker);
+                helper.assertTrue(level.getBlockState(ore).is(oreType.block)&&stock.getItem(0).getDamageValue()==0,
+                        "Same-tick repeats cannot satisfy observed mining time");
+                var raw=Class.forName("com.huntersandgates.citylife.MunicipalRawSupply");
+                var taskMethod=raw.getDeclaredMethod("task",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,String.class);
+                taskMethod.setAccessible(true);var task=taskMethod.invoke(null,level,state,source,"minecraft:redstone_block");
+                helper.assertTrue(task!=null,"Original finite native cell is eligible for actual settlement");
+                // Isolated settlement component: deliberately invoke the private
+                // commit operation after testing its same-tick guard. This is not
+                // a claim that sixty real world ticks or native walking occurred.
+                var extract=raw.getDeclaredMethod("extract",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,task.getClass(),net.minecraft.world.entity.npc.Villager.class);
+                extract.setAccessible(true);
+                helper.assertTrue((boolean)extract.invoke(null,level,state,source,task,body),"Native ore settlement succeeds using the exact original drop table");
+                int dust=0;for(int i=0;i<stock.getContainerSize();i++)if(stock.getItem(i).is(Items.REDSTONE))dust+=stock.getItem(i).getCount();
+                helper.assertTrue(dust>0&&level.getBlockState(ore).isAir()&&stock.getItem(0).getDamageValue()==1
+                        &&state.municipalOreMask(source.id())==(1L<<cell.index())&&state.totalGold()==money,
+                        "One real cell is removed, exact native loot is held, tool wears, and no money is minted");
+                var saved=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+                helper.assertTrue(saved.hg$getServices().cityLife().municipalOreMask(source.id())==(1L<<cell.index()),"Depletion receipt survives native Society save decoding");
+                level.setBlock(ore,oreType.block.defaultBlockState(),3);
+                helper.assertTrue(!(boolean)extract.invoke(null,level,state,source,task,body)&&stock.getItem(0).getDamageValue()==1,
+                        "A fixture replacement of a depleted cell cannot replay its extraction");
+                int jobs=state.repairs().size();CityReconstruction.observe(level,List.of(ore));
+                helper.assertTrue(state.repairs().size()==jobs,"Finite stockpile cells are excluded from automatic reconstruction");
+                level.setBlock(red,Blocks.REDSTONE_BLOCK.defaultBlockState(),3);CityReconstruction.advance(level,state,cycle+1,8);
+                setCityField(worker,"location",source.id());setCityField(worker,"routine",CityLifeState.Routine.WORKING);
+                level.setBlock(copper,Blocks.COPPER_BLOCK.defaultBlockState(),3);CityReconstruction.observe(level,List.of(copper));level.setBlock(copper,Blocks.AIR.defaultBlockState(),3);
+                stock.setItem(2,new ItemStack(Items.RAW_COPPER,8));stock.setItem(3,new ItemStack(Items.COAL));
+                CityReconstruction.advance(level,state,cycle+1,8);
+                body.setPos(Vec3.atBottomCenterOf(machine.offset(0,0,-2)));duty.invoke(null,level,state,worker);
+                helper.assertTrue(stock.getItem(2).isEmpty()&&stock.getItem(3).isEmpty()
+                        &&furnace.getItem(0).is(Items.RAW_COPPER)&&furnace.getItem(0).getCount()==8
+                        &&furnace.getItem(1).is(Items.COAL)&&furnace.getItem(1).getCount()==1&&furnace.getItem(2).isEmpty(),
+                        "Actual raw and fuel stacks move into the native furnace without instant ingot creation");
+                duty.invoke(null,level,state,worker);
+                helper.assertTrue(furnace.getItem(0).getCount()==8&&furnace.getItem(1).getCount()==1&&furnace.getItem(2).isEmpty()
+                        &&state.totalGold()==money,"Repeated same-tick furnace duty cannot duplicate or fast-forward its native inventory");
+                body.discard();
+            }finally{rule.set(oldRule,server);}
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
@@ -1789,14 +1879,18 @@ public final class NativeSocietyCityLifeGameTests {
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();
         final String municipalUtilityTemplate;
+        final boolean municipalOreSupplier;
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
         Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
         Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{this(helper,facilities,false,additional);}
         Fixture(GameTestHelper helper,boolean facilities,boolean municipalPowerPilot,FacilityKind...additional)throws Exception{
             this(helper,facilities,municipalPowerPilot?InfrastructurePlan.POWER_TEMPLATE_POLICY:InfrastructurePlan.TEMPLATE_POLICY,additional);
         }
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,FacilityKind...additional)throws Exception{
-            this.municipalUtilityTemplate=municipalUtilityTemplate;
+        Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalUtilityTemplate,false,additional);
+        }
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,boolean municipalOreSupplier,FacilityKind...additional)throws Exception{
+            this.municipalUtilityTemplate=municipalUtilityTemplate;this.municipalOreSupplier=municipalOreSupplier;
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
             previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             state=SocietyServices.state(level.getServer()).cityLife();
@@ -1825,7 +1919,7 @@ public final class NativeSocietyCityLifeGameTests {
         }
         private InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
             return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.supported(kind)?municipalUtilityTemplate:
-                    kind==FacilityKind.WORKSHOP&&InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY.equals(municipalUtilityTemplate)?InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
+                    kind==FacilityKind.WORKSHOP&&InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY.equals(municipalUtilityTemplate)?(municipalOreSupplier?InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY):InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
         void buildArena(){var arena=training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             for(int x=arena.minX();x<=arena.maxX();x++)for(int z=arena.minZ();z<=arena.maxZ();z++){
                 level.setBlock(new BlockPos(x,arena.minY()-1,z),Blocks.SMOOTH_STONE.defaultBlockState(),3);

@@ -137,7 +137,10 @@ final class CityRepairCrew {
         var job=assigned(state,worker);
         boolean validJob=job!=null&&valid(level,state,job,worker,state.business(worker.workplace));
         var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
-        if(supply!=null)return navigate(level,worker,body,supply.facility(),supply.position());
+        if(supply!=null){
+            if(validJob)CityRepairProcurement.rawAttendance(level,state,worker,job);
+            return navigate(level,worker,body,supply.facility(),supply.position());
+        }
         if(!validJob||worker.trip!=null||!worker.destination.isEmpty()||!job.facility.equals(worker.location))return false;
         var facility=InfrastructureServer.facility(level,job.facility).orElseThrow();
         return navigate(level,worker,body,facility,point(job));

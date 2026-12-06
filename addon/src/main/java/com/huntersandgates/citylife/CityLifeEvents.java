@@ -106,6 +106,13 @@ public final class CityLifeEvents {
         if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
         if(!CityLifeService.mayUse(player,event.getPos(),false)){event.setCanceled(true);player.displayClientMessage(Component.literal("This property requires its owner's keycard or permission."),true);return;}
         var level=player.serverLevel();var pos=event.getPos();
+        var plan=InfrastructureServer.planFor(level).orElse(null);
+        var city=CityLifeService.state(level.getServer());
+        if(MunicipalPowerService.bound(city,plan)&&plan.repairSupplier().filter(f->f.municipalOreSupplier()
+                &&pos.equals(com.huntersandgates.city.infrastructure.MunicipalOreYard.furnace(f))
+                &&city.property(f.id())!=null&&city.property(f.id()).owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))).isPresent()){
+            event.setCanceled(true);player.displayClientMessage(Component.literal("Municipal furnace: use its public supplier barrel for material deliveries."),true);return;
+        }
         if(level.hasChunkAt(pos)){
             var block=level.getBlockState(pos);
             if(block.is(net.minecraft.world.level.block.Blocks.CAULDRON)||block.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON))

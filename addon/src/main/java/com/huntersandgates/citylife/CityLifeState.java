@@ -337,6 +337,8 @@ public final class CityLifeState {
     // Physical observations only; immutable source/consumer links come from the saved plan.
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
     final Map<String,Integer> waterObservations=new LinkedHashMap<>();
+    String municipalOreSource="";
+    long municipalOreMask;
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
     final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();
@@ -394,6 +396,15 @@ public final class CityLifeState {
     boolean forgetWaterObservation(String facility){
         if(waterObservations.remove(facility)==null)return false;
         changed();return true;
+    }
+    /** The source and mask are retained once, never reset on depletion. */
+    public long municipalOreMask(String facility){
+        return municipalOreSource.isEmpty()||municipalOreSource.equals(facility)?municipalOreMask:-1;
+    }
+    boolean recordMunicipalOre(String facility,int index){
+        var p=properties.get(facility);long mask=municipalOreMask(facility);
+        if(p==null||!p.kind.equals("WORKSHOP")||!MunicipalOrePolicy.canExtract(mask,index))return false;
+        municipalOreSource=facility;municipalOreMask=MunicipalOrePolicy.extract(mask,index);changed();return true;
     }
     /** Ordinary public retail is held while its existing original-block repair
      * records await inspection or restoration. A threatened block is not proof

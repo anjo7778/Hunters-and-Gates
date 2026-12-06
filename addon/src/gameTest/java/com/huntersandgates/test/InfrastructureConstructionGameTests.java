@@ -98,6 +98,49 @@ public final class InfrastructureConstructionGameTests {
             var reached=walk(forward,f);for(var room:f.rooms())helper.assertTrue(reached.stream().anyMatch(p->room.bounds().contains(p.getX()+.5,p.getY(),p.getZ()+.5)),"Rotated facility disconnects a reserved room: "+kind+" "+direction+" "+room.kind());
         }helper.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=300)
+    public static void finiteMunicipalOreSupplierAuthorsPhysicalStockAndDoesNotRefillOnReplay(GameTestHelper helper)throws Exception{
+        var old=facility(FacilityKind.WORKSHOP,Direction.NORTH,71);
+        var workshop=new InfrastructurePlan.Facility(old.id(),old.site(),old.kind(),old.footprint(),old.groundY(),old.facing(),
+                InfrastructurePlan.ORE_SUPPLIER_TEMPLATE_POLICY,old.rooms());
+        var civicBox=new InfrastructurePlan.Footprint(64,0,95,31);
+        var retailBox=new InfrastructurePlan.Footprint(112,0,127,15);
+        var civic=new InfrastructurePlan.Facility("f/0/0/government/0",old.site(),FacilityKind.GOVERNMENT,civicBox,71,Direction.NORTH,
+                InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.GOVERNMENT,civicBox,71));
+        var retail=new InfrastructurePlan.Facility("f/0/0/shop/0",old.site(),FacilityKind.SHOP,retailBox,71,Direction.NORTH,
+                InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,InfrastructurePlan.rooms(FacilityKind.SHOP,retailBox,71));
+        var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);
+        constructor.setAccessible(true);
+        var plan=(InfrastructurePlan)constructor.newInstance(7L,"a".repeat(64),"b".repeat(64),List.of(workshop,civic,retail),List.of(),List.of());
+        Map<Long,ProtoChunk> chunks=new LinkedHashMap<>();
+        for(int x=0;x<2;x++)for(int z=0;z<2;z++){
+            var pos=new ChunkPos(x,z);var chunk=chunk(helper,pos,60);InfrastructureGeneration.build(chunk,plan);chunks.put(pos.toLong(),chunk);
+        }
+        var cells=MunicipalOreYard.cells(workshop);
+        helper.assertTrue(cells.size()==48&&MunicipalOreYard.cells(old).isEmpty(),"Only the fresh explicit ore supplier has its finite authored stockpile");
+        for(var cell:cells){
+            var pos=cell.position();var chunk=chunks.get(new ChunkPos(pos).toLong());
+            helper.assertTrue(chunk.getBlockState(pos).is(cell.resource().block),"Native writer authors actual finite ore cell "+cell.index());
+        }
+        var stock=MunicipalOreYard.stock(workshop);var machine=MunicipalOreYard.furnace(workshop);
+        var chunk=chunks.get(new ChunkPos(stock).toLong());
+        var barrel=(net.minecraft.world.level.block.entity.BarrelBlockEntity)chunk.getBlockEntities().get(stock);
+        helper.assertTrue(barrel!=null&&barrel.getItem(0).is(net.minecraft.world.item.Items.IRON_PICKAXE)&&barrel.getItem(0).getCount()==1,
+                "The fresh commissioned public stock contains one actual initial tool, not raw or finished material items");
+        for(int slot=1;slot<barrel.getContainerSize();slot++)helper.assertTrue(barrel.getItem(slot).isEmpty(),"No hidden material grants");
+        helper.assertTrue(chunk.getBlockEntities().get(machine) instanceof net.minecraft.world.level.block.entity.FurnaceBlockEntity,
+                "Original reserved stockpile has an actual native furnace");
+        var consumed=cells.getFirst().position();var source=chunks.get(new ChunkPos(consumed).toLong());
+        source.setBlockState(consumed,Blocks.AIR.defaultBlockState(),false);barrel.clearContent();
+        for(var generated:chunks.values())InfrastructureGeneration.build(generated,plan);
+        helper.assertTrue(source.getBlockState(consumed).isAir()&&barrel.isEmpty(),
+                "Repeating the exact native generation transaction cannot replenish the removed cell or initial tool");
+        var saved=InfrastructureSavedData.create(plan);var tag=saved.save(new CompoundTag(),helper.getLevel().registryAccess());
+        var loaded=InfrastructureSavedData.load(tag,helper.getLevel().registryAccess());
+        helper.assertTrue(loaded.healthy()&&loaded.plan().repairSupplier().filter(workshop::equals).isPresent(),
+                "Versioned supplier identity and finite source geometry survive original plan save decoding");
+        helper.succeed();
+    }
     @GameTest(template="empty",timeoutTicks=200)
     public static void nativeFacilityPreflightPreservesExistingChunksAndInventoriesAndRejectsVoid(GameTestHelper helper)throws Exception{
         var f=facility(FacilityKind.HOUSE,Direction.NORTH,71);var plan=plan(f);var old=chunk(helper,new ChunkPos(0,0),60);old.setPersistedStatus(ChunkStatus.FEATURES);long before=hash(old);

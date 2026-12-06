@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "root_original_artifact_ZIP_budget_consumed_before_hosted_endpoint",
+  "at_utc": "2026-12-05 21:41:49 UTC",
+  "owner": "/root",
+  "artifact_id": 15954425877,
+  "artifact_bytes": 15697824,
+  "artifact_sha256": "eb244da65d2bb017ab783bfdc86cd87a4efc15b88e6d77325b0a528174c7c41f",
+  "original_source": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_run_id": 47562980461,
+  "source_job_id": 145808269739,
+  "helper_commit": "6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+  "helper_branch": "diagnostic/phase6-ad4e80-rider-originals-20261205",
+  "contract": {
+    "size_bytes": 4775,
+    "sha256": "8f98eb7b3001bd271f07c6f5c9818de2e251105a8acaff4a468cc33888c79569",
+    "git_blob": "608d6f1f79cd3e1a5f9f7371626248c52e54e605"
+  },
+  "intent": {
+    "size_bytes": 1228,
+    "sha256": "3a2bb07af6a3417a2d2988816fc380984f1fb06c82f6200e7cdde99f4b6de053",
+    "git_blob": "dda2fe2de89d6ed9f97e67ed56af0a52cd0e4673"
+  },
+  "fresh_metadata": {
+    "size_bytes": 26612,
+    "sha256": "035c3ae99cd48fdf1093da262f01cdb6b1fdb22ee1dc627959863bb5286b1f59",
+    "git_blob": "2a755f1b47f053cea322021e9da14a5cecaad3c9"
+  },
+  "maximum_requests": 1,
+  "budget_consumed": true,
+  "requests_issued_at_receipt": 0,
+  "retry_allowed": false,
+  "retained_copy_budget_is_distinct": true
+}

@@ -357,6 +357,19 @@ jobs:
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
           ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :test :runCityProviderNative
           python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-native-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA"
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          source=Path('build/city-provider-native-country-sites')
+          out=Path('../work/evidence/native-country-sites-fresh')
+          (out/'world/data').mkdir(parents=True)
+          shutil.copy2(source/'city-civilization-native-result.json',out/'city-civilization-native-result.json')
+          shutil.copy2(source/'world/level.dat',out/'world/level.dat')
+          for owner in ('huntersgates_physical_cities','huntersgates_city_provider','huntersgates_countries'):
+              shutil.copy2(source/'world/data'/f'{owner}.dat',out/'world/data'/f'{owner}.dat')
+          (out/'EVIDENCE_ONLY.txt').write_text('Original fresh saved-byte evidence only; never used as a native fixture world.\n')
+          PY
+          python ../tools/verify_city_civilization_native.py ../work/evidence/native-country-sites-fresh/city-civilization-native-result.json --world ../work/evidence/native-country-sites-fresh/world --source "$GITHUB_SHA"
           ./gradlew --no-daemon -PwithoutSociety=$ABSENT -PcityProviderPreview=true -PcityCivilization=true -PcityCivilizationReopen=true -PcityTerrainJar="$CITY_NATIVE_JAR" -PcityTerrainSha256="$CITY_NATIVE_SHA" -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewRun=country-sites :runCityProviderNative
           python ../tools/verify_city_civilization_native.py build/city-provider-native-country-sites/city-civilization-reopen-result.json --world build/city-provider-native-country-sites/world --source "$GITHUB_SHA" --reopen
       - name: Preserve original source, saved-owner and native failure evidence
@@ -366,6 +379,7 @@ jobs:
           name: native-country-sites-${{ matrix.society }}-${{ github.sha }}
           path: |
             docs/modern-city-overhaul/vendor/cityworld-civilization/
+            work/evidence/native-country-sites-fresh/
             work/vendor-build/native-country-sites/hg-terrain-build.json
             work/vendor-build/native-country-sites/hg-terrain-build*.log
             addon/build/test-results/

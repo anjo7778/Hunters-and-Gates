@@ -35,6 +35,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid=HuntersGatesTestMod.MOD_ID,value=Dist.DEDICATED_SERVER)
 public final class CityProviderNativeProbe {
     private static final List<Map<String,Object>> CHECKS=new ArrayList<>();
+    private static final List<Map<String,Object>> MARKET_FRONTAGE_CHECKS=new ArrayList<>();
     private static MinecraftServer server;
     private static ServerLevel city;
     private static CityGenerationProvider provider;
@@ -117,8 +118,11 @@ public final class CityProviderNativeProbe {
                 if(Boolean.getBoolean("huntersgates.cityArchitectureProof")){
                     require(net.neoforged.fml.ModList.get().isLoaded("huntersgates_city_architecture"),"Original native architecture module is required");
                     var fingerprint=provider.configurationHash(city);
-                    require(provider.version().contains("adapter-5-architecture-3")&&fingerprint.matches("[0-9a-f]{64}"),"Actual native material/library identity is absent");
-                    CHECKS.add(Map.of("name","native_architecture_material_library_identity","provider",provider.version(),"configuration",fingerprint));
+                    require(provider.version().contains("adapter-6-architecture-3")&&fingerprint.matches("[0-9a-f]{64}"),"Actual native material/library identity is absent");
+                    var frontagePolicy=Class.forName("com.huntersandgates.cityprovider.CityMarketFrontagePolicy").getField("POLICY").get(null);
+                    require(CityMarketFrontageNativeChecks.POLICY.equals(frontagePolicy),"Selected native runtime has a different market frontage policy");
+                    CHECKS.add(Map.of("name","native_architecture_material_library_identity","provider",provider.version(),"configuration",fingerprint,"frontage_policy",frontagePolicy));
+                    CityMarketFrontageNativeChecks.run(MARKET_FRONTAGE_CHECKS);
                     pending=findOriginalArchitecture();
                     phase=3;report("running",null);
                 }else finish(null);
@@ -419,6 +423,7 @@ public final class CityProviderNativeProbe {
         try{
             var data=new java.util.LinkedHashMap<String,Object>();data.put("schema",1);data.put("status",status);data.put("street_access_mode",STREET_ACCESS);data.put("scope","native provider component only; not whole-city/NPC/transport/performance acceptance");
             data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("updated_utc",Instant.now().toString());data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);data.put("checks",List.copyOf(CHECKS));
+            if(Boolean.getBoolean("huntersgates.cityArchitectureProof"))data.put("market_frontage",Map.of("schema",1,"policy",CityMarketFrontageNativeChecks.POLICY,"checks",List.copyOf(MARKET_FRONTAGE_CHECKS)));
             if(architectureObservation!=null)data.put("architecture_observation",architectureObservation);
             if(failure!=null)data.put("error",failure.toString());
             Files.writeString(FMLPaths.GAMEDIR.get().resolve("city-provider-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));

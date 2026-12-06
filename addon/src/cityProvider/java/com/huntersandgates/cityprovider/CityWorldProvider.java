@@ -44,7 +44,7 @@ public final class CityWorldProvider implements CityGenerationProvider {
     }
     public CityWorldProvider(){CityGenerationProviders.register(this);}
     @Override public ResourceLocation id(){return ResourceLocation.fromNamespaceAndPath("huntersgates","cityworld");}
-    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+(architectureEnabled()?"/adapter-5-architecture-3-roads-2.0.0":"/adapter-2-roads-2.0.0");}
+    @Override public String version(){return net.neoforged.fml.ModList.get().getModContainerById("cityworld").orElseThrow().getModInfo().getVersion()+(architectureEnabled()?"/adapter-6-architecture-3-roads-2.0.0":"/adapter-2-roads-2.0.0");}
     @Override public boolean supports(ServerLevel level){return level.getChunkSource().getGenerator() instanceof CityWorldChunkGenerator;}
     @Override public String configurationHash(ServerLevel level){
         if(!supports(level))throw new IllegalArgumentException("Not a CityWorld level");
@@ -63,7 +63,12 @@ public final class CityWorldProvider implements CityGenerationProvider {
         }
         encoded+="\nRoads=2.0.0; surface="+com.huntersandgates.transport.roads.RoadSurfacePalette.ROADS_POLICY;
 
-        if(architectureEnabled())encoded+="\nArchitecture="+CityArchitectureIdentity.capture(level);
+        if(architectureEnabled()){
+            encoded+="\nArchitecture="+CityArchitectureIdentity.capture(level);
+            // Admission changes native RNG consumption and subsequent choices in the same map.
+            // Existing saves must retain their recorded runtime rather than silently adopt this rule.
+            encoded+="\nMarket frontage="+CityMarketFrontagePolicy.POLICY;
+        }
         var facilities=CityWorldFacilityReservations.fingerprint(level);
         if(facilities.isPresent())encoded+="\nNative facility sites="+facilities.orElseThrow();
         if(earthSettings(encodedTree).isPresent())encoded+="\nTellus projection="+TellusOrigin.projectionMode();

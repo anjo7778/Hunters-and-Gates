@@ -69,7 +69,7 @@ jobs:
           ABSENT=false
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture :runCityProviderNative
-          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture/city-provider-native-result.json --source "$GITHUB_SHA" --architecture
+          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --market-frontage
       - name: Walk from actual native asphalt through original doors to upper homes
         working-directory: addon
         shell: bash
@@ -77,7 +77,7 @@ jobs:
           ABSENT=false
           if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
           ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=true -PcityArchitectureStreetProof=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT -PcityPreviewRun=architecture-street :runCityProviderNative
-          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture-street/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --street-access
+          python ../tools/verify_city_provider_native.py build/city-provider-native-architecture-street/city-provider-native-result.json --source "$GITHUB_SHA" --architecture --street-access --market-frontage
       - name: Reserve native facility space and reopen its real saved world
         working-directory: addon
         shell: bash
@@ -154,13 +154,14 @@ jobs:
         working-directory: addon
         env:
           JAVA_TOOL_OPTIONS: -Dhuntersgates.cityPreviewSchematic=${{ matrix.schematic }}
-        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=${{ matrix.architecture }} -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=${{ matrix.seed }} :runCityProviderPreview
+        run: xvfb-run -a ./gradlew --no-daemon -PcityProviderPreview=true -PcityArchitecture=${{ matrix.architecture }} -PcityPreviewMarketFrontage=${{ matrix.variant == 'market-close-views' }} -PfullPackRuntime=true -PtransportRuntime=true -PcityPreviewSeed=${{ matrix.seed }} :runCityProviderPreview
       - name: Independently reject missing, failed or stale preview evidence
         env:
           EXPECT_ARCHITECTURE: ${{ matrix.architecture }}
         run: |
           EXTRA=()
-          if [ "$EXPECT_ARCHITECTURE" = true ]; then EXTRA+=(--architecture); fi
+          if [ "$EXPECT_ARCHITECTURE" = true ]; then EXTRA+=(--architecture --market-frontage); fi
+          if [ "${{ matrix.variant }}" = market-close-views ]; then EXTRA+=(--market-walk); fi
           python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed ${{ matrix.seed }} --terrain vanilla "${EXTRA[@]}"
       - name: Preserve native screenshots and failure diagnostics
         if: always()
@@ -274,9 +275,11 @@ jobs:
       - name: Verify all four actual frames and saved-world geography
         run: |
           ARCHITECTURE=
-          if [ "${{ matrix.architecture }}" = true ]; then ARCHITECTURE=--architecture; fi
+          if [ "${{ matrix.architecture }}" = true ]; then ARCHITECTURE='--architecture --market-frontage'; fi
           python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed 9 --terrain tellus $ARCHITECTURE
-          python tools/export_city_preview_world.py addon/build/city-provider-preview --output addon/build/city-tellus-dev-export --source "$GITHUB_SHA" --seed 9
+          EXPORT_IDENTITY=
+          if [ "${{ matrix.architecture }}" = true ]; then EXPORT_IDENTITY=--market-frontage; fi
+          python tools/export_city_preview_world.py addon/build/city-provider-preview --output addon/build/city-tellus-dev-export --source "$GITHUB_SHA" --seed 9 $EXPORT_IDENTITY
       - name: Preserve original source identities and native evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

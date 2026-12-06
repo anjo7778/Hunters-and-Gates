@@ -1,0 +1,78 @@
+# Original market frontage admission
+
+Development work for Minecraft 1.21.1, NeoForge and Java 21. This policy has its own generation identity. Source review and reader controls do not establish native gameplay acceptance; exact-source compilation, native component execution and the ordinary rendered preview must qualify it separately.
+
+## Observed defect and scope
+
+PR238's original market preview at head `0c3ab21e01c5bb3adeaf287e42387dc70db1cb6f`, tested merge `cb224fa22ece9eeb1838edb49c68c65fe4541b36`, passed its existing camera/furniture/save-rejoin reader. Artifact `16002070088` nevertheless records all eight market neighbours as already planned and none as an actual `RoadLot`. A visible facade and three photographed shops therefore do not establish a direct street connection or physical entry.
+
+The pinned CityWorld source is `96353dc12247ed15cefcc4385f59e9b03e29149c`. Its public `PlatMap.placeSpecificClip` first tries the native driveway matcher, then permits ordinary placement without frontage. Native driveway paving recognises an adjacent, same-map actual `RoadLot`; the wider `isExistingRoad` predicate also accepts roundabout centres. The earlier artifact does not identify which placement branch executed for that particular market.
+
+This branch combines the frozen PR237 terminal/read-recovery head `5c5e23495da4df024a97083149a5211108e05c17` with the frozen PR238 preview head above, then adds the scoped market policy. Their original CI results remain attributed to their own source identities. Neither branch, PR218, the development base, main, releases, Dev006 nor user saves are rewritten by this work.
+
+The development base subsequently added `ec3076d74637a12533c3c33691f787867ffc82f1` and `f513e81628f9a1e54fcd0eda7e7c41b83f4096c7` for public repair availability and a municipal power pilot. Those disjoint changes are integrated unchanged into this isolated review branch. They are not a merge of PR218. Their new physical feeder/meter and retail-capacity requirements remain authoritative: combined rendered purchase success must establish real supply, and cannot borrow the earlier source's passing ferry or counter receipts. The existing smoke route does not explicitly explore GOVERNMENT before its supermarket, so a newly enrolled pilot creates an additional native qualification boundary rather than permission to fabricate supply or bypass its gate.
+
+## Native ownership and admission
+
+`CityMarketFrontagePolicy.POLICY` is `hg_market_native_road_frontage_v1`. It applies only while the architecture module is loaded and only to a native `Clipboard` loaded from the installed original market in `Lowrise`, `Midrise` or `Neighborhood`. The loader validates the actual input streams against the original architecture-3 structure and sidecar pins, including their bounded sizes. The canonical path cannot be linked. A different path, extension, family or same-basename third-party clipboard retains native behaviour.
+
+The policy retains CityWorld's bounded candidate enumeration, native rotations/mirrors, biome and buildability predicates, selection RNG, selected placement and lot objects. It adds no road generator, replacement planner or terrain writes. For this owned market:
+
+1. Every candidate cell must pass native city range, structure reservation and shape refusal authorities before selection.
+2. An authored transformed opening must face a same-map actual `RoadLot`. A roundabout centre alone cannot supply frontage.
+3. No legal candidate returns `false` without entering the ordinary no-frontage fallback.
+4. A successful placement must produce all four actual `ClipboardLot` objects, sharing the exact clipboard instance and correct world chunk coordinates.
+5. At constructor return, the same four objects and an opening-to-road relationship must still exist after later native validation and backfill.
+
+The final constructor check matters because native `ShapeProvider.populateLots` catches `Exception`. Per-map failure and placement records survive that catch; a damaged plan fails before `CityWorldGenerator` can publish it. The records are lazily allocated so a Mixin field initializer cannot erase observations produced inside the target constructor. There is no thread-local or shared mutable placement context.
+
+This is **preflight plus rejection before publication**, not rollback of unexpected native partial writes. Detached native tests inspect rejected plans and verify the final constructor boundary. The known production caller places these schematics during construction. Any future caller that mutates a previously published map needs a separate admission review.
+
+Removing a fallback can change random consumption and subsequent placements in the same map. Filtering native candidates can change market frequency and location. No promise of identical downstream non-market layouts is made.
+
+## Saved generation identity
+
+Architecture-enabled provider versions now end in `/adapter-6-architecture-3-roads-2.0.0`, and the configuration hash includes the explicit frontage policy as well as the existing asset/material/furniture identities. Architecture-disabled profiles retain `/adapter-2-roads-2.0.0` and their prior configuration calculation.
+
+The existing exact `CityProviderBinding.requireSame` authority remains responsible for saved-world compatibility. An older architecture save must use its recorded runtime; it must not silently acquire this changed generator. The immutable Dev006 package's original adapter-5 allowance remains historical and unchanged.
+
+## Separate native admission component
+
+The ordinary dedicated-server `CityProviderNativeProbe` preserves its original fourteen architecture checks and nineteen street-access checks. A separate `market_frontage` result contains twelve admission cases:
+
+- Exact installed original asset and native public API identification.
+- No-road and roundabout-centre rejection with all 100 map cell references and nature counts unchanged.
+- Reservation, city-range and shape refusal at one footprint cell without partial placement.
+- A legal complete four-slice placement beside a real road.
+- An invalid candidate competing with a valid candidate, using a seed first observed through the native public control.
+- A byte-identical, same-basename clipboard at an unowned path retaining native fallback.
+- A valid complete constructor result.
+- Rejection after native validation replaces a market slice or its frontage road, including a deliberate exception swallowed by the actual upstream population method.
+
+These cases use detached native planning objects with deliberately controlled candidate ground and a narrow `ShapeProvider_Normal` subclass. The subclass overrides population/refusal seams; it is not the exact ordinary terrain profile. In particular, upstream's exact-class river/ocean setup does not activate on this subclass. These cases qualify admission mechanics, not terrain appearance or natural-world shop access.
+
+The original five building visits, street-to-door walks, upstairs paths, AI/physics and intact market beds remain independent requirements. Their limits are unchanged. Native compilation and Mixin application are required in both Society-present and Society-absent profiles.
+
+## Actual normal-terrain three-shop walk
+
+The existing seed-9 normal vanilla market preview enables `-PcityPreviewMarketFrontage=true`. Its requested market, 4,096-block/120-second discovery, existing six frames, original camera predicates, fifteen-minute global preview limit and four-minute ordinary phase limit remain unchanged. No other building or distant road can replace a failed target.
+
+After the three original storefront captures, the preview admits one ordinary adult nitwit villager per observed shop. Each visitor starts once on actual `roads:asphalt` in an admitted native `RoadLot`, 8–24 horizontal blocks from its particular actual door. Settlement remains at most 200 real server ticks; walking remains at most 400 ticks per visitor. The existing native brain/navigation input pattern supplies the goal. The fixture does not teleport admitted visitors, disable AI/gravity, open doors by writes, build paths or change native clocks.
+
+The evidence records actual actor UUIDs, native paths, every server-tick body position and actor tick, the transformed opening contact and crossing, the photographed front-door crossing, and the final whole body beyond that door's inner plane. Reaching an interior room through the side lobby cannot substitute for that shop's front entrance. A road on one side of the building may fail the existing distance or route bounds for another shop; that remains a failed preview rather than grounds to extend the bounds.
+
+The original disk save, server shutdown and fresh-server reopen follow the walks. The same saved binding, complete market footprint and deterministic native frontage observation must survive. This rechecks frontage after reload; it does not claim a second physical walk unless one is actually executed.
+
+## Evidence reader contracts
+
+Historical readers retain their default adapter-5 architecture contract. New evidence uses explicit flags:
+
+```text
+verify_city_provider_native.py RESULT --source SHA --architecture --market-frontage
+verify_city_provider_native.py RESULT --source SHA --architecture --street-access --market-frontage
+verify_city_provider_preview.py DIRECTORY --source SHA --seed 9 --terrain vanilla --architecture --market-frontage --market-walk
+```
+
+Other architecture previews use `--market-frontage` for the new saved identity without claiming a three-shop walk. The verified Tellus development exporter accepts the same explicit identity flag. Synthetic reader tests reject incomplete footprints, false road contacts, wrong identity/source, missing or repeated visitors, altered limits, disconnected traces, wrong opening/door crossings, partial-body arrivals and changed frontage after reload. These tests are reader controls and are never presented as native-world receipts.
+
+Full combined city, country, infrastructure, paid transport and visual acceptance remain separate. A successful component or market preview cannot activate or release the overhaul.

@@ -9,6 +9,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import com.huntersandgates.worldgen.provider.CityGenerationProviders;
 import com.huntersandgates.worldgen.provider.CityProviderBinding;
 import com.huntersandgates.worldgen.provider.CityProviderServer;
+import com.huntersandgates.cityprovider.CityMarketFrontagePolicy;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -74,6 +75,7 @@ public final class CityProviderPreview {
     private final String requestedBuilding=System.getProperty("huntersgates.cityPreviewSchematic","");
     private final boolean tellus=Boolean.getBoolean("huntersgates.cityPreviewTerrain");
     private final boolean civilization=Boolean.getBoolean("huntersgates.cityPreviewCivilization");
+    private final boolean marketFrontageWalk=Boolean.getBoolean("huntersgates.cityPreviewMarketFrontage");
     private final String diagnosticWorld=System.getProperty("huntersgates.cityPreviewExistingWorld","");
     private int creationStage,guiFrames,creationCaptureAfter;
     private boolean creationCaptured;
@@ -87,6 +89,8 @@ public final class CityProviderPreview {
     private int stage, worldFrames, captureAfter;
     private int marketCloseIndex;
     private boolean marketClosePreparing;
+    private CompletableFuture<Map<String,Object>> marketWalkOperation;
+    private volatile Map<String,Object> marketWalkProof,marketReopenFrontage;
     private long stepStart=started;
     private long betaWarningSeen,lastCaptureReport;
     private String phase="native title screen", capture;
@@ -120,6 +124,8 @@ public final class CityProviderPreview {
         if(furnishings&&(!architecture||!net.neoforged.fml.ModList.get().isLoaded("mcwfurnitures")||!requestedBuilding.isEmpty()))throw new IllegalStateException("Native furniture preview requires its explicit original binary profile and native house selection");
         if(!requestedBuilding.isEmpty()&&(!architecture||!ORIGINAL_BUILDINGS.contains(requestedBuilding)))throw new IllegalStateException("Requested original building is not in the native preview library");
         if(civilization&&!tellus)throw new IllegalStateException("Native infrastructure preview requires its exact Tellus construction profile");
+        if(marketFrontageWalk&&(!originalResidence||tellus||civilization||!"hg_market_lane_homes_01".equals(requestedBuilding)))
+            throw new IllegalStateException("Three-shop walking requires the exact original market in the normal vanilla preview");
         if(!diagnosticWorld.isEmpty()&&(!civilization||!diagnosticWorld.matches("[A-Za-z0-9_-]{1,80}")))throw new IllegalStateException("Invalid isolated diagnostic world");
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::render);
@@ -277,6 +283,23 @@ public final class CityProviderPreview {
                     prepareClientFlight();final int index=marketCloseIndex;operation=onServer(()->positionMarketShop(index));marketClosePreparing=true;
                     phase("prepare actual individual shop front "+(index+1));return;
                 }
+                if(marketFrontageWalk&&marketWalkOperation==null){
+                    marketWalkOperation=new CompletableFuture<>();
+                    operation=onServer(()->{
+                        var level=player().serverLevel();
+                        var doors=nativeMarketStorefronts(level).stream().map(front->new CityMarketFrontageWalk.Door(front.block(),front.door(),front.facing())).toList();
+                        var nativeWalk=CityMarketFrontageWalk.begin(level,residenceFootprint,doors);
+                        nativeWalk.whenComplete((proof,error)->{if(error==null)marketWalkOperation.complete(proof);else marketWalkOperation.completeExceptionally(error);});
+                        marketWalkOperation.whenComplete((proof,error)->{if(marketWalkOperation.isCancelled())nativeWalk.cancel(false);});
+                    });
+                    phase("native visitors walk from roads into all three actual shops");return;
+                }
+                if(marketFrontageWalk&&marketWalkProof==null){
+                    if(!operation.isDone())return;
+                    operation.join();
+                    if(!marketWalkOperation.isDone())return;
+                    marketWalkProof=marketWalkOperation.join();
+                }
                 if(tellus&&!ruralCaptured){advanceRuralPreview();return;}
                 operation=onServer(()->{
                     var lot=lots.getFirst();var level=player().serverLevel();
@@ -308,6 +331,11 @@ public final class CityProviderPreview {
                     var nativeLot=CityGenerationProviders.forWorld(level).orElseThrow().peekLot(level,lots.getFirst().chunk());
                     if(nativeLot.isEmpty())throw new IllegalStateException("Rejoined generated lot lost planned metadata");
                     positionAtResidence(lots.getFirst());
+                    if(marketFrontageWalk){
+                        marketReopenFrontage=CityMarketFrontageWalk.observeFrontage(level,residenceFootprint);
+                        if(!marketReopenFrontage.equals(marketWalkProof.get("frontage")))
+                            throw new IllegalStateException("Actual market footprint or native frontage changed across fresh-server reopen");
+                    }
                     checks.add(Map.of("step","same-provider real disk-save and fresh native server rejoin","binding",initialBinding.toString(),"lot",nativeLot.orElseThrow().id(),"checkpoint",file.getFileName().toString()));
                 });next("verify actual reopened provider and furniture");
             }else if(stage==15&&operation.isDone()){
@@ -319,6 +347,7 @@ public final class CityProviderPreview {
             }
         }catch(Throwable error){
             finished=true;
+            if(marketWalkOperation!=null&&!marketWalkOperation.isDone())marketWalkOperation.cancel(false);
             try(NativeImage failure=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
                 Files.createDirectories(output);failure.writeToFile(output.resolve("failure.png"));
             }catch(Exception captureFailure){error.addSuppressed(captureFailure);}
@@ -673,7 +702,7 @@ public final class CityProviderPreview {
         if(firstObservation&&originalResidence){
             if(!ORIGINAL_BUILDINGS.contains(lot.schematicName())||furniture.getOrDefault("minecraft:light_blue_bed",0)<12)
                 throw new IllegalStateException("The architecture preview requires the actual original furnished building");
-            checks.add(Map.of("step","observed original HG architecture","schematic",lot.schematicName(),"blocks",furniture,"provider",initialBinding.version(),"configuration",initialBinding.configurationHash()));
+            checks.add(Map.of("step","observed original HG architecture","schematic",lot.schematicName(),"blocks",furniture,"provider",initialBinding.version(),"configuration",initialBinding.configurationHash(),"frontage_policy",CityMarketFrontagePolicy.POLICY));
         }
         setView(chosen,look);
     }
@@ -1100,6 +1129,11 @@ public final class CityProviderPreview {
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
             data.put("requested_architecture_building",requestedBuilding);data.put("market_front_mode",isMarketResidence()?"native_three_close_fronts_v3":"none");data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",furnishings?"native_furnishings_1":architecture?"original_3":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("civilization_mode",civilization?"native_construction_2":"none");
+            data.put("market_frontage_policy",architecture?CityMarketFrontagePolicy.POLICY:"none");
+            data.put("market_frontage_walk_mode",marketFrontageWalk?"native_three_shop_walks_v1":"none");
+            if(initialBinding!=null)data.put("provider_binding",Map.of("provider",initialBinding.provider(),"version",initialBinding.version(),"configuration",initialBinding.configurationHash()));
+            if(marketWalkProof!=null)data.put("market_frontage_walk",marketWalkProof);
+            if(marketReopenFrontage!=null)data.put("market_frontage_reopen",marketReopenFrontage);
             data.put("diagnostic_reopen",!diagnosticWorld.isEmpty());
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
             var runtime=Runtime.getRuntime();data.put("java_heap",Map.of("used_bytes",runtime.totalMemory()-runtime.freeMemory(),"committed_bytes",runtime.totalMemory(),"maximum_bytes",runtime.maxMemory()));

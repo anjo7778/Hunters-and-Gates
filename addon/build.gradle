@@ -35,6 +35,39 @@ addonDependencies.mods.each { mod ->
     if (existing == null) allMods.add(mod)
 }
 def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoolean() }.getOrElse(false)
+// Independent SLR addon qualification: official files selected by CurseForge file ID.
+// Local, independently reviewed SHA-256 values are required; never infer a hash
+// from a listing or add a trial binary to managed delivery.
+def slrAddonTrial = providers.gradleProperty('slrAddonTrial').getOrElse('off')
+def slrAddonRoles = ['off': [], 'auras': ['Auras'], 'hunterlife': ['HunterLife'], 'both': ['Auras', 'HunterLife']]
+if (!slrAddonRoles.containsKey(slrAddonTrial)) throw new GradleException('Unknown SLR addon trial.')
+def slrAddonFiles = ['Auras': 'SLR Aura - 1.0.0.jar', 'HunterLife': 'SLR-HunterLife-1.3.0.jar']
+def slrAddonProjects = ['Auras': 1679372, 'HunterLife': 1755377]
+def slrAddonFileIds = ['Auras': 8794713, 'HunterLife': 10027175]
+def slrAddonCandidates = []
+slrAddonFiles.each { role, filename ->
+    def path = providers.gradleProperty("slr${role}TrialJar").orNull
+    def hash = providers.gradleProperty("slr${role}TrialSha256").orNull
+    if (role in slrAddonRoles[slrAddonTrial]) {
+        if (path == null || path.trim().isEmpty() || hash == null || !(hash ==~ /[0-9a-f]{64}/))
+            throw new GradleException("Supply the official ${role} JAR and independently reviewed SHA-256.")
+        def candidate = file(path)
+        if (candidate.name != filename)
+            throw new GradleException("Unexpected ${role} trial filename; expected ${filename}.")
+        if (allMods.any { it.projectID == slrAddonProjects[role] || it.filename.equalsIgnoreCase(filename) })
+            throw new GradleException("The ${role} candidate is already present in the pack/dependency locks.")
+        slrAddonCandidates.add([role: role, artifact: candidate, sha256: hash, fileID: slrAddonFileIds[role]])
+    } else if (path != null || hash != null) {
+        throw new GradleException("Unexpected ${role} trial arguments for profile ${slrAddonTrial}.")
+    }
+}
+def slrAddonTrialEnabled = !slrAddonCandidates.isEmpty()
+if (slrAddonTrialEnabled && !fullPackRuntime)
+    throw new GradleException('SLR addon qualification requires the existing full pack.')
+// Include the selected content hashes in the disposable directories so a
+// changed upstream binary cannot accidentally reuse a different trial's world.
+def slrAddonTrialKey = slrAddonTrialEnabled ? slrAddonTrial + '-' +
+        slrAddonCandidates.collect { it.sha256 }.join('-') : 'off'
 // Optional local diagnosis reuses selected real gallery scenarios. Its receipt
 // is deliberately not a complete client acceptance result.
 def clientSmokeGallery = providers.gradleProperty('clientSmokeGallery').orNull
@@ -71,7 +104,7 @@ def selectedShader = activeShaderRole == null ? null : shaderTestArtifacts.find 
 if (clientSmokeGallery != null && shaderTestRuntime) {
     throw new GradleException('Focused gallery diagnosis uses the baseline renderer profile only.')
 }
-def smokeDirectory = clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
+def smokeDirectory = slrAddonTrialEnabled ? 'slr-addon-client-' + slrAddonTrialKey : clientSmokeGallery != null ? 'client-gallery-test-world' : !shaderTestRuntime ? 'client-test-world' :
         (shaderSmokeMode == 'iris-off' ? 'client-iris-test-world' :
             "client-${shaderSmokeMode}${shaderToggleSmoke ? '-toggle' : ''}-test-world")
 def cityRuntime = providers.gradleProperty('cityRuntime').map { it.toBoolean() }.getOrElse(false)
@@ -137,7 +170,11 @@ def phase4CurrencyTests = currencyTestsOnly && fullPackRuntime && cityRuntime &&
 if ((currencyCandidate || taczCandidate != null) &&
         (foodRuntime || foodTestsOnly || currencyRuntime || currencyTestsOnly))
     throw new GradleException('Keep optional candidate trials separate from food and currency runtime fixtures.')
-def gameTestDirectory = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
+if (slrAddonTrialEnabled && (withoutSociety || cityRuntime || transportRuntime || foodRuntime || foodTestsOnly ||
+        currencyRuntime || currencyTestsOnly || currencyCandidate || taczCandidate != null ||
+        shaderTestRuntime || clientSmokeGallery != null || currencyBackend != 'preserve'))
+    throw new GradleException('First qualify SLR addons against the unchanged full pack, separately from other experimental runtimes.')
+def gameTestDirectory = slrAddonTrialEnabled ? 'slr-addon-gametest-' + slrAddonTrialKey : currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?
         (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :
         currencyTestsOnly ? 'gametest-currency-world' : foodRuntime || foodTestsOnly ? 'gametest-food-world' :
         currencyRuntime ? 'gametest-legacy-currency-world' : withoutSociety ? 'gametest-without-society' : 'gametest-world'
@@ -151,7 +188,7 @@ def gameTestProfile = (fullPackRuntime ? 'pack' : 'minimal') +
         (currencyRuntime ? '-currency-mod' : '-no-currency-mod') + '-' + currencyBackend +
         (currencyTestsOnly ? '-currency-tests' : foodTestsOnly ? '-food-tests' : '-baseline') +
         (currencyCandidate ? '-currency-candidate' : '') + (taczCandidate != null ? '-tacz' : '-no-tacz')
-def focusedClasses = 'gameTest-' + gameTestProfile
+def focusedClasses = 'gameTest-' + gameTestProfile + (slrAddonTrialEnabled ? '-slr-addon-' + slrAddonTrial : '')
 def requiredProjects = [1003429, 388172, 405076, 1686831] as Set
 def runtimeMods = allMods.findAll {
     (fullPackRuntime || it.projectID != null && requiredProjects.contains(it.projectID as Integer) || cityRuntime && it.runtimeGroup == 'cities' || transportRuntime && it.runtimeGroup == 'transport' || currencyRuntime && it.runtimeGroup == 'currency' || foodRuntime && it.runtimeGroup == 'food') &&
@@ -491,6 +528,11 @@ dependencies {
     runtimeMods.each { mod -> localRuntime files(".runtime-libs/${mod.filename}") }
     if(currencyCandidate) localRuntime files(currencyFile)
     if (taczCandidate != null) gameTestRuntimeOnly files(taczCandidate)
+    // The trial never enters localRuntime, compileOnly or the distributed JAR.
+    slrAddonCandidates.each { candidate ->
+        gameTestRuntimeOnly files(candidate.artifact)
+        clientTestRuntimeOnly files(candidate.artifact)
+    }
     localRuntime files(wukongRuntimeJar.flatMap { it.archiveFile }).builtBy(wukongRuntimeJar)
     shaderTestMods.each { mod -> clientTestRuntimeOnly files(".shader-test-libs/${mod.filename}") }
     fixtureFoodMods.each { mod -> localRuntime files(".food-test-libs/${mod.filename}") }
@@ -505,6 +547,25 @@ def verifyPinnedDependencies = tasks.register('verifyPinnedDependencies') {
     group = 'verification'
     description = 'Checks external runtime mod bytes against the committed pack lock.'
     doLast {
+        slrAddonCandidates.each { candidate ->
+            def artifact = candidate.artifact
+            if (!artifact.isFile() || java.nio.file.Files.isSymbolicLink(artifact.toPath()) ||
+                    artifact.length() == 0 || artifact.length() > 32L * 1024L * 1024L)
+                throw new GradleException("Missing, unsafe or oversized SLR trial artifact: ${candidate.role}.")
+            def digest = MessageDigest.getInstance('SHA-256')
+            artifact.withInputStream { stream ->
+                byte[] buffer = new byte[65536]
+                int count
+                while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+            }
+            if (digest.digest().encodeHex().toString() != candidate.sha256)
+                throw new GradleException("SLR addon trial integrity mismatch: ${candidate.role}.")
+            // Check that it really is a NeoForge mod archive before launch.
+            new java.util.zip.ZipFile(artifact).withCloseable { zip ->
+                if (zip.getEntry('META-INF/neoforge.mods.toml') == null)
+                    throw new GradleException("Missing NeoForge metadata: ${candidate.role}.")
+            }
+        }
         if(currencyCandidate){
             if(!currencyFile.isFile()||MessageDigest.getInstance('SHA-256').digest(currencyFile.bytes).encodeHex().toString()!=currencyHash
                     ||MessageDigest.getInstance('SHA-1').digest(currencyFile.bytes).encodeHex().toString()!='bb16d428902b6d83c5203e9cf50984ef4b9f769a')
@@ -633,6 +694,16 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
 
 tasks.named('runGameTestServer').configure {
     dependsOn prepareGameTestEnvironment
+    if (slrAddonTrialEnabled) dependsOn verifyPinnedDependencies
+}
+// Only these two existing disposable runners are authorized to load trial
+// dependencies; no normal client, server, specialized world or release run.
+if (slrAddonTrialEnabled) {
+    tasks.configureEach { task ->
+        if (task.name.startsWith('run') && !(task.name in ['runGameTestServer', 'runClientSmoke'])) {
+            task.doFirst { throw new GradleException('SLR addon trial supports only runGameTestServer and runClientSmoke.') }
+        }
+    }
 }
 
 def prepareGodAcquisitionEnvironment = tasks.register('prepareGodAcquisitionEnvironment') {
@@ -1016,6 +1087,7 @@ def prepareClientSmokeEnvironment = tasks.register('prepareClientSmokeEnvironmen
 }
 
 tasks.named('runClientSmoke').configure {
+    if (slrAddonTrialEnabled) dependsOn verifyPinnedDependencies
     dependsOn prepareClientSmokeEnvironment
 }
 

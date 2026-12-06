@@ -189,7 +189,28 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
             stanceSnapshot("before_navigate",safe,point,wall,floor,selected,wallPath);
             navigate.invoke(null,level,body,target,point);
             stanceSnapshot("after_navigate",safe,point,wall,floor,selected,wallPath);
-            helper.assertTrue(exactPath(body.getNavigation().getPath(),selected),"The original movement owner receives the selected reachable path rather than its stale partial route");
+            // Native queries update the cached target without installing a
+            // path. Installing wallPath leaves that cache at the earlier floor,
+            // so the next selection may choose the equally near opposite floor.
+            // Validate the actual replacement's complete work-stance contract.
+            var actualPath=body.getNavigation().getPath();var actualTarget=actualPath==null?null:actualPath.getTarget();
+            boolean actualCandidate=actualTarget!=null&&actualTarget.getY()==target.groundY()+1&&!actualTarget.equals(wall)
+                    &&target.footprint().contains(actualTarget.getX(),actualTarget.getZ())
+                    &&actualTarget.getY()<=point.getY()&&actualTarget.getY()>=point.getY()-5
+                    &&Math.abs(actualTarget.getX()-point.getX())<=4&&Math.abs(actualTarget.getZ()-point.getZ())<=4
+                    &&(actualTarget.getX()!=point.getX()||actualTarget.getZ()!=point.getZ())
+                    &&Vec3.atBottomCenterOf(actualTarget).distanceToSqr(Vec3.atCenterOf(point))<=36;
+            if(actualCandidate){
+                for(int x=Math.floorDiv(Math.min(actualTarget.getX(),point.getX()),16);actualCandidate&&x<=Math.floorDiv(Math.max(actualTarget.getX(),point.getX()),16);x++)
+                    for(int z=Math.floorDiv(Math.min(actualTarget.getZ(),point.getZ()),16);z<=Math.floorDiv(Math.max(actualTarget.getZ(),point.getZ()),16);z++)
+                        if(!level.hasChunk(x,z)){actualCandidate=false;break;}
+            }
+            var actualHit=actualCandidate?level.clip(new ClipContext(Vec3.atBottomCenterOf(actualTarget).add(0,body.getEyeHeight(),0),Vec3.atCenterOf(point),
+                    ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body)):null;
+            helper.assertTrue(actualPath!=wallPath&&actualCandidate&&exactPath(actualPath,actualTarget)
+                    &&actualTarget.equals(body.getNavigation().getTargetPos())&&(Boolean)safe.invoke(null,level,actualTarget,body)
+                    &&actualHit!=null&&(actualHit.getType()==HitResult.Type.MISS||actualHit.getBlockPos().equals(point)),
+                    "The original movement owner replaces the stale partial route with an exact reachable native path to a valid original floor stance");
             helper.assertTrue(body.position().equals(queryPosition)&&project.cursor()==first&&project.escrow()==reserved
                     &&fixture.state.totalGold()==funds&&level.getBlockState(point).isAir(),
                     "Path selection neither relocates the native body nor places, consumes or pays for a construction step");

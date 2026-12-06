@@ -98,7 +98,23 @@ Hosted job `146282146673` on remote source `403c3a05fad0aeef89cbf6dc1309925da53a
 
 The extra optional-absence job `146282146690` on the same remote source failed before any reservation observation. It removed Hunter Society while requesting full physical construction, which the unchanged `ModernWorldServer` startup guard correctly requires. Saved settings have `external_construction=true` and `initialized=false`; no infrastructure checkpoint or successful result exists. A supported nonphysical compatibility profile and separate strict receipt are needed. The original full-physical reader and startup guard must not be weakened to accommodate this fixture error. That job compiled, but did not execute, its development capability GameTests.
 
+The tenth diagnostic candidate, `16258364a9b48ea3a21b5bf08f2cd2cb8cd7c4ed` (tree `e9ce3ae015a137649e971da3f2b5147046c7bbc2`), retains byte-identical production and all 24 previous stance/walking assertions. Native/client compilation passed. Its one selected stance case reproduced the same assertion failure within the original 200-tick budget, with normal saved shutdown. Eight read-only snapshots show that production replaced the unreachable wall path with a different four-node path whose exact target/end was a valid original floor: native reachability true, supported and collision-free, inside the footprint, squared work distance 35.25 and clear native LOS. The body did not move during these queries. The prior query selected an equally close opposite floor, and the test incorrectly required that earlier target after a second selection. The successor corrects only this new test's target expectation, requiring the actual replacement to satisfy all original stance/path constraints and reject the stale wall path. No production fix or additional path query is needed. Diagnostic XML SHA-256: `887baa96a6405407a7f3712c35e5844eb16c15872145f864a7ae18d6a6bfe4c5`; eight-snapshot SHA-256: `79f8d3b502e236b605cd257e11465b0c36f82bdc5132512f0e39040786d64326`. Its failed assertion and complete 84-file native directory remain preserved; the corrected assertion still requires execution.
+
 ## Original requirements still open
+
+The next native test covers the complete original shop, rather than a paid
+prefix. Its authored fixture declares six original templates, the original
+admitted 25-block workshop-to-shop road, 393 real input items in 19 native
+barrel slots, three finite customer wallets and one existing engineer. Two
+actual purchases create 128 gold of retail demand. The original owners must
+perform all 82 pickups, 393 paid placements/396 cells, 5,393-gold commitment,
+commissioning, funded restock and first shop purchase. The worker retains its
+original 200 gold and 45-gold daily wage. Preparation waits at most 24,000 real
+ticks for a fresh native cycle; the new construction/use segment is bounded
+at 23,999 ticks. These are authored inputs and a new coverage contract, not
+natural generation, upstream production or restart evidence. Compilation and
+native execution remain pending. Unmatched original-owner monetary transfers
+fail with retained receipts rather than being normalized away.
 
 1. Broader functional utility coverage through the existing population, property, economy and transport owners, with physical sources/connections, capacity, failures/restoration and finite autonomous upstream supply. The original requirements do not prescribe a particular pipe, generator or sewage simulation.
 2. Naturally traveled complete district repair and construction, including interruptions and new-server reopening of the same world.

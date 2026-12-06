@@ -205,3 +205,22 @@ commit, and requires the original native coverage plus the exact loaded artifact
 publishes only API metadata and a native regression receipt; no external JAR is uploaded.
 A successful native trial still needs full rendered acceptance and actual aura behavior
 integration. Run `--native-only` for the native stage, not a replacement for the final verifier.
+
+
+## Auras public API and rendered native-input fixture
+
+The exact [public API artifact](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47693488849/artifacts/16006018036)
+shows `HunterAuraClient.isAuraVisible(Player)`, `palette(Player)`,
+`AuraPalette.fromVesselIdentity(String)`, and native server tracker/payload
+classes. The new rendered fixture invokes the actual native SLR aura key
+while combat mode is active, observes the upstream visibility and palette
+in third person, captures on/off, restores the camera, and compares vessel,
+level, System access, native job and learned skills. It does not assign a
+vessel, spoof a packet, set upstream aura state or change native resources.
+The exact supported key mapping must resolve uniquely or the test fails.
+The original full rendered verifier is still required, along with exact
+candidate runtime proof. This is native-key/visibility evidence, not proof
+that every aura mesh/particle draws or that custom Monarch palettes are
+implemented. Upstream documents a vessel-based palette and warns of current
+multiplayer limitations; keep all production hooks and deployment off until
+the relevant evidence passes. The sibling HunterLife checkpoint remains intact.

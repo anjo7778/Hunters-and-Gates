@@ -660,6 +660,65 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** Exercise the actual routine scheduler with a deferred departure and
+     * its original economic ledger. This is not a physical trip receipt. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void deferredCivilianDeparturePreservesRoutineAndLedger(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var level=fixture.level;
+            var server=level.getServer();
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var state=fixture.state;
+            var shop=state.business(fixture.shop.id());
+            var worker=state.civilians().stream().filter(c->c.workplace().isEmpty()
+                    &&c.job()!=CityLifeState.Job.STUDENT&&c.job()!=CityLifeState.Job.RETIRED&&c.gold()>=8).findFirst().orElseThrow();
+            helper.assertTrue(state.employ(worker.id(),fixture.shop.id()),"Existing household member is assigned to the original business");
+            var process=CityLifeService.class.getDeclaredMethod("processPerson",net.minecraft.server.MinecraftServer.class,
+                    CityLifeState.class,CityLifeState.Civilian.class,long.class,long.class,InfrastructurePlan.class);
+            process.setAccessible(true);
+            long now=level.getGameTime(),cycle=CityLifeService.cycle(server);
+            setCityField(worker,"lastRoutineSlot",now/6_000);
+            setCityField(worker,"nextTravelTick",Long.MAX_VALUE);
+            setCityField(worker,"location",fixture.shop.id());
+            long gold=worker.gold(),cash=shop.cash(),wages=shop.totalWages(),sales=shop.totalSales();
+
+            setCityField(worker,"destination",worker.home());
+            setCityField(worker,"routine",CityLifeState.Routine.HOME);
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.trip()==null&&worker.destination().equals(worker.home())
+                    &&worker.routine()==CityLifeState.Routine.HOME&&worker.gold()==gold
+                    &&shop.cash()==cash&&shop.totalWages()==wages&&shop.totalSales()==sales,
+                    "Waiting for the trip home must not turn the employee back into a worker or pay wages");
+
+            setCityField(worker,"destination",fixture.hotel.id());
+            setCityField(worker,"routine",CityLifeState.Routine.SHOPPING);
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.trip()==null&&worker.destination().equals(fixture.hotel.id())
+                    &&worker.routine()==CityLifeState.Routine.SHOPPING&&worker.gold()==gold
+                    &&shop.cash()==cash&&shop.totalWages()==wages&&shop.totalSales()==sales,
+                    "A deferred shopping departure must not debit the wallet or pay wages at the old shop");
+
+            setCityField(worker,"destination","");
+            setCityField(worker,"routine",CityLifeState.Routine.COMMUTING);
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.routine()==CityLifeState.Routine.WORKING&&worker.gold()>gold
+                    &&shop.totalWages()>wages,"A settled commute still enters work and pays through the original employer");
+            long paidGold=worker.gold(),paidWages=shop.totalWages();
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.gold()==paidGold&&shop.totalWages()==paidWages,
+                    "The same work cycle cannot pay twice");
+
+            setCityField(worker,"routine",CityLifeState.Routine.SHOPPING);
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.routine()==CityLifeState.Routine.SHOPPING&&worker.gold()==paidGold-8
+                    &&shop.totalSales()==sales+8&&shop.totalWages()==paidWages,
+                    "A settled shopping routine at its own workplace uses the existing purchase rather than becoming work again");
+            process.invoke(null,server,state,worker,cycle,now,plan);
+            helper.assertTrue(worker.gold()==paidGold-8&&shop.totalSales()==sales+8,
+                    "Repeated processing in one cycle cannot charge twice");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void physicalPressCounterSellsExactExistingConsignmentOnce(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

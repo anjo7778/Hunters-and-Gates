@@ -176,6 +176,7 @@ public final class CityLifeService {
                 if(facility.kind()==FacilityKind.PARK)CityHistoryRuntime.hunterMemorial(level,state,facility,cycle);
             }
         }
+        if(now%20==0)MunicipalPowerService.refresh(level,state,plan);
         List<Civilian> people = new ArrayList<>(state.civilians.values());
         for (int i = 0; i < Math.min(work, people.size())&&(i==0||System.nanoTime()<deadline); i++) {
             if (state.personCursor >= people.size()) state.personCursor = 0;
@@ -268,7 +269,8 @@ public final class CityLifeService {
             }
         }
         if(settled&&person.routine==Routine.SHOPPING){
-            state.purchaseNecessities(person.id,person.location,cycle);
+            if(person.lastNeedsCycle<cycle&&MunicipalPowerService.allowsOrdinaryRetail(server.overworld(),state,plan,person.location))
+                state.purchaseNecessities(person.id,person.location,cycle);
             if(CityVehicleDemand.purchaseAtDealer(server,state,person,plan)){person.routine=Routine.HOME;travel(server,state,person,person.home);}
             else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
         }
@@ -623,7 +625,8 @@ public final class CityLifeService {
         return false;
     }
     public static List<ShopOffer> shopOffers(MinecraftServer server,String id){
-        CityLifeState state=state(server);Business shop=state==null?null:state.business(id);if(shop==null)return List.of();
+        CityLifeState state=state(server);Business shop=state==null?null:state.business(id);if(shop==null||state.ordinaryRetailRepairPending(id))return List.of();
+        if(!MunicipalPowerService.reading(server,id).available())return List.of();
         return shop.stock.entrySet().stream().map(e->new ShopOffer(e.getKey().name().toLowerCase(Locale.ROOT),e.getKey().label(),e.getKey().item(),e.getKey().price(),e.getValue())).toList();
     }
     public static Outcome buyGoods(ServerPlayer player,String id,String offer,int count){
@@ -635,6 +638,9 @@ public final class CityLifeService {
                 ||!Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(property.kind)||!good.admitted(property.kind)
                 ||!property.mayEnter(player.getUUID(),cycle(player.server))||!nearService(player,id)
                 ||count<1||count>16||shop.stock.getOrDefault(good,0)<count)return fail("That shop does not have the requested stock available.");
+        if(state.ordinaryRetailRepairPending(id))return fail("Ordinary retail is paused while public repairs await inspection or restoration.");
+        var power=MunicipalPowerService.reading(player.server,id);
+        if(!power.available())return fail("Ordinary retail temporarily unavailable: "+power.status().message());
         var item=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(good.item()));
         if(item==Items.AIR||count>new ItemStack(item).getMaxStackSize())return fail("The original shop item is unavailable.");
         int slot=player.getInventory().getFreeSlot();if(slot<0)return fail("Keep one inventory slot empty for the complete purchase.");

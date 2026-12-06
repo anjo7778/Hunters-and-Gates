@@ -14,6 +14,7 @@ import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 import me.daddychurchill.CityWorld.api.CityWorldAPI;
 import me.daddychurchill.CityWorld.api.LotInfo;
+import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -59,6 +60,7 @@ public final class CityProviderNativeProbe {
     private static List<BlockPos> walkCandidates;
     private static final List<BlockPos> observedSteps=new ArrayList<>();
     private static Map<String,Object> architectureObservation;
+    private static Map<String,Object> roadObservation;
     private static int walkTicks,architectureVariant;
     private static List<BlockPos> marketBedFeet=List.of();
     private static final List<Map<String,Object>> walkTrace=new ArrayList<>();
@@ -99,18 +101,30 @@ public final class CityProviderNativeProbe {
                 pending=CompletableFuture.supplyAsync(()->CityWorldAPI.findLots(city,BlockPos.ZERO,entry->entry.isRoad()&&entry.naturePercent()<.6,512,1,30_000L));phase=2;report("running",null);
             }else if(phase==2){
                 @SuppressWarnings("unchecked") var found=(List<LotInfo>)pending.join();require(!found.isEmpty(),"The bounded native plan must contain an urban road");
-                var lot=found.getFirst();var chunk=lot.chunk();long before=System.nanoTime();city.getChunk(chunk.x,chunk.z,ChunkStatus.FULL,true);
+                var lot=found.getFirst();var chunk=lot.chunk();
+                roadObservation=observeSelectedRoad(lot);report("running",null);
+                long before=System.nanoTime();var full=city.getChunk(chunk.x,chunk.z,ChunkStatus.FULL,true);
+                roadObservation.put("full_chunk_wait_wall_ms",(System.nanoTime()-before)/1_000_000);
+                roadObservation.put("returned_chunk",List.of(full.getPos().x,full.getPos().z));
+                roadObservation.put("returned_chunk_class",full.getClass().getName());
+                roadObservation.put("returned_chunk_status",full.getPersistedStatus().toString());
+                roadObservation.put("stage","full_chunk_returned");
                 int paved=0,clear=0;Map<String,Integer> materials=new TreeMap<>();
+                Map<Integer,Map<String,Integer>> scannedLayers=new TreeMap<>();
+                roadObservation.put("scanned_blocks_by_y",scannedLayers);
                 for(int z=chunk.getMinBlockZ();z<=chunk.getMaxBlockZ();z++)for(int x=chunk.getMinBlockX();x<=chunk.getMaxBlockX();x++){
                     boolean pavement=false,walkable=false;
                     for(int y=lot.streetLevel()-3;y<=lot.streetLevel()+4;y++){
                         var pos=new BlockPos(x,y,z);var state=city.getBlockState(pos);var id=BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+                        scannedLayers.computeIfAbsent(y,ignored->new TreeMap<>()).merge(id,1,Integer::sum);
                         boolean made=id.equals("roads:asphalt")||id.contains("concrete")||id.contains("terracotta")||id.contains("quartz")||id.equals("minecraft:white_wool");
                         if(made){materials.merge(id,1,Integer::sum);pavement=true;}
                         if(made&&city.getBlockState(pos.above()).isAir()&&city.getBlockState(pos.above(2)).isAir())walkable=true;
                     }
                     if(pavement)paved++;if(walkable)clear++;
                 }
+                roadObservation.put("paved_columns",paved);roadObservation.put("clear_columns",clear);
+                roadObservation.put("accepted_materials",Map.copyOf(materials));roadObservation.put("stage","scan_complete");
                 require(paved>=32&&clear>=32,"Native FULL road lacks physical paving/clearance: paved="+paved+", clear="+clear+", materials="+materials);
                 require(materials.getOrDefault("roads:asphalt",0)>=32,"The selected city palette must physically generate native Roads asphalt");
                 var snapshot=provider.peekLot(city,chunk).orElseThrow();require(snapshot.road()&&snapshot.nativeType().equals(lot.lotClass()),"Provider snapshot must describe the actual native road");
@@ -191,6 +205,27 @@ public final class CityProviderNativeProbe {
                 }
             }
         }catch(Throwable failure){finish(failure);}
+    }
+    /** Observe the original selection before generation; diagnostics never admit a different lot. */
+    private static Map<String,Object> observeSelectedRoad(LotInfo lot){
+        var observed=new java.util.LinkedHashMap<String,Object>();
+        observed.put("schema",1);observed.put("stage","selected_before_full_chunk");
+        observed.put("seed",city.getSeed());observed.put("dimension",city.dimension().location().toString());
+        var generator=city.getChunkSource().getGenerator();
+        observed.put("generator_class",generator.getClass().getName());
+        if(generator instanceof CityWorldChunkGenerator nativeGenerator)observed.put("native_vanilla_terrain",nativeGenerator.vanillaTerrain());
+        CityProviderServer.bindingFor(city).ifPresent(binding->observed.put("provider_binding",Map.of(
+                "provider",binding.provider(),"version",binding.version(),"seed",binding.seed(),
+                "dimension",binding.dimension(),"configuration",binding.configurationHash())));
+        observed.put("selection",Map.of("predicate","isRoad && naturePercent < 0.6","radius_blocks",512,"limit",1,"budget_ms",30_000));
+        observed.put("chunk",List.of(lot.chunk().x,lot.chunk().z));
+        observed.put("lot_class",lot.lotClass());observed.put("lot_style",lot.lotStyle().toString());
+        observed.put("context_class",lot.contextClass());observed.put("context_family",String.valueOf(lot.contextFamily()));
+        observed.put("nature_percent",lot.naturePercent());observed.put("road_count",lot.roadCount());
+        observed.put("street_level",lot.streetLevel());observed.put("requested_chunk_status","FULL");
+        observed.put("scan_min_y",lot.streetLevel()-3);observed.put("scan_max_y",lot.streetLevel()+4);
+        observed.put("scope","Selected lot and the original eight-layer scan only; not a search for paving outside that window.");
+        return observed;
     }
     private static CompletableFuture<List<LotInfo>> findOriginalArchitecture(){
         String name=ARCHITECTURE.get(architectureVariant);
@@ -425,6 +460,7 @@ public final class CityProviderNativeProbe {
             data.put("source",System.getProperty("huntersgates.cityProviderNativeSource","local"));data.put("updated_utc",Instant.now().toString());data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);data.put("checks",List.copyOf(CHECKS));
             if(Boolean.getBoolean("huntersgates.cityArchitectureProof"))data.put("market_frontage",Map.of("schema",1,"policy",CityMarketFrontageNativeChecks.POLICY,"checks",List.copyOf(MARKET_FRONTAGE_CHECKS)));
             if(architectureObservation!=null)data.put("architecture_observation",architectureObservation);
+            if(roadObservation!=null)data.put("road_observation",roadObservation);
             if(failure!=null)data.put("error",failure.toString());
             Files.writeString(FMLPaths.GAMEDIR.get().resolve("city-provider-native-result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
         }catch(Exception writeFailure){throw new IllegalStateException("Cannot preserve native provider proof",writeFailure);}

@@ -26,7 +26,7 @@ final class CityRepairCrew {
     private static BlockPos point(RepairJob job){
         var p=job.blocks.get(job.cursor).position();return new BlockPos(p.x(),p.y(),p.z());
     }
-    private static boolean incidentFree(CityLifeState state,Civilian person){
+    static boolean incidentFree(CityLifeState state,Civilian person){
         return state.incidents.values().stream().noneMatch(i->i.status!=IncidentStatus.CLOSED
                 &&(i.affected.contains(person.id)||i.workers.contains(person.id)));
     }
@@ -59,7 +59,8 @@ final class CityRepairCrew {
         return f!=null&&p!=null&&p.owner.equals(Owner.publicOwner(p.country))&&!p.locked&&p.renter==null
                 &&InfrastructureServer.isReady(level,job.facility)&&MunicipalRepairSupply.required(f,point(job))
                 &&state.publicBalance(p.country)>=1&&employer(level,state,p,company)&&company.cash<CityLifeState.MAX_MONEY&&eligible(state,worker,company)
-                &&(worker.trip==null||job.facility.equals(worker.destination));
+                &&(worker.trip==null||job.facility.equals(worker.destination)
+                    ||f.municipalProcurementPilot()&&job.repairCargo==null&&worker.workplace.equals(worker.destination));
     }
     static Business provider(ServerLevel level,CityLifeState state,RepairJob job,Property site){
         var worker=job.repairWorker==null?null:state.civilian(job.repairWorker);
@@ -70,24 +71,32 @@ final class CityRepairCrew {
         return state.businesses.values().stream().filter(b->employer(level,state,site,b)&&b.cash<CityLifeState.MAX_MONEY)
                 .sorted(Comparator.comparing((Business b)->b.employees.stream().map(state::civilian)
                         .noneMatch(c->eligible(state,c,b)&&c.trip==null&&c.destination.isEmpty()
-                                &&c.routine==Routine.WORKING&&b.facility.equals(c.location)&&assigned(state,c)==null))
+                                &&c.routine==Routine.WORKING&&b.facility.equals(c.location)&&assigned(state,c)==null
+                                &&CityRepairProcurement.carriedJob(state,c)==null))
                         .thenComparing(Business::facility)).findFirst().orElse(null);
     }
     /** Reserve at most one existing on-duty local engineer; otherwise wait.
      * A real native trip is requested by the existing person's scheduler. */
-    static Civilian readyWorker(ServerLevel level,CityLifeState state,RepairJob job,Property site,Business company){
+    static Civilian reserveWorker(ServerLevel level,CityLifeState state,RepairJob job,Property site,Business company){
         Civilian worker=job.repairWorker==null?null:state.civilian(job.repairWorker);
         if(job.repairWorker!=null&&!valid(level,state,job,worker,company)){release(level,state,job);worker=null;}
         if(!employer(level,state,site,company))return null;
         if(worker==null){
+            if(job.repairCargo!=null)return null;
             worker=company.employees.stream().map(state::civilian)
                     .filter(c->eligible(state,c,company)&&c.trip==null&&c.destination.isEmpty()
-                            &&c.routine==Routine.WORKING&&company.facility.equals(c.location)&&assigned(state,c)==null)
+                            &&c.routine==Routine.WORKING&&company.facility.equals(c.location)&&assigned(state,c)==null
+                            &&CityRepairProcurement.carriedJob(state,c)==null)
                     .min(Comparator.comparing(Civilian::id)).orElse(null);
             if(worker==null)return null;
             job.repairWorker=worker.id;state.changed();SocietyServices.changed(level.getServer());
         }
-        if(worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility))return null;
+        return worker;
+    }
+    static Civilian readyWorker(ServerLevel level,CityLifeState state,RepairJob job,Property site,Business company){
+        if(job.repairCargo!=null)return null;
+        var worker=reserveWorker(level,state,job,site,company);
+        if(worker==null||worker.trip!=null||!worker.destination.isEmpty()||!worker.location.equals(job.facility))return null;
         var body=CityLifeService.transitBody(level,worker.id);
         var facility=InfrastructureServer.facility(level,job.facility).orElse(null);
         return worker.routine==Routine.WORKING&&facility!=null&&present(level,body,facility,point(job))?worker:null;
@@ -96,9 +105,10 @@ final class CityRepairCrew {
      * Arrival is updated only by the original transport owner. */
     static boolean duty(ServerLevel level,CityLifeState state,Civilian person){
         var job=assigned(state,person);
-        if(job==null)return false;
+        if(job==null)return CityRepairProcurement.recoveryDuty(level,state,person);
         var company=state.business(person.workplace);
-        if(!valid(level,state,job,person,company)){release(level,state,job);return false;}
+        if(!valid(level,state,job,person,company)){release(level,state,job);return CityRepairProcurement.recoveryDuty(level,state,person);}
+        if(CityRepairProcurement.duty(level,state,job,person))return true;
         var server=level.getServer();
         if(person.trip!=null)CityLifeService.updateTrip(server,state,person);
         if(person.trip==null){
@@ -110,7 +120,7 @@ final class CityRepairCrew {
         }
         state.changed();return true;
     }
-    private static boolean present(ServerLevel level,Villager body,InfrastructurePlan.Facility facility,BlockPos target){
+    static boolean present(ServerLevel level,Villager body,InfrastructurePlan.Facility facility,BlockPos target){
         if(body==null||!body.isAlive()||body.isRemoved()||body.isPassenger()||body.level()!=level
                 ||!level.hasChunkAt(body.blockPosition())||!level.hasChunkAt(target)
                 ||!facility.usableBounds().contains(body.position())||body.distanceToSqr(Vec3.atCenterOf(target))>36)return false;
@@ -123,12 +133,16 @@ final class CityRepairCrew {
     /** Preserve real nearby movement; a blocked path leaves the job waiting.
      * No teleport, creation of a second body, forced chunk or simulated repair. */
     static boolean physicalResponse(ServerLevel level,CityLifeState state,Civilian worker,Villager body){
+        if(body.isPassenger()||!body.isAlive()||level.getEntity(worker.id)!=body)return false;
         var job=assigned(state,worker);
-        if(job==null||worker.trip!=null||!worker.destination.isEmpty()||!job.facility.equals(worker.location)
-                ||!valid(level,state,job,worker,state.business(worker.workplace))||body.isPassenger()||!body.isAlive()
-                ||level.getEntity(worker.id)!=body)return false;
+        boolean validJob=job!=null&&valid(level,state,job,worker,state.business(worker.workplace));
+        var supply=CityRepairProcurement.approach(level,state,worker,validJob?job:null);
+        if(supply!=null)return navigate(level,worker,body,supply.facility(),supply.position());
+        if(!validJob||worker.trip!=null||!worker.destination.isEmpty()||!job.facility.equals(worker.location))return false;
         var facility=InfrastructureServer.facility(level,job.facility).orElseThrow();
-        var target=point(job);
+        return navigate(level,worker,body,facility,point(job));
+    }
+    private static boolean navigate(ServerLevel level,Civilian worker,Villager body,InfrastructurePlan.Facility facility,BlockPos target){
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
         if(present(level,body,facility,target)){
             body.getNavigation().stop();body.getLookControl().setLookAt(target.getX()+.5,target.getY()+.5,target.getZ()+.5);return true;

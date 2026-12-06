@@ -679,6 +679,94 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    public static void municipalProcurementRequiresExactStockAndPhysicalPickupDeliveryOrReturn(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,FacilityKind.GOVERNMENT)){
+            var level=fixture.level;var state=fixture.state;var server=level.getServer();
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var supplier=plan.repairSupplier().orElseThrow();
+            var target=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            var originLocker=com.huntersandgates.citylife.MunicipalRepairSupply.locker(supplier);
+            var destinationLocker=com.huntersandgates.citylife.MunicipalRepairSupply.locker(target);
+            for(var f:List.of(supplier,target)){
+                var p=com.huntersandgates.citylife.MunicipalRepairSupply.locker(f);
+                var block=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,p.getX(),p.getY(),p.getZ());
+                helper.assertTrue(block!=null&&block.is(Blocks.BARREL),"Each original plan authors its own native material inventory");
+                level.setBlock(p,block,3);
+            }
+            var origin=(net.minecraft.world.level.block.entity.BarrelBlockEntity)level.getBlockEntity(originLocker);
+            var destination=(net.minecraft.world.level.block.entity.BarrelBlockEntity)level.getBlockEntity(destinationLocker);
+            helper.assertTrue(origin!=null&&destination!=null,"Both native barrel entities exist");
+            origin.clearContent();destination.clearContent();
+            var point=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(target).stream()
+                    .filter(c->c.block()==Blocks.REDSTONE_BLOCK).findFirst().orElseThrow().position();
+            level.setBlock(point,Blocks.REDSTONE_BLOCK.defaultBlockState(),3);CityReconstruction.observe(level,List.of(point));level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            var repair=state.repairs().stream().filter(j->j.facility().equals(target.id())).findFirst().orElseThrow();
+            var engineer=state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.workplace().isEmpty()).findFirst().orElseThrow();
+            helper.assertTrue(state.employ(engineer.id(),supplier.id()),"Existing real engineer belongs to the designated supplier");
+            setCityField(engineer,"location",supplier.id());setCityField(engineer,"routine",CityLifeState.Routine.WORKING);
+            long cycle=CityLifeService.cycle(server),treasury=state.publicBalance(0),total=state.totalGold();
+            var company=state.business(supplier.id());long seller=company.cash(),sales=company.totalSales();
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(repair.repairWorker()==null&&repair.repairCargo()==null&&state.publicBalance(0)==treasury,"No source item means no invented procurement");
+            origin.setItem(0,new ItemStack(Items.REDSTONE_BLOCK,2));
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(engineer.id().equals(repair.repairWorker())&&repair.repairCargo()==null&&origin.getItem(0).getCount()==2,"Assignment does not extract or buy stock");
+            var duty=Class.forName("com.huntersandgates.citylife.CityRepairCrew").getDeclaredMethod("duty",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class);
+            duty.setAccessible(true);duty.invoke(null,level,state,engineer);
+            helper.assertTrue(repair.repairCargo()==null&&origin.getItem(0).getCount()==2,"A saved location without the native body cannot collect material");
+            var body=EntityType.VILLAGER.create(level);body.setUUID(engineer.id());body.setNoAi(true);body.setNoGravity(true);
+            body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+            // Component attendance fixtures intentionally place the same native worker;
+            // genuine normal travel and generated-world acceptance remain separate.
+            for(BlockPos locker:List.of(originLocker,destinationLocker,point)){
+                var stand=locker.offset(0,0,-2);level.setBlock(stand.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                for(int i=0;i<2;i++){level.setBlock(stand.offset(0,i,0),Blocks.AIR.defaultBlockState(),3);level.setBlock(stand.offset(0,i,1),Blocks.AIR.defaultBlockState(),3);}
+            }
+            body.setPos(Vec3.atBottomCenterOf(originLocker.offset(0,0,-2)));
+            helper.assertTrue(level.addFreshEntity(body),"Existing worker body arrives beside the actual source locker");
+            duty.invoke(null,level,state,engineer);
+            helper.assertTrue(repair.repairCargo()!=null&&repair.repairCargo().carrier().equals(engineer.id())
+                    &&repair.repairCargo().item().equals("minecraft:redstone_block")&&origin.getItem(0).getCount()==1
+                    &&destination.isEmpty()&&company.cash()==seller&&state.publicBalance(0)==treasury,"Exactly one native item leaves the supplier into unpaid repair custody");
+            var saved=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            helper.assertTrue(saved.hg$getServices().cityLife().repairs().stream().anyMatch(j->j.id().equals(repair.id())&&repair.repairCargo().equals(j.repairCargo())),
+                    "Original Society save preserves exact carrier, supplier, item and repair cursor");
+            setCityField(engineer,"location",target.id());
+            duty.invoke(null,level,state,engineer);
+            helper.assertTrue(repair.repairCargo()!=null&&destination.isEmpty()&&state.publicBalance(0)==treasury,"Saved arrival alone cannot unload or charge the public account");
+            body.setPos(Vec3.atBottomCenterOf(destinationLocker.offset(0,0,-2)));
+            duty.invoke(null,level,state,engineer);
+            helper.assertTrue(repair.repairCargo()==null&&destination.getItem(0).is(Items.REDSTONE_BLOCK)&&destination.getItem(0).getCount()==1
+                    &&state.publicBalance(0)==treasury-18&&company.cash()==seller+18&&company.totalSales()==sales+18
+                    &&state.totalGold()==total,"Actual locker attendance delivers and pays once using the original treasury and workshop");
+            duty.invoke(null,level,state,engineer);
+            helper.assertTrue(destination.getItem(0).getCount()==1&&state.publicBalance(0)==treasury-18,"Repeated duty cannot settle the same cargo");
+            body.setPos(Vec3.atBottomCenterOf(point.offset(0,0,-2)));
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(repair.complete()&&destination.isEmpty()&&level.getBlockState(point).is(Blocks.REDSTONE_BLOCK)
+                    &&state.publicBalance(0)==treasury-19&&state.totalGold()==total,"Delivered stock is consumed by the existing material repair and its separate work fee");
+            // A superseded demand retains the purchased-unpaid physical item
+            // and returns it to its original supplier without settlement.
+            setCityField(engineer,"location",supplier.id());setCityField(engineer,"routine",CityLifeState.Routine.WORKING);
+            body.setPos(Vec3.atBottomCenterOf(originLocker.offset(0,0,-2)));
+            CityReconstruction.observe(level,List.of(point));level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            var cancelled=state.repairs().stream().filter(j->!j.complete()).findFirst().orElseThrow();
+            CityReconstruction.advance(level,state,cycle+2,8);duty.invoke(null,level,state,engineer);
+            helper.assertTrue(cancelled.repairCargo()!=null&&origin.getItem(0).isEmpty(),"A second demand holds the remaining actual stock");
+            level.setBlock(point,Blocks.GOLD_BLOCK.defaultBlockState(),3);
+            CityReconstruction.advance(level,state,cycle+2,8);
+            helper.assertTrue(cancelled.complete()&&cancelled.repairCargo()!=null&&cancelled.repairWorker()==null,
+                    "Inspection of a replacement releases work but preserves unpaid material for return");
+            long beforeReturn=state.publicBalance(0),salesBeforeReturn=company.totalSales();
+            duty.invoke(null,level,state,engineer);duty.invoke(null,level,state,engineer);
+            helper.assertTrue(cancelled.repairCargo()==null&&origin.getItem(0).is(Items.REDSTONE_BLOCK)&&origin.getItem(0).getCount()==1
+                    &&state.publicBalance(0)==beforeReturn&&company.totalSales()==salesBeforeReturn&&level.getBlockState(point).is(Blocks.GOLD_BLOCK),
+                    "Physical return restores the exact unused source item once; no purchase or damage overwrite");
+            body.discard();
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
@@ -1650,7 +1738,8 @@ public final class NativeSocietyCityLifeGameTests {
             active.put(level,checkpoint);
         }
         private InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
-            return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.supported(kind)?municipalUtilityTemplate:InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
+            return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.supported(kind)?municipalUtilityTemplate:
+                    kind==FacilityKind.WORKSHOP&&InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY.equals(municipalUtilityTemplate)?InfrastructurePlan.REPAIR_SUPPLIER_TEMPLATE_POLICY:InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
         void buildArena(){var arena=training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             for(int x=arena.minX();x<=arena.maxX();x++)for(int z=arena.minZ();z<=arena.maxZ();z++){
                 level.setBlock(new BlockPos(x,arena.minY()-1,z),Blocks.SMOOTH_STONE.defaultBlockState(),3);

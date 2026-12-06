@@ -232,6 +232,15 @@ public final class CityLifeState {
             properties.forEach((key,value)->{text(key,48);text(value,48);});
         }
     }
+    /** One ordinary replacement item reserved from the exact public supplier.
+     * No generalized cargo, extra inventory or second transport actor. */
+    public record RepairCargo(String supplier,UUID carrier,String item,int cursor){
+        public RepairCargo {
+            key(supplier);Objects.requireNonNull(carrier);
+            if(RepairMaterialPolicy.price(item)<=0||cursor<0||cursor>=128)
+                throw new IllegalArgumentException("Invalid repair cargo");
+        }
+    }
     public static final class RepairJob {
         final UUID id;
         final String facility;
@@ -239,6 +248,7 @@ public final class CityLifeState {
         final long observedCycle;
         int cursor, restored;
         UUID repairWorker;
+        RepairCargo repairCargo;
         RepairJob(UUID id,String facility,List<RepairBlock> blocks,long cycle){
             this.id=Objects.requireNonNull(id);this.facility=key(facility);this.blocks=List.copyOf(blocks);nonnegative(cycle);observedCycle=cycle;
             if(blocks.isEmpty()||blocks.size()>128||blocks.stream().map(RepairBlock::position).distinct().count()!=blocks.size())throw new IllegalArgumentException("Invalid reconstruction job");
@@ -247,6 +257,7 @@ public final class CityLifeState {
         public long observedCycle(){return observedCycle;}public int cursor(){return cursor;}public int restored(){return restored;}
         public boolean complete(){return cursor==blocks.size();}
         public UUID repairWorker(){return repairWorker;}
+        public RepairCargo repairCargo(){return repairCargo;}
     }
     public record ParcelRecovery(UUID vehicle,UUID incident,long generation) {
         public ParcelRecovery {
@@ -546,6 +557,7 @@ public final class CityLifeState {
         if(c==null||b==null||p==null||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
                 ||ordinaryRetailRepairPending(facility)
+                ||repairs.values().stream().anyMatch(job->job.repairCargo!=null&&job.repairCargo.supplier().equals(facility))
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

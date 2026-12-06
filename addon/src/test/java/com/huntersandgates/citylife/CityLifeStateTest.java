@@ -159,6 +159,27 @@ final class CityLifeStateTest {
         first.repairWorker=null;
         assertEquals(CityLifeCodec.encode(state),CityLifeCodec.encode(CityLifeCodec.decode(CityLifeCodec.encode(state))));
     }
+    @Test void unpaidRepairCargoSurvivesCompletionUntilReturnAndRejectsConflictingCustody(){
+        var state=populated();String shop="f/0/0/shop/0",source="f/0/0/workshop/0";
+        state.registerFacility(source,"WORKSHOP",0,0,"Workshop");
+        var worker=state.civilians().iterator().next();
+        var block=new RepairBlock(new Position(5,80,9),"minecraft:redstone_block",java.util.Map.of());
+        var job=new RepairJob(UUID.randomUUID(),shop,List.of(block),1);
+        job.repairWorker=worker.id();
+        job.repairCargo=new RepairCargo(source,worker.id(),"minecraft:redstone_block",0);
+        state.repairs.put(job.id,job);
+        String saved=CityLifeCodec.encode(state);var decoded=CityLifeCodec.decode(saved);
+        assertEquals(job.repairCargo,decoded.repairs.get(job.id).repairCargo());
+        job.cursor=1;job.repairWorker=null;
+        assertEquals(job.repairCargo,CityLifeCodec.decode(CityLifeCodec.encode(state)).repairs.get(job.id).repairCargo());
+        var other=new RepairJob(UUID.randomUUID(),shop,List.of(block),1);
+        other.repairWorker=worker.id();state.repairs.put(other.id,other);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        state.repairs.remove(other.id);
+        job.repairCargo=new RepairCargo(source,worker.id(),"minecraft:iron_block",0);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
+        assertThrows(IllegalArgumentException.class,()->new RepairCargo(source,worker.id(),"minecraft:diamond",0));
+    }
     @Test void workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock(){
         var state=populated();String workshop="f/0/0/workshop/0",shop="f/0/0/shop/0";
         assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));

@@ -22,6 +22,8 @@ public final class ModernFacilityTemplates {
         if(x<0||x>=w||z<0||z>=d||y<f.minimumY()||y>f.maximumY())return null;
         var power=MunicipalPowerFixtures.block(f,x,h,z);if(power!=null)return power;
         var water=MunicipalWaterFixtures.block(f,x,h,z);if(water!=null)return water;
+        // A separate, explicitly authored and initially empty construction stock locker.
+        if(f.municipalRepairSupplier()&&x==6&&h==1&&z==12)return Blocks.BARREL.defaultBlockState();
         if(f.kind()==FacilityKind.ISLAND_ESTATE)return island(f,x,h,z);
         if(f.kind().training()&&(x==5||x==6)&&z>=4&&z<=14){
             int stairH=4-z;

@@ -88,7 +88,7 @@ public final class CityReconstruction {
                 Civilian worker=null;
                 if(materialBacked){
                     var input=MunicipalRepairSupply.prepare(level,state,facility,pos,previous);
-                    if(input==null){CityRepairCrew.release(level,state,job);break;}
+                    if(input==null){if(!CityRepairProcurement.request(level,state,job))CityRepairCrew.release(level,state,job);break;}
                     worker=CityRepairCrew.readyWorker(level,state,job,property,company);
                     if(worker==null||!MunicipalRepairSupply.consumeForWrite(level,input,
                             ()->writeOriginal(level,pos,input.required().replacement())))break;
@@ -104,7 +104,7 @@ public final class CityReconstruction {
             if(job.restored>restoredBefore||job.complete())
                 CityHistoryRuntime.repair(level,property,job,cycle);
         }
-        state.repairs.entrySet().removeIf(e->e.getValue().complete()&&cycle-e.getValue().observedCycle>30);
+        state.repairs.entrySet().removeIf(e->e.getValue().complete()&&e.getValue().repairCargo==null&&cycle-e.getValue().observedCycle>30);
         return written;
     }
     /** Exact current native work item; no client supplies its block, position or price. */
@@ -165,12 +165,18 @@ public final class CityReconstruction {
         if(property==null||!property.owner.equals(Owner.publicOwner(property.country))||property.renter!=null||property.locked)return List.of();
         var rows=new ArrayList<String>();
         for(var job:state.repairs.values()){
-            if(job.complete()||!job.facility.equals(facility.id()))continue;
+            if(!job.facility.equals(facility.id()))continue;
+            if(job.complete()){
+                if(job.repairCargo!=null){rows.add(CityRepairProcurement.status(job));rows.add("Repair complete; unused cargo retained for return.");}
+                if(rows.size()>=8)break;
+                continue;
+            }
             var block=job.blocks.get(job.cursor);var p=block.position();var pos=new BlockPos(p.x(),p.y(),p.z());
             if(!MunicipalRepairSupply.required(facility,pos))continue;
             var original=restore(block);
             rows.add(original==null?"Unsupported original utility material.":MunicipalRepairSupply.materialStatus(level,state,facility,pos,original));
-            rows.add(job.repairWorker==null?"Waiting for an eligible local engineer.":"Engineer assigned; actual worksite attendance required.");
+            rows.add(facility.municipalProcurementPilot()&&job.repairCargo!=null?CityRepairProcurement.status(job):
+                    job.repairWorker==null?"Waiting for an eligible local engineer.":"Engineer assigned; actual worksite attendance required.");
             if(rows.size()>=8)break;
         }
         return List.copyOf(rows);
@@ -183,7 +189,7 @@ public final class CityReconstruction {
                 level.setBlock(pos,previous,3);
     }
 
-    private static BlockState restore(RepairBlock repair){
+    static BlockState restore(RepairBlock repair){
         ResourceLocation key=ResourceLocation.tryParse(repair.block());if(key==null||!BuiltInRegistries.BLOCK.containsKey(key))return null;
         var block=BuiltInRegistries.BLOCK.get(key);BlockState state=block.defaultBlockState();
         for(var entry:repair.properties().entrySet()){

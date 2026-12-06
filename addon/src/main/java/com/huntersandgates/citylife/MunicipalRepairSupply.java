@@ -45,12 +45,13 @@ public final class MunicipalRepairSupply {
     }
     public static BlockPos locker(InfrastructurePlan.Facility f){
         var box=f.footprint();
-        return new BlockPos(box.minX()+4,f.groundY()+1,box.maxZ()-3);
+        return f.municipalRepairSupplier()?new BlockPos(box.minX()+6,f.groundY()+1,box.minZ()+12)
+                :new BlockPos(box.minX()+4,f.groundY()+1,box.maxZ()-3);
     }
-    private static BarrelBlockEntity storage(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f){
+    static BarrelBlockEntity storage(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         var property=state.property(f.id());
-        if(!MunicipalPowerService.bound(state,plan)||!f.municipalMaterialRepairPilot()
+        if(!MunicipalPowerService.bound(state,plan)||!(f.municipalMaterialRepairPilot()||f.municipalRepairSupplier())
                 ||plan.facility(f.id()).filter(f::equals).isEmpty()||!InfrastructureServer.isReady(level,f.id())
                 ||property==null||!property.owner().equals(CityLifeState.Owner.publicOwner(f.countryId()))
                 ||property.country()!=f.countryId()||property.city()!=f.cityId()||!property.kind().equals(f.kind().name())
@@ -60,7 +61,7 @@ public final class MunicipalRepairSupply {
         if(expected==null||!expected.is(Blocks.BARREL)||!level.hasChunkAt(pos)||!level.getBlockState(pos).is(Blocks.BARREL))return null;
         return level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel&&!barrel.isRemoved()?barrel:null;
     }
-    private static boolean matches(ItemStack stack,Item item){
+    static boolean matches(ItemStack stack,Item item){
         return !stack.isEmpty()&&ItemStack.isSameItemSameComponents(stack,new ItemStack(item));
     }
     static Input prepare(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f,BlockPos pos,BlockState original){
@@ -107,6 +108,20 @@ public final class MunicipalRepairSupply {
         var p=input.locker();
         var dropped=new ItemEntity(level,p.getX()+.5,p.getY()+1,p.getZ()+.5,item);
         if(!level.addFreshEntity(dropped))throw new IllegalStateException("Could not return reserved repair material");
+    }
+    /** Insert exactly one ordinary item, preserving every unrelated slot. */
+    static boolean insert(BarrelBlockEntity barrel,ItemStack item){
+        if(barrel==null||barrel.isRemoved()||item.isEmpty()||item.getCount()!=1)return false;
+        for(int slot=0;slot<barrel.getContainerSize();slot++){
+            var stack=barrel.getItem(slot);
+            if(ItemStack.isSameItemSameComponents(stack,item)&&stack.getCount()<stack.getMaxStackSize()){
+                stack.grow(1);barrel.setChanged();return true;
+            }
+        }
+        for(int slot=0;slot<barrel.getContainerSize();slot++)if(barrel.getItem(slot).isEmpty()){
+            barrel.setItem(slot,item);barrel.setChanged();return true;
+        }
+        return false;
     }
     static String materialStatus(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f,BlockPos pos,BlockState original){
         var required=requiredItem(f,pos,original);

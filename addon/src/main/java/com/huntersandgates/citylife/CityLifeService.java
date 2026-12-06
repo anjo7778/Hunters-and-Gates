@@ -263,7 +263,8 @@ public final class CityLifeService {
                 com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,person.id,cycle);
                 if(InfrastructureServer.isReady(server.overworld(),person.workplace)){
                     var property=state.property(person.workplace);
-                    if(property!=null&&(!"WORKSHOP".equals(property.kind())
+                    if(property!=null&&!plan.facility(person.workplace).map(InfrastructurePlan.Facility::municipalRepairSupplier).orElse(false)
+                            &&(!"WORKSHOP".equals(property.kind())
                             ||com.huntersandgates.society.commerce.WorkshopScheduler.mayTransferCityWorkshop(server,person.workplace)))
                         state.tryAcquireBusiness(person.id,person.workplace);
                 }

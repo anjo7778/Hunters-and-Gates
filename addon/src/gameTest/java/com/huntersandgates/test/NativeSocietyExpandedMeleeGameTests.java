@@ -7,7 +7,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Candidate compatibility matrix for each native melee role and each new
  * item class at its lowest/highest registered damage. The common fixture uses
- * actual paid custody and unchanged ticking native AI. Its original wear is
+ * actual paid custody and unchanged ticking native AI, requiring complete
+ * original damaging-roll evidence within the 700-tick observation maximum.
+ * NativeSocietyWeaponContractGameTests separately requires actual hit and miss
+ * branch coverage for every same item/role. Its original wear is
  * retained; NPC reach, impact, player combos and per-hit wear are not claimed. */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)

@@ -717,6 +717,35 @@ def prepareGameTestEnvironment = tasks.register('prepareGameTestEnvironment') {
     doLast {
         def directory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         directory.mkdirs()
+        // Only this invocation's test-owned weapon receipts may be collected.
+        // Existing disposable worlds and their native clocks/state are preserved.
+        delete new File(directory, 'native-weapon-contracts')
+        delete new File(directory, 'native-weapon-contract-run.json')
+        new File(directory, 'native-weapon-contracts').mkdirs()
+        def weaponSources = new TreeMap<String, String>()
+        def weaponSourceFiles = sourceSets.gameTest.java.files.findAll {
+            it.name.contains('Weapon') || it.name == 'NativeSocietyExpandedMeleeGameTests.java'
+        } + [file('build.gradle')]
+        weaponSourceFiles.findAll { it.isFile() }.each { source ->
+            def name = 'addon/' + projectDir.toPath().relativize(source.toPath()).toString()
+                    .replace(File.separatorChar, '/' as char)
+            weaponSources.put(name, MessageDigest.getInstance('SHA-256')
+                    .digest(source.bytes).encodeHex().toString())
+        }
+        def weaponRun = [schema: 1, kind: 'native_weapon_contract_run_v1',
+                         source_commit: providers.environmentVariable('GITHUB_SHA').getOrElse('local'),
+                         runtime_profile: gameTestProfile, run_nonce: UUID.randomUUID().toString(),
+                         generated_at: java.time.Instant.now().toString(),
+                         game_test_filter: providers.gradleProperty('gameTestFilter').getOrElse(''),
+                         ci_run_id: providers.environmentVariable('GITHUB_RUN_ID').getOrNull(),
+                         ci_run_attempt: providers.environmentVariable('GITHUB_RUN_ATTEMPT').getOrNull(),
+                         ci_job: providers.environmentVariable('GITHUB_JOB').getOrNull(),
+                         source_files: weaponSources]
+        def weaponRunBytes = (groovy.json.JsonOutput.prettyPrint(
+                groovy.json.JsonOutput.toJson(weaponRun)) + '\n').getBytes(java.nio.charset.StandardCharsets.UTF_8)
+        if (weaponRunBytes.length > 16 * 1024)
+            throw new GradleException('Native weapon run provenance exceeds its 16 KiB bound.')
+        new File(directory, 'native-weapon-contract-run.json').bytes = weaponRunBytes
         // A prior successful report must never be mistaken for a crashed rerun.
         new File(directory, 'gametest-results.xml').delete()
         new File(directory, 'family-evidence.json').delete()

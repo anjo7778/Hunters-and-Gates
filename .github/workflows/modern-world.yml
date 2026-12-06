@@ -67,7 +67,7 @@ jobs:
           import os
           import sys
           sys.path.insert(0, 'tools')
-          from collect_addon_results import retain_artifact_wallet_observations, retain_weapon_funds
+          from collect_addon_results import retain_artifact_wallet_observations, retain_native_weapon_contracts, retain_weapon_funds
 
           destination = Path('addon/build/modern-native-evidence')
           funds_retention = {}
@@ -84,6 +84,8 @@ jobs:
               'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
               'profiles': funds_retention}, indent=2) + '\n')
           retain_artifact_wallet_observations(
+              Path('addon/build'), destination, os.environ['GITHUB_SHA'])
+          retain_native_weapon_contracts(
               Path('addon/build'), destination, os.environ['GITHUB_SHA'])
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

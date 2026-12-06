@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 import hashlib
+import heapq
 import json
 import os
 from pathlib import Path
 import re
+import shutil
+import stat
+import uuid
 import xml.etree.ElementTree as ET
 
 from compatibility import scrub
@@ -21,6 +25,10 @@ ARTIFACT_WALLET_MARKERS = (
 )
 ARTIFACT_WALLET_LIMITS = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
                           "retained_bytes": 8 * 1024 * 1024, "retained_lines": 256}
+NATIVE_WEAPON_CONTRACT_LIMITS = {
+    "manifest_bytes": 16 * 1024, "file_bytes": 128 * 1024,
+    "files": 64, "native_rows_per_file": 128,
+}
 
 
 def retain_native_observations(source: Path, destination: Path, *,
@@ -105,6 +113,177 @@ def retain_artifact_wallet_observations(build: Path, destination: Path,
     }
     (destination / "artifact-wallet-retention.json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
+def _retain_native_contract_json(source: Path, target: Path, limit: int) -> tuple[dict | None, dict]:
+    """Copy bounded original bytes, including malformed evidence, without normalization."""
+    record = {"source": str(source), "source_bytes": None, "retained_bytes": 0,
+              "retained_file": None, "sha256": None, "errors": []}
+    try:
+        before = source.lstat()
+        record["source_bytes"] = before.st_size
+        if not stat.S_ISREG(before.st_mode):
+            record["errors"].append("not_a_regular_file")
+            return None, record
+        if before.st_size > limit:
+            record["errors"].append("file_size_limit_exceeded")
+            return None, record
+        with source.open("rb") as stream:
+            raw = stream.read(limit + 1)
+        if len(raw) > limit:
+            record["errors"].append("file_size_limit_exceeded_during_read")
+            return None, record
+        after = source.lstat()
+        if ((before.st_ino, before.st_size, before.st_mtime_ns)
+                != (after.st_ino, after.st_size, after.st_mtime_ns) or len(raw) != before.st_size):
+            record["errors"].append("source_changed_during_read")
+    except FileNotFoundError:
+        record["errors"].append("missing")
+        return None, record
+    except OSError as error:
+        record["errors"].append("read_failed:" + type(error).__name__)
+        return None, record
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(raw)
+    record.update(retained_file=target.name, retained_bytes=len(raw),
+                  sha256=hashlib.sha256(raw).hexdigest())
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except (UnicodeError, ValueError, RecursionError) as error:
+        record["errors"].append("invalid_json:" + type(error).__name__)
+        return None, record
+    if not isinstance(data, dict):
+        record["errors"].append("json_root_is_not_an_object")
+        return None, record
+    return data, record
+
+
+def retain_native_weapon_contracts(build: Path, destination: Path,
+                                    source_commit: str | None) -> dict:
+    """Retain test-owned receipts; original GameTest XML alone determines test outcomes."""
+    limits = dict(NATIVE_WEAPON_CONTRACT_LIMITS)
+    output = destination / "native-weapon-contracts"
+    output.mkdir(parents=True, exist_ok=True)
+    profiles = {}
+    for profile, folder in (("full", "gametest-world"), ("without-society", "gametest-without-society")):
+        run = build / folder
+        target = output / profile
+        # Remove only this collector's prior outputs, even if the new run never emitted evidence.
+        if target.is_symlink() or target.is_file():
+            target.unlink()
+        elif target.exists():
+            shutil.rmtree(target)
+        target.mkdir()
+        index = {"schema": 1, "kind": "native_weapon_contract_retention_v1",
+                 "scope": "Original diagnostic receipts; not an acceptance verdict or XML replacement",
+                 "profile": profile, "expected_source_commit": source_commit, "limits": limits,
+                 "manifest": None, "receipt_directory_present": False,
+                 "directory_enumeration_complete": False,
+                 "files_seen": 0, "files_retained": 0, "overflow_files": 0,
+                 "ignored_entries": 0, "receipts": [], "errors": []}
+        manifest = None
+        if run.is_symlink():
+            index["errors"].append("run_directory_is_linked")
+        else:
+            manifest, metadata = _retain_native_contract_json(
+                run / "native-weapon-contract-run.json", target / "native-weapon-contract-run.json",
+                limits["manifest_bytes"])
+            index["manifest"] = metadata
+            if manifest is not None:
+                errors = metadata["errors"]
+                if type(manifest.get("schema")) is not int or manifest["schema"] != 1:
+                    errors.append("unsupported_manifest_schema")
+                if manifest.get("kind") != "native_weapon_contract_run_v1":
+                    errors.append("unsupported_manifest_kind")
+                if not isinstance(manifest.get("source_commit"), str) or not re.fullmatch(
+                        r"[0-9a-fA-F]{40}", manifest["source_commit"]):
+                    errors.append("source_commit_unavailable")
+                if not source_commit:
+                    errors.append("expected_source_commit_unavailable")
+                elif manifest.get("source_commit") != source_commit:
+                    errors.append("source_commit_mismatch")
+                for field in ("runtime_profile", "generated_at"):
+                    if not isinstance(manifest.get(field), str) or not manifest[field]:
+                        errors.append(field + "_missing")
+                try:
+                    uuid.UUID(manifest["run_nonce"])
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    errors.append("run_nonce_invalid")
+                for field, environment in (("ci_run_id", "GITHUB_RUN_ID"),
+                                           ("ci_run_attempt", "GITHUB_RUN_ATTEMPT"),
+                                           ("ci_job", "GITHUB_JOB")):
+                    expected = os.environ.get(environment)
+                    if expected is not None and manifest.get(field) != expected:
+                        errors.append(field + "_mismatch")
+            directory = run / "native-weapon-contracts"
+            if directory.is_symlink():
+                index["errors"].append("receipt_directory_is_linked")
+            elif not directory.is_dir():
+                index["errors"].append("receipt_directory_missing")
+            else:
+                index["receipt_directory_present"] = True
+
+                def candidates():
+                    with os.scandir(directory) as entries:
+                        for entry in entries:
+                            if entry.name.endswith(".json"):
+                                index["files_seen"] += 1
+                                yield Path(entry.path)
+                            else:
+                                index["ignored_entries"] += 1
+
+                try:
+                    selected = heapq.nsmallest(limits["files"], candidates(), key=lambda p: p.name)
+                    index["directory_enumeration_complete"] = True
+                except OSError as error:
+                    selected = []
+                    index["errors"].append("directory_read_failed:" + type(error).__name__)
+                index["overflow_files"] = max(0, index["files_seen"] - limits["files"])
+                if index["overflow_files"]:
+                    index["errors"].append("file_count_limit_exceeded")
+                for path in selected:
+                    receipt, record = _retain_native_contract_json(
+                        path, target / "receipts" / path.name, limits["file_bytes"])
+                    if record["retained_file"]:
+                        record["retained_file"] = "receipts/" + record["retained_file"]
+                        index["files_retained"] += 1
+                    if receipt is not None:
+                        errors = record["errors"]
+                        if type(receipt.get("schema")) is not int or receipt["schema"] != 1:
+                            errors.append("unsupported_receipt_schema")
+                        if receipt.get("kind") != "native_weapon_contract_case_v1":
+                            errors.append("unsupported_receipt_kind")
+                        if manifest is None or index["manifest"]["errors"]:
+                            errors.append("run_manifest_invalid")
+                        for field in ("source_commit", "runtime_profile", "run_nonce"):
+                            if manifest is None or receipt.get(field) != manifest.get(field):
+                                errors.append(field + "_mismatch")
+                        if receipt.get("source_commit") != source_commit:
+                            errors.append("expected_source_commit_mismatch")
+                        rows = receipt.get("native_rows")
+                        record["native_rows"] = len(rows) if isinstance(rows, list) else None
+                        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+                            errors.append("native_rows_invalid")
+                        elif len(rows) > limits["native_rows_per_file"]:
+                            errors.append("native_row_limit_exceeded")
+                        for field in ("test_name", "item", "role", "scenario", "status"):
+                            value = receipt.get(field)
+                            record[field] = value[:256] if isinstance(value, str) else None
+                        assessment = receipt.get("assessment")
+                        verdict = assessment.get("verdict") if isinstance(assessment, dict) else None
+                        record["original_assessment_verdict"] = verdict[:256] if isinstance(verdict, str) else None
+                        if not record["scenario"]:
+                            errors.append("scenario_missing")
+                        if receipt.get("status") not in ("native_assertions_completed", "native_failure"):
+                            errors.append("unknown_native_receipt_status")
+                    index["receipts"].append(record)
+        (target / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+        profiles[profile] = index
+    result = {"schema": 1, "kind": "native_weapon_contract_retention_v1",
+              "scope": "Diagnostic preservation only; original native XML remains authoritative",
+              "expected_source_commit": source_commit, "profiles": profiles}
+    (output / "retention.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return result
 
 
@@ -272,6 +451,7 @@ def collect(root: Path) -> dict:
                 (output / "population-benchmark.json").write_text(
                     json.dumps({"commit": result["commit"], **benchmark}, indent=2) + "\n", encoding="utf-8")
     retain_artifact_wallet_observations(build, output / "native-observations", result["commit"])
+    retain_native_weapon_contracts(build, output, result["commit"])
     text = json.dumps(result, indent=2) + "\n"
     (output / "result.json").write_text(text, encoding="utf-8")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

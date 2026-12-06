@@ -767,6 +767,92 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    public static void municipalRepairProductionUsesRealRegisteredRecipesAndNativeWorkshopAttendance(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,InfrastructurePlan.PROCUREMENT_TEMPLATE_POLICY,FacilityKind.GOVERNMENT)){
+            var level=fixture.level;var state=fixture.state;var server=level.getServer();
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var supplier=plan.repairSupplier().orElseThrow();
+            var target=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            for(var facility:List.of(supplier,target)){
+                var p=com.huntersandgates.citylife.MunicipalRepairSupply.locker(facility);
+                var block=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(facility,p.getX(),p.getY(),p.getZ());
+                helper.assertTrue(block!=null&&block.is(Blocks.BARREL),"Original template authors each native stock locker");
+                level.setBlock(p,block,3);
+            }
+            var locker=com.huntersandgates.citylife.MunicipalRepairSupply.locker(supplier);
+            var stock=(net.minecraft.world.level.block.entity.BarrelBlockEntity)level.getBlockEntity(locker);
+            helper.assertTrue(stock!=null,"Actual supplier inventory exists");
+            var b=supplier.footprint();var bench=new BlockPos(b.minX()+9,supplier.groundY()+1,b.maxZ()-4);
+            var benchState=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(supplier,bench.getX(),bench.getY(),bench.getZ());
+            helper.assertTrue(benchState!=null&&benchState.is(Blocks.CRAFTING_TABLE),"Original commissioned workshop authors its native crafting table");
+            level.setBlock(bench,benchState,3);
+            var production=Class.forName("com.huntersandgates.citylife.MunicipalRepairProduction");
+            var prepare=production.getDeclaredMethod("prepare",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,String.class);
+            prepare.setAccessible(true);
+            // Native registry preflight covers every supported vanilla recipe, not a synthetic recipe table.
+            var inputs=List.of(Items.REDSTONE,Items.COPPER_INGOT,Items.IRON_INGOT,Items.IRON_INGOT,Items.IRON_INGOT);
+            var outputs=List.of(Items.REDSTONE_BLOCK,Items.COPPER_BLOCK,Items.IRON_BLOCK,Items.IRON_BARS,Items.CAULDRON);
+            int[] quantities={9,9,9,6,7},results={1,1,1,16,1};
+            for(int n=0;n<inputs.size();n++){
+                stock.clearContent();stock.setItem(0,new ItemStack(inputs.get(n),quantities[n]));
+                String output=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(outputs.get(n)).toString();
+                var batch=prepare.invoke(null,level,state,supplier,output);
+                helper.assertTrue(batch!=null,"Actual native recipe admitted: "+output);
+                var afterMethod=batch.getClass().getDeclaredMethod("after");afterMethod.setAccessible(true);
+                var after=(List<?>)afterMethod.invoke(batch);int count=0;
+                for(var entry:after){var stack=(ItemStack)entry;if(stack.is(outputs.get(n)))count+=stack.getCount();}
+                helper.assertTrue(count==results[n]&&stock.getItem(0).getCount()==quantities[n],"Native recipe preflight preserves original inventory and accounts for full output: "+output);
+            }
+            stock.clearContent();
+            stock.setItem(0,new ItemStack(Items.REDSTONE,8));
+            var named=new ItemStack(Items.REDSTONE,16);
+            named.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Retained original named item"));
+            stock.setItem(2,named.copy());stock.setItem(3,new ItemStack(Items.GOLD_INGOT,5));
+            var point=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(target).stream()
+                    .filter(c->c.block()==Blocks.REDSTONE_BLOCK).findFirst().orElseThrow().position();
+            level.setBlock(point,Blocks.REDSTONE_BLOCK.defaultBlockState(),3);
+            CityReconstruction.observe(level,List.of(point));level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            var job=state.repairs().stream().filter(j->j.facility().equals(target.id())).findFirst().orElseThrow();
+            var worker=state.civilians().stream().filter(c->c.job()!=CityLifeState.Job.STUDENT&&c.workplace().isEmpty()).findFirst().orElseThrow();
+            helper.assertTrue(state.employ(worker.id(),supplier.id()),"Real eligible supplier employee");
+            setCityField(worker,"location",supplier.id());setCityField(worker,"routine",CityLifeState.Routine.WORKING);
+            long cycle=CityLifeService.cycle(server),treasury=state.publicBalance(0),total=state.totalGold();
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(job.repairWorker()==null&&stock.getItem(0).getCount()==8,"Eight ordinary dust and unrelated component-bearing stock cannot craft a block");
+            stock.setItem(1,new ItemStack(Items.REDSTONE));
+            CityReconstruction.advance(level,state,cycle+1,8);
+            helper.assertTrue(worker.id().equals(job.repairWorker())&&job.repairCargo()==null,"Sufficient raw stock enables existing repair duty");
+            var duty=Class.forName("com.huntersandgates.citylife.CityRepairCrew").getDeclaredMethod("duty",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class);
+            duty.setAccessible(true);duty.invoke(null,level,state,worker);
+            helper.assertTrue(stock.getItem(0).getCount()==8&&stock.getItem(1).getCount()==1,"Saved location alone cannot operate the native bench");
+            var body=EntityType.VILLAGER.create(level);body.setUUID(worker.id());body.setNoAi(true);body.setNoGravity(true);
+            body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+            for(var endpoint:List.of(locker,bench)){
+                var stand=endpoint.offset(0,0,-2);level.setBlock(stand.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                for(int i=0;i<2;i++){level.setBlock(stand.offset(0,i,0),Blocks.AIR.defaultBlockState(),3);level.setBlock(stand.offset(0,i,1),Blocks.AIR.defaultBlockState(),3);}
+            }
+            body.setPos(Vec3.atBottomCenterOf(locker.offset(0,0,-2)));
+            helper.assertTrue(level.addFreshEntity(body),"Actual existing worker body at supplier");
+            duty.invoke(null,level,state,worker);
+            helper.assertTrue(stock.getItem(0).getCount()==8,"Presence at stock locker is not attendance at the crafting table");
+            body.setPos(Vec3.atBottomCenterOf(bench.offset(0,0,-2)));
+            level.setBlock(bench,Blocks.AIR.defaultBlockState(),3);duty.invoke(null,level,state,worker);
+            helper.assertTrue(stock.getItem(0).getCount()==8,"Destroyed bench denies production");
+            level.setBlock(bench,benchState,3);duty.invoke(null,level,state,worker);
+            helper.assertTrue(stock.getItem(0).is(Items.REDSTONE_BLOCK)&&stock.getItem(0).getCount()==1&&stock.getItem(1).isEmpty()
+                    &&ItemStack.matches(stock.getItem(2),named)&&stock.getItem(3).getCount()==5&&job.repairCargo()==null
+                    &&state.publicBalance(0)==treasury&&state.totalGold()==total,
+                    "Native worker consumes nine ordinary input items and preserves unrelated items and money");
+            duty.invoke(null,level,state,worker);
+            helper.assertTrue(stock.getItem(0).getCount()==1&&job.repairCargo()==null,"Finished stock prevents replayed production; pickup requires separate locker attendance");
+            body.setPos(Vec3.atBottomCenterOf(locker.offset(0,0,-2)));duty.invoke(null,level,state,worker);
+            helper.assertTrue(job.repairCargo()!=null&&job.repairCargo().item().equals("minecraft:redstone_block")&&stock.getItem(0).isEmpty()
+                    &&state.publicBalance(0)==treasury,"Original procurement custody collects the produced item without premature settlement");
+            body.discard();
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

@@ -77,7 +77,9 @@ final class CityRepairProcurement {
         // window. New collections require actual observed stock; an existing
         // reservation waits for a loaded recheck without claiming any item.
         if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())<0
-                &&(job.repairWorker==null||level.hasChunkAt(MunicipalRepairSupply.locker(source))))return false;
+                &&!MunicipalRepairProduction.available(level,state,source,d.item())
+                &&(job.repairWorker==null||level.hasChunkAt(MunicipalRepairSupply.locker(source))
+                    &&level.hasChunkAt(MunicipalRepairProduction.bench(source))))return false;
         return CityRepairCrew.reserveWorker(level,state,job,state.property(job.facility),company)!=null;
     }
     private static boolean settledAt(Civilian worker,InfrastructurePlan.Facility f){
@@ -161,7 +163,10 @@ final class CityRepairProcurement {
         if(source==null||!source.id().equals(worker.workplace))return false;
         if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
         if(settledAt(worker,source)){
-            worker.routine=Routine.WORKING;pickup(level,state,d,worker,source);return true;
+            worker.routine=Routine.WORKING;
+            if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())>=0)pickup(level,state,d,worker,source);
+            else MunicipalRepairProduction.produce(level,state,d,source,worker);
+            return true;
         }
         if(worker.trip==null){worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,source.id());}
         return true;
@@ -193,8 +198,22 @@ final class CityRepairProcurement {
             return f!=null&&settledAt(worker,f)?new Approach(f,MunicipalRepairSupply.locker(f)):null;
         }
         var d=destination(level,state,assigned);var source=supplier(level,state);
-        return d!=null&&source!=null&&source.id().equals(worker.workplace)&&settledAt(worker,source)
-                &&!alreadySupplied(level,state,d)?new Approach(source,MunicipalRepairSupply.locker(source)):null;
+        if(d==null||source==null||!source.id().equals(worker.workplace)||!settledAt(worker,source)||alreadySupplied(level,state,d))return null;
+        if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())>=0)
+            return new Approach(source,MunicipalRepairSupply.locker(source));
+        return MunicipalRepairProduction.available(level,state,source,d.item())
+                ?new Approach(source,MunicipalRepairProduction.bench(source)):null;
+    }
+    static String status(ServerLevel level,CityLifeState state,RepairJob job){
+        if(job.repairCargo!=null)return status(job);
+        var d=destination(level,state,job);var source=supplier(level,state);
+        if(d==null||source==null)return status(job);
+        if(slot(MunicipalRepairSupply.storage(level,state,source),d.required().item())>=0)
+            return "Finished supplier stock available; physical collection and delivery required.";
+        if(MunicipalRepairProduction.available(level,state,source,d.item()))
+            return "Raw materials and native recipe ready; assigned engineer must reach the workshop bench.";
+        var recipe=RepairProductionPlan.Recipe.find(d.item()).orElse(null);
+        return recipe==null?status(job):"Awaiting finished stock or "+recipe.inputCount+" "+recipe.input+" at the commissioned supplier; intact bench and output space required.";
     }
     static String status(RepairJob job){
         return job.repairCargo==null?"Procurement waits for actual public workshop stock and an eligible worker."

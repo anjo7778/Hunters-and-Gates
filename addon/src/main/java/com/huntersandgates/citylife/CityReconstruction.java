@@ -175,7 +175,7 @@ public final class CityReconstruction {
             if(!MunicipalRepairSupply.required(facility,pos))continue;
             var original=restore(block);
             rows.add(original==null?"Unsupported original utility material.":MunicipalRepairSupply.materialStatus(level,state,facility,pos,original));
-            rows.add(facility.municipalProcurementPilot()&&job.repairCargo!=null?CityRepairProcurement.status(job):
+            rows.add(facility.municipalProcurementPilot()?CityRepairProcurement.status(level,state,job):
                     job.repairWorker==null?"Waiting for an eligible local engineer.":"Engineer assigned; actual worksite attendance required.");
             if(rows.size()>=8)break;
         }

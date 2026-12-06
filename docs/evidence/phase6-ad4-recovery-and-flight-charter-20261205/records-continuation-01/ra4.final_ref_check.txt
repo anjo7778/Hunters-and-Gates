@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "kind": "immediate_preallocation_branch_absence",
+  "branch": "diagnostic/phase6-ad4e80-rider-originals-20261205",
+  "response": {
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+      "status": "404"
+    }
+  },
+  "contract": {
+    "size_bytes": 4775,
+    "sha256": "8f98eb7b3001bd271f07c6f5c9818de2e251105a8acaff4a468cc33888c79569",
+    "git_blob": "608d6f1f79cd3e1a5f9f7371626248c52e54e605"
+  }
+}

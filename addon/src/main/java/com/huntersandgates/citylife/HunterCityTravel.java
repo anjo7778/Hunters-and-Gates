@@ -218,21 +218,40 @@ public final class HunterCityTravel {
     }
     /** Keep the real platform height so native navigation can use station and terminal stairs. */
     static void navigateTransit(ServerLevel level,net.minecraft.world.entity.Mob actor,BlockPos boarding){
+        navigateTransit(level,actor,boarding,1.5);
+    }
+    /** Work at the edge of native reach needs a closer final stance than a
+     * platform arrival. The ordinary overload keeps its original tolerance. */
+    static void navigateTransit(ServerLevel level,net.minecraft.world.entity.Mob actor,BlockPos boarding,double arrivalRadius){
+        if(!Double.isFinite(arrivalRadius)||arrivalRadius<=0||arrivalRadius>1.5)throw new IllegalArgumentException("Invalid native arrival radius");
         if(actor.isPassenger()||!actor.isAlive()||!level.hasChunkAt(boarding))return;
         Vec3 destination=Vec3.atBottomCenterOf(boarding);
         if(!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,actor.position(),destination)){
             actor.getNavigation().stop();return;
         }
         actor.setNoAi(false);actor.setTarget(null);
-        if(actor.distanceToSqr(destination)<=2.25){actor.getNavigation().stop();return;}
+        if(actor.distanceToSqr(destination)<=arrivalRadius*arrivalRadius){actor.getNavigation().stop();return;}
         // A path search may inspect neighbouring chunks, but may never request a missing chunk.
         int minX=Math.min(actor.getBlockX(),boarding.getX())-8,maxX=Math.max(actor.getBlockX(),boarding.getX())+8;
         int minZ=Math.min(actor.getBlockZ(),boarding.getZ())-8,maxZ=Math.max(actor.getBlockZ(),boarding.getZ())+8;
         if(maxX-minX>256||maxZ-minZ>256)return;
         for(int x=Math.floorDiv(minX,16);x<=Math.floorDiv(maxX,16);x++)for(int z=Math.floorDiv(minZ,16);z<=Math.floorDiv(maxZ,16);z++)
             if(!level.hasChunk(x,z))return;
-        if(actor.getNavigation().isDone()||level.getGameTime()%10==0)
-            actor.getNavigation().moveTo(destination.x,destination.y,destination.z,1.05);
+        var navigation=actor.getNavigation();boolean precise=arrivalRadius<1.5;
+        var path=navigation.getPath();
+        // Native path following retires a villager's last node within 0.45
+        // on each horizontal axis. Finish only that already-reached exact
+        // node through ordinary MoveControl and native collision physics.
+        if(precise&&navigation.isDone()&&path!=null&&path.canReach()&&path.getTarget().equals(boarding)
+                &&path.getEndNode()!=null&&path.getEndNode().asBlockPos().equals(boarding)
+                &&actor.onGround()&&Math.abs(actor.getY()-destination.y)<.01&&actor.distanceToSqr(destination)<=1
+                &&level.noCollision(actor,actor.getBoundingBox().expandTowards(destination.subtract(actor.position())))){
+            actor.getMoveControl().setWantedPosition(destination.x,destination.y,destination.z,1.05);return;
+        }
+        if(navigation.isDone()||level.getGameTime()%10==0){
+            if(precise)navigation.moveTo(destination.x,destination.y,destination.z,0,1.05);
+            else navigation.moveTo(destination.x,destination.y,destination.z,1.05);
+        }
     }
     static HunterEntity view(ServerLevel level,SocietyHunterProfile profile,HunterJourney journey){
         Entity existing=profile.presenceEntityId==null?null:level.getEntity(profile.presenceEntityId);

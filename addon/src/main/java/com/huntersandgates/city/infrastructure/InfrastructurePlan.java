@@ -223,6 +223,13 @@ public final class InfrastructurePlan {
     }
     public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
                                              CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts) {
+        return create(seed,countries,cities,terrain,roads,coasts,true);
+    }
+    /** Fresh admission supplies the actual development-owner capability. The
+     * pure layout stays deterministic; saved plans retain their own policy. */
+    public static InfrastructurePlan create(long seed,List<Country> countries,CitySitePlan cities,
+                                             CityTerrainSurvey.Result terrain,RoadNetworkPlan roads,List<CoastalSurvey.Site> coasts,
+                                             boolean developmentAvailable) {
         Objects.requireNonNull(terrain);Objects.requireNonNull(roads);
         if(seed!=terrain.seed()||!cities.fingerprint().equals(CitySitePlan.of(seed,countries).fingerprint()))throw new IllegalArgumentException("Infrastructure geography mismatch");
         List<Facility> placed=new ArrayList<>();List<Omission> omitted=new ArrayList<>();
@@ -276,11 +283,11 @@ public final class InfrastructurePlan {
             }
         }
         placed.sort(Comparator.comparing(Facility::id));
-        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),enrollPowerPilot(placed),omitted,coasts);
+        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),enrollPowerPilot(placed,developmentAvailable),omitted,coasts);
     }
     /** Enroll only an existing, completely reserved civic/retail group. No
      * additional footprints, road claims or retrofit of restored plans. */
-    static List<Facility> enrollPowerPilot(List<Facility> placed){
+    static List<Facility> enrollPowerPilot(List<Facility> placed,boolean developmentAvailable){
         Set<SiteKey> retailSites=new HashSet<>();
         for(var f:placed)if(MunicipalPowerFixtures.consumer(f.kind()))retailSites.add(f.site());
         var source=placed.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT&&retailSites.contains(f.site()))
@@ -288,7 +295,7 @@ public final class InfrastructurePlan {
         if(source==null)return List.copyOf(placed);
         var supplier=placed.stream().filter(f->f.site().equals(source.site())&&f.kind()==FacilityKind.WORKSHOP)
                 .min(Comparator.comparing(Facility::id)).orElse(null);
-        boolean development=supplier!=null&&placed.stream().filter(f->f.site().equals(source.site()))
+        boolean development=developmentAvailable&&supplier!=null&&placed.stream().filter(f->f.site().equals(source.site()))
                 .map(Facility::kind).collect(java.util.stream.Collectors.toSet()).containsAll(Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT));
         String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:development?DEVELOPMENT_TEMPLATE_POLICY:STRUCTURAL_REPAIR_TEMPLATE_POLICY;
         return placed.stream().map(f->{

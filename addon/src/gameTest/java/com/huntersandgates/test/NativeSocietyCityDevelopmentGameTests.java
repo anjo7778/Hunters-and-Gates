@@ -59,7 +59,7 @@ public final class NativeSocietyCityDevelopmentGameTests {
     }
     @GameTest(template="empty",batch="huntersgates_city_development_custody",timeoutTicks=600)
     public static void realDemandFundsAttendedConstructionAndCannotReplayOrOverwrite(GameTestHelper helper)throws Exception{
-        var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);boolean scheduled=false;
+        var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);var retained=new RetainedConstructionFixture(fixture);boolean scheduled=false;
         try{
             var level=fixture.level;var state=fixture.state;
             int x=800_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1000)*256;
@@ -68,7 +68,10 @@ public final class NativeSocietyCityDevelopmentGameTests {
             fixture.active.put(level,saved);state.bind(plan.fingerprint());state.density(0);
             var target=plan.facility("f/0/0/shop/0").orElseThrow();var supplier=plan.repairSupplier().orElseThrow();
             for(var f:plan.facilities()){
-                var box=f.footprint();for(int cx=Math.floorDiv(box.minX(),16);cx<=Math.floorDiv(box.maxX(),16);cx++)for(int cz=Math.floorDiv(box.minZ(),16);cz<=Math.floorDiv(box.maxZ(),16);cz++){level.getChunk(cx,cz);saved.markComplete(cx,cz);}
+                var box=f.footprint();for(int cx=Math.floorDiv(box.minX(),16);cx<=Math.floorDiv(box.maxX(),16);cx++)for(int cz=Math.floorDiv(box.minZ(),16);cz<=Math.floorDiv(box.maxZ(),16);cz++){
+                    level.getChunk(cx,cz);saved.markComplete(cx,cz);
+                    if(f.municipalPowerPilot()||f.equals(supplier))retained.retain(new ChunkPos(cx,cz));
+                }
                 for(int px=box.minX();px<=box.maxX();px++)for(int pz=box.minZ();pz<=box.maxZ();pz++)for(int y=f.minimumY();y<=f.maximumY();y++)
                     level.setBlock(new BlockPos(px,y,pz),DevelopmentBlueprint.initialBlock(f,px,y,pz),18);
                 if(!f.municipalDevelopmentLot())state.registerFacility(f.id(),f.kind().name(),f.countryId(),f.cityId(),f.address());
@@ -87,6 +90,7 @@ public final class NativeSocietyCityDevelopmentGameTests {
             var steps=DevelopmentBlueprint.steps(target);var first=steps.getFirst();var stock=(BarrelBlockEntity)level.getBlockEntity(MunicipalRepairSupply.locker(supplier));
             stock.setItem(0,new ItemStack(first.item(),2));
             Villager body=EntityType.VILLAGER.create(level);body.setUUID(worker.id());body.setNoAi(true);
+            retained.body=body;
             var locker=MunicipalRepairSupply.locker(supplier);body.moveTo(locker.getX()+2.5,locker.getY(),locker.getZ()+.5,0,0);level.addFreshEntity(body);
             Method physical=CityDevelopment.class.getDeclaredMethod("physicalResponse",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,Villager.class);physical.setAccessible(true);
             physical.invoke(null,level,state,worker,body);
@@ -113,18 +117,66 @@ public final class NativeSocietyCityDevelopmentGameTests {
             helper.runAfterDelay(21,()->{
                 try{
                     long beforeRepair=state.publicBalance(0);long committed=project.escrow();
+                    String beforeWork=recoveryDiagnostics(fixture,target,supplier,worker,body,first);
+                    helper.assertTrue(NativeFixtureReadiness.ready(level,retained.chunks,target.groundY()+1)&&level.getEntity(worker.id())==body,
+                            "Delayed component work retains actual native chunks and the original engineer body/"+retained.describe()+"/"+beforeWork);
                     physical.invoke(null,level,state,worker,body);
                     helper.assertTrue(project.cursor()==1&&project.repairIndex()==-1&&project.escrow()==committed
                                     &&state.publicBalance(0)==beforeRepair-1&&state.totalGold()==total
                                     &&level.getBlockState(firstPoint).is(first.cells().getFirst().state().getBlock()),
-                            "After ordinary elapsed ticks, the actual retained material repairs lost work for one additional funded labor gold");
+                            "After ordinary elapsed ticks, the actual retained material repairs lost work for one additional funded labor gold"
+                                    +"/expectedPublic="+(beforeRepair-1)+"/expectedEscrow="+committed+"/expectedTotal="+total
+                                    +"/before="+beforeWork+"/after="+recoveryDiagnostics(fixture,target,supplier,worker,body,first));
                     retainedFinalReplacementReturnsAfterExternalRestoration(helper,fixture,target,supplier,worker,body,physical);
                     helper.succeed();
                 }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
-                finally{fixture.close();}
+                finally{retained.close();}
             });
             scheduled=true;
-        }finally{if(!scheduled)fixture.close();}
+        }finally{if(!scheduled)retained.close();}
+    }
+    /** Keep only this component's source, target and observed utility cells
+     * available across its unchanged twenty-one native tick delay. */
+    private static final class RetainedConstructionFixture implements AutoCloseable{
+        final NativeSocietyCityLifeGameTests.Fixture fixture;
+        final List<ChunkPos> forced=new ArrayList<>();final List<Long> chunks=new ArrayList<>();
+        final long started=System.nanoTime();Villager body;boolean closed;
+        RetainedConstructionFixture(NativeSocietyCityLifeGameTests.Fixture fixture){this.fixture=fixture;}
+        void retain(ChunkPos chunk){
+            if(chunks.contains(chunk.toLong()))return;chunks.add(chunk.toLong());
+            if(!fixture.level.getForcedChunks().contains(chunk.toLong())){fixture.level.setChunkForced(chunk.x,chunk.z,true);forced.add(chunk);}
+        }
+        String describe(){return NativeFixtureReadiness.describe(fixture.level,chunks,81,started);}
+        @Override public void close(){
+            if(closed)return;closed=true;if(body!=null)body.discard();
+            for(var chunk:forced)fixture.level.setChunkForced(chunk.x,chunk.z,false);
+            fixture.close();
+        }
+    }
+    /** Read-only failure context: no chunk requests, utility refresh, extra
+     * placement attempts or changes to the original elapsed-time assertion. */
+    private static String recoveryDiagnostics(NativeSocietyCityLifeGameTests.Fixture fixture,InfrastructurePlan.Facility target,
+                                              InfrastructurePlan.Facility source,CityLifeState.Civilian worker,Villager body,
+                                              DevelopmentBlueprint.Step broken)throws ReflectiveOperationException{
+        var level=fixture.level;var state=fixture.state;var project=state.development();
+        var present=CityDevelopment.class.getDeclaredMethod("present",net.minecraft.server.level.ServerLevel.class,Villager.class,BlockPos.class);present.setAccessible(true);
+        var eligible=CityDevelopment.class.getDeclaredMethod("eligible",CityLifeState.class,CityLifeState.Civilian.class,CityLifeState.Business.class);eligible.setAccessible(true);
+        var sourceReady=CityDevelopment.class.getDeclaredMethod("sourceReady",net.minecraft.server.level.ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class);sourceReady.setAccessible(true);
+        var steps=DevelopmentBlueprint.steps(target);var position=broken.position();boolean loaded=level.hasChunkAt(position);
+        var observations=InfrastructureServer.planFor(level).orElseThrow().powerFacilities().stream()
+                .map(f->f.id()+":"+state.municipalPowerObservation(f.id())+":"+state.municipalWaterObservation(f.id())).toList();
+        return "tick="+level.getGameTime()+"/lastBuild="+read(project,"lastBuildTick")+"/cursor="+project.cursor()+"/repair="+project.repairIndex()
+                +"/cargo="+read(project,"cargoItem")+":"+read(project,"cargoCount")+"/return="+read(project,"cargoReturn")
+                +"/public="+state.publicBalance(source.countryId())+"/escrow="+project.escrow()+"/total="+state.totalGold()
+                +"/assigned="+project.worker()+"/routine="+worker.routine()+"/location="+worker.location()+"/destination="+worker.destination()+"/trip="+worker.trip()
+                +"/nativeBody="+(level.getEntity(worker.id())==body)+"/alive="+body.isAlive()+"/removed="+body.isRemoved()+"/body="+body.position()
+                +"/targetLoaded="+loaded+"/targetState="+(loaded?level.getBlockState(position):"unloaded")
+                +"/sourceLoaded="+level.hasChunkAt(MunicipalRepairSupply.locker(source))+"/sourceReady="+sourceReady.invoke(null,level,state,source)
+                +"/eligible="+eligible.invoke(null,state,worker,state.business(source.id()))+"/attended="+present.invoke(null,level,body,position)
+                +"/clear="+InfrastructureGeneration.developmentClear(level,target,steps,project.cursor(),project.repairIndex())+"/utilities="+observations;
+    }
+    private static Object read(Object target,String name)throws ReflectiveOperationException{
+        var field=target.getClass().getDeclaredField(name);field.setAccessible(true);return field.get(target);
     }
     @GameTest(template="empty",batch="huntersgates_city_development_reach",timeoutTicks=1200)
     public static void everyOriginalBuildStepHasNativeReachBeforeTheRoofCloses(GameTestHelper helper)throws Exception{

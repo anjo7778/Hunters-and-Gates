@@ -26,6 +26,8 @@ Eligible pending jobs rotate through the original ordered repair map. That order
 
 An explicitly new fresh-plan policy defers one original shop superstructure on its existing reserved land. Earlier saved policies and geometry remain intact. Its foundation, public terminal and empty worksite locker are construction access; they do not admit retail, property or transport services as a completed shop.
 
+Fresh admission selects this deferred policy only when the optional Hunter Society owner is present. Without it, the original structural template builds the complete shop. A saved deferred policy remains frozen if that dependency later disappears; it is paused, never completed for free or changed into another template.
+
 Completed local retail sales are the bounded demand signal. The public account must fund original blueprint labor plus the existing business capital. The existing utility allocator must admit the prospective shop as well as existing connected consumers. Real workshop stock and an existing engineer are required. The ordinary transport owner carries that worker to an already commissioned nearby endpoint; native walking and line of sight govern work at the lot.
 
 The original infrastructure writer places exact original blocks without overwriting replacements or occupied cells. Two-half doors consume one door item each. The revised build order installs upper trim and the top band before the fourth wall layer closes access. The Society project retains custody, funds and progress; the infrastructure owner separately retains completion. Retail admission requires both the completed project and original infrastructure readiness. Actual blueprint inspection precedes commissioning and save-order reconciliation.
@@ -42,6 +44,10 @@ The first frozen candidate passed its full build and **1,023 JVM tests across 24
 
 A separate diagnostic proved that both timing fixtures let their remote damage endpoints unload. Workers retained their real assignment and approached the correct source target, but production correctly refused unobserved damage. After retaining those disposable demand chunks as fixture prerequisites, both exact timing cases passed on `e6224b61122915ec8a181386873efb93cf256e11`, exit 0, with unchanged production code and unchanged limits. That targeted pass is not final combined-candidate acceptance.
 
+The second frozen candidate, `fcb468067d1eb9f4f4248b83de1a6952f2562773` (tree `0916b56a0b6cba6ad6b5aa46d62583b44e9f668f`), passed its full build, both test compilations and **1,025 JVM tests**. Its expanded native run executed all **30 cases: 28 passed, two failed, zero errors/skips**. Both original infrastructure classes and the original nine gameplay cases passed. The revised every-step reach check passed. The new upper-trim walk demonstrated that the general transit arrival radius can stop outside construction reach. The delayed damaged-prefix case found no repair; its saved body was no longer accessible to normal fixture cleanup after the unretained wait. Both original failed worlds/results remain preserved.
+
+The successor uses a scoped exact worksite arrival through the original navigator and native movement controller, retaining ordinary transit behavior and the six-block work limit. Its delayed component retains the necessary disposable chunks and checks the exact native body before the unchanged work assertion. These corrections still require execution on the combined successor. The city Python suite, including six new reservation-reader denial controls, passed **342 tests**; this is software verification, not native gameplay acceptance.
+
 The next frozen candidate must execute the original tests plus:
 
 - Actual native worker movement and elapsed mining observation within the authored workshop.
@@ -55,6 +61,8 @@ The next frozen candidate must execute the original tests plus:
 Endpoint-positioning component cases are identified in their source. The per-step construction fixture deliberately repositions its worker and therefore cannot certify a naturally traveled build. The local upper-trim walk is also not a complete construction or inter-facility journey. A codec round-trip or ordinary server shutdown is not a new-process world restart. Original tests have not been removed, weakened or given longer budgets.
 
 These focused native runs use the full pack/city/transport fixture runtime, without `cityProviderPreview`. They therefore do not qualify replacement-generator construction. The affected original infrastructure-plan/construction tests, replacement-generator present/absent profile, normally generated deferred-shop behavior and actual same-world new-server reopening remain necessary. Native write rollback is conditional on cells remaining unchanged by callbacks; no cross-owner crash-atomic transaction is claimed.
+
+The construction fixture now additionally observes the normally generated enrolled shop and preserves its exact policy, block states, original chunk proofs and service exclusion across the existing real new-server reopen. A separate reader supplements the unchanged original construction reader. The dedicated workflow also runs fresh/reopen full construction without Society in a separate job. Those native executions remain pending. This observation covers the current-policy reservation and block-entity existence, not a completed building, legacy-world migration or inventory/project custody across restart.
 
 ## Original requirements still open
 

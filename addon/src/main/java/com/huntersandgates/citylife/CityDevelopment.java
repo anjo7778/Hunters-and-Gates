@@ -245,7 +245,7 @@ public final class CityDevelopment {
     }
     private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
         BlockPos best=workStance(level,body,target,block);
-        if(best!=null)HunterCityTravel.navigateTransit(level,body,best);else body.getNavigation().stop();
+        if(best!=null)HunterCityTravel.navigateTransit(level,body,best,.25);else body.getNavigation().stop();
     }
     private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
         if(!loaded(level,target))return null;

@@ -25,7 +25,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /** Paid lower layers and an actual already-carried material stack are explicit
  * initial fixture inputs. After one entrance spawn, the existing engineer must
- * walk using the unchanged production navigator. No inter-facility trip,
+ * walk using the production native navigator. No inter-facility trip,
  * native pickup, full build, restart or generated-district pass is claimed. */
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
@@ -46,7 +46,7 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
         final List<DevelopmentBlueprint.Step> steps;
         final int first,last;
         final long money,escrow;
-        final Method physical,duty;
+        final Method physical,duty,stance;
         final List<ChunkPos> forced=new ArrayList<>();
         final List<Long> readiness=new ArrayList<>();
         final long setupStarted=System.nanoTime();
@@ -112,6 +112,7 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
                 field(worker,"location",project.anchor());field(worker,"destination","");
                 physical=CityDevelopment.class.getDeclaredMethod("physicalResponse",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,Villager.class);physical.setAccessible(true);
                 duty=CityDevelopment.class.getDeclaredMethod("duty",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class);duty.setAccessible(true);
+                stance=CityDevelopment.class.getDeclaredMethod("workStance",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class);stance.setAccessible(true);
                 observer=TestHunters.unawakened(helper);observer.player.setPos(Vec3.atBottomCenterOf(target.entrance().offset(3,0,0)));level.addNewPlayer(observer.player);
                 money=state.totalGold();escrow=project.escrow();
             }catch(Exception|Error failure){close();throw failure;}
@@ -123,8 +124,16 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
         void start(){
             NativeFixtureReadiness.run(helper,"development_upper_trim_walk",()->NativeFixtureReadiness.ready(level,readiness,target.groundY()+1),2_400,
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,
-                    ()->NativeFixtureReadiness.describe(level,readiness,target.groundY()+1,setupStarted)+"/cursor="+project.cursor()+"/target="+(project.cursor()<steps.size()?steps.get(project.cursor()).position():"complete")
-                            +"/body="+(body==null?"absent":body.position())+"/pathDone="+(body==null?"unknown":body.getNavigation().isDone())+"/lastPlacement="+lastPlacement);
+                    this::diagnostics);
+        }
+        private String diagnostics(){
+            var point=project.cursor()<steps.size()?steps.get(project.cursor()).position():null;
+            var path=body==null?null:body.getNavigation().getPath();Object chosen=null;
+            if(body!=null&&point!=null)try{chosen=stance.invoke(null,level,body,target,point);}catch(ReflectiveOperationException failure){chosen=failure.toString();}
+            return NativeFixtureReadiness.describe(level,readiness,target.groundY()+1,setupStarted)+"/cursor="+project.cursor()+"/target="+point
+                    +"/body="+(body==null?"absent":body.position())+"/distanceSquared="+(body==null||point==null?"unknown":body.distanceToSqr(Vec3.atCenterOf(point)))
+                    +"/stance="+chosen+"/pathDone="+(body==null?"unknown":body.getNavigation().isDone())
+                    +"/pathTarget="+(path==null?"none":path.getTarget())+"/pathEnd="+(path==null?"none":path.getEndNode())+"/lastPlacement="+lastPlacement;
         }
         void step()throws ReflectiveOperationException{
             if(closed)return;long tick=level.getGameTime();

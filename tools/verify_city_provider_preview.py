@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 from verify_city_smoke import png_measurements
-from verify_city_market_frontage_walk import VERSIONS as MARKET_FRONTAGE_VERSIONS,verify_market_frontage_walk
+from verify_city_market_frontage_walk import DIRECT_ROUTE,OPENING_ROUTE,VERSIONS as MARKET_FRONTAGE_VERSIONS,verify_market_frontage_walk
 
 MARKET_FRONTAGE_POLICY="hg_market_native_road_frontage_v1"
 
@@ -147,7 +147,9 @@ def verify_native_city_frame(frame):
         raise ValueError("Native city frame lacks its completed full visible chunk view")
 
 
-def verify(root, source=None, seed=None, terrain=None, architecture=False, civilization=False, furnishings=False, market_frontage=False, market_walk=False):
+def verify(root, source=None, seed=None, terrain=None, architecture=False, civilization=False, furnishings=False, market_frontage=False, market_walk=False,market_walk_route=None):
+    if market_walk_route is not None and not market_walk:
+        raise ValueError("An expected market route requires the explicit three-shop walking contract")
     root=Path(root).resolve()
     result=json.loads((root/"result.json").read_text(encoding="utf-8"))
     if result.get("diagnostic_reopen") is True:
@@ -202,7 +204,7 @@ def verify(root, source=None, seed=None, terrain=None, architecture=False, civil
     if market_frontage:verify_market_frontage_identity(result)
     if market_walk:
         if not market_frontage:raise ValueError("Three-shop walking requires the explicit new frontage identity")
-        verify_market_frontage_walk(result)
+        verify_market_frontage_walk(result,expected_route=market_walk_route)
     if mode=="original_3":
         observations=[x for x in result.get("checks",[]) if x.get("step")=="observed original HG architecture"]
         if len(observations)!=1:
@@ -421,7 +423,7 @@ def verify_market_shop_views(result,bounds):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");p.add_argument("--civilization",action="store_true");p.add_argument("--furnishings",action="store_true");p.add_argument("--market-frontage",action="store_true");p.add_argument("--market-walk",action="store_true");a=p.parse_args()
-    result=verify(a.evidence,a.source,a.seed,a.terrain,a.architecture,a.civilization,a.furnishings,a.market_frontage,a.market_walk)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("evidence",type=Path);p.add_argument("--source");p.add_argument("--seed",type=int);p.add_argument("--terrain",choices=["vanilla","tellus"]);p.add_argument("--architecture",action="store_true");p.add_argument("--civilization",action="store_true");p.add_argument("--furnishings",action="store_true");p.add_argument("--market-frontage",action="store_true");p.add_argument("--market-walk",action="store_true");p.add_argument("--market-walk-route",choices=[DIRECT_ROUTE,OPENING_ROUTE]);a=p.parse_args()
+    result=verify(a.evidence,a.source,a.seed,a.terrain,a.architecture,a.civilization,a.furnishings,a.market_frontage,a.market_walk,a.market_walk_route)
     print("Verified generator PREVIEW ONLY:",len(result["frames"]),"native frames; final integration/visual acceptance still separate")
 if __name__=="__main__":main()

@@ -5,6 +5,8 @@ import re
 POLICY="hg_market_native_road_frontage_v1"
 VERSIONS={native+"/adapter-6-architecture-3-roads-2.0.0" for native in ("7.3.1","7.3.1+hg.terrain.1","7.3.1+hg.civilization.1","7.3.1+hg.civilization.2")}
 MARKET="hg_market_lane_homes_01"
+DIRECT_ROUTE="native_direct_shop_v1"
+OPENING_ROUTE="native_opening_then_shop_v2"
 DIRECTIONS={"north":(0,-1),"south":(0,1),"east":(1,0),"west":(-1,0)}
 AWNINGS={"minecraft:"+color+"_terracotta" for color in ("blue","green","red")}
 ROAD_CLASSES={"me.daddychurchill.CityWorld.Plats."+name for name in (
@@ -134,14 +136,104 @@ def verify_trace(row,cells,contacts,start,end,walk_ticks,actor_ticks):
         raise ValueError("Visitor bypassed the actual shop front-door opening")
 
 
-def verify_market_frontage_walk(result):
+def verify_opening_route(row,start,end,ticks):
+    """Bind the two actually issued goals to the one independently checked physical trace."""
+    if "native_path" in row or "native_path_end" in row:
+        raise ValueError("An unused direct path cannot substitute for the two issued native legs")
+    contact=row.get("selected_source_contact")
+    if not isinstance(contact,dict) or contact!=row.get("opening_contact"):
+        raise ValueError("The selected opening and the actual crossing disagree")
+    cell=point(contact["footprint_chunk"],2,True);side=contact["side"]
+    axis=2 if side in ("north","south") else 0;tangent=0 if axis==2 else 2
+    plane=16*(cell[1] if side=="north" else cell[1]+1 if side=="south" else cell[0] if side=="west" else cell[0]+1)
+    waypoint=point(row.get("opening_waypoint"),integer=True);goal=point(row.get("goal"),integer=True)
+    column=waypoint[tangent]-16*cell[0 if tangent==0 else 1]
+    expected_normal=plane+1 if side in ("north","west") else plane-2
+    if (chunk(waypoint)!=cell or waypoint[axis]!=expected_normal or waypoint[1]!=goal[1]
+            or column not in contact["opening_columns"] or waypoint==goal):
+        raise ValueError("Native opening waypoint is not the clear second footprint block of the selected opening")
+    initial=point(row.get("initial_position"));door=point(row.get("door"),integer=True)
+    initial_distance=math.hypot(initial[0]-door[0]-.5,initial[2]-door[2]-.5)
+    if (chunk(initial)!=tuple(contact["road_chunk"]) or not 8<=initial_distance<=24
+            or initial[0]%1!=.5 or initial[2]%1!=.5 or initial[1]%1!=0
+            or math.floor(initial[tangent])!=waypoint[tangent] or math.floor(start[tangent])!=waypoint[tangent]
+            or abs(math.floor(initial[axis])-waypoint[axis])<7):
+        raise ValueError("Initial native approach is not perpendicular asphalt within the original door-distance bound")
+    inputs=row.get("native_input_count");queries=row.get("native_path_queries")
+    if not integer(inputs,2,41) or not integer(queries,inputs,41):
+        raise ValueError("Two native goals must retain the cumulative 41-query/input bound")
+    legs=row.get("route_legs");trace=row["native_walk_trace"]
+    if (not isinstance(legs,list) or len(legs)!=2 or any(not isinstance(leg,dict) for leg in legs)
+            or [leg.get("kind") for leg in legs]!=["opening","shop"]):
+        raise ValueError("Missing the ordered opening and shop native legs")
+    handoff=legs[0].get("end_trace_index")
+    if (not integer(handoff,10,ticks-1) or not row["opening_crossing_index"]<handoff<row["door_crossing_index"]
+            or legs[0].get("start_trace_index")!=0 or legs[1].get("start_trace_index")!=handoff
+            or legs[1].get("end_trace_index")!=ticks):
+        raise ValueError("The opening handoff does not follow crossing and precede the actual front-door entry")
+    if not integer(legs[0].get("input_sequence"),1,1) or not integer(legs[1].get("input_sequence"),2,inputs):
+        raise ValueError("Each native leg must identify its own actual issued input")
+    for index,leg in enumerate(legs):
+        first=0 if index==0 else handoff;last=handoff if index==0 else ticks
+        first_sample,last_sample=trace[first],trace[last]
+        leg_start=point(leg.get("start"));leg_end=point(leg.get("end"));target=waypoint if index==0 else goal
+        if (leg.get("actor_uuid")!=row["actor_uuid"] or leg.get("navigation_accepted") is not True or "computed_path" in leg
+                or point(leg.get("target"),integer=True)!=target
+                or any(not integer(leg.get(key),0,ticks) for key in ("start_trace_index","end_trace_index"))
+                or any(not integer(leg.get(key),0,2**31-1) for key in ("start_tick","end_tick","start_actor_tick","end_actor_tick"))
+                or leg_start!=point(first_sample["position"]) or leg_end!=point(last_sample["position"])
+                or leg.get("start_tick")!=first_sample["server_tick"] or leg.get("end_tick")!=last_sample["server_tick"]
+                or leg.get("start_actor_tick")!=first_sample["actor_tick"] or leg.get("end_actor_tick")!=last_sample["actor_tick"]
+                or not integer(leg.get("walk_ticks"),1,400) or leg["walk_ticks"]!=last-first
+                or not integer(leg.get("actor_ticks"),1,last-first) or leg["actor_ticks"]!=last_sample["actor_tick"]-first_sample["actor_tick"]):
+            raise ValueError("Native leg identity, issued goal, ticks and trace boundaries disagree")
+        path=leg.get("native_path")
+        if (not isinstance(path,list) or not (8 if index==0 else 2)<=len(path)<=4096
+                or any(len(point(at,integer=True))!=3 for at in path)
+                or point(leg.get("native_path_end"),integer=True)!=target or tuple(path[-1])!=target
+                or sum((leg_start[i]-path[0][i]-(.5 if i!=1 else 0))**2 for i in range(3))>4):
+            raise ValueError("Missing the actually issued exact native path for this leg")
+        box=point(leg.get("end_body_box"),6)
+        if (leg.get("on_ground") is not True or any(leg.get(key) is not False for key in ("no_ai","no_gravity","no_physics"))
+                or any(box[i]>=box[i+3] for i in range(3)) or box[3]-box[0]<.5 or box[5]-box[2]<.5 or box[4]-box[1]<1.5
+                or abs((box[0]+box[3])/2-leg_end[0])>1e-6 or abs(box[1]-leg_end[1])>1e-6
+                or abs((box[2]+box[5])/2-leg_end[2])>1e-6 or tuple(math.floor(v) for v in leg_end)!=target):
+            raise ValueError("Native leg did not end with its ordinary whole body at its actual target")
+        if index==0:
+            beyond=box[axis]>=plane if side in ("north","west") else box[axis+3]<=plane
+            if not beyond:raise ValueError("Opening waypoint handoff occurred while the body still straddled the frontage plane")
+        elif box!=point(row["body_box"],6) or leg_end!=end:
+            raise ValueError("The shop leg and final physical arrival disagree")
+    events=row.get("native_path_denial_events")
+    if not isinstance(events,list) or len(events)!=row["native_path_denials"]:
+        raise ValueError("Native path denial count lacks its actual bounded observations")
+    missing=0;previous=-10
+    for event in events:
+        if not isinstance(event,dict) or not integer(event.get("tick"),10,ticks):raise ValueError("Invalid native path denial observation")
+        tick=event["tick"];target=waypoint if tick<handoff else goal;reason=event.get("reason")
+        if (tick-previous<10 or point(event.get("position"))!=point(trace[tick]["position"])
+                or point(event.get("goal"),integer=True)!=target
+                or reason not in ("no_complete_native_path_at_current_grounded_pose","native_navigation_declined_its_computed_path")):
+            raise ValueError("Native denial does not belong to its actual trace, leg goal or original input interval")
+        missing+=reason=="no_complete_native_path_at_current_grounded_pose";previous=tick
+    if queries-inputs!=missing:
+        raise ValueError("Native query/input counts do not account for the observed incomplete paths")
+
+
+def verify_market_frontage_walk(result,expected_route=None):
     proof=result.get("market_frontage_walk")
+    schema=proof.get("schema") if isinstance(proof,dict) else None
+    if type(schema) is not int or schema not in (1,2):raise ValueError("Unknown native market walk schema")
+    route=DIRECT_ROUTE if schema==1 else OPENING_ROUTE
+    if (proof.get("route_contract",DIRECT_ROUTE)!=route or expected_route not in (None,DIRECT_ROUTE,OPENING_ROUTE)
+            or expected_route is not None and expected_route!=route):
+        raise ValueError("Native market walk does not match the requested route contract")
     if (result.get("market_frontage_walk_mode")!="native_three_shop_walks_v1"
             or result.get("market_frontage_policy")!=POLICY or result.get("terrain_mode")!="vanilla"
             or result.get("architecture_mode")!="original_3" or result.get("requested_architecture_building")!=MARKET
             or result.get("market_front_mode")!="native_three_close_fronts_v3"
             or not integer(result.get("elapsed_ms"),1,900_000) or not isinstance(proof,dict)
-            or type(proof.get("schema")) is not int or proof["schema"]!=1 or proof.get("status")!="passed" or proof.get("policy")!=POLICY
+            or proof.get("status")!="passed" or proof.get("policy")!=POLICY
             or not isinstance(result.get("source"),str) or not 1<=len(result["source"])<=80
             or proof.get("source")!=result.get("source") or proof.get("terrain_mode")!="vanilla"
             or proof.get("dimension")!="minecraft:overworld" or type(proof.get("seed")) is not int
@@ -196,10 +288,12 @@ def verify_market_frontage_walk(result):
         inward_x,inward_z=goal[0]-door[0],goal[2]-door[2]
         crossed=box[3]<=door[0] if inward_x<0 else box[0]>=door[0]+1 if inward_x>0 else box[5]<=door[2] if inward_z<0 else box[2]>=door[2]+1
         if not crossed:raise ValueError("Visitor body still intersects the actual doorway plane")
-        path=row.get("native_path")
-        if (not isinstance(path,list) or not 8<=len(path)<=4096 or point(row.get("native_path_end"),integer=True)!=goal
-                or any(len(point(at,integer=True))!=3 for at in path) or tuple(path[-1])!=goal
-                or sum((start[i]-path[0][i]-(.5 if i!=1 else 0))**2 for i in range(3))>4):
-            raise ValueError("Missing the original native path from the actual road to this shop")
+        if route==DIRECT_ROUTE:
+            path=row.get("native_path")
+            if (not isinstance(path,list) or not 8<=len(path)<=4096 or point(row.get("native_path_end"),integer=True)!=goal
+                    or any(len(point(at,integer=True))!=3 for at in path) or tuple(path[-1])!=goal
+                    or sum((start[i]-path[0][i]-(.5 if i!=1 else 0))**2 for i in range(3))>4):
+                raise ValueError("Missing the original native path from the actual road to this shop")
         verify_trace(row,cells,contacts,start,end,ticks,actor_ticks)
+        if route==OPENING_ROUTE:verify_opening_route(row,start,end,ticks)
     return proof

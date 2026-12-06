@@ -175,7 +175,7 @@ jobs:
         run: |
           EXTRA=()
           if [ "$EXPECT_ARCHITECTURE" = true ]; then EXTRA+=(--architecture --market-frontage); fi
-          if [ "${{ matrix.variant }}" = market-close-views ]; then EXTRA+=(--market-walk); fi
+          if [ "${{ matrix.variant }}" = market-close-views ]; then EXTRA+=(--market-walk --market-walk-route native_opening_then_shop_v2); fi
           python tools/verify_city_provider_preview.py addon/build/city-provider-preview/provider-evidence --source "$GITHUB_SHA" --seed ${{ matrix.seed }} --terrain vanilla "${EXTRA[@]}"
       - name: Preserve native screenshots and failure diagnostics
         if: always()

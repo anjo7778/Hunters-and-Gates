@@ -46,6 +46,7 @@ public final class CityMarketFrontageWalk {
     private static final Set<String> AWNINGS=Set.of("minecraft:blue_terracotta","minecraft:green_terracotta","minecraft:red_terracotta");
     private static final List<Direction> SIDES=List.of(Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST);
     private static final int SETTLE_LIMIT=200,WALK_LIMIT=400;
+    private static final String ROUTE_CONTRACT="native_opening_then_shop_v2";
     private CityMarketFrontageWalk(){}
 
     public record Door(String awning,BlockPos position,Direction facing){
@@ -81,7 +82,7 @@ public final class CityMarketFrontageWalk {
 
     private record Contact(ChunkPos footprint,ChunkPos road,Direction side,List<Integer> columns,Map<String,Object> receipt){}
     private record Observation(Map<String,Object> receipt,List<Contact> contacts){}
-    private record Start(BlockPos position,Contact contact,boolean aligned,double distance){}
+    private record Start(BlockPos position,Contact contact,BlockPos waypoint,double openingClearance,double distance){}
 
     private static Observation observe(ServerLevel level,Set<Long> footprint){
         require(level.getServer().isSameThread(),"Market frontage must be observed on the native server thread");
@@ -131,16 +132,17 @@ public final class CityMarketFrontageWalk {
     private static final class Walk {
         final ServerLevel level;final MinecraftServer server;final Set<Long> footprint;final List<Door> doors;final Observation frontage;
         final CompletableFuture<Map<String,Object>> result=new CompletableFuture<>();
-        final List<Map<String,Object>> rows=new ArrayList<>(),trace=new ArrayList<>(),denials=new ArrayList<>();
-        final Map<String,Object> currentVisitor=new LinkedHashMap<>();
+        final List<Map<String,Object>> rows=new ArrayList<>(),trace=new ArrayList<>(),denials=new ArrayList<>(),legs=new ArrayList<>();
+        final Map<String,Object> currentVisitor=new LinkedHashMap<>(),currentLeg=new LinkedHashMap<>();
         final Consumer<ServerTickEvent.Post> ticks=this::tick;
         final Consumer<ServerStoppedEvent> stopped=this::serverStopped;
-        Villager actor;Door door;BlockPos goal,initial;Contact source,opening;
-        Vec3 walkStart;List<List<Integer>> nativePath=List.of();
+        Villager actor;Door door;BlockPos goal,initial,waypoint,activeGoal;Contact source,opening;
+        Vec3 walkStart;
         Vec3 transitionPrevious,transitionCurrent;
         int nextDoor,settleTicks,walkTicks,walkStartTick,walkActorStart,lastInput,openingIndex=-1,doorIndex=-1;
+        int pathQueries,nativeInputs,legStartIndex,legActorStart;
         int transitionTraceIndex=-1;
-        boolean registered,closed,walking;
+        boolean registered,closed,walking,openingLeg;
         boolean visitorPrepared,transitionPending;
 
         Walk(ServerLevel level,Set<Long> footprint,List<Door> doors){
@@ -167,27 +169,30 @@ public final class CityMarketFrontageWalk {
         private void next(){
             if(nextDoor==doors.size()){
                 require(observeFrontage(level,footprint).equals(frontage.receipt()),"Native frontage changed during actual walking");
-                var proof=new LinkedHashMap<String,Object>();proof.put("schema",1);proof.put("status","passed");proof.put("policy",CityMarketFrontagePolicy.POLICY);
+                var proof=new LinkedHashMap<String,Object>();proof.put("schema",2);proof.put("status","passed");proof.put("policy",CityMarketFrontagePolicy.POLICY);
+                proof.put("route_contract",ROUTE_CONTRACT);
                 proof.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));proof.put("terrain_mode",Boolean.getBoolean("huntersgates.cityPreviewTerrain")?"tellus":"vanilla");
                 proof.put("dimension",level.dimension().location().toString());proof.put("seed",level.getSeed());proof.put("frontage",frontage.receipt());
                 proof.put("settle_limit_ticks",SETTLE_LIMIT);proof.put("walk_limit_ticks",WALK_LIMIT);proof.put("start_distance_min",8);proof.put("start_distance_max",24);
                 proof.put("directed_input","vanilla_brain_and_path_navigation");proof.put("rows",List.copyOf(rows));cleanup();result.complete(Map.copyOf(proof));return;
             }
-            currentVisitor.clear();visitorPrepared=false;transitionPrevious=null;transitionCurrent=null;transitionTraceIndex=-1;transitionPending=false;
+            currentVisitor.clear();currentLeg.clear();legs.clear();visitorPrepared=false;transitionPrevious=null;transitionCurrent=null;transitionTraceIndex=-1;transitionPending=false;
             door=doors.get(nextDoor++);goal=door.position().relative(door.facing().getOpposite());
             currentVisitor.put("visitor_index",nextDoor-1);currentVisitor.put("awning",door.awning());currentVisitor.put("door",block(door.position()));
             currentVisitor.put("facing",door.facing().getName());currentVisitor.put("goal",block(goal));checkDoor(door);
             actor=EntityType.VILLAGER.create(level);require(actor!=null,"Actual native villager factory failed");
             currentVisitor.put("actor_uuid",actor.getUUID().toString());
-            var selected=chooseStart();initial=selected.position();source=selected.contact();
+            var selected=chooseStart();initial=selected.position();source=selected.contact();waypoint=selected.waypoint();
             currentVisitor.put("initial_position",point(Vec3.atBottomCenterOf(initial)));currentVisitor.put("selected_source_contact",source.receipt());
-            currentVisitor.put("source_road_chunk",chunkPoint(source.road()));currentVisitor.put("selected_start_aligned",selected.aligned());
+            currentVisitor.put("source_road_chunk",chunkPoint(source.road()));currentVisitor.put("opening_waypoint",block(waypoint));
+            currentVisitor.put("opening_clearance",selected.openingClearance());currentVisitor.put("route_contract",ROUTE_CONTRACT);
             // This is the sole placement. No later setPos/teleport, body tick or ground flag is supplied.
             actor.setPos(Vec3.atBottomCenterOf(initial));
             actor.finalizeSpawn(level,level.getCurrentDifficultyAt(initial),MobSpawnType.COMMAND,null);
             actor.setAge(0);actor.setVillagerData(actor.getVillagerData().setProfession(VillagerProfession.NITWIT));actor.refreshBrain(level);actor.setPersistenceRequired();
             require(level.addFreshEntity(actor),"Actual native visitor admission failed");
-            settleTicks=0;walkTicks=0;walking=false;opening=null;openingIndex=-1;doorIndex=-1;trace.clear();denials.clear();
+            settleTicks=0;walkTicks=0;pathQueries=0;nativeInputs=0;walking=false;openingLeg=true;activeGoal=waypoint;
+            opening=null;openingIndex=-1;doorIndex=-1;trace.clear();denials.clear();
             visitorPrepared=true;
         }
 
@@ -195,19 +200,38 @@ public final class CityMarketFrontageWalk {
             var candidates=new ArrayList<Start>();
             for(var contact:frontage.contacts()){
                 var chunk=level.getChunk(contact.road().x,contact.road().z,ChunkStatus.FULL,false);if(chunk==null)continue;
+                var waypoints=new LinkedHashMap<Integer,BlockPos>();var clearances=new LinkedHashMap<Integer,Double>();
+                for(int column:contact.columns()){
+                    int first=column,last=column;while(contact.columns().contains(first-1))first--;while(contact.columns().contains(last+1))last++;
+                    double clearance=Math.min(column+.5-first,last+.5-column);
+                    if(clearance<actor.getBbWidth()/2.0)continue;
+                    // The second footprint block leaves a full block behind the boundary before the handoff.
+                    var target=switch(contact.side()){
+                        case NORTH->new BlockPos(contact.footprint().getMinBlockX()+column,door.position().getY(),contact.footprint().getMinBlockZ()+1);
+                        case SOUTH->new BlockPos(contact.footprint().getMinBlockX()+column,door.position().getY(),contact.footprint().getMaxBlockZ()-1);
+                        case WEST->new BlockPos(contact.footprint().getMinBlockX()+1,door.position().getY(),contact.footprint().getMinBlockZ()+column);
+                        case EAST->new BlockPos(contact.footprint().getMaxBlockX()-1,door.position().getY(),contact.footprint().getMinBlockZ()+column);
+                        default->throw new IllegalStateException("Invalid native opening side");
+                    };
+                    if(clear(target)&&level.noCollision(actor,bodyAt(target))){waypoints.put(column,target);clearances.put(column,clearance);}
+                }
                 for(int z=contact.road().getMinBlockZ();z<=contact.road().getMaxBlockZ();z++)for(int x=contact.road().getMinBlockX();x<=contact.road().getMaxBlockX();x++){
+                    int column=contact.side().getAxis()==Direction.Axis.Z?x-contact.footprint().getMinBlockX():z-contact.footprint().getMinBlockZ();
+                    var target=waypoints.get(column);if(target==null)continue;
+                    // One perpendicular approach is selected before admission; no alternative follows a failed walk.
+                    int separation=contact.side().getAxis()==Direction.Axis.Z?Math.abs(z-target.getZ()):Math.abs(x-target.getX());
+                    if(separation<7)continue;
                     int y=chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x&15,z&15)+1;
                     var at=new BlockPos(x,y,z);double distance=horizontal(Vec3.atBottomCenterOf(at),Vec3.atBottomCenterOf(door.position()));
                     if(distance<8||distance>24||!clear(at)||!asphalt(at)||!level.noCollision(actor,bodyAt(at))
                             ||!level.getEntities(actor,bodyAt(at)).isEmpty())continue;
-                    boolean aligned=crosses(contact,Vec3.atBottomCenterOf(at),Vec3.atBottomCenterOf(goal),false);
-                    candidates.add(new Start(at,contact,aligned,distance));
+                    candidates.add(new Start(at,contact,target,clearances.get(column),distance));
                 }
             }
-            // Alignment only chooses an observed start; the actual native path and body crossing remain mandatory.
-            return candidates.stream().min(Comparator.comparing((Start value)->!value.aligned()).thenComparingDouble(Start::distance)
+            // Prefer the centre of a wide authored run; actual native paths and crossings remain mandatory.
+            return candidates.stream().min(Comparator.comparingDouble((Start value)->-value.openingClearance()).thenComparingDouble(Start::distance)
                     .thenComparingInt(value->value.position().getX()).thenComparingInt(value->value.position().getZ()))
-                    .orElseThrow(()->new IllegalStateException("No actual clear Roads asphalt start within original 8–24 blocks of "+door));
+                    .orElseThrow(()->new IllegalStateException("No actual clear Roads asphalt start within original 8–24 door distance and seven perpendicular grid steps of a clear authored opening for "+door));
         }
 
         private void tick(ServerTickEvent.Post event){
@@ -221,7 +245,11 @@ public final class CityMarketFrontageWalk {
                 }
                 require(++walkTicks<=WALK_LIMIT,"Native market visitor did not enter "+door+" within 400 real server ticks; trace="+trace);
                 Vec3 previous=position(trace.getLast());sample();observeCrossings(previous,actor.position());
-                if(arrived()){completeDoor();return;}
+                if(openingLeg&&atOpeningWaypoint()&&walkTicks-lastInput>=10){
+                    ordinary();checkSource();require(openingIndex>0&&openingIndex<trace.size()-1&&source.equals(opening)&&doorIndex<0,"Native waypoint handoff lacks its earlier actual opening before the shop front door");
+                    finishLeg();openingLeg=false;activeGoal=goal;beginLeg();return;
+                }
+                if(!openingLeg&&arrived()){finishLeg();completeDoor();return;}
                 drive();
             }catch(Throwable failure){fail(failure);}
         }
@@ -230,36 +258,64 @@ public final class CityMarketFrontageWalk {
             ordinary();walkStart=actor.position();currentVisitor.put("start",point(walkStart));checkSource();double distance=horizontal(walkStart,Vec3.atBottomCenterOf(door.position()));
             require(distance>=8&&distance<=24,"Settled native source left the original 8–24-block bound");
             require(clear(goal),"Actual shop inside goal lacks support or headroom");
-            Path path=exactPath();require(path!=null&&path.getNodeCount()>=8,"No exact native path of at least eight nodes to actual shop door");
-            nativePath=nodes(path);walkStartTick=server.getTickCount();walkActorStart=actor.tickCount;lastInput=0;walking=true;
-            currentVisitor.put("native_path",nativePath);currentVisitor.put("walk_start_tick",walkStartTick);currentVisitor.put("walk_actor_start_tick",walkActorStart);
-            sample();issue(path);
+            require(clear(waypoint)&&level.noCollision(actor,bodyAt(waypoint)),"Actual opening waypoint lacks support or body clearance");
+            require(source.side().getAxis()==Direction.Axis.Z?actor.blockPosition().getX()==waypoint.getX():actor.blockPosition().getZ()==waypoint.getZ(),
+                    "Ordinary settling left the selected perpendicular opening approach");
+            walkStartTick=server.getTickCount();walkActorStart=actor.tickCount;walking=true;
+            currentVisitor.put("walk_start_tick",walkStartTick);currentVisitor.put("walk_actor_start_tick",walkActorStart);
+            sample();beginLeg();
         }
 
         private Path exactPath(){
-            actor.getNavigation().stop();Path path=actor.getNavigation().createPath(goal,0);
-            if(path==null||!path.canReach()||path.getEndNode()==null||!goal.equals(path.getTarget())
-                    ||path.getEndNode().x!=goal.getX()||path.getEndNode().y!=goal.getY()||path.getEndNode().z!=goal.getZ())return null;
+            require(++pathQueries<=41,"Native market input query bound exceeded");
+            actor.getNavigation().stop();Path path=actor.getNavigation().createPath(activeGoal,0);
+            if(path==null||!path.canReach()||path.getEndNode()==null||!activeGoal.equals(path.getTarget())
+                    ||path.getEndNode().x!=activeGoal.getX()||path.getEndNode().y!=activeGoal.getY()||path.getEndNode().z!=activeGoal.getZ())return null;
             return path;
         }
 
-        private void issue(Path path){
+        private boolean issue(Path path){
             require(actor.getLastHurtByMob()==null&&actor.hurtTime==0,"Directed market walk cannot override a native emergency");
-            actor.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(goal,1.0F,0));
+            require(++nativeInputs<=41,"Native market issued-input bound exceeded");lastInput=walkTicks;
+            actor.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(activeGoal,1.0F,0));
             actor.getBrain().setMemory(MemoryModuleType.PATH,path);
-            if(!actor.getNavigation().moveTo(path,1.0D))denial("native_navigation_declined_its_computed_path");
+            boolean accepted=actor.getNavigation().moveTo(path,1.0D);
+            if(!accepted)denial("native_navigation_declined_its_computed_path");return accepted;
+        }
+
+        private void beginLeg(){
+            currentLeg.clear();legStartIndex=trace.size()-1;legActorStart=actor.tickCount;
+            currentLeg.put("kind",openingLeg?"opening":"shop");currentLeg.put("actor_uuid",actor.getUUID().toString());
+            currentLeg.put("target",block(activeGoal));currentLeg.put("start_trace_index",legStartIndex);
+            currentLeg.put("start_tick",server.getTickCount());currentLeg.put("start_actor_tick",legActorStart);currentLeg.put("start",point(actor.position()));
+            var path=exactPath();require(path!=null&&path.getNodeCount()>=(openingLeg?8:2),"No exact native "+(openingLeg?"opening path of at least eight nodes":"additional shop path"));
+            currentLeg.put("computed_path",nodes(path));boolean accepted=issue(path);currentLeg.put("navigation_accepted",accepted);
+            currentLeg.put("input_sequence",nativeInputs);require(accepted&&actor.getNavigation().getPath()==path,"Native market leg did not accept its actual computed path");
+            require(path.canReach()&&activeGoal.equals(path.getTarget())&&path.getNodeCount()>=(openingLeg?8:2)
+                    &&path.getEndNode()!=null&&path.getEndNode().x==activeGoal.getX()&&path.getEndNode().y==activeGoal.getY()&&path.getEndNode().z==activeGoal.getZ(),
+                    "Native navigation changed its issued exact leg");
+            var issuedPath=nodes(path);currentLeg.remove("computed_path");currentLeg.put("native_path",issuedPath);currentLeg.put("native_path_end",issuedPath.getLast());
+        }
+
+        private void finishLeg(){
+            ordinary();var box=actor.getBoundingBox();
+            currentLeg.put("end_trace_index",trace.size()-1);currentLeg.put("end_tick",server.getTickCount());currentLeg.put("end_actor_tick",actor.tickCount);
+            currentLeg.put("walk_ticks",trace.size()-1-legStartIndex);currentLeg.put("actor_ticks",actor.tickCount-legActorStart);currentLeg.put("end",point(actor.position()));
+            currentLeg.put("end_body_box",List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ));
+            currentLeg.put("on_ground",actor.onGround());currentLeg.put("no_ai",actor.isNoAi());currentLeg.put("no_gravity",actor.isNoGravity());currentLeg.put("no_physics",actor.noPhysics);
+            legs.add(Map.copyOf(currentLeg));
         }
 
         private void drive(){
             var current=actor.getNavigation().getPath();
-            if(actor.onGround()&&(current==null||!current.canReach()||!goal.equals(current.getTarget()))&&walkTicks-lastInput>=10){
+            if(actor.onGround()&&(current==null||!current.canReach()||!activeGoal.equals(current.getTarget()))&&walkTicks-lastInput>=10){
                 require(actor.getLastHurtByMob()==null&&actor.hurtTime==0,"Directed market walk cannot override a native emergency");
                 lastInput=walkTicks;var path=exactPath();
                 if(path==null){denial("no_complete_native_path_at_current_grounded_pose");return;}issue(path);
             }
         }
 
-        private void denial(String reason){denials.add(Map.of("tick",walkTicks,"position",point(actor.position()),"goal",block(goal),"reason",reason));}
+        private void denial(String reason){denials.add(Map.of("tick",walkTicks,"position",point(actor.position()),"goal",block(activeGoal),"reason",reason));}
         private void sample(){trace.add(Map.of("server_tick",server.getTickCount(),"actor_tick",actor.tickCount,"position",point(actor.position())));}
 
         private void observeCrossings(Vec3 previous,Vec3 current){
@@ -283,15 +339,25 @@ public final class CityMarketFrontageWalk {
             };
         }
 
+        private boolean atOpeningWaypoint(){
+            if(!actor.onGround()||!actor.blockPosition().equals(waypoint)||actor.position().distanceToSqr(Vec3.atBottomCenterOf(waypoint))>=2.25||actor.getY()<waypoint.getY()-.1)return false;
+            var body=actor.getBoundingBox();return switch(source.side()){
+                case NORTH->body.minZ>=source.footprint().getMinBlockZ();case SOUTH->body.maxZ<=source.footprint().getMaxBlockZ()+1;
+                case EAST->body.maxX<=source.footprint().getMaxBlockX()+1;case WEST->body.minX>=source.footprint().getMinBlockX();default->false;
+            };
+        }
+
         private void completeDoor(){
             ordinary();checkDoor(door);checkSource();require(openingIndex>0&&doorIndex>openingIndex,"Actual visitor did not cross the admitted opening and the named shop front door");
+            require(legs.size()==2&&source.equals(opening)&&doorIndex>(int)legs.getFirst().get("end_trace_index"),"Actual shop front-door entry did not follow its completed opening leg");
             require(actor.tickCount-walkActorStart>=10&&server.getTickCount()-walkStartTick==walkTicks,"Native walking must retain actual actor/server tick progress");
             var box=actor.getBoundingBox();var row=new LinkedHashMap<String,Object>();row.put("awning",door.awning());row.put("door",block(door.position()));
             row.put("facing",door.facing().getName());row.put("goal",block(goal));row.put("actor_uuid",actor.getUUID().toString());row.put("profession","minecraft:nitwit");row.put("adult",!actor.isBaby());
             row.put("initial_position",point(Vec3.atBottomCenterOf(initial)));row.put("start",point(walkStart));row.put("source_road_chunk",chunkPoint(source.road()));
             row.put("start_road_block","roads:asphalt");row.put("native_road_lot",true);row.put("start_distance",horizontal(walkStart,Vec3.atBottomCenterOf(door.position())));
             row.put("settle_ticks",settleTicks);row.put("walk_ticks",walkTicks);row.put("actor_ticks",actor.tickCount-walkActorStart);row.put("walk_start_tick",walkStartTick);row.put("end_tick",server.getTickCount());
-            row.put("native_path",nativePath);row.put("native_path_end",nativePath.getLast());row.put("end",point(actor.position()));
+            row.put("opening_waypoint",block(waypoint));row.put("selected_source_contact",source.receipt());row.put("route_legs",List.copyOf(legs));
+            row.put("native_path_queries",pathQueries);row.put("native_input_count",nativeInputs);row.put("end",point(actor.position()));
             row.put("body_box",List.of(box.minX,box.minY,box.minZ,box.maxX,box.maxY,box.maxZ));row.put("whole_body_inside",true);
             row.put("no_ai",actor.isNoAi());row.put("no_gravity",actor.isNoGravity());row.put("no_physics",actor.noPhysics);row.put("on_ground",actor.onGround());
             row.put("opening_contact",opening.receipt());row.put("opening_crossing_index",openingIndex);row.put("door_crossing_index",doorIndex);
@@ -329,6 +395,7 @@ public final class CityMarketFrontageWalk {
         private AABB bodyAt(BlockPos at){double half=actor.getBbWidth()/2.0;return new AABB(at.getX()+.5-half,at.getY(),at.getZ()+.5-half,at.getX()+.5+half,at.getY()+actor.getBbHeight(),at.getZ()+.5+half);}
         private Map<String,Object> failureObservation(Throwable failure){
             var diagnostic=new LinkedHashMap<String,Object>();diagnostic.put("schema",1);diagnostic.put("status","failed");
+            diagnostic.put("route_contract",ROUTE_CONTRACT);
             diagnostic.put("scope","partial observations only; not completed market walking");diagnostic.put("capture","before_native_actor_and_listener_cleanup");
             diagnostic.put("error",failure.toString());diagnostic.put("policy",CityMarketFrontagePolicy.POLICY);
             diagnostic.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));diagnostic.put("seed",level.getSeed());
@@ -339,6 +406,8 @@ public final class CityMarketFrontageWalk {
             if(visitorPrepared){
                 diagnostic.put("settle_ticks",settleTicks);diagnostic.put("walk_ticks",walkTicks);diagnostic.put("walking",walking);
                 diagnostic.put("native_walk_trace",List.copyOf(trace));diagnostic.put("native_path_denial_events",List.copyOf(denials));
+                diagnostic.put("route_legs",List.copyOf(legs));diagnostic.put("active_leg",Map.copyOf(currentLeg));diagnostic.put("active_goal",block(activeGoal));
+                diagnostic.put("native_path_queries",pathQueries);diagnostic.put("native_input_count",nativeInputs);
                 diagnostic.put("opening_crossing_index",openingIndex);diagnostic.put("door_crossing_index",doorIndex);
                 if(opening!=null)diagnostic.put("opening_contact",opening.receipt());
             }

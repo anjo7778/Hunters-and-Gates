@@ -205,3 +205,31 @@ commit, and requires the original native coverage plus the exact loaded artifact
 publishes only API metadata and a native regression receipt; no external JAR is uploaded.
 A successful native trial still needs full rendered acceptance and actual aura behavior
 integration. Run `--native-only` for the native stage, not a replacement for the final verifier.
+
+
+## HunterLife dependency-discovery checkpoint
+
+Published HunterLife relations additionally list MCA Reborn and Farmer's Delight:
+https://www.curseforge.com/minecraft/mc-mods/hunter-life-slr/relations/dependencies .
+Restaurants and Taverns describes mandatory MCA Reborn, Paladin's Furniture,
+Farmer's Delight and Brewin' and Chewin'. PlayerRevive requires CreativeCore.
+Farmer's Delight is already staged in the food development dependency lock, not
+an active baseline provider. Preserve that exact pin rather than add a duplicate.
+The new audit selects seven explicit NeoForge 1.21.1 candidates from their official
+file pages (Paladin 1.4.3 is an older provisional candidate, not a latest-version
+claim) and inspects their actual bytes, hashes, native dependencies, mixins, and
+nested-jar declarations. It also independently rechecks the pinned SLR and
+Hunter Society JARs, including their real native versions. This does NOT determine
+Maven range satisfaction, the full dependency closure, or safe gameplay behavior;
+unresolved and ambiguous providers are reported explicitly. No candidate is
+loaded, no external binary is uploaded, and no pack pin is changed.
+
+The ownership risks remain substantial: Restaurants and Taverns implements its
+own emerald transactions and generated venues; MCA and Crime have their own
+NPC and law state; PlayerRevive changes the death lifecycle. Require explicit
+one-owner decisions and native regression evidence for these domains, especially
+existing world payments, city structure placement, Hunter identity, criminal
+custody, companions and downed/revive transitions. Do not bypass required
+dependencies or mixins. Keep the HunterLife/both runtime profiles blocked until
+that review is complete. This independent checkpoint avoids cancelling the
+Auras native trial on the sibling evidence-verifier branch.

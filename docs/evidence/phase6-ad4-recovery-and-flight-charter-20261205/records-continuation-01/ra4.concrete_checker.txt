@@ -1,0 +1,64 @@
+(function ra4ConcreteTreePeer(input,H){
+const cklog=[];function ck(v,label){if(!v)throw Error(label);cklog.push(label);}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),r=input.bodies;
+for(const x of input.manifest.inputs)ck(same(H.identity(r[x.key]),x.identity),"whole verified input "+x.key);
+const p=JSON.parse(r.plan),root=JSON.parse(r.root_proof),manifest=JSON.parse(r.source_manifest),contract=JSON.parse(r.contract),cc=JSON.parse(r.candidate_commit_api),pc=JSON.parse(r.parent_commit_api),ca=JSON.parse(r.candidate_tree_api),pa=JSON.parse(r.parent_tree_api),spec=JSON.parse(r.ready_spec),sourcePeer=JSON.parse(r.source_peer),sourceProof=JSON.parse(r.source_proof);
+const expected={parent:"ad4e80d58376cf4ca5306a96729d7fa7132cdb66",parentTree:"15c459566f0d7ca062353745132aa289043fa442",grandparent:"c5526fa75a0f7e34846b0f512a47be13b93b1da6",candidate:"6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",candidateTree:"278c69fd8879230932b1351ef615a0c1f0c53b91",path:".github/workflows/phase6-ad4e80-rider-originals.yml",workflow:"6934210dc21441194fa85ff30c28ac254563eab7"};
+ck(H.identity(r.plan).git_blob==="9d020b4240f13ba230fc46d32644f1db13604e5f"&&H.identity(r.plan).size_bytes===3295391&&H.identity(r.plan).sha256==="4e649ef8dc6f1b26bcdde2b40f28186284e3b7754fcd8f603c897a93d363de2e","complete exact full plan readback");
+ck(cc.sha===expected.candidate&&cc.tree.sha===expected.candidateTree,"fresh actual candidate commit and tree");ck(same(cc.parents.map(x=>x.sha),[expected.parent]),"fresh actual candidate ordered sole parent");
+ck(pc.sha===expected.parent&&pc.tree.sha===expected.parentTree,"fresh actual parent commit and tree");ck(same(pc.parents.map(x=>x.sha),[expected.grandparent]),"fresh actual parent ordered sole parent");
+ck(p.candidate_commit===cc.sha&&p.candidate_tree===cc.tree.sha&&same(p.ordered_parents,cc.parents.map(x=>x.sha)),"whole plan actual candidate binding");
+ck(p.base_commit===pc.sha&&p.base_tree===pc.tree.sha&&same(p.base_ordered_parents,pc.parents.map(x=>x.sha)),"whole plan actual parent binding");
+ck(p.workflow_path===expected.path&&p.proposed_branch==="diagnostic/phase6-ad4e80-rider-originals-20261205","exact planned workflow and helper branch");
+function norm(e){return{path:e.path,mode:e.mode,type:e.type,sha:e.sha};}
+const cmp=(a,b)=>a.path<b.path?-1:a.path>b.path?1:0;
+function vector(xs){return xs.map(norm).sort(cmp);}
+function dictRows(x){return Object.entries(x).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);}
+function treeData(api,sha,label){
+ck(api.sha===sha&&api.truncated===false&&Array.isArray(api.tree),"complete nontruncated actual "+label+" API");
+ck(api.tree.every(e=>e&&typeof e.path==="string"&&e.path.length&&!e.path.startsWith("/")&&!e.path.includes("\0")&&e.path.split("/").every(x=>x&&x!=="."&&x!=="..")&&/^[0-9a-f]{40}$/.test(e.sha)),"all "+label+" actual path/SHA forms");
+ck(new Set(api.tree.map(e=>e.path)).size===api.tree.length,"all "+label+" actual paths unique");
+const leaves=vector(api.tree.filter(e=>e.type!=="tree")),dirs={"":api.sha};
+ck(leaves.every(e=>(e.type==="blob"&&["100644","100755","120000"].includes(e.mode))||(e.type==="commit"&&e.mode==="160000")),"every "+label+" leaf type/mode");
+const ds=api.tree.filter(e=>e.type==="tree");ck(ds.every(e=>e.mode==="040000"),"every "+label+" directory mode");
+for(const e of ds)dirs[e.path]=e.sha;
+const recomputed=H.treeInfo(leaves);ck(recomputed.root===sha,"independent "+label+" Git root reencoding");
+ck(same(dictRows(recomputed.directories),dictRows(dirs)),"every "+label+" actual directory Git hash reencoded");
+return{leaves,dirs,root:recomputed.root};
+}
+const a=treeData(pa,expected.parentTree,"parent"),b=treeData(ca,expected.candidateTree,"candidate");
+ck(a.leaves.length===7540&&b.leaves.length===7541,"7540 to7541 complete actual leaves");ck(Object.keys(a.dirs).length===941&&Object.keys(b.dirs).length===941,"941 complete actual directories including root each");
+ck(same(a.leaves,vector(p.base_leaves)),"every parent leaf path/mode/type/SHA equals full plan");
+ck(same(b.leaves,vector(p.expected_leaves)),"every candidate leaf path/mode/type/SHA equals full plan");
+ck(same(dictRows(a.dirs),dictRows(p.base_directories)),"every parent directory/root equals full plan");
+ck(same(dictRows(b.dirs),dictRows(p.expected_directories)),"every candidate directory/root equals full plan");
+const am=new Map(a.leaves.map(e=>[e.path,e])),bm=new Map(b.leaves.map(e=>[e.path,e]));
+const replaced=a.leaves.filter(e=>bm.has(e.path)&&!same(e,bm.get(e.path))),deleted=a.leaves.filter(e=>!bm.has(e.path)),added=b.leaves.filter(e=>!am.has(e.path));
+ck(replaced.length===0&&deleted.length===0&&added.length===1,"exactly one addition; no replacements or deletions");
+ck(a.leaves.every(e=>same(e,bm.get(e.path))),"all7540 existing leaf tuples unchanged");
+ck(same(added,[{path:expected.path,mode:"100644",type:"blob",sha:expected.workflow}]),"sole actual added ready workflow tuple");
+ck(same(Object.keys(a.dirs).sort(),Object.keys(b.dirs).sort()),"all directory paths preserved; no added/deleted directories");
+ck(manifest.parent===expected.parent&&manifest.parent_tree===expected.parentTree&&manifest.expected_replacements===0&&manifest.expected_deletions===0,"exact source-manifest parent and mutation scope");
+ck(manifest.changes.length===1&&manifest.changes[0].before===null&&same(norm(manifest.changes[0]),added[0]),"complete one-row source manifest exactly equals actual addition");
+ck(p.changes.length===1&&p.changes[0].before_sha===null&&same(norm(p.changes[0]),added[0]),"complete declared plan changes equal actual addition");
+const workflows=a.leaves.filter(e=>e.path.startsWith(".github/workflows/"));ck(workflows.length===22,"all22 actual prior workflow leaves counted; requested21 wording corrected");ck(workflows.every(e=>same(e,bm.get(e.path))),"every prior workflow tuple unchanged");
+ck(b.leaves.filter(e=>e.path.startsWith(".github/workflows/")).length===23,"only added workflow increases workflow count");
+const wfIdentity=H.identity(r.ready_workflow),m=manifest.changes[0];
+ck(wfIdentity.git_blob===expected.workflow&&m.sha===wfIdentity.git_blob&&m.bytes===wfIdentity.size_bytes&&m.sha256===wfIdentity.sha256,"actual workflow leaf equals complete reviewed source bytes");
+ck(spec.ready===true&&spec.source_commit===expected.parent&&spec.source_tree===expected.parentTree&&spec.helper_parent===expected.parent,"ready spec exact source/helper roles");
+ck(spec.helper_branch===p.proposed_branch,"ready spec exact helper branch");
+const embeddedSpec=JSON.parse(r.ready_workflow.match(/TERMINAL_SPEC_JSON: >-\n        (.+)\n/)[1]);ck(same(embeddedSpec,spec),"entire actual workflow embeds exact ready spec");
+const embedded=r.producer.split("\n").slice(0,-1).map(x=>"          "+x).join("\n")+"\n";ck(r.producer.endsWith("\n")&&r.ready_workflow.split(embedded).length===2,"entire actual workflow embeds cleared producer exactly once");
+const fixedSpec=JSON.parse(r.decoder.match(/^const FIXED_SPEC=(.+);$/m)[1]);ck(same({...fixedSpec,ready:true},spec)&&r.decoder.includes('s.ready===true&&same(s,{...FIXED_SPEC,ready:true})'),"unchanged cleared decoder accepts exact ready form");
+ck(sourcePeer.verdict==="CLEAR"&&sourceProof.verdict==="CLEAR_FOR_ROOT_GATED_SOURCE_COMPOSITION"&&sourceProof.checks===285,"final independent source peer remains clear");
+ck(sourcePeer.final.producer.git_blob===H.identity(r.producer).git_blob&&sourcePeer.final.decoder.git_blob===H.identity(r.decoder).git_blob&&sourcePeer.separate_ready_proposal.ready_spec.git_blob===H.identity(r.ready_spec).git_blob&&sourcePeer.separate_ready_proposal.ready_workflow.git_blob===wfIdentity.git_blob,"actual active quartet exactly source-cleared");
+for(const[key,body]of [["producer","producer"],["decoder","decoder"],["spec","ready_spec"]])ck(p.bindings[key]===H.identity(r[body]).git_blob,"plan active source binding "+key);
+ck(p.bindings.source_manifest===H.identity(r.source_manifest).git_blob&&p.bindings.producer_peer===H.identity(r.source_peer).git_blob,"plan source-manifest/peer binding");
+const pinStart=r.producer.indexOf("CANONICAL_SOURCES = {"),pinEnd=r.producer.indexOf("\n}",pinStart)+2,pins=JSON.parse(r.producer.slice(pinStart+"CANONICAL_SOURCES = ".length,pinEnd));
+ck(Object.keys(pins).length===39&&Object.entries(pins).every(([path,sha])=>am.get(path)?.type==="blob"&&am.get(path)?.sha===sha&&same(am.get(path),bm.get(path))),"all39 canonical source pins exact in both actual trees");
+const expectedCounts={base_leaves:7540,candidate_leaves:7541,base_directories:941,candidate_directories:941,preserved:7540,replacements:0,additions:1,deletions:0};
+ck(same(p.counts,expectedCounts)&&same(root.counts,expectedCounts),"independent actual counts agree with plan/root proof");
+ck(root.candidate_commit===cc.sha&&root.candidate_tree===cc.tree.sha&&root.base_commit===pc.sha&&root.base_tree===pc.tree.sha&&same(root.ordered_parents,cc.parents.map(x=>x.sha))&&same(root.base_ordered_parents,pc.parents.map(x=>x.sha)),"root proof actual identities and ordered parents");
+ck(root.full_plan.git_blob===H.identity(r.plan).git_blob,"root proof full plan identity");
+return{schema:1,kind:"independent_ra4_concrete_actual_tree_peer_proof",verdict:"CLEAR",checks:cklog.length,checked_labels:cklog,candidate_commit:cc.sha,candidate_tree:cc.tree.sha,candidate_ordered_parents:cc.parents.map(x=>x.sha),base_commit:pc.sha,base_tree:pc.tree.sha,base_ordered_parents:pc.parents.map(x=>x.sha),counts:expectedCounts,prior_workflows_preserved:workflows.length,exact_changes:added,every_actual_leaf_tuple_compared:true,every_actual_directory_and_root_reencoded:true,complete_actual_APIs_fresh_and_nontruncated:true,full_plan_fetches:1,full_plan_readback_exact:true,source_semantic_peer_separate:true,active_ready_embedding_exact:true,all39_source_pins_preserved:true,ref_actions:0,original_requests:0,archive_requests:0,native_actions:0};
+})

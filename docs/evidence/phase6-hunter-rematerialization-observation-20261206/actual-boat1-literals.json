@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "kind": "BOAT1_actual_XML_and_Hunter_guard_literals",
+  "original_xml": {
+    "size_bytes": 133341,
+    "sha256": "8cebe3f128bd11d2ed55da340f85e5c99187b0731c63f8879fe97565c7def4b9",
+    "git_blob": "72d37bbe5607f67c594b21ecb99f7ffb057319b7"
+  },
+  "source_json": {
+    "size_bytes": 167,
+    "sha256": "f05a59b5b6c899582fc2cb8c8db345b63018d53b4f42d9b598e9960e3e1f9fa2",
+    "git_blob": "d5ee9cd8adade1b56b05427a007329e059a331ea"
+  },
+  "inventory": {
+    "size_bytes": 3093,
+    "sha256": "6561cc782badd89ab82b5558daaf845aa163a2fb75d2bb7a79b786573dbc74eb",
+    "git_blob": "c024f5e7a8279d8614df0cd2786f57662bf151f9"
+  },
+  "custody": {
+    "size_bytes": 2770,
+    "sha256": "761f472f28629fe6a3d6114d17e5e089e31f4ccb7e6613e52f7763b748007750",
+    "git_blob": "20cf0d88d341da24fd384f866c8d26d2a173fb37"
+  },
+  "source_binding": {
+    "size_bytes": 6242,
+    "sha256": "14452d5f7397af8eb24d2cf20cc66b57cab7dbd10e45b88926c256996057a667",
+    "git_blob": "535224e79b5ac0db4999d320703674b431bcc605"
+  },
+  "testcases": [
+    {
+      "name": "nativeboatfleetusesactualboatmodeandcompletesitsroute",
+      "utf16_start": 13845,
+      "utf16_end_exclusive": 13962,
+      "byte_start": 13845,
+      "byte_end_exclusive": 13962,
+      "identity": {
+        "size_bytes": 117,
+        "sha256": "cf2339e19764a6bacf614a96abfedb4b0e2e487164b2994fd2e70aab01b5965a",
+        "git_blob": "852cab3378fa428fd81d7a51d80f9e5b7d0c9884"
+      },
+      "raw": "<testcase classname=\"huntersgates:empty\" name=\"nativeboatfleetusesactualboatmodeandcompletesitsroute\" time=\"10.149\"/>"
+    },
+    {
+      "name": "nativeguildhunterwalksboardsandkeepsidentityacrosscheckpointandfinalapproach",
+      "utf16_start": 96800,
+      "utf16_end_exclusive": 97103,
+      "byte_start": 96800,
+      "byte_end_exclusive": 97103,
+      "identity": {
+        "size_bytes": 303,
+        "sha256": "e89c91a6c0cce28a7119fe9226961a4bfb4d04b14a8e3597dc15ed4fb6ca87af",
+        "git_blob": "0d4dc93ebc403433933884b877eac9da9d9f5ef5"
+      },
+      "raw": "<testcase classname=\"huntersgates:empty\" name=\"nativeguildhunterwalksboardsandkeepsidentityacrosscheckpointandfinalapproach\" time=\"1.169\"><failure message=\"(13738383, -60, 12914368) Rematerialization reuses the exact saved UUID, profile and native wallet without a duplicate fare or Hunter\"/></testcase>"
+    }
+  ],
+  "source_spans": [
+    {
+      "source": {
+        "size_bytes": 15197,
+        "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+        "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+      },
+      "start_line": 42,
+      "end_line": 157,
+      "identity": {
+        "size_bytes": 12205,
+        "sha256": "3531da8b3c76f52fc08575eb368db1365eba543b33186254b5e24813f2428bf1",
+        "git_blob": "6d1b8fb527fa2b18ec13b8d42b67c9907b16daf7"
+      },
+      "raw": "    @GameTest(template=\"empty\",batch=\"huntersgates_native_hunter_city_travel\",timeoutTicks=500)\n    public static void nativeGuildHunterWalksBoardsAndKeepsIdentityAcrossCheckpointAndFinalApproach(GameTestHelper helper)throws Exception{\n        List<Runnable> setupCleanup=new ArrayList<>();boolean[] armed={false};\n        try{\n        var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true);\n        setupCleanup.add(fixture::close);\n        var observer=TestHunters.unawakened(helper);var level=fixture.level;var server=level.getServer();\n        setupCleanup.add(observer::close);\n        var forced=new ArrayList<ChunkPos>();pad(level,fixture.home.entrance(),24,forced);pad(level,fixture.hotel.entrance(),24,forced);\n        setupCleanup.add(()->{for(ChunkPos chunk:forced)level.setChunkForced(chunk.x,chunk.z,false);});\n        observer.player.setPos(Vec3.atBottomCenterOf(fixture.home.entrance()).add(0,0,-8));level.addNewPlayer(observer.player);fixture.registerPlayer(observer.player);\n        var guilds=GuildSavedData.get(level);var guild=guilds.createGuild(\"HG city travel \"+UUID.randomUUID(),UUID.randomUUID(),\"HG fixture\");\n        setupCleanup.add(()->{guilds.deleteGuild(guild.id);guilds.markDirty();});\n        var profile=new SocietyHunterProfile(UUID.randomUUID(),guild.id,\"HG native traveler\",\"E\",\"Fighter\");\n        profile.marketGold=1_000;profile.level=1;profile.potential=50;profile.awakeningPower=100;profile.powerCeiling=200;\n        com.nexshey.huntersociety.hunter.HunterProgressionRules.recalculatePower(profile);\n        fixture.data.putHunterProfile(profile);\n        setupCleanup.add(()->{Entity view=profile.presenceEntityId==null?null:level.getEntity(profile.presenceEntityId);if(view!=null)view.discard();fixture.data.allHunterProfiles().remove(profile);});\n        var roster=new GuildHunter(profile.hunterId,profile.name,profile.rank,profile.hunterClass);roster.status=\"hs_gate_raid\";guild.hunters.add(roster);\n        helper.assertTrue(HunterPresenceManager.anchorProfileAt(server,profile,fixture.home.entrance(),UUID.randomUUID()),\"Native presence owner accepts the actual home anchor\");\n        HunterEntity original=(HunterEntity)level.getEntity(profile.presenceEntityId);\n        helper.assertTrue(original!=null,\"Native presence owner materializes a real Hunter beside the observer\");\n        UUID viewId=original.getUUID();Vec3 originalPoint=original.position();\n        var gate=SololevelingModEntities.DATAPACK_GATE.get().create(level);\n        helper.assertTrue(gate!=null,\"The actual SLR gate entity is available\");\n        setupCleanup.add(gate::discard);\n        gate.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()).add(12,0,0));gate.setNoGravity(true);\n        // Occupancy is the real native gate record; the fixture does not generate or award a dungeon.\n        GateEntryManager.occupyForNpcGuild(gate,guild,List.of(roster),level.getGameTime());\n        gate.getPersistentData().putBoolean(\"hs_live_npc_raid\",true);\n        gate.getPersistentData().putLong(\"hs_live_npc_raid_started\",level.getGameTime());\n        gate.getPersistentData().putLong(\"hs_live_npc_raid_due\",level.getGameTime()+2_000);\n        var transport=SocietyServices.state(server).transport();\n        transport.configure(new TransportState.Options(12,true,false,false,false,false,false));\n        transport.register(new TransportState.Route(\"native/hunter/committed\",fixture.home.id(),fixture.hotel.id(),TransportState.Mode.BUS,0,208,20,4,1,\n                TransportState.ServiceStatus.READY,\"Explicit native boarding fixture\",List.of()));\n        profile.operationalState=HunterOperationalState.RAIDING;\n        HunterCityTravel.guildRaidStarted(level,gate,fixture.data);\n        var journey=CityLifeService.state(server).hunterJourney(profile.hunterId);\n        helper.assertTrue(journey!=null&&journey.trip()!=null&&journey.operation().equals(gate.getUUID())\n                &&profile.marketGold==980&&GateEntryManager.occupiedHunterIds(gate).equals(List.of(profile.hunterId)),\n                \"A paid real Hunter ticket attaches to the committed native gate occupant without replacing identity or ownership\");\n        UUID ticket=journey.trip();long cycle=CityLifeService.cycle(server),transportTime=com.huntersandgates.transport.service.TransportService.clock(server);\n        helper.assertTrue(HunterCityTravel.deferGuildRaid(level,gate,fixture.data,level.getGameTime()+3_000)\n                &&gate.getPersistentData().getLong(\"hs_live_npc_raid_due\")<level.getGameTime()+3_000,\n                \"Even an expired raid timer cannot resolve combat before its native occupants arrive\");\n        helper.assertTrue(!TransportHunterBridge.mayAdvanceOffscreen(server,ticket),\"A visible native traveler cannot skip boarding through distant simulation\");\n        UUID registration=UUID.randomUUID(),vehicleId=UUID.randomUUID();\n        transport.registerVehicle(new TransportState.Vehicle(registration,new TransportState.Actor(TransportState.ActorKind.PUBLIC,new UUID(0,1)),\n                \"huntersgates:city_bus\",fixture.home.id(),TransportState.VehicleStatus.STORED,vehicleId,null,null,-1,0,true,Set.of(),0,100,\"\"));\n        helper.assertTrue(transport.materialize(ticket,registration,transportTime),\"The exact ticket obtains a native vehicle reservation\");\n        var bus=AutomobilityAdapter.create(level,vehicleId,\"huntersgates:city_bus\",originalPoint.add(11,0,0),0,true);level.addFreshEntity(bus);\n        setupCleanup.add(()->{if(!bus.isRemoved())bus.destroyAutomobile(false,Entity.RemovalReason.DISCARDED);});\n        helper.assertTrue(!TransportHunterBridge.materializePassenger(level,profile.hunterId,ticket,bus),\"A distant live Hunter must walk to boarding instead of being teleported into the bus\");\n        int[] ticks={0},phase={0};boolean[] finished={false};long[] simulatedCycle={cycle};Vec3[] arrivalStart={null};\n        Runnable cleanup=()->{\n            var current=CityLifeService.state(server);var currentJourney=current==null?null:current.hunterJourney(profile.hunterId);\n            UUID id=currentJourney==null?viewId:currentJourney.view();Entity view=id==null?null:level.getEntity(id);if(view!=null)view.discard();\n            if(!bus.isRemoved())bus.destroyAutomobile(false,Entity.RemovalReason.DISCARDED);\n            gate.discard();observer.close();fixture.data.allHunterProfiles().remove(profile);guilds.deleteGuild(guild.id);guilds.markDirty();\n            for(ChunkPos chunk:forced)level.setChunkForced(chunk.x,chunk.z,false);fixture.close();\n        };\n        helper.onEachTick(()->{\n            if(finished[0])return;\n            try{\n                if(++ticks[0]>=480)helper.fail(\"Native Hunter travel timed out at phase \"+phase[0]+\" position=\"+profile.presenceX+\",\"+profile.presenceY+\",\"+profile.presenceZ);\n                if(phase[0]==0){\n                    if(!TransportHunterBridge.materializePassenger(level,profile.hunterId,ticket,bus))return;\n                    helper.assertTrue(level.getEntity(viewId)==original&&original.getVehicle()==bus&&original.position().distanceToSqr(originalPoint)>4,\n                            \"Real native navigation moved the original Hunter view before boarding the actual native bus\");\n                    helper.assertTrue(TransportHunterBridge.materializePassenger(level,profile.hunterId,ticket,bus),\"Repeated boarding recognizes the same already-seated Hunter\");\n                    var tag=fixture.data.save(new CompoundTag(),level.registryAccess());\n                    var restored=loadNative(tag,level);\n                    var saved=((SocietyServicesCarrier)(Object)restored).hg$getServices();\n                    helper.assertTrue(saved!=null&&saved.cityLife().hunterJourney(profile.hunterId).view().equals(viewId)\n                            &&saved.cityLife().hunterJourney(profile.hunterId).trip().equals(ticket),\"The real native checkpoint retains exact traveler, operation, ticket and physical view identity\");\n                    fixture.carrier.hg$setServices(saved);\n                    TransportHunterBridge.retirePassenger(level,original,ticket,false);\n                    helper.assertTrue(original.isRemoved()&&profile.presenceEntityId==null,\"Native retirement checkpoints the real Hunter before removing only its physical view\");\n                    helper.assertTrue(TransportHunterBridge.materializePassenger(level,profile.hunterId,ticket,bus),\"The native presence factory can rematerialize the same saved traveler into the same trip\");\n                    HunterEntity rematerialized=(HunterEntity)level.getEntity(viewId);\n                    helper.assertTrue(rematerialized!=null&&rematerialized!=original&&rematerialized.getVehicle()==bus\n                            &&HunterPresenceManager.profileFor(fixture.data,rematerialized)==profile&&profile.marketGold==980,\n                            \"Rematerialization reuses the exact saved UUID, profile and native wallet without a duplicate fare or Hunter\");\n                    TransportHunterBridge.retirePassenger(level,rematerialized,ticket,false);\n                    var activeTransport=SocietyServices.state(server).transport();helper.assertTrue(activeTransport.dematerialize(ticket,registration,com.huntersandgates.transport.service.TransportService.clock(server)),\"Native vehicle retirement returns this ticket to the distant scheduler\");\n                    bus.destroyAutomobile(false,Entity.RemovalReason.DISCARDED);\n                    observer.player.setPos(Vec3.atBottomCenterOf(fixture.hotel.entrance()).add(0,0,-8));\n                    helper.assertTrue(TransportHunterBridge.mayAdvanceOffscreen(server,ticket),\"The departure actually becomes distant after the observer leaves\");\n                    for(int step=1;step<=8;step++)activeTransport.advanceOffscreen(ticket,com.huntersandgates.transport.service.TransportService.clock(server)+step);\n                    helper.assertTrue(activeTransport.trip(ticket).status()==TransportState.Status.ARRIVED,\"The same real ticket completes its explicit distant leg\");\n                    simulatedCycle[0]=cycle;\n                    HunterCityTravel.advance(server,fixture.data,CityLifeService.state(server),simulatedCycle[0],8);\n                    HunterEntity finalView=(HunterEntity)level.getEntity(viewId);helper.assertTrue(finalView!=null,\"The native presence factory creates the same view at the arrived entrance for the actual final walk\");\n                    arrivalStart[0]=finalView.position();phase[0]=1;\n                }else{\n                    HunterCityTravel.advance(server,fixture.data,CityLifeService.state(server),simulatedCycle[0],8);\n                    var current=CityLifeService.state(server).hunterJourney(profile.hunterId);\n                    if(current.stage()!=CityLifeState.JourneyStage.ARRIVED)return;\n                    HunterEntity finalView=(HunterEntity)level.getEntity(viewId);\n                    helper.assertTrue(finalView!=null&&finalView.position().distanceToSqr(arrivalStart[0])>16\n                            &&finalView.distanceToSqr(gate)<=9&&profile.presenceGroupId.equals(gate.getUUID()),\n                            \"The real native Hunter walks from the destination entrance to the assigned gate before arrival is acknowledged\");\n                    long now=level.getGameTime();helper.assertTrue(HunterCityTravel.deferGuildRaid(level,gate,fixture.data,now)\n                            &&gate.getPersistentData().getLong(\"hs_live_npc_raid_started\")==now\n                            &&gate.getPersistentData().getLong(\"hs_live_npc_raid_due\")==now+2_000\n                            &&profile.operationalState==HunterOperationalState.RAIDING,\n                            \"Only real arrival releases the native combat timer with its original duration and native roster status\");\n                    finished[0]=true;cleanup.run();helper.succeed();\n                }\n            }catch(RuntimeException|Error failure){finished[0]=true;cleanup.run();throw failure;}\n        });\n        armed[0]=true;\n        }finally{if(!armed[0])for(int i=setupCleanup.size()-1;i>=0;i--)setupCleanup.get(i).run();}\n    }\n    private static void pad(ServerLevel level,BlockPos center,int radius,List<ChunkPos> forced){"
+    },
+    {
+      "source": {
+        "size_bytes": 13090,
+        "sha256": "fa8ecf2ef2de2e918024d072aee6754efb9bff58be08663d4531555ee846c1f4",
+        "git_blob": "0729c6b02649b7ccc39f0f3db10513a5460c8ac2"
+      },
+      "start_line": 105,
+      "end_line": 155,
+      "identity": {
+        "size_bytes": 3975,
+        "sha256": "9b6173f60fe12f26366fca7e44d08838d5512de65e21ef47abb325603c2cfa7d",
+        "git_blob": "b9dbb9e346a1641a9f842f3bd0621a727aacf4a7"
+      },
+      "raw": "        var transport=TransportService.state(level.getServer());var trip=transport==null?null:transport.trip(tripId);\n        var profile=SocietyServices.nativeData(level.getServer()).getHunterProfile(hunterId);\n        if(journey==null||journey.stage!=JourneyStage.TRAVELLING||!tripId.equals(journey.trip)||trip==null||trip.terminal()\n                ||trip.actor().kind()!=TransportState.ActorKind.HUNTER||!trip.actor().id().equals(hunterId)\n                ||!trip.materialized()||profile==null||profile.status!=HunterLifeStatus.ACTIVE||vehicle.isRemoved())return false;\n        HunterEntity hunter=HunterCityTravel.view(level,profile,journey);\n        if(hunter!=null&&hunter.getVehicle()==vehicle)return true;\n        if(hunter!=null&&hunter.isPassenger())return false;\n        if(hunter==null){\n            Vec3 spawn=HunterCityTravel.safeExit(level,vehicle.position());if(spawn==null)return false;\n            hunter=HunterCityTravel.spawn(level,profile,journey,spawn);if(hunter==null)return false;\n        }\n        hunter.setNoAi(false);hunter.setTarget(null);\n        if(hunter.distanceToSqr(vehicle)>36){\n            HunterCityTravel.navigate(level,hunter,vehicle.position());\n            CityHunterPresenceInvoker.hg$save(profile,hunter,level.getGameTime());return false;\n        }\n        hunter.getNavigation().stop();hunter.setNoAi(true);\n        hunter.getPersistentData().putUUID(AutomobilityAdapter.TRIP_TAG,tripId);\n        if(!hunter.startRiding(vehicle,true)){\n            hunter.setNoAi(journey.previousNoAi);hunter.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);return false;\n        }\n        journey.view=hunter.getUUID();profile.presenceEntityId=hunter.getUUID();\n        CityHunterPresenceInvoker.hg$save(profile,hunter,level.getGameTime());city.changed();SocietyServices.changed(level.getServer());return true;\n    }\n    public static void retirePassenger(ServerLevel level,Entity entity,UUID tripId,boolean arrived){\n        if(!(entity instanceof HunterEntity hunter))return;\n        var nativeData=SocietyServices.nativeData(level.getServer());var profile=HunterPresenceManager.profileFor(nativeData,hunter);\n        var city=CityLifeService.state(level.getServer());var journey=profile==null||city==null?null:city.hunterJourney(profile.hunterId);\n        if(journey==null||!tripId.equals(journey.trip)||journey.view!=null&&!journey.view.equals(hunter.getUUID()))return;\n        hunter.stopRiding();hunter.setNoAi(journey.previousNoAi);hunter.getPersistentData().remove(AutomobilityAdapter.TRIP_TAG);\n        journey.view=hunter.getUUID();\n        if(arrived){\n            var destination=InfrastructureServer.facility(level,journey.destination).orElse(null);\n            Vec3 exit=HunterCityTravel.safeExit(level,destination==null?hunter.position():Vec3.atBottomCenterOf(destination.entrance()));\n            if(exit!=null)hunter.moveTo(exit.x,exit.y,exit.z,hunter.getYRot(),hunter.getXRot());\n            profile.presenceEntityId=hunter.getUUID();profile.presenceAnchored=true;\n            CityHunterPresenceInvoker.hg$save(profile,hunter,level.getGameTime());\n        }else{\n            CityHunterPresenceInvoker.hg$save(profile,hunter,level.getGameTime());\n            CityHunterPresenceInvoker.hg$discard(level,hunter);\n            profile.presenceEntityId=null; // The same view UUID remains in the persisted journey until rematerialization.\n        }\n        city.changed();nativeData.setDirty();\n    }\n    public static boolean mayAdvanceOffscreen(MinecraftServer server,UUID tripId){\n        var transport=TransportService.state(server);var trip=transport==null?null:transport.trip(tripId);\n        if(trip==null||trip.actor().kind()!=TransportState.ActorKind.HUNTER)return true;\n        if(transport.options().trafficDensity()==0)return true;\n        var city=CityLifeService.state(server);var journey=city==null?null:city.hunterJourney(trip.actor().id());\n        if(journey==null||!tripId.equals(journey.trip))return true;"
+    },
+    {
+      "source": {
+        "size_bytes": 24069,
+        "sha256": "d72a1ba872cb2de837ee11fd24d662c838b7534f195b137c103cd303b0375df6",
+        "git_blob": "fe3238be38af4430717d595e20efdc36cd0e1e96"
+      },
+      "start_line": 237,
+      "end_line": 268,
+      "identity": {
+        "size_bytes": 2868,
+        "sha256": "51ba31c1da8b9f3c9223159a1d8480c035a320f846e8c7c83332d91b3fad73b3",
+        "git_blob": "471b0d80da7bd8cd34665b47f41bbe23e1d22db1"
+      },
+      "raw": "    static HunterEntity view(ServerLevel level,SocietyHunterProfile profile,HunterJourney journey){\n        Entity existing=profile.presenceEntityId==null?null:level.getEntity(profile.presenceEntityId);\n        if(existing==null&&journey!=null&&journey.view!=null)existing=level.getEntity(journey.view);\n        if(!(existing instanceof HunterEntity hunter)||hunter.isRemoved())return null;\n        var owner=HunterPresenceManager.profileFor(SocietyServices.nativeData(level.getServer()),hunter);\n        if(owner==null||!owner.hunterId.equals(profile.hunterId))return null;\n        profile.presenceEntityId=hunter.getUUID();if(journey!=null)journey.view=hunter.getUUID();return hunter;\n    }\n    static HunterEntity spawn(ServerLevel level,SocietyHunterProfile profile,HunterJourney journey,Vec3 position){\n        if(!level.hasChunkAt(BlockPos.containing(position))||!HunterPresenceManager.canMaterialize(profile))return null;\n        if(view(level,profile,journey)!=null)return view(level,profile,journey);\n        UUID savedView=journey.view==null?profile.presenceEntityId:journey.view;\n        if(savedView!=null&&!CityLifeService.mayPublishView(level,savedView,BlockPos.containing(position)))return null;\n        int present=0;for(Entity existing:level.getAllEntities())if(existing instanceof HunterEntity&&!existing.isRemoved()&&++present>=48)return null;\n        anchor(profile,position,journey.previousGroup,level.getGameTime());\n        UUID previous=SPAWNING.get();SPAWNING.set(profile.hunterId);\n        try{HunterEntity hunter=CityHunterPresenceInvoker.hg$spawn(level,profile,level.getGameTime());\n            if(hunter!=null){journey.view=hunter.getUUID();CityLifeService.state(level.getServer()).changed();SocietyServices.changed(level.getServer());}return hunter;\n        }finally{if(previous==null)SPAWNING.remove();else SPAWNING.set(previous);}\n    }\n    public static boolean allowNativeSpawn(ServerLevel level,SocietyHunterProfile profile){\n        var state=CityLifeService.state(level.getServer());var journey=state==null?null:state.hunterJourney(profile.hunterId);\n        return journey==null||journey.terminal()||journey.stage!=JourneyStage.TRAVELLING||profile.hunterId.equals(SPAWNING.get());\n    }\n    public static void createdNativeView(ServerLevel level,SocietyHunterProfile profile,Entity created){\n        var state=CityLifeService.state(level.getServer());var journey=state==null?null:state.hunterJourney(profile.hunterId);\n        if(journey!=null&&created!=null&&journey.view!=null&&level.getEntity(journey.view)==null)created.setUUID(journey.view);\n    }\n    static void anchor(SocietyHunterProfile p,Vec3 pos,UUID group,long now){\n        p.presenceX=pos.x;p.presenceY=pos.y;p.presenceZ=pos.z;p.presenceAnchored=true;p.presenceAmbient=false;\n        p.presenceGroupId=group;p.presenceExpiresTick=0;p.presenceLastSeenTick=now;\n    }"
+    },
+    {
+      "source": {
+        "size_bytes": 1568,
+        "sha256": "67f3c0585e50974fb7c11a835ea16ce5b06a5c0bba57bb53fd0e109204788eed",
+        "git_blob": "d50ea3edb7333bf4f97f75b385601a75dae8433b"
+      },
+      "start_line": 18,
+      "end_line": 30,
+      "identity": {
+        "size_bytes": 807,
+        "sha256": "4c9ad4c62c9e9a3ca4768bc301ac8bf0e8179ba1b5a1ad850306253756c3cd53",
+        "git_blob": "e85971f13f9e4dbdc206809dfa29b515f4ced566"
+      },
+      "raw": "public abstract class CityHunterPresenceMixin {\n    @Inject(method=\"spawnAtAnchor\",at=@At(\"HEAD\"),cancellable=true)\n    private static void hg$oneTransitView(ServerLevel level,SocietyHunterProfile profile,long now,CallbackInfoReturnable<HunterEntity> callback){\n        if(!HunterCityTravel.allowNativeSpawn(level,profile))callback.setReturnValue(null);\n    }\n    @ModifyExpressionValue(method=\"spawnAtAnchor\",at=@At(value=\"INVOKE\",target=\"Lnet/minecraft/world/entity/EntityType;create(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/entity/Entity;\"))\n    private static Entity hg$preserveViewIdentity(Entity created,@Local(argsOnly=true) ServerLevel level,@Local(argsOnly=true) SocietyHunterProfile profile){\n        HunterCityTravel.createdNativeView(level,profile,created);return created;\n    }\n}\n"
+    },
+    {
+      "source": {
+        "size_bytes": 993,
+        "sha256": "624d973664668efaef473a3c3001730fb1690ae0c15c1a6496fa7dde05443ba2",
+        "git_blob": "6e2703ce8aec9b26886346fdbd13160879ab8038"
+      },
+      "start_line": 10,
+      "end_line": 21,
+      "identity": {
+        "size_bytes": 666,
+        "sha256": "3664dce8f2fa9ea61a28d61f6525aa35db8c4ca74c6d710f0aaf53c436e5c61b",
+        "git_blob": "4c481830c88909b0cd17a505b515a3a7d4def879"
+      },
+      "raw": "/** The native presence factory and checkpoint remain the only Hunter view lifecycle. */\n@Pseudo\n@Mixin(targets=\"com.nexshey.huntersociety.presence.HunterPresenceManager\",remap=false)\npublic interface CityHunterPresenceInvoker {\n    @Invoker(\"spawnAtAnchor\")\n    static HunterEntity hg$spawn(ServerLevel level, SocietyHunterProfile profile, long now) { throw new AssertionError(); }\n    @Invoker(\"savePhysicalState\")\n    static void hg$save(SocietyHunterProfile profile, HunterEntity hunter, long now) { throw new AssertionError(); }\n    @Invoker(\"discardManaged\")\n    static void hg$discard(ServerLevel level, HunterEntity hunter) { throw new AssertionError(); }\n}\n"
+    },
+    {
+      "source": {
+        "size_bytes": 3084,
+        "sha256": "130ef528a32bef1b5c08654f4435020aa62e6c8d5a3d4f5227d4377bf41baca6",
+        "git_blob": "36df851a13667ae7a366c0d50ff8f2ff4d04e27e"
+      },
+      "start_line": 13,
+      "end_line": 35,
+      "identity": {
+        "size_bytes": 1014,
+        "sha256": "4b6e17cb8f8b45fb2a0fdef76653b2f69bf46ecc7c45d588852a716bef082654",
+        "git_blob": "d8f9201ed1aaa34cafc05864f2a295d0c6f90ce8"
+      },
+      "raw": "public final class SocietyServices {\n    public static final int DOMAIN_BUDGET = 8;\n    private SocietyServices() {}\n\n    public static HunterSocietySavedData nativeData(MinecraftServer server) {\n        CountryServer.requireThread(server);\n        return HunterSocietySavedData.get(server.overworld());\n    }\n\n    /** Null means preserved, unreadable data; callers must not synthesize defaults. */\n    public static SocietyServicesState state(MinecraftServer server) {\n        var data = nativeData(server);\n        var carrier = (SocietyServicesCarrier) (Object) data;\n        if (carrier.hg$getQuarantinedServices() != null) return null;\n        if (carrier.hg$getServices() == null) {\n            carrier.hg$setServices(new SocietyServicesState());\n            data.setDirty();\n        }\n        NativeChronicleRuntime.bind(server, data, carrier.hg$getServices().civic());\n        return carrier.hg$getServices();\n    }\n\n    public static void changed(MinecraftServer server) { nativeData(server).setDirty(); }"
+    },
+    {
+      "source": {
+        "size_bytes": 80445,
+        "sha256": "c234cbabf677d0805c258ba7cbe5be0ecf4ce265879db024df4a73b84cb0b0b5",
+        "git_blob": "83a535740452f671d1b75ed80b9cad6b68b4b79e"
+      },
+      "start_line": 45,
+      "end_line": 56,
+      "identity": {
+        "size_bytes": 931,
+        "sha256": "a7b0901eeb6cd14f3a63fc0f2dc1cb4950f0383eb290154e0da3887b20f4a0bb",
+        "git_blob": "7b9e13a7906b5d1aa6fa10e59327e431b946d330"
+      },
+      "raw": "    public static CityLifeState state(MinecraftServer server) {\n        CountryServer.requireThread(server); var services = SocietyServices.state(server); return services == null ? null : services.cityLife();\n    }\n    /** Visible lookup excludes hidden/pending sections. Their known UUID still owns the body. */\n    public static boolean mayPublishView(ServerLevel level,UUID identity,BlockPos position){\n        var sections=((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections();\n        return !sections.isLoaded(identity)&&sections.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(position).toLong())\n                &&level.isPositionEntityTicking(position);\n    }\n    private static boolean knownView(ServerLevel level,UUID identity){\n        return ((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections().isLoaded(identity);\n    }"
+    },
+    {
+      "source": {
+        "size_bytes": 123642,
+        "sha256": "c76482bf97ac1551f8b2350e639c71229e5f4999fd375c2804ecc630108f0d8a",
+        "git_blob": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee"
+      },
+      "start_line": 1164,
+      "end_line": 1195,
+      "identity": {
+        "size_bytes": 3548,
+        "sha256": "8011cdc4db7f9ffa91629abcadd49ada0627305f88e499df60e4499a9a6def29",
+        "git_blob": "5a0a4b0ed55952e6dbe4c687b52ce112ec05f6ea"
+      },
+      "raw": "    static final class Fixture implements AutoCloseable{\n        final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;\n        final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;\n        final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();\n        InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;\n        Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}\n        @SuppressWarnings(\"unchecked\") Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{\n            level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;\n            previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);\n            state=SocietyServices.state(level.getServer()).cityLife();\n            var field=InfrastructureServer.class.getDeclaredField(\"ACTIVE\");field.setAccessible(true);active=(Map<ServerLevel,InfrastructureSavedData>)field.get(null);oldInfrastructure=active.remove(level);\n            if(!facilities)return;\n            int x=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1_000)*512;\n            int z=100_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1_000)*512;\n            home=facility(FacilityKind.PENTHOUSE,x,z);training=facility(FacilityKind.TRAINING_CENTER,x+64,z);\n            workshop=facility(FacilityKind.WORKSHOP,x+144,z);hotel=facility(FacilityKind.HOTEL,x+208,z);\n            shop=facility(FacilityKind.SHOP,x+256,z);hospital=facility(FacilityKind.HOSPITAL,x+304,z);\n            apartment=facility(FacilityKind.APARTMENT,x+368,z);police=facility(FacilityKind.POLICE,x+416,z);school=facility(FacilityKind.SCHOOL,x+464,z);\n            List<InfrastructurePlan.Facility> all=new ArrayList<>(List.of(home,training,workshop,hotel,shop,hospital,apartment,police,school));\n            for(int index=0;index<additional.length;index++)all.add(facility(additional[index],x+544+index*128,z));\n            var constructor=InfrastructurePlan.class.getDeclaredConstructor(long.class,String.class,String.class,List.class,List.class,List.class);constructor.setAccessible(true);\n            var plan=(InfrastructurePlan)constructor.newInstance(7L,\"a\".repeat(64),\"b\".repeat(64),all,List.of(),List.of());\n            var checkpoint=InfrastructureSavedData.create(plan);state.bind(plan.fingerprint());\n            for(var facility:plan.facilities()){\n                for(int cx=Math.floorDiv(facility.footprint().minX(),16);cx<=Math.floorDiv(facility.footprint().maxX(),16);cx++)\n                    for(int cz=Math.floorDiv(facility.footprint().minZ(),16);cz<=Math.floorDiv(facility.footprint().maxZ(),16);cz++){\n                        level.getChunk(cx,cz);checkpoint.markComplete(cx,cz);\n                    }\n                state.registerFacility(facility.id(),facility.kind().name(),0,0,facility.address());\n                BlockPos entry=facility.entrance();level.setBlock(entry.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);level.setBlock(entry,Blocks.AIR.defaultBlockState(),3);level.setBlock(entry.above(),Blocks.AIR.defaultBlockState(),3);\n            }\n            active.put(level,checkpoint);"
+    },
+    {
+      "source": {
+        "size_bytes": 46829,
+        "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+        "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+      },
+      "start_line": 527,
+      "end_line": 552,
+      "identity": {
+        "size_bytes": 3203,
+        "sha256": "1ddfbb7bd44d3e0fd2fbba640fca5b676c400322f379d8c4efa0e5e41a4cad36",
+        "git_blob": "e859b3e3e388ae97a60fd732f3ee4cc41f60bf59"
+      },
+      "raw": "    public static long balance(MinecraftServer server, Actor actor) {\n        if (actor.kind() == ActorKind.CIVILIAN) return CityLifeService.balanceCivilian(server, actor.id());\n        if (actor.kind() == ActorKind.PLAYER) { var p = server.getPlayerList().getPlayer(actor.id()); return p == null ? 0 : Math.clamp(PlayerGuildFunds.balance(p), 0, TransportState.MAX_MONEY); }\n        if (actor.kind() == ActorKind.HUNTER) { var p = SocietyServices.nativeData(server).getHunterProfile(actor.id()); return p == null ? 0 : Math.clamp(p.marketGold, 0, TransportState.MAX_MONEY); }\n        if(actor.kind()==ActorKind.GUILD){var guild=net.solocraft.guild.GuildSavedData.get(server.overworld()).getGuild(actor.id());\n            return guild==null?0:Math.clamp(com.nexshey.huntersociety.economy.GuildTreasuryManager.balance(guild,SocietyServices.nativeData(server)),0,TransportState.MAX_MONEY);}\n        if(actor.kind()==ActorKind.PUBLIC&&actor.id().getMostSignificantBits()==0&&actor.id().getLeastSignificantBits()>=1&&actor.id().getLeastSignificantBits()<=32){\n            var city=CityLifeService.state(server);return city==null?0:city.publicBalance((int)actor.id().getLeastSignificantBits()-1);}\n        return 0;\n    }\n    public static boolean spend(MinecraftServer server, Actor actor, long amount) {\n        if (amount < 0 || amount > balance(server, actor)) return false;\n        if (actor.kind() == ActorKind.CIVILIAN) return CityLifeService.spendCivilian(server, actor.id(), amount);\n        if (actor.kind() == ActorKind.PLAYER) { var p = server.getPlayerList().getPlayer(actor.id()); return p != null && PlayerGuildFunds.spend(p, amount); }\n        if (actor.kind() == ActorKind.HUNTER) { var p = SocietyServices.nativeData(server).getHunterProfile(actor.id()); if (p == null || p.status != HunterLifeStatus.ACTIVE || p.marketGold < amount) return false; p.marketGold -= amount; return true; }\n        if(actor.kind()==ActorKind.GUILD){var guild=net.solocraft.guild.GuildSavedData.get(server.overworld()).getGuild(actor.id());\n            return guild!=null&&com.nexshey.huntersociety.economy.GuildTreasuryManager.spend(guild,amount,SocietyServices.nativeData(server),com.nexshey.huntersociety.economy.GuildTreasuryManager.FlowKind.OPERATIONS);}\n        if(actor.kind()==ActorKind.PUBLIC&&actor.id().getMostSignificantBits()==0&&actor.id().getLeastSignificantBits()>=1&&actor.id().getLeastSignificantBits()<=32)\n            return CityLifeService.spendPublic(server,(int)actor.id().getLeastSignificantBits()-1,amount);\n        return amount == 0;\n    }\n    public static boolean credit(MinecraftServer server, Actor actor, long amount) {\n        if (amount < 0 || balance(server, actor) > TransportState.MAX_MONEY - amount) return false;\n        if (actor.kind() == ActorKind.CIVILIAN) return CityLifeService.creditCivilian(server, actor.id(), amount);\n        if (actor.kind() == ActorKind.PLAYER) { var p = server.getPlayerList().getPlayer(actor.id()); return p != null && PlayerGuildFunds.add(p, amount); }\n        if (actor.kind() == ActorKind.HUNTER) { var p = SocietyServices.nativeData(server).getHunterProfile(actor.id()); if (p == null) return false; p.marketGold += amount; return true; }"
+    },
+    {
+      "source": {
+        "size_bytes": 17655,
+        "sha256": "d93029ad6b385117512d1bd324a7d91ae4ba8d40658e3a5c85a7fbced2241101",
+        "git_blob": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19"
+      },
+      "start_line": 88,
+      "end_line": 119,
+      "identity": {
+        "size_bytes": 3622,
+        "sha256": "69676d11148431fd47c72e61d170259f5be52d9c8918b4c23fb9fcb4fdb2b2a0",
+        "git_blob": "75a8c7b1254a4b6486d4dd652773c14b8f23698f"
+      },
+      "raw": "            NativeBoatReturnObservation.tick(boatObservation,ticks[0],stage[0]);\n            if(stage[0]>=2&&depot!=null)for(var siding:depot.savedRails)siding.iterateVehicles(vehicle->{\n                var observation=NativeBoatReturnObservation.begin(boatObservation,vehicle);boolean observationNormal=false;\n                try{\n                if(NativeBoatReturnObservation.bool(observation,\"on_route_departure\",vehicle.getIsOnRoute()))departed[0]=true;var head=vehicle.getHeadPositionAndTiltAngle();\n                // Finite native routes may clear display IDs while opening\n                // the actual final platform. Use the existing production\n                // arrival observer, which also requires stopped motion and\n                // the exact completed path, stop index and platform geometry.\n                if(NativeBoatReturnObservation.arrival(observation,\"destination\",vehicle,simulator.platformIdMap.get(lastPlatform[0])))reached[0]=true;\n                if(NativeBoatReturnObservation.bool(observation,\"destination_latch_before_origin\",reached[0])&&NativeBoatReturnObservation.arrival(observation,\"origin\",vehicle,simulator.platformIdMap.get(firstPlatform[0])))returned[0]=true;\n                if(NativeBoatReturnObservation.bool(observation,\"head_present_for_y\",head!=null)&&NativeBoatReturnObservation.number(observation,\"head_y_read\",head.position().y())>380)airborne[0]=true;\n                if(NativeBoatReturnObservation.bool(observation,\"head_present_for_x\",head!=null)&&NativeBoatReturnObservation.bool(observation,\"on_route_extrema\",vehicle.getIsOnRoute())){min[0]=Math.min(min[0],NativeBoatReturnObservation.number(observation,\"head_x_minimum_read\",head.position().x()));max[0]=Math.max(max[0],NativeBoatReturnObservation.number(observation,\"head_x_maximum_read\",head.position().x()));}\n                observationNormal=true;\n                }finally{NativeBoatReturnObservation.finish(observation,observationNormal);}\n            });\n            if(departed[0]&&returned[0]&&max[0]-min[0]>180&&(mode!=TransportMode.AIRPLANE||airborne[0])){\n                helper.assertTrue(depot.getPath().size()>=3,\"Native generated path includes both real platforms\");\n                helper.assertTrue(level.getChunkSource().getChunkNow(x>>4,z>>4)==null,\"Unobserved native fleet does not load world chunks\");\n                if(mode==TransportMode.TRAIN){\n                    try{verifyPacketAuthorityAndNativeDiskReopen(helper,simulator,depot,key,s1,s2);}\n                    catch(Exception failure){throw new RuntimeException(failure);}\n                }\n                helper.succeed();NativeBoatReturnObservation.close(boatObservation,\"success\");\n            }\n            // The boat's 576m native path at 30km/h plus three ten-second\n            // platform dwells already exceeds the former 87.5-second window.\n            // Preserve the actual timetable and observe the complete return.\n            if(ticks[0]==(mode==TransportMode.AIRPLANE?6900:3900))helper.fail(NativeBoatReturnObservation.failure(boatObservation,mode==TransportMode.BOAT,\"Native \"+mode+\" did not traverse path: stage=\"+stage[0]+\", depot=\"+(depot==null?\"absent\":depot.getLastGeneratedStatus()+\"/\"+depot.getPath().size()+\"/sidings\"+depot.savedRails.size())+\", progress=\"+min[0]+\"..\"+max[0]+\", destination=\"+reached[0]+\", returned=\"+returned[0]+\", airborne=\"+airborne[0],ticks[0],stage[0],min[0],max[0],departed[0],reached[0],returned[0],airborne[0]));\n            observationTickNormal=true;\n            }finally{if(!observationTickNormal)NativeBoatReturnObservation.close(boatObservation,\"abrupt_tick\");}\n        });"
+    },
+    {
+      "source": {
+        "size_bytes": 15445,
+        "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+        "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+      },
+      "start_line": 122,
+      "end_line": 188,
+      "identity": {
+        "size_bytes": 5487,
+        "sha256": "f9197f20e56b18f53236d7ca153a1c6c06541e27e79058c12e59430c3c05f683",
+        "git_blob": "08e14ccdd4d5e7d43523a347e71a8b7a4c00b724"
+      },
+      "raw": "    static void close(NativeBoatReturnObservation owner,String reason){\n        if(owner==null)return;\n        try{synchronized(owner){if(!owner.closed){owner.closed=true;owner.closedAt=reason;}owner.active=null;owner.identities.clear();}}\n        catch(Throwable ignored){}\n    }\n    static String failure(NativeBoatReturnObservation owner,boolean boat,String original,int tick,int stage,\n                          double minimum,double maximum,boolean departed,boolean reached,boolean returned,boolean airborne){\n        if(!boat)return original;\n        try{\n            if(owner!=null)synchronized(owner){if(owner.failureAttempted)return original;owner.failureAttempted=true;}\n            Map<String,Object> packet=new LinkedHashMap<>();\n            packet.put(\"schema\",\"1\");packet.put(\"kind\",\"native_boat_return_original_operands\");\n            packet.put(\"state\",owner==null?\"unavailable\":\"captured\");\n            packet.put(\"scope\",\"Original evaluated scalar values only; missing operand keys mean unobserved. Identity tokens are fixture-local Java reference identities, not native vehicle IDs. Row ticks may precede failure.\");\n            packet.put(\"original_failure\",original);\n            packet.put(\"failure_tick\",Integer.toString(tick));packet.put(\"failure_stage\",Integer.toString(stage));\n            packet.put(\"minimum_on_route_head_x\",Double.toString(minimum));packet.put(\"maximum_on_route_head_x\",Double.toString(maximum));\n            packet.put(\"departed_latch\",departed);packet.put(\"destination_latch\",reached);packet.put(\"returned_latch\",returned);packet.put(\"airborne_latch\",airborne);\n            if(owner!=null)synchronized(owner){\n                packet.put(\"capture_tick\",Integer.toString(owner.tick));packet.put(\"capture_stage\",Integer.toString(owner.stage));\n                packet.put(\"observed_vehicle_callback_entries\",Long.toString(owner.vehicleCalls));packet.put(\"observed_vehicle_entries_this_tick\",Long.toString(owner.tickCalls));\n                packet.put(\"observed_arrival_entries\",Long.toString(owner.arrivalCalls));packet.put(\"observer_errors\",Long.toString(owner.errors));\n                packet.put(\"wrong_thread\",Long.toString(owner.wrongThread));packet.put(\"nested_frames\",Long.toString(owner.nested));\n                packet.put(\"identity_untracked\",Long.toString(owner.untracked));packet.put(\"counter_saturated\",owner.saturated);\n                packet.put(\"closed_before_failure\",owner.closed);packet.put(\"prior_close_reason\",owner.closedAt);\n                packet.put(\"origin_retention_rank\",Integer.toString(owner.deepestOrigin));\n                Map<String,String> reasons=new LinkedHashMap<>();owner.originReasons.forEach((key,value)->reasons.put(key,Long.toString(value)));\n                packet.put(\"origin_return_reasons\",reasons);\n                packet.put(\"first_destination\",owner.firstDestination);packet.put(\"first_retained_origin\",owner.firstDeepestOrigin);\n                packet.put(\"latest_retained_origin\",owner.latestDeepestOrigin);packet.put(\"latest_vehicle\",owner.latestVehicle);\n                owner.closed=true;owner.closedAt=\"failure\";owner.active=null;owner.identities.clear();\n            }\n            emit(packet);\n        }catch(Throwable ignored){\n            try{emit(Map.of(\"schema\",\"1\",\"kind\",\"native_boat_return_original_operands\",\"state\",\"unavailable\",\"reason\",\"observer_failure\"));}\n            catch(Throwable ignoredAgain){}\n        }finally{close(owner,\"failure\");}\n        return original;\n    }\n    private static void emit(Map<String,Object> packet){\n        try{\n            var prettyGson=new GsonBuilder().serializeNulls().disableHtmlEscaping().setPrettyPrinting().create();\n            var compactGson=new GsonBuilder().serializeNulls().disableHtmlEscaping().create();\n            String pretty=ascii(prettyGson.toJson(packet))+\"\\n\";int size=pretty.getBytes(StandardCharsets.UTF_8).length;\n            int widest=0;for(String line:pretty.split(\"\\n\",-1))widest=Math.max(widest,line.length());\n            if(size>BYTES||widest>LINE){\n                packet=new LinkedHashMap<>();packet.put(\"schema\",\"1\");packet.put(\"kind\",\"native_boat_return_original_operands\");\n                packet.put(\"state\",\"refused\");packet.put(\"reason\",\"complete_component_bound\");packet.put(\"observed_bytes\",Integer.toString(size));\n                packet.put(\"observed_line_chars\",Integer.toString(widest));packet.put(\"byte_limit\",Integer.toString(BYTES));packet.put(\"pretty_line_limit\",Integer.toString(LINE));\n                pretty=ascii(prettyGson.toJson(packet))+\"\\n\";\n            }\n            String compact=ascii(compactGson.toJson(packet));\n            try{\n                var cwd=Path.of(\"\").toAbsolutePath().normalize();\n                String profile=switch(cwd.getFileName().toString()){\n                    case \"gametest-world\" -> \"full\";\n                    case \"gametest-without-society\" -> \"without-society\";\n                    default -> null;\n                };\n                if(profile!=null){\n                    Path folder=cwd.getParent().resolve(\"modern-native-evidence\");Files.createDirectories(folder);\n                    Files.writeString(folder.resolve(profile+\"-boat-return-observation.json\"),pretty,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);\n                }\n            }catch(Throwable ignored){}\n            try{System.out.println(\"HG_NATIVE_BOAT_RETURN \"+compact);}catch(Throwable ignored){}\n        }catch(Throwable ignored){}\n    }"
+    },
+    {
+      "source": {
+        "size_bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      "start_line": 39,
+      "end_line": 49,
+      "identity": {
+        "size_bytes": 866,
+        "sha256": "9a4a11b2049783a95aea4eef2613c8f138d00067f9307af26a6b9c8bfaeeda67",
+        "git_blob": "4644d9b420b288c37b8d944e6822c9377d716a76"
+      },
+      "raw": "      - name: Preserve exact-source native acceptance records\n        if: always()\n        run: |\n          mkdir -p addon/build/modern-native-evidence\n          python -c 'import json,os,pathlib; pathlib.Path(\"addon/build/modern-native-evidence/source.json\").write_text(json.dumps({\"source_commit\":os.environ[\"GITHUB_SHA\"],\"scope\":\"Native tests only; rendered passenger and independent generation gates remain separate\"},indent=2)+\"\\n\")'\n          if test -f addon/build/gametest-world/gametest-results.xml; then\n            cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml\n          fi\n          if test -f addon/build/gametest-without-society/gametest-results.xml; then\n            cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml\n          fi"
+    },
+    {
+      "source": {
+        "size_bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      "start_line": 120,
+      "end_line": 126,
+      "identity": {
+        "size_bytes": 294,
+        "sha256": "a3618336ed20f192b0b78ad105872569c183ce6bed36dd8e5129ab62b6de276f",
+        "git_blob": "e9c3edcaad507874958a109e5d9349b6cc47c6aa"
+      },
+      "raw": "      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-native-${{ github.sha }}\n          path: addon/build/modern-native-evidence/\n          if-no-files-found: warn\n          retention-days: 14"
+    },
+    {
+      "source": {
+        "size_bytes": 72488,
+        "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+        "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+      },
+      "start_line": 94,
+      "end_line": 102,
+      "identity": {
+        "size_bytes": 731,
+        "sha256": "6d606a41883800f1e56e1a2ac191953246a6002b899a5a23a79fe35492e7c951",
+        "git_blob": "2733ba1e2e85846659e6c6b670e34fae461e4c86"
+      },
+      "raw": "if (taczCandidate != null && (taczCandidate.name != 'tacz-neoforge-1.21.1-1.2.0-hotfix.jar' ||\n        !(taczCandidateHash ==~ /[0-9a-fA-F]{64}/))) {\n    throw new GradleException('TaCZ trial requires the selected 1.21.1-1.2.0-hotfix candidate and a SHA-256 digest.')\n}\nif (currencyCandidate && taczCandidate != null) throw new GradleException('Keep the two optional runtime trials isolated.')\ndef gameTestDirectoryName = currencyCandidate ? 'gametest-currency-candidate' : taczCandidate != null ?\n        (withoutSociety ? 'gametest-tacz-without-society' : 'gametest-tacz') :\n        (withoutSociety ? 'gametest-without-society' : 'gametest-world')\n// Test holders are discovered from compiled mod output, not from Gradle's source"
+    },
+    {
+      "source": {
+        "size_bytes": 72488,
+        "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+        "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+      },
+      "start_line": 241,
+      "end_line": 250,
+      "identity": {
+        "size_bytes": 898,
+        "sha256": "ae92f072dcccc405ee62ec6a2ec78d71a8bd81aa2e4ba889775f5a51b04adc40",
+        "git_blob": "7a1c0ba008ee023c13fabca8e5cbb226bd569e3b"
+      },
+      "raw": "            systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'\n            systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')\n            systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')\n            systemProperty 'huntersgates.arsenalPlayerLifecycleObservation', providers.gradleProperty('arsenalPlayerLifecycleObservation').getOrElse('false')\n            systemProperty 'huntersgates.nativeEntityPromotionObservation', providers.gradleProperty('nativeEntityPromotionObservation').getOrElse('false')\n            systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)\n            gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile\n        }\n        godAcquisitionGameTest {\n            type = 'gameTestServer'"
+    }
+  ],
+  "limits": "Original guard operands are not separately present in XML. The failing body and current caller source are exact; installed Society factory/checkpoint/profileFor bodies are not bound by this review."
+}

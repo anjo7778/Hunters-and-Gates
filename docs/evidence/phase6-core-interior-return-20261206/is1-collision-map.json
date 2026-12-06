@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "IS1_collision_boundary_source_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6799,
+      "sha256": "316adfef8b174c5a83c4f3e24891f42548ebd0a09e3ddf74b4a6cb2844a2c23d",
+      "git_blob": "9febaca3f0daf9757b5e66cf7c7cd57c2390c5ff"
+    },
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8586,
+      "sha256": "83b4bb7d3b68efea81a4d303dfc4645a159623348a03cef6979b9cddf787782d",
+      "git_blob": "5dd062bce0890d3a223ec8342f14a3f22f2b7ad4"
+    },
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9028,
+      "sha256": "d708ff3006f247cc8e25478c203052cf73ec470e2606325def22ef5a8c591186",
+      "git_blob": "632398b7d8ac9c684e96c2361cef814ab8a7e855"
+    },
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2000,
+      "sha256": "6129bb4e036f97f7b868b6cd46ffd8c71c33090ff92dce4d81452af2a291d3d7",
+      "git_blob": "ebf0c7afa125b70b7099c4d98b72fb9ae7705de8"
+    },
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/source-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 18601,
+      "sha256": "f01182d3a99a102bcbed321708a7a90af19572ed02af78a2df7db5b92de22079",
+      "git_blob": "a44981eba9ca7878a608db5474dbff1312884465"
+    }
+  ]
+}

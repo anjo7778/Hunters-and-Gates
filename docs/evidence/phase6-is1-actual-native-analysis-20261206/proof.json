@@ -1,0 +1,653 @@
+{
+  "schema": 1,
+  "status": "IS1_ACTUAL_INITIAL_COLLISION_BOUNDARY_VERIFIED",
+  "checks": 158,
+  "check_names": [
+    "fixed source/run/job/artifact binding",
+    "nineteen unique saved input roles",
+    "terminal exact size/SHA256/Git identity",
+    "terminal complete saved readback declaration",
+    "terminal strict UTF8 roundtrip",
+    "source_binding exact size/SHA256/Git identity",
+    "source_binding complete saved readback declaration",
+    "source_binding strict UTF8 roundtrip",
+    "custody exact size/SHA256/Git identity",
+    "custody complete saved readback declaration",
+    "custody strict UTF8 roundtrip",
+    "recovery exact size/SHA256/Git identity",
+    "recovery complete saved readback declaration",
+    "recovery strict UTF8 roundtrip",
+    "derivation exact size/SHA256/Git identity",
+    "derivation complete saved readback declaration",
+    "derivation strict UTF8 roundtrip",
+    "prior_analysis exact size/SHA256/Git identity",
+    "prior_analysis complete saved readback declaration",
+    "prior_analysis strict UTF8 roundtrip",
+    "helper exact size/SHA256/Git identity",
+    "helper complete saved readback declaration",
+    "helper strict UTF8 roundtrip",
+    "targets exact size/SHA256/Git identity",
+    "targets complete saved readback declaration",
+    "targets strict UTF8 roundtrip",
+    "combat exact size/SHA256/Git identity",
+    "combat complete saved readback declaration",
+    "combat strict UTF8 roundtrip",
+    "fixture exact size/SHA256/Git identity",
+    "fixture complete saved readback declaration",
+    "fixture strict UTF8 roundtrip",
+    "ci_review exact size/SHA256/Git identity",
+    "ci_review complete saved readback declaration",
+    "ci_review strict UTF8 roundtrip",
+    "log_failure exact size/SHA256/Git identity",
+    "log_failure complete saved readback declaration",
+    "log_failure strict UTF8 roundtrip",
+    "composition_peer exact size/SHA256/Git identity",
+    "composition_peer complete saved readback declaration",
+    "composition_peer strict UTF8 roundtrip",
+    "full_xml exact size/SHA256/Git identity",
+    "full_xml complete saved readback declaration",
+    "full_xml strict UTF8 roundtrip",
+    "without_xml exact size/SHA256/Git identity",
+    "without_xml complete saved readback declaration",
+    "without_xml strict UTF8 roundtrip",
+    "collection exact size/SHA256/Git identity",
+    "collection complete saved readback declaration",
+    "collection strict UTF8 roundtrip",
+    "full_snapshot exact size/SHA256/Git identity",
+    "full_snapshot complete saved readback declaration",
+    "full_snapshot strict UTF8 roundtrip",
+    "without_snapshot exact size/SHA256/Git identity",
+    "without_snapshot complete saved readback declaration",
+    "without_snapshot strict UTF8 roundtrip",
+    "result exact size/SHA256/Git identity",
+    "result complete saved readback declaration",
+    "result strict UTF8 roundtrip",
+    "root original custody exact source",
+    "root original custody exact artifact/job/run",
+    "root all-archive CRC declaration",
+    "full_xml matches whole original member custody",
+    "without_xml matches whole original member custody",
+    "collection matches whole original member custody",
+    "full_snapshot matches whole original member custody",
+    "without_snapshot matches whole original member custody",
+    "result matches whole original member custody",
+    "original job-log budget spent without retry",
+    "actual immutable source and sole parent",
+    "actual push attempt one",
+    "actual source composition peer",
+    "both run and job terminal failure",
+    "full terminal metadata source matches",
+    "original step 14 success",
+    "original step 15 success",
+    "original step 16 success",
+    "original step 17 success",
+    "original step 18 success",
+    "original step 19 success",
+    "original step 20 success",
+    "original step 22 success",
+    "original step 23 success",
+    "original step 26 success",
+    "optional-Society-absent step21 failure",
+    "package/upload remain skipped",
+    "full_xml exact testcase count",
+    "full_xml exact failing count",
+    "full_xml zero skipped",
+    "full_xml exactly one target case",
+    "full_xml exact original target literal unique",
+    "without_xml exact testcase count",
+    "without_xml exact failing count",
+    "without_xml zero skipped",
+    "without_xml exactly one target case",
+    "only initial standability assertion failed",
+    "without_xml exact original target literal unique",
+    "result exact source",
+    "result full counts agree",
+    "result absent counts agree",
+    "result unit summary",
+    "later return sidecars absent",
+    "collector source and diagnostic-only scope",
+    "full_snapshot original source/kind/bound",
+    "full_snapshot complete normal invocation",
+    "full_snapshot no observer errors or saturation",
+    "full_snapshot exact original support return",
+    "full_snapshot exact predicate schema",
+    "full_snapshot original predicate server_level",
+    "full_snapshot original predicate finite_destination",
+    "full_snapshot original predicate body_below_min_height",
+    "full_snapshot original predicate body_above_max_height",
+    "full_snapshot original predicate body_outside_world_border",
+    "full_snapshot original predicate body_area_available",
+    "full_snapshot original predicate body_no_collision",
+    "full_snapshot original predicate body_loaded_and_unobstructed",
+    "full_snapshot original predicate floor_chunk_present",
+    "full_snapshot original predicate body_contains_liquid",
+    "full_snapshot original predicate floor_sturdy_up",
+    "full_snapshot available body and no recorded neighbor fallback",
+    "full_snapshot native coordinate strings retained",
+    "full_snapshot publication byte and UTF16 line caps",
+    "full_snapshot exact copied-original manifest",
+    "full_snapshot original ten-block horizontal destination",
+    "full_snapshot derived one covered body chunk",
+    "without_snapshot original source/kind/bound",
+    "without_snapshot complete normal invocation",
+    "without_snapshot no observer errors or saturation",
+    "without_snapshot exact original support return",
+    "without_snapshot exact predicate schema",
+    "without_snapshot original predicate server_level",
+    "without_snapshot original predicate finite_destination",
+    "without_snapshot original predicate body_below_min_height",
+    "without_snapshot original predicate body_above_max_height",
+    "without_snapshot original predicate body_outside_world_border",
+    "without_snapshot original predicate body_area_available",
+    "without_snapshot original predicate body_no_collision",
+    "without_snapshot original predicate body_loaded_and_unobstructed",
+    "without_snapshot original predicate floor_chunk_present",
+    "without_snapshot original predicate body_contains_liquid",
+    "without_snapshot original predicate floor_sturdy_up",
+    "without_snapshot available body and no recorded neighbor fallback",
+    "without_snapshot native coordinate strings retained",
+    "without_snapshot publication byte and UTF16 line caps",
+    "without_snapshot exact copied-original manifest",
+    "without_snapshot original ten-block horizontal destination",
+    "without_snapshot derived one covered body chunk",
+    "source available-before-noCollision short circuit",
+    "source false-body skips later guards",
+    "source native entity collision delegation",
+    "source exact available-neighbor fallback",
+    "source support one cell only",
+    "source original floor restored",
+    "source initial assertion precedes return tag and witnesses",
+    "source source-binding publication",
+    "source collision counter only original block decisions",
+    "independent CI collision interpretation matches",
+    "prior episode remains different source"
+  ],
+  "source_commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+  "source_tree": "4dce9249178b32010c0ea2117b10b4e50dde9817",
+  "sole_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "run_id": 47619282411,
+  "job_id": 145986451486,
+  "artifact_id": 15974424761,
+  "verified_inputs": {
+    "terminal": {
+      "size_bytes": 44882,
+      "sha256": "f49d12ca73c41baa71a0066dd171ebfe5a5490447f8eb607ff96d69e63737470",
+      "git_blob": "9f650c821cf03d71f7d3aac452457c43e15cbb9b"
+    },
+    "source_binding": {
+      "size_bytes": 7430,
+      "sha256": "041e813854b7153fad58917a306fdcdbcbffc04c50a53dd4ce2221e9a07e4d5c",
+      "git_blob": "8a9f0511c64f247726e5d0c44db27219834ffd1e"
+    },
+    "custody": {
+      "size_bytes": 3096,
+      "sha256": "20132d064646fccf2b90d1f7450eced43fcba3d00fefec042526aefd6f24bf3b",
+      "git_blob": "d4aa580c14b2f9d96af79d849cfe821c7fb7c350"
+    },
+    "recovery": {
+      "size_bytes": 1425,
+      "sha256": "4878c27bb59c2c7de774a258144624bb9f0672656daff4820d9be3828888ee39",
+      "git_blob": "fed9e333ac6652e3d8382f1e36d425e9ef438028"
+    },
+    "derivation": {
+      "size_bytes": 30382,
+      "sha256": "795997284e9f7616155c3cf08b1d14d9e1d46660494eff31e671a452bdc34ea4",
+      "git_blob": "b2418cb50963856c8a7c47a46bfa8448e7877f17"
+    },
+    "prior_analysis": {
+      "size_bytes": 6154,
+      "sha256": "4c02e2d1941054b608bb4b662249a5ed757884b2f2dbf7c22332a2ec2cb85667",
+      "git_blob": "a26a9ad1d7a65336d0d465ad8d3e70cd017eb965"
+    },
+    "helper": {
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+    },
+    "targets": {
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+    },
+    "combat": {
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+    },
+    "fixture": {
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+    },
+    "ci_review": {
+      "size_bytes": 6799,
+      "sha256": "316adfef8b174c5a83c4f3e24891f42548ebd0a09e3ddf74b4a6cb2844a2c23d",
+      "git_blob": "9febaca3f0daf9757b5e66cf7c7cd57c2390c5ff"
+    },
+    "log_failure": {
+      "size_bytes": 847,
+      "sha256": "40275dcd2ed57b9a020c573d664da4ae096513710f7fbc4bf730be9a18a84d8e",
+      "git_blob": "fb5beffaa7ef195f4aff13200bf2c31f98cced6c"
+    },
+    "composition_peer": {
+      "size_bytes": 4232,
+      "sha256": "c7d578ab89a40cc8279e2e22edbe706e22f56deb84512c082ea25c587cd590a1",
+      "git_blob": "82006d21edb1b141038f4cbea14123b0c5da1990"
+    },
+    "full_xml": {
+      "size_bytes": 120433,
+      "sha256": "79049a55a0602d3594a49d604b49611b93688d786385038950f0726793fb8449",
+      "git_blob": "b2d71f0892a30cacd21515e89fdc7c3b0e14545c"
+    },
+    "without_xml": {
+      "size_bytes": 72014,
+      "sha256": "1db01c64283eaf42d101d35d021753c0c1d2ab97dbb235efe32b6396bc78d9ff",
+      "git_blob": "6cd9618365d3bf228c97c025d43921ac4af1254b"
+    },
+    "collection": {
+      "size_bytes": 1488,
+      "sha256": "fc337a42a88a0a9c1ee715b782f50ed2c6fc482c79bf6638248696b35ec0db54",
+      "git_blob": "02d8fa368458684be2538f2ec949a7d4cd506b85"
+    },
+    "full_snapshot": {
+      "size_bytes": 3062,
+      "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+      "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0"
+    },
+    "without_snapshot": {
+      "size_bytes": 3070,
+      "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+      "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb"
+    },
+    "result": {
+      "size_bytes": 16813,
+      "sha256": "4ce8bd5d38c2ad07e5e10c11541364d53524f32ef57ba9f259855b8cf51d8ec9",
+      "git_blob": "a0e58c866af7ff00eabcb3ef3bea5c2fbf1894e7"
+    }
+  },
+  "xml": {
+    "full_xml": {
+      "testcase_entries": 1011,
+      "distinct_class_name_pairs": 1002,
+      "failed_entries": 0,
+      "skipped_entries": 0,
+      "target": {
+        "classname": "huntersgates:formation_arena",
+        "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+        "time": "0.011"
+      },
+      "target_problems": []
+    },
+    "without_xml": {
+      "testcase_entries": 595,
+      "distinct_class_name_pairs": 586,
+      "failed_entries": 1,
+      "skipped_entries": 0,
+      "target": {
+        "classname": "huntersgates:formation_arena",
+        "name": "nativetournamentreturnmovesonlyaftersectiontraversal",
+        "time": "0.01"
+      },
+      "target_problems": [
+        {
+          "tag": "failure",
+          "attributes": {
+            "message": "(-4974929, -60, -4127923) The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds"
+          },
+          "text": null
+        }
+      ]
+    }
+  },
+  "unit_tests_reported_by_result": {
+    "status": "pass",
+    "tests": 951,
+    "failed": 0,
+    "skipped": 0
+  },
+  "original_predicate_snapshots": {
+    "full": {
+      "kind": "read_only_tournament_initial_standability_v1",
+      "scope": "One current fixture invocation; original lazy predicates only; no additional native query",
+      "source_commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+      "original_test_timeout_ticks": "100",
+      "original_start": [
+        "6595304.5",
+        "-58.0",
+        "-9980791.5"
+      ],
+      "original_destination": [
+        "6595294.5",
+        "-58.0",
+        "-9980791.5"
+      ],
+      "observation": {
+        "original_call_returned": true,
+        "original_call_result": true,
+        "standable_entered": true,
+        "standable_scope_ended": true,
+        "body_helper_entered": true,
+        "body_helper_scope_ended": true,
+        "original_support_setBlock": {
+          "captured_normal_return": true,
+          "value": false
+        },
+        "translated_body_captured": true,
+        "translated_body": [
+          "6595294.199999988",
+          "-58.0",
+          "-9980791.800000012",
+          "6595294.800000012",
+          "-56.200000047683716",
+          "-9980791.199999988"
+        ],
+        "feet_construction_captured_nonnull": true,
+        "original_predicates": {
+          "server_level": {
+            "captured_normal_return": true,
+            "value": true
+          },
+          "finite_destination": {
+            "captured_normal_return": true,
+            "value": true
+          },
+          "body_below_min_height": {
+            "captured_normal_return": true,
+            "value": false
+          },
+          "body_above_max_height": {
+            "captured_normal_return": true,
+            "value": false
+          },
+          "body_outside_world_border": {
+            "captured_normal_return": true,
+            "value": false
+          },
+          "body_area_available": {
+            "captured_normal_return": true,
+            "value": true
+          },
+          "body_no_collision": {
+            "captured_normal_return": true,
+            "value": true
+          },
+          "body_loaded_and_unobstructed": {
+            "captured_normal_return": true,
+            "value": true
+          },
+          "floor_chunk_present": {
+            "captured_normal_return": true,
+            "value": true
+          },
+          "body_contains_liquid": {
+            "captured_normal_return": true,
+            "value": false
+          },
+          "floor_sturdy_up": {
+            "captured_normal_return": true,
+            "value": true
+          }
+        },
+        "original_body_chunk_returns": "1",
+        "original_body_missing_chunks": "0",
+        "first_missing_body_chunk": null,
+        "original_view_block_state_decisions": "37",
+        "original_view_unavailable_neighbour_decisions": "0",
+        "counter_saturated": false,
+        "observer_error": false
+      },
+      "limits": [
+        "Captured=false means no successful capture, not proof that a getter was uninvoked",
+        "Predicates are sequential and not an atomic terrain snapshot",
+        "A support-setBlock Boolean is not a replacement for the original sturdy result",
+        "Unavailable collision-view neighbors use the original barrier fallback",
+        "A zero counter with an unobserved enclosing stage is not proof that stage ran",
+        "Feet construction is marked without adding BlockPos getters",
+        "No blocker identity, collision shape or later deferred-return outcome is measured"
+      ]
+    },
+    "without-society": {
+      "kind": "read_only_tournament_initial_standability_v1",
+      "scope": "One current fixture invocation; original lazy predicates only; no additional native query",
+      "source_commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+      "original_test_timeout_ticks": "100",
+      "original_start": [
+        "-4974919.5",
+        "-58.0",
+        "-4127911.5"
+      ],
+      "original_destination": [
+        "-4974929.5",
+        "-58.0",
+        "-4127911.5"
+      ],
+      "observation": {
+        "original_call_returned": true,
+        "original_call_result": false,
+        "standable_entered": true,
+        "standable_scope_ended": true,
+        "body_helper_entered": true,
+        "body_helper_scope_ended": true,
+        "original_support_setBlock": {
+          "captured_normal_return": true,
+          "value": true
+        },
+        "translated_body_captured": true,
+        "translated_body": [
+          "-4974929.800000012",
+          "-58.0",
+          "-4127911.800000012",
+          "-4974929.199999988",
+          "-56.200000047683716",
+          "-4127911.199999988"
+        ],
+        "feet_construction_captured_nonnull": true,
+        "original_predicates": {
+          "server_level": {
+            "captured_normal_return": true,
+            "value": true
+          },
+          "finite_destination": {
+            "captured_normal_return": true,
+            "value": true
+          },
+          "body_below_min_height": {
+            "captured_normal_return": true,
+            "value": false
+          },
+          "body_above_max_height": {
+            "captured_normal_return": true,
+            "value": false
+          },
+          "body_outside_world_border": {
+            "captured_normal_return": true,
+            "value": false
+          },
+          "body_area_available": {
+            "captured_normal_return": true,
+            "value": true
+          },
+          "body_no_collision": {
+            "captured_normal_return": true,
+            "value": false
+          },
+          "body_loaded_and_unobstructed": {
+            "captured_normal_return": true,
+            "value": false
+          },
+          "floor_chunk_present": {
+            "captured_normal_return": false,
+            "value": null
+          },
+          "body_contains_liquid": {
+            "captured_normal_return": false,
+            "value": null
+          },
+          "floor_sturdy_up": {
+            "captured_normal_return": false,
+            "value": null
+          }
+        },
+        "original_body_chunk_returns": "1",
+        "original_body_missing_chunks": "0",
+        "first_missing_body_chunk": null,
+        "original_view_block_state_decisions": "19",
+        "original_view_unavailable_neighbour_decisions": "0",
+        "counter_saturated": false,
+        "observer_error": false
+      },
+      "limits": [
+        "Captured=false means no successful capture, not proof that a getter was uninvoked",
+        "Predicates are sequential and not an atomic terrain snapshot",
+        "A support-setBlock Boolean is not a replacement for the original sturdy result",
+        "Unavailable collision-view neighbors use the original barrier fallback",
+        "A zero counter with an unobserved enclosing stage is not proof that stage ran",
+        "Feet construction is marked without adding BlockPos getters",
+        "No blocker identity, collision shape or later deferred-return outcome is measured"
+      ]
+    }
+  },
+  "derived_geometry": {
+    "full": {
+      "derived_from_original_decimal_strings_only": true,
+      "start_chunk": [
+        412206,
+        -623800
+      ],
+      "body_chunk": [
+        412205,
+        -623800
+      ],
+      "floor_cell_from_source_formula": [
+        6595294,
+        -59,
+        -9980792
+      ],
+      "template_origin_rotation_and_blocker_unmeasured": true
+    },
+    "without-society": {
+      "derived_from_original_decimal_strings_only": true,
+      "start_chunk": [
+        -310933,
+        -257995
+      ],
+      "body_chunk": [
+        -310934,
+        -257995
+      ],
+      "floor_cell_from_source_formula": [
+        -4974930,
+        -59,
+        -4127912
+      ],
+      "template_origin_rotation_and_blocker_unmeasured": true
+    }
+  },
+  "metadata_chronology": [
+    {
+      "name": "Build addon and run unit tests",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 14,
+      "started_at": "2026-12-06T06:46:38Z",
+      "completed_at": "2026-12-06T06:49:43Z"
+    },
+    {
+      "name": "Test native System integration in a disposable game world",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-06T06:49:43Z",
+      "completed_at": "2026-12-06T06:56:20Z"
+    },
+    {
+      "name": "Earn the authentic God discovery in a separate always-fresh native world",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 16,
+      "started_at": "2026-12-06T06:56:20Z",
+      "completed_at": "2026-12-06T06:57:09Z"
+    },
+    {
+      "name": "Require exactly one genuine God acquisition and original saved receipts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-06T06:57:09Z",
+      "completed_at": "2026-12-06T06:57:10Z"
+    },
+    {
+      "name": "Acquire the NPC-first Aegis through its separate always-fresh native world",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-06T06:57:10Z",
+      "completed_at": "2026-12-06T06:58:09Z"
+    },
+    {
+      "name": "Require exactly one genuine NPC acquisition and original custody receipts",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19,
+      "started_at": "2026-12-06T06:58:09Z",
+      "completed_at": "2026-12-06T06:58:09Z"
+    },
+    {
+      "name": "Verify player powers with optional Hunter Society absent",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 21,
+      "started_at": "2026-12-06T06:58:10Z",
+      "completed_at": "2026-12-06T07:01:29Z"
+    },
+    {
+      "name": "Collect scrubbed test evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 22,
+      "started_at": "2026-12-06T07:01:29Z",
+      "completed_at": "2026-12-06T07:01:34Z"
+    },
+    {
+      "name": "Retain exact bounded initial standability observations",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 23,
+      "started_at": "2026-12-06T07:01:34Z",
+      "completed_at": "2026-12-06T07:01:34Z"
+    },
+    {
+      "name": "Package verified first-party addon and checksums",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 24,
+      "started_at": "2026-12-06T07:01:34Z",
+      "completed_at": "2026-12-06T07:01:34Z"
+    },
+    {
+      "name": "Upload addon",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 25,
+      "started_at": "2026-12-06T07:01:34Z",
+      "completed_at": "2026-12-06T07:01:34Z"
+    },
+    {
+      "name": "Upload test results",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26,
+      "started_at": "2026-12-06T07:01:34Z",
+      "completed_at": "2026-12-06T07:01:35Z"
+    }
+  ],
+  "limits": [
+    "Original job log unavailable and permanently spent; this proof uses preserved archive members and complete terminal metadata.",
+    "Archive-wide CRC/safe-name verification is attributed to root custody; this checker independently verifies only the six selected original text bodies.",
+    "The native noCollision branch is isolated, but no blocker, collision-shape identity or complete native default-method traversal is retained.",
+    "Floor/liquid/sturdy are not evaluated after this normal false-body result; their missing captures are not false values.",
+    "Captured positions are exact strings. The assertion coordinate prefix is not treated as a proven template origin.",
+    "This episode does not establish the original CA2 failed constituent or a Society dependency cause.",
+    "No source change, native execution, original request, pose, bound or timer alteration is performed."
+  ]
+}

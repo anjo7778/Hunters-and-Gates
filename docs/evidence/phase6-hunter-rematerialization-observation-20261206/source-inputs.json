@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "hunter_rematerialization_observation_static_inputs",
+  "candidate": {
+    "size_bytes": 20560,
+    "sha256": "5baebbbcd846aa0c32698a2bc67164aa64450270970a16530779cdd5292d8da6",
+    "git_blob": "03ee59d339e19b9082534f41ebbad9678df16c59"
+  },
+  "baseline": {
+    "size_bytes": 15197,
+    "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+    "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+  },
+  "derivation": {
+    "size_bytes": 7421,
+    "sha256": "6c489a193ed171b1dbf3291df7f0ca050b2875e8ae61fe0d953baa181acc7978",
+    "git_blob": "fa97737000ed3030bd5efdaab42a06b26f26b84f"
+  },
+  "analysis": {
+    "size_bytes": 6422,
+    "sha256": "873c3f141cb7175a6eb006fbf9c8955c9add724b75e9ca41f78df2c7ae1df65c",
+    "git_blob": "51f2012a46c2333f1e66ce64de6f55f6fa637059"
+  },
+  "literals": {
+    "size_bytes": 51762,
+    "sha256": "7abab978684f271ec2f1a30b91f824a5fbb7e5fb9a6b9d70789f8f2e11b55c8f",
+    "git_blob": "38fe079ce0b07858745cf9d995faed0ab5050194"
+  },
+  "source_reads": {
+    "size_bytes": 9282,
+    "sha256": "7b49b5874fffdfb49e63469ccb462f5376afc27a73d6bc24b2ccfe8ca0ca5655",
+    "git_blob": "370a6ba196224d6abfc178974e3a3f52c7276e6f"
+  },
+  "original_xml": {
+    "size_bytes": 133341,
+    "sha256": "8cebe3f128bd11d2ed55da340f85e5c99187b0731c63f8879fe97565c7def4b9",
+    "git_blob": "72d37bbe5607f67c594b21ecb99f7ffb057319b7"
+  },
+  "modern_workflow": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "build": {
+    "size_bytes": 72488,
+    "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+    "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+  },
+  "original_xml_local": "../boat1-original-files/full-native.xml",
+  "source_head": "df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+  "canonical_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "sidecar_profile_path": "<addon/build/gametest-world or gametest-without-society>/../modern-native-evidence/<full or without-society>-hunter-rematerialization-observation.json",
+  "scope": "Static source/identity and pure ASCII output projection only. No Java/native invocation, original endpoint, behavior repair, or acceptance result."
+}

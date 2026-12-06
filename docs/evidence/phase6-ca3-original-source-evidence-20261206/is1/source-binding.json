@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "IS1_terminal_actual_commit_tree_and_original_registration_binding",
+  "commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+  "tree": "4dce9249178b32010c0ea2117b10b4e50dde9817",
+  "ordered_parents": [
+    "e210d901071405b682af9888d9efe6c5acc4f430"
+  ],
+  "run_id": 47619282411,
+  "job_id": 145986451486,
+  "event": "push",
+  "attempt": 1,
+  "terminal": {
+    "size_bytes": 44882,
+    "sha256": "f49d12ca73c41baa71a0066dd171ebfe5a5490447f8eb607ff96d69e63737470",
+    "git_blob": "9f650c821cf03d71f7d3aac452457c43e15cbb9b"
+  },
+  "registration": {
+    "size_bytes": 2261,
+    "sha256": "2fc9bcd16c8d8f91bec9143d69a5ec9441aa24ec29f92c379535753a6d0a378c",
+    "git_blob": "c1a33af4e43834a639705988340f77ec624fbac8"
+  },
+  "complete_actual_composition_peer": {
+    "size_bytes": 4232,
+    "sha256": "c7d578ab89a40cc8279e2e22edbe706e22f56deb84512c082ea25c587cd590a1",
+    "git_blob": "82006d21edb1b141038f4cbea14123b0c5da1990"
+  },
+  "initial_API_binding": {
+    "size_bytes": 2458,
+    "sha256": "4bf2f36682978812ae69eaf2f9b61b721122c44d26512fd875c35476bafc4d7a",
+    "git_blob": "0720cbfcfd9fc01869355de89807cc2dbf98c8fc"
+  },
+  "urls": [
+    "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3371ba1754a2d1dfe01f49381279204d39e3bffa",
+    "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-tournament-initial-standability-20261206"
+  ],
+  "responses": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\"sha\":\"3371ba1754a2d1dfe01f49381279204d39e3bffa\",\"node_id\":\"C_kwDOWB8r6NoAKDMzNzFiYTE3NTRhMmQxZGZlMDFmNDkzODEyNzkyMDRkMzllM2JmZmE\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3371ba1754a2d1dfe01f49381279204d39e3bffa\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/3371ba1754a2d1dfe01f49381279204d39e3bffa\",\"author\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-06T06:37:38Z\"},\"committer\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-06T06:37:38Z\"},\"tree\":{\"sha\":\"4dce9249178b32010c0ea2117b10b4e50dde9817\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/4dce9249178b32010c0ea2117b10b4e50dde9817\"},\"message\":\"Observe the original tournament standability decision in the full Core workload\",\"parents\":[{\"sha\":\"e210d901071405b682af9888d9efe6c5acc4f430\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/e210d901071405b682af9888d9efe6c5acc4f430\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/e210d901071405b682af9888d9efe6c5acc4f430\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+          "title": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+          "modified_date": null,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3371ba1754a2d1dfe01f49381279204d39e3bffa",
+          "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3371ba1754a2d1dfe01f49381279204d39e3bffa",
+          "display_title": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+          "structuredContent": {
+            "title": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+            "content": "{\"sha\":\"3371ba1754a2d1dfe01f49381279204d39e3bffa\",\"node_id\":\"C_kwDOWB8r6NoAKDMzNzFiYTE3NTRhMmQxZGZlMDFmNDkzODEyNzkyMDRkMzllM2JmZmE\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3371ba1754a2d1dfe01f49381279204d39e3bffa\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/3371ba1754a2d1dfe01f49381279204d39e3bffa\",\"author\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-06T06:37:38Z\"},\"committer\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-06T06:37:38Z\"},\"tree\":{\"sha\":\"4dce9249178b32010c0ea2117b10b4e50dde9817\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/4dce9249178b32010c0ea2117b10b4e50dde9817\"},\"message\":\"Observe the original tournament standability decision in the full Core workload\",\"parents\":[{\"sha\":\"e210d901071405b682af9888d9efe6c5acc4f430\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/e210d901071405b682af9888d9efe6c5acc4f430\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/e210d901071405b682af9888d9efe6c5acc4f430\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+            "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3371ba1754a2d1dfe01f49381279204d39e3bffa"
+          }
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\"ref\":\"refs/heads/diagnostic/phase6-tournament-initial-standability-20261206\",\"node_id\":\"REF_kwDOWB8r6NoARXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtdG91cm5hbWVudC1pbml0aWFsLXN0YW5kYWJpbGl0eS0yMDI2MTIwNg\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-tournament-initial-standability-20261206\",\"object\":{\"sha\":\"3371ba1754a2d1dfe01f49381279204d39e3bffa\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3371ba1754a2d1dfe01f49381279204d39e3bffa\"}}",
+          "title": "phase6-tournament-initial-standability-20261206",
+          "modified_date": null,
+          "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-tournament-initial-standability-20261206",
+          "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-tournament-initial-standability-20261206",
+          "display_title": "phase6-tournament-initial-standability-20261206",
+          "structuredContent": {
+            "title": "phase6-tournament-initial-standability-20261206",
+            "content": "{\"ref\":\"refs/heads/diagnostic/phase6-tournament-initial-standability-20261206\",\"node_id\":\"REF_kwDOWB8r6NoARXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtdG91cm5hbWVudC1pbml0aWFsLXN0YW5kYWJpbGl0eS0yMDI2MTIwNg\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-tournament-initial-standability-20261206\",\"object\":{\"sha\":\"3371ba1754a2d1dfe01f49381279204d39e3bffa\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3371ba1754a2d1dfe01f49381279204d39e3bffa\"}}",
+            "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-tournament-initial-standability-20261206"
+          }
+        },
+        "isError": false
+      }
+    }
+  ],
+  "exact_branch_commit_tree_parent": true,
+  "original_workflow_checkout_ref": "github.sha",
+  "original_job_log_budget_owner": "/root",
+  "qualifying": false
+}

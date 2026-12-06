@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "CA3_held_closed_support_carry_derivation",
+  "status": "SOURCE_PROPOSAL_NOT_COMPOSED_NOT_EXECUTED",
+  "file": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "baseline": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "candidate": {
+    "size_bytes": 177429,
+    "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+    "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+  },
+  "index_units": "JavaScript UTF-16 code units",
+  "sequential_utf16_indices": true,
+  "forward_order": "listed",
+  "reverse_order": "reverse listed",
+  "edits": [
+    {
+      "label": "pin prepared support to the paid client context",
+      "at": 10008,
+      "before": "    private static final class RailPreparedWindow {\n        final int sequence;\n        final Door door;\n        final net.minecraft.client.player.LocalPlayer player;\n        final Vec3 goal;\n        final RailSupport support;\n        boolean held,heldRecorded,closed;\n        RailPreparedWindow(int sequence,Door door,net.minecraft.client.player.LocalPlayer player,Vec3 goal,RailSupport support){\n            this.sequence=sequence;this.door=door;this.player=player;this.goal=goal;this.support=support;\n        }\n    }\n",
+      "after": "    private static final class RailPreparedWindow {\n        final int sequence,leg;\n        final UUID ticket;\n        final String journey;\n        final Door door;\n        final net.minecraft.client.player.LocalPlayer player;\n        final net.minecraft.client.multiplayer.ClientLevel level;\n        final Vec3 goal;\n        final RailSupport support;\n        boolean held,heldRecorded,closed;\n        RailPreparedWindow(int sequence,Ride ride,Leg leg,Door door,net.minecraft.client.player.LocalPlayer player,\n                net.minecraft.client.multiplayer.ClientLevel level,Vec3 goal,RailSupport support){\n            this.sequence=sequence;this.ticket=ride.ticket;this.journey=ride.name;this.leg=ride.legs.indexOf(leg)+1;\n            this.door=door;this.player=player;this.level=level;this.goal=goal;this.support=support;\n        }\n    }\n"
+    },
+    {
+      "label": "invalidate carried preparation on the original client or paid-context boundary",
+      "at": 44614,
+      "before": "        if(rail&&leg.railClosedApproach!=null\n                &&(!railClosedContextMatches(ride,leg,leg.railClosedApproach)||mc.screen!=null))resetClosedRailApproach(leg);\n",
+      "after": "        if(rail&&leg.railPreparedWindow!=null\n                &&(!railPreparedContextMatches(ride,leg,leg.railPreparedWindow)||mc.screen!=null)){\n            leg.railPreparedWindow=null;resetClosedRailApproach(leg);\n        }\n        if(rail&&leg.railClosedApproach!=null\n                &&(!railClosedContextMatches(ride,leg,leg.railClosedApproach)||mc.screen!=null))resetClosedRailApproach(leg);\n"
+    },
+    {
+      "label": "preserve prepared context after the active visit owner retires",
+      "at": 92672,
+      "before": "    private boolean railClosedContextMatches(Ride ride,Leg leg,RailClosedApproach owner){\n",
+      "after": "    private boolean railPreparedContextMatches(Ride ride,Leg leg,RailPreparedWindow prepared){\n        return prepared!=null&&prepared.player==mc.player&&prepared.level==mc.level\n                &&prepared.ticket!=null&&prepared.ticket.equals(ride.ticket)\n                &&prepared.journey.equals(ride.name)&&prepared.leg==ride.legs.indexOf(leg)+1;\n    }\n    private boolean railClosedContextMatches(Ride ride,Leg leg,RailClosedApproach owner){\n"
+    },
+    {
+      "label": "detach only validated held and closed support on live-visit loss",
+      "at": 96964,
+      "before": "    private void reconcileClosedRailVisit(Ride ride,Leg leg,List<Door> doors,RailClosedVisitScan scan){\n        var owner=leg.railClosedApproach;if(owner==null)return;\n        if(!railClosedContextMatches(ride,leg,owner)||!railClosedScanMatches(ride,leg,scan)||scan.owner!=owner\n                ||scan.current==null&&doors.stream().noneMatch(door->sameRailDoor(owner.door,door))){\n            resetClosedRailApproach(leg);return;\n        }\n        if(owner.prepared!=null&&leg.railPreparedWindow!=owner.prepared)owner.prepared=null;\n    }\n",
+      "after": "    private void reconcileClosedRailVisit(Ride ride,Leg leg,List<Door> doors,RailClosedVisitScan scan){\n        var owner=leg.railClosedApproach;if(owner==null)return;\n        if(!railClosedContextMatches(ride,leg,owner)||!railClosedScanMatches(ride,leg,scan)||scan.owner!=owner){\n            resetClosedRailApproach(leg);return;\n        }\n        if(scan.current==null&&doors.stream().noneMatch(door->sameRailDoor(owner.door,door))){\n            var prepared=owner.prepared;\n            // The existing hold validator already checked this callback's body\n            // and support. Retire the visit/path, not a completed closed hold.\n            if(prepared!=null&&prepared==leg.railPreparedWindow&&prepared.held&&prepared.closed\n                    &&railPreparedContextMatches(ride,leg,prepared))owner.prepared=null;\n            resetClosedRailApproach(leg);return;\n        }\n        if(owner.prepared!=null&&leg.railPreparedWindow!=owner.prepared)owner.prepared=null;\n    }\n"
+    },
+    {
+      "label": "capture the current context at the existing preparation creation",
+      "at": 106167,
+      "before": "new RailPreparedWindow(++leg.railPreparationSequence,door,mc.player,goal,support)",
+      "after": "new RailPreparedWindow(++leg.railPreparationSequence,ride,leg,door,mc.player,mc.level,goal,support)"
+    }
+  ]
+}

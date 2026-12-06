@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "canonical_Core_fixture_interior_direction_source_only",
+  "sequential_utf16_indices": true,
+  "source_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+  "base": {
+    "size_bytes": 19255,
+    "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+    "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+  },
+  "after": {
+    "size_bytes": 19306,
+    "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+    "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+  },
+  "geometry_review": {
+    "size_bytes": 6962,
+    "sha256": "af5f0018d18c43418fac3c5bd99b4c3dbd5d3fea32fe4bbf3b20c00784bb3347",
+    "git_blob": "d78e2833edff812d2d21571c893b6047a0f38b4b"
+  },
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "base": {
+        "size_bytes": 19255,
+        "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+        "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+      },
+      "after": {
+        "size_bytes": 19306,
+        "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+        "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+      },
+      "edits": [
+        {
+          "label": "Choose the same ten-block cross-chunk direction toward the existing arena anchor",
+          "old": "start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10",
+          "new": "start.x < f.arenaAnchor.getX() ? 10 : -10",
+          "index": 5527
+        },
+        {
+          "label": "Retain one immutable fixture-coordinate anchor",
+          "old": "        final ChunkPos chunk;\n",
+          "new": "        final ChunkPos chunk;\n        final BlockPos arenaAnchor;\n",
+          "index": 16213
+        },
+        {
+          "label": "Capture the already-computed absolute position without another helper call",
+          "old": "            var point = h.absolutePos(new BlockPos(16, 2, 16)); chunk = new ChunkPos(point);\n",
+          "new": "            var point = h.absolutePos(new BlockPos(16, 2, 16)); arenaAnchor = point; chunk = new ChunkPos(point);\n",
+          "index": 16531
+        }
+      ]
+    }
+  ],
+  "scope": "Only the test fixture retains its existing anchor and chooses the same +/-10 displacement toward the authored interior. No production instrumentation or native safety guard changes.",
+  "ready": false,
+  "selected_for_runtime": false
+}

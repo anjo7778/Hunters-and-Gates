@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "kind": "CA2_journey_log_bound_terminal_facts",
+  "original": {
+    "size_bytes": 4057832,
+    "sha256": "ad3c219abdde2a227062451ee4140180e5de074c958a8fb01f197ebd8ae8d19f",
+    "git_blob": "a8bb23695b3ed5bc366a2c606b631b62a632f409"
+  },
+  "terminal": {
+    "size_bytes": 22858,
+    "sha256": "443a604d087db0e869c3cf901e4c87ddaf87c4e3f52584d537a217df70777929",
+    "git_blob": "597fe0394fb415061a9cde18382cd4e8d8ef8a47"
+  },
+  "literals": {
+    "size_bytes": 89412,
+    "sha256": "4ea382b2c1459cd811db48f98e64dcf06c5bfdbfcbf8cb5c4f6eec9554800f4a",
+    "git_blob": "6b31422fecc4aa14aa0dc4f001f83837f2113381"
+  },
+  "source_pins": {
+    "transit": {
+      "size_bytes": 176065,
+      "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+      "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+    },
+    "watchdog": {
+      "size_bytes": 30264,
+      "sha256": "eb201cc5b511d25eaec9ad47bcb27aa4804d6b890e764c4a1c976545cf078103",
+      "git_blob": "7c7c20b5fed1e9090b28d07274c3136cbc04e648"
+    },
+    "timetable": {
+      "size_bytes": 14302,
+      "sha256": "db538f60db70a69faf7fac27f9ffc5c4e9ac05d3d05b8d3995d8e5d27e216a04",
+      "git_blob": "146847ae46ff09d739fa357ed28f76659174cc56"
+    },
+    "bound": {
+      "size_bytes": 4103,
+      "sha256": "20944273bd38c707dc659e8dd1abd288b5ab0f6ec61817087224b850bee9de73",
+      "git_blob": "cd5f1e4a1c1cc9766ab30df8a62739d0c923ae31"
+    }
+  },
+  "terminal_reason": "native-schedule",
+  "terminal_step": "walk through the actual native open doors for international_train leg 1",
+  "counts": {
+    "boarding": 1091,
+    "timetable": 1091,
+    "posture": 223,
+    "selected": {
+      "none": 1083,
+      "-4982992940804945966": 4,
+      "87296267509468984": 4
+    },
+    "logged_supported_first_per_phase": 5,
+    "logged_fresh_window_transitions": 8,
+    "verification_lines": 649
+  },
+  "native_bound": {
+    "entry_native_millis": "1796536177336",
+    "deadline_native_millis": "1796538384436",
+    "budget_millis": "2207100",
+    "budget_ticks": "44142",
+    "residual_millis": "603634",
+    "rotation_millis": "1603464",
+    "schedule_count": 2,
+    "component_section_count": 30,
+    "last_logged_native_millis": "1796538384436",
+    "last_logged_server_tick": "62499",
+    "strict_watchdog_predicate": "nativeClock.current() > nativeClock.limit()",
+    "note": "The final logged timetable equals the deadline. The log does not contain the later exact consumed Reading that made the strict watchdog predicate true."
+  },
+  "eligible_open_samples": [
+    {
+      "line": 4169,
+      "sample": "22",
+      "client_tick": "19207",
+      "selected": "-4982992940804945966",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 4173,
+      "sample": "23",
+      "client_tick": "19248",
+      "selected": "-4982992940804945966",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 5068,
+      "sample": "355",
+      "client_tick": "32704",
+      "selected": "87296267509468984",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 5070,
+      "sample": "356",
+      "client_tick": "32745",
+      "selected": "87296267509468984",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 5644,
+      "sample": "614",
+      "client_tick": "43211",
+      "selected": "-4982992940804945966",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 5647,
+      "sample": "615",
+      "client_tick": "43252",
+      "selected": "-4982992940804945966",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 6382,
+      "sample": "947",
+      "client_tick": "56702",
+      "selected": "87296267509468984",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 6384,
+      "sample": "948",
+      "client_tick": "56742",
+      "selected": "87296267509468984",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    }
+  ],
+  "approached_phases": [
+    {
+      "line": 3940,
+      "phase": "selected_door_observed",
+      "client_tick": "19185",
+      "vehicle": "-4982992940804945966"
+    },
+    {
+      "line": 4015,
+      "phase": "firm_support_before_path_release",
+      "client_tick": "19185",
+      "vehicle": "-4982992940804945966"
+    },
+    {
+      "line": 4090,
+      "phase": "ordinary_path_input_requested",
+      "client_tick": "19187",
+      "vehicle": "-4982992940804945966"
+    },
+    {
+      "line": 4918,
+      "phase": "airborne_path_input_requested",
+      "client_tick": "32674",
+      "vehicle": "87296267509468984"
+    },
+    {
+      "line": 4973,
+      "phase": "crouched_support_recovery_requested",
+      "client_tick": "32702",
+      "vehicle": "87296267509468984"
+    }
+  ],
+  "limits": [
+    "No acceptance or source repair is inferred from eligible-open selection alone.",
+    "First-per-phase support and first-eight log transitions are not final state; the report's rolling last-eight fresh-window history is required.",
+    "Native schedule budget is distinct from wall-step stall and 75-minute total. Original limits are unchanged.",
+    "Latest selected-none samples do not mean all earlier samples had no eligible door.",
+    "Direct native attachment/admission was not established by these ordinary log samples."
+  ],
+  "requested_original_members": [
+    "result.json",
+    "diagnostic-watchdog-modern-smoke.txt",
+    "source.json"
+  ],
+  "ready_for_correction": false
+}

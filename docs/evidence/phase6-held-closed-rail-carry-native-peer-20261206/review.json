@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "CLEAR_CA3_HELD_CLOSED_CARRY_NATIVE_BOUNDARY_SOURCE_ONLY",
+  "reviewer": "merge_native_systems",
+  "baseline": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "candidate": {
+    "size_bytes": 177429,
+    "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+    "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+  },
+  "derivation": {
+    "size_bytes": 5774,
+    "sha256": "9d2f4da7835db260d364c027e6cb6ee45ae3f9a51f22c4734cf5a79bedd03356",
+    "git_blob": "1264772d9fe7dcb22f3dfc1725bf8112383d0615"
+  },
+  "patch": {
+    "size_bytes": 5424,
+    "sha256": "a51179f4aa7cc26f2fa4b8dcc9d06065e941ebd8055e4f92c76b0c299f728116",
+    "git_blob": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec"
+  },
+  "proof": {
+    "size_bytes": 24876,
+    "sha256": "6f6296af3d0ac0eef6b333a55ff006f35232838b9cd408503e74a72f061de27b",
+    "git_blob": "fae5c93793c6eb94bfdc270b2c280021cb3d3bfd"
+  },
+  "checker": {
+    "size_bytes": 10669,
+    "sha256": "3d53f28dad9066c10b9cb245b1b242e0eda46d2c69268dd6357bd34696db4148",
+    "git_blob": "eb413c36bd22b41a741bff9f0413e35c5938a24b"
+  },
+  "inputs": {
+    "size_bytes": 1739,
+    "sha256": "58e32abeb3025802f26b82a4a47483772bf2d113d3f0abc1647226c04dfa9ff4",
+    "git_blob": "47c3665945dd057a7edcf63564732e6960e28f03"
+  },
+  "checks": 383,
+  "protected_complete_definitions": 19,
+  "findings": [
+    "The entire five-span/five-hunk forward and reverse reconstructions are exact. Every byte outside those declared changes is preserved.",
+    "The original native fleet/itinerary/open-permission scan, callback geometry, eligibility filters, same-door fresh-open release and final ordinary input suffix are unchanged. Erasing only the new context-invalidating block restores the entire original17,882-byte walk method.",
+    "The guide differs only in passing context to the existing preparation constructor. Restoring those arguments recovers its complete9,219-byte original method, including both preparation-only true-return suppressions, loaded support/planner rules and original input thresholds.",
+    "Nineteen complete native/safety/input/wait/cleanup definitions are byte-identical, including original hold validation, positive same-vehicle closure, sameRailDoor, nativeWait, rider input, path reset and support checks.",
+    "The original lazy context/scan/owner rejection still executes before the unchanged live-visit-loss predicate. Detachment requires owner.prepared to be the exact current leg window, held and closed, with matching player, level, ticket, journey and leg.",
+    "Detachment changes only owner.prepared to null before the unchanged reset. The active owner/path are retired and forward/jump are stopped; the retained support window does not grant native entry, choose another vehicle, or replace the fresh-open predicate.",
+    "The preparation is invalidated on the existing path reaching preparation handling when client/paid context or screen state changes. Existing support validation still precedes both the fleet scan and this callback's carry decision."
+  ],
+  "qualifications": [
+    "The additional context field reads and invalid-context reset are intentional. This is not a claim that every dynamic input-setter count remains identical after a new rejection branch.",
+    "No new native getter, authority query, forced mount, pose relocation, timing/deadline or spatial-bound change appears in the five edits.",
+    "CI owns the complementary full ownership/lifecycle review. This gate does not infer a guaranteed future same-body opening, successful next episode or canonical acceptance."
+  ],
+  "actions": {
+    "Java_or_native_execution": false,
+    "original_requests": 0,
+    "branch_or_ref_actions": 0
+  },
+  "source_revision_requested": false,
+  "blockers": []
+}

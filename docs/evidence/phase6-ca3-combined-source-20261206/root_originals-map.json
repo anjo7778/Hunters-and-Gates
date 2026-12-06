@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "kind": "complete_original_text_and_root_source_review_retention_map",
+  "base_source": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/full-gametest-results.xml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 120433,
+      "sha256": "79049a55a0602d3594a49d604b49611b93688d786385038950f0726793fb8449",
+      "git_blob": "b2d71f0892a30cacd21515e89fdc7c3b0e14545c"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/without-society-gametest-results.xml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 72014,
+      "sha256": "1db01c64283eaf42d101d35d021753c0c1d2ab97dbb235efe32b6396bc78d9ff",
+      "git_blob": "6cd9618365d3bf228c97c025d43921ac4af1254b"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 16813,
+      "sha256": "4ce8bd5d38c2ad07e5e10c11541364d53524f32ef57ba9f259855b8cf51d8ec9",
+      "git_blob": "a0e58c866af7ff00eabcb3ef3bea5c2fbf1894e7"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/sidecar-collection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1488,
+      "sha256": "fc337a42a88a0a9c1ee715b782f50ed2c6fc482c79bf6638248696b35ec0db54",
+      "git_blob": "02d8fa368458684be2538f2ec949a7d4cd506b85"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/archive-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 144484,
+      "sha256": "809834bd523d025b1ae4cf362f07c228896c3b0dd14e7f1922cc0ed7bb29951a",
+      "git_blob": "608aa44ad72ccb5ba32b48ce02ca0967c42e215f"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/original-members.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3096,
+      "sha256": "20132d064646fccf2b90d1f7450eced43fcba3d00fefec042526aefd6f24bf3b",
+      "git_blob": "d4aa580c14b2f9d96af79d849cfe821c7fb7c350"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/archive-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1425,
+      "sha256": "4878c27bb59c2c7de774a258144624bb9f0672656daff4820d9be3828888ee39",
+      "git_blob": "fed9e333ac6652e3d8382f1e36d425e9ef438028"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 44882,
+      "sha256": "f49d12ca73c41baa71a0066dd171ebfe5a5490447f8eb607ff96d69e63737470",
+      "git_blob": "9f650c821cf03d71f7d3aac452457c43e15cbb9b"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7430,
+      "sha256": "041e813854b7153fad58917a306fdcdbcbffc04c50a53dd4ce2221e9a07e4d5c",
+      "git_blob": "8a9f0511c64f247726e5d0c44db27219834ffd1e"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/is1/original-job-log-unavailable.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 847,
+      "sha256": "40275dcd2ed57b9a020c573d664da4ae096513710f7fbc4bf730be9a18a84d8e",
+      "git_blob": "fb5beffaa7ef195f4aff13200bf2c31f98cced6c"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/ca2-journey/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 483703,
+      "sha256": "57a45f81905866dd99385997c6fd432cb9470dd62d8f82946c58fc60017d9311",
+      "git_blob": "52d1143b4969f58074c160207a68c93e8a194647"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/ca2-journey/diagnostic-watchdog-modern-smoke.txt",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 16962,
+      "sha256": "b780bfc3e5cc4d56cdee44ad7fc999fa68b92d7a3807b2b195e6484e1bed3567",
+      "git_blob": "14a73a85603bc02cfbcc9c569e503d3bf9f437bd"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/ca2-journey/diagnostic-latest.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 261604,
+      "sha256": "a678a77012d8bfc15e1069157fdbbf94ab18674d6b1ef52864bbc80fdaf0bac7",
+      "git_blob": "4677cbadfda11a099bc52be7ce22122b39c0b498"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/ca2-journey/archive-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 14197,
+      "sha256": "9f1943a5465f196ba5d3101804be6d6e460cfa71917ac998ad9bdd3058cf5631",
+      "git_blob": "28d03b65d6813ba70405770e5129092206ecac18"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/ca2-journey/original-members.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1886,
+      "sha256": "9bc10e34a4358e9be5c7534ea59b7c5a3ab7cf471160d59e47c44c55a187be9a",
+      "git_blob": "d2c0e26c68c8cd92304511e71eb914a9944ef56e"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/ca2-journey/archive-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1399,
+      "sha256": "21ccb0b21590121d1fa545026c922e372018ad4a1b4640ee3e9d91e9d5c64aae",
+      "git_blob": "282fc028bd5a900d1f5459e9ee9168b2c37dab5b"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1069,
+      "sha256": "8acaaadafa8d3c7df1f67151dfa50b26f16a88272d47245d2ea00610162dea8c",
+      "git_blob": "dcac4a515d32243fc45a305409c6c700278ac0c2"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 133341,
+      "sha256": "8cebe3f128bd11d2ed55da340f85e5c99187b0731c63f8879fe97565c7def4b9",
+      "git_blob": "72d37bbe5607f67c594b21ecb99f7ffb057319b7"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 301,
+      "sha256": "bdbf996a30aebfe6d5a22e26c32b1df4574c23303f3ce2dda7101301a8edf6b5",
+      "git_blob": "adec0196b8dac1eb7f7bdaa6fe2751432a82ce31"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/full-weapon-funds-observations.log",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 65220,
+      "sha256": "b6d1ac02c14edb04eef7c8d837ea2ff561aedabc4fb429e22f7603ce3444c41b",
+      "git_blob": "0cebf64e41248c20ceedb6caa1a922ff2969d19e"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 167,
+      "sha256": "f05a59b5b6c899582fc2cb8c8db345b63018d53b4f42d9b598e9960e3e1f9fa2",
+      "git_blob": "d5ee9cd8adade1b56b05427a007329e059a331ea"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1305,
+      "sha256": "7ab0093bcc7dd0724d54f3919657a1d8724b4850bb4ef107c499d40645beeccc",
+      "git_blob": "52cce8faf27ff6ef4b6605fb6c27459c927775f9"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/archive-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3093,
+      "sha256": "6561cc782badd89ab82b5558daaf845aa163a2fb75d2bb7a79b786573dbc74eb",
+      "git_blob": "c024f5e7a8279d8614df0cd2786f57662bf151f9"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/original-members.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2770,
+      "sha256": "761f472f28629fe6a3d6114d17e5e089e31f4ccb7e6613e52f7763b748007750",
+      "git_blob": "20cf0d88d341da24fd384f866c8d26d2a173fb37"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/archive-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1274,
+      "sha256": "aaf8d9069485a839dea52c93d3c5d2d6e33e19eb47aad4afe53d08305f9c91eb",
+      "git_blob": "148f9f326dc5a997d1d0968b314c2d673143df9f"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/terminal-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 38147,
+      "sha256": "1f63b816f15b81ae1a7ef197ec37e15fa779ca34a11325d8e437be6d582cc49c",
+      "git_blob": "bc757d6df648c4f38055ed02e3b1bb4a26d72adf"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6242,
+      "sha256": "14452d5f7397af8eb24d2cf20cc66b57cab7dbd10e45b88926c256996057a667",
+      "git_blob": "535224e79b5ac0db4999d320703674b431bcc605"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/boat1/original-job-log-unavailable.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 847,
+      "sha256": "93c487aee53c0d61863a1000b3d295df16af46f6ab20ddd75db8ca81bf4ba7bd",
+      "git_blob": "e90738554ec8571e244086d9970556ffa3f0f67e"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/root-reviews/core-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3117,
+      "sha256": "2783345970ae7e42c28f338a44820884035d69351091117d6e45166b012cc407",
+      "git_blob": "7432be33be626342da678c0b9306c59f323cbc8d"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/root-reviews/journey-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3578,
+      "sha256": "58508a649d0e13f776226207ad801f3025d1bcbdd257e4b59826b8749e8da2d2",
+      "git_blob": "07eca0515ad2b9345da14691d1fb7cd725e0ab5e"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/root-reviews/core-template-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1128,
+      "sha256": "9e40ec3f52cab8c6bf85bbaa471e7f045cb8208a74902e521114ba7c0cb82c17",
+      "git_blob": "945cc28ece30e068658e8bb51f471c35c5a74796"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/root-reviews/journey-complete-log-reconstruction.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 871,
+      "sha256": "c01cbb1c88d33e8e980f65779c0e4ad9e80233bf5546b8ce6deaadce21e264d9",
+      "git_blob": "5624f6784686cb290fd73a12fcb7a3b5344c99ef"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-original-source-evidence-20261206/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1177,
+      "sha256": "f024fc9395385f67e68c09c2a7d0972cb3a812e68256fc560212f92c763b3e63",
+      "git_blob": "476ca88da2b4f68e1d80999566a1ec70c5f44354"
+    }
+  ],
+  "complete_whole_text_readback": true,
+  "new_original_endpoints": 0,
+  "source_code_changes": 0,
+  "qualifying": false,
+  "selected_by_ref": false
+}

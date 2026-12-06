@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "hunter_rematerialization_failure_observation_rationale",
+  "status": "SOURCE_PROPOSAL_ONLY_PENDING_ROOT_COMPOSITION_AND_MANDATORY21",
+  "actual_analysis": {
+    "size_bytes": 6422,
+    "sha256": "873c3f141cb7175a6eb006fbf9c8955c9add724b75e9ca41f78df2c7ae1df65c",
+    "git_blob": "51f2012a46c2333f1e66ce64de6f55f6fa637059"
+  },
+  "actual_literals": {
+    "size_bytes": 51762,
+    "sha256": "7abab978684f271ec2f1a30b91f824a5fbb7e5fb9a6b9d70789f8f2e11b55c8f",
+    "git_blob": "38fe079ce0b07858745cf9d995faed0ab5050194"
+  },
+  "source_read_binding": {
+    "size_bytes": 9282,
+    "sha256": "7b49b5874fffdfb49e63469ccb462f5376afc27a73d6bc24b2ccfe8ca0ca5655",
+    "git_blob": "370a6ba196224d6abfc178974e3a3f52c7276e6f"
+  },
+  "baseline": {
+    "size_bytes": 15197,
+    "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+    "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+  },
+  "candidate": {
+    "size_bytes": 20560,
+    "sha256": "5baebbbcd846aa0c32698a2bc67164aa64450270970a16530779cdd5292d8da6",
+    "git_blob": "03ee59d339e19b9082534f41ebbad9678df16c59"
+  },
+  "derivation": {
+    "size_bytes": 7421,
+    "sha256": "6c489a193ed171b1dbf3291df7f0ca050b2875e8ae61fe0d953baa181acc7978",
+    "git_blob": "fa97737000ed3030bd5efdaab42a06b26f26b84f"
+  },
+  "patch": {
+    "size_bytes": 7919,
+    "sha256": "af819c431e69013187daba0755018673d55f588cbf5f42ec923d6679fb85e979",
+    "git_blob": "72a9eb1a39fa194852b3231e38d5889c3599b8ae"
+  },
+  "problem": "BOAT1's only failing XML entry names a five-term Hunter rematerialization assertion. It does not retain the failing term or actual wallet value. The BOAT testcase passed, and its failure-only sidecar absence is consistent with that pass.",
+  "decision": "Add a fixture-only failure witness to the exact original guard. No underlying identity/wallet repair is supported by current evidence.",
+  "changes": [
+    "Two indexed source spans: replace the sole guard expression with transparent scalar taps and an equivalent assertion result/message; add one private primitive-only helper.",
+    "Each original argument remains evaluated once in the same && order. Later terms remain unevaluated after an earlier false result. The wallet is copied only at its one original field read.",
+    "The original error text, assertion, native actor calls, 500/480 tick bounds, mutation/cleanup and every other fixture byte are retained by complete inverses.",
+    "Only a normally false guard attempts the existing collected-directory sidecar and a bounded log marker. Observer failures are contained and do not replace the assertion result or message."
+  ],
+  "deliberate_limits": [
+    "The helper performs additional fixture-only scalar bookkeeping and failure output. No claim of zero CPU/I/O overhead is made.",
+    "This packet identifies which original predicate failed; it does not independently establish native spawn/save/discard internals or causal repair.",
+    "No installed Society field descriptor is inferred. Both int and long overloads preserve their primitive input; compilation/runtime remains the canonical-suite gate.",
+    "Partial capture errors may interrupt mask writes, so partial packets do not justify a false-term inference from the true mask alone.",
+    "The source proposal does not pre-load chunks, retry materialization, mutate identity/wallet, relax guards, change native cadence/clock/bounds or add a separate workflow."
+  ],
+  "proof": {
+    "size_bytes": 9883,
+    "sha256": "c9232153b7f2b16b19c912fc88117fbca684aee695c2a840f83bb79ebb630991",
+    "git_blob": "69ab3fbcbd503ab374952298d2c151ecc81317e7"
+  },
+  "checker": {
+    "size_bytes": 13615,
+    "sha256": "716394112ae1bbf72fc30d04701dd6226c3fa970d7f6466cbdf357ae10c27b87",
+    "git_blob": "01bcb2edca86cb98525c45f04b9b24975f27a860"
+  },
+  "inputs": {
+    "size_bytes": 2313,
+    "sha256": "a6ec86d16bd5854e0ffc3f595e45421fb23f62cc35feba0478c073f9800b110f",
+    "git_blob": "03380926ddbae8683641d032baf4a30b7d933c43"
+  },
+  "projection": {
+    "size_bytes": 6448,
+    "sha256": "d71c8ab7324b8c7b93093a1962aa92f41fbc17659d641a8c585b4d74eab6d8d6",
+    "git_blob": "f531c1c236f56b85c3b91efb5649b45658905b54"
+  },
+  "output": "The largest complete source-derived fixed-field projection is274 UTF-8 bytes with62-unit pretty lines; compact log line including marker/newline is299 bytes. Runtime limits remain2048/512, with explicit refusal.",
+  "source_only": true,
+  "ready": false,
+  "selected_for_execution": false,
+  "original_endpoints_used": 0,
+  "native_invocations": 0
+}

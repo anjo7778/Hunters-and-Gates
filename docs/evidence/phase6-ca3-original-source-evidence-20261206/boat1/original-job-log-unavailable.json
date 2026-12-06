@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "original-job-log-retrieval-failed-spent",
+  "run_id": 47620154234,
+  "job_id": 145989183629,
+  "classification": {
+    "kind": "tool_error_or_non_timestamped_text_not_a_job_log",
+    "native_analysis": false
+  },
+  "envelope": {
+    "size_bytes": 210,
+    "sha256": "94706eab5bc599a6309f59bd5b1923c166c13dc39ca3a08038dbaf0b15c51b01",
+    "git_blob": "c701e3d00536096d456f8b2730f755914e32ebeb"
+  },
+  "intent": {
+    "size_bytes": 916,
+    "sha256": "e02d62f99c55dd45580bf38a3edb3ce0798ca060260a5a9101e76ad6639a4473",
+    "git_blob": "9daf2e5dd613411feeb1575065e900fa0520fdba"
+  },
+  "consumed": {
+    "size_bytes": 499,
+    "sha256": "4ed50539b152ce5baa2d3af5350dd7b571e53022597662e7b722e16799489344",
+    "git_blob": "8cf6a775edc605128cf721bb09dd39394fb7c4f3"
+  },
+  "endpoint_requests": 1,
+  "retry_allowed": false
+}

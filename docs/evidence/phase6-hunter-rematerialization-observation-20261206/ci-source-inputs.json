@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "hunter_guard_observation_source_peer_inputs",
+  "identities": {
+    "base": {
+      "size_bytes": 15197,
+      "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+      "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+    },
+    "candidate": {
+      "size_bytes": 20560,
+      "sha256": "5baebbbcd846aa0c32698a2bc67164aa64450270970a16530779cdd5292d8da6",
+      "git_blob": "03ee59d339e19b9082534f41ebbad9678df16c59"
+    },
+    "derivation": {
+      "size_bytes": 7421,
+      "sha256": "6c489a193ed171b1dbf3291df7f0ca050b2875e8ae61fe0d953baa181acc7978",
+      "git_blob": "fa97737000ed3030bd5efdaab42a06b26f26b84f"
+    },
+    "build": {
+      "size_bytes": 72488,
+      "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+      "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+    },
+    "workflow": {
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    "transport_service": {
+      "size_bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+    }
+  },
+  "hash_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "checker": {
+    "size_bytes": 13549,
+    "sha256": "0faf28094649802fe8736ce75af5640e8bc4f41572695881f4e1de2c4ddc1a3f",
+    "git_blob": "0d213ab06dc69e9e58e9f7ae2ef236d6167ac21c"
+  },
+  "call": "checkHunterGuardSource({base,candidate,derivation,build,workflow,transport_service}, H); H is instantiated from the exact pinned helper. Pure string/JSON/source-width computation only."
+}

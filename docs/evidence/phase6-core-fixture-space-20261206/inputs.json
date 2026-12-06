@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "fixture_space_theorem_input_manifest",
+  "inputs": {
+    "formation_arena.nbt": {
+      "size_bytes": 46968,
+      "sha256": "327cb0774aa61a7641bcfe6552f4fbe829eed71389d33a668e3e5d56b2c18e0e",
+      "git_blob": "81fb312678bac757e7593419905fa0c4538bb135"
+    },
+    "inspect_template.py": {
+      "size_bytes": 2958,
+      "sha256": "ec5c4d0df1577f47eae07d26b625bdec3b4cbffe49ff0fb635576889fbf5190b",
+      "git_blob": "0379568304953878f3bccadff3634b1ae3d87860"
+    },
+    "template-decoded.json": {
+      "size_bytes": 454784,
+      "sha256": "3d09cf8da6d9a6bd490bac14c6336fba8fac25b7b35c0e95c47ef7d6e3a95089",
+      "git_blob": "3467b0ff36b4d61b65229ef394abaee9c8e31ea2"
+    },
+    "template-summary.json": {
+      "size_bytes": 1673,
+      "sha256": "4dedd3cf566147d85efdf67bc538ae7a2eb3a52564257028385f15037e09f376",
+      "git_blob": "952432b85fe3cd905c4d86a136f8f8c857cf95d8"
+    },
+    "canonical-fixture.java": {
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    },
+    "full-snapshot.json": {
+      "size_bytes": 3062,
+      "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+      "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0"
+    },
+    "without-snapshot.json": {
+      "size_bytes": 3070,
+      "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+      "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb"
+    }
+  },
+  "acquisition": {
+    "immutable_source_commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+    "path": "addon/src/gameTest/resources/data/huntersgates/structure/formation_arena.nbt",
+    "failed_text_response": {
+      "size_bytes": 551,
+      "sha256": "3532edc64f54844d63a1a7a4339daeb8cba4610766528f6f7b4fe7bd226aa21b",
+      "git_blob": "28488279290f58a09009557b499ae9e7493dff15"
+    },
+    "successful_base64_response": {
+      "size_bytes": 65187,
+      "sha256": "4a2e0841cd7c05dbc11ed4f663ff19827675408da8fb0436ce1e5241ca004827",
+      "git_blob": "07383c60a52e9005a7ca25e2420601cb16dc3dbe"
+    },
+    "contract": "The UTF-8 blob reader rejected the binary source once. A distinct supported immutable fetch_file encoding=base64 response was saved intact, strictly decoded and all original compressed-byte identities matched. No native artifact or job-log endpoint was requested."
+  },
+  "derived_input": {
+    "file": "template-decoded.json",
+    "identity": {
+      "size_bytes": 454784,
+      "sha256": "3d09cf8da6d9a6bd490bac14c6336fba8fac25b7b35c0e95c47ef7d6e3a95089",
+      "git_blob": "3467b0ff36b4d61b65229ef394abaee9c8e31ea2"
+    },
+    "regeneration_source": {
+      "size_bytes": 2958,
+      "sha256": "ec5c4d0df1577f47eae07d26b625bdec3b4cbffe49ff0fb635576889fbf5190b",
+      "git_blob": "0379568304953878f3bccadff3634b1ae3d87860"
+    }
+  },
+  "proof": {
+    "size_bytes": 8492,
+    "sha256": "1819da009881cca2e84176048f297d78e3a6d86c6c3728b6475e50e686388658",
+    "git_blob": "9a92a5552321ae481e618b8a087b1702e58441bd"
+  }
+}

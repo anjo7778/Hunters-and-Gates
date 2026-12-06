@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "initial_standability_sidecar_collection",
+  "source_commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+  "status": "diagnostic_only_not_acceptance",
+  "acceptance": false,
+  "member_limit_bytes": 8192,
+  "max_line_utf16_units": 512,
+  "exact_requested_profiles": [
+    "full",
+    "without-society"
+  ],
+  "missing_profile_does_not_imply_test_execution": true,
+  "existing_result_and_later_observations_unchanged": true,
+  "files": {
+    "full": {
+      "status": "copied_original",
+      "source": "addon/build/modern-native-evidence/full-tournament-initial-standability-observation.json",
+      "target": "test-results/powers/modern-native-evidence/full-tournament-initial-standability-observation.json",
+      "original_bytes": 3062,
+      "copied_bytes": 3062,
+      "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+      "complete_original_retained": true,
+      "byte_identical": true
+    },
+    "without-society": {
+      "status": "copied_original",
+      "source": "addon/build/modern-native-evidence/without-society-tournament-initial-standability-observation.json",
+      "target": "test-results/powers/modern-native-evidence/without-society-tournament-initial-standability-observation.json",
+      "original_bytes": 3070,
+      "copied_bytes": 3070,
+      "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+      "complete_original_retained": true,
+      "byte_identical": true
+    }
+  }
+}

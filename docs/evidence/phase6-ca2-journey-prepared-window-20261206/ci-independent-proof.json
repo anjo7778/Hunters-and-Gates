@@ -1,0 +1,1180 @@
+{
+  "schema": 1,
+  "status": "COMPLETE_SAVED_CA2_JOURNEY_OWNERSHIP_CHALLENGE",
+  "identities": {
+    "report": {
+      "size_bytes": 483703,
+      "sha256": "57a45f81905866dd99385997c6fd432cb9470dd62d8f82946c58fc60017d9311",
+      "git_blob": "52d1143b4969f58074c160207a68c93e8a194647"
+    },
+    "transit": {
+      "size_bytes": 176065,
+      "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+      "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+    },
+    "watchdog": {
+      "size_bytes": 16962,
+      "sha256": "b780bfc3e5cc4d56cdee44ad7fc999fa68b92d7a3807b2b195e6484e1bed3567",
+      "git_blob": "14a73a85603bc02cfbcc9c569e503d3bf9f437bd"
+    },
+    "custody": {
+      "size_bytes": 1886,
+      "sha256": "9bc10e34a4358e9be5c7534ea59b7c5a3ab7cf471160d59e47c44c55a187be9a",
+      "git_blob": "d2c0e26c68c8cd92304511e71eb914a9944ef56e"
+    },
+    "inventory": {
+      "size_bytes": 14197,
+      "sha256": "9f1943a5465f196ba5d3101804be6d6e460cfa71917ac998ad9bdd3058cf5631",
+      "git_blob": "28d03b65d6813ba70405770e5129092206ecac18"
+    },
+    "client_literals": {
+      "size_bytes": 89412,
+      "sha256": "4ea382b2c1459cd811db48f98e64dcf06c5bfdbfcbf8cb5c4f6eec9554800f4a",
+      "git_blob": "6b31422fecc4aa14aa0dc4f001f83837f2113381"
+    }
+  },
+  "check_count": 186,
+  "checks": [
+    {
+      "label": "report complete text",
+      "pass": true
+    },
+    {
+      "label": "report immutable identity",
+      "pass": true
+    },
+    {
+      "label": "transit complete text",
+      "pass": true
+    },
+    {
+      "label": "transit immutable identity",
+      "pass": true
+    },
+    {
+      "label": "watchdog complete text",
+      "pass": true
+    },
+    {
+      "label": "watchdog immutable identity",
+      "pass": true
+    },
+    {
+      "label": "custody complete text",
+      "pass": true
+    },
+    {
+      "label": "custody immutable identity",
+      "pass": true
+    },
+    {
+      "label": "inventory complete text",
+      "pass": true
+    },
+    {
+      "label": "inventory immutable identity",
+      "pass": true
+    },
+    {
+      "label": "client_literals complete text",
+      "pass": true
+    },
+    {
+      "label": "client_literals immutable identity",
+      "pass": true
+    },
+    {
+      "label": "actual checkout",
+      "pass": true
+    },
+    {
+      "label": "custody actual head/checkout",
+      "pass": true
+    },
+    {
+      "label": "custody complete original report",
+      "pass": true
+    },
+    {
+      "label": "custody original CRC gate",
+      "pass": true
+    },
+    {
+      "label": "native-schedule failure",
+      "pass": true
+    },
+    {
+      "label": "international leg1 step",
+      "pass": true
+    },
+    {
+      "label": "total wall below total limit",
+      "pass": true
+    },
+    {
+      "label": "watchdog observation fields",
+      "pass": true
+    },
+    {
+      "label": "raw watchdog agrees",
+      "pass": true
+    },
+    {
+      "label": "report snapshot qualification",
+      "pass": true
+    },
+    {
+      "label": "last-eight ring",
+      "pass": true
+    },
+    {
+      "label": "tail event 15",
+      "pass": true
+    },
+    {
+      "label": "tail event 16",
+      "pass": true
+    },
+    {
+      "label": "tail event 17",
+      "pass": true
+    },
+    {
+      "label": "tail event 18",
+      "pass": true
+    },
+    {
+      "label": "tail event 19",
+      "pass": true
+    },
+    {
+      "label": "tail event 20",
+      "pass": true
+    },
+    {
+      "label": "tail event 21",
+      "pass": true
+    },
+    {
+      "label": "tail event 22",
+      "pass": true
+    },
+    {
+      "label": "retained actual held closure 7",
+      "pass": true
+    },
+    {
+      "label": "retained actual held closure 9",
+      "pass": true
+    },
+    {
+      "label": "tail adjacent closure/new preparation",
+      "pass": true
+    },
+    {
+      "label": "tail no fresh-release event",
+      "pass": true
+    },
+    {
+      "label": "log packet source and forbidden whole-log identity",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 6704",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 6704",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 6711",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 6711",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 6722",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 6722",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 6730",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 6730",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 6747",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 6747",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 3887",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 3887",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 6699",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 6699",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4169",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4169",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4173",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4173",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 5068",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 5068",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 5070",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 5070",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 5644",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 5644",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 5647",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 5647",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 6382",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 6382",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 6384",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 6384",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 3940",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 3940",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4015",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4015",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4090",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4090",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4165",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4165",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4166",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4166",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4167",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4167",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4168",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4168",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4171",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4171",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4172",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4172",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4175",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4175",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4918",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4918",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4972",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4972",
+      "pass": true
+    },
+    {
+      "label": "saved raw span identity 4973",
+      "pass": true
+    },
+    {
+      "label": "saved raw span length 4973",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4165",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4166",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4167",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4168",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4171",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4172",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4175",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4972",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4169",
+      "pass": true
+    },
+    {
+      "label": "exact marker 4173",
+      "pass": true
+    },
+    {
+      "label": "exact marker 5068",
+      "pass": true
+    },
+    {
+      "label": "exact marker 5070",
+      "pass": true
+    },
+    {
+      "label": "exact marker 5644",
+      "pass": true
+    },
+    {
+      "label": "exact marker 5647",
+      "pass": true
+    },
+    {
+      "label": "exact marker 6382",
+      "pass": true
+    },
+    {
+      "label": "exact marker 6384",
+      "pass": true
+    },
+    {
+      "label": "eight logged early fresh records",
+      "pass": true
+    },
+    {
+      "label": "early event 1",
+      "pass": true
+    },
+    {
+      "label": "early event 2",
+      "pass": true
+    },
+    {
+      "label": "early event 3",
+      "pass": true
+    },
+    {
+      "label": "early event 4",
+      "pass": true
+    },
+    {
+      "label": "early event 5",
+      "pass": true
+    },
+    {
+      "label": "early event 6",
+      "pass": true
+    },
+    {
+      "label": "early event 7",
+      "pass": true
+    },
+    {
+      "label": "early event 8",
+      "pass": true
+    },
+    {
+      "label": "early held/closure",
+      "pass": true
+    },
+    {
+      "label": "early no fresh-release event",
+      "pass": true
+    },
+    {
+      "label": "eight eligible selections",
+      "pass": true
+    },
+    {
+      "label": "original eligible predicates 22",
+      "pass": true
+    },
+    {
+      "label": "three original platform-valid doors 22",
+      "pass": true
+    },
+    {
+      "label": "original eligible predicates 23",
+      "pass": true
+    },
+    {
+      "label": "three original platform-valid doors 23",
+      "pass": true
+    },
+    {
+      "label": "original eligible predicates 355",
+      "pass": true
+    },
+    {
+      "label": "three original platform-valid doors 355",
+      "pass": true
+    },
+    {
+      "label": "original eligible predicates 356",
+      "pass": true
+    },
+    {
+      "label": "three original platform-valid doors 356",
+      "pass": true
+    },
+    {
+      "label": "original eligible predicates 614",
+      "pass": true
+    },
+    {
+      "label": "three original platform-valid doors 614",
+      "pass": true
+    },
+    {
+      "label": "original eligible predicates 615",
+      "pass": true
+    },
+    {
+      "label": "three original platform-valid doors 615",
+      "pass": true
+    },
+    {
+      "label": "original eligible predicates 947",
+      "pass": true
+    },
+    {
+      "label": "three original platform-valid doors 947",
+      "pass": true
+    },
+    {
+      "label": "original eligible predicates 948",
+      "pass": true
+    },
+    {
+      "label": "three original platform-valid doors 948",
+      "pass": true
+    },
+    {
+      "label": "two recurring selected bodies",
+      "pass": true
+    },
+    {
+      "label": "same-flank reappearance A",
+      "pass": true
+    },
+    {
+      "label": "same-flank reappearance B",
+      "pass": true
+    },
+    {
+      "label": "opposite-flank distinct targets",
+      "pass": true
+    },
+    {
+      "label": "frozen native bound",
+      "pass": true
+    },
+    {
+      "label": "budget rounded original residual/rotation",
+      "pass": true
+    },
+    {
+      "label": "1085 original progress observations",
+      "pass": true
+    },
+    {
+      "label": "observed native clock monotonic",
+      "pass": true
+    },
+    {
+      "label": "observed exact native tick quantum",
+      "pass": true
+    },
+    {
+      "label": "observed window endpoints",
+      "pass": true
+    },
+    {
+      "label": "observed maximum sampling gaps",
+      "pass": true
+    },
+    {
+      "label": "no retained riding reading",
+      "pass": true
+    },
+    {
+      "label": "last completed reading precedes deadline",
+      "pass": true
+    },
+    {
+      "label": "two schedule bodies",
+      "pass": true
+    },
+    {
+      "label": "frozen and final schedule data agree",
+      "pass": true
+    },
+    {
+      "label": "last16 visibility samples",
+      "pass": true
+    },
+    {
+      "label": "last16 same supported position",
+      "pass": true
+    },
+    {
+      "label": "source exact span prepared and current-visit records",
+      "pass": true
+    },
+    {
+      "label": "source exact span failure cleanup",
+      "pass": true
+    },
+    {
+      "label": "source exact span context and hold before scan",
+      "pass": true
+    },
+    {
+      "label": "source exact span original open and closed scan routing",
+      "pass": true
+    },
+    {
+      "label": "source exact span reconcile and selected owner filter",
+      "pass": true
+    },
+    {
+      "label": "source exact span selected-null path",
+      "pass": true
+    },
+    {
+      "label": "source exact span strict held-closure-fresh release",
+      "pass": true
+    },
+    {
+      "label": "source exact span closed context/scan geometry/reconcile/guide",
+      "pass": true
+    },
+    {
+      "label": "source exact span prepared creation",
+      "pass": true
+    },
+    {
+      "label": "source exact span held support and closure recording",
+      "pass": true
+    },
+    {
+      "label": "source exact span same-door identity and path invalidation",
+      "pass": true
+    },
+    {
+      "label": "source exact span original native wait publication and clock",
+      "pass": true
+    },
+    {
+      "label": "reset clears matching owned preparation without event",
+      "pass": true
+    },
+    {
+      "label": "only four explicit null assignments",
+      "pass": true
+    },
+    {
+      "label": "moving candidates excluded",
+      "pass": true
+    },
+    {
+      "label": "lost current and no same original open triggers reset",
+      "pass": true
+    },
+    {
+      "label": "new owner blocked by existing prepared window",
+      "pass": true
+    },
+    {
+      "label": "prepared creation links current closed owner",
+      "pass": true
+    },
+    {
+      "label": "support invalidation emits before clear",
+      "pass": true
+    },
+    {
+      "label": "fresh release emits before clear",
+      "pass": true
+    },
+    {
+      "label": "fresh release retains strict held closed same door",
+      "pass": true
+    },
+    {
+      "label": "sameRailDoor includes exact vehicle car model box target",
+      "pass": true
+    },
+    {
+      "label": "last8 and first8 source retention exact",
+      "pass": true
+    },
+    {
+      "label": "complete raw report indexed",
+      "pass": true
+    },
+    {
+      "label": "raw report path [\"watchdog\"]",
+      "pass": true
+    },
+    {
+      "label": "raw report path [\"native_journey_observations\",\"international_train_leg1_fresh_rail_window\"]",
+      "pass": true
+    },
+    {
+      "label": "raw report path [\"native_journey_observations\",\"international_train_leg1_boarding_decisions\",\"history\",0]",
+      "pass": true
+    },
+    {
+      "label": "raw report path [\"native_journey_observations\",\"international_train_leg1_boarding_decisions\",\"history\",15]",
+      "pass": true
+    },
+    {
+      "label": "raw report path [\"native_waits\",\"international_train\",\"schedules\"]",
+      "pass": true
+    },
+    {
+      "label": "raw report path [\"native_waits\",\"international_train\",\"final_schedules\"]",
+      "pass": true
+    },
+    {
+      "label": "raw report path [\"native_waits\",\"international_train\",\"progress\",0]",
+      "pass": true
+    },
+    {
+      "label": "raw report path [\"native_waits\",\"international_train\",\"progress\",1084]",
+      "pass": true
+    },
+    {
+      "label": "raw report path [\"native_waits\",\"international_train\",\"final_client_visibility\"]",
+      "pass": true
+    }
+  ],
+  "findings": {
+    "first_eight": [
+      {
+        "ordinal": 1,
+        "preparation": 1,
+        "phase": "supported_goal_prepared",
+        "client_tick": 19199,
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 2,
+        "preparation": 1,
+        "phase": "held_support_or_actor_invalidated",
+        "client_tick": 19200,
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 3,
+        "preparation": 2,
+        "phase": "supported_goal_prepared",
+        "client_tick": 19204,
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 4,
+        "preparation": 2,
+        "phase": "held_support_or_actor_invalidated",
+        "client_tick": 19205,
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 5,
+        "preparation": 3,
+        "phase": "supported_goal_prepared",
+        "client_tick": 19208,
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 6,
+        "preparation": 3,
+        "phase": "actual_crouched_hold",
+        "client_tick": 19210,
+        "vehicle": "-4982992940804945966",
+        "held": true,
+        "closed": false,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 7,
+        "preparation": 3,
+        "phase": "positive_same_vehicle_closure",
+        "client_tick": 19282,
+        "vehicle": "-4982992940804945966",
+        "held": true,
+        "closed": true,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 8,
+        "preparation": 4,
+        "phase": "supported_goal_prepared",
+        "client_tick": 32698,
+        "vehicle": "87296267509468984",
+        "held": false,
+        "closed": false,
+        "target": [
+          -776.875,
+          85.05,
+          -433
+        ]
+      }
+    ],
+    "last_eight": [
+      {
+        "ordinal": 15,
+        "preparation": 7,
+        "phase": "supported_goal_prepared",
+        "client_tick": 43230,
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 16,
+        "preparation": 7,
+        "phase": "actual_crouched_hold",
+        "client_tick": 43232,
+        "vehicle": "-4982992940804945966",
+        "held": true,
+        "closed": false,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 17,
+        "preparation": 7,
+        "phase": "positive_same_vehicle_closure",
+        "client_tick": 43283,
+        "vehicle": "-4982992940804945966",
+        "held": true,
+        "closed": true,
+        "target": [
+          -774.125,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 18,
+        "preparation": 8,
+        "phase": "supported_goal_prepared",
+        "client_tick": 56699,
+        "vehicle": "87296267509468984",
+        "held": false,
+        "closed": false,
+        "target": [
+          -776.875,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 19,
+        "preparation": 8,
+        "phase": "held_support_or_actor_invalidated",
+        "client_tick": 56700,
+        "vehicle": "87296267509468984",
+        "held": false,
+        "closed": false,
+        "target": [
+          -776.875,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 20,
+        "preparation": 9,
+        "phase": "supported_goal_prepared",
+        "client_tick": 56709,
+        "vehicle": "87296267509468984",
+        "held": false,
+        "closed": false,
+        "target": [
+          -776.875,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 21,
+        "preparation": 9,
+        "phase": "actual_crouched_hold",
+        "client_tick": 56711,
+        "vehicle": "87296267509468984",
+        "held": true,
+        "closed": false,
+        "target": [
+          -776.875,
+          85.05,
+          -433
+        ]
+      },
+      {
+        "ordinal": 22,
+        "preparation": 9,
+        "phase": "positive_same_vehicle_closure",
+        "client_tick": 56756,
+        "vehicle": "87296267509468984",
+        "held": true,
+        "closed": true,
+        "target": [
+          -776.875,
+          85.05,
+          -433
+        ]
+      }
+    ],
+    "unretained_event_ordinals": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "eligible": [
+      {
+        "original_line": 4169,
+        "sample": 22,
+        "client_tick": 19207,
+        "selected": "-4982992940804945966",
+        "center_target": [
+          -774.125,
+          85.05,
+          -433
+        ],
+        "player": [
+          -773.5405331934304,
+          85,
+          -431.3379581398169
+        ]
+      },
+      {
+        "original_line": 4173,
+        "sample": 23,
+        "client_tick": 19248,
+        "selected": "-4982992940804945966",
+        "center_target": [
+          -774.125,
+          85.05,
+          -433
+        ],
+        "player": [
+          -773.4992108817888,
+          85,
+          -431.5157217550173
+        ]
+      },
+      {
+        "original_line": 5068,
+        "sample": 355,
+        "client_tick": 32704,
+        "selected": "87296267509468984",
+        "center_target": [
+          -776.875,
+          85.05,
+          -433
+        ],
+        "player": [
+          -777.721677279973,
+          85,
+          -431.49998859737065
+        ]
+      },
+      {
+        "original_line": 5070,
+        "sample": 356,
+        "client_tick": 32745,
+        "selected": "87296267509468984",
+        "center_target": [
+          -776.875,
+          85.05,
+          -433
+        ],
+        "player": [
+          -777.4857264224185,
+          85,
+          -431.49999141606077
+        ]
+      },
+      {
+        "original_line": 5644,
+        "sample": 614,
+        "client_tick": 43211,
+        "selected": "-4982992940804945966",
+        "center_target": [
+          -774.125,
+          85.05,
+          -433
+        ],
+        "player": [
+          -774.2804000119776,
+          85.00133597911214,
+          -431.50000081169287
+        ]
+      },
+      {
+        "original_line": 5647,
+        "sample": 615,
+        "client_tick": 43252,
+        "selected": "-4982992940804945966",
+        "center_target": [
+          -774.125,
+          85.05,
+          -433
+        ],
+        "player": [
+          -773.5142735775815,
+          85,
+          -431.49999799300275
+        ]
+      },
+      {
+        "original_line": 6382,
+        "sample": 947,
+        "client_tick": 56702,
+        "selected": "87296267509468984",
+        "center_target": [
+          -776.875,
+          85.05,
+          -433
+        ],
+        "player": [
+          -777.781240988738,
+          85,
+          -431.49999987212925
+        ]
+      },
+      {
+        "original_line": 6384,
+        "sample": 948,
+        "client_tick": 56742,
+        "selected": "87296267509468984",
+        "center_target": [
+          -776.875,
+          85.05,
+          -433
+        ],
+        "player": [
+          -777.4857264224185,
+          85,
+          -431.49999987212925
+        ]
+      }
+    ],
+    "native_wait": {
+      "entry": 1796536177336,
+      "deadline": 1796538384436,
+      "budget_millis": 2207100,
+      "observed_native_elapsed_millis": 2196950,
+      "observed_wall_elapsed_millis": 2196904,
+      "last_reading_before_deadline_millis": 10150,
+      "rows": 1085,
+      "max_native_gap": 2100,
+      "max_wall_gap": 2087
+    },
+    "watchdog": {
+      "reason": "native-schedule",
+      "step_sequence": 648,
+      "step_elapsed_ms": 53,
+      "total_elapsed_ms": 3481375,
+      "step_limit_ms": 240000,
+      "total_limit_ms": 4500000,
+      "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+      "evidence_scope": "last completed report; no post-timeout world queries"
+    }
+  },
+  "limits": [
+    "No original endpoint, large-log fetch, Java/native run, parser factory or ref action.",
+    "Full-log offsets and completeness of the supplied selection are attributed to the saved Client packet; its exact raw spans are independently rehashed and decoded here.",
+    "Events9..14 are absent from both bounded first8 log and final8 report witnesses; no global absence claim for those events.",
+    "Actual reset call/tick and owner object reference are not directly retained. Normal source lifecycle supports the silent-reset inference; terminal cleanup is a separate null assignment.",
+    "Selected original door samples do not prove native admission, dwell sufficiency or future success.",
+    "Report/native reading/wall watchdog clocks are distinct; the last completed report need not contain the terminal native deadline crossing."
+  ]
+}

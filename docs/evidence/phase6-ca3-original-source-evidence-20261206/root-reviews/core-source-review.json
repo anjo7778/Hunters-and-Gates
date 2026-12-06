@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "CLEAR_EXACT_CORE_FIXTURE_CANDIDATE_FOR_COMBINED_SOURCE_REVIEW",
+  "source_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+  "before": {
+    "size_bytes": 19255,
+    "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+    "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+  },
+  "after": {
+    "size_bytes": 19306,
+    "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+    "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+  },
+  "derivation": {
+    "size_bytes": 2568,
+    "sha256": "4cf6e464ea9a545d938728b69428825c88738fa853ebd5c49ef512d84e95742e",
+    "git_blob": "630015ecdcda1c0495a01e9adfbcffe4ed0ae22a"
+  },
+  "complete_three_span_forward_inverse_exact": true,
+  "geometry_review": {
+    "size_bytes": 6962,
+    "sha256": "af5f0018d18c43418fac3c5bd99b4c3dbd5d3fea32fe4bbf3b20c00784bb3347",
+    "git_blob": "d78e2833edff812d2d21571c893b6047a0f38b4b"
+  },
+  "complete_binary_template_verification": {
+    "size_bytes": 1128,
+    "sha256": "9e40ec3f52cab8c6bf85bbaa471e7f045cb8208a74902e521114ba7c0cb82c17",
+    "git_blob": "945cc28ece30e068658e8bb51f471c35c5a74796"
+  },
+  "independent_source_peer": {
+    "size_bytes": 3922,
+    "sha256": "fd567dc9a315eaf68388460569069d8e1b0f266cc100100493bff6f74eb83a78",
+    "git_blob": "b81b9e9cc57261d75b89f13a17342d6f5513d042"
+  },
+  "all_four_peer_payloads_complete": true,
+  "changes": [
+    "Retain the existing absolutePos(16,2,16) BlockPos in a final fixture field, with no second helper query.",
+    "Choose the same plus/minus-ten world-X move toward that retained anchor instead of the permanently false chunk-local startX<8 condition."
+  ],
+  "preserved": [
+    "Entire remaining target test body and cleanup suffix are byte exact.",
+    "Actual actor, starting position, destination Y/Z, ten-block magnitude, cross-section assertion, actual standable predicate, support mutation/restoration, saved-return state and witnesses.",
+    "Original HIDDEN/TICKING traversal and one-tick delayed guard under the100-tick bound.",
+    "All production source, workflow and diagnostic-instrumentation absence from this candidate."
+  ],
+  "reasoning": "The exact32x16x32 dense arena has authored air at y1..15. The explicitly conditional quarter-turn/translation model covers all1024 anchor residue/rotation combinations; previous direction permits96 outside-footprint bodies while the candidate body stays inside. The unchanged native guard remains authoritative.",
+  "limits": [
+    "Exact native helper transform and XML-prefix origin are not established by the retained source; model assumption is explicit.",
+    "Neither actual blocker identity nor the uncaptured original CA2 failed operand is claimed.",
+    "No Java/JVM/native test was run locally and no runtime success is inferred."
+  ],
+  "source_selected_by_ref": false,
+  "qualifying": false,
+  "validation_route": "Next complete mandatory21 after full candidate and actual-tree review; no separate diagnostic rerun."
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "hunter_rematerialization_independent_source_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/ci-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6695,
+      "sha256": "8e27ff16460b07ed6cb5cc4adef483657f38036aa1d8d5a69b9545c6faf7f52b",
+      "git_blob": "daf6b5b0ee4bd8a0cbc740dcf16ed36e62ec2e44"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9245,
+      "sha256": "f49e19ab016267177685ecffc1d95dd90fcb35957139ba9701157da0d7b33805",
+      "git_blob": "49c72f5b3bb930390371eafda2ee3a2abde7a0fd"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/ci-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 13549,
+      "sha256": "0faf28094649802fe8736ce75af5640e8bc4f41572695881f4e1de2c4ddc1a3f",
+      "git_blob": "0d213ab06dc69e9e58e9f7ae2ef236d6167ac21c"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/ci-source-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1856,
+      "sha256": "26f190e695aebad65ec3d5ea9ded692e2c21da77b72aa944d93ca8951cb9dffb",
+      "git_blob": "f0c96174b9633c088a8e025d9e6ac598469f6fa3"
+    }
+  ]
+}

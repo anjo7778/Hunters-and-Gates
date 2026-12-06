@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "status": "CLEAR_CORE_INTERIOR_FIXTURE_SOURCE_ONLY",
+  "source_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+  "base": {
+    "size_bytes": 19255,
+    "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+    "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+  },
+  "candidate": {
+    "size_bytes": 19306,
+    "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+    "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+  },
+  "derivation": {
+    "size_bytes": 2568,
+    "sha256": "4cf6e464ea9a545d938728b69428825c88738fa853ebd5c49ef512d84e95742e",
+    "git_blob": "630015ecdcda1c0495a01e9adfbcffe4ed0ae22a"
+  },
+  "checker": {
+    "size_bytes": 7327,
+    "sha256": "3cf6255d43e2e3adc8bb532905779f54ef46ce800ecb1e023fa8bf1c49bd18af",
+    "git_blob": "456ac11e51dcab33b98cc8fb40eb61f2ee972c15"
+  },
+  "proof": {
+    "size_bytes": 3682,
+    "sha256": "d52858eb9883d2a017ecaf97908e8eac809a7afec2bf4103e37674bcda88e563",
+    "git_blob": "411fb929c0a4153ccabd9b2dca509e12cf1688b9"
+  },
+  "inputs": {
+    "size_bytes": 1854,
+    "sha256": "6f1d54ef805c59ade30013d90adb5cb795421ef58490f69413575e652f9eba0e",
+    "git_blob": "29c4bcf4e8cba6a73bae841ede328d5f44088ad5"
+  },
+  "checks": 65,
+  "findings": [
+    "The complete three sequential edits replay and invert exactly; independent removal of their new text restores the entire19,255-byte canonical baseline.",
+    "The one existing absolutePos(16,2,16) call is unchanged. Its returned BlockPos reference is assigned unconditionally to the new final field before the original chunk construction and actor setup. No new helper/world/native query or new actor reference is introduced.",
+    "The sign condition alone changes from chunk-local startX<8 to startX<the retained anchorX. The new field has exactly three source mentions: declaration, assignment and sign read.",
+    "The full test body after destination construction and the full cleanup suffix are byte-identical, as are all other bytes outside the three edits. The original section assertion, standable predicate, single support write and saved-state restoration, actor/start/Y/Z, ten-block magnitude, traversal and deferred five-term guard,100-tick test timeout and one-tick delay remain.",
+    "No IS1 observation helper, production source or workflow is included by this candidate."
+  ],
+  "evidence": {
+    "geometry_review": {
+      "size_bytes": 6962,
+      "sha256": "af5f0018d18c43418fac3c5bd99b4c3dbd5d3fea32fe4bbf3b20c00784bb3347",
+      "git_blob": "d78e2833edff812d2d21571c893b6047a0f38b4b"
+    },
+    "geometry_proof": {
+      "size_bytes": 8492,
+      "sha256": "1819da009881cca2e84176048f297d78e3a6d86c6c3728b6475e50e686388658",
+      "git_blob": "9a92a5552321ae481e618b8a087b1702e58441bd"
+    },
+    "geometry_package": {
+      "size_bytes": 4217,
+      "sha256": "4c3c1275fcf604cbfa650a17b5409d61b7e6145adcf6b64a46842fcff6b9a522",
+      "git_blob": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9"
+    }
+  },
+  "limitations": [
+    "The exact native template/helper placement mapping and XML-prefix origin remain unproved. The geometry theorem is explicitly conditional on common integer quarter-turn/translation placement and covers all1,024 modeled alignments.",
+    "Authored-air containment does not prove native runtime collision freedom or identify the previous block-versus-entity collider. The unchanged native standable guard is authoritative.",
+    "No Java compiler, JVM, native fixture, new original endpoint, ref or launch was invoked. This is a source-clearance result, not canonical qualification."
+  ],
+  "recommendation": "Clear this exact one-file candidate for root's combined-source composition and the required canonical21 validation. No isolated rerun or additional source change is requested by this peer."
+}

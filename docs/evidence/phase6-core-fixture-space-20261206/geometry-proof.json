@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "status": "PASS_CONDITIONAL_ALL_PLACEMENT_GEOMETRY",
+  "kind": "source_only_exact_template_and_alignment_theorem",
+  "inputs": {
+    "formation_arena.nbt": {
+      "size_bytes": 46968,
+      "sha256": "327cb0774aa61a7641bcfe6552f4fbe829eed71389d33a668e3e5d56b2c18e0e",
+      "git_blob": "81fb312678bac757e7593419905fa0c4538bb135"
+    },
+    "inspect_template.py": {
+      "size_bytes": 2958,
+      "sha256": "ec5c4d0df1577f47eae07d26b625bdec3b4cbffe49ff0fb635576889fbf5190b",
+      "git_blob": "0379568304953878f3bccadff3634b1ae3d87860"
+    },
+    "template-decoded.json": {
+      "size_bytes": 454784,
+      "sha256": "3d09cf8da6d9a6bd490bac14c6336fba8fac25b7b35c0e95c47ef7d6e3a95089",
+      "git_blob": "3467b0ff36b4d61b65229ef394abaee9c8e31ea2"
+    },
+    "template-summary.json": {
+      "size_bytes": 1673,
+      "sha256": "4dedd3cf566147d85efdf67bc538ae7a2eb3a52564257028385f15037e09f376",
+      "git_blob": "952432b85fe3cd905c4d86a136f8f8c857cf95d8"
+    },
+    "canonical-fixture.java": {
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    },
+    "full-snapshot.json": {
+      "size_bytes": 3062,
+      "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+      "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0"
+    },
+    "without-snapshot.json": {
+      "size_bytes": 3070,
+      "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+      "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb"
+    }
+  },
+  "checks": 54639,
+  "check_groups": {
+    "input_identity": 7,
+    "decoded_template": 7,
+    "complete_cell_volume": 49152,
+    "source_literals": 12,
+    "observed_body_bounds": 10,
+    "rotation_footprint": 8,
+    "all_x_residues": 320,
+    "all_placement_bodies": 1024,
+    "all_body_voxels_authored_air": 2048,
+    "support_write_stays_owned": 1024,
+    "fixed_geometry": 1024,
+    "totals": 3
+  },
+  "source_literal_bindings": [
+    {
+      "start_utf16": 5206,
+      "end_utf16": 5394,
+      "line": 81,
+      "text": "@GameTest(template = \"formation_arena\", batch = \"native_entity_departure\", timeoutTicks = 100)\n    public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h)"
+    },
+    {
+      "start_utf16": 5455,
+      "end_utf16": 5486,
+      "line": 85,
+      "text": "var start = f.actor.position();"
+    },
+    {
+      "start_utf16": 5499,
+      "end_utf16": 5582,
+      "line": 86,
+      "text": "var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);"
+    },
+    {
+      "start_utf16": 5595,
+      "end_utf16": 5728,
+      "line": 87,
+      "text": "h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), \"Saved native return crosses a real section boundary\");"
+    },
+    {
+      "start_utf16": 5741,
+      "end_utf16": 5794,
+      "line": 88,
+      "text": "var floor = BlockPos.containing(destination).below();"
+    },
+    {
+      "start_utf16": 5807,
+      "end_utf16": 5928,
+      "line": 89,
+      "text": "f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);"
+    },
+    {
+      "start_utf16": 5941,
+      "end_utf16": 6028,
+      "line": 90,
+      "text": "h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor, destination),"
+    },
+    {
+      "start_utf16": 16513,
+      "end_utf16": 16593,
+      "line": 241,
+      "text": "var point = h.absolutePos(new BlockPos(16, 2, 16)); chunk = new ChunkPos(point);"
+    },
+    {
+      "start_utf16": 16776,
+      "end_utf16": 16859,
+      "line": 244,
+      "text": "actor.setPos(chunk.getMinBlockX() + 8.5, point.getY(), chunk.getMinBlockZ() + 8.5);"
+    },
+    {
+      "start_utf16": 16872,
+      "end_utf16": 16918,
+      "line": 245,
+      "text": "actor.setNoAi(true); actor.setNoGravity(true);"
+    },
+    {
+      "start_utf16": 19182,
+      "end_utf16": 19236,
+      "line": 276,
+      "text": "if (floor != null) level.setBlock(floor, oldFloor, 2);"
+    }
+  ],
+  "template": {
+    "size": [
+      32,
+      16,
+      32
+    ],
+    "complete_cells": 16384,
+    "stone_y0": 1024,
+    "air_y1_through15": 15360,
+    "template_entities": 0
+  },
+  "placement_contract": [
+    "Model only: absolutePos(16,2,16) is the same integer quarter-turn-plus-translation placement used for the template blocks.",
+    "All four horizontal quarter turns, arbitrary integer placement translation and all 16x16 independent anchor chunk residues are covered.",
+    "No exact GameTestHelper/StructureTemplate transform source or assertion-coordinate mapping was available in this evidence scope."
+  ],
+  "formula": {
+    "original": "start.x - chunkMinX < 8 ? +10 : -10",
+    "original_actual_offset": "8.5, so the condition is always false under the fixture construction",
+    "proposed": "start.x < retainedAnchor.getX() ? +10 : -10",
+    "retained_anchor": "the existing h.absolutePos(new BlockPos(16,2,16)) result; no second helper or world query",
+    "x_footprint_offset": "pX + 8.5 - rx + direction; pX in {15,16}, rx in {0..15}",
+    "z_footprint_offset": "pZ + 8.5 - rz; pZ in {15,16}, rz in {0..15}"
+  },
+  "scenario_count": 1024,
+  "original_outside_footprint_cases": 96,
+  "rotations": [
+    {
+      "quarter_turns": 0,
+      "anchor_offset_from_min": [
+        16,
+        16
+      ],
+      "old_outside_x_residues": [
+        15
+      ],
+      "old_outside_placement_count": 16,
+      "proposed_center_x_range": [
+        "6.5",
+        "25.5"
+      ]
+    },
+    {
+      "quarter_turns": 1,
+      "anchor_offset_from_min": [
+        15,
+        16
+      ],
+      "old_outside_x_residues": [
+        14,
+        15
+      ],
+      "old_outside_placement_count": 32,
+      "proposed_center_x_range": [
+        "5.5",
+        "24.5"
+      ]
+    },
+    {
+      "quarter_turns": 2,
+      "anchor_offset_from_min": [
+        15,
+        15
+      ],
+      "old_outside_x_residues": [
+        14,
+        15
+      ],
+      "old_outside_placement_count": 32,
+      "proposed_center_x_range": [
+        "5.5",
+        "24.5"
+      ]
+    },
+    {
+      "quarter_turns": 3,
+      "anchor_offset_from_min": [
+        16,
+        15
+      ],
+      "old_outside_x_residues": [
+        15
+      ],
+      "old_outside_placement_count": 16,
+      "proposed_center_x_range": [
+        "6.5",
+        "25.5"
+      ]
+    }
+  ],
+  "conservative_body": {
+    "half_width": "0.300000012",
+    "height": "1.8",
+    "destination_center_x_range": [
+      "5.5",
+      "25.5"
+    ],
+    "destination_center_z_range": [
+      "8.5",
+      "24.5"
+    ],
+    "body_x_range": [
+      "5.199999988",
+      "25.800000012"
+    ],
+    "body_z_range": [
+      "8.199999988",
+      "24.800000012"
+    ],
+    "body_y_range": [
+      "2",
+      "3.8"
+    ],
+    "support_cell_y": "1"
+  },
+  "observed_body_inputs": [
+    {
+      "input": "full-snapshot.json",
+      "original_start": [
+        "6595304.5",
+        "-58.0",
+        "-9980791.5"
+      ],
+      "original_destination": [
+        "6595294.5",
+        "-58.0",
+        "-9980791.5"
+      ],
+      "translated_body": [
+        "6595294.199999988",
+        "-58.0",
+        "-9980791.800000012",
+        "6595294.800000012",
+        "-56.200000047683716",
+        "-9980791.199999988"
+      ]
+    },
+    {
+      "input": "without-snapshot.json",
+      "original_start": [
+        "-4974919.5",
+        "-58.0",
+        "-4127911.5"
+      ],
+      "original_destination": [
+        "-4974929.5",
+        "-58.0",
+        "-4127911.5"
+      ],
+      "translated_body": [
+        "-4974929.800000012",
+        "-58.0",
+        "-4127911.800000012",
+        "-4974929.199999988",
+        "-56.200000047683716",
+        "-4127911.199999988"
+      ]
+    }
+  ],
+  "limits": [
+    "The theorem establishes containment in authored air under the explicit placement model; it does not identify the actual failure collider.",
+    "The XML failure prefix is not used as a structure origin or helper origin.",
+    "Template entities are empty, but live block updates, entities, native collision shapes and world state are not measured here.",
+    "The original standable guard remains authoritative; no collision, loading, floor, liquid or sturdy check may be removed.",
+    "No production source edit, JVM/native execution, new original request, actor, terrain-clearing operation, deadline or bound change occurred."
+  ]
+}

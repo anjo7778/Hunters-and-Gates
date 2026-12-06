@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "CA2_Client4_terminal_acceptance_scope",
+  "source_head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "source_tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+  "actual_test_merge": "4249c1af89252c315faf63b328c1b3ab01365184",
+  "run_id": "47613277149",
+  "owner": "/root/merge_client_acceptance",
+  "registered_jobs": 4,
+  "originals_consumed": 4,
+  "originals_preserved": 3,
+  "originals_unavailable": 1,
+  "zip_requests_by_this_owner": 0,
+  "original_retries": 0,
+  "positive_literals": {
+    "size_bytes": 6454,
+    "sha256": "c141a6ea62c998baeaeee7cb5c567513f011f4d748b2101f2ffd7c5554e73b0e",
+    "git_blob": "527df0e0c7b673ad1d5b44c917ea851d0278ac83"
+  },
+  "journey_analysis": {
+    "size_bytes": 8367,
+    "sha256": "549d4321250cbc02ef5da95ffb4723e82235a6cc93486832baa80a17c137fc76",
+    "git_blob": "0d431f29c2565cd924aa39a8467a16862dd8b368"
+  },
+  "journey_facts": {
+    "size_bytes": 11078,
+    "sha256": "5238a2e082c759ff52260321be3a046ab4916d4fa8958a34cc60532624bec668",
+    "git_blob": "51c4f9b9c1388f036414c1890fe42411fed65008"
+  },
+  "outcomes": [
+    {
+      "lane": "client",
+      "job_id": "145967599080",
+      "conclusion": "success",
+      "scope": "PASS_FOR_REGISTERED_RENDERED_CLIENT_LANE",
+      "evidence": "Preserved full original and hosted strict verification: 5,687 checks, 653 screenshots, 322 abilities; connected-client history/native-defense/save-rejoin verifier passed.",
+      "evidence_limit": "No qualification-wide, other-source, released-pack or Windows acceptance."
+    },
+    {
+      "lane": "city",
+      "job_id": "145967599170",
+      "conclusion": "success",
+      "scope": "METADATA_SUCCESS_ORIGINAL_UNAVAILABLE",
+      "evidence": "Complete source-bound run/job/step terminal packet reports success; original request was attempted once and returned unavailable.",
+      "evidence_limit": "No preserved-log interpretation or retry. This receipt does not invent detailed City results."
+    },
+    {
+      "lane": "journey",
+      "job_id": "145967599163",
+      "conclusion": "failure",
+      "scope": "FAIL_NATIVE_SCHEDULE_IN_INTERNATIONAL_TRAIN_LEG1",
+      "evidence": "Full original log and separately root-preserved report/watchdog bind native-schedule failure; strict verification was skipped.",
+      "evidence_limit": "Not a total deadline or wall-stall failure. Correction remains source proposal; no acceptance."
+    },
+    {
+      "lane": "ferry",
+      "job_id": "145967599204",
+      "conclusion": "success",
+      "scope": "PASS_FOR_REGISTERED_COASTAL_FERRY_LANE",
+      "evidence": "Preserved full original and strict verifier: 179 checks, 9 screenshots, two ferry journeys, seed70, exact test-merge source and required clock-pause workload.",
+      "evidence_limit": "No Journey/other-source/released-pack/Windows acceptance."
+    }
+  ],
+  "qualification_acceptance": false,
+  "scope": "These are four owner-exclusive registered lane outcomes. Root owns aggregate21 disposition and any separate artifact acquisition. No new endpoint, runtime, source or ref action is authorized."
+}

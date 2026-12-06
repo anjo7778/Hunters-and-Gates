@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "kind": "terminal_actual_source_branch_commit_binding",
+  "commit": "df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+  "tree": "dc0833d8bcdcdd5c755aca81808c57007f6df31f",
+  "ordered_parents": [
+    "e210d901071405b682af9888d9efe6c5acc4f430"
+  ],
+  "run_id": 47620154234,
+  "job_id": 145989183629,
+  "event": "push",
+  "attempt": 1,
+  "terminal": {
+    "size_bytes": 38147,
+    "sha256": "1f63b816f15b81ae1a7ef197ec37e15fa779ca34a11325d8e437be6d582cc49c",
+    "git_blob": "bc757d6df648c4f38055ed02e3b1bb4a26d72adf"
+  },
+  "registration": {
+    "size_bytes": 2246,
+    "sha256": "6ee902f4008acba6b955a0c88feb79068b72cc967474e4ca3b5d7d6b26619f1f",
+    "git_blob": "472c1eeb82be305e19e123ac5b6803ce1e81dd3c"
+  },
+  "complete_actual_composition_peer": {
+    "git_blob": "ef820e769371c67d8649d202587ae6dbf2be2d0e"
+  },
+  "initial_API_binding": {
+    "git_blob": "23131aeca6265cf0eb03fdbd3daa0805e4a26d37"
+  },
+  "responses": [
+    {
+      "content": "{\"sha\":\"df198afb89b8cbb4ee7ad396e175453dbaefc60d\",\"node_id\":\"C_kwDOWB8r6NoAKGRmMTk4YWZiODliOGNiYjRlZTdhZDM5NmUxNzU0NTNkYmFlZmM2MGQ\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/df198afb89b8cbb4ee7ad396e175453dbaefc60d\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/df198afb89b8cbb4ee7ad396e175453dbaefc60d\",\"author\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-06T06:48:35Z\"},\"committer\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-06T06:48:35Z\"},\"tree\":{\"sha\":\"dc0833d8bcdcdd5c755aca81808c57007f6df31f\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/dc0833d8bcdcdd5c755aca81808c57007f6df31f\"},\"message\":\"Observe original BOAT return operands in the full Native Modern workload\",\"parents\":[{\"sha\":\"e210d901071405b682af9888d9efe6c5acc4f430\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/e210d901071405b682af9888d9efe6c5acc4f430\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/e210d901071405b682af9888d9efe6c5acc4f430\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+      "title": "df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+      "modified_date": null,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+      "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+      "display_title": "df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+      "structuredContent": {
+        "title": "df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+        "content": "{\"sha\":\"df198afb89b8cbb4ee7ad396e175453dbaefc60d\",\"node_id\":\"C_kwDOWB8r6NoAKGRmMTk4YWZiODliOGNiYjRlZTdhZDM5NmUxNzU0NTNkYmFlZmM2MGQ\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/df198afb89b8cbb4ee7ad396e175453dbaefc60d\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/df198afb89b8cbb4ee7ad396e175453dbaefc60d\",\"author\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-06T06:48:35Z\"},\"committer\":{\"name\":\"Jonatan\",\"email\":\"58578469+anjo7778@users.noreply.github.com\",\"date\":\"2026-12-06T06:48:35Z\"},\"tree\":{\"sha\":\"dc0833d8bcdcdd5c755aca81808c57007f6df31f\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/dc0833d8bcdcdd5c755aca81808c57007f6df31f\"},\"message\":\"Observe original BOAT return operands in the full Native Modern workload\",\"parents\":[{\"sha\":\"e210d901071405b682af9888d9efe6c5acc4f430\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/e210d901071405b682af9888d9efe6c5acc4f430\",\"html_url\":\"https://github.com/anjo7778/Hunters-and-Gates/commit/e210d901071405b682af9888d9efe6c5acc4f430\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+        "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/df198afb89b8cbb4ee7ad396e175453dbaefc60d"
+      }
+    },
+    {
+      "content": "{\"ref\":\"refs/heads/diagnostic/phase6-boat-return-observation-20261206\",\"node_id\":\"REF_kwDOWB8r6NoAPXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtYm9hdC1yZXR1cm4tb2JzZXJ2YXRpb24tMjAyNjEyMDY\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-boat-return-observation-20261206\",\"object\":{\"sha\":\"df198afb89b8cbb4ee7ad396e175453dbaefc60d\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/df198afb89b8cbb4ee7ad396e175453dbaefc60d\"}}",
+      "title": "phase6-boat-return-observation-20261206",
+      "modified_date": null,
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-boat-return-observation-20261206",
+      "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-boat-return-observation-20261206",
+      "display_title": "phase6-boat-return-observation-20261206",
+      "structuredContent": {
+        "title": "phase6-boat-return-observation-20261206",
+        "content": "{\"ref\":\"refs/heads/diagnostic/phase6-boat-return-observation-20261206\",\"node_id\":\"REF_kwDOWB8r6NoAPXJlZnMvaGVhZHMvZGlhZ25vc3RpYy9waGFzZTYtYm9hdC1yZXR1cm4tb2JzZXJ2YXRpb24tMjAyNjEyMDY\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/refs/heads/diagnostic/phase6-boat-return-observation-20261206\",\"object\":{\"sha\":\"df198afb89b8cbb4ee7ad396e175453dbaefc60d\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/df198afb89b8cbb4ee7ad396e175453dbaefc60d\"}}",
+        "display_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/ref/heads/diagnostic/phase6-boat-return-observation-20261206"
+      }
+    }
+  ],
+  "exact_branch_commit_tree_parent": true,
+  "original_workflow_checkout_ref": "push exact source",
+  "original_job_log_budget_owner": "/root",
+  "qualifying": false
+}

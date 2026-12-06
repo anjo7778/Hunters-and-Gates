@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "root_IS1_once_original_archive_complete_receipt",
+  "artifact_id": 15974424761,
+  "run_id": 47619282411,
+  "job_id": 145986451486,
+  "archive_bytes": 3039465,
+  "archive_sha256": "3c6cd5081fbc25263ea6f3ef0d0537b9f2a151372e3a950ef8e1f3312750c426",
+  "entries": 265,
+  "total_uncompressed_bytes": 25270476,
+  "all_members_safe_unique": true,
+  "all_members_crc_verified": true,
+  "all_members_extracted_unchanged": true,
+  "intent": {
+    "size_bytes": 2641,
+    "sha256": "d72a982a140a05c923de41d65e325dabf3d6ff120001f4beac6b8bdb590b5291",
+    "git_blob": "94fcd3e939c10ae594dc4a3b5addbbdc69fb6f7e"
+  },
+  "consumed": {
+    "size_bytes": 383,
+    "sha256": "03b287810e0cc7d7d0d854d37960afd17471c0d11199c989eab671d123ff6491",
+    "git_blob": "716a326d9dddc81eb5fa4bc775a6bd2e90b1b1a4"
+  },
+  "inventory": {
+    "size_bytes": 144484,
+    "sha256": "809834bd523d025b1ae4cf362f07c228896c3b0dd14e7f1922cc0ed7bb29951a",
+    "git_blob": "608aa44ad72ccb5ba32b48ce02ca0967c42e215f"
+  },
+  "selected_original_text": {
+    "size_bytes": 3096,
+    "sha256": "20132d064646fccf2b90d1f7450eced43fcba3d00fefec042526aefd6f24bf3b",
+    "git_blob": "d4aa580c14b2f9d96af79d849cfe821c7fb7c350"
+  },
+  "original_requests": 1,
+  "host_copies": 1,
+  "retry_allowed": false,
+  "status": "complete_original_archive_and_selected_text_preserved",
+  "local_archive": "/workspace/scratch/0cdc2a3b60e1/phase6-is1-original.zip"
+}

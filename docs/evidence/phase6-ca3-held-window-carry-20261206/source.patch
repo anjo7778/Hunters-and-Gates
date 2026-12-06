@@ -1,0 +1,75 @@
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -187,14 +187,19 @@
+     private record Candidate(InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,long distance){}
+     private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance){}
+     private static final class RailPreparedWindow {
+-        final int sequence;
++        final int sequence,leg;
++        final UUID ticket;
++        final String journey;
+         final Door door;
+         final net.minecraft.client.player.LocalPlayer player;
++        final net.minecraft.client.multiplayer.ClientLevel level;
+         final Vec3 goal;
+         final RailSupport support;
+         boolean held,heldRecorded,closed;
+-        RailPreparedWindow(int sequence,Door door,net.minecraft.client.player.LocalPlayer player,Vec3 goal,RailSupport support){
+-            this.sequence=sequence;this.door=door;this.player=player;this.goal=goal;this.support=support;
++        RailPreparedWindow(int sequence,Ride ride,Leg leg,Door door,net.minecraft.client.player.LocalPlayer player,
++                net.minecraft.client.multiplayer.ClientLevel level,Vec3 goal,RailSupport support){
++            this.sequence=sequence;this.ticket=ride.ticket;this.journey=ride.name;this.leg=ride.legs.indexOf(leg)+1;
++            this.door=door;this.player=player;this.level=level;this.goal=goal;this.support=support;
+         }
+     }
+     /** A closed/stopped approach owns one actual visit, never a boarding permission. */
+@@ -622,6 +627,10 @@
+         }
+         if(ferry&&leg.ferryPreparation!=null&&(!ferryContextMatches(ride,leg,leg.ferryPreparation)||mc.level==null||mc.screen!=null))
+             resetFerryPreparation(ride,leg,"client_or_paid_context_invalidated");
++        if(rail&&leg.railPreparedWindow!=null
++                &&(!railPreparedContextMatches(ride,leg,leg.railPreparedWindow)||mc.screen!=null)){
++            leg.railPreparedWindow=null;resetClosedRailApproach(leg);
++        }
+         if(rail&&leg.railClosedApproach!=null
+                 &&(!railClosedContextMatches(ride,leg,leg.railClosedApproach)||mc.screen!=null))resetClosedRailApproach(leg);
+         if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
+@@ -1242,6 +1251,11 @@
+                 "schema",1,"input_request_limit",32,"event_limit",5,"events",Map.copyOf(leg.railRiderInputEvents),
+                 "scope","Ordinary keys after actual native client entry; original server admission and frozen timetable remain mandatory"));
+         LOG.info("HG_NATIVE_RAIL_RIDER_INPUT {}",new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(row));
++    }
++    private boolean railPreparedContextMatches(Ride ride,Leg leg,RailPreparedWindow prepared){
++        return prepared!=null&&prepared.player==mc.player&&prepared.level==mc.level
++                &&prepared.ticket!=null&&prepared.ticket.equals(ride.ticket)
++                &&prepared.journey.equals(ride.name)&&prepared.leg==ride.legs.indexOf(leg)+1;
+     }
+     private boolean railClosedContextMatches(Ride ride,Leg leg,RailClosedApproach owner){
+         return owner!=null&&owner.player==mc.player&&owner.level==mc.level&&owner.ticket!=null&&owner.ticket.equals(ride.ticket)
+@@ -1295,8 +1309,15 @@
+     }
+     private void reconcileClosedRailVisit(Ride ride,Leg leg,List<Door> doors,RailClosedVisitScan scan){
+         var owner=leg.railClosedApproach;if(owner==null)return;
+-        if(!railClosedContextMatches(ride,leg,owner)||!railClosedScanMatches(ride,leg,scan)||scan.owner!=owner
+-                ||scan.current==null&&doors.stream().noneMatch(door->sameRailDoor(owner.door,door))){
++        if(!railClosedContextMatches(ride,leg,owner)||!railClosedScanMatches(ride,leg,scan)||scan.owner!=owner){
++            resetClosedRailApproach(leg);return;
++        }
++        if(scan.current==null&&doors.stream().noneMatch(door->sameRailDoor(owner.door,door))){
++            var prepared=owner.prepared;
++            // The existing hold validator already checked this callback's body
++            // and support. Retire the visit/path, not a completed closed hold.
++            if(prepared!=null&&prepared==leg.railPreparedWindow&&prepared.held&&prepared.closed
++                    &&railPreparedContextMatches(ride,leg,prepared))owner.prepared=null;
+             resetClosedRailApproach(leg);return;
+         }
+         if(owner.prepared!=null&&leg.railPreparedWindow!=owner.prepared)owner.prepared=null;
+@@ -1419,7 +1440,7 @@
+                 var support=supports.stream().filter(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
+                         &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5).findFirst().orElse(null);
+                 if(support!=null){
+-                    var prepared=new RailPreparedWindow(++leg.railPreparationSequence,door,mc.player,goal,support);
++                    var prepared=new RailPreparedWindow(++leg.railPreparationSequence,ride,leg,door,mc.player,mc.level,goal,support);
+                     leg.railPreparedWindow=prepared;
+                     if(preparationOnly&&railClosedContextMatches(ride,leg,leg.railClosedApproach)
+                             &&sameRailDoor(leg.railClosedApproach.door,door))leg.railClosedApproach.prepared=prepared;

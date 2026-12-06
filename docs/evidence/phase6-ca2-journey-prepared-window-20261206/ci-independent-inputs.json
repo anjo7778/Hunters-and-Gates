@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "CA2_Journey_independent_saved_input_manifest",
+  "source_head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "checkout": "4249c1af89252c315faf63b328c1b3ab01365184",
+  "inputs": [
+    {
+      "name": "report",
+      "identity": {
+        "size_bytes": 483703,
+        "sha256": "57a45f81905866dd99385997c6fd432cb9470dd62d8f82946c58fc60017d9311",
+        "git_blob": "52d1143b4969f58074c160207a68c93e8a194647"
+      },
+      "full_readback": true
+    },
+    {
+      "name": "transit",
+      "identity": {
+        "size_bytes": 176065,
+        "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+        "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+      },
+      "full_readback": true
+    },
+    {
+      "name": "watchdog",
+      "identity": {
+        "size_bytes": 16962,
+        "sha256": "b780bfc3e5cc4d56cdee44ad7fc999fa68b92d7a3807b2b195e6484e1bed3567",
+        "git_blob": "14a73a85603bc02cfbcc9c569e503d3bf9f437bd"
+      },
+      "full_readback": true
+    },
+    {
+      "name": "custody",
+      "identity": {
+        "size_bytes": 1886,
+        "sha256": "9bc10e34a4358e9be5c7534ea59b7c5a3ab7cf471160d59e47c44c55a187be9a",
+        "git_blob": "d2c0e26c68c8cd92304511e71eb914a9944ef56e"
+      },
+      "full_readback": true
+    },
+    {
+      "name": "inventory",
+      "identity": {
+        "size_bytes": 14197,
+        "sha256": "9f1943a5465f196ba5d3101804be6d6e460cfa71917ac998ad9bdd3058cf5631",
+        "git_blob": "28d03b65d6813ba70405770e5129092206ecac18"
+      },
+      "full_readback": true
+    },
+    {
+      "name": "client_literals",
+      "identity": {
+        "size_bytes": 89412,
+        "sha256": "4ea382b2c1459cd811db48f98e64dcf06c5bfdbfcbf8cb5c4f6eec9554800f4a",
+        "git_blob": "6b31422fecc4aa14aa0dc4f001f83837f2113381"
+      },
+      "full_readback": true
+    }
+  ],
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "scope": "Pure read of saved report/source/watchdog and already-derived bounded raw log spans. No original endpoint or large whole-log fetch."
+}

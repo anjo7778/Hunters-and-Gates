@@ -1,0 +1,100 @@
+{
+  "kind": "read_only_tournament_initial_standability_v1",
+  "scope": "One current fixture invocation; original lazy predicates only; no additional native query",
+  "source_commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+  "original_test_timeout_ticks": "100",
+  "original_start": [
+    "6595304.5",
+    "-58.0",
+    "-9980791.5"
+  ],
+  "original_destination": [
+    "6595294.5",
+    "-58.0",
+    "-9980791.5"
+  ],
+  "observation": {
+    "original_call_returned": true,
+    "original_call_result": true,
+    "standable_entered": true,
+    "standable_scope_ended": true,
+    "body_helper_entered": true,
+    "body_helper_scope_ended": true,
+    "original_support_setBlock": {
+      "captured_normal_return": true,
+      "value": false
+    },
+    "translated_body_captured": true,
+    "translated_body": [
+      "6595294.199999988",
+      "-58.0",
+      "-9980791.800000012",
+      "6595294.800000012",
+      "-56.200000047683716",
+      "-9980791.199999988"
+    ],
+    "feet_construction_captured_nonnull": true,
+    "original_predicates": {
+      "server_level": {
+        "captured_normal_return": true,
+        "value": true
+      },
+      "finite_destination": {
+        "captured_normal_return": true,
+        "value": true
+      },
+      "body_below_min_height": {
+        "captured_normal_return": true,
+        "value": false
+      },
+      "body_above_max_height": {
+        "captured_normal_return": true,
+        "value": false
+      },
+      "body_outside_world_border": {
+        "captured_normal_return": true,
+        "value": false
+      },
+      "body_area_available": {
+        "captured_normal_return": true,
+        "value": true
+      },
+      "body_no_collision": {
+        "captured_normal_return": true,
+        "value": true
+      },
+      "body_loaded_and_unobstructed": {
+        "captured_normal_return": true,
+        "value": true
+      },
+      "floor_chunk_present": {
+        "captured_normal_return": true,
+        "value": true
+      },
+      "body_contains_liquid": {
+        "captured_normal_return": true,
+        "value": false
+      },
+      "floor_sturdy_up": {
+        "captured_normal_return": true,
+        "value": true
+      }
+    },
+    "original_body_chunk_returns": "1",
+    "original_body_missing_chunks": "0",
+    "first_missing_body_chunk": null,
+    "original_view_block_state_decisions": "37",
+    "original_view_unavailable_neighbour_decisions": "0",
+    "counter_saturated": false,
+    "observer_error": false
+  },
+  "limits": [
+    "Captured\u003dfalse means no successful capture, not proof that a getter was uninvoked",
+    "Predicates are sequential and not an atomic terrain snapshot",
+    "A support-setBlock Boolean is not a replacement for the original sturdy result",
+    "Unavailable collision-view neighbors use the original barrier fallback",
+    "A zero counter with an unobserved enclosing stage is not proof that stage ran",
+    "Feet construction is marked without adding BlockPos getters",
+    "No blocker identity, collision shape or later deferred-return outcome is measured"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "status": "SOURCE_SUPPORTED_PREPARED_WINDOW_LIFETIME_CORRECTION",
+  "scope": "Independent actual CA2 Journey ownership/fresh-window/timetable challenge. Saved-input analysis only; this is not a candidate source clearance or native acceptance.",
+  "source": {
+    "head": "e210d901071405b682af9888d9efe6c5acc4f430",
+    "checkout": "4249c1af89252c315faf63b328c1b3ab01365184",
+    "transit": {
+      "size_bytes": 176065,
+      "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+      "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+    },
+    "report": {
+      "size_bytes": 483703,
+      "sha256": "57a45f81905866dd99385997c6fd432cb9470dd62d8f82946c58fc60017d9311",
+      "git_blob": "52d1143b4969f58074c160207a68c93e8a194647"
+    }
+  },
+  "main_finding": "Current-visit approach ownership and a completed stationary platform preparation have different lifetimes. The tested source retires the active visit when its current closed geometry and same-door original eligible-open candidate are absent, and resetClosedRailApproach also silently deletes that owner's exact RailPreparedWindow. A held, positively closed preparation is therefore lost on ordinary visit departure, although the original fresh-opening contract requires waiting for a later same-door eligible opening.",
+  "actual_witnesses": [
+    {
+      "scope": "first eight logged events, exact Client raw-span packet independently rehashed",
+      "preparation": 3,
+      "held_client_tick": 19210,
+      "closure_client_tick": 19282,
+      "next_event": {
+        "ordinal": 8,
+        "preparation": 4,
+        "phase": "supported_goal_prepared",
+        "client_tick": 32698
+      },
+      "meaning": "The contiguous logged sequence contains no intervening support-invalidation or fresh-release event."
+    },
+    {
+      "scope": "last eight of 22 events in complete original report",
+      "preparation": 7,
+      "held_client_tick": 43232,
+      "closure_client_tick": 43283,
+      "next_event": {
+        "ordinal": 18,
+        "preparation": 8,
+        "phase": "supported_goal_prepared",
+        "client_tick": 56699
+      },
+      "meaning": "The contiguous report suffix contains no intervening support-invalidation or fresh-release event."
+    },
+    {
+      "scope": "actual support invalidation remains meaningful",
+      "preparation": 8,
+      "created_client_tick": 56699,
+      "invalidated_client_tick": 56700,
+      "replacement_preparation": 9,
+      "replacement_held_client_tick": 56711,
+      "replacement_closure_client_tick": 56756,
+      "meaning": "Preparation8 did lose the required support/actor predicate and was explicitly invalidated. Carry must not preserve this case."
+    }
+  ],
+  "source_cause": {
+    "current_visit_gate": "observeClosedRailVisit rejects moving vehicles and requires matching current itinerary and actual same-door geometry; reconcile resets on invalid context/scan or no current/eligible-open same door.",
+    "silent_clear": "resetClosedRailApproach lines1290-1294 deletes leg.railPreparedWindow only when owner.prepared is nonnull and reference-identical. It emits no preparation transition.",
+    "separate_support_validator": "holdRailPreparedWindow lines1458-1477 checks the same actual player, ground, centered goal, exact retained loaded support block/top and whole body footprint, then current crouch/no-forward/no-jump. A failed support predicate emits held_support_or_actor_invalidated before clearing.",
+    "fresh_entry_gate": "walkIntoVehicle lines787-814 requires held && closed && exact sameRailDoor from the original eligible-open list. It emits fresh_same_door_revalidated before clearing and authorizing the original subsequent guide/input path.",
+    "identity": "sameRailDoor requires vehicle, car, model, box and transformed world target equality; two alternating vehicles use different X targets and cannot be substituted."
+  },
+  "inference_limits": [
+    "The exact reset invocation, tick, active owner reference, and whether disappearance came from movement, client visibility, geometry or another current-visit predicate were not recorded. The normal source lifecycle and contiguous event witnesses support the silent owned-reset explanation; they do not convert a terminal sample into the missing callback.",
+    "The report has last8/22 with14 omitted. Combining the separately saved first8 log events yields16 observed event ordinals; events9-14 remain unobserved. No global claim of zero fresh-release events across all22 is made.",
+    "Failure cleanup is another explicit preparation clear, and is separate from the ongoing normal callback lifecycle. No asynchronous cleanup trace is invented.",
+    "Eligible selection is a client predicate result, not a native boarding/admission acknowledgment. All1085 retained authoritative wait readings have empty riding_vehicle; no future success or dwell guarantee is inferred."
+  ],
+  "source_supported_correction_boundary": [
+    "Carry only the exact owned RailPreparedWindow after the existing same-callback hold validator leaves it valid, held and positively closed.",
+    "Retire the active visit owner and its path/recovery/released-input state using existing reset behavior, while detaching only that qualifying preparation from the owner-cleared reference.",
+    "Pin and invalidate carried preparation by player, client level, ticket, journey, leg and screen. The present RailPreparedWindow has only a player pin; retiring its owner must not lose the owner's context protections.",
+    "Keep the original support/actor hold validation on every callback, exact same-door eligible-open fresh-release check, no different-body/nearest-owner replacement, ordinary physical input, native admission, deadlines, schedule and budgets.",
+    "Unheld, unclosed, context-invalid, support-invalid, moving-target approaches and unrelated legacy preparations retain their existing invalidation behavior. No source edit or launch was performed by this review."
+  ],
+  "timing_and_timetable": {
+    "failure_reason": "native-schedule",
+    "watchdog_total_elapsed_ms": 3481375,
+    "total_limit_ms": 4500000,
+    "watchdog_step_elapsed_ms": 53,
+    "step_limit_ms": 240000,
+    "clock_limit": "The 53ms watchdog field is elapsed since its current progress-reset observation point, not the whole international boarding wait. The complete report is explicitly the last completed report.",
+    "native_entry_millis": 1796536177336,
+    "native_deadline_millis": 1796538384436,
+    "budget_millis": 2207100,
+    "observations": 1085,
+    "observed_native_elapsed_ms": 2196950,
+    "observed_wall_elapsed_ms": 2196904,
+    "max_observed_native_sample_gap_ms": 2100,
+    "max_observed_wall_sample_gap_ms": 2087,
+    "last_saved_native_reading_before_deadline_ms": 10150,
+    "interpretation": "The retained native and observation-wall intervals progress closely over this wait. The later watchdog reason and earlier completed-report native reading have different capture points; the 10150ms difference does not establish a deadline error or authorize widening.",
+    "schedule_evidence": "The two initial/final schedule records agree after removing their capture-time active-status key. Eight saved eligible samples cover four visits/two recurring bodies. Declared departure opportunities do not establish continuous eligibility or an exact dispatch cause; no timetable/fleet/pacing change is supported."
+  },
+  "verification": {
+    "checks": 186,
+    "checker": {
+      "size_bytes": 16868,
+      "sha256": "98a4e5e0fb9cdc5bcc08963abf7f959d4127fa311f27b052a46237f46463a0c9",
+      "git_blob": "0679e0e18cd292b90d1c9b3dcd338a1e784a4fea"
+    },
+    "proof": {
+      "size_bytes": 26028,
+      "sha256": "b00094222b3aa0a927df0ee12b26f9403a7cc75ac9b487819f687dac381489b8",
+      "git_blob": "a4348307fc992998bac78ee4b27b933242b2691a"
+    },
+    "inputs": {
+      "size_bytes": 2069,
+      "sha256": "3057046745d37b48afae0f22f84f7552209854ae7a2387267fbf9bc29cf8ca56",
+      "git_blob": "c7ae7781c13b5bdc3719a26f81e494d1165c7575"
+    },
+    "literals": {
+      "size_bytes": 69212,
+      "sha256": "5f5f01b037b45d18c97886dfeff270c6984e251c58d5560e8296c289baaa2bbd",
+      "git_blob": "b8d3294c997e2ee1478554e25c4d8b20fd340811"
+    },
+    "external_log_span_packet": {
+      "size_bytes": 89412,
+      "sha256": "4ea382b2c1459cd811db48f98e64dcf06c5bfdbfcbf8cb5c4f6eec9554800f4a",
+      "git_blob": "6b31422fecc4aa14aa0dc4f001f83837f2113381"
+    },
+    "scope": "Complete original report/source/watchdog and supplied bounded log-span identities rehashed; all raw report slices mapped with exact UTF16 and byte offsets. Full large-log offset provenance remains attributed to Client's saved packet and was not reacquired."
+  },
+  "actions": {
+    "source_edits": false,
+    "native_execution": false,
+    "original_endpoints": false,
+    "large_whole_log_fetch": false,
+    "refs": false,
+    "deadline_or_policy_changes": false
+  }
+}

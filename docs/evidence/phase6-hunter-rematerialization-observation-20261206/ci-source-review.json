@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "status": "CLEAR_HUNTER_REMATERIALIZATION_OBSERVATION_SOURCE_ONLY",
+  "candidate": {
+    "size_bytes": 20560,
+    "sha256": "5baebbbcd846aa0c32698a2bc67164aa64450270970a16530779cdd5292d8da6",
+    "git_blob": "03ee59d339e19b9082534f41ebbad9678df16c59"
+  },
+  "base": {
+    "size_bytes": 15197,
+    "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+    "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+  },
+  "derivation": {
+    "size_bytes": 7421,
+    "sha256": "6c489a193ed171b1dbf3291df7f0ca050b2875e8ae61fe0d953baa181acc7978",
+    "git_blob": "fa97737000ed3030bd5efdaab42a06b26f26b84f"
+  },
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportHunterCityTravelGameTests.java",
+  "check_count": 125,
+  "checker": {
+    "size_bytes": 13549,
+    "sha256": "0faf28094649802fe8736ce75af5640e8bc4f41572695881f4e1de2c4ddc1a3f",
+    "git_blob": "0d213ab06dc69e9e58e9f7ae2ef236d6167ac21c"
+  },
+  "proof": {
+    "size_bytes": 9245,
+    "sha256": "f49e19ab016267177685ecffc1d95dd90fcb35957139ba9701157da0d7b33805",
+    "git_blob": "49c72f5b3bb930390371eafda2ee3a2abde7a0fd"
+  },
+  "inputs": {
+    "size_bytes": 1856,
+    "sha256": "26f190e695aebad65ec3d5ea9ded692e2c21da77b72aa944d93ca8951cb9dffb",
+    "git_blob": "f0c96174b9633c088a8e025d9e6ac598469f6fa3"
+  },
+  "source_findings": [
+    "Both sequential spans replay and reverse completely. Removing the observer class and erasing the five Boolean identity taps plus one numeric identity tap restores the exact original compound guard; all remaining source bytes are unchanged.",
+    "Original rematerialized null/identity comparisons, getVehicle(), profileFor(...) and marketGold read retain their lazy order and one original evaluation each. The numeric value is passed into the selected integral identity overload before the unchanged ==980 comparison.",
+    "Each original operand is evaluated before the tap body. An original thrown operand bypasses message publication and reaches the unchanged outer RuntimeException|Error cleanup/rethrow. The helper records only normally returned operands and contains its own failures.",
+    "The holder is a local allocation with three primitive-only field declarations; it stores no entity/profile/world/reference, has no thread-local/global collection and creates no callback. Allocation failure yields unavailable metadata, not a changed guard.",
+    "The unchanged assertion receives the identical message String. Only a normally false compound guard causes message evaluation to attempt publication; true returns immediately. The emitted flag is set before output; a null holder still has only this one original call site.",
+    "File and console writes have separate contained attempts. CREATE_NEW prevents replacement of an existing sidecar; the compact console fallback remains independent. Unknown working-directory profiles omit file placement."
+  ],
+  "integral_type_binding": {
+    "source": {
+      "size_bytes": 46829,
+      "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+      "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+    },
+    "source_span": "if (actor.kind() == ActorKind.HUNTER) { var p = SocietyServices.nativeData(server).getHunterProfile(actor.id()); return p == null ? 0 : Math.clamp(p.marketGold, 0, TransportState.MAX_MONEY); }",
+    "return_signature": "public static long balance(MinecraftServer server, Actor actor) {",
+    "conclusion": "Existing compiled source constrains marketGold to an integral-compatible call/return boundary. Int/long overloads return the exact passed primitive; the installed field descriptor is not claimed."
+  },
+  "integral_type_limits": "The exact installed SocietyHunterProfile field declaration is absent. No specific descriptor or overload selection is claimed. The existing compiled production use directly returns Math.clamp(p.marketGold,0,MAX_MONEY) from a long-returning method, establishing the integral-compatible boundary needed by int/long identity overloads; numeric980 alone was not used as a type proof.",
+  "output_findings": {
+    "normal_failure_pretty_bytes": 274,
+    "normal_failure_max_pretty_line": 62,
+    "normal_failure_complete_console_line_with_LF": 299,
+    "conservative_independent_field_pretty_bytes": 277,
+    "conservative_complete_console_line_with_CRLF": 303,
+    "refusal_pretty_bytes": 145,
+    "refusal_complete_console_line_with_CRLF": 176,
+    "runtime_pretty_body_cap": 2048,
+    "runtime_pretty_line_cap": 512,
+    "all_fixed_text_ASCII": true,
+    "basis": "Independent interpretation of the exact Java concatenation tokens, including the complete marker and LF/CRLF; the conservative independent-field case is explicitly a width model rather than an actual/reachable observation."
+  },
+  "retention_binding": {
+    "build": {
+      "size_bytes": 72488,
+      "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+      "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+    },
+    "workflow": {
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    "game_directory": "addon/build/{gametest-world,gametest-without-society}",
+    "output_files": [
+      "addon/build/modern-native-evidence/full-hunter-rematerialization-observation.json",
+      "addon/build/modern-native-evidence/without-society-hunter-rematerialization-observation.json"
+    ],
+    "existing_upload": "addon/build/modern-native-evidence/",
+    "source_lines": {
+      "build_profile_names": [
+        99,
+        100,
+        101
+      ],
+      "build_game_directory": 247,
+      "workflow_upload": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125
+      ]
+    }
+  },
+  "interpretation_limits": [
+    "Evaluation bits describe successful original Boolean returns captured by the tap; partial/error/unavailable state must be respected.",
+    "An abrupt original operand bypasses message publication and reaches the unchanged outer cleanup. No false-result packet is promised for an abrupt operand.",
+    "CREATE_NEW preserves an existing file rather than overwrite it; file-write failure is contained and the one bounded console attempt remains independent.",
+    "No installed field descriptor, Java compilation, JVM/native invocation, new original acquisition or runtime qualification is asserted."
+  ],
+  "recommendation": "Clear this exact observation-only fixture delta for root's next combined canonical21. No additional wrapper, property, retry, actor, native query, timing/route/bound change or isolated run is requested."
+}

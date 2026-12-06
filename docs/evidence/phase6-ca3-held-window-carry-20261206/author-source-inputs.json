@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "CA3_author_source_inputs",
+  "baseline": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "candidate": {
+    "size_bytes": 177429,
+    "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+    "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+  },
+  "derivation": {
+    "size_bytes": 5774,
+    "sha256": "9d2f4da7835db260d364c027e6cb6ee45ae3f9a51f22c4734cf5a79bedd03356",
+    "git_blob": "1264772d9fe7dcb22f3dfc1725bf8112383d0615"
+  },
+  "patch": {
+    "size_bytes": 5424,
+    "sha256": "a51179f4aa7cc26f2fa4b8dcc9d06065e941ebd8055e4f92c76b0c299f728116",
+    "git_blob": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec"
+  },
+  "checker": {
+    "size_bytes": 6767,
+    "sha256": "569ed5950cc352eb33e49a62f73596ad0e17e3f1927485c43c9c459dc57a684a",
+    "git_blob": "eec5f4d3dbeda530d02b414123811136c4968aea"
+  },
+  "proof": {
+    "size_bytes": 3284,
+    "sha256": "aaec61000e6f28ee208d7c9be8ee72b43d3506c2bb245bf54f21283f228c5c2a",
+    "git_blob": "3f54ac8da9acc9c1afb8cda0fd6f65e1d93bad26"
+  },
+  "invocation": "python source-check.py <restored-input-directory>",
+  "aliases": {
+    "Transit.before.java": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b",
+    "RenderedModernTransitJourneys.java": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf",
+    "edits.json": "1264772d9fe7dcb22f3dfc1725bf8112383d0615",
+    "candidate.patch": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec"
+  },
+  "scope": "Saved text only. No Java/native process, endpoint, tree/ref mutation, or qualification claim. The checker writes only its reproducible source-proof.json."
+}

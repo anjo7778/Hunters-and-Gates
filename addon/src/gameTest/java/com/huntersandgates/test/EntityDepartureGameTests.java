@@ -83,7 +83,7 @@ public final class EntityDepartureGameTests {
         var f = new Fixture(h);
         try {
             var start = f.actor.position();
-            var destination = start.add(start.x - f.chunk.getMinBlockX() < 8 ? 10 : -10, 0, 0);
+            var destination = start.add(start.x < f.arenaAnchor.getX() ? 10 : -10, 0, 0);
             h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), "Saved native return crosses a real section boundary");
             var floor = BlockPos.containing(destination).below();
             f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);
@@ -232,13 +232,14 @@ public final class EntityDepartureGameTests {
         final ServerLevel level;
         final HunterEntity actor;
         final ChunkPos chunk;
+        final BlockPos arenaAnchor;
         final List<Entity> bodies = new ArrayList<>();
         boolean closed;
         BlockPos floor;
         net.minecraft.world.level.block.state.BlockState oldFloor;
         Fixture(GameTestHelper h) {
             this.h = h; level = h.getLevel();
-            var point = h.absolutePos(new BlockPos(16, 2, 16)); chunk = new ChunkPos(point);
+            var point = h.absolutePos(new BlockPos(16, 2, 16)); arenaAnchor = point; chunk = new ChunkPos(point);
             actor = (HunterEntity) SololevelingModEntities.HUNTER.get().create(level);
             h.assertTrue(actor != null, "The pinned native Hunter entity exists");
             actor.setPos(chunk.getMinBlockX() + 8.5, point.getY(), chunk.getMinBlockZ() + 8.5);

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "IS1_complete_original_native_XML_result_and_standability_sidecar_custody",
+  "artifact_id": 15974424761,
+  "run_id": 47619282411,
+  "job_id": 145986451486,
+  "head": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+  "tree": "4dce9249178b32010c0ea2117b10b4e50dde9817",
+  "all265_archive_members_CRC_verified_before_interpretation": true,
+  "inventory": {
+    "size_bytes": 144484,
+    "sha256": "809834bd523d025b1ae4cf362f07c228896c3b0dd14e7f1922cc0ed7bb29951a",
+    "git_blob": "608aa44ad72ccb5ba32b48ce02ca0967c42e215f"
+  },
+  "preserved": [
+    {
+      "path": "gametest-without-society/gametest-results.xml",
+      "cache_key": "is1.zip.member.gametest_without_society_gametest_results_xml",
+      "size_bytes": 72014,
+      "sha256": "1db01c64283eaf42d101d35d021753c0c1d2ab97dbb235efe32b6396bc78d9ff",
+      "git_blob": "6cd9618365d3bf228c97c025d43921ac4af1254b",
+      "complete_original": true,
+      "full_readback": true
+    },
+    {
+      "path": "gametest-world/gametest-results.xml",
+      "cache_key": "is1.zip.member.gametest_world_gametest_results_xml",
+      "size_bytes": 120433,
+      "sha256": "79049a55a0602d3594a49d604b49611b93688d786385038950f0726793fb8449",
+      "git_blob": "b2d71f0892a30cacd21515e89fdc7c3b0e14545c",
+      "complete_original": true,
+      "full_readback": true
+    },
+    {
+      "path": "modern-native-evidence/initial-standability-collection.json",
+      "cache_key": "is1.zip.member.modern_native_evidence_initial_standability_collection_json",
+      "size_bytes": 1488,
+      "sha256": "fc337a42a88a0a9c1ee715b782f50ed2c6fc482c79bf6638248696b35ec0db54",
+      "git_blob": "02d8fa368458684be2538f2ec949a7d4cd506b85",
+      "complete_original": true,
+      "full_readback": true
+    },
+    {
+      "path": "modern-native-evidence/full-tournament-initial-standability-observation.json",
+      "cache_key": "is1.zip.member.modern_native_evidence_full_tournament_initial_standability_observation_json",
+      "size_bytes": 3062,
+      "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+      "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0",
+      "complete_original": true,
+      "full_readback": true
+    },
+    {
+      "path": "modern-native-evidence/without-society-tournament-initial-standability-observation.json",
+      "cache_key": "is1.zip.member.modern_native_evidence_without_society_tournament_initial_standability_observation_json",
+      "size_bytes": 3070,
+      "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+      "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb",
+      "complete_original": true,
+      "full_readback": true
+    },
+    {
+      "path": "result.json",
+      "cache_key": "is1.zip.member.result_json",
+      "size_bytes": 16813,
+      "sha256": "4ce8bd5d38c2ad07e5e10c11541364d53524f32ef57ba9f259855b8cf51d8ec9",
+      "git_blob": "a0e58c866af7ff00eabcb3ef3bea5c2fbf1894e7",
+      "complete_original": true,
+      "full_readback": true
+    }
+  ],
+  "original_endpoint_requests": 1,
+  "whole_original_text_before_analysis": true
+}

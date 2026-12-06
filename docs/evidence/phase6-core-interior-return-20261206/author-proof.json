@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "status": "PASS_CANONICAL_CORE_INTERIOR_FIXTURE_SOURCE_ONLY",
+  "checks": 86,
+  "check_names": [
+    "baseline complete content",
+    "baseline exact whole identity",
+    "candidate complete content",
+    "candidate exact whole identity",
+    "derivation complete content",
+    "derivation exact whole identity",
+    "geometry_review complete content",
+    "geometry_review exact whole identity",
+    "geometry_proof complete content",
+    "geometry_proof exact whole identity",
+    "template_summary complete content",
+    "template_summary exact whole identity",
+    "one canonical fixture and sole source parent",
+    "three explicit sequential edits",
+    "complete baseline and candidate bound",
+    "forward exact span 0",
+    "forward exact span 1",
+    "forward exact span 2",
+    "whole forward candidate",
+    "reverse exact span 2",
+    "reverse exact span 1",
+    "reverse exact span 0",
+    "whole inverse canonical baseline",
+    "only exact sign expression changed",
+    "independent three-change erasure restores whole file",
+    "exact three anchor mentions",
+    "existing absolutePos invoked once",
+    "retain original return before original chunk construction",
+    "no production observer introduced",
+    "unique complete signature     public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h)",
+    "unique complete signature     public static void nativeTournamentReturnMovesOnlyAfterSectionTraversal(GameTestHelper h)",
+    "entire original test restored by sign erasure only",
+    "unique complete signature         Fixture(GameTestHelper h)",
+    "unique complete signature         Fixture(GameTestHelper h)",
+    "entire original constructor restored by one assignment erasure",
+    "unique complete signature     public static void chunkDemotionRetiresNpcEffectsAfterTraversalAndRejectsRapidReuse(GameTestHelper h)",
+    "unique complete signature     public static void chunkDemotionRetiresNpcEffectsAfterTraversalAndRejectsRapidReuse(GameTestHelper h)",
+    "whole protected method exact     public static void chunkDemotionRetiresNpcEffectsAfterTraversalAndRejectsRapidReuse(GameTestHelper h)",
+    "unique complete signature     private static void observeTournamentReturnFailure(",
+    "unique complete signature     private static void observeTournamentReturnFailure(",
+    "whole protected method exact     private static void observeTournamentReturnFailure(",
+    "unique complete signature     private static java.util.Map<String, Object> observedGuardOperand(",
+    "unique complete signature     private static java.util.Map<String, Object> observedGuardOperand(",
+    "whole protected method exact     private static java.util.Map<String, Object> observedGuardOperand(",
+    "unique complete signature     private static List<Object> observationPosition(",
+    "unique complete signature     private static List<Object> observationPosition(",
+    "whole protected method exact     private static List<Object> observationPosition(",
+    "unique complete signature     private static Object observationNumber(",
+    "unique complete signature     private static Object observationNumber(",
+    "whole protected method exact     private static Object observationNumber(",
+    "unique complete signature     private static String boundedObservationText(",
+    "unique complete signature     private static String boundedObservationText(",
+    "whole protected method exact     private static String boundedObservationText(",
+    "unique complete signature     static PersistentEntitySectionManager<Entity> manager(",
+    "unique complete signature     static PersistentEntitySectionManager<Entity> manager(",
+    "whole protected method exact     static PersistentEntitySectionManager<Entity> manager(",
+    "unique complete signature         PowerEffectEntity effect()",
+    "unique complete signature         PowerEffectEntity effect()",
+    "whole protected method exact         PowerEffectEntity effect()",
+    "unique complete signature         Entity witness()",
+    "unique complete signature         Entity witness()",
+    "whole protected method exact         Entity witness()",
+    "unique complete signature         void visibility(Visibility visibility)",
+    "unique complete signature         void visibility(Visibility visibility)",
+    "whole protected method exact         void visibility(Visibility visibility)",
+    "unique complete signature         @Override public void close()",
+    "unique complete signature         @Override public void close()",
+    "whole protected method exact         @Override public void close()",
+    "all imports and annotations before first method unchanged",
+    "exact original safety/setup literal h.assertTrue(!new ChunkPos(BlockPos.containing(destination)).equals(f.chunk), \"Saved native return crosses a real section boundary\");",
+    "exact original safety/setup literal f.floor = floor; f.oldFloor = f.level.getBlockState(floor); f.level.setBlock(floor, Blocks.STONE.defaultBlockState(), 2);",
+    "exact original safety/setup literal h.assertTrue(com.huntersandgates.platform.PowerTargets.standable(f.actor, destination),",
+    "exact original safety/setup literal actor.setPos(chunk.getMinBlockX() + 8.5, point.getY(), chunk.getMinBlockZ() + 8.5);",
+    "exact original safety/setup literal actor.setNoAi(true); actor.setNoGravity(true);",
+    "exact original safety/setup literal if (floor != null) level.setBlock(floor, oldFloor, 2);",
+    "both original100tick bounds",
+    "both originalone-tick callbacks",
+    "same ten-block magnitude and unchanged YZ",
+    "conditional geometry peer status and exact baseline",
+    "exact geometry proof identity",
+    "independent1024-model geometry proof bound",
+    "geometry uses exact proposed direction",
+    "exact dense32x16x32 template",
+    "template original identity bound",
+    "native transform and actual cause limitations retained",
+    "runtime source preparation only"
+  ],
+  "source_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+  "base": {
+    "size_bytes": 19255,
+    "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+    "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+  },
+  "candidate": {
+    "size_bytes": 19306,
+    "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+    "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+  },
+  "derivation": {
+    "size_bytes": 2568,
+    "sha256": "4cf6e464ea9a545d938728b69428825c88738fa853ebd5c49ef512d84e95742e",
+    "git_blob": "630015ecdcda1c0495a01e9adfbcffe4ed0ae22a"
+  },
+  "original_target_method": {
+    "size_bytes": 4415,
+    "sha256": "106310d34337c98eb736a7cf6f12178c94af480563c631ff2f3c8c8ed45ea896",
+    "git_blob": "6058d4cb354035e5843f0851e86c4cb88dbbf821"
+  },
+  "original_constructor": {
+    "size_bytes": 1557,
+    "sha256": "8fcdcc0af8af85453158e106a5df2ccb84eb4ede08bb2b53aefabeaf3a9e765d",
+    "git_blob": "a4ae9bc0de55a10a265c032a3b359d6c864ccd77"
+  },
+  "protected_complete_methods": [
+    {
+      "signature": "    public static void chunkDemotionRetiresNpcEffectsAfterTraversalAndRejectsRapidReuse(GameTestHelper h)",
+      "identity": {
+        "size_bytes": 3330,
+        "sha256": "5d3a906fd0d38d7f69cb529936cb291c1604049391ee1128baf2489d13d433d6",
+        "git_blob": "191be8f55fb285da31a4cb29fe35308051223de7"
+      }
+    },
+    {
+      "signature": "    private static void observeTournamentReturnFailure(",
+      "identity": {
+        "size_bytes": 4975,
+        "sha256": "382ad70e110aa3a1c14396c995b7b3456dc67c5b37ab9fe0153cae7006aa554c",
+        "git_blob": "11ba2f6177c73f44da0a576b5ba73ec5ccff7c9d"
+      }
+    },
+    {
+      "signature": "    private static java.util.Map<String, Object> observedGuardOperand(",
+      "identity": {
+        "size_bytes": 289,
+        "sha256": "6bc60072c3bd2864555f01e1f3b540506a3148fc605f40fd861d967e83ba8d8f",
+        "git_blob": "20fbe2f325e9219dc2cae44b23c02c74367d9ccd"
+      }
+    },
+    {
+      "signature": "    private static List<Object> observationPosition(",
+      "identity": {
+        "size_bytes": 192,
+        "sha256": "cf7a4bff6d5a424e7606864434eb7f790dc9ec889d66443969d0e027d96265bd",
+        "git_blob": "da2cc1cfe25802402a97339258a4c375534f431f"
+      }
+    },
+    {
+      "signature": "    private static Object observationNumber(",
+      "identity": {
+        "size_bytes": 138,
+        "sha256": "91f68e6fd7ef1b5015533534f8af67793147d88cfd0538fa8a1206c91c0f79ec",
+        "git_blob": "2492d1db8f6b1d30ba27a5fe5b61753cc671a1c3"
+      }
+    },
+    {
+      "signature": "    private static String boundedObservationText(",
+      "identity": {
+        "size_bytes": 174,
+        "sha256": "9c2a3307bf8a37c2c072c90bb4e5d172b51523c7d492383540320ec1fabcba7c",
+        "git_blob": "5d6d823c31d2d2d36c0e02a3050b158b9a8e01c6"
+      }
+    },
+    {
+      "signature": "    static PersistentEntitySectionManager<Entity> manager(",
+      "identity": {
+        "size_bytes": 431,
+        "sha256": "7506e7cff75dba09b2b459a3eeafb27b707c7090408d3d37516f19d2baec5e44",
+        "git_blob": "854aa4f7754fe8db1aca420487892efac3dd6952"
+      }
+    },
+    {
+      "signature": "        PowerEffectEntity effect()",
+      "identity": {
+        "size_bytes": 366,
+        "sha256": "6784e8514d148d15be12452d029077cacd2d85daf54608efdbd151d18945630e",
+        "git_blob": "9b9b672c505ca8d12069a49fa8037444756cb6e1"
+      }
+    },
+    {
+      "signature": "        Entity witness()",
+      "identity": {
+        "size_bytes": 442,
+        "sha256": "eb2a6c175505f80c356681dbf166fce3e9f2d0cf2591a1cfb8c5f8a9bd2e4703",
+        "git_blob": "6b90267622c7fc5bdff203934aba88c7ee41a0d8"
+      }
+    },
+    {
+      "signature": "        void visibility(Visibility visibility)",
+      "identity": {
+        "size_bytes": 104,
+        "sha256": "71d9bd5e90e2ca273e632efdb3bb5a84f0983b98fdcb69368e4660022fa0f9c0",
+        "git_blob": "e4e45141349675bf2d28e4db9d779ab58639809d"
+      }
+    },
+    {
+      "signature": "        @Override public void close()",
+      "identity": {
+        "size_bytes": 359,
+        "sha256": "c7e54370fb849806840e0edc29a88dc73eea0f50e4e466f7b4ef9dd6b4afb620",
+        "git_blob": "8fb38b929698e31272a4d4fb7546e337e82e6a5e"
+      }
+    }
+  ],
+  "geometry_review": {
+    "size_bytes": 6962,
+    "sha256": "af5f0018d18c43418fac3c5bd99b4c3dbd5d3fea32fe4bbf3b20c00784bb3347",
+    "git_blob": "d78e2833edff812d2d21571c893b6047a0f38b4b"
+  },
+  "geometry_proof": {
+    "size_bytes": 8492,
+    "sha256": "1819da009881cca2e84176048f297d78e3a6d86c6c3728b6475e50e686388658",
+    "git_blob": "9a92a5552321ae481e618b8a087b1702e58441bd"
+  },
+  "template_summary": {
+    "size_bytes": 1673,
+    "sha256": "4dedd3cf566147d85efdf67bc538ae7a2eb3a52564257028385f15037e09f376",
+    "git_blob": "952432b85fe3cd905c4d86a136f8f8c857cf95d8"
+  },
+  "qualification": "No Java compilation or native execution. Source preservation is checked here; the independent geometry theorem is attributed and retains its explicit placement-contract/body-size limits. Actual collision freedom and previous collider identity are not asserted."
+}

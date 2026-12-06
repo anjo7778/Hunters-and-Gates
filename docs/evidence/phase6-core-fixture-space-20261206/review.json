@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "status": "CLEAR_CONDITIONAL_TEMPLATE_GEOMETRY_THEOREM",
+  "scope": "Read-only source/template analysis; no production edit, runtime, new native original, ref or tree action.",
+  "template": {
+    "size_bytes": 46968,
+    "sha256": "327cb0774aa61a7641bcfe6552f4fbe829eed71389d33a668e3e5d56b2c18e0e",
+    "git_blob": "81fb312678bac757e7593419905fa0c4538bb135"
+  },
+  "canonical_fixture": {
+    "size_bytes": 19255,
+    "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+    "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+  },
+  "decoder": {
+    "size_bytes": 2958,
+    "sha256": "ec5c4d0df1577f47eae07d26b625bdec3b4cbffe49ff0fb635576889fbf5190b",
+    "git_blob": "0379568304953878f3bccadff3634b1ae3d87860"
+  },
+  "template_summary": {
+    "size_bytes": 1673,
+    "sha256": "4dedd3cf566147d85efdf67bc538ae7a2eb3a52564257028385f15037e09f376",
+    "git_blob": "952432b85fe3cd905c4d86a136f8f8c857cf95d8"
+  },
+  "geometry_checker": {
+    "size_bytes": 10780,
+    "sha256": "efc9c130e742fe763e75760c272bdd1892586e7215e12c99c5b45f051720ff3c",
+    "git_blob": "30d7ce5f4c5389a9139924418e5b4b8f7640dfcd"
+  },
+  "geometry_proof": {
+    "size_bytes": 8492,
+    "sha256": "1819da009881cca2e84176048f297d78e3a6d86c6c3728b6475e50e686388658",
+    "git_blob": "9a92a5552321ae481e618b8a087b1702e58441bd"
+  },
+  "acquisition": {
+    "immutable_source_commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+    "path": "addon/src/gameTest/resources/data/huntersgates/structure/formation_arena.nbt",
+    "failed_text_response": {
+      "size_bytes": 551,
+      "sha256": "3532edc64f54844d63a1a7a4339daeb8cba4610766528f6f7b4fe7bd226aa21b",
+      "git_blob": "28488279290f58a09009557b499ae9e7493dff15"
+    },
+    "successful_base64_response": {
+      "size_bytes": 65187,
+      "sha256": "4a2e0841cd7c05dbc11ed4f663ff19827675408da8fb0436ce1e5241ca004827",
+      "git_blob": "07383c60a52e9005a7ca25e2420601cb16dc3dbe"
+    },
+    "contract": "The UTF-8 blob reader rejected the binary source once. A distinct supported immutable fetch_file encoding=base64 response was saved intact, strictly decoded and all original compressed-byte identities matched. No native artifact or job-log endpoint was requested."
+  },
+  "exact_template": {
+    "size": [
+      32,
+      16,
+      32
+    ],
+    "complete_cells": 16384,
+    "stone_y0": 1024,
+    "air_y1_through15": 15360,
+    "entities": 0,
+    "decoded_git_blob": "3467b0ff36b4d61b65229ef394abaee9c8e31ea2"
+  },
+  "finding": [
+    "The fixture constructs its actor at the existing anchor's chunk min plus 8.5 in both horizontal axes. Both actual IS1 snapshots retain that exact chunk-local offset.",
+    "With that start, original start.x - chunkMinX < 8 is false and the destination always moves -10 along world X. The template alone does not ensure this world-X destination remains inside its authored air.",
+    "Under the explicitly stated common integer quarter-turn-plus-translation template/absolutePos placement model, the complete 4x16x16 enumeration includes 96 placements in which the original destination body exceeds the template footprint.",
+    "Retaining the existing absolutePos(16,2,16) result and choosing +10 when start.x < anchor.getX(), otherwise -10, keeps the destination body in authored air in all 1,024 modeled placements. This is direction toward the anchor; the ten-block move can pass it and is not claimed to minimize distance to it."
+  ],
+  "measured_body_bound": {
+    "half_width": "0.300000012",
+    "height": "1.8",
+    "source_snapshots": [
+      {
+        "input": "full-snapshot.json",
+        "identity": {
+          "size_bytes": 3062,
+          "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+          "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0"
+        }
+      },
+      {
+        "input": "without-snapshot.json",
+        "identity": {
+          "size_bytes": 3070,
+          "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+          "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb"
+        }
+      }
+    ]
+  },
+  "proven_ranges": {
+    "half_width": "0.300000012",
+    "height": "1.8",
+    "destination_center_x_range": [
+      "5.5",
+      "25.5"
+    ],
+    "destination_center_z_range": [
+      "8.5",
+      "24.5"
+    ],
+    "body_x_range": [
+      "5.199999988",
+      "25.800000012"
+    ],
+    "body_z_range": [
+      "8.199999988",
+      "24.800000012"
+    ],
+    "body_y_range": [
+      "2",
+      "3.8"
+    ],
+    "support_cell_y": "1"
+  },
+  "preserved_proposal_requirements": [
+    "One canonical fixture file only; retain the existing computed BlockPos rather than invoke absolutePos again.",
+    "Keep the original actor/start, Y/Z, absolute ten-block displacement, actual section-crossing assertion, native standable guard, saved-return/traversal protocol, 100-tick bound and one-tick delayed check.",
+    "Keep the existing single support-block write and exact old-floor restoration. No new terrain clearing, loading, entity removal or collision bypass."
+  ],
+  "explicit_limits": [
+    "The exact GameTestHelper.absolutePos/StructureTemplate transform implementation and assertion-to-XML coordinate mapping were not located in this evidence scope. The quarter-turn placement contract is an explicit model assumption, not a falsely attributed native source proof.",
+    "The XML failure coordinate is never used as the structure origin. The actual failing body's membership in the template and actual block-versus-entity collider remain unproved.",
+    "Zero template entities and authored air do not establish absence of live entities, later block changes or every native collision shape. The original standable check remains authoritative.",
+    "The measured half-width and height are conservative for the two retained IS1 snapshots; arbitrary actor dimensions are not claimed.",
+    "No runtime success or canonical qualification is inferred."
+  ],
+  "reproducibility": {
+    "steps": [
+      "Strictly decode the saved base64 response to formation_arena.nbt and verify all compressed-byte hashes.",
+      "Place the exact decoder beside that binary and run inspect_template.py to reproduce template-decoded.json and template-summary.json with the bound identities.",
+      "Place the exact canonical fixture and two saved snapshots under the checker input basenames; run check_geometry.py to reproduce the 54,639-check proof."
+    ],
+    "derived_decoded_body": "Complete deterministic decoded JSON is reproducible from the immutable binary/parser; its hash is pinned, but a duplicate Git blob save is not asserted."
+  },
+  "checker_development_note": "Before freezing, the local checker was corrected to bind the annotation together with its method name (the annotation alone occurs twice), and to prove direction toward the anchor instead of an incorrect stronger nearest-distance assertion. No Java/source proposal or saved original changed."
+}

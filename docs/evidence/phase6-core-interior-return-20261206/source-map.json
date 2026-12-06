@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "canonical_Core_fixture_interior_direction_source_map",
+  "source_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "before": "20d185b9eb119f73d64054209d195798aa3f29c9",
+      "after": "007a1a1863dee556b4691a09d5acbe7b637da7e1",
+      "size_bytes": 19306,
+      "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+      "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+    }
+  ],
+  "source_only": true
+}

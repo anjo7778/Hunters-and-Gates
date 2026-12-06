@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "kind": "CA2_journey_saved_only_analysis_proof",
+  "status": "PASS",
+  "checks": [
+    "whole saved report identity",
+    "whole saved watchdog identity",
+    "tested Transit identity",
+    "bounded log literals identity",
+    "initial log facts identity",
+    "deadline source literals identity",
+    "log literal 0",
+    "log literal 1",
+    "log literal 2",
+    "log literal 3",
+    "log literal 4",
+    "log literal 5",
+    "log literal 6",
+    "log literal 7",
+    "log literal 8",
+    "log literal 9",
+    "log literal 10",
+    "log literal 11",
+    "log literal 12",
+    "log literal 13",
+    "log literal 14",
+    "log literal 15",
+    "log literal 16",
+    "log literal 17",
+    "log literal 18",
+    "log literal 19",
+    "log literal 20",
+    "log literal 21",
+    "log literal 22",
+    "log literal 23",
+    "log literal 24",
+    "log literal 25",
+    "log literal 26",
+    "log literal 27",
+    "source literal 0",
+    "source literal 1",
+    "source literal 2",
+    "source literal 3",
+    "source literal 4",
+    "source literal 5",
+    "source literal 6",
+    "actual checkout",
+    "failed native schedule",
+    "exact terminal step",
+    "stall and total scopes",
+    "watchdog agreement",
+    "active native interval",
+    "budget subtraction",
+    "finite normalized schedules",
+    "finite components",
+    "unchanged bound arithmetic",
+    "rounded budget",
+    "progress retained",
+    "progress first",
+    "progress last",
+    "no positive riding string in retained progress",
+    "separate diagnostic entry",
+    "exact rolling suffix",
+    "contiguous suffix transitions",
+    "first eight logged",
+    "two explicit silent-between-event pairs",
+    "eight eligible samples",
+    "eligible gates",
+    "same two bodies across visits",
+    "six absent middle events",
+    "known silent clear",
+    "support invalidation event precedes clear",
+    "fresh event precedes clear",
+    "no ad hoc held release",
+    "whole raw JSON location pass"
+  ],
+  "check_count": 70,
+  "inputs": {
+    "report": {
+      "size_bytes": 483703,
+      "sha256": "57a45f81905866dd99385997c6fd432cb9470dd62d8f82946c58fc60017d9311",
+      "git_blob": "52d1143b4969f58074c160207a68c93e8a194647"
+    },
+    "watchdog": {
+      "size_bytes": 16962,
+      "sha256": "b780bfc3e5cc4d56cdee44ad7fc999fa68b92d7a3807b2b195e6484e1bed3567",
+      "git_blob": "14a73a85603bc02cfbcc9c569e503d3bf9f437bd"
+    },
+    "transit": {
+      "size_bytes": 176065,
+      "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+      "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+    },
+    "log_packet": {
+      "size_bytes": 89412,
+      "sha256": "4ea382b2c1459cd811db48f98e64dcf06c5bfdbfcbf8cb5c4f6eec9554800f4a",
+      "git_blob": "6b31422fecc4aa14aa0dc4f001f83837f2113381"
+    },
+    "log_facts": {
+      "size_bytes": 5775,
+      "sha256": "c79de168226b16777c60ee6211a9dd46d4529ee2f1a043b8c8d555dd7ed16225",
+      "git_blob": "36a7cd5ffa6422483d4c8948f3c202a17ffc93d1"
+    },
+    "source_packet": {
+      "size_bytes": 28416,
+      "sha256": "37d5bf7e10c5583da55f1df4f20f4f0dc24481bfbea0643c1eae89f1e9dd9a7d",
+      "git_blob": "8fff6a887626780e3ddc71555ff83271c9b3c5b1"
+    }
+  },
+  "outputs": {
+    "literals": {
+      "size_bytes": 63372,
+      "sha256": "77b0b149fd0309f6e297ed6ea1b65cd7becbde9403c4a2ff984fa1b81e8075f3",
+      "git_blob": "938eea543183794a106ef57447586d093bb737ca"
+    },
+    "facts": {
+      "size_bytes": 11078,
+      "sha256": "5238a2e082c759ff52260321be3a046ab4916d4fa8958a34cc60532624bec668",
+      "git_blob": "51c4f9b9c1388f036414c1890fe42411fed65008"
+    }
+  },
+  "no_original_or_native_invocation": true,
+  "inference_limit": "This verifies literal identities, arithmetic, phase ordering and source shape, not an unobserved runtime reset invocation."
+}

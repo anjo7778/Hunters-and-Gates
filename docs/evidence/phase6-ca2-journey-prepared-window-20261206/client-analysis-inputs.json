@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "CA2_Journey_saved_original_analysis_inputs",
+  "checker": {
+    "size_bytes": 13750,
+    "sha256": "3f845a73db8b5d924a852d5fbfa941ffd1bb268276792a9bd0694dda7e7193c0",
+    "git_blob": "a6a2cfd96a682c6c176000ae50fdfcdc21b9b97a"
+  },
+  "proof": {
+    "size_bytes": 3821,
+    "sha256": "5e7617a6d246b2a4428771bf4c01aa435da9083c858b8a533db0f55a29087fa2",
+    "git_blob": "1a2b9b813e69a9e0e25f6f02cfd31603a26a6ba1"
+  },
+  "facts": {
+    "size_bytes": 11078,
+    "sha256": "5238a2e082c759ff52260321be3a046ab4916d4fa8958a34cc60532624bec668",
+    "git_blob": "51c4f9b9c1388f036414c1890fe42411fed65008"
+  },
+  "literals": {
+    "size_bytes": 63372,
+    "sha256": "77b0b149fd0309f6e297ed6ea1b65cd7becbde9403c4a2ff984fa1b81e8075f3",
+    "git_blob": "938eea543183794a106ef57447586d093bb737ca"
+  },
+  "analysis": {
+    "size_bytes": 8367,
+    "sha256": "549d4321250cbc02ef5da95ffb4723e82235a6cc93486832baa80a17c137fc76",
+    "git_blob": "0d431f29c2565cd924aa39a8467a16862dd8b368"
+  },
+  "invocation": "python analyze.py <restored-work-root>",
+  "aliases": {
+    "ca2-journey-original-files/result.json": "52d1143b4969f58074c160207a68c93e8a194647",
+    "ca2-journey-original-files/diagnostic-watchdog-modern-smoke.txt": "14a73a85603bc02cfbcc9c569e503d3bf9f437bd",
+    "ca3-held-window-carry/Transit.before.java": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b",
+    "ca3-held-window-carry/log-literals.json": "6b31422fecc4aa14aa0dc4f001f83837f2113381",
+    "ca3-held-window-carry/log-facts.json": "36a7cd5ffa6422483d4c8948f3c202a17ffc93d1",
+    "ca3-held-window-carry/deadline-source-literals.json": "8fff6a887626780e3ddc71555ff83271c9b3c5b1"
+  },
+  "scope": "Original log budget remains spent. Do not fetch the whole >3.5 MB original log; bounded saved projection is the required input. The saved original report/watchdog may be restored from their preserved bodies. This pure checker parses only saved JSON/text and writes three reproducible bounded output files."
+}

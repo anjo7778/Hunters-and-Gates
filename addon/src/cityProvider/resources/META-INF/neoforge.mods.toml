@@ -34,3 +34,6 @@ ordering="AFTER"
 side="BOTH"
 
 # HG_NATIVE_CONSTRUCTION_MIXIN
+
+[[mixins]]
+config="huntersgates-cityworld-market-frontage.mixins.json"

@@ -1,0 +1,373 @@
+Disposable city fixture watchdog
+fixture=modern-smoke
+recorded_at=2026-12-05T21:19:39.291762010Z
+reason=total
+step=wait for a real empty charter aircraft with open doors
+step_sequence=993
+step_elapsed_ms=1878
+total_elapsed_ms=4500074
+step_limit_ms=240000
+total_limit_ms=4500000
+scope=platform thread states, lock identities and Java symbols only; unknown thread names redacted; no locals, objects, paths, arguments or environment
+limits=candidates 512, threads 64, frames 48, characters 131072
+observed_thread_count=29
+selected_thread_count=29
+
+thread_id=1 name=Render thread state=RUNNABLE native=false suspended=false lock_owner_id=-1 blocked_count=52 waited_count=11448
+  at org.lwjgl.opengl.GL30C.glBindVertexArray:-2
+  at org.lwjgl.opengl.GL30.glBindVertexArray:2283
+  at com.mojang.blaze3d.platform.GlStateManager._glBindVertexArray:289
+  at com.mojang.blaze3d.vertex.VertexBuffer.bind:109
+  at net.minecraft.client.renderer.LevelRenderer.renderSectionLayer:1325
+  at net.minecraft.client.renderer.LevelRenderer.renderLevel:969
+  at net.minecraft.client.renderer.GameRenderer.renderLevel:1271
+  at net.minecraft.client.renderer.GameRenderer.render:1024
+  at net.minecraft.client.Minecraft.runTick:1195
+  at net.minecraft.client.Minecraft.run:807
+  at net.minecraft.client.main.Main.main:230
+  at java.lang.invoke.LambdaForm$DMH/0x0000772ce0003000.invokeStatic:-1
+  at java.lang.invoke.LambdaForm$MH/0x0000772ce0004000.invoke:-1
+  at java.lang.invoke.Invokers$Holder.invokeExact_MT:-1
+  at jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl:154
+  at jdk.internal.reflect.DirectMethodHandleAccessor.invoke:103
+  at java.lang.reflect.Method.invoke:580
+  at net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget:136
+  at net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService:124
+  at net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService:23
+  at net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4:118
+  at net.neoforged.fml.loading.targets.CommonLaunchHandler$$Lambda/0x0000772ce03b4b48.run:-1
+  at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch:30
+  at cpw.mods.modlauncher.LaunchServiceHandler.launch:53
+  at cpw.mods.modlauncher.LaunchServiceHandler.launch:71
+  at cpw.mods.modlauncher.Launcher.run:103
+  at cpw.mods.modlauncher.Launcher.main:74
+  at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept:26
+  at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept:23
+  at cpw.mods.bootstraplauncher.BootstrapLauncher.run:210
+  at cpw.mods.bootstraplauncher.BootstrapLauncher.main:69
+  at java.lang.invoke.LambdaForm$DMH/0x0000772ce0003000.invokeStatic:-1
+  at java.lang.invoke.LambdaForm$MH/0x0000772ce0004000.invoke:-1
+  at java.lang.invoke.Invokers$Holder.invokeExact_MT:-1
+  at jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl:154
+  at jdk.internal.reflect.DirectMethodHandleAccessor.invoke:103
+  at java.lang.reflect.Method.invoke:580
+  at net.neoforged.devlaunch.Main.main:57
+
+thread_id=2700 name=Server thread state=RUNNABLE native=false suspended=false lock_owner_id=-1 blocked_count=5204 waited_count=10842227
+  at net.solocraft.procedures.DungeonResetProcedure.execute:36
+  at net.solocraft.procedures.DungeonResetProcedure.onPlayerTick:24
+  at java.lang.invoke.LambdaForm$DMH/0x0000772ce0003000.invokeStatic:-1
+  at java.lang.invoke.LambdaForm$MH/0x0000772ce266b400.invoke:-1
+  at java.lang.invoke.LambdaForm$MH/0x0000772ce0352000.invokeExact_MT:-1
+  at net.neoforged.bus.EventListenerFactory$onPlayerTick/0x0000772ce1480000.invoke:-1
+  at net.neoforged.bus.EventBus.post:360
+  at net.neoforged.bus.EventBus.post:328
+  at net.neoforged.neoforge.event.EventHooks.firePlayerTickPost:980
+  at net.minecraft.world.entity.player.Player.tick:332
+  at net.minecraft.server.level.ServerPlayer.doTick:556
+  at net.minecraft.server.network.ServerGamePacketListenerImpl.tick:260
+  at net.minecraft.network.Connection.tick:412
+  at net.minecraft.server.network.ServerConnectionListener.tick:159
+  at net.minecraft.server.MinecraftServer.tickChildren:1051
+  at net.minecraft.server.MinecraftServer.tickServer:917
+  at net.minecraft.client.server.IntegratedServer.tickServer:110
+  at net.minecraft.server.MinecraftServer.runServer:707
+  at net.minecraft.server.MinecraftServer.lambda$spin$2:267
+  at net.minecraft.server.MinecraftServer$$Lambda/0x0000772ce21b8248.run:-1
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+  monitor=java.util.Collections$SynchronizedRandomAccessList@622ec3ca depth=13
+
+thread_id=65 name=<redacted> state=WAITING native=false suspended=false lock_owner_id=-1 blocked_count=5 waited_count=426989
+  waiting_on=java.util.concurrent.ForkJoinPool@1e9330c6
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.park:371
+  at java.util.concurrent.ForkJoinPool.awaitWork:1893
+  at java.util.concurrent.ForkJoinPool.runWorker:1809
+  at java.util.concurrent.ForkJoinWorkerThread.run:188
+
+thread_id=2808 name=IO-Worker-84 state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=3895
+  waiting_on=java.util.concurrent.SynchronousQueue$Transferer@2da124dc
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:410
+  at java.util.concurrent.LinkedTransferQueue$DualNode.await:452
+  at java.util.concurrent.SynchronousQueue$Transferer.xferLifo:194
+  at java.util.concurrent.SynchronousQueue.xfer:235
+  at java.util.concurrent.SynchronousQueue.poll:338
+  at java.util.concurrent.ThreadPoolExecutor.getTask:1069
+  at java.util.concurrent.ThreadPoolExecutor.runWorker:1130
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run:642
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=2809 name=<redacted> state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=29071
+  waiting_on=java.util.concurrent.ForkJoinPool@1e9330c6
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkUntil:449
+  at java.util.concurrent.ForkJoinPool.awaitWork:1891
+  at java.util.concurrent.ForkJoinPool.runWorker:1809
+  at java.util.concurrent.ForkJoinWorkerThread.run:188
+
+thread_id=2812 name=IO-Worker-85 state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=69
+  waiting_on=java.util.concurrent.SynchronousQueue$Transferer@2da124dc
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:410
+  at java.util.concurrent.LinkedTransferQueue$DualNode.await:452
+  at java.util.concurrent.SynchronousQueue$Transferer.xferLifo:194
+  at java.util.concurrent.SynchronousQueue.xfer:235
+  at java.util.concurrent.SynchronousQueue.poll:338
+  at java.util.concurrent.ThreadPoolExecutor.getTask:1069
+  at java.util.concurrent.ThreadPoolExecutor.runWorker:1130
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run:642
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=2813 name=IO-Worker-86 state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=2
+  waiting_on=java.util.concurrent.SynchronousQueue$Transferer@2da124dc
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:410
+  at java.util.concurrent.LinkedTransferQueue$DualNode.await:452
+  at java.util.concurrent.SynchronousQueue$Transferer.xferLifo:194
+  at java.util.concurrent.SynchronousQueue.xfer:235
+  at java.util.concurrent.SynchronousQueue.poll:338
+  at java.util.concurrent.ThreadPoolExecutor.getTask:1069
+  at java.util.concurrent.ThreadPoolExecutor.runWorker:1130
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run:642
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=2814 name=IO-Worker-87 state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=22
+  waiting_on=java.util.concurrent.SynchronousQueue$Transferer@2da124dc
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:410
+  at java.util.concurrent.LinkedTransferQueue$DualNode.await:452
+  at java.util.concurrent.SynchronousQueue$Transferer.xferLifo:194
+  at java.util.concurrent.SynchronousQueue.xfer:235
+  at java.util.concurrent.SynchronousQueue.poll:338
+  at java.util.concurrent.ThreadPoolExecutor.getTask:1069
+  at java.util.concurrent.ThreadPoolExecutor.runWorker:1130
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run:642
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=2815 name=IO-Worker-88 state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=40
+  waiting_on=java.util.concurrent.SynchronousQueue$Transferer@2da124dc
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:410
+  at java.util.concurrent.LinkedTransferQueue$DualNode.await:452
+  at java.util.concurrent.SynchronousQueue$Transferer.xferLifo:194
+  at java.util.concurrent.SynchronousQueue.xfer:235
+  at java.util.concurrent.SynchronousQueue.poll:338
+  at java.util.concurrent.ThreadPoolExecutor.getTask:1069
+  at java.util.concurrent.ThreadPoolExecutor.runWorker:1130
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run:642
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=9 name=<redacted> state=RUNNABLE native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=0
+  at java.lang.ref.Reference.waitForReferencePendingList:-2
+  at java.lang.ref.Reference.processPendingReferences:246
+  at java.lang.ref.Reference$ReferenceHandler.run:208
+
+thread_id=10 name=<redacted> state=WAITING native=false suspended=false lock_owner_id=-1 blocked_count=71 waited_count=72
+  waiting_on=java.lang.ref.NativeReferenceQueue$Lock@522e5564
+  at java.lang.Object.wait0:-2
+  at java.lang.Object.wait:366
+  at java.lang.Object.wait:339
+  at java.lang.ref.NativeReferenceQueue.await:48
+  at java.lang.ref.ReferenceQueue.remove0:158
+  at java.lang.ref.NativeReferenceQueue.remove:89
+  at java.lang.ref.Finalizer$FinalizerThread.run:173
+
+thread_id=11 name=<redacted> state=RUNNABLE native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=0
+
+thread_id=17 name=<redacted> state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=77
+  waiting_on=java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@56faf404
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:269
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await:1886
+  at java.lang.ref.ReferenceQueue.await:71
+  at java.lang.ref.ReferenceQueue.remove0:143
+  at java.lang.ref.ReferenceQueue.remove:218
+  at jdk.internal.ref.CleanerImpl.run:140
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+  at jdk.internal.misc.InnocuousThread.run:186
+
+thread_id=18 name=<redacted> state=RUNNABLE native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=0
+
+thread_id=33 name=<redacted> state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=153
+  waiting_on=java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@43d1d85c
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:269
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await:1886
+  at java.lang.ref.ReferenceQueue.await:71
+  at java.lang.ref.ReferenceQueue.remove0:143
+  at java.lang.ref.ReferenceQueue.remove:218
+  at com.sun.jna.internal.Cleaner$CleanerThread.run:154
+
+thread_id=35 name=<redacted> state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=1
+  at java.lang.Thread.sleep0:-2
+  at java.lang.Thread.sleep:509
+  at net.minecraft.Util$7.run:759
+
+thread_id=37 name=<redacted> state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=43 waited_count=1
+  waiting_on=java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@72337b1e
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:269
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos:1797
+  at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take:1182
+  at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take:899
+  at java.util.concurrent.ThreadPoolExecutor.getTask:1070
+  at java.util.concurrent.ThreadPoolExecutor.runWorker:1130
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run:642
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=48 name=<redacted> state=RUNNABLE native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=44722
+  at sun.management.ThreadImpl.dumpThreads0:-2
+  at sun.management.ThreadImpl.getThreadInfo:500
+  at com.huntersandgates.test.client.CityFixtureWatchdog.threadDump:351
+  at com.huntersandgates.test.client.CityFixtureWatchdog.timedOut:309
+  at com.huntersandgates.test.client.CityFixtureWatchdog.monitor:251
+  at com.huntersandgates.test.client.CityFixtureWatchdog$$Lambda/0x0000772ce1826de0.run:-1
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=49 name=<redacted> state=WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=3
+  waiting_on=java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@52968549
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.park:371
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block:519
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock:3780
+  at java.util.concurrent.ForkJoinPool.managedBlock:3725
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await:1746
+  at java.util.concurrent.LinkedBlockingQueue.take:435
+  at java.util.concurrent.ThreadPoolExecutor.getTask:1070
+  at java.util.concurrent.ThreadPoolExecutor.runWorker:1130
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run:642
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=50 name=<redacted> state=RUNNABLE native=true suspended=false lock_owner_id=-1 blocked_count=1 waited_count=0
+  at sun.nio.fs.LinuxWatchService.poll:-2
+  at sun.nio.fs.LinuxWatchService$Poller.run:307
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=51 name=<redacted> state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=3 waited_count=22448
+  waiting_on=java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@534d01cb
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:269
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos:1797
+  at java.util.concurrent.LinkedBlockingDeque.pollFirst:515
+  at java.util.concurrent.LinkedBlockingDeque.poll:677
+  at sun.nio.fs.AbstractWatchService.poll:108
+  at com.electronwill.nightconfig.core.file.FileWatcher$FsWatcher.run:531
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=52 name=<redacted> state=RUNNABLE native=true suspended=false lock_owner_id=-1 blocked_count=0 waited_count=0
+  at sun.nio.ch.EPoll.wait:-2
+  at sun.nio.ch.EPollSelectorImpl.doSelect:121
+  at sun.nio.ch.SelectorImpl.lockAndDoSelect:130
+  at sun.nio.ch.SelectorImpl.select:142
+  at jdk.internal.net.http.HttpClientImpl$SelectorManager.run:1376
+  monitor=sun.nio.ch.Util$2@7130e971 depth=2
+  monitor=sun.nio.ch.EPollSelectorImpl@5c8057d5 depth=2
+
+thread_id=2707 name=<redacted> state=RUNNABLE native=true suspended=false lock_owner_id=-1 blocked_count=0 waited_count=0
+  at sun.nio.ch.EPoll.wait:-2
+  at sun.nio.ch.EPollSelectorImpl.doSelect:121
+  at sun.nio.ch.SelectorImpl.lockAndDoSelect:130
+  at sun.nio.ch.SelectorImpl.select:147
+  at io.netty.channel.nio.SelectedSelectionKeySetSelector.select:68
+  at io.netty.channel.nio.NioEventLoop.select:879
+  at io.netty.channel.nio.NioEventLoop.run:526
+  at io.netty.util.concurrent.SingleThreadEventExecutor$4.run:997
+  at io.netty.util.internal.ThreadExecutorMap$2.run:74
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+  monitor=io.netty.channel.nio.SelectedSelectionKeySet@16b50c66 depth=2
+  monitor=sun.nio.ch.EPollSelectorImpl@291bde9 depth=2
+
+thread_id=2708 name=<redacted> state=WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=261670
+  waiting_on=java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@77915381
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.park:371
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block:519
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock:3780
+  at java.util.concurrent.ForkJoinPool.managedBlock:3725
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await:1746
+  at java.util.concurrent.LinkedBlockingQueue.take:435
+  at io.netty.util.concurrent.SingleThreadEventExecutor.takeTask:244
+  at io.netty.channel.DefaultEventLoop.run:52
+  at io.netty.util.concurrent.SingleThreadEventExecutor$4.run:997
+  at io.netty.util.internal.ThreadExecutorMap$2.run:74
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=2709 name=<redacted> state=RUNNABLE native=true suspended=false lock_owner_id=-1 blocked_count=96572 waited_count=0
+  at sun.nio.ch.EPoll.wait:-2
+  at sun.nio.ch.EPollSelectorImpl.doSelect:121
+  at sun.nio.ch.SelectorImpl.lockAndDoSelect:130
+  at sun.nio.ch.SelectorImpl.select:147
+  at io.netty.channel.nio.SelectedSelectionKeySetSelector.select:68
+  at io.netty.channel.nio.NioEventLoop.select:879
+  at io.netty.channel.nio.NioEventLoop.run:526
+  at io.netty.util.concurrent.SingleThreadEventExecutor$4.run:997
+  at io.netty.util.internal.ThreadExecutorMap$2.run:74
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+  monitor=io.netty.channel.nio.SelectedSelectionKeySet@749cb7ab depth=2
+  monitor=sun.nio.ch.EPollSelectorImpl@2afc6812 depth=2
+
+thread_id=2713 name=<redacted> state=WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=201510
+  waiting_on=java.lang.String@11cb3cf7
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.park:221
+  at net.minecraft.client.sounds.SoundEngineExecutor.waitForTasks:49
+  at net.minecraft.util.thread.BlockableEventLoop.managedBlock:133
+  at net.minecraft.client.sounds.SoundEngineExecutor.run:42
+  at net.minecraft.client.sounds.SoundEngineExecutor$$Lambda/0x0000772ce1ae1300.run:-1
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=2718 name=<redacted> state=WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=757382
+  waiting_on=java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@2a33245c
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.park:371
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block:519
+  at java.util.concurrent.ForkJoinPool.unmanagedBlock:3780
+  at java.util.concurrent.ForkJoinPool.managedBlock:3725
+  at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await:1746
+  at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take:1170
+  at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take:899
+  at java.util.concurrent.ThreadPoolExecutor.getTask:1070
+  at java.util.concurrent.ThreadPoolExecutor.runWorker:1130
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run:642
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+  at jdk.internal.misc.InnocuousThread.run:186
+
+thread_id=2811 name=<redacted> state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=2
+  waiting_on=java.util.concurrent.SynchronousQueue$Transferer@50d177b2
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:410
+  at java.util.concurrent.LinkedTransferQueue$DualNode.await:452
+  at java.util.concurrent.SynchronousQueue$Transferer.xferLifo:194
+  at java.util.concurrent.SynchronousQueue.xfer:235
+  at java.util.concurrent.SynchronousQueue.poll:338
+  at java.util.concurrent.ThreadPoolExecutor.getTask:1069
+  at java.util.concurrent.ThreadPoolExecutor.runWorker:1130
+  at java.util.concurrent.ThreadPoolExecutor$Worker.run:642
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583
+
+thread_id=2816 name=<redacted> state=TIMED_WAITING native=false suspended=false lock_owner_id=-1 blocked_count=0 waited_count=1
+  at jdk.internal.misc.Unsafe.park:-2
+  at java.util.concurrent.locks.LockSupport.parkNanos:410
+  at com.huntersandgates.test.client.CityFixtureWatchdog.lambda$timedOut$0:264
+  at com.huntersandgates.test.client.CityFixtureWatchdog$$Lambda/0x0000772ce03a2200.run:-1
+  at java.lang.Thread.runWith:1596
+  at java.lang.Thread.run:1583

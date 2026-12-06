@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "independent_ra4_concrete_peer_evidence_map",
+  "verdict": "CLEAR",
+  "prefix": "docs/evidence/phase6-ad4e80-rider-originals-20261205/concrete-peer/",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/concrete-peer/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c092c0091f0967e9959c2d9b31f79663a82f3d5",
+      "size_bytes": 5790,
+      "sha256": "b02c4e249101837df6c5033f8999b227e03da9f0bf0d62f7ffd58c70a5b46b9a",
+      "git_blob": "8c092c0091f0967e9959c2d9b31f79663a82f3d5",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/concrete-peer/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91e240e8f8f6cb984d2e1758e9419d05070fee26",
+      "size_bytes": 5354,
+      "sha256": "da6b8397cbccfa85f10d84c1a576e51591030b13fde672b409e87451a5cb6055",
+      "git_blob": "91e240e8f8f6cb984d2e1758e9419d05070fee26",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/concrete-peer/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "059b955b90f249021e1d10fd5a325bf7564c037d",
+      "size_bytes": 9837,
+      "sha256": "ac44156ea4b91ab7147aebbe889158bddac69ddbac037944a8536bf267152faa",
+      "git_blob": "059b955b90f249021e1d10fd5a325bf7564c037d",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/concrete-peer/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb7ff10cd572781a3713621ef132eda81dda3eab",
+      "size_bytes": 5467,
+      "sha256": "a4850df9f80fef62568fe07f59ca739cd87411fafd307eab3d618946823c7157",
+      "git_blob": "fb7ff10cd572781a3713621ef132eda81dda3eab",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/concrete-peer/candidate-commit-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e529f2f26f10dce951eb89de73680f0bedce5304",
+      "size_bytes": 1231,
+      "sha256": "2cda1801d8dffa2a74e28bb6d2be824e7efa482394d57684dde7955f2281d90c",
+      "git_blob": "e529f2f26f10dce951eb89de73680f0bedce5304",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/concrete-peer/parent-commit-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e58a3fcd0fa6b85d92f605fca11805ee2c0252e",
+      "size_bytes": 1238,
+      "sha256": "05f8a756c51134d22a9a59062293768ff8a98c07601f3ba34d3e62d5c159e34e",
+      "git_blob": "9e58a3fcd0fa6b85d92f605fca11805ee2c0252e",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/concrete-peer/candidate-complete-tree-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3658f685f021daa8ab6cd75ee7aa214f5f97f0b",
+      "size_bytes": 2432306,
+      "sha256": "84d4286f763815f80c3c1fd0bfe9cd8f86733309ebf3155e5fbe8e8fb4b590f2",
+      "git_blob": "a3658f685f021daa8ab6cd75ee7aa214f5f97f0b",
+      "full_readback_exact": true
+    },
+    {
+      "path": "docs/evidence/phase6-ad4e80-rider-originals-20261205/concrete-peer/parent-complete-tree-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "196b359d20122a9e9ef0e2e1b2fb08e25b234f4e",
+      "size_bytes": 2432036,
+      "sha256": "116900457803e3d3aa46224f3b5c5c911514e5cf02232819a2f3e10d63747803",
+      "git_blob": "196b359d20122a9e9ef0e2e1b2fb08e25b234f4e",
+      "full_readback_exact": true
+    }
+  ],
+  "total_bytes": 4893259,
+  "candidate": "6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+  "tree": "278c69fd8879230932b1351ef615a0c1f0c53b91",
+  "counts": {
+    "base_leaves": 7540,
+    "candidate_leaves": 7541,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7540,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "workflow_counts": {
+    "parent": 22,
+    "candidate": 23
+  },
+  "map_excluded_from_own_rows": true,
+  "original_requests": 0,
+  "ref_actions": 0
+}

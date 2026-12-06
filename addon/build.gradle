@@ -228,6 +228,7 @@ sourceSets {
         if (withoutSociety) {
             java.exclude '**/NativeSociety*GameTests.java'
             java.exclude '**/NativeWeaponFundsObservation.java'
+            java.exclude '**/NativeArtifactWalletObservation.java'
             java.exclude '**/NativeTransportCityLifeGameTests.java'
             java.exclude '**/NativeTransportNpcMtrGameTests.java'
             java.exclude '**/NativeTransportDispatchGameTests.java'

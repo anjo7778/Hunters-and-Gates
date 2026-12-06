@@ -1,12 +1,15 @@
 from copy import deepcopy
 import contextlib
+import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -211,6 +214,144 @@ class SocietyEvidenceTests(unittest.TestCase):
         self.assertEqual(verified["tournament_sponsorship"], 2)
         self.assertEqual(verified["tournament_suppression"], 2)
         self.assertEqual(verified["tournament_suppression_without_optional_society"], 2)
+
+
+class NativeObservationRetentionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.build = self.root / "addon/build"
+        self.source = self.build / "gametest-world/logs/latest.log"
+        self.source.parent.mkdir(parents=True)
+        self.target = self.root / "observations.log"
+        self.source_commit = "a" * 40
+
+    def test_original_weapon_bytes_and_counters_survive_complete_wallet_capture(self):
+        weapons = [b'[native] HG_NATIVE_WEAPON_FUNDS {"id":"original-uuid","gold":17}\r\n',
+                   b'[native] HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE stage=buy type=RuntimeException\n']
+        snapshots = [b'[native] HG_NATIVE_ARTIFACT_WALLET {"sample":' + str(index).encode()
+                     + b',"id":"original-uuid","gold":17}\n' for index in range(192)]
+        faults = [b'[native] HG_NATIVE_ARTIFACT_WALLET_OBSERVER_FAILURE fault-' + str(index).encode()
+                  + b'\n' for index in range(16)]
+        controls = [b'[native] HG_NATIVE_ARTIFACT_WALLET_CONTROL {"stage":"begin"}\n',
+                    b'[native] HG_NATIVE_ARTIFACT_WALLET_CONTROL {"stage":"end"}\n']
+        summary = b'[native] HG_NATIVE_ARTIFACT_WALLET_SUMMARY {"snapshots":192,"observer_failure_count":16}\n'
+        wallet = controls[:1] + snapshots + faults + controls[1:] + [summary]
+        raw = b'unrelated\n' + weapons[0] + b''.join(wallet[:100]) + weapons[1] + b''.join(wallet[100:])
+        self.source.write_bytes(raw)
+        weapon_report = evidence.retain_weapon_funds(self.source, self.target)
+        self.assertEqual(self.target.read_bytes(), b''.join(weapons))
+        self.assertEqual(weapon_report, {
+            "source": str(self.source), "source_present": True,
+            "limits": {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
+                       "retained_bytes": 256 * 1024, "retained_lines": 64},
+            "source_bytes": len(raw), "scanned_bytes": len(raw), "matched_lines": 2,
+            "retained_lines": 2, "retained_bytes": sum(map(len, weapons)),
+            "oversized_matches_dropped": 0, "capacity_matches_dropped": 0,
+            "partial_line_dropped": False, "scan_limit_reached": False,
+        })
+        destination = self.root / "wallet-evidence"
+        result = evidence.retain_artifact_wallet_observations(self.build, destination, self.source_commit)
+        retained = destination / 'full-artifact-wallet-observations.log'
+        self.assertEqual(retained.read_bytes(), b''.join(wallet))
+        self.assertEqual(result["source_commit"], self.source_commit)
+        self.assertEqual(result["profiles"]["full"]["matched_lines"], 211)
+        self.assertEqual(result["profiles"]["full"]["retained_lines"], 211)
+        self.assertEqual(result["profiles"]["full"]["retained_sha256"], hashlib.sha256(b''.join(wallet)).hexdigest())
+        self.assertEqual(result["markers"], [marker.decode("ascii") for marker in evidence.ARTIFACT_WALLET_MARKERS])
+        self.assertFalse(result["profiles"]["without-society"]["source_present"])
+        self.assertEqual(json.loads((destination / 'artifact-wallet-retention.json').read_text()), result)
+        self.assertFalse((destination / 'result.json').exists())
+        self.assertEqual(self.target.read_bytes(), b''.join(weapons))
+
+    def test_bounded_reader_reports_oversize_and_both_capacity_limits(self):
+        lines = [b'HG_NATIVE_ARTIFACT_WALLET ' + label + b'\n' for label in (b'A', b'B', b'C')]
+        oversized = b'HG_NATIVE_ARTIFACT_WALLET ' + b'x' * 129 + b'\n'
+        raw = lines[0] + oversized + lines[1] + lines[2]
+        self.source.write_bytes(raw)
+        for capacity, kept, dropped in (({"retained_bytes": 4096, "retained_lines": 2}, 2, 1),
+                                        ({"retained_bytes": 2 * len(lines[0]) - 1, "retained_lines": 10}, 1, 2)):
+            with self.subTest(capacity=capacity):
+                limits = {"scan_bytes": 4096, "line_bytes": 128, **capacity}
+                report = evidence.retain_native_observations(self.source, self.target,
+                    markers=evidence.ARTIFACT_WALLET_MARKERS, limits=limits)
+                self.assertEqual(self.target.read_bytes(), b''.join(lines[:kept]))
+                self.assertEqual(report["source_bytes"], len(raw))
+                self.assertEqual(report["scanned_bytes"], len(raw))
+                self.assertEqual(report["matched_lines"], 4)
+                self.assertEqual(report["retained_lines"], kept)
+                self.assertEqual(report["retained_bytes"], sum(map(len, lines[:kept])))
+                self.assertEqual(report["oversized_matches_dropped"], 1)
+                self.assertEqual(report["capacity_matches_dropped"], dropped)
+                self.assertFalse(report["partial_line_dropped"])
+                self.assertFalse(report["scan_limit_reached"])
+
+    def test_scan_cut_partial_record_is_not_an_unterminated_complete_eof_record(self):
+        first = b'HG_NATIVE_ARTIFACT_WALLET {"sample":1}\n'
+        second = b'HG_NATIVE_ARTIFACT_WALLET_SUMMARY {"note":"\xf0\x9f\x9a\x82"}\n'
+        raw = first + second + b'unscanned suffix\n'
+        self.source.write_bytes(raw)
+        limit = len(first) + second.index(b'\xf0') + 1
+        limits = {"scan_bytes": limit, "line_bytes": 128, "retained_bytes": 1024, "retained_lines": 10}
+        report = evidence.retain_native_observations(self.source, self.target,
+            markers=evidence.ARTIFACT_WALLET_MARKERS, limits=limits)
+        self.assertEqual(self.target.read_bytes(), first)
+        self.assertEqual(report["scanned_bytes"], limit)
+        self.assertEqual(report["source_bytes"], len(raw))
+        self.assertEqual(report["matched_lines"], 1)
+        self.assertTrue(report["partial_line_dropped"])
+        self.assertTrue(report["scan_limit_reached"])
+        original_eof = first + second.rstrip(b'\n')
+        self.source.write_bytes(original_eof)
+        report = evidence.retain_native_observations(self.source, self.target,
+            markers=evidence.ARTIFACT_WALLET_MARKERS, limits={**limits, "scan_bytes": 1024})
+        self.assertEqual(self.target.read_bytes(), original_eof)
+        self.assertEqual(report["matched_lines"], 2)
+        self.assertFalse(report["partial_line_dropped"])
+        self.assertFalse(report["scan_limit_reached"])
+
+    def test_missing_capture_removes_stale_records_without_manufacturing_summary(self):
+        original = b'HG_NATIVE_ARTIFACT_WALLET_CONTROL {"mode":"original-control"}\n'
+        self.source.write_bytes(original + b'HG_NATIVE_ARTIFACT_WALLET_FAKE ignored\n')
+        destination = self.root / 'wallet-evidence'
+        result = evidence.retain_artifact_wallet_observations(self.build, destination, self.source_commit)
+        target = destination / 'full-artifact-wallet-observations.log'
+        self.assertEqual(target.read_bytes(), original)
+        self.assertEqual(result["profiles"]["full"]["retained_lines"], 1)
+        self.assertNotIn(b'HG_NATIVE_ARTIFACT_WALLET_SUMMARY ', target.read_bytes())
+        self.source.unlink()
+        result = evidence.retain_artifact_wallet_observations(self.build, destination, None)
+        self.assertFalse(target.exists())
+        self.assertIsNone(result["source_commit"])
+        self.assertFalse(result["profiles"]["full"]["source_present"])
+        self.assertEqual(result["profiles"]["full"]["scanned_bytes"], 0)
+        self.assertEqual(result["profiles"]["full"]["retained_lines"], 0)
+        self.assertIsNone(result["profiles"]["full"]["retained_file"])
+        self.assertIsNone(result["profiles"]["full"]["retained_sha256"])
+        self.assertNotIn("status", result)
+        self.assertFalse((destination / 'result.json').exists())
+
+    def test_main_collector_retains_original_wallet_bytes_past_whole_log_limit(self):
+        original = (b'HG_NATIVE_ARTIFACT_WALLET_CONTROL {"mode":"recorded"}\n'
+                    b'HG_NATIVE_ARTIFACT_WALLET_SUMMARY {"snapshots":0,"logging_unavailable":false}\n')
+        with self.source.open('wb') as stream:
+            stream.seek(16 * 1024 * 1024)
+            stream.write(b'\n' + original)
+        with patch.dict(os.environ, {"GITHUB_SHA": self.source_commit}), contextlib.redirect_stdout(io.StringIO()):
+            result = evidence.collect(self.root)
+        output = self.root / 'test-results/powers'
+        self.assertFalse((output / 'gametest-world/logs/latest.log').exists())
+        retained = output / 'native-observations/full-artifact-wallet-observations.log'
+        self.assertEqual(retained.read_bytes(), original)
+        metadata = json.loads((output / 'native-observations/artifact-wallet-retention.json').read_text())
+        self.assertEqual(metadata["source_commit"], self.source_commit)
+        self.assertEqual(metadata["profiles"]["full"]["source_bytes"], self.source.stat().st_size)
+        self.assertEqual(metadata["profiles"]["full"]["scanned_bytes"], self.source.stat().st_size)
+        self.assertEqual(metadata["profiles"]["full"]["retained_sha256"], hashlib.sha256(original).hexdigest())
+        self.assertEqual(result["native_integration"]["status"], "not_run")
+        self.assertEqual(result["without_optional_society"]["status"], "not_run")
+        self.assertNotIn("artifact_wallet", result)
 
 
 if __name__ == "__main__":

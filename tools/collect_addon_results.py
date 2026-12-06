@@ -1,6 +1,7 @@
 """Collect bounded, scrubbed addon test evidence without worlds or dependency JARs."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,102 @@ import xml.etree.ElementTree as ET
 
 from compatibility import scrub
 from family_evidence import catalog_at, catalog_hash_at, verify_gameplay
+
+
+WEAPON_FUNDS_MARKERS = (b"HG_NATIVE_WEAPON_FUNDS ", b"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE ")
+WEAPON_FUNDS_LIMITS = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
+                       "retained_bytes": 256 * 1024, "retained_lines": 64}
+ARTIFACT_WALLET_MARKERS = (
+    b"HG_NATIVE_ARTIFACT_WALLET ", b"HG_NATIVE_ARTIFACT_WALLET_OBSERVER_FAILURE ",
+    b"HG_NATIVE_ARTIFACT_WALLET_SUMMARY ", b"HG_NATIVE_ARTIFACT_WALLET_CONTROL ",
+)
+ARTIFACT_WALLET_LIMITS = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
+                          "retained_bytes": 8 * 1024 * 1024, "retained_lines": 256}
+
+
+def retain_native_observations(source: Path, destination: Path, *,
+                               markers: tuple[bytes, ...], limits: dict[str, int]) -> dict:
+    """Retain original complete marker lines within explicit diagnostic bounds."""
+    limits = dict(limits)
+    report = {"source": str(source), "source_present": source.is_file(),
+              "limits": limits, "source_bytes": 0, "scanned_bytes": 0,
+              "matched_lines": 0, "retained_lines": 0, "retained_bytes": 0,
+              "oversized_matches_dropped": 0, "capacity_matches_dropped": 0,
+              "partial_line_dropped": False, "scan_limit_reached": False}
+    if not source.is_file():
+        return report
+    report["source_bytes"] = source.stat().st_size
+    retained = []
+    with source.open("rb") as stream:
+        while report["scanned_bytes"] < min(report["source_bytes"], limits["scan_bytes"]):
+            size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+            line = stream.readline(size)
+            if not line:
+                break
+            report["scanned_bytes"] += len(line)
+            matched = any(marker in line for marker in markers)
+            oversized = len(line) > limits["line_bytes"]
+            complete = line.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+            while not complete and report["scanned_bytes"] < limits["scan_bytes"]:
+                size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                rest = stream.readline(size)
+                if not rest:
+                    complete = True
+                    break
+                oversized = True
+                report["scanned_bytes"] += len(rest)
+                complete = rest.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+            if not complete:
+                report["partial_line_dropped"] = True
+                break
+            if not matched:
+                continue
+            report["matched_lines"] += 1
+            if oversized:
+                report["oversized_matches_dropped"] += 1
+            elif (report["retained_lines"] >= limits["retained_lines"]
+                  or report["retained_bytes"] + len(line) > limits["retained_bytes"]):
+                report["capacity_matches_dropped"] += 1
+            else:
+                retained.append(line)
+                report["retained_lines"] += 1
+                report["retained_bytes"] += len(line)
+    report["scan_limit_reached"] = report["scanned_bytes"] < report["source_bytes"]
+    if retained:
+        destination.write_bytes(b"".join(retained))
+    return report
+
+
+def retain_weapon_funds(source: Path, destination: Path) -> dict:
+    """Keep the original modern weapon markers, capacities and report shape."""
+    return retain_native_observations(source, destination,
+                                      markers=WEAPON_FUNDS_MARKERS, limits=WEAPON_FUNDS_LIMITS)
+
+
+def retain_artifact_wallet_observations(build: Path, destination: Path,
+                                        source_commit: str | None) -> dict:
+    """Preserve passive wallet evidence without changing any acceptance result."""
+    destination.mkdir(parents=True, exist_ok=True)
+    profiles = {}
+    for profile, folder in (("full", "gametest-world"), ("without-society", "gametest-without-society")):
+        target = destination / (profile + "-artifact-wallet-observations.log")
+        # A missing current log must not leave an older observation file behind.
+        target.unlink(missing_ok=True)
+        report = retain_native_observations(build / folder / "logs/latest.log", target,
+                                             markers=ARTIFACT_WALLET_MARKERS, limits=ARTIFACT_WALLET_LIMITS)
+        report["retained_file"] = target.name if target.is_file() else None
+        report["retained_sha256"] = hashlib.sha256(target.read_bytes()).hexdigest() if target.is_file() else None
+        profiles[profile] = report
+    result = {
+        "kind": "bounded_native_artifact_wallet_log_retention_v1",
+        "scope": "Observability only; native test, ownership and gold assertions remain authoritative",
+        "source_commit": source_commit,
+        "markers": [marker.decode("ascii") for marker in ARTIFACT_WALLET_MARKERS],
+        "profiles": profiles,
+    }
+    (destination / "artifact-wallet-retention.json").write_text(
+        json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return result
 
 
 SOCIETY_SOURCE = Path("addon/src/main/java/com/huntersandgates/society/SocietyServices.java")
@@ -174,6 +271,7 @@ def collect(root: Path) -> dict:
                 result["population_benchmark"] = benchmark
                 (output / "population-benchmark.json").write_text(
                     json.dumps({"commit": result["commit"], **benchmark}, indent=2) + "\n", encoding="utf-8")
+    retain_artifact_wallet_observations(build, output / "native-observations", result["commit"])
     text = json.dumps(result, indent=2) + "\n"
     (output / "result.json").write_text(text, encoding="utf-8")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

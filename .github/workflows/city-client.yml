@@ -55,9 +55,12 @@ jobs:
           from pathlib import Path
           import sys
           sys.path.insert(0, 'tools')
-          from collect_addon_results import retain_treasury_observations
+          from collect_addon_results import retain_treasury_observations, retain_native_fixture_failures
           retain_treasury_observations(
               Path('addon/build'), Path('addon/build/city-test-world/city-evidence/native-treasury-observations'),
+              os.environ['GITHUB_SHA'])
+          retain_native_fixture_failures(
+              Path('addon/build'), Path('addon/build/city-test-world/city-evidence/native-fixture-observations'),
               os.environ['GITHUB_SHA'])
           PY
       - name: Upload bounded client evidence

@@ -67,7 +67,7 @@ jobs:
           import os
           import sys
           sys.path.insert(0, 'tools')
-          from collect_addon_results import retain_artifact_wallet_observations, retain_native_weapon_contracts, retain_weapon_funds
+          from collect_addon_results import retain_artifact_wallet_observations, retain_native_weapon_contracts, retain_weapon_funds, retain_native_fixture_failures
 
           destination = Path('addon/build/modern-native-evidence')
           funds_retention = {}
@@ -87,6 +87,8 @@ jobs:
               Path('addon/build'), destination, os.environ['GITHUB_SHA'])
           retain_native_weapon_contracts(
               Path('addon/build'), destination, os.environ['GITHUB_SHA'])
+          retain_native_fixture_failures(
+              Path('addon/build'), destination / 'native-fixture-observations', os.environ['GITHUB_SHA'])
           PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()

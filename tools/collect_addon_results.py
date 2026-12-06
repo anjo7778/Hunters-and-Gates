@@ -34,41 +34,56 @@ TREASURY_DIAGNOSTIC_NAME = re.compile(
     r"(?:failure|[a-z0-9_]{1,128}-attribution)\.json\Z")
 TREASURY_DIAGNOSTIC_LIMITS = {"files": 68, "file_bytes": 512 * 1024,
                               "total_bytes": 34 * 1024 * 1024}
+FIXTURE_FAILURE_NAME = re.compile(
+    r"(?:full|without-society|city|modern|other)-native-fixture-"
+    r"(?:arsenal_mastery|native_redgate)-failure\.json\Z")
+FIXTURE_FAILURE_LIMITS = {"files": 10, "file_bytes": 128 * 1024,
+                          "total_bytes": 1280 * 1024}
+FIXTURE_FAILURE_LOG_LIMITS = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 16 * 1024,
+                              "retained_bytes": 256 * 1024, "context_lines": 32}
 
 
 def retain_treasury_observations(build: Path, destination: Path,
                                  source_commit: str | None) -> dict:
     """Keep bounded original damage sidecars; they never replace native XML."""
+    return _retain_diagnostic_sidecars(build, destination, source_commit,
+                                       TREASURY_DIAGNOSTIC_NAME, TREASURY_DIAGNOSTIC_LIMITS,
+                                       "native_treasury_diagnostic_retention_v1")
+
+
+def _retain_diagnostic_sidecars(build: Path, destination: Path, source_commit: str | None,
+                               name_pattern: re.Pattern, limits: dict[str, int], kind: str) -> dict:
     source = build / "modern-native-evidence"
     destination.mkdir(parents=True, exist_ok=True)
-    report = {"schema": 1, "kind": "native_treasury_diagnostic_retention_v1",
+    report = {"schema": 1, "kind": kind,
               "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE", "source_commit": source_commit,
-              "source_directory": str(source), "limits": dict(TREASURY_DIAGNOSTIC_LIMITS),
+              "source_directory": str(source), "limits": dict(limits),
               "retained": {}, "unavailable": {}, "retained_bytes": 0,
               "source_status": "missing_or_linked"}
     if source.is_dir() and not source.is_symlink():
         report["source_status"] = "present"
         for path in sorted(source.iterdir()):
-            if not TREASURY_DIAGNOSTIC_NAME.fullmatch(path.name):
+            if not name_pattern.fullmatch(path.name):
                 continue
             reason = None
             if path.is_symlink() or not path.is_file():
                 reason = "linked_or_not_regular"
-            elif len(report["retained"]) >= TREASURY_DIAGNOSTIC_LIMITS["files"]:
+            elif len(report["retained"]) >= limits["files"]:
                 reason = "file_count_bound"
-            elif path.stat().st_size > TREASURY_DIAGNOSTIC_LIMITS["file_bytes"]:
+            elif path.stat().st_size > limits["file_bytes"]:
                 reason = "file_byte_bound"
             if reason:
                 report["unavailable"][path.name] = reason
                 continue
             with path.open("rb") as stream:
-                data = stream.read(TREASURY_DIAGNOSTIC_LIMITS["file_bytes"] + 1)
-            if (len(data) > TREASURY_DIAGNOSTIC_LIMITS["file_bytes"]
-                    or report["retained_bytes"] + len(data) > TREASURY_DIAGNOSTIC_LIMITS["total_bytes"]):
+                data = stream.read(limits["file_bytes"] + 1)
+            if (len(data) > limits["file_bytes"]
+                    or report["retained_bytes"] + len(data) > limits["total_bytes"]):
                 report["unavailable"][path.name] = "byte_bound"
                 continue
             target = destination / path.name
-            if target.is_symlink() or target.exists() and (not target.is_file() or target.read_bytes() != data):
+            if target.is_symlink() or target.exists() and (not target.is_file()
+                    or target.stat().st_size != len(data) or target.read_bytes() != data):
                 report["unavailable"][path.name] = "conflicting_existing_destination"
                 continue
             target.write_bytes(data)
@@ -83,6 +98,108 @@ def retain_treasury_observations(build: Path, destination: Path,
             report["retained"][path.name] = item
             report["retained_bytes"] += len(data)
     (destination / "retention.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+def retain_native_fixture_failures(build: Path, destination: Path,
+                                    source_commit: str | None) -> dict:
+    """Preserve original failure rows and native exception context without accepting a case."""
+    report = _retain_diagnostic_sidecars(build, destination, source_commit,
+                                         FIXTURE_FAILURE_NAME, FIXTURE_FAILURE_LIMITS,
+                                         "native_fixture_failure_retention_v1")
+    report["logs"] = {}
+    report["run_manifests"] = {}
+    for profile, directory in (("full", "gametest-world"), ("without-society", "gametest-without-society")):
+        world = build / directory
+        report["logs"][profile] = _retain_native_failure_context(
+            world / "logs/latest.log", destination / (profile + "-native-failure-context.log"))
+        manifest = world / "native-weapon-contract-run.json"
+        item = {"status": "unavailable"}
+        if manifest.is_symlink() or world.is_symlink():
+            item["reason"] = "linked_source"
+        elif manifest.is_file() and manifest.stat().st_size <= 16 * 1024:
+            with manifest.open("rb") as stream:
+                data = stream.read(16 * 1024 + 1)
+            if len(data) <= 16 * 1024:
+                target = destination / (profile + "-run-manifest.json")
+                if target.is_symlink() or target.exists() and (not target.is_file()
+                        or target.stat().st_size != len(data) or target.read_bytes() != data):
+                    item["reason"] = "conflicting_existing_destination"
+                else:
+                    target.write_bytes(data)
+                    item = {"status": "retained", "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                    try:
+                        stamp = json.loads(data)
+                        item["observed_source_commit"] = stamp.get("source_commit")
+                        item["source_matches"] = stamp.get("source_commit") == source_commit
+                    except (ValueError, AttributeError):
+                        item["source_matches"] = False
+            else:
+                item["reason"] = "manifest_byte_bound"
+        else:
+            item["reason"] = "missing_nonregular_or_oversized"
+        report["run_manifests"][profile] = item
+    (destination / "retention.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+def _retain_native_failure_context(source: Path, destination: Path) -> dict:
+    limits = FIXTURE_FAILURE_LOG_LIMITS
+    report = {"source": str(source), "scope": "OBSERVATION_ONLY_NO_ACCEPTANCE", "limits": dict(limits),
+              "status": "unavailable", "scanned_bytes": 0, "matched_lines": 0, "retained_bytes": 0,
+              "oversized_lines_dropped": 0, "capacity_lines_dropped": 0,
+              "partial_line_dropped": False, "scan_limit_reached": False}
+    if source.is_symlink() or source.parent.is_symlink() or source.parent.parent.is_symlink() or not source.is_file():
+        return report
+    report["status"] = "scanned"
+    report["source_bytes"] = source.stat().st_size
+    retained = []
+    remaining = 0
+    with source.open("rb") as stream:
+        while report["scanned_bytes"] < limits["scan_bytes"]:
+            size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+            line = stream.readline(size)
+            if not line:
+                break
+            report["scanned_bytes"] += len(line)
+            complete = line.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+            oversized = len(line) > limits["line_bytes"]
+            matched = (b"Contributed ability " in line and b" failed" in line
+                       or b"HG_NATIVE_FAILURE_OBSERVATION " in line)
+            while not complete and report["scanned_bytes"] < limits["scan_bytes"]:
+                tail = stream.readline(min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"]))
+                if not tail:
+                    complete = True
+                    break
+                oversized = True
+                report["scanned_bytes"] += len(tail)
+                complete = tail.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+            if not complete:
+                report["partial_line_dropped"] = True
+                break
+            if matched:
+                report["matched_lines"] += 1
+                remaining = limits["context_lines"] + 1
+            if remaining:
+                remaining -= 1
+                if oversized:
+                    report["oversized_lines_dropped"] += 1
+                elif report["retained_bytes"] + len(line) > limits["retained_bytes"]:
+                    report["capacity_lines_dropped"] += 1
+                else:
+                    retained.append(line)
+                    report["retained_bytes"] += len(line)
+    report["scan_limit_reached"] = report["scanned_bytes"] < report["source_bytes"]
+    report["context_lines_unavailable"] = remaining
+    if retained:
+        data = b"".join(retained)
+        if destination.is_symlink() or destination.exists() and (not destination.is_file()
+                or destination.stat().st_size != len(data) or destination.read_bytes() != data):
+            report["status"] = "conflicting_existing_destination"
+        else:
+            destination.write_bytes(data)
+            report["status"] = "retained"
+            report["sha256"] = hashlib.sha256(data).hexdigest()
     return report
 
 
@@ -508,6 +625,7 @@ def collect(root: Path) -> dict:
     retain_artifact_wallet_observations(build, output / "native-observations", result["commit"])
     retain_native_weapon_contracts(build, output, result["commit"])
     retain_treasury_observations(build, output / "native-treasury-observations", result["commit"])
+    retain_native_fixture_failures(build, output / "native-fixture-observations", result["commit"])
     text = json.dumps(result, indent=2) + "\n"
     (output / "result.json").write_text(text, encoding="utf-8")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

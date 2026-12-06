@@ -71,6 +71,13 @@ modern-client tests and complete city acceptance. Preserve original failures,
 source identities and all normal bounds. A successful Gradle exit alone is not
 native acceptance.
 
+The existing dedicated city workflow also runs for code/tool/test PRs targeting
+`feature/modern-city-overhaul`. Its previous push-only trigger omitted isolated
+review branches and their optional `cityProviderTest` source set. The added PR
+trigger runs the same jobs, profiles, readers and bounds with its own PR
+concurrency group; the city branch's active run is preserved. Documentation-only
+PRs do not trigger these expensive native jobs.
+
 ## Boundaries and remaining city failures
 
 PR218 integration, PR234 shopping arrival, the food/Credits lane, other power

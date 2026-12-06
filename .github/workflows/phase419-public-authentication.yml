@@ -1,0 +1,82 @@
+name: Phase 4.19 independent public artifact authentication
+on:
+  push:
+    branches: [activation/phase419-alpha4]
+    paths: ['.github/workflows/phase419-public-authentication.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  authenticate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 83018d47e24310c6add022f7ed8db5d2216584bb
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47685762009
+          artifact-ids: 16003034853
+          path: verified-build
+      - name: Authenticate public downloads against accepted source and build receipt
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys, urllib.request, hashlib
+          sys.path.insert(0, 'tools')
+          import publish_power_release as p
+          root = pathlib.Path.cwd()
+          source = '83018d47e24310c6add022f7ed8db5d2216584bb'
+          digest = '88e1718111705604110b4eb1cf1f9704211a5fcfdbd5dfcb72bcd82d85cf4815'
+          size = 21113920
+          tag = 'huntersgates-v0.6.0-alpha.4'
+          repo = 'anjo7778/Hunters-and-Gates'
+          api = 'https://api.github.com/repos/' + repo
+          def require(value, message):
+              if not value:
+                  raise RuntimeError(message)
+          def get(url, limit):
+              # Deliberately no authentication for public release downloads.
+              req = urllib.request.Request(url, headers={'User-Agent':'phase419-independent-verifier'})
+              with urllib.request.urlopen(req, timeout=90) as f:
+                  data = f.read(limit + 1)
+              require(len(data) <= limit, 'Oversize public response')
+              return data
+          def obj(url):
+              return json.loads(get(url, 2 * 1024 * 1024))
+          record, built_jar, built_sums = p.verify_bundle(root, root / 'verified-build', source, digest, size)
+          ref = obj(api + '/git/ref/tags/' + tag)
+          require(ref['object']['type'] == 'commit' and ref['object']['sha'] == source, 'Direct release tag mismatch')
+          release = obj(api + '/releases/tags/' + tag)
+          require(release['id'] == 471605473 and release['tag_name'] == tag and release['target_commitish'] == source and release['draft'] is False and release['prerelease'] is True, 'Release identity mismatch')
+          require(release['body'] == p.release_body(record), 'Release body differs from verified receipt')
+          filename = record['filename']
+          assets = {a['name']: a for a in release['assets']}
+          require(len(release['assets']) == 2 and set(assets) == {filename, 'SHA256SUMS'}, 'Public asset inventory mismatch')
+          public = {}
+          for name, expected in ((filename, built_jar), ('SHA256SUMS', built_sums)):
+              asset = assets[name]
+              url = 'https://github.com/' + repo + '/releases/download/' + tag + '/' + name
+              require(asset['browser_download_url'] == url and asset['state'] == 'uploaded', 'Asset URL or state mismatch')
+              data = get(url, len(expected))
+              sha = hashlib.sha256(data).hexdigest()
+              require(data == expected and asset['size'] == len(data) and asset['digest'] == 'sha256:' + sha, 'Public bytes, build output or GitHub metadata differ')
+              public[name] = {'id': asset['id'], 'url': url, 'sha256': sha, 'size': len(data)}
+              if name == filename:
+                  provider = p.inspect_jar(data, record['version'], require_provider=True)
+                  require(record['bundled_providers'] == {'wukong': provider}, 'Public provider mismatch')
+          receipt = {'source': source, 'tag': tag, 'release_id': release['id'], 'publication_run': 47685762009, 'build_artifact': 16003034853, 'public_assets': public, 'build_receipt': record}
+          pathlib.Path('public-authentication.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(receipt, indent=2))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: phase419-public-authentication
+          path: public-authentication.json
+          if-no-files-found: error
+          retention-days: 30

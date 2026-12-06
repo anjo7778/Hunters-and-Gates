@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "independent_future_release_identity_fill_source_review",
+  "status": "CLEAR_SOURCE_ONLY_PENDING",
+  "transformer": {
+    "size_bytes": 6065,
+    "sha256": "19222bad3ea0b3dce5faa1066334e24bc6bd406e22b3b6cf1ab751eccb725585",
+    "git_blob": "5aa76736746d2d2360248337a8cb37dd68be77ad"
+  },
+  "result_checker": {
+    "size_bytes": 7616,
+    "sha256": "c0577b4b991744ab4f857821888072abd3cd26ee4c48eea33c985323993a3ebe",
+    "git_blob": "ce96418d0017bb88ed9bbd84a226616619b87f98"
+  },
+  "input_contract": {
+    "size_bytes": 10673,
+    "sha256": "72516726622ccf8298a8a91a6d6763ddf2527e6e040b18ba250fc22660d223e7",
+    "git_blob": "5827071259270471259e5118082e5a00e3a72e16"
+  },
+  "pending_bindings": {
+    "size_bytes": 607,
+    "sha256": "cd1d74a7b7fe48dd3189cd59e384f5a847d82f8df4599fa118e55aca935b217d",
+    "git_blob": "a923d4e2597ed8fe6a97d6601f1a636811b70214"
+  },
+  "baselines": {
+    "producer": {
+      "size_bytes": 26952,
+      "sha256": "1d2fca20a5d5a86c462ce0b02c2c9d64136877f0242576bc7165386f3a0b1f98",
+      "git_blob": "ad781ec75118f2b4f5d2e33d2ba476cc8660163b"
+    },
+    "workflow": {
+      "size_bytes": 33196,
+      "sha256": "0fcfbf4b5869a0ab440b7f24ccfb39299a53fe68b56dfefd57c76f6eb42d5b7b",
+      "git_blob": "72dffd8ddeadcf4f051505b022a047b178928eba"
+    },
+    "spec": {
+      "size_bytes": 1382,
+      "sha256": "94072ff8e4dc801a71b21682e5f2d73218cd057dea2d7f834a8bf0cf5a770654",
+      "git_blob": "055c30f90b5988d5dee346344b6b38c0474adb0b"
+    }
+  },
+  "proof": {
+    "size_bytes": 5311,
+    "sha256": "ad4fc66e94c1d2e290f28c798e11bfc308e8ce844e8d1ce5790fc11bdd30e104",
+    "git_blob": "4771fc494c95db88aa845000cdf264f5e6c17ffd"
+  },
+  "peer_checker": {
+    "size_bytes": 6180,
+    "sha256": "be3fee0c01ebd1c164b573964e3818e5579badee4737bb358109938cc9da644c",
+    "git_blob": "5aae0a1333634729a7d7b72667c25a4521ce4745"
+  },
+  "peer_inputs": {
+    "size_bytes": 2500,
+    "sha256": "7db1e2d0355dce1f85b4650be94c65b19c0fb994b5580f5adee07a3dfb2debe3",
+    "git_blob": "76d89e8606049bef3a84bdcfb1afa61b2e93a6a5"
+  },
+  "findings": [
+    "The complete transformer and checker were independently read. Their exact pinned three-file baseline and ordered 21-field allowlist match the actual standalone spec's complete set of null leaves. Missing/extra keys and mixed null/non-null binding are rejected; no leaf outside the allowlist is updated.",
+    "All complete-branch fields have type and value guards: fixed-length lowercase hashes, positive safe integers without coercion, distinct build/publisher job IDs, the original terminal enumeration, exact version full-match, derived branch/tag/artifact/JAR names, and unchanged ZIP/JAR byte limits. No authentic future values were constructed or supplied.",
+    "The version grammar is identical to the unchanged Python VERSION full-match semantics. The full-match guard rejects a trailing line terminator; every other filled string is a hash, terminal enum or name derived from validated strings. These accepted domains exclude quotes, backslashes and control characters that could terminate or alter the raw triple-quoted Python JSON literal. The fill uses JSON.stringify rather than source interpolation of unchecked text.",
+    "The standalone pretty JSON replaces only the unique exact executable SPEC literal. The full regenerated producer replaces its unique exact ten-space-indented workflow embedding. The checker verifies both full embeddings and exact prefix/suffix preservation; full validation, transport, original invocation and workflow boundaries remain unchanged.",
+    "The complete branch produces exactly one reversible span for each of spec, producer and workflow. The all-null branch produces zero spans and exact complete baseline bytes. ready remains false in both branches, and there is no activation parameter.",
+    "The only executions were two metadata-only replays using the actual saved all-null bindings, including the replay inside this peer checker. Both left all three sources byte-identical; the final 86-check authored proof was reproduced byte-for-byte. The peer adds 67 independent source/input/branch gates. The complete-binding branch was not executed, and no reader/decoder/report factory, original endpoint, native work or ref mutation occurred.",
+    "The original build-output receipt SHA is format-checked but its provenance is intentionally a separate root gate. A supplied receipt identity alone cannot prove the JAR's source, run/job, filename, byte count or digest. This limit is explicit in the input contract and returned authentication text."
+  ],
+  "limits": [
+    "Call the pure functions with JSON-decoded scalar binding data and the exact authenticated hashing utility. This review concerns that declared input contract, not arbitrary executable JavaScript getter/proxy objects.",
+    "This is preparation clearance only. All 21 actual release values remain null; no future release source, terminal outcome, artifact or JAR identity is asserted.",
+    "Any real filled result must be authenticated against actual saved source/run/attempt/job/artifact/build-output receipts and rechecked through the complete branch before root considers acquisition.",
+    "Any later ready=true change, actual helper source/tree/parent, branch absence and budget/launch gates require their own exact review. No prior spent budget is reopened.",
+    "No source correction is requested."
+  ]
+}

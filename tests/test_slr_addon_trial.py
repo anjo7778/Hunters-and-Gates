@@ -69,6 +69,22 @@ class TrialEvidenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 trial.check_client(bad, items, SOURCE)
 
+    def test_actual_reporter_family_collisions_are_counted_not_collapsed(self):
+        key = ("huntersgates:empty", "allsixstagesareearnedthroughauthorednativeoutcomes")
+        node = f'<testcase classname="{key[0]}" name="{key[1]}"/>'.encode()
+        original = b'<testsuite>' + node * 8 + b'</testsuite>'
+        self.assertEqual(trial.compare_native(original, original), 8)
+        for count in (1, 7, 9):
+            candidate = b'<testsuite>' + node * count + b'</testsuite>'
+            with self.assertRaises(ValueError):
+                trial.compare_native(original, candidate)
+        skipped = b'<testsuite>' + node * 7 + node.replace(b'/>', b'><skipped/></testcase>') + b'</testsuite>'
+        with self.assertRaises(ValueError):
+            trial.compare_native(original, skipped)
+        other = b'<testsuite><testcase classname="huntersgates:empty" name="other"/>' * 1
+        with self.assertRaises(ValueError):
+            trial.native_cases(other + b'<testcase classname="huntersgates:empty" name="other"/></testsuite>')
+
     def test_native_coverage_cannot_shrink(self):
         base = b'<testsuite><testcase classname="huntersgates:one" name="a"/><testcase classname="huntersgates:two" name="b"/></testsuite>'
         self.assertEqual(trial.compare_native(base, base), 2)

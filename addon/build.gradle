@@ -51,10 +51,12 @@ if (slrTrialAudit != null && (slrTrialAudit.schema != 1 ||
         slrTrialAudit.approvedForRuntime != false || slrTrialAudit.managedPackChanged != false ||
         slrTrialAudit.nativeGameplayPassed != false))
     throw new GradleException('Invalid isolated SLR audit receipt.')
-// The observed HunterLife archive has three additional required gameplay
-// providers. Do not silently load a known incomplete graph or spoof mod IDs.
-if ('HunterLife' in slrAddonRoles[slrAddonTrial])
-    throw new GradleException('HunterLife trial blocked: review mcacrime, restaurantsandtaverns, playerrevive and their transitive dependencies before loading.')
+// Do not enable combined trials until the independent profiles qualify.
+if (slrAddonTrial == 'both')
+    throw new GradleException('Combined Auras/HunterLife runtime remains blocked pending independent acceptance.')
+def hunterLifeTrialDir = providers.gradleProperty('hunterLifeTrialDir').orNull
+if ((hunterLifeTrialDir != null) != (slrAddonTrial == 'hunterlife'))
+    throw new GradleException('HunterLife requires a dedicated verified dependency trial directory.')
 def slrAddonCandidates = []
 slrAddonFiles.each { role, filename ->
     def path = providers.gradleProperty("slr${role}TrialJar").orNull
@@ -86,6 +88,40 @@ slrAddonFiles.each { role, filename ->
                 fileID: slrAddonFileIds[role], modIds: ids])
     } else if (path != null || hash != null || reviewedIds != null) {
         throw new GradleException("Unexpected ${role} trial arguments for profile ${slrAddonTrial}.")
+    }
+}
+if (slrAddonTrial == 'hunterlife') {
+    def dir = file(hunterLifeTrialDir)
+    def pin = new JsonSlurper().parse(file('hunterlife-dependency-trial.audit.json'))
+    def receipt = new JsonSlurper().parse(new File(dir, 'trial-metadata.json'))
+    if (pin.schema != 1 || pin.scope != 'isolated-hunterlife-dependency-trial-only' ||
+            pin.approvedForActivation != false ||
+            receipt.scope != 'hunterlife-provider-presence-only' ||
+            receipt.approvedForActivation != false || receipt.unresolvedProviders != [] ||
+            receipt.ambiguousProviders != [])
+        throw new GradleException('HunterLife recursive provider presence audit is not complete.')
+    if (pin.dependencies.size() != 9 || receipt.topLevel != ([pin.hunter] + pin.dependencies).collect {
+        [filename: it.filename, sha256: it.sha256, modIds: it.modIds]
+    })
+        throw new GradleException('HunterLife trial receipt differs from exact pinned candidate graph.')
+    if (slrAddonCandidates.size() != 1 ||
+            slrAddonCandidates[0].artifact.canonicalFile != new File(dir, pin.hunter.filename).canonicalFile)
+        throw new GradleException('Use the HunterLife JAR from the verified trial directory.')
+    pin.dependencies.each { item ->
+        def ids = item.modIds.keySet().toList().sort()
+        if (ids.size() != 1 || !ids[0].matches('[a-z][a-z0-9_]{1,63}') ||
+                !(item.filename ==~ /[A-Za-z0-9_.+ -]+[.]jar/) ||
+                !(item.sha256 ==~ /[a-f0-9]{64}/) || item.size <= 0)
+            throw new GradleException("Invalid HunterLife dependency pin: ${item.role}")
+        def existing = allMods.find { it.filename.equalsIgnoreCase(item.filename) ||
+                (item.projectID != null && it.projectID == item.projectID) ||
+                (item.modrinthProjectID != null && it.modrinthProjectID == item.modrinthProjectID) }
+        if (existing != null && !(item.role == 'staged-food' &&
+                existing.runtimeGroup == 'food' && existing.sha256 == item.sha256 &&
+                existing.size == item.size && existing.modId == ids[0]))
+            throw new GradleException("HunterLife candidate would duplicate or replace a baseline dependency: ${item.role}")
+        slrAddonCandidates.add([role: item.role, artifact: new File(dir, item.filename),
+                sha256: item.sha256, size: item.size, modIds: ids])
     }
 }
 def slrAddonTrialEnabled = !slrAddonCandidates.isEmpty()

@@ -64,10 +64,14 @@ def retrieve(file_id, name):
     return raw
 
 
-def nested_providers(jar, declarations):
-    """Read declared embedded metadata without extracting or executing any class."""
+def nested_providers(jar, declarations, *, depth=0, budget=None, ancestry=()):
+    """Inspect declared nested mod metadata recursively with shared resource bounds."""
     providers = []
     seen = set()
+    if budget is None:
+        budget = {"bytes": 128 * 1024 * 1024, "count": 128}
+    if declarations and depth >= 6:
+        raise ValueError("Excessive nested dependency depth")
     if len(declarations) > 32:
         raise ValueError("Excessive nested dependency declarations")
     for declaration in declarations:
@@ -79,6 +83,10 @@ def nested_providers(jar, declarations):
         entries = [entry for entry in jar.infolist() if entry.filename == path]
         if len(entries) != 1 or not 0 < entries[0].file_size <= MAX_JAR:
             raise ValueError("Missing or oversized declared nested archive")
+        budget["bytes"] -= entries[0].file_size
+        budget["count"] -= 1
+        if budget["bytes"] < 0 or budget["count"] < 0:
+            raise ValueError("Excessive total nested archive inspection")
         raw = jar.read(entries[0])
         with zipfile.ZipFile(io.BytesIO(raw)) as nested:
             ids = {}
@@ -91,10 +99,16 @@ def nested_providers(jar, declarations):
                     raise ValueError("Duplicate nested mod ID")
                 dependencies = metadata.get("dependencies", {})
             # Jar-in-Jar may contain a library rather than a loader-visible mod.
-            providers.append({"path": path, "identifier": declaration.get("identifier"),
+            providers.append({"path": path, "ancestry": list(ancestry),
+                              "identifier": declaration.get("identifier"),
                               "artifactVersion": declaration.get("version", {}).get("artifactVersion"),
                               "sha256": hashlib.sha256(raw).hexdigest(), "size": len(raw),
                               "modIds": ids, "dependencies": dependencies})
+            children = []
+            if "META-INF/jarjar/metadata.json" in nested.namelist():
+                children = json.loads(read_metadata(nested, "META-INF/jarjar/metadata.json")).get("jars", [])
+            providers.extend(nested_providers(nested, children, depth=depth + 1,
+                                              budget=budget, ancestry=(*ancestry, path)))
     return providers
 
 
@@ -211,7 +225,7 @@ def run():
             "stagedObservations": staged_observations,
             "artifacts": observations, "failures": failures, "requiredEdges": edges,
             "unresolvedProviders": sorted({e["target"] for e in edges if e["status"] == "missing-provider"}),
-            "coverage": "selected providers and immediate declared nested metadata; Maven ranges, nested selection, full pack and runtime remain unverified",
+            "coverage": "selected providers and recursively declared nested metadata; Maven ranges, actual loader selection, full pack and gameplay remain unverified",
             "dependencyClosureApproved": False, "nativeGameplayPassed": False, "approvedForActivation": False}
 
 

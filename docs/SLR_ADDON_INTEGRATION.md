@@ -257,3 +257,36 @@ GreenhouseConfig provider, and adds the two official corrected candidates.
 A provider listed in a nested archive is still only an observation until
 NeoForge resolves it; the range and runtime acceptance remain open.
 No HunterLife profile is enabled by this audit.
+
+
+## HunterLife corrected provider audit and isolated native candidate
+
+The corrected read-only run [47695438840](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47695438840)
+passed all eight official candidate downloads, the exact baseline providers,
+and staged Farmer's Delight. The retained report artifact is 16006319376.
+Refurbished Furniture 1.0.22 requires Framework >=0.13.10; the reviewed
+Framework archive declares 0.13.11. The audit found GreenhouseConfig 2.2.3
+and GreenhouseConfig TOML 1.1.0 bundled inside Brewin' and Chewin', but
+reported `greenhouseconfig_night_config` unresolved. The revised scanner
+inspects every declared nested archive recursively with bounded depth, byte
+and entry counts. It does not extract or execute nested classes.
+
+The new isolated trial pin `addon/hunterlife-dependency-trial.audit.json`
+retains the eight exact official provider archive identities/hashes,
+the original HunterLife pin and the existing staged Farmer's Delight
+archive (not a new managed pack pin). The preparation tool independently
+retrieves and verifies the bytes, checks existing SLR/Hunter Society/GeckoLib
+pins, confirms recursively declared provider presence and refuses ambiguous
+or missing providers. NeoForge itself must still validate the Maven ranges
+and actual Jar-in-Jar selection. A complete metadata report is not a runtime
+or gameplay approval.
+
+The HunterLife-only Gradle profile now requires that exact staged directory
+and metadata receipt. Its test classpath alone gets the ten top-level
+candidate archives (HunterLife + eight provider archives + Farmer's Delight).
+It rehashes them before loading, records each actual loaded ID and hash,
+and uses an isolated hash-keyed GameTest world. Combined `both` remains blocked.
+The workflow executes the full baseline and candidate native suite only
+after the recursive audit succeeds, then compares exact-source coverage.
+It never publishes donor archives, changes main/managed pins, alters
+existing user worlds, or claims relationship/gameplay acceptance.

@@ -13,6 +13,13 @@ from audit_slr_addons import CANDIDATES
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = {"auras": ("auras",), "hunterlife": ("hunterlife",), "both": ("auras", "hunterlife")}
 MAX_EVIDENCE = 32 * 1024 * 1024
+# Minecraft's reporter uses the template as classname, and omits Java holder
+# class names. The retained original 1016-case XML (artifact 16006152128)
+# proves these two specific families of collisions. Preserve every occurrence.
+KNOWN_NATIVE_MULTIPLICITY = {
+    ("huntersgates:empty", "allsixstagesareearnedthroughauthorednativeoutcomes"): 8,
+    ("huntersgates:empty", "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows"): 3,
+}
 RUNTIME_LINE = re.compile(r"HG_SLR_ADDON_RUNTIME stage=(\S+) id=(\S+) version=(\S+) sha256=([a-f0-9]{64})(?=\s|$)")
 
 
@@ -116,14 +123,22 @@ def native_cases(xml: bytes) -> dict:
     cases = {}
     for case in root.iter("testcase"):
         identity = (case.get("classname"), case.get("name"))
-        if not all(identity) or identity in cases:
-            raise ValueError("Duplicate or unidentified native case")
+        if not all(identity):
+            raise ValueError("Unidentified native case")
         if case.find("failure") is not None or case.find("error") is not None:
             raise ValueError("Native GameTest failure: " + str(identity))
         if case.get("status", "run") not in {"run", "pass", "passed", "skipped", "notrun"}:
             raise ValueError("Unknown native GameTest status")
-        cases[identity] = "skipped" if case.find("skipped") is not None or case.get("status") in {"skipped", "notrun"} else "passed"
-    if "passed" not in cases.values():
+        status = "skipped" if case.find("skipped") is not None or case.get("status") in {"skipped", "notrun"} else "passed"
+        counts = cases.setdefault(identity, {"passed": 0, "skipped": 0})
+        counts[status] += 1
+    for identity, counts in cases.items():
+        total = counts["passed"] + counts["skipped"]
+        if total != KNOWN_NATIVE_MULTIPLICITY.get(identity, 1):
+            raise ValueError("Unexpected native test multiplicity: " + str(identity))
+        if total > 1 and counts["skipped"]:
+            raise ValueError("A repeated native family test was skipped: " + str(identity))
+    if not any(counts["passed"] for counts in cases.values()):
         raise ValueError("No passing native GameTests")
     return cases
 
@@ -132,7 +147,7 @@ def compare_native(baseline: bytes, trial: bytes) -> int:
     original, candidate = native_cases(baseline), native_cases(trial)
     if original != candidate:
         raise ValueError("Trial lost, added, skipped or changed exact baseline native cases")
-    return sum(status == "passed" for status in candidate.values())
+    return sum(counts["passed"] for counts in candidate.values())
 
 
 def verify_native_trial(audit: dict, profile: str, source: str) -> dict:

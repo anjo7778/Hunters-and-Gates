@@ -60,6 +60,28 @@ class DependencyAuditTests(unittest.TestCase):
         self.assertEqual(edges[0]["providers"][0]["source"], "brewin:nested")
         self.assertEqual(edges[0]["status"], "range-review-required")
 
+    def test_second_level_nested_provider_is_not_missing(self):
+        import json
+        def wrap(mod, version, children=()):
+            out = io.BytesIO()
+            with zipfile.ZipFile(out, "w") as jar:
+                jar.writestr("META-INF/neoforge.mods.toml",
+                             f'modLoader="javafml"\n[[mods]]\nmodId="{mod}"\nversion="{version}"\n')
+                jars = []
+                for name, data in children:
+                    path = "META-INF/jarjar/" + name + ".jar"
+                    jar.writestr(path, data)
+                    jars.append({"path": path})
+                if jars:
+                    jar.writestr("META-INF/jarjar/metadata.json", json.dumps({"jars": jars}))
+            return out.getvalue()
+        grandchild = wrap("greenhouseconfig_night_config", "1.1.0")
+        child = wrap("greenhouseconfig_toml", "1.1.0", [("night", grandchild)])
+        result = audit.inspect(wrap("brewinandchewin", "4.5.0", [("toml", child)]))
+        nested = {name: entry for entry in result["nestedProviders"] for name in entry["modIds"]}
+        self.assertEqual(nested["greenhouseconfig_night_config"]["ancestry"], ["META-INF/jarjar/toml.jar"])
+        self.assertEqual(nested["greenhouseconfig_night_config"]["modIds"]["greenhouseconfig_night_config"], "1.1.0")
+
     def test_ambiguous_providers(self):
         items = [{"role": "candidate", "modIds": {"mca": "7.7"},
                   "dependencies": {"mca": [{"modId": "mca", "type": "required"}]}}]

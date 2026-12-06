@@ -81,6 +81,7 @@ public final class SansEyeClientProbe {
     private volatile String savedSettings="",rejoinedSettings="";
     private final Set<String> captured=new HashSet<>();
     private final Map<String,Map<String,Object>> readiness=new LinkedHashMap<>();
+    private final Map<String,Map<String,Object>> capturedWindowGaps=new LinkedHashMap<>();
 
     private record Wire(SansEyeStateNetwork.State state,long sequence,int epoch,long tick){}
     private record Layer(long frame,String renderer,AbstractClientPlayer player){}
@@ -139,6 +140,9 @@ public final class SansEyeClientProbe {
             if((!current||draw.layerCalls<1)&&firstLayerGap.isEmpty())firstLayerGap=gap(frame,draw,wire);
             if((!current||draw.quads==0)&&firstGeometryGap.isEmpty())firstGeometryGap=gap(frame,draw,wire);
             if((!current||draw.opacity<.749999)&&firstOpacityGap.isEmpty())firstOpacityGap=gap(frame,draw,wire);
+        }
+        Map<String,Object> gaps(){
+            return Map.of("layer",firstLayerGap,"geometry",firstGeometryGap,"steady_opacity",firstOpacityGap);
         }
         private static Map<String,Object> gap(long frame,Draw draw,Wire wire){
             return Map.of("frame",frame,"matching_draw",draw!=null&&draw.frame==frame,
@@ -417,8 +421,8 @@ public final class SansEyeClientProbe {
         out.put("wire",wireData(self.wire));out.put("last_draw",self.lastDraw==null?Map.of():self.lastDraw.data());
         out.put("readiness",Map.copyOf(self.readiness));out.put("window_reason",self.window==null?"none":self.window.reason);
         out.put("window",self.window==null?Map.of():self.window.data());
-        out.put("first_window_gaps",self.window==null?Map.of():Map.of("layer",self.window.firstLayerGap,
-                "geometry",self.window.firstGeometryGap,"steady_opacity",self.window.firstOpacityGap));
+        out.put("first_window_gaps",self.window==null?Map.of():self.window.gaps());
+        out.put("captured_window_gaps",Map.copyOf(self.capturedWindowGaps));
         var cue=com.huntersandgates.client.appearance.ClientEyeCues.current(self.mc.player);
         out.put("live_cue",cue==null?Map.of():Map.of("kind",cue.kind().name(),"age",cue.age(),"lifetime",cue.lifetime(),
                 "source_id",cue.sourceId(),"side",cue.side().name().toLowerCase(Locale.ROOT),"steady",cue.steady(),"argb",cue.argb()));
@@ -426,6 +430,9 @@ public final class SansEyeClientProbe {
     }
     private int age(){return lastDraw==null||lastDraw.cast.isEmpty()?-1:(Integer)lastDraw.cast.get("age");}
     private Map<String,Object> details(String name){
+        // Preserve the passive observations even after the next scenario resets its window.
+        if(capturedWindowGaps.size()<32||capturedWindowGaps.containsKey(name))
+            capturedWindowGaps.put(name,window.gaps());
         var received=wire;var state=received.state();var wireData=new LinkedHashMap<String,Object>();
         wireData.put("sequence",received.sequence());wireData.put("world_epoch",received.epoch());wireData.put("entity_id",state.entityId());wireData.put("owner",state.owner().toString());
         wireData.put("pulses",state.pulses());wireData.put("steady",state.steady());wireData.put("argb",state.argb());wireData.put("side",state.side().name().toLowerCase(Locale.ROOT));wireData.put("received_tick",received.tick());

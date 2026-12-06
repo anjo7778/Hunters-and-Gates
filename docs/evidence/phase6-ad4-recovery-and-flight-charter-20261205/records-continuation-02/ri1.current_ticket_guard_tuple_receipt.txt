@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "phase6_ad4_original_ticket_guard_tuple_receipt",
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "source_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "complete_plan": {
+    "size_bytes": 3297025,
+    "sha256": "5fde9cecdfa348047923bede14cbf07adfe27d70363a6f589976a4896c0a0cc5",
+    "git_blob": "06f465f2bf641e3a2a2fa635a620626ac425058f"
+  },
+  "scope": "Exact bounded tuple fragments from existing complete reviewed plan; both occurrences agree. No additional tree/API/original read.",
+  "rows": [
+    {
+      "start_utf16": 326907,
+      "end_utf16_exclusive": 327111,
+      "tuple": {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+      }
+    },
+    {
+      "start_utf16": 1875642,
+      "end_utf16_exclusive": 1875846,
+      "tuple": {
+        "path": "addon/src/main/java/com/huntersandgates/transport/service/MtrTicketGuard.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d7f455a567f906eb7713935c4848356e1dd1ef5"
+      }
+    }
+  ]
+}

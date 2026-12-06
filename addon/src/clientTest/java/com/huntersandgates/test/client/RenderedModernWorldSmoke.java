@@ -2,6 +2,7 @@ package com.huntersandgates.test.client;
 
 import com.google.gson.GsonBuilder;
 import com.huntersandgates.city.infrastructure.*;
+import com.huntersandgates.city.ui.CityTerminalAccess;
 import com.huntersandgates.city.ui.CityTerminalNetwork;
 import com.huntersandgates.citylife.CityLifeService;
 import com.huntersandgates.citylife.TrainingService;
@@ -254,6 +255,75 @@ public final class RenderedModernWorldSmoke {
 
         openTerminal(FacilityKind.SUPERMARKET);
         action("open actual shop services",()->click("Services"));waitFor("shop offers received",()->section(CityTerminalNetwork.Section.SERVICES));
+        // Retain the real native menu while its disposable observer temporarily
+        // leaves access range. Only ordinary Refresh buttons send requests.
+        class CounterRecovery {
+            CityTerminalScreen screen;
+            volatile Vec3 standing,remote;
+            volatile float yaw,pitch;
+            volatile long wallet;
+            volatile int bread,restoredRows;
+            volatile Map<?,?> stock;
+            volatile String rejection;
+        }
+        var counterRecovery=new CounterRecovery();
+        action("retain the actual shop screen before access changes",()->counterRecovery.screen=(CityTerminalScreen)mc.screen);
+        serverAction("record customer state and move the disposable observer beyond counter access",p->{
+            var shop=selected.get(FacilityKind.SUPERMARKET);
+            check(!p.isPassenger()&&p.gameMode.getGameModeForPlayer()==GameType.SURVIVAL&&CityTerminalAccess.permitted(p,shop.id()),
+                    "Counter recovery must start at the original admitted survival customer");
+            counterRecovery.standing=p.position();counterRecovery.remote=p.position().add(0,48,0);
+            counterRecovery.yaw=p.getYRot();counterRecovery.pitch=p.getXRot();
+            counterRecovery.wallet=PlayerGuildFunds.balance(p);counterRecovery.bread=p.getInventory().countItem(Items.BREAD);
+            counterRecovery.stock=CityLifeService.state(p.server).business(shop.id()).stock();
+            p.setGameMode(GameType.SPECTATOR);
+            p.teleportTo(p.serverLevel(),counterRecovery.remote.x,counterRecovery.remote.y,counterRecovery.remote.z,counterRecovery.yaw,counterRecovery.pitch);
+            check(!CityTerminalAccess.permitted(p,shop.id()),"The disposable observer must actually lose counter admission");
+        });
+        waitFor("retained shop screen follows the native observer relocation",()->mc.player!=null&&mc.screen==counterRecovery.screen
+                &&mc.player.isSpectator()&&mc.player.position().distanceToSqr(counterRecovery.remote)<.25);
+        action("refresh the real shop menu after losing counter access",()->click("Refresh"));
+        waitFor("native refresh receives the matching generic unavailable page",()->{
+            if(mc.screen!=counterRecovery.screen)return false;
+            var page=counterRecovery.screen.snapshot();
+            return page.facility().equals(selected.get(FacilityKind.SUPERMARKET).id())&&page.section()==CityTerminalNetwork.Section.SERVICES
+                    &&page.rows().isEmpty()&&page.total()==0&&page.address().isBlank()&&page.gold()==0
+                    &&page.message().startsWith("This counter is no longer available");
+        });
+        action("retain the actual counter rejection message",()->counterRecovery.rejection=counterRecovery.screen.snapshot().message());
+        capture("shop_access_unavailable",true);
+        serverAction("verify rejected refresh preserved the customer and return to the original counter",p->{
+            check(PlayerGuildFunds.balance(p)==counterRecovery.wallet&&p.getInventory().countItem(Items.BREAD)==counterRecovery.bread,
+                    "The unavailable menu must not debit the customer or deliver groceries");
+            var at=counterRecovery.standing;
+            p.setGameMode(GameType.SURVIVAL);p.teleportTo(p.serverLevel(),at.x,at.y,at.z,counterRecovery.yaw,counterRecovery.pitch);
+            check(CityTerminalAccess.permitted(p,selected.get(FacilityKind.SUPERMARKET).id()),
+                    "Returning to the original physical counter must restore ordinary admission");
+        });
+        waitFor("retained shop screen follows the native return to the counter",()->mc.player!=null&&mc.screen==counterRecovery.screen
+                &&!mc.player.isSpectator()&&mc.player.position().distanceToSqr(counterRecovery.standing)<.25);
+        action("refresh the real shop menu after returning to the counter",()->click("Refresh"));
+        waitFor("native refresh restores the original shop service page",()->{
+            if(mc.screen!=counterRecovery.screen)return false;
+            var page=counterRecovery.screen.snapshot();
+            return page.facility().equals(selected.get(FacilityKind.SUPERMARKET).id())&&page.section()==CityTerminalNetwork.Section.SERVICES
+                    &&!page.address().isBlank()&&!page.rows().isEmpty()&&page.message().isBlank()&&page.gold()==counterRecovery.wallet;
+        });
+        action("retain the actual refreshed service row count",()->counterRecovery.restoredRows=counterRecovery.screen.snapshot().rows().size());
+        serverAction("verify native counter recovery did not replay a customer transaction",p->{
+            var shop=selected.get(FacilityKind.SUPERMARKET);
+            check(PlayerGuildFunds.balance(p)==counterRecovery.wallet&&p.getInventory().countItem(Items.BREAD)==counterRecovery.bread,
+                    "An explicit native refresh must preserve this customer's wallet and grocery inventory");
+            Map<String,Object> recovery=new LinkedHashMap<>();
+            recovery.put("facility",shop.id());recovery.put("interaction","native Refresh buttons and registered packet handlers");
+            recovery.put("rejection_message",counterRecovery.rejection);recovery.put("rejected_rows",0);recovery.put("restored_rows",counterRecovery.restoredRows);
+            recovery.put("gold_before",counterRecovery.wallet);recovery.put("gold_after",PlayerGuildFunds.balance(p));
+            recovery.put("bread_before",counterRecovery.bread);recovery.put("bread_after",p.getInventory().countItem(Items.BREAD));
+            recovery.put("stock_before",counterRecovery.stock);recovery.put("stock_after",CityLifeService.state(p.server).business(shop.id()).stock());
+            recovery.put("stock_scope","Observed diagnostics; autonomous shop activity continues on native clocks.");
+            recovery.put("relocation_scope","Disposable observer above the same counter, then back to its original survival standing pose.");
+            Map<String,Object> updated=new LinkedHashMap<>(serviceEvidence);updated.put("terminal_recovery",Map.copyOf(recovery));serviceEvidence=Map.copyOf(updated);
+        });
         serverAction("record original customer inventory and wallet",p->{walletBefore=PlayerGuildFunds.balance(p);breadBefore=p.getInventory().countItem(Items.BREAD);});
         action("buy one actual grocery item",()->clickAction("shop_buy"));
         waitFor("goods purchase reply received",()->!terminalMessage().isBlank());

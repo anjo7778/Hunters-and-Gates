@@ -63,7 +63,7 @@ bounded fixture facilities. They do not certify natural generation, walked
 arrival or a complete connected city. The added rendered supermarket sequence
 uses the real terminal widgets and packet path for loss of access, return and
 read-only refresh; it retains the original paid purchase afterward. Its actual
-rendered result remains required. The dropped-reply timeout is covered by the
+source-specific rendered result is recorded below. The dropped-reply timeout is covered by the
 deterministic lifecycle tests, not an invented native packet-loss receipt.
 
 Run the unchanged pinned provider-present/absent native profiles, rendered
@@ -77,6 +77,40 @@ review branches and their optional `cityProviderTest` source set. The added PR
 trigger runs the same jobs, profiles, readers and bounds with its own PR
 concurrency group; the city branch's active run is preserved. Documentation-only
 PRs do not trigger these expensive native jobs.
+
+## Source-specific rendered result and pending fixture recovery
+
+PR237 artifact `16000452012`, retained locally as
+`ci-review/pr237-modern-journeys-e5bcbdf`, records runtime source
+`03a11a27390e1a080ed275a53c6b1368ad7231ec`. Its actual supermarket widgets and
+registered packet handlers completed access-loss rejection, return and explicit
+read-only recovery. The rejected page had zero rows; the restored page had five.
+The customer's balance stayed at 930,000 gold and bread count stayed at zero
+through that recovery. The original subsequent purchase delivered one bread
+for four gold. Hospital treatment and the training sequence also completed.
+These are source-specific completed components, not a passing whole journey.
+
+The same original result remains FAILED at `start native road directions to the
+selected bus destination`: its 240-second step watchdog expired. The final
+snapshot still showed the prior bus-filter page at offset zero. The fixture's
+action search waited only for snapshot replacement, while the new production
+timeout deliberately retains the prior snapshot and enables Refresh. The log
+also records a 53.7-second server delay in that window. The old artifact does not
+identify the pending packet or prove a navigation-access denial; no lost-packet
+or completed-navigation claim is inferred from it.
+
+The next fixture candidate distinguishes pending previous/next-page reads,
+explicit refresh reads and the wanted action. When the actual Refresh widget
+becomes enabled while its pending snapshot is unchanged, it may click that
+widget at most twice per action search for a read-only request. It requires a
+new authoritative snapshot before continuing through the same original widgets.
+An ambiguous wanted-action reply fails explicitly and is never resent. Bounded
+logs record the pending click kind, verb, target, prior offset, enabled Refresh
+state, elapsed wait and recovery count. No production timeout, late-reply rule,
+access check or transaction owner changes. The original 240-second step limit,
+75-minute whole-fixture limit, page budget, UI click interval and all native
+route/payment/reopen assertions remain. New source-specific native execution is
+required to establish whether this bounded read recovery succeeds.
 
 ## Boundaries and remaining city failures
 

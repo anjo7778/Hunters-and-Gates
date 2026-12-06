@@ -84,6 +84,11 @@ public final class CityTerminalPortal {
             case "vehicle_guest" -> vehicleGuest(player,r);
             case "vehicle_repair" -> TransportService.repairVehicle(player,UUID.fromString(r.target())).message();
             case "shop_buy" -> CityLifeService.buyGoods(player,f.id(),r.target(),Integer.parseInt(r.value())).message();
+            case "supply_sell" -> {
+                String[] quote=r.value().split(":",-1);
+                if(quote.length!=2)yield "Refresh the original municipal intake quote.";
+                yield com.huntersandgates.citylife.MunicipalSupplyIntake.sell(player,f.id(),r.target(),Integer.parseInt(quote[0]),Long.parseLong(quote[1])).message();
+            }
             case "press_buy" -> com.huntersandgates.society.commerce.CityPressService.buy(player,f.id(),UUID.fromString(r.target())).message();
             case "medical_care" -> CityLifeService.medicalCare(player,f.id()).message();
             case "directory_filter" -> {
@@ -320,7 +325,15 @@ public final class CityTerminalPortal {
         }
         if(f.municipalMaterialRepairPilot()){
             var supply=com.huntersandgates.citylife.CityReconstruction.supplyStatus(player.serverLevel(),state,f);
-            for(int i=0;i<supply.size();i+=2)rows.add(row("Utility reconstruction supplies",supply.subList(i,Math.min(i+2,supply.size()))));
+            for(int i=0;i<supply.size();i+=2)rows.add(row("Municipal reconstruction supplies",supply.subList(i,Math.min(i+2,supply.size()))));
+        }
+        if(f.municipalRepairSupplier()){
+            var plan=InfrastructureServer.planFor(player.serverLevel()).orElse(null);
+            if(plan!=null&&plan.powerFacilities().stream().anyMatch(InfrastructurePlan.Facility::municipalStructuralRepairPilot)){
+                var quote=com.huntersandgates.citylife.MunicipalSupplyIntake.quote(player,f.id());
+                rows.add(new Row("Municipal material intake",List.of(quote.message(),"Only real materials for outstanding repair demand; finite treasury."),
+                        quote.available()?List.of(new Action("Sell "+quote.count()+" · "+quote.total()+" gold","supply_sell",quote.item(),quote.count()+":"+quote.total())):List.of()));
+            }
         }
         if(state.ordinaryRetailRepairPending(f.id()))rows.add(row("Ordinary retail temporarily paused",List.of("Public repair records await inspection or restoration.","Ordinary purchases resume when the existing reconstruction queue clears this facility.")));
         for(var offer:CityLifeService.shopOffers(player.server,f.id())){

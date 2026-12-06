@@ -36,6 +36,9 @@ public final class CityReconstruction {
             var property=state.property(facility.id());if(property==null||property.owner.kind()!=OwnerKind.PUBLIC
                     ||property.renter!=null||CityLifeState.RESIDENTIAL.contains(property.kind))continue;
             BlockState previous=level.getBlockState(pos);if(previous.isAir()||previous.hasBlockEntity()||!previous.getFluidState().isEmpty())continue;
+            var structural=MunicipalRepairSupply.structuralCell(facility,pos);
+            // Do not turn an unrelated replacement into a template repair order.
+            if(structural!=null&&!previous.is(structural))continue;
             var blocks=groups.computeIfAbsent(facility.id(),ignored->new ArrayList<>());if(blocks.size()>=128)continue;
             Position position=new Position(pos.getX(),pos.getY(),pos.getZ());if(blocks.stream().anyMatch(b->b.position().equals(position)))continue;
             Map<String,String> properties=new java.util.TreeMap<>();previous.getValues().forEach((key,value)->properties.put(key.getName(),propertyValue(key,value)));
@@ -178,7 +181,7 @@ public final class CityReconstruction {
             var block=job.blocks.get(job.cursor);var p=block.position();var pos=new BlockPos(p.x(),p.y(),p.z());
             if(!MunicipalRepairSupply.required(facility,pos))continue;
             var original=restore(block);
-            rows.add(original==null?"Unsupported original utility material.":MunicipalRepairSupply.materialStatus(level,state,facility,pos,original));
+            rows.add(original==null?"Unsupported original repair material.":MunicipalRepairSupply.materialStatus(level,state,facility,pos,original));
             rows.add(facility.municipalProcurementPilot()?CityRepairProcurement.status(level,state,job):
                     job.repairWorker==null?"Waiting for an eligible local engineer.":"Engineer assigned; actual worksite attendance required.");
             if(rows.size()>=8)break;

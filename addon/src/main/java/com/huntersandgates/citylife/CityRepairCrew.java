@@ -150,12 +150,20 @@ final class CityRepairCrew {
         if(present(level,body,facility,target)){
             body.getNavigation().stop();body.getLookControl().setLookAt(target.getX()+.5,target.getY()+.5,target.getZ()+.5);return true;
         }
-        for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=2;distance<=4;distance++){
-            var approach=target.relative(direction,distance);
-            if(facility.usableBounds().contains(Vec3.atBottomCenterOf(approach))&&CityLifeService.safeSpawn(level,approach,body)){
-                HunterCityTravel.navigateTransit(level,body,approach);return true;
-            }
+        // Material-backed floors and ceilings need an adjacent safe stance at
+        // a different elevation. Search only this loaded reserved building;
+        // native navigation still decides whether the actual route is usable.
+        BlockPos best=null;double closest=Double.POSITIVE_INFINITY;
+        int[] rises=facility.municipalStructuralRepairPilot()?new int[]{0,1,-1,-2,-3,-4}:new int[]{0};
+        for(int rise:rises)for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=2;distance<=4;distance++){
+            var approach=target.relative(direction,distance).above(rise);
+            var feet=Vec3.atBottomCenterOf(approach);
+            if(!facility.usableBounds().contains(feet)||feet.distanceToSqr(Vec3.atCenterOf(target))>36
+                    ||!CityLifeService.safeSpawn(level,approach,body))continue;
+            double score=body.distanceToSqr(feet);
+            if(score<closest){closest=score;best=approach;}
         }
+        if(best!=null){HunterCityTravel.navigateTransit(level,body,best);return true;}
         body.getNavigation().stop();return true;
     }
 }

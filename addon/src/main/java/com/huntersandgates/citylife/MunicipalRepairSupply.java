@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** The original public facility barrel is the worksite's material inventory.
- * No stock is created from a treasury payment. Only the versioned utility
- * cells have this new repair contract; other original repairs retain theirs. */
+ * No stock is created from a treasury payment. Versioned utility and approved
+ * full-block structural cells use this contract; other repairs retain theirs. */
 public final class MunicipalRepairSupply {
     record Required(Item item,BlockState replacement){}
     record Input(BlockPos locker,BarrelBlockEntity barrel,int slot,Required required){}
@@ -30,7 +30,16 @@ public final class MunicipalRepairSupply {
         if(!f.municipalMaterialRepairPilot())return null;
         for(var cell:MunicipalPowerFixtures.cells(f))if(cell.position().equals(pos))return cell.block();
         for(var cell:MunicipalWaterFixtures.cells(f))if(cell.position().equals(pos))return cell.block();
-        return null;
+        return structuralCell(f,pos);
+    }
+    /** Only the saved new template's simple full-block structural cells.
+     * No door half, waterlogged block, storage, furnishings or arbitrary player block. */
+    static Block structuralCell(InfrastructurePlan.Facility f,BlockPos pos){
+        if(!f.municipalStructuralRepairPilot()||pos.getY()<f.groundY())return null;
+        var original=ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
+        if(original==null||original.isAir()||original.hasBlockEntity()||!original.getFluidState().isEmpty()
+                ||!RepairMaterialPolicy.structural(BuiltInRegistries.BLOCK.getKey(original.getBlock()).toString()))return null;
+        return original.getBlock();
     }
     static boolean required(InfrastructurePlan.Facility f,BlockPos pos){return expected(f,pos)!=null;}
     static Required requiredItem(InfrastructurePlan.Facility f,BlockPos pos,BlockState original){
@@ -125,7 +134,7 @@ public final class MunicipalRepairSupply {
     }
     static String materialStatus(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility f,BlockPos pos,BlockState original){
         var required=requiredItem(f,pos,original);
-        if(required==null)return "Original utility state has no supported material-backed repair.";
+        if(required==null)return "Original block state has no supported material-backed repair.";
         String item=BuiltInRegistries.ITEM.getKey(required.item()).toString();
         var locker=locker(f);
         return (prepare(level,state,f,pos,original)==null?"Awaiting ":"Available: ")+item+" ×1; public supply barrel "+locker.getX()+", "+locker.getY()+", "+locker.getZ()+"."+(required.replacement().is(Blocks.CAULDRON)?" Refill the repaired cistern separately.":"");

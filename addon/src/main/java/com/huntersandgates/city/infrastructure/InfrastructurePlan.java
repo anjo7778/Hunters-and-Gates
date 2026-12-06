@@ -22,6 +22,7 @@ public final class InfrastructurePlan {
     public static final String UTILITY_TEMPLATE_POLICY="modern_furnished_v4_utility_pilot";
     public static final String MATERIAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_material_repair";
     public static final String PROCUREMENT_TEMPLATE_POLICY="modern_furnished_v4_repair_procurement";
+    public static final String STRUCTURAL_REPAIR_TEMPLATE_POLICY="modern_furnished_v4_structural_repair";
     public static final String REPAIR_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_repair_supplier";
     public static final String ORE_SUPPLIER_TEMPLATE_POLICY="modern_furnished_v4_ore_supplier";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
@@ -53,7 +54,8 @@ public final class InfrastructurePlan {
                     ||groundY<0||groundY>255||!facing.getAxis().isHorizontal()
                     ||!(TEMPLATE_POLICY.equals(templateId)
                         ||(POWER_TEMPLATE_POLICY.equals(templateId)||UTILITY_TEMPLATE_POLICY.equals(templateId)
-                        ||MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||PROCUREMENT_TEMPLATE_POLICY.equals(templateId))
+                        ||MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||PROCUREMENT_TEMPLATE_POLICY.equals(templateId)
+                        ||STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId))
                         &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth()
                         ||(REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId))&&kind==FacilityKind.WORKSHOP
                         &&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
@@ -66,7 +68,8 @@ public final class InfrastructurePlan {
         public boolean municipalPowerPilot(){return POWER_TEMPLATE_POLICY.equals(templateId)||municipalWaterPilot();}
         public boolean municipalWaterPilot(){return UTILITY_TEMPLATE_POLICY.equals(templateId)||municipalMaterialRepairPilot();}
         public boolean municipalMaterialRepairPilot(){return MATERIAL_REPAIR_TEMPLATE_POLICY.equals(templateId)||municipalProcurementPilot();}
-        public boolean municipalProcurementPilot(){return PROCUREMENT_TEMPLATE_POLICY.equals(templateId);}
+        public boolean municipalProcurementPilot(){return PROCUREMENT_TEMPLATE_POLICY.equals(templateId)||municipalStructuralRepairPilot();}
+        public boolean municipalStructuralRepairPilot(){return STRUCTURAL_REPAIR_TEMPLATE_POLICY.equals(templateId);}
         public boolean municipalRepairSupplier(){return REPAIR_SUPPLIER_TEMPLATE_POLICY.equals(templateId)||municipalOreSupplier();}
         public boolean municipalOreSupplier(){return ORE_SUPPLIER_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
@@ -283,7 +286,7 @@ public final class InfrastructurePlan {
         if(source==null)return List.copyOf(placed);
         var supplier=placed.stream().filter(f->f.site().equals(source.site())&&f.kind()==FacilityKind.WORKSHOP)
                 .min(Comparator.comparing(Facility::id)).orElse(null);
-        String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:PROCUREMENT_TEMPLATE_POLICY;
+        String utilityPolicy=supplier==null?MATERIAL_REPAIR_TEMPLATE_POLICY:STRUCTURAL_REPAIR_TEMPLATE_POLICY;
         return placed.stream().map(f->{
             String policy=f.site().equals(source.site())&&MunicipalPowerFixtures.supported(f.kind())?utilityPolicy
                     :f.equals(supplier)?ORE_SUPPLIER_TEMPLATE_POLICY:null;

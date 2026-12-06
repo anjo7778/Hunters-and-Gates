@@ -38,12 +38,12 @@ final class MunicipalRawSupply {
     private static final WeakHashMap<ServerLevel,Mining> WORK=new WeakHashMap<>();
     private MunicipalRawSupply(){}
 
-    private static List<ItemStack> snapshot(BarrelBlockEntity b){
+    static List<ItemStack> snapshot(BarrelBlockEntity b){
         var result=new ArrayList<ItemStack>();
         for(int i=0;i<b.getContainerSize();i++)result.add(b.getItem(i).copy());
         return result;
     }
-    private static int count(List<ItemStack> stock,Item item){
+    static int count(List<ItemStack> stock,Item item){
         return stock.stream().filter(s->MunicipalRepairSupply.matches(s,item)).mapToInt(ItemStack::getCount).sum();
     }
     private static boolean remove(List<ItemStack> stock,Item item,int amount){
@@ -55,7 +55,7 @@ final class MunicipalRawSupply {
         }
         return true;
     }
-    private static boolean insert(List<ItemStack> stock,ItemStack incoming){
+    static boolean insert(List<ItemStack> stock,ItemStack incoming){
         if(incoming.isEmpty()||incoming.getCount()>incoming.getMaxStackSize())return false;
         int left=incoming.getCount();
         for(int i=0;i<stock.size()&&left>0;i++){
@@ -68,12 +68,12 @@ final class MunicipalRawSupply {
         }
         return left==0;
     }
-    private static boolean unchanged(BarrelBlockEntity barrel,List<ItemStack> before){
+    static boolean unchanged(BarrelBlockEntity barrel,List<ItemStack> before){
         if(barrel.isRemoved()||barrel.getContainerSize()!=before.size())return false;
         for(int i=0;i<before.size();i++)if(!ItemStack.matches(barrel.getItem(i),before.get(i)))return false;
         return true;
     }
-    private static void commit(BarrelBlockEntity barrel,List<ItemStack> before,List<ItemStack> after){
+    static void commit(BarrelBlockEntity barrel,List<ItemStack> before,List<ItemStack> after){
         for(int i=0;i<before.size();i++)if(!ItemStack.matches(before.get(i),after.get(i)))
             barrel.setItem(i,after.get(i).copy());
         barrel.setChanged();

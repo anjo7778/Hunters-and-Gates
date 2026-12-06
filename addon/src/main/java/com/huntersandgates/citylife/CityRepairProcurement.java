@@ -23,7 +23,7 @@ final class CityRepairProcurement {
         for(var job:state.repairs.values())if(job.repairCargo!=null&&job.repairCargo.carrier().equals(worker.id))return job;
         return null;
     }
-    private static Destination destination(ServerLevel level,CityLifeState state,RepairJob job){
+    static Destination destination(ServerLevel level,CityLifeState state,RepairJob job){
         if(job==null||job.complete()||state.repairs.get(job.id)!=job)return null;
         var plan=InfrastructureServer.planFor(level).orElse(null);
         if(!MunicipalPowerService.bound(state,plan))return null;
@@ -40,7 +40,7 @@ final class CityRepairProcurement {
         if(!item.equals(RepairMaterialPolicy.itemFor(original.block())))return null;
         return new Destination(job,f,position,required,item);
     }
-    private static InfrastructurePlan.Facility supplier(ServerLevel level,CityLifeState state){
+    static InfrastructurePlan.Facility supplier(ServerLevel level,CityLifeState state){
         var plan=InfrastructureServer.planFor(level).orElse(null);
         return MunicipalPowerService.bound(state,plan)?plan.repairSupplier().orElse(null):null;
     }
@@ -57,7 +57,7 @@ final class CityRepairProcurement {
         return company!=null&&company.country==f.countryId()
                 &&RepairMaterialPolicy.canPay(state.publicBalance(f.countryId()),company.cash,company.totalSales,item);
     }
-    private static boolean alreadySupplied(ServerLevel level,CityLifeState state,Destination d){
+    static boolean alreadySupplied(ServerLevel level,CityLifeState state,Destination d){
         return slot(MunicipalRepairSupply.storage(level,state,d.facility()),d.required().item())>=0;
     }
     static boolean request(ServerLevel level,CityLifeState state,RepairJob job){

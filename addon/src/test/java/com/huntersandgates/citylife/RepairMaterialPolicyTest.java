@@ -4,6 +4,22 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class RepairMaterialPolicyTest {
+    @Test void standingIntakeDemandIsBoundedByTheExactCurrentRecipeOrFinishedBlock(){
+        assertTrue(RepairMaterialPolicy.structural("minecraft:white_concrete"));
+        assertTrue(RepairMaterialPolicy.structural("minecraft:light_blue_stained_glass"));
+        assertFalse(RepairMaterialPolicy.structural("minecraft:redstone_block"));
+        assertEquals(1,RepairMaterialPolicy.intakeTarget("minecraft:white_concrete","minecraft:white_concrete"));
+        assertEquals(4,RepairMaterialPolicy.intakePrice("minecraft:white_concrete"));
+        assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:white_concrete","minecraft:raw_iron"));
+        assertEquals(9,RepairMaterialPolicy.intakeTarget("minecraft:copper_block","minecraft:raw_copper"));
+        assertEquals(9,RepairMaterialPolicy.intakeTarget("minecraft:copper_block","minecraft:copper_ingot"));
+        assertEquals(2,RepairMaterialPolicy.intakeTarget("minecraft:copper_block","minecraft:coal"));
+        assertEquals(7,RepairMaterialPolicy.intakeTarget("minecraft:cauldron","minecraft:iron_ingot"));
+        assertEquals(6,RepairMaterialPolicy.intakeTarget("minecraft:iron_bars","minecraft:raw_iron"));
+        assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:redstone_block","minecraft:coal"));
+        assertEquals(0,RepairMaterialPolicy.intakeTarget("minecraft:diamond_block","minecraft:diamond_block"));
+        assertEquals(0,RepairMaterialPolicy.intakePrice("minecraft:diamond"));
+    }
     @Test void knownExactMaterialsRequireRealFundsAndLeaveSeparateRepairFee(){
         assertEquals("minecraft:cauldron",RepairMaterialPolicy.itemFor("minecraft:water_cauldron"));
         assertEquals("minecraft:copper_block",RepairMaterialPolicy.itemFor("minecraft:copper_block"));

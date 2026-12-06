@@ -1,13 +1,50 @@
 package com.huntersandgates.citylife;
 
 import java.util.Map;
+import java.util.Set;
 
 /** Bounded quotes for exactly one plain native utility replacement item.
  * Prices are provisional game balance, not resource generation. */
 final class RepairMaterialPolicy {
     private static final Map<String,Long> PRICES=Map.of(
             "minecraft:redstone_block",18L,"minecraft:copper_block",18L,
-            "minecraft:iron_block",72L,"minecraft:iron_bars",8L,"minecraft:cauldron",56L);
+            "minecraft:iron_block",72L,"minecraft:iron_bars",8L,"minecraft:cauldron",56L,
+            "minecraft:white_concrete",8L,"minecraft:gray_concrete",8L,
+            "minecraft:smooth_stone",6L,"minecraft:smooth_quartz",12L,
+            "minecraft:light_blue_stained_glass",8L);
+    private static final Set<String> STRUCTURE=Set.of("minecraft:white_concrete","minecraft:gray_concrete",
+            "minecraft:smooth_stone","minecraft:smooth_quartz","minecraft:light_blue_stained_glass");
+    static boolean structural(String item){return item!=null&&STRUCTURE.contains(item);}
+    /** A funded purchase of a genuine plain input or finished material.
+     * These are provisional gameplay prices, not a new currency. */
+    static long intakePrice(String item){
+        if(item==null)return 0;
+        if(price(item)>0)return Math.max(1,price(item)/2);
+        return switch(item){
+            case "minecraft:iron_ingot"->4;
+            case "minecraft:raw_iron"->3;
+            case "minecraft:copper_ingot"->2;
+            case "minecraft:raw_copper","minecraft:redstone"->1;
+            case "minecraft:coal"->2;
+            default->0;
+        };
+    }
+    /** Maximum standing input stock for one missing current work item.
+     * No municipal purchase without an actual compatible pending demand. */
+    static int intakeTarget(String product,String offered){
+        if(product==null||offered==null||intakePrice(offered)<=0)return 0;
+        if(product.equals(offered)&&price(product)>0)return 1;
+        var recipe=RepairProductionPlan.Recipe.find(product).orElse(null);
+        if(recipe==null)return 0;
+        if(recipe.input.equals(offered))return recipe.inputCount;
+        if(recipe.input.equals("minecraft:iron_ingot")||recipe.input.equals("minecraft:copper_ingot")){
+            if(recipe.input.equals("minecraft:iron_ingot")&&offered.equals("minecraft:raw_iron")
+                    ||recipe.input.equals("minecraft:copper_ingot")&&offered.equals("minecraft:raw_copper"))
+                return recipe.inputCount;
+            if(offered.equals("minecraft:coal"))return (recipe.inputCount+7)/8;
+        }
+        return 0;
+    }
     private RepairMaterialPolicy(){}
     static long price(String item){return item==null?0:PRICES.getOrDefault(item,0L);}
     static String itemFor(String block){

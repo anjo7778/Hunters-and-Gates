@@ -9,6 +9,8 @@
     "MtrSimulatorsAccessor",
     "MtrServerClockMixin",
     "MtrVehicleSnapshotClockMixin",
+    "MtrPathDataFallbackGeometryMixin",
+    "MtrRailFallbackGeometryMixin",
     "MtrPassengerPacketMixin",
     "MtrTrainDepartureMixin",
     "MtrPlayerTickMixin"

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "phase6_pr_progress29_intent",
+  "pr": 206,
+  "expected_head": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "expected_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "previous_body": {
+    "size_bytes": 26777,
+    "sha256": "ad18d7f769bf7f5fd3ddc26cc57a5a7108a6886790b11b13fdc4edaa13397158",
+    "git_blob": "ab2202fba105ac41da17252b74391ba0727f35df"
+  },
+  "next_body": {
+    "size_bytes": 23330,
+    "sha256": "56a2aad0de3f4e0f0b2d839da188bf61e50748cd95fb07aad9b74dba344663b3",
+    "git_blob": "0db04969c0829d969c23d81a6e7858a51cbdebdc"
+  },
+  "protected_suffix_chars": 13217,
+  "protected_final_chars": 6179,
+  "source_ref_changes": 0,
+  "scope": "Terminal ad4 failure and successful original report recovery; no qualification or repair claim."
+}

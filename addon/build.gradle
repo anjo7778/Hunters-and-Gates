@@ -39,7 +39,15 @@ def fullPackRuntime = providers.gradleProperty('fullPackRuntime').map { it.toBoo
 // Local, independently reviewed SHA-256 values are required; never infer a hash
 // from a listing or add a trial binary to managed delivery.
 def slrAddonTrial = providers.gradleProperty('slrAddonTrial').getOrElse('off')
+def hunterLifeDiagnosticRoles = [
+        'hunterlife-providers': ['mca-crime', 'restaurants-and-taverns', 'playerrevive', 'creativecore', 'minecraft-comes-alive-reborn', 'brewin-and-chewin', 'refurbished-furniture', 'framework', 'staged-food'],
+        'hunterlife-revive': ['playerrevive', 'creativecore'],
+        'hunterlife-mca': ['minecraft-comes-alive-reborn'],
+        'hunterlife-crime': ['mca-crime', 'playerrevive', 'creativecore', 'minecraft-comes-alive-reborn']
+]
+def hunterLifeDiagnostic = hunterLifeDiagnosticRoles.containsKey(slrAddonTrial)
 def slrAddonRoles = ['off': [], 'auras': ['Auras'], 'hunterlife': ['HunterLife'], 'both': ['Auras', 'HunterLife']]
+hunterLifeDiagnosticRoles.keySet().each { slrAddonRoles[it] = [] }
 if (!slrAddonRoles.containsKey(slrAddonTrial)) throw new GradleException('Unknown SLR addon trial.')
 def slrAddonFiles = ['Auras': 'SLR Aura - 1.0.0.jar', 'HunterLife': 'SLR-HunterLife-1.3.0.jar']
 def slrAddonProjects = ['Auras': 1679372, 'HunterLife': 1755377]
@@ -55,7 +63,7 @@ if (slrTrialAudit != null && (slrTrialAudit.schema != 1 ||
 if (slrAddonTrial == 'both')
     throw new GradleException('Combined Auras/HunterLife runtime remains blocked pending independent acceptance.')
 def hunterLifeTrialDir = providers.gradleProperty('hunterLifeTrialDir').orNull
-if ((hunterLifeTrialDir != null) != (slrAddonTrial == 'hunterlife'))
+if ((hunterLifeTrialDir != null) != (slrAddonTrial == 'hunterlife' || hunterLifeDiagnostic))
     throw new GradleException('HunterLife requires a dedicated verified dependency trial directory.')
 def slrAddonCandidates = []
 slrAddonFiles.each { role, filename ->
@@ -90,7 +98,7 @@ slrAddonFiles.each { role, filename ->
         throw new GradleException("Unexpected ${role} trial arguments for profile ${slrAddonTrial}.")
     }
 }
-if (slrAddonTrial == 'hunterlife') {
+if (slrAddonTrial == 'hunterlife' || hunterLifeDiagnostic) {
     def dir = file(hunterLifeTrialDir)
     def pin = new JsonSlurper().parse(file('hunterlife-dependency-trial.audit.json'))
     def receipt = new JsonSlurper().parse(new File(dir, 'trial-metadata.json'))
@@ -104,10 +112,32 @@ if (slrAddonTrial == 'hunterlife') {
         [filename: it.filename, sha256: it.sha256, modIds: it.modIds]
     })
         throw new GradleException('HunterLife trial receipt differs from exact pinned candidate graph.')
-    if (slrAddonCandidates.size() != 1 ||
+    if (hunterLifeDiagnostic) {
+        if (!slrAddonCandidates.isEmpty() || allMods.any { it.projectID == pin.hunter.projectID ||
+                it.filename.equalsIgnoreCase(pin.hunter.filename) || it.modId == 'hunterbond' })
+            throw new GradleException('Provider diagnostics must exclude HunterLife itself.')
+    } else if (slrAddonCandidates.size() != 1 ||
             slrAddonCandidates[0].artifact.canonicalFile != new File(dir, pin.hunter.filename).canonicalFile)
         throw new GradleException('Use the HunterLife JAR from the verified trial directory.')
-    pin.dependencies.each { item ->
+    def selectedProviders = hunterLifeDiagnostic ?
+            pin.dependencies.findAll { it.role in hunterLifeDiagnosticRoles[slrAddonTrial] } : pin.dependencies
+    if (hunterLifeDiagnostic) {
+        def roles = hunterLifeDiagnosticRoles[slrAddonTrial].toSet()
+        if (selectedProviders.collect { it.role }.toSet() != roles || selectedProviders.size() != roles.size())
+            throw new GradleException('Diagnostic profile differs from exact provider pins.')
+        def selectedArtifacts = receipt.artifacts.findAll { it.role in roles }
+        if (selectedArtifacts.collect { it.role }.toSet() != roles || selectedArtifacts.size() != roles.size())
+            throw new GradleException('Diagnostic provider metadata missing or duplicated.')
+        def owners = selectedArtifacts.collectMany { a ->
+            a.modIds.keySet().toList() + (a.nestedProviders ?: []).collectMany { it.modIds.keySet().toList() }
+        }.toSet()
+        if (receipt.requiredEdges.any { edge -> edge.owner in owners &&
+                (edge.providers.size() != 1 ||
+                        !(edge.providers[0].source == 'active' ||
+                                edge.providers[0].source.toString().split(':')[0] in roles)) })
+            throw new GradleException('Diagnostic profile omits a required provider.')
+    }
+    selectedProviders.each { item ->
         def ids = item.modIds.keySet().toList().sort()
         if (ids.size() != 1 || !ids[0].matches('[a-z][a-z0-9_]{1,63}') ||
                 !(item.filename ==~ /[A-Za-z0-9_.+ -]+[.]jar/) ||
@@ -135,6 +165,8 @@ def slrSystemPresentation = providers.gradleProperty('slrSystemPresentation').ge
 if (!(slrSystemPresentation in ['pinned', 'prefer-sls']))
     throw new GradleException('Unknown isolated System presentation policy.')
 def slrSlsPresentationTrial = slrSystemPresentation == 'prefer-sls'
+if (hunterLifeDiagnostic && slrSlsPresentationTrial)
+    throw new GradleException('Provider diagnostics require pinned System presentation.')
 if (slrSlsPresentationTrial && !fullPackRuntime)
     throw new GradleException('The isolated SLS presentation trial requires the existing full pack.')
 if (slrAddonTrialEnabled && !fullPackRuntime)
@@ -781,7 +813,7 @@ if (slrAddonTrialEnabled || slrSlsPresentationTrial) {
     // Reject unauthorized run tasks before their preparation tasks can touch
     // any unrelated test directory.
     gradle.taskGraph.whenReady { graph ->
-        def allowed = slrSlsPresentationTrial && !slrAddonTrialEnabled ? ['runClientSmoke'] : ['runGameTestServer', 'runClientSmoke']
+        def allowed = hunterLifeDiagnostic ? ['runGameTestServer'] : slrSlsPresentationTrial && !slrAddonTrialEnabled ? ['runClientSmoke'] : ['runGameTestServer', 'runClientSmoke']
         if (graph.allTasks.any { it.project == project && it.name.startsWith('run') && !(it.name in allowed) })
             throw new GradleException('SLR addon/presentation trial supports only its disposable test launchers.')
     }

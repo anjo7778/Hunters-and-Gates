@@ -139,8 +139,11 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             int front = (cities.sites().getFirst().maxChunkZ() + 1) * 16 + 48;
             int grade = InfrastructurePlan.initialCityGrade(terrain.decisions().getFirst());
             var facilities = new ArrayList<InfrastructurePlan.Facility>();
-            facilities.add(facility(FacilityKind.GOVERNMENT, x, front, grade));
-            facilities.add(facility(FacilityKind.WORKSHOP, x + 64, front, grade));
+            // These two original templates face the same existing east-west
+            // arm. The unchanged access planner admits a 108-block route;
+            // nearby buildings on separate outer spurs need not be walkable.
+            facilities.add(facility(FacilityKind.GOVERNMENT, x + 24, z + 24, grade));
+            facilities.add(facility(FacilityKind.WORKSHOP, x - 48, z + 24, grade));
             facilities.add(facility(FacilityKind.SHOP, x - 64, front, grade));
             facilities.add(facility(FacilityKind.SUPERMARKET, x - 128, front, grade));
             facilities.add(facility(FacilityKind.RESTAURANT, x + 128, front, grade));
@@ -156,7 +159,9 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             civic = plan.facilities().stream().filter(f -> f.kind() == FacilityKind.GOVERNMENT).findFirst().orElseThrow();
             shop = plan.facilities().stream().filter(f -> f.kind() == FacilityKind.SHOP).findFirst().orElseThrow();
             path = new RoadVehicleRoute(road).route(point(source), point(civic)).orElseThrow();
-            helper.assertTrue(path.distance() > 32 && path.distance() <= 192, "Original road admission produces a nontrivial route within the existing WALK service limit");
+            helper.assertTrue(path.distance() > 32 && path.distance() <= 192,
+                    "Original road admission produces a nontrivial route within the existing WALK service limit: distance="
+                            + path.distance() + "/points=" + path.points());
         }
 
         @SuppressWarnings("unchecked") private void buildOriginalGeometry() throws ReflectiveOperationException {
@@ -412,6 +417,9 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 evidence.put("passed", passed); evidence.put("scope", "Authored original-template street; actual native walking, custody and payments; no natural generation or upstream bucket production claim");
                 evidence.put("infrastructure", plan == null ? "" : plan.fingerprint()); evidence.put("roads", road == null ? "" : road.fingerprint());
                 evidence.put("route", path == null ? "" : path.fingerprint()); evidence.put("route_distance", path == null ? 0 : path.distance());
+                evidence.put("route_points", path == null ? List.of() : path.points().stream().map(p -> List.of(p.x(), p.z())).toList());
+                evidence.put("facility_entrances", plan == null ? List.of() : plan.facilities().stream()
+                        .map(f -> Map.of("id", f.id(), "position", List.of(f.entrance().getX(), f.entrance().getY(), f.entrance().getZ()))).toList());
                 evidence.put("initial_budget_transfer", travelBudgetTransfer);
                 evidence.put("native_cycle_wait_limit", NATIVE_CYCLE_TICKS); evidence.put("journey_tick_limit", JOURNEY_TICKS);
                 evidence.put("actual_cycle_wait_ticks", started < 0 || cycleWaitStarted < 0 ? -1 : started - cycleWaitStarted);

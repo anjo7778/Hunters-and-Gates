@@ -29,8 +29,9 @@ public final class CityDevelopment {
     public static boolean serviceReady(ServerLevel level,String id){
         var f=InfrastructureServer.facility(level,id).orElse(null);
         if(f==null||!f.municipalDevelopmentLot())return true;
+        if(!net.neoforged.fml.ModList.get().isLoaded("hunter_society"))return false;
         var state=CityLifeService.state(level.getServer());var p=state==null?null:state.development;
-        return p!=null&&MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null))&&p.facility.equals(id)&&p.commissioned&&p.cursor==p.steps&&p.cargoCount==0
+        return p!=null&&MunicipalPowerService.bound(state,InfrastructureServer.planFor(level).orElse(null))&&p.facility.equals(id)&&p.commissioned&&p.cursor==p.steps&&p.repairIndex<0&&!p.cargoReturn&&p.cargoCount==0
                 &&state.business(id)!=null&&state.property(id)!=null;
     }
     static boolean assigned(CityLifeState state,Civilian worker){
@@ -102,13 +103,14 @@ public final class CityDevelopment {
             state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())-cost);state.development=project;changed(level,state);
         }
         if(!project.facility.equals(target.id())||!project.supplier.equals(source.id())||project.steps!=steps.size())return;
+        if(!project.commissioned)refreshDamage(level,state,project,steps);
         if(project.commissioned){
             // A Society checkpoint can reach disk before infrastructure's. No
             // readiness receipt is recreated until the real building is seen.
             if(InfrastructureGeneration.developmentClear(level,target,steps,steps.size()))infrastructure.markDevelopmentComplete(target.id());
             return;
         }
-        if(project.cursor==project.steps&&project.cargoCount==0){
+        if(project.cursor==project.steps&&project.repairIndex<0&&project.cargoCount==0){
             if(!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,steps.size())
                     ||state.property(target.id())!=null||state.properties.size()>=CityLifeState.MAX_PROPERTIES
                     ||state.businesses.size()>=CityLifeState.MAX_BUSINESSES||state.publicBalance(source.countryId())>CityLifeState.MAX_MONEY-project.escrow)return;
@@ -139,7 +141,10 @@ public final class CityDevelopment {
         if(plan==null||!eligible(state,worker,state.business(p.supplier)))return false;
         if(worker.trip!=null)CityLifeService.updateTrip(level.getServer(),state,worker);
         if(worker.trip==null){
-            String destination=p.cargoCount>0?p.anchor:p.supplier;
+            var target=plan.facility(p.facility).orElse(null);
+            if(target==null)return false;
+            var steps=DevelopmentBlueprint.steps(target);refreshDamage(level,state,p,steps);
+            String destination=p.cargoCount>0&&!returnCargo(p,steps)?p.anchor:p.supplier;
             if(worker.location.equals(destination)&&worker.destination.isEmpty())worker.routine=Routine.WORKING;
             else{worker.routine=Routine.COMMUTING;CityLifeService.travel(level.getServer(),state,worker,destination);}
         }
@@ -152,13 +157,27 @@ public final class CityDevelopment {
         if(!worker.destination.isEmpty()){body.getNavigation().stop();return true;}
         var target=plan.facility(p.facility).orElse(null);var source=plan.facility(p.supplier).orElse(null);
         if(target==null||!sourceReady(level,state,source))return true;
-        var steps=DevelopmentBlueprint.steps(target);
-        if(p.cargoCount==0){
-            if(!worker.location.equals(source.id())||p.cursor>=steps.size())return true;
+        var steps=DevelopmentBlueprint.steps(target);refreshDamage(level,state,p,steps);
+        if(returnCargo(p,steps)){
+            if(!worker.location.equals(source.id()))return true;
             var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
             if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
-                var wanted=steps.get(p.cursor).item();int desired=0;
-                for(int i=p.cursor;i<steps.size()&&steps.get(i).item()==wanted&&desired<DevelopmentPolicy.MAX_CARGO;i++)desired++;
+                var before=MunicipalRawSupply.snapshot(stock);var after=new ArrayList<>(before);
+                var item=BuiltInRegistries.ITEM.get(ResourceLocation.parse(p.cargoItem));
+                if(MunicipalRawSupply.insert(after,new ItemStack(item,p.cargoCount))&&MunicipalRawSupply.unchanged(stock,before)){
+                    MunicipalRawSupply.commit(stock,before,after);p.cargoCount=0;p.cargoItem="";
+                    if(p.cargoReturn){p.cargoReturn=false;p.repairIndex=-1;}
+                    changed(level,state);
+                }
+            }
+            return CityRepairCrew.navigate(level,worker,body,source,pos);
+        }
+        if(p.cargoCount==0){
+            if(!worker.location.equals(source.id())||p.cursor>=steps.size()&&p.repairIndex<0)return true;
+            var stock=MunicipalRepairSupply.storage(level,state,source);var pos=MunicipalRepairSupply.locker(source);
+            if(stock!=null&&CityRepairCrew.present(level,body,source,pos)){
+                var wanted=steps.get(workIndex(p)).item();int desired=p.repairIndex>=0?1:0;
+                if(p.repairIndex<0)for(int i=p.cursor;i<steps.size()&&steps.get(i).item()==wanted&&desired<DevelopmentPolicy.MAX_CARGO;i++)desired++;
                 for(int slot=0;slot<stock.getContainerSize();slot++)if(MunicipalRepairSupply.matches(stock.getItem(slot),wanted)){
                     int amount=Math.min(desired,stock.getItem(slot).getCount());var cargo=stock.removeItem(slot,amount);
                     if(!cargo.isEmpty()){p.cargoItem=BuiltInRegistries.ITEM.getKey(wanted).toString();p.cargoCount=cargo.getCount();stock.setChanged();changed(level,state);}break;
@@ -166,22 +185,56 @@ public final class CityDevelopment {
             }
             return CityRepairCrew.navigate(level,worker,body,source,pos);
         }
-        if(!worker.location.equals(p.anchor)||p.cursor>=steps.size())return true;
-        var step=steps.get(p.cursor);
+        if(!worker.location.equals(p.anchor)||p.cursor>=steps.size()&&p.repairIndex<0)return true;
+        var step=steps.get(workIndex(p));
         if(!p.cargoItem.equals(BuiltInRegistries.ITEM.getKey(step.item()).toString()))return true;
         worker.position=new Position(body.getBlockX(),body.getBlockY(),body.getBlockZ());
         if(present(level,body,step.position())){
             body.getNavigation().stop();body.getLookControl().setLookAt(step.position().getX()+.5,step.position().getY()+.5,step.position().getZ()+.5);
             long tick=level.getGameTime();var company=state.business(source.id());
             if(tick<=p.lastBuildTick||p.lastBuildTick>=0&&tick-p.lastBuildTick<20||company.cash>=CityLifeState.MAX_MONEY
-                    ||!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,p.cursor))return true;
+                    ||p.repairIndex>=0&&state.publicBalance(source.countryId())<1
+                    ||!spareUtilities(level,state,plan,target)||!InfrastructureGeneration.developmentClear(level,target,steps,p.cursor,p.repairIndex))return true;
             if(InfrastructureGeneration.placeDevelopmentStep(level,target,step)){
-                p.cursor++;p.cargoCount--;if(p.cargoCount==0)p.cargoItem="";p.escrow--;p.lastBuildTick=tick;company.cash++;
+                if(p.repairIndex>=0){
+                    state.publicFunds.put(source.countryId(),state.publicBalance(source.countryId())-1);p.repairIndex=-1;
+                }else{p.cursor++;p.escrow--;}
+                p.cargoCount--;if(p.cargoCount==0)p.cargoItem="";p.lastBuildTick=tick;company.cash++;
                 state.payWork(worker.id,CityLifeService.cycle(level.getServer()));changed(level,state);
             }
             return true;
         }
         navigate(level,body,target,step.position());return true;
+    }
+    private static int workIndex(DevelopmentProject project){return project.repairIndex>=0?project.repairIndex:project.cursor;}
+    private static boolean returnCargo(DevelopmentProject project,List<DevelopmentBlueprint.Step> steps){
+        if(project.cargoCount==0)return false;if(project.cargoReturn)return true;int index=workIndex(project);
+        return index>=steps.size()||!project.cargoItem.equals(BuiltInRegistries.ITEM.getKey(steps.get(index).item()).toString());
+    }
+    /** A missing original installed step creates new material demand without
+     * undoing its already settled cursor or creating fresh escrow. Partial
+     * two-cell doors and foreign replacements hold the project for inspection. */
+    private static void refreshDamage(ServerLevel level,CityLifeState state,DevelopmentProject project,List<DevelopmentBlueprint.Step> steps){
+        if(project.commissioned||project.cargoReturn&&project.cargoCount>0)return;
+        int missing=-1;
+        for(int i=0;i<project.cursor;i++){
+            var step=steps.get(i);
+            if(step.cells().stream().anyMatch(c->!level.hasChunkAt(c.position())))return;
+            if(step.cells().stream().allMatch(c->DevelopmentBlueprint.matches(level.getBlockState(c.position()),c.state())
+                    &&(!c.state().hasBlockEntity()||level.getBlockEntity(c.position())!=null)))continue;
+            if(step.cells().stream().allMatch(c->level.getBlockState(c.position()).isAir()&&level.getBlockEntity(c.position())==null)){missing=i;break;}
+            return;
+        }
+        if(project.repairIndex!=missing){
+            // External restoration can retire a requested repair while its
+            // real item is still carried, including after the final build
+            // cursor. Retain that exact repair receipt until physical return.
+            if(project.repairIndex>=0&&project.cargoCount>0){project.cargoReturn=true;changed(level,state);return;}
+            project.repairIndex=missing;
+            if(missing>=0&&project.cargoCount>0&&!project.cargoItem.equals(BuiltInRegistries.ITEM.getKey(steps.get(missing).item()).toString()))
+                project.cargoReturn=true;
+            changed(level,state);
+        }
     }
     private static boolean present(ServerLevel level,Villager body,BlockPos target){
         if(!level.hasChunkAt(target)||body.distanceToSqr(Vec3.atCenterOf(target))>36)return false;
@@ -213,6 +266,7 @@ public final class CityDevelopment {
         var f=InfrastructureServer.facility(level,p.facility).orElse(null);if(f==null)return 0;
         int count=0;var steps=DevelopmentBlueprint.steps(f);
         for(int i=p.cursor;i<steps.size();i++)if(BuiltInRegistries.ITEM.getKey(steps.get(i).item()).toString().equals(item))count++;
+        if(p.repairIndex>=0&&!p.cargoReturn&&BuiltInRegistries.ITEM.getKey(steps.get(p.repairIndex).item()).toString().equals(item))count++;
         if(p.cargoItem.equals(item))count-=p.cargoCount;
         return Math.max(0,Math.min(64,count));
     }
@@ -226,8 +280,11 @@ public final class CityDevelopment {
                 "Funding, loaded clear land, an admitted nearby stop and spare electricity/water are required before construction.");
         if(p.commissioned)return List.of("New shop commissioned after "+p.steps+" funded material placements: "+target.address()+".");
         var rows=new ArrayList<String>();rows.add("Shop construction: "+p.cursor+"/"+p.steps+" placements; "+p.escrow+" gold committed.");
-        if(p.cursor<p.steps){var step=DevelopmentBlueprint.steps(target).get(p.cursor);rows.add("Next material: "+BuiltInRegistries.ITEM.getKey(step.item())+"; funded intake at the public workshop.");}
-        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" × "+p.cargoItem+" via the existing route.":"Engineer collecting actual workshop stock.");
+        if(p.cursor<p.steps||p.repairIndex>=0){var step=DevelopmentBlueprint.steps(target).get(workIndex(p));rows.add((p.repairIndex>=0?"Repair of installed work: ":"Next material: ")+BuiltInRegistries.ITEM.getKey(step.item())+"; funded intake at the public workshop.");}
+        var current=DevelopmentBlueprint.steps(target);
+        if(loaded(level,target)&&!InfrastructureGeneration.developmentClear(level,target,current,p.cursor,p.repairIndex))
+            rows.add("Construction held: changed or partially destroyed cells require inspection; no replacement block is overwritten.");
+        rows.add(p.worker==null?"Waiting for an available workshop engineer.":p.cargoReturn?"Engineer returning retained replacement stock to its original public workshop.":p.cargoCount>0?"Engineer carrying "+p.cargoCount+" × "+p.cargoItem+" via the existing route.":"Engineer collecting actual workshop stock.");
         if(!spareUtilities(level,state,plan,target))rows.add("Construction paused: existing utilities cannot admit the new shop.");
         return List.copyOf(rows);
     }

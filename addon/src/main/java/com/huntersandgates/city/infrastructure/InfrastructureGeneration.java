@@ -69,11 +69,27 @@ public final class InfrastructureGeneration {
      * a replacement write or a synthetic completion receipt. */
     public static boolean developmentClear(net.minecraft.server.level.ServerLevel level,InfrastructurePlan.Facility facility,
                                            List<DevelopmentBlueprint.Step> steps,int completedSteps){
+        return developmentClear(level,facility,steps,completedSteps,-1);
+    }
+    /** A recorded missing previously-paid step may be repaired without
+     * rolling back the construction cursor or its original funding. */
+    public static boolean developmentClear(net.minecraft.server.level.ServerLevel level,InfrastructurePlan.Facility facility,
+                                           List<DevelopmentBlueprint.Step> steps,int completedSteps,int repairIndex){
+        if(repairIndex < -1||repairIndex>=completedSteps)return false;
         if(!level.getServer().isSameThread()||!facility.municipalDevelopmentLot()||completedSteps<0||completedSteps>steps.size()
                 ||InfrastructureServer.facility(level,facility.id()).filter(facility::equals).isEmpty()
                 ||InfrastructureServer.checkpointFor(level).filter(d->d.landReady(facility.id())).isEmpty())return false;
         var expected=new java.util.HashMap<BlockPos,BlockState>();
-        for(int i=0;i<completedSteps;i++)for(var cell:steps.get(i).cells())expected.put(cell.position(),cell.state());
+        for(int i=0;i<completedSteps;i++){
+            if(i==repairIndex)continue;
+            var installed=steps.get(i);
+            // A disaster can remove several already paid steps. Repair the
+            // oldest one, retaining the others as missing work, without
+            // treating a foreign replacement or half-door as free air.
+            if(repairIndex>=0&&installed.cells().stream().allMatch(c->level.hasChunkAt(c.position())
+                    &&level.getBlockState(c.position()).isAir()&&level.getBlockEntity(c.position())==null))continue;
+            for(var cell:installed.cells())expected.put(cell.position(),cell.state());
+        }
         var b=facility.footprint();
         for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
             var column=new BlockPos(x,facility.groundY(),z);if(!level.hasChunkAt(column))return false;

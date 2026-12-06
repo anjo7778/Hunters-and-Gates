@@ -225,12 +225,12 @@ public final class CityLifeCodec {
             s.municipalOreMask=number(ore,"mask",1,MunicipalOrePolicy.MASK);
         }
         if(root.has("development")){
-            var row=object(root.get("development"));optionalFields(row,Set.of("worker"),"facility","supplier","anchor","observedSales","openedCycle","steps","cursor","cargoCount","escrow","lastBuildTick","cargoItem","commissioned");
+            var row=object(root.get("development"));optionalFields(row,Set.of("worker","repairIndex","cargoReturn"),"facility","supplier","anchor","observedSales","openedCycle","steps","cursor","cargoCount","escrow","lastBuildTick","cargoItem","commissioned");
             var project=new DevelopmentProject(text(row,"facility",128,false),text(row,"supplier",128,false),text(row,"anchor",128,false),
                     number(row,"observedSales",DevelopmentPolicy.SALES_THRESHOLD,CityLifeState.MAX_MONEY),number(row,"openedCycle",0,Long.MAX_VALUE),integer(row,"steps",1,DevelopmentPolicy.MAX_STEPS));
-            project.cursor=integer(row,"cursor",0,project.steps);project.cargoCount=integer(row,"cargoCount",0,DevelopmentPolicy.MAX_CARGO);
+            project.cursor=integer(row,"cursor",0,project.steps);project.repairIndex=row.has("repairIndex")?integer(row,"repairIndex",-1,Math.max(-1,project.cursor-1)):-1;project.cargoCount=integer(row,"cargoCount",0,DevelopmentPolicy.MAX_CARGO);
             project.escrow=number(row,"escrow",0,DevelopmentPolicy.commitment(project.steps));project.lastBuildTick=number(row,"lastBuildTick",-1,Long.MAX_VALUE);
-            project.cargoItem=text(row,"cargoItem",128,true);project.worker=optionalUuid(row,"worker");project.commissioned=flag(row,"commissioned");s.development=project;
+            project.cargoItem=text(row,"cargoItem",128,true);project.worker=optionalUuid(row,"worker");project.commissioned=flag(row,"commissioned");project.cargoReturn=row.has("cargoReturn")&&flag(row,"cargoReturn");s.development=project;
         }
         validate(s); return s;
     }
@@ -295,10 +295,11 @@ public final class CityLifeCodec {
             var project=s.development;var supplier=s.property(project.supplier);var anchor=s.property(project.anchor);
             if(supplier==null||!supplier.kind.equals("WORKSHOP")||s.business(supplier.id)==null||anchor==null
                     ||anchor.country!=supplier.country||anchor.city!=supplier.city
-                    ||project.cargoCount>project.steps-project.cursor||project.cargoItem.isEmpty()!=(project.cargoCount==0)||project.cargoCount>0&&(DevelopmentPolicy.price(project.cargoItem)<=0||project.worker==null)
+                    ||project.cargoReturn&&(project.cargoCount==0||project.repairIndex<0)
+                    ||project.cargoCount>project.steps-project.cursor+(project.repairIndex>=0?1:0)||project.cargoItem.isEmpty()!=(project.cargoCount==0)||project.cargoCount>0&&(DevelopmentPolicy.price(project.cargoItem)<=0||project.worker==null)
                     ||project.worker!=null&&(!s.civilians.containsKey(project.worker)||repairCrew.contains(project.worker)||materialCarriers.contains(project.worker))
                     ||project.escrow!=(project.commissioned?0:DevelopmentPolicy.commitment(project.steps)-project.cursor)
-                    ||project.commissioned&&(project.cursor!=project.steps||project.worker!=null||project.cargoCount!=0
+                    ||project.commissioned&&(project.cursor!=project.steps||project.cargoReturn||project.repairIndex>=0||project.worker!=null||project.cargoCount!=0
                     ||s.property(project.facility)==null||s.business(project.facility)==null))throw invalid();
             if(!project.commissioned&&s.property(project.facility)!=null)throw invalid();
         }

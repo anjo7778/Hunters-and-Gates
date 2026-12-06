@@ -59,7 +59,8 @@ public final class NativeSocietyCityDevelopmentGameTests {
     }
     @GameTest(template="empty",batch="huntersgates_city_development_custody",timeoutTicks=600)
     public static void realDemandFundsAttendedConstructionAndCannotReplayOrOverwrite(GameTestHelper helper)throws Exception{
-        try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false)){
+        var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,false);boolean scheduled=false;
+        try{
             var level=fixture.level;var state=fixture.state;
             int x=800_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getX(),1000)*256;
             int z=800_000+Math.floorMod(helper.absolutePos(BlockPos.ZERO).getZ(),1000)*256;
@@ -101,8 +102,29 @@ public final class NativeSocietyCityDevelopmentGameTests {
             var decoded=CityLifeCodec.decode(CityLifeCodec.encode(state));helper.assertTrue(decoded.development().cursor()==1&&decoded.totalGold()==total,"Partial native work retains escrow and exact cursor through Society codec");
             level.setBlock(second,Blocks.DIAMOND_BLOCK.defaultBlockState(),3);
             helper.assertTrue(!InfrastructureGeneration.developmentClear(level,target,steps,project.cursor()),"Player replacement blocks pause the original blueprint without overwrite");
-            helper.succeed();
-        }
+            level.setBlock(second,Blocks.AIR.defaultBlockState(),3);
+            level.setBlock(firstPoint,Blocks.AIR.defaultBlockState(),3);
+            CityDevelopment.advance(level,state,4);
+            helper.assertTrue(project.repairIndex()==0&&project.cursor()==1&&project.escrow()==escrow-1,
+                    "Destroyed paid work records replacement demand without restoring its settled budget or cursor");
+            helper.assertTrue(CityLifeCodec.decode(CityLifeCodec.encode(state)).development().repairIndex()==0,
+                    "Interrupted construction damage persists in the original Society owner");
+            body.moveTo(firstPoint.getX()+2.5,firstPoint.getY(),firstPoint.getZ()+.5,0,0);
+            helper.runAfterDelay(21,()->{
+                try{
+                    long beforeRepair=state.publicBalance(0);long committed=project.escrow();
+                    physical.invoke(null,level,state,worker,body);
+                    helper.assertTrue(project.cursor()==1&&project.repairIndex()==-1&&project.escrow()==committed
+                                    &&state.publicBalance(0)==beforeRepair-1&&state.totalGold()==total
+                                    &&level.getBlockState(firstPoint).is(first.cells().getFirst().state().getBlock()),
+                            "After ordinary elapsed ticks, the actual retained material repairs lost work for one additional funded labor gold");
+                    retainedFinalReplacementReturnsAfterExternalRestoration(helper,fixture,target,supplier,worker,body,physical);
+                    helper.succeed();
+                }catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}
+                finally{fixture.close();}
+            });
+            scheduled=true;
+        }finally{if(!scheduled)fixture.close();}
     }
     @GameTest(template="empty",batch="huntersgates_city_development_reach",timeoutTicks=1200)
     public static void everyOriginalBuildStepHasNativeReachBeforeTheRoofCloses(GameTestHelper helper)throws Exception{
@@ -145,6 +167,29 @@ public final class NativeSocietyCityDevelopmentGameTests {
             helper.succeed();
         }
     }
+    /** Explicit full-cursor fixture isolates a save boundary that can occur
+     * after external restoration. It is not evidence of an autonomous build. */
+    private static void retainedFinalReplacementReturnsAfterExternalRestoration(GameTestHelper helper,
+            NativeSocietyCityLifeGameTests.Fixture fixture,InfrastructurePlan.Facility target,InfrastructurePlan.Facility supplier,
+            CityLifeState.Civilian worker,Villager body,Method physical)throws ReflectiveOperationException{
+        var state=fixture.state;var level=fixture.level;var project=state.development();var steps=DevelopmentBlueprint.steps(target);
+        long remaining=project.steps()-project.cursor();var company=state.business(supplier.id());
+        field(company,"cash",company.cash()+remaining);field(project,"escrow",5000L);field(project,"cursor",project.steps());
+        for(var step:steps)for(var cell:step.cells())level.setBlock(cell.position(),cell.state(),18);
+        var first=steps.getFirst();var point=first.position();level.setBlock(point,Blocks.AIR.defaultBlockState(),3);field(project,"repairIndex",0);
+        var locker=MunicipalRepairSupply.locker(supplier);var stock=(BarrelBlockEntity)level.getBlockEntity(locker);stock.setItem(0,new ItemStack(first.item()));
+        field(worker,"location",supplier.id());field(worker,"destination","");body.moveTo(locker.getX()+2.5,locker.getY(),locker.getZ()+.5,0,0);
+        physical.invoke(null,level,state,worker,body);helper.assertTrue(stock.getItem(0).isEmpty(),"Real replacement enters custody after the final construction cursor");
+        level.setBlock(point,first.cells().getFirst().state(),18);CityDevelopment.advance(level,state,5);
+        var json=com.google.gson.JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();var savedProject=json.getAsJsonObject("development");
+        helper.assertTrue(savedProject.get("cargoReturn").getAsBoolean()&&savedProject.get("cargoCount").getAsInt()==1
+                        &&CityLifeCodec.decode(json.toString()).development().repairIndex()==0,
+                "External restoration retains the exact replacement and receipt through a save before physical return");
+        physical.invoke(null,level,state,worker,body);
+        helper.assertTrue(stock.getItem(0).is(first.item())&&stock.getItem(0).getCount()==1
+                        &&CityLifeCodec.decode(CityLifeCodec.encode(state)).development().repairIndex()==-1,
+                "Only actual source attendance returns the retained native item and clears the repair receipt");
+    }
     private static InfrastructurePlan plan(int x,int z,String policy)throws Exception{
         var list=new ArrayList<InfrastructurePlan.Facility>();
         list.add(facility(FacilityKind.GOVERNMENT,x,z,policy));
@@ -160,5 +205,5 @@ public final class NativeSocietyCityDevelopmentGameTests {
         var box=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
         return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,box,80,Direction.NORTH,template,InfrastructurePlan.rooms(kind,box,80));
     }
-    private static void field(Object target,String name,Object value)throws Exception{var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);}
+    private static void field(Object target,String name,Object value)throws ReflectiveOperationException{var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);}
 }

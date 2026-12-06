@@ -64,7 +64,7 @@ public final class NativeSocietyMunicipalTimingGameTests {
         final CityLifeState.RepairJob job;
         final BarrelBlockEntity stock;
         final FurnaceBlockEntity furnace;
-        final Method request,duty,physical;
+        final Method request,duty,physical,approach;
         final List<Long> chunks=new ArrayList<>();
         final List<ChunkPos> forced=new ArrayList<>();
         final boolean smelt,griefing;
@@ -119,6 +119,10 @@ public final class NativeSocietyMunicipalTimingGameTests {
                         :MunicipalPowerFixtures.cells(target).stream()
                             .filter(c->c.block()==material).findFirst().orElseThrow().position();
                 var destinationLocker=MunicipalRepairSupply.locker(target);
+                // Source-stage work requires observed outstanding damage and
+                // the original destination inventory. Keep both disposable
+                // fixture endpoints loaded; production never adds tickets.
+                keepLoaded(damaged);keepLoaded(destinationLocker);
                 level.setBlock(destinationLocker,ModernFacilityTemplates.block(target,
                         destinationLocker.getX(),destinationLocker.getY(),destinationLocker.getZ()),3);
                 ((BarrelBlockEntity)level.getBlockEntity(destinationLocker)).clearContent();
@@ -136,7 +140,8 @@ public final class NativeSocietyMunicipalTimingGameTests {
                 request=procurement.getDeclaredMethod("request",ServerLevel.class,CityLifeState.class,CityLifeState.RepairJob.class);
                 duty=crew.getDeclaredMethod("duty",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class);
                 physical=crew.getDeclaredMethod("physicalResponse",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,Villager.class);
-                request.setAccessible(true);duty.setAccessible(true);physical.setAccessible(true);
+                approach=procurement.getDeclaredMethod("approach",ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,CityLifeState.RepairJob.class);
+                request.setAccessible(true);duty.setAccessible(true);physical.setAccessible(true);approach.setAccessible(true);
                 level.getGameRules().getRule(GameRules.RULE_MOBGRIEFING).set(true,level.getServer());
                 helper.assertTrue((boolean)request.invoke(null,level,state,job),"Funded real inputs admit the original production assignment");
                 observer=TestHunters.unawakened(helper);
@@ -150,9 +155,7 @@ public final class NativeSocietyMunicipalTimingGameTests {
             NativeFixtureReadiness.run(helper,smelt?"municipal_native_smelting":"municipal_native_mining",
                     ()->NativeFixtureReadiness.ready(level,chunks,source.groundY()+1),1_200,()->{
                         try{step();}catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
-                    },this::close,()->NativeFixtureReadiness.describe(level,chunks,source.groundY()+1,setupStarted)
-                            +"/worker="+(body==null?"absent":body.position())+"/ore="+firstOre
-                            +"/loaded="+firstLoaded+"/output="+firstOutput);
+                    },this::close,this::diagnostics);
         }
 
         void step()throws ReflectiveOperationException{
@@ -173,6 +176,7 @@ public final class NativeSocietyMunicipalTimingGameTests {
                 physical.invoke(null,level,fixture.state,worker,body);
                 duty.invoke(null,level,fixture.state,worker);
             }
+            if((now-started)%200==0)System.out.println("Municipal native work: "+diagnostics());
             if(fixture.state.municipalOreMask(source.id())!=0&&firstOre<0){
                 firstOre=now;
                 helper.assertTrue(firstOre-started>=60,"No original ore settles before sixty actually elapsed native ticks");
@@ -200,6 +204,30 @@ public final class NativeSocietyMunicipalTimingGameTests {
         }
 
         int count(Item item){int count=0;for(int i=0;i<stock.getContainerSize();i++)if(stock.getItem(i).is(item))count+=stock.getItem(i).getCount();return count;}
+        void keepLoaded(BlockPos position){
+            var chunk=new ChunkPos(position);
+            if(!chunks.contains(chunk.toLong()))chunks.add(chunk.toLong());
+            if(!level.getForcedChunks().contains(chunk.toLong())){
+                level.setChunkForced(chunk.x,chunk.z,true);forced.add(chunk);
+            }
+        }
+        String diagnostics(){
+            String action;
+            try{action=String.valueOf(approach.invoke(null,level,fixture.state,worker,job));}
+            catch(ReflectiveOperationException error){action=error.toString();}
+            var path=body==null?null:body.getNavigation().getPath();
+            var damage=job.blocks().getFirst().position();
+            var target=new BlockPos(damage.x(),damage.y(),damage.z());
+            boolean loaded=level.hasChunkAt(target);
+            return NativeFixtureReadiness.describe(level,chunks,source.groundY()+1,setupStarted)
+                    +"/worker="+(body==null?"absent":body.position())+"/entrance="+source.entrance()
+                    +"/routine="+worker.routine()+"/location="+worker.location()+"/destination="+worker.destination()
+                    +"/trip="+worker.trip()+"/assigned="+job.repairWorker()+"/approach="+action
+                    +"/path="+(path==null?"none":path.getTarget()+" reached="+path.canReach()+" done="+path.isDone())
+                    +"/damage="+target+" loaded="+loaded+" state="+(loaded?level.getBlockState(target):"unobserved")
+                    +"/nativeBody="+(CityLifeService.transitBody(level,worker.id())==body)
+                    +"/ore="+firstOre+"/loaded="+firstLoaded+"/output="+firstOutput;
+        }
         @Override public void close(){
             if(closed)return;closed=true;
             if(body!=null)body.discard();

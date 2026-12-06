@@ -33,9 +33,9 @@ public final class DevelopmentBlueprint {
         if(!f.municipalDevelopmentLot())return List.of();
         var result=new ArrayList<Step>();var b=f.footprint();
         // Put the original native half-slab trim in reach before the upper
-        // walls and roof close line of sight. Slabs support this placement
+        // walls close line of sight; the top band and roof precede layer four. Slabs support this placement
         // natively; no temporary scaffold or free material is generated.
-        for(int height:new int[]{1,2,3,6,4,5})for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
+        for(int height:new int[]{1,2,3,6,5,4})for(int z=b.minZ();z<=b.maxZ();z++)for(int x=b.minX();x<=b.maxX();x++){
             int y=f.groundY()+height;
             var p=new BlockPos(x,y,z);if(initialCell(f,p))continue;
             var expected=ModernFacilityTemplates.block(f,x,y,z);if(expected==null||expected.isAir())continue;

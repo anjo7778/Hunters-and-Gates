@@ -47,6 +47,27 @@ final class CityDevelopmentStateTest {
         repair.repairWorker=worker.id();state.repairs.put(repair.id,repair);
         assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(CityLifeCodec.encode(state)));
     }
+    @Test void interruptedConstructionRepairsKeepTheirPaidCursorAndCannotMintEscrow(){
+        var state=project();var p=state.development;p.cursor=2;p.escrow-=2;state.business(p.supplier).cash+=2;p.repairIndex=0;
+        var loaded=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertEquals(2,loaded.development.cursor);assertEquals(5398,loaded.development.escrow);assertEquals(0,loaded.development.repairIndex);
+        var json=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();json.getAsJsonObject("development").addProperty("repairIndex",2);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(json.toString()));
+        json.getAsJsonObject("development").remove("repairIndex");
+        assertEquals(-1,CityLifeCodec.decode(json.toString()).development.repairIndex,"Earlier project saves default to no detected damage");
+    }
+    @Test void externallyRestoredFinalRepairRetainsAnExactPendingReturnReceipt(){
+        var state=project();var p=state.development;
+        p.cursor=p.steps;p.escrow-=p.steps;state.business(p.supplier).cash+=p.steps;
+        var worker=state.civilians().stream().filter(c->c.job()!=Job.STUDENT).findFirst().orElseThrow();state.employ(worker.id(),p.supplier);
+        p.worker=worker.id();p.repairIndex=0;p.cargoItem="minecraft:iron_bars";p.cargoCount=1;p.cargoReturn=true;
+        var loaded=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(loaded.development.cargoReturn);assertEquals(0,loaded.development.repairIndex);assertEquals(1,loaded.development.cargoCount);
+        var json=JsonParser.parseString(CityLifeCodec.encode(state)).getAsJsonObject();json.getAsJsonObject("development").addProperty("repairIndex",-1);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(json.toString()),"Final-cursor cargo needs its retained original repair receipt");
+        json.getAsJsonObject("development").addProperty("repairIndex",0);json.getAsJsonObject("development").addProperty("cargoCount",2);
+        assertThrows(IllegalArgumentException.class,()->CityLifeCodec.decode(json.toString()),"A return flag cannot invent a second replacement item");
+    }
     @Test void refillWorkHasExactPersistenceAndLegacyDefaultsRemainReconstruction(){
         var state=project();var block=new RepairBlock(new Position(4,81,4),"minecraft:water_cauldron",Map.of("level","3"));
         var refill=new RepairJob(UUID.randomUUID(),"f/0/0/government/0",List.of(block),1,RepairWork.WATER_REFILL);

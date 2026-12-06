@@ -272,11 +272,11 @@ public final class CityLifeState {
         final String facility,supplier,anchor;
         final long observedSales,openedCycle;
         final int steps;
-        int cursor,cargoCount;
+        int cursor,cargoCount,repairIndex=-1;
         long escrow,lastBuildTick=-1;
         UUID worker;
         String cargoItem="";
-        boolean commissioned;
+        boolean commissioned,cargoReturn;
         DevelopmentProject(String facility,String supplier,String anchor,long sales,long cycle,int steps){
             this.facility=key(facility);this.supplier=key(supplier);this.anchor=key(anchor);
             if(facility.equals(supplier)||facility.equals(anchor)||sales<DevelopmentPolicy.SALES_THRESHOLD||sales>MAX_MONEY)
@@ -285,7 +285,7 @@ public final class CityLifeState {
             escrow=DevelopmentPolicy.commitment(steps);
         }
         public String facility(){return facility;}public String supplier(){return supplier;}public String anchor(){return anchor;}
-        public int cursor(){return cursor;}public int steps(){return steps;}public long escrow(){return escrow;}
+        public int cursor(){return cursor;}public int steps(){return steps;}public int repairIndex(){return repairIndex;}public long escrow(){return escrow;}
         public long observedSales(){return observedSales;}public UUID worker(){return worker;}public boolean commissioned(){return commissioned;}
     }
     public record ParcelRecovery(UUID vehicle,UUID incident,long generation) {

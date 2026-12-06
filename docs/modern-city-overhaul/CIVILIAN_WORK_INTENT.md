@@ -1,0 +1,7 @@
+# Civilian work intent
+
+Stacked source candidate based on `cc10a65b`. The old routine could reassign a civilian to WORKING solely because their last saved location matched the workplace, even after the existing clock selected HOME or SHOPPING and a departure remained pending. In a shop this also prevented an employee from entering the ordinary customer routine.
+
+The existing processPerson work transition now requires an original state-owned living civilian, completed work commute or continuing working intent, no active trip or pending destination, the actual saved workplace location, no recovery deadline and membership in the original employer. Other routines are retained. The original payWork call, funding, amount, daily limit, procurement, ownership, schedule, physical navigation and transport remain unchanged. This does not claim physical shift attendance or modify the abstract necessities/food owner.
+
+A focused ordinary Java regression invokes the production transition and verifies off-duty/emergency denial, pending departure and active trip denial, wrong location, illness, death, missing membership, ordinary arrival, conserved one-day wages, and saved shopping intent across codec reload. Existing tests remain unchanged. Build and native qualification of this exact source are pending. PR234's already-running attempt remains tied to its original source; no preceding pass is inherited as current acceptance. PR218, PR220, Phase 4.19, Dev006, existing saves, main, release and activation remain unchanged.

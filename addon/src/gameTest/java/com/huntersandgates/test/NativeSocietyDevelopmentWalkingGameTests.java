@@ -17,8 +17,10 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -35,6 +37,13 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
             timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+2_401)
     public static void existingEngineerWalksAllOriginalUpperTrimAtNormalWorkCadence(GameTestHelper helper)throws Exception{
         new Work(helper).start();
+    }
+    /** Native path selection component: the paid original prefix supplies
+     * both the unreachable wall top and the reachable forecourt floor. */
+    @GameTest(template="empty",batch="huntersgates_development_reachable_stance",
+            timeoutTicks=NativeFixtureReadiness.SETUP_TICK_BACKSTOP+201)
+    public static void constructionStanceRejectsPartialWallTopPathAndKeepsReachableFloor(GameTestHelper helper)throws Exception{
+        new Work(helper).startStanceRegression();
     }
     private static final class Work implements AutoCloseable {
         final GameTestHelper helper;
@@ -126,13 +135,66 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
                     ()->{try{step();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,
                     this::diagnostics);
         }
+        void startStanceRegression(){
+            NativeFixtureReadiness.run(helper,"development_reachable_stance",()->NativeFixtureReadiness.ready(level,readiness,target.groundY()+1),200,
+                    ()->{try{stanceRegression();}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}},this::close,
+                    this::diagnostics);
+        }
+        private void stanceRegression()throws ReflectiveOperationException{
+            if(closed)return;
+            var point=steps.get(first).position();
+            if(body==null){
+                body=EntityType.VILLAGER.create(level);helper.assertTrue(body!=null,"Native path probe body is available");
+                // One declared component spawn at the failed doorway cell;
+                // ordinary native gravity establishes support on a later tick.
+                body.setNoAi(true);initial=Vec3.atBottomCenterOf(point.offset(4,-5,0));body.setPos(initial);
+                helper.assertTrue(level.addFreshEntity(body),"The native path probe starts once beside the original three-block wall");
+                return;
+            }
+            if(!body.onGround())return;
+            var wall=point.offset(3,-2,0);var floor=point.offset(0,-5,-1);
+            var safe=CityLifeService.class.getDeclaredMethod("safeSpawn",ServerLevel.class,BlockPos.class,net.minecraft.world.entity.Entity.class);safe.setAccessible(true);
+            helper.assertTrue(level.getBlockState(wall.below()).is(Blocks.WHITE_CONCRETE)
+                    &&(Boolean)safe.invoke(null,level,wall,body)&&(Boolean)safe.invoke(null,level,floor,body)
+                    &&body.distanceToSqr(Vec3.atBottomCenterOf(wall))<body.distanceToSqr(Vec3.atBottomCenterOf(floor)),
+                    "The original wall top is supported, collision-free and closer than the original forecourt floor");
+            for(var candidate:List.of(wall,floor)){
+                var hit=level.clip(new ClipContext(Vec3.atBottomCenterOf(candidate).add(0,body.getEyeHeight(),0),Vec3.atCenterOf(point),
+                        ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+                helper.assertTrue(Vec3.atBottomCenterOf(candidate).distanceToSqr(Vec3.atCenterOf(point))<=36
+                        &&(hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(point)),
+                        "Both candidate stances retain original native reach and line of sight");
+            }
+            long funds=fixture.state.totalGold(),reserved=project.escrow();
+            var wallPath=body.getNavigation().createPath(wall,0);
+            helper.assertTrue(wallPath!=null&&!exactPath(wallPath,wall),"The original native solver can only approach the unreachable wall-top stance");
+            helper.assertTrue(exactPath(body.getNavigation().createPath(floor,0),floor),"The existing native navigator reaches the original floor without adding stairs or scaffolding");
+            var selected=(BlockPos)stance.invoke(null,level,body,target,point);
+            helper.assertTrue(selected!=null&&selected.getY()==target.groundY()+1&&!selected.equals(wall)
+                    &&exactPath(body.getNavigation().createPath(selected,0),selected),
+                    "Production work selection rejects the partial wall-top route and selects a reachable original floor stance");
+            // Retain the actual failed native route to exercise replacement
+            // of an old active path after reachability queries change its cache.
+            body.getNavigation().moveTo(wallPath,1.05);
+            var navigate=CityDevelopment.class.getDeclaredMethod("navigate",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class);navigate.setAccessible(true);
+            navigate.invoke(null,level,body,target,point);
+            helper.assertTrue(exactPath(body.getNavigation().getPath(),selected),"The original movement owner receives the selected reachable path rather than its stale partial route");
+            helper.assertTrue(body.position().equals(initial)&&project.cursor()==first&&project.escrow()==reserved
+                    &&fixture.state.totalGold()==funds&&level.getBlockState(point).isAir(),
+                    "Path selection neither relocates the native body nor places, consumes or pays for a construction step");
+            close();helper.succeed();
+        }
+        private static boolean exactPath(net.minecraft.world.level.pathfinder.Path path,BlockPos destination){
+            return path!=null&&path.canReach()&&path.getTarget().equals(destination)&&path.getEndNode()!=null
+                    &&path.getEndNode().asBlockPos().equals(destination);
+        }
         private String diagnostics(){
             var point=project.cursor()<steps.size()?steps.get(project.cursor()).position():null;
-            var path=body==null?null:body.getNavigation().getPath();Object chosen=null;
-            if(body!=null&&point!=null)try{chosen=stance.invoke(null,level,body,target,point);}catch(ReflectiveOperationException failure){chosen=failure.toString();}
+            var path=body==null?null:body.getNavigation().getPath();
             return NativeFixtureReadiness.describe(level,readiness,target.groundY()+1,setupStarted)+"/cursor="+project.cursor()+"/target="+point
                     +"/body="+(body==null?"absent":body.position())+"/distanceSquared="+(body==null||point==null?"unknown":body.distanceToSqr(Vec3.atCenterOf(point)))
-                    +"/stance="+chosen+"/pathDone="+(body==null?"unknown":body.getNavigation().isDone())
+                    +"/onGround="+(body==null?"unknown":body.onGround())+"/pathDone="+(body==null?"unknown":body.getNavigation().isDone())
+                    +"/pathCanReach="+(path==null?"none":path.canReach())
                     +"/pathTarget="+(path==null?"none":path.getTarget())+"/pathEnd="+(path==null?"none":path.getEndNode())+"/lastPlacement="+lastPlacement;
         }
         void step()throws ReflectiveOperationException{

@@ -77,6 +77,8 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         UUID tripId;
         long cycleWaitStarted = -1, started = -1, pickedUp = -1, booked = -1, arrived = -1, delivered = -1;
         long originalGold, treasury, supplierValue, allStockValue, sales, customerWallet, travelBudgetTransfer;
+        long originalAccountGold, originalExternalInflow, originalExternalOutflow, originalTransportSettlement;
+        MoneyBoundary observedMoney;
         double walked, largestStep;
         int roadSamples;
         boolean closed, passed, roadsInstalled;
@@ -251,6 +253,9 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                     "Only initial publication places the actual engineer at the original supplier entrance");
             previousPosition = initialPosition; started = level.getGameTime();
             originalGold = state.totalGold(); treasury = state.publicBalance(0);
+            observedMoney = moneyBoundary(); originalAccountGold = observedMoney.total();
+            originalExternalInflow = state.externalInflow(); originalExternalOutflow = state.externalOutflow();
+            originalTransportSettlement = observedMoney.settledCountryZero();
             supplierValue = company.cash() + company.totalWages() + stockValue(company);
             allStockValue = stockValue(); sales = company.totalSales();
             capture("published");
@@ -294,7 +299,11 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             double movement = body.position().distanceTo(previousPosition);
             largestStep = Math.max(largestStep, movement); walked += movement;
             helper.assertTrue(movement <= 1.5, "Cumulative every-tick observation rejects a relocated or synthetic-arrival body: " + movement);
-            helper.assertTrue(state.totalGold() == originalGold, "Original city accounts conserve money throughout custody, travel, delivery and work");
+            observedMoney = moneyBoundary();
+            long settledFares = observedMoney.settledCountryZero() - originalTransportSettlement;
+            helper.assertTrue(observedMoney.total() == originalAccountGold && state.totalGold() == originalGold + settledFares
+                    && state.externalInflow() == originalExternalInflow + settledFares && state.externalOutflow() == originalExternalOutflow,
+                    "Original city, native wallets and transport custody conserve money; only actual settled fares enter the city during work");
             helper.assertTrue(sourceStock.getItem(4).is(Items.GOLD_INGOT) && sourceStock.getItem(4).getCount() == 5,
                     "Unrelated original native supplier stock remains intact");
             helper.assertTrue(count(sourceStock, Items.WATER_BUCKET) + count(destinationStock, Items.WATER_BUCKET)
@@ -349,7 +358,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                         "Original attended locker delivery follows real arrival, credits exactly 26 gold and leaves cistern work pending");
             }
             long deliveryPayment = delivered < 0 ? 0 : 26;
-            helper.assertTrue(state.publicBalance(0) == treasury + stockValue() - allStockValue - deliveryPayment - job.restored()
+            helper.assertTrue(state.publicBalance(0) == treasury + stockValue() - allStockValue - deliveryPayment - job.restored() + settledFares
                     && company.cash() + company.totalWages() + stockValue(company) == supplierValue + deliveryPayment + job.restored(),
                     "Actual delivery and labor conserve exact treasury/company credit while accounting for the original separately funded stock owner");
             String stage = job.complete() ? "refilled" : delivered >= 0 ? "delivered" : arrived >= 0 ? "arrived"
@@ -366,9 +375,52 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             helper.assertTrue(MunicipalWaterService.reading(level.getServer(), shop.id()).available(), "Observed real refill restores ordinary utility allocation");
             helper.assertTrue(CityLifeService.buyGoods(customer.player, shop.id(), "bread", 1).ok()
                     && PlayerGuildFunds.balance(customer.player) == customerWallet - 4
-                    && state.totalGold() == originalGold + 4,
+                    && state.totalGold() == originalGold + settledFares + 4
+                    && state.externalInflow() == originalExternalInflow + settledFares + 4
+                    && state.externalOutflow() == originalExternalOutflow && moneyBoundary().total() == originalAccountGold,
                     "Original retail reopening transfers four native customer gold into existing city accounts");
+            observedMoney = moneyBoundary();
             passed = true; capture("retail_reopened"); close(); helper.succeed();
+        }
+
+        private record MoneyBoundary(long tick, long cityGold, long hunterGold, long viewerGold,
+                                     long transportHeld, long settledCountryZero) {
+            long total() { return Math.addExact(Math.addExact(cityGold, hunterGold), Math.addExact(viewerGold, transportHeld)); }
+        }
+
+        /** The city is an open account: original native Hunters can buy trips
+         * while this engineer works. Count their real wallets and the original
+         * transport escrow/refund/revenue owner, then independently derive the
+         * public receipt from actually completed paid route legs. No external
+         * counter alone authorizes an unexplained credit. */
+        private MoneyBoundary moneyBoundary() {
+            long hunters = 0, players = 0, held = 0, earnedCountryZero = 0;
+            for (var profile : society.data.allHunterProfiles()) {
+                if (profile != null && profile.hunterId != null) hunters = Math.addExact(hunters, profile.marketGold);
+            }
+            for (var viewer : viewers) players = Math.addExact(players, PlayerGuildFunds.balance(viewer.player));
+            var transport = TransportService.state(level.getServer());
+            if (transport == null) throw new IllegalStateException("Original transport account disappeared during the journey");
+            for (var ticket : transport.trips()) {
+                held = Math.addExact(held, ticket.refundable());
+                long remainingPaid = ticket.paid();
+                int completedLegs = ticket.leg() + (ticket.status() == Status.ARRIVED ? 1 : 0);
+                for (int leg = 0; leg < completedLegs; leg++) {
+                    var route = transport.route(ticket.routes().get(leg));
+                    if (route == null) throw new IllegalStateException("A paid completed leg lost its original route");
+                    long earned = Math.min(remainingPaid, route.fare());
+                    remainingPaid -= earned;
+                    if (route.country() == 0) earnedCountryZero = Math.addExact(earnedCountryZero, earned);
+                }
+            }
+            // Strict codec validation is part of this assertion boundary. The
+            // separate diagnostic reader still preserves evidence if it fails.
+            var encoded = TransportCodec.encode(transport);
+            for (String account : List.of("revenue", "refunds"))
+                for (var raw : encoded.getList(account, net.minecraft.nbt.Tag.TAG_COMPOUND))
+                    held = Math.addExact(held, ((net.minecraft.nbt.CompoundTag)raw).getLong("amount"));
+            return new MoneyBoundary(level.getGameTime(), state.totalGold(), hunters, players, held,
+                    earnedCountryZero - transport.revenue(0));
         }
 
         private void observeWater() throws ReflectiveOperationException {
@@ -392,6 +444,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             row.put("treasury", state.publicBalance(0)); row.put("company_cash", company == null ? 0 : company.cash());
             row.put("company_sales", company == null ? 0 : company.totalSales()); row.put("company_wages", company == null ? 0 : company.totalWages());
             row.put("total_city_gold", state.totalGold()); row.put("walked", walked); row.put("largest_tick_step", largestStep);
+            if (observedMoney != null) row.put("last_money_boundary", observedMoney);
             row.put("city_initial_capital", state.initialCapital()); row.put("city_external_inflow", state.externalInflow());
             row.put("city_external_outflow", state.externalOutflow());
             var publicBalances = new LinkedHashMap<Integer, Long>();
@@ -496,6 +549,10 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 evidence.put("native_cycle_wait_limit", NATIVE_CYCLE_TICKS); evidence.put("journey_tick_limit", JOURNEY_TICKS);
                 evidence.put("actual_cycle_wait_ticks", started < 0 || cycleWaitStarted < 0 ? -1 : started - cycleWaitStarted);
                 evidence.put("actual_journey_ticks", started < 0 ? -1 : level.getGameTime() - started);
+                evidence.put("original_whole_account_gold", originalAccountGold);
+                evidence.put("original_city_external_inflow", originalExternalInflow);
+                evidence.put("original_city_external_outflow", originalExternalOutflow);
+                evidence.put("original_transport_settlement", originalTransportSettlement);
                 evidence.put("city_checkpoint_before_cleanup", com.google.gson.JsonParser.parseString(CityLifeCodec.encode(state)));
                 evidence.put("accounting_observation_scope", "Actual owner counters and accounts at each existing trace tick; native wallet changes are observations, not attributed transfers; transport revenue is unsettled balance");
                 evidence.put("diagnostic", diagnostics()); evidence.put("trace", trace);

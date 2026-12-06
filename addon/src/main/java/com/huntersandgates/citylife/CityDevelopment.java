@@ -245,11 +245,23 @@ public final class CityDevelopment {
     }
     private static void navigate(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
         BlockPos best=workStance(level,body,target,block);
-        if(best!=null)HunterCityTravel.navigateTransit(level,body,best,.25);else body.getNavigation().stop();
+        if(best!=null){
+            // A native reachability query updates its cached target, but does
+            // not replace the path already being followed. Retire that old
+            // route before the existing movement owner requests this stance.
+            var path=body.getNavigation().getPath();
+            if(path!=null&&!path.getTarget().equals(best))body.getNavigation().stop();
+            HunterCityTravel.navigateTransit(level,body,best,.25);
+        }else body.getNavigation().stop();
     }
     private static BlockPos workStance(ServerLevel level,Villager body,InfrastructurePlan.Facility target,BlockPos block){
         if(!loaded(level,target))return null;
-        BlockPos best=null;double score=Double.POSITIVE_INFINITY;
+        var feet=body.blockPosition();
+        // Already attended work needs no travel, including a native body
+        // positioned on supported ground before its first physics tick.
+        if(target.footprint().contains(feet.getX(),feet.getZ())&&CityLifeService.safeSpawn(level,feet,body)
+                &&present(level,body,block))return feet;
+        var candidates=new ArrayList<BlockPos>();
         for(int rise=0;rise>=-5;rise--)for(Direction direction:Direction.Plane.HORIZONTAL)for(int distance=1;distance<=4;distance++){
             var pos=block.relative(direction,distance).above(rise);
             if(!target.footprint().contains(pos.getX(),pos.getZ())||!CityLifeService.safeSpawn(level,pos,body)
@@ -257,9 +269,17 @@ public final class CityDevelopment {
             var eye=Vec3.atBottomCenterOf(pos).add(0,body.getEyeHeight(),0);
             var hit=level.clip(new ClipContext(eye,Vec3.atCenterOf(block),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
             if(hit.getType()!=HitResult.Type.MISS&&!hit.getBlockPos().equals(block))continue;
-            double d=body.distanceToSqr(Vec3.atBottomCenterOf(pos));if(d<score){score=d;best=pos;}
+            candidates.add(pos);
         }
-        return best;
+        candidates.sort(Comparator.comparingDouble(pos->body.distanceToSqr(Vec3.atBottomCenterOf(pos))));
+        for(var pos:candidates){
+            // A wall top can support a body and see the work yet have no
+            // stairs. Partial native paths cannot authorize that work stance.
+            var path=body.getNavigation().createPath(pos,0);
+            if(path!=null&&path.canReach()&&path.getTarget().equals(pos)&&path.getEndNode()!=null
+                    &&path.getEndNode().asBlockPos().equals(pos))return pos;
+        }
+        return null;
     }
     static int intakeDemand(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility source,String item){
         var p=state==null?null:state.development;if(p==null||p.commissioned||!p.supplier.equals(source.id()))return 0;

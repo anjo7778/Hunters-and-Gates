@@ -1,5 +1,6 @@
 package com.huntersandgates.test;
 
+import com.huntersandgates.integration.NativeHunterAccess;
 import com.huntersandgates.monarch.MonarchNativeAccess;
 import com.huntersandgates.monarch.MonarchRoster;
 import com.huntersandgates.monarch.MonarchRules;
@@ -44,10 +45,12 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.solocraft.util.VesselClaimSavedData;
@@ -61,12 +64,12 @@ import net.solocraft.util.VesselClaimSavedData;
 @GameTestHolder("huntersgates")
 @PrefixGameTestTemplate(false)
 public final class NativeSocietyMonarchCombatGameTests {
-    @GameTest(template = "empty", batch = "huntersgates_monarch_frost_native", timeoutTicks = 340)
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_frost_native", timeoutTicks = 340)
     public static void earnedFrostAscensionFundsWinterAndRetainsPowerAcrossWorldModes(GameTestHelper helper) {
         new Encounter(helper, "frost", "ice").start();
     }
 
-    @GameTest(template = "empty", batch = "huntersgates_monarch_iron_native", timeoutTicks = 340)
+    @GameTest(template = "formation_arena", batch = "huntersgates_monarch_iron_native", timeoutTicks = 340)
     public static void earnedIronAscensionFundsFiniteRebukeAndCleansItsManifestation(GameTestHelper helper) {
         new Encounter(helper, "iron_body", "super_strength").start();
     }
@@ -229,6 +232,8 @@ public final class NativeSocietyMonarchCombatGameTests {
         final List<String> masteryTrace = new ArrayList<>();
         final Set<ChunkPos> forcedChunks = new java.util.HashSet<>();
         final Consumer<LivingDamageEvent.Post> outcomes = this::outcome;
+        final Consumer<MobEffectEvent.Added> bystanderEffects = this::bystanderEffect;
+        final List<String> bystanderTrace = new ArrayList<>();
         final List<MasteryChallenge> milestones;
         NativeSocietyCombatGameTests.Fixture main;
         NativeSocietyCombatGameTests.Fixture rival;
@@ -237,6 +242,10 @@ public final class NativeSocietyMonarchCombatGameTests {
         boolean recordingSovereign;
         boolean closed;
         int nativeLevelBeforeProgress;
+        int neutralWinterPulses;
+        int bystanderHits;
+        float bystanderInitialHealth;
+        boolean bystanderSlowed;
         float reflectedHealth;
         long identityLevel;
 
@@ -275,6 +284,7 @@ public final class NativeSocietyMonarchCombatGameTests {
                 // Existing family ownership and paid ordinary skills remain available.
                 policy(MonarchRules.Mode.PLAYER_EXCLUSIVE, PowerPolicy.MasteryMode.UNRESTRICTED, PowerMastery.MASTER);
                 NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, false, LivingDamageEvent.Post.class, outcomes);
+                NeoForge.EVENT_BUS.addListener(MobEffectEvent.Added.class, bystanderEffects);
                 listening = true;
                 long firstPaidCast = server.overworld().getGameTime();
                 for (var fixture : fixtures) {
@@ -336,6 +346,8 @@ public final class NativeSocietyMonarchCombatGameTests {
             var actor = fixture.hunter();
             actor.setPos(actor.position().add(offset, 0, 0));
             fixture.target().setPos(fixture.target().position().add(offset, 0, 0));
+            helper.assertTrue(insideArena(actor.getBoundingBox()) && insideArena(fixture.target().getBoundingBox()),
+                    "Both actual native encounters fit their reserved arena, including the rival twenty-four blocks away");
             for (var entity : List.of(actor, fixture.target())) {
                 var chunk = new ChunkPos(entity.blockPosition());
                 if (!helper.getLevel().getForcedChunks().contains(chunk.toLong())) {
@@ -363,9 +375,32 @@ public final class NativeSocietyMonarchCombatGameTests {
 
         void outcome(LivingDamageEvent.Post event) {
             if (event.getNewDamage() <= 0) return;
+            if (event.getEntity() == bystander) {
+                bystanderHits++;
+                var source = event.getSource();
+                traceBystander("damage=" + event.getNewDamage() + " type="
+                        + source.typeHolder().unwrapKey().map(key -> key.location().toString()).orElse("unregistered")
+                        + " attacker=" + source.getEntity() + " direct=" + source.getDirectEntity());
+                return;
+            }
             for (var fixture : fixtures) {
                 if (event.getEntity() != fixture.target() || event.getSource().getEntity() != fixture.hunter()) continue;
-                if (recordingSovereign && fixture == main) sovereignDamage.add(event.getNewDamage());
+                if (recordingSovereign && fixture == main) {
+                    sovereignDamage.add(event.getNewDamage());
+                    // Read one real attributed magic pulse while the passive
+                    // control occupies its visible radius. Mere survival outside
+                    // the field is not evidence of native target protection.
+                    if (frost() && bystander != null && bystander.isAlive()
+                            && event.getSource().typeHolder().unwrapKey().map(key -> key.location().toString()).orElse("").equals("sololeveling:mage")
+                            && server.overworld().getGameTime() % 20 == 0
+                            && PowerRuntime.activeTechniques(main.hunter(), PowerCatalog.Operator.DOMAIN).contains(sovereign)
+                            && main.hunter().distanceToSqr(bystander) <= 49
+                            && PowerCombat.hasLoadedLineOfSight(main.hunter(), bystander)
+                            && !NativeHunterAccess.isValidTarget(main.hunter(), bystander)) {
+                        neutralWinterPulses++;
+                        traceBystander("neutral during actual winter pulse=" + neutralWinterPulses);
+                    }
+                }
                 if (PowerProgression.earned(fixture.hunter(), family).ordinal() >= PowerMastery.MASTER.ordinal()
                         || !PowerRuntime.activeTechniques(fixture.hunter(), frost() ? PowerCatalog.Operator.DOMAIN : PowerCatalog.Operator.BUFF).contains(ordinary)) return;
                 var kind = frost() ? MasteryEvidence.Kind.DOMAIN : MasteryEvidence.Kind.HIT;
@@ -374,6 +409,34 @@ public final class NativeSocietyMonarchCombatGameTests {
                                 kind, server.overworld().getGameTime(), event.getNewDamage(), true, false, false));
                 return;
             }
+        }
+
+        void bystanderEffect(MobEffectEvent.Added event) {
+            if (event.getEntity() != bystander) return;
+            if (event.getEffectInstance().getEffect().equals(MobEffects.MOVEMENT_SLOWDOWN)) bystanderSlowed = true;
+            traceBystander("effect=" + event.getEffectInstance() + " source=" + event.getEffectSource());
+        }
+
+        boolean insideArena(AABB box) {
+            var bounds = helper.getBounds();
+            return bounds.contains(box.minX + .001, box.minY + .001, box.minZ + .001)
+                    && bounds.contains(box.maxX - .001, box.maxY - .001, box.maxZ - .001);
+        }
+
+        void traceBystander(String event) {
+            if (bystanderTrace.size() < 16) bystanderTrace.add(event + bystanderDiagnostic());
+        }
+
+        String bystanderDiagnostic() {
+            if (bystander == null) return " [no passive control]";
+            return String.format(java.util.Locale.ROOT,
+                    " [tick=%d hp=%.2f/%.2f initial=%.2f alive=%s removed=%s slow=%s hits=%d exposed=%d hostile=%s distance=%.2f los=%s clear=%s bounded=%s caster=(%.2f,%.2f,%.2f) sheep=(%.2f,%.2f,%.2f)]",
+                    server.overworld().getGameTime(), bystander.getHealth(), bystander.getMaxHealth(), bystanderInitialHealth,
+                    bystander.isAlive(), bystander.isRemoved(), bystander.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), bystanderHits, neutralWinterPulses,
+                    NativeHunterAccess.isValidTarget(main.hunter(), bystander), main.hunter().distanceTo(bystander),
+                    PowerCombat.hasLoadedLineOfSight(main.hunter(), bystander),
+                    PowerCombat.isLoadedAndUnobstructed(helper.getLevel(), bystander, bystander.getBoundingBox()), insideArena(bystander.getBoundingBox()),
+                    main.hunter().getX(), main.hunter().getY(), main.hunter().getZ(), bystander.getX(), bystander.getY(), bystander.getZ());
         }
 
         void completeCareer(NativeSocietyCombatGameTests.Fixture fixture) {
@@ -457,10 +520,25 @@ public final class NativeSocietyMonarchCombatGameTests {
             if (frost()) {
                 bystander = EntityType.SHEEP.create(helper.getLevel());
                 helper.assertTrue(bystander != null, "A passive bystander can be created");
-                bystander.setPos(main.hunter().position().add(2, 0, 0));
                 bystander.setNoAi(true);
                 bystander.setNoGravity(true);
+                bystanderInitialHealth = bystander.getHealth();
+                boolean placed = false;
+                for (var offset : List.of(new Vec3(2, 0, 0), new Vec3(-2, 0, 0), new Vec3(0, 0, 2), new Vec3(0, 0, -2),
+                        new Vec3(2, 0, 2), new Vec3(-2, 0, 2), new Vec3(2, 0, -2), new Vec3(-2, 0, -2))) {
+                    bystander.setPos(main.hunter().position().add(offset));
+                    if (insideArena(bystander.getBoundingBox()) && main.hunter().distanceToSqr(bystander) <= 49
+                            && PowerCombat.isLoadedAndUnobstructed(helper.getLevel(), bystander, bystander.getBoundingBox())
+                            && PowerCombat.hasLoadedLineOfSight(main.hunter(), bystander)) {
+                        placed = true;
+                        break;
+                    }
+                }
+                helper.assertTrue(placed && bystanderInitialHealth == bystander.getMaxHealth()
+                                && !NativeHunterAccess.isValidTarget(main.hunter(), bystander),
+                        "The healthy neutral sheep starts in a clear visible cell inside the paid winter radius and reserved arena" + bystanderDiagnostic());
                 helper.assertTrue(helper.getLevel().addFreshEntity(bystander), "The passive bystander enters the real domain area");
+                traceBystander("spawned neutral control");
             }
         }
 
@@ -560,9 +638,13 @@ public final class NativeSocietyMonarchCombatGameTests {
                                 && sovereignDamage.get(2) > sovereignDamage.get(0) * 2
                                 && main.target().hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
                         "The actual winter pulses build exposure into a stronger third hit and apply owned slowing: " + sovereignDamage);
-                helper.assertTrue(bystander.getHealth() == bystander.getMaxHealth()
-                                && !bystander.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
-                        "Native hostility protects a real passive bystander inside the winter radius");
+                helper.assertTrue(neutralWinterPulses > 0,
+                        "At least one actual winter damage pulse occurs while the visible neutral sheep is inside its radius" + bystanderDiagnostic());
+                helper.assertTrue(bystanderHits == 0 && bystander.isAlive() && !bystander.isRemoved()
+                                && bystander.getHealth() == bystanderInitialHealth && bystander.getHealth() == bystander.getMaxHealth(),
+                        "Native hostility preserves the passive bystander's original full health without any hidden damage event" + bystanderDiagnostic());
+                helper.assertTrue(!bystanderSlowed && !bystander.hasEffect(MobEffects.MOVEMENT_SLOWDOWN),
+                        "No winter slowing is applied to the real protected passive bystander" + bystanderDiagnostic());
             }
             int fatigue = main.profile().combatFatigue;
             PowerCombat.clear(main.hunter());
@@ -637,12 +719,18 @@ public final class NativeSocietyMonarchCombatGameTests {
         PowerCatalog.Ability ability(String id) { return PowerCatalog.get().abilities().get(id); }
         NativeGrowthCarrier carrier(NativeSocietyCombatGameTests.Fixture fixture) { return (NativeGrowthCarrier) (Object) fixture.profile(); }
         void later(int ticks, Runnable work) { helper.runAfterDelay(ticks, () -> { if (!closed) guard(work); }); }
-        void guard(Runnable work) { try { work.run(); } catch (RuntimeException | Error failure) { close(); throw failure; } }
+        void guard(Runnable work) { try { work.run(); } catch (RuntimeException | Error failure) {
+            if (!bystanderTrace.isEmpty()) com.mojang.logging.LogUtils.getLogger().error("HG_FROST_BYSTANDER_TRACE {}", bystanderTrace);
+            close(); throw failure;
+        } }
 
         @Override public void close() {
             if (closed) return;
             closed = true;
-            if (listening) NeoForge.EVENT_BUS.unregister(outcomes);
+            if (listening) {
+                NeoForge.EVENT_BUS.unregister(outcomes);
+                NeoForge.EVENT_BUS.unregister(bystanderEffects);
+            }
             if (bystander != null) bystander.discard();
             try {
                 for (var fixture : fixtures) {

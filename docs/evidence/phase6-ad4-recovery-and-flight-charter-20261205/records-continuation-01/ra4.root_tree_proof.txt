@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "root_complete_actual_candidate_tree_proof",
+  "candidate_commit": "6d0ed6ea8a4c1ea0082d40feceda48923c5659a0",
+  "candidate_tree": "278c69fd8879230932b1351ef615a0c1f0c53b91",
+  "ordered_parents": [
+    "ad4e80d58376cf4ca5306a96729d7fa7132cdb66"
+  ],
+  "base_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "base_tree": "15c459566f0d7ca062353745132aa289043fa442",
+  "base_ordered_parents": [
+    "c5526fa75a0f7e34846b0f512a47be13b93b1da6"
+  ],
+  "full_plan": {
+    "size_bytes": 3295391,
+    "sha256": "4e649ef8dc6f1b26bcdde2b40f28186284e3b7754fcd8f603c897a93d363de2e",
+    "git_blob": "9d020b4240f13ba230fc46d32644f1db13604e5f"
+  },
+  "counts": {
+    "base_leaves": 7540,
+    "candidate_leaves": 7541,
+    "base_directories": 941,
+    "candidate_directories": 941,
+    "preserved": 7540,
+    "replacements": 0,
+    "additions": 1,
+    "deletions": 0
+  },
+  "declared_changes": [
+    {
+      "path": ".github/workflows/phase6-ad4e80-rider-originals.yml",
+      "mode": "100644",
+      "type": "blob",
+      "before_sha": null,
+      "sha": "6934210dc21441194fa85ff30c28ac254563eab7"
+    }
+  ],
+  "all_actual_APIs_complete": true,
+  "every_leaf_tuple_compared": true,
+  "every_directory_and_root_reencoded": true,
+  "every_undeclared_leaf_unchanged": true,
+  "ref_actions": 0,
+  "original_requests": 0,
+  "native_acceptance": false,
+  "scope": "Unreferenced single-workflow composition only. Preserve every parent leaf, directory-derived root and ordered source parent and all21 existing workflows. This performs no original request, allocation, ref update, launch, native replay or acceptance; separate actual-tree peer and fresh source/terminal/artifact/ref/budget gates remain."
+}

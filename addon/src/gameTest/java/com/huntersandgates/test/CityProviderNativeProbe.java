@@ -48,6 +48,10 @@ public final class CityProviderNativeProbe {
     private static final List<ChunkPos> observedAccessChunks=new ArrayList<>();
     private static net.minecraft.world.entity.npc.Villager walker;
     private static TestHunters architectureObserver;
+    private static BlockPos preparedWalkStart;
+    private static List<Long> architectureReadinessChunks=List.of();
+    private static Map<String,Object> architectureReadiness;
+    private static int architectureReadinessObservations;
     private static net.minecraft.world.phys.Vec3 walkStart;
     private static BlockPos walkGoal,landingGoal,lastIssuedWalkTarget;
     private static final boolean STREET_ACCESS=Boolean.getBoolean("huntersgates.cityArchitectureStreetProof");
@@ -143,7 +147,12 @@ public final class CityProviderNativeProbe {
             }else if(phase==3){
                 @SuppressWarnings("unchecked") var found=(List<LotInfo>)pending.join();
                 require(!found.isEmpty(),"The native generator did not plan an original HG building within its bound");
-                prepareArchitectureWalk(found.getFirst());phase=4;report("running",null);
+                prepareArchitectureWalk(found.getFirst());phase=6;report("running",null);
+            }else if(phase==6){
+                // FULL terrain and an observer do not certify completed native entity loading.
+                // The original whole-probe deadline also covers this nonblocking preparation.
+                if(!observeArchitectureReadiness())return;
+                admitArchitectureWalker();phase=4;report("running",null);
             }else if(phase==4){
                 walkTicks++;
                 require(walker!=null&&walker.isAlive()&&!walker.isNoAi(),"Native walker must retain ordinary AI during real physics settlement");
@@ -233,6 +242,7 @@ public final class CityProviderNativeProbe {
     }
     private static void prepareArchitectureWalk(LotInfo lot){
         walkTicks=0;observedSteps.clear();walkTrace.clear();nativePathDenials.clear();observedAccessChunks.clear();
+        architectureReadinessObservations=0;
         var chunk=lot.chunk();
         for(int z=chunk.z-1;z<=chunk.z+1;z++)for(int x=chunk.x-1;x<=chunk.x+1;x++){
             if(!city.getForcedChunks().contains(ChunkPos.asLong(x,z))){city.setChunkForced(x,z,true);architectureTickets.add(new ChunkPos(x,z));}
@@ -293,22 +303,42 @@ public final class CityProviderNativeProbe {
                 streetDoor=door;
             }
             architectureObserver=TestHunters.observerInLevel(city,start);
-            walker.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(start));
-            walker.finalizeSpawn(city,city.getCurrentDifficultyAt(start),net.minecraft.world.entity.MobSpawnType.COMMAND,null);walker.setPersistenceRequired();
-            // A directed visitor has no job assignment. Use vanilla's nonworking
-            // adult profession so job-site acquisition cannot replace its visit.
-            // Ordinary brain, body, gravity, door handling and tick budgets remain.
-            walker.setVillagerData(walker.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.NITWIT));
-            walker.refreshBrain(city); // Vanilla reinitialization for the selected initial profession, before admission.
-            require(city.addFreshEntity(walker),"Actual native walker world admission failed");
-            walkStart=walker.position();walkCandidates=List.copyOf(beds);
+            preparedWalkStart=start.immutable();walkCandidates=List.copyOf(beds);
+            architectureReadinessChunks=observedAccessChunks.stream().map(ChunkPos::toLong).toList();
+            architectureReadiness=new java.util.LinkedHashMap<>(Map.of("schema",1,"start",List.of(start.getX(),start.getY(),start.getZ()),
+                    "prepared_chunks",observedAccessChunks.stream().map(at->List.of(at.x,at.z)).toList(),
+                    "history","first_and_latest","clock_scope","original_whole_probe","actor_admitted",false));
             architectureObservation.put("entrance",List.of(door.getX(),door.getY(),door.getZ()));
             var exterior=door.relative(facing,3).above();
             architectureObservation.put("entrance_facing",facing.toString());architectureObservation.put("entrance_exterior_sample",List.of(exterior.getX(),exterior.getY(),exterior.getZ()));
             architectureObservation.put("entrance_sky_visible",city.canSeeSky(exterior));architectureObservation.put("entrance_native_block",BuiltInRegistries.BLOCK.getKey(city.getBlockState(door).getBlock()).toString());
+            observeArchitectureReadiness();
             return;
         }
         throw new IllegalStateException("No actual supported native sidewalk beside original entrance: "+lot.schematicName());
+    }
+    /** Observe only the already-prepared chunks; never requests chunks or changes native visibility. */
+    private static boolean observeArchitectureReadiness(){
+        boolean ready=NativeFixtureReadiness.ready(city,architectureReadinessChunks,preparedWalkStart.getY());
+        var observation=Map.<String,Object>of("observation",++architectureReadinessObservations,"ready",ready,
+                "native_state",NativeFixtureReadiness.describe(city,architectureReadinessChunks,preparedWalkStart.getY(),started));
+        architectureReadiness.putIfAbsent("first",observation);architectureReadiness.put("latest",observation);
+        architectureReadiness.put("observations",architectureReadinessObservations);
+        architectureReadiness.put("intermediate_observations_omitted",Math.max(0,architectureReadinessObservations-2));
+        architectureObservation.put("native_readiness",Map.copyOf(architectureReadiness));
+        return ready;
+    }
+    private static void admitArchitectureWalker(){
+        walker.setPos(net.minecraft.world.phys.Vec3.atBottomCenterOf(preparedWalkStart));
+        walker.finalizeSpawn(city,city.getCurrentDifficultyAt(preparedWalkStart),net.minecraft.world.entity.MobSpawnType.COMMAND,null);walker.setPersistenceRequired();
+        // A directed visitor has no job assignment. Use vanilla's nonworking
+        // adult profession so job-site acquisition cannot replace its visit.
+        // Ordinary brain, body, gravity, door handling and tick budgets remain.
+        walker.setVillagerData(walker.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.NITWIT));
+        walker.refreshBrain(city); // Vanilla reinitialization for the selected initial profession, before admission.
+        require(city.addFreshEntity(walker),"Actual native walker world admission failed");
+        walkStart=walker.position();architectureReadiness.put("actor_admitted",true);
+        architectureObservation.put("native_readiness",Map.copyOf(architectureReadiness));
     }
     private static net.minecraft.world.level.pathfinder.Path exactNativePath(BlockPos goal){
         // A directed task retires its previous navigation before planning; createPath
@@ -445,6 +475,7 @@ public final class CityProviderNativeProbe {
         if(architectureObserver!=null){architectureObserver.close();architectureObserver=null;}
         if(city!=null)for(var chunk:architectureTickets)city.setChunkForced(chunk.x,chunk.z,false);
         architectureTickets.clear();observedAccessChunks.clear();marketBedFeet=List.of();streetDoor=null;streetPath=List.of();
+        preparedWalkStart=null;architectureReadinessChunks=List.of();architectureReadiness=null;
     }
     private static void finish(Throwable failure){
         finished=true;clearArchitectureWalk();

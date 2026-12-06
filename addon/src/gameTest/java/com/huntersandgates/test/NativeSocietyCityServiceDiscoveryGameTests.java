@@ -13,9 +13,11 @@ import com.huntersandgates.citylife.CityLifeState;
 import com.huntersandgates.society.mixin.WorkshopDataStorageAccessor;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -24,6 +26,7 @@ import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -36,6 +39,7 @@ public final class NativeSocietyCityServiceDiscoveryGameTests {
     @GameTest(template="empty",batch="huntersgates_city_terminal",timeoutTicks=100)
     public static void servicesCommandOpensOriginalDirectoryAtUnlistedShopAndHospital(GameTestHelper helper)throws Exception{
         try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true);
+            var counters=new PreparedCounters(fixture.level,fixture.shop.terminal(),fixture.hospital.terminal());
             var activation=new Activation(fixture.level);
             var actor=TestHunters.unawakened(helper)){
             actor.state().golds=1_000;
@@ -116,6 +120,7 @@ public final class NativeSocietyCityServiceDiscoveryGameTests {
     @GameTest(template="empty",batch="huntersgates_city_terminal",timeoutTicks=100)
     public static void discoveryPreservesPhysicalAccessRegistrationAndSavedStateBoundaries(GameTestHelper helper)throws Exception{
         try(var fixture=new NativeSocietyCityLifeGameTests.Fixture(helper,true);
+            var counters=new PreparedCounters(fixture.level,fixture.shop.terminal(),CityTerminalAccess.interiorPosition(fixture.shop).orElseThrow());
             var activation=new Activation(fixture.level);
             var actor=TestHunters.unawakened(helper)){
             var shop=fixture.shop;var property=fixture.state.property(shop.id());
@@ -192,6 +197,34 @@ public final class NativeSocietyCityServiceDiscoveryGameTests {
     }
     private static void field(Object target,String name,Object value)throws Exception{
         var field=target.getClass().getDeclaredField(name);field.setAccessible(true);field.set(target,value);
+    }
+    /** Exercise the exact lectern/air neighbor updates under the world's original
+     * generation settings, before Activation sets the temporary Modern flag.
+     * Declared before Activation so original blocks are restored after its flag. */
+    private static final class PreparedCounters implements AutoCloseable{
+        final ServerLevel level;final Map<BlockPos,BlockState> originals=new LinkedHashMap<>();
+        PreparedCounters(ServerLevel level,BlockPos... positions){
+            this.level=level;
+            // Validate every cell before changing any; state-only restoration must
+            // never discard an original book, inventory or other block-entity data.
+            for(var position:positions){
+                var pos=position.immutable();var state=level.getBlockState(pos);
+                if(state.hasBlockEntity()||level.getBlockEntity(pos)!=null)
+                    throw new IllegalStateException("Controlled service counters do not replace pre-existing block entities: "+pos);
+                originals.putIfAbsent(pos,state);
+            }
+            try{
+                for(var pos:originals.keySet()){
+                    level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+                    level.setBlock(pos,Blocks.LECTERN.defaultBlockState(),3);
+                    level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+                }
+            }catch(RuntimeException|Error failure){
+                try{close();}catch(RuntimeException|Error cleanup){failure.addSuppressed(cleanup);}
+                throw failure;
+            }
+        }
+        @Override public void close(){for(var entry:originals.entrySet())level.setBlock(entry.getKey(),entry.getValue(),3);}
     }
     @SuppressWarnings("unchecked")
     private static final class Activation implements AutoCloseable{

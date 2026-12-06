@@ -16,7 +16,11 @@ public final class CityTerminalEvents {
     public static void interact(PlayerInteractEvent.RightClickBlock event){
         if(!(event.getEntity() instanceof ServerPlayer player)||!ModernWorldServer.enabled(player.serverLevel())||!event.getLevel().getBlockState(event.getPos()).is(Blocks.LECTERN))return;
         var facility=InfrastructureServer.planFor(player.serverLevel()).flatMap(p->p.at(event.getPos().getX(),event.getPos().getY(),event.getPos().getZ())).orElse(null);
-        if(facility==null||!facility.terminal().equals(event.getPos()))return;
-        event.setCanceled(true);event.setCancellationResult(InteractionResult.SUCCESS);CityTerminalNetwork.open(player,facility.id());
+        if(facility==null)return;
+        boolean exterior=facility.terminal().equals(event.getPos());
+        boolean interior=!exterior&&CityTerminalAccess.permittedInterior(player,facility.id(),event.getPos());
+        if(!exterior&&!interior||!CityTerminalAccess.permitted(player,facility.id()))return;
+        event.setCanceled(true);event.setCancellationResult(InteractionResult.SUCCESS);
+        CityTerminalNetwork.open(player,facility.id(),interior?CityTerminalNetwork.Section.SERVICES:CityTerminalNetwork.Section.OVERVIEW);
     }
 }

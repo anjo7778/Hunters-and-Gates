@@ -515,6 +515,90 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** A disposable component fixture: original template cells and real native settlement,
+     * not a claim about a naturally generated CityWorld shop or physical walking. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void indoorCountersUseOriginalFacilityAndConserveBulkRetailAndCare(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;
+            var flag=ModernWorldServer.class.getDeclaredField("ACTIVE");flag.setAccessible(true);
+            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)flag.get(null);
+            var old=active.put(level,true);
+            try{
+                customer.state().golds=1_000;
+                var shop=fixture.shop;var hospital=fixture.hospital;
+                var shopPos=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(shop).orElseThrow();
+                var hospitalPos=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(hospital).orElseThrow();
+                helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(fixture.home).isEmpty(),
+                        "A private residence cannot become a public retail terminal");
+                for(var f:List.of(shop,hospital)){
+                    var pos=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(f).orElseThrow();
+                    var expected=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,pos.getX(),pos.getY(),pos.getZ());
+                    helper.assertTrue(expected.is(Blocks.LECTERN),"The authored original facility contains its exact indoor lectern");
+                    level.setBlock(pos.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(pos,expected,3);
+                    var approach=pos.offset(1,0,0);
+                    level.setBlock(approach.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(approach,Blocks.AIR.defaultBlockState(),3);
+                    level.setBlock(approach.above(),Blocks.AIR.defaultBlockState(),3);
+                }
+                customer.player.setPos(Vec3.atBottomCenterOf(shopPos.offset(1,0,0)));
+                helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,shop.id(),shopPos),
+                        "The real nearby original indoor shop counter is admitted");
+                var unrelated=shopPos.offset(2,0,0);level.setBlock(unrelated,Blocks.LECTERN.defaultBlockState(),3);
+                helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,shop.id(),unrelated)
+                        &&!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,hospital.id(),hospitalPos),
+                        "Unrelated furniture and distant facility counters are denied");
+                var section=com.huntersandgates.city.ui.CityTerminalNetwork.Section.SERVICES;
+                var bread=CityLifeState.Good.BREAD;
+                var business=fixture.state.business(shop.id());
+                int before=business.stock().get(bread);long cash=business.cash(),sales=business.totalSales(),total=fixture.state.totalGold();
+                int inventory=customer.player.getInventory().countItem(Items.BREAD);
+                com.huntersandgates.city.ui.CityTerminalNetwork.Action action=null;
+                int offset=0;
+                for(int page=0;page<16&&action==null;page++){
+                    var snapshot=com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,
+                            new com.huntersandgates.city.ui.CityTerminalNetwork.Request(page,shop.id(),section,offset,"read","","",0));
+                    action=snapshot.rows().stream().flatMap(row->row.actions().stream()).filter(a->a.verb().equals("shop_buy")&&a.target().equals("bread")&&a.value().equals("16")).findFirst().orElse(null);
+                    offset+=snapshot.rows().size();if(offset>=snapshot.total())break;
+                }
+                helper.assertTrue(action!=null,"The actual services page advertises sixteen in-stock bread items");
+                var purchase=new com.huntersandgates.city.ui.CityTerminalNetwork.Request(20,shop.id(),section,0,action.verb(),action.target(),action.value(),0);
+                var result=com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,purchase);
+                helper.assertTrue(result.message().startsWith("Purchased")&&PlayerGuildFunds.balance(customer.player)==936
+                        &&customer.player.getInventory().countItem(Items.BREAD)==inventory+16&&business.stock().get(bread)==before-16
+                        &&business.cash()==cash+64&&business.totalSales()==sales+64&&fixture.state.totalGold()==total+64,
+                        "The original purchase path transfers actual stock, items, wallet and revenue exactly");
+                result=com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,purchase);
+                helper.assertTrue(!result.message().startsWith("Purchased")&&PlayerGuildFunds.balance(customer.player)==936
+                        &&customer.player.getInventory().countItem(Items.BREAD)==inventory+16&&business.cash()==cash+64,
+                        "The now-empty stock cannot settle a repeated purchase");
+                level.setBlock(shopPos,Blocks.AIR.defaultBlockState(),3);
+                helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,shop.id(),shopPos),
+                        "Removing the real original lectern disables its indoor interaction");
+                customer.player.setPos(Vec3.atBottomCenterOf(hospitalPos.offset(1,0,0)));customer.player.setHealth(5);
+                helper.assertTrue(com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,hospital.id(),hospitalPos),
+                        "The same original access policy admits the hospital's physical indoor counter");
+                var care=new com.huntersandgates.city.ui.CityTerminalNetwork.Request(21,hospital.id(),section,0,"medical_care","","",0);
+                var treated=com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,care);
+                helper.assertTrue(treated.message().startsWith("Medical care")&&customer.player.getHealth()==13
+                        &&PlayerGuildFunds.balance(customer.player)==896,"The existing treatment owner applies one paid bounded recovery");
+                com.huntersandgates.city.ui.CityTerminalPortal.handle(customer.player,care);
+                helper.assertTrue(customer.player.getHealth()==13&&PlayerGuildFunds.balance(customer.player)==896,
+                        "Repeated treatment cannot bypass the saved daily limit");
+                var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+                helper.assertTrue(restored.hg$getServices().cityLife().business(shop.id()).stock().equals(business.stock())
+                        &&restored.hg$getServices().cityLife().business(shop.id()).cash()==business.cash()
+                        &&restored.hg$getServices().cityLife().totalGold()==fixture.state.totalGold(),
+                        "Native Society serialization preserves original inventory and payment records");
+                InfrastructureServer.clear(level);
+                helper.assertTrue(!com.huntersandgates.city.ui.CityTerminalAccess.permittedInterior(customer.player,hospital.id(),hospitalPos)
+                        &&!com.huntersandgates.city.ui.CityTerminalAccess.permitted(customer.player,hospital.id()),
+                        "A real block cannot replace construction authority");
+            }finally{if(old==null)active.remove(level);else active.put(level,old);}
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void physicalPressCounterSellsExactExistingConsignmentOnce(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

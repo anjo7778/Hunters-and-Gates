@@ -47,8 +47,7 @@ public final class CityInstitutionService {
         var plan = InfrastructureServer.planFor(player.serverLevel()).orElse(null);
         var facility = plan == null ? null : plan.facility(id).orElse(null);
         if (!player.isAlive() || player.isRemoved() || facility == null
-                || !InfrastructureServer.isReady(player.serverLevel(), id)
-                || player.blockPosition().distSqr(facility.terminal()) > 24 * 24)
+                || !CityTerminalAccess.permitted(player,id))
             return denied(request, "Use the completed institution's physical service counter nearby.");
         var services = SocietyServices.state(player.server);
         if (services == null) return denied(request, "The original society records are unavailable and have been preserved.");

@@ -57,8 +57,14 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
                 "The original elite must approach and land a native lethal attack; "+f.diagnostic()))
             .thenExecute(()->{
                 var plan=f.plan();
-                h.assertTrue(f.guard.position().distanceToSqr(f.start)>4&&plan.closestDistanceSquared()<plan.initialDistanceSquared()-4,
-                        "The actual native navigation moved the conserved individual toward its personally selected target");
+                var observation=f.beginMovementObservation(plan);boolean observationReturned=false;
+                try{
+                    h.assertTrue(f.observedMovementPredicate(observation,
+                            f.observedMovementValue(observation,0,f.observedMovementPosition(observation,f.guard.position()).distanceToSqr(f.start))>4
+                            &&f.observedMovementValue(observation,1,plan.closestDistanceSquared())<f.observedMovementValue(observation,2,plan.initialDistanceSquared())-4),
+                            "The actual native navigation moved the conserved individual toward its personally selected target");
+                    observationReturned=true;
+                }finally{f.finishMovementObservation(observation,observationReturned);}
                 h.assertTrue(f.target.isAlive()&&f.target.getLastHurtByMob()==f.guard&&plan.acceptedHits()>0
                                 &&plan.status()==EliteObjectives.Status.ACTIVE,
                         "Accepted native attacks are recorded, while the cancelled lethal event grants no objective completion");
@@ -132,7 +138,8 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
         TestHunters observer;MonsterGuardEntity guard;Mob target;Vec3 start;EliteObjectives.Plan completed;
         int cancelledDeaths;boolean listening,closed;
         final Consumer<LivingDeathEvent> cancel=event->{
-            if(event.getEntity()==target&&cancelledDeaths==0){cancelledDeaths++;event.setCanceled(true);target.setHealth(6);}
+            observeGuardDeath(event);
+            if(event.getEntity()==target&&cancelledDeaths==0){observeTargetCancellation(event);cancelledDeaths++;event.setCanceled(true);target.setHealth(6);}
         };
         Fixture(GameTestHelper h,BlockPos center){
             this.h=h;this.center=center;level=h.getLevel();server=level.getServer();
@@ -181,6 +188,199 @@ public final class NativeSocietyExceptionalObjectiveGameTests {
             h.assertTrue(state.disasters().incident(incident).orElseThrow().tracked()==1&&state.objectives().individuals()==0,
                     "One actual observed escape exists; the test has not selected, moved, struck or completed an individual objective");
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,false,LivingDeathEvent.class,cancel);listening=true;
+            observeInitial();
+        }
+
+        // Four bounded fixture-local observation attempts; no native state is retained.
+        private int observationAttempts;
+        private static final int OBSERVATION_BYTES=8_192;
+        private static final String OBSERVATION_MARKER="HG_NATIVE_OBJECTIVE_OBSERVATION";
+        private boolean beginObservation(int bit){
+            if(closed||(observationAttempts&bit)!=0)return false;
+            observationAttempts|=bit;return true;
+        }
+        private Map<String,Object> observationRow(String role){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1);row.put("role",role);row.put("incident",incident.toString());
+            row.put("individual",individual.toString());row.put("snapshot_non_atomic",true);
+            row.put("status","observed");row.put("sample_game_tick",Long.toString(level.getGameTime()));
+            row.put("sample_guard_tick",guard==null?null:Integer.toString(guard.tickCount));
+            return row;
+        }
+        private static void observationText(Map<String,Object> row,String key,String value){
+            boolean truncated=value!=null&&value.length()>128;
+            row.put(key,value==null?null:truncated?value.substring(0,128):value);
+            row.put(key+"_truncated",truncated);
+        }
+        private static void observationPosition(Map<String,Object> row,String key,Vec3 value){
+            row.put(key+"_available",value!=null);
+            row.put(key+"_x",value==null?null:Double.toString(value.x));
+            row.put(key+"_y",value==null?null:Double.toString(value.y));
+            row.put(key+"_z",value==null?null:Double.toString(value.z));
+        }
+        private void observationActor(Map<String,Object> row,String key,Entity value){
+            row.put(key+"_available",value!=null);
+            row.put(key+"_uuid",value==null?null:value.getUUID().toString());
+            observationText(row,key+"_class",value==null?null:value.getClass().getName());
+            row.put(key+"_same_guard",value==guard&&value!=null);
+            row.put(key+"_same_target",value==target&&value!=null);
+            row.put(key+"_same_level",value==null?null:value.level()==level);
+        }
+        private void observationState(Map<String,Object> row){
+            observationActor(row,"guard",guard);observationActor(row,"target",target);
+            row.put("guard_alive",guard!=null&&guard.isAlive());row.put("guard_removed",guard!=null&&guard.isRemoved());
+            row.put("guard_no_ai",guard==null?null:guard.isNoAi());
+            row.put("target_alive",target!=null&&target.isAlive());row.put("target_removed",target!=null&&target.isRemoved());
+        }
+        private static void observationQuote(StringBuilder out,String value){
+            out.append('"');
+            for(int i=0;i<value.length();i++){
+                char c=value.charAt(i);
+                if(c=='"'||c=='\\')out.append('\\').append(c);
+                else if(c>=32&&c<=126)out.append(c);
+                else{
+                    out.append("\\u");
+                    for(int shift=12;shift>=0;shift-=4)out.append("0123456789abcdef".charAt((c>>shift)&15));
+                }
+            }
+            out.append('"');
+        }
+        private static String observationJson(Map<String,Object> row){
+            var out=new StringBuilder("{");boolean first=true;
+            for(var entry:row.entrySet()){
+                if(!first)out.append(',');first=false;
+                observationQuote(out,entry.getKey());out.append(':');Object value=entry.getValue();
+                if(value==null)out.append("null");
+                else if(value instanceof Boolean||value instanceof Integer)out.append(value);
+                else observationQuote(out,(String)value);
+            }
+            return out.append('}').toString();
+        }
+        private String observationRefusal(String role,String reason){
+            var row=new LinkedHashMap<String,Object>();
+            row.put("schema",1);row.put("role",role);row.put("incident",incident.toString());
+            row.put("status","unavailable");row.put("reason",reason);return observationJson(row);
+        }
+        private void publishObservation(String role,Map<String,Object> row){
+            if(closed)return;
+            String json;
+            try{
+                json=observationJson(row); // ASCII escapes make char count the exact UTF-8 byte count.
+                if(json.length()>OBSERVATION_BYTES)json=observationRefusal(role,"record_byte_limit");
+            }catch(Throwable ignored){observationFailure(role);return;}
+            // A logger may fail after accepting output: never retry that publication.
+            try{com.mojang.logging.LogUtils.getLogger().info(OBSERVATION_MARKER+" {}",json);}catch(Throwable ignored){}
+        }
+        private void observationFailure(String role){
+            try{
+                if(!closed)com.mojang.logging.LogUtils.getLogger().info(OBSERVATION_MARKER+" {}",observationRefusal(role,"observer_error"));
+            }catch(Throwable ignored){}
+        }
+        private void observeInitial(){
+            boolean attempted=false;
+            try{
+                if(!beginObservation(1))return;attempted=true;
+                var row=observationRow("initial");observationState(row);
+                row.put("center_x",Integer.toString(center.getX()));row.put("center_y",Integer.toString(center.getY()));
+                row.put("center_z",Integer.toString(center.getZ()));
+                observationPosition(row,"original_start",start);
+                observationPosition(row,"guard_position_observed",guard.position());
+                observationPosition(row,"target_position_observed",target.position());
+                publishObservation("initial",row);
+            }catch(Throwable ignored){if(attempted)observationFailure("initial");}
+        }
+        private void observeDeath(String role,LivingDeathEvent event,net.minecraft.world.entity.LivingEntity victim){
+            var row=observationRow(role);observationState(row);
+            row.put("event_victim_same_guard",victim==guard);row.put("event_victim_same_target",victim==target);
+            row.put("event_canceled_before",event.isCanceled());row.put("cancelled_deaths_before",Integer.toString(cancelledDeaths));
+            var source=event.getSource();
+            row.put("damage_source_available",source!=null);
+            observationActor(row,"source_entity",source==null?null:source.getEntity());
+            observationActor(row,"last_attacker_observed",victim.getLastHurtByMob());
+            observationPosition(row,"guard_position_observed",guard.position());
+            observationPosition(row,"target_position_observed",target.position());
+            publishObservation(role,row);
+        }
+        private void observeTargetCancellation(LivingDeathEvent event){
+            boolean attempted=false;
+            try{
+                if(!beginObservation(2))return;attempted=true;
+                observeDeath("target_cancel_before",event,target);
+            }catch(Throwable ignored){if(attempted)observationFailure("target_cancel_before");}
+        }
+        private void observeGuardDeath(LivingDeathEvent event){
+            boolean attempted=false;
+            try{
+                if(closed||guard==null||event.getEntity()!=guard||!beginObservation(4))return;attempted=true;
+                observeDeath("guard_death_notification",event,guard);
+            }catch(Throwable ignored){if(attempted)observationFailure("guard_death_notification");}
+        }
+        private static final class MovementObservation {
+            final Map<String,Object> row;
+            boolean positionEvaluated,displacementEvaluated,closestEvaluated,initialEvaluated,predicateEvaluated,predicate,observerError;
+            double x,y,z,displacement,closest,initial;
+            MovementObservation(Map<String,Object> row){this.row=row;}
+        }
+        private MovementObservation beginMovementObservation(EliteObjectives.Plan plan){
+            boolean attempted=false;
+            try{
+                if(!beginObservation(8))return null;attempted=true;
+                var row=observationRow("movement_assertion");observationState(row);
+                row.put("snapshot_boundary","before_original_predicate");
+                row.put("plan_individual",plan.individual().toString());row.put("plan_sequence",Long.toString(plan.sequence()));
+                row.put("plan_goal",plan.goal().name());row.put("plan_status",plan.status().name());
+                row.put("plan_target",plan.target()==null?null:plan.target().toString());
+                row.put("plan_target_same_fixture_target",target!=null&&target.getUUID().equals(plan.target()));
+                row.put("plan_started_tick",Long.toString(plan.started()));row.put("plan_observed_tick",Long.toString(plan.observed()));
+                row.put("plan_updated_tick",Long.toString(plan.updated()));row.put("plan_last_hit_tick",Long.toString(plan.lastHit()));
+                row.put("plan_accepted_hits",Integer.toString(plan.acceptedHits()));
+                observationActor(row,"guard_current_target_observed",guard.getTarget());
+                observationPosition(row,"original_start",start);
+                return new MovementObservation(row);
+            }catch(Throwable ignored){if(attempted)observationFailure("movement_assertion");return null;}
+        }
+        private Vec3 observedMovementPosition(MovementObservation observation,Vec3 value){
+            try{
+                if(observation!=null&&!closed&&value!=null){
+                    observation.x=value.x;observation.y=value.y;observation.z=value.z;observation.positionEvaluated=true;
+                }
+            }catch(Throwable ignored){if(observation!=null)observation.observerError=true;}
+            return value;
+        }
+        private double observedMovementValue(MovementObservation observation,int operand,double value){
+            try{
+                if(observation!=null&&!closed){
+                    if(operand==0){observation.displacement=value;observation.displacementEvaluated=true;}
+                    else if(operand==1){observation.closest=value;observation.closestEvaluated=true;}
+                    else if(operand==2){observation.initial=value;observation.initialEvaluated=true;}
+                }
+            }catch(Throwable ignored){if(observation!=null)observation.observerError=true;}
+            return value;
+        }
+        private boolean observedMovementPredicate(MovementObservation observation,boolean value){
+            try{if(observation!=null&&!closed){observation.predicate=value;observation.predicateEvaluated=true;}}
+            catch(Throwable ignored){if(observation!=null)observation.observerError=true;}
+            return value;
+        }
+        private void finishMovementObservation(MovementObservation observation,boolean returned){
+            try{
+                if(observation==null||closed)return;
+                var row=observation.row;
+                row.put("original_position_evaluated",observation.positionEvaluated);
+                row.put("original_position_x",observation.positionEvaluated?Double.toString(observation.x):null);
+                row.put("original_position_y",observation.positionEvaluated?Double.toString(observation.y):null);
+                row.put("original_position_z",observation.positionEvaluated?Double.toString(observation.z):null);
+                row.put("displacement_evaluated",observation.displacementEvaluated);
+                row.put("displacement_squared",observation.displacementEvaluated?Double.toString(observation.displacement):null);
+                row.put("closest_evaluated",observation.closestEvaluated);
+                row.put("closest_squared",observation.closestEvaluated?Double.toString(observation.closest):null);
+                row.put("initial_evaluated",observation.initialEvaluated);
+                row.put("initial_squared",observation.initialEvaluated?Double.toString(observation.initial):null);
+                row.put("predicate_evaluated",observation.predicateEvaluated);
+                row.put("predicate_value",observation.predicateEvaluated?observation.predicate:null);
+                row.put("assertion_returned",returned);row.put("observer_error",observation.observerError);
+                publishObservation("movement_assertion",row);
+            }catch(Throwable ignored){observationFailure("movement_assertion");}
         }
         EliteObjectives.Plan plan(){return state.objectives().current(individual).orElseThrow();}
         String diagnostic(){

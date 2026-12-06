@@ -4,7 +4,9 @@ import com.huntersandgates.test.client.NativeFerryBoardingObservation;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.mtr.client.VehicleRidingMovement;
 import org.mtr.data.VehicleExtension;
 import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -23,11 +25,18 @@ public abstract class NativeFerryRenderObservationMixin {
     private static void hg$observeOriginalBoarding(ObjectArrayList<AABB> boxes,long depot,long siding,long vehicle,
             int car,double x,double y,double z,double yaw,Operation<Void> original,
             @Local(argsOnly=true) VehicleExtension body,
-            @Local(argsOnly=true,ordinal=1) PositionAndRotation actualCarPose) {
+            @Local(argsOnly=true,ordinal=1) PositionAndRotation actualCarPose,
+            @Local(argsOnly=true) LocalPlayer nativePlayer) {
         boolean observing=NativeFerryBoardingObservation.active();
         boolean before=observing&&VehicleRidingMovement.isRiding(vehicle);
+        // Pinned lambda reads this player's position for its local tuple and
+        // does not move an unmounted player before this call. Copy it before
+        // the original mount can change state; do not validate riding offsets.
+        Vec3 worldBefore=observing?nativePlayer.position():null;
+        boolean tupleApplicable=observing&&VehicleRidingMovement.isRiding(0)
+                &&!nativePlayer.isPassenger()&&!nativePlayer.isSpectator();
         original.call(boxes,depot,siding,vehicle,car,x,y,z,yaw);
         if(observing)NativeFerryBoardingObservation.rendered(body,actualCarPose,boxes,vehicle,car,x,y,z,
-                before,VehicleRidingMovement.isRiding(vehicle));
+                worldBefore,tupleApplicable,before,VehicleRidingMovement.isRiding(vehicle));
     }
 }

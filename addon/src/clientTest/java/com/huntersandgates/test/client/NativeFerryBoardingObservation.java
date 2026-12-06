@@ -22,7 +22,8 @@ public final class NativeFerryBoardingObservation {
     private static final AtomicReference<Session> ACTIVE=new AtomicReference<>();
     private NativeFerryBoardingObservation() {}
     public record Reading(long tick,long vehicle,int car,String model,boolean open,List<Box> doors,
-            Frame frame,Point localPlayer,Point rawHead,boolean before,boolean after,
+            Frame frame,Point localPlayer,Point worldPlayer,TupleCheck tupleCheck,boolean tupleChecked,
+            Point rawHead,boolean before,boolean after,
             boolean vanillaPassenger,boolean spectator,boolean mountBlocked) {
         public Reading { doors=List.copyOf(doors); }
     }
@@ -38,12 +39,15 @@ public final class NativeFerryBoardingObservation {
         synchronized void append(Map<String,Object> row) {
             if(history.size()==MAX_ROWS)history.removeFirst();history.addLast(Map.copyOf(row));rows++;
         }
-        synchronized void fail(RuntimeException error) {
+        void fail(RuntimeException error) { fail(error,Map.of()); }
+        synchronized void fail(RuntimeException error,Map<String,Object> numericContext) {
             if(fault!=null)return;
             String detail=error.getClass().getSimpleName();String message=error.getMessage();
             if(message!=null&&!message.isBlank())detail+=": "+message;
             detail=detail.replace('\r',' ').replace('\n',' ');
             fault=detail.substring(0,Math.min(detail.length(),256));
+            var row=new LinkedHashMap<>(numericContext);row.put("event","original_observer_fault");row.put("fault",fault);
+            append(row);
         }
     }
     public static void watch(Object level,Object server,UUID player,long origin,long destination,long route) {
@@ -58,8 +62,10 @@ public final class NativeFerryBoardingObservation {
     /** Called after exactly one original startRiding invocation. Its arguments
      * and original car pose are already selected by the native renderer. */
     public static void rendered(VehicleExtension vehicle,PositionAndRotation pose,ObjectArrayList<AABB> boxes,
-            long id,int car,double x,double y,double z,boolean before,boolean after) {
+            long id,int car,double x,double y,double z,Vec3 worldBefore,boolean tupleApplicable,
+            boolean before,boolean after) {
         Session session=ACTIVE.get();if(session==null)return;
+        var numericContext=new LinkedHashMap<String,Object>();
         try {
             var mc=Minecraft.getInstance();
             if(mc.level!=session.level||mc.player==null||!mc.player.getUUID().equals(session.player)
@@ -77,19 +83,34 @@ public final class NativeFerryBoardingObservation {
                 if(!session.cars.containsKey(key)&&session.cars.size()==MAX_CARS)
                     throw new IllegalStateException("Bounded rendered car inventory exceeded");
                 if(boxes.size()>MAX_DOORS)throw new IllegalStateException("Bounded original boat doors exceeded");
-                Point origin=transform(pose,Vec3.ZERO);
-                Frame frame=new Frame(origin,transform(pose,new Vec3(1,0,0)).subtract(origin),
-                        transform(pose,new Vec3(0,1,0)).subtract(origin),transform(pose,new Vec3(0,0,1)).subtract(origin));
+                numericContext.put("vehicle",Long.toString(id));numericContext.put("car",car);numericContext.put("client_tick",tick);
+                numericContext.put("native_pose_position",numbers(pose.position.x(),pose.position.y(),pose.position.z()));
+                numericContext.put("native_pose_yaw_pitch_roll",numbers(pose.yaw,pose.pitch,pose.roll));
+                numericContext.put("original_world_player",numbers(worldBefore.x,worldBefore.y,worldBefore.z));
+                numericContext.put("original_local_player",numbers(x,y,z));numericContext.put("tuple_check_applicable",tupleApplicable);
+                Point origin=new Point(pose.position.x(),pose.position.y(),pose.position.z());
+                Frame frame=Frame.capture(origin,p->transform(pose,p,false),p->transform(pose,p,true));
+                numericContext.put("forward_affine",affine(frame.forwards()));
+                numericContext.put("backward_affine",affine(frame.backwards()));
+                Point originalWorld=point(worldBefore),originalLocal=new Point(x,y,z);
+                TupleCheck tuple=null;
+                if(tupleApplicable) {
+                    tuple=frame.checkLocal(originalWorld,originalLocal);
+                    numericContext.put("affine_local_player",point(tuple.derived()));
+                    numericContext.put("tuple_max_error",tuple.maxError());numericContext.put("tuple_roundoff_allowance",tuple.allowance());
+                    if(!tuple.matches())throw new IllegalStateException(
+                            "Original unmounted local tuple differs: max_error="+tuple.maxError()+", roundoff_allowance="+tuple.allowance());
+                }
                 var head=vehicle.getHeadPositionAndTiltAngle().position();
                 Reading reading=new Reading(tick,id,car,extra.immutableVehicleCars.get(car).getVehicleId(),
                         matching&&!vehicle.isMoving()&&extra.getDoorMultiplier()>0&&!boxes.isEmpty(),
-                        boxes.stream().map(NativeFerryBoardingObservation::box).toList(),frame,new Point(x,y,z),
+                        boxes.stream().map(NativeFerryBoardingObservation::box).toList(),frame,originalLocal,originalWorld,tuple,tupleApplicable,
                         new Point(head.x(),head.y(),head.z()),before,after,mc.player.isPassenger(),mc.player.isSpectator(),
                         TransportPassengerClient.mountBlocked(id));
                 session.cars.put(key,reading);session.calls++;
                 if(!before&&after){session.mounts++;var row=new LinkedHashMap<>(facts(reading));row.put("event","original_native_mount");session.append(row);}
             }
-        } catch(RuntimeException error) { session.fail(error); }
+        } catch(RuntimeException error) { session.fail(error,numericContext); }
     }
     public static void rejected(ServerPlayer player,long vehicle,String reason) {
         Session session=ACTIVE.get();if(session==null||session.server!=player.server||!session.player.equals(player.getUUID()))return;
@@ -125,6 +146,13 @@ public final class NativeFerryBoardingObservation {
         result.put("original_allowed_door_boxes",reading.doors.stream().map(NativeFerryBoardingObservation::bounds).toList());
         result.put("derived_native_contains_passed_tuple",reading.doors.stream().map(box->box.containsNative(reading.localPlayer)).toList());
         result.put("rendered_frame",List.of(point(reading.frame.origin()),point(reading.frame.xAxis()),point(reading.frame.yAxis()),point(reading.frame.zAxis())));
+        result.put("rendered_backward_affine",affine(reading.frame.backwards()));
+        result.put("original_world_player",point(reading.worldPlayer));
+        result.put("original_tuple_checked",reading.tupleChecked);
+        if(reading.tupleChecked) {
+            result.put("affine_local_player",point(reading.tupleCheck.derived()));
+            result.put("tuple_max_error",reading.tupleCheck.maxError());result.put("tuple_roundoff_allowance",reading.tupleCheck.allowance());
+        }
         result.put("original_local_player",point(reading.localPlayer));result.put("raw_native_head",point(reading.rawHead));
         result.put("native_rider_before",reading.before);result.put("native_rider_after",reading.after);
         result.put("vanilla_passenger",reading.vanillaPassenger);result.put("spectator",reading.spectator);result.put("mount_blocked",reading.mountBlocked);
@@ -134,7 +162,17 @@ public final class NativeFerryBoardingObservation {
     public static Point point(Vec3 p) { return new Point(p.x,p.y,p.z); }
     public static List<Double> point(Point p) { return List.of(p.x(),p.y(),p.z()); }
     public static List<Double> bounds(Box b) { return List.of(b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()); }
-    private static Point transform(PositionAndRotation pose,Vec3 point) {
-        return point(pose.transformForwards(point,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add));
+    private static List<List<Double>> affine(Affine map) {
+        return List.of(point(map.inputOrigin()),point(map.outputOrigin()),point(map.xAxis()),point(map.yAxis()),point(map.zAxis()));
+    }
+    private static List<Object> numbers(double... values) {
+        List<Object> safe=new ArrayList<>();
+        for(double value:values)safe.add(Double.isFinite(value)?value:Double.toString(value));
+        return List.copyOf(safe);
+    }
+    private static Point transform(PositionAndRotation pose,Point value,boolean backwards) {
+        Vec3 vector=new Vec3(value.x(),value.y(),value.z());
+        return point(backwards?pose.transformBackwards(vector,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add)
+                :pose.transformForwards(vector,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add));
     }
 }

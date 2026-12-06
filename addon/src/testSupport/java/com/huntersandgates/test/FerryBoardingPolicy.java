@@ -1,6 +1,8 @@
 package com.huntersandgates.test;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.function.UnaryOperator;
 
 /** Fixture input policy only. Geometry comes from the original rendered MTR
  * boarding call and the actual loaded quay collision shapes. This class does
@@ -14,7 +16,7 @@ public final class FerryBoardingPolicy {
     public record Point(double x, double y, double z) {
         public Point {
             if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z))
-                throw new IllegalArgumentException("Non-finite boarding point");
+                throw new IllegalArgumentException("Non-finite boarding point: " + x + "," + y + "," + z);
         }
         public Point add(Point other) { return new Point(x + other.x, y + other.y, z + other.z); }
         public Point subtract(Point other) { return new Point(x - other.x, y - other.y, z - other.z); }
@@ -33,18 +35,68 @@ public final class FerryBoardingPolicy {
                     && local.y >= minY - .75 && local.y <= maxY + .75;
         }
     }
-    public record Frame(Point origin, Point xAxis, Point yAxis, Point zAxis) {
-        public Frame {
-            for (Point axis : List.of(xAxis, yAxis, zAxis))
-                if (Math.abs(axis.dot(axis) - 1) > 1e-5) throw new IllegalArgumentException("Non-unit rendered axis");
-            if (Math.abs(xAxis.dot(yAxis)) > 1e-5 || Math.abs(xAxis.dot(zAxis)) > 1e-5
-                    || Math.abs(yAxis.dot(zAxis)) > 1e-5) throw new IllegalArgumentException("Non-orthogonal rendered frame");
+    /** One independently sampled native direction. Native float-table rotations
+     * need not have unit axes, and the opposite direction need not be its inverse. */
+    public record Affine(Point inputOrigin, Point outputOrigin, Point xAxis, Point yAxis, Point zAxis) {
+        public Affine {
+            Objects.requireNonNull(inputOrigin); Objects.requireNonNull(outputOrigin);
+            double determinant = xAxis.x * (yAxis.y * zAxis.z - yAxis.z * zAxis.y)
+                    - yAxis.x * (xAxis.y * zAxis.z - xAxis.z * zAxis.y)
+                    + zAxis.x * (xAxis.y * yAxis.z - xAxis.z * yAxis.y);
+            if (!Double.isFinite(determinant) || determinant == 0)
+                throw new IllegalArgumentException("Degenerate rendered affine map: determinant=" + determinant);
         }
-        public Point world(Point local) { return origin.add(xAxis.scale(local.x)).add(yAxis.scale(local.y)).add(zAxis.scale(local.z)); }
-        public Point local(Point world) {
-            Point delta = world.subtract(origin);
-            return new Point(delta.dot(xAxis), delta.dot(yAxis), delta.dot(zAxis));
+        public static Affine sample(Point at, UnaryOperator<Point> nativeTransform) {
+            Point origin = nativeTransform.apply(at);
+            return new Affine(at, origin,
+                    nativeTransform.apply(at.add(new Point(1,0,0))).subtract(origin),
+                    nativeTransform.apply(at.add(new Point(0,1,0))).subtract(origin),
+                    nativeTransform.apply(at.add(new Point(0,0,1))).subtract(origin));
         }
+        public Point apply(Point input) {
+            Point delta = input.subtract(inputOrigin);
+            return outputOrigin.add(xAxis.scale(delta.x)).add(yAxis.scale(delta.y)).add(zAxis.scale(delta.z));
+        }
+        /** Sampling translated points and recombining their axes has double
+         * roundoff. This bound checks the observer only; it never pads a door,
+         * support shape or the native containment predicate. */
+        public double roundoffAllowance(Point input, Point expected) {
+            Point delta = input.subtract(inputOrigin);
+            double scale = Math.max(1, Math.max(maxAbs(input), Math.max(maxAbs(inputOrigin),
+                    Math.max(maxAbs(outputOrigin), maxAbs(expected)))));
+            double amplification = 1 + Math.abs(delta.x) * Math.max(1, maxAbs(xAxis))
+                    + Math.abs(delta.y) * Math.max(1, maxAbs(yAxis))
+                    + Math.abs(delta.z) * Math.max(1, maxAbs(zAxis));
+            double allowance = 64 * Math.ulp(scale) * amplification;
+            if (!Double.isFinite(allowance)) throw new IllegalArgumentException("Non-finite affine roundoff bound");
+            return allowance;
+        }
+    }
+    public record Frame(Affine forwards, Affine backwards) {
+        public Frame { Objects.requireNonNull(forwards); Objects.requireNonNull(backwards); }
+        public static Frame capture(Point nativeWorldOrigin, UnaryOperator<Point> forwards,
+                UnaryOperator<Point> backwards) {
+            return new Frame(Affine.sample(new Point(0,0,0), forwards),
+                    Affine.sample(nativeWorldOrigin, backwards));
+        }
+        public Point origin() { return forwards.outputOrigin; }
+        public Point xAxis() { return forwards.xAxis; }
+        public Point yAxis() { return forwards.yAxis; }
+        public Point zAxis() { return forwards.zAxis; }
+        public Point world(Point local) { return forwards.apply(local); }
+        public Point local(Point world) { return backwards.apply(world); }
+        public TupleCheck checkLocal(Point world, Point originalLocal) {
+            Point derived = local(world);
+            return new TupleCheck(derived, maxAbs(derived.subtract(originalLocal)),
+                    backwards.roundoffAllowance(world, originalLocal));
+        }
+    }
+    public record TupleCheck(Point derived, double maxError, double allowance) {
+        public boolean matches() { return Double.isFinite(maxError) && Double.isFinite(allowance)
+                && maxError >= 0 && allowance >= 0 && maxError <= allowance; }
+    }
+    private static double maxAbs(Point point) {
+        return Math.max(Math.abs(point.x), Math.max(Math.abs(point.y), Math.abs(point.z)));
     }
     public record Target(Point feet, double supportDepth, Box doorway, Frame frame) {}
     public enum Reason { ACTUAL_RIDER, WAIT_OPEN_DOOR, WAIT_CROUCH, WAIT_SUPPORTED_FOOTING, INSIDE_NATIVE_DOOR, APPROACH_NATIVE_DOOR }

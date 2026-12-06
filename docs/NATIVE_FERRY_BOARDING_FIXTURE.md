@@ -24,6 +24,41 @@ demonstrates an unsafe fixture approach. It does not establish why native
 boarding failed before the overshoot: the historical actual rendered pose and
 any transient admission rejection were not retained.
 
+## Original observer failure and native rotation math
+
+PR230 head `ac53819d28265d303dc62af092d1023e85f5c081` produced original
+artifact `15969468391`, executing merge
+`c58996da6ab6b4b83276bb659c2a872f014cbcaa` with the same tree. The ferry
+fixture failed during first boarding with `Non-unit rendered axis`. It had
+completed 47 checks and purchased the two-gold ticket, but no ferry journey or
+reload. This is a defect in the new observer. It does not establish that the
+earlier drowning problem was resolved.
+
+The first observer copied the forward transform's basis, required unit and
+orthogonal axes within `1e-5`, and used its transpose for the backward map.
+Pinned MTR narrows rotation angles to float and delegates to Minecraft's
+`Vec3` rotations. Those rotations use `Mth`'s 65,536-entry float sine table.
+The table indices do not guarantee either exact unit axes or exact symmetry
+between positive and negative angles. The native backward operation is its
+own sequence of rotations; it is not safely replaceable by the transpose or
+mathematical inverse of the copied forward basis.
+
+For example, a source-formula reconstruction at yaw `-0.7` yields a squared
+axis norm of approximately `0.9999055062`, outside the observer's threshold.
+That counterexample establishes the invalid assumption, not the exact pose
+that failed: the original offending frame was not retained. The earlier nine
+policy tests used ideal or cardinal frames and missed this native numerical
+behavior. Their passes and the earlier static review remain historical
+results, without qualifying the failed rendered execution.
+
+The corrected observer copies the native forward and backward affine maps
+separately from the already supplied pose. It samples the backward map around
+the original world origin to limit cancellation at large coordinates.
+Finite and nondegenerate checks remain required. No normalization, transpose,
+mathematical inversion or widened native doorway bounds substitute for the
+original operations. This correction remains confined to test observation
+and input guidance; original native boarding still determines acceptance.
+
 ## Original geometry and ordinary controls
 
 The pinned MTR renderer obtains smoothed car positions. Its smoothing getter
@@ -32,12 +67,23 @@ time. The fixture therefore observes the renderer's existing call instead of
 requesting a second smoothed pose.
 
 A required test-only wrapper observes the single `VehicleRidingMovement.startRiding`
-instruction in the pinned `RenderVehicles.lambda$render$11`. It calls the
-original operation exactly once, with unchanged arguments. It then copies the
-original local player tuple, allowed door boxes, actual car pose and native
-rider state. The second `PositionAndRotation` argument is the actual car pose;
+instruction in the pinned `RenderVehicles.lambda$render$11`. It captures the
+original player's world point before the call, then calls the original
+operation exactly once with unchanged arguments. It copies the original local
+player tuple, allowed door boxes, actual car pose and native rider state.
+The second `PositionAndRotation` argument is the actual car pose;
 the first is a different riding reference pose. A separate return observation
 copies original server rejection reasons without changing their result.
+
+For an originally unmounted, non-passenger, non-spectator call, the copied
+backward map must agree with the original local tuple. Review of the pinned
+caller and its intervening helpers establishes that they do not move that
+player between the original world-position read and the wrapped call.
+Already mounted calls use native riding offsets and are excluded from this
+comparison. A bounded double-roundoff allowance applies only to observer
+agreement; the original doorway containment and support checks are unchanged.
+Failures retain numeric pose, original coordinates and available affine-map
+coefficients and residuals for diagnosis.
 
 The observers are enabled only by the existing modern ferry fixture selector
 with its required providers present. They retain at most eight fresh car
@@ -74,14 +120,25 @@ The existing rail and air input paths retain their original behavior.
 
 ## Validation contract
 
-Nine CPU-only regression cases exercise the policy used by the controller:
+CPU regression cases exercise the policy used by the controller:
 the original doorway and unsupported overshoot; four quay orientations and
 both sides; missing or vertically unsuitable support; native boundary
 inclusivity; a shifted actual render frame; real crouch before forward and
 arrival stopping; stale, future, foreign or closed observations; immediate
 key release on a real rider signal; and unsupported or airborne footing.
+
+Native-math regressions use the actual mapped Minecraft `Vec3`/`Mth` operations
+with MTR's pinned order and float angle conversion: forward roll, pitch, yaw
+and translation; backward negative translation, yaw, pitch and roll. Signed
+noncardinal and mixed rotations are checked at translated origins and points
+other than the samples. They cover the rejected `-0.7` counterexample,
+independent backward results, support and exact native containment, rejection
+of the former transpose and inconsistent tuples, and nonfinite or degenerate
+samples. The original orientation cases also use this native numeric path.
+
 These cases exercise input and geometry decisions, not Minecraft movement or
-native boarding itself.
+native boarding itself. They do not instantiate MTR's client-lighting pose or
+replace the live original-tuple comparison and rendered acceptance gate.
 
 Each combined-source build must retain its exact frozen source, original unit
 XML, relevant compiled class families and processed test mixin registration.
@@ -93,5 +150,6 @@ alone cannot qualify those outcomes.
 Original source analysis, class hashes, callsite bytecode, failure evidence and
 execution records are retained under
 `native-weapon-contract-validation/signal-ferry-preparation/` and
-`native-weapon-contract-validation/hosted-pr229/`. Later results do not
-reclassify the original drowning failure.
+`native-weapon-contract-validation/ferry-transform-preparation/`, with original
+CI results under `hosted-pr229/` and `hosted-pr230/`. Later results do not
+reclassify the original drowning or observer failures.

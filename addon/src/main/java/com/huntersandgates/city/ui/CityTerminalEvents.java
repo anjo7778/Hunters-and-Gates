@@ -13,6 +13,15 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 public final class CityTerminalEvents {
     private CityTerminalEvents(){}
     @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void interactEmployee(PlayerInteractEvent.EntityInteract event){
+        if(!(event.getEntity() instanceof ServerPlayer player)||!ModernWorldServer.enabled(player.serverLevel())
+                ||!net.neoforged.fml.ModList.get().isLoaded("hunter_society"))return;
+        var facility=com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(player,event.getTarget()).orElse(null);
+        if(facility==null)return;
+        event.setCanceled(true);event.setCancellationResult(InteractionResult.SUCCESS);
+        CityTerminalNetwork.open(player,facility,CityTerminalNetwork.Section.SERVICES);
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void interact(PlayerInteractEvent.RightClickBlock event){
         if(!(event.getEntity() instanceof ServerPlayer player)||!ModernWorldServer.enabled(player.serverLevel())||!event.getLevel().getBlockState(event.getPos()).is(Blocks.LECTERN))return;
         var facility=InfrastructureServer.planFor(player.serverLevel()).flatMap(p->p.at(event.getPos().getX(),event.getPos().getY(),event.getPos().getZ())).orElse(null);

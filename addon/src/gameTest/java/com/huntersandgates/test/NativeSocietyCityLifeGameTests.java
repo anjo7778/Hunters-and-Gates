@@ -599,6 +599,67 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** Component fixture with genuine native entities and original counter geometry.
+     * Role assignment and explicit fixture positioning are not a walked-route receipt. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void originalCounterRolesAdmitOnlyPresentAssignedEmployees(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;
+            var flag=ModernWorldServer.class.getDeclaredField("ACTIVE");flag.setAccessible(true);
+            @SuppressWarnings("unchecked") var active=(Map<ServerLevel,Boolean>)flag.get(null);
+            var old=active.put(level,true);
+            try{
+                var shop=fixture.shop;
+                var counter=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(shop).orElseThrow();
+                // Use actual authored counter and native floor; no fictional inventory or business.
+                level.setBlock(counter.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                level.setBlock(counter,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(shop,counter.getX(),counter.getY(),counter.getZ()),3);
+                for(int dx=-2;dx<=2;dx++)for(int dz=-1;dz<=1;dz++){
+                    if(dx==0&&dz==0)continue;
+                    var pos=counter.offset(dx,0,dz);
+                    level.setBlock(pos.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                    level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+                    level.setBlock(pos.above(),Blocks.AIR.defaultBlockState(),3);
+                }
+                var staff=fixture.state.civilians().stream().filter(p->p.job()!=CityLifeState.Job.STUDENT&&p.job()!=CityLifeState.Job.RETIRED&&p.workplace().isEmpty()).findFirst().orElseThrow();
+                helper.assertTrue(fixture.state.employ(staff.id(),shop.id()),"The original business employs the existing civilian identity");
+                setCityField(staff,"location",shop.id());setCityField(staff,"routine",CityLifeState.Routine.WORKING);
+                var shopper=fixture.state.civilians().stream().filter(p->!p.id().equals(staff.id())).findFirst().orElseThrow();
+                setCityField(shopper,"location",shop.id());setCityField(shopper,"routine",CityLifeState.Routine.SHOPPING);
+                var destination=com.huntersandgates.citylife.CityCounterActivity.class.getDeclaredMethod("destination",ServerLevel.class,CityLifeState.class,InfrastructurePlan.Facility.class,CityLifeState.Civilian.class,net.minecraft.world.entity.Entity.class);
+                destination.setAccessible(true);
+                var staffPoint=(BlockPos)destination.invoke(null,level,fixture.state,shop,staff,null);
+                var customerPoint=(BlockPos)destination.invoke(null,level,fixture.state,shop,shopper,null);
+                helper.assertTrue(staffPoint!=null&&customerPoint!=null&&staffPoint.getX()<counter.getX()&&customerPoint.getX()>counter.getX(),
+                        "Existing employees and shoppers have separate loaded supported sides of the original counter");
+                var body=EntityType.VILLAGER.create(level);body.setUUID(staff.id());
+                body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+                body.setPos(Vec3.atBottomCenterOf(staffPoint));
+                helper.assertTrue(level.addFreshEntity(body),"Original employee has its actual native villager view");
+                customer.player.setPos(Vec3.atBottomCenterOf(customerPoint));
+                helper.assertTrue(com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).orElseThrow().equals(shop.id()),
+                        "A player beside the actual assigned employee can open the original facility service");
+                setCityField(staff,"routine",CityLifeState.Routine.HOME);
+                helper.assertTrue(com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).isEmpty(),
+                        "Off-duty identity cannot authorize an employee interaction");
+                setCityField(staff,"routine",CityLifeState.Routine.WORKING);
+                body.setPos(Vec3.atBottomCenterOf(customerPoint.offset(1,0,0)));
+                helper.assertTrue(com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).isEmpty(),
+                        "A worker away from its staff position cannot substitute for a counter");
+                body.setPos(Vec3.atBottomCenterOf(staffPoint));
+                level.setBlock(counter,Blocks.AIR.defaultBlockState(),3);
+                helper.assertTrue(destination.invoke(null,level,fixture.state,shop,staff,body)==null
+                        &&com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).isEmpty(),
+                        "No target or employee interaction is issued after the physical counter disappears");
+                level.setBlock(counter,Blocks.LECTERN.defaultBlockState(),3);
+                InfrastructureServer.clear(level);
+                helper.assertTrue(destination.invoke(null,level,fixture.state,shop,staff,body)==null
+                        &&com.huntersandgates.citylife.CityCounterActivity.staffAtCounter(customer.player,body).isEmpty(),
+                        "An assigned body and intact lectern do not replace the original construction owner");
+            }finally{if(old==null)active.remove(level);else active.put(level,old);}
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void physicalPressCounterSellsExactExistingConsignmentOnce(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

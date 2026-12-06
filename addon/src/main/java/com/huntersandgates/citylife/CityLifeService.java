@@ -371,9 +371,11 @@ public final class CityLifeService {
             active.add(person.id);
             person.position = new Position(villager.getBlockX(), villager.getBlockY(), villager.getBlockZ());
             person.health = Math.clamp((int)Math.ceil(villager.getHealth()), 1, 20);
-            BlockPos workplacePoint=activityPoint(level,location,person.id,villager);
+            BlockPos counterPoint=CityCounterActivity.destination(level,state,location,person,villager);
+            BlockPos workplacePoint=counterPoint==null?activityPoint(level,location,person.id,villager):counterPoint;
+            double arrivalDistance=counterPoint==null?4:1;
             if(workplacePoint!=null&&!com.huntersandgates.transport.roads.RoadFurnitureServer.mayCross(level,villager.position(),Vec3.atBottomCenterOf(workplacePoint)))villager.getNavigation().stop();
-            else if(workplacePoint!=null&&villager.getNavigation().isDone()&&villager.distanceToSqr(Vec3.atBottomCenterOf(workplacePoint))>2*2)
+            else if(workplacePoint!=null&&villager.getNavigation().isDone()&&villager.distanceToSqr(Vec3.atBottomCenterOf(workplacePoint))>arrivalDistance)
                 villager.getNavigation().moveTo(workplacePoint.getX()+.5,workplacePoint.getY(),workplacePoint.getZ()+.5,.65);
             return;
         }
@@ -440,7 +442,7 @@ public final class CityLifeService {
         }
         return safeSpawn(level,facility.entrance(),ignored)?facility.entrance():null;
     }
-    private static boolean safeSpawn(ServerLevel level, BlockPos pos,Entity ignored) {
+    static boolean safeSpawn(ServerLevel level, BlockPos pos,Entity ignored) {
         AABB body=new AABB(pos.getX()+.2,pos.getY(),pos.getZ()+.2,pos.getX()+.8,pos.getY()+1.95,pos.getZ()+.8);
         return level.hasChunkAt(pos) && level.hasChunkAt(pos.above()) && level.hasChunkAt(pos.below())
                 && level.getBlockState(pos.below()).isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)

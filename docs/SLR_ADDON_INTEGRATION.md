@@ -224,3 +224,23 @@ that every aura mesh/particle draws or that custom Monarch palettes are
 implemented. Upstream documents a vessel-based palette and warns of current
 multiplayer limitations; keep all production hooks and deployment off until
 the relevant evidence passes. The sibling HunterLife checkpoint remains intact.
+
+
+## Native result and verifier correction
+
+Run [47693488849](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47693488849)
+on d7312fd4c30944d36a7da25c44bb05642a39a67d completed 1016/1016 required
+GameTests both without and with Auras. The log confirms `slr_aura 1.2.3` loaded
+with the exact reviewed SHA-256. Both family evidence checks ran before the
+strict XML comparison failed with "Duplicate or unidentified native case".
+This is a failed acceptance workflow, not a failed Minecraft GameTest.
+An independently retained baseline XML (artifact 16006152128 on source
+353a2a4ef477e479736c21aec60edad01625fd8e) contains 1007 distinct reported
+identities and 1016 case occurrences: the native reporter omits holder class
+names, and two family test names repeat exactly 8 and 3 times. The correction
+permits only those known multiplicities, compares all passing/skipped counts,
+rejects new duplicate names or changed counts and retains the original family
+coverage and exact runtime proof. The 1016/1016 logs are historical component
+evidence; the corrected workflow must run again on its exact source.
+The workflow now retains both original native XML/family reports even on
+failure. No test is removed or counted once when it runs multiple times.

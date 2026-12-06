@@ -1,0 +1,141 @@
+# SLR addon integration — isolated qualification lane
+
+Status: initial source implementation, **not native-tested, not approved for release or pack activation**.
+
+## Baseline and dependency decisions
+
+The managed 0.6.0-alpha.1 lock already selects Minecraft 1.21.1, NeoForge 21.1.259,
+SLR 1.3.3, Hunter Society 1.0.11, GeckoLib 4.9.5, SLS 1.2.2 (CF file 9085669),
+Dungeon Expansion 3.1 (CF file 9144852, archive slrdungeons-0.34.1-beta.jar),
+and Forgeworks 1.0.0 (CF file 9222309). Retain the reviewed exact bytes, all other
+dependency pins and existing override hashes. No duplicate installation or automatic
+upstream upgrades. The current managed pack pin does not prove the user's local instance.
+
+New official candidates (all rights reserved; download from the author distribution,
+do not bundle or republish their binaries or extract assets without permission):
+
+| Role | Project ID | File ID | Exact filename | Official file |
+|---|---:|---:|---|---|
+| Auras | 1679372 | 8794713 | SLR Aura - 1.0.0.jar | https://www.curseforge.com/minecraft/mc-mods/slr-auras/files/8794713 |
+| HunterLife | 1755377 | 10027175 | SLR-HunterLife-1.3.0.jar | https://www.curseforge.com/minecraft/mc-mods/hunter-life-slr/files/10027175 |
+
+These are published 1.21.1 NeoForge releases, not verified against the pinned SLR
+or Hunter Society ABIs. No SHA-256 or exact JAR sizes have yet been measured here;
+the archive bytes and dependency metadata could not be accessed in this session.
+
+## Implemented runtime qualification profile
+
+In addon/build.gradle, `-PslrAddonTrial=auras|hunterlife|both` is explicit and off by
+default. Each selected file requires its exact filename, local path, independently
+reviewed lower-case SHA-256, a valid bounded JAR with NeoForge metadata, and no
+duplicate project/filename in the existing locks. Candidates are added only to the
+GameTest and rendered-test runtime configurations. No compile-time or packaged
+dependency, main lock change or automatic Studio activation. Trial worlds use a
+separate directory keyed by profile and content hashes, and unrelated launchers and
+other experimental runtime combinations are refused. This first step intentionally
+tests the existing full pack without combining optional city, transport or economy
+experiments. Combined acceptance remains mandatory later.
+
+## First execution
+
+On a disposable developer checkout of this branch, obtain the two official JARs
+from the file pages above outside any actual Minecraft instance. Inspect their
+META-INF/neoforge.mods.toml (IDs, version ranges, required dependencies and mixins),
+verify source/file identity, hash the downloaded bytes independently and record sizes
+and SHA-256. A hash computed from an untrusted local file is not source authentication.
+Do not invent missing pins or modify the JARs.
+
+From repository root run the existing dependency fetch:
+```sh
+python tools/fetch_addon_dependencies.py --full-pack
+```
+From addon/ (POSIX example; on Windows use gradlew.bat and quote paths with spaces),
+set AURAS_JAR, AURAS_SHA256, HUNTERLIFE_JAR, HUNTERLIFE_SHA256 to the independently
+reviewed values. Run baseline first:
+```sh
+./gradlew --no-daemon -PfullPackRuntime=true runGameTestServer
+./gradlew --no-daemon -PfullPackRuntime=true runClientSmoke
+```
+Then test single-addon and combined configurations, both server and rendered:
+```sh
+./gradlew --no-daemon -PfullPackRuntime=true -PslrAddonTrial=auras \
+  "-PslrAurasTrialJar=$AURAS_JAR" "-PslrAurasTrialSha256=$AURAS_SHA256" \
+  runGameTestServer runClientSmoke
+./gradlew --no-daemon -PfullPackRuntime=true -PslrAddonTrial=hunterlife \
+  "-PslrHunterLifeTrialJar=$HUNTERLIFE_JAR" "-PslrHunterLifeTrialSha256=$HUNTERLIFE_SHA256" \
+  runGameTestServer runClientSmoke
+./gradlew --no-daemon -PfullPackRuntime=true -PslrAddonTrial=both \
+  "-PslrAurasTrialJar=$AURAS_JAR" "-PslrAurasTrialSha256=$AURAS_SHA256" \
+  "-PslrHunterLifeTrialJar=$HUNTERLIFE_JAR" "-PslrHunterLifeTrialSha256=$HUNTERLIFE_SHA256" \
+  runGameTestServer runClientSmoke
+```
+Use a supported rendered-client host. Keep each run's logs, exact commit/tree,
+runtime artifact hashes and native/rendered receipts. Check the resolved mod list
+for the actual candidate IDs; a pass without the candidate loaded is not a pass.
+Exercise missing path, wrong digest, wrong filename, duplicate dependency, off
+profile with unexpected candidate argument, and incompatible profile combinations.
+A green baseline, boot, or existing gallery alone is not proof of addon gameplay.
+
+## Integration ownership and required gameplay acceptance
+
+### Auras
+Aura display is presentation, not a vessel grant. Upstream advertises vessel-based
+selection. Do not issue vessel-select/reset to set an aura for a custom Monarch.
+Inspect its supported hooks and only map the authoritative saved Monarch/family
+identity to a visual style. If no safe public API exists, keep the native vessel
+aura behavior separate and implement original licensed presentation later.
+Test activation/deactivation, switching powers without vessel changes, mana/level
+and System-access invariants, third-person rendering, Epic Fight, death/rejoin,
+and missing-addon fallback. No new skill or resource owner.
+
+### SLS
+Already included. Keep its native System eligibility (see SLR_INTEGRATION.md).
+Use the existing Hunter tablet/phone/society interface for civil services.
+The currently pinned overrides/config/slrdungeons-common.toml has
+`replaceTheirSystem = true`: Dungeon Expansion can replace the native panel after
+the Architect is defeated. This is a real potential UI conflict; compare
+post-Architect SLS and Dungeon Expansion presentation with the existing setting
+and an isolated false-setting scenario. Preserve native progression and the
+existing quest gates; do not change the managed override until verified and
+approved by the owning integration lane. Test ordinary Hunter and eligible System
+user, key conflicts, overlay dismissal, input focus and reopen/save.
+
+### Dungeon Expansion
+Already included. Existing config enables custom dungeons, dungeon breaks, Jeju,
+shadow extraction, crystal/material drops and native scaling. Keep these content
+features but route any overlapping future scheduling/claims/payments through the
+existing world and Hunter Society owners. Inspect actual API/registry and use
+real gate IDs, not a second gate population. Test normal and red-gate entry,
+party and guild raids, encounter completion, reward exactly-once, finite crystals,
+Shadow Monarch extraction, gate breaks and cleanup/save/rejoin. Compare existing
+and city/advanced-raid integration branches before changing defaults.
+
+### HunterLife
+Inspect stable NPC identities, relationship persistence, gift/item transaction
+paths, companion control, NPC targeting and phone interactions. Native Hunter
+Society must remain the NPC identity, profession, rank and combat owner. Existing
+Hunters & Gates relationship/family and phone state cannot silently diverge or be
+overwritten. Prefer an adapter using supported interfaces; if upstream cannot
+read/write the same relationship safely, keep one owner for overlapping gameplay
+and leave the conflicting feature disabled/unaccepted. Never create substitute
+NPCs, mutate rank/XP, duplicate gifts or force companions to abandon paid raids.
+Test same UUID across unload/rejoin, existing relationships and gifts, rejection,
+companion join/dismiss, guild/job continuity, NPC death, phone routing, and no
+second ownership or payout. Test absence of the optional addon with existing
+worlds still playable.
+
+### Forgeworks
+Already included. No change to Phase 7 recipes, material provenance or workshop
+owners in this lane. Coordinate subsequent combined qualification with the
+equipment owner; avoid duplicate rewards, processing or payments.
+
+## Promotion boundary
+
+After independent trials, inspect the latest integration branches and coordinate
+with active city, story, power, equipment and economy owners. Add only demonstrated
+compatibility fixes and explicit native/rendered tests; repeat against the final
+combined source. Keep original worlds, Dev006 and existing controls safe.
+Only promote confirmed file pins with independently verified download hashes,
+source provenance and exact archive sizes after all required acceptance. Preserve
+existing publication and separate pack-activation process. No main merge, release,
+Studio synchronization or save migration is authorized by this trial.

@@ -327,6 +327,7 @@ neoForge {
             systemProperty 'huntersgates.railAdmissionBoundaryObservation', providers.gradleProperty('railAdmissionBoundaryObservation').getOrElse('false')
             systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')
             systemProperty 'huntersgates.modernSlowTickObservation', providers.gradleProperty('modernSlowTickObservation').getOrElse('false')
+            systemProperty 'huntersgates.journeyMovementChunkObservation', providers.gradleProperty('journeyMovementChunkObservation').getOrElse('false')
             programArguments.addAll('--username', 'HG_Modern_Test', '--width', '1280', '--height', '720')
         }
         modernTerrainCalibration {

@@ -11,7 +11,8 @@
     "JourneyMovementChunkCacheMixin",
     "JourneyVehicleTickMixin",
     "JourneyVehicleLifecycleMixin",
-    "JourneyVehicleRoadLookupMixin"
+    "JourneyVehicleRoadLookupMixin",
+    "RoadDriverDecisionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

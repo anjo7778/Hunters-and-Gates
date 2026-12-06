@@ -603,6 +603,8 @@ public final class RenderedModernWorldSmoke {
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
         Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?"startup":step.name,"passed".equals(status)||"failed".equals(status));
         if(!movementChunks.isEmpty())evidence.put("journey_movement_chunk_observation",movementChunks);
+        Map<String,Object> roadDriver=RoadDriverDecisionObservation.snapshot("passed".equals(status)||"failed".equals(status));
+        if(!roadDriver.isEmpty())evidence.put("road_driver_decision_observation",roadDriver);
         JourneyCharterAvailabilityObservation.appendFrozen(evidence,watchdog);
         RailBoardingControllerObservation.appendFrozen(evidence,watchdog);
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));

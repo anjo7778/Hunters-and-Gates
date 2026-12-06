@@ -302,6 +302,13 @@ final class CityFixtureWatchdog implements AutoCloseable {
                 }catch(Throwable error){details.addProperty("rail_controller_observation_error",symbol(error.getClass().getName()));}
                 if (fixture == Fixture.MODERN) {
                     try {
+                        java.util.Map<String,Object> roadDriver=RoadDriverDecisionObservation.snapshot(true);
+                        if(!roadDriver.isEmpty()){
+                            failed.add("road_driver_decision_observation",new GsonBuilder().serializeNulls().create().toJsonTree(roadDriver));
+                            details.addProperty("road_driver_observation_scope","Closed references and copied retained scalar rows; no world, native, future or stack query.");
+                        }
+                    }catch(Throwable error){details.addProperty("road_driver_observation_error",symbol(error.getClass().getName()));}
+                    try {
                         if (Boolean.getBoolean("huntersgates.modernSlowTickObservation")) {
                             ModernSlowTickObservation.finish(); // Stop only our daemon; no join or fresh stack request.
                             java.util.Map<String,Object> slowTicks = ModernSlowTickObservation.snapshot();

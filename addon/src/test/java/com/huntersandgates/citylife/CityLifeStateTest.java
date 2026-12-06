@@ -122,6 +122,25 @@ final class CityLifeStateTest {
         invalid.getAsJsonArray("powerObservations").get(1).getAsJsonObject().addProperty("mask",2);
         assertThrows(RuntimeException.class,()->CityLifeCodec.decode(invalid.toString()));
     }
+    @Test void municipalWaterObservationRoundTripAndStrictBounds(){
+        var state=populated();String shop="f/0/0/shop/0",source="f/0/0/government/0";
+        state.registerFacility(source,"GOVERNMENT",0,0,"Civic service");
+        assertEquals(-1,state.municipalWaterObservation(source));
+        state.recordPowerObservation(source,7);state.recordPowerObservation(shop,1);
+        assertTrue(state.recordWaterObservation(source,6));assertFalse(state.recordWaterObservation(source,6));
+        assertTrue(state.recordWaterObservation(shop,1));
+        assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(source,7));
+        assertThrows(IllegalArgumentException.class,()->state.recordWaterObservation(shop,2));
+        String saved=CityLifeCodec.encode(state);var restored=CityLifeCodec.decode(saved);
+        assertEquals(6,restored.municipalWaterObservation(source));assertEquals(1,restored.municipalWaterObservation(shop));
+        assertEquals(saved,CityLifeCodec.encode(restored));
+        var invalid=JsonParser.parseString(saved).getAsJsonObject();
+        invalid.getAsJsonArray("waterObservations").get(1).getAsJsonObject().addProperty("value",2);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(invalid.toString()));
+        assertTrue(restored.forgetWaterObservation(source));
+        assertEquals(-1,CityLifeCodec.decode(CityLifeCodec.encode(restored)).municipalWaterObservation(source));
+        assertEquals(7,restored.municipalPowerObservation(source),"Water loss cannot create electrical failure data");
+    }
     @Test void workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock(){
         var state=populated();String workshop="f/0/0/workshop/0",shop="f/0/0/shop/0";
         assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));

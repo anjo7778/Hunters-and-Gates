@@ -41,6 +41,11 @@ public final class CityLifeCodec {
                 JsonObject row=new JsonObject();row.addProperty("facility",facility);row.addProperty("mask",mask);observations.add(row);
             });root.add("powerObservations",observations);
         }
+        if(!s.waterObservations.isEmpty()){
+            JsonArray observations=new JsonArray();s.waterObservations.forEach((facility,value)->{
+                JsonObject row=new JsonObject();row.addProperty("facility",facility);row.addProperty("value",value);observations.add(row);
+            });root.add("waterObservations",observations);
+        }
         root.add("parcels",JSON.toJsonTree(s.parcels.values()));
         root.add("hunterJourneys",JSON.toJsonTree(s.hunterJourneys.values()));
         JsonArray funds = new JsonArray(); s.publicFunds.forEach((country, amount) -> {
@@ -58,7 +63,7 @@ public final class CityLifeCodec {
         if (json == null || json.isBlank() || json.getBytes(StandardCharsets.UTF_8).length > MAX_BYTES)
             throw new IllegalArgumentException("Invalid civilian save size");
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
-        optionalFields(root,Set.of("powerObservations"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
+        optionalFields(root,Set.of("powerObservations","waterObservations"), "schema", "infrastructure", "initialCapital", "externalInflow", "externalOutflow", "facilityCursor", "personCursor", "incidentCursor", "businessCursor", "parcelCursor", "hunterCursor", "density", "properties", "civilians", "households", "businesses", "publicFunds", "incidents", "reports", "trainingSessions", "recovery", "repairs", "parcels", "hunterJourneys");
         if (number(root, "schema", 1, 1) != 1) throw new IllegalArgumentException("Unsupported civilian schema");
         CityLifeState s = new CityLifeState();
         s.infrastructureFingerprint = text(root, "infrastructure", 64, true);
@@ -197,6 +202,12 @@ public final class CityLifeCodec {
             if(!CityLifeState.validPowerObservation(s.property(id),mask))throw invalid();
             put(s.powerObservations,id,mask);
         }
+        if(root.has("waterObservations"))for(JsonElement raw:array(root,"waterObservations",4)){
+            JsonObject row=object(raw);fields(row,"facility","value");
+            String id=text(row,"facility",128,false);int value=integer(row,"value",0,6);
+            if(!CityLifeState.validWaterObservation(s.property(id),value))throw invalid();
+            put(s.waterObservations,id,value);
+        }
         validate(s); return s;
     }
     static void validate(CityLifeState s) {
@@ -236,6 +247,10 @@ public final class CityLifeCodec {
         if(s.powerObservations.size()>4||s.powerObservations.entrySet().stream().anyMatch(e->!CityLifeState.validPowerObservation(s.property(e.getKey()),e.getValue()))
                 ||s.powerObservations.keySet().stream().map(s::property).map(p->p.country+":"+p.city).distinct().count()>1
                 ||s.powerObservations.keySet().stream().map(s::property).map(p->p.kind).distinct().count()!=s.powerObservations.size())throw invalid();
+        if(s.waterObservations.size()>4||s.waterObservations.entrySet().stream().anyMatch(e->!CityLifeState.validWaterObservation(s.property(e.getKey()),e.getValue())))throw invalid();
+        var utilityIds=new HashSet<>(s.powerObservations.keySet());utilityIds.addAll(s.waterObservations.keySet());
+        if(utilityIds.size()>4||utilityIds.stream().map(s::property).map(p->p.country+":"+p.city).distinct().count()>1
+                ||utilityIds.stream().map(s::property).map(p->p.kind).distinct().count()!=utilityIds.size())throw invalid();
         for(Parcel parcel:s.parcels.values())if(!s.properties.containsKey(parcel.origin)||!s.properties.containsKey(parcel.destination)
                 ||parcel.returnFacility!=null&&!s.properties.containsKey(parcel.returnFacility)
                 ||parcel.guildOwned()&&(!s.properties.get(parcel.destination).kind.equals("RESOURCE_DEPOT")

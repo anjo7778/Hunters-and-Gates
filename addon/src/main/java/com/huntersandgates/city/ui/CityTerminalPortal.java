@@ -312,6 +312,12 @@ public final class CityTerminalPortal {
                     power.capacity()<0?"Capacity not yet observed":power.allocated()+" / "+power.capacity()+" observed grid units allocated",
                     power.demand()>0?"Ordinary retail connection demand: "+power.demand()+" units":"Civic feed; physical cells and logical local connections")));
         }
+        if(f.municipalWaterPilot()){
+            var water=com.huntersandgates.citylife.MunicipalWaterService.reading(player.server,f.id());
+            rows.add(row("Municipal water · cistern pilot",List.of(water.status().message(),
+                    water.capacity()<0?"Capacity not yet observed":water.allocated()+" / "+water.capacity()+" observed water units allocated",
+                    water.demand()>0?"Ordinary retail connection demand: "+water.demand()+" units":"Civic cistern source; physical cells and logical connections")));
+        }
         if(state.ordinaryRetailRepairPending(f.id()))rows.add(row("Ordinary retail temporarily paused",List.of("Public repair records await inspection or restoration.","Ordinary purchases resume when the existing reconstruction queue clears this facility.")));
         for(var offer:CityLifeService.shopOffers(player.server,f.id())){
             boolean retail=Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT).contains(f.kind())

@@ -25,6 +25,7 @@ public final class CityReconstruction {
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
         if(state==null||plan==null)return;
         MunicipalPowerService.invalidateThreatened(level,state,plan,threatened);
+        MunicipalWaterService.invalidateThreatened(level,state,plan,threatened);
         if(state.repairs.size()>=256)return;
         Map<String,List<RepairBlock>> groups=new LinkedHashMap<>();int inspected=0;
         for(BlockPos pos:threatened){

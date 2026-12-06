@@ -105,6 +105,12 @@ public final class CityLifeEvents {
     public static void interact(PlayerInteractEvent.RightClickBlock event){
         if(!available()||!(event.getEntity() instanceof ServerPlayer player))return;
         if(!CityLifeService.mayUse(player,event.getPos(),false)){event.setCanceled(true);player.displayClientMessage(Component.literal("This property requires its owner's keycard or permission."),true);return;}
+        var level=player.serverLevel();var pos=event.getPos();
+        if(level.hasChunkAt(pos)){
+            var block=level.getBlockState(pos);
+            if(block.is(net.minecraft.world.level.block.Blocks.CAULDRON)||block.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON))
+                MunicipalWaterService.invalidateThreatened(level,CityLifeService.state(level.getServer()),InfrastructureServer.planFor(level).orElse(null),java.util.List.of(pos));
+        }
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void joined(EntityJoinLevelEvent event){

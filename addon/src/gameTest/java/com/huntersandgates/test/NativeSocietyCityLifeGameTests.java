@@ -543,6 +543,56 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    public static void municipalWaterCisternContentsAndValveRepairControlRealRetail(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,InfrastructurePlan.UTILITY_TEMPLATE_POLICY,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
+                var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;var server=level.getServer();var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var source=plan.waterFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            String shop=fixture.shop.id();
+            for(var f:plan.powerFacilities())for(var cell:com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(f)){
+                var p=cell.position();level.setBlock(p,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,p.getX(),p.getY(),p.getZ()),3);
+            }
+            for(var f:plan.waterFacilities())for(var cell:com.huntersandgates.city.infrastructure.MunicipalWaterFixtures.cells(f)){
+                var p=cell.position();var expected=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,p.getX(),p.getY(),p.getZ());
+                helper.assertTrue(expected!=null&&expected.is(cell.block()),"The exact utility template authors the physical cistern or valve cell");
+                level.setBlock(p,expected,3);
+            }
+            customer.state().golds=1_000;customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));
+            long wallet=PlayerGuildFunds.balance(customer.player);
+            int bread=fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD);
+            var full=com.huntersandgates.citylife.MunicipalWaterService.reading(server,shop);
+            helper.assertTrue(full.available()&&full.capacity()==6&&full.allocated()==4,"Two full intact cisterns supply all four demand units");
+            var cells=com.huntersandgates.city.infrastructure.MunicipalWaterFixtures.cells(source);
+            var tank=cells.stream().filter(c->c.module()==0&&c.block()==Blocks.WATER_CAULDRON).findFirst().orElseThrow().position();
+            var fullTank=level.getBlockState(tank);
+            level.setBlock(tank,Blocks.CAULDRON.defaultBlockState(),3);
+            var dry=com.huntersandgates.citylife.MunicipalWaterService.reading(server,shop);
+            helper.assertTrue(!dry.available()&&dry.capacity()==3&&dry.allocated()==3
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop).available(),
+                    "An actual dry cistern reduces water capacity without fabricating a power failure");
+            helper.assertTrue(CityLifeService.shopOffers(server,shop).isEmpty()&&!CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet&&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==bread,
+                    "Water scarcity prevents ordinary retail settlement");
+            var saved=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            helper.assertTrue(saved.hg$getServices().cityLife().municipalWaterObservation(source.id())==3,"Native Society save retains observed reduced water capacity");
+            level.setBlock(tank,fullTank,3);
+            helper.assertTrue(com.huntersandgates.citylife.MunicipalWaterService.reading(server,shop).available(),"An actual full cistern state restores allocation");
+            var valve=cells.stream().filter(c->c.module()==0&&c.block()==Blocks.IRON_BLOCK).findFirst().orElseThrow().position();
+            CityReconstruction.observe(level,List.of(valve));level.setBlock(valve,Blocks.AIR.defaultBlockState(),3);
+            helper.assertTrue(!com.huntersandgates.citylife.MunicipalWaterService.reading(server,shop).available(),"Recorded physical valve damage removes the first cistern's contribution");
+            long cycle=CityLifeService.cycle(server),treasury=fixture.state.publicBalance(0),total=fixture.state.totalGold();
+            CityReconstruction.advance(level,fixture.state,cycle+1,8);
+            helper.assertTrue(level.getBlockState(valve).is(Blocks.IRON_BLOCK)
+                    &&com.huntersandgates.citylife.MunicipalWaterService.reading(server,shop).available()
+                    &&fixture.state.publicBalance(0)==treasury-1&&fixture.state.totalGold()==total,
+                    "Existing funded repair restores the exact valve and permits service again");
+            helper.assertTrue(CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-4
+                    &&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==bread-1,"Native wallet and stock settle the reopened purchase exactly once");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
@@ -1478,12 +1528,15 @@ public final class NativeSocietyCityLifeGameTests {
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();
-        final boolean municipalPowerPilot;
+        final String municipalUtilityTemplate;
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
         Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
         Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{this(helper,facilities,false,additional);}
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,boolean municipalPowerPilot,FacilityKind...additional)throws Exception{
-            this.municipalPowerPilot=municipalPowerPilot;
+        Fixture(GameTestHelper helper,boolean facilities,boolean municipalPowerPilot,FacilityKind...additional)throws Exception{
+            this(helper,facilities,municipalPowerPilot?InfrastructurePlan.POWER_TEMPLATE_POLICY:InfrastructurePlan.TEMPLATE_POLICY,additional);
+        }
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,String municipalUtilityTemplate,FacilityKind...additional)throws Exception{
+            this.municipalUtilityTemplate=municipalUtilityTemplate;
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
             previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             state=SocietyServices.state(level.getServer()).cityLife();
@@ -1511,7 +1564,7 @@ public final class NativeSocietyCityLifeGameTests {
             active.put(level,checkpoint);
         }
         private InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
-            return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,municipalPowerPilot&&com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.supported(kind)?InfrastructurePlan.POWER_TEMPLATE_POLICY:InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
+            return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.supported(kind)?municipalUtilityTemplate:InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
         void buildArena(){var arena=training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             for(int x=arena.minX();x<=arena.maxX();x++)for(int z=arena.minZ();z<=arena.maxZ();z++){
                 level.setBlock(new BlockPos(x,arena.minY()-1,z),Blocks.SMOOTH_STONE.defaultBlockState(),3);

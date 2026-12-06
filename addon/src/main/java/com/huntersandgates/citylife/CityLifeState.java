@@ -323,6 +323,7 @@ public final class CityLifeState {
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
     // Physical observations only; immutable source/consumer links come from the saved plan.
     final Map<String,Integer> powerObservations=new LinkedHashMap<>();
+    final Map<String,Integer> waterObservations=new LinkedHashMap<>();
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
     final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();
@@ -362,6 +363,23 @@ public final class CityLifeState {
     }
     boolean forgetPowerObservation(String facility){
         if(powerObservations.remove(facility)==null)return false;
+        changed();return true;
+    }
+    /** -1 is unknown; a source retains observed cistern capacity, a consumer its valve integrity. */
+    public int municipalWaterObservation(String facility){return waterObservations.getOrDefault(facility,-1);}
+    static boolean validWaterObservation(Property p,int value){
+        return p!=null&&value>=0&&(p.kind.equals("GOVERNMENT")?value<=6:
+                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&value<=1);
+    }
+    boolean recordWaterObservation(String facility,int value){
+        if(!validWaterObservation(properties.get(facility),value))throw new IllegalArgumentException("Invalid municipal water observation");
+        if(!waterObservations.containsKey(facility)&&waterObservations.size()>=4)throw new IllegalStateException("Municipal water observation bound exceeded");
+        Integer old=waterObservations.put(facility,value);
+        if(old!=null&&old==value)return false;
+        changed();return true;
+    }
+    boolean forgetWaterObservation(String facility){
+        if(waterObservations.remove(facility)==null)return false;
         changed();return true;
     }
     /** Ordinary public retail is held while its existing original-block repair

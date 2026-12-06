@@ -58,6 +58,7 @@ public final class NativeSocietyMunicipalJourneyGameTests {
         final Set<Long> chunks = new TreeSet<>(), forced = new TreeSet<>();
         final List<TestHunters> viewers = new ArrayList<>();
         final List<Map<String, Object>> trace = new ArrayList<>();
+        final Map<UUID, Long> observedHunterWallets = new HashMap<>();
         final long preparationStarted = System.nanoTime();
         InfrastructurePlan plan;
         RoadConstructionPlan road;
@@ -391,7 +392,73 @@ public final class NativeSocietyMunicipalJourneyGameTests {
             row.put("treasury", state.publicBalance(0)); row.put("company_cash", company == null ? 0 : company.cash());
             row.put("company_sales", company == null ? 0 : company.totalSales()); row.put("company_wages", company == null ? 0 : company.totalWages());
             row.put("total_city_gold", state.totalGold()); row.put("walked", walked); row.put("largest_tick_step", largestStep);
+            row.put("city_initial_capital", state.initialCapital()); row.put("city_external_inflow", state.externalInflow());
+            row.put("city_external_outflow", state.externalOutflow());
+            var publicBalances = new LinkedHashMap<Integer, Long>();
+            for (int country = 0; country < 32; country++) publicBalances.put(country, state.publicBalance(country));
+            row.put("public_balance_by_country", publicBalances);
+            row.put("civilian_accounts", state.civilians().stream().map(c -> Map.of("id", c.id(), "gold", c.gold())).toList());
+            row.put("business_accounts", state.businesses().stream().map(b -> Map.of("facility", b.facility(), "cash", b.cash(),
+                    "sales", b.totalSales(), "wages", b.totalWages(), "stock", b.stock())).toList());
+            row.put("native_viewer_accounts", viewers.stream().map(v -> Map.of("id", v.player.getUUID(),
+                    "gold", PlayerGuildFunds.balance(v.player))).toList());
+            row.put("transport_accounts", transportAccounts());
+            row.put("native_hunter_wallet_observations", hunterWalletObservations());
             trace.add(row);
+        }
+
+        /** Read the existing bounded owner records. Revenue is the owner's
+         * current unsettled balance, not an inferred cumulative receipt. */
+        private Map<String, Object> transportAccounts() {
+            var transport = TransportService.state(level.getServer());
+            if (transport == null) return Map.of("available", false);
+            var accounts = new LinkedHashMap<String, Object>();
+            accounts.put("available", true); accounts.put("changes", transport.changes());
+            accounts.put("routes", transport.routes()); accounts.put("trips", transport.trips());
+            try {
+                var encoded = TransportCodec.encode(transport);
+                var revenue = new ArrayList<Map<String, Object>>();
+                for (var raw : encoded.getList("revenue", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+                    var entry = (net.minecraft.nbt.CompoundTag)raw;
+                    revenue.add(Map.of("country", entry.getInt("country"), "amount", entry.getLong("amount")));
+                }
+                accounts.put("unsettled_revenue", revenue);
+                var refunds = new ArrayList<Map<String, Object>>();
+                for (var raw : encoded.getList("refunds", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+                    var entry = (net.minecraft.nbt.CompoundTag)raw; var owner = entry.getCompound("owner");
+                    refunds.add(Map.of("kind", owner.getString("kind"), "id", owner.getUUID("id"), "amount", entry.getLong("amount")));
+                }
+                accounts.put("refunds", refunds);
+            } catch (RuntimeException unreadable) {
+                // Diagnostic validation must preserve the raw ticket evidence
+                // and the original gameplay assertion that triggered cleanup.
+                accounts.put("codec_read_error", unreadable.getClass().getName() + ": " + unreadable.getMessage());
+            }
+            return accounts;
+        }
+
+        /** Values are observed native balances at these trace ticks. A value
+         * change is not labelled a payment without its original ticket. */
+        private Map<String, Object> hunterWalletObservations() {
+            var profiles = society.data.allHunterProfiles();
+            int limit = com.huntersandgates.society.commerce.CommerceState.MAX_ACTORS;
+            var observations = new ArrayList<Map<String, Object>>();
+            var current = new HashMap<UUID, Long>();
+            for (var profile : profiles.stream().filter(p -> p != null && p.hunterId != null)
+                    .sorted(Comparator.comparing(p -> p.hunterId)).limit(limit).toList()) {
+                long gold = profile.marketGold;
+                current.put(profile.hunterId, gold);
+                Long previous = observedHunterWallets.get(profile.hunterId);
+                if (previous != null && previous.longValue() == gold) continue;
+                var value = new LinkedHashMap<String, Object>();
+                value.put("id", profile.hunterId); value.put("observed_gold", gold);
+                if (previous != null) value.put("previous_observed_gold", previous);
+                observations.add(value);
+            }
+            var noLongerObserved = observedHunterWallets.keySet().stream().filter(id -> !current.containsKey(id)).sorted().toList();
+            observedHunterWallets.clear(); observedHunterWallets.putAll(current);
+            return Map.of("native_profile_count", profiles.size(), "observed_profile_count", current.size(), "owner_limit", limit,
+                    "changed_values", observations, "no_longer_observed", noLongerObserved);
         }
 
         private String diagnostics() {
@@ -404,7 +471,12 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                     + "/lookup=" + (body != null && worker != null && level.getEntity(worker.id()) == body)
                     + "/path_target=" + (navigation == null ? "none" : navigation.getTarget())
                     + "/path_done=" + (body == null ? "none" : body.getNavigation().isDone())
-                    + "/recent=" + trace.subList(Math.max(0, trace.size() - 3), trace.size());
+                    + "/recent=" + trace.subList(Math.max(0, trace.size() - 3), trace.size()).stream().map(row -> {
+                        var brief = new LinkedHashMap<>(row);
+                        brief.keySet().removeAll(Set.of("public_balance_by_country", "civilian_accounts", "business_accounts",
+                                "transport_accounts", "native_hunter_wallet_observations"));
+                        return brief;
+                    }).toList();
         }
 
         @Override public void close() {
@@ -424,6 +496,8 @@ public final class NativeSocietyMunicipalJourneyGameTests {
                 evidence.put("native_cycle_wait_limit", NATIVE_CYCLE_TICKS); evidence.put("journey_tick_limit", JOURNEY_TICKS);
                 evidence.put("actual_cycle_wait_ticks", started < 0 || cycleWaitStarted < 0 ? -1 : started - cycleWaitStarted);
                 evidence.put("actual_journey_ticks", started < 0 ? -1 : level.getGameTime() - started);
+                evidence.put("city_checkpoint_before_cleanup", com.google.gson.JsonParser.parseString(CityLifeCodec.encode(state)));
+                evidence.put("accounting_observation_scope", "Actual owner counters and accounts at each existing trace tick; native wallet changes are observations, not attributed transfers; transport revenue is unsettled balance");
                 evidence.put("diagnostic", diagnostics()); evidence.put("trace", trace);
                 var folder = Path.of("municipal-journey-evidence"); Files.createDirectories(folder);
                 Files.writeString(folder.resolve("water-refill-journey.json"), new GsonBuilder().setPrettyPrinting().create().toJson(evidence));

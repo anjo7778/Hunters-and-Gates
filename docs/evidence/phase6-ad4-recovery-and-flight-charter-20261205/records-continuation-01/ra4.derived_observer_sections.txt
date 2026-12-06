@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "derived_whole_journey_movement_report_section",
+  "source_commit": "ad4e80d58376cf4ca5306a96729d7fa7132cdb66",
+  "original_report": {
+    "bytes": 1653732,
+    "sha256": "994cc962b54b6907a9731c2288a54ca4a081aca37863df35e0a24851a9b9e0e1",
+    "git_blob": "b86c1ef913ba3dadec8a7a34f8bbab63b5d58487"
+  },
+  "report_parse_available": true,
+  "section_key": "journey_movement_chunk_observation",
+  "section_present": false,
+  "scope": "Whole value from the original report, with no event/field selection or truncation. This is derived JSON, not an original archive member. Missing or unavailable observer data does not prove absent native calls; original snapshot age, caps and fallback fields remain authoritative."
+}

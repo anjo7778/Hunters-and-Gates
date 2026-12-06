@@ -11,6 +11,8 @@
     "NativeWeaponRollObservationMixin",
     "NativeWeaponFundsMarketObservationMixin",
     "NativeCountryWorkObservationMixin",
+    "TreasuryHitObservationMixin",
+    "TreasuryTargetDamageObservationMixin",
     "NativeStopEvidenceMixin"
   ],
   "injectors": {

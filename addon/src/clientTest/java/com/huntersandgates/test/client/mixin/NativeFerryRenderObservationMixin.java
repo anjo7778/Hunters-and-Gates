@@ -14,11 +14,22 @@ import org.mtr.render.PositionAndRotation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Required pinned MTR caller observation, present only in the rendered-test JAR. */
 @Pseudo
 @Mixin(targets="org.mtr.render.RenderVehicles",remap=false)
 public abstract class NativeFerryRenderObservationMixin {
+    @Inject(method="render(JLnet/minecraft/world/phys/Vec3;)V",at=@At("HEAD"),require=1,allow=1)
+    private static void hg$beginOriginalRenderPass(long elapsedMillis,Vec3 cameraOffset,CallbackInfo callback) {
+        NativeFerryBoardingObservation.beginRenderPass();
+    }
+    // Pinned returns: missing world/player and the completed vehicle loop.
+    @Inject(method="render(JLnet/minecraft/world/phys/Vec3;)V",at=@At("RETURN"),require=2,allow=2)
+    private static void hg$finishOriginalRenderPass(long elapsedMillis,Vec3 cameraOffset,CallbackInfo callback) {
+        NativeFerryBoardingObservation.finishRenderPass();
+    }
     @WrapOperation(method="lambda$render$11",at=@At(value="INVOKE",
             target="Lorg/mtr/client/VehicleRidingMovement;startRiding(Lorg/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList;JJJIDDDD)V"),
             require=1,allow=1)

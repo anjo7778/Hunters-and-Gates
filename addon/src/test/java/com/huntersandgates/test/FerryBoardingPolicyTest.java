@@ -74,11 +74,12 @@ class FerryBoardingPolicyTest {
         assertEquals(new Decision(false,true,Reason.INSIDE_NATIVE_DOOR),decision(false,10,10,100,100,true,true,true,originalNearTarget,target));
     }
 
-    @Test void staleFutureWrongVehicleOrClosedWindowNeverKeepsForwardPressed() {
+    @Test void supersededFutureMissingPassWrongVehicleOrClosedWindowNeverKeepsForwardPressed() {
         Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
         for (Decision decision : List.of(
                 decision(false,10,10,102,100,true,true,true,WAITING,target),
                 decision(false,10,10,99,100,true,true,true,WAITING,target),
+                decision(false,10,10,0,0,true,true,true,WAITING,target),
                 decision(false,10,11,100,100,true,true,true,WAITING,target),
                 decision(false,10,10,100,100,false,true,true,WAITING,target),
                 decision(false,10,10,100,100,true,true,true,WAITING,null))) {
@@ -86,9 +87,9 @@ class FerryBoardingPolicyTest {
         }
     }
 
-    @Test void actualNativeRiderImmediatelyReleasesShiftDespiteExpiredObservation() {
+    @Test void actualNativeRiderImmediatelyReleasesShiftDespiteIncompleteObservation() {
         assertEquals(new Decision(false,false,Reason.ACTUAL_RIDER),
-                decision(true,10,11,300,100,false,true,false,WAITING,null));
+                decide(true,10,11,300,100,false,false,true,false,WAITING,null,QUAY,.3));
     }
 
     @Test void anAirborneOrAlreadyUnsupportedObserverCannotKeepChasingADoor() {
@@ -96,6 +97,77 @@ class FerryBoardingPolicyTest {
         assertEquals(Reason.WAIT_SUPPORTED_FOOTING,decision(false,10,10,100,100,true,true,false,WAITING,target).reason());
         var fallen=new Point(2950.1887172432675,60.896820670033236,-1672.6187497478863);
         assertEquals(new Decision(false,true,Reason.WAIT_SUPPORTED_FOOTING),decision(false,10,10,100,100,true,true,true,fallen,target));
+    }
+
+    @Test void completedNativePassKeepsGuidanceAcrossSparseClientTicks() {
+        Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        var inventory=new RenderPassInventory<Long,Boolean>(8);
+        long observedPass=inventory.begin();inventory.record(observedPass,10L,true);inventory.finish(observedPass);
+        // PR231 observed native renders several client ticks apart. Client
+        // ticks consume the same completed pass; only a native render replaces it.
+        for(long clientTick:new long[]{1626,1627,1628,1629,1630}) {
+            var pass=inventory.snapshot();
+            assertEquals(observedPass,pass.epoch());
+            assertEquals(new Decision(true,true,Reason.APPROACH_NATIVE_DOOR),
+                    decide(false,10,10,pass.epoch(),observedPass,pass.complete(),pass.readings().getFirst(),
+                            true,true,WAITING,target,QUAY,.3),"client tick="+clientTick);
+        }
+    }
+
+    @Test void latestPassReplacesOmittedCarsAndEmptyPassCannotResurrectAnOldDoor() {
+        var inventory=new RenderPassInventory<Long,Long>(8);
+        long first=inventory.begin();inventory.record(first,10L,10L);inventory.record(first,11L,11L);inventory.finish(first);
+        var original=inventory.snapshot();assertEquals(List.of(10L,11L),original.readings());
+        long second=inventory.begin();
+        assertFalse(inventory.snapshot().complete());assertTrue(inventory.snapshot().readings().isEmpty());
+        inventory.record(second,11L,11L);inventory.finish(second);
+        assertEquals(List.of(11L),inventory.snapshot().readings(),"The omitted car cannot survive another native pass");
+        long empty=inventory.begin();inventory.finish(empty);
+        assertTrue(inventory.snapshot().complete());assertTrue(inventory.snapshot().readings().isEmpty());
+        Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        assertEquals(Reason.WAIT_OPEN_DOOR,decide(false,10,10,empty,first,true,true,true,true,
+                WAITING,target,QUAY,.3).reason());
+        assertEquals(List.of(10L,11L),original.readings(),"A retained immutable snapshot cannot alter the latest pass");
+    }
+
+    @Test void closedNativeReplacementStopsForwardWithoutChangingDoorContainment() {
+        var inventory=new RenderPassInventory<Long,Boolean>(8);
+        long open=inventory.begin();inventory.record(open,10L,true);inventory.finish(open);
+        long closed=inventory.begin();inventory.record(closed,10L,false);inventory.finish(closed);
+        var pass=inventory.snapshot();Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        assertTrue(DOOR.containsNative(ORIGINAL.local(target.feet())));
+        assertEquals(new Decision(false,true,Reason.WAIT_OPEN_DOOR),
+                decide(false,10,10,pass.epoch(),closed,pass.complete(),pass.readings().getFirst(),
+                        true,true,WAITING,target,QUAY,.3));
+    }
+
+    @Test void unfinishedMismatchedAndOverlappingPassesExposeNoPartialInventory() {
+        var inventory=new RenderPassInventory<Long,Long>(8);
+        assertThrows(IllegalStateException.class,()->inventory.record(0,10L,10L));
+        long partial=inventory.begin();inventory.record(partial,10L,10L);
+        assertFalse(inventory.snapshot().complete());assertTrue(inventory.snapshot().readings().isEmpty());
+        Target target=target(DOOR,ORIGINAL,QUAY,.3,WAITING);
+        assertEquals(Reason.WAIT_OPEN_DOOR,decide(false,10,10,partial,partial,false,true,true,true,
+                WAITING,target,QUAY,.3).reason());
+        assertThrows(IllegalStateException.class,inventory::begin);
+        assertTrue(inventory.snapshot().readings().isEmpty());
+        long next=inventory.begin();
+        assertThrows(IllegalStateException.class,()->inventory.record(partial,10L,10L));
+        assertThrows(IllegalStateException.class,()->inventory.finish(next));
+        long complete=inventory.begin();inventory.record(complete,11L,11L);inventory.finish(complete);
+        assertThrows(IllegalStateException.class,()->inventory.finish(complete));
+        assertFalse(inventory.snapshot().complete());assertTrue(inventory.snapshot().readings().isEmpty());
+    }
+
+    @Test void boundedPassSnapshotsAreImmutableAndOverflowCannotPublishAUsableSubset() {
+        var inventory=new RenderPassInventory<Long,String>(2);
+        long first=inventory.begin();inventory.record(first,10L,"first");inventory.record(first,11L,"second");inventory.finish(first);
+        var retained=inventory.snapshot();
+        assertThrows(UnsupportedOperationException.class,()->retained.readings().add("injected"));
+        long overflow=inventory.begin();inventory.record(overflow,20L,"third");inventory.record(overflow,21L,"fourth");
+        assertThrows(IllegalStateException.class,()->inventory.record(overflow,22L,"fifth"));
+        assertFalse(inventory.snapshot().complete());assertTrue(inventory.snapshot().readings().isEmpty());
+        assertEquals(List.of("first","second"),retained.readings());
     }
 
     @Test void signedNativeYawRetainsItsNonUnitBasisAndIndependentBackwardMap() {
@@ -139,11 +211,11 @@ class FerryBoardingPolicyTest {
         assertNotNull(target);
         assertTrue(DOOR.containsNative(nativeBackward(target.feet(),origin,-.7,0,0)));
         assertTrue(supportDepth(target.feet(),supports,.3)>=MIN_SUPPORT_DEPTH);
-        assertEquals(Reason.INSIDE_NATIVE_DOOR,decide(false,10,10,100,100,true,true,true,
+        assertEquals(Reason.INSIDE_NATIVE_DOOR,decide(false,10,10,100,100,true,true,true,true,
                 target.feet(),target,supports,.3).reason());
         Point outside=nativeForward(new Point(-1.8,1,0),origin,-.7,0,0);
         assertFalse(DOOR.containsNative(nativeBackward(outside,origin,-.7,0,0)));
-        assertEquals(Reason.APPROACH_NATIVE_DOOR,decide(false,10,10,100,100,true,true,true,
+        assertEquals(Reason.APPROACH_NATIVE_DOOR,decide(false,10,10,100,100,true,true,true,true,
                 outside,target,supports,.3).reason());
         assertNull(target(DOOR,frame,List.of(),.3,waiting));
     }
@@ -198,8 +270,8 @@ class FerryBoardingPolicyTest {
         assertEquals(expected.z(),actual.z(),tolerance);
     }
 
-    private static Decision decision(boolean rider,long expected,long observed,long now,long captured,
+    private static Decision decision(boolean rider,long expected,long observed,long currentPass,long capturedPass,
             boolean open,boolean crouch,boolean grounded,Point feet,Target target) {
-        return decide(rider,expected,observed,now,captured,open,crouch,grounded,feet,target,QUAY,.3);
+        return decide(rider,expected,observed,currentPass,capturedPass,true,open,crouch,grounded,feet,target,QUAY,.3);
     }
 }

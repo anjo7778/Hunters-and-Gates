@@ -93,6 +93,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
     public static final String TEST="huntersgates:npc_aegis_native_acquisition";
     private static final String BATCH="huntersgates_npc_aegis_native_acquisition";
     private static final Path EVIDENCE=Path.of("npc-aegis-acquisition-evidence.json");
+    private static final Path POST_DISCOVERY_OBSERVATIONS=Path.of("npc-aegis-post-discovery-observations.json");
 
     @GameTestGenerator public static Collection<TestFunction> actualNpcAcquisition(){
         return Boolean.getBoolean(PROPERTY)?List.of(new TestFunction(BATCH,TEST,"huntersgates:empty",16_000,0,true,
@@ -601,6 +602,9 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             lastAttack=now;attacks++;raidBody.doHurtTarget(boss);
         }
         boolean observedMissingReturn,observedUncollectedCore;
+        final List<java.util.Map<String,Object>> postDiscoveryObservations=new ArrayList<>();
+        int omittedPostDiscoveryObservations,postDiscoveryObservationFaults;
+        boolean postDiscoveryObservationsClosed;
         /** A controlled approach to the original delayed entity, never a direct
          * collection call. Preserve native distance/LOS/AI/ownership admission. */
         Vec3 coreApproach(ItemEntity drop){
@@ -621,12 +625,22 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
         }
         /** Read loaded originals only; never loads a chunk or grants an exit. */
         void observeMissingReturn(String trigger){
+            try{collectReturnObservation(trigger);}
+            catch(RuntimeException failure){recordPostDiscoveryFault(failure);writePostDiscoveryObservations();}
+        }
+        private void collectReturnObservation(String trigger){
             var row=new LinkedHashMap<String,Object>();
             row.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");row.put("trigger",trigger);
+            row.put("post_discovery_phase",afterPhase);row.put("original_instance",instance.id().toString());
+            row.put("player_uuid",hunter.player.getStringUUID());row.put("npc_uuid",raidBody.getStringUUID());
+            row.put("cached_original_admission",String.valueOf(admittedParty));
             row.put("elapsed_native_ticks",home.getGameTime()-stageTick);
             row.put("player",coordinates(hunter.player.position()));row.put("npc",coordinates(raidBody.position()));
+            row.put("player_chunk_loaded",dungeon.hasChunkAt(hunter.player.blockPosition()));
+            row.put("npc_chunk_loaded",dungeon.hasChunkAt(raidBody.blockPosition()));
             row.put("native_player_has_system",net.solocraft.util.SystemPlayerAccess.hasSystem(hunter.player));
             row.put("native_exit",instance.exit().map(pos->java.util.List.of(pos.getX(),pos.getY(),pos.getZ())).orElse(java.util.List.of()));
+            row.put("native_exit_chunk_loaded",instance.exit().map(dungeon::hasChunkAt).orElse(false));
             row.put("cached_instance_completed",instance.completed());
             row.put("cached_return_deferred",instance.returnPortalDeferred());
             row.put("cached_return_suppressed",instance.returnPortalSuppressed());
@@ -661,7 +675,35 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             row.put("loaded_entity_scan_limit",1024);row.put("loaded_entities_inspected",Math.min(inspected,1024));
             row.put("scan_truncated",inspected>1024);row.put("loaded_return_portals",total);
             row.put("loaded_native_cartenon_gate_positions",alternate);row.put("loaded_same_instance_portals",scoped);row.put("portal_details",portals);
+            if(postDiscoveryObservations.size()<8)postDiscoveryObservations.add(java.util.Map.copyOf(row));
+            else omittedPostDiscoveryObservations++;
+            writePostDiscoveryObservations();
             LogUtils.getLogger().info("HG_RETURN_PORTAL_OBSERVATION {}",new GsonBuilder().create().toJson(row));
+        }
+        /** Retain the already observed bounded rows separately from the scrubbed
+         * log. This file never supplies custody, portal or success authority. */
+        void writePostDiscoveryObservations(){
+            try{
+            var document=new LinkedHashMap<String,Object>();
+            document.put("schema",1);document.put("scope","OBSERVATION_ONLY_NO_ACCEPTANCE");document.put("test",TEST);
+            var source=System.getenv("GITHUB_SHA");
+            document.put("source_commit",source!=null&&source.matches("[0-9a-f]{40,64}")?source:"unavailable");
+            document.put("fresh_world_run",runId==null?"unavailable":runId.toString());
+            document.put("closed",postDiscoveryObservationsClosed);document.put("final_stage",stage);
+            document.put("final_post_discovery_phase",afterPhase);document.put("row_limit",8);
+            document.put("omitted_rows",omittedPostDiscoveryObservations);document.put("observer_faults",postDiscoveryObservationFaults);
+            document.put("rows",postDiscoveryObservations);
+                var bytes=(new GsonBuilder().setPrettyPrinting().create().toJson(document)+"\n").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if(bytes.length>128*1024)throw new java.io.IOException("Post-discovery diagnostic exceeds its 128 KiB bound");
+                Files.write(POST_DISCOVERY_OBSERVATIONS,bytes);
+            }catch(java.io.IOException|RuntimeException failure){
+                recordPostDiscoveryFault(failure);
+            }
+        }
+        private void recordPostDiscoveryFault(Exception failure){
+            postDiscoveryObservationFaults++;
+            try{LogUtils.getLogger().warn("HG_NPC_POST_DISCOVERY_OBSERVATION_FAILURE type={} faults={}",failure.getClass().getSimpleName(),postDiscoveryObservationFaults);}
+            catch(RuntimeException loggingFailure){/* Diagnostics must not replace the original native operation or cleanup. */}
         }
         @Override boolean afterDrops(long now)throws Exception{
             if(afterPhase==0&&now-stageTick>=4000)observeMissingReturn("original_post_discovery_deadline");
@@ -715,6 +757,7 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
                 }
                 helper.assertTrue(portals.size()==1,"Native boss completion creates one original scoped return portal");
                 if(!moveWithinOriginalParty(portals.getFirst().position()))return false;
+                observeMissingReturn("before_original_return_interaction");
                 portals.getFirst().mobInteract(hunter.player,InteractionHand.MAIN_HAND);
                 afterPhase=1;return false;
             }
@@ -1015,6 +1058,12 @@ public final class NativeSocietyNpcAegisAcquisitionGameTests {
             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
         @Override public void close(){
+            if(!postDiscoveryObservationsClosed){
+                postDiscoveryObservationsClosed=true;
+                if(stage==5&&afterPhase==0&&raidBody!=null&&instance!=null&&boss!=null)
+                    observeMissingReturn("original_fixture_closing");
+                writePostDiscoveryObservations();
+            }
             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
             if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);

@@ -93,6 +93,10 @@ public final class CityProviderPreview {
     private volatile Map<String,Object> marketWalkProof,marketReopenFrontage;
     private long stepStart=started;
     private long betaWarningSeen,lastCaptureReport;
+    private static final int READINESS_SAMPLE_LIMIT=128,FAILURE_THREAD_SCAN_LIMIT=256,FAILURE_THREAD_LIMIT=8,FAILURE_STACK_LIMIT=16;
+    private final java.util.ArrayDeque<Map<String,Object>> readinessHistory=new java.util.ArrayDeque<>();
+    private long readinessSamples;
+    private Map<String,Object> readinessFailureThreads;
     private String phase="native title screen", capture;
     private String lastScreen="";
     private boolean finished,inputGuardChecked;
@@ -189,7 +193,7 @@ public final class CityProviderPreview {
                 return;
             }
             if(capture!=null&&System.nanoTime()-lastCaptureReport>2_000_000_000L){
-                lastCaptureReport=System.nanoTime();report("RUNNING",null);
+                lastCaptureReport=System.nanoTime();report("RUNNING",null,civilization);
             }
             if(dismissKnownTutorial())return;
             if(mc.screen instanceof ConfirmScreen screen &&
@@ -347,6 +351,13 @@ public final class CityProviderPreview {
             }
         }catch(Throwable error){
             finished=true;
+            if(civilization){
+                try{readinessFailureThreads=observeFailureThreads();}
+                catch(Throwable ignored){
+                    // Leave the null-snapshot omission for the final report. Even attaching
+                    // a suppressed exception could fail here and obscure the original error.
+                }
+            }
             if(marketWalkOperation!=null&&!marketWalkOperation.isDone())marketWalkOperation.cancel(false);
             try(NativeImage failure=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
                 Files.createDirectories(output);failure.writeToFile(output.resolve("failure.png"));
@@ -1124,7 +1135,87 @@ public final class CityProviderPreview {
         double x=widget.getX()+widget.getWidth()/2.0,y=widget.getY()+widget.getHeight()/2.0;
         if(!mc.screen.mouseClicked(x,y,0))throw new IllegalStateException("Rejected native widget: "+label);mc.screen.mouseReleased(x,y,0);
     }
-    private synchronized void report(String status,Throwable error){
+    /** Copies only values already collected by the original capture report; no native queries. */
+    private void retainReadinessSample(Map<String,Object> report){
+        var sample=new LinkedHashMap<String,Object>();var missing=new ArrayList<String>();
+        for(String key:List.of("updated_utc","elapsed_ms","phase","world_frames","capture_after",
+                "native_view_chunks_ready","native_view_distance","required_view_chunk_count","loaded_view_chunk_count",
+                "native_render_complete","native_section_statistics","client_at_requested_view",
+                "requested_view_native_collision_free","screen_class","actual_player_position","requested_player_position",
+                "actual_yaw","actual_pitch","requested_yaw","requested_pitch","java_heap")){
+            Object value=report.get(key);if(value==null)missing.add(key);else sample.put(key,value);
+        }
+        sample.put("missing_fields",List.copyOf(missing));
+        sample.put("sample_number",++readinessSamples);
+        if(readinessHistory.size()==READINESS_SAMPLE_LIMIT)readinessHistory.removeFirst();
+        readinessHistory.addLast(Map.copyOf(sample));
+    }
+    private Map<String,Object> readinessHistoryReport(){
+        var result=new LinkedHashMap<String,Object>();result.put("schema",1);
+        result.put("scope","OBSERVATION_ONLY_NOT_CAPTURE_ACCEPTANCE");
+        result.put("cadence","existing capture report only; at least two seconds between attempts, with no interpolation across gaps");
+        result.put("sample_limit",READINESS_SAMPLE_LIMIT);result.put("samples_seen",readinessSamples);
+        result.put("samples_retained",readinessHistory.size());result.put("dropped_oldest_samples",readinessSamples-readinessHistory.size());
+        if(!readinessHistory.isEmpty()){
+            result.put("first_retained_elapsed_ms",readinessHistory.getFirst().get("elapsed_ms"));
+            result.put("last_retained_elapsed_ms",readinessHistory.getLast().get("elapsed_ms"));
+            result.put("first_retained_utc",readinessHistory.getFirst().get("updated_utc"));
+            result.put("last_retained_utc",readinessHistory.getLast().get("updated_utc"));
+        }
+        result.put("samples",List.copyOf(readinessHistory));return result;
+    }
+    /** Standard JVM observation once after failure, before preview cleanup; never a world/renderer operation. */
+    private static Map<String,Object> observeFailureThreads(){
+        var result=new LinkedHashMap<String,Object>();result.put("schema",1);
+        result.put("scope","FAILURE_ONLY_NAME_SELECTED_THREADS_NOT_CAUSAL_ATTRIBUTION");
+        result.put("selection","calling thread, then Worker-Main-* among the first sorted native thread IDs");
+        result.put("scan_limit",FAILURE_THREAD_SCAN_LIMIT);result.put("selected_thread_limit",FAILURE_THREAD_LIMIT);
+        result.put("stack_frame_limit",FAILURE_STACK_LIMIT);result.put("text_character_limit",400);
+        var rows=new ArrayList<Map<String,Object>>();result.put("threads",rows);
+        try{
+            var bean=java.lang.management.ManagementFactory.getThreadMXBean();long[] all=bean.getAllThreadIds();
+            java.util.Arrays.sort(all);long[] scan=java.util.Arrays.copyOf(all,Math.min(all.length,FAILURE_THREAD_SCAN_LIMIT));
+            result.put("threads_discovered",all.length);result.put("thread_ids_scanned",scan.length);
+            result.put("thread_ids_omitted",all.length-scan.length);
+            // Depth zero obtains names/states without gathering stacks for every scanned thread.
+            var names=bean.getThreadInfo(scan,0);var selected=new ArrayList<Long>();
+            selected.add(Thread.currentThread().threadId());int vanishedAtScan=0,nonmatching=0,matchingOmitted=0;
+            for(var info:names){
+                if(info==null){vanishedAtScan++;continue;}
+                if(info.getThreadId()==selected.getFirst())continue;
+                if(!info.getThreadName().startsWith("Worker-Main-")){nonmatching++;continue;}
+                if(selected.size()==FAILURE_THREAD_LIMIT){matchingOmitted++;continue;}
+                selected.add(info.getThreadId());
+            }
+            result.put("vanished_during_scan",vanishedAtScan);result.put("nonmatching_threads_skipped",nonmatching);
+            result.put("matching_threads_omitted",matchingOmitted);result.put("selected_threads",selected.size());
+            // One extra frame makes truncation explicit without collecting unbounded stacks.
+            var details=bean.getThreadInfo(selected.stream().mapToLong(Long::longValue).toArray(),FAILURE_STACK_LIMIT+1);
+            int vanishedAtStack=0,truncatedStacks=0,truncatedTexts=0;
+            for(var info:details){
+                if(info==null){vanishedAtStack++;continue;}
+                var row=new LinkedHashMap<String,Object>();row.put("thread_id",info.getThreadId());
+                String name=info.getThreadName();if(name.length()>400)truncatedTexts++;
+                row.put("name",name.substring(0,Math.min(400,name.length())));row.put("state",info.getThreadState().name());
+                row.put("in_native",info.isInNative());row.put("suspended",info.isSuspended());
+                var trace=info.getStackTrace();boolean truncated=trace.length>FAILURE_STACK_LIMIT;if(truncated)truncatedStacks++;
+                row.put("stack_truncated",truncated);var stack=new ArrayList<String>();
+                for(int i=0;i<Math.min(trace.length,FAILURE_STACK_LIMIT);i++){
+                    String frame=trace[i].toString();if(frame.length()>400)truncatedTexts++;
+                    stack.add(frame.substring(0,Math.min(400,frame.length())));
+                }
+                row.put("stack",List.copyOf(stack));rows.add(Map.copyOf(row));
+            }
+            result.put("vanished_before_stack",vanishedAtStack);result.put("truncated_stacks",truncatedStacks);
+            result.put("truncated_text_fields",truncatedTexts);result.put("status","OBSERVED");
+        }catch(RuntimeException|LinkageError unavailable){
+            result.put("status","UNAVAILABLE_OR_PARTIAL");String reason=unavailable.toString();
+            result.put("omission",reason.substring(0,Math.min(400,reason.length())));
+        }
+        result.put("threads",List.copyOf(rows));return result;
+    }
+    private void report(String status,Throwable error){report(status,error,false);}
+    private synchronized void report(String status,Throwable error,boolean retainReadiness){
         try{Files.createDirectories(output);var data=new LinkedHashMap<String,Object>();
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
             data.put("requested_architecture_building",requestedBuilding);data.put("market_front_mode",isMarketResidence()?"native_three_close_fronts_v3":"none");data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",furnishings?"native_furnishings_1":architecture?"original_3":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
@@ -1157,6 +1248,13 @@ public final class CityProviderPreview {
                 }
             }
             data.put("screen_class",mc.screen==null?"none":mc.screen.getClass().getName());data.put("screen_title",mc.screen==null?"":mc.screen.getTitle().getString());if(mc.player!=null)data.put("actual_player_position",List.of(mc.player.getX(),mc.player.getY(),mc.player.getZ()));if(viewTarget!=null)data.put("requested_player_position",List.of(viewTarget.x,viewTarget.y,viewTarget.z));data.put("updated_utc",Instant.now().toString());data.put("checks",List.copyOf(checks));data.put("frames",List.copyOf(frames));if(error!=null)data.put("error",error.toString());
+            if(civilization){
+                if(retainReadiness)retainReadinessSample(data);
+                data.put("render_readiness_history",readinessHistoryReport());
+                if("FAILED".equals(status))data.put("render_failure_threads",readinessFailureThreads==null
+                        ?Map.of("schema",1,"status","UNAVAILABLE","omission","failure-time introspection did not produce a snapshot; original exception retained")
+                        :readinessFailureThreads);
+            }
             Files.writeString(output.resolve("result.json"),new GsonBuilder().setPrettyPrinting().create().toJson(data));
         }catch(Exception failed){LogUtils.getLogger().error("Cannot record city preview evidence",failed);}
     }

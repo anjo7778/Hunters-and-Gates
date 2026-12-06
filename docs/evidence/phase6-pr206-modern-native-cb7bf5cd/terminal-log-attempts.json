@@ -1,0 +1,8 @@
+{
+  "attempt_number": 2,
+  "total_log_attempts": 2,
+  "initial_attempt": "No usable structured-content object retained; orchestration failed storing undefined. Raw original wrapper was not preserved. No original Transport closed claim.",
+  "recovery_raw_saved": true,
+  "recovery_result": "Explicit Transport closed tool error; no decoded log bytes",
+  "further_requests_stopped": true
+}

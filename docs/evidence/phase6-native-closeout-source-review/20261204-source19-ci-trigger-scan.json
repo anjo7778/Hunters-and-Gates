@@ -1,0 +1,136 @@
+{
+  "base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "all_workflows_examined": 19,
+  "matched_pr_workflows": [
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "branches": [],
+      "matched": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "branches": [],
+      "matched": [
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "branches": [],
+      "matched": [
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "branches": [],
+      "matched": [
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "branches": [],
+      "matched": [
+        "docs/evidence/phase6-native-closeout-source-review/final-source19-review.json"
+      ]
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "branches": [],
+      "matched": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ]
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "branches": [],
+      "matched": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ]
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "branches": [],
+      "matched": [
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+        "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+        "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+        "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java"
+      ]
+    }
+  ],
+  "scope": "Static PR path and main-base branch filters; actual head-job guards and executions still require hosted registration."
+}

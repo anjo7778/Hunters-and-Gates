@@ -1,0 +1,603 @@
+{
+  "schema": 1,
+  "kind": "current_pr206_source_execution_ledger",
+  "recorded_utc": "2026-12-04 06:43:09 UTC",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 206,
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "head_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "head_parent": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+  "test_merge": {
+    "sha": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "parents": [
+      "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+      "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+    ],
+    "equal_head_tree": true,
+    "immutable_commit_object_verified": true,
+    "all_executed_checkouts_independently_verified": false,
+    "per_leaf_executed_checkout_scope": "Only explicit per-leaf original evidence above establishes actual execution; same-tree merge identity is separately verified."
+  },
+  "trigger_correction": {
+    "files": 4,
+    "added_line_bytes_each": 64,
+    "added_path": "docs/evidence/phase6-native-closeout-source-review/**",
+    "jobs_bodies_byte_identical": true,
+    "review": "4f40bc65f6bf7b466ab442843a615d3a5dc5b286",
+    "independent_review": "c35010b4e2e541e07dbeb3ba182255d220c417f6"
+  },
+  "summary": {
+    "required_leaves": 21,
+    "registered_leaves": 21,
+    "registered_workflows": 8,
+    "status_counts": {
+      "success": 15,
+      "failure": 2,
+      "in_progress": 4
+    },
+    "combined_source_accepted": false,
+    "known_failed_leaves": [
+      "Windows preflight: original initial-boss conjunction failure; original constituent unobserved.",
+      "Native-modern: original full native failure; source-specific original review owned by native peer."
+    ]
+  },
+  "leaves": [
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846976477,
+      "name": "build-and-test",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+      "source_evidence_verified": true,
+      "original_artifact_verified": true,
+      "owner": "merge_native_systems",
+      "evidence": {
+        "checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+        "receipt": "c555c0b65022e24a4612bae23e6c116e2f6ba6cc",
+        "scope": "Native peer independently verified 951 units, 1011 full, 595 absence, God1, NPC1 and all source entries."
+      },
+      "evidence_owner": "named_peer_original_review",
+      "api_artifacts": [
+        {
+          "id": 15814681599,
+          "name": "huntersgates-test-results-cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+          "bytes": 3027108,
+          "digest": "sha256:043d122c3c4f10c44bd651d78413d8ee6a84df1d283fbf8c68a354dd213cc48f",
+          "expires_at": "2026-12-11T06:05:58Z"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846976873,
+      "name": "city-smoke / independent-city-orders (23)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit",
+      "api_artifacts": [
+        {
+          "id": 15813857860,
+          "name": "huntersgates-city-order-23-cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+          "bytes": 2626415,
+          "digest": "sha256:10cd31b44a5b3fda5e3d98f983df37e9f72d9656af0a3da5a3bb98d53cc77e6c",
+          "expires_at": "2026-12-11T05:52:04Z"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846976876,
+      "name": "client-smoke / rendered-client",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+      "source_evidence_verified": true,
+      "original_artifact_verified": true,
+      "owner": "merge_client_acceptance",
+      "evidence": {
+        "checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+        "handoff": "d0790b711853b50de25a5a48df372a35fb8b2140",
+        "scope": "Client peer verified original 700 CRCs, 5687 checks, 653 frames and all three unchanged strict APIs."
+      },
+      "evidence_owner": "named_peer_original_review",
+      "api_artifacts": [
+        {
+          "id": 15814501549,
+          "name": "huntersgates-rendered-client-cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+          "bytes": 122318681,
+          "digest": "sha256:7338f2c74200bb083d52c7b966c1bd0591ebbb170bcff398bf0fb744c9d770db",
+          "expires_at": "2026-12-11T06:04:34Z"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846976878,
+      "name": "modern-smoke / native-modern",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [
+        {
+          "number": 6,
+          "name": "Test physical roads, native engines, aircraft, ownership and civilian integration"
+        }
+      ],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_native_systems",
+      "api_artifacts": [
+        {
+          "id": 15814859630,
+          "name": "huntersgates-modern-native-cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+          "bytes": 33875,
+          "digest": "sha256:77002ec719eeb8978d7808037bc104144e2f12633e07da90dbeff629fff1edfa",
+          "expires_at": "2026-12-18T06:35:52Z"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846976921,
+      "name": "city-smoke / city-disabled-order-control",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit",
+      "api_artifacts": [
+        {
+          "id": 15816041729,
+          "name": "huntersgates-city-disabled-order-control-cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+          "bytes": 59758,
+          "digest": "sha256:bff8c737b73077e6df451a38fa0389c66ffcd2aacc4022274fbfd1f97856f7f0",
+          "expires_at": "2026-12-11T06:24:58Z"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846976945,
+      "name": "modern-smoke / rendered-journeys",
+      "status": "in_progress",
+      "conclusion": null,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [
+        {
+          "number": 7,
+          "name": "Exercise actual modern creation, paid journeys and same-world save/reopen"
+        }
+      ],
+      "failed_steps": [],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_client_acceptance",
+      "api_artifacts": []
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846976956,
+      "name": "modern-smoke / independent-modern-orders (24)",
+      "status": "in_progress",
+      "conclusion": null,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [
+        {
+          "number": 7,
+          "name": "Generate the forward manifest in a fresh normal-noise modern world"
+        }
+      ],
+      "failed_steps": [],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit",
+      "api_artifacts": []
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846977002,
+      "name": "city-smoke / independent-city-orders (3)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit",
+      "api_artifacts": [
+        {
+          "id": 15816328948,
+          "name": "huntersgates-city-order-3-cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+          "bytes": 2574285,
+          "digest": "sha256:f9723ed7bd98c4777994324c124ca6163803e8c6171582e817434773da434034",
+          "expires_at": "2026-12-11T06:36:43Z"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846977005,
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "status": "in_progress",
+      "conclusion": null,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [
+        {
+          "number": 7,
+          "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen"
+        }
+      ],
+      "failed_steps": [],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_client_acceptance",
+      "api_artifacts": []
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846977013,
+      "name": "city-smoke / rendered-cities",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "merge_client_acceptance",
+      "api_artifacts": [
+        {
+          "id": 15816751124,
+          "name": "huntersgates-rendered-cities-cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+          "bytes": 2223620,
+          "digest": "sha256:b1952551935d0d403add36d0bca261554efcd3554811e21755c1a0e6c16707ad",
+          "expires_at": "2026-12-11T06:42:31Z"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846977038,
+      "name": "modern-smoke / independent-modern-orders (29)",
+      "status": "in_progress",
+      "conclusion": null,
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [
+        {
+          "number": 7,
+          "name": "Generate the forward manifest in a fresh normal-noise modern world"
+        }
+      ],
+      "failed_steps": [],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": false,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit",
+      "api_artifacts": []
+    },
+    {
+      "workflow": ".github/workflows/powers.yml",
+      "run_id": 47274969211,
+      "job_id": 144846977066,
+      "name": "native-staff / native-staff-candidate",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+      "source_evidence_verified": true,
+      "original_artifact_verified": true,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+        "handoff": "797775474c6fc2bb8adac43e33e5875fdeaee724",
+        "scope": "Five native staff cases and unchanged 4-stance/21-combo/29-frame verifier pass."
+      },
+      "evidence_owner": "phase6_ci_audit",
+      "api_artifacts": [
+        {
+          "id": 15813119354,
+          "name": "wukong-native-staff-diagnostics",
+          "bytes": 6811252,
+          "digest": "sha256:3e600f3dcfef11c65753c7e5e2d1f8a3ef8147da5db3ccdaf614905caaa5b6e4",
+          "expires_at": "2026-12-11T06:00:34Z"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/compatibility.yml",
+      "run_id": 47274969557,
+      "job_id": 144846400084,
+      "name": "compatibility",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+      "source_evidence_verified": true,
+      "original_artifact_verified": true,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+        "handoff": "56da2be7e1c4180a28ce3f7d682e17044726960c",
+        "scope": "841 Python checks and active alpha.1 eleven-mod server probe; no future alpha.2 activation."
+      },
+      "evidence_owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/curios-dependency-audit.yml",
+      "run_id": 47274969198,
+      "job_id": 144846392859,
+      "name": "audit",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": null,
+      "source_evidence_verified": true,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": null,
+        "handoff": "73dba3107ce5b2c07129a56f1731aa1fc9c61c02",
+        "scope": "Exact pinned public Curios JAR/API audit; this workflow has no checkout."
+      },
+      "evidence_owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "run_id": 47274969158,
+      "job_id": 144846949361,
+      "name": "windows-workshop-qualification",
+      "status": "completed",
+      "conclusion": "failure",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [
+        {
+          "number": 9,
+          "name": "Acquire the NPC-first Aegis in its own fresh Windows native world"
+        },
+        {
+          "number": 10,
+          "name": "Independently require the single Windows NPC acquisition and original custody receipts"
+        }
+      ],
+      "actual_executed_checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "source_evidence_verified": true,
+      "original_artifact_verified": true,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+        "handoff": "8ecf16013a7d9887648ba8d08e2ab6b0efdce8e9",
+        "scope": "Original Windows NPC guard failure preserved; 55 workshop and 9 provider cases passed separately."
+      },
+      "evidence_owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-preflight.yml",
+      "run_id": 47274969158,
+      "job_id": 144846949647,
+      "name": "exact-workshop-preflight",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "source_evidence_verified": true,
+      "original_artifact_verified": true,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+        "handoff": "c2e1cd50f6b4768b31fa7993463f5bbae5e4aac3",
+        "scope": "55 workshop + God1 + NPC1; unchanged strict replays and all 2959/2960 source entries verified."
+      },
+      "evidence_owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/history-rules.yml",
+      "run_id": 47274969135,
+      "job_id": 144846392602,
+      "name": "history-rules",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+      "source_evidence_verified": true,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+        "handoff": "7e8cc0793a7ac8eb4d848166b66f424bc9c5d6f8",
+        "scope": "Thirteen original standalone history smoke markers; no artifact upload defined."
+      },
+      "evidence_owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/delivery-smoke.yml",
+      "run_id": 47274969180,
+      "job_id": 144846393270,
+      "name": "upgrade",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "source_evidence_verified": true,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+        "mapping": "473f39686728f86bcb4a7011fab5e13c96168e92",
+        "scope": "Original Windows five delivery paths passed for active alpha.1 baseline."
+      },
+      "evidence_owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/currency-candidate.yml",
+      "run_id": 47274969240,
+      "job_id": 144846393461,
+      "name": "currency-trial",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+      "source_evidence_verified": true,
+      "original_artifact_verified": false,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+        "handoff": "e0f5d61e92586c7b3377bd673742fb489225294f",
+        "scope": "One original selected optional-currency native pass; no artifact/XML upload defined."
+      },
+      "evidence_owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "run_id": 47274969193,
+      "job_id": 144846447562,
+      "name": "native-process-restart (windows-latest, Windows)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "source_evidence_verified": true,
+      "original_artifact_verified": true,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+        "handoff": "99cfb295e8099879303ae21a5a0ffa54dfb2b284",
+        "scope": "Original Windows six-cut restart; unchanged replay and all 2962 source entries verified."
+      },
+      "evidence_owner": "phase6_ci_audit"
+    },
+    {
+      "workflow": ".github/workflows/phase6-workshop-restart.yml",
+      "run_id": 47274969193,
+      "job_id": 144846447827,
+      "name": "native-process-restart (ubuntu-latest, Linux)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "event": "pull_request",
+      "active_steps": [],
+      "failed_steps": [],
+      "actual_executed_checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+      "source_evidence_verified": true,
+      "original_artifact_verified": true,
+      "owner": "phase6_ci_audit",
+      "evidence": {
+        "checkout": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+        "handoff": "5bf1d7bb45fa08f3ca7af6408a3832f92ea9c1ba",
+        "scope": "Original Linux six-cut restart; unchanged replay and all 2962 source entries verified."
+      },
+      "evidence_owner": "phase6_ci_audit"
+    }
+  ],
+  "prior_source": {
+    "head": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+    "test_merge": "b28398bd03933aaa7d4a57c46d25062d0f810a8a",
+    "registration_ledger": "4df407c578dcf8691aef88b20502db8682187b65",
+    "started_snapshot": "6ab139de19e1bf095bd644e01aa71c7e702022c9",
+    "outcomes_counted_for_current_source": false
+  },
+  "limits": [
+    "No initial-ad4 or prior d9/86b/6db result qualifies the current2be tree.",
+    "Both original current-source failures remain blockers; narrower passing cases and separate diagnostics do not override them.",
+    "Terminal status alone is not a byte-level original-artifact inspection. Only explicit evidence scopes above have been independently inspected.",
+    "Original class/JAR bodies are not re-inspected where the compact artifacts do not contain them; original hosted gates remain distinct.",
+    "No rerun, ref/source mutation, merge or release action by this agent."
+  ],
+  "diagnostics": {
+    "windows_first": {
+      "source": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+      "run": 47278421357,
+      "job": 144857760274,
+      "conclusion": "failure",
+      "handoff": "d71867df14653d648ac1afb161b3933cce8c387c",
+      "scope": "Separate diagnostic source; observed_original_object false, other seven predicates true; no retrospective original2be cause proof."
+    },
+    "windows_lifecycle": {
+      "source": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+      "run": 47282504658,
+      "job": 144871241073,
+      "status": "queued",
+      "scope": "Separate immutable diagnostic, not a replacement for original current-source gate."
+    },
+    "standalone_rail": {
+      "source": "fa2d039415c3fe8a6037664b3ff2b7052ffbe1f7",
+      "run": 47267521775,
+      "job": 144821698281,
+      "conclusion": "failure",
+      "scope": "Client peer owns original watchdog/failure review; no current-source acceptance substitution."
+    }
+  }
+}

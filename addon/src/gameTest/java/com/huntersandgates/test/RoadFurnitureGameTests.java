@@ -105,9 +105,12 @@ public final class RoadFurnitureGameTests {
         var field=RoadFurnitureServer.class.getDeclaredField("ACTIVE");field.setAccessible(true);
         var active=(Map<ServerLevel,Object>)field.get(null);var previous=active.get(level);
         boolean[] finished={false},cleaned={false};int[] ticks={0},phase={0},readyWait={0},liveTicks={0};boolean[] green={false},walk={false};
+        NativeAsyncReadinessObservation.Scope[] asyncObservation={null};
         helper.assertTrue(!level.getForcedChunks().contains(position.toLong()),"The remote signal fixture starts outside all forced simulation chunks");
         Runnable cleanup=()->{
             if(cleaned[0])return;cleaned[0]=true;
+            NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);
+            NativeAsyncReadinessObservation.finish(asyncObservation[0],"original_signal_cleanup");
             RoadFurnitureServer.clear(level);if(previous!=null)active.put(level,previous);
             level.setChunkForced(position.x,position.z,false);level.getChunkSource().removeRegionTicket(COLD_FULL,position,0,position);
         };
@@ -129,6 +132,7 @@ public final class RoadFurnitureGameTests {
             if(finished[0])return;
             try{
                 ticks[0]++;
+                NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);
                 helper.assertTrue(level.getChunkSource().getChunkNow(position.x,position.z)!=null,"The actual cold FULL chunk remains loaded for the complete comparison");
                 if(phase[0]==0){
                     helper.assertTrue(!level.isPositionEntityTicking(vehicle),"Read-only FULL access remains outside native entity simulation");
@@ -137,11 +141,15 @@ public final class RoadFurnitureGameTests {
                             "A generation-only FULL chunk retains its exact constructed red/black heads through a complete real signal cycle");
                     if(ticks[0]>RoadFurnitureServer.CYCLE_TICKS){
                         com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_SIGNAL_COLD_PASSED game_tick={} fixture_ticks={} chunk={} entity_ticking=false",level.getGameTime(),ticks[0],position);
+                        asyncObservation[0]=NativeAsyncReadinessObservation.arm(helper,"cold_signal",vehicle);
                         level.setChunkForced(position.x,position.z,true);phase[0]=1;
+                        NativeAsyncReadinessObservation.progress(asyncObservation[0],ticks[0],0,phase[0],readyWait[0]);
+                        NativeAsyncReadinessObservation.admitted(asyncObservation[0]);
                     }
                     return;
                 }
-                if(!level.isPositionEntityTicking(vehicle)||!level.areEntitiesLoaded(position.toLong())){
+                if(!NativeAsyncReadinessObservation.signalOperand(asyncObservation[0],true,level.isPositionEntityTicking(vehicle))
+                        ||!NativeAsyncReadinessObservation.signalOperand(asyncObservation[0],false,level.areEntitiesLoaded(position.toLong()))){
                     if(++readyWait[0]>=4000)helper.fail("Native signal entity-chunk readiness did not complete after the ordinary forced ticket");
                     return;
                 }

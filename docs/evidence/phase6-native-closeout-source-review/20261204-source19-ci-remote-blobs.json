@@ -1,0 +1,139 @@
+{
+  "base": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "verified": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "verified_actual_remote_bytes": 11691
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "verified_actual_remote_bytes": 85575
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "verified_actual_remote_bytes": 2391
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "verified_actual_remote_bytes": 8330
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "verified_actual_remote_bytes": 937
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "verified_actual_remote_bytes": 908
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "verified_actual_remote_bytes": 329
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeLandmarkFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76945f869378d096109fae6f1a0b21c89fe42b10",
+      "verified_actual_remote_bytes": 30661
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportLandmarkGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e6ffd7769ae829a1c9a415580ec8f6251597d5e",
+      "verified_actual_remote_bytes": 10115
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4be061794c037345f35c520408aed7abbe61ceac",
+      "verified_actual_remote_bytes": 18450
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "verified_actual_remote_bytes": 65742
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+      "verified_actual_remote_bytes": 114461
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+      "verified_actual_remote_bytes": 16009
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+      "verified_actual_remote_bytes": 122134
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+      "verified_actual_remote_bytes": 22079
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalCastFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79fbb873de8f9ac2d9eb601c8a9026edef743526",
+      "verified_actual_remote_bytes": 9771
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/families/spirit_arsenal/gametest/ArsenalMasteryPlaythrough.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d05eede9efab8818eb9575598444271dc5bc8de5",
+      "verified_actual_remote_bytes": 7780
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansCueFailureObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bac317ec2502e5b26b040c5bc63c8c707fb5f46e",
+      "verified_actual_remote_bytes": 12170
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/SansRemoteCueGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4503c8aa57892e4c6389c6d18c11aaa4c295a64b",
+      "verified_actual_remote_bytes": 9889
+    }
+  ],
+  "failed": []
+}

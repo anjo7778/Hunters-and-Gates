@@ -82,6 +82,8 @@ public final class RenderedModernWorldSmoke {
     private final Path output=mc.gameDirectory.toPath().resolve("modern-evidence");
     private final long started=System.nanoTime();
     private final CityFixtureWatchdog watchdog;
+    private final JourneyCharterAvailabilityObservation charterObservation;
+    private final RailBoardingControllerObservation railControllerObservation;
     private final ModernObserverProtection observerProtection;
     private final Queue<Step> steps=new ArrayDeque<>();
     private final List<String> passed=new ArrayList<>();
@@ -91,6 +93,7 @@ public final class RenderedModernWorldSmoke {
     private final Map<String,Object> ticketTransactions=new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String,Object> nativeWaitEvidence=new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String,Object> nativeJourneyObservations=new java.util.concurrent.ConcurrentHashMap<>();
+    private Map<String,Object> railProtocolEvidence=Map.of();
     private final List<Map<String,Object>> memorySamples=new ArrayList<>();
     private long memorySampleAt;
     private volatile Map<String,Object> worldEvidence=Map.of(),facilityEvidence=Map.of(),serviceEvidence=Map.of(),reloadEvidence=Map.of();
@@ -122,6 +125,8 @@ public final class RenderedModernWorldSmoke {
         if(!Boolean.getBoolean("huntersgates.modernSmoke"))throw new IllegalStateException("Select the isolated modern client profile");
         ModernRuntimeCostProbe.arm();
         watchdog=new CityFixtureWatchdog(CityFixtureWatchdog.Fixture.MODERN,output,started,TOTAL_LIMIT,STEP_LIMIT);
+        charterObservation=JourneyCharterAvailabilityObservation.create(watchdog,!FERRY_ONLY&&orderProbe==null);
+        railControllerObservation=RailBoardingControllerObservation.create(watchdog,!FERRY_ONLY&&orderProbe==null);
         observerProtection=new ModernObserverProtection(watchdog::active);
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::rendered);
@@ -182,7 +187,8 @@ public final class RenderedModernWorldSmoke {
             }
         };
         roadJourneys=new RenderedModernRoadJourneys(journeyHarness);
-        transitJourneys=new RenderedModernTransitJourneys(journeyHarness,roadJourneys,!FERRY_ONLY&&orderProbe==null);
+        transitJourneys=new RenderedModernTransitJourneys(journeyHarness,roadJourneys,!FERRY_ONLY&&orderProbe==null,charterObservation);
+        transitJourneys.railControllerObservation(railControllerObservation);
         privateAircraftJourneys=new RenderedPrivateAircraftJourneys(journeyHarness,roadJourneys);
         waitFor("title screen ready",()->mc.screen instanceof TitleScreen&&mc.getOverlay()==null);
         action("open ordinary new-world screen with exact native runtimes",()->{
@@ -276,7 +282,7 @@ public final class RenderedModernWorldSmoke {
         serverAction("stop training through its production cleanup",p->check(TrainingService.stop(p,false,"Disposable rendered acceptance stop").ok(),"Training stop failed"));
 
         action("begin observed journey cost window",()->ModernRuntimeCostProbe.window(ModernRuntimeCostProbe.Window.JOURNEYS));
-        serverAction("protect the disposable noncombat journey observer from mob attacks",observerProtection::begin);
+        serverAction("protect the disposable noncombat journey observer from mob attacks",p->{observerProtection.begin(p);JourneyMovementChunkObservation.arm(p);});
         roadJourneys.appendJourneysAndGallery();
         serverAction("require complete generated native rail connections",p->check(RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions().isEmpty(),"Native rail geometry was omitted: "+RailInfrastructureServer.planFor(p.serverLevel()).orElseThrow().omissions()));
         serverAwait("automatic native rail registration and depot paths ready",p->{
@@ -291,7 +297,7 @@ public final class RenderedModernWorldSmoke {
         });
         transitJourneys.appendJourneys();
         privateAircraftJourneys.appendJourneysAndGallery();
-        serverAction("remove the disposable observer guard before the real checkpoint",observerProtection::end);
+        serverAction("remove the disposable observer guard before the real checkpoint",p->{observerProtection.end(p);JourneyMovementChunkObservation.close();});
         serverAction("checkpoint the original wallet deed and native fleet",p->{
             walletSaved=PlayerGuildFunds.balance(p);savedGameTime=p.serverLevel().getGameTime();
             var simulator=MtrNativeAdapter.simulator(p.serverLevel()).orElseThrow();savedNativeClock=simulator.getCurrentMillis();
@@ -531,7 +537,11 @@ public final class RenderedModernWorldSmoke {
         try{
             tick++;
             if(generationFailure!=null)throw new IllegalStateException("Modern generation-order load failed",generationFailure);
-            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){sampleMemory();report("running",null);}
+            if(System.nanoTime()-memorySampleAt>=15_000_000_000L){
+                sampleMemory();
+                if(RailPassengerProtocolObservation.enabled())railProtocolEvidence=RailPassengerProtocolObservation.currentSnapshot();
+                report("running",null);
+            }
             if(mc.screen!=null&&mc.screen.getClass().getName().equals("org.mtr.screen.BetaWarningScreen")){
                 // The exact pinned client requires twenty seconds of visible warning
                 // before its ordinary Escape handler accepts acknowledgement.
@@ -555,8 +565,11 @@ public final class RenderedModernWorldSmoke {
     }
     private boolean armNextStep(){
         step=steps.poll();
-        if(step==null){if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
+        if(step==null){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);if(!watchdog.finish())return false;finished=true;report("passed",null);LOG.info("HUNTERS_GATES_MODERN_SMOKE_PASSED: {} checks, {} screenshots",passed.size(),screenshots.size());mc.stop();return false;}
         LOG.info("Modern verification: {}",step.name);stepToken=step.nativeClock?watchdog.beginNativeStep(step.name,System.nanoTime()):watchdog.beginStep(step.name,System.nanoTime());if(stepToken<0)return false;
+        try{ModernSlowTickObservation.fixtureStep(step.name);}catch(Throwable ignored){} // Observer only; original step and failure flow remain authoritative.
+        JourneyCharterAvailabilityObservation.step(charterObservation,stepToken);
+        RailBoardingControllerObservation.step(railControllerObservation,stepToken);
         stepNeedsStart=true;report("running",null);return true;
     }
     private boolean dismissTutorial(){
@@ -564,7 +577,7 @@ public final class RenderedModernWorldSmoke {
         var s=mc.screen;int w=Math.min(society?560:590,s.width-36),h=Math.min(society?300:318,s.height-36),left=(s.width-w)/2,top=(s.height-h)/2,bw=(w-60)/3;
         check(s.mouseClicked(left+14+bw+8+bw/2.0,top+h-29,0)&&mc.screen!=s,"Native tutorial Later handler failed");return true;
     }
-    private void fail(Throwable error){observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
+    private void fail(Throwable error){JourneyCharterAvailabilityObservation.close(charterObservation);RailBoardingControllerObservation.close(railControllerObservation);observerProtection.abandon();if(transitJourneys!=null)transitJourneys.abandonEndpointExploration();if(finished||!watchdog.finish())return;finished=true;LOG.error("HUNTERS_GATES_MODERN_SMOKE_FAILED at {}",step==null?"startup":step.name,error);report("failed",error.toString());mc.stop();}
     private void sampleMemory(){
         memorySampleAt=System.nanoTime();var heap=java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage();
         long collections=0,collectionMillis=0;
@@ -577,6 +590,8 @@ public final class RenderedModernWorldSmoke {
                 "gc_collections",collections,"gc_millis",collectionMillis,"step",step==null?"startup":step.name));
     }
     private void report(String status,String error){try{
+        Map<String,Object> railProtocol=RailPassengerProtocolObservation.enabled()&&("passed".equals(status)||"failed".equals(status))
+                ?RailPassengerProtocolObservation.finishAndSnapshot():railProtocolEvidence;
         Map<String,Object> evidence=new LinkedHashMap<>();evidence.put("schema",1);evidence.put("status",status);evidence.put("source_commit",System.getenv().getOrDefault("GITHUB_SHA","local"));evidence.put("recorded_at",Instant.now().toString());evidence.put("current_step",step==null?"startup":step.name);evidence.put("error",error);
         evidence.put("screen",mc.screen==null?"none":mc.screen.getClass().getName());
         if(mc.screen instanceof CityTerminalScreen terminal)evidence.put("terminal_snapshot",terminal.snapshot());
@@ -584,9 +599,17 @@ public final class RenderedModernWorldSmoke {
         evidence.put("fixture",FERRY_ONLY?"coastal_ferry":orderProbe==null?"modern_complete":"modern_generation_order");
         evidence.put("fixture_total_limit_millis",TOTAL_LIMIT/1_000_000);evidence.put("memory",List.copyOf(memorySamples));
         if(!captureDiagnostic.isEmpty())evidence.put("capture_diagnostic",captureDiagnostic);
+        if("passed".equals(status)||"failed".equals(status))ModernRuntimeCostProbe.finishSlowTickObservation();
         evidence.put("runtime_cost",ModernRuntimeCostProbe.snapshot());
+        Map<String,Object> movementChunks=JourneyMovementChunkObservation.snapshot(step==null?"startup":step.name,"passed".equals(status)||"failed".equals(status));
+        if(!movementChunks.isEmpty())evidence.put("journey_movement_chunk_observation",movementChunks);
+        Map<String,Object> roadDriver=RoadDriverDecisionObservation.snapshot("passed".equals(status)||"failed".equals(status));
+        if(!roadDriver.isEmpty())evidence.put("road_driver_decision_observation",roadDriver);
+        JourneyCharterAvailabilityObservation.appendFrozen(evidence,watchdog);
+        RailBoardingControllerObservation.appendFrozen(evidence,watchdog);
         if(!nativeWaitEvidence.isEmpty())evidence.put("native_waits",Map.copyOf(nativeWaitEvidence));
         if(!nativeJourneyObservations.isEmpty())evidence.put("native_journey_observations",Map.copyOf(nativeJourneyObservations));
+        if(!railProtocol.isEmpty())evidence.put("native_rail_protocol_observation",railProtocol);
         if(!observerProtection.snapshot().isEmpty())evidence.put("observer_protection",observerProtection.snapshot());
         evidence.put("scope",orderProbe==null?"Actual native world creation, automatically generated assets, native terminal interactions and same-world save/rejoin. Customer funding, observer relocation and exploration requests are disposable fixture actions.":"One independent fresh modern world with a frozen cold manifest, explicit ordered FULL requests, retained full-height block-ID scans and normal save/shutdown. Cross-world equality is checked independently.");
         if(orderProbe!=null)evidence.put("generation_order",orderEvidence);

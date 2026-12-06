@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "kind": "CA3_held_closed_support_carry_source_rationale",
+  "status": "SOURCE_PROPOSAL_NOT_COMPOSED_NOT_EXECUTED",
+  "ready": false,
+  "selected": false,
+  "baseline": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "candidate": {
+    "size_bytes": 177429,
+    "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+    "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+  },
+  "derivation": {
+    "size_bytes": 5774,
+    "sha256": "9d2f4da7835db260d364c027e6cb6ee45ae3f9a51f22c4734cf5a79bedd03356",
+    "git_blob": "1264772d9fe7dcb22f3dfc1725bf8112383d0615"
+  },
+  "patch": {
+    "size_bytes": 5424,
+    "sha256": "a51179f4aa7cc26f2fa4b8dcc9d06065e941ebd8055e4f92c76b0c299f728116",
+    "git_blob": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec"
+  },
+  "actual_analysis": {
+    "size_bytes": 8367,
+    "sha256": "549d4321250cbc02ef5da95ffb4723e82235a6cc93486832baa80a17c137fc76",
+    "git_blob": "0d431f29c2565cd924aa39a8467a16862dd8b368"
+  },
+  "actual_facts": {
+    "size_bytes": 11078,
+    "sha256": "5238a2e082c759ff52260321be3a046ab4916d4fa8958a34cc60532624bec668",
+    "git_blob": "51c4f9b9c1388f036414c1890fe42411fed65008"
+  },
+  "actual_literals": {
+    "size_bytes": 63372,
+    "sha256": "77b0b149fd0309f6e297ed6ea1b65cd7becbde9403c4a2ff984fa1b81e8075f3",
+    "git_blob": "938eea543183794a106ef57447586d093bb737ca"
+  },
+  "changes": [
+    {
+      "scope": "Prepared support context",
+      "detail": "RailPreparedWindow captures the same player/level/ticket/journey/leg guards previously owned only by RailClosedApproach, at its existing creation. No new native identity or world query."
+    },
+    {
+      "scope": "Context and screen invalidation",
+      "detail": "Before the existing hold call, invalid paid/client context or non-null screen clears the retained prepared object and invokes the existing owner reset. Original owner-specific invalidation remains."
+    },
+    {
+      "scope": "Live-visit loss",
+      "detail": "The original lazy context/scan/owner checks stay first; their reset still clears owned preparation. Only after those pass does the original missing-current-and-no-same-open-door check run. It detaches owner.prepared only when identical to leg.railPreparedWindow, held, closed and context-valid."
+    },
+    {
+      "scope": "Active owner retirement",
+      "detail": "The entire original resetClosedRailApproach remains unchanged. Detaching the valid prepared reference before this reset preserves safe waiting support while clearing the current visit/path and stopping ordinary forward/jump input."
+    },
+    {
+      "scope": "Continued validation",
+      "detail": "The existing hold validator already ran on this same callback before scanning. Invalid support clears the Leg pointer, making the carry identity condition false. Future callbacks repeat that same support/posture check."
+    }
+  ],
+  "unchanged": [
+    "Existing original lazy open permission and eligible-door geometry collection.",
+    "CA2 positive-denied continuation is current-owner-only and cannot populate nearest.",
+    "Native local/authority handling, exact sameRailDoor, observed nonpositive same-vehicle closure, held/closed fresh-open release.",
+    "Legacy prepared-window guard prevents creation of another approach owner.",
+    "All current-support, loaded-chunk, player body, crouch/floor/ordinary path/input checks.",
+    "Original reset method, native clocks/deadlines, finite timetable bounds, actors, routes, ticket/currency and native boarding.",
+    "All workflow files, observation flags, caps and report schemas."
+  ],
+  "intentional_effect": "A context-valid safe held-and-closed support wait may survive disappearance or movement of its old native visit. It still cannot enter until the original current eligible-open scan validates exactly the retained same body/car/model/box/target.",
+  "limits": [
+    "Exact runtime reset call/tick is inferred from contiguous recorded phase pairs plus source clearing sites, not directly captured.",
+    "This is a fixture lifecycle correction; it does not prove future native admission, dwell time, or qualification success.",
+    "No different-body release, moving-target approach, force mount, pose change, new schedule, arbitrary delay, or limit widening.",
+    "Source static gate is not a Java compilation or hosted acceptance result."
+  ],
+  "validation_proposal": {
+    "candidate_source": {
+      "size_bytes": 177429,
+      "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+      "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+    },
+    "workflow_changes": 0,
+    "route": "After root source selection and independent complete actual-tree review, run the mandatory fresh 21-job canonical qualification on that changed source.",
+    "extra_isolated_journey_run_selected": false,
+    "execution_authority": "Root only; no new original allocation, commit, ref or native invocation by this author."
+  }
+}

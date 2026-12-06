@@ -1,0 +1,32 @@
+{
+  "commit": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+  "tree": "e53168253318057d0b6b1bf349194dc29e8b9cfb",
+  "parents": [
+    "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647"
+  ],
+  "all_declared_source_files_independently_verified": true,
+  "source_files": 2960,
+  "source_bytes": 20862765,
+  "ordered_actual_source_binding_sha256": "ff02cb1f55838586d0458bcdae9cf76234193b20cc84e6e83485ff9ac55e6eaf",
+  "selected_sources": {
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "git_blob": "5f9c3546d995dd169dda58a213ef009cd6caea7d",
+      "sha256": "0435e23a1827d467132d1910c2c0e9647f06730dbd98de8eecd015ca1c70ee48",
+      "bytes": 65742
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+      "bytes": 85115
+    },
+    "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+      "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+      "bytes": 8786
+    }
+  },
+  "compiled_class_bytes_independently_verified": false
+}

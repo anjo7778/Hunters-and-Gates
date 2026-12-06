@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "kind": "independent_read_only_actual_original_analysis",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "source": {
+    "commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "tree": "a63480f356db4746d90423724b29e82e8c55391c"
+  },
+  "original": {
+    "run_id": 47351621447,
+    "job_id": 145105267837,
+    "attempt": 1,
+    "conclusion": "failure",
+    "artifact_id": 15856377223,
+    "artifact_bytes": 11529122,
+    "artifact_sha256": "c695adbfe4af017b1343d1ad00d2e47765b955797af7b217b956b9838a35d0e8",
+    "report": {
+      "size_bytes": 992870,
+      "sha256": "23fd42b03602ed03388da7c1d94df1a6157f3cb7787a3309056ad466d7b7e47c",
+      "git_blob": "4c9239e6e81711e31002952c567da549c1bcbe37"
+    },
+    "watchdog": {
+      "size_bytes": 16813,
+      "sha256": "c5316d7875c9462e38a8b5072652ddba623ffde76f3b66584dec26f3166d7dcc",
+      "git_blob": "2c454d34ea86313a8363787ed842c2855bf2e7fb"
+    }
+  },
+  "scope": "Read and independently Git/SHA256-hashed the already-preserved original report/watchdog and four exact-source files. Recomputed sample ages and every retained Metro native-clock interval. No original endpoint retrieval, local executor, JVM, native test, source mutation or ref action.",
+  "outcome": {
+    "status": "failed",
+    "current_step": "walk through the actual native open doors for metro_transfer leg 1",
+    "error": "Disposable city fixture watchdog: native-schedule deadline exceeded",
+    "completed_checks": 786,
+    "capture_keys": 36,
+    "air_passenger_journey_exercised": false,
+    "reopen_ticks": 0,
+    "final_acceptance_granted": false
+  },
+  "source_bindings": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernSlowTickObservation.java",
+      "size_bytes": 15639,
+      "sha256": "7ab050beb1ab960ea2a21b12deacccfaaa4d2ad3179b1093c4bfcb138823b780",
+      "git_blob": "92ed8dc275135acd6e50191d166c07599bd49efe",
+      "exact_source_tree_leaf": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/ModernRuntimeCostProbe.java",
+      "size_bytes": 15231,
+      "sha256": "efd8507419638cb6939cca9887ae5c0777f6dd6f5cad69fcded096bd6e347f50",
+      "git_blob": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+      "exact_source_tree_leaf": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/CityFixtureWatchdog.java",
+      "size_bytes": 18713,
+      "sha256": "07c63eea51054225218e78b78440ae0667fdb807bf082edfb69479b113a18917",
+      "git_blob": "9f45488951617244f11d0ed01b9bdb815af89581",
+      "exact_source_tree_leaf": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "size_bytes": 56655,
+      "sha256": "ffa91a870ef9439ab7f33c518f675f8fd178f239cfd38853173beb013ab98f1e",
+      "git_blob": "5f88e379828f77953f1d3787cb11d54bd2a48624",
+      "exact_source_tree_leaf": true
+    }
+  ],
+  "measured_findings": [
+    {
+      "samples": [
+        1,
+        2
+      ],
+      "token": {
+        "session": 1,
+        "thread_id": "2701",
+        "game_tick": "2200",
+        "tick_start_nanos": "659935688561"
+      },
+      "ages_nanos": [
+        "2423329401",
+        "10436601752"
+      ],
+      "native_stack_path": "HunterPresenceManager.tick -> maintainAmbientPresence -> assignAmbientGroup -> findDryHunterSpawn -> Level.getHeight -> ServerChunkCache.getChunk -> MainThreadExecutor.managedBlock -> BlockableEventLoop.waitForTasks",
+      "meaning": "Both sampled instants within the same active native tick show the server thread in synchronous native chunk acquisition along ambient hunter spawn selection.",
+      "limits": "No chunk/dimension/future/worker identity or uninterrupted wait history was captured. The two identical caller chains do not establish one continuous 8.013-second wait or one chunk. No per-tick completed duration is recorded.",
+      "step_binding": {
+        "source_log_blob": "493f939b0b6258a527e96bce955233814e67e6d3",
+        "acquisition_scope": "CI peer supplied exact original line numbers, timestamps and message fields from its already-held original; this review did not fetch the full original log.",
+        "earlier": {
+          "line": 3020,
+          "timestamp": "2026-12-04T14:23:38.3519817Z",
+          "message": "Modern verification: record the original native player before road directions"
+        },
+        "later": {
+          "line": 3021,
+          "timestamp": "2026-12-04T14:23:49.0469842Z",
+          "message": "Modern verification: start native road directions to the selected bus destination"
+        },
+        "consequence": "The two tick-2200 samples lie between these consecutive original verification markers. The sampler itself has no fixture-step field; this is a timestamp association, not proof that the named fixture callback caused the native wait."
+      }
+    },
+    {
+      "samples": [
+        3
+      ],
+      "token": {
+        "session": 1,
+        "thread_id": "2701",
+        "game_tick": "44999",
+        "tick_start_nanos": "2805222180171"
+      },
+      "age_nanos": "2452855159",
+      "native_stack_path": "GateSeeding.onLevelTick -> seedNear -> findGround -> standable -> Level.getFluidState -> Level.getChunkAt -> ServerChunkCache.getChunk -> MainThreadExecutor.managedBlock -> BlockableEventLoop.waitForTasks",
+      "meaning": "This sampled instant falls inside the retained Metro native wait and shows the server thread in synchronous native chunk acquisition along gate ground selection.",
+      "adjacent_progress": {
+        "from_tick": 44964,
+        "to_tick": 45000,
+        "native_delta_ms": 1800,
+        "wall_delta_ms": 5146,
+        "wall_minus_native_ms": 3346
+      },
+      "limits": "The native progress interval brackets the sampled tick and supports a local hitch, without assigning the entire interval to the visible method or identifying the chunk producer. It does not establish the cause of the full Metro failure."
+    },
+    {
+      "kind": "full_metro_wait",
+      "observations": 1090,
+      "schedule_revalidations": 1090,
+      "all_riding_values_empty": true,
+      "tick_delta": 44137,
+      "native_delta_ms": 2206850,
+      "wall_delta_ms": 2210173,
+      "wall_minus_native_ms": 3323,
+      "mean_tps": 19.96992995570935,
+      "all_adjacent_native_intervals_exact_50ms_per_tick": true,
+      "meaning": "The complete retained Metro wait advances near 20 TPS; the recorded transient native waits do not support sustained server starvation as the explanation for this nonboarding outcome."
+    },
+    {
+      "kind": "window_metrics",
+      "journeys_ticks": 69642,
+      "journeys_max_tick_ns": 10550640878,
+      "journeys_sum_tick_ns": 475019227156,
+      "journeys_mean_tick_ns": 6820872.851957153,
+      "journeys_transport_pass_max_ns": 9064663,
+      "journeys_transport_pass_sum_ns": 3240839708,
+      "transport_budget_violations": 0,
+      "limits": "Histogram upper bounds are not exact percentile durations. TransportService.advance is narrower than the native MTR engine/world/chunk work. Holder high-water counts are visible holder-map sizes, not FULL/ticking counts. These whole-run aggregates do not uniquely assign a caller or phase to each completed tick."
+    },
+    {
+      "kind": "watchdog_instant",
+      "server_thread": "2701",
+      "state": "RUNNABLE",
+      "path": "MinecraftServer.waitUntilNextTick -> managedBlock -> waitForTasks",
+      "tickServer_frame_present": false,
+      "meaning": "The later watchdog stack is between native ticks; it is not an active-tick deadlock proof."
+    }
+  ],
+  "sampler_coverage": {
+    "requests": 3,
+    "accepted_samples": 3,
+    "first_samples": 3,
+    "tail_samples": 0,
+    "observer_errors": 0,
+    "stale_token_samples": 0,
+    "missing_tick_frame_samples": 0,
+    "depth_limited_missing_tick_frame_samples": 0,
+    "return_hook_samples_omitted": 0,
+    "unavailable_thread_info": 0,
+    "replaced_open_tokens": 0,
+    "dead_thread_tokens": 0,
+    "evicted_tail_samples": 0,
+    "per_tick_limit_poll_skips": 0,
+    "in_flight_stack_requests": 0,
+    "query_elapsed_nanos_sum": "11641080",
+    "query_elapsed_nanos_max": "6146749",
+    "all_three_rows_untruncated": true,
+    "limits": {
+      "first_samples": 4,
+      "frames": 64,
+      "second_sample_delay_nanos": "8000000000",
+      "requests": 64,
+      "frame_chars": 192,
+      "tail_samples": 12,
+      "minimum_tick_age_nanos": "2000000000",
+      "sessions": 4,
+      "poll_millis": 1000,
+      "frame_text_chars_per_sample": 4096
+    },
+    "scope": "Journeys-only sampling at 1-second cadence after a tick is at least 2 seconds old; at most 2 requests per tick with an 8-second second-sample gap. Lack of samples does not exclude shorter ticks, between-poll stalls, or unobserved work. JVM stack request time excludes some bookkeeping and does not measure all induced perturbation."
+  },
+  "cached_report_boundary": {
+    "watchdog_evidence_scope": "last completed report; no post-timeout world queries",
+    "sampler_running_in_report": true,
+    "sampler_stop_reason": "running",
+    "explanation": "CityFixtureWatchdog rewrites the last completed serialized report and takes a separate thread dump; it does not call normal passed/failed reporting cleanup or take fresh world/probe snapshots. Thus running=true is retained pre-timeout state, not evidence of a leaked sampler. Its 66ms step_elapsed value measures the last refreshed native progress heartbeat, not total time spent boarding. Native-schedule expiry is a separate exact-clock comparison."
+  },
+  "conclusions": {
+    "supported": "Two source-located native synchronous chunk waits were actually observed, with bounded transient impact in this run.",
+    "unsupported": [
+      "A specific stalled worker, chunk, dimension or deadlock",
+      "The reason no native Metro boarding succeeded",
+      "The old 6a AIR stall cause or any new AIR performance result",
+      "A forced/preloaded chunk, actor, timer or authority repair"
+    ],
+    "recommended_source_change_from_this_review": null
+  },
+  "complete_raw_originals_remain_authority": true
+}

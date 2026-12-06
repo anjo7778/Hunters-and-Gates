@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "terminal original log preserved; original artifact inspection pending",
+  "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "run_id": 47331688003,
+  "job_id": 145036654707,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/terminal-run-api.json",
+      "blob": "e87d292d5937cbe34e2ef024d28de16243f3514b",
+      "bytes": 14318,
+      "sha256": "799c00ba21626c4f11b2f2393b9d12bf21c5c6ed9bfbea5a0c8a4dce8cbabbaa"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/terminal-jobs-api.json",
+      "blob": "2340b09f2cb1454941983d71bbbd2ffaf6c55337",
+      "bytes": 2850,
+      "sha256": "1c76ebe941d1059c200e4ec3b2695e5bb60777889b87268d87f2fe535455053a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/terminal-artifacts-api.json",
+      "blob": "a07b809f1628496db6dc1d710f3f6b5343031e57",
+      "bytes": 922,
+      "sha256": "d49ae9105fb50b6dcabd1daa21647e57e038b060aa64b09f2809a45612d9df88"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/original-job.log.txt",
+      "blob": "4d8a24a9fc47046920536afcd4a950e2e255c01d",
+      "bytes": 4575104,
+      "sha256": "7f7908d605c53ebef5fdb4281d765aedd9d942b381c25714c48ff373e0fecdf3"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/preliminary-log-review.json",
+      "blob": "49b87cbf212b594564df179701daaf7732ef711a",
+      "bytes": 14949,
+      "sha256": "2f1257a8667a1c69a1d3cafbd7cdd7bac7065b870dabed3510bf161b2879a76b"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/literal-log-selection.json",
+      "blob": "314f186493cb587d7deaee54af3364613dd7f6f3",
+      "bytes": 711093,
+      "sha256": "79f96cdaf17715d6a49672d79bd58bba225c8141b8be4ebee55cfc9aa7104dbd"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/original-request-receipt.json",
+      "blob": "f93ee480029deb8893b183943a2aab5e5b1a29a4",
+      "bytes": 1043,
+      "sha256": "2ad36b4c92e78dd67eb6a411f3e9eb32aaccae1fb214455f2899245a59bcc7a1"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-6a64c571-original-log/README.md",
+      "blob": "8fdf6f31679f3c558bcd7560e97354f81c288719",
+      "bytes": 2154,
+      "sha256": "34df1a0eaf15af2b67a76e48d1c5f42d14fccad8ebf4fefccbb225ec874bdb6b"
+    }
+  ],
+  "tree_elements_blob": "99ab19cea54e92bf9d072bb6c2f93c7610e5ad73",
+  "total_files": 8,
+  "total_bytes": 5322433,
+  "notes": [
+    "All listed blobs were actually uploaded and independently Git-hash checked.",
+    "No original ZIP downloaded by this agent; no native rerun or ref change.",
+    "Future original artifact inspection/strict replay and any protocol interpretation are separate."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "phase6_slow_active_tick_observation_author_review",
+  "source_manifest": "171ebf9e4315bbdba9350d922e1a25117ffe7169",
+  "original_air_review": "596e74b618d2de2d4e1785916f83dc2be494082c",
+  "source_only": true,
+  "conclusion": "Observation candidate; no slowdown repair or native acceptance claim.",
+  "scope": [
+    "Only a new clientTest JDK-only helper and five additive original cost-probe edits. Complete original probe bytes reconstruct exactly after removing those edits.",
+    "Original begin/end nanoTime statements, metrics, histogram bins, native world getters, transport callbacks, resource sampling and original HEAD/RETURN mixin are unchanged. Publication overhead can contribute to observed active-tick time; no subtraction or hidden widening is applied.",
+    "The server publishes cached session/window/gameTick/start values and its actual Thread. It does no stack query, wait, join or storage-lock acquisition for the sampler. JVM stack capture and formatting happen only on the observer daemon.",
+    "One opt-in daemon, four fixed live-token slots; JOURNEYS only; at most64 one-thread/max64-frame JVM requests; one per >=1s sampler cadence; at most2 requests per open tick, initial age>=2s and second>=8s after the first.",
+    "First4 plus latest12 accepted samples; per sample at most64 frame strings,192UTF-16 units per frame and4096 frame-text units total; metadata strings capped128/256/160. Retained samples contain values only.",
+    "Exact active token/liveness revalidated before and after request and immediately before retention. Return-hook frames and stacks without an observed native tick frame are omitted, with deep/unknown-frame count separate. The same retained sample may end before a later report; its original time/phase remains explicit.",
+    "Original RETURN clears only matching session/start/thread after the unchanged end timestamp. Finish disables publication, clears all live references and interrupts only the daemon without join. A late publication rechecks running and clears itself; an in-flight query can outlive finish until it returns, explicitly reported.",
+    "All diagnostics are disabled without both exact opt-in property and existing modernSmoke arm. Normal terminal WorldSmoke5f88 invokes the supplied public finish accessor; running snapshots do not close it.",
+    "Per-request query time, in-flight count, stale/no-info/no-tick/return-hook omissions, errors, replaced/dead tokens, tail evictions and request-budget stop are explicit. After budget exhaustion unseen work is unknown, not reconstructed."
+  ],
+  "validation_scope": "V8 exact source reconstruction and finite-state/cap arithmetic models; public Java21 API review. These are not Java compilation, JVM concurrency execution, native qualification or an overhead benchmark.",
+  "pending": "Independent CI source peer and complete composition/native job are required; root owns launch."
+}

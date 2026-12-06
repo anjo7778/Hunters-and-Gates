@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "reviewer": "merge_client_acceptance",
+  "review_type": "independent_static_source_and_native_API_review",
+  "outcome": "no_material_issue_found",
+  "candidate_files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "git_blob": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+      "size_bytes": 16009,
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "git_blob": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+      "size_bytes": 122134,
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d",
+      "baseline": {
+        "git_blob": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+        "size_bytes": 121626,
+        "sha256": "5520c71477a7bf33c61f17a26a64c8705c640c10e39e737d03d1fba42986ba13"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "git_blob": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+      "size_bytes": 22079,
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948",
+      "baseline": {
+        "git_blob": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+        "size_bytes": 21644,
+        "sha256": "60a9730db00a94d6fb323d5f57972469790f0b4e1a1448169dd4b4f6ea33c49c"
+      }
+    }
+  ],
+  "candidate_patch": {
+    "git_blob": "ebce8652750511a2e5a6cbeaabee1ed0e524d56b",
+    "size_bytes": 19093,
+    "sha256": "fbbed2a2a651dd23680fcc22065748a86695944f2c973a42be27c8c5d36cb01c"
+  },
+  "baseline_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "pinned_source_archive": {
+    "path": "/workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "exact_members_verified": 16
+  },
+  "findings": [
+    "Both original failure bounds and messages remain mandatory: roadside >=180; residence <240 after its original increment. The original readiness result is evaluated once; failure reporting cannot convert it into success because the refusal stays in finally.",
+    "No new observer call occurs on a successful path. Original setup, held actors, readiness checks, visibility changes, behavior assertions and cleanup remain in the caller.",
+    "Pinned ChunkMap visible/updating lookups are map.get; public holder futures/scalars, native manager load/visibility maps, distance-manager ticking-range and held actor values read existing state. No acquisition, request, join, native queue advancement or state mutation is introduced.",
+    "Existing ticket map.get avoids the mutating getTickets helper. Existing IO/deserializer metadata is labeled shared/non-atomic and cannot identify per-chunk progress. Queue iteration is capped; no poll/remove is called.",
+    "Future status uses isDone and getNow only. Read failures are bounded class labels. Original failure remains decisive even if reporting throws.",
+    "Bounds are64 watched chunks,256 queue entries,8 ticket rows per chunk,4 held actors and128KiB output. Missing/truncated state is reported, not filled with acceptance values.",
+    "Observer imports no optional Society type. Output stays under the existing modern-native-evidence collector for recognized full/absence directories."
+  ],
+  "limitations": [
+    "No Java compilation, native execution, runtime failure reproduction or repair claim.",
+    "The snapshot is taken after refusal and does not reconstruct the original short-circuit operands atomically. Shared queue and later actor state are diagnostic only.",
+    "No cause is assigned to any prior readiness failure."
+  ]
+}

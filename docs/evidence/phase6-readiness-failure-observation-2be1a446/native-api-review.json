@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "purpose": "Read-only native API binding for failure-only fixture observations; not native execution",
+  "pinned_source": {
+    "archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "files": [
+      {
+        "member": "net/minecraft/server/level/DistanceManager.java",
+        "size": 23492,
+        "sha256": "fd837adb673cdaabee87a195a23f16aceec1ce58f9486bf0f4d9ef217e7ca760"
+      },
+      {
+        "member": "net/minecraft/server/level/ChunkHolder.java",
+        "size": 14918,
+        "sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6"
+      },
+      {
+        "member": "net/minecraft/server/level/GenerationChunkHolder.java",
+        "size": 13192,
+        "sha256": "e6c100571befa4fa2736b8bc03b46d73aa30bf9912d3dc5bb7f282feb628900c"
+      },
+      {
+        "member": "net/minecraft/server/level/ServerLevel.java",
+        "size": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925"
+      },
+      {
+        "member": "net/minecraft/server/level/ServerChunkCache.java",
+        "size": 22621,
+        "sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"
+      },
+      {
+        "member": "net/minecraft/server/level/ChunkMap.java",
+        "size": 60373,
+        "sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"
+      },
+      {
+        "member": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+        "size": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"
+      },
+      {
+        "member": "net/minecraft/world/level/entity/ChunkEntities.java",
+        "size": 606,
+        "sha256": "947e3cb5d30dbdb733eb02ddfa37e7e88af3f2db097df98bba9a8199f044c2e9"
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+        "size": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/storage/SimpleRegionStorage.java",
+        "size": 1991,
+        "sha256": "9ac13716bcf93967f0aab60c22111ab4c694085ac36f6df04a6eba0b40b75153"
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/storage/IOWorker.java",
+        "size": 11438,
+        "sha256": "a72ead740db0ccc239a4de8e3ef96ff4c3a4aae3bd3c7ab18aaf7b00938248fc"
+      },
+      {
+        "member": "net/minecraft/util/thread/ProcessorMailbox.java",
+        "size": 4670,
+        "sha256": "33df74040d084448616c6ea2d878e11f4f659649126db5f7886c2d4df09270a6"
+      },
+      {
+        "member": "net/minecraft/util/thread/StrictQueue.java",
+        "size": 2945,
+        "sha256": "a15b7da181b252c4e1bdc3ec236151cad14fed99200c41252463208d2752ae72"
+      },
+      {
+        "member": "net/minecraft/server/level/Ticket.java",
+        "size": 2301,
+        "sha256": "7ee631cb9ac4d977d20d37112ca2f246fde1794a473faeb0445ed83c3f950044"
+      },
+      {
+        "member": "net/minecraft/util/SortedArraySet.java",
+        "size": 6333,
+        "sha256": "b6e7f72ef110f026d29b28a64fe930fb2b30ebc45bf831c2af87434cff83e0da"
+      },
+      {
+        "member": "net/minecraft/gametest/framework/GameTestHelper.java",
+        "size": 43982,
+        "sha256": "b6f853221e379c1413ab80c74b6ca90a063061fbc8c4a771b885939adb57005b"
+      }
+    ]
+  },
+  "read_groups": [
+    {
+      "owner": "ServerLevel",
+      "read": "entityManager (private field); areEntitiesLoaded; isPositionEntityTicking",
+      "mechanism": "The existing manager field is held. Loaded status is an existing per-chunk map equality; ticking is existing manager visibility AND distance-manager ticking range. The observer reads the two ticking operands separately after the original failure."
+    },
+    {
+      "owner": "PersistentEntitySectionManager",
+      "read": "chunkLoadStatuses, chunkVisibility, chunksToUnload, loadingInbox, permanentStorage; canPositionTick",
+      "mechanism": "Only existing maps/set/queue/reference are read. PENDING is set before native loadEntities; LOADED is set only when the ordinary manager drains completed ChunkEntities. The diagnostic does not call either operation."
+    },
+    {
+      "owner": "EntityStorage / SimpleRegionStorage / IOWorker",
+      "read": "emptyChunks, entityDeserializerQueue, simpleRegionStorage.worker, mailbox, pendingWrites.size",
+      "mechanism": "Reflective access reads already-created storage objects and queue counters only. Shared queue metadata has no asserted per-watched-chunk owner. Native load/read methods are never invoked."
+    },
+    {
+      "owner": "ProcessorMailbox / StrictQueue",
+      "read": "status AtomicInteger; queue; fixed priority size; bounded ordinary-queue iterator",
+      "mechanism": "Closed bit1/scheduled bit2 are read, not interpreted as running work. FixedPriorityQueue.size is an AtomicInteger read. Ordinary queue iteration stops at256 and never polls/removes."
+    },
+    {
+      "owner": "ChunkMap / ChunkHolder / GenerationChunkHolder",
+      "read": "getVisibleChunkIfPresent; protected getUpdatingChunkIfPresent; holder scalar getters and existing futures",
+      "mechanism": "Both holder lookups are map.get. Full/ticking/entity-ticking accessors return existing futures. Inspection only calls isDone/getNow without waiting. No getChunk, getChunkNow, scheduling or native cache update."
+    },
+    {
+      "owner": "DistanceManager / Ticket / SortedArraySet",
+      "read": "tickets field map.get(key); inEntityTickingRange; Ticket.getType/getTicketLevel",
+      "mechanism": "The private mutating getTickets method is not called. SortedArraySet extends AbstractSet, so its existing bounded iteration and size are valid Collection operations."
+    },
+    {
+      "owner": "ChunkEntities",
+      "read": "getPos",
+      "mechanism": "Returns the existing final position; the diagnostic does not iterate or admit loaded entities."
+    },
+    {
+      "owner": "GameTestHelper / held Entity",
+      "read": "absolutePos(ZERO), getTick; held UUID/native ID/tickCount/coordinates/removal/level",
+      "mechanism": "Only already-held test geometry, native clock and actor scalars are read after the original failure. No entity lookup, admission, navigation, teleport or target selection."
+    }
+  ],
+  "excluded_calls": [
+    "getChunk/getChunkNow/getForcedChunks",
+    "DistanceManager.getTickets (computeIfAbsent)",
+    "requestChunkLoad/loadEntities/read",
+    "processPendingLoads/tick/runAll/poll",
+    "join or other waits",
+    "ticket/chunk/status/actor changes"
+  ],
+  "profile_isolation": "New helper imports only Java, Gson, fastutil and Minecraft classes. No Society-only holder/type references or new GameTest annotation."
+}

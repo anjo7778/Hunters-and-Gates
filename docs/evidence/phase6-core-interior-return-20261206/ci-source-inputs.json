@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "core_interior_source_peer_inputs",
+  "identities": {
+    "base": {
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    },
+    "candidate": {
+      "size_bytes": 19306,
+      "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+      "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+    },
+    "derivation": {
+      "size_bytes": 2568,
+      "sha256": "4cf6e464ea9a545d938728b69428825c88738fa853ebd5c49ef512d84e95742e",
+      "git_blob": "630015ecdcda1c0495a01e9adfbcffe4ed0ae22a"
+    },
+    "author_map": {
+      "size_bytes": 633,
+      "sha256": "5ed85e1f906a3ee45eef557be72ba7e9da31e8398eee9b2fa8b759b8cec08176",
+      "git_blob": "5cb2779d1001e972b41ab173bf1cf225fa52a9b4"
+    },
+    "geometry_review": {
+      "size_bytes": 6962,
+      "sha256": "af5f0018d18c43418fac3c5bd99b4c3dbd5d3fea32fe4bbf3b20c00784bb3347",
+      "git_blob": "d78e2833edff812d2d21571c893b6047a0f38b4b"
+    },
+    "geometry_proof": {
+      "size_bytes": 8492,
+      "sha256": "1819da009881cca2e84176048f297d78e3a6d86c6c3728b6475e50e686388658",
+      "git_blob": "9a92a5552321ae481e618b8a087b1702e58441bd"
+    }
+  },
+  "hash_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "checker": {
+    "size_bytes": 7327,
+    "sha256": "3cf6255d43e2e3adc8bb532905779f54ef46ce800ecb1e023fa8bf1c49bd18af",
+    "git_blob": "456ac11e51dcab33b98cc8fb40eb61f2ee972c15"
+  },
+  "call": "checkCoreInteriorSource({base,candidate,derivation,author_map,geometry_review,geometry_proof}, H), where H is instantiated from the exact pinned hash-helper source. Pure source inputs only."
+}

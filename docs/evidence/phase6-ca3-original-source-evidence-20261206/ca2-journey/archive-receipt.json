@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "root_CA2_Journey_once_original_archive_complete_receipt",
+  "artifact_id": 15974411897,
+  "run_id": 47613277149,
+  "job_id": 145967599163,
+  "archive_bytes": 9938546,
+  "archive_sha256": "1dd5c35830bb831a6f2025ac6eef0c81b338127b6aef5a3521326b09aeb19818",
+  "intent": {
+    "size_bytes": 3148,
+    "sha256": "911966f889c0e98a2c0f07e568a5924a46423caa841f379e8589d75e234cac9c",
+    "git_blob": "8e615f3d9f797f7627e47d015ccb8d19e87c0d4e"
+  },
+  "consumed": {
+    "size_bytes": 398,
+    "sha256": "fcf1160917cca6c5bd050568df77ab4ba813c26f59e0ebdb36445c802230d1fd",
+    "git_blob": "08b7355aa82e1e73ea8df390ff42d165185d606d"
+  },
+  "inventory": {
+    "size_bytes": 14197,
+    "sha256": "9f1943a5465f196ba5d3101804be6d6e460cfa71917ac998ad9bdd3058cf5631",
+    "git_blob": "28d03b65d6813ba70405770e5129092206ecac18"
+  },
+  "selected_members": {
+    "size_bytes": 1886,
+    "sha256": "9bc10e34a4358e9be5c7534ea59b7c5a3ab7cf471160d59e47c44c55a187be9a",
+    "git_blob": "d2c0e26c68c8cd92304511e71eb914a9944ef56e"
+  },
+  "entries": 31,
+  "all_members_safe_unique": true,
+  "all_members_crc_verified": true,
+  "all_members_fully_extracted_unchanged": true,
+  "original_requests": 1,
+  "host_copies": 1,
+  "retry_allowed": false,
+  "status": "preserved_complete_original_archive_and_selected_text",
+  "local_archive": "/workspace/scratch/0cdc2a3b60e1/phase6-ca2-journey-original.zip"
+}

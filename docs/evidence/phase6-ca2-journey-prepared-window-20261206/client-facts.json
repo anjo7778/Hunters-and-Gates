@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "kind": "CA2_journey_native_schedule_evidence_bound_facts",
+  "source_head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "checkout": "4249c1af89252c315faf63b328c1b3ab01365184",
+  "run": "47613277149",
+  "job": "145967599163",
+  "terminal_packet": "597fe0394fb415061a9cde18382cd4e8d8ef8a47",
+  "report": {
+    "size_bytes": 483703,
+    "sha256": "57a45f81905866dd99385997c6fd432cb9470dd62d8f82946c58fc60017d9311",
+    "git_blob": "52d1143b4969f58074c160207a68c93e8a194647"
+  },
+  "watchdog_original": {
+    "size_bytes": 16962,
+    "sha256": "b780bfc3e5cc4d56cdee44ad7fc999fa68b92d7a3807b2b195e6484e1bed3567",
+    "git_blob": "14a73a85603bc02cfbcc9c569e503d3bf9f437bd"
+  },
+  "archive_inventory": "28d03b65d6813ba70405770e5129092206ecac18",
+  "archive_custody": "d2c0e26c68c8cd92304511e71eb914a9944ef56e",
+  "no_source_json_in_complete_archive": true,
+  "bounded_literals": {
+    "size_bytes": 63372,
+    "sha256": "77b0b149fd0309f6e297ed6ea1b65cd7becbde9403c4a2ff984fa1b81e8075f3",
+    "git_blob": "938eea543183794a106ef57447586d093bb737ca"
+  },
+  "log_facts": {
+    "size_bytes": 5775,
+    "sha256": "c79de168226b16777c60ee6211a9dd46d4529ee2f1a043b8c8d555dd7ed16225",
+    "git_blob": "36a7cd5ffa6422483d4c8948f3c202a17ffc93d1"
+  },
+  "log_literal_packet": {
+    "size_bytes": 89412,
+    "sha256": "4ea382b2c1459cd811db48f98e64dcf06c5bfdbfcbf8cb5c4f6eec9554800f4a",
+    "git_blob": "6b31422fecc4aa14aa0dc4f001f83837f2113381"
+  },
+  "deadline_source_literals": {
+    "size_bytes": 28416,
+    "sha256": "37d5bf7e10c5583da55f1df4f20f4f0dc24481bfbea0643c1eae89f1e9dd9a7d",
+    "git_blob": "8fff6a887626780e3ddc71555ff83271c9b3c5b1"
+  },
+  "terminal": {
+    "reason": "native-schedule",
+    "step_sequence": 648,
+    "step_elapsed_ms": 53,
+    "total_elapsed_ms": 3481375,
+    "step_limit_ms": 240000,
+    "total_limit_ms": 4500000,
+    "diagnostic_file": "diagnostic-watchdog-modern-smoke.txt",
+    "evidence_scope": "last completed report; no post-timeout world queries"
+  },
+  "step": "walk through the actual native open doors for international_train leg 1",
+  "native_wait": {
+    "entry_millis": "1796536177336",
+    "deadline_millis": "1796538384436",
+    "budget_millis": "2207100",
+    "budget_ticks": "44142",
+    "schedule_count": 2,
+    "retained_progress": 1085,
+    "retained_first": {
+      "native_millis": 1796536177336,
+      "server_tick": 18357,
+      "riding_native_vehicle": "",
+      "wall_elapsed_millis": 0
+    },
+    "retained_last": {
+      "native_millis": 1796538374286,
+      "server_tick": 62296,
+      "riding_native_vehicle": "",
+      "wall_elapsed_millis": 2196904
+    },
+    "positive_riding_strings_in_retained_progress": 0,
+    "riding_limit": "Empty string does not prove an evaluated negative authority query; requested vehicle zero omits the original query.",
+    "separate_diagnostic_entry_delta_millis": -50
+  },
+  "eligible_samples": [
+    {
+      "line": 4169,
+      "sample": "22",
+      "client_tick": "19207",
+      "selected": "-4982992940804945966",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 4173,
+      "sample": "23",
+      "client_tick": "19248",
+      "selected": "-4982992940804945966",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 5068,
+      "sample": "355",
+      "client_tick": "32704",
+      "selected": "87296267509468984",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 5070,
+      "sample": "356",
+      "client_tick": "32745",
+      "selected": "87296267509468984",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 5644,
+      "sample": "614",
+      "client_tick": "43211",
+      "selected": "-4982992940804945966",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 5647,
+      "sample": "615",
+      "client_tick": "43252",
+      "selected": "-4982992940804945966",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 6382,
+      "sample": "947",
+      "client_tick": "56702",
+      "selected": "87296267509468984",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "line": 6384,
+      "sample": "948",
+      "client_tick": "56742",
+      "selected": "87296267509468984",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3
+      ]
+    }
+  ],
+  "fresh_events": {
+    "total": 22,
+    "first_logged": [
+      {
+        "preparation": 1,
+        "phase": "supported_goal_prepared",
+        "client_tick": "19199",
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 1,
+        "phase": "held_support_or_actor_invalidated",
+        "client_tick": "19200",
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 2,
+        "phase": "supported_goal_prepared",
+        "client_tick": "19204",
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 2,
+        "phase": "held_support_or_actor_invalidated",
+        "client_tick": "19205",
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 3,
+        "phase": "supported_goal_prepared",
+        "client_tick": "19208",
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 3,
+        "phase": "actual_crouched_hold",
+        "client_tick": "19210",
+        "vehicle": "-4982992940804945966",
+        "held": true,
+        "closed": false,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 3,
+        "phase": "positive_same_vehicle_closure",
+        "client_tick": "19282",
+        "vehicle": "-4982992940804945966",
+        "held": true,
+        "closed": true,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 4,
+        "phase": "supported_goal_prepared",
+        "client_tick": "32698",
+        "vehicle": "87296267509468984",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -777.5,
+          85.0,
+          -431.5
+        ]
+      }
+    ],
+    "report_suffix": [
+      {
+        "preparation": 7,
+        "phase": "supported_goal_prepared",
+        "client_tick": "43230",
+        "vehicle": "-4982992940804945966",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 7,
+        "phase": "actual_crouched_hold",
+        "client_tick": "43232",
+        "vehicle": "-4982992940804945966",
+        "held": true,
+        "closed": false,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 7,
+        "phase": "positive_same_vehicle_closure",
+        "client_tick": "43283",
+        "vehicle": "-4982992940804945966",
+        "held": true,
+        "closed": true,
+        "goal": [
+          -773.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 8,
+        "phase": "supported_goal_prepared",
+        "client_tick": "56699",
+        "vehicle": "87296267509468984",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -777.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 8,
+        "phase": "held_support_or_actor_invalidated",
+        "client_tick": "56700",
+        "vehicle": "87296267509468984",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -777.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 9,
+        "phase": "supported_goal_prepared",
+        "client_tick": "56709",
+        "vehicle": "87296267509468984",
+        "held": false,
+        "closed": false,
+        "goal": [
+          -777.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 9,
+        "phase": "actual_crouched_hold",
+        "client_tick": "56711",
+        "vehicle": "87296267509468984",
+        "held": true,
+        "closed": false,
+        "goal": [
+          -777.5,
+          85.0,
+          -431.5
+        ]
+      },
+      {
+        "preparation": 9,
+        "phase": "positive_same_vehicle_closure",
+        "client_tick": "56756",
+        "vehicle": "87296267509468984",
+        "held": true,
+        "closed": true,
+        "goal": [
+          -777.5,
+          85.0,
+          -431.5
+        ]
+      }
+    ],
+    "report_suffix_event_ordinals": [
+      15,
+      22
+    ],
+    "unobserved_middle_event_ordinals": [
+      9,
+      14
+    ],
+    "limits": "No lifetime history is invented between the first-eight log and contiguous final-eight report; no exact reset tick/owner reference was captured."
+  },
+  "source_supported_inference": {
+    "mechanism": "Reset of the current visit also silently clears its prepared support; ordinary hold invalidation and fresh release emit events first.",
+    "retained_pairs": [
+      [
+        19282,
+        32698
+      ],
+      [
+        43283,
+        56699
+      ]
+    ],
+    "strength": "Actual contiguous phase pairs and exact source writes support silent prepared-window loss; the specific reset invocation and reason are inferred, not a captured call.",
+    "correction_domain": "Separate a validated held-and-closed support wait from the current visit/path owner while preserving paid client context, per-callback support validation and exact same-door fresh-open release."
+  },
+  "limits": [
+    "Native-schedule expiry is distinct from the 75-minute total or 240-second native-clock-stall limit.",
+    "53 ms is the watchdog age since accepted native progress, not boarding-step duration.",
+    "Final logged native time equals the limit; the later exact Reading responsible for the strict > expiry is not retained.",
+    "Eligible-open selection is not native attachment/admission.",
+    "An alternative body cannot release a retained same-door wait.",
+    "No native schedule, dwell, clock, deadline, actor, forced boarding, or additional query correction is selected.",
+    "The proposed lifecycle correction does not establish future qualification success."
+  ]
+}

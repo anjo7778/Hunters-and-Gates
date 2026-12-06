@@ -47,6 +47,8 @@ final class CityFixtureWatchdog implements AutoCloseable {
     // Only completed report publications are retained. No mutable fixture,
     // client, country or native planning data is traversed by the watchdog.
     private String latestReport = "{}";
+    private final AtomicReference<FrozenObservation> charterObservation = new AtomicReference<>();
+    private final AtomicReference<RailControllerPublication> railControllerObservation = new AtomicReference<>();
 
     CityFixtureWatchdog(Fixture fixture, Path output, long startedAt, long totalLimit, long stepLimit) {
         if (!Boolean.getBoolean(fixture.property))
@@ -77,6 +79,8 @@ final class CityFixtureWatchdog implements AutoCloseable {
     boolean finish() {
         boolean completed = deadlines.finish(System.nanoTime());
         monitor.interrupt();
+        closeCharterObservation();
+        closeRailControllerObservation();
         return completed;
     }
 
@@ -89,6 +93,153 @@ final class CityFixtureWatchdog implements AutoCloseable {
             writeAtomically(output.resolve("result.json"), json);
             latestReport = json;
         }
+    }
+
+
+    /**
+     * A pure publication slot: only opaque identities, deadline-state snapshots
+     * and already-frozen bounded JSON. No native helper, Supplier or report lock.
+     */
+    static final class FrozenObservation {
+        private final Object owner;
+        private final Deadlines deadlines;
+        private Object context;
+        private long step=-1,version=-1;
+        private boolean closed;
+        private volatile String json;
+        FrozenObservation(Object owner,Deadlines deadlines){this.owner=owner;this.deadlines=deadlines;}
+        synchronized boolean bind(Object owner,Object context,long step){
+            State state=deadlines.snapshot();
+            if(closed||this.owner!=owner||context==null||state.phase()!=Phase.ACTIVE
+                    ||state.step().isEmpty()||state.sequence()!=step||step<=this.step)return false;
+            this.context=context;this.step=step;version=-1;return true;
+        }
+        synchronized boolean accepts(Object owner,Object context,long step){
+            State state=deadlines.snapshot();
+            return !closed&&this.owner==owner&&this.context==context&&this.step==step
+                    &&state.phase()==Phase.ACTIVE&&!state.step().isEmpty()&&state.sequence()==step;
+        }
+        boolean publish(Object owner,Object context,long step,long version,String json,boolean closing){
+            if(json==null||json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>8192)return false;
+            int lines=1;for(int i=0;i<json.length();i++)if(json.charAt(i)=='\n'&&++lines>512)return false;
+            synchronized(this){
+                State state=deadlines.snapshot();
+                if(closed||this.owner!=owner||this.context!=context||this.step!=step||version<=this.version
+                        ||state.phase()!=Phase.ACTIVE||state.sequence()!=step||(!closing&&state.step().isEmpty()))return false;
+                this.version=version;this.json=json;
+                if(closing){closed=true;this.context=null;}
+                return true;
+            }
+        }
+        synchronized void close(Object owner){
+            if(this.owner==owner){closed=true;context=null;}
+        }
+        synchronized void unavailable(Object owner,String type){
+            if(this.owner!=owner||closed||json!=null)return;
+            JsonObject failure=new JsonObject();
+            failure.addProperty("schema",1);failure.addProperty("observer_unavailable",symbol(type));
+            failure.addProperty("scope","initialization failed; no native result is inferred");
+            json=failure.toString();closed=true;context=null;
+        }
+    }
+    FrozenObservation openCharterObservation(Object owner){
+        try{
+            if(fixture!=Fixture.MODERN||owner==null||deadlines.snapshot().phase()!=Phase.ACTIVE)return null;
+            FrozenObservation slot=new FrozenObservation(owner,deadlines);
+            return charterObservation.compareAndSet(null,slot)?slot:null;
+        }catch(Throwable ignored){return null;}
+    }
+    void charterObservationUnavailable(Object owner,String type){
+        try{
+            FrozenObservation slot=charterObservation.get();
+            if(slot==null){
+                FrozenObservation failure=new FrozenObservation(owner,deadlines);
+                if(charterObservation.compareAndSet(null,failure))slot=failure;else slot=charterObservation.get();
+            }
+            slot.unavailable(owner,type);
+        }catch(Throwable ignored){}
+    }
+    String charterObservationJson(){
+        FrozenObservation slot=charterObservation.get();return slot==null?null:slot.json;
+    }
+    private void closeCharterObservation(){
+        try{FrozenObservation slot=charterObservation.get();if(slot!=null)slot.close(slot.owner);}
+        catch(Throwable ignored){}
+    }
+
+    /** Separate bounded pure slot; it never retains or invokes the scalar observer. */
+    static final class RailControllerPublication {
+        private final Object owner;
+        private final Deadlines deadlines;
+        private Object context;
+        private long step=-1,version=-1;
+        private boolean closed;
+        private volatile String json;
+        RailControllerPublication(Object owner,Deadlines deadlines){this.owner=owner;this.deadlines=deadlines;}
+        synchronized boolean bind(Object owner,Object context,long step){
+            State state=deadlines.snapshot();
+            if(closed||this.owner!=owner||context==null||state.phase()!=Phase.ACTIVE
+                    ||state.step().isEmpty()||state.sequence()!=step||step<=this.step)return false;
+            this.context=context;this.step=step;version=-1;return true;
+        }
+        synchronized boolean accepts(Object owner,Object context,long step){
+            State state=deadlines.snapshot();
+            return !closed&&this.owner==owner&&this.context==context&&this.step==step
+                    &&state.phase()==Phase.ACTIVE&&!state.step().isEmpty()&&state.sequence()==step;
+        }
+        private static boolean bounded(String json){
+            if(json==null)return false;
+            int lines=1,line=0,maxLine=0;
+            for(int i=0;i<json.length();i++){
+                if(json.charAt(i)=='\n'){lines++;maxLine=Math.max(maxLine,line);line=0;}else line++;
+            }
+            maxLine=Math.max(maxLine,line);
+            return json.getBytes(java.nio.charset.StandardCharsets.UTF_8).length+2L*lines+64<=65536
+                    &&maxLine+66<=512;
+        }
+        boolean publish(Object owner,Object context,long step,long version,String json,boolean closing){
+            if(!bounded(json))return false;
+            synchronized(this){
+                State state=deadlines.snapshot();
+                if(closed||this.owner!=owner||this.context!=context||this.step!=step||version<=this.version
+                        ||state.phase()!=Phase.ACTIVE||state.sequence()!=step||(!closing&&state.step().isEmpty()))return false;
+                this.version=version;this.json=json;
+                if(closing){closed=true;this.context=null;}
+                return true;
+            }
+        }
+        synchronized void close(Object owner){
+            if(this.owner==owner){closed=true;context=null;}
+        }
+        synchronized void unavailable(Object owner,String type){
+            if(this.owner!=owner||closed||json!=null)return;
+            JsonObject failure=new JsonObject();failure.addProperty("schema",1);
+            failure.addProperty("observer_unavailable",type.substring(0,Math.min(type.length(),48)));
+            failure.addProperty("scope","Initialization failed; no native result is inferred");
+            String value=new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failure);
+            if(bounded(value))json=value;
+            closed=true;context=null;
+        }
+    }
+    RailControllerPublication openRailControllerObservation(Object owner){
+        try{
+            if(fixture!=Fixture.MODERN||owner==null||deadlines.snapshot().phase()!=Phase.ACTIVE)return null;
+            RailControllerPublication slot=new RailControllerPublication(owner,deadlines);
+            return railControllerObservation.compareAndSet(null,slot)?slot:null;
+        }catch(Throwable ignored){return null;}
+    }
+    void railControllerUnavailable(String type){
+        try{
+            Object owner=new Object();RailControllerPublication failure=new RailControllerPublication(owner,deadlines);
+            if(railControllerObservation.compareAndSet(null,failure))failure.unavailable(owner,type);
+        }catch(Throwable ignored){}
+    }
+    String railControllerJson(){
+        RailControllerPublication slot=railControllerObservation.get();return slot==null?null:slot.json;
+    }
+    private void closeRailControllerObservation(){
+        try{RailControllerPublication slot=railControllerObservation.get();if(slot!=null)slot.close(slot.owner);}
+        catch(Throwable ignored){}
     }
 
     private void monitor() {
@@ -116,6 +267,8 @@ final class CityFixtureWatchdog implements AutoCloseable {
         terminator.setDaemon(true);
         terminator.start();
         String diagnostic = "diagnostic-watchdog-" + fixture.label + ".txt";
+        closeCharterObservation();
+        closeRailControllerObservation();
         try {
             synchronized (reportLock) {
                 JsonObject failed = JsonParser.parseString(latestReport).getAsJsonObject();
@@ -133,6 +286,41 @@ final class CityFixtureWatchdog implements AutoCloseable {
                 details.addProperty("diagnostic_file", diagnostic);
                 details.addProperty("evidence_scope", "last completed report; no post-timeout world queries");
                 failed.add("watchdog", details);
+                try{
+                    String charterJson=charterObservationJson();
+                    if(charterJson!=null){
+                        failed.add("journey_charter_availability_observation",JsonParser.parseString(charterJson));
+                        details.addProperty("charter_observation_scope","separately timestamped last frozen transition; publication closed at timeout; no world or future query");
+                    }
+                }catch(Throwable error){details.addProperty("charter_observation_error",symbol(error.getClass().getName()));}
+                try{
+                    String controllerJson=railControllerJson();
+                    if(controllerJson!=null){
+                        failed.add("rail_boarding_controller_observation",JsonParser.parseString(controllerJson));
+                        details.addProperty("rail_controller_observation_scope","last frozen scalar transition; publication closed at timeout; no world or future query");
+                    }
+                }catch(Throwable error){details.addProperty("rail_controller_observation_error",symbol(error.getClass().getName()));}
+                if (fixture == Fixture.MODERN) {
+                    try {
+                        java.util.Map<String,Object> roadDriver=RoadDriverDecisionObservation.snapshot(true);
+                        if(!roadDriver.isEmpty()){
+                            failed.add("road_driver_decision_observation",new GsonBuilder().serializeNulls().create().toJsonTree(roadDriver));
+                            details.addProperty("road_driver_observation_scope","Closed references and copied retained scalar rows; no world, native, future or stack query.");
+                        }
+                    }catch(Throwable error){details.addProperty("road_driver_observation_error",symbol(error.getClass().getName()));}
+                    try {
+                        if (Boolean.getBoolean("huntersgates.modernSlowTickObservation")) {
+                            ModernSlowTickObservation.finish(); // Stop only our daemon; no join or fresh stack request.
+                            java.util.Map<String,Object> slowTicks = ModernSlowTickObservation.snapshot();
+                            if (!slowTicks.isEmpty()) {
+                                JsonObject terminalSlowTicks = new GsonBuilder().serializeNulls().create().toJsonTree(slowTicks).getAsJsonObject();
+                                terminalSlowTicks.addProperty("copied_at", Instant.now().toString());
+                                terminalSlowTicks.addProperty("terminal_publication_scope", "Observer stop requested, then existing bounded first4/latest12 rows copied. copied_at is a report-assembly observation point, not a new stack sample, completed file write or atomic native state. An in-flight JVM request need not be retained. The older runtime_cost publication remains unchanged; no world, future or fresh stack query.");
+                                failed.add("modern_slow_tick_terminal_observation", terminalSlowTicks);
+                            }
+                        }
+                    } catch (Throwable error) { details.addProperty("modern_slow_tick_terminal_error", symbol(error.getClass().getName())); }
+                }
                 writeAtomically(output.resolve("result.json"), new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(failed));
             }
         } catch (Throwable error) {

@@ -1,0 +1,198 @@
+diff --git a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -154,7 +154,12 @@
+         int railRiderInputRequests;
+         boolean railRiderInputDone;
+         final Map<String,Map<String,Object>> railRiderInputEvents=new LinkedHashMap<>();
+-        final Map<String,Map<String,Object>> railApproachEvidence=new LinkedHashMap<>();
++        final Map<String,Map<String,Object>> railApproachEvidence=new LinkedHashMap<>();
++        boolean railHeightChangingApproach;
++        int railPreparationSequence;
++        long railPreparationEvents;
++        RailPreparedWindow railPreparedWindow;
++        final ArrayDeque<Map<String,Object>> railPreparationHistory=new ArrayDeque<>();
+         Vec3 approachDoor;
+         List<Vec3> approachPath=List.of();
+         int approachPoint;
+@@ -169,7 +174,18 @@
+         }
+     }
+     private record Candidate(InfrastructurePlan.Facility from,InfrastructurePlan.Facility to,long distance){}
+-    private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance){}
++    private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance){}
++    private static final class RailPreparedWindow {
++        final int sequence;
++        final Door door;
++        final net.minecraft.client.player.LocalPlayer player;
++        final Vec3 goal;
++        final RailSupport support;
++        boolean held,heldRecorded,closed;
++        RailPreparedWindow(int sequence,Door door,net.minecraft.client.player.LocalPlayer player,Vec3 goal,RailSupport support){
++            this.sequence=sequence;this.door=door;this.player=player;this.goal=goal;this.support=support;
++        }
++    }
+     private record RailBoardingObservation(NativeTimetableObservation.Reading reading,
+             Map<String,Object> serverPlayer,String reason,Map<String,Object> triggerClient){}
+     private record EndpointRequest(ServerLevel level,ChunkPos position,UUID owner,
+@@ -453,8 +469,10 @@
+ 
+     /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */
+     void abandonEndpointExploration(){
+-        stopWalking();
+-        var server=mc.getSingleplayerServer();
++        stopWalking();
++        for(var ride:List.of(train,returnTrain,metro,flight,charter,ferry,returnFerry))
++            for(var leg:ride.legs)leg.railPreparedWindow=null;
++        var server=mc.getSingleplayerServer();
+         if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});
+     }
+ 
+@@ -479,8 +497,9 @@
+             stopWalking();
+             return !bounded||leg.nativeReading!=null&&leg.nativeReading.ridingVehicle().equals(Long.toString(leg.vehicle));
+         }
+-        if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
+-        long now=System.nanoTime();
++        if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}
++        if(rail&&leg.railPreparedWindow!=null)holdRailPreparedWindow(ride,leg);
++        long now=System.nanoTime();
+         // Keep a bounded recent window throughout the existing finite wait.
+         // A one-time first-four-minutes sample misses later native door stops.
+         boolean diagnostic=leg.diagnosticAt==0||now-leg.diagnosticAt>=BOARDING_DECISION_NANOS;
+@@ -493,7 +512,8 @@
+             boolean origin=extra.getThisPlatformId()==leg.originPlatform;
+             boolean destination=extra.getNextPlatformId()==leg.destinationPlatform;
+             boolean route=extra.getThisRouteId()==leg.nativeRoute||extra.getNextRouteId()==leg.nativeRoute;
+-            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();
++            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();
++            if(rail&&!open)observePreparedRailClosure(ride,leg,vehicle);
+             if(origin)counts[1]++;
+             if(origin&&destination&&route)counts[2]++;
+             if(diagnostic&&fleetFacts.size()<6&&(origin||route)){
+@@ -582,8 +602,17 @@
+             if(!airMode(ride)||!guideAirApproach(ride,leg,null))stopWalking();
+             return false;
+         }
+-        if(rail){
+-            // Preserve the actual selected identity before any ordinary rail
++        if(rail){
++            var prepared=leg.railPreparedWindow;
++            if(prepared!=null){
++                // A changed or merely absent candidate cannot authorize this
++                // held body to enter. The original selection above must freshly
++                // revalidate the same native door after its observed closure.
++                if(!prepared.held||!prepared.closed||!sameRailDoor(prepared.door,selected))return false;
++                recordRailPreparation(ride,leg,prepared,"fresh_same_door_revalidated",null);
++                leg.railPreparedWindow=null;leg.railHeightChangingApproach=false;
++            }
++            // Preserve the actual selected identity before any ordinary rail
+             // input can enter that body; native admission still decides boarding.
+             leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;
+             leg.door=Map.of("native_model",selected.model,"car",selected.car,"native_door_box",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),"world_target",point(selected.target),"native_platform_validation",true);
+@@ -795,8 +824,12 @@
+                 leg.railApproachPlannedAt=now;
+                 leg.railApproachPath=BoardingApproachPath.find(mc.level,mc.level::hasChunkAt,mc.player.position(),door.target,
+                         mc.player.getBbWidth(),mc.player.getBbHeight(),s->s.getBlock() instanceof org.mtr.block.PlatformHelper).orElse(List.of());
+-                leg.railApproachPoint=0;leg.railApproachFrom=mc.player.position();
+-                observeRailGuide(ride,leg,door,"plan_return",body,supported,firm);
++                leg.railApproachPoint=0;leg.railApproachFrom=mc.player.position();
++                if(!leg.railApproachPath.isEmpty()){
++                    double firstY=leg.railApproachPath.getFirst().y;
++                    if(leg.railApproachPath.stream().anyMatch(p->Math.abs(p.y-firstY)>.02))leg.railHeightChangingApproach=true;
++                }
++                observeRailGuide(ride,leg,door,"plan_return",body,supported,firm);
+             }
+             if(leg.railApproachPath.isEmpty()){setRailWaitingCrouch(true);return false;}
+         }
+@@ -817,7 +850,24 @@
+             setRailWaitingCrouch(false);
+             if(mc.player.isShiftKeyDown()||mc.player.isCrouching()||mc.options.keyShift.isDown())return false;
+         }
+-        if(supported&&atAirDoorPad(door.target)){leg.railEnteringDoor=true;return true;}
++        if(supported&&atAirDoorPad(door.target)){
++            if(!leg.railHeightChangingApproach){leg.railEnteringDoor=true;return true;}
++            // A cross-bed approach spends this opening reaching a real platform
++            // goal. It must not start the native one-second position handshake
++            // at the tail of that same window.
++            if(firm&&mc.player.onGround()&&goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01
++                    &&Math.abs(goal.y-mc.player.getY())<.02){
++                var support=supports.stream().filter(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
++                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5).findFirst().orElse(null);
++                if(support!=null){
++                    var prepared=new RailPreparedWindow(++leg.railPreparationSequence,door,mc.player,goal,support);
++                    leg.railPreparedWindow=prepared;
++                    mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
++                    recordRailPreparation(ride,leg,prepared,"supported_goal_prepared",null);
++                    return false;
++                }
++            }
++        }
+         while(leg.railApproachPoint<leg.railApproachPath.size()){
+             point=leg.railApproachPath.get(leg.railApproachPoint);var delta=point.subtract(mc.player.position());
+             boolean last=leg.railApproachPoint==leg.railApproachPath.size()-1;
+@@ -842,7 +892,63 @@
+         }
+         return false;
+     }
+-    /** The observer consumes only this call's already-held path/body/support facts. */
++    /** Only the actual current body on the retained collision top may wait for a
++     * fresh opening. No native riding, timer, platform or ticket state is changed. */
++    private void holdRailPreparedWindow(Ride ride,Leg leg){
++        var prepared=leg.railPreparedWindow;
++        var body=mc.player.getBoundingBox();
++        boolean sameSupport=prepared.player==mc.player&&mc.player.onGround()
++                &&prepared.goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01
++                &&Math.abs(prepared.goal.y-mc.player.getY())<.02
++                &&railSupports().stream().anyMatch(s->s.block.equals(prepared.support.block)&&s.top.equals(prepared.support.top)
++                        &&body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5
++                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);
++        if(!sameSupport){
++            recordRailPreparation(ride,leg,prepared,"held_support_or_actor_invalidated",null);
++            leg.railPreparedWindow=null;
++            return;
++        }
++        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);
++        prepared.held=mc.player.isShiftKeyDown()&&mc.player.isCrouching()
++                &&!mc.options.keyUp.isDown()&&!mc.options.keyJump.isDown();
++        if(prepared.held&&!prepared.heldRecorded){
++            prepared.heldRecorded=true;recordRailPreparation(ride,leg,prepared,"actual_crouched_hold",null);
++        }
++    }
++    private void observePreparedRailClosure(Ride ride,Leg leg,VehicleExtension vehicle){
++        var prepared=leg.railPreparedWindow;
++        if(prepared==null||!prepared.held||prepared.closed||vehicle.getId()!=prepared.door.vehicle)return;
++        double multiplier=vehicle.vehicleExtraData.getDoorMultiplier();
++        if(multiplier<=0){
++            prepared.closed=true;
++            recordRailPreparation(ride,leg,prepared,"positive_same_vehicle_closure",multiplier);
++        }
++    }
++    /** Bounded controller receipts remain available with passive protocol hooks off. */
++    private void recordRailPreparation(Ride ride,Leg leg,RailPreparedWindow prepared,String phase,Double multiplier){
++        var body=mc.player.getBoundingBox();var facts=new LinkedHashMap<String,Object>();
++        facts.put("schema",1);facts.put("phase",phase);facts.put("preparation",prepared.sequence);
++        facts.put("journey",ride.name);facts.put("leg",ride.legs.indexOf(leg)+1);facts.put("ticket",ride.ticket.toString());
++        facts.put("owner",prepared.player.getUUID().toString());facts.put("client_tick",mc.level.getGameTime());
++        facts.put("native_vehicle",Long.toString(prepared.door.vehicle));facts.put("native_model",prepared.door.model);facts.put("car",prepared.door.car);
++        facts.put("native_route",Long.toString(leg.nativeRoute));facts.put("origin_platform",Long.toString(leg.originPlatform));
++        facts.put("native_door_box",List.of(prepared.door.box.minX,prepared.door.box.minY,prepared.door.box.minZ,prepared.door.box.maxX,prepared.door.box.maxY,prepared.door.box.maxZ));
++        facts.put("world_target",point(prepared.door.target));facts.put("supported_goal",point(prepared.goal));
++        facts.put("actual_body_box",List.of(body.minX,body.minY,body.minZ,body.maxX,body.maxY,body.maxZ));
++        facts.put("client_posture",railClientPosture());facts.put("actual_crouched_hold",prepared.held);
++        facts.put("positive_closure_observed",prepared.closed);if(multiplier!=null)facts.put("observed_door_multiplier",multiplier);
++        facts.put("retained_support_block",List.of(prepared.support.block.getX(),prepared.support.block.getY(),prepared.support.block.getZ()));
++        var top=prepared.support.top;facts.put("retained_collision_top",List.of(top.minX,top.minY,top.minZ,top.maxX,top.maxY,top.maxZ));
++        var safe=Map.copyOf(facts);leg.railPreparationEvents++;
++        if(leg.railPreparationHistory.size()==8)leg.railPreparationHistory.removeFirst();
++        leg.railPreparationHistory.addLast(safe);
++        h.nativeJourneyEvidence(ride.name+"_leg"+(ride.legs.indexOf(leg)+1)+"_fresh_rail_window",Map.of(
++                "schema",1,"history_limit",8,"events_total",leg.railPreparationEvents,"events_omitted",Math.max(0,leg.railPreparationEvents-8),
++                "history",List.copyOf(leg.railPreparationHistory),
++                "scope","Last eight controller phase transitions; actual prepared support, crouch and same-body closure. No native clock, boarding guard or deadline is changed."));
++        if(leg.railPreparationEvents<=8)LOG.info("HG_RAIL_FRESH_OPENING {}",new com.google.gson.Gson().toJson(safe));
++    }
++    /** The observer consumes only this call's already-held path/body/support facts. */
+     private void observeRailGuide(Ride ride,Leg leg,Door door,String phase,AABB body,Boolean supported,Boolean firm){
+         if(!RailPassengerProtocolObservation.enabled())return;
+         try{

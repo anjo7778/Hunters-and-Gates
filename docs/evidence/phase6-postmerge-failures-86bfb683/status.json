@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "postmerge_original_failures_checkpoint",
+  "recorded_at_utc": "2026-12-04T02:05:56.839677+00:00",
+  "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "source_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "base_evidence_commit": "d4f3c236bb0f21595590872d7ef882f6eb4096f4",
+  "source_required_leaves_premerge": 21,
+  "release_original_run": 47241328903,
+  "release_original_failed_jobs": [
+    144733224185,
+    144733224535,
+    144733225004
+  ],
+  "main_failed_core_job": 144733601727,
+  "queued_release_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "queued_release_run": 47242255457,
+  "published_alpha2": false,
+  "activated_alpha2": false,
+  "active_pack": "0.6.0-alpha.1",
+  "scope": "Preserved original failures only; no new runtime qualification or inferred production cause",
+  "bundles": [
+    {
+      "name": "main-core",
+      "file_count": 15,
+      "mapping_sha256": "aa8cdb72137f2fc73225f74713c5e79c099b53dfda4e0967157d572612e65ce2",
+      "paths": [
+        "docs/evidence/phase6-main-core-86bfb683/original-artifact-15792451682.zip",
+        "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/native.xml",
+        "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+        "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/diagnostics.json",
+        "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/source-manifest.json",
+        "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+        "docs/evidence/phase6-main-core-86bfb683/original-failure-review.json",
+        "docs/evidence/phase6-main-core-86bfb683/archive-review.json",
+        "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/fresh-world.marker",
+        "docs/evidence/phase6-main-core-86bfb683/originals/result.json",
+        "docs/evidence/phase6-main-core-86bfb683/api-metadata.json",
+        "docs/evidence/phase6-main-core-86bfb683/README.md",
+        "docs/evidence/phase6-main-core-86bfb683/replay-original-review.py",
+        "docs/evidence/phase6-main-core-86bfb683/job-status.json",
+        "docs/evidence/phase6-main-core-86bfb683/manifest.json"
+      ]
+    },
+    {
+      "name": "release-core",
+      "file_count": 14,
+      "mapping_sha256": "27e38b1e3d58ef8c361d63c61c630a0cd907a41ec42fa5c7e01c8eb6b26560b7",
+      "paths": [
+        "docs/evidence/phase6-release-86bfb683/core-failure/original-artifact-15793796731.zip",
+        "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/native.xml",
+        "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+        "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/diagnostics.json",
+        "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/fresh-world.marker",
+        "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/source-manifest.json",
+        "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+        "docs/evidence/phase6-release-86bfb683/core-failure/originals/result.json",
+        "docs/evidence/phase6-release-86bfb683/core-failure/original-failure-review.json",
+        "docs/evidence/phase6-release-86bfb683/core-failure/archive-review.json",
+        "docs/evidence/phase6-release-86bfb683/core-failure/api-metadata.json",
+        "docs/evidence/phase6-release-86bfb683/core-failure/replay-original-review.py",
+        "docs/evidence/phase6-release-86bfb683/core-failure/README.md",
+        "docs/evidence/phase6-release-86bfb683/core-failure/manifest.json"
+      ]
+    },
+    {
+      "name": "release-modern",
+      "file_count": 14,
+      "mapping_sha256": "8e1fb1afabc9a5b66483f56f8d99da19290482d018f966aee84c183b9256f66a",
+      "paths": [
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/original-artifact-15793112251.zip",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/archive-review.json",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-coarse-survey-cost.json",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-landmark-failure-observation.json",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-native.xml",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-terrain-cost.json",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-weapon-funds-observations.log.txt",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/source.json",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/weapon-funds-retention.json",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/original-failure-review.json",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/replay-original-review.py",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/api-metadata.json",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/README.md",
+        "docs/evidence/phase6-release-86bfb683/modern-native-failure/manifest.json"
+      ]
+    },
+    {
+      "name": "release-city",
+      "file_count": 9,
+      "mapping_sha256": "3562d0782aa28f55694b81ecbc35974f9bfa5ab5252985c5e6230576a98f5730",
+      "paths": [
+        "docs/evidence/phase6-release-city-86bfb683/README.md",
+        "docs/evidence/phase6-release-city-86bfb683/api-and-log-provenance.json",
+        "docs/evidence/phase6-release-city-86bfb683/bundle-manifest.json",
+        "docs/evidence/phase6-release-city-86bfb683/original-member-manifest.json",
+        "docs/evidence/phase6-release-city-86bfb683/original.zip",
+        "docs/evidence/phase6-release-city-86bfb683/originals/native-city-tests.xml",
+        "docs/evidence/phase6-release-city-86bfb683/originals/terrain-calibration.json",
+        "docs/evidence/phase6-release-city-86bfb683/review.json",
+        "docs/evidence/phase6-release-city-86bfb683/source-binding.json"
+      ]
+    }
+  ]
+}

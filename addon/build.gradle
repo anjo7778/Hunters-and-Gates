@@ -241,6 +241,8 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', 'huntersgates'
             systemProperty 'huntersgates.gameTestFilter', providers.gradleProperty('gameTestFilter').getOrElse('')
             systemProperty 'huntersgates.cityTerrainExplore', providers.gradleProperty('cityTerrainExplore').getOrElse('false')
+            systemProperty 'huntersgates.arsenalPlayerLifecycleObservation', providers.gradleProperty('arsenalPlayerLifecycleObservation').getOrElse('false')
+            systemProperty 'huntersgates.nativeEntityPromotionObservation', providers.gradleProperty('nativeEntityPromotionObservation').getOrElse('false')
             systemProperty 'huntersgates.requireTacz', String.valueOf(taczCandidate != null)
             gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile
         }
@@ -322,6 +324,12 @@ neoForge {
             systemProperty 'huntersgates.modernRegionals', providers.gradleProperty('modernRegionals').getOrElse('1')
             systemProperty 'huntersgates.modernFerrySmoke', providers.gradleProperty('modernFerrySmoke').getOrElse('false')
             systemProperty 'huntersgates.nativeClockPauseProbe', providers.gradleProperty('nativeClockPauseProbe').getOrElse('false')
+            systemProperty 'huntersgates.journeyCharterAvailabilityObservation', providers.gradleProperty('journeyCharterAvailabilityObservation').getOrElse('false')
+            systemProperty 'huntersgates.railProtocolObservation', providers.gradleProperty('railProtocolObservation').getOrElse('false')
+            systemProperty 'huntersgates.railAdmissionBoundaryObservation', providers.gradleProperty('railAdmissionBoundaryObservation').getOrElse('false')
+            systemProperty 'huntersgates.railBoardingControllerObservation', providers.gradleProperty('railBoardingControllerObservation').getOrElse('false')
+            systemProperty 'huntersgates.modernSlowTickObservation', providers.gradleProperty('modernSlowTickObservation').getOrElse('false')
+            systemProperty 'huntersgates.journeyMovementChunkObservation', providers.gradleProperty('journeyMovementChunkObservation').getOrElse('false')
             programArguments.addAll('--username', 'HG_Modern_Test', '--width', '1280', '--height', '720')
         }
         modernTerrainCalibration {

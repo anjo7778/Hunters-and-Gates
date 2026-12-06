@@ -1,0 +1,68 @@
+[
+  {
+    "path": "gametest-results.xml",
+    "bytes": 6537,
+    "sha256": "cd184d2d31e93fd75e44b4e85e6d8c3158f4a3772f0f973f17aae3887f547721",
+    "git_blob": "094018b41772923e3e96817cd66006d8d07217f9"
+  },
+  {
+    "path": "npc-aegis-acquisition/diagnostics.json",
+    "bytes": 1276,
+    "sha256": "61e2b823be25b63f232e54b57382be350c232ea484fe0ded558da69c46de2365",
+    "git_blob": "713089d3e4fb4a780fa03ae528e3b7f8c4a49dd2"
+  },
+  {
+    "path": "npc-aegis-acquisition/fresh-world.marker",
+    "bytes": 37,
+    "sha256": "67f340fbdf5b8cef875766c03790c8299b5ee625b56a34f89be2432565d606e1",
+    "git_blob": "c9ebc7d306b650ea6152d98b0d176dcb2075e8cf"
+  },
+  {
+    "path": "npc-aegis-acquisition/latest.scrubbed.log",
+    "bytes": 145260,
+    "sha256": "c804389dc3ea3ad36c23fb9bab37304c0f04a1c8915226bdc16dd0c0a0592b75",
+    "git_blob": "23939488a60fd35ddeb194aa9b06e6a7de25f27a"
+  },
+  {
+    "path": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+    "bytes": 243,
+    "sha256": "9e22635702c96f3a1d777a6de4549a87e9bb40285b1e42c205fdf9f01c57c336",
+    "git_blob": "3b6cff7d679d38f576a7974fead4b0a482080ddb"
+  },
+  {
+    "path": "npc-aegis-acquisition/native.xml",
+    "bytes": 830,
+    "sha256": "74f90aa44666f8e69f6b207d7520afdd321075b751eb18f64f3e194498057dbf",
+    "git_blob": "370ddbdf06f0c5514d9024a180f3107f8308198b"
+  },
+  {
+    "path": "npc-aegis-acquisition/source-manifest.json",
+    "bytes": 1056479,
+    "sha256": "8eaa6fb208aada28fe64e5cbc628e9d43a79f53ac476f5a701070d2284e2a1da",
+    "git_blob": "df91c253decf19f88a5fc28cde1032f5a74f490d"
+  },
+  {
+    "path": "qualification.json",
+    "bytes": 5048,
+    "sha256": "bb76156d68b6b4a31ad941ab44d06b18687ca11daea13430ecd5177b3f959a96",
+    "git_blob": "41395d6c7d4977845eb5c4f783974741efe5a841"
+  },
+  {
+    "path": "TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+    "bytes": 1633,
+    "sha256": "a6e4d273b22783169a0f5bc6bcfd8e29fc402d26f32fec961a68fec83ec64b00",
+    "git_blob": "666e0ed5a77900736232038cc6c19cb3151eafae"
+  },
+  {
+    "path": "TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+    "bytes": 813,
+    "sha256": "4d6f7a414ee0016db05ae7b848f9860d7b30f47b5ac7ea4079a86cda6f1d1e75",
+    "git_blob": "17bdaa7c49f67a563f056a08a09b02e8f753d165"
+  },
+  {
+    "path": "TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+    "bytes": 801,
+    "sha256": "dbbd327bec3e77195576f7bef6cac3cb336e368de94abc65fef46df4e255bbd5",
+    "git_blob": "a2d1b4603f6dbdf6f0087103f972d19347357b19"
+  }
+]

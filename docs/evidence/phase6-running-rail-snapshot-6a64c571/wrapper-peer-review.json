@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "independent_rail_air_stall_wrapper_plumbing_review",
+  "verdict": "CLEAR_PLUMBING_ONLY",
+  "base_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "baseline": {
+    "size_bytes": 2180,
+    "sha256": "05d8c49d46c3254a2dee2d5f9d9efbf2788425b1f76686e89586b1d36abef5e2",
+    "git_blob": "27693e2f706d4dac03edb0ca23622b0a589d49da"
+  },
+  "candidate": {
+    "size_bytes": 2238,
+    "sha256": "7431273ced1934602c0dfaf3a4761a48d851263e36c624e5ce1ae26ede4ecb22",
+    "git_blob": "2f2034e707a38991158fd48447658462c61ba834"
+  },
+  "candidate_path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+  "branch": "diagnostic/phase6-rail-air-stall-observation-20261204",
+  "changed_lines": [
+    {
+      "line": 1,
+      "before": "name: Phase 6 native rail terminal diagnostic",
+      "after": "name: Phase 6 rail and AIR stall observation"
+    },
+    {
+      "line": 5,
+      "before": "    branches: ['diagnostic/phase6-rail-terminal-20261204']",
+      "after": "    branches: ['diagnostic/phase6-rail-air-stall-observation-20261204']"
+    },
+    {
+      "line": 35,
+      "before": "          JAVA_TOOL_OPTIONS: '-Dhuntersgates.railProtocolObservation=true'",
+      "after": "          JAVA_TOOL_OPTIONS: '-Dhuntersgates.railProtocolObservation=true -Dhuntersgates.modernSlowTickObservation=true'"
+    }
+  ],
+  "reversal_exact": true,
+  "canonical_workflow": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+  "original_job": {
+    "size_bytes": 1936,
+    "sha256": "f4dda47d32d10f4ba20a77d46c4d5aa3ba0d5f1cce2d5658f203e8bdb3142ded",
+    "git_blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766"
+  },
+  "canonical_job_equal_after_only_runtime_env_removal": true,
+  "preserved": "All9 original steps,90-minute job and78-minute command, source/seed/task arguments, strict verifier, collector, artifact upload, pins and contents:read permissions unchanged.",
+  "limits": "Only wrapper source/plumbing checked. No local YAML/Python/Bash/Java/native execution, original retrieval, branch/run/ref action or sampler activation/runtime claim. Native sampler source/property/accessor composition remains separately reviewed."
+}

@@ -1,0 +1,386 @@
+{
+  "schema": 1,
+  "kind": "canonical21_CA2_client_registered_owner_ledger",
+  "created_at": "2026-12-06 05:33:39 UTC",
+  "ready_for_owned_terminal_log_preservation": false,
+  "registered": true,
+  "owner": "/root/merge_client_acceptance",
+  "owner_label": "client",
+  "source_roster": {
+    "size_bytes": 5427,
+    "sha256": "7413fa879a9538f5db7441a24f62124823337d8d192d665b70489aaa122c5229",
+    "git_blob": "24b32e217a1c9b08518330edbc472da5e2ffed11"
+  },
+  "source_head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "source_tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+  "actual_test_merge": "4249c1af89252c315faf63b328c1b3ab01365184",
+  "actual_test_merge_tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+  "base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "registration": {
+    "size_bytes": 32968,
+    "sha256": "8d6311ae78aedb48b3a64aa5c662087c435c7faec485a0cfa2a43709142250ac",
+    "git_blob": "166fed148dcd827d02cc6ae6403e95e3920bdb09"
+  },
+  "source_binding": {
+    "size_bytes": 3567,
+    "sha256": "ee22eb8248c3c463ca9c9ed979b4c828495b8f4a96ab4403dafac43d7ac83e46",
+    "git_blob": "43a4d7c7b9e0c3bf524fe3b318c5362b8ada4e7d"
+  },
+  "previous_qualification_ledger": {
+    "size_bytes": 13736,
+    "sha256": "6252449c0965ac84b44f448fe3075a9316ce98ec7c9699ef706e307e121e8a9d",
+    "git_blob": "db4ec2ff6f9a71e20581ddde23f9504a71594a06"
+  },
+  "jobs": [
+    {
+      "lane": "client",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "client-smoke / rendered-client",
+      "run_id": 47613277149,
+      "job_id": 145967599080,
+      "checkout_role": "merge",
+      "expected_checkout_source": "4249c1af89252c315faf63b328c1b3ab01365184",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-rendered-client-4249c1af89252c315faf63b328c1b3ab01365184"
+      ],
+      "status_at_registration": "in_progress",
+      "conclusion_at_registration": null,
+      "owner_agent": "/root/merge_client_acceptance",
+      "attempt": 1,
+      "event": "pull_request",
+      "head_sha": "e210d901071405b682af9888d9efe6c5acc4f430",
+      "test_merge_sha": "4249c1af89252c315faf63b328c1b3ab01365184",
+      "status": "completed",
+      "conclusion": "success",
+      "terminal_source_and_steps_binding": {
+        "size_bytes": 25688,
+        "sha256": "609002024b209eb9009b29fc5f41b779ad61a80da48672020ba4e0e6c682bebf",
+        "git_blob": "0a261af6290a4a976a0e54d912c05fdb62deeef2"
+      },
+      "original_job_log": {
+        "allocation": "consumed",
+        "allocated": true,
+        "consumed": true,
+        "request_attempted": true,
+        "maximum_requests": 1,
+        "intent_receipt": {
+          "size_bytes": 1364,
+          "sha256": "ecd76a76d02fd1c596d7ad7976570b894dfd11a863a382eb1289f9315ed0633b",
+          "git_blob": "dd950c74be0bfb0d013c3d94dfe2c2328c9a8ebe"
+        },
+        "consume_receipt": {
+          "size_bytes": 453,
+          "sha256": "8a34eca5012ffb14a75c93eaa55428636f999d14258c3f732efe10ab5e721ce2",
+          "git_blob": "179f934bd38ac4734c000c2450d57f695629814a"
+        },
+        "response_custody": {
+          "size_bytes": 2054,
+          "sha256": "9b69bf5f0be10f1ac7f285e3855618269d7a2144c5295ae90d7cef01586f7d91",
+          "git_blob": "7178b01000ab7988f3837006fb238a9f56210372"
+        },
+        "complete_original_identity": {
+          "size_bytes": 2343468,
+          "sha256": "d61be9e7af8b35ced0742e3d6e4d4b9e7e9c8eea28def8c45733279b95aeb719",
+          "git_blob": "54839edb575d82421b4bde695fb0bd08087a55dc"
+        },
+        "readback_method": "direct_whole",
+        "parts_manifest": null,
+        "failure_receipt": null,
+        "status": "complete_saved_and_readback"
+      },
+      "artifact_zip": {
+        "allocation": "unallocated",
+        "allocated": false,
+        "consumed": false
+      },
+      "acceptance": "PASS_FOR_REGISTERED_RENDERED_CLIENT_LANE",
+      "acceptance_analysis": {
+        "size_bytes": 3075,
+        "sha256": "d1dbff7e1941b9fe74235b5e8eb91779fd2caaaad5b0c1f1bd1d15642e5afdfe",
+        "git_blob": "551b0e854705feb2163dc7cc3c37795c3253c03b"
+      }
+    },
+    {
+      "lane": "city",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "city-smoke / rendered-cities",
+      "run_id": 47613277149,
+      "job_id": 145967599170,
+      "checkout_role": "merge",
+      "expected_checkout_source": "4249c1af89252c315faf63b328c1b3ab01365184",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-rendered-cities-4249c1af89252c315faf63b328c1b3ab01365184"
+      ],
+      "status_at_registration": "in_progress",
+      "conclusion_at_registration": null,
+      "owner_agent": "/root/merge_client_acceptance",
+      "attempt": 1,
+      "event": "pull_request",
+      "head_sha": "e210d901071405b682af9888d9efe6c5acc4f430",
+      "test_merge_sha": "4249c1af89252c315faf63b328c1b3ab01365184",
+      "status": "completed",
+      "conclusion": "success",
+      "terminal_source_and_steps_binding": {
+        "size_bytes": 23291,
+        "sha256": "cc312c4a13fbe2f461b501a67c508553ab6d42b08350e7f3921a7ee3f374335d",
+        "git_blob": "53f8c3f769d26775edbd3a20ffdf70452719f5fc"
+      },
+      "original_job_log": {
+        "allocation": "consumed",
+        "allocated": true,
+        "consumed": true,
+        "request_attempted": true,
+        "maximum_requests": 1,
+        "intent_receipt": {
+          "size_bytes": 1362,
+          "sha256": "e91ac24c0152a843b0d2ff23e56c89e9ff74bc29d4de04bd47365f9c236c69d5",
+          "git_blob": "972b20637a119d98f5bcff75b7e5d92d62bdb320"
+        },
+        "consume_receipt": {
+          "size_bytes": 453,
+          "sha256": "272b259b77cd17064922ab19ab83f9501bcebdcd85e58a79415de1dec7522d75",
+          "git_blob": "2336e104057afbe1db2890a18d37c2e2f42f7ddc"
+        },
+        "response_custody": {
+          "size_bytes": 172,
+          "sha256": "f17644bd5e5f374eb25ef322140a3d3db1094d1561845dc7f81f5395172ebb79",
+          "git_blob": "66ff63aae4979928456e0e327a395a45ee9a43a2"
+        },
+        "complete_original_identity": null,
+        "readback_method": null,
+        "parts_manifest": null,
+        "failure_receipt": {
+          "size_bytes": 864,
+          "sha256": "b9b0675e30fe9ea4fb0ab7160490158fd91a191ce30c2df8799f8c9e03548276",
+          "git_blob": "bf95dae8d650d815352ef56655a8c89c08996ecd"
+        },
+        "status": "retrieval_failed_unavailable"
+      },
+      "artifact_zip": {
+        "allocation": "unallocated",
+        "allocated": false,
+        "consumed": false
+      },
+      "acceptance": "METADATA_SUCCESS_ORIGINAL_UNAVAILABLE",
+      "acceptance_analysis": {
+        "size_bytes": 3075,
+        "sha256": "d1dbff7e1941b9fe74235b5e8eb91779fd2caaaad5b0c1f1bd1d15642e5afdfe",
+        "git_blob": "551b0e854705feb2163dc7cc3c37795c3253c03b"
+      }
+    },
+    {
+      "lane": "journey",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-journeys",
+      "run_id": 47613277149,
+      "job_id": 145967599163,
+      "checkout_role": "merge",
+      "expected_checkout_source": "4249c1af89252c315faf63b328c1b3ab01365184",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-journeys-4249c1af89252c315faf63b328c1b3ab01365184"
+      ],
+      "status_at_registration": "in_progress",
+      "conclusion_at_registration": null,
+      "owner_agent": "/root/merge_client_acceptance",
+      "attempt": 1,
+      "event": "pull_request",
+      "head_sha": "e210d901071405b682af9888d9efe6c5acc4f430",
+      "test_merge_sha": "4249c1af89252c315faf63b328c1b3ab01365184",
+      "status": "completed",
+      "conclusion": "failure",
+      "terminal_source_and_steps_binding": {
+        "size_bytes": 22858,
+        "sha256": "443a604d087db0e869c3cf901e4c87ddaf87c4e3f52584d537a217df70777929",
+        "git_blob": "597fe0394fb415061a9cde18382cd4e8d8ef8a47"
+      },
+      "original_job_log": {
+        "allocation": "consumed",
+        "allocated": true,
+        "consumed": true,
+        "request_attempted": true,
+        "maximum_requests": 1,
+        "intent_receipt": {
+          "size_bytes": 1365,
+          "sha256": "679451ab5c7f2c7a220f6c26dc1538185b5234780324e4428c65249928608d59",
+          "git_blob": "4320a066a6a291c60264771bd4bee5bd8e109fe6"
+        },
+        "consume_receipt": {
+          "size_bytes": 453,
+          "sha256": "df500e8b279cbbec6475d4aae04607e69c16339ccabd929950d5b68b0ebb8e5a",
+          "git_blob": "945dfb9f6e7480206e194e88fe2664d62f89fe45"
+        },
+        "response_custody": {
+          "size_bytes": 2388,
+          "sha256": "db5364b7f44ca50a0f99b8c61e906646b0d1a56fc3c62c47ca97e33a449e98cc",
+          "git_blob": "4abe20f93061100a431bc2d4041e0475f6669a12"
+        },
+        "complete_original_identity": {
+          "size_bytes": 4057832,
+          "sha256": "ad3c219abdde2a227062451ee4140180e5de074c958a8fb01f197ebd8ae8d19f",
+          "git_blob": "a8bb23695b3ed5bc366a2c606b631b62a632f409"
+        },
+        "readback_method": "complete_contiguous_parts",
+        "parts_manifest": {
+          "size_bytes": 7032,
+          "sha256": "b6d375d19c4488ff2bdbc948092ddef4619ac1b34726c05dcca0161212e9d151",
+          "git_blob": "7de3301f2629a930fdcd7a0d1bc26b888ef4b9f6"
+        },
+        "failure_receipt": null,
+        "status": "complete_saved_and_readback"
+      },
+      "artifact_zip": {
+        "allocation": "unallocated",
+        "allocated": false,
+        "consumed": false
+      },
+      "acceptance": "FAIL_NATIVE_SCHEDULE_IN_INTERNATIONAL_TRAIN_LEG1",
+      "acceptance_analysis": {
+        "size_bytes": 3075,
+        "sha256": "d1dbff7e1941b9fe74235b5e8eb91779fd2caaaad5b0c1f1bd1d15642e5afdfe",
+        "git_blob": "551b0e854705feb2163dc7cc3c37795c3253c03b"
+      }
+    },
+    {
+      "lane": "ferry",
+      "owner": "client",
+      "workflow": ".github/workflows/powers.yml",
+      "job_name": "modern-smoke / rendered-coastal-ferry",
+      "run_id": 47613277149,
+      "job_id": 145967599204,
+      "checkout_role": "merge",
+      "expected_checkout_source": "4249c1af89252c315faf63b328c1b3ab01365184",
+      "expected_base": null,
+      "artifact_names": [
+        "huntersgates-modern-coastal-ferry-4249c1af89252c315faf63b328c1b3ab01365184"
+      ],
+      "status_at_registration": "in_progress",
+      "conclusion_at_registration": null,
+      "owner_agent": "/root/merge_client_acceptance",
+      "attempt": 1,
+      "event": "pull_request",
+      "head_sha": "e210d901071405b682af9888d9efe6c5acc4f430",
+      "test_merge_sha": "4249c1af89252c315faf63b328c1b3ab01365184",
+      "status": "completed",
+      "conclusion": "success",
+      "terminal_source_and_steps_binding": {
+        "size_bytes": 22898,
+        "sha256": "9ffbd8cb3d7e70255f1dea61ab963c71e7b85d3d13823d1aab21a2163e7ce679",
+        "git_blob": "d45f455205a192d239843312a8b1a3b934509581"
+      },
+      "original_job_log": {
+        "allocation": "consumed",
+        "allocated": true,
+        "consumed": true,
+        "request_attempted": true,
+        "maximum_requests": 1,
+        "intent_receipt": {
+          "size_bytes": 1363,
+          "sha256": "622f185b272558cb58797657df7c5e935c811cb803445d29c6d153f0917edaad",
+          "git_blob": "12c1c61f38a5455995b890261fbc9e78eb82e7fc"
+        },
+        "consume_receipt": {
+          "size_bytes": 453,
+          "sha256": "dc2e2ce187115dfdb9a1bb8853296c62011cc9378d96f0a86b3d27dc1ff2df25",
+          "git_blob": "ba88a211fed545079243b2946b3de1a3c2c5971a"
+        },
+        "response_custody": {
+          "size_bytes": 2053,
+          "sha256": "9e11fda778b5f7904f9aa3d93f250daae7c0b5a9dece7c96252be8996b2b3029",
+          "git_blob": "5b193b4bdde0d384d261cd8a3b8b3b6915306824"
+        },
+        "complete_original_identity": {
+          "size_bytes": 1274189,
+          "sha256": "55b4f57f4855a036c9802d7ff41cb093e3154b4a4d4fc45692b6846ba61d1b25",
+          "git_blob": "ab6c9b7de8ab3edae286479a6fa40bfcd3a744be"
+        },
+        "readback_method": "direct_whole",
+        "parts_manifest": null,
+        "failure_receipt": null,
+        "status": "complete_saved_and_readback"
+      },
+      "artifact_zip": {
+        "allocation": "unallocated",
+        "allocated": false,
+        "consumed": false
+      },
+      "acceptance": "PASS_FOR_REGISTERED_COASTAL_FERRY_LANE",
+      "acceptance_analysis": {
+        "size_bytes": 3075,
+        "sha256": "d1dbff7e1941b9fe74235b5e8eb91779fd2caaaad5b0c1f1bd1d15642e5afdfe",
+        "git_blob": "551b0e854705feb2163dc7cc3c37795c3253c03b"
+      }
+    }
+  ],
+  "counts": {
+    "registered_jobs": 4,
+    "allocated_original_budgets": 4,
+    "originals_consumed": 4,
+    "archive_budgets_allocated": 0
+  },
+  "preservation_helper_review_pending": false,
+  "preservation_helper": {
+    "source": {
+      "size_bytes": 16117,
+      "sha256": "a8a6ae9c20bf62a212fffb882b89ff9f4dc60d1eb21fe848488f44cafec3b292",
+      "git_blob": "9e5531be3368b400bfc0501eecb8836b64b50c26"
+    },
+    "usage": {
+      "size_bytes": 5052,
+      "sha256": "329a992c7164862bece6fb8fd90447838a6c1e358bc85f65da5ad64fb0a59203",
+      "git_blob": "1d26e75dc73036885861e5437ee32c1f11213cc7"
+    },
+    "root_review": {
+      "size_bytes": 3274,
+      "sha256": "c8097e40b816aca956869c0d6fa3fb19d9a8192a4ee7039239b5bf51f5f2cff2",
+      "git_blob": "03cece0cdf2f45876ac501349f4f5c324d9afdc7"
+    },
+    "independent_source_peer": {
+      "size_bytes": 4197,
+      "sha256": "0d3bf59e32660a2568d6249beead3a085daaf675ae5e9e5b78f82f7f73db1a8c",
+      "git_blob": "0fabdafb8bbea70ede29d486771357bbef591f4d"
+    }
+  },
+  "latest_monitor_snapshot": {
+    "size_bytes": 21259,
+    "sha256": "91f30cb2b19a607846edd4814a07c2953424cdb0092fb7b89652962a80f8fa6e",
+    "git_blob": "6363b91523f42e8b472d85796df991019297f6a3"
+  },
+  "rules": [
+    "Owner-exclusive one original per registered job; errors spend the budget and never authorize retry.",
+    "Save/read back exact terminal/source/steps and consumed intent before the one endpoint.",
+    "Preserve complete connector-returned envelope and untouched text including BOM before analysis.",
+    "Above 3500000 UTF8 bytes, prohibit whole saved-blob fetch and verify surrogate-safe contiguous 250000-UTF16-unit parts plus complete rejoin.",
+    "No ZIP, rerun, cancellation, local JVM, source/ref or native launch is authorized by this ledger."
+  ],
+  "native_acceptance": false,
+  "layout_note": "Mutable new endpoint custody is exclusively in each job.original_job_log; registration historical allocation fields remain immutable. Prior source ledgers/endpoints are not modified.",
+  "previous_pending_ledger": {
+    "size_bytes": 9190,
+    "sha256": "9606f8121940e8ce6625485ac0f1b8a3250ac3a4753d8433649af97da0b7dd6b",
+    "git_blob": "78d022130d10adf8c8c2a8bf41f324efe7c4c937"
+  },
+  "cleared_at": "2026-12-06 05:35:39 UTC",
+  "previous_owner_ledger": {
+    "size_bytes": 13991,
+    "sha256": "c289cfce648b2b819ee8442b71ba3e7f0d5915601bfe052fb9104b7f1ab80c82",
+    "git_blob": "b94086f96781893a2ab8b1980b0f5ac1fea1b75c"
+  },
+  "terminal_acceptance_scope": {
+    "size_bytes": 3075,
+    "sha256": "d1dbff7e1941b9fe74235b5e8eb91779fd2caaaad5b0c1f1bd1d15642e5afdfe",
+    "git_blob": "551b0e854705feb2163dc7cc3c37795c3253c03b"
+  },
+  "external_root_artifact_evidence": {
+    "journey": {
+      "inventory_git_blob": "28d03b65d6813ba70405770e5129092206ecac18",
+      "custody_git_blob": "d2c0e26c68c8cd92304511e71eb914a9944ef56e",
+      "scope": "Separate root-owned archive acquisition. This owner's archive allocation fields and counters remain unchanged."
+    }
+  }
+}

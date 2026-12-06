@@ -1,0 +1,675 @@
+{
+  "artifacts": [
+    {
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15787667048/zip",
+      "created_at": "2026-12-04T00:13:16Z",
+      "digest": "sha256:339a43b6ea728db8ee50578a4c540585da3f28feb10a0828020182afce3f4390",
+      "expired": false,
+      "expires_at": "2026-12-18T00:13:15Z",
+      "id": 15787667048,
+      "name": "huntersgates-modern-coastal-ferry-3726d7c709efcf73698f6be857a79bca257968d6",
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4NzY2NzA0OA==",
+      "size_in_bytes": 2927402,
+      "updated_at": "2026-12-04T00:13:16Z",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15787667048",
+      "workflow_run": {
+        "head_branch": "integration/phase6-final-acceptance-20261203",
+        "head_repository_id": 1478437864,
+        "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "id": 47227833394,
+        "repository_id": 1478437864
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15785323348/zip",
+      "created_at": "2026-12-03T23:51:48Z",
+      "digest": "sha256:01fc051f94b40d278de378f4e62238175be9f6a5878cde96b4e94d902b1bf4c7",
+      "expired": false,
+      "expires_at": "2026-12-10T23:51:44Z",
+      "id": 15785323348,
+      "name": "huntersgates-rendered-client-3726d7c709efcf73698f6be857a79bca257968d6",
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4NTMyMzM0OA==",
+      "size_in_bytes": 113030452,
+      "updated_at": "2026-12-03T23:51:48Z",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15785323348",
+      "workflow_run": {
+        "head_branch": "integration/phase6-final-acceptance-20261203",
+        "head_repository_id": 1478437864,
+        "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "id": 47227833394,
+        "repository_id": 1478437864
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15785233513/zip",
+      "created_at": "2026-12-03T23:52:12Z",
+      "digest": "sha256:a313e6fc1247959f3279c95705b137fa973db1f2418f994ce284634c0a3dac07",
+      "expired": false,
+      "expires_at": "2026-12-10T23:52:11Z",
+      "id": 15785233513,
+      "name": "huntersgates-rendered-cities-3726d7c709efcf73698f6be857a79bca257968d6",
+      "node_id": "MDg6QXJ0aWZhY3QxNTc4NTIzMzUxMw==",
+      "size_in_bytes": 2253189,
+      "updated_at": "2026-12-03T23:52:12Z",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15785233513",
+      "workflow_run": {
+        "head_branch": "integration/phase6-final-acceptance-20261203",
+        "head_repository_id": 1478437864,
+        "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "id": 47227833394,
+        "repository_id": 1478437864
+      }
+    }
+  ],
+  "assembled_at_utc": "2026-12-04T00:49:35.613006+00:00",
+  "candidate": {
+    "author": {
+      "date": "2026-12-03T23:28:14Z",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "name": "Jonatan"
+    },
+    "committer": {
+      "date": "2026-12-03T23:28:14Z",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "name": "Jonatan"
+    },
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "message": "Prepare Phase 6 final native qualification\n\nRetain the released Sans history and exact active alpha.1 pack pin. Combine the reviewed Windows source-path correction, bounded NPC altar recheck, failure-only native observations, and strict contemporaneous AIR arrival proof including finite final stops.\n\nPreserve original failed runs and source-bound independent reviews. Final combined native, rendered, workshop and delivery acceptance remains required before alpha.2 publication and activation.",
+    "node_id": "C_kwDOWB8r6NoAKGQ5ZjYzZWE4OTMxY2M4ZTRkNzYxNGNhZjNkYjNiZTExZjhiZDFjMzY",
+    "parents": [
+      {
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/5104bac256f1be819b15b711eafb3b8a7960bb83",
+        "sha": "5104bac256f1be819b15b711eafb3b8a7960bb83",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/5104bac256f1be819b15b711eafb3b8a7960bb83"
+      },
+      {
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+        "sha": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee"
+      }
+    ],
+    "sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "tree": {
+      "sha": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/6c37101c5bfc0e960ba60a69738298e091f5aa47"
+    },
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+    "verification": {
+      "payload": null,
+      "reason": "unsigned",
+      "signature": null,
+      "verified": false,
+      "verified_at": null
+    }
+  },
+  "executed_source": {
+    "author": {
+      "date": "2026-12-03T23:29:41Z",
+      "email": "58578469+anjo7778@users.noreply.github.com",
+      "name": "Jonatan"
+    },
+    "committer": {
+      "date": "2026-12-03T23:29:41Z",
+      "email": "noreply@github.com",
+      "name": "GitHub"
+    },
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/3726d7c709efcf73698f6be857a79bca257968d6",
+    "message": "Merge d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36 into d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+    "node_id": "C_kwDOWB8r6NoAKDM3MjZkN2M3MDllZmNmNzM2OThmNmJlODU3YTc5YmNhMjU3OTY4ZDY",
+    "parents": [
+      {
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+        "sha": "d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee"
+      },
+      {
+        "html_url": "https://github.com/anjo7778/Hunters-and-Gates/commit/d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+      }
+    ],
+    "sha": "3726d7c709efcf73698f6be857a79bca257968d6",
+    "tree": {
+      "sha": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/trees/6c37101c5bfc0e960ba60a69738298e091f5aa47"
+    },
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/commits/3726d7c709efcf73698f6be857a79bca257968d6",
+    "verification": {
+      "payload": "tree 6c37101c5bfc0e960ba60a69738298e091f5aa47\nparent d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee\nparent d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36\nauthor Jonatan <58578469+anjo7778@users.noreply.github.com> 1796340581 +0000\ncommitter GitHub <noreply@github.com> 1796340581 +0000\n\nMerge d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36 into d720e76bd64d4cbbfe2e4fda9c7fdd85fd1d8cee\n",
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrEftlCRC1aQ7uu5UhlAAAheQQADy/Kk5EMBXgo0+/JAIY9+Y8\nnB1k8T+QRfKiCaLs9KPgt/pm6zGJ7HE3A5IAbKw4E4ZpDWKLSH9cbhULSXmjh/mN\nRwOWmCdi9Dbmon5/GJtWMGjQiwPqu9cFO9aYZCEXbS2yyTFNSX95Ow+E+yNgKGts\nrYsn5NNLNXn7JaTzQf9Dp/TO/ao1r7fn2HGkUnCXVILxeaQzrvwRa+GT3jNMde0U\nGu6liQ3vkt55jtwkaIVMQQRyMlkTjMHU+R1qSdF/B7IrldNUjhyyVll3x/AZuKo3\nwfsK1NWT3tDyi7rhSOFjEJftFVcG1AGVIjq959cFSzN480mQsNAW44MuxGb5HFyC\nVwnXjTQ2qZKbOcErvc5FCSfUdw3dAzM5pKv1d/6P1pwxv5egsCmQYIlhrY0DQqav\ny0+MJ+AkHVewHXBHkp23cgDLPufbG3t/NeOjjLZ4Dbl1wBoVEBSX5nPOvDX8dXHb\nSx1qPJsRz2uKG1f7PxF2/x+rQ2/exkBe4jHjXrAKJvxax+Vu2aSMgI4mzVwJD7nV\nHnVSSvEh5V5nCQcAoRryQES6oWM0CiOHwvTk2v1Dw/vGnXRZmcmHyJvoqUTLZjx8\nZ9Xm10E+Wu5IPbTe4C+2H6URugxYBa7KjeASlfoKgigawjVAquVZPYZd3SjxRquu\n8miDa6AVsVAa+vyFZybh\n=9hlc\n-----END PGP SIGNATURE-----\n",
+      "verified": true,
+      "verified_at": "2026-12-03T23:29:41Z"
+    }
+  },
+  "jobs": [
+    {
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/144686737520",
+      "completed_at": "2026-12-03T23:52:14Z",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:29:43Z",
+      "head_branch": "integration/phase6-final-acceptance-20261203",
+      "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47227833394/job/144686737520",
+      "id": 144686737520,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "city-smoke / rendered-cities",
+      "node_id": "CR_kwDOWB8r6M8AAAAhsABocA",
+      "run_attempt": 1,
+      "run_id": 47227833394,
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47227833394",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000007640,
+      "runner_name": "GitHub Actions 1000007640",
+      "started_at": "2026-12-03T23:32:50Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-03T23:32:52Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-03T23:32:51Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:32:59Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "started_at": "2026-12-03T23:32:52Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:32:59Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "started_at": "2026-12-03T23:32:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:32:59Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "number": 4,
+          "started_at": "2026-12-03T23:32:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:09Z",
+          "conclusion": "success",
+          "name": "Install virtual display and software OpenGL",
+          "number": 5,
+          "started_at": "2026-12-03T23:32:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:14Z",
+          "conclusion": "success",
+          "name": "Prepare verified optional city fixture",
+          "number": 6,
+          "started_at": "2026-12-03T23:33:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:47:21Z",
+          "conclusion": "success",
+          "name": "Verify optional city runtime and existing-world isolation",
+          "number": 7,
+          "started_at": "2026-12-03T23:33:14Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:07Z",
+          "conclusion": "success",
+          "name": "Generate physical country cities and verify real save/rejoin",
+          "number": 8,
+          "started_at": "2026-12-03T23:47:21Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:11Z",
+          "conclusion": "success",
+          "name": "Require current successful client evidence",
+          "number": 9,
+          "started_at": "2026-12-03T23:52:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:11Z",
+          "conclusion": "success",
+          "name": "Collect bounded scrubbed client diagnostics",
+          "number": 10,
+          "started_at": "2026-12-03T23:52:11Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:11Z",
+          "conclusion": "success",
+          "name": "Retain native city regression XML",
+          "number": 11,
+          "started_at": "2026-12-03T23:52:11Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:12Z",
+          "conclusion": "success",
+          "name": "Upload bounded client evidence",
+          "number": 12,
+          "started_at": "2026-12-03T23:52:11Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:12Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "number": 22,
+          "started_at": "2026-12-03T23:52:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:12Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 23,
+          "started_at": "2026-12-03T23:52:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:13Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 24,
+          "started_at": "2026-12-03T23:52:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:13Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 25,
+          "started_at": "2026-12-03T23:52:13Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/144686737520",
+      "workflow_name": "Hunter powers addon"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/144686737631",
+      "completed_at": "2026-12-03T23:51:50Z",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:29:43Z",
+      "head_branch": "integration/phase6-final-acceptance-20261203",
+      "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47227833394/job/144686737631",
+      "id": 144686737631,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "client-smoke / rendered-client",
+      "node_id": "CR_kwDOWB8r6M8AAAAhsABo3w",
+      "run_attempt": 1,
+      "run_id": 47227833394,
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47227833394",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000007645,
+      "runner_name": "GitHub Actions 1000007645",
+      "started_at": "2026-12-03T23:33:26Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-03T23:33:28Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-03T23:33:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:31Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "started_at": "2026-12-03T23:33:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:31Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "started_at": "2026-12-03T23:33:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:31Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "number": 4,
+          "started_at": "2026-12-03T23:33:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:41Z",
+          "conclusion": "success",
+          "name": "Install virtual display and software OpenGL",
+          "number": 5,
+          "started_at": "2026-12-03T23:33:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:49Z",
+          "conclusion": "success",
+          "name": "Prepare verified complete client pack",
+          "number": 6,
+          "started_at": "2026-12-03T23:33:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:49Z",
+          "conclusion": "skipped",
+          "name": "Assemble source-only family PR contributions",
+          "number": 7,
+          "started_at": "2026-12-03T23:33:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:49Z",
+          "conclusion": "success",
+          "name": "Require current family sources and provider indexes",
+          "number": 8,
+          "started_at": "2026-12-03T23:33:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:33:52Z",
+          "conclusion": "success",
+          "name": "Inspect exact pinned SLS artwork resolver",
+          "number": 9,
+          "started_at": "2026-12-03T23:33:49Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:35Z",
+          "conclusion": "success",
+          "name": "Exercise rendered client and real native skill connection",
+          "number": 10,
+          "started_at": "2026-12-03T23:33:52Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:35Z",
+          "conclusion": "success",
+          "name": "Require current successful client evidence",
+          "number": 11,
+          "started_at": "2026-12-03T23:51:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:35Z",
+          "conclusion": "success",
+          "name": "Assemble indexed optional visual ZIP collection",
+          "number": 12,
+          "started_at": "2026-12-03T23:51:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:36Z",
+          "conclusion": "success",
+          "name": "Upload indexed optional visual ZIP collection",
+          "number": 13,
+          "started_at": "2026-12-03T23:51:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:37Z",
+          "conclusion": "success",
+          "name": "Upload verified optional SLR compatibility artwork",
+          "number": 14,
+          "started_at": "2026-12-03T23:51:36Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:38Z",
+          "conclusion": "success",
+          "name": "Upload verified optional Forgeworks materials",
+          "number": 15,
+          "started_at": "2026-12-03T23:51:37Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:38Z",
+          "conclusion": "success",
+          "name": "Upload verified optional combat skill artwork",
+          "number": 16,
+          "started_at": "2026-12-03T23:51:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:39Z",
+          "conclusion": "success",
+          "name": "Upload verified optional Hunter Society materials",
+          "number": 17,
+          "started_at": "2026-12-03T23:51:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:43Z",
+          "conclusion": "success",
+          "name": "Require current weighted body geometry and appearance evidence",
+          "number": 18,
+          "started_at": "2026-12-03T23:51:39Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:43Z",
+          "conclusion": "success",
+          "name": "Require current Phase 3.17 history gameplay and archive evidence",
+          "number": 19,
+          "started_at": "2026-12-03T23:51:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:44Z",
+          "conclusion": "success",
+          "name": "Collect bounded scrubbed client diagnostics",
+          "number": 20,
+          "started_at": "2026-12-03T23:51:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:48Z",
+          "conclusion": "success",
+          "name": "Upload bounded client evidence",
+          "number": 21,
+          "started_at": "2026-12-03T23:51:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:48Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "number": 40,
+          "started_at": "2026-12-03T23:51:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:48Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 41,
+          "started_at": "2026-12-03T23:51:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:49Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 42,
+          "started_at": "2026-12-03T23:51:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:51:49Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 43,
+          "started_at": "2026-12-03T23:51:49Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/144686737631",
+      "workflow_name": "Hunter powers addon"
+    },
+    {
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/144686737833",
+      "completed_at": "2026-12-04T00:13:18Z",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:29:43Z",
+      "head_branch": "integration/phase6-final-acceptance-20261203",
+      "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47227833394/job/144686737833",
+      "id": 144686737833,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "modern-smoke / rendered-coastal-ferry",
+      "node_id": "CR_kwDOWB8r6M8AAAAhsABpqQ",
+      "run_attempt": 1,
+      "run_id": 47227833394,
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47227833394",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "runner_id": 1000007685,
+      "runner_name": "GitHub Actions 1000007685",
+      "started_at": "2026-12-03T23:52:16Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-03T23:52:18Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-03T23:52:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:24Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 2,
+          "started_at": "2026-12-03T23:52:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:24Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 3,
+          "started_at": "2026-12-03T23:52:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:25Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "number": 4,
+          "started_at": "2026-12-03T23:52:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:33Z",
+          "conclusion": "success",
+          "name": "Install native display and software OpenGL",
+          "number": 5,
+          "started_at": "2026-12-03T23:52:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T23:52:37Z",
+          "conclusion": "success",
+          "name": "Prepare verified complete runtime",
+          "number": 6,
+          "started_at": "2026-12-03T23:52:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-04T00:12:58Z",
+          "conclusion": "success",
+          "name": "Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen",
+          "number": 7,
+          "started_at": "2026-12-03T23:52:37Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-04T00:13:15Z",
+          "conclusion": "success",
+          "name": "Require actual paid ferry motion, native pause continuity, original frames and same-world reload",
+          "number": 8,
+          "started_at": "2026-12-04T00:12:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-04T00:13:15Z",
+          "conclusion": "success",
+          "name": "Collect bounded scrubbed client diagnostics",
+          "number": 9,
+          "started_at": "2026-12-04T00:13:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-04T00:13:16Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "number": 10,
+          "started_at": "2026-12-04T00:13:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-04T00:13:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "number": 18,
+          "started_at": "2026-12-04T00:13:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-04T00:13:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "number": 19,
+          "started_at": "2026-12-04T00:13:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-04T00:13:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "number": 20,
+          "started_at": "2026-12-04T00:13:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-04T00:13:16Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "started_at": "2026-12-04T00:13:16Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/144686737833",
+      "workflow_name": "Hunter powers addon"
+    }
+  ],
+  "kind": "derived GitHub API checkpoint",
+  "note": "Terminal client, city and ferry metadata; the still-running full journey is outside this bundle.",
+  "run_id": 47227833394,
+  "schema": 1
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "independent_evidence_checkpoint_full_tree_proof",
+  "verdict": "CLEAR",
+  "commit": "40269b0bc495097153ccbdf3a19a5235267fd663",
+  "tree": "63d44ccb5fb0a0823747740b01db22f2dca70232",
+  "ordered_parents": [
+    "8ae98e6465026fe1d833d483264914bc3ba11687"
+  ],
+  "plan": {
+    "size_bytes": 1530277,
+    "sha256": "c0b715bc9df7a9ea08376c8656f1eb1f3d235b622e12526033a4c87b9e259f3a",
+    "git_blob": "59adb221fb1a4a34cf97dbeb9e13e300426eb105"
+  },
+  "base_leaves": 7296,
+  "candidate_leaves": 7376,
+  "preserved_leaves": 7296,
+  "additive_docs": 80,
+  "replacements": 0,
+  "removals": 0,
+  "all_path_mode_type_blob_tuples_match_plan": true,
+  "all_existing_source_workflows_evidence_unchanged": true,
+  "source50_exact": true,
+  "deferred_ready": false,
+  "reader_ready": false,
+  "reader_terminal_fields_null": true,
+  "actual_source_closure_entries_checked": 56,
+  "reencoded_parent": {
+    "sha": "66c2dee23ea6bcd310774027c9ec1d9627735dd7",
+    "directories": 916,
+    "created_git_tree": false
+  },
+  "reencoded_candidate": {
+    "sha": "63d44ccb5fb0a0823747740b01db22f2dca70232",
+    "directories": 924,
+    "created_git_tree": false
+  },
+  "originals_requested": false,
+  "refs_changed": false,
+  "native_or_jvm_execution": false
+}

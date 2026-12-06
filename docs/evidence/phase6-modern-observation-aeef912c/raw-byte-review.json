@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "source": "aeef912c179447fe3463f0b4fd79538a823675fd",
+  "run": 47288595100,
+  "job": 144891223135,
+  "artifact": 15820991037,
+  "original_zip": {
+    "bytes": 32069,
+    "sha256": "4d67cfaed22868028653e0254631e9c0856f5ed7c47b17fa461a2f04f577c6b5",
+    "git_blob": "fedf8a0fdb02659b3afd021056363193b4185768"
+  },
+  "all_member_crcs_verified": true,
+  "member_count": 6,
+  "members": [
+    {
+      "name": "full-coarse-survey-cost.json",
+      "zip_crc32": "d8168f43",
+      "bytes": 1069,
+      "sha256": "0b97e7e0b4e19dd700e4c2a1d3abb85d58b7f1c2abe88d35fc3424d1ff3a4569",
+      "git_blob": "edaca0255381fc7bf1dddbb81f1349b8ff3568fc"
+    },
+    {
+      "name": "full-native.xml",
+      "zip_crc32": "8cf31362",
+      "bytes": 133898,
+      "sha256": "ebf40410506f62a41528df592f88bbe3963952c2c9a07f98a12b464a1cd745e0",
+      "git_blob": "5d1f6af5f360f19ca04e468b3ec0d2547cb6cd7b"
+    },
+    {
+      "name": "full-terrain-cost.json",
+      "zip_crc32": "578b5340",
+      "bytes": 301,
+      "sha256": "bbde6a7592f968874d3635437d231596122bc0c7b4a8937a33a6b2d59500f70c",
+      "git_blob": "d7a8ad1313f7465917093f2af3805d5638a597b8"
+    },
+    {
+      "name": "full-weapon-funds-observations.log",
+      "zip_crc32": "af16fa4e",
+      "bytes": 65187,
+      "sha256": "290ddc0f94010515b980b5f77b3795aaa20a9578e964572f4941cc47e9981e74",
+      "git_blob": "cfbb158ba1f9919049013c87812ed713259159fc"
+    },
+    {
+      "name": "source.json",
+      "zip_crc32": "f9541ede",
+      "bytes": 167,
+      "sha256": "ade4da91036bfb9dd45ef998472305f26b77e9b2c77381e93e6d451f7640c16c",
+      "git_blob": "b9b54a648dfa085c0129ca4812f239185900d693"
+    },
+    {
+      "name": "weapon-funds-retention.json",
+      "zip_crc32": "1216e58b",
+      "bytes": 1305,
+      "sha256": "1d8953190694d4220171a9b2cb646a1d2589fe9502a72304e419fd6b70e80556",
+      "git_blob": "80bb4db5e53fb498cc4f6725f546747b0f9e7423"
+    }
+  ],
+  "xml": {
+    "full-native.xml": {
+      "records": 1111,
+      "distinct_identities": 1102,
+      "failure_nodes": 4,
+      "error_nodes": 0,
+      "skipped_nodes": 0,
+      "cases_with_bad_nodes": [
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "earnedweaponrolesleadtopaidreturningautonomywithoutrankorsystemgrants",
+          "time": "9.916",
+          "nodes": [
+            {
+              "tag": "failure",
+              "message": "(-10817993, -60, 11435212) Each survival weapon technique pays its single native initial cost: arsenal_pinning_lances outcome=8 mana=11000.0 -> 11000.0 cost=440 position=(-1.08179845E7, -58.0, 1.14352205E7) mastery=ADVANCED constructs=0",
+              "text": null
+            }
+          ]
+        },
+        {
+          "classname": "huntersgates:formation_arena",
+          "name": "remotecuescarryactualpaidgeometrytonativeaudienceandexpire",
+          "time": "0.144",
+          "nodes": [
+            {
+              "tag": "failure",
+              "message": "(-10818006, -60, 11438416) The still-live native paid source has a fresh warning older than four ticks",
+              "text": null
+            }
+          ]
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "nativeroadsiderecoverypreservesonecargobearingvehicleacrosspaymentclosurereloadandcollection",
+          "time": "1.301",
+          "nodes": [
+            {
+              "tag": "failure",
+              "message": "(-10817982, -60, 11438520) Native recovery fixture entity chunks did not become ready",
+              "text": null
+            }
+          ]
+        },
+        {
+          "classname": "huntersgates:empty",
+          "name": "hiddennativesectionskeepcivilianidentitywithoutallocationorchunkcopy",
+          "time": "2.085",
+          "nodes": [
+            {
+              "tag": "failure",
+              "message": "(-10817995, -60, 11438558) net.minecraft.gametest.framework.GameTestAssertException: The explicit residence fixture must finish native entity IO and enter ticking status",
+              "text": null
+            }
+          ]
+        }
+      ],
+      "suite_counters": [
+        {},
+        {}
+      ]
+    }
+  },
+  "json_members": {
+    "full-coarse-survey-cost.json": {
+      "type": "dict",
+      "keys": [
+        "cases",
+        "policy",
+        "schema",
+        "scope",
+        "seed"
+      ]
+    },
+    "full-terrain-cost.json": {
+      "type": "dict",
+      "keys": [
+        "scope",
+        "elapsedNanos",
+        "seed",
+        "schema",
+        "loadedChunksUnchanged",
+        "sampleSpacingBlocks",
+        "baseHeightCalls",
+        "coordinates"
+      ]
+    },
+    "source.json": {
+      "type": "dict",
+      "keys": [
+        "source_commit",
+        "scope"
+      ]
+    },
+    "weapon-funds-retention.json": {
+      "type": "dict",
+      "keys": [
+        "kind",
+        "scope",
+        "profiles"
+      ]
+    }
+  }
+}

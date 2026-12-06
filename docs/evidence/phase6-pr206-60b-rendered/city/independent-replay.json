@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "city",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "expected_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "artifact_id": 15824891166,
+  "independently_verified_archive_sha256": "a2b60d03e9426a66407adc55373ed786eb994a6bdadac746447871130a811dd8",
+  "all_original_members_crc_verified": true,
+  "source_files_rehashed": 32,
+  "mode": "Unchanged verify APIs against untouched extracted original bytes; no collect or native execution.",
+  "verdicts": [
+    {
+      "module": "verify_city_smoke",
+      "phase": "verify",
+      "status": "passed",
+      "returned_mapping_summary": {
+        "schema": 1,
+        "status": "passed",
+        "source_commit": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+        "recorded_at": "2026-12-04T09:00:40.861119388Z",
+        "input": "synthetic real native-screen clicks and field edits; actual integrated-server world creation and reopening",
+        "fixture": "one fixed-seed normal-noise survival world; spectator observer and no-random-tick/daylight/weather rules are test-only; no geometry is placed or replaced by the fixture",
+        "human_visual_acceptance": "not_claimed",
+        "generation_order_comparison": "not_run",
+        "generation_order_limit": "one world plus same-world save/rejoin; capital can generate during native spawn preparation",
+        "vehicle_driveability": "not_tested",
+        "intercity_connectivity": "not_tested",
+        "lostcities_version": "1.21-8.4.8",
+        "world": {
+          "type": "dict",
+          "length": 6
+        },
+        "world_frames": 642,
+        "explicit_chunk_requests": 15,
+        "explicit_chunk_request_limit": 104,
+        "chunk_request_scope": "only fixture FULL requests; ordinary spawn preparation and client render-distance loading are separate",
+        "road_topology": {
+          "type": "dict",
+          "length": 26
+        },
+        "cities": {
+          "type": "dict",
+          "length": 8
+        },
+        "checks": {
+          "type": "list",
+          "length": 58
+        },
+        "screenshots": {
+          "type": "dict",
+          "length": 5
+        }
+      },
+      "summary_scope": "Large returned original report remains in original artifact; only field types/counts summarized here.",
+      "duration_seconds": 2.650862861992209
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "CLEAR_SOURCE_ONLY",
+  "kind": "CA2_independent_existing_owner_continuation_review",
+  "reviewer": "/root/phase6_ci_audit",
+  "source": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "base": {
+    "size_bytes": 175374,
+    "sha256": "18883fb2b24d0da1615eb06a005829ef4c3e0e671a7f814cb0d6f57c549d96a3",
+    "git_blob": "119961b5e91bf9f214569ef95bcdb0183ae30da0"
+  },
+  "derivation": {
+    "size_bytes": 4253,
+    "sha256": "9f2bcee377e4f65ee8f75ab0908e8967edb7efaef16147e7f51274811786b7dc",
+    "git_blob": "286a7b1763d35038b27d366d688209a288e988f1"
+  },
+  "actual_discriminator": {
+    "size_bytes": 9990,
+    "sha256": "d7e2247119ee6cdaa3166353d8f6d7958fc372496a2b8a0451d96df019be02fe",
+    "git_blob": "c9c3b965dd7abbf71ef43b318aa23c76a0117acf"
+  },
+  "proof": {
+    "size_bytes": 8084,
+    "sha256": "30f6f78ba199e3318ec07f6d6ad9ba933b777e1e6df6f270544d65c5bf928e24",
+    "git_blob": "a93abb14a189d60f28be1a5743c170d55e31e05c"
+  },
+  "checker": {
+    "size_bytes": 8341,
+    "sha256": "e827b2a88ff213d6fbccd536998456334938bdc34912ea59475a37df7dce7f72",
+    "git_blob": "5ed6c9f58429622d899c41036a6ed35586e3c7a8"
+  },
+  "inputs": {
+    "size_bytes": 995,
+    "sha256": "6ffe53e04bb45b18eb93363259c70ea35b3c2e282042b9207efe0071781d2176",
+    "git_blob": "25d62f50a1113bcaf9bd4410b1e6f766fa54606e"
+  },
+  "scope": "Same-owner lifecycle, lazy permission capture, multiplier classification, callback lifetime and native-entry preservation. This is source clearance, not native qualification.",
+  "findings": [
+    "The complete six-span derivation reconstructs the 176,065-byte candidate from canonical119961 and reverses exactly. The final source is09240dc4eed5e9c862ffe8adacd934ecbe4aa81b; the separate JV1 observation source is not the implementation base.",
+    "The original lazy open predicate still evaluates door multiplier, then motion, then checkCanOpenDoors only as reached by &&. The new primitive assignment !(doorPermissionDenied=!p) returns the original p while recording its negation. Default false means no denial is inferred when the permission call is unreached. No additional permission query or exception handler is introduced.",
+    "The original closed-scan itinerary and motion tests precede the same single multiplier read. For multiplier<=0, the new extension guard short-circuits away and acceptance restores the full original closed-candidate behavior. For NaN, both <=0 and >0 are false and the extension rejects.",
+    "The positive path additionally requires the original observed permission denial, nonnull scan.owner, identity equality with the current leg.railClosedApproach, and the complete player/level/ticket/journey/leg context predicate. These checks occur before additional resource/geometry work.",
+    "The existing resource callback still requires collecting, the original thread and scan context, matching model, available cache, bounded distance/height and platform validation. Complete geometry callback text is unchanged except for passing the captured closedVisit Boolean; it is effectively final.",
+    "Acceptance preserves the original thread/collecting checks. A candidate can set current only through exact sameRailDoor: vehicle, car, model, AABB and target, without confusing the changing distance field with door identity. Positive denied mode returns before nearest calculation or assignment.",
+    "Because positive denied mode cannot populate nearest, a different or missing owned door cannot create a new approach after reconciliation resets the old owner. Disappearing, moving, retargeted or context-invalid candidates retain original reset/height behavior.",
+    "Twelve complete protected definitions are byte-identical, including context predicates, reset/reconcile, the closed handler, both guide overloads, held preparation, closure observation, exact door identity, path invalidation and segment validity. The whole original boarding method restores after its two local edits.",
+    "Eligible-open collection, selected identity/leg.vehicle publication, entryReached/native input flow and held+closed+same-door fresh opening remain unchanged. The preparation collector itself assigns neither leg.vehicle nor entryReached. Existing input/path algorithms are preserved; their continued execution in the newly admitted owned state is the intended correction.",
+    "The source still has two checkCanOpenDoors and six getDoorMultiplier call sites. These are source-site counts, not unchanged runtime query counts: positive denied continuation intentionally reaches extra current car/resource/geometry evaluations that the prior classifier skipped."
+  ],
+  "source_checks": 49,
+  "protected_complete_definitions": 12,
+  "complete_forward_reverse_spans": 6,
+  "blockers": [],
+  "limits": [
+    "JV1 proved the classifier/reset path but did not capture the current fleet ID or geometry. This change revalidates those values; it does not assume that the observed fleet row was the stored owner.",
+    "The reason native permission was false remains unknown. Native permission, native door state, admission, same-body closure, fresh-opening requirements, actor identities, original clocks, limits and deadlines are preserved.",
+    "A callback/geometry/support check can still fail legitimately. Source clearance does not predict completion within the total budget.",
+    "Fresh canonical21 is root's selected validation preference. No isolated Journey rerun, JVM/native execution, source ref mutation or original acquisition occurred in this review."
+  ],
+  "actions": {
+    "native_execution": 0,
+    "JVM_execution": 0,
+    "source_edits": 0,
+    "tree_or_ref_actions": 0,
+    "original_endpoint_requests": 0
+  },
+  "native_qualification": false
+}

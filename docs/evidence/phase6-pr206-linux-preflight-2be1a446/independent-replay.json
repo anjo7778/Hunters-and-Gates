@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "source_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "run_id": 47274969158,
+  "job_id": 144846949647,
+  "artifact_id": 15813696204,
+  "reinspection_scope": "Unchanged exact-source verify_run APIs over byte-identical original receipts; no local native execution or class reconstruction.",
+  "results": {
+    "god-acquisition": {
+      "replay": {
+        "test": "huntersgates:god_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "xml_sha256": "4a9869e21cbfa2c8c443d858e52a1e14c4cfdc546c9a8f4283925d9e9d2d4fae",
+        "source_manifest_sha256": "e8d35dee4387e4063c69ccd6381fc7a5efd88f9c5cbcc401a371724c634a1802",
+        "runtime_profile": "pack-cities-transport-society-no-tacz",
+        "source_files": 2959,
+        "compiled_files": 3238,
+        "workspace_bytes_verified": false,
+        "schema": 1,
+        "scope": "native_god_acquisition",
+        "status": "pass",
+        "live_discovery": true,
+        "fresh_world_run": "45d6f927-7207-44f0-b5dd-71afa4638695",
+        "crystal_outcome": "NONE",
+        "treasure_outcome": "NONE",
+        "evidence_sha256": "4cfb81e4f2f6832cff982b85e06d49ab202a499910d4539db791e460c3139c1e"
+      },
+      "equal_to_original_hosted_result_except_explicit_workspace_scope": true,
+      "original_hosted_workspace_bytes_verified": true,
+      "replay_workspace_bytes_verified": false,
+      "exact_git_source_binding": {
+        "commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+        "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+        "parents": [
+          "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0"
+        ],
+        "all_declared_source_files_independently_verified": true,
+        "source_files": 2959,
+        "source_bytes": 20853665,
+        "ordered_actual_source_binding_sha256": "d242cd92b456ca982f6e359a176a7666b4cd788fae3c969471bbb1dd5cfa31b0",
+        "selected_sources": {
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+            "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+            "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+            "bytes": 56894
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+            "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+            "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+            "bytes": 85115
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+            "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+            "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+            "bytes": 8786
+          }
+        },
+        "compiled_class_bytes_independently_verified": false,
+        "comparison_to_prior_ad4": {
+          "prior_commit": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+          "all_declared_source_git_blobs_unchanged": true,
+          "changed_source_paths": [],
+          "not_a_prior_run_promotion": true
+        }
+      }
+    },
+    "npc-aegis-acquisition": {
+      "replay": {
+        "schema": 1,
+        "scope": "native_npc_first_aegis_acquisition",
+        "status": "pass",
+        "test": "huntersgates:npc_aegis_native_acquisition",
+        "expected": 1,
+        "passed": 1,
+        "fresh_world_run": "3d4a37f7-1ad3-4967-b880-c2d708f4d605",
+        "npc_first_owner": true,
+        "original_use_and_resale": true,
+        "artifact_sha256": {
+          "native.xml": "8ca453f3ee9052295d75728748d39bcaf11538290955887ccb5821ed744cf2b4",
+          "evidence.json": "756fc8f54c040cce8ca56efe059bb9d6c3da2729c973338a6a4b6435d1e03ab1",
+          "fresh-world.marker": "045fe47839edafd15fc9accd860a5eb808648d0298ce1eb463eac44f3ab7a44c",
+          "source-manifest.json": "80d19145d38d086a58a2505469df530bc3882a4f24e063df02132a1e285a491d",
+          "native-data/npc-aegis-acquired-inventory.nbt": "e66609c1c58fd216552dcf965af570e3c7c1b62d4b374158968bed9fae5d620c",
+          "native-data/huntersgates_unique_aegis.dat": "8e47173afd6d76cfc8ffa8765c6047d950325f15ac2a0f50b1bbf64d91d39c8a",
+          "native-data/npc-aegis-funded-escrow.nbt": "1145b8474ed86edbe2b8aaea61138fd5715917d977dd672785a74d53353f911b",
+          "native-data/npc-aegis-restored-escrow.nbt": "a7a5e8082de18e61047abd6feddea648178fa912548d7ecbbf9e2f1d8a3080d4",
+          "native-data/npc-aegis-restored-ledger.dat": "770b73a5d6f43c89c19933c06f42994b8fda6e729f96e3c990ffd25fd8f0bb8f"
+        },
+        "source_manifest_sha256": "80d19145d38d086a58a2505469df530bc3882a4f24e063df02132a1e285a491d",
+        "runtime_profile": "pack-cities-transport-society-no-tacz",
+        "source_files": 2960,
+        "compiled_files": 3238,
+        "workspace_bytes_verified": false
+      },
+      "equal_to_original_hosted_result_except_explicit_workspace_scope": true,
+      "original_hosted_workspace_bytes_verified": true,
+      "replay_workspace_bytes_verified": false,
+      "exact_git_source_binding": {
+        "commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+        "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+        "parents": [
+          "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0"
+        ],
+        "all_declared_source_files_independently_verified": true,
+        "source_files": 2960,
+        "source_bytes": 20853917,
+        "ordered_actual_source_binding_sha256": "fb16273cfa27a71f520b795cd606a57be184f57313a2d65e3d88ee76328e819d",
+        "selected_sources": {
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+            "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+            "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+            "bytes": 56894
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+            "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+            "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+            "bytes": 85115
+          },
+          "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java": {
+            "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+            "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+            "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+            "bytes": 8786
+          }
+        },
+        "compiled_class_bytes_independently_verified": false,
+        "comparison_to_prior_ad4": {
+          "prior_commit": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+          "all_declared_source_git_blobs_unchanged": true,
+          "changed_source_paths": [],
+          "not_a_prior_run_promotion": true
+        }
+      }
+    },
+    "workshop": {
+      "scope": "diagnostic_workshop_only",
+      "release_acceptance": false,
+      "status": "pass",
+      "expected": 55,
+      "passed": 55,
+      "missing": [],
+      "unexpected": [],
+      "failed_or_duplicate": [],
+      "methods": [
+        "assignedpubliccityworkshopfurnishesrealnativepaironlyonce",
+        "autonomouscityworkshopcompletespaidstockthroughrealnativeticks",
+        "autonomousrefiningconsumesoneunitfrommultistackownedlots",
+        "autonomousrefininglocksactualmaterialandfueluntilcompletednativework",
+        "cachednativeworkshophandlersobeysavedstockreservation",
+        "depositreceiptssurvivecompressedsaveanddenyduplicateclaims",
+        "exactconfirmedorecellspersistwithoutgrantinglegacyorreplay",
+        "exceptionalindividualpursuesobservedthreatthroughrealnativecombatandreload",
+        "expandedbattleaxeskeepnativedivisioncapsandresources",
+        "expandedbluntweaponskeepnativedivisioncapsandresources",
+        "expandedkatanaskeepnativedivisioncapsandresources",
+        "expandedmeleerejectsunreviewedenhancementsandspecialfamilies",
+        "expandedpolearmskeepnativedivisioncapsandresources",
+        "explicitnativelevelcapssurvivecompressedsaveandreload",
+        "invalidatednativeentrytokencannotretainprepareddungeonstate",
+        "nativeanvilmanufacturesprimordiumgreatblade",
+        "nativeanvilmanufacturesregenerationring",
+        "nativeanvilmanufacturesuniqueaegisprecursor",
+        "nativeanvilmanufacturesvoidsteelsaber",
+        "nativedonoranvilassemblescrystalalloysword",
+        "nativedonoranvilassemblespackedcrystalalloybow",
+        "nativefighterusespaidwornbattleaxewithoutreplacingitscustody",
+        "nativefighterusespaidwornhighkatanawithoutrankgrant",
+        "nativefighterusespaidwornhighpolearmwithoutrankgrant",
+        "nativefighterusespaidwornkatanathroughnativemelee",
+        "nativefighterusespaidwornmacethroughnativemelee",
+        "nativefighterusespaidwornpolearmthroughnativemelee",
+        "nativefighterusespaidwornwarhammerwithoutrankgrant",
+        "nativefighterusespaidwornxgradebattleaxewithoutrankgrant",
+        "nativepreparedgateentrysurvivesactualoverworldbiomepoll",
+        "nativepylonpowersrealtimedforgealloying",
+        "nativetankerusespaidwornbattleaxewithoutreplacingitscustody",
+        "nativetankerusespaidwornhighkatanawithoutrankgrant",
+        "nativetankerusespaidwornhighpolearmwithoutrankgrant",
+        "nativetankerusespaidwornkatanathroughnativemelee",
+        "nativetankerusespaidwornmacethroughnativemelee",
+        "nativetankerusespaidwornpolearmthroughnativemelee",
+        "nativetankerusespaidwornwarhammerwithoutrankgrant",
+        "nativetankerusespaidwornxgradebattleaxewithoutrankgrant",
+        "nativetwoslotanvilproducesswordandinfusedarmor",
+        "nativeworkshopactivationhonorsdefaultsandoptout",
+        "nativeworkshopcheckpointcollectsandreopensrealstation",
+        "nativeworkshopconsumesoneownedcrystalandrecoversfuelwitness",
+        "nativeworkshopisolationrejectssharedpylonnetwork",
+        "newnativeworldrulesdefaulttounlimitedplayerlevels",
+        "npcnavigationjumpusesoriginalaccessoryandnativevelocity",
+        "npcnightvisionpaysonlyforactualdarkapproachingnativethreat",
+        "npcrecoveryartifactsdebitrealownedlotandsharesavedfamilydeadline",
+        "npcsoulanchorpaysforonenativefatalhitward",
+        "paidexpandedmeleeownershippreservesunsupportednativeloadouts",
+        "paidexpandedmeleereinforcementretainscapsandexactcosts",
+        "paidmaterialassayconsumesoriginalsandarchivesonceafternativework",
+        "privateresearcharchivemigratesclearsandquarantinesduplicateorforeignreceipts",
+        "unfundedcancelledandinvalidrecipeassayspreserveoriginalcustody",
+        "worlduniqueaegishasoneidentityandguardedpaidtokentransitions"
+      ],
+      "matches_original_hosted_result": true
+    }
+  },
+  "reconstruction_maps": {
+    "god-acquisition": {
+      "native.xml": "gametest-results.xml",
+      "evidence.json": "god-acquisition-evidence.json",
+      "source-manifest.json": "god-acquisition-source.json",
+      "fresh-world.marker": "fresh-world.marker",
+      "native-data/god-acquired-inventory.nbt": "god-acquired-inventory.nbt",
+      "native-data/huntersgates_unique_aegis.dat": "world/data/huntersgates_unique_aegis.dat",
+      "native-data/huntersgates_exceptional_crystals.dat": "world/data/huntersgates_exceptional_crystals.dat",
+      "native-data/huntersgates_exceptional_treasure.dat": "world/data/huntersgates_exceptional_treasure.dat",
+      "native-data/huntersgates_gate_deposits.dat": "world/data/huntersgates_gate_deposits.dat"
+    },
+    "npc-aegis-acquisition": {
+      "native.xml": "gametest-results.xml",
+      "evidence.json": "npc-aegis-acquisition-evidence.json",
+      "source-manifest.json": "npc-aegis-acquisition-source.json",
+      "fresh-world.marker": "fresh-world.marker",
+      "native-data/huntersgates_unique_aegis.dat": "world/data/huntersgates_unique_aegis.dat",
+      "native-data/npc-aegis-acquired-inventory.nbt": "npc-aegis-acquired-inventory.nbt",
+      "native-data/npc-aegis-funded-escrow.nbt": "npc-aegis-funded-escrow.nbt",
+      "native-data/npc-aegis-restored-escrow.nbt": "npc-aegis-restored-escrow.nbt",
+      "native-data/npc-aegis-restored-ledger.dat": "npc-aegis-restored-ledger.dat"
+    }
+  },
+  "source_bindings": [
+    {
+      "path": "addon/build.gradle",
+      "bytes": 71260,
+      "sha256": "17fa0142ae7fead184203f028bdec77e41528a4f86c8a0f13f2e2758ef6fce29",
+      "git_blob": "e4172ae4e3eb149f5d0996e7318ea86e73e56ac3",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/dependencies.lock.json",
+      "bytes": 5113,
+      "sha256": "7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2",
+      "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/gradle.properties",
+      "bytes": 252,
+      "sha256": "3ccbfd30aadf46abe15a4c15209085be647192982d04b99082aaaee23173d526",
+      "git_blob": "6976dfa0395136bdf427d82218bd52f2bd5a7397",
+      "manifests_matched": [
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+      "bytes": 56894,
+      "sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+      "git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "bytes": 85115,
+      "sha256": "6a51515cb3dd2d4efce3e35da20aca3a8c222d3ba5328fcc765f96fb37608632",
+      "git_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/TestHunters.java",
+      "bytes": 8786,
+      "sha256": "bb850500afbc22f60e772b0f5fb8ef233375e466425dd0809017073aae57820b",
+      "git_blob": "61bd8ce2b1ea75b71840b552dfc318a398d0e0c6",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/DiagnosticGameTestFilterMixin.java",
+      "bytes": 2885,
+      "sha256": "df9f1d4975ed8a92eb3b6242ea7ce67eaab7b901651b82351a82341af96c30e3",
+      "git_blob": "a8974a26625868a59a1acbfc9d7cc59531b9b8dd",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "bytes": 22626,
+      "sha256": "087537b3ed161cf414832d90e7d4ac6e0cf71496ce953dc62950794e29082eeb",
+      "git_blob": "5417125541833abf18c2217062576a75a232580b",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisLedger.java",
+      "bytes": 8917,
+      "sha256": "04073ce269aad4190302b25f8fea39f0f2451a11da664ea25c005a6f19704a86",
+      "git_blob": "d48a7ba4b2916a7e6e3f739e5b4b3ca30ea98fe6",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/equipment/UniqueAegisService.java",
+      "bytes": 16017,
+      "sha256": "58a4ed9bea9f818f12e6b9a7e3d0dfac5dcfa791b4aa90fef237908ff4cdad0a",
+      "git_blob": "bdb719e3863f136f8d6c98200c6b21b9983a40d6",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/CommerceService.java",
+      "bytes": 174281,
+      "sha256": "1c863f92af7c3db44c7844d957927a7a4ff7118562c218ab45a307462e6ad27b",
+      "git_blob": "f0ad1caf3ef15ccce6bcde4b4f8336661ad0208f",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "bytes": 19653,
+      "sha256": "e5978604987bfb5837f0bb12cf1ddd309bb683079b7b9426b8d5a27caf9722e9",
+      "git_blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/AegisNativePartyWitnessMixin.java",
+      "bytes": 928,
+      "sha256": "9e0dcfb4518de315bbe1a7fc4702ae42f65bdc3911a1d6bb8e39e0ee5ea2baae",
+      "git_blob": "6c36d07fc437ce84ebb92010dba5915f3c794603",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "addon/src/main/resources/huntersgates.society.mixins.json",
+      "bytes": 2426,
+      "sha256": "78b58bbc04e594c399ed3de18dacfd5ab628d2e57dfccbead5f9517b5405b948",
+      "git_blob": "cc1db6484d56261d12986aec0a2aea3ec8618dbd",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    },
+    {
+      "path": "pack.lock.json",
+      "bytes": 5864,
+      "sha256": "491b4779548b1cf7cc2f72332f2c6a0d16e3792bf6869968221334d061f6457e",
+      "git_blob": "4f44c9054dabc6b0cb4e0d4e983cbb2d00dc7345",
+      "manifests_matched": [
+        "god-acquisition",
+        "npc-aegis-acquisition"
+      ]
+    }
+  ],
+  "verifiers": [
+    {
+      "path": "tools/verify_god_acquisition.py",
+      "bytes": 15558,
+      "sha256": "cf3ca2fe6f66ebb198f3aba72004bfca197e7e70a23ebbb345d53d2de64f247f",
+      "git_blob": "405dbc355ed605e84317968eeff733f3a09c7e4b"
+    },
+    {
+      "path": "tools/verify_npc_aegis_acquisition.py",
+      "bytes": 24023,
+      "sha256": "3c5622e40c4df6acd510a554e04f32d168eb72d6e8252ea25733685a8dd3fb94",
+      "git_blob": "fe7cf6a43dd9e29648e745dc4b0d015e19034b1c"
+    },
+    {
+      "path": "tools/verify_phase6_workshop_preflight.py",
+      "bytes": 8088,
+      "sha256": "2428c95abd7fabfaf8b219f95d6a236008a6c81f5ed5c2a4f9a27d701728303e",
+      "git_blob": "fa833cdff410db72f37397105ffa53f116e2cdb9"
+    }
+  ],
+  "canonical_compiled_bytes_reinspected": false,
+  "all_required_original_receipt_hashes_checked": true,
+  "all_source_hash_reader": {
+    "path": "/dev/shm/phase6-pr206-native-evidence/audit_native_receipts.py",
+    "sha256": "3bd1cc79e7d0ef912c226d21eca1c3fa75a6b6c765dc2204f40e8937df36d5d6",
+    "git_blob": "b7611c5bd7609f792ff59062b470b52d873ca271",
+    "read_only_git_object_reader": true,
+    "lazy_git_fetch_disabled": true
+  }
+}

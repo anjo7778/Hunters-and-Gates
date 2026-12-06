@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "kind": "CA3_held_closed_support_carry_final_source_and_actual_evidence_map",
+  "ready": false,
+  "selected": false,
+  "qualification": false,
+  "source_change_count": 1,
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 177429,
+      "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+      "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/source-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5774,
+      "sha256": "9d2f4da7835db260d364c027e6cb6ee45ae3f9a51f22c4734cf5a79bedd03356",
+      "git_blob": "1264772d9fe7dcb22f3dfc1725bf8112383d0615"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5424,
+      "sha256": "a51179f4aa7cc26f2fa4b8dcc9d06065e941ebd8055e4f92c76b0c299f728116",
+      "git_blob": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/author-source-checker.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6767,
+      "sha256": "569ed5950cc352eb33e49a62f73596ad0e17e3f1927485c43c9c459dc57a684a",
+      "git_blob": "eec5f4d3dbeda530d02b414123811136c4968aea"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/author-source-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1714,
+      "sha256": "ebf39b3f952b73363cfe4476233a407dfea4c136201fb0551a353606f8307e1c",
+      "git_blob": "75b361cd77aac48f2631c16aa5f24352e32dffcb"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/author-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3284,
+      "sha256": "aaec61000e6f28ee208d7c9be8ee72b43d3506c2bb245bf54f21283f228c5c2a",
+      "git_blob": "3f54ac8da9acc9c1afb8cda0fd6f65e1d93bad26"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/source-rationale.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5093,
+      "sha256": "f86b82638f6bc42eb437c56c0868d9b01dde0e0bfb17fcf60e2e0e38028e2fb1",
+      "git_blob": "fdeef0ca9dbd0ed9bafee9fb306261b437adda13"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/author-handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5615,
+      "sha256": "b145f333294ade5b67fcde8f639edf590ab4f585936bf1d7388721c385098bf1",
+      "git_blob": "138b7bf1df0f77c93045fea34cd7efd6c4b0ae74"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/client-analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8367,
+      "sha256": "549d4321250cbc02ef5da95ffb4723e82235a6cc93486832baa80a17c137fc76",
+      "git_blob": "0d431f29c2565cd924aa39a8467a16862dd8b368"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/client-facts.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11078,
+      "sha256": "5238a2e082c759ff52260321be3a046ab4916d4fa8958a34cc60532624bec668",
+      "git_blob": "51c4f9b9c1388f036414c1890fe42411fed65008"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/client-report-source-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 63372,
+      "sha256": "77b0b149fd0309f6e297ed6ea1b65cd7becbde9403c4a2ff984fa1b81e8075f3",
+      "git_blob": "938eea543183794a106ef57447586d093bb737ca"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/client-analysis-checker.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 13750,
+      "sha256": "3f845a73db8b5d924a852d5fbfa941ffd1bb268276792a9bd0694dda7e7193c0",
+      "git_blob": "a6a2cfd96a682c6c176000ae50fdfcdc21b9b97a"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/client-analysis-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1977,
+      "sha256": "4f0461c362228ffec9f2792f1ec033b66fc20259bf7a7f4bc84a73d3f52b2407",
+      "git_blob": "71d8f5a368422ebdaca9df46745f5449407b20d2"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/client-analysis-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3821,
+      "sha256": "5e7617a6d246b2a4428771bf4c01aa435da9083c858b8a533db0f55a29087fa2",
+      "git_blob": "1a2b9b813e69a9e0e25f6f02cfd31603a26a6ba1"
+    },
+    {
+      "path": "docs/evidence/phase6-canonical-ca2-client4-20261206/terminal-acceptance-scope.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3075,
+      "sha256": "d1dbff7e1941b9fe74235b5e8eb91779fd2caaaad5b0c1f1bd1d15642e5afdfe",
+      "git_blob": "551b0e854705feb2163dc7cc3c37795c3253c03b"
+    },
+    {
+      "path": "docs/evidence/phase6-canonical-ca2-client4-20261206/final-owner-ledger.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 15591,
+      "sha256": "179e41eae5c482ac6079aa56bc451df4dc23dd1298b6768e093eaa803382c417",
+      "git_blob": "e017a3234cea7038583b9dc6472a90d49126b5b4"
+    },
+    {
+      "path": "docs/evidence/phase6-canonical-ca2-client4-20261206/positive-lane-original-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6454,
+      "sha256": "c141a6ea62c998baeaeee7cb5c567513f011f4d748b2101f2ffd7c5554e73b0e",
+      "git_blob": "527df0e0c7b673ad1d5b44c917ea851d0278ac83"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/client-log-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 89412,
+      "sha256": "4ea382b2c1459cd811db48f98e64dcf06c5bfdbfcbf8cb5c4f6eec9554800f4a",
+      "git_blob": "6b31422fecc4aa14aa0dc4f001f83837f2113381"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/client-log-facts-before-archive.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5775,
+      "sha256": "c79de168226b16777c60ee6211a9dd46d4529ee2f1a043b8c8d555dd7ed16225",
+      "git_blob": "36a7cd5ffa6422483d4c8948f3c202a17ffc93d1"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/client-deadline-source-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 28416,
+      "sha256": "37d5bf7e10c5583da55f1df4f20f4f0dc24481bfbea0643c1eae89f1e9dd9a7d",
+      "git_blob": "8fff6a887626780e3ddc71555ff83271c9b3c5b1"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/ci-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4677,
+      "sha256": "0a3976ea80c75801d6306428d8d1cad66315c78d293bd2e1c37df4d985f19beb",
+      "git_blob": "341aff2990da37e621e933cf66d72081e8e2cd3b"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 18061,
+      "sha256": "af4cbc6fe40fc5365dc96660dc3c3d319222dce9fc957fb62f6df6f547b04bb1",
+      "git_blob": "c5a3040d8abb389da5e618dec50accec56c87a7c"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/ci-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10187,
+      "sha256": "e35c556b403b08552905918888f5e35820d702a3df1cb23bc07fa757a8444d75",
+      "git_blob": "03be23b23d69aa9febfe865b9ebabb80303876a6"
+    },
+    {
+      "path": "docs/evidence/phase6-ca3-held-window-carry-20261206/ci-source-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1667,
+      "sha256": "d47b27c5d24eeae5abd18e93b706a6db8d93c64b3fb38cecc9c00066a945caed",
+      "git_blob": "ff324c829caa3bb496888650d685d850f1e34c82"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/ci-independent-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8959,
+      "sha256": "118b8fc1064cad9c42573cd0cde777895fab7b92dbdda544d4740493cf15fc03",
+      "git_blob": "5b98c5c1e17ff4c6a3604a662603fd4394a96a5e"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/ci-independent-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 26028,
+      "sha256": "b00094222b3aa0a927df0ee12b26f9403a7cc75ac9b487819f687dac381489b8",
+      "git_blob": "a4348307fc992998bac78ee4b27b933242b2691a"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/ci-independent-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 16868,
+      "sha256": "98a4e5e0fb9cdc5bcc08963abf7f959d4127fa311f27b052a46237f46463a0c9",
+      "git_blob": "0679e0e18cd292b90d1c9b3dcd338a1e784a4fea"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/ci-independent-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2069,
+      "sha256": "3057046745d37b48afae0f22f84f7552209854ae7a2387267fbf9bc29cf8ca56",
+      "git_blob": "c7ae7781c13b5bdc3719a26f81e494d1165c7575"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-journey-prepared-window-20261206/ci-independent-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 69212,
+      "sha256": "5f5f01b037b45d18c97886dfeff270c6984e251c58d5560e8296c289baaa2bbd",
+      "git_blob": "b8d3294c997e2ee1478554e25c4d8b20fd340811"
+    },
+    {
+      "path": "docs/evidence/phase6-held-closed-rail-carry-native-peer-20261206/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3914,
+      "sha256": "dd337e011b815cd04d9df6da13e9ad7bb82e3a1b102d14ec7811c51d1a8aeecb",
+      "git_blob": "7b9609562d794d317742ad1b7d2dcf2f9167113a"
+    },
+    {
+      "path": "docs/evidence/phase6-held-closed-rail-carry-native-peer-20261206/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 24876,
+      "sha256": "6f6296af3d0ac0eef6b333a55ff006f35232838b9cd408503e74a72f061de27b",
+      "git_blob": "fae5c93793c6eb94bfdc270b2c280021cb3d3bfd"
+    },
+    {
+      "path": "docs/evidence/phase6-held-closed-rail-carry-native-peer-20261206/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10669,
+      "sha256": "3d53f28dad9066c10b9cb245b1b242e0eda46d2c69268dd6357bd34696db4148",
+      "git_blob": "eb413c36bd22b41a741bff9f0413e35c5938a24b"
+    },
+    {
+      "path": "docs/evidence/phase6-held-closed-rail-carry-native-peer-20261206/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1739,
+      "sha256": "58e32abeb3025802f26b82a4a47483772bf2d113d3f0abc1647226c04dfa9ff4",
+      "git_blob": "47c3665945dd057a7edcf63564732e6960e28f03"
+    }
+  ]
+}

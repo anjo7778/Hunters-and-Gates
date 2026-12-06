@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "independent_native_lectern_sync_observer_source_review",
+  "reviewed_at_utc": "2026-12-04T12:03:19.952Z",
+  "reviewer": "merge_native_systems",
+  "verdict": "CLEAR for the scoped observation-only candidate; not compilation, native execution, a cause determination or gameplay acceptance.",
+  "source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernRoadJourneys.java",
+    "base": "90d1498b404e49a6fad77f355c0d9fd05d099650",
+    "candidate": "53eb8e1421d3dca9e3e43497d2fc31f6c650c41b",
+    "candidate_bytes": 57072,
+    "patch": "9230192913b5c5e724f45d781478de7a64ba3882",
+    "patch_bytes": 9013
+  },
+  "independent_reconstruction": {
+    "git_blob": "46f3d68f384c217e4bdd182f624ebafb73a82bee",
+    "bytes": 911
+  },
+  "original_predicate": [
+    "The six original conjunction terms remain in the same order with the same short-circuit behavior.",
+    "Removing only the seven value-preserving observation wrapper kinds reproduces the complete original predicate expression, including original receiver calls, comparisons and the two distinct facility.get().terminal() calls.",
+    "Each wrapper returns its exact argument. No second client position, viewpoint-distance, hasChunkAt, getBlockState or Blocks.LECTERN test is performed.",
+    "Original getter exceptions are not caught or replaced by capture wrappers; later operands remain explicitly unknown when short-circuited.",
+    "One fixed per-attempt record resets every physical-wait poll; its six evaluated/result bits and held value references cannot inherit a previous poll's state.",
+    "Both original target-position arguments are separately retained through identity wrappers; no additional facility or world lookup is added."
+  ],
+  "behavior_and_lifetime": [
+    "The original boolean is returned unchanged; only false waits enter the existing diagnostic path.",
+    "Existing pending future completion handling, server.submit scheduling, player lookup and client/server diagnostic25-sample/10-second counters remain at their original sites.",
+    "The additional server read uses the existing visible holder, its existing full future via nonblocking getNow(null), and the returned held chunk's getBlockState. No chunk creation, cache-driving method, request, wait, join or ticket mutation is added.",
+    "The original terminalState call executes before the new server observation try/catch, preserving its original result and exceptions. Additional target-read errors are labeled unknown without replacing that original work.",
+    "The server callback does not read the mutable client capture. Client predicate and server target observations retain separate monotonic timestamps and source labels.",
+    "No original approach, relocation, teleport acknowledgement, ray/reach predicate, click, ticket transaction, retry, actor, geometry or clock/deadline behavior is changed."
+  ],
+  "retention": [
+    "Client held operands are emitted by a new HG_MODERN_TERMINAL_SYNC_OBSERVED line only within the existing diagnose cadence, using its already-read now.",
+    "Server target state is appended to the original existing diagnostic return/log, with a separately read observation timestamp.",
+    "Each added formatted observation is capped at4096 characters with an explicit output-unavailable marker; snapshot/read failures are explicit unknowns.",
+    "Evidence uses existing retained diagnostic logs, so it does not require the never-completing wait to publish a new result.json report. No collector or retention bounds are changed.",
+    "The pending diagnostic and direct diagnoseServer paths both retain their original25/10-second limits; no unlimited logging loop is added."
+  ],
+  "native_api": {
+    "exact_excerpt_record": "b8d29cb3336f91743ea7b677bb4cc6bc945dc10f",
+    "reviewer_rehashed_excerpt_record": true,
+    "public_declarations": [
+      {
+        "owner": "net.minecraft.server.level.ServerChunkCache",
+        "declaration": "public final ChunkMap chunkMap;",
+        "member_sha256": "02465fed32fb76cf2bc415c6ec58ba3d7cdf7b2580af2de6f9ba0c278c1bf306"
+      },
+      {
+        "owner": "net.minecraft.server.level.ChunkMap",
+        "declaration": "public ChunkHolder getVisibleChunkIfPresent(long p_140328_)",
+        "body": "return this.visibleChunkMap.get(p_140328_);",
+        "member_sha256": "8051062b0f0b25b1f64704371b0d0fb0e9bfc06dd289eae297163bee5164d648"
+      },
+      {
+        "owner": "net.minecraft.server.level.ChunkHolder",
+        "declaration": "public CompletableFuture<ChunkResult<LevelChunk>> getFullChunkFuture()",
+        "body": "return this.fullChunkFuture;",
+        "member_sha256": "2da0c42a6f8efd52ecd3db07c072f028cc943f6d8ab6d24dbbf4be66b34b83b6"
+      }
+    ],
+    "orElse_public_accessibility_proof": {
+      "method": "Already compiled/executed outside-package usage, not an invented native declaration.",
+      "exact_journey_source": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+      "package": "com.huntersandgates.test.client",
+      "held_type": "CompletableFuture<ChunkResult<ChunkAccess>>",
+      "exact_usage": "var result=request.future().join();var chunk=result==null?null:result.orElse(null);",
+      "source_range": "EndpointRequest175-176; endpoint completion431-436",
+      "observed_original": "Exact29ce original hosted logc33a4aa06932ee4ac852fe215eb497e8785136bb contains completed endpoint records3731-3742, before this lectern wait.",
+      "second_rehashed_source": "fba8235b6a08e132bd035dbcd149c05fe9dc9af7",
+      "second_package": "com.huntersandgates.city.infrastructure",
+      "second_usage": "ModernFeatureCoordinator.terrainReady/dependencyReady call result.orElse(null) on ChunkResult<ChunkAccess>.",
+      "limitation": "ChunkResult.java's declaration was not re-read after the executor outage. The remote whole-source rehashes plus actual outside-package compiled/executed pattern establish this call's accessibility; full new-source compilation remains a hosted gate."
+    },
+    "provenance_limit": "The three complete server native members were extracted/hash-read by the author immediately before outage and their exact excerpts are durable. Their complete member blobs were not uploaded. This review reads those exact excerpts and the prior pinned-source review2b872eb86c5172fba8b2e8f337e7238fb1a74d68; it does not claim a new post-outage extraction or fresh full-member rehash."
+  },
+  "execution_limits": {
+    "local_environment_used_for_this_review": false,
+    "java_or_jvm_executed": false,
+    "source_edited": false,
+    "original_logs_or_archives_downloaded_again": false,
+    "refs_or_runs_mutated": false,
+    "new_gameplay_result": false
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kind": "independent-complete-git-tree-review",
+  "result": "clear",
+  "commit": "29ce7e33090949240800878d9f37411b203d1fcd",
+  "tree": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+  "ordered_parents": [
+    "0f659e43d14039fa69ce98bfdcc2752faecd570e"
+  ],
+  "base_tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "recursive_responses_complete": true,
+  "counts": {
+    "base_leaves": 5885,
+    "candidate_leaves": 5946,
+    "preserved": 5882,
+    "replaced": 3,
+    "added": 61,
+    "removed": 0,
+    "planned_elements": 64,
+    "added_evidence_files": 60
+  },
+  "replacements": [
+    {
+      "before": [
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "100644",
+        "blob",
+        "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d"
+      ],
+      "after": [
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+        "100644",
+        "blob",
+        "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9"
+      ]
+    },
+    {
+      "before": [
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "100644",
+        "blob",
+        "3a9b856e5686446ccd76e3495368a9a69157bb42"
+      ],
+      "after": [
+        "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+        "100644",
+        "blob",
+        "69ee539cb66487dc453908b208e4a183b89d9d8b"
+      ]
+    },
+    {
+      "before": [
+        "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+        "100644",
+        "blob",
+        "ab752294ec08a8d9bc0911b9377f77267d2b4844"
+      ],
+      "after": [
+        "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+        "100644",
+        "blob",
+        "72436487192a08f1359043fcc698c80a9c5258bf"
+      ]
+    }
+  ],
+  "non_evidence_additions": [
+    [
+      ".github/workflows/phase6-rail-approach-diagnostic.yml",
+      "100644",
+      "blob",
+      "f797d7071b68d6e9b8cb3f8aff03ac815eaac511"
+    ]
+  ],
+  "evidence_groups": {
+    "phase6-rail-admission-guide-observation-0f659e43": 36,
+    "phase6-rail-protocol-0f659e43-failure": 24
+  },
+  "exact_reviewed_source_blobs": {
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+    "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java": "72436487192a08f1359043fcc698c80a9c5258bf"
+  },
+  "plan_identity": {
+    "size_bytes": 1230635,
+    "sha256": "b4450fd9039f52c595c992cf82e0d3771bcc8a5b7fdc457e1305ea0b08009b5d",
+    "git_blob": "feca266fec4933f1348c3dea93d076e715dc051d"
+  },
+  "complete_expected_leaf_tuple_sha256": "02ed8a96c63140b93430a980c3d961d6d30bda060e72bfd83a5f6f5dfb3bbc86",
+  "tree_reencoding": {
+    "base": {
+      "root": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+      "tree_objects_reencoded": 683,
+      "all_api_subtree_hashes_match": true
+    },
+    "candidate": {
+      "root": "c05fbe87ce2569eb10ac395782152b58cf8ad447",
+      "tree_objects_reencoded": 685,
+      "all_api_subtree_hashes_match": true
+    }
+  },
+  "preservation": {
+    "all_existing_workflow_files": 20,
+    "addon_src_main_leaves": 2653,
+    "all_exact_mode_type_blob": true,
+    "canonical_workflows": 19,
+    "prior_diagnostic_wrapper_preserved": true
+  },
+  "wrapper": {
+    "identity": {
+      "size_bytes": 2180,
+      "sha256": "2c641c3fb59e8200a00fa361985d834545f09df4313a98884b72e9d339e86c95",
+      "git_blob": "f797d7071b68d6e9b8cb3f8aff03ac815eaac511"
+    },
+    "base_wrapper_identity": {
+      "size_bytes": 2180,
+      "sha256": "a7483bd97ffa84f544957f462083a1782bf43bf8dd98f545d09e2bf9ae3f6fba",
+      "git_blob": "32a84591206d379bc25be45e0dc71d1eda95470a"
+    },
+    "exact_name_and_branch_only_reversal": true,
+    "permissions_and_jobs_byte_identical": true,
+    "branch": "diagnostic/phase6-rail-approach-20261204"
+  },
+  "limitations": [
+    "Static source/tree/wrapper review only; no Java compilation, native or rendered execution.",
+    "Referenced original failure evidence remains failed; this candidate adds passive observation only.",
+    "Root owns branch creation and any run. This review does not create or move a ref."
+  ],
+  "reviewed_at_utc": "2026-12-04 11:11:31 UTC",
+  "prior_source_reviews": {
+    "final_latest_body_peer": "4a984e8ea0bf096cc47ce2c516421398191769e8",
+    "final_latest_body_checks": "73edbef253379b74e6bbe36721b678728695ee5b",
+    "ci_final_retention_peer": "b55ba864103f13a992e3929bbfca9a3cc1df7d80",
+    "ci_compiled_call_abi_peer": "3f9fde5053fd5fc9bd8f19f0dfc5b8262b0e5d64"
+  }
+}

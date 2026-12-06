@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "kind": "npc_missing_core_read_only_observation_map",
+  "source_commit": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "preparation_only": true,
+  "actual_failed_branch_known": false,
+  "instrumentation_added": false,
+  "source": [
+    {
+      "name": "NativeAegisDiscovery.java",
+      "path": "addon/src/main/java/com/huntersandgates/equipment/NativeAegisDiscovery.java",
+      "blob": "5417125541833abf18c2217062576a75a232580b"
+    },
+    {
+      "name": "NpcAegisEscrow.java",
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcAegisEscrow.java",
+      "blob": "c678f5e3497408cb8939f076c4404ebe3dd35dad"
+    },
+    {
+      "name": "NpcArtifactUse.java",
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/NpcArtifactUse.java",
+      "blob": "84ae4b1914de25ba6f035fa05d6de26073e4267e"
+    },
+    {
+      "name": "CommerceState.java",
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/CommerceState.java",
+      "blob": "7fa82164cf2da3005e9e7d5e2c1fde059fe6cba4"
+    },
+    {
+      "name": "SocietyServices.java",
+      "path": "addon/src/main/java/com/huntersandgates/society/SocietyServices.java",
+      "blob": "36df851a13667ae7a366c0d50ff8f2ff4d04e27e"
+    },
+    {
+      "name": "SocietyServicesCarrier.java",
+      "path": "addon/src/main/java/com/huntersandgates/society/SocietyServicesCarrier.java",
+      "blob": "2d4afa36a03a68d725a3793d2da65989b8b7dd77"
+    },
+    {
+      "name": "SocietyServicesSavedDataMixin.java",
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/SocietyServicesSavedDataMixin.java",
+      "blob": "89c1e6eaa2bb6ad7f8dd8a0a4960361957532f83"
+    },
+    {
+      "name": "SocietyServicesState.java",
+      "path": "addon/src/main/java/com/huntersandgates/society/SocietyServicesState.java",
+      "blob": "0b18e4cd7d790a0373f8bc835e28dd364712aedb"
+    },
+    {
+      "name": "NativeSocietyGateRightsGameTests.java",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGateRightsGameTests.java",
+      "blob": "a65b3a0eaf50c992e5c9fbb3a8ffa15d7ef7dcf3"
+    }
+  ],
+  "observations": [
+    {
+      "predicate": "Real helper EntityTick.Post progress / 20-tick dispatch eligibility",
+      "safe_reads": [
+        "raidBody.tickCount",
+        "raidBody.isAlive()",
+        "raidBody.isRemoved()",
+        "raidBody.getRemovalReason()",
+        "dungeon.getEntity(raidBody.getUUID())==raidBody",
+        "raidBody.isNoAi()"
+      ],
+      "access": "Public native fields/getters already used by the compiled acquisition/production source; tickCount is only read by the current diagnostic.",
+      "limit": "Progress is observed counter change. It does not independently prove this specific subscriber/escrow function ran or any authority gate passed."
+    },
+    {
+      "predicate": "Original ground body remains the loaded ItemEntity in the same level",
+      "safe_reads": [
+        "drop.getUUID()",
+        "drop.level()==dungeon",
+        "dungeon.getEntity(originalDrop)==drop",
+        "drop.isAlive()",
+        "drop.isRemoved()",
+        "drop.getRemovalReason()",
+        "drop.tickCount",
+        "drop.getItem().is(ArtifactContent.AEGIS_CORE.get())",
+        "drop.getItem().getCount()",
+        "ItemStack.matches(originalCore,drop.getItem())"
+      ],
+      "access": "Public native accessors; exact loaded identity and original-stack comparison are already compiled fixture/production expressions.",
+      "limit": "These identify the retained physical original and presentation stack, not current native-party provenance. Do not call npcCoreOwner or serialize the entire live NBT merely for diagnosis."
+    },
+    {
+      "predicate": "Actual loaded/entity-ticking admission at helper/drop positions",
+      "safe_reads": [
+        "dungeon.areEntitiesLoaded(chunk.toLong())",
+        "dungeon.isPositionEntityTicking(position)"
+      ],
+      "access": "Both public native read APIs are already compiled in moveWithinOriginalParty; no setChunkForced/getChunk/generation request is required.",
+      "limit": "Record separate booleans for the exact current positions. Loaded entity lookup alone is not entity-ticking proof."
+    },
+    {
+      "predicate": "Native delayed pickup has expired",
+      "safe_reads": [
+        "drop.hasPickUpDelay()"
+      ],
+      "access": "Public ItemEntity method called from compiled NpcAegisEscrow.collectCore in a different package.",
+      "limit": "Record the boolean; do not access or reset the private delay counter, call setNoPickUpDelay, or add a tick."
+    },
+    {
+      "predicate": "Original squared distance <= 4",
+      "safe_reads": [
+        "raidBody.distanceToSqr(drop)",
+        "raidBody.getX()/getY()/getZ()",
+        "drop.getX()/getY()/getZ()"
+      ],
+      "access": "Public native getters and distance method already used by compiled production.",
+      "limit": "Keep squared units and original <=4 gate. Current phase0 moves the helper before its wait cache, so a post-move zero does not prove distance during the preceding entity-tick attempt."
+    },
+    {
+      "predicate": "Native line of sight",
+      "safe_reads": [
+        "Existing production hasLineOfSight result if passively retained"
+      ],
+      "access": "raidBody.hasLineOfSight(drop) is public and already compiles in NpcAegisEscrow; its geometry read must not be assumed free of chunk access.",
+      "limit": "No unconditional fresh ray is proposed. Establish the exact already-loaded ray footprint/pinned implementation before adding a read, or retain the actual existing predicate result without recomputing it. Never request/load geometry merely to produce a diagnosis."
+    },
+    {
+      "predicate": "No current live target",
+      "safe_reads": [
+        "raidBody.getTarget() once, then target==null / target.isAlive() / target.isRemoved() / target.getUUID()"
+      ],
+      "access": "Public native Mob/LivingEntity/Entity getters already used by compiled production.",
+      "limit": "The fixture calls setTarget(null) before this branch. A later null observation cannot establish the target value at the native collection attempt; label its exact sampling boundary."
+    },
+    {
+      "predicate": "Retained original native profile is active / raiding / not retiring",
+      "safe_reads": [
+        "finderProfile.hunterId",
+        "finderProfile.status",
+        "finderProfile.operationalState",
+        "finderProfile.retirementRequested"
+      ],
+      "access": "These fields are already accessed from compiled first-party code outside the donor package; status/operationalState also appear in the current fixture's earlier failure facts.",
+      "limit": "Label the exact retained finderProfile. It does not by itself prove current canonical registry identity or a successful HunterPresenceManager.profileFor lookup. Do not introduce that lookup until its pinned implementation is established read-only."
+    },
+    {
+      "predicate": "Attached service escrow differs from the fixture's retained commerce reference",
+      "safe_reads": [
+        "civic.carrier.hg$getQuarantinedServices()",
+        "civic.carrier.hg$getServices() once",
+        "attached.commerce()",
+        "attached.commerce()==commerce",
+        "attached.commerce().lot(originalDrop)",
+        "commerce.lot(originalDrop)",
+        "CommerceState.changes()"
+      ],
+      "access": "Public carrier interface; direct field getter implementation89c1e6ea; public direct-field commerce getter0b18e4cd; public map lookup and scalar changes getter7fa82164. civic.carrier is already used from the same test package.",
+      "limit": "This inspects the service attached to the already-retained native SavedData. It must not be labeled a newly validated global registry owner. No state creation/rebinding or replacement occurs."
+    }
+  ],
+  "exclusions": [
+    "NativeAegisDiscovery.npcParty and npcCoreOwner: prohibited as new diagnostic getters; authority validation can remove witnesses.",
+    "SocietyServices.state(server): not pure; can instantiate services, mark SavedData dirty, and bind chronicle state.",
+    "NpcArtifactUse.eligible and NpcAegisEscrow.identity: package-private and inaccessible from the test package; do not call.",
+    "NpcAegisEscrow.tick, collectCore, recover/awakening methods: execution/mutation paths, never observation probes.",
+    "CommerceState.lots and Lot.workshopFor: package-private; do not directly access. Public lot(UUID), lots(), and public Lot fields are the existing access boundary.",
+    "No new native source getter, reflection, tick/time advance, movement, target reset, ticket/chunk request, collection call, or authority recheck is proposed."
+  ],
+  "timing_note": "First/last current wait records are after existing phase0 actions. They can distinguish absent helper tick progress or a different existing return branch; they cannot retrospectively certify all predicates at a preceding native EntityTick.Post.",
+  "status": "Prepared public-access/read-only map only. Wait for original inspector branch before choosing any diagnostic delta."
+}

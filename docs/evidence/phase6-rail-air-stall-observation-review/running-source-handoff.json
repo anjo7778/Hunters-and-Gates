@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "running_rail_snapshot_final_handoff",
+  "status": "frozen_reviewed_source_pending_combined_hosted_execution",
+  "base_commit": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "base_tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "source_map": {
+    "size_bytes": 1483,
+    "sha256": "0180f69ae556fb7b2bff79665efe8e22fbb74ab6607362712a4bc3f2abef9971",
+    "git_blob": "7d42843e1ef3b0f039eb160fbea5b3c294565d80",
+    "actually_uploaded": true
+  },
+  "evidence_map": {
+    "size_bytes": 6982,
+    "sha256": "8f5844af4d6d19ad73f1d35f74a1cdfbbdcf990f41708d8fff931f423cbd3f9e",
+    "git_blob": "0aa6b543978cac6391cbe4b54a3400c6cca11497",
+    "actually_uploaded": true
+  },
+  "source_files": 2,
+  "evidence_files": 11,
+  "evidence_bytes": 67323,
+  "source_manifest": "b0b63c0108dde1533a49f21d42803caee106c155",
+  "patch": "6c6b940a2552ef6510ac96bd38524fb0db9afc57",
+  "author_review": "4570af26662e27db0999c85acbd633a1d61b941a",
+  "native_peer": "e2a8f367b1691d50085ab981f074d3edacee79d9",
+  "root_review": "0f805ca1a42dc87370d78284bc85eba14b440cdd",
+  "preservation_checker": "5c6c60bbc747a187c04819b1a266563304809870",
+  "preservation_proof": "bfe64087f793b1222bdaeca3cc1d69195f872f1d",
+  "exact_required_companion_sources": {
+    "probe": "78ad3bb6f6a9e92e3b9c4bb223ec84417d988ac0",
+    "helper": "92ed8dc275135acd6e50191d166c07599bd49efe",
+    "public_accessor": "public static void ModernRuntimeCostProbe.finishSlowTickObservation()"
+  },
+  "separately_owned_wrapper": {
+    "path": ".github/workflows/phase6-rail-air-stall-observation.yml",
+    "git_blob": "2f2034e707a38991158fd48447658462c61ba834",
+    "peer": "fab71d1607ceecf028622f43cfc7fb7219bc3253"
+  },
+  "scope": "Nondestructive retained-value rail snapshot at the existing15s report point; intermediate step reports reuse it; original terminal closure exact. No controller, packet, authority, timer, geometry or strict-verifier change.",
+  "actual_uploads": true,
+  "no_ref_or_run_mutation": true,
+  "no_jvm_or_native_execution": true,
+  "no_runtime_acceptance_or_cause_claim": true
+}

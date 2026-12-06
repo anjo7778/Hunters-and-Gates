@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "root_review_before_complete_original_windows_collection_observation",
+  "parent": {
+    "sha": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+    "tree": "e53168253318057d0b6b1bf349194dc29e8b9cfb",
+    "leaves": 5604,
+    "parents": [
+      "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647"
+    ]
+  },
+  "branch": "diagnostic/phase6-npc-collection-observation-20261204",
+  "source_patch": "4f3b6855a8311a5ed73adf61dcc2b17367f401b0",
+  "exact_reconstruction": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "original": null,
+      "candidate": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "original": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "candidate": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "hunks": 5
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "original": null,
+      "candidate": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "original": null,
+      "candidate": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "original": null,
+      "candidate": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "original": "7534084bb8522e4c62baae45ae4e4ddaac99ca25",
+      "candidate": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "hunks": 1
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "original": null,
+      "candidate": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "hunks": 1
+    }
+  ],
+  "independent_source_reviews": {
+    "client": "9357972e9a2f9451f40fcc181943036d6efe2a11",
+    "ci": "2285cc8ec2e7efec2c0c15b59bd440e280285b07"
+  },
+  "workflow": {
+    "schema": 1,
+    "parent": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+    "parent_tree": "e53168253318057d0b6b1bf349194dc29e8b9cfb",
+    "branch": "diagnostic/phase6-npc-collection-observation-20261204",
+    "path": ".github/workflows/phase6-windows-initial-boss-diagnostic.yml",
+    "base_blob": "d606e4e08743bd02eff6efe218d270b62e3b5730",
+    "candidate": {
+      "git_blob": "b7ed7d916ef0c138c0ce58a7dee677057b080adf",
+      "bytes": 8868,
+      "sha256": "9df21728e418b9dd083b38f59ab8092faf14fbafedc72072fa5ab83ed38e4eab"
+    },
+    "patch": "cb39eb92818827b8615fb21a833be30658123ce5",
+    "only_changes": [
+      "Exact push branch string",
+      "Exact job ref guard string"
+    ],
+    "whole_workflow_exact_after_reversing_two_branch_strings": true,
+    "original_13_steps_exact": true,
+    "timeout_minutes": 40,
+    "permissions": "contents: read",
+    "native_or_compiler_execution": false,
+    "ref_changed": false,
+    "scope": "Complete original Windows job. Source observer changes and full commit/tree/parent require separate review."
+  },
+  "independent_workflow_review": "6d9ca08ae7f305d5188ac8377a937b70e516de49",
+  "original_failure": "7333d47e75647d21f20fc6eae98e78fdb4b38359",
+  "review": "Root read the complete439-line seven-file patch and the compiled call-target inventory. All original wrappers invoke the same operation once with unchanged arguments; original exceptions propagate through finally cleanup. No authority, world query, collection, target, motion or clock operation is repeated or replaced. Exactly five observation additions preserve the original fixture byte-for-byte after reversal. Observation arms only after the original restored negative controls, on the held original body/drop and existing cached commerce/tick. Original initial-boss lifecycle source5f9 and all original assertions remain unchanged.",
+  "interpretation": "Only first/last captured native invocations within256 calls are retained, with bounded counters; absent keys are unobserved. Entry poses and pure post-call commerce map reads have distinct timing. Same-UUID other objects are counted without being followed. This adds bounded observation overhead and cannot establish the old uninstrumented cause.",
+  "limits": [
+    "8KiB/512-line limits unchanged; payload refusal is explicit.",
+    "Original4,000-tick custody and40-minute full13-step Windows job limits remain unchanged.",
+    "No force collection, target suppression, actor substitution, preloading, manual clock advancement, timeout widening or acceptance waiver.",
+    "No local JVM/Gradle/Minecraft/javap. Exact compiled production call targets were statically inspected by author and independent peers; no Mixin application/observer compilation/native acceptance is claimed.",
+    "This diagnostic remains separate from the current failed2be source, now18pass/3fail."
+  ],
+  "before_ref_creation": "Root will require a complete recursive tree, sole parent3cc and absent newbranch; no main/release/PR source mutation."
+}

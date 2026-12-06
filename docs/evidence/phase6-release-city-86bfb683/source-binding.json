@@ -1,0 +1,51 @@
+{
+  "equal_tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "files": [
+    {
+      "bytes": 234879,
+      "git_blob": "7d41e1170466099cbd61232b3e5f6179ed38d3a1",
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCommerceGameTests.java",
+      "sha256": "ee3e7015485152d86cdd0fba31ea6f09c9886f82e95f290bdf1f14a6c55fc817"
+    },
+    {
+      "bytes": 10751,
+      "git_blob": "7629196a41f78c34db8640d713d77a8a340bf9fa",
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopFuel.java",
+      "sha256": "222a46a1c983f7a4bc6bef7da1ceb9c163a54935a64a8d6016e4c473d71c4f1a"
+    },
+    {
+      "bytes": 13290,
+      "git_blob": "b2ec0ff3b6d69e0ec4cc50c62b732f8562dcfd57",
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopFuelTransfer.java",
+      "sha256": "d5e607d19087ba9472c36fe7349974ba0eaf8e4e1a354e66bac6bd9fb02e9f0a"
+    },
+    {
+      "bytes": 12931,
+      "git_blob": "21f055ba72f18c28643901476d50e39ef0e8e18d",
+      "path": "addon/src/main/java/com/huntersandgates/society/commerce/WorkshopScheduler.java",
+      "sha256": "a0f55c70a7ceee4ba9f688140e03c13478f90da7f9b1931a06ddcd1a8719c051"
+    },
+    {
+      "bytes": 3084,
+      "git_blob": "36df851a13667ae7a366c0d50ff8f2ff4d04e27e",
+      "path": "addon/src/main/java/com/huntersandgates/society/SocietyServices.java",
+      "sha256": "130ef528a32bef1b5c08654f4435020aa62e6c8d5a3d4f5227d4377bf41baca6"
+    },
+    {
+      "bytes": 1337,
+      "git_blob": "0f347e4115190de8c70c067240bb8194368515cd",
+      "path": "addon/src/main/java/com/huntersandgates/society/SocietyBridgeEvents.java",
+      "sha256": "e1ecaef47ddf68854a9322043e5de2f9f26b1f8d3c61b31f8d1e94ec0f8fcb2b"
+    },
+    {
+      "bytes": 7185,
+      "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a",
+      "path": ".github/workflows/city-client.yml",
+      "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9"
+    }
+  ],
+  "limit": "Static source bytes are bound to the equal complete Git trees. The unavailable hosted log means no separate original checkout-line or compiled-class claim.",
+  "local_candidate": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+  "release_run_head": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "schema": 1
+}

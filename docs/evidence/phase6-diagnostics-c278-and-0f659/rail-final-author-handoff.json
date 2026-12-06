@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "kind": "frozen_passive_native_rail_protocol_observer_handoff",
+  "base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "source_elements_blob": "d514d3829ccdf34361eddc31982b5f8b6490d89a",
+  "evidence_elements_blob": "2ebc6f9cc8bd0c12e0f85de05ea4be97d9811142",
+  "source_elements": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a9b856e5686446ccd76e3495368a9a69157bb42"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96df6c910ff834e25d2aa9fded7acb37e9d28793"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "862c667595f2e89c161df91696290dd648de69e0"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab752294ec08a8d9bc0911b9377f77267d2b4844"
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90"
+    }
+  ],
+  "evidence_elements": [
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4a8fa5d262f9745875f96133fa37b05f7213c47"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77b555a9814b5f1abfc9485df3b2231eeb621dd8"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/audit_targets.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4bf19df91cc8953e483c53f7ed3f028de151d32"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/target-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "662f45c6f64b08af547e9f8a58ffef01afdb9e16"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/selected-target-bytecode.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "304786efddb7337dda91cfd908def906a79a66bc"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d4fe105b287bce0aa3219eacff4afe34c606727"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/root-wrapper.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32a84591206d379bc25be45e0dc71d1eda95470a"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/root-wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be62cfb53fb73933d1953a66284f78ffdf9694bb"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/independent-client-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e9087f508a809aba0eee1d41b2098a93dd22a65"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/independent-client-source-reversal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "885034c73a2bafa02e27e2b6e8986684dc3a225d"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/independent-native-final-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b04a901b6ed84593371d928a5e982c8fb2c5f7c"
+    },
+    {
+      "path": "docs/evidence/phase6-rail-protocol-observation-60b78010/independent-client-wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4b579c37150b0c34730351bb1ebeb1e78f4d998"
+    }
+  ],
+  "files": [
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "kind": "source",
+      "bytes": 18830,
+      "sha256": "a64c14f90fce987377dae8403037bb9e4db6946a499c1f55164be7dcb5bd2656",
+      "sha": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "kind": "source",
+      "bytes": 115025,
+      "sha256": "6074abb716d17d98be077401f9436585b1662c7b90bd313f35ead26f89215a5d",
+      "sha": "3a9b856e5686446ccd76e3495368a9a69157bb42",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "kind": "source",
+      "bytes": 56287,
+      "sha256": "885a8a2084f658e293506e59c028feb9a67d0574a1ffe0e04f026301730ec9df",
+      "sha": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "kind": "source",
+      "bytes": 1731,
+      "sha256": "986f85fec221860da75df6b0db50fde6e5b03eddfbaaf46c23e03a720f24ae3a",
+      "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "kind": "source",
+      "bytes": 5003,
+      "sha256": "fd054305a7c7d65068cc85b871966883627c3ebeda9843df0b9be85d481684f6",
+      "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "kind": "source",
+      "bytes": 425,
+      "sha256": "539db5aa68ae76805be0cce641438c19ba0cfe0b4c49cbb98fc680ec647ab8d3",
+      "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "kind": "source",
+      "bytes": 1862,
+      "sha256": "a08e3b558506270b663ef10ac638856e7d1ea78b90b116528dd102483501a161",
+      "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "kind": "source",
+      "bytes": 2584,
+      "sha256": "076b191ccb204893d5a8baa4430517b118a2ff6e1f62e033c5f0c5ebbfa10b0d",
+      "sha": "862c667595f2e89c161df91696290dd648de69e0",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "kind": "source",
+      "bytes": 1603,
+      "sha256": "84030d43faa2ebfd7f0d87f93dc08866f0be2e21e2bc9038fad8beb9575513c3",
+      "sha": "ab752294ec08a8d9bc0911b9377f77267d2b4844",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "kind": "source",
+      "bytes": 857,
+      "sha256": "8726414fc1b1fdbc2717bb3c430e404403fc03f5d6b9011ffb0aa3474c52b2b4",
+      "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate/addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "kind": "source",
+      "bytes": 456,
+      "sha256": "f50c858d3b15f3f16e7bba7bc4dcce2d2cd8318f8e64a942b820fb25c38b3792",
+      "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/candidate.patch",
+      "path": "candidate.patch",
+      "kind": "evidence",
+      "bytes": 38572,
+      "sha256": "56dd9516069edeb7e2e024886d0d0a5cd6ef0516ef335c2b6ade6a0f64092a33",
+      "sha": "a4a8fa5d262f9745875f96133fa37b05f7213c47",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/source-manifest.json",
+      "path": "source-manifest.json",
+      "kind": "evidence",
+      "bytes": 4500,
+      "sha256": "d662a6f9faa145b8642169149f3e6106a078d24d1e5ce0509c8630b7ba2a8058",
+      "sha": "77b555a9814b5f1abfc9485df3b2231eeb621dd8",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/audit_targets.py",
+      "path": "audit_targets.py",
+      "kind": "evidence",
+      "bytes": 7009,
+      "sha256": "7688c29de831d17252ee905dd1e16e2f37d4e28216bfeae23735efd1de895a64",
+      "sha": "d4bf19df91cc8953e483c53f7ed3f028de151d32",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/target-binding.json",
+      "path": "target-binding.json",
+      "kind": "evidence",
+      "bytes": 6770,
+      "sha256": "4067894b0b8988c74f88885eb475a6e77d7f90672c66c1920cda1cf4889ad119",
+      "sha": "662f45c6f64b08af547e9f8a58ffef01afdb9e16",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/selected-target-bytecode.txt",
+      "path": "selected-target-bytecode.txt",
+      "kind": "evidence",
+      "bytes": 82844,
+      "sha256": "c0ff21a72395694f38e9250d77fb05a27e86fd393c01113396386b56959eabee",
+      "sha": "304786efddb7337dda91cfd908def906a79a66bc",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/author-review.json",
+      "path": "author-review.json",
+      "kind": "evidence",
+      "bytes": 8580,
+      "sha256": "cf2309395626669ebe41f37f21d3d7ff9615e5a73764cf02e67f81cd01d1de2e",
+      "sha": "6d4fe105b287bce0aa3219eacff4afe34c606727",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/root-wrapper.yml",
+      "path": "root-wrapper.yml",
+      "kind": "evidence",
+      "bytes": 2180,
+      "sha256": "a7483bd97ffa84f544957f462083a1782bf43bf8dd98f545d09e2bf9ae3f6fba",
+      "sha": "32a84591206d379bc25be45e0dc71d1eda95470a",
+      "uploaded": true
+    },
+    {
+      "local": "/dev/shm/phase6-rail-protocol-observer-candidate/root-wrapper-review.json",
+      "path": "root-wrapper-review.json",
+      "kind": "evidence",
+      "bytes": 1558,
+      "sha256": "2cded3676421099c376affc5214833474962b89a6642f8f2e91bd52b496cc8c5",
+      "sha": "be62cfb53fb73933d1953a66284f78ffdf9694bb",
+      "uploaded": true
+    }
+  ],
+  "source_manifest": "77b555a9814b5f1abfc9485df3b2231eeb621dd8",
+  "patch": "a4a8fa5d262f9745875f96133fa37b05f7213c47",
+  "author_review": "6d4fe105b287bce0aa3219eacff4afe34c606727",
+  "independent_client_review": "6e9087f508a809aba0eee1d41b2098a93dd22a65",
+  "native_final_review": "7b04a901b6ed84593371d928a5e982c8fb2c5f7c",
+  "root_wrapper": {
+    "path": ".github/workflows/phase6-rail-protocol-diagnostic.yml",
+    "blob": "32a84591206d379bc25be45e0dc71d1eda95470a",
+    "independent_review": "be62cfb53fb73933d1953a66284f78ffdf9694bb"
+  },
+  "limits": [
+    "No refs, index, canonical source or workflow mutation by this author.",
+    "No local JVM/Gradle/Minecraft or new Java/Mixin compilation; exact class targets were decoded with Python only.",
+    "Diagnostic observation preserves original calls, byte arrays, scheduler, results, exceptions, authority, input, geometry and bounds.",
+    "Root owns final combined tree/parent and launch decision."
+  ],
+  "previous_handoff": "f0758f92e34327cce36ac0d3a60230a2b83e5cfd",
+  "independent_wrapper_review": "c4b579c37150b0c34730351bb1ebeb1e78f4d998",
+  "review_status": "Final author/client/native and wrapper static reviews clear on the same frozen11-file source. Actual Java/Mixin/native execution remains unperformed. Root owns full-tree review and launch."
+}

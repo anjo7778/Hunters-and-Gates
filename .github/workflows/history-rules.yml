@@ -4,6 +4,7 @@ on:
     branches: ['development/phase-3.17-world-history']
   pull_request:
     paths:
+      - 'docs/evidence/phase6-native-closeout-source-review/**'
       - 'addon/src/main/java/com/huntersandgates/history/**'
       - 'tools/history-smoke/**'
       - '.github/workflows/history-rules.yml'

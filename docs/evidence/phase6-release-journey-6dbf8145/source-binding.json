@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "derived_source_binding",
+  "source_commit": "6dbf81451f1718f97d61b16cbbeba03a386e5f7d",
+  "tree": "6c37101c5bfc0e960ba60a69738298e091f5aa47",
+  "parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15"
+  ],
+  "executed_checkout_original_log_lines": [
+    35,
+    107,
+    109,
+    113,
+    125
+  ],
+  "original_source_tree_equal_to_86b": true,
+  "leaves": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "git_blob": "1f5c6d0afaf8b7897f0a95a6bacad5345b5f5dc0",
+      "size_bytes": 91052,
+      "sha256": "71425cbc5302041606b7aa157245f539f7cdbc2cf4a68bb7bb02326b96d568e5",
+      "exact_tree_match": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructurePlan.java",
+      "git_blob": "32a7625dde4eca809c14ea098bf113f7fd743ca0",
+      "size_bytes": 16954,
+      "sha256": "c9c3d477cc09f448dfe2335555e93623e48edc21a30f67ce4759844a6871f7cb",
+      "exact_tree_match": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureGeneration.java",
+      "git_blob": "80e2b22bcf1501673e72970b621039d5e0bea844",
+      "size_bytes": 11057,
+      "sha256": "7973ab421c7f2ab054caafcf51fc5e2c92e32d48d7d5965d7adf5aa2cb818e1b",
+      "exact_tree_match": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/RailInfrastructureServer.java",
+      "git_blob": "b1823388e5524b55be4f74c8c9543b0cd523e34d",
+      "size_bytes": 18998,
+      "sha256": "3d1ed530fbf4d384f7da5b42a691d871b672dc14af7d059482c191e3b6737a36",
+      "exact_tree_match": true
+    },
+    {
+      "path": "addon/src/nativeTestSupport/java/com/huntersandgates/test/BoardingApproachPath.java",
+      "git_blob": "c6efb9b63eae6a4a19d939bb70f09158f75ec603",
+      "size_bytes": 7103,
+      "sha256": "867ee023adba13a5c2ec7687ccc2a02613a50272618d2d3b298acfa3b241cdb7",
+      "exact_tree_match": true
+    }
+  ],
+  "limitation": "Source/API/checkout binding only; no independent download or class/JAR rehash of this Actions artifact was possible while the executor was unavailable."
+}

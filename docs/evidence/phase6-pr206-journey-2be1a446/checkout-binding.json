@@ -1,0 +1,33 @@
+{
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "executed_source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "merge_ordered_parents": [
+    "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+    "2be1a446c9cba652d411e6a87cf6c07633cb7bcd"
+  ],
+  "scope": "Original complete hosted-log lines selected without editing; source object tree and ordered parents independently read from Git.",
+  "original_log_identity": {
+    "size_bytes": 4856212,
+    "sha256": "2c01adbe8b7b632940abf62e46aeada53eb362c1ce9a9b50dfb03b73c225733e",
+    "git_blob": "011e1945c1ed5b39c0fbda6a955655d4930328c3"
+  },
+  "lines": [
+    {
+      "original_line": 35,
+      "text": "2026-12-04T06:12:48.3050311Z Uses: anjo7778/Hunters-and-Gates/.github/workflows/modern-world.yml@refs/pull/206/merge (cb7bf5cd543d3da0e149a0a61858338d87b807ba)"
+    },
+    {
+      "original_line": 107,
+      "text": "2026-12-04T06:12:49.0711822Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +cb7bf5cd543d3da0e149a0a61858338d87b807ba:refs/remotes/pull/206/merge"
+    },
+    {
+      "original_line": 109,
+      "text": "2026-12-04T06:12:51.9240915Z  * [new ref]         cb7bf5cd543d3da0e149a0a61858338d87b807ba -> pull/206/merge"
+    },
+    {
+      "original_line": 137,
+      "text": "2026-12-04T06:12:52.3636837Z cb7bf5cd543d3da0e149a0a61858338d87b807ba"
+    }
+  ]
+}

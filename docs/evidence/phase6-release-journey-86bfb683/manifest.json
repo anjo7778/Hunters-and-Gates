@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-release-journey-86bfb683",
+  "status": "hosted_strict_pass_original_archive_inspection_pending",
+  "source_commit": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "run_id": 47241328903,
+  "job_id": 144733224834,
+  "files": [
+    {
+      "name": "README.md",
+      "size_bytes": 1565,
+      "sha256": "842a0de29ae450e5809986328851617333bd25ddc24957534ed697e63ba2641e",
+      "git_blob": "a990f8f23b95221db1a5ec4e769849d9c7c474b3"
+    },
+    {
+      "name": "terminal-api-metadata.json",
+      "size_bytes": 3978,
+      "sha256": "a56e097ff3a4b4ac5dbdc42d0ef13c37f848d7f153c787fbfd2f88696cfffea9",
+      "git_blob": "c50c5a4bf8f194f96abe3993d5c8e7f11ba6ea04"
+    },
+    {
+      "name": "strict-step.original-excerpt.log.txt",
+      "size_bytes": 4815,
+      "sha256": "157fc6c692d43999d2b984f3152649ab5bf75d6d070d620ccad140b155a3b1f8",
+      "git_blob": "27e51991922b7d0303ba19f7b5682a59a56c7484"
+    },
+    {
+      "name": "checkout.original-excerpt.log.txt",
+      "size_bytes": 2303,
+      "sha256": "ab456bab0103a694e68565300c90bc12d855c637872b3a5d45e5c433d0724a3c",
+      "git_blob": "910ba319120d2c2da5c73bb4dcbc9d1d6b2c4d9d"
+    },
+    {
+      "name": "air-movement.original-lines.log.txt",
+      "size_bytes": 212013,
+      "sha256": "84756b8cba3e86d7743720e4413aa57494cb1d300c5d3b62de35b8fbe6424c28",
+      "git_blob": "9661540596972fa13f4495b5a1a1070574f567e1"
+    },
+    {
+      "name": "log-provenance.json",
+      "size_bytes": 2373,
+      "sha256": "979b3b2e166028d54d3ddaf3d75a8328c5f1cebb0ea5eb88f7b31b465d0b881f",
+      "git_blob": "6d7bf62175765f56445ef14bbff522124dc71886"
+    },
+    {
+      "name": "review-hosted.json",
+      "size_bytes": 6443,
+      "sha256": "a80dbb3819482c18c936798767fdd772713d66cf94697e0a039ceeeadbdfe93a",
+      "git_blob": "8a788b957c3cee6881caf3f5b3422df7da10ae97"
+    }
+  ]
+}

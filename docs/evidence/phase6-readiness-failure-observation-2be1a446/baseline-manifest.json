@@ -1,0 +1,17 @@
+{
+  "commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "size": 21644,
+      "sha": "e1a1fbae92d5cbd7dd48f26b3ded25c5831bbeba",
+      "sha256": "60a9730db00a94d6fb323d5f57972469790f0b4e1a1448169dd4b4f6ea33c49c"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "size": 121626,
+      "sha": "1e7c7b8e40269278b94907bbd6a27a208c4de044",
+      "sha256": "5520c71477a7bf33c61f17a26a64c8705c640c10e39e737d03d1fba42986ba13"
+    }
+  ]
+}

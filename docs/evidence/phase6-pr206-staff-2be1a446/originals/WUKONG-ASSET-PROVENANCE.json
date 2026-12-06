@@ -1,0 +1,1431 @@
+{
+  "upstream": "8fabccd3e2753907cbb102a8c0d6e84aa150f65c",
+  "license": "LGPL-2.1",
+  "licenseSha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+  "bytePreserved": [
+    {
+      "path": "assets/wukong/animations/item/armor/dasheng.animation.json",
+      "sha256": "dcdc24410e78f7d47db462f8034629aa3d13c75e508fae184f0c5342bbd65e90",
+      "bytes": 162
+    },
+    {
+      "path": "assets/wukong/animations/item/jingubang.animation.json",
+      "sha256": "b872e0a3f8cc55bf1b3679f00defb32eba2d45c573bb3b9a65a22b743f8df778",
+      "bytes": 114
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/auto_1.json",
+      "sha256": "3f4c2a626191a7deb40691a3627ad8a4bdc06819df44c8ab011c6fc1d4429189",
+      "bytes": 189149
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/auto_1_dash.json",
+      "sha256": "3f4c2a626191a7deb40691a3627ad8a4bdc06819df44c8ab011c6fc1d4429189",
+      "bytes": 189149
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/auto_2.json",
+      "sha256": "7d34a5000f0e963c5832d9a5f890a392efeceeded0d32d8531e467264ea863b1",
+      "bytes": 157268
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/auto_3.json",
+      "sha256": "d8c735f535a8ad59493fddfb659e6b9a45598b6d4ceaed54fbdd76607203cae2",
+      "bytes": 182218
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/auto_4.json",
+      "sha256": "5c4018104d33859f5d24c1fcf67a14db9eaa6cef2d93453f92c0efee6b979f2d",
+      "bytes": 142236
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/auto_5.json",
+      "sha256": "f46320a3be5237e5478b11a8e31c21666178c843120d23b252bc395646b571bf",
+      "bytes": 188621
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dash.json",
+      "sha256": "4955c28f2b78d94f46d538545cb3571b5c15485db62a82424aa947da2bfe7fbd",
+      "bytes": 38205
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/data/auto_1.json",
+      "sha256": "1ca16adf74a7c0592bad2feef2c36b64d799a71514b7b175959879cbd6a35ce6",
+      "bytes": 279
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/data/auto_2.json",
+      "sha256": "305e88bf00799aa27d1f071252d15b22b153d6de2e76935fb805c98f6ddf01b8",
+      "bytes": 279
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/data/auto_3.json",
+      "sha256": "953bf5baa7e14dc984f75f487305b793e160401ddfbe926d2d723c261edaeec8",
+      "bytes": 279
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/data/auto_4.json",
+      "sha256": "1bb26fb41f95c412d6bc6eb73ad10c0f9c289c364dcd12ee2ae65960202bdd1c",
+      "bytes": 278
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/data/auto_5.json",
+      "sha256": "9dfe0baf92cf15f73079d3b6e75fb88a6b394dda2b3b52e17fe60e639964bfa5",
+      "bytes": 277
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_b2.json",
+      "sha256": "73da3fb976e7c03eef3c9623b9fbfe8d16459ccecc256299227cc35fdc76f09f",
+      "bytes": 112317
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_b3.json",
+      "sha256": "b41e24637f039e0e408b2772c36d3d50944d90facab5931d385cac45efc271f3",
+      "bytes": 135660
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_bp.json",
+      "sha256": "f360a47ba714d2d2ff8c49fc26ba7e5f4ee8327d02b67e6902503ed4eca4bd66",
+      "bytes": 49850
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_f1.json",
+      "sha256": "396cc45a4db44ed1bf3981515198f59487ad82a124d69ded7639a5b4713b3811",
+      "bytes": 112862
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_f2.json",
+      "sha256": "883230179cc53511e98659f6cc2d1a2a5b46252ab02a4d1a3a16becedf57ac42",
+      "bytes": 110927
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_f3.json",
+      "sha256": "9f2fbff713f943679d5fc6cc78cc6328448629beb8ca3ad37d4d11f33e56bfe2",
+      "bytes": 138710
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_fp.json",
+      "sha256": "9f6afc379e29117d08d36af253cedc2689a024a930bcc887aa97713f542582d7",
+      "bytes": 52935
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_l1.json",
+      "sha256": "2010ad9b870c661876e7a7b0f596132fc0ff523e40077912675051417d70b48e",
+      "bytes": 113196
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_l2.json",
+      "sha256": "6c9772198beb9b3a295058fbdc39e3298bf968050ce1bedde75615fad451ff7b",
+      "bytes": 116936
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_l3.json",
+      "sha256": "0ec27d39d9459ccab885f8254a95333edc37c26a160e5b82483a7cc0449924c1",
+      "bytes": 134762
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_lp.json",
+      "sha256": "912dcd086b866275d4a15c5800399ef971bec1f87ccd67031ea5a6aedf98930e",
+      "bytes": 49533
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_r1.json",
+      "sha256": "23db75685559dd4581ce0c140d1f6ff729f7d177fee5e726a69212bdecfa9cdb",
+      "bytes": 110822
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_r2.json",
+      "sha256": "c3d83f7139bfeb6f0c8514f5f31f420b128ba39bb05dd2d3ca692b019da5f0f5",
+      "bytes": 112993
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_r3.json",
+      "sha256": "0e70460f6ac3d30f07ed81f464be3e39cbd2106d48274ba90a6b46e949bffaf1",
+      "bytes": 135811
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_rp.json",
+      "sha256": "912dcd086b866275d4a15c5800399ef971bec1f87ccd67031ea5a6aedf98930e",
+      "bytes": 49533
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/fall.json",
+      "sha256": "c3a53c441b77c65ba6190e78c1bc48da3328b7f23aba37c87bfff841045180ca",
+      "bytes": 49269
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/auto2_3.json",
+      "sha256": "09478d09ffe344a7812a562aa8b1858c0dc54cccb82f15e1285aae16b02ba263",
+      "bytes": 129957
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/basic/auto_1.json",
+      "sha256": "3f4c2a626191a7deb40691a3627ad8a4bdc06819df44c8ab011c6fc1d4429189",
+      "bytes": 189149
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/basic/auto_1_dash.json",
+      "sha256": "3f4c2a626191a7deb40691a3627ad8a4bdc06819df44c8ab011c6fc1d4429189",
+      "bytes": 189149
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/basic/auto_2.json",
+      "sha256": "7d34a5000f0e963c5832d9a5f890a392efeceeded0d32d8531e467264ea863b1",
+      "bytes": 157268
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/basic/auto_3.json",
+      "sha256": "d8c735f535a8ad59493fddfb659e6b9a45598b6d4ceaed54fbdd76607203cae2",
+      "bytes": 182218
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/basic/auto_4.json",
+      "sha256": "5c4018104d33859f5d24c1fcf67a14db9eaa6cef2d93453f92c0efee6b979f2d",
+      "bytes": 142236
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/basic/auto_5.json",
+      "sha256": "f46320a3be5237e5478b11a8e31c21666178c843120d23b252bc395646b571bf",
+      "bytes": 188621
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/heavy/broken_stick_style.json",
+      "sha256": "34456de24a9b9a84bff6c3fe89ca5c3adb541d7ed7fb3dd746e2520ab35b0eda",
+      "bytes": 357397
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/heavy/chop_stick_style.json",
+      "sha256": "eeffd8455e78f55c2ac551ea1eb66f22802d7a314e026112be07a102e75b703c",
+      "bytes": 150368
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/heavy/sweep_jab_style.json",
+      "sha256": "3846d26ccdccac85aa0cdb3026b7ea2e60d751113dc9017a7af10826d9e97266",
+      "bytes": 88603
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/heavy/wind_cloud_style.json",
+      "sha256": "c60f9aa8d378056b0535b5705b3bc457e1779dd7e72c7957c454d879f02cfff5",
+      "bytes": 94290
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/henshin.json",
+      "sha256": "bd4d66bb14cc7f7050c39cfe4bd3b7c977d859ddc5de2612bcd2fb2ba2b9741f",
+      "bytes": 617137
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/greatsage/xuli4.json",
+      "sha256": "bd4d66bb14cc7f7050c39cfe4bd3b7c977d859ddc5de2612bcd2fb2ba2b9741f",
+      "bytes": 617137
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/idle.json",
+      "sha256": "7c9fd1ef886e73c5a919d4e4ffd051d11790c00632de9787df55cad1c04c68fb",
+      "bytes": 140781
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/jump.json",
+      "sha256": "81630d8bf3a665f3cd714c1a560c9d9eec44a56bf2a7a2bfb4da68827a6f02dc",
+      "bytes": 22600
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/jump_attack/data/jump_heavy.json",
+      "sha256": "b4f4169ef9e6b746f42fa2a0bc780ef5561f9e39fd821a7b4fc150de03f6d663",
+      "bytes": 279
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/jump_attack/jump_heavy.json",
+      "sha256": "0fcb7fab0be975751e34ce181910404d70c05ad7a9fda76738a4f5d9d28c5d9d",
+      "bytes": 189051
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/jump_attack/jump_light_hit.json",
+      "sha256": "9cbf7814281eed5956915cafcbbb24f61b6510e512832214906ff53211f7187a",
+      "bytes": 57564
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/jump_attack/jump_light_pre.json",
+      "sha256": "6a289fb7a0a38d43cf64501b2d539c379c7cc1a08f873fd6d6cda2962cd1e467",
+      "bytes": 35010
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/charged_heavy0.json",
+      "sha256": "b6204810af6798b0871f5394023fa8864cd8fd62f1258acaa6f60651421f19d9",
+      "bytes": 28281
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/charged_heavy1.json",
+      "sha256": "3ae3bcb5c97cf1205096efe9dd828c1d8610ae783e9055ebd2a291ea498ba4a1",
+      "bytes": 33894
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/charged_heavy2.json",
+      "sha256": "0be96dbda8a2b6bac7ba5f0e0d841a9412b7e8aa60617ec4ad878b5840c0bb2e",
+      "bytes": 33955
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/charged_heavy3.json",
+      "sha256": "b2cb2c21cc7ba143d828620a68691dc14a680aa748dba528e0e98aa78502f346",
+      "bytes": 31170
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/charged_heavy4.json",
+      "sha256": "c4a4eef52e9512699f59ad12b284a0c59b340f208ab848de6036eebebea197e2",
+      "bytes": 34094
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/charged_loop4.json",
+      "sha256": "437a7af4c75a87ab864251bdc0cfac15cdb148356416535edd0530ebb08c0fde",
+      "bytes": 19422
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/charged_start4.json",
+      "sha256": "e81eb19e7e610c0726555889f48df8f7195bf2437922544d72bcc3757a3a888f",
+      "bytes": 48216
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/data/charged_heavy0.json",
+      "sha256": "1ca16adf74a7c0592bad2feef2c36b64d799a71514b7b175959879cbd6a35ce6",
+      "bytes": 279
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/data/charged_heavy1.json",
+      "sha256": "1ca16adf74a7c0592bad2feef2c36b64d799a71514b7b175959879cbd6a35ce6",
+      "bytes": 279
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/data/charged_heavy2.json",
+      "sha256": "1ca16adf74a7c0592bad2feef2c36b64d799a71514b7b175959879cbd6a35ce6",
+      "bytes": 279
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/data/charged_heavy3.json",
+      "sha256": "1ca16adf74a7c0592bad2feef2c36b64d799a71514b7b175959879cbd6a35ce6",
+      "bytes": 279
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/data/charged_heavy4.json",
+      "sha256": "96f0d308b5ead2b59863fc6f873b831dcf3ae46d88b05c4ac2bf323cb69e4197",
+      "bytes": 306
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/pillar_loop0.json",
+      "sha256": "ec24e45adb221c31a0feac313120499356277ec84ddac1b56434430f3aaca45e",
+      "bytes": 10897
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/pillar_start0.json",
+      "sha256": "ed6edf070a5258851223df60ce5f20a115de8121c766b476e91156bcbaf54321",
+      "bytes": 48306
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/pillar_start1.json",
+      "sha256": "e35f8eca37e7f953b3236167cab173f5a307e96fd0a4e59b4ee414dffbc3327f",
+      "bytes": 28131
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/pillar_start2.json",
+      "sha256": "c7e8a3c62425c4672b4a670768682cade13895648246d46be9f8b00d9fb2d553",
+      "bytes": 28214
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/pillar_start3.json",
+      "sha256": "b1afba54787838e0c9aa9b4fbdad0f933cdf48a23621fe7c6ca70bb81c102d88",
+      "bytes": 28343
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/pillar_up_1.json",
+      "sha256": "a7d95e9432592316614e709c1c21a1921332d34022f12e5b0a5e4242c6f0e9a2",
+      "bytes": 23225
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/stick_heavy_fengyunzhuan.json",
+      "sha256": "33c1d45ee8f4dc81c94432be0fa4f10d720417215a3fd0f0ff2605d96ebbb762",
+      "bytes": 82311
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/stick_heavy_fengyunzhuanend.json",
+      "sha256": "0ed90254c2fd5b542a9fa5514916ca84fcf00183f8c540ce0f14b3f98dca2959",
+      "bytes": 48614
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/stick_heavy_riverseaflip.json",
+      "sha256": "e9575dbc43574618c9a560d162de9627ba18e2ebb56e999f3a5af6fea1e3494c",
+      "bytes": 97470
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/pillar/stick_heavy_sage.json",
+      "sha256": "fbdb4900b1556a68d26ba1684b2c7bc7008074969361710029a5b8ce6b356646",
+      "bytes": 169735
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/run.json",
+      "sha256": "c491624b10e79859fb8de3bf423b12755990ea82b8a6a9128509cc709522818d",
+      "bytes": 41869
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/run_f.json",
+      "sha256": "c491624b10e79859fb8de3bf423b12755990ea82b8a6a9128509cc709522818d",
+      "bytes": 41869
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/data/smash_charge_pre.json",
+      "sha256": "e5b6f3e17d08fe40be5552c44eea9a460ef9dc750e9125706e927bed6c1466dd",
+      "bytes": 304
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/data/smash_charging.json",
+      "sha256": "40326ca2403b735d9387b44766ab525d374d35f785e55368ecbe1dea52276343",
+      "bytes": 409
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/data/smash_heavy1.json",
+      "sha256": "1aa2b46aa6cbd8f9575392529303edf7bc66ab348ee7e2d019cf7b27fe819e7c",
+      "bytes": 304
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/data/smash_heavy2.json",
+      "sha256": "64b0683b7aa7e9a2cd02de74f756f42a2b90b11f54067179267c624828658e2f",
+      "bytes": 304
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/data/smash_heavy3.json",
+      "sha256": "629ebd9590a7c278a790c7164e3e3b37dfd2e679d08428a3c16701094358f4a9",
+      "bytes": 306
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/data/smash_heavy4.json",
+      "sha256": "4bd21cb497de01194b811381d808f911948abebd615a4aa65b03c7651ed82e90",
+      "bytes": 302
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/smash_charge_pre.json",
+      "sha256": "aa829fab7d146c1902176f5f897546a86be6bc9ea1009bf864aab1da64332a9a",
+      "bytes": 54342
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/smash_charging.json",
+      "sha256": "4e4a438280adafaefb7cd926ec1abab710cf205195e04d5885911db622f5e2ea",
+      "bytes": 102771
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/smash_heavy0.json",
+      "sha256": "42759ec248e682c129fc4036c50ded9af01ef1c78312e15d8ba9b1754251fefb",
+      "bytes": 176713
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/smash_heavy1.json",
+      "sha256": "42759ec248e682c129fc4036c50ded9af01ef1c78312e15d8ba9b1754251fefb",
+      "bytes": 176713
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/smash_heavy2.json",
+      "sha256": "3ecc79eec71a2ddd2368bbdf5e1e952ecc5083f07c07a71097c17b417129541a",
+      "bytes": 226162
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/smash_heavy3.json",
+      "sha256": "ebab930184b6a5a8c5f1dc5f1232f0f4449274a16d2805e05ca37c0ac096184f",
+      "bytes": 253878
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/smash_heavy4.json",
+      "sha256": "d91380e3a2a8baf02547b2993902225dd2e77032c68c909b31686435a793ba22",
+      "bytes": 385485
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/smash_special1.json",
+      "sha256": "07154de22b82b69fc78202564973fd49bd79422a18971efd660b054de400c1bc",
+      "bytes": 213029
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/smash/smash_special2.json",
+      "sha256": "c6b9938a6862cd086966c71cebcf110a90ac695d92101a82464de2b253370afa",
+      "bytes": 281101
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/staff_flower/data/staff_flower_one_hand.json",
+      "sha256": "1809dc6401a1cce62187c72ea981983523b8cc223dddf3ed5b7393f7f7ae9af9",
+      "bytes": 278
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/staff_flower/data/staff_flower_two_hand.json",
+      "sha256": "b5a6ad68b63543577200bd003b571ff157ba788a2bab1da798eae8f374859be5",
+      "bytes": 213
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/staff_spin/data/staff_spin_one_hand.json",
+      "sha256": "e233f2c5a49351ecd9db775f9a60fab91aac5eba8ad64767e8960443669f705e",
+      "bytes": 304
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/staff_spin/data/staff_spin_two_hand.json",
+      "sha256": "a7592c664024d3718609e2828474fae9c4c673eb358a1dca6d8afa2b26558c3f",
+      "bytes": 239
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/staff_spin/staff_spin_one_hand.json",
+      "sha256": "3143d4acda32ac1b3b0dadea1a2201b4352dc5fc7c440a44efde5a2ba6c963ce",
+      "bytes": 69160
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/staff_spin/staff_spin_two_hand.json",
+      "sha256": "754bb2340d635e55e5ab49b085e47da212361e61a69caa75713f600bb744f403",
+      "bytes": 50995
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/data/thrust_derive1.json",
+      "sha256": "49572399060342406caebee9ae416b362c272aa479bf6af43d381ed5e4ae2b8a",
+      "bytes": 278
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/data/thrust_derive_pre.json",
+      "sha256": "a8821da75d1e460a305ea861924249e3a84d6de544d54fb2244d9e1cef847351",
+      "bytes": 278
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/data/thrust_pre.json",
+      "sha256": "4adcdaf0b161bcdc7a75415ab842f71b5fa0890af0e733a52e7a3df0e31627bb",
+      "bytes": 279
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_footage.json",
+      "sha256": "d5c29ab672aa2fb70ca2a072aacaeab9e55951e6e23db3652b352e9cf5ab01d9",
+      "bytes": 438413
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_heavy0.json",
+      "sha256": "e5f64b1454230e7ab9cdbf8761aa33e1e2606e7d65e203f152889292a5b3ac5a",
+      "bytes": 186214
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_heavy1.json",
+      "sha256": "e5f64b1454230e7ab9cdbf8761aa33e1e2606e7d65e203f152889292a5b3ac5a",
+      "bytes": 186214
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_heavy2.json",
+      "sha256": "8c3db4ac858c77689e1b9394ba5104d4bf29745969bb3d4f94fe4ea73dbe6bc7",
+      "bytes": 137573
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_heavy3.json",
+      "sha256": "b2084471237ad3df75150f646e0cba581c9f72dfd1d515808a253cb0b627eb26",
+      "bytes": 173197
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_heavy4_fengchuanhua.json",
+      "sha256": "528deb209f1bfa1332e4d9d1f7d3ffd8677fba4ded4e4526f2d883888eb6bbd4",
+      "bytes": 333761
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_juesick_end.json",
+      "sha256": "fddbcc99b7469c9f3b0f1bba59b97f01e67e716d6bf2484e3b96eed26b35c155",
+      "bytes": 54362
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_juesick_loop.json",
+      "sha256": "42ef586cf887a5fd405b996e3b15ff9b547ac80f8875089920f283e2455f65b3",
+      "bytes": 30969
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_juesick_start.json",
+      "sha256": "6556e207c1a7f1af45e7fbc4afb35a179b5154a181aead79bd395699a317d583",
+      "bytes": 88028
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_retreat.json",
+      "sha256": "7d3c39e112f561557f964dbfc7b114cbde0f2c979f0584078fe710c54a1b6fa8",
+      "bytes": 108649
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_xuli_loop.json",
+      "sha256": "cf5dfb112c87b753243d3bab2921c580899cbfddcf3a32d422bd2c04824e3b25",
+      "bytes": 209798
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/thrust/thrust_xuli_start.json",
+      "sha256": "d3870bf84416957ca6bab492e0c911497e9862af808cd2dc23dd8487b7685d1d",
+      "bytes": 120264
+    },
+    {
+      "path": "assets/wukong/animmodels/animations/biped/walk.json",
+      "sha256": "bbc0c9e94960c35d9a173e594ca2a53a65e4518cf62fc15bd277db3a6137fe8a",
+      "bytes": 66145
+    },
+    {
+      "path": "assets/wukong/geo/item/armor/dasheng.geo.json",
+      "sha256": "a1310449b9a9414143f0926a3df729c262886d2f109f88a59b884700ec8a6387",
+      "bytes": 85879
+    },
+    {
+      "path": "assets/wukong/geo/item/jingubang.geo.json",
+      "sha256": "43848fc694f4b353062a281a67a56f2c9c09bfcfdaa521901cc10c3694b63842",
+      "bytes": 228490
+    },
+    {
+      "path": "assets/wukong/item_skins/jingubang.json",
+      "sha256": "80c9b09a3f393a481c070871be72a5db5633c89c42e327009ab8312b3c54f0fe",
+      "bytes": 248
+    },
+    {
+      "path": "assets/wukong/lang/en_us.json",
+      "sha256": "e8bdd5cb5e7dbb1174943c1d684113bc0ca54931d39aa2a17543f8369a4eee86",
+      "bytes": 1544
+    },
+    {
+      "path": "assets/wukong/lang/zh_cn.json",
+      "sha256": "56ffc24f3da9dcec926a97abd87370e1cafc72bae72d8b2b5c23666ca58491d4",
+      "bytes": 1893
+    },
+    {
+      "path": "assets/wukong/models/item/dasheng_c.json",
+      "sha256": "80cc5f6642465f6d17576264434cc70e2687135340e9192ecabd78ebb7029ae1",
+      "bytes": 109
+    },
+    {
+      "path": "assets/wukong/models/item/dasheng_f.json",
+      "sha256": "b6133c1cde52017bb773e52432ee0b2a9c6036ed3203bf46e5417e056a9c5aa3",
+      "bytes": 109
+    },
+    {
+      "path": "assets/wukong/models/item/dasheng_h.json",
+      "sha256": "f5e6ccadbf2fb1b77910d16b9eebf13ec9ec1f8af98ddab8b742121212500a5c",
+      "bytes": 109
+    },
+    {
+      "path": "assets/wukong/models/item/dasheng_l.json",
+      "sha256": "565f65d3bdf7cb2c7d9058112821829f6816d98639afa3eff339b4d74b3a03a7",
+      "bytes": 109
+    },
+    {
+      "path": "assets/wukong/models/item/jingubang.json",
+      "sha256": "419ea1f690a5fb9c1a900a5a492fe9d4a14cabbd750a2659167953d78d119c2a",
+      "bytes": 614
+    },
+    {
+      "path": "assets/wukong/models/item/kang_jin.json",
+      "sha256": "fa4e8ce04d08c9f8fda98308ad49b102b30daea20a954b7460383008523425cc",
+      "bytes": 281263
+    },
+    {
+      "path": "assets/wukong/models/item/red_tide.json",
+      "sha256": "0b5ab829f8573bf5d574b4733ac7bdfbc30a6da1aada949f1d145f466c5c8ad8",
+      "bytes": 190772
+    },
+    {
+      "path": "assets/wukong/models/item/staff.json",
+      "sha256": "0b5982a98ab6f7f3bcb693d73402af0b262da11670d1ed33d7d8b732ab1f0581",
+      "bytes": 7345
+    },
+    {
+      "path": "assets/wukong/particles/after_image_with_texture.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "assets/wukong/particles/dangers2.json",
+      "sha256": "bbcc2a747d8a8b872da407edd0719fedee3c19c12adb54fcc60910046f370beb",
+      "bytes": 45
+    },
+    {
+      "path": "assets/wukong/particles/ding.json",
+      "sha256": "c410ba5de07c688ed954bfb2862bd268ebaa7c303a3fe34bc0f3ff27a08936ef",
+      "bytes": 41
+    },
+    {
+      "path": "assets/wukong/particles/ding1.json",
+      "sha256": "01399d2ebdb80c73cf1e6ba2b623149e50bc731dbcf0f30b9a88b46b975ee042",
+      "bytes": 42
+    },
+    {
+      "path": "assets/wukong/particles/emitlight.json",
+      "sha256": "9af37aa48150ba7e1a1b2b13bab1deec006a5a8105cf05f80dcb104e3998fa70",
+      "bytes": 46
+    },
+    {
+      "path": "assets/wukong/particles/gold_glow.json",
+      "sha256": "c621ee1d8989a7ad32dade15f21cab89c4e3284d2a7e1fa12c2ae3a811e15b3c",
+      "bytes": 46
+    },
+    {
+      "path": "assets/wukong/sounds.json",
+      "sha256": "10474b4a29c475f37689a54ebe04a341a7a94529af96a84e2e95316656704f39",
+      "bytes": 3875
+    },
+    {
+      "path": "assets/wukong/sounds/fashu_anshenfa.ogg",
+      "sha256": "62cb92a086a12052c53e779c04a14370af8174c10ec22920fa0ea76477663da8",
+      "bytes": 30438
+    },
+    {
+      "path": "assets/wukong/sounds/fashu_ass.ogg",
+      "sha256": "1a675941d56906fba7fed2eddde0314224de67cd0ff4572207bd73beec317a81",
+      "bytes": 85047
+    },
+    {
+      "path": "assets/wukong/sounds/fashu_ding1.ogg",
+      "sha256": "d1989939d1b25dce8acd9388ce740f233aae9b2c0b358a815eef3acd5efc1203",
+      "bytes": 35190
+    },
+    {
+      "path": "assets/wukong/sounds/fashu_ding2.ogg",
+      "sha256": "7fb672acb2ff002c0082eaa88d12198dac75be6de517a63040ccf93684284360",
+      "bytes": 20380
+    },
+    {
+      "path": "assets/wukong/sounds/fashu_dss.ogg",
+      "sha256": "b8f784220e9a0ffcbb4c391cb751be46dfad61063f7aa1397f764570f7d9e04f",
+      "bytes": 57587
+    },
+    {
+      "path": "assets/wukong/sounds/fengchuanhua.ogg",
+      "sha256": "1443fb89df1ef2a9129a305d9f0757fb3eb8d5df8b76380a51cc2df3ec7b6d14",
+      "bytes": 13361
+    },
+    {
+      "path": "assets/wukong/sounds/haomao_swsf.ogg",
+      "sha256": "c8cd8b344b3400907afb3c2dd7d6cae267b0ecb21c55f54562b3c5556b9fb69f",
+      "bytes": 115263
+    },
+    {
+      "path": "assets/wukong/sounds/haomao_swsf_end.ogg",
+      "sha256": "4cc034167f8a3f2335c09da58b159cb92c1b50cbba44adf17daa3b50bf1f8102",
+      "bytes": 296787
+    },
+    {
+      "path": "assets/wukong/sounds/hit_ground.ogg",
+      "sha256": "462ad72e840ca41b0984c6ad05ff12ec5d0adb158f78dc31c90b0dfe4efb8eda",
+      "bytes": 8582
+    },
+    {
+      "path": "assets/wukong/sounds/lgfyz.ogg",
+      "sha256": "2010f5f9b345b49582b927909e6b8814cf240e25bb16c9c9787f41e7fdd1e4a1",
+      "bytes": 7024
+    },
+    {
+      "path": "assets/wukong/sounds/perfect_dodge1.ogg",
+      "sha256": "cc4595b53127f6a974e8c7b4d20b0a63b489181fd46359474fe3960cc5ae7d0a",
+      "bytes": 26208
+    },
+    {
+      "path": "assets/wukong/sounds/perfect_dodge2.ogg",
+      "sha256": "de1d352828d00a058e4a2e0fba5663cd250aa4f99ff5173b918e9ab0d68f8342",
+      "bytes": 24691
+    },
+    {
+      "path": "assets/wukong/sounds/perfect_dodge3.ogg",
+      "sha256": "402e1ed3b74d0c83e782bf1876189d2bc053a230f4a0294dd257ae2966dddb45",
+      "bytes": 25732
+    },
+    {
+      "path": "assets/wukong/sounds/shenfa_jxsq_cast.ogg",
+      "sha256": "a7c46326c4d7e7036a55da5b06ef418a661a5190255e9bfc678a290284057aff",
+      "bytes": 130748
+    },
+    {
+      "path": "assets/wukong/sounds/shenfa_jxsq_end.ogg",
+      "sha256": "4ef907c005f2d7e4b20ef0f3e1368559ff1ab63df8fef44c71c6d040da847e84",
+      "bytes": 129749
+    },
+    {
+      "path": "assets/wukong/sounds/shenfa_tttb.ogg",
+      "sha256": "dbe525257ac79610a6d42948ec2816cb62f7d1c95d83c2a0228b0bcd11073349",
+      "bytes": 72487
+    },
+    {
+      "path": "assets/wukong/sounds/stack1.ogg",
+      "sha256": "aa1bae22909dd198099e6157e8f9786bb560fb9d84ba89942991f45fd2cc400b",
+      "bytes": 7015
+    },
+    {
+      "path": "assets/wukong/sounds/stack2.ogg",
+      "sha256": "4de5052a41ffb38a24e0d9f94766c165171400446c3748e49725f465ab6aecf0",
+      "bytes": 7039
+    },
+    {
+      "path": "assets/wukong/sounds/stack3.ogg",
+      "sha256": "ac55feef14786d3ede961e58239fe99d0646bc7f8d25b43d21e3018c380e6bb1",
+      "bytes": 18947
+    },
+    {
+      "path": "assets/wukong/sounds/stack4.ogg",
+      "sha256": "9df2527f617f628cc3abddc8be52f3dda2908141688dd41607bfb7d1e699ed95",
+      "bytes": 15788
+    },
+    {
+      "path": "assets/wukong/sounds/staff_auto1.ogg",
+      "sha256": "7d429dc11b9ba3ad751fcb8f7e23572d6d0e54c9a8841d4c1cd87ed0cc2bcc27",
+      "bytes": 5663
+    },
+    {
+      "path": "assets/wukong/sounds/staff_auto2.ogg",
+      "sha256": "0fae8cbd00bfe8f839dd44125edff71fa4bc9bb23763c4ab54abc667f500f2b6",
+      "bytes": 5659
+    },
+    {
+      "path": "assets/wukong/sounds/staff_auto4.ogg",
+      "sha256": "54daefbf511ef492f8161b1268226512fcb0185a9072dfb86f6837668a4c2e5a",
+      "bytes": 6292
+    },
+    {
+      "path": "assets/wukong/sounds/staff_auto5.ogg",
+      "sha256": "4723538bfed77937df7b2cf965cf6f8c6c0d6126ba8fa3023539ff100fdedee0",
+      "bytes": 7949
+    },
+    {
+      "path": "assets/wukong/sounds/start_charge.ogg",
+      "sha256": "a7c39ed13b92fd7c80cca838c4db6411c1c9740a93b84284625e6825f8bcc692",
+      "bytes": 10386
+    },
+    {
+      "path": "assets/wukong/sounds/tttbyx.ogg",
+      "sha256": "8133e4c2572cba7436b8e459bc563673b54aa313042b051b236bebd199c74de8",
+      "bytes": 47155
+    },
+    {
+      "path": "assets/wukong/sounds/wave5.ogg",
+      "sha256": "8e7dacd2f7e410a7ac5c0c2c6a9217b98faec63ba4cd104a1fd33859a2620f35",
+      "bytes": 95420
+    },
+    {
+      "path": "assets/wukong/sounds/xuli_attack_4.ogg",
+      "sha256": "1c1d3eae87a0136437c2d159acf76f20ae22fdbd7654eee6bdb1826ee77b6595",
+      "bytes": 34130
+    },
+    {
+      "path": "assets/wukong/sounds/xuli_ding_sou.ogg",
+      "sha256": "6bb06b68cf82b644b52adcef52218333396200d315c92dd38c1a1838dabd1bf9",
+      "bytes": 21561
+    },
+    {
+      "path": "assets/wukong/sounds/xuli_level_done01.ogg",
+      "sha256": "2605f6c1b36f6950aa1a4fe33f199256dd8546265ac686fda9ed741f940c8735",
+      "bytes": 10992
+    },
+    {
+      "path": "assets/wukong/sounds/xuli_level_done02.ogg",
+      "sha256": "600e938bd18456e92c989f7f612aab5b4edc06e9739ebe16b7c7fab75fb2a2f4",
+      "bytes": 18083
+    },
+    {
+      "path": "assets/wukong/sounds/xuli_level_done03.ogg",
+      "sha256": "90292cca234b3fc36045bba13455f467826ef45cadab1f68e4687b08bda16782",
+      "bytes": 15530
+    },
+    {
+      "path": "assets/wukong/sounds/xuli_level_done04.ogg",
+      "sha256": "ac8d469cb72b7f1a3f72b618b1a222393da56865c047ff587b3bbcce15a30842",
+      "bytes": 21720
+    },
+    {
+      "path": "assets/wukong/sounds/xuli_level_rise03.ogg",
+      "sha256": "0241e08993bdd1e6669c328b33f8416c6e4504c22d27766335342ecd15ab92e8",
+      "bytes": 36953
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/dodge.png",
+      "sha256": "ddffbc7c123e5244146bc90b05b55b855ed3817fa3477c09acbfc62807b53377",
+      "bytes": 36582
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/greatsage_style.png",
+      "sha256": "fdcc448f2b639d762e6796e2a6564f651d781d82240e9e8725b54c3d16da98c7",
+      "bytes": 14607
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/pillar_style.png",
+      "sha256": "2cd88f4285ca8decec52a4d8f0b511322657da6552a3caa1e8daa3553baec1a3",
+      "bytes": 14748
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/smash_style.png",
+      "sha256": "9735633368e4a04bbc108aefaffd46b48ed77b3bb7609a9678157f1760407e50",
+      "bytes": 16020
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/spell_asf.png",
+      "sha256": "ed7dad3ede05633b7cee559a7430eb27c7ccd74ba50ba1365f6a7cbc3f9223bd",
+      "bytes": 41194
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/spell_dsf.png",
+      "sha256": "e87aad51f0c1a8dd2eb47f21e8714ffffe9b628d5d1f285e47d2c1127bbe84e0",
+      "bytes": 39995
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/spell_jxsq.png",
+      "sha256": "626d07da37a285a44f761f2a0f37e35edb5f6604310dd590a24c72e4782b6806",
+      "bytes": 43763
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/spell_swsf.png",
+      "sha256": "48e1834ed507a76383540f9f08520fc55cdd1e82ac0adb8f0358b447f76e0355",
+      "bytes": 43175
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/spell_tttb.png",
+      "sha256": "c92367e024f14f5ec6011bfedc567a3606fa5aef7e04d67e059fbe6567321de9",
+      "bytes": 41402
+    },
+    {
+      "path": "assets/wukong/textures/gui/skills/thrust_style.png",
+      "sha256": "dfddc5f0ff720d428132a3e1203d23a35c69c24dbd23236f8e28206f776cb4a7",
+      "bytes": 16587
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/light/gold.png",
+      "sha256": "80b96204187c3e4f2ebd75d35af6d8384f91ebb3de0581c983e787472040b908",
+      "bytes": 5846
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/light/red.png",
+      "sha256": "ccba325b80b478a65bff722de620269006543a20a03c3a9e78dd3fb8365c3a5a",
+      "bytes": 5746
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/light/white.png",
+      "sha256": "21e1febd53e98c782a907eca2972f5207883ce30e9b00561be5fde16046c55d3",
+      "bytes": 5807
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/0.png",
+      "sha256": "63324cdfbd2fc2a3184c2a4a1b9297d1ddfa18f794cdf91413248c4283e7c86b",
+      "bytes": 545
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/1.png",
+      "sha256": "7be7930deaa9dfe66ec3648a282f3f9a23e38e74f8d58b25dc0f9a594515ae9e",
+      "bytes": 604
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/10.png",
+      "sha256": "52c794024c367a54a8cd9aec73ec63ebbc846189c41f9c38104fc2ef922b5599",
+      "bytes": 915
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/11.png",
+      "sha256": "83984139436f9fb1c161a44d651025910f3388988d8a22677b6e60e6028b511f",
+      "bytes": 943
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/12.png",
+      "sha256": "1386780e28b5e2eaf00162ec4b4f551b75f5a11c94b9868e12d6d771270807d6",
+      "bytes": 981
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/13.png",
+      "sha256": "4931e7878c5384ee9c44479114b46888994970d5b126e895f175ade93df5ec45",
+      "bytes": 1008
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/14.png",
+      "sha256": "ae43536477292e9dde77ce6bd6cb569b293146b8c429a3ea0de80a6bc2f41105",
+      "bytes": 1060
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/15.png",
+      "sha256": "36cd650ffc07fd34aca5ee1212950a36cf16367c761d07af7ebd80033ad93e7a",
+      "bytes": 1168
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/16.png",
+      "sha256": "71af616ae29e56936afd786f181722ece3a7d10e4a44e869391365088d1bb533",
+      "bytes": 1297
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/17.png",
+      "sha256": "19d23a26ed043ea04aed70a20729cd07aaae6befd0afb53f29054218dec314e2",
+      "bytes": 1442
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/18.png",
+      "sha256": "ad0ad68b767d14c70da63904b2a00ca71cfa81ec457b9c9bf41396706b8b934a",
+      "bytes": 1562
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/19.png",
+      "sha256": "25cae194ee2d8c04dbb914221c7ca56ef42996489b9342b6d22eff1cdc3522bd",
+      "bytes": 1745
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/2.png",
+      "sha256": "452cc1f64266d0e5e5478589cf37ee85306dd87459bee505100128e3a153506f",
+      "bytes": 657
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/20.png",
+      "sha256": "0d6dc02a915a6b221524c175102c2f6accfec4a7d1c7acdaf1395099952300e8",
+      "bytes": 1857
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/21.png",
+      "sha256": "abb684c40701ab156f04c98e1967345abd22e46c1b0190bc28afd51c03e05958",
+      "bytes": 1902
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/22.png",
+      "sha256": "5a8406e9fb8a21a543b3f81fb72765b010c37395ac61f61466ba320bb2ff5728",
+      "bytes": 1905
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/23.png",
+      "sha256": "abe1a1a9a422caa33b08d2f1c681eb809cb6917edc1106dd5bedbad2909fc4b0",
+      "bytes": 1898
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/24.png",
+      "sha256": "2ae9e22f882d2c3fd057a32b73165e669a28e5feb328ede6229da2bca028b010",
+      "bytes": 1881
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/25.png",
+      "sha256": "24a497b634dba24fb63a075ff7a047f33d229dabca912b2fac4bc2e0dce059bc",
+      "bytes": 1877
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/26.png",
+      "sha256": "abefb4c7181b7d59e740b3def4766394f244afb0ce1861992108dd97ea4a60fc",
+      "bytes": 1809
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/27.png",
+      "sha256": "eb2ae4763e1a8911767a4c15d396073f9a1c80e9df6b1497c41d3b158bfedc33",
+      "bytes": 1782
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/28.png",
+      "sha256": "49027019524244a345a6257f79e47d14a16fe0191e140c4dbd11542ac621f03d",
+      "bytes": 1741
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/29.png",
+      "sha256": "a08432fd5be9dee1e8a2edfea31bec05308d6caa33b4f64137842cb4708ea21e",
+      "bytes": 1708
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/3.png",
+      "sha256": "94457637229f3f7495e6fb44ebcc73ef7e6b84443ea2c4cb53ba2ed09e727582",
+      "bytes": 700
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/30.png",
+      "sha256": "b9cebecadb0647bed979550a901a7aaf176c1c4af17ece57f93ecf78613b34a3",
+      "bytes": 1757
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/31.png",
+      "sha256": "7061f47d43cb2cbc8f02527978cb0b7eae2fdc8e38fee7f98967afde8ab77854",
+      "bytes": 1798
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/32.png",
+      "sha256": "40071c2ccc680a1025b3b4c4f2fd5c8bd4773b155ec593c37339b0a436cb902d",
+      "bytes": 1847
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/33.png",
+      "sha256": "e25ddde9df11170fbecfe4b1eb93919f8d6bf8700ad56aa77f5a49b94d6ff176",
+      "bytes": 1851
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/34.png",
+      "sha256": "ac940f6e6a6d2bb203b7748d05609780b75eaf1e48aa64656cb4e1d42b33bad6",
+      "bytes": 1837
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/35.png",
+      "sha256": "49e79d3959b24c7d5ea2d2d440a6f3eef3cd4951816e4ecad3c2149c18bf3ea1",
+      "bytes": 1811
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/36.png",
+      "sha256": "c381ef2b63be099ce9fe21d0d2982de81c00e76ec9f8f1f87f7597f576a4fd3d",
+      "bytes": 1798
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/37.png",
+      "sha256": "07863521fcab1ffd70a17cdf533773feda1e0561b7a005d144e7dfa1cf73e081",
+      "bytes": 1786
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/38.png",
+      "sha256": "d5384fc71e12a455a2dc341b1e39bcbf793bf35808fea877f15461858d847bc5",
+      "bytes": 1766
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/39.png",
+      "sha256": "e6896170a9d2d8245fd28cef15fd9fbb95e2f3b0978a658c211155f8722d60a2",
+      "bytes": 1734
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/4.png",
+      "sha256": "65c2ae61b7d216de63d73831bf2e0207044980148c567985f1536ff254a60d1b",
+      "bytes": 742
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/40.png",
+      "sha256": "e6896170a9d2d8245fd28cef15fd9fbb95e2f3b0978a658c211155f8722d60a2",
+      "bytes": 1734
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/5.png",
+      "sha256": "a3f750eaa48396c7b02e475abc59e4d07e8b38ca60a988e12e16424153a723bb",
+      "bytes": 780
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/6.png",
+      "sha256": "877d183b9bb21dc9e5fe30a96dd5f5f93c9398c69a0b6c72b458dff89d075d06",
+      "bytes": 815
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/7.png",
+      "sha256": "cb8e9a8140967a5596ae9ea9b09b0ca20e2ff8a791fd08fc9b335585b526a247",
+      "bytes": 858
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/8.png",
+      "sha256": "ae6a57797bf1db0a7aa57cacbae1bf8027682fbed32d810c3ea265c649f238dd",
+      "bytes": 880
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/progress/9.png",
+      "sha256": "feeda4932d888f76b8a90d9841fe93f968b8dfd5d19a59bfb27938c1263b58c6",
+      "bytes": 899
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stack/stack1.png",
+      "sha256": "775cf31040d6b2d16f84b60e9c648ba077430bfcb9c7b83bf93d4c021e16a96c",
+      "bytes": 472
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stack/stack2.png",
+      "sha256": "636ba05dc3efa3819ae1571d07a7423b118ee476a01537d71d899582646947d9",
+      "bytes": 594
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stack/stack3.png",
+      "sha256": "cd67db5657ed1dee2793d0233d02d832427b7971676510c38cb0a002daf7b590",
+      "bytes": 747
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stack/stack4.png",
+      "sha256": "cd67db5657ed1dee2793d0233d02d832427b7971676510c38cb0a002daf7b590",
+      "bytes": 747
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stack/ui0.png",
+      "sha256": "764e68f553f7048e54504bcb821462841c2bdbd47e20f93c1f50fc03951f9555",
+      "bytes": 3179
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stack/ui1.png",
+      "sha256": "1019ea7cd4f36e4e0a1b1e2dc9f196b5e340d78e7ee2ff27172831a39df1c9ed",
+      "bytes": 3277
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stack/ui2.png",
+      "sha256": "c4b2b2bb39a210357dea33b38ba70519590859b96fff06b2ffe26b3bfc0df3b2",
+      "bytes": 2989
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stack/ui3.png",
+      "sha256": "d220a1143c75c0ce6113138d7bfc47d22a2c42542bef71c0933a076228fab06d",
+      "bytes": 3055
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stack/ui4.png",
+      "sha256": "d220a1143c75c0ce6113138d7bfc47d22a2c42542bef71c0933a076228fab06d",
+      "bytes": 3055
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stance/0_0.png",
+      "sha256": "ab2cf7532d40056b6248d806f9f4accf677ceaa8fed4732b90630017dbe8e607",
+      "bytes": 12192
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stance/0_1.png",
+      "sha256": "6d2dcd8615868070ed46ed34e1d89786e2684b7dd5e48ef9b3bb076140d3ec85",
+      "bytes": 19568
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stance/1_0.png",
+      "sha256": "346863c65154fe36effc2a3125b855ddb1d545f65e3a767de705b7c60d1f240c",
+      "bytes": 11409
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stance/1_1.png",
+      "sha256": "5c6eda097de4a48020772e8f5df246110ead3e040f39b7d574468b30ac40db18",
+      "bytes": 21054
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stance/2_0.png",
+      "sha256": "ff475ea80f2f526b1c7513d6b9448775abf23bfc073d76dc1d8388b6e5801e03",
+      "bytes": 11995
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stance/2_1.png",
+      "sha256": "402789dab25f701e9cb7904b00877033796b103c9997cd2b1dacfe8cc50df51f",
+      "bytes": 10640
+    },
+    {
+      "path": "assets/wukong/textures/gui/staff_stack/stance/greatsage_style.png",
+      "sha256": "fdcc448f2b639d762e6796e2a6564f651d781d82240e9e8725b54c3d16da98c7",
+      "bytes": 14607
+    },
+    {
+      "path": "assets/wukong/textures/item/armor/dasheng.png",
+      "sha256": "f20358d5a9e130dbda1debb50cbaff1b1aec3129da47a10a9336eb99b2fd9ebf",
+      "bytes": 16988
+    },
+    {
+      "path": "assets/wukong/textures/item/dasheng/dasheng_c.png",
+      "sha256": "bf02b7e2d5a7b39123bac4e3cb687bf168d5bbb17c62c551bf87f00110fd8dba",
+      "bytes": 585
+    },
+    {
+      "path": "assets/wukong/textures/item/dasheng/dasheng_f.png",
+      "sha256": "11362f9019b15e9c46315e36384a166a828eb25e10c200533b1d0a80eca9ca06",
+      "bytes": 388
+    },
+    {
+      "path": "assets/wukong/textures/item/dasheng/dasheng_h.png",
+      "sha256": "8f5b7dae8d563f5504056fdce4fc7211736ddf0de1d13fb0be60796b74360cd2",
+      "bytes": 508
+    },
+    {
+      "path": "assets/wukong/textures/item/dasheng/dasheng_l.png",
+      "sha256": "f734fdd204c515fdaebc6dc28b558a039964172ce40b688f31c43b0bf78c2681",
+      "bytes": 574
+    },
+    {
+      "path": "assets/wukong/textures/item/jingubang/jingubang.png",
+      "sha256": "efb24a638f2fe3aa84fe8e15a968814c127d841f5cc7835730712f541b58b3b6",
+      "bytes": 20885
+    },
+    {
+      "path": "assets/wukong/textures/item/jingubang/jingubang0.png",
+      "sha256": "67819398cc6680a29d20ad470025cc81a19787fb7a872752860f5a882d4da1a1",
+      "bytes": 21864
+    },
+    {
+      "path": "assets/wukong/textures/item/jingubang/jingubang1.png",
+      "sha256": "1ddfcb1a8630feecc6397bf17275b4bb128bdc49330fc7b34e098acd06488d22",
+      "bytes": 21321
+    },
+    {
+      "path": "assets/wukong/textures/item/jingubang/jingubang111.png",
+      "sha256": "d7cf092de24eb0079a45f47ed7cd1b9225a63b70b3382bc5aca4e28e35c315fd",
+      "bytes": 72473
+    },
+    {
+      "path": "assets/wukong/textures/item/jingubang/jingubang111.png.mcmeta",
+      "sha256": "a4c419f06f4fc595bad60f2f4818a98530e607fd1b7d171e0d93383dd09c9de5",
+      "bytes": 126
+    },
+    {
+      "path": "assets/wukong/textures/item/jingubang/jingubang2.png",
+      "sha256": "63c566b93520a13c6a9660e837efa532d3b83117b19a578bc985774b5f6784e6",
+      "bytes": 21582
+    },
+    {
+      "path": "assets/wukong/textures/item/jingubang/jingubang3.png",
+      "sha256": "ca866e509e909ef9eaf17bf8c1ebeea20d46db6c88e4820f46a819d78525a145",
+      "bytes": 21414
+    },
+    {
+      "path": "assets/wukong/textures/item/jingubang/jingubang4.png",
+      "sha256": "60f3af7901fffa8f1e91f63815e7d6eed266b17dde6672c80c1f3d80b48162a5",
+      "bytes": 21501
+    },
+    {
+      "path": "assets/wukong/textures/item/jingubang/jingubang6.png",
+      "sha256": "56dd32c5cd55701e9ad90db963e2b6dc34d3544d060661fcdb7aac29bd6f7e43",
+      "bytes": 19240
+    },
+    {
+      "path": "assets/wukong/textures/item/kang_jin/1.png",
+      "sha256": "a56290c50308f4b03706eee6bf3df87fb9f0c2b7a7cd65fa00f8f72b9d359080",
+      "bytes": 7706
+    },
+    {
+      "path": "assets/wukong/textures/item/kang_jin/2.png",
+      "sha256": "79c92bb1327bbd9a6b1319788ff5e39481aa451ff6c6103148a85d6017bfb182",
+      "bytes": 4684
+    },
+    {
+      "path": "assets/wukong/textures/item/kang_jin/3.png",
+      "sha256": "b9c46cd32591f33a6c4190e6185ef5d2c7f7d5af287e3e64d44cb1bee64d769b",
+      "bytes": 4323
+    },
+    {
+      "path": "assets/wukong/textures/item/kang_jin/4.png",
+      "sha256": "59715768af881ebfd46107b5a5d68b62bc0960b991def5b96eb5049a993c8963",
+      "bytes": 3645
+    },
+    {
+      "path": "assets/wukong/textures/item/phoenixcrown/phoenixcrown.png",
+      "sha256": "f20358d5a9e130dbda1debb50cbaff1b1aec3129da47a10a9336eb99b2fd9ebf",
+      "bytes": 16988
+    },
+    {
+      "path": "assets/wukong/textures/item/red_tide/chichao1.png",
+      "sha256": "608dd8a054a355a73b2668f6ff5260bc86cce9abc182474da5dbcecc443e10e4",
+      "bytes": 4815
+    },
+    {
+      "path": "assets/wukong/textures/item/red_tide/chichao2.png",
+      "sha256": "6c3440054c70843261c4e1fe55bab0d8b033f29f2bc174364d6d6c7603f3e1a9",
+      "bytes": 137179
+    },
+    {
+      "path": "assets/wukong/textures/item/red_tide/chichao3.png",
+      "sha256": "731c998378790d6749fe83bfe935663c541ce251a2a1779cd799712904424852",
+      "bytes": 21904
+    },
+    {
+      "path": "assets/wukong/textures/item/staff/staff.png",
+      "sha256": "ea3ffdb3d4759edb6385cad4a51a701eb9dbfc4dc93091c310b9c4268818bc40",
+      "bytes": 2540
+    },
+    {
+      "path": "assets/wukong/textures/item/staff/texture.png",
+      "sha256": "b18119377064eef4c4cc14a9608c0256b7060b746a09988495b7854fa6825cb4",
+      "bytes": 2273
+    },
+    {
+      "path": "assets/wukong/textures/mob_effect/ding.png",
+      "sha256": "a7c7dd9dba13823eff9eed65996f912ef04e8ccf74dbe3e6ccef5237a21f16ae",
+      "bytes": 11715
+    },
+    {
+      "path": "assets/wukong/textures/mob_effect/emitlight.png",
+      "sha256": "ed72faf95879409500be616c4d6c5f20387aab8c61cdd0213e1ceb8eb83d68e3",
+      "bytes": 747
+    },
+    {
+      "path": "assets/wukong/textures/mob_effect/gold_glow.png",
+      "sha256": "118627a3e48f5119f893b7b6abe3aadddb339db91736924266ec4baf4706f044",
+      "bytes": 293
+    },
+    {
+      "path": "assets/wukong/textures/particle/ding.png",
+      "sha256": "a7c7dd9dba13823eff9eed65996f912ef04e8ccf74dbe3e6ccef5237a21f16ae",
+      "bytes": 11715
+    },
+    {
+      "path": "assets/wukong/textures/particle/ding1.png",
+      "sha256": "a7c7dd9dba13823eff9eed65996f912ef04e8ccf74dbe3e6ccef5237a21f16ae",
+      "bytes": 11715
+    },
+    {
+      "path": "assets/wukong/textures/particle/gold_glow.png",
+      "sha256": "118627a3e48f5119f893b7b6abe3aadddb339db91736924266ec4baf4706f044",
+      "bytes": 293
+    },
+    {
+      "path": "assets/wukong/textures/particle/staff.aseprite",
+      "sha256": "4fe98bd25dc9948d2928aee99898ddaead15f7abb2dc520f5b2c8fde01f9f31e",
+      "bytes": 6871
+    },
+    {
+      "path": "assets/wukong/textures/particle/staff.png",
+      "sha256": "9a46b3a8bc3c0fa0c3a3a73ea8e3c6cd871668a42a4b65b48a7f308f92643296",
+      "bytes": 3865
+    },
+    {
+      "path": "assets/wukong/textures/particle/staff1.png",
+      "sha256": "9a46b3a8bc3c0fa0c3a3a73ea8e3c6cd871668a42a4b65b48a7f308f92643296",
+      "bytes": 3865
+    },
+    {
+      "path": "assets/wukong/textures/particle/staff2.png",
+      "sha256": "927274167cd399c49af801ab8510230de21f4db87e266df853d179d73802381e",
+      "bytes": 3837
+    },
+    {
+      "path": "assets/wukong/textures/particle/staffg1.png",
+      "sha256": "180cef5d544dbc19628732a8529731466f3c4bd66ca8a0184f1cc4d1c57a5031",
+      "bytes": 3018
+    },
+    {
+      "path": "assets/wukong/textures/particle/staffg2.png",
+      "sha256": "194f0a9b6a9d56b8149bdc27f74a6d6454ec3b5cfb8277db23271f7ea8ae5329",
+      "bytes": 2995
+    },
+    {
+      "path": "assets/wukong/textures/particle/staffg3.png",
+      "sha256": "5b05762f1a4ebad78ec70f1a72acc44c78f4de2dfc24228c503b98ae08ec4384",
+      "bytes": 3005
+    },
+    {
+      "path": "assets/wukong/textures/particle/staffg4.png",
+      "sha256": "4e14bfa5b7e5e1e2cb3697f057b177d5d4c412e40b8b4091e9aea55a1634cd12",
+      "bytes": 2989
+    },
+    {
+      "path": "assets/wukong/textures/particle/stafft1.png",
+      "sha256": "1eae5281d1a234b06fd6e0e095e6374474241eba716581866eaad6dae5c6ade7",
+      "bytes": 3283
+    },
+    {
+      "path": "assets/wukong/textures/particle/stafft2.png",
+      "sha256": "a7dddfde4f030fe8e18a270adc5d94a4c2187c6ca5d97ba3d4d0dbdcb01174f5",
+      "bytes": 3220
+    },
+    {
+      "path": "assets/wukong/textures/particle/stafft3.png",
+      "sha256": "83f93aa1dabbd8a86ee891f7a32ebbdd00edcc7af49926124d7b5df81c6b5ca7",
+      "bytes": 3256
+    },
+    {
+      "path": "assets/wukong/textures/particle/stafft4.png",
+      "sha256": "7451b87c46685eb9289ea5d5e16de3b150a4fdd0802208193733378997d6c5a8",
+      "bytes": 3217
+    },
+    {
+      "path": "cover.png",
+      "sha256": "68c1ec807bf4e4c14fa01c0ef0c52cf77183359d4be5492292a293be85106540",
+      "bytes": 498505
+    },
+    {
+      "path": "data/wukong/capabilities/weapons/jingubang.json",
+      "sha256": "1b334a26f10b3367313b206766ed81fc8013dde7c16387d443176e88284df77a",
+      "bytes": 152
+    },
+    {
+      "path": "data/wukong/skill_parameters/dodge.json",
+      "sha256": "a1f7055255f4de19ab08f23a78042db6b0d547bd396023b4ee11fa5686b6f5e9",
+      "bytes": 52
+    },
+    {
+      "path": "data/wukong/skill_parameters/greatsage_heavy_attack.json",
+      "sha256": "83deebb6b03b1dc60e4e00712908e282da456ffe75f827d6d3d6a834a38c7559",
+      "bytes": 46
+    },
+    {
+      "path": "data/wukong/skill_parameters/pillar_heavy_attack.json",
+      "sha256": "f17c3694ec11a2f1286d4f615432f9c128453b9414458499daded65f7733359a",
+      "bytes": 45
+    },
+    {
+      "path": "data/wukong/skill_parameters/smash_heavy_attack.json",
+      "sha256": "f17c3694ec11a2f1286d4f615432f9c128453b9414458499daded65f7733359a",
+      "bytes": 45
+    },
+    {
+      "path": "data/wukong/skill_parameters/thrust_heavy_attack.json",
+      "sha256": "f17c3694ec11a2f1286d4f615432f9c128453b9414458499daded65f7733359a",
+      "bytes": 45
+    }
+  ],
+  "repairs": [
+    {
+      "path": "assets/wukong/animmodels/animations/biped/dodge/dodge_b1.json",
+      "upstreamSha256": "4f27c659538eb0a222967e0f7a1f706d9c00ff42de061d8ef023602f0f916eb2",
+      "sha256": "ec02c407af5fb284a1f035ba93fd631709ec80f8d990238d5aea22900567748d",
+      "bytes": 227589,
+      "reason": "Removed one identical trailing Root transform without a timestamp; all 31 timestamped poses unchanged"
+    }
+  ]
+}

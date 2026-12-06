@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "parent": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "parent_tree": "4353fbcf8ae7556c2738dd527bd769b3b775611a",
+  "branch": "diagnostic/phase6-endpoint-polling-20261204",
+  "scope": "Complete unchanged native journey job for a reviewed source change; no launch or native result yet.",
+  "before": "84c68d9121988abd4b7817f5796ffc8260d87304",
+  "after": "210ead1822f92225a03503009d2103dfa20b3bb5",
+  "original_complete_job": "3e975d00ae16108c2b7aa7b76d79226f075a8766",
+  "original_job_bytes": 1936,
+  "only_changes": [
+    "Display name",
+    "Exact isolated push branch"
+  ],
+  "steps": 9,
+  "timeout_minutes": 90,
+  "native_command_timeout_minutes": 78,
+  "all_commands_checks_collectors_actions_permissions_unchanged": true,
+  "concurrency_cancel_in_progress": false
+}

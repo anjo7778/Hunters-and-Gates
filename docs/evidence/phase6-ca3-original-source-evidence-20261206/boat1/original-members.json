@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "kind": "all_BOAT1_original_archive_text_preserved",
+  "artifact_id": 15975309724,
+  "inventory": {
+    "size_bytes": 3093,
+    "sha256": "6561cc782badd89ab82b5558daaf845aa163a2fb75d2bb7a79b786573dbc74eb",
+    "git_blob": "c024f5e7a8279d8614df0cd2786f57662bf151f9"
+  },
+  "members": [
+    {
+      "path": "full-coarse-survey-cost.json",
+      "cache_key": "boat1.zip.member.full_coarse_survey_cost_json",
+      "identity": {
+        "size_bytes": 1069,
+        "sha256": "8acaaadafa8d3c7df1f67151dfa50b26f16a88272d47245d2ea00610162dea8c",
+        "git_blob": "dcac4a515d32243fc45a305409c6c700278ac0c2"
+      },
+      "whole_original_text": true,
+      "full_readback_exact": true
+    },
+    {
+      "path": "full-native.xml",
+      "cache_key": "boat1.zip.member.full_native_xml",
+      "identity": {
+        "size_bytes": 133341,
+        "sha256": "8cebe3f128bd11d2ed55da340f85e5c99187b0731c63f8879fe97565c7def4b9",
+        "git_blob": "72d37bbe5607f67c594b21ecb99f7ffb057319b7"
+      },
+      "whole_original_text": true,
+      "full_readback_exact": true
+    },
+    {
+      "path": "full-terrain-cost.json",
+      "cache_key": "boat1.zip.member.full_terrain_cost_json",
+      "identity": {
+        "size_bytes": 301,
+        "sha256": "bdbf996a30aebfe6d5a22e26c32b1df4574c23303f3ce2dda7101301a8edf6b5",
+        "git_blob": "adec0196b8dac1eb7f7bdaa6fe2751432a82ce31"
+      },
+      "whole_original_text": true,
+      "full_readback_exact": true
+    },
+    {
+      "path": "full-weapon-funds-observations.log",
+      "cache_key": "boat1.zip.member.full_weapon_funds_observations_log",
+      "identity": {
+        "size_bytes": 65220,
+        "sha256": "b6d1ac02c14edb04eef7c8d837ea2ff561aedabc4fb429e22f7603ce3444c41b",
+        "git_blob": "0cebf64e41248c20ceedb6caa1a922ff2969d19e"
+      },
+      "whole_original_text": true,
+      "full_readback_exact": true
+    },
+    {
+      "path": "source.json",
+      "cache_key": "boat1.zip.member.source_json",
+      "identity": {
+        "size_bytes": 167,
+        "sha256": "f05a59b5b6c899582fc2cb8c8db345b63018d53b4f42d9b598e9960e3e1f9fa2",
+        "git_blob": "d5ee9cd8adade1b56b05427a007329e059a331ea"
+      },
+      "whole_original_text": true,
+      "full_readback_exact": true
+    },
+    {
+      "path": "weapon-funds-retention.json",
+      "cache_key": "boat1.zip.member.weapon_funds_retention_json",
+      "identity": {
+        "size_bytes": 1305,
+        "sha256": "7ab0093bcc7dd0724d54f3919657a1d8724b4850bb4ef107c499d40645beeccc",
+        "git_blob": "52cce8faf27ff6ef4b6605fb6c27459c927775f9"
+      },
+      "whole_original_text": true,
+      "full_readback_exact": true
+    }
+  ],
+  "all_original_members": true,
+  "whole_readback_before_analysis": true,
+  "no_semantic_analysis_yet": true
+}

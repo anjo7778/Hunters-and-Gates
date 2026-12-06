@@ -1,0 +1,684 @@
+{
+  "schema": 1,
+  "status": "CLEAR_CA3_HELD_CLOSED_CARRY_SOURCE_ONLY",
+  "identities": {
+    "base": {
+      "size_bytes": 176065,
+      "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+      "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+    },
+    "candidate": {
+      "size_bytes": 177429,
+      "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+      "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+    },
+    "derivation": {
+      "size_bytes": 5774,
+      "sha256": "9d2f4da7835db260d364c027e6cb6ee45ae3f9a51f22c4734cf5a79bedd03356",
+      "git_blob": "1264772d9fe7dcb22f3dfc1725bf8112383d0615"
+    },
+    "patch": {
+      "size_bytes": 5424,
+      "sha256": "a51179f4aa7cc26f2fa4b8dcc9d06065e941ebd8055e4f92c76b0c299f728116",
+      "git_blob": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec"
+    },
+    "actual_review": {
+      "size_bytes": 8959,
+      "sha256": "118b8fc1064cad9c42573cd0cde777895fab7b92dbdda544d4740493cf15fc03",
+      "git_blob": "5b98c5c1e17ff4c6a3604a662603fd4394a96a5e"
+    }
+  },
+  "checks": [
+    {
+      "label": "base pinned identity",
+      "pass": true
+    },
+    {
+      "label": "candidate pinned identity",
+      "pass": true
+    },
+    {
+      "label": "derivation pinned identity",
+      "pass": true
+    },
+    {
+      "label": "patch pinned identity",
+      "pass": true
+    },
+    {
+      "label": "actual_review pinned identity",
+      "pass": true
+    },
+    {
+      "label": "actual evidence is source-bound",
+      "pass": true
+    },
+    {
+      "label": "five sequential edits",
+      "pass": true
+    },
+    {
+      "label": "derivation complete base/candidate identities",
+      "pass": true
+    },
+    {
+      "label": "forward old span 0",
+      "pass": true
+    },
+    {
+      "label": "forward old span 1",
+      "pass": true
+    },
+    {
+      "label": "forward old span 2",
+      "pass": true
+    },
+    {
+      "label": "forward old span 3",
+      "pass": true
+    },
+    {
+      "label": "forward old span 4",
+      "pass": true
+    },
+    {
+      "label": "complete forward",
+      "pass": true
+    },
+    {
+      "label": "reverse new span 4",
+      "pass": true
+    },
+    {
+      "label": "reverse new span 3",
+      "pass": true
+    },
+    {
+      "label": "reverse new span 2",
+      "pass": true
+    },
+    {
+      "label": "reverse new span 1",
+      "pass": true
+    },
+    {
+      "label": "reverse new span 0",
+      "pass": true
+    },
+    {
+      "label": "complete inverse",
+      "pass": true
+    },
+    {
+      "label": "forward hunk ordered 1",
+      "pass": true
+    },
+    {
+      "label": "forward hunk exact 1",
+      "pass": true
+    },
+    {
+      "label": "forward hunk ordered 2",
+      "pass": true
+    },
+    {
+      "label": "forward hunk exact 2",
+      "pass": true
+    },
+    {
+      "label": "forward hunk ordered 3",
+      "pass": true
+    },
+    {
+      "label": "forward hunk exact 3",
+      "pass": true
+    },
+    {
+      "label": "forward hunk ordered 4",
+      "pass": true
+    },
+    {
+      "label": "forward hunk exact 4",
+      "pass": true
+    },
+    {
+      "label": "forward hunk ordered 5",
+      "pass": true
+    },
+    {
+      "label": "forward hunk exact 5",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk ordered 1",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk exact 1",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk ordered 2",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk exact 2",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk ordered 3",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk exact 3",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk ordered 4",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk exact 4",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk ordered 5",
+      "pass": true
+    },
+    {
+      "label": "reverse hunk exact 5",
+      "pass": true
+    },
+    {
+      "label": "whole unified forward",
+      "pass": true
+    },
+    {
+      "label": "whole unified reverse",
+      "pass": true
+    },
+    {
+      "label": "five unified hunks",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void resetClosedRailApproach(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void resetClosedRailApproach(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private void resetClosedRailApproach(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void holdRailPreparedWindow(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void holdRailPreparedWindow(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private void holdRailPreparedWindow(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void observePreparedRailClosure(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void observePreparedRailClosure(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private void observePreparedRailClosure(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void recordRailPreparation(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void recordRailPreparation(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private void recordRailPreparation(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private static boolean sameRailDoor(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private static boolean sameRailDoor(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private static boolean sameRailDoor(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean guideClosedRailApproach(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean guideClosedRailApproach(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private boolean guideClosedRailApproach(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void observeClosedRailVisit(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void observeClosedRailVisit(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private void observeClosedRailVisit(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean railClosedContextMatches(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean railClosedContextMatches(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private boolean railClosedContextMatches(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean railClosedScanMatches(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean railClosedScanMatches(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private boolean railClosedScanMatches(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private static void invalidateRailPath(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private static void invalidateRailPath(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private static void invalidateRailPath(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean nativeWait(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean nativeWait(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private boolean nativeWait(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void continueRailRiderInput(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void continueRailRiderInput(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private void continueRailRiderInput(",
+      "pass": true
+    },
+    {
+      "label": "unique definition void abandonEndpointExploration(",
+      "pass": true
+    },
+    {
+      "label": "unique definition void abandonEndpointExploration(",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged void abandonEndpointExploration(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private static final class RailClosedApproach {",
+      "pass": true
+    },
+    {
+      "label": "unique definition private static final class RailClosedApproach {",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private static final class RailClosedApproach {",
+      "pass": true
+    },
+    {
+      "label": "unique definition private static final class RailClosedVisitScan {",
+      "pass": true
+    },
+    {
+      "label": "unique definition private static final class RailClosedVisitScan {",
+      "pass": true
+    },
+    {
+      "label": "complete unchanged private static final class RailClosedVisitScan {",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean walkIntoVehicle(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean walkIntoVehicle(",
+      "pass": true
+    },
+    {
+      "label": "whole walk restored by context insertion inverse",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean guideRailApproach(Ride ride,Leg leg,Door door,boolean preparationOnly)",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean guideRailApproach(Ride ride,Leg leg,Door door,boolean preparationOnly)",
+      "pass": true
+    },
+    {
+      "label": "whole guide restored by constructor inverse",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean guideRailApproach(Ride ride,Leg leg,Door door){",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean guideRailApproach(Ride ride,Leg leg,Door door){",
+      "pass": true
+    },
+    {
+      "label": "old guide overload unchanged",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean railPreparedContextMatches(",
+      "pass": true
+    },
+    {
+      "label": "prepared context prepared!=null",
+      "pass": true
+    },
+    {
+      "label": "prepared context prepared.player==mc.player",
+      "pass": true
+    },
+    {
+      "label": "prepared context prepared.level==mc.level",
+      "pass": true
+    },
+    {
+      "label": "prepared context prepared.ticket!=null",
+      "pass": true
+    },
+    {
+      "label": "prepared context prepared.ticket.equals(ride.ticket)",
+      "pass": true
+    },
+    {
+      "label": "prepared context prepared.journey.equals(ride.name)",
+      "pass": true
+    },
+    {
+      "label": "prepared context prepared.leg==ride.legs.indexOf(leg)+1",
+      "pass": true
+    },
+    {
+      "label": "prepared context no world/native getter",
+      "pass": true
+    },
+    {
+      "label": "new context and screen invalidation before old guard",
+      "pass": true
+    },
+    {
+      "label": "new gate after unchanged local-native rider branch",
+      "pass": true
+    },
+    {
+      "label": "existing hold before scan and reconcile",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void reconcileClosedRailVisit(",
+      "pass": true
+    },
+    {
+      "label": "original context gates remain first and ordered",
+      "pass": true
+    },
+    {
+      "label": "original lazy visit predicate preserved",
+      "pass": true
+    },
+    {
+      "label": "detach only actual matching held closed context",
+      "pass": true
+    },
+    {
+      "label": "detach before original reset",
+      "pass": true
+    },
+    {
+      "label": "no extra visit query in reconcile",
+      "pass": true
+    },
+    {
+      "label": "no new prepared window in reconcile",
+      "pass": true
+    },
+    {
+      "label": "single creation",
+      "pass": true
+    },
+    {
+      "label": "constructor captures existing context once",
+      "pass": true
+    },
+    {
+      "label": "fresh release held closed exact same-door gate unchanged",
+      "pass": true
+    },
+    {
+      "label": "fresh release still emits and clears prior to original selection",
+      "pass": true
+    },
+    {
+      "label": "unique definition private boolean guideClosedRailApproach(",
+      "pass": true
+    },
+    {
+      "label": "new owner still blocked by any held preparation",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void resetClosedRailApproach(",
+      "pass": true
+    },
+    {
+      "label": "reset still clears non-carried exact owned prepared",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void holdRailPreparedWindow(",
+      "pass": true
+    },
+    {
+      "label": "hold failure remains record then clear",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void recordRailPreparation(",
+      "pass": true
+    },
+    {
+      "label": "unique definition private void recordRailPreparation(",
+      "pass": true
+    },
+    {
+      "label": "no new serialization field",
+      "pass": true
+    },
+    {
+      "label": "source-only patch scope",
+      "pass": true
+    }
+  ],
+  "check_count": 130,
+  "indexed_spans": 5,
+  "unified_hunks": 5,
+  "protected_complete_definitions": [
+    {
+      "definition": "private void resetClosedRailApproach(",
+      "identity": {
+        "size_bytes": 456,
+        "sha256": "e8a5817296057774643cbf73c7260923c1a4e00010f1aa71b176d0d7bc575507",
+        "git_blob": "e36dd112a5a508f34f1d2074bd3db82d84bcfcfc"
+      }
+    },
+    {
+      "definition": "private void holdRailPreparedWindow(",
+      "identity": {
+        "size_bytes": 1291,
+        "sha256": "d7f6c1c0abac920c72f547a233b7311ef544027e69afa935fd7b62eff0c91d0c",
+        "git_blob": "f11363b9cf92d1ed81748230a50efe38480e17f0"
+      }
+    },
+    {
+      "definition": "private void observePreparedRailClosure(",
+      "identity": {
+        "size_bytes": 482,
+        "sha256": "1ce06ef83462345241f9496b53c85b47de00b3746b89ef724c336cf743fc3ea1",
+        "git_blob": "20f163fe0efd5d230152802a359d95850557f1fb"
+      }
+    },
+    {
+      "definition": "private void recordRailPreparation(",
+      "identity": {
+        "size_bytes": 2572,
+        "sha256": "8b29a4f427f6f171c3540339f53da848cead54d8cc814443afa3e28c94a7e016",
+        "git_blob": "8f82241fd1aaea1fdb2d413697e3261a2d9c1e32"
+      }
+    },
+    {
+      "definition": "private static boolean sameRailDoor(",
+      "identity": {
+        "size_bytes": 216,
+        "sha256": "ae4cd6f57dcfae6f115ef242275ff8ef6fb9a9833cde3a73b907897df434df12",
+        "git_blob": "c2a86e6eeab09dd2d450ffbab2ec588f445602cc"
+      }
+    },
+    {
+      "definition": "private boolean guideClosedRailApproach(",
+      "identity": {
+        "size_bytes": 912,
+        "sha256": "4b1ed24fcdda21902ddc54b1c3f831e094e9349b22879835f347effe03456dee",
+        "git_blob": "41ff6c9ce59261c1d4f975df310afadea32bf159"
+      }
+    },
+    {
+      "definition": "private void observeClosedRailVisit(",
+      "identity": {
+        "size_bytes": 2765,
+        "sha256": "3fa6f5aab4be3e4c666671cb2eca8ba76b1e683619f6b80bbb2f045bb6789738",
+        "git_blob": "8deb50e0a0e5b53aa07e33f72c6372794581b5e3"
+      }
+    },
+    {
+      "definition": "private boolean railClosedContextMatches(",
+      "identity": {
+        "size_bytes": 308,
+        "sha256": "d7217d2aac32ef38bbd40d17ff3ab305856a33c617157305f92e3daaa2e63cbd",
+        "git_blob": "764d7a50095714e49bb712e3b2bd1c7295d8745f"
+      }
+    },
+    {
+      "definition": "private boolean railClosedScanMatches(",
+      "identity": {
+        "size_bytes": 298,
+        "sha256": "35a2e0aa0b5ba1d33a74f2d56c12404ff7ed59c42a9f1a1d963062261380a3a9",
+        "git_blob": "78d43ca15150f9ae4129dd9acb0a4a417829baa8"
+      }
+    },
+    {
+      "definition": "private static void invalidateRailPath(",
+      "identity": {
+        "size_bytes": 262,
+        "sha256": "823f5fe6e1b0111d2a29afcf62812b4db1751364dcab102659625bf5d0615cd0",
+        "git_blob": "1c2f483bb1a8a83377789bae99ee8e15b501bc19"
+      }
+    },
+    {
+      "definition": "private boolean nativeWait(",
+      "identity": {
+        "size_bytes": 7601,
+        "sha256": "f5214889b68a7a1335b63a826dfa0877a5e01a096fe924ee6febc36db2d7a2cf",
+        "git_blob": "2b122120f718f4141809d7c92025e2f3353f5be3"
+      }
+    },
+    {
+      "definition": "private void continueRailRiderInput(",
+      "identity": {
+        "size_bytes": 7492,
+        "sha256": "fe58bd09b7ff85140c7944f30ac62e194b7ffa3175edc0d7c854b2f10aea225b",
+        "git_blob": "3cbcb9033b3940a91ad2d0b8282c1c2ba231f7bd"
+      }
+    },
+    {
+      "definition": "void abandonEndpointExploration(",
+      "identity": {
+        "size_bytes": 786,
+        "sha256": "6c058c84c78c1ab93e007c55dd42799975290b768f92ed89391450785cd96a37",
+        "git_blob": "5d8b65f8a8fe225b1e4ee3fc3fc3dff1100b8e54"
+      }
+    },
+    {
+      "definition": "private static final class RailClosedApproach {",
+      "identity": {
+        "size_bytes": 663,
+        "sha256": "4d308a4d89f188a935a32758f4e5d2f76546f7c070f42d71a73e7b1d2a463d8a",
+        "git_blob": "63ebe7ed3453d4ecafdc0ba99521842dc66bb01b"
+      }
+    },
+    {
+      "definition": "private static final class RailClosedVisitScan {",
+      "identity": {
+        "size_bytes": 1274,
+        "sha256": "10a0460142fdc7fe85e46ed552df3e4b05a69a7e3421e5bfe3dcd9d9aa470f45",
+        "git_blob": "d626afe3d3dca9446851d16a0485e50a1e1fed41"
+      }
+    }
+  ],
+  "scope": "Pure saved-source and actual-evidence comparison. No Java compiler, JVM, native world, parser factory, original endpoint, tree or ref action.",
+  "limits": [
+    "This source review supports the narrow lifecycle correction, not successful native validation.",
+    "Exact actual reset invocation/tick and events9..14 were not retained; source/data inference remains qualified by the bound actual review.",
+    "No new native admission, different-door release, pose, timer, schedule, actor or budget path is introduced."
+  ]
+}

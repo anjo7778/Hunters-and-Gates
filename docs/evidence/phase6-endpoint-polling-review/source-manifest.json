@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "base_commit": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "base_tree": "4353fbcf8ae7556c2738dd527bd769b3b775611a",
+  "file": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base": {
+    "size_bytes": 111735,
+    "sha256": "f8cecd965da685e6c8ad6bbc8c2ccae7f37f89324e2722d98cae8ddb0d30122e",
+    "git_blob": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9"
+  },
+  "candidate": {
+    "size_bytes": 112194,
+    "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a",
+    "git_blob": "65cacb985a37d502887307c7e602285544ca6899"
+  },
+  "incremental_patch": {
+    "size_bytes": 5855,
+    "sha256": "675e35e9173785fefc834b9ae8e8a4a95e4fc17153ee0048098b9b9d8fafb630",
+    "git_blob": "474d2d1b8ecb5eec7247e9752fe0ebcae443618e"
+  },
+  "endpoint_method_source": {
+    "size_bytes": 104907,
+    "sha256": "ed25333081860c6ea392f2cfefb72c91c44de1be5022bc1ca28ad35b4d91da88",
+    "git_blob": "14b192f8eb9c834a01f886fec0e2dcae802c57be"
+  },
+  "source_scope": "Only the endpoint explore() method differs from exact1803; every ordinary-input/rail/AIR/ferry/native gate byte outside it is identical.",
+  "checks": {
+    "exact_method_replacement_inverse_recovers_original1803": true,
+    "git_apply_forward_check_and_result_equal_combined": true,
+    "git_apply_reverse_check_and_result_equal_original1803": true,
+    "shared_or_running_source_modified": false,
+    "native_runtime_or_compilation_performed": false
+  }
+}

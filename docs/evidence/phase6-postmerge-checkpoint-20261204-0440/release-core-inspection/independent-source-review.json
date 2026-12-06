@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "independent_release6db_core_inspector_review",
+  "reviewer": "merge_native_systems",
+  "workflow_blob": "b440dc11b5b79207e68c434621da42de96a49dfa",
+  "python_blob": "c631a5373d13cc46267d6979771af866cd7a3d35",
+  "spec_blob": "37d22bbffc9775e14be0ef301e41c9d87adadc1a",
+  "prior_inspector_review": "538bfd38bae5f6f11420b3e2ea62fac68846457c",
+  "original_metadata_receipt": "d8bd8928b963071c228e8319a09052c90f73b3e2",
+  "result": "No material issue in the reviewed narrow adaptation.",
+  "findings": [
+    "The exact workflow/Python/spec and preserved terminal metadata blob independently match their Git SHA identities; embedded Python is byte-identical.",
+    "Fixed source6db/tree6c/run47242255457/job144786831593/artifact15807868993/2467465 bytes/SHA25694344f7488c7fe310fbb53e996f3294336ced822948c956cd2ee06feac1d632c match the original retained metadata.",
+    "The reader restricts selection to one CORE artifact and changes only expected powers.yml/build-and-test/huntersgates-test-results bindings, separate labels/paths, and lack-of-instrumentation scope.",
+    "Download, original ZIP hash/CRC handling, XML summaries, dedicated acquisition reconstruction, independent source hashes and bounded portable export remain unchanged.",
+    "Fresh source6db fetches confirm verify_god_acquisition405dbc35 and verify_npc_aegis_acquisitionfe7cf6a4 are byte-identical to the previously reviewed27 verifiers.",
+    "Failed full-native and skipped God/missing strict receipts remain distinct from the separately passed NPC strict receipt; native acceptance stays false.",
+    "Absent phase0/keepalive markers in old6db are explicitly lack of producers, not zero observed waits/challenges or protocol coverage.",
+    "Original ZIP remains below the unchanged4MiB export limit; complete end markers and exact original hash/size still required."
+  ],
+  "limits": [
+    "Static string/hash/source review only; no local Python, native runtime, or original archive parsing performed.",
+    "Metadata comparison uses the independently retained immutable receipt, not another original log request.",
+    "Root retains final single-parent6db tree and branch/launch decision. No conclusion about the uninspected failed native testcase."
+  ]
+}

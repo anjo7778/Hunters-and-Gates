@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "COMPLETE_IS1_COLLISION_BOUNDARY_SOURCE_CHALLENGE",
+  "source": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+  "identities": {
+    "full_snapshot": {
+      "size_bytes": 3062,
+      "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+      "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0"
+    },
+    "without_snapshot": {
+      "size_bytes": 3070,
+      "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+      "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb"
+    },
+    "helper": {
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+    },
+    "targets": {
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+    },
+    "combat": {
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+    },
+    "fixture": {
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+    }
+  },
+  "conclusion": "The without-Society observation isolates the failed original native noCollision return after loaded-body availability. It does not identify a blocking block/shape/entity. Source proves only that this fixture prepares one support cell, not its destination body volume; it does not prove the target lies outside formation_arena.",
+  "actual_comparison": {
+    "without": {
+      "normal_standable_result": false,
+      "body_area_available": true,
+      "body_no_collision": false,
+      "body_loaded_and_unobstructed": false,
+      "body_chunk_returns": 1,
+      "missing_body_chunks": 0,
+      "block_view_decisions": 19,
+      "unavailable_neighbour_fallbacks": 0,
+      "support_setBlock_result": true,
+      "later_floor_liquid_sturdy": "unreached by the preserved false-body short-circuit; snapshot has no successful capture"
+    },
+    "full": {
+      "normal_standable_result": true,
+      "body_area_available": true,
+      "body_no_collision": true,
+      "block_view_decisions": 37,
+      "unavailable_neighbour_fallbacks": 0,
+      "support_setBlock_result": false
+    },
+    "collision_kind": "Unresolved block-shape versus delegated native entity collision; no blocker or shape is retained.",
+    "fixture_setup": "Only one support cell is changed/restored. This fixture does not prepare or clear the translated body volume.",
+    "arena_scope": "Chunk crossing does not establish template-boundary crossing. The provided snapshots/source do not bind actual helper origin, rotation or template extent.",
+    "next_boundary": "No production safety relaxation follows. Before choosing a fixture-body preparation change, establish ownership of the exact destination volume from saved template/origin evidence. Otherwise the narrow next measurement is the original collision decision kind/operand at its original traversal, not a second rescan."
+  },
+  "source_precision": [
+    "PowerCombat.isLoadedAndUnobstructed evaluates areaAvailable before the original terrain.noCollision(context,box). The failed snapshot records normal true then normal false and original standable false.",
+    "The available-body check observed one body chunk and no missing return. All19 observed getBlockState decisions chose available terrain rather than the BARRIER fallback; this does not assert which read supplied a blocking shape.",
+    "LoadedTerrain.getEntityCollisions delegates to the actual ServerLevel. The collision Boolean and read counters do not distinguish that native entity path from actual block shapes. This challenge does not claim a complete rederivation of every native CollisionGetter default-method branch.",
+    "PowerTargets short-circuits after the false body predicate. In this particular normal-return source path, floor-chunk, liquid and sturdy evaluations are not reached. Their absent captures are not interpreted as false.",
+    "The initial fixture changes only BlockPos.containing(destination).below() to STONE and later restores that cell. No code in the supplied fixture clears or reserves the translated actor body volume.",
+    "The actor is snapped to its chunk center after h.absolutePos(16,2,16); the destination moves across the X chunk boundary. Actual h origin, rotation and template extent are not captured. Native supplied the saved template pin81fb312678bac757e7593419905fa0c4538bb135, but no template body or actual origin binding was read or assumed here.",
+    "Full-profile setBlock=false coexists with standable=true; without-Society setBlock=true coexists with noCollision=false. The write Boolean is not a replacement for loaded/unobstructed/dry/sturdy acceptance, and the two profiles run at different coordinates."
+  ],
+  "supported_next_step": "No production collision-safety bypass is supported. A fixture correction should establish an owned, deliberately prepared destination volume before expecting initial standability, but choosing that volume needs exact template/origin ownership evidence. If that cannot be proved from saved sources, the smallest further observation should capture the actual decisive collision kind/operand during the original noCollision traversal, without a second native scan or altered predicate.",
+  "limits": [
+    "The earlier CA2 failure's exact obstruction is not retroactively established by this IS1 episode.",
+    "No world clearing, actor movement, timeout/threshold adjustment, template acquisition, original endpoint, runtime or source edit is selected by this review.",
+    "Native owns full XML/result/custody chronology; this complementary peer reads the two exact whole snapshots and four saved Java sources only."
+  ],
+  "verification": {
+    "checks": 66,
+    "checker": {
+      "size_bytes": 9028,
+      "sha256": "d708ff3006f247cc8e25478c203052cf73ec470e2606325def22ef5a8c591186",
+      "git_blob": "632398b7d8ac9c684e96c2361cef814ab8a7e855"
+    },
+    "proof": {
+      "size_bytes": 8586,
+      "sha256": "83b4bb7d3b68efea81a4d303dfc4645a159623348a03cef6979b9cddf787782d",
+      "git_blob": "5dd062bce0890d3a223ec8342f14a3f22f2b7ad4"
+    },
+    "inputs": {
+      "size_bytes": 2000,
+      "sha256": "6129bb4e036f97f7b868b6cd46ffd8c71c33090ff92dce4d81452af2a291d3d7",
+      "git_blob": "ebf0c7afa125b70b7099c4d98b72fb9ae7705de8"
+    },
+    "literals": {
+      "size_bytes": 18601,
+      "sha256": "f01182d3a99a102bcbed321708a7a90af19572ed02af78a2df7db5b92de22079",
+      "git_blob": "a44981eba9ca7878a608db5474dbff1312884465"
+    }
+  }
+}

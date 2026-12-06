@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "kind": "JV1_permission_contract_exact_saved_source_spans",
+  "current": {
+    "path": "/workspace/scratch/0cdc2a3b60e1/ca1-rail-visit-observation/RenderedModernTransitJourneys.java",
+    "identity": {
+      "size_bytes": 203023,
+      "sha256": "919467cf7d97b36cec953456297432222c065b6a74449d565c1aa08396faa0bc",
+      "git_blob": "2824b62d6e7771bae2fde96ce0e8d3b32f73e105"
+    },
+    "spans": [
+      {
+        "label": "original lazy open eligibility",
+        "first_line": 877,
+        "last_line": 885,
+        "byte_offset": 66622,
+        "size_bytes": 1204,
+        "sha256": "5a77e6f476e5370e2941840e8a1f398ba72c82351d23555c0c2422da15b2705d",
+        "text": "            var visitFleet=railVisitRow(visit,true,\"fleet\",counts[0],null);\n            boolean origin=railVisitLong(visit,visitFleet,\"origin_return\",extra.getThisPlatformId())==leg.originPlatform;\n            boolean destination=railVisitLong(visit,visitFleet,\"destination_return\",extra.getNextPlatformId())==leg.destinationPlatform;\n            boolean route=railVisitLong(visit,visitFleet,\"this_route_return\",extra.getThisRouteId())==leg.nativeRoute||railVisitLong(visit,visitFleet,\"next_route_return\",extra.getNextRouteId())==leg.nativeRoute;\n            boolean open=railVisitNumber(visit,visitFleet,\"multiplier_return\",extra.getDoorMultiplier())>0&&!railVisitBoolean(visit,visitFleet,\"moving_return\",vehicle.isMoving())&&railVisitBoolean(visit,visitFleet,\"permission_return\",vehicle.persistentVehicleData.checkCanOpenDoors());\n            railVisitPut(visit,visitFleet,\"origin\",origin);railVisitPut(visit,visitFleet,\"destination\",destination);railVisitPut(visit,visitFleet,\"route\",route);railVisitPut(visit,visitFleet,\"open\",open);\n            if(rail&&!open){\n                observePreparedRailClosure(ride,leg,vehicle);\n                observeClosedRailVisit(ride,leg,vehicle,visitFleet,visit);\n"
+      },
+      {
+        "label": "open-only car/resource entry",
+        "first_line": 898,
+        "last_line": 908,
+        "byte_offset": 68783,
+        "size_bytes": 1101,
+        "sha256": "1937d55b6aba151ca4b88b146a2e3cde5cf6f6af41077fbbe2b92cb442225ee2",
+        "text": "            if(!origin||!destination||!route||!open||ride.charter&&vehicle.getId()!=ride.charterAircraft)continue;\n            counts[3]++;\n            var cars=vehicle.getVehicleCarsAndPositions();\n            for(int index=0;index<cars.size();index++){\n                var pair=cars.get(index);var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;\n                for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();\n                    poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}\n                var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);\n                final int car=index;\n                var visitResource=railVisitRow(visit,false,\"open_resource_request\",car,visitFleet);\n                CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),railVisitString(visit,visitResource,\"requested_model\",pair.left().getVehicleId()),resource->{\n"
+      },
+      {
+        "label": "separate closed preparation gate",
+        "first_line": 1502,
+        "last_line": 1508,
+        "byte_offset": 116086,
+        "size_bytes": 1286,
+        "sha256": "6a942fb359d8b35a0fb2a92c0242694e1dee073298caad3ddc3ec237decc7a79",
+        "text": "    private void observeClosedRailVisit(Ride ride,Leg leg,VehicleExtension vehicle,Map<String,Object> visitFleet,RailVisitTrace visit){\n        var scan=leg.railClosedVisitScan;\n        if(!railVisitBoolean(visit,visitFleet,\"closed_scan_context\",railClosedScanMatches(ride,leg,scan))||!railVisitBoolean(visit,visitFleet,\"closed_collecting\",scan.collecting)||railVisitBoolean(visit,visitFleet,\"closed_wrong_thread\",Thread.currentThread()!=scan.thread)){railVisitPut(visit,visitFleet,\"closed_return\",\"scan_gate\");return;}\n        var extra=vehicle.vehicleExtraData;\n        if(railVisitLong(visit,visitFleet,\"closed_origin_return\",extra.getThisPlatformId())!=leg.originPlatform||railVisitLong(visit,visitFleet,\"closed_destination_return\",extra.getNextPlatformId())!=leg.destinationPlatform\n                ||railVisitLong(visit,visitFleet,\"closed_this_route_return\",extra.getThisRouteId())!=leg.nativeRoute&&railVisitLong(visit,visitFleet,\"closed_next_route_return\",extra.getNextRouteId())!=leg.nativeRoute\n                ||railVisitBoolean(visit,visitFleet,\"closed_moving_return\",vehicle.isMoving())||!(railVisitNumber(visit,visitFleet,\"closed_multiplier_return\",extra.getDoorMultiplier())<=0)){railVisitPut(visit,visitFleet,\"closed_return\",\"itinerary_motion_multiplier_gate\");return;}\n"
+      },
+      {
+        "label": "preparation current geometry bounds",
+        "first_line": 1522,
+        "last_line": 1530,
+        "byte_offset": 119210,
+        "size_bytes": 992,
+        "sha256": "2a8cfa460bbf235ddceb1807c9e673d1c930b4466d39e24dbcb4c979c041e91e",
+        "text": "                for(AABB box:cache.doorways){\n                    var visitDoor=railVisitRow(visit,false,\"closed_door\",car,visitFleet);\n                    Vec3 local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);\n                    Vec3 target=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n                    double distance=mc.player.position().distanceToSqr(target);\n                    railVisitGeometry(visit,visitDoor,box,target,distance);\n                    if(railVisitBoolean(visit,visitDoor,\"distance_ok\",distance<=64*64)&&railVisitNumber(visit,visitDoor,\"vertical_return\",Math.abs(target.y-mc.player.getY()))<=2\n                            &&railVisitBoolean(visit,visitDoor,\"platform_return\",RenderVehicleHelper.canOpenDoors(box,pose,ignored->{})))\n                        scan.accept(railVisitDoor(visit,visitFleet,visitDoor,\"closed_candidate\",new Door(vehicle.getId(),model.getId(),car,box,target,distance)),visit,visitDoor);\n"
+      },
+      {
+        "label": "owned preparation reset",
+        "first_line": 1538,
+        "last_line": 1543,
+        "byte_offset": 120470,
+        "size_bytes": 538,
+        "sha256": "606d156b0c5032b6b80356ea9325351eecb866ece96a256d5e387c0b8ddbc8b9",
+        "text": "    private void resetClosedRailApproach(Leg leg,String reason,RailVisitTrace visit){\n        var owner=leg.railClosedApproach;leg.railClosedApproach=null;if(owner==null)return;\n        railVisitReset(leg,owner,reason,visit);\n        if(owner.prepared!=null&&leg.railPreparedWindow==owner.prepared)leg.railPreparedWindow=null;\n        invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n"
+      }
+    ]
+  },
+  "installed_selected_text": {
+    "size_bytes": 159786,
+    "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+    "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+  },
+  "installed_binding": {
+    "size_bytes": 24752,
+    "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+    "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+  },
+  "installed_class_method_index": [
+    {
+      "member": "org/mtr/client/VehicleRidingMovement.class",
+      "methods": [
+        "tick",
+        "startRiding",
+        "stopRiding",
+        "movePlayer",
+        "isRiding",
+        "movePlayer",
+        "sendUpdate"
+      ]
+    },
+    {
+      "member": "org/mtr/registry/RegistryClient.class",
+      "methods": [
+        "sendPacketToServer",
+        "lambda$sendPacketToServer$6"
+      ]
+    },
+    {
+      "member": "org/mtr/packet/PacketBufferSender.class",
+      "methods": [
+        "send",
+        "schedule",
+        "lambda$schedule$1",
+        "lambda$send$0"
+      ]
+    },
+    {
+      "member": "org/mtr/registry/RegistryServer.class",
+      "methods": [
+        "lambda$setupPackets$10",
+        "lambda$setupPackets$9"
+      ]
+    },
+    {
+      "member": "org/mtr/packet/PacketUpdateVehicleRidingEntities.class",
+      "methods": [
+        "create",
+        "runServerOutbound"
+      ]
+    },
+    {
+      "member": "org/mtr/packet/PacketRequestResponseBase.class",
+      "methods": [
+        "runServer",
+        "runServerOutbound"
+      ]
+    },
+    {
+      "member": "org/mtr/MTR.class",
+      "methods": [
+        "sendMessageC2S",
+        "updateRidingEntity"
+      ]
+    },
+    {
+      "member": "org/mtr/core/Main.class",
+      "methods": [
+        "sendMessageC2S"
+      ]
+    },
+    {
+      "member": "org/mtr/core/simulation/Simulator.class",
+      "methods": [
+        "tick",
+        "sendMessageC2S",
+        "isRiding",
+        "ride",
+        "stopRiding",
+        "tick",
+        "lambda$tick$25"
+      ]
+    },
+    {
+      "member": "org/mtr/core/servlet/MessageQueue.class",
+      "methods": [
+        "put",
+        "process"
+      ]
+    },
+    {
+      "member": "org/mtr/core/operation/UpdateVehicleRidingEntities.class",
+      "methods": [
+        "update"
+      ]
+    },
+    {
+      "member": "org/mtr/core/data/Siding.class",
+      "methods": [
+        "updateVehicleRidingEntities"
+      ]
+    },
+    {
+      "member": "org/mtr/core/data/Vehicle.class",
+      "methods": [
+        "updateRidingEntities",
+        "lambda$updateRidingEntities$2",
+        "lambda$updateRidingEntities$1"
+      ]
+    },
+    {
+      "member": "org/mtr/core/data/VehicleRidingEntity.class",
+      "methods": [
+        "isOnVehicle"
+      ]
+    }
+  ],
+  "qualified_upstream_span": {
+    "qualified_bundle": {
+      "size_bytes": 225210,
+      "sha256": "22638008ff583936dabab08e8f6b7819d9ee0bf8bf85932d3a90e5762de3185e",
+      "git_blob": "017dcb4cf103a5c989505bc1a1c03abe95860e0f"
+    },
+    "source_path": "src/main/java/org/mtr/render/RenderVehicles.java",
+    "source_identity": {
+      "size_bytes": 39077,
+      "sha256": "d4dd795ea47e4a31d85e07001d59bcfc9bb24eab5bece436c91dc561d4f5cd1d",
+      "git_blob": "0b8b3efd2815fb094729c1d2d1b60ffeec754fec"
+    },
+    "utf16_offset": 8736,
+    "text": "// Find open doorways (close to platform blocks, unlocked platform screen doors, or unlocked automatic platform gates)\n\t\t\t\t\tfinal ObjectArrayList<AABB> openDoorways;\n\t\t\t\t\tif (vehicleResourceCache != null && fromResourcePackCreator) {\n\t\t\t\t\t\topenDoorways = vehicle.persistentVehicleData.checkCanOpenDoors() ? new ObjectArrayList<>(vehicleResourceCache.doorways) : new ObjectArrayList<>();\n\t\t\t\t\t\tvehicle.persistentVehicleData.overrideDoorMultiplier(ResourcePackCreatorOperationServlet.getDoorMultiplier());\n\t\t\t\t\t} else if (vehicleResourceCache == null || !vehicle.getTransportMode().continuousMovement && vehicle.isMoving() || !vehicle.persistentVehicleData.checkCanOpenDoors()) {\n\t\t\t\t\t\topenDoorways = new ObjectArrayList<>();\n\t\t\t\t\t} else {\n\t\t\t\t\t\topenDoorways = vehicleResourceCache.doorways.stream().filter(doorway -> RenderVehicleHelper.checkAndOpenNearbyDoors(doorway, absoluteVehicleCarPositionAndRotation, vehicle.persistentVehicleData.getDoorValue())).collect(Collectors.toCollection(ObjectArrayList::new));\n\t\t\t\t\t}\n\t\t\t\t\t",
+    "installed_equivalence": false
+  },
+  "no_new_dependency_or_native_acquisition": true
+}

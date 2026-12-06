@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "scope": "60b passing city/ferry original terminal logs",
+  "city_request_count": 1,
+  "city_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+      }
+    ],
+    "isError": true
+  },
+  "ferry_request_count": 1,
+  "ferry_response_retained": false,
+  "orchestration_error": "The city log content was undefined and storing it raised before the already-requested ferry result could be persisted. No log is reconstructed and no duplicate request is made.",
+  "original_artifact_replay": "continues using original API-bound ZIPs/source receipts and hosted terminal steps"
+}

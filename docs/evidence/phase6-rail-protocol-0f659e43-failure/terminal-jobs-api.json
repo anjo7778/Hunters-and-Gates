@@ -1,0 +1,145 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 144965520608,
+      "run_id": 47310854524,
+      "workflow_name": "Phase 6 native rail protocol diagnostic",
+      "head_branch": "diagnostic/phase6-rail-protocol-20261204",
+      "run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/runs/47310854524",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWB8r6M8AAAAhwJ5M4A",
+      "head_sha": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+      "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/jobs/144965520608",
+      "html_url": "https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47310854524/job/144965520608",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-04T09:54:11Z",
+      "started_at": "2026-12-04T09:54:12Z",
+      "completed_at": "2026-12-04T10:31:49Z",
+      "name": "rendered-journeys",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T09:54:13Z",
+          "completed_at": "2026-12-04T09:54:15Z"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T09:54:15Z",
+          "completed_at": "2026-12-04T09:54:20Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T09:54:20Z",
+          "completed_at": "2026-12-04T09:54:20Z"
+        },
+        {
+          "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T09:54:20Z",
+          "completed_at": "2026-12-04T09:54:20Z"
+        },
+        {
+          "name": "Install native display and software OpenGL",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T09:54:20Z",
+          "completed_at": "2026-12-04T09:54:38Z"
+        },
+        {
+          "name": "Prepare verified complete runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T09:54:38Z",
+          "completed_at": "2026-12-04T09:54:46Z"
+        },
+        {
+          "name": "Exercise actual modern creation, paid journeys and same-world save/reopen",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T09:54:46Z",
+          "completed_at": "2026-12-04T10:31:44Z"
+        },
+        {
+          "name": "Independently verify original frames, every paid leg and native reload evidence",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 8,
+          "started_at": "2026-12-04T10:31:44Z",
+          "completed_at": "2026-12-04T10:31:44Z"
+        },
+        {
+          "name": "Collect bounded scrubbed client diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T10:31:44Z",
+          "completed_at": "2026-12-04T10:31:44Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T10:31:44Z",
+          "completed_at": "2026-12-04T10:31:47Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-04T10:31:47Z",
+          "completed_at": "2026-12-04T10:31:47Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-12-04T10:31:47Z",
+          "completed_at": "2026-12-04T10:31:47Z"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T10:31:47Z",
+          "completed_at": "2026-12-04T10:31:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T10:31:47Z",
+          "completed_at": "2026-12-04T10:31:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/check-runs/144965520608",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000008558,
+      "runner_name": "GitHub Actions 1000008558",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

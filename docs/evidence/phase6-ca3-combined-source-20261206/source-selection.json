@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "kind": "canonical_CA3_exact_combined_source_selection",
+  "base_commit": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "base_tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+  "sole_parent_of_candidate": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "component_maps": [
+    {
+      "label": "journey",
+      "size_bytes": 11035,
+      "sha256": "c0d7c9b864ea88ce2fd1b2f44a3bd1d1209bc8af38dd14feab76fabc03e7053e",
+      "git_blob": "055286eff49ac559d08fa0f415e82622467967d9"
+    },
+    {
+      "label": "core",
+      "size_bytes": 16593,
+      "sha256": "c9095b6d943444e1a1b098eb80ab7e177bdc86bea92d2fa9842dd1292689d706",
+      "git_blob": "8dfe9fd1e238c0eebe4c11c6663f05b95a2d9e93"
+    },
+    {
+      "label": "hunter",
+      "size_bytes": 7096,
+      "sha256": "3c54a8703f7b5691cf162cfa0b51b6dc891ee8c2f28d934c5e291e1912c7b38d",
+      "git_blob": "ca2a6282063ec020eda1df0f0df1bb22224709d1"
+    },
+    {
+      "label": "journey_original_log",
+      "size_bytes": 9231,
+      "sha256": "c9ae8da89717bd84045411392c2c2c97ad95eeaafbe530e5f63af84d1cf52003",
+      "git_blob": "2f712482fe1fc465615b16ff77f3e62b3d581467"
+    },
+    {
+      "label": "root_originals",
+      "size_bytes": 11468,
+      "sha256": "f9f2db15f77c7adce5e20961ebd0f66a42154f47960ab33045d8592947e82361",
+      "git_blob": "5d7ba3a2caafb187728922196b384c88dd89704c"
+    }
+  ],
+  "complete_payload_paths_before_selection_record": 155,
+  "exact_code_changes": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b",
+      "after": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "before": "20d185b9eb119f73d64054209d195798aa3f29c9",
+      "after": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportHunterCityTravelGameTests.java",
+      "before": "ae6e18364cf9ce523c79da08d8b42d5abd674c04",
+      "after": "03ee59d339e19b9082534f41ebbad9678df16c59"
+    }
+  ],
+  "root_source_reviews": {
+    "journey": {
+      "size_bytes": 3578,
+      "sha256": "58508a649d0e13f776226207ad801f3025d1bcbdd257e4b59826b8749e8da2d2",
+      "git_blob": "07eca0515ad2b9345da14691d1fb7cd725e0ab5e"
+    },
+    "core": {
+      "size_bytes": 3117,
+      "sha256": "2783345970ae7e42c28f338a44820884035d69351091117d6e45166b012cc407",
+      "git_blob": "7432be33be626342da678c0b9306c59f323cbc8d"
+    },
+    "hunter": {
+      "size_bytes": 3504,
+      "sha256": "cb4ec0e970f7f8af0acabf42ac0311f93aaa84bafbd8a85d9be3d89719363337",
+      "git_blob": "4c821c53eda84ccb810f21389c1fd1819bfd8973"
+    }
+  },
+  "complete_package_receipts": {
+    "core": {
+      "size_bytes": 14737,
+      "sha256": "6904699e0975d6773c1bbcef2a82a0c3c729c35bdf672d304b1b0cfd55a86871",
+      "git_blob": "55cb1d710845e1590570fb1dae3849a919ff99c1"
+    },
+    "hunter": {
+      "size_bytes": 6897,
+      "sha256": "f7408f1ed237bc7ce11d1209795b8d816d15cf1512214debda55fb4a0294a9d8",
+      "git_blob": "4f8202be96faefc1b4e93bfcbbbaa71b0bd2f6a6"
+    },
+    "journey_original_log": {
+      "size_bytes": 871,
+      "sha256": "c01cbb1c88d33e8e980f65779c0e4ad9e80233bf5546b8ce6deaadce21e264d9",
+      "git_blob": "5624f6784686cb290fd73a12fcb7a3b5344c99ef"
+    }
+  },
+  "selection_reason": [
+    "Carry only a still-supported held/closed same-context rail preparation across visit retirement, preserving fresh same-door opening and native boarding.",
+    "Keep the same ten-block tournament return inside the authored fixture footprint under the stated geometry model, preserving actual native standability/traversal.",
+    "Capture only the five original lazy Hunter rematerialization operands if their unchanged assertion normally fails; no behavior repair inferred from missing values."
+  ],
+  "scope": {
+    "production_runtime_source_changed": false,
+    "workflow_or_build_changed": false,
+    "clock_or_deadline_changed": false,
+    "native_actor_identity_or_ordinary_input_operations_replaced": false,
+    "unrelated_phase4_phase7_or_Sans_changed": false,
+    "extra_isolated_native_run_selected": false
+  },
+  "future_validation": "New complete21 mandatory jobs on one exact source, then ordinary merge/release13/immutable alpha2/separate16archive schema3 activation and actual released-pack gates.",
+  "selected_for_composition": true,
+  "selected_by_ref": false,
+  "qualifying": false
+}

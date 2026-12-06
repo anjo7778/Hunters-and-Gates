@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "native_final21_read_only_replay_contract_handoff",
+  "status": "immutable_preparation_only",
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "prefix": "docs/evidence/phase6-final21-native-replay-contract-60b78010",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-final21-native-replay-contract-60b78010/native-replay-contract.json",
+      "size_bytes": 24295,
+      "sha256": "6bf941a9be03f630bdf41d318317b8f0dcb8583e3e6a303afe8e32dd00656191",
+      "git_blob": "73532bc66a70f4fbd5cfe078176443f3be0f5970",
+      "actually_uploaded": true
+    },
+    {
+      "path": "docs/evidence/phase6-final21-native-replay-contract-60b78010/README.md",
+      "size_bytes": 6023,
+      "sha256": "4f85746325b0b3dc181617f8b608963f897232466bfbc0d29e0eca1f12a4683e",
+      "git_blob": "a8aaa963d72f817125538e8953fd90f2073ca6fa",
+      "actually_uploaded": true
+    }
+  ],
+  "tree_elements": {
+    "size_bytes": 403,
+    "sha256": "86ca0fb770f1f8f9792717067df225c978b61b167f27d55d4d6f3bb1706ed905",
+    "git_blob": "f3c95d24480b13d698c155258a4f1fde4b1be096",
+    "actually_uploaded": true
+  },
+  "source_scope": "Exact 60b baseline verifier/runner/dependency and workflow text, historical derived manifests only; rebind actual future source/run/attempt/job/artifact before inspection.",
+  "key_correction": "Restart 8 MiB default is JSON-only; raw owner/NBT/world files are streamed in full. Portable caps do not authorize omitted-byte replay.",
+  "complete_raw_restart_files_required": true,
+  "historical_restart_zip_bytes_in_compact_git_bundle": false,
+  "canonical_verifiers_modified": false,
+  "verification_performed": "Source/hash review and reference-size arithmetic in V8 only.",
+  "original_artifact_or_log_requests": 0,
+  "python_or_native_executions": 0,
+  "source_or_workflow_changes": 0,
+  "ref_changes": 0,
+  "related_narrow_reader_peer": "0632c6d3462bcd7370b8b590b680149944c23516",
+  "qualification": null,
+  "publication": null,
+  "activation": null
+}

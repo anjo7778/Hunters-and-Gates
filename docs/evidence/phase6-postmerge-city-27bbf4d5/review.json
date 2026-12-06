@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "kind": "independent_original_city_artifact_review",
+  "source": "27bbf4d52f3482081e20ab9ba9ec24e554003828",
+  "run_id": 47253572949,
+  "job_id": 144775144069,
+  "artifact_id": 15805081699,
+  "archive": {
+    "size_bytes": 51408,
+    "sha256": "277a0cca3dabb9876f77c43f5dd0d977d5fa9fd3afbb37867f7a4fb3166ab1f8",
+    "git_blob": "5bd3ca70d4af6b0025b5d9b6ea60246b71d669d5"
+  },
+  "all_five_members_read_and_crc_verified": true,
+  "xml_records": 1052,
+  "unique_testcase_pairs": 1043,
+  "bad_or_skipped_records": 0,
+  "duplicate_pairs": [
+    {
+      "classname": "huntersgates:empty",
+      "name": "allsixstagesareearnedthroughauthorednativeoutcomes",
+      "occurrences": 8
+    },
+    {
+      "classname": "huntersgates:empty",
+      "name": "allsixstagesareearnedbynativeoutcomesacrossrealencounterwindows",
+      "occurrences": 3
+    }
+  ],
+  "suite_declarations": {},
+  "fuel_case_exactly_once": true,
+  "original_fuel_snapshot": {
+    "schema": 1,
+    "kind": "pre_original_fuel_advance",
+    "game_tick": 115056,
+    "test_tick": 25,
+    "server_tick": 115056,
+    "native_mana_already_observed": 320,
+    "receipt_present": true,
+    "phase": "INSERTED",
+    "receipt_started_game_tick": 115031,
+    "lot_id": "[UUID]",
+    "lot_present": true,
+    "lot_status": "WORKSHOP_FUEL",
+    "count_is_int": true,
+    "count": 2
+  },
+  "observed_conditional_branch": "INSERTED_manual_settlement",
+  "already_settled_branch_observed": false,
+  "source_fixture_blob": "5c09bf57d660875c0d702573c232d19e635ede5b",
+  "original_retention_caveats": {
+    "matched_markers": 1,
+    "retained_blocks": 1,
+    "omitted_long_context_lines": 19,
+    "context_capacity_dropped_lines": 0,
+    "scan_limit_reached": false
+  },
+  "limits": [
+    "Native CITY diagnostic only; no rendered client acceptance.",
+    "The snapshot precedes manual advancement. Later held-count/reload/release/no-reburn results are proven by the passing original testcase and exact source assertions, not a fabricated later snapshot.",
+    "UUIDs in the original collected context are scrubbed. Preserve the original collector omissions; this is not complete raw stdout.",
+    "The earlier failed release had no phase record, so this run does not establish its original failure cause or demonstrate the SETTLED skip branch."
+  ]
+}

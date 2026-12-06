@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "CLEAR_HUNTER_ORIGINAL_OPERAND_OBSERVATION_FOR_COMBINED_SOURCE_REVIEW",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportHunterCityTravelGameTests.java",
+  "before": {
+    "size_bytes": 15197,
+    "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+    "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+  },
+  "after": {
+    "size_bytes": 20560,
+    "sha256": "5baebbbcd846aa0c32698a2bc67164aa64450270970a16530779cdd5292d8da6",
+    "git_blob": "03ee59d339e19b9082534f41ebbad9678df16c59"
+  },
+  "derivation": {
+    "size_bytes": 7421,
+    "sha256": "6c489a193ed171b1dbf3291df7f0ca050b2875e8ae61fe0d953baa181acc7978",
+    "git_blob": "fa97737000ed3030bd5efdaab42a06b26f26b84f"
+  },
+  "whole_two_span_forward_inverse_exact": true,
+  "actual_failure_analysis": {
+    "size_bytes": 6422,
+    "sha256": "873c3f141cb7175a6eb006fbf9c8955c9add724b75e9ca41f78df2c7ae1df65c",
+    "git_blob": "51f2012a46c2333f1e66ce64de6f55f6fa637059"
+  },
+  "independent_source_peer": {
+    "size_bytes": 6695,
+    "sha256": "8e27ff16460b07ed6cb5cc4adef483657f38036aa1d8d5a69b9545c6faf7f52b",
+    "git_blob": "daf6b5b0ee4bd8a0cbc740dcf16ed36e62ec2e44"
+  },
+  "peer_map": {
+    "size_bytes": 1444,
+    "sha256": "5a4b10fc3b88ed75f333cb8dff378b8f66efe9fee678bad40a8e9b294b2b39c5",
+    "git_blob": "559d798b7d50982904ece4cdd7957a2effe0b486"
+  },
+  "integral_boundary": {
+    "size_bytes": 46829,
+    "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+    "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+  },
+  "retention_workflow": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "profile_build": {
+    "size_bytes": 72488,
+    "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+    "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+  },
+  "findings": [
+    "Five original lazy Boolean expressions and one original integral field read remain evaluated once in their original order; taps return the original values.",
+    "Only primitive fields are retained. Observer failures are contained; normally true guard returns its original assertion message without publishing.",
+    "Normal false guard emits successful evaluation/true masks plus an observed scalar wallet only if reached, with existing unchanged assertion and cleanup.",
+    "An original thrown operand bypasses publication and retains the original outer exception/cleanup path.",
+    "Both fixed profile sidecars are under the existing artifact directory with CREATE_NEW; existing uploads and runtime commands are unchanged.",
+    "Independent packet width includes marker and line endings:299bytes normal withLF,303bytes conservative withCRLF, within512; pretty body runtime cap2048."
+  ],
+  "limits": [
+    "The actual BOAT1 failed operand and native Society field descriptor are not retroactively identified.",
+    "Absent mask bits in partial/unavailable observations do not prove that the original operand was uninvoked.",
+    "No production behavior repair, new native query, wallet mutation, rematerialization retry, actor manipulation or bound change is selected."
+  ],
+  "validation": "Next complete canonical21 together with independently reviewed Journey/Core corrections; no isolated diagnostic.",
+  "selected_by_ref": false,
+  "qualifying": false,
+  "new_original_endpoints": 0
+}

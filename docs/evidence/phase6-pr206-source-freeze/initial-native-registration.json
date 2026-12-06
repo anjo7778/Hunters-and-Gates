@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "initial_pr206_native_registration_snapshot",
+  "recorded_utc": "2026-12-04 05:28:05 UTC",
+  "scope": "Initial ad4/b283 revision only. Root announced a forthcoming workflow-path synchronization; this snapshot grants no native acceptance and does not qualify a later head.",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pr": 206,
+  "run_id": 47273057696,
+  "head": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+  "generated_merge": "b28398bd03933aaa7d4a57c46d25062d0f810a8a",
+  "tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+  "source_and_merge_tree_independently_verified": true,
+  "jobs": [
+    {
+      "id": 144840087752,
+      "name": "build-and-test",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 144840088060,
+      "name": "modern-smoke / native-modern",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "original_artifact_inspection_performed": false,
+  "native_execution_or_rerun_by_reviewer": false
+}

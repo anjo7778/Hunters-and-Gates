@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "kind": "independent_final21_portable_transport_parser_peer",
+  "reviewer": "phase6_ci_audit",
+  "status": "clear_within_new_wrapper_and_single_BOM_delta_scope",
+  "parser": {
+    "git_blob": "0597ed27137b00a82cbf9babba13a37749328d29",
+    "bytes": 39128,
+    "sha256": "99a76ff0d801d4017f6d3b493401b98b8fb47c184b0954b11a8681562a01086d"
+  },
+  "superseded_parser": {
+    "git_blob": "b317b62a70c0d363bbba8cfc7cac7ab7851c3bd9",
+    "bytes": 39121,
+    "sha256": "b42f90a39fc99e607c41efd11a85d8b6a73965d1b78f9a263018260dd001bcb0"
+  },
+  "writer": {
+    "git_blob": "b374fad0495a0d0f21d2b159e6f771e65bae1123",
+    "bytes": 78372,
+    "sha256": "f9fc645aa7ed70b4e5a54af2d384c5e379c45c90ccf8de2b187a13b45ac2bb39"
+  },
+  "writer_export_component": {
+    "git_blob": "1352beef53e44eabf2fe1a13be470748fa200cd6",
+    "bytes": 29553,
+    "sha256": "aceade6ab984f9b1f3c3bc07e09c6fabc230afec7b2ffa9c52dba7e34756bfcf"
+  },
+  "diff": {
+    "git_blob": "a1473c2b083ed376b71e3d9dff62326cfafad75c",
+    "bytes": 3497,
+    "sha256": "b80506500032f0aa47b40f1a681479f36e30ee763e3d4441e23fb00195da5273"
+  },
+  "author_scope": {
+    "git_blob": "83c02241c1cf5c6321c1c3f10af89b4db33eeccb",
+    "bytes": 2625,
+    "sha256": "d9bd62cb0bc143a3d50c7dc779e4620581cc2544d8a37e404fa5bc851cd55f10"
+  },
+  "author_controls": {
+    "source": {
+      "git_blob": "aac6376604246b7cfdec4e66336b2f17bf3e075d",
+      "bytes": 13529,
+      "sha256": "f1004830b58f317e80d31d3c24c2af8090948d42e37f7cf2d9c3a207d3904ec4"
+    },
+    "results": {
+      "git_blob": "a9caf56a5f80733aebcf1d82a797fa5cf9e6701e",
+      "bytes": 4026,
+      "sha256": "54bb82e07a66c2eb6dce394d12dba082a3c27ea3f7fb069d427f25b3fd0ba4f0"
+    },
+    "reported_checks": 26,
+    "reported_passed": 26,
+    "independently_rerun": false
+  },
+  "performed_checks": {
+    "fresh_source_diff_control_receipt_hashes": true,
+    "full_single_prefix_reversal_to_b317": true,
+    "all21_lane_source_artifact_capture_contracts_equal_writer": true,
+    "writer_limit_object_equal": true,
+    "new_wrapper_source_read": true,
+    "two_new_focused_control_cases_read": true
+  },
+  "findings": [
+    "Exact standalone0597 differs from b317 only by one optional U+FEFF before the already anchored GitHub timestamp. This is NEW final21 boundary handling;7852 and the old9e reader are not claimed to contain it and remain untouched.",
+    "Only the matched timestamp prefix is stripped. A BOM after that prefix lies in the base64 payload and remains rejected. The two added controls specifically check byte-identical payload/PNG output for a prefixed BOM and refusal of a payload BOM.",
+    "Expected helper/source roles,21 fixed lanes, artifact slots/IDs, selected PNG paths and strict header/end identity shapes bind the frames to the caller's reviewed filled specification.",
+    "BEGIN/END order, canonical base64 chunk lengths/padding, duplicate names/keys, byte length/SHA256/Git checks and required terminal index/scope are consistent with exact b374/1352 writer output.",
+    "Payload4MiB, PNG2MiB, metadata1MiB,512 visible candidates and4120 bounded inventory are consistent with the writer's4096 queued entries plus24 mandatory summary/source/lane receipts. Per-category original ceilings remain at or below32MiB; gzip decoding is separately owned.",
+    "Logged omission reasons are checked where the prior payload/PNG totals establish them. Metadata-budget omissions remain explicitly hosted records because their omitted header is unavailable.",
+    "When every omission row is logged, Python-style ordered portable-index bytes are reconstructed and authenticated. When unlogged omissions exist, their count and index identity remain explicit and index body is not claimed reconstructed.",
+    "Summary original job conclusions, inspection completion, replay statuses and custody fields are preserved separately. Native and manual-visual acceptance stay false. Candidate package is not treated as native replay.",
+    "Source/ZIP/API reinspection and actual original visual assessment are outside this transport parser. Caller must separately bind the supplied complete reader log, actual helper commit and exact reviewed specification."
+  ],
+  "resolved_observation": {
+    "old_gap": "BOM before timestamp inside a frame caused otherwise valid framed bytes to be rejected.",
+    "actual_separate_native_log": "493f939b0b6258a527e96bce955233814e67e6d3",
+    "actual_log_receipt": "94fa4ef0861fac5f66ed115edd9190ae458c786d",
+    "observed_prefix_lines": [
+      1,
+      6194
+    ],
+    "scope": "Those held original9e decoded native-log bytes support the boundary case without attributing BOM origin. They were not supplied to this future final21 parser."
+  },
+  "limitations": [
+    "Read-only source/contract and full-delta review in V8; no new parser controls were rerun and no Python/JVM/native execution occurred for this peer.",
+    "The previously reviewed7852 hash/base64/UTF8/JSON utility lineage was not re-audited as a new cryptographic implementation; focus is the new wrapper and its source-bound delta.",
+    "No actual future reader frame/log/ZIP or PNG was requested or accepted. Unfilled specifications remain rejected; root owns future actual filling/full-tree/ref/launch."
+  ],
+  "native_acceptance_granted": false
+}

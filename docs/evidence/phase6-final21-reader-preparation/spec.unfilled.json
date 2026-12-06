@@ -1,0 +1,670 @@
+{
+  "schema": 1,
+  "ready": false,
+  "repository": "anjo7778/Hunters-and-Gates",
+  "pull_request": 206,
+  "source": {
+    "head": {
+      "commit": null,
+      "tree": null
+    },
+    "merge": {
+      "commit": null,
+      "tree": null
+    },
+    "base": {
+      "commit": null,
+      "tree": null
+    }
+  },
+  "head_branch": "integration/phase6-native-closeout-20261204",
+  "base_branch": "main",
+  "require_merge_tree_equals_head": true,
+  "case_inventory_review_blob": null,
+  "helper_branch": "diagnostic/phase6-final21-evidence-reader-20261204",
+  "lanes": [
+    {
+      "key": "core",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        },
+        {
+          "role": "candidate-package",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "staff",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "client-evidence/staff_idle.png",
+        "client-evidence/staff_dodge.png",
+        "client-evidence/staff_heavy_scaled.png"
+      ]
+    },
+    {
+      "key": "client",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 268435456,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 1073741824,
+            "members_max": 2048
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "phone_identity.png",
+        "sanctuary_vault_rejoined.png"
+      ]
+    },
+    {
+      "key": "city",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "cities_creation.png",
+        "city_rejoined.png"
+      ]
+    },
+    {
+      "key": "journey",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "passenger_flight_leg1_arrival.png",
+        "private_charter_leg1_arrival.png",
+        "reopened_property.png"
+      ]
+    },
+    {
+      "key": "ferry",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "coastal_ferry_leg1_arrival.png",
+        "return_ferry_leg1_arrival.png"
+      ]
+    },
+    {
+      "key": "city-order-3",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "forward_creation.png",
+        "reverse_creation.png"
+      ]
+    },
+    {
+      "key": "city-order-23",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "forward_creation.png",
+        "reverse_creation.png"
+      ]
+    },
+    {
+      "key": "modern-order-24",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "modern-order-24-forward/modern-evidence/creation.png",
+        "modern-order-24-reverse/modern-evidence/creation.png"
+      ]
+    },
+    {
+      "key": "modern-order-29",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": [
+        "modern-order-29-forward/modern-evidence/creation.png",
+        "modern-order-29-reverse/modern-evidence/creation.png"
+      ]
+    },
+    {
+      "key": "city-disabled",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "native-modern",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "preflight-linux",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "preflight-windows",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "restart-linux",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 134217728,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "restart-windows",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 134217728,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "compatibility",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [
+        {
+          "role": "evidence",
+          "state": null,
+          "id": null,
+          "name": null,
+          "bytes": null,
+          "sha256": null,
+          "bounds": {
+            "zip_bytes_max": 134217728,
+            "member_bytes_max": 33554432,
+            "expanded_bytes_max": 536870912,
+            "members_max": 1024
+          }
+        }
+      ],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "currency",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "history",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "delivery",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    },
+    {
+      "key": "curios",
+      "run_id": null,
+      "run_attempt": null,
+      "job_id": null,
+      "job_conclusion": null,
+      "artifacts": [],
+      "original_log": {
+        "state": null,
+        "git_blob": null,
+        "bytes": null,
+        "sha256": null,
+        "retrieval_receipt_blob": null
+      },
+      "portable_png_members": []
+    }
+  ],
+  "limits": {
+    "portable_payload_bytes": 4194304,
+    "portable_png_total_bytes": 2097152,
+    "portable_png_member_bytes": 4000000,
+    "original_logs_max_bytes": 16777216,
+    "selected_text_member_bytes": 33554432,
+    "replay_seconds_per_lane": 300
+  },
+  "scope": "UNLAUNCHED future-original inspection only. All actual sources/run/job/artifact/log identities are unset. The frozen job and verifier definitions are baseline source contracts, not future acceptance. No original full Actions log download, native execution or recollection."
+}

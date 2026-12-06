@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "independent_native_core_actual_call_observation_static_review",
+  "base": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "size": 11691,
+      "blob": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+      "original_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "size": 85575,
+      "blob": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "original_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "size": 2391,
+      "blob": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "sha256": "87c3b54a8c7f48fa913228b9d12fcc43e91772dc607bd849301a1bc6adad9e83",
+      "original_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "size": 8330,
+      "blob": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+      "original_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "size": 937,
+      "blob": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61",
+      "original_blob": null
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "size": 908,
+      "blob": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1",
+      "original_blob": "7534084bb8522e4c62baae45ae4e4ddaac99ca25"
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "size": 329,
+      "blob": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239",
+      "original_blob": null
+    }
+  ],
+  "patch": {
+    "bytes": 27997,
+    "sha256": "dfbd6f46aadc2092553af0e6a18b4b1e5c694f1076ed5ea98f38e9abb931a96b",
+    "git_blob": "4f3b6855a8311a5ed73adf61dcc2b17367f401b0"
+  },
+  "finding": "No material static launch blocker found; no compilation, Mixin application or native run performed.",
+  "checks": [
+    "The five fixture observation-only insertions reverse byte-for-byte to6eee99cf. Arming occurs after the existing native negative controls and uses the exact original body/drop, admitted party, cached CommerceState and already-read fixture tick.",
+    "The15 operation targets and5 method targets were independently reparsed from the retained original compiled class bytes and their constant-pool descriptors; minimum call counts and original toList ordinal match. Both class bytes equal the original retained addon JAR members.",
+    "Every wrapper invokes its original operation once with unchanged arguments and returns the same result. Native exceptions still propagate through finally cleanup; the observer never repeats an authority, service, entity query, LOS or pickup check.",
+    "Watch captures only the exact original body on the original server thread; same-UUID other bodies are counted and not followed. Owner-scope facts for other drop objects are suppressed; query membership and loaded reference identity remain separate facts.",
+    "Nested collection/owner scope restores in finally, tick context clears in finally, and fixture success/terminal/close disarms. Post-call commerce map reads are explicitly labeled and compare actual service state with the fixture cached state without service lookup.",
+    "The same genuine-NPC JVM property gates Mixin application, and hunter_society requiredMods gates the test-only configuration. General/player/absence profiles receive no enabled observer; no production resources are changed.",
+    "At most256 invocations are captured with first/last maps and aggregate observed collection return/true counts. Later invocations are counted only. Payload8192-byte and512-character-line limits remain mandatory.",
+    "The final helper3930e3b1 explicitly distinguishes captured first/last calls, normal native return versus throw, entry poses, post-call maps and omitted later observations."
+  ],
+  "compiled_class_inputs": [
+    {
+      "member": "com/huntersandgates/society/commerce/NpcAegisEscrow.class",
+      "bytes": 32626,
+      "sha256": "7fb3e05de1ecf9eea61bae36a80b9a57a3926cfc7e65578aa0f1b22c8021313e",
+      "git_blob": "b1ff0b3ff46072f1d3da44110477a6153fe3f9aa",
+      "exact_original_jar_member": true
+    },
+    {
+      "member": "com/huntersandgates/equipment/NativeAegisDiscovery.class",
+      "bytes": 32514,
+      "sha256": "e10f560fbcad8e961e0877dbaca89650df667e12f514325d0e0d22ccfc93456b",
+      "git_blob": "819cc2d25d02f0f85470e8501086e67d1e003670",
+      "exact_original_jar_member": true
+    }
+  ],
+  "limitations": [
+    "Static descriptors and source review do not prove successful Mixin transformation or runtime compatibility; the original hosted gate must execute.",
+    "The observer adds bounded allocation/read overhead to captured native calls. It does not prove the unobserved cause of the old missing-core failure.",
+    "First/last means within the first256 captured calls; later eligibility, ownership or success cannot be inferred from those traces.",
+    "The original selected-body, delayed-drop, custody, global uniqueness, authority and timing assertions remain unchanged."
+  ]
+}

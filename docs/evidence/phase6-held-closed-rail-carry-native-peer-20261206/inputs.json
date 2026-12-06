@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "CA3_held_closed_carry_native_peer_inputs",
+  "hash_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "checker": {
+    "size_bytes": 10669,
+    "sha256": "3d53f28dad9066c10b9cb245b1b242e0eda46d2c69268dd6357bd34696db4148",
+    "git_blob": "eb413c36bd22b41a741bff9f0413e35c5938a24b"
+  },
+  "records": [
+    {
+      "name": "baseline",
+      "size_bytes": 176065,
+      "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+      "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b",
+      "full_readback": true
+    },
+    {
+      "name": "candidate",
+      "size_bytes": 177429,
+      "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+      "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf",
+      "full_readback": true
+    },
+    {
+      "name": "derivation",
+      "size_bytes": 5774,
+      "sha256": "9d2f4da7835db260d364c027e6cb6ee45ae3f9a51f22c4734cf5a79bedd03356",
+      "git_blob": "1264772d9fe7dcb22f3dfc1725bf8112383d0615",
+      "full_readback": true
+    },
+    {
+      "name": "patch",
+      "size_bytes": 5424,
+      "sha256": "a51179f4aa7cc26f2fa4b8dcc9d06065e941ebd8055e4f92c76b0c299f728116",
+      "git_blob": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec",
+      "full_readback": true
+    }
+  ],
+  "call": "verifyHeldClosedCarryNativePeer(input,H), using the exact pinned pure hash helper; no Java/native/source execution.",
+  "proof": {
+    "size_bytes": 24876,
+    "sha256": "6f6296af3d0ac0eef6b333a55ff006f35232838b9cd408503e74a72f061de27b",
+    "git_blob": "fae5c93793c6eb94bfdc270b2c280021cb3d3bfd"
+  }
+}

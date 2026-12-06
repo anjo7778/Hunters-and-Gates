@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "scope": "Pure text/byte validation only; no native/build/CI acceptance",
+  "baseline_checks": [
+    {
+      "path": "README.md",
+      "baseline": {
+        "bytes": 13705,
+        "sha256": "f8f811d08561c3eae9cc5823e4ad05676a43e73d1a0789d4b305f4a1510cd5d1",
+        "git_blob": "ee0c01a4ef10024b8f86958f3002f6b73d9db2e6"
+      },
+      "template": {
+        "bytes": 13893,
+        "sha256": "dc9f91a217d033c78c91c1888871b7bfabd18a1bfe21c66658455a9e8a4b0169",
+        "git_blob": "172f85a862f83469754c7a82e5f98a3b3b9c60d9"
+      },
+      "planned_spans": 9,
+      "all_unselected_bytes_preserved": true
+    },
+    {
+      "path": "WORK_CONTINUATION.md",
+      "baseline": {
+        "bytes": 37253,
+        "sha256": "ca0b9d29aae442ab7087a01fc2e72353ed261b8cc7b342752aed71f520f87aa4",
+        "git_blob": "254e0dd030dcdfbef0fa3bf0f48284a02c6bf372"
+      },
+      "template": {
+        "bytes": 39956,
+        "sha256": "18b04f00837004544fcb39331e5513ef2298ee507fc011c032a76a92d598c9fc",
+        "git_blob": "0bcada9ed3c327f8470655a8509c1e820ca699f1"
+      },
+      "planned_spans": 1,
+      "all_unselected_bytes_preserved": true
+    },
+    {
+      "path": "docs/PHASE6_NATIVE_COMPLETION_STATUS.md",
+      "baseline": {
+        "bytes": 40666,
+        "sha256": "aca43a3b627d0893cc0c41208eb2a5af7acb93ee16083661f051897f4a186f9f",
+        "git_blob": "947254e791e5f3b5893e1bcbe10df7565eaa3cf7"
+      },
+      "template": {
+        "bytes": 44786,
+        "sha256": "58f4a5eba70363c394854639414b0d8ca53f191809a267bd39497cc9a77cfbbf",
+        "git_blob": "7017451537b72601d5bdad786a48a3ad99a942ad"
+      },
+      "planned_spans": 1,
+      "all_unselected_bytes_preserved": true
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "baseline": {
+        "bytes": 127506,
+        "sha256": "a795155c40a0c70fe62054b0b8b4d0fc329ff4531640028ebd71413c9fea5b4e",
+        "git_blob": "6e7d643ee068408c946b20851e72026d25ee1adb"
+      },
+      "template": {
+        "bytes": 128164,
+        "sha256": "6f2b1df27de58cac588664e77be34a3b1dab4b7f02a847d000c5152c7b9438c6",
+        "git_blob": "cf3e5cdad424c1ea5151ae1a56239bbe32ab81da"
+      },
+      "planned_spans": 2,
+      "all_unselected_bytes_preserved": true
+    },
+    {
+      "path": "docs/RELEASING.md",
+      "baseline": {
+        "bytes": 9232,
+        "sha256": "a7953453572147c8a643c43fd67c00f44a40a6131aacde1eb7ce826edab392b4",
+        "git_blob": "58bece9764390f16fbf90263f717adcb541d5299"
+      },
+      "template": {
+        "bytes": 11142,
+        "sha256": "aaa1122d2c609285a4d9e7f290762cd09dec13ff72727145dedf1dafa7c8f19b",
+        "git_blob": "b2e719f8fccb81b74fc2f00d12d8c2d7c760536b"
+      },
+      "planned_spans": 2,
+      "all_unselected_bytes_preserved": true
+    }
+  ],
+  "protected_regions_exact": 9,
+  "replacement_count": 15,
+  "all_original_history_and_future_scope_regions_exact": true,
+  "template_placeholders": [
+    "activation.merged_main_sha",
+    "activation.pack_version",
+    "activation.pull_request_url",
+    "completed_date_toronto",
+    "evidence.final_receipt_docs_path",
+    "evidence.final_receipt_repo_path",
+    "release.addon.sha256",
+    "release.addon.size_bytes",
+    "release.source_sha",
+    "release.url",
+    "release.version",
+    "scope.delivered_features",
+    "scope.unexercised_conditional_branches",
+    "scope.verified_scope_summary",
+    "source.gate_rows",
+    "source.head_sha",
+    "source.merged_main_sha",
+    "source.pull_request_url",
+    "source.tree"
+  ],
+  "patch_template": {
+    "bytes": 24885,
+    "sha256": "90aab4db6af569dc8d6506a397c93545f449b64e19860029c5e5bf7478fa6194",
+    "git_blob": "261a9ecddf8ca65739df22b2e1e136d8f102fed4"
+  },
+  "unfilled_final_receipt_is_pending": "PENDING_ACTUAL_RECEIPTS",
+  "final_outcomes_invented": false
+}

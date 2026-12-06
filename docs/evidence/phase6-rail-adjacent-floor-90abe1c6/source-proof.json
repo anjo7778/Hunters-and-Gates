@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "author_static_source_and_geometry_proof",
+  "reviewer": "merge_client_acceptance",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base_source": {
+    "size_bytes": 112194,
+    "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a",
+    "git_blob": "65cacb985a37d502887307c7e602285544ca6899"
+  },
+  "candidate_source": {
+    "size_bytes": 114461,
+    "sha256": "a92e033581fdfd0fd769ae724df282897b576d3952e401e7abeaeab0ab7231cc",
+    "git_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+  },
+  "patch": {
+    "size_bytes": 4422,
+    "sha256": "bf6266c85b1daf342b42ef6382064b952166e0fbaeeaa69e35238d26d0539970",
+    "git_blob": "518e00b4aa587795733fdac3e1e329092f951ac7"
+  },
+  "actual_git_uploads": {
+    "candidate_source": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+    "patch": "518e00b4aa587795733fdac3e1e329092f951ac7"
+  },
+  "byte_checks": {
+    "isolated_forward_apply_matches_candidate": true,
+    "isolated_reverse_apply_recovers_base": true,
+    "only_original_target_loop_and_new_pure_helper_change": true,
+    "all_other_source_bytes_identical": true
+  },
+  "preserved_controls": [
+    "Same actual LocalPlayer, selected native vehicle, car, model, doorway and original cached floor list.",
+    "Native client riding observation and original authoritative simulator acknowledgement remain mandatory.",
+    "Original full-body-width plus 0.0001 inset at goal, at most 0.5 metres requested displacement, 32 input requests and 32 native floor entries.",
+    "Original native schedule, no-door platform-height refusal, world geometry, paid custody, global and per-stage deadlines.",
+    "Exact bounded endpoint poll method, AIR behavior and nonrail source bytes."
+  ],
+  "geometry_scope": [
+    "Goal lies wholly inside one original floor in XZ after the existing inset.",
+    "The movement center segment must be covered by the union of finite nonempty original same-top rectangles, without a positive-gap tolerance or bounding hull.",
+    "Native boxContains supplies the unchanged native vertical tolerance. There is no vertical move or alteration of a native floor.",
+    "The already-admitted start footprint can overhang the narrow strip; complete footprint support over the entire segment is not claimed."
+  ],
+  "original_failure": {
+    "commit": "30de8150133501ccf37099611e6959dc0f5514a8",
+    "run": 47288331045,
+    "job": 144890370037,
+    "artifact_id": 15821832673,
+    "artifact_bytes": 14281244,
+    "artifact_sha256": "68354c6b5449987ae8e30b6c63d39010629ef1e41061c989905cdd8bc96ce70c",
+    "complete_original_log_blob": "0afa2ce1f2948c67a7a530f8f75900ce9f99ed16",
+    "bundle_handoff": "16123fb12dd66fd91fb5cec65996d6763a501e62",
+    "root_independent_review": "9db861ef756da0258515307392d7bb09d21bd336",
+    "observed": "Metro1 client_riding_unacknowledged, no target and zero ordinary input requests, then original no-door platform-height failure.",
+    "unobserved": "Exact early-return branch, runtime cache floor dump, native packet/timer state and cause of the later fall."
+  },
+  "controls": {
+    "arithmetic_cases_passed": 11,
+    "method": "Exact copied peer harness rerun independently in this bundle; clipping arithmetic compared with independent rational partition oracle.",
+    "result": {
+      "size_bytes": 2211,
+      "sha256": "5c3b5d5cbeb42126c6fae390bb218e51673c4655e25235eb18ce3ca2f290f6cd",
+      "git_blob": "d1be7a553d939344f022dfcf3bc5934d0aaaaee1"
+    },
+    "java_or_native_execution": false
+  },
+  "pinned_native_model": {
+    "jar_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+    "jar_bytes": 110673298,
+    "scope": "Exact native assets and class construction bind separate main and entry floor cuboids; native peer supplies the complete transform receipt separately. This is static construction binding, not a runtime cache dump."
+  },
+  "peer_review_blob": "66e8bc8160439bb7e099b2d2444e6a7a57f3033f",
+  "limits": [
+    "No JVM, Java compile, native execution, runtime acceptance or proof that this resolves the later fall.",
+    "No source refs, canonical index or running diagnostic changed.",
+    "Existing endpoint3f diagnostic is separate and remains under its original bounds."
+  ]
+}

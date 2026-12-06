@@ -1,0 +1,51 @@
+2026-12-04T00:50:59.8565351Z BUILD SUCCESSFUL in 1h 8m 44s
+2026-12-04T00:50:59.8566066Z 17 actionable tasks: 17 executed
+2026-12-04T00:51:00.0108780Z ##[group]Run python tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24
+2026-12-04T00:51:00.0109329Z [36;1mpython tools/verify_modern_journeys.py --expected-source "$GITHUB_SHA" --expected-seed 24[0m
+2026-12-04T00:51:00.0188681Z shell: /usr/bin/bash -e {0}
+2026-12-04T00:51:00.0188900Z env:
+2026-12-04T00:51:00.0189063Z   LIBGL_ALWAYS_SOFTWARE: true
+2026-12-04T00:51:00.0189247Z   ALSOFT_DRIVERS: null
+2026-12-04T00:51:00.0189533Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T00:51:00.0189945Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-04T00:51:00.0190263Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T00:51:00.0190548Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T00:51:00.0190829Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-04T00:51:00.0191109Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-04T00:51:00.0191463Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T00:51:00.0191809Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-04T00:51:00.0192085Z   MAVEN_ARGS: -ntp
+2026-12-04T00:51:00.0192245Z ##[endgroup]
+2026-12-04T00:51:57.6386755Z {
+2026-12-04T00:51:57.6387612Z   "source_commit": "3726d7c709efcf73698f6be857a79bca257968d6",
+2026-12-04T00:51:57.6388249Z   "seed": 24,
+2026-12-04T00:51:57.6388604Z   "facilities": 8,
+2026-12-04T00:51:57.6388963Z   "identities": {
+2026-12-04T00:51:57.6389598Z     "rail": "9a266ee900a474788a04c166ce103256373281fb46740e2738dd128571e50345",
+2026-12-04T00:51:57.6390496Z     "cities": "22efc6958aac93606644a880eec6dcc55fc11464d8ed3134e8d1a20da2547882",
+2026-12-04T00:51:57.6391450Z     "facilities": "f0b8f235a441e2ccfa75c6fe0afa110eef78eb34670487a013878d13bf587c19",
+2026-12-04T00:51:57.6392411Z     "roads": "3a504f2e811e78ac8757057b5ae5db6d3fa6cad61eac5ebcdc85d210ce084e95",
+2026-12-04T00:51:57.6392976Z     "construction": "096c066c478f7d51622677a1446fc2d2115f1c0c78a47962a1d4db77201351d0"
+2026-12-04T00:51:57.6393365Z   },
+2026-12-04T00:51:57.6393563Z   "native_vehicles": 5,
+2026-12-04T00:51:57.6393776Z   "checks": 1376,
+2026-12-04T00:51:57.6393982Z   "runtime_cost": {
+2026-12-04T00:51:57.6394192Z     "server_ticks": 56983,
+2026-12-04T00:51:57.6394420Z     "transport_passes": 56886,
+2026-12-04T00:51:57.6394664Z     "returned_work_items": 162090,
+2026-12-04T00:51:57.6394916Z     "resource_samples": 2852,
+2026-12-04T00:51:57.6395152Z     "sampled_chunk_holders_max": 9659,
+2026-12-04T00:51:57.6395962Z     "sampled_visible_entities_max": 68,
+2026-12-04T00:51:57.6396272Z     "sampled_jvm_heap_used_max_bytes": 8240145600,
+2026-12-04T00:51:57.6396585Z     "sampled_jvm_heap_committed_max_bytes": 8589934592,
+2026-12-04T00:51:57.6396882Z     "server_tick_mean_nanos": 13597831.818928452,
+2026-12-04T00:51:57.6397401Z     "server_tick_max_nanos": 45071075035
+2026-12-04T00:51:57.6397656Z   },
+2026-12-04T00:51:57.6397869Z   "screenshots": 58,
+2026-12-04T00:51:57.6398090Z   "passenger_journeys": 7,
+2026-12-04T00:51:57.6398315Z   "native_legs": 6,
+2026-12-04T00:51:57.6398524Z   "owned_original_frames": 6,
+2026-12-04T00:51:57.6398768Z   "owned_private_aircraft": 3,
+2026-12-04T00:51:57.6399010Z   "piloted_private_flights": 2,
+2026-12-04T00:51:57.6399242Z   "road_navigation_verified": true
+2026-12-04T00:51:57.6399581Z }

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "root_static_functional_review_of_actual_9e_fresh_opening_correction",
+  "status": "clear_for_final_source_native_qualification_not_a_runtime_pass",
+  "base_source": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+  "final_source": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+  "final_patch": "ae13b5cc8bd0ff5c2bf9c9f0c5fc328d0fe85e2a",
+  "actual_basis": "4c9239e6e81711e31002952c567da549c1bcbe37",
+  "source_identity": {
+    "size_bytes": 124586,
+    "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+    "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+  },
+  "findings": [
+    "The trigger reads only the original returned supported path: any node differs from the first node in Y by more than0.02. Actual9e successful TRAIN paths are flat three-node Y85 plans; the failed Metro path has seven nodes at Y85/84.",
+    "The new phase begins only at the existing native-pad predicate and original path goal, with actual onGround, full actual body footprint, horizontal goal distance squared below0.01 and vertical difference below0.02 on the original collision top.",
+    "The held phase rechecks exact current LocalPlayer identity, original support block/top, actual body containment and current goal position. It requests only ordinary forward/jump off and crouch on, and verifies actual crouching/shift state. It does not assert zero residual velocity.",
+    "An absent or changed selected candidate is insufficient for reentry. Positive closure is recorded only for the matching current native vehicle ID when its actual multiplier is nonpositive; fresh entry also requires exact original car/model/door-box/world-target equality and the original strict selection predicates.",
+    "The original no-door height/first-drift branch remains intact and holds ordinary crouch. The unchanged native wait continues throughout, without entry/deadline reset or extra fixture budget.",
+    "Original early physical/native riding before supported-goal preparation retains the existing ordinary-input and authoritative-acknowledgement path. This review does not claim the new hold prevents every possible earlier local attachment.",
+    "Original setup placement, production station geometry, support/path bounds, native rider-input/floor logic, native timers/authority, ticket/funds/clock logic, AIR code and leg/reload acceptance remain preserved.",
+    "The final explicit-hold refinement avoids invoking stopWalking's crouch release at the two new hold sites. Failure cleanup releases prepared-window player references. Last8 phase receipts/first8 log rows are bounded and available with optional protocol observers off."
+  ],
+  "scope": [
+    "Static code and actual-record review only. No local JVM, Gradle, Minecraft, native run or translated behavior-model test was performed.",
+    "The fix may wait another opening within the original finite native/global budget; success is contingent on the unchanged real native test.",
+    "Full final-source21 qualification remains required after composition with the independently accepted S-site component. This review does not merge or publish."
+  ],
+  "independent_peers": {
+    "native_initial": "625ec4c567441ba64cba7fd4c4d6394c41002264",
+    "native_final": "51ac7facd2e57a0a5fe96efa9077316311916e45",
+    "ci_final": "20fcf8a8666e333a5850809c7c4b6f14606fa016",
+    "ci_proof": "497f2f1a35efdbc7389541a360d8829a3147dbb5"
+  },
+  "native_acceptance_granted": false
+}

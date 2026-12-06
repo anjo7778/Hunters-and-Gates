@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "Core_interior_fixture_source_replay_inputs",
+  "hash_helper": {
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4",
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256"
+  },
+  "inputs": [
+    {
+      "name": "baseline",
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9",
+      "full_readback": true
+    },
+    {
+      "name": "candidate",
+      "size_bytes": 19306,
+      "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+      "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1",
+      "full_readback": true
+    },
+    {
+      "name": "derivation",
+      "size_bytes": 2568,
+      "sha256": "4cf6e464ea9a545d938728b69428825c88738fa853ebd5c49ef512d84e95742e",
+      "git_blob": "630015ecdcda1c0495a01e9adfbcffe4ed0ae22a",
+      "full_readback": true
+    },
+    {
+      "name": "geometry_review",
+      "size_bytes": 6962,
+      "sha256": "af5f0018d18c43418fac3c5bd99b4c3dbd5d3fea32fe4bbf3b20c00784bb3347",
+      "git_blob": "d78e2833edff812d2d21571c893b6047a0f38b4b",
+      "full_readback": true
+    },
+    {
+      "name": "geometry_proof",
+      "size_bytes": 8492,
+      "sha256": "1819da009881cca2e84176048f297d78e3a6d86c6c3728b6475e50e686388658",
+      "git_blob": "9a92a5552321ae481e618b8a087b1702e58441bd",
+      "full_readback": true
+    },
+    {
+      "name": "template_summary",
+      "size_bytes": 1673,
+      "sha256": "4dedd3cf566147d85efdf67bc538ae7a2eb3a52564257028385f15037e09f376",
+      "git_blob": "952432b85fe3cd905c4d86a136f8f8c857cf95d8",
+      "full_readback": true
+    }
+  ],
+  "checker": {
+    "size_bytes": 8553,
+    "sha256": "542f93d8d509775fe3716cfb15af7528ae21237864dd1312b788c8a0c3b5a5ec",
+    "git_blob": "1d77a494ffebd7c59e65e5a63ecb7e7f8775a41c"
+  },
+  "unified_patch": {
+    "size_bytes": 1713,
+    "sha256": "f0e6451887bc0fd46ebe0a30d39e2674ac86a0d8ebfe95942af8177835f5910d",
+    "git_blob": "aa84d6317bbb94737da68eb6a0c846befa0c1caa"
+  },
+  "baseline_provenance": "Complete canonical baseline was reconstructed by the exact two-span inverse of saved IS1 derivation b2418cb50963856c8a7c47a46bfa8448e7877f17 from full fb65378beee2e70a28e8936377d95d7a509f30c8 and independently matched its full size/SHA256/Git identity. CI separately fetched this same canonical baseline.",
+  "replay": "Instantiate H from exact pinned helper source, supply complete raw/identity/full_readback records keyed by the six input names and invoke only the pure source checker. This does not invoke the Java fixture or reproduce native runtime."
+}

@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "kind": "hunter_fixed_ascii_output_projection",
+  "source": {
+    "size_bytes": 20560,
+    "sha256": "5baebbbcd846aa0c32698a2bc67164aa64450270970a16530779cdd5292d8da6",
+    "git_blob": "03ee59d339e19b9082534f41ebbad9678df16c59"
+  },
+  "bounds": {
+    "whole_pretty_utf8_bytes": 2048,
+    "pretty_line_utf16_units": 512
+  },
+  "cases": [
+    {
+      "name": "normal_first_false_1",
+      "identity": {
+        "size_bytes": 255,
+        "sha256": "772b0a26e1c95e9b2ce88e57bbfd5732505ed161d6abd8675f28d3765f493e61",
+        "git_blob": "de8709ffe692e10480f837de77434a00cbb9cdc2"
+      },
+      "pretty_line_max": 62,
+      "compact_bytes": 244,
+      "complete_log_line_bytes": 280,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"captured\",\n  \"guard_result\": false,\n  \"evaluated_mask\": \"1\",\n  \"true_mask\": \"0\",\n  \"wallet_observed\": false,\n  \"wallet_value\": null,\n  \"observer_error\": false\n}\n"
+    },
+    {
+      "name": "normal_first_false_2",
+      "identity": {
+        "size_bytes": 255,
+        "sha256": "f9223dff23fd8e1986d80042f7676d412b3b2328255169b4d8d4f08d6ca6df1a",
+        "git_blob": "0f6160aa303721887a87c41c9b00945f70e68d6c"
+      },
+      "pretty_line_max": 62,
+      "compact_bytes": 244,
+      "complete_log_line_bytes": 280,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"captured\",\n  \"guard_result\": false,\n  \"evaluated_mask\": \"3\",\n  \"true_mask\": \"1\",\n  \"wallet_observed\": false,\n  \"wallet_value\": null,\n  \"observer_error\": false\n}\n"
+    },
+    {
+      "name": "normal_first_false_4",
+      "identity": {
+        "size_bytes": 255,
+        "sha256": "501f2017612f19015637aebacba6d78d156b0ec4891427ce3ced91ef8518f4d7",
+        "git_blob": "d6550af96cdfa2b29cd40c23c09283f3fbf3e446"
+      },
+      "pretty_line_max": 62,
+      "compact_bytes": 244,
+      "complete_log_line_bytes": 280,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"captured\",\n  \"guard_result\": false,\n  \"evaluated_mask\": \"7\",\n  \"true_mask\": \"3\",\n  \"wallet_observed\": false,\n  \"wallet_value\": null,\n  \"observer_error\": false\n}\n"
+    },
+    {
+      "name": "normal_first_false_8",
+      "identity": {
+        "size_bytes": 256,
+        "sha256": "52274c53c8e36a3995a68c0d01e4158dc079c5909207fde3d4edbca2ba6ee66a",
+        "git_blob": "1da2b1617e4a391bc85ffcae8d7ccdda8ab7dac3"
+      },
+      "pretty_line_max": 62,
+      "compact_bytes": 245,
+      "complete_log_line_bytes": 281,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"captured\",\n  \"guard_result\": false,\n  \"evaluated_mask\": \"15\",\n  \"true_mask\": \"7\",\n  \"wallet_observed\": false,\n  \"wallet_value\": null,\n  \"observer_error\": false\n}\n"
+    },
+    {
+      "name": "normal_wallet_min_false",
+      "identity": {
+        "size_bytes": 274,
+        "sha256": "440d4a5b0784aed2d240c35693a159cce51a89cd4fd1fdc5ee6fee55f893fe27",
+        "git_blob": "cf01b5fd91c120057b48f8936366efad6c641c67"
+      },
+      "pretty_line_max": 62,
+      "compact_bytes": 263,
+      "complete_log_line_bytes": 299,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"captured\",\n  \"guard_result\": false,\n  \"evaluated_mask\": \"31\",\n  \"true_mask\": \"15\",\n  \"wallet_observed\": true,\n  \"wallet_value\": \"-9223372036854775808\",\n  \"observer_error\": false\n}\n"
+    },
+    {
+      "name": "normal_wallet_max_false",
+      "identity": {
+        "size_bytes": 273,
+        "sha256": "8605d3006c5d28092839af24528ba1f1022ca829a75b1c33b483a69a254e1bf8",
+        "git_blob": "803058c42b19c88c702112529fdfd1042b0f0f97"
+      },
+      "pretty_line_max": 62,
+      "compact_bytes": 262,
+      "complete_log_line_bytes": 298,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"captured\",\n  \"guard_result\": false,\n  \"evaluated_mask\": \"31\",\n  \"true_mask\": \"15\",\n  \"wallet_observed\": true,\n  \"wallet_value\": \"9223372036854775807\",\n  \"observer_error\": false\n}\n"
+    },
+    {
+      "name": "observer_unavailable",
+      "identity": {
+        "size_bytes": 260,
+        "sha256": "cc3ae8e2d6b54ccde6fb82fd3c758683bd8f25c428b2584345e518bd60de4fe1",
+        "git_blob": "070ce0b0a91d677117994ddb1187e08f4afea818"
+      },
+      "pretty_line_max": 62,
+      "compact_bytes": 249,
+      "complete_log_line_bytes": 285,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"unavailable\",\n  \"guard_result\": false,\n  \"evaluated_mask\": null,\n  \"true_mask\": null,\n  \"wallet_observed\": false,\n  \"wallet_value\": null,\n  \"observer_error\": false\n}\n"
+    },
+    {
+      "name": "observer_partial",
+      "identity": {
+        "size_bytes": 272,
+        "sha256": "db840563859e3a1bc0dc46dd83f6ee4fb260b81b4fd82682f0410273b0ac7f56",
+        "git_blob": "1b120c12012c9936a81fb868e78a6cd27ecdf042"
+      },
+      "pretty_line_max": 62,
+      "compact_bytes": 261,
+      "complete_log_line_bytes": 297,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"partial\",\n  \"guard_result\": false,\n  \"evaluated_mask\": \"31\",\n  \"true_mask\": \"15\",\n  \"wallet_observed\": true,\n  \"wallet_value\": \"-9223372036854775808\",\n  \"observer_error\": true\n}\n"
+    },
+    {
+      "name": "runtime_refusal",
+      "identity": {
+        "size_bytes": 145,
+        "sha256": "4bd94e90baa7d0ad1ccb5bf94f8b3df7b54dffc700c07b19aa03cd4f36abf622",
+        "git_blob": "2a27608132979864c54a0d481f92e6491775c3c4"
+      },
+      "pretty_line_max": 62,
+      "compact_bytes": 139,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"refused\",\n  \"reason\": \"complete_component_bound\"\n}\n"
+    }
+  ],
+  "max_modeled_bytes": 274,
+  "max_modeled_line": 62,
+  "qualification": "Fixed ASCII literals and at most two-digit masks plus signed64-bit decimal wallet. The log is compact and has a separate full-line length; no Java or native execution."
+}

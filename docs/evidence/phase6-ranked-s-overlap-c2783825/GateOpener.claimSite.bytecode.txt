@@ -1,0 +1,111 @@
+fr/saruki/slrdungeons/compat/solocraft/GateOpener.aimSomewhereReal(Lnet/solocraft/entity/DatapackGateEntity;)V code_sha256=a5cd077cea7a398998c5c466f1e205c726c98568a4b51a30a27cc8a65bf2d590 bytes=27
+   0 aload_0                       
+   1 aload_0                       
+   2 invokevirtual    00e9         net/solocraft/entity/DatapackGateEntity.level:()Lnet/minecraft/world/level/Level;
+   5 0x4d                          
+   6 aload_2                       
+   7 instanceof       00c6         net/minecraft/server/level/ServerLevel
+  10 ifeq             000c         target=22
+  13 aload_2                       
+  14 checkcast        00c6         net/minecraft/server/level/ServerLevel
+  17 0x4c                          
+  18 aload_1                       
+  19 goto             0004         target=23
+  22 aconst_null                   
+  23 invokestatic     00c2         fr/saruki/slrdungeons/compat/solocraft/GateOpener.aimSomewhereReal:(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/server/level/ServerLevel;)V
+  26 return                        
+fr/saruki/slrdungeons/compat/solocraft/GateOpener.aimSomewhereReal(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/server/level/ServerLevel;)V code_sha256=5e5c25db617263559b6f697921013bd41d651f240bbc6e3682d0961c4fd058f0 bytes=45
+   0 aload_0                       
+   1 invokevirtual    00b4         net/solocraft/entity/DatapackGateEntity.getPersistentData:()Lnet/minecraft/nbt/CompoundTag;
+   4 0x4d                          
+   5 aload_2                       
+   6 ldc              fd           tpy
+   8 invokevirtual    0158         net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+  11 ifeq             0004         target=15
+  14 return                        
+  15 aload_0                       
+  16 aload_2                       
+  17 aload_1                       
+  18 invokestatic     0153         fr/saruki/slrdungeons/compat/solocraft/GateOpener.claimSite:(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/server/level/ServerLevel;)Z
+  21 ifeq             0004         target=25
+  24 return                        
+  25 aload_2                       
+  26 aload_0                       
+  27 invokevirtual    0134         net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;
+  30 invokevirtual    015b         java/util/UUID.getMostSignificantBits:()J
+  33 aload_0                       
+  34 invokevirtual    0134         net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;
+  37 invokevirtual    0138         java/util/UUID.getLeastSignificantBits:()J
+  40 0x83                          
+  41 invokestatic     013d         fr/saruki/slrdungeons/compat/solocraft/GateOpener.scatter:(Lnet/minecraft/nbt/CompoundTag;J)V
+  44 return                        
+fr/saruki/slrdungeons/compat/solocraft/GateOpener.claimSite(Lnet/solocraft/entity/DatapackGateEntity;Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/server/level/ServerLevel;)Z code_sha256=1fcfb3ddebc7f6f21b325dcdc55d01d39d9faf49baf5eeeaa0621aa26fa94d8c bytes=120
+   0 aload_2                       
+   1 ifnonnull        0016         target=23
+   4 ldc_w            015e         no server level to book a dungeon site for gate {}; aiming at random
+   7 iconst_1                      
+   8 anewarray        0002         java/lang/Object
+  11 dup                           
+  12 iconst_0                      
+  13 aload_0                       
+  14 invokevirtual    0134         net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;
+  17 0x53                          
+  18 invokestatic     003b         fr/saruki/slrdungeons/util/SlrLog.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+  21 iconst_0                      
+  22 ireturn                       
+  23 aload_2                       
+  24 ldc_w            0160         sololeveling:gates
+  27 aload_0                       
+  28 invokevirtual    0134         net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;
+  31 invokestatic     0162         net/solocraft/dungeon/runtime/DungeonSiteAllocator.claim:(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;Ljava/util/UUID;)Lnet/minecraft/core/BlockPos;
+  34 0x4e                          
+  35 aload_3                       
+  36 ifnonnull        0016         target=58
+  39 ldc_w            0166         the dungeon site pool gave gate {} nothing; aiming at random
+  42 iconst_1                      
+  43 anewarray        0002         java/lang/Object
+  46 dup                           
+  47 iconst_0                      
+  48 aload_0                       
+  49 invokevirtual    0134         net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;
+  52 0x53                          
+  53 invokestatic     0168         fr/saruki/slrdungeons/util/SlrLog.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+  56 iconst_0                      
+  57 ireturn                       
+  58 aload_1                       
+  59 ldc              f7           tpx
+  61 aload_3                       
+  62 invokevirtual    005b         net/minecraft/core/BlockPos.getX:()I
+  65 0x87                          
+  66 invokevirtual    016b         net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+  69 aload_1                       
+  70 ldc              fd           tpy
+  72 aload_3                       
+  73 invokevirtual    0061         net/minecraft/core/BlockPos.getY:()I
+  76 0x87                          
+  77 invokevirtual    016b         net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+  80 aload_1                       
+  81 ldc              ff           tpz
+  83 aload_3                       
+  84 invokevirtual    0064         net/minecraft/core/BlockPos.getZ:()I
+  87 0x87                          
+  88 invokevirtual    016b         net/minecraft/nbt/CompoundTag.putDouble:(Ljava/lang/String;D)V
+  91 iconst_1                      
+  92 ireturn                       
+  93 0x4e                          
+  94 ldc_w            016f         could not book a dungeon site for gate {} ({}); aiming at random
+  97 0x5                           
+  98 anewarray        0002         java/lang/Object
+ 101 dup                           
+ 102 iconst_0                      
+ 103 aload_0                       
+ 104 invokevirtual    0134         net/solocraft/entity/DatapackGateEntity.getUUID:()Ljava/util/UUID;
+ 107 0x53                          
+ 108 dup                           
+ 109 iconst_1                      
+ 110 aload_3                       
+ 111 invokevirtual    0171         java/lang/Throwable.toString:()Ljava/lang/String;
+ 114 0x53                          
+ 115 invokestatic     0168         fr/saruki/slrdungeons/util/SlrLog.warn:(Ljava/lang/String;[Ljava/lang/Object;)V
+ 118 iconst_0                      
+ 119 ireturn                       

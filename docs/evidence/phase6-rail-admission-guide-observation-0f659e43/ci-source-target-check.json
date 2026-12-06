@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "base": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "manifest": {
+    "bytes": 2007,
+    "sha256": "976656315f5c4b47217ef326f99b9f1c266ddfd2beeeaea37c986ad74f2680a2",
+    "git_blob": "769e9a43b1f647ab8947edd30521e67ec361e257"
+  },
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "baseline": {
+        "bytes": 18830,
+        "sha256": "a64c14f90fce987377dae8403037bb9e4db6946a499c1f55164be7dcb5bd2656",
+        "git_blob": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d"
+      },
+      "candidate": {
+        "bytes": 26877,
+        "sha256": "0175d78a237721b0339109ed2e164c936bc632a483be1b5509580dc5089b1a5e",
+        "git_blob": "b191f904ae1cd7cef98085b05b5e98c8ac1cba63"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "baseline": {
+        "bytes": 115025,
+        "sha256": "6074abb716d17d98be077401f9436585b1662c7b90bd313f35ead26f89215a5d",
+        "git_blob": "3a9b856e5686446ccd76e3495368a9a69157bb42"
+      },
+      "candidate": {
+        "bytes": 116878,
+        "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+        "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "baseline": {
+        "bytes": 1603,
+        "sha256": "84030d43faa2ebfd7f0d87f93dc08866f0be2e21e2bc9038fad8beb9575513c3",
+        "git_blob": "ab752294ec08a8d9bc0911b9377f77267d2b4844"
+      },
+      "candidate": {
+        "bytes": 11429,
+        "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+        "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 31011,
+    "sha256": "771ece020675ab38016a461690472170e5116c38477ef15a1a7a77967ffc2555",
+    "git_blob": "f90c764683dac9e016dd11b5a34074a5fa38726d"
+  },
+  "actual_isolated_git_apply_forward_and_reverse": true,
+  "commands": [
+    [
+      "apply",
+      "--check",
+      "/dev/shm/phase6-rail-admission-guide-observation/candidate.patch"
+    ],
+    [
+      "apply",
+      "/dev/shm/phase6-rail-admission-guide-observation/candidate.patch"
+    ],
+    [
+      "apply",
+      "--reverse",
+      "--check",
+      "/dev/shm/phase6-rail-admission-guide-observation/candidate.patch"
+    ],
+    [
+      "apply",
+      "--reverse",
+      "/dev/shm/phase6-rail-admission-guide-observation/candidate.patch"
+    ]
+  ],
+  "source_bytes_after_forward_match": 3,
+  "source_bytes_after_reverse_match": 3,
+  "operand_handlers": [
+    {
+      "handler": "huntersgates$originStop",
+      "target": "java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;",
+      "ordinal": 3,
+      "offset": 738,
+      "original_arguments": [
+        "instance",
+        "fallback"
+      ],
+      "operand_key": "origin_stop_present"
+    },
+    {
+      "handler": "huntersgates$originPlatform",
+      "target": "java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;",
+      "ordinal": 4,
+      "offset": 781,
+      "original_arguments": [
+        "instance",
+        "fallback"
+      ],
+      "operand_key": "origin_platform_present"
+    },
+    {
+      "handler": "huntersgates$destinationStop",
+      "target": "java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;",
+      "ordinal": 5,
+      "offset": 799,
+      "original_arguments": [
+        "instance",
+        "fallback"
+      ],
+      "operand_key": "destination_stop_present"
+    },
+    {
+      "handler": "huntersgates$destinationPlatform",
+      "target": "java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;",
+      "ordinal": 6,
+      "offset": 842,
+      "original_arguments": [
+        "instance",
+        "fallback"
+      ],
+      "operand_key": "destination_platform_present"
+    },
+    {
+      "handler": "huntersgates$cycle",
+      "target": "com/huntersandgates/transport/service/TransportService.clock:(Lnet/minecraft/server/MinecraftServer;)J",
+      "ordinal": null,
+      "offset": 723,
+      "original_arguments": [
+        "server"
+      ],
+      "operand_key": "server_cycle"
+    },
+    {
+      "handler": "huntersgates$available",
+      "target": "com/huntersandgates/transport/service/TransportState.available:(Lcom/huntersandgates/transport/service/TransportState$Route;)Z",
+      "ordinal": null,
+      "offset": 890,
+      "original_arguments": [
+        "state",
+        "route"
+      ],
+      "operand_key": "route_available"
+    },
+    {
+      "handler": "huntersgates$departure",
+      "target": "com/huntersandgates/transport/service/TransportState$Trip.departureCycle:()J",
+      "ordinal": null,
+      "offset": 900,
+      "original_arguments": [
+        "trip"
+      ],
+      "operand_key": "departure_cycle"
+    },
+    {
+      "handler": "huntersgates$ready",
+      "target": "com/huntersandgates/city/infrastructure/InfrastructureServer.isReady:(Lnet/minecraft/server/level/ServerLevel;Ljava/lang/String;)Z",
+      "ordinal": null,
+      "offset": 921,
+      "original_arguments": [
+        "level",
+        "stop"
+      ],
+      "operand_key": "origin_ready"
+    },
+    {
+      "handler": "huntersgates$distance",
+      "target": "net/minecraft/server/level/ServerPlayer.distanceToSqr:(Lnet/minecraft/world/phys/Vec3;)D",
+      "ordinal": null,
+      "offset": 936,
+      "original_arguments": [
+        "player",
+        "where"
+      ],
+      "operand_key": "distance_squared"
+    },
+    {
+      "handler": "huntersgates$getThisPlatformId",
+      "target": "org/mtr/core/data/VehicleExtraData.getThisPlatformId:()J",
+      "ordinal": null,
+      "offset": 951,
+      "original_arguments": [
+        "extra"
+      ],
+      "operand_key": "this_platform"
+    },
+    {
+      "handler": "huntersgates$getNextPlatformId",
+      "target": "org/mtr/core/data/VehicleExtraData.getNextPlatformId:()J",
+      "ordinal": null,
+      "offset": 984,
+      "original_arguments": [
+        "extra"
+      ],
+      "operand_key": "next_platform"
+    },
+    {
+      "handler": "huntersgates$getThisRouteId",
+      "target": "org/mtr/core/data/VehicleExtraData.getThisRouteId:()J",
+      "ordinal": null,
+      "offset": 1001,
+      "original_arguments": [
+        "extra"
+      ],
+      "operand_key": "this_route"
+    },
+    {
+      "handler": "huntersgates$getNextRouteId",
+      "target": "org/mtr/core/data/VehicleExtraData.getNextRouteId:()J",
+      "ordinal": null,
+      "offset": 1023,
+      "original_arguments": [
+        "extra"
+      ],
+      "operand_key": "next_route"
+    },
+    {
+      "handler": "huntersgates$doors",
+      "target": "org/mtr/core/data/VehicleExtraData.getDoorMultiplier:()I",
+      "ordinal": null,
+      "offset": 968,
+      "original_arguments": [
+        "extra"
+      ],
+      "operand_key": "door_multiplier"
+    },
+    {
+      "handler": "huntersgates$requiredOrigin",
+      "target": "org/mtr/core/data/Platform.getId:()J",
+      "ordinal": 0,
+      "offset": 956,
+      "original_arguments": [
+        "platform"
+      ],
+      "operand_key": "required_origin_platform"
+    },
+    {
+      "handler": "huntersgates$requiredDestination",
+      "target": "org/mtr/core/data/Platform.getId:()J",
+      "ordinal": 1,
+      "offset": 989,
+      "original_arguments": [
+        "platform"
+      ],
+      "operand_key": "required_destination_platform"
+    },
+    {
+      "handler": "huntersgates$expectedThisRoute",
+      "target": "com/huntersandgates/transport/service/MtrNativeAdapter.stableId:(Ljava/lang/String;)J",
+      "ordinal": 1,
+      "offset": 1011,
+      "original_arguments": [
+        "key"
+      ],
+      "operand_key": "expected_this_route"
+    },
+    {
+      "handler": "huntersgates$expectedNextRoute",
+      "target": "com/huntersandgates/transport/service/MtrNativeAdapter.stableId:(Ljava/lang/String;)J",
+      "ordinal": 2,
+      "offset": 1033,
+      "original_arguments": [
+        "key"
+      ],
+      "operand_key": "expected_next_route"
+    }
+  ],
+  "target_audit_blob": "779777b8a7c8d859d0432ec2c2f60985dba2995e",
+  "limits": "Static bytes/source checks only; no compiler, mixin injection or Java/native runtime."
+}

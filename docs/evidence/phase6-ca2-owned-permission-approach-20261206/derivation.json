@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "CA2_existing_owner_permission_gap_correction_derivation",
+  "status": "SOURCE_PROPOSAL_NOT_COMPOSED_NOT_EXECUTED",
+  "file": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "baseline": {
+    "size_bytes": 175374,
+    "sha256": "18883fb2b24d0da1615eb06a005829ef4c3e0e671a7f814cb0d6f57c549d96a3",
+    "git_blob": "119961b5e91bf9f214569ef95bcdb0183ae30da0"
+  },
+  "candidate": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "index_units": "JavaScript UTF-16 code units",
+  "sequential_utf16_indices": true,
+  "forward_order": "listed",
+  "reverse_order": "reverse listed",
+  "edits": [
+    {
+      "label": "positive-denied candidates may update current only",
+      "at": 12134,
+      "before": "        void accept(Door door){\n            if(!collecting||Thread.currentThread()!=thread)return;\n            if(owner!=null&&sameRailDoor(owner.door,door))current=door;\n            int distance=nearest==null?-1:Double.compare(door.distance,nearest.distance);",
+      "after": "        void accept(Door door,boolean closedVisit){\n            if(!collecting||Thread.currentThread()!=thread)return;\n            if(owner!=null&&sameRailDoor(owner.door,door))current=door;\n            // A denied positive-door visit may continue only the existing owner.\n            if(!closedVisit)return;\n            int distance=nearest==null?-1:Double.compare(door.distance,nearest.distance);"
+    },
+    {
+      "label": "retain original lazy permission result without requery",
+      "at": 45906,
+      "before": "            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&vehicle.persistentVehicleData.checkCanOpenDoors();",
+      "after": "            boolean doorPermissionDenied=false;\n            boolean open=extra.getDoorMultiplier()>0&&!vehicle.isMoving()&&!(doorPermissionDenied=!vehicle.persistentVehicleData.checkCanOpenDoors());"
+    },
+    {
+      "label": "pass actual denial to preparation collector",
+      "at": 46196,
+      "before": "                observeClosedRailVisit(ride,leg,vehicle);",
+      "after": "                observeClosedRailVisit(ride,leg,vehicle,doorPermissionDenied);"
+    },
+    {
+      "label": "collector explicit denial argument",
+      "at": 92827,
+      "before": "    private void observeClosedRailVisit(Ride ride,Leg leg,VehicleExtension vehicle){",
+      "after": "    private void observeClosedRailVisit(Ride ride,Leg leg,VehicleExtension vehicle,boolean doorPermissionDenied){"
+    },
+    {
+      "label": "retain closed visits and admit only valid existing-owner positive denied continuation",
+      "at": 93347,
+      "before": "                ||vehicle.isMoving()||!(extra.getDoorMultiplier()<=0))return;\n        var cars=vehicle.getVehicleCarsAndPositions();",
+      "after": "                ||vehicle.isMoving())return;\n        double multiplier=extra.getDoorMultiplier();\n        boolean closedVisit=multiplier<=0;\n        // Entry still requires the original open predicate. This branch only\n        // revalidates the same owned physical approach while permission is denied.\n        if(!closedVisit&&(!doorPermissionDenied||!(multiplier>0)||scan.owner==null\n                ||scan.owner!=leg.railClosedApproach||!railClosedContextMatches(ride,leg,scan.owner)))return;\n        var cars=vehicle.getVehicleCarsAndPositions();"
+    },
+    {
+      "label": "derived visit mode controls current-only acceptance",
+      "at": 95433,
+      "before": "                        scan.accept(new Door(vehicle.getId(),model.getId(),car,box,target,distance));",
+      "after": "                        scan.accept(new Door(vehicle.getId(),model.getId(),car,box,target,distance),closedVisit);"
+    }
+  ],
+  "complete_forward_reverse_verified": true,
+  "semantics": "Preserve original lazy permission result/entry expression, original nonpositive candidate path, and all original reset/guide/closure/entry logic. Extend only existing-owner current geometry under explicit positive multiplier and observed original permission denial.",
+  "native_processes": 0,
+  "source_ref_actions": 0
+}

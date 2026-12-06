@@ -1,0 +1,35 @@
+  private static boolean rollHit(net.solocraft.entity.HunterEntity, net.minecraft.world.entity.LivingEntity, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill, double);
+    descriptor: (Lnet/solocraft/entity/HunterEntity;Lnet/minecraft/world/entity/LivingEntity;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;D)Z
+    Code:
+       0: aload_0
+       1: invokevirtual #105                // Method net/solocraft/entity/HunterEntity.level:()Lnet/minecraft/world/level/Level;
+       4: invokevirtual #942                // Method net/minecraft/world/level/Level.getGameTime:()J
+       7: ldc2_w        #943                // long 31l
+      10: lmul
+      11: aload_0
+      12: invokevirtual #363                // Method net/solocraft/entity/HunterEntity.getUUID:()Ljava/util/UUID;
+      15: invokevirtual #372                // Method java/util/UUID.getLeastSignificantBits:()J
+      18: lxor
+      19: aload_1
+      20: invokevirtual #945                // Method net/minecraft/world/entity/LivingEntity.getUUID:()Ljava/util/UUID;
+      23: invokevirtual #367                // Method java/util/UUID.getMostSignificantBits:()J
+      26: lxor
+      27: aload_2
+      28: invokevirtual #294                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.name:()Ljava/lang/String;
+      31: invokevirtual #923                // Method java/lang/String.hashCode:()I
+      34: i2l
+      35: lxor
+      36: lstore        5
+      38: new           #361                // class java/util/Random
+      41: dup
+      42: lload         5
+      44: invokespecial #381                // Method java/util/Random."<init>":(J)V
+      47: invokevirtual #656                // Method java/util/Random.nextDouble:()D
+      50: dload_3
+      51: dcmpg
+      52: ifgt          59
+      55: iconst_1
+      56: goto          60
+      59: iconst_0
+      60: ireturn
+

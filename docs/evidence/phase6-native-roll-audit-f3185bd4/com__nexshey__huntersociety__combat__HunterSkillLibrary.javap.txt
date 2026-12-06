@@ -1,0 +1,2143 @@
+Compiled from "HunterSkillLibrary.java"
+public final class com.nexshey.huntersociety.combat.HunterSkillLibrary {
+  private static final java.util.Map<java.lang.String, java.util.List<com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill>> CLASS_POOLS;
+    descriptor: Ljava/util/Map;
+
+  private static final java.util.Map<java.lang.String, java.util.List<com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill>> MAGE_POOLS;
+    descriptor: Ljava/util/Map;
+
+  private static final java.util.Map<java.lang.String, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill> BY_NAME;
+    descriptor: Ljava/util/Map;
+
+  private com.nexshey.huntersociety.combat.HunterSkillLibrary();
+    descriptor: ()V
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static boolean ensureCombatProfile(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: iconst_0
+       5: ireturn
+       6: iconst_0
+       7: istore_1
+       8: aload_0
+       9: invokestatic  #7                  // Method combatSeed:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)J
+      12: lstore_2
+      13: aload_0
+      14: getfield      #13                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterClass:Ljava/lang/String;
+      17: invokestatic  #19                 // Method normalizeClass:(Ljava/lang/String;)Ljava/lang/String;
+      20: astore        4
+      22: aload_0
+      23: getfield      #23                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatPersonality:Ljava/lang/String;
+      26: ifnull        39
+      29: aload_0
+      30: getfield      #23                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatPersonality:Ljava/lang/String;
+      33: invokevirtual #26                 // Method java/lang/String.isBlank:()Z
+      36: ifeq          62
+      39: aload_0
+      40: aload         4
+      42: new           #32                 // class java/util/Random
+      45: dup
+      46: lload_2
+      47: ldc2_w        #34                 // long 5784119814193561932l
+      50: lxor
+      51: invokespecial #36                 // Method java/util/Random."<init>":(J)V
+      54: invokestatic  #39                 // Method choosePersonality:(Ljava/lang/String;Ljava/util/Random;)Ljava/lang/String;
+      57: putfield      #23                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatPersonality:Ljava/lang/String;
+      60: iconst_1
+      61: istore_1
+      62: aload_0
+      63: getfield      #43                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatStrategy:Ljava/lang/String;
+      66: ifnull        79
+      69: aload_0
+      70: getfield      #43                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatStrategy:Ljava/lang/String;
+      73: invokevirtual #26                 // Method java/lang/String.isBlank:()Z
+      76: ifeq          102
+      79: aload_0
+      80: aload         4
+      82: new           #32                 // class java/util/Random
+      85: dup
+      86: lload_2
+      87: ldc2_w        #46                 // long 6004514643731892057l
+      90: lxor
+      91: invokespecial #36                 // Method java/util/Random."<init>":(J)V
+      94: invokestatic  #48                 // Method chooseStrategy:(Ljava/lang/String;Ljava/util/Random;)Ljava/lang/String;
+      97: putfield      #43                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatStrategy:Ljava/lang/String;
+     100: iconst_1
+     101: istore_1
+     102: aload         4
+     104: ldc           #51                 // String mage
+     106: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     109: ifeq          176
+     112: aload_0
+     113: getfield      #57                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.mageSpecialization:Ljava/lang/String;
+     116: ifnull        129
+     119: aload_0
+     120: getfield      #57                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.mageSpecialization:Ljava/lang/String;
+     123: invokevirtual #26                 // Method java/lang/String.isBlank:()Z
+     126: ifeq          176
+     129: new           #32                 // class java/util/Random
+     132: dup
+     133: lload_2
+     134: ldc2_w        #60                 // long 5566808977482728771l
+     137: lxor
+     138: invokespecial #36                 // Method java/util/Random."<init>":(J)V
+     141: astore        5
+     143: aload_0
+     144: ldc           #62                 // String fire
+     146: ldc           #64                 // String storm
+     148: ldc           #66                 // String arcane
+     150: ldc           #68                 // String barrier
+     152: ldc           #70                 // String curse
+     154: invokestatic  #72                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     157: aload         5
+     159: iconst_5
+     160: invokevirtual #78                 // Method java/util/Random.nextInt:(I)I
+     163: invokeinterface #82,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     168: checkcast     #27                 // class java/lang/String
+     171: putfield      #57                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.mageSpecialization:Ljava/lang/String;
+     174: iconst_1
+     175: istore_1
+     176: aload_0
+     177: new           #32                 // class java/util/Random
+     180: dup
+     181: lload_2
+     182: ldc2_w        #86                 // long 6001971520447139412l
+     185: lxor
+     186: invokespecial #36                 // Method java/util/Random."<init>":(J)V
+     189: invokestatic  #88                 // Method desiredSkillCount:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Ljava/util/Random;)I
+     192: istore        5
+     194: aload_0
+     195: iload         5
+     197: invokestatic  #92                 // Method deterministicSelection:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;I)Ljava/util/List;
+     200: astore        6
+     202: aload         6
+     204: invokestatic  #96                 // Method encode:(Ljava/util/List;)Ljava/lang/String;
+     207: astore        7
+     209: aload         7
+     211: aload_0
+     212: getfield      #100                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatSkillLoadout:Ljava/lang/String;
+     215: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     218: ifne          229
+     221: aload_0
+     222: aload         7
+     224: putfield      #100                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatSkillLoadout:Ljava/lang/String;
+     227: iconst_1
+     228: istore_1
+     229: aload_0
+     230: getfield      #103                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatProfileAssigned:Z
+     233: ifne          243
+     236: aload_0
+     237: iconst_1
+     238: putfield      #103                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatProfileAssigned:Z
+     241: iconst_1
+     242: istore_1
+     243: aload_0
+     244: iconst_0
+     245: bipush        100
+     247: aload_0
+     248: getfield      #107                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatFatigue:I
+     251: invokestatic  #111                // Method java/lang/Math.min:(II)I
+     254: invokestatic  #117                // Method java/lang/Math.max:(II)I
+     257: putfield      #107                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatFatigue:I
+     260: iload_1
+     261: ireturn
+
+  public static java.util.List<com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill> skillsFor(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Ljava/util/List;
+    Code:
+       0: aload_0
+       1: ifnonnull     8
+       4: invokestatic  #120                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+       7: areturn
+       8: aload_0
+       9: invokestatic  #123                // Method ensureCombatProfile:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Z
+      12: pop
+      13: aload_0
+      14: getfield      #100                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatSkillLoadout:Ljava/lang/String;
+      17: ifnull        30
+      20: aload_0
+      21: getfield      #100                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatSkillLoadout:Ljava/lang/String;
+      24: invokevirtual #26                 // Method java/lang/String.isBlank:()Z
+      27: ifeq          34
+      30: invokestatic  #120                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+      33: areturn
+      34: new           #127                // class java/util/ArrayList
+      37: dup
+      38: invokespecial #129                // Method java/util/ArrayList."<init>":()V
+      41: astore_1
+      42: aload_0
+      43: getfield      #100                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.combatSkillLoadout:Ljava/lang/String;
+      46: ldc           #130                // String \\|
+      48: invokevirtual #132                // Method java/lang/String.split:(Ljava/lang/String;)[Ljava/lang/String;
+      51: astore_2
+      52: aload_2
+      53: arraylength
+      54: istore_3
+      55: iconst_0
+      56: istore        4
+      58: iload         4
+      60: iload_3
+      61: if_icmpge     114
+      64: aload_2
+      65: iload         4
+      67: aaload
+      68: astore        5
+      70: getstatic     #136                // Field BY_NAME:Ljava/util/Map;
+      73: aload         5
+      75: invokevirtual #140                // Method java/lang/String.trim:()Ljava/lang/String;
+      78: getstatic     #144                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      81: invokevirtual #150                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      84: invokeinterface #154,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      89: checkcast     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+      92: astore        6
+      94: aload         6
+      96: ifnull        108
+      99: aload_1
+     100: aload         6
+     102: invokeinterface #161,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     107: pop
+     108: iinc          4, 1
+     111: goto          58
+     114: aload_1
+     115: areturn
+
+  public static int desiredSkillCount(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)I
+    Code:
+       0: aload_0
+       1: new           #32                 // class java/util/Random
+       4: dup
+       5: aload_0
+       6: invokestatic  #7                  // Method combatSeed:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)J
+       9: ldc2_w        #86                 // long 6001971520447139412l
+      12: lxor
+      13: invokespecial #36                 // Method java/util/Random."<init>":(J)V
+      16: invokestatic  #88                 // Method desiredSkillCount:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Ljava/util/Random;)I
+      19: ireturn
+
+  private static int desiredSkillCount(com.nexshey.huntersociety.data.SocietyHunterProfile, java.util.Random);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;Ljava/util/Random;)I
+    Code:
+       0: iconst_1
+       1: bipush        100
+       3: aload_0
+       4: getfield      #164                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.level:I
+       7: invokestatic  #111                // Method java/lang/Math.min:(II)I
+      10: invokestatic  #117                // Method java/lang/Math.max:(II)I
+      13: istore_2
+      14: iconst_1
+      15: iconst_4
+      16: iload_2
+      17: iconst_1
+      18: isub
+      19: bipush        20
+      21: idiv
+      22: invokestatic  #111                // Method java/lang/Math.min:(II)I
+      25: iadd
+      26: istore_3
+      27: iload_3
+      28: aload_1
+      29: invokevirtual #167                // Method java/util/Random.nextBoolean:()Z
+      32: ifeq          39
+      35: iconst_1
+      36: goto          40
+      39: iconst_0
+      40: iadd
+      41: istore        4
+      43: iconst_1
+      44: bipush        6
+      46: iload         4
+      48: invokestatic  #111                // Method java/lang/Math.min:(II)I
+      51: invokestatic  #117                // Method java/lang/Math.max:(II)I
+      54: ireturn
+
+  private static java.util.List<com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill> deterministicSelection(com.nexshey.huntersociety.data.SocietyHunterProfile, int);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;I)Ljava/util/List;
+    Code:
+       0: aload_0
+       1: invokestatic  #170                // Method canonicalSelection:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Ljava/util/List;
+       4: astore_2
+       5: aload_2
+       6: invokeinterface #174,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      11: ifne          16
+      14: aload_2
+      15: areturn
+      16: aload_0
+      17: getfield      #13                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterClass:Ljava/lang/String;
+      20: invokestatic  #19                 // Method normalizeClass:(Ljava/lang/String;)Ljava/lang/String;
+      23: astore_3
+      24: aload_3
+      25: ldc           #51                 // String mage
+      27: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      30: ifeq          67
+      33: getstatic     #177                // Field MAGE_POOLS:Ljava/util/Map;
+      36: aload_0
+      37: getfield      #57                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.mageSpecialization:Ljava/lang/String;
+      40: invokestatic  #180                // Method normalize:(Ljava/lang/String;)Ljava/lang/String;
+      43: getstatic     #177                // Field MAGE_POOLS:Ljava/util/Map;
+      46: ldc           #66                 // String arcane
+      48: invokeinterface #154,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      53: checkcast     #73                 // class java/util/List
+      56: invokeinterface #183,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      61: checkcast     #73                 // class java/util/List
+      64: goto          92
+      67: getstatic     #187                // Field CLASS_POOLS:Ljava/util/Map;
+      70: aload_3
+      71: getstatic     #187                // Field CLASS_POOLS:Ljava/util/Map;
+      74: ldc           #190                // String fighter
+      76: invokeinterface #154,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      81: checkcast     #73                 // class java/util/List
+      84: invokeinterface #183,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      89: checkcast     #73                 // class java/util/List
+      92: astore        4
+      94: iconst_1
+      95: aload_0
+      96: getfield      #192                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.rank:Ljava/lang/String;
+      99: invokestatic  #195                // Method com/nexshey/huntersociety/hunter/HunterProgressionRules.rankScore:(Ljava/lang/String;)I
+     102: invokestatic  #117                // Method java/lang/Math.max:(II)I
+     105: istore        5
+     107: new           #127                // class java/util/ArrayList
+     110: dup
+     111: invokespecial #129                // Method java/util/ArrayList."<init>":()V
+     114: astore        6
+     116: aload         4
+     118: invokeinterface #201,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     123: astore        7
+     125: aload         7
+     127: invokeinterface #205,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     132: ifeq          170
+     135: aload         7
+     137: invokeinterface #210,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     142: checkcast     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+     145: astore        8
+     147: aload         8
+     149: getfield      #214                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.minimumRank:I
+     152: iload         5
+     154: if_icmpgt     167
+     157: aload         6
+     159: aload         8
+     161: invokeinterface #161,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     166: pop
+     167: goto          125
+     170: aload         6
+     172: invokeinterface #174,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     177: ifeq          184
+     180: invokestatic  #120                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+     183: areturn
+     184: aload         6
+     186: new           #32                 // class java/util/Random
+     189: dup
+     190: aload_0
+     191: invokestatic  #7                  // Method combatSeed:(Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)J
+     194: ldc2_w        #217                // long 6001971520448185669l
+     197: lxor
+     198: invokespecial #36                 // Method java/util/Random."<init>":(J)V
+     201: invokestatic  #219                // Method java/util/Collections.shuffle:(Ljava/util/List;Ljava/util/Random;)V
+     204: new           #127                // class java/util/ArrayList
+     207: dup
+     208: aload         6
+     210: iconst_0
+     211: iload_1
+     212: aload         6
+     214: invokeinterface #225,  1          // InterfaceMethod java/util/List.size:()I
+     219: invokestatic  #111                // Method java/lang/Math.min:(II)I
+     222: invokeinterface #229,  3          // InterfaceMethod java/util/List.subList:(II)Ljava/util/List;
+     227: invokespecial #233                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+     230: areturn
+
+  private static java.util.List<com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill> canonicalSelection(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)Ljava/util/List;
+    Code:
+       0: aload_0
+       1: ifnull        11
+       4: aload_0
+       5: getfield      #236                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.canonical:Z
+       8: ifne          15
+      11: invokestatic  #120                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+      14: areturn
+      15: aload_0
+      16: getfield      #239                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.name:Ljava/lang/String;
+      19: invokestatic  #180                // Method normalize:(Ljava/lang/String;)Ljava/lang/String;
+      22: ldc           #242                // String -
+      24: ldc           #244                // String
+      26: invokevirtual #246                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      29: ldc           #250                // String \\s+
+      31: ldc           #244                // String
+      33: invokevirtual #252                // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      36: astore_1
+      37: aload_1
+      38: ldc_w         #256                // String cha hae in
+      41: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      44: ifeq          85
+      47: iconst_5
+      48: anewarray     #27                 // class java/lang/String
+      51: dup
+      52: iconst_0
+      53: ldc_w         #258                // String Cross Strike
+      56: aastore
+      57: dup
+      58: iconst_1
+      59: ldc_w         #260                // String Slash Dash
+      62: aastore
+      63: dup
+      64: iconst_2
+      65: ldc_w         #262                // String Sword Dance
+      68: aastore
+      69: dup
+      70: iconst_3
+      71: ldc_w         #264                // String Blade of Light
+      74: aastore
+      75: dup
+      76: iconst_4
+      77: ldc_w         #266                // String Provoking Quake
+      80: aastore
+      81: invokestatic  #268                // Method namedSkills:([Ljava/lang/String;)Ljava/util/List;
+      84: areturn
+      85: aload_1
+      86: ldc_w         #272                // String thomas andre
+      89: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      92: ifeq          121
+      95: iconst_3
+      96: anewarray     #27                 // class java/lang/String
+      99: dup
+     100: iconst_0
+     101: ldc_w         #274                // String Iron Knuckle
+     104: aastore
+     105: dup
+     106: iconst_1
+     107: ldc_w         #276                // String Breaker Combo
+     110: aastore
+     111: dup
+     112: iconst_2
+     113: ldc_w         #278                // String Ground Slam
+     116: aastore
+     117: invokestatic  #268                // Method namedSkills:([Ljava/lang/String;)Ljava/util/List;
+     120: areturn
+     121: aload_1
+     122: ldc_w         #280                // String go gunhee
+     125: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     128: ifne          141
+     131: aload_1
+     132: ldc_w         #282                // String go gun hee
+     135: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     138: ifeq          161
+     141: iconst_2
+     142: anewarray     #27                 // class java/lang/String
+     145: dup
+     146: iconst_0
+     147: ldc_w         #274                // String Iron Knuckle
+     150: aastore
+     151: dup
+     152: iconst_1
+     153: ldc_w         #276                // String Breaker Combo
+     156: aastore
+     157: invokestatic  #268                // Method namedSkills:([Ljava/lang/String;)Ljava/util/List;
+     160: areturn
+     161: aload_1
+     162: ldc_w         #284                // String liu zhigang
+     165: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     168: ifeq          197
+     171: iconst_3
+     172: anewarray     #27                 // class java/lang/String
+     175: dup
+     176: iconst_0
+     177: ldc_w         #258                // String Cross Strike
+     180: aastore
+     181: dup
+     182: iconst_1
+     183: ldc_w         #260                // String Slash Dash
+     186: aastore
+     187: dup
+     188: iconst_2
+     189: ldc_w         #262                // String Sword Dance
+     192: aastore
+     193: invokestatic  #268                // Method namedSkills:([Ljava/lang/String;)Ljava/util/List;
+     196: areturn
+     197: aload_1
+     198: ldc_w         #286                // String kang taeshik
+     201: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     204: ifeq          239
+     207: iconst_4
+     208: anewarray     #27                 // class java/lang/String
+     211: dup
+     212: iconst_0
+     213: ldc_w         #288                // String Stealth
+     216: aastore
+     217: dup
+     218: iconst_1
+     219: ldc_w         #290                // String Dagger Rush
+     222: aastore
+     223: dup
+     224: iconst_2
+     225: ldc_w         #292                // String Critical Attack
+     228: aastore
+     229: dup
+     230: iconst_3
+     231: ldc_w         #294                // String Murderious Intent
+     234: aastore
+     235: invokestatic  #268                // Method namedSkills:([Ljava/lang/String;)Ljava/util/List;
+     238: areturn
+     239: invokestatic  #120                // InterfaceMethod java/util/List.of:()Ljava/util/List;
+     242: areturn
+
+  private static java.util.List<com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill> namedSkills(java.lang.String...);
+    descriptor: ([Ljava/lang/String;)Ljava/util/List;
+    Code:
+       0: new           #127                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #129                // Method java/util/ArrayList."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: astore_2
+      10: aload_2
+      11: arraylength
+      12: istore_3
+      13: iconst_0
+      14: istore        4
+      16: iload         4
+      18: iload_3
+      19: if_icmpge     66
+      22: aload_2
+      23: iload         4
+      25: aaload
+      26: astore        5
+      28: getstatic     #136                // Field BY_NAME:Ljava/util/Map;
+      31: aload         5
+      33: invokestatic  #180                // Method normalize:(Ljava/lang/String;)Ljava/lang/String;
+      36: invokeinterface #154,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      41: checkcast     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+      44: astore        6
+      46: aload         6
+      48: ifnull        60
+      51: aload_1
+      52: aload         6
+      54: invokeinterface #161,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      59: pop
+      60: iinc          4, 1
+      63: goto          16
+      66: aload_1
+      67: areturn
+
+  private static java.lang.String encode(java.util.List<com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill>);
+    descriptor: (Ljava/util/List;)Ljava/lang/String;
+    Code:
+       0: new           #296                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #298                // Method java/lang/StringBuilder."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: invokeinterface #201,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      14: astore_2
+      15: aload_2
+      16: invokeinterface #205,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      21: ifeq          60
+      24: aload_2
+      25: invokeinterface #210,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      30: checkcast     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+      33: astore_3
+      34: aload_1
+      35: invokevirtual #299                // Method java/lang/StringBuilder.isEmpty:()Z
+      38: ifne          48
+      41: aload_1
+      42: bipush        124
+      44: invokevirtual #300                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      47: pop
+      48: aload_1
+      49: aload_3
+      50: getfield      #304                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.name:Ljava/lang/String;
+      53: invokevirtual #305                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      56: pop
+      57: goto          15
+      60: aload_1
+      61: invokevirtual #308                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      64: areturn
+
+  private static java.lang.String choosePersonality(java.lang.String, java.util.Random);
+    descriptor: (Ljava/lang/String;Ljava/util/Random;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: ldc_w         #311                // String healer
+       4: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       7: ifeq          31
+      10: ldc_w         #313                // String SUPPORTIVE
+      13: ldc_w         #315                // String PROTECTIVE
+      16: ldc_w         #317                // String TACTICAL
+      19: ldc_w         #319                // String CAUTIOUS
+      22: ldc_w         #313                // String SUPPORTIVE
+      25: invokestatic  #72                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      28: goto          80
+      31: aload_0
+      32: ldc_w         #321                // String tanker
+      35: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      38: ifeq          62
+      41: ldc_w         #315                // String PROTECTIVE
+      44: ldc_w         #317                // String TACTICAL
+      47: ldc_w         #323                // String AGGRESSIVE
+      50: ldc_w         #315                // String PROTECTIVE
+      53: ldc_w         #319                // String CAUTIOUS
+      56: invokestatic  #72                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      59: goto          80
+      62: ldc_w         #323                // String AGGRESSIVE
+      65: ldc_w         #317                // String TACTICAL
+      68: ldc_w         #319                // String CAUTIOUS
+      71: ldc_w         #325                // String OPPORTUNIST
+      74: ldc_w         #317                // String TACTICAL
+      77: invokestatic  #72                 // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+      80: astore_2
+      81: aload_2
+      82: aload_1
+      83: aload_2
+      84: invokeinterface #225,  1          // InterfaceMethod java/util/List.size:()I
+      89: invokevirtual #78                 // Method java/util/Random.nextInt:(I)I
+      92: invokeinterface #82,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      97: checkcast     #27                 // class java/lang/String
+     100: areturn
+
+  private static java.lang.String chooseStrategy(java.lang.String, java.util.Random);
+    descriptor: (Ljava/lang/String;Ljava/util/Random;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: astore_3
+       2: iconst_m1
+       3: istore        4
+       5: aload_3
+       6: invokevirtual #327                // Method java/lang/String.hashCode:()I
+       9: lookupswitch  { // 5
+           -1221263211: 123
+            -938283307: 92
+            -881021161: 76
+            -376907387: 60
+               3343730: 108
+               default: 136
+          }
+      60: aload_3
+      61: ldc_w         #330                // String assassin
+      64: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      67: ifeq          136
+      70: iconst_0
+      71: istore        4
+      73: goto          136
+      76: aload_3
+      77: ldc_w         #321                // String tanker
+      80: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      83: ifeq          136
+      86: iconst_1
+      87: istore        4
+      89: goto          136
+      92: aload_3
+      93: ldc_w         #332                // String ranger
+      96: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      99: ifeq          136
+     102: iconst_2
+     103: istore        4
+     105: goto          136
+     108: aload_3
+     109: ldc           #51                 // String mage
+     111: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     114: ifeq          136
+     117: iconst_3
+     118: istore        4
+     120: goto          136
+     123: aload_3
+     124: ldc_w         #311                // String healer
+     127: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     130: ifeq          136
+     133: iconst_4
+     134: istore        4
+     136: iload         4
+     138: tableswitch   { // 0 to 4
+                     0: 172
+                     1: 187
+                     2: 202
+                     3: 217
+                     4: 232
+               default: 247
+          }
+     172: ldc_w         #334                // String AMBUSH
+     175: ldc_w         #336                // String HIT_AND_RUN
+     178: ldc_w         #338                // String COUNTER_ATTACK
+     181: invokestatic  #340                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     184: goto          259
+     187: ldc_w         #343                // String ANCHOR
+     190: ldc_w         #345                // String PROTECTOR
+     193: ldc_w         #347                // String AGGRO_CONTROL
+     196: invokestatic  #340                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     199: goto          259
+     202: ldc_w         #349                // String KITE
+     205: ldc_w         #351                // String FOCUS_FIRE
+     208: ldc_w         #353                // String SUPPORT_FIRE
+     211: invokestatic  #340                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     214: goto          259
+     217: ldc_w         #355                // String BACKLINE
+     220: ldc_w         #357                // String BURST
+     223: ldc_w         #359                // String CONTROL
+     226: invokestatic  #340                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     229: goto          259
+     232: ldc_w         #361                // String TRIAGE
+     235: ldc_w         #363                // String CONSERVE
+     238: ldc_w         #365                // String GUARDIAN
+     241: invokestatic  #340                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     244: goto          259
+     247: ldc_w         #367                // String PRESSURE
+     250: ldc_w         #369                // String DUELIST
+     253: ldc_w         #371                // String BREAKER
+     256: invokestatic  #340                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     259: astore_2
+     260: aload_2
+     261: aload_1
+     262: aload_2
+     263: invokeinterface #225,  1          // InterfaceMethod java/util/List.size:()I
+     268: invokevirtual #78                 // Method java/util/Random.nextInt:(I)I
+     271: invokeinterface #82,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     276: checkcast     #27                 // class java/lang/String
+     279: areturn
+
+  private static void registerClass(java.lang.String, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill...);
+    descriptor: (Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    Code:
+       0: getstatic     #187                // Field CLASS_POOLS:Ljava/util/Map;
+       3: aload_0
+       4: aload_1
+       5: invokestatic  #373                // Method register:(Ljava/util/Map;Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+       8: return
+
+  private static void registerMage(java.lang.String, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill...);
+    descriptor: (Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    Code:
+       0: getstatic     #177                // Field MAGE_POOLS:Ljava/util/Map;
+       3: aload_0
+       4: aload_1
+       5: invokestatic  #373                // Method register:(Ljava/util/Map;Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+       8: return
+
+  private static void register(java.util.Map<java.lang.String, java.util.List<com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill>>, java.lang.String, com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill...);
+    descriptor: (Ljava/util/Map;Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    Code:
+       0: aload_2
+       1: invokestatic  #377                // InterfaceMethod java/util/List.of:([Ljava/lang/Object;)Ljava/util/List;
+       4: astore_3
+       5: aload_0
+       6: aload_1
+       7: aload_3
+       8: invokeinterface #380,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      13: pop
+      14: aload_3
+      15: invokeinterface #201,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      20: astore        4
+      22: aload         4
+      24: invokeinterface #205,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      29: ifeq          69
+      32: aload         4
+      34: invokeinterface #210,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      39: checkcast     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+      42: astore        5
+      44: getstatic     #136                // Field BY_NAME:Ljava/util/Map;
+      47: aload         5
+      49: getfield      #304                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill.name:Ljava/lang/String;
+      52: getstatic     #144                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      55: invokevirtual #150                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      58: aload         5
+      60: invokeinterface #380,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      65: pop
+      66: goto          22
+      69: return
+
+  private static com.nexshey.huntersociety.combat.HunterSkillLibrary$Skill skill(java.lang.String, com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind, int, int, int, double, double, double, boolean);
+    descriptor: (Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    Code:
+       0: new           #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: iload_2
+       7: iload_3
+       8: iload         4
+      10: dload         5
+      12: dload         7
+      14: dload         9
+      16: iload         11
+      18: invokespecial #383                // Method com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill."<init>":(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)V
+      21: areturn
+
+  private static long combatSeed(com.nexshey.huntersociety.data.SocietyHunterProfile);
+    descriptor: (Lcom/nexshey/huntersociety/data/SocietyHunterProfile;)J
+    Code:
+       0: aload_0
+       1: getfield      #386                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterId:Ljava/util/UUID;
+       4: ifnonnull     29
+       7: aload_0
+       8: getfield      #239                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.name:Ljava/lang/String;
+      11: ifnonnull     18
+      14: lconst_0
+      15: goto          49
+      18: aload_0
+      19: getfield      #239                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.name:Ljava/lang/String;
+      22: invokevirtual #327                // Method java/lang/String.hashCode:()I
+      25: i2l
+      26: goto          49
+      29: aload_0
+      30: getfield      #386                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterId:Ljava/util/UUID;
+      33: invokevirtual #390                // Method java/util/UUID.getMostSignificantBits:()J
+      36: aload_0
+      37: getfield      #386                // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterId:Ljava/util/UUID;
+      40: invokevirtual #396                // Method java/util/UUID.getLeastSignificantBits:()J
+      43: bipush        17
+      45: invokestatic  #399                // Method java/lang/Long.rotateLeft:(JI)J
+      48: lxor
+      49: lstore_1
+      50: aload_0
+      51: getfield      #13                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterClass:Ljava/lang/String;
+      54: ifnonnull     61
+      57: lconst_0
+      58: goto          72
+      61: aload_0
+      62: getfield      #13                 // Field com/nexshey/huntersociety/data/SocietyHunterProfile.hunterClass:Ljava/lang/String;
+      65: invokestatic  #180                // Method normalize:(Ljava/lang/String;)Ljava/lang/String;
+      68: invokevirtual #327                // Method java/lang/String.hashCode:()I
+      71: i2l
+      72: lstore_3
+      73: lload_1
+      74: lload_3
+      75: bipush        31
+      77: invokestatic  #399                // Method java/lang/Long.rotateLeft:(JI)J
+      80: lxor
+      81: ldc2_w        #405                // long 6002251925826784578l
+      84: lxor
+      85: lreturn
+
+  private static java.lang.String normalizeClass(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: invokestatic  #180                // Method normalize:(Ljava/lang/String;)Ljava/lang/String;
+       4: astore_1
+       5: aload_1
+       6: astore_2
+       7: iconst_m1
+       8: istore_3
+       9: aload_2
+      10: invokevirtual #327                // Method java/lang/String.hashCode:()I
+      13: lookupswitch  { // 6
+           -1221263211: 145
+            -938283307: 130
+            -881021161: 86
+            -859508547: 72
+            -376907387: 101
+               3343730: 116
+               default: 157
+          }
+      72: aload_2
+      73: ldc           #190                // String fighter
+      75: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      78: ifeq          157
+      81: iconst_0
+      82: istore_3
+      83: goto          157
+      86: aload_2
+      87: ldc_w         #321                // String tanker
+      90: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      93: ifeq          157
+      96: iconst_1
+      97: istore_3
+      98: goto          157
+     101: aload_2
+     102: ldc_w         #330                // String assassin
+     105: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     108: ifeq          157
+     111: iconst_2
+     112: istore_3
+     113: goto          157
+     116: aload_2
+     117: ldc           #51                 // String mage
+     119: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     122: ifeq          157
+     125: iconst_3
+     126: istore_3
+     127: goto          157
+     130: aload_2
+     131: ldc_w         #332                // String ranger
+     134: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     137: ifeq          157
+     140: iconst_4
+     141: istore_3
+     142: goto          157
+     145: aload_2
+     146: ldc_w         #311                // String healer
+     149: invokevirtual #53                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     152: ifeq          157
+     155: iconst_5
+     156: istore_3
+     157: iload_3
+     158: tableswitch   { // 0 to 5
+                     0: 196
+                     1: 196
+                     2: 196
+                     3: 196
+                     4: 196
+                     5: 196
+               default: 200
+          }
+     196: aload_1
+     197: goto          202
+     200: ldc           #190                // String fighter
+     202: areturn
+
+  private static java.lang.String normalize(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    Code:
+       0: aload_0
+       1: ifnonnull     10
+       4: ldc_w         #407                // String
+       7: goto          20
+      10: aload_0
+      11: invokevirtual #140                // Method java/lang/String.trim:()Ljava/lang/String;
+      14: getstatic     #144                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      17: invokevirtual #150                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      20: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: new           #409                // class java/util/LinkedHashMap
+       3: dup
+       4: invokespecial #411                // Method java/util/LinkedHashMap."<init>":()V
+       7: putstatic     #187                // Field CLASS_POOLS:Ljava/util/Map;
+      10: new           #409                // class java/util/LinkedHashMap
+      13: dup
+      14: invokespecial #411                // Method java/util/LinkedHashMap."<init>":()V
+      17: putstatic     #177                // Field MAGE_POOLS:Ljava/util/Map;
+      20: new           #409                // class java/util/LinkedHashMap
+      23: dup
+      24: invokespecial #411                // Method java/util/LinkedHashMap."<init>":()V
+      27: putstatic     #136                // Field BY_NAME:Ljava/util/Map;
+      30: ldc_w         #330                // String assassin
+      33: bipush        13
+      35: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+      38: dup
+      39: iconst_0
+      40: ldc_w         #412                // String Critical Strike
+      43: getstatic     #414                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      46: iconst_1
+      47: sipush        180
+      50: bipush        10
+      52: dconst_0
+      53: ldc2_w        #420                // double 3.5d
+      56: ldc2_w        #422                // double 1.05d
+      59: iconst_0
+      60: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+      63: aastore
+      64: dup
+      65: iconst_1
+      66: ldc_w         #290                // String Dagger Rush
+      69: getstatic     #428                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      72: iconst_1
+      73: sipush        220
+      76: bipush        12
+      78: ldc2_w        #431                // double 2.0d
+      81: ldc2_w        #433                // double 9.0d
+      84: dconst_1
+      85: iconst_0
+      86: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+      89: aastore
+      90: dup
+      91: iconst_2
+      92: ldc_w         #435                // String Dagger Throw
+      95: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      98: iconst_1
+      99: sipush        240
+     102: bipush        11
+     104: ldc2_w        #440                // double 5.0d
+     107: ldc2_w        #442                // double 18.0d
+     110: ldc2_w        #444                // double 0.88d
+     113: iconst_0
+     114: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     117: aastore
+     118: dup
+     119: iconst_3
+     120: ldc_w         #446                // String Ghost Step
+     123: getstatic     #448                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     126: iconst_1
+     127: sipush        260
+     130: bipush        9
+     132: dconst_0
+     133: ldc2_w        #451                // double 10.0d
+     136: ldc2_w        #453                // double 0.25d
+     139: iconst_0
+     140: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     143: aastore
+     144: dup
+     145: iconst_4
+     146: ldc_w         #288                // String Stealth
+     149: getstatic     #455                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.STEALTH:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     152: iconst_1
+     153: sipush        400
+     156: bipush        9
+     158: dconst_0
+     159: ldc2_w        #458                // double 16.0d
+     162: ldc2_w        #460                // double 0.35d
+     165: iconst_0
+     166: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     169: aastore
+     170: dup
+     171: iconst_5
+     172: ldc_w         #462                // String Shadow Feint
+     175: getstatic     #448                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     178: iconst_1
+     179: sipush        300
+     182: bipush        10
+     184: dconst_0
+     185: ldc2_w        #433                // double 9.0d
+     188: ldc2_w        #460                // double 0.35d
+     191: iconst_0
+     192: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     195: aastore
+     196: dup
+     197: bipush        6
+     199: ldc_w         #292                // String Critical Attack
+     202: getstatic     #464                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     205: iconst_2
+     206: sipush        300
+     209: bipush        17
+     211: dconst_0
+     212: ldc2_w        #420                // double 3.5d
+     215: ldc2_w        #467                // double 1.35d
+     218: iconst_0
+     219: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     222: aastore
+     223: dup
+     224: bipush        7
+     226: ldc_w         #469                // String Flash Cut
+     229: getstatic     #428                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     232: iconst_2
+     233: sipush        340
+     236: bipush        18
+     238: ldc2_w        #431                // double 2.0d
+     241: ldc2_w        #451                // double 10.0d
+     244: ldc2_w        #467                // double 1.35d
+     247: iconst_0
+     248: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     251: aastore
+     252: dup
+     253: bipush        8
+     255: ldc_w         #471                // String Night Rend
+     258: getstatic     #464                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     261: iconst_3
+     262: sipush        420
+     265: bipush        23
+     267: dconst_0
+     268: ldc2_w        #473                // double 4.0d
+     271: ldc2_w        #475                // double 1.65d
+     274: iconst_1
+     275: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     278: aastore
+     279: dup
+     280: bipush        9
+     282: ldc_w         #294                // String Murderious Intent
+     285: getstatic     #477                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     288: iconst_3
+     289: sipush        520
+     292: bipush        20
+     294: dconst_0
+     295: ldc2_w        #451                // double 10.0d
+     298: ldc2_w        #479                // double 0.45d
+     301: iconst_1
+     302: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     305: aastore
+     306: dup
+     307: bipush        10
+     309: ldc_w         #481                // String Mutilation
+     312: getstatic     #483                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     315: iconst_5
+     316: sipush        820
+     319: bipush        36
+     321: dconst_0
+     322: ldc2_w        #473                // double 4.0d
+     325: ldc2_w        #486                // double 2.45d
+     328: iconst_1
+     329: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     332: aastore
+     333: dup
+     334: bipush        11
+     336: ldc_w         #488                // String Silent Domain
+     339: getstatic     #455                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.STEALTH:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     342: iconst_5
+     343: sipush        760
+     346: bipush        27
+     348: dconst_0
+     349: ldc2_w        #442                // double 18.0d
+     352: ldc2_w        #490                // double 0.8d
+     355: iconst_1
+     356: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     359: aastore
+     360: dup
+     361: bipush        12
+     363: ldc_w         #492                // String Zero Presence
+     366: getstatic     #455                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.STEALTH:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     369: bipush        6
+     371: sipush        980
+     374: bipush        34
+     376: dconst_0
+     377: ldc2_w        #494                // double 20.0d
+     380: dconst_1
+     381: iconst_1
+     382: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     385: aastore
+     386: invokestatic  #496                // Method registerClass:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+     389: ldc           #190                // String fighter
+     391: bipush        13
+     393: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+     396: dup
+     397: iconst_0
+     398: ldc_w         #258                // String Cross Strike
+     401: getstatic     #414                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     404: iconst_1
+     405: sipush        190
+     408: bipush        10
+     410: dconst_0
+     411: ldc2_w        #473                // double 4.0d
+     414: dconst_1
+     415: iconst_0
+     416: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     419: aastore
+     420: dup
+     421: iconst_1
+     422: ldc_w         #260                // String Slash Dash
+     425: getstatic     #428                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     428: iconst_1
+     429: sipush        230
+     432: bipush        11
+     434: ldc2_w        #431                // double 2.0d
+     437: ldc2_w        #451                // double 10.0d
+     440: ldc2_w        #500                // double 0.95d
+     443: iconst_0
+     444: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     447: aastore
+     448: dup
+     449: iconst_2
+     450: ldc_w         #278                // String Ground Slam
+     453: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     456: iconst_1
+     457: sipush        300
+     460: bipush        16
+     462: dconst_0
+     463: ldc2_w        #440                // double 5.0d
+     466: ldc2_w        #500                // double 0.95d
+     469: iconst_0
+     470: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     473: aastore
+     474: dup
+     475: iconst_3
+     476: ldc_w         #274                // String Iron Knuckle
+     479: getstatic     #464                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     482: iconst_1
+     483: sipush        260
+     486: bipush        15
+     488: dconst_0
+     489: ldc2_w        #420                // double 3.5d
+     492: ldc2_w        #505                // double 1.25d
+     495: iconst_0
+     496: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     499: aastore
+     500: dup
+     501: iconst_4
+     502: ldc_w         #276                // String Breaker Combo
+     505: getstatic     #464                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     508: iconst_2
+     509: sipush        340
+     512: bipush        20
+     514: dconst_0
+     515: ldc2_w        #473                // double 4.0d
+     518: ldc2_w        #507                // double 1.5d
+     521: iconst_0
+     522: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     525: aastore
+     526: dup
+     527: iconst_5
+     528: ldc_w         #509                // String Sword Beam
+     531: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     534: iconst_2
+     535: sipush        340
+     538: bipush        17
+     540: ldc2_w        #440                // double 5.0d
+     543: ldc2_w        #442                // double 18.0d
+     546: ldc2_w        #511                // double 1.1d
+     549: iconst_0
+     550: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     553: aastore
+     554: dup
+     555: bipush        6
+     557: ldc_w         #513                // String Slash Fury
+     560: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     563: iconst_3
+     564: sipush        420
+     567: bipush        24
+     569: dconst_0
+     570: ldc2_w        #515                // double 6.0d
+     573: ldc2_w        #467                // double 1.35d
+     576: iconst_1
+     577: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     580: aastore
+     581: dup
+     582: bipush        7
+     584: ldc_w         #262                // String Sword Dance
+     587: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     590: iconst_4
+     591: sipush        500
+     594: bipush        27
+     596: dconst_0
+     597: ldc2_w        #515                // double 6.0d
+     600: ldc2_w        #517                // double 1.55d
+     603: iconst_1
+     604: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     607: aastore
+     608: dup
+     609: bipush        8
+     611: ldc_w         #264                // String Blade of Light
+     614: getstatic     #464                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     617: iconst_5
+     618: sipush        620
+     621: bipush        30
+     623: dconst_0
+     624: ldc2_w        #440                // double 5.0d
+     627: ldc2_w        #519                // double 1.95d
+     630: iconst_1
+     631: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     634: aastore
+     635: dup
+     636: bipush        9
+     638: ldc_w         #266                // String Provoking Quake
+     641: getstatic     #521                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.TAUNT:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     644: iconst_5
+     645: sipush        560
+     648: bipush        24
+     650: dconst_0
+     651: ldc2_w        #524                // double 12.0d
+     654: ldc2_w        #526                // double 0.65d
+     657: iconst_1
+     658: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     661: aastore
+     662: dup
+     663: bipush        10
+     665: ldc_w         #528                // String Sword of Light
+     668: getstatic     #464                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     671: iconst_5
+     672: sipush        680
+     675: bipush        33
+     677: dconst_0
+     678: ldc2_w        #440                // double 5.0d
+     681: ldc2_w        #530                // double 2.05d
+     684: iconst_1
+     685: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     688: aastore
+     689: dup
+     690: bipush        11
+     692: ldc_w         #532                // String Meteor Fist
+     695: getstatic     #483                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     698: iconst_5
+     699: sipush        800
+     702: bipush        38
+     704: dconst_0
+     705: ldc2_w        #440                // double 5.0d
+     708: ldc2_w        #534                // double 2.3d
+     711: iconst_1
+     712: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     715: aastore
+     716: dup
+     717: bipush        12
+     719: ldc_w         #536                // String Titan\'s Barrage
+     722: getstatic     #483                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     725: bipush        6
+     727: sipush        1000
+     730: bipush        44
+     732: dconst_0
+     733: ldc2_w        #515                // double 6.0d
+     736: ldc2_w        #538                // double 2.7d
+     739: iconst_1
+     740: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     743: aastore
+     744: invokestatic  #496                // Method registerClass:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+     747: ldc_w         #321                // String tanker
+     750: bipush        6
+     752: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+     755: dup
+     756: iconst_0
+     757: ldc_w         #540                // String Shield Bash
+     760: getstatic     #414                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     763: iconst_1
+     764: sipush        220
+     767: bipush        9
+     769: dconst_0
+     770: ldc2_w        #473                // double 4.0d
+     773: ldc2_w        #542                // double 0.85d
+     776: iconst_0
+     777: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     780: aastore
+     781: dup
+     782: iconst_1
+     783: ldc_w         #544                // String Taunt
+     786: getstatic     #521                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.TAUNT:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     789: iconst_1
+     790: sipush        300
+     793: bipush        10
+     795: dconst_0
+     796: ldc2_w        #546                // double 14.0d
+     799: ldc2_w        #548                // double 0.2d
+     802: iconst_0
+     803: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     806: aastore
+     807: dup
+     808: iconst_2
+     809: ldc_w         #550                // String Reinforcement
+     812: getstatic     #552                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     815: iconst_1
+     816: sipush        380
+     819: bipush        15
+     821: dconst_0
+     822: ldc2_w        #451                // double 10.0d
+     825: ldc2_w        #555                // double 0.4d
+     828: iconst_0
+     829: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     832: aastore
+     833: dup
+     834: iconst_3
+     835: ldc_w         #557                // String Tank Leap
+     838: getstatic     #428                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     841: iconst_1
+     842: sipush        340
+     845: bipush        17
+     847: ldc2_w        #559                // double 3.0d
+     850: ldc2_w        #524                // double 12.0d
+     853: ldc2_w        #422                // double 1.05d
+     856: iconst_0
+     857: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     860: aastore
+     861: dup
+     862: iconst_4
+     863: ldc_w         #561                // String Willpower
+     866: getstatic     #552                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     869: iconst_1
+     870: sipush        520
+     873: bipush        20
+     875: dconst_0
+     876: ldc2_w        #563                // double 8.0d
+     879: ldc2_w        #565                // double 0.7d
+     882: iconst_1
+     883: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     886: aastore
+     887: dup
+     888: iconst_5
+     889: ldc_w         #567                // String Protection Mark
+     892: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     895: iconst_2
+     896: sipush        520
+     899: bipush        19
+     901: dconst_0
+     902: ldc2_w        #524                // double 12.0d
+     905: ldc2_w        #526                // double 0.65d
+     908: iconst_1
+     909: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     912: aastore
+     913: invokestatic  #496                // Method registerClass:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+     916: ldc_w         #332                // String ranger
+     919: bipush        9
+     921: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+     924: dup
+     925: iconst_0
+     926: ldc_w         #572                // String Hawkeye
+     929: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     932: iconst_1
+     933: sipush        280
+     936: bipush        8
+     938: ldc2_w        #473                // double 4.0d
+     941: ldc2_w        #574                // double 22.0d
+     944: ldc2_w        #576                // double 0.3d
+     947: iconst_0
+     948: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     951: aastore
+     952: dup
+     953: iconst_1
+     954: ldc_w         #578                // String Rapid Fire
+     957: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     960: iconst_1
+     961: sipush        210
+     964: bipush        11
+     966: ldc2_w        #515                // double 6.0d
+     969: ldc2_w        #580                // double 24.0d
+     972: ldc2_w        #500                // double 0.95d
+     975: iconst_0
+     976: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+     979: aastore
+     980: dup
+     981: iconst_2
+     982: ldc_w         #582                // String Evasive Shot
+     985: getstatic     #448                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     988: iconst_1
+     989: sipush        240
+     992: bipush        10
+     994: ldc2_w        #431                // double 2.0d
+     997: ldc2_w        #546                // double 14.0d
+    1000: ldc2_w        #565                // double 0.7d
+    1003: iconst_0
+    1004: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1007: aastore
+    1008: dup
+    1009: iconst_3
+    1010: ldc_w         #584                // String Sunder Shot
+    1013: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1016: iconst_1
+    1017: sipush        300
+    1020: bipush        14
+    1022: ldc2_w        #586                // double 7.0d
+    1025: ldc2_w        #588                // double 26.0d
+    1028: ldc2_w        #590                // double 1.15d
+    1031: iconst_0
+    1032: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1035: aastore
+    1036: dup
+    1037: iconst_4
+    1038: ldc_w         #592                // String High Value Target
+    1041: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1044: iconst_2
+    1045: sipush        380
+    1048: bipush        14
+    1050: ldc2_w        #586                // double 7.0d
+    1053: ldc2_w        #594                // double 28.0d
+    1056: ldc2_w        #479                // double 0.45d
+    1059: iconst_0
+    1060: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1063: aastore
+    1064: dup
+    1065: iconst_5
+    1066: ldc_w         #596                // String Typhoon Shot
+    1069: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1072: iconst_3
+    1073: sipush        460
+    1076: bipush        21
+    1078: ldc2_w        #586                // double 7.0d
+    1081: ldc2_w        #594                // double 28.0d
+    1084: ldc2_w        #517                // double 1.55d
+    1087: iconst_1
+    1088: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1091: aastore
+    1092: dup
+    1093: bipush        6
+    1095: ldc_w         #598                // String Arrow Shower
+    1098: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1101: iconst_3
+    1102: sipush        520
+    1105: bipush        25
+    1107: ldc2_w        #563                // double 8.0d
+    1110: ldc2_w        #594                // double 28.0d
+    1113: ldc2_w        #600                // double 1.3d
+    1116: iconst_1
+    1117: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1120: aastore
+    1121: dup
+    1122: bipush        7
+    1124: ldc_w         #602                // String Hyper Focus
+    1127: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1130: iconst_4
+    1131: sipush        600
+    1134: bipush        22
+    1136: ldc2_w        #440                // double 5.0d
+    1139: ldc2_w        #604                // double 30.0d
+    1142: ldc2_w        #565                // double 0.7d
+    1145: iconst_1
+    1146: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1149: aastore
+    1150: dup
+    1151: bipush        8
+    1153: ldc_w         #606                // String Fivefold Execution
+    1156: getstatic     #483                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1159: bipush        6
+    1161: sipush        940
+    1164: bipush        41
+    1166: ldc2_w        #563                // double 8.0d
+    1169: ldc2_w        #604                // double 30.0d
+    1172: ldc2_w        #608                // double 2.55d
+    1175: iconst_1
+    1176: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1179: aastore
+    1180: invokestatic  #496                // Method registerClass:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    1183: ldc_w         #311                // String healer
+    1186: bipush        15
+    1188: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+    1191: dup
+    1192: iconst_0
+    1193: ldc_w         #610                // String Heal Beam
+    1196: getstatic     #612                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1199: iconst_1
+    1200: sipush        200
+    1203: bipush        8
+    1205: dconst_0
+    1206: ldc2_w        #442                // double 18.0d
+    1209: ldc2_w        #490                // double 0.8d
+    1212: iconst_0
+    1213: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1216: aastore
+    1217: dup
+    1218: iconst_1
+    1219: ldc_w         #615                // String Healing Pulse
+    1222: getstatic     #617                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.GROUP_HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1225: iconst_1
+    1226: sipush        300
+    1229: bipush        14
+    1231: dconst_0
+    1232: ldc2_w        #524                // double 12.0d
+    1235: ldc2_w        #565                // double 0.7d
+    1238: iconst_0
+    1239: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1242: aastore
+    1243: dup
+    1244: iconst_2
+    1245: ldc_w         #620                // String Camouflage
+    1248: getstatic     #455                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.STEALTH:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1251: iconst_1
+    1252: sipush        420
+    1255: bipush        10
+    1257: dconst_0
+    1258: ldc2_w        #524                // double 12.0d
+    1261: ldc2_w        #576                // double 0.3d
+    1264: iconst_0
+    1265: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1268: aastore
+    1269: dup
+    1270: iconst_3
+    1271: ldc_w         #622                // String Haste Buff
+    1274: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1277: iconst_1
+    1278: sipush        360
+    1281: bipush        12
+    1283: dconst_0
+    1284: ldc2_w        #624                // double 15.0d
+    1287: ldc2_w        #479                // double 0.45d
+    1290: iconst_0
+    1291: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1294: aastore
+    1295: dup
+    1296: iconst_4
+    1297: ldc_w         #626                // String Physical Buff
+    1300: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1303: iconst_1
+    1304: sipush        400
+    1307: bipush        14
+    1309: dconst_0
+    1310: ldc2_w        #624                // double 15.0d
+    1313: ldc2_w        #628                // double 0.5d
+    1316: iconst_0
+    1317: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1320: aastore
+    1321: dup
+    1322: iconst_5
+    1323: ldc_w         #630                // String Purification
+    1326: getstatic     #612                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1329: iconst_2
+    1330: sipush        380
+    1333: bipush        14
+    1335: dconst_0
+    1336: ldc2_w        #458                // double 16.0d
+    1339: ldc2_w        #632                // double 0.9d
+    1342: iconst_0
+    1343: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1346: aastore
+    1347: dup
+    1348: bipush        6
+    1350: ldc_w         #634                // String Overheal
+    1353: getstatic     #612                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1356: iconst_2
+    1357: sipush        460
+    1360: bipush        19
+    1362: dconst_0
+    1363: ldc2_w        #458                // double 16.0d
+    1366: ldc2_w        #511                // double 1.1d
+    1369: iconst_0
+    1370: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1373: aastore
+    1374: dup
+    1375: bipush        7
+    1377: ldc_w         #636                // String Blessing Mark
+    1380: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1383: iconst_2
+    1384: sipush        500
+    1387: bipush        17
+    1389: dconst_0
+    1390: ldc2_w        #624                // double 15.0d
+    1393: ldc2_w        #526                // double 0.65d
+    1396: iconst_0
+    1397: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1400: aastore
+    1401: dup
+    1402: bipush        8
+    1404: ldc_w         #638                // String Guardian Step
+    1407: getstatic     #448                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1410: iconst_2
+    1411: sipush        300
+    1414: bipush        10
+    1416: dconst_0
+    1417: ldc2_w        #524                // double 12.0d
+    1420: ldc2_w        #460                // double 0.35d
+    1423: iconst_0
+    1424: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1427: aastore
+    1428: dup
+    1429: bipush        9
+    1431: ldc_w         #640                // String Purifying Wave
+    1434: getstatic     #617                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.GROUP_HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1437: iconst_3
+    1438: sipush        560
+    1441: bipush        23
+    1443: dconst_0
+    1444: ldc2_w        #546                // double 14.0d
+    1447: ldc2_w        #422                // double 1.05d
+    1450: iconst_1
+    1451: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1454: aastore
+    1455: dup
+    1456: bipush        10
+    1458: ldc_w         #642                // String Sanctuary
+    1461: getstatic     #617                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.GROUP_HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1464: iconst_4
+    1465: sipush        720
+    1468: bipush        31
+    1470: dconst_0
+    1471: ldc2_w        #458                // double 16.0d
+    1474: ldc2_w        #467                // double 1.35d
+    1477: iconst_1
+    1478: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1481: aastore
+    1482: dup
+    1483: bipush        11
+    1485: ldc_w         #644                // String Guardian Ward
+    1488: getstatic     #552                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1491: iconst_4
+    1492: sipush        620
+    1495: bipush        24
+    1497: dconst_0
+    1498: ldc2_w        #624                // double 15.0d
+    1501: ldc2_w        #632                // double 0.9d
+    1504: iconst_1
+    1505: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1508: aastore
+    1509: dup
+    1510: bipush        12
+    1512: ldc_w         #646                // String Second Wind
+    1515: getstatic     #612                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1518: iconst_5
+    1519: sipush        820
+    1522: bipush        34
+    1524: dconst_0
+    1525: ldc2_w        #458                // double 16.0d
+    1528: ldc2_w        #517                // double 1.55d
+    1531: iconst_1
+    1532: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1535: aastore
+    1536: dup
+    1537: bipush        13
+    1539: ldc_w         #648                // String Vitality Surge
+    1542: getstatic     #617                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.GROUP_HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1545: iconst_5
+    1546: sipush        860
+    1549: bipush        36
+    1551: dconst_0
+    1552: ldc2_w        #458                // double 16.0d
+    1555: ldc2_w        #650                // double 1.6d
+    1558: iconst_1
+    1559: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1562: aastore
+    1563: dup
+    1564: bipush        14
+    1566: ldc_w         #652                // String Divine Favor
+    1569: getstatic     #483                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1572: bipush        6
+    1574: sipush        1100
+    1577: bipush        46
+    1579: dconst_0
+    1580: ldc2_w        #442                // double 18.0d
+    1583: ldc2_w        #654                // double 2.1d
+    1586: iconst_1
+    1587: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1590: aastore
+    1591: invokestatic  #496                // Method registerClass:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    1594: ldc           #62                 // String fire
+    1596: bipush        7
+    1598: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+    1601: dup
+    1602: iconst_0
+    1603: ldc_w         #656                // String Flame Weaving
+    1606: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1609: iconst_1
+    1610: sipush        220
+    1613: bipush        11
+    1615: ldc2_w        #440                // double 5.0d
+    1618: ldc2_w        #574                // double 22.0d
+    1621: ldc2_w        #500                // double 0.95d
+    1624: iconst_0
+    1625: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1628: aastore
+    1629: dup
+    1630: iconst_1
+    1631: ldc_w         #658                // String Ignition Orb
+    1634: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1637: iconst_1
+    1638: sipush        280
+    1641: bipush        14
+    1643: ldc2_w        #515                // double 6.0d
+    1646: ldc2_w        #580                // double 24.0d
+    1649: ldc2_w        #511                // double 1.1d
+    1652: iconst_0
+    1653: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1656: aastore
+    1657: dup
+    1658: iconst_2
+    1659: ldc_w         #660                // String Flashfire
+    1662: getstatic     #448                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1665: iconst_1
+    1666: sipush        280
+    1669: bipush        10
+    1671: dconst_0
+    1672: ldc2_w        #524                // double 12.0d
+    1675: ldc2_w        #479                // double 0.45d
+    1678: iconst_0
+    1679: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1682: aastore
+    1683: dup
+    1684: iconst_3
+    1685: ldc_w         #662                // String Inferno Lance
+    1688: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1691: iconst_2
+    1692: sipush        360
+    1695: bipush        19
+    1697: ldc2_w        #563                // double 8.0d
+    1700: ldc2_w        #594                // double 28.0d
+    1703: ldc2_w        #664                // double 1.45d
+    1706: iconst_0
+    1707: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1710: aastore
+    1711: dup
+    1712: iconst_4
+    1713: ldc_w         #666                // String Cremation
+    1716: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1719: iconst_3
+    1720: sipush        520
+    1723: bipush        27
+    1725: ldc2_w        #440                // double 5.0d
+    1728: ldc2_w        #574                // double 22.0d
+    1731: ldc2_w        #517                // double 1.55d
+    1734: iconst_1
+    1735: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1738: aastore
+    1739: dup
+    1740: iconst_5
+    1741: ldc_w         #668                // String Furnace Dominion
+    1744: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1747: iconst_5
+    1748: sipush        780
+    1751: bipush        36
+    1753: ldc2_w        #440                // double 5.0d
+    1756: ldc2_w        #580                // double 24.0d
+    1759: ldc2_w        #431                // double 2.0d
+    1762: iconst_1
+    1763: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1766: aastore
+    1767: dup
+    1768: bipush        6
+    1770: ldc_w         #670                // String Heavenfall
+    1773: getstatic     #483                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1776: bipush        6
+    1778: sipush        1120
+    1781: bipush        48
+    1783: ldc2_w        #563                // double 8.0d
+    1786: ldc2_w        #604                // double 30.0d
+    1789: ldc2_w        #672                // double 2.9d
+    1792: iconst_1
+    1793: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1796: aastore
+    1797: invokestatic  #674                // Method registerMage:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    1800: ldc           #64                 // String storm
+    1802: bipush        8
+    1804: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+    1807: dup
+    1808: iconst_0
+    1809: ldc_w         #677                // String Static Needle
+    1812: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1815: iconst_1
+    1816: sipush        210
+    1819: bipush        10
+    1821: ldc2_w        #515                // double 6.0d
+    1824: ldc2_w        #580                // double 24.0d
+    1827: ldc2_w        #632                // double 0.9d
+    1830: iconst_0
+    1831: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1834: aastore
+    1835: dup
+    1836: iconst_1
+    1837: ldc_w         #679                // String Slipstream
+    1840: getstatic     #448                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1843: iconst_1
+    1844: sipush        260
+    1847: bipush        9
+    1849: dconst_0
+    1850: ldc2_w        #681                // double 13.0d
+    1853: ldc2_w        #555                // double 0.4d
+    1856: iconst_0
+    1857: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1860: aastore
+    1861: dup
+    1862: iconst_2
+    1863: ldc_w         #683                // String Thunderclap
+    1866: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1869: iconst_1
+    1870: sipush        300
+    1873: bipush        15
+    1875: dconst_0
+    1876: ldc2_w        #563                // double 8.0d
+    1879: ldc2_w        #500                // double 0.95d
+    1882: iconst_0
+    1883: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1886: aastore
+    1887: dup
+    1888: iconst_3
+    1889: ldc_w         #685                // String Lightning Rod
+    1892: getstatic     #477                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1895: iconst_2
+    1896: sipush        380
+    1899: bipush        18
+    1901: ldc2_w        #440                // double 5.0d
+    1904: ldc2_w        #574                // double 22.0d
+    1907: ldc2_w        #590                // double 1.15d
+    1910: iconst_0
+    1911: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1914: aastore
+    1915: dup
+    1916: iconst_4
+    1917: ldc_w         #687                // String Chain Lightning
+    1920: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1923: iconst_3
+    1924: sipush        500
+    1927: bipush        25
+    1929: ldc2_w        #440                // double 5.0d
+    1932: ldc2_w        #580                // double 24.0d
+    1935: ldc2_w        #517                // double 1.55d
+    1938: iconst_1
+    1939: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1942: aastore
+    1943: dup
+    1944: iconst_5
+    1945: ldc_w         #689                // String Thunderhead
+    1948: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1951: iconst_4
+    1952: sipush        620
+    1955: bipush        30
+    1957: ldc2_w        #515                // double 6.0d
+    1960: ldc2_w        #588                // double 26.0d
+    1963: ldc2_w        #691                // double 1.8d
+    1966: iconst_1
+    1967: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1970: aastore
+    1971: dup
+    1972: bipush        6
+    1974: ldc_w         #693                // String Skybreaker
+    1977: getstatic     #464                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    1980: iconst_5
+    1981: sipush        760
+    1984: bipush        36
+    1986: ldc2_w        #563                // double 8.0d
+    1989: ldc2_w        #594                // double 28.0d
+    1992: ldc2_w        #695                // double 2.15d
+    1995: iconst_1
+    1996: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    1999: aastore
+    2000: dup
+    2001: bipush        7
+    2003: ldc_w         #697                // String Tempest Incarnate
+    2006: getstatic     #483                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2009: bipush        6
+    2011: sipush        1120
+    2014: bipush        48
+    2016: ldc2_w        #473                // double 4.0d
+    2019: ldc2_w        #594                // double 28.0d
+    2022: ldc2_w        #699                // double 2.85d
+    2025: iconst_1
+    2026: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2029: aastore
+    2030: invokestatic  #674                // Method registerMage:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    2033: ldc           #66                 // String arcane
+    2035: bipush        8
+    2037: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+    2040: dup
+    2041: iconst_0
+    2042: ldc_w         #701                // String Magical Eye
+    2045: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2048: iconst_1
+    2049: sipush        320
+    2052: bipush        9
+    2054: ldc2_w        #473                // double 4.0d
+    2057: ldc2_w        #580                // double 24.0d
+    2060: ldc2_w        #460                // double 0.35d
+    2063: iconst_0
+    2064: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2067: aastore
+    2068: dup
+    2069: iconst_1
+    2070: ldc_w         #703                // String Aether Bolt
+    2073: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2076: iconst_1
+    2077: sipush        210
+    2080: bipush        10
+    2082: ldc2_w        #515                // double 6.0d
+    2085: ldc2_w        #580                // double 24.0d
+    2088: ldc2_w        #500                // double 0.95d
+    2091: iconst_0
+    2092: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2095: aastore
+    2096: dup
+    2097: iconst_2
+    2098: ldc_w         #705                // String Vector Step
+    2101: getstatic     #448                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2104: iconst_1
+    2105: sipush        260
+    2108: bipush        9
+    2110: dconst_0
+    2111: ldc2_w        #546                // double 14.0d
+    2114: ldc2_w        #555                // double 0.4d
+    2117: iconst_0
+    2118: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2121: aastore
+    2122: dup
+    2123: iconst_3
+    2124: ldc_w         #707                // String Polarity Sphere
+    2127: getstatic     #477                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2130: iconst_1
+    2131: sipush        320
+    2134: bipush        15
+    2136: ldc2_w        #440                // double 5.0d
+    2139: ldc2_w        #494                // double 20.0d
+    2142: ldc2_w        #632                // double 0.9d
+    2145: iconst_0
+    2146: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2149: aastore
+    2150: dup
+    2151: iconst_4
+    2152: ldc_w         #709                // String Runic Relay
+    2155: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2158: iconst_2
+    2159: sipush        420
+    2162: bipush        16
+    2164: dconst_0
+    2165: ldc2_w        #458                // double 16.0d
+    2168: ldc2_w        #711                // double 0.55d
+    2171: iconst_0
+    2172: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2175: aastore
+    2176: dup
+    2177: iconst_5
+    2178: ldc_w         #713                // String Astral Arsenal
+    2181: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2184: iconst_3
+    2185: sipush        520
+    2188: bipush        25
+    2190: ldc2_w        #440                // double 5.0d
+    2193: ldc2_w        #580                // double 24.0d
+    2196: ldc2_w        #507                // double 1.5d
+    2199: iconst_1
+    2200: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2203: aastore
+    2204: dup
+    2205: bipush        6
+    2207: ldc_w         #715                // String Dimensional Rend
+    2210: getstatic     #464                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2213: iconst_5
+    2214: sipush        760
+    2217: bipush        35
+    2219: ldc2_w        #586                // double 7.0d
+    2222: ldc2_w        #594                // double 28.0d
+    2225: ldc2_w        #717                // double 2.2d
+    2228: iconst_1
+    2229: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2232: aastore
+    2233: dup
+    2234: bipush        7
+    2236: ldc_w         #719                // String Grand Formula: Convergence
+    2239: getstatic     #483                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2242: bipush        6
+    2244: sipush        1160
+    2247: bipush        49
+    2249: ldc2_w        #563                // double 8.0d
+    2252: ldc2_w        #604                // double 30.0d
+    2255: ldc2_w        #721                // double 2.95d
+    2258: iconst_1
+    2259: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2262: aastore
+    2263: invokestatic  #674                // Method registerMage:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    2266: ldc           #68                 // String barrier
+    2268: bipush        7
+    2270: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+    2273: dup
+    2274: iconst_0
+    2275: ldc_w         #723                // String Fracture Bolt
+    2278: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2281: iconst_1
+    2282: sipush        230
+    2285: bipush        10
+    2287: ldc2_w        #440                // double 5.0d
+    2290: ldc2_w        #574                // double 22.0d
+    2293: ldc2_w        #542                // double 0.85d
+    2296: iconst_0
+    2297: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2300: aastore
+    2301: dup
+    2302: iconst_1
+    2303: ldc_w         #725                // String Repulsion Frame
+    2306: getstatic     #448                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2309: iconst_1
+    2310: sipush        290
+    2313: bipush        10
+    2315: dconst_0
+    2316: ldc2_w        #451                // double 10.0d
+    2319: ldc2_w        #479                // double 0.45d
+    2322: iconst_0
+    2323: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2326: aastore
+    2327: dup
+    2328: iconst_2
+    2329: ldc_w         #727                // String Prism Rampart
+    2332: getstatic     #552                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2335: iconst_1
+    2336: sipush        360
+    2339: bipush        15
+    2341: dconst_0
+    2342: ldc2_w        #524                // double 12.0d
+    2345: ldc2_w        #711                // double 0.55d
+    2348: iconst_0
+    2349: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2352: aastore
+    2353: dup
+    2354: iconst_3
+    2355: ldc_w         #729                // String Sealing Prism
+    2358: getstatic     #477                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2361: iconst_2
+    2362: sipush        430
+    2365: bipush        18
+    2367: ldc2_w        #440                // double 5.0d
+    2370: ldc2_w        #494                // double 20.0d
+    2373: ldc2_w        #542                // double 0.85d
+    2376: iconst_0
+    2377: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2380: aastore
+    2381: dup
+    2382: iconst_4
+    2383: ldc_w         #731                // String Mirror Ward
+    2386: getstatic     #552                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2389: iconst_3
+    2390: sipush        520
+    2393: bipush        22
+    2395: dconst_0
+    2396: ldc2_w        #524                // double 12.0d
+    2399: ldc2_w        #490                // double 0.8d
+    2402: iconst_1
+    2403: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2406: aastore
+    2407: dup
+    2408: iconst_5
+    2409: ldc_w         #733                // String Resonant Collapse
+    2412: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2415: iconst_4
+    2416: sipush        650
+    2419: bipush        29
+    2421: ldc2_w        #473                // double 4.0d
+    2424: ldc2_w        #574                // double 22.0d
+    2427: ldc2_w        #475                // double 1.65d
+    2430: iconst_1
+    2431: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2434: aastore
+    2435: dup
+    2436: bipush        6
+    2438: ldc_w         #735                // String Absolute Bastion
+    2441: getstatic     #483                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2444: bipush        6
+    2446: sipush        1080
+    2449: bipush        44
+    2451: dconst_0
+    2452: ldc2_w        #458                // double 16.0d
+    2455: ldc2_w        #737                // double 1.75d
+    2458: iconst_1
+    2459: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2462: aastore
+    2463: invokestatic  #674                // Method registerMage:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    2466: ldc           #70                 // String curse
+    2468: iconst_5
+    2469: anewarray     #159                // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Skill
+    2472: dup
+    2473: iconst_0
+    2474: ldc_w         #701                // String Magical Eye
+    2477: getstatic     #569                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2480: iconst_1
+    2481: sipush        320
+    2484: bipush        9
+    2486: ldc2_w        #473                // double 4.0d
+    2489: ldc2_w        #580                // double 24.0d
+    2492: ldc2_w        #460                // double 0.35d
+    2495: iconst_0
+    2496: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2499: aastore
+    2500: dup
+    2501: iconst_1
+    2502: ldc_w         #739                // String Hex Bolt
+    2505: getstatic     #437                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2508: iconst_1
+    2509: sipush        220
+    2512: bipush        10
+    2514: ldc2_w        #440                // double 5.0d
+    2517: ldc2_w        #574                // double 22.0d
+    2520: ldc2_w        #632                // double 0.9d
+    2523: iconst_0
+    2524: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2527: aastore
+    2528: dup
+    2529: iconst_2
+    2530: ldc_w         #741                // String Creeping Miasma
+    2533: getstatic     #477                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2536: iconst_1
+    2537: sipush        330
+    2540: bipush        15
+    2542: ldc2_w        #473                // double 4.0d
+    2545: ldc2_w        #442                // double 18.0d
+    2548: ldc2_w        #743                // double 0.75d
+    2551: iconst_0
+    2552: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2555: aastore
+    2556: dup
+    2557: iconst_3
+    2558: ldc_w         #745                // String Malefic Burst
+    2561: getstatic     #502                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2564: iconst_1
+    2565: sipush        340
+    2568: bipush        17
+    2570: ldc2_w        #473                // double 4.0d
+    2573: ldc2_w        #442                // double 18.0d
+    2576: ldc2_w        #422                // double 1.05d
+    2579: iconst_0
+    2580: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2583: aastore
+    2584: dup
+    2585: iconst_4
+    2586: ldc_w         #747                // String Culling
+    2589: getstatic     #464                // Field com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind.HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    2592: iconst_3
+    2593: sipush        500
+    2596: bipush        25
+    2598: ldc2_w        #440                // double 5.0d
+    2601: ldc2_w        #574                // double 22.0d
+    2604: ldc2_w        #475                // double 1.65d
+    2607: iconst_1
+    2608: invokestatic  #424                // Method skill:(Ljava/lang/String;Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;IIIDDDZ)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;
+    2611: aastore
+    2612: invokestatic  #674                // Method registerMage:(Ljava/lang/String;[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Skill;)V
+    2615: return
+}

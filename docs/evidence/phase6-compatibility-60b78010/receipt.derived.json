@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "run": 47300429921,
+  "job": 144930308755,
+  "artifact": 15824198827,
+  "original_python_unit_cases": 841,
+  "actual_server_cases": 1,
+  "zero_native_failure_error_skip": true,
+  "conditional_family_contribution_step": "skipped as authored for integration/phase6 branch; no required gate skipped",
+  "actual_runtime_mods": 11,
+  "native_stages": {
+    "manifest": "pass",
+    "mod_downloads": "pass",
+    "loader_install": "pass",
+    "startup": "pass",
+    "tick_save_shutdown": "pass"
+  },
+  "actual_published_first_party_sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+  "published_first_party_version": "0.6.0-alpha.1",
+  "native_elapsed_seconds": 93.76,
+  "original_log": {
+    "bytes": 206292,
+    "git_blob": "a058a9045d9697c4239df3339bcd7c447c7938b6",
+    "sha256": "e13f6519e1e1a0fb88b86530140fd312cf3fd675cf7f30b0decf8a5c4ba22304"
+  },
+  "scope": "Actual current workflow and server startup/tick/save/shutdown using the still-published alpha.1 pack. Not the future16-archive/schema3 alpha.2 pack or client gameplay acceptance.",
+  "single_original_job_log_retrieval": true,
+  "new_native_execution_by_reviewer": false
+}

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "preserved_original_failed_native_journey",
+  "source": "fa2d039415c3fe8a6037664b3ff2b7052ffbe1f7",
+  "tree": "a621372cc8cb033540ede2186a84996bc0b64ad2",
+  "run_id": 47267521775,
+  "job_id": 144821698281,
+  "artifact": {
+    "schema": 1,
+    "artifact_id": 15816148701,
+    "run_id": 47267521775,
+    "job_id": 144821698281,
+    "source": "fa2d039415c3fe8a6037664b3ff2b7052ffbe1f7",
+    "tree": "a621372cc8cb033540ede2186a84996bc0b64ad2",
+    "archive_size_bytes": 10960695,
+    "archive_sha256": "7cef44a4b0a681ca98cb615a5b4f6d84d02ba0119549ce432275978f8f974a6f",
+    "all_member_crcs_pass": true,
+    "member_count": 39,
+    "expanded_bytes": 12681210
+  },
+  "original_job_conclusion": "failure",
+  "original_native_step_conclusion": "failure",
+  "original_strict_step": "skipped",
+  "independent_strict_replay": "FAIL: The modern-world run did not finish successfully.",
+  "actual_terminal": {
+    "reason": "native-schedule",
+    "step": "walk through the actual native open doors for metro_transfer leg 1",
+    "hosted_log_line": 10209,
+    "total_elapsed_millis": 4404853,
+    "global_total_limit_millis": 4500000
+  },
+  "original_checks": 786,
+  "original_screenshots": 36,
+  "reload_empty": true,
+  "actual_authoritative_riding_progress_rows": 1082,
+  "all_selected_vehicle_server_riding_reads_empty": true,
+  "partial_observations": "Two paid international TRAIN legs and earlier road receipts completed; no METRO, AIR, charter, private-aircraft or reopen acceptance.",
+  "compressed_originals": {
+    "result.json": {
+      "original": {
+        "size_bytes": 920186,
+        "sha256": "c3a15091ea0f24b2b40de9a90e37289c62ee8ee1d57e1af594e5bd9b3f1086c1",
+        "git_blob": "8972bacf412bfaddff82f1c2e63ef118d2c46a2a"
+      },
+      "lossless_gzip": {
+        "size_bytes": 75305,
+        "sha256": "a4e44dbd67dae5ae1df013942ae8ab87448bc4a5b072ec54405ffb5c266572b3",
+        "git_blob": "c3b6d37165c7cb6d151b826b420c6cdb15d15faa"
+      },
+      "decompressed_bytes_equal": true,
+      "archive_member": true
+    },
+    "diagnostic-latest.log.txt": {
+      "original": {
+        "size_bytes": 259832,
+        "sha256": "2f1eac23376bca6e0cbccb2f33e232d498951b034c21b2859fdd447cd6728d15",
+        "git_blob": "710c22be3663a0357632fabe76b7a13e358ca4e5"
+      },
+      "lossless_gzip": {
+        "size_bytes": 23732,
+        "sha256": "5fb205def735c97e323be5478f5826201a121fe1d677f963b5677b30004b14fb",
+        "git_blob": "da3dd499c5a9f7b31fe19d9db25cc5e4104d39b7"
+      },
+      "decompressed_bytes_equal": true,
+      "archive_member": true
+    },
+    "hosted-job.original.log.txt": {
+      "original": {
+        "size_bytes": 4243863,
+        "sha256": "98265cbf1a48372d4f79a4c15d74407e339aafbc7a8a746d116dc2b421ba9ee8",
+        "git_blob": "4fe6e1b4f320e8137ae6cb011c0ff2acdb5bdea7"
+      },
+      "lossless_gzip": {
+        "size_bytes": 445479,
+        "sha256": "2a68734237a5149ce48988c6a6a82a95a960431e44952c3130ac1a65cd602b17",
+        "git_blob": "ffe3103bb825853917f10f96fe71741464b11e40"
+      },
+      "decompressed_bytes_equal": true,
+      "archive_member": false
+    }
+  },
+  "original_full_log_previously_uploaded": "4fe6e1b4f320e8137ae6cb011c0ff2acdb5bdea7",
+  "image_scope": "No PNGs copied into this compact failure bundle and no new image inspection claimed. All36 original frames remain in the hash-verified Actions ZIP and exact member manifest.",
+  "limits": [
+    "Client following positions are not authoritative rider admission.",
+    "No actual packet send/receipt or private native update timer was captured.",
+    "The native-schedule deadline failed before the4500000ms global budget; no timeout is widened.",
+    "Native bytecode supports the ordinary-input mechanism but does not prove the private timer or packet history of the old failed run."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only native entity lifetime source analysis; no fixture correction or runtime claim",
+  "diagnostic_source": "6ffd01f2ed9ffe88ac48196a7e3549ba3557b647",
+  "original_snapshot_blob": "aadb75301eff955c08dd6de628d0bd001ab45a18",
+  "original_snapshot_independently_fetched_and_git_hashed": true,
+  "observed": {
+    "false_conjuncts": [
+      "observed_original_object"
+    ],
+    "observer_size": 1,
+    "current_boss_uuid": "2bef34fa-6c0c-493e-8195-c04a599c79bf",
+    "current_boss_ticks": 43,
+    "stage_elapsed_native_ticks": 1,
+    "health": 5683.44,
+    "max_health": 5683.44
+  },
+  "sources": {
+    "source_archive": "/workspace/scratch/f4c6675a8493/gradle-cache/caches/neoformruntime/intermediate_results/sourcesWithNeoForge_c27764b7a30f2bf728484099f782a0465b572a3f_output.zip",
+    "source_archive_sha256": "cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3",
+    "files": [
+      {
+        "member": "net/minecraft/world/level/entity/PersistentEntitySectionManager.java",
+        "path": "/dev/shm/phase6-client-20261204/native-entity-lifetime-review/PersistentEntitySectionManager.java",
+        "size_bytes": 20144,
+        "sha256": "12122c6cd7e2645f9e8d1f3f495298e70e68b9631da5d5ea883199718c255395"
+      },
+      {
+        "member": "net/minecraft/world/level/chunk/storage/EntityStorage.java",
+        "path": "/dev/shm/phase6-client-20261204/native-entity-lifetime-review/EntityStorage.java",
+        "size_bytes": 6510,
+        "sha256": "bcebab541a366207a6f10f8d45b540b995b5a1cb89723b2b44a204cc03774a80"
+      },
+      {
+        "member": "net/minecraft/server/level/ServerLevel.java",
+        "path": "/dev/shm/phase6-client-20261204/native-entity-lifetime-review/ServerLevel.java",
+        "size_bytes": 77451,
+        "sha256": "8d1086b8e63b11d340853e7595a63f2f27edc0d690311c9a0d46d5098eb21925"
+      },
+      {
+        "member": "net/minecraft/world/entity/EntityType.java",
+        "path": "/dev/shm/phase6-client-20261204/native-entity-lifetime-review/EntityType.java",
+        "size_bytes": 64977,
+        "sha256": "a41c8270be7f5e14592181cba8cf135b9a2a8441b9e3badc859b60b9d35bb3f8"
+      },
+      {
+        "member": "net/neoforged/neoforge/event/entity/EntityJoinLevelEvent.java",
+        "path": "/dev/shm/phase6-client-20261204/native-entity-lifetime-review/EntityJoinLevelEvent.java",
+        "size_bytes": 2150,
+        "sha256": "63f3a66ce430bc4ca49ae03190733f95baad7387a85c5417450d9947acca929f"
+      }
+    ],
+    "additional_inputs": [
+      {
+        "file": "DungeonMobLevelAdapter.class",
+        "size_bytes": 16292,
+        "sha256": "b239023c99bb43dd5b7236ee119fb436a1294b92e326882dbf516a21d70d5009",
+        "git_blob": "bc88ec780e3b5dff5b9629fc9efd5601d6f01513"
+      },
+      {
+        "file": "DungeonMobLevelAdapter.spawnExact.bytecode.txt",
+        "size_bytes": 21945,
+        "sha256": "85c9a28af6fa695dea29264a02fd6b6c554f217bc201359f1266e0a5c24ba2f2",
+        "git_blob": "68a10ca492b0ecc0e02897d9b80eddca4beeee4c"
+      },
+      {
+        "file": "pure_class_reader.py",
+        "size_bytes": 2674,
+        "sha256": "fe413c1a06a996d8326c57cfd692a0fb71a9a764bd35178c4eac701ee90bac7b",
+        "git_blob": "5e394f0155976d5835fb99c32f4ada053394c399"
+      }
+    ]
+  },
+  "pinned_slr_jar": {
+    "path": "/workspace/scratch/f4c6675a8493/hunters-and-gates/addon/.runtime-libs/SLR1.3.3.jar",
+    "size_bytes": 42573194,
+    "sha256": "06faf641fa6e294c8d33029458bd4a5fd70eee1a00ceadd3ff0fbc57495ecbeb"
+  },
+  "source_findings": [
+    "IdentityHashMap-backed originalNativeBosses contains exact Java object references; mutable equals/hashCode is not a mechanism.",
+    "PersistentEntitySectionManager.storeChunkSections serializes saved entities; processChunkUnload unloadEntity sets UNLOADED_TO_CHUNK and drops native callback (source lines189–236).",
+    "EntityStorage.loadEntities reads native saved Entities and calls EntityType.loadEntitiesRecursive (42–68); EntityType.create(NBT,level) calls the registered type factory then loads NBT (1095–1106), yielding a new Java object.",
+    "PersistentEntitySectionManager.processPendingLoads calls addEntity(...,true) (243–249). addEntity posts EntityJoinLevelEvent with loadedFromDisk=true before UUID admission (78–85); this native reload does not run DungeonMobLevelAdapter.spawnExact.",
+    "The deepest pinned spawnExact overload writes runtime metadata at bytecode169, sets persistence at376, calls addFreshEntity at382, rejects false/discards at418–447, then stabilizes and returns success with the same local Mob at448–463.",
+    "Because EntityJoinLevelEvent is posted before native UUID admission, observing its spawnExact stack alone is not independent proof that native registration completed; the existing tracked-body/current-entity conjunction remains essential."
+  ],
+  "interpretation": "The native code supports a possible unload/reload identity discontinuity that the stack-only passive identity set would not recognize. The diagnostic proves only that the current object is not in the retained identity set; it does not record the set member UUID, original removal reason, native disk load, duplicate admission, or a transition chain. No actual unload/reload or replacement cause is established.",
+  "constraints_for_any_later_review": [
+    "Do not accept arbitrary tags or an unobserved UUID match as a replacement original.",
+    "Retain actual native encounter/tracked UUID/type/provenance/alive/full-health constraints and actual boss damage/death/drop custody.",
+    "If runtime continuity is claimed, require concrete original native lifetime evidence; passing static source analysis is not that evidence.",
+    "No preload, authority expansion, movement, timer, spawn, registration, resurrection or runtime change was made."
+  ],
+  "verification": "Pure Python ZIP/class reader and cached source inspection only; no JVM, javap, Gradle or native test execution."
+}

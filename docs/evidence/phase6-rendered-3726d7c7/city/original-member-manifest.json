@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "independent_original_zip_verification",
+  "artifact_id": 15785233513,
+  "run_id": 47227833394,
+  "job_id": 144686737520,
+  "artifact_name": "huntersgates-rendered-cities-3726d7c709efcf73698f6be857a79bca257968d6",
+  "api_bytes": 2253189,
+  "api_sha256": "a313e6fc1247959f3279c95705b137fa973db1f2418f994ce284634c0a3dac07",
+  "computed_bytes": 2253189,
+  "computed_sha256": "a313e6fc1247959f3279c95705b137fa973db1f2418f994ce284634c0a3dac07",
+  "zip_crc_verified": true,
+  "member_count": 9,
+  "png_count": 5,
+  "elapsed_seconds": 0.3902757200121414,
+  "members": [
+    {
+      "member": "capital_skyline.png",
+      "crc32": "97ae8225",
+      "compressed_bytes": 546238,
+      "bytes": 563355,
+      "sha256": "ce97843dbfbca77628480cf62ac03bdba2da2db9ef1ef6a46fa4f5992c97bdda",
+      "git_blob": "7cd508a2592375681df3f218175a6fbaee691a0f"
+    },
+    {
+      "member": "cities_creation.png",
+      "crc32": "0047e67e",
+      "compressed_bytes": 58615,
+      "bytes": 72828,
+      "sha256": "8822e7f6b873a3db5ba9e576d6520af84ea34666f3eff88f06cfc0254153efaa",
+      "git_blob": "6d1887e8fe6228b7734888da26eab5f18321adc3"
+    },
+    {
+      "member": "city_rejoined.png",
+      "crc32": "0ff02573",
+      "compressed_bytes": 547588,
+      "bytes": 564768,
+      "sha256": "974bb45a703ad2a9790068a1c323013b6c480a37503802900f28a7252847ff21",
+      "git_blob": "d0b3a003478b6bf7835547330c20707f5f92a09b"
+    },
+    {
+      "member": "diagnostic-latest.log.txt",
+      "crc32": "d18c796c",
+      "compressed_bytes": 21275,
+      "bytes": 262054,
+      "sha256": "0bda92308ae4680cfaac3783d35883fa1eb72b8527dfcad68bb5792e1cef7fd2",
+      "git_blob": "05d33fe8788b7a1c1f075be3990c738417493f2b"
+    },
+    {
+      "member": "native-city-tests.xml",
+      "crc32": "dec12187",
+      "compressed_bytes": 25566,
+      "bytes": 125506,
+      "sha256": "58788ae8700742317a0e7eae8368e2695874f85b901506acd9728cbc4254714a",
+      "git_blob": "946fa8b8ec86b4721762bab33944176e6907e782"
+    },
+    {
+      "member": "regional_skyline.png",
+      "crc32": "c58ea67b",
+      "compressed_bytes": 436203,
+      "bytes": 453549,
+      "sha256": "aaa3bd92a79766c165385e48d8ff5f6aceb7f23f5ff03af1bb6d091437581d9f",
+      "git_blob": "058465d04118908fe687f62672a4a21cc1510b97"
+    },
+    {
+      "member": "result.json",
+      "crc32": "29faf48f",
+      "compressed_bytes": 102115,
+      "bytes": 5680990,
+      "sha256": "c974a8b6cd0420144eed94cfedce315caec5d1620613deeab901f40634453ad6",
+      "git_blob": "7764a34b340ec526a123d9e1637563bfad6ae540"
+    },
+    {
+      "member": "roads_status.png",
+      "crc32": "741ab813",
+      "compressed_bytes": 505809,
+      "bytes": 521881,
+      "sha256": "f24751495c55bb11169b69167df94406a188a4232df3c7345884e1c5c4bfc08e",
+      "git_blob": "410ad76a6d2db67d5ec4a40a0c71736e7bf31206"
+    },
+    {
+      "member": "terrain-calibration.json",
+      "crc32": "ee20ca35",
+      "compressed_bytes": 8586,
+      "bytes": 133149,
+      "sha256": "f1be6b330e9a63da3dfa9110988970fba90956f1e8924db420a99271de8489d1",
+      "git_blob": "73973fd16c075329742fec69e13815d88384f7d0"
+    }
+  ]
+}

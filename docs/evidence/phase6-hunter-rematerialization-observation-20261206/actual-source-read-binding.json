@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "kind": "BOAT1_exact_tested_source_reads",
+  "source_head": "df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+  "source_tree": "dc0833d8bcdcdd5c755aca81808c57007f6df31f",
+  "sole_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "full_plan": "4842d821943b8ef696db42f4c99cc28326f25029",
+  "actual_tree_peer": "ef820e769371c67d8649d202587ae6dbf2be2d0e",
+  "reads": [
+    {
+      "key": "hunter_fixture",
+      "identity": {
+        "size_bytes": 15197,
+        "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+        "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+      },
+      "path": null,
+      "binding": {
+        "kind": "root_cached_actual_plan_tuple_and_complete_immutable_blob_read",
+        "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportHunterCityTravelGameTests.java"
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "fixture",
+      "identity": {
+        "size_bytes": 17655,
+        "sha256": "d93029ad6b385117512d1bd324a7d91ae4ba8d40658e3a5c85a7fbced2241101",
+        "git_blob": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19"
+      },
+      "path": null,
+      "binding": {
+        "kind": "complete_reviewed_pinned_blob_read",
+        "note": "BOAT fixture/helper and canonical workflow are bound by the complete actual BOAT1 composition peer."
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "helper",
+      "identity": {
+        "size_bytes": 15445,
+        "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+        "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+      },
+      "path": null,
+      "binding": {
+        "kind": "complete_reviewed_pinned_blob_read",
+        "note": "BOAT fixture/helper and canonical workflow are bound by the complete actual BOAT1 composition peer."
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "bridge",
+      "identity": {
+        "size_bytes": 13090,
+        "sha256": "fa8ecf2ef2de2e918024d072aee6754efb9bff58be08663d4531555ee846c1f4",
+        "git_blob": "0729c6b02649b7ccc39f0f3db10513a5460c8ac2"
+      },
+      "path": "addon/src/main/java/com/huntersandgates/citylife/TransportHunterBridge.java",
+      "binding": {
+        "kind": "complete_exact_commit_file_read",
+        "response_sha": "0729c6b02649b7ccc39f0f3db10513a5460c8ac2",
+        "encoding": "utf-8",
+        "display_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/df198afb89b8cbb4ee7ad396e175453dbaefc60d/addon/src/main/java/com/huntersandgates/citylife/TransportHunterBridge.java"
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "travel",
+      "identity": {
+        "size_bytes": 24069,
+        "sha256": "d72a1ba872cb2de837ee11fd24d662c838b7534f195b137c103cd303b0375df6",
+        "git_blob": "fe3238be38af4430717d595e20efdc36cd0e1e96"
+      },
+      "path": "addon/src/main/java/com/huntersandgates/citylife/HunterCityTravel.java",
+      "binding": {
+        "kind": "complete_exact_commit_file_read",
+        "response_sha": "fe3238be38af4430717d595e20efdc36cd0e1e96",
+        "encoding": "utf-8",
+        "display_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/df198afb89b8cbb4ee7ad396e175453dbaefc60d/addon/src/main/java/com/huntersandgates/citylife/HunterCityTravel.java"
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "presence_invoker",
+      "identity": {
+        "size_bytes": 993,
+        "sha256": "624d973664668efaef473a3c3001730fb1690ae0c15c1a6496fa7dde05443ba2",
+        "git_blob": "6e2703ce8aec9b26886346fdbd13160879ab8038"
+      },
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/CityHunterPresenceInvoker.java",
+      "binding": {
+        "kind": "complete_exact_commit_file_read",
+        "response_sha": "6e2703ce8aec9b26886346fdbd13160879ab8038",
+        "encoding": "utf-8",
+        "display_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/df198afb89b8cbb4ee7ad396e175453dbaefc60d/addon/src/main/java/com/huntersandgates/society/mixin/CityHunterPresenceInvoker.java"
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "presence_mixin",
+      "identity": {
+        "size_bytes": 1568,
+        "sha256": "67f3c0585e50974fb7c11a835ea16ce5b06a5c0bba57bb53fd0e109204788eed",
+        "git_blob": "d50ea3edb7333bf4f97f75b385601a75dae8433b"
+      },
+      "path": "addon/src/main/java/com/huntersandgates/society/mixin/CityHunterPresenceMixin.java",
+      "binding": {
+        "kind": "complete_exact_commit_file_read",
+        "response_sha": "d50ea3edb7333bf4f97f75b385601a75dae8433b",
+        "encoding": "utf-8",
+        "display_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/df198afb89b8cbb4ee7ad396e175453dbaefc60d/addon/src/main/java/com/huntersandgates/society/mixin/CityHunterPresenceMixin.java"
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "society_services",
+      "identity": {
+        "size_bytes": 3084,
+        "sha256": "130ef528a32bef1b5c08654f4435020aa62e6c8d5a3d4f5227d4377bf41baca6",
+        "git_blob": "36df851a13667ae7a366c0d50ff8f2ff4d04e27e"
+      },
+      "path": "addon/src/main/java/com/huntersandgates/society/SocietyServices.java",
+      "binding": {
+        "kind": "complete_exact_commit_file_read",
+        "response_sha": "36df851a13667ae7a366c0d50ff8f2ff4d04e27e",
+        "encoding": "utf-8",
+        "display_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/df198afb89b8cbb4ee7ad396e175453dbaefc60d/addon/src/main/java/com/huntersandgates/society/SocietyServices.java"
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "citylife_service",
+      "identity": {
+        "size_bytes": 80445,
+        "sha256": "c234cbabf677d0805c258ba7cbe5be0ecf4ce265879db024df4a73b84cb0b0b5",
+        "git_blob": "83a535740452f671d1b75ed80b9cad6b68b4b79e"
+      },
+      "path": "addon/src/main/java/com/huntersandgates/citylife/CityLifeService.java",
+      "binding": {
+        "kind": "complete_exact_commit_file_read",
+        "response_sha": "83a535740452f671d1b75ed80b9cad6b68b4b79e",
+        "encoding": "utf-8",
+        "display_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/df198afb89b8cbb4ee7ad396e175453dbaefc60d/addon/src/main/java/com/huntersandgates/citylife/CityLifeService.java"
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "citylife_fixture",
+      "identity": {
+        "size_bytes": 123642,
+        "sha256": "c76482bf97ac1551f8b2350e639c71229e5f4999fd375c2804ecc630108f0d8a",
+        "git_blob": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee"
+      },
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "binding": {
+        "kind": "complete_exact_commit_file_read",
+        "response_sha": "5d354e84ad0e0703b2e5c5b77c967971bdbb27ee",
+        "encoding": "utf-8",
+        "display_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/df198afb89b8cbb4ee7ad396e175453dbaefc60d/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java"
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "transport_service",
+      "identity": {
+        "size_bytes": 46829,
+        "sha256": "b262b2fad0f16b882fc39b98ac24e011f7aa4e95e7bf11828f2bd9cfb3ba951f",
+        "git_blob": "c681aea7bfafe7a831542920ef127a9958396632"
+      },
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/TransportService.java",
+      "binding": {
+        "kind": "complete_exact_commit_file_read",
+        "response_sha": "c681aea7bfafe7a831542920ef127a9958396632",
+        "encoding": "utf-8",
+        "display_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/df198afb89b8cbb4ee7ad396e175453dbaefc60d/addon/src/main/java/com/huntersandgates/transport/service/TransportService.java"
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "modern_workflow",
+      "identity": {
+        "size_bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      "path": null,
+      "binding": {
+        "kind": "complete_reviewed_pinned_blob_read",
+        "note": "BOAT fixture/helper and canonical workflow are bound by the complete actual BOAT1 composition peer."
+      },
+      "full_content_rehashed": true
+    },
+    {
+      "key": "build",
+      "identity": {
+        "size_bytes": 72488,
+        "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+        "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+      },
+      "path": "addon/build.gradle",
+      "binding": {
+        "kind": "complete_exact_commit_file_read",
+        "response_sha": "51cb07182a024ed56f8449ed9229aa0b5984a21e",
+        "encoding": "utf-8",
+        "display_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/df198afb89b8cbb4ee7ad396e175453dbaefc60d/addon/build.gradle"
+      },
+      "full_content_rehashed": true
+    }
+  ],
+  "scope": "Metadata above is copied from the complete exact-commit file reads. Source bytes remain available under each immutable Git blob. No full-tree request, native source archive/JAR acquisition or original endpoint."
+}

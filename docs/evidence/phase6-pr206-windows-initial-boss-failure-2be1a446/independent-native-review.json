@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "independent_read_only_failed_guard_review",
+  "status": "failure_constituent_unobserved",
+  "scope": "Original2be Windows NPC first acquisition only; no code change, native execution, rerun, or acceptance waiver.",
+  "source": {
+    "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+    "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+    "fixture_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyGodAcquisitionGameTests.java",
+    "fixture_git_blob": "f49ce3525056753e2a7e252d0f39e367c33b96ee",
+    "fixture_sha256": "23aa83c9f98caad3840292ce23875296834f13ee0be4fb83e61583f0d9e1f05f",
+    "fixture_bytes": 56894,
+    "exact_file_matches_original_source_manifest": true,
+    "source_manifest_sha256": "0a080284f27118e74af008006041e84bd9ac6265244801123aceb89725fb881a"
+  },
+  "originals": {
+    "run": 47274969158,
+    "job": 144846949361,
+    "artifact": 15813087429,
+    "xml_sha256": "24ad68d393020dbd46aec8655ac5db341273ffe99ad7f9cac0dd42df17ca10ca",
+    "xml_bytes": 417,
+    "decoded_full_log_git_blob": "4470f461c17d39bd3df09aa47a697a7404edb974",
+    "decoded_full_log_sha256": "8b08a4ae8d958cba81a2e667ba8267c6b0aaf9854c21de1c6a6ac8b3f5d1ef9d",
+    "decoded_full_log_bytes": 496330,
+    "original_archive_retrieval_and_crc_owner": "phase6_ci_audit"
+  },
+  "failure": {
+    "test": "huntersgates:npc_aegis_native_acquisition",
+    "fixture_stage": 3,
+    "source_line": 447,
+    "message": "The untouched native spawn carries its original instance/encounter/marker provenance and full health",
+    "xml_case_seconds": 8.509,
+    "gametest_server_completion_seconds": 9.651,
+    "preceding_guards_passed": [
+      "encounter activated with nonempty tracked mob set",
+      "exactly one tracked native boss",
+      "current dungeon entity lookup non-null",
+      "LivingEntity with exact authored boss registry type"
+    ],
+    "conjuncts_in_original_short_circuit_order": [
+      "originalNativeBosses.contains(boss)",
+      "runtime-spawn tag true",
+      "native instance tag equals original instance UUID",
+      "native encounter tag equals original encounter key",
+      "native marker tag equals original marker ID",
+      "original lair bounds contain current boss block position",
+      "boss.isAlive()",
+      "boss health equals boss max health"
+    ],
+    "failed_constituent": null,
+    "initial_boss_health_assignment_reached": false,
+    "stage4_fixture_attack_loop_reached": false,
+    "phase0_exit_query_reached": false
+  },
+  "original_selected_log_lines": [
+    {
+      "line": 1559,
+      "text": "2026-12-04T05:44:25.4522233Z [05:44:25] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=2 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=b4e6f969-90b5-4996-a248-63cca4ca75e4 boss=none attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=0 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=980dcd85-dd1b-46bd-a8fb-5d7ffab8ad8b health=615.3761 removed=null nativeBodyLoaded=true"
+    },
+    {
+      "line": 1562,
+      "text": "2026-12-04T05:44:26.3539626Z [05:44:26] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED gate=b420f3bf-5923-485b-a135-bd531195375f body=980dcd85-dd1b-46bd-a8fb-5d7ffab8ad8b instance=b4e6f969-90b5-4996-a248-63cca4ca75e4 loaded=false forced=false removal=UNLOADED_TO_CHUNK negative_controls=passed"
+    },
+    {
+      "line": 1564,
+      "text": "2026-12-04T05:44:27.9519620Z net.minecraft.gametest.framework.GameTestAssertException: The untouched native spawn carries its original instance/encounter/marker provenance and full health"
+    }
+  ],
+  "observation_limits": [
+    "Last stage2 progress boss=none is the unassigned fixture boss field; it is not evidence that no native boss had spawned.",
+    "The last original helper status was alive/loaded with zero fixture attacks, counted hits and altar strikes; no post-assignment boss health, native tags or lair position was logged.",
+    "The compound failure can establish no particular health, provenance, original-object membership or location cause.",
+    "No HG_NPC_PHASE0_TERMINAL or HG_TEST_NATIVE_KEEPALIVE_REPLIES marker occurs in the original dedicated scrubbed log; this is absent observation, not proof of zero challenges or a connection failure.",
+    "Native-custody receipt files are absent because the acquisition stopped before combat/death/collection; the original strict receipt failure remains valid.",
+    "The earlier ad4 Linux/Windows NPC successes do not qualify this source or explain the failure."
+  ],
+  "next_supported_action": "If root authorizes a diagnostic addition, freeze the original conjunction and message once, retain a finite failure-only scalar/identity/pose/provenance snapshot, then assert that same predicate. No gameplay or admission correction is supported by these originals."
+}

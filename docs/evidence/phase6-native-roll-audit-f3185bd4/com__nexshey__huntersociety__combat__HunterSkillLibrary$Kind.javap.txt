@@ -1,0 +1,227 @@
+Compiled from "HunterSkillLibrary.java"
+public final class com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind extends java.lang.Enum<com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind> {
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind STRIKE;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind HEAVY_STRIKE;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind DASH_STRIKE;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind RANGED;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind AOE;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind CONTROL;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind DEFENSE;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind TAUNT;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind HEAL;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind GROUP_HEAL;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind BUFF;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind STEALTH;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind ESCAPE;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind ULTIMATE;
+    descriptor: Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  private static final com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind[] $VALUES;
+    descriptor: [Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+
+  public static com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind[] values();
+    descriptor: ()[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    Code:
+       0: getstatic     #46                 // Field $VALUES:[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+       3: invokevirtual #50                 // Method "[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;".clone:()Ljava/lang/Object;
+       6: checkcast     #51                 // class "[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;"
+       9: areturn
+
+  public static com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind valueOf(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    Code:
+       0: ldc           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+       2: aload_0
+       3: invokestatic  #55                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+       6: checkcast     #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+       9: areturn
+
+  private com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind();
+    descriptor: (Ljava/lang/String;I)V
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #61                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+       6: return
+
+  private static com.nexshey.huntersociety.combat.HunterSkillLibrary$Kind[] $values();
+    descriptor: ()[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+    Code:
+       0: bipush        14
+       2: anewarray     #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+       5: dup
+       6: iconst_0
+       7: getstatic     #3                  // Field STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      10: aastore
+      11: dup
+      12: iconst_1
+      13: getstatic     #7                  // Field HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      16: aastore
+      17: dup
+      18: iconst_2
+      19: getstatic     #10                 // Field DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      22: aastore
+      23: dup
+      24: iconst_3
+      25: getstatic     #13                 // Field RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      28: aastore
+      29: dup
+      30: iconst_4
+      31: getstatic     #16                 // Field AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      34: aastore
+      35: dup
+      36: iconst_5
+      37: getstatic     #19                 // Field CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      40: aastore
+      41: dup
+      42: bipush        6
+      44: getstatic     #22                 // Field DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      47: aastore
+      48: dup
+      49: bipush        7
+      51: getstatic     #25                 // Field TAUNT:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      54: aastore
+      55: dup
+      56: bipush        8
+      58: getstatic     #28                 // Field HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      61: aastore
+      62: dup
+      63: bipush        9
+      65: getstatic     #31                 // Field GROUP_HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      68: aastore
+      69: dup
+      70: bipush        10
+      72: getstatic     #34                 // Field BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      75: aastore
+      76: dup
+      77: bipush        11
+      79: getstatic     #37                 // Field STEALTH:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      82: aastore
+      83: dup
+      84: bipush        12
+      86: getstatic     #40                 // Field ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      89: aastore
+      90: dup
+      91: bipush        13
+      93: getstatic     #43                 // Field ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      96: aastore
+      97: areturn
+
+  static {};
+    descriptor: ()V
+    Code:
+       0: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+       3: dup
+       4: ldc           #65                 // String STRIKE
+       6: iconst_0
+       7: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+      10: putstatic     #3                  // Field STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      13: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+      16: dup
+      17: ldc           #67                 // String HEAVY_STRIKE
+      19: iconst_1
+      20: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+      23: putstatic     #7                  // Field HEAVY_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      26: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+      29: dup
+      30: ldc           #68                 // String DASH_STRIKE
+      32: iconst_2
+      33: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+      36: putstatic     #10                 // Field DASH_STRIKE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      39: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+      42: dup
+      43: ldc           #69                 // String RANGED
+      45: iconst_3
+      46: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+      49: putstatic     #13                 // Field RANGED:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      52: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+      55: dup
+      56: ldc           #70                 // String AOE
+      58: iconst_4
+      59: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+      62: putstatic     #16                 // Field AOE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      65: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+      68: dup
+      69: ldc           #71                 // String CONTROL
+      71: iconst_5
+      72: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+      75: putstatic     #19                 // Field CONTROL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      78: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+      81: dup
+      82: ldc           #72                 // String DEFENSE
+      84: bipush        6
+      86: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+      89: putstatic     #22                 // Field DEFENSE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+      92: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+      95: dup
+      96: ldc           #73                 // String TAUNT
+      98: bipush        7
+     100: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+     103: putstatic     #25                 // Field TAUNT:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     106: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+     109: dup
+     110: ldc           #74                 // String HEAL
+     112: bipush        8
+     114: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+     117: putstatic     #28                 // Field HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     120: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+     123: dup
+     124: ldc           #75                 // String GROUP_HEAL
+     126: bipush        9
+     128: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+     131: putstatic     #31                 // Field GROUP_HEAL:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     134: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+     137: dup
+     138: ldc           #76                 // String BUFF
+     140: bipush        10
+     142: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+     145: putstatic     #34                 // Field BUFF:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     148: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+     151: dup
+     152: ldc           #77                 // String STEALTH
+     154: bipush        11
+     156: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+     159: putstatic     #37                 // Field STEALTH:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     162: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+     165: dup
+     166: ldc           #78                 // String ESCAPE
+     168: bipush        12
+     170: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+     173: putstatic     #40                 // Field ESCAPE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     176: new           #1                  // class com/nexshey/huntersociety/combat/HunterSkillLibrary$Kind
+     179: dup
+     180: ldc           #79                 // String ULTIMATE
+     182: bipush        13
+     184: invokespecial #66                 // Method "<init>":(Ljava/lang/String;I)V
+     187: putstatic     #43                 // Field ULTIMATE:Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     190: invokestatic  #80                 // Method $values:()[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     193: putstatic     #46                 // Field $VALUES:[Lcom/nexshey/huntersociety/combat/HunterSkillLibrary$Kind;
+     196: return
+}

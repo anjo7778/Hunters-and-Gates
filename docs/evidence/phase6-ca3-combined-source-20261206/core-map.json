@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "kind": "complete_Core_interior_fixture_source_evidence_peer_bound_map",
+  "source_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "source_path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19306,
+      "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+      "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1",
+      "full_readback": true,
+      "before": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/canonical-fixture.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/check_geometry.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10780,
+      "sha256": "efc9c130e742fe763e75760c272bdd1892586e7215e12c99c5b45f051720ff3c",
+      "git_blob": "30d7ce5f4c5389a9139924418e5b4b8f7640dfcd",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/formation_arena.nbt",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 46968,
+      "sha256": "327cb0774aa61a7641bcfe6552f4fbe829eed71389d33a668e3e5d56b2c18e0e",
+      "git_blob": "81fb312678bac757e7593419905fa0c4538bb135",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/full-snapshot.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3062,
+      "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+      "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/geometry-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8492,
+      "sha256": "1819da009881cca2e84176048f297d78e3a6d86c6c3728b6475e50e686388658",
+      "git_blob": "9a92a5552321ae481e618b8a087b1702e58441bd",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3092,
+      "sha256": "1cbb41d7caa72ee879bf6bedd3c141ad88f8c1299d5a521750a1c25ff40a82b8",
+      "git_blob": "313961516fb3cedae87900b010434b34351bc99c",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/inspect_template.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2958,
+      "sha256": "ec5c4d0df1577f47eae07d26b625bdec3b4cbffe49ff0fb635576889fbf5190b",
+      "git_blob": "0379568304953878f3bccadff3634b1ae3d87860",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1856,
+      "sha256": "dcf1d3eb1afa318bd649e55f03d5a3f5853dd891b95cfdca163cfcea5882b0ce",
+      "git_blob": "6ba650b47c2c8a861d8740d7fe65f7083d65e2bf",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6962,
+      "sha256": "af5f0018d18c43418fac3c5bd99b4c3dbd5d3fea32fe4bbf3b20c00784bb3347",
+      "git_blob": "d78e2833edff812d2d21571c893b6047a0f38b4b",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/template-base64-response.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 65187,
+      "sha256": "4a2e0841cd7c05dbc11ed4f663ff19827675408da8fb0436ce1e5241ca004827",
+      "git_blob": "07383c60a52e9005a7ca25e2420601cb16dc3dbe",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/template-summary.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1673,
+      "sha256": "4dedd3cf566147d85efdf67bc538ae7a2eb3a52564257028385f15037e09f376",
+      "git_blob": "952432b85fe3cd905c4d86a136f8f8c857cf95d8",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/template-text-read-rejection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 551,
+      "sha256": "3532edc64f54844d63a1a7a4339daeb8cba4610766528f6f7b4fe7bd226aa21b",
+      "git_blob": "28488279290f58a09009557b499ae9e7493dff15",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-fixture-space-20261206/without-snapshot.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3070,
+      "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+      "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb",
+      "imported_from": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/author-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8553,
+      "sha256": "542f93d8d509775fe3716cfb15af7528ae21237864dd1312b788c8a0c3b5a5ec",
+      "git_blob": "1d77a494ffebd7c59e65e5a63ecb7e7f8775a41c",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/author-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2700,
+      "sha256": "46c788e44a148d4b42bfba3436ffa59c941df6a1e4bf35e6a7c718ed519d4530",
+      "git_blob": "2b3098ca6c3cd5809465ec8d89cde2b79a575801",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/author-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 11216,
+      "sha256": "9623005adf8f68518046b22ded9a92cac47890134f7d48208de058192caa1d64",
+      "git_blob": "3a065cd9825e889f737faa6c7ffc3a24a4eedefb",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/ci-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7327,
+      "sha256": "3cf6255d43e2e3adc8bb532905779f54ef46ce800ecb1e023fa8bf1c49bd18af",
+      "git_blob": "456ac11e51dcab33b98cc8fb40eb61f2ee972c15",
+      "imported_from": "d6db5ae003f0f867909cc3867c25c7e73602a6e4",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/ci-source-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1854,
+      "sha256": "6f1d54ef805c59ade30013d90adb5cb795421ef58490f69413575e652f9eba0e",
+      "git_blob": "29c4bcf4e8cba6a73bae841ede328d5f44088ad5",
+      "imported_from": "d6db5ae003f0f867909cc3867c25c7e73602a6e4",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/ci-source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1376,
+      "sha256": "c697517c33b2bb4e35c0c061a80ff4d6c68eeadc78163480262bd551162a3986",
+      "git_blob": "d6db5ae003f0f867909cc3867c25c7e73602a6e4",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3682,
+      "sha256": "d52858eb9883d2a017ecaf97908e8eac809a7afec2bf4103e37674bcda88e563",
+      "git_blob": "411fb929c0a4153ccabd9b2dca509e12cf1688b9",
+      "imported_from": "d6db5ae003f0f867909cc3867c25c7e73602a6e4",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/ci-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3922,
+      "sha256": "fd567dc9a315eaf68388460569069d8e1b0f266cc100100493bff6f74eb83a78",
+      "git_blob": "b81b9e9cc57261d75b89f13a17342d6f5513d042",
+      "imported_from": "d6db5ae003f0f867909cc3867c25c7e73602a6e4",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/geometry-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4217,
+      "sha256": "4c3c1275fcf604cbfa650a17b5409d61b7e6145adcf6b64a46842fcff6b9a522",
+      "git_blob": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3568,
+      "sha256": "23aed2a64011c3a4f5bf3f5979c60272860b0d924c179a6314ca478fdf779ef4",
+      "git_blob": "016b73b1607d8feb0523222b14987e99d3e6a626",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/is1-analysis-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2008,
+      "sha256": "011f8b29fd23eafb6799c8d37129b0166bbbf102d46da661e1a67da24c5f5038",
+      "git_blob": "c104018da68af405c2aba92a6c8be6d0ab1e6bf3",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/is1-collision-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1680,
+      "sha256": "ee66f112b3c05f8867568aa746372ec4badbc730e1b95b3ee67e47bca60bec2a",
+      "git_blob": "be235977989c796db668d70bd5ecf986a402c4e5",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/source-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2568,
+      "sha256": "4cf6e464ea9a545d938728b69428825c88738fa853ebd5c49ef512d84e95742e",
+      "git_blob": "630015ecdcda1c0495a01e9adfbcffe4ed0ae22a",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 633,
+      "sha256": "5ed85e1f906a3ee45eef557be72ba7e9da31e8398eee9b2fa8b759b8cec08176",
+      "git_blob": "5cb2779d1001e972b41ab173bf1cf225fa52a9b4",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/source-rationale.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7314,
+      "sha256": "b7e91c7a9f4e45d844493d749572814638e75d83e397c1fc98d432029c4f0da5",
+      "git_blob": "0764087f1704eb14d5c30061ae313b81a05f9706",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1713,
+      "sha256": "f0e6451887bc0fd46ebe0a30d39e2674ac86a0d8ebfe95942af8177835f5910d",
+      "git_blob": "aa84d6317bbb94737da68eb6a0c846befa0c1caa",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10498,
+      "sha256": "99f7f53905328cf6193398709f62d1cfd8dc1535a0951ced3fb9edf9b4b6eb29",
+      "git_blob": "e3fd9a96aa2f3681513c6b47aac4ab9b1d8b5f1c",
+      "full_readback": true,
+      "imported_from": "c104018da68af405c2aba92a6c8be6d0ab1e6bf3",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/checker.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 15568,
+      "sha256": "2f30f1abe07e62e6f2526e747aae9ae782c900e452263118036a916b3363cae3",
+      "git_blob": "b428fa51b0f518c4e279170789d810d46954f2e8",
+      "full_readback": true,
+      "imported_from": "c104018da68af405c2aba92a6c8be6d0ab1e6bf3",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6547,
+      "sha256": "0383957d15a9afdfe200d4732f359beaf2093ac4f1340fd814c7a815f6732012",
+      "git_blob": "da57e129ea0a88cf8da4460c1d1dadbe44653e4c",
+      "full_readback": true,
+      "imported_from": "c104018da68af405c2aba92a6c8be6d0ab1e6bf3",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 35509,
+      "sha256": "88bb811f16e52fa456cc35c9713998fc601473b496f6b86409b5535617d1fd5c",
+      "git_blob": "8e07f0624c287e383b72ffe7a8e048b41e7d86a4",
+      "full_readback": true,
+      "imported_from": "c104018da68af405c2aba92a6c8be6d0ab1e6bf3",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 24736,
+      "sha256": "c834c000b28bfaff1496594fd0309c00af1127d5d28bcbd95af23a69b122aac0",
+      "git_blob": "5170e73ddb0400b1e66608a7d9d85d57b74391b0",
+      "full_readback": true,
+      "imported_from": "c104018da68af405c2aba92a6c8be6d0ab1e6bf3",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9028,
+      "sha256": "d708ff3006f247cc8e25478c203052cf73ec470e2606325def22ef5a8c591186",
+      "git_blob": "632398b7d8ac9c684e96c2361cef814ab8a7e855",
+      "imported_from": "be235977989c796db668d70bd5ecf986a402c4e5",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2000,
+      "sha256": "6129bb4e036f97f7b868b6cd46ffd8c71c33090ff92dce4d81452af2a291d3d7",
+      "git_blob": "ebf0c7afa125b70b7099c4d98b72fb9ae7705de8",
+      "imported_from": "be235977989c796db668d70bd5ecf986a402c4e5",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8586,
+      "sha256": "83b4bb7d3b68efea81a4d303dfc4645a159623348a03cef6979b9cddf787782d",
+      "git_blob": "5dd062bce0890d3a223ec8342f14a3f22f2b7ad4",
+      "imported_from": "be235977989c796db668d70bd5ecf986a402c4e5",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6799,
+      "sha256": "316adfef8b174c5a83c4f3e24891f42548ebd0a09e3ddf74b4a6cb2844a2c23d",
+      "git_blob": "9febaca3f0daf9757b5e66cf7c7cd57c2390c5ff",
+      "imported_from": "be235977989c796db668d70bd5ecf986a402c4e5",
+      "complete_content_verified": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-collision-boundary-peer-20261206/source-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 18601,
+      "sha256": "f01182d3a99a102bcbed321708a7a90af19572ed02af78a2df7db5b92de22079",
+      "git_blob": "a44981eba9ca7878a608db5474dbff1312884465",
+      "imported_from": "be235977989c796db668d70bd5ecf986a402c4e5",
+      "complete_content_verified": true
+    }
+  ],
+  "counts": {
+    "total_paths": 40,
+    "source_replacements": 1,
+    "evidence_paths": 39
+  },
+  "runtime_selected": false
+}

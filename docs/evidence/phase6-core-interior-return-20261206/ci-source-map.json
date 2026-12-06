@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "core_interior_fixture_independent_source_peer_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/ci-source-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3922,
+      "sha256": "fd567dc9a315eaf68388460569069d8e1b0f266cc100100493bff6f74eb83a78",
+      "git_blob": "b81b9e9cc57261d75b89f13a17342d6f5513d042"
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/ci-source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3682,
+      "sha256": "d52858eb9883d2a017ecaf97908e8eac809a7afec2bf4103e37674bcda88e563",
+      "git_blob": "411fb929c0a4153ccabd9b2dca509e12cf1688b9"
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/ci-source-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7327,
+      "sha256": "3cf6255d43e2e3adc8bb532905779f54ef46ce800ecb1e023fa8bf1c49bd18af",
+      "git_blob": "456ac11e51dcab33b98cc8fb40eb61f2ee972c15"
+    },
+    {
+      "path": "docs/evidence/phase6-core-interior-return-20261206/ci-source-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1854,
+      "sha256": "6f1d54ef805c59ade30013d90adb5cb795421ef58490f69413575e652f9eba0e",
+      "git_blob": "29c4bcf4e8cba6a73bae841ede328d5f44088ad5"
+    }
+  ]
+}

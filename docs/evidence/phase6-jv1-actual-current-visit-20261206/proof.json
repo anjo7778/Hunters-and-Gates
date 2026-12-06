@@ -1,0 +1,513 @@
+{
+  "schema": 1,
+  "kind": "JV1_actual_log_and_source_branch_proof",
+  "status": "OBSERVED_CLASSIFICATION_GAP_NO_COUNTERFACTUAL_SUCCESS",
+  "passed": 124,
+  "checks": [
+    {
+      "name": "log complete immutable identity",
+      "pass": true
+    },
+    {
+      "name": "source complete immutable identity",
+      "pass": true
+    },
+    {
+      "name": "terminalRaw complete immutable identity",
+      "pass": true
+    },
+    {
+      "name": "sourceBindingRaw complete immutable identity",
+      "pass": true
+    },
+    {
+      "name": "custodyRaw complete immutable identity",
+      "pass": true
+    },
+    {
+      "name": "terminal status 47607612953",
+      "pass": true
+    },
+    {
+      "name": "terminal conclusion 47607612953",
+      "pass": true
+    },
+    {
+      "name": "terminal source 47607612953",
+      "pass": true
+    },
+    {
+      "name": "attempt 47607612953",
+      "pass": true
+    },
+    {
+      "name": "terminal status 145949715242",
+      "pass": true
+    },
+    {
+      "name": "terminal conclusion 145949715242",
+      "pass": true
+    },
+    {
+      "name": "terminal source 145949715242",
+      "pass": true
+    },
+    {
+      "name": "attempt 145949715242",
+      "pass": true
+    },
+    {
+      "name": "run/job binding",
+      "pass": true
+    },
+    {
+      "name": "push source binding",
+      "pass": true
+    },
+    {
+      "name": "actual step 7",
+      "pass": true
+    },
+    {
+      "name": "actual step 8",
+      "pass": true
+    },
+    {
+      "name": "actual step 9",
+      "pass": true
+    },
+    {
+      "name": "actual step 10",
+      "pass": true
+    },
+    {
+      "name": "single unchanged root custody",
+      "pass": true
+    },
+    {
+      "name": "outer captured schema",
+      "pass": true
+    },
+    {
+      "name": "complete ordered fragments",
+      "pass": true
+    },
+    {
+      "name": "66 bounded ASCII fragments",
+      "pass": true
+    },
+    {
+      "name": "joined exact derived identity",
+      "pass": true
+    },
+    {
+      "name": "current sequence",
+      "pass": true
+    },
+    {
+      "name": "current payload shape",
+      "pass": true
+    },
+    {
+      "name": "zero current fleet_omitted",
+      "pass": true
+    },
+    {
+      "name": "zero current resources_seen",
+      "pass": true
+    },
+    {
+      "name": "zero current resources_omitted",
+      "pass": true
+    },
+    {
+      "name": "zero current callbacks_seen_in_scope",
+      "pass": true
+    },
+    {
+      "name": "zero current callbacks_excluded_before_freeze",
+      "pass": true
+    },
+    {
+      "name": "zero current owner_filter_original_calls",
+      "pass": true
+    },
+    {
+      "name": "zero current owner_filter_true_returns",
+      "pass": true
+    },
+    {
+      "name": "zero current current_observer_errors",
+      "pass": true
+    },
+    {
+      "name": "one seen fleet",
+      "pass": true
+    },
+    {
+      "name": "unsaturated unclipped current",
+      "pass": true
+    },
+    {
+      "name": "matching itinerary aggregates",
+      "pass": true
+    },
+    {
+      "name": "positive stationary permission denied",
+      "pass": true
+    },
+    {
+      "name": "current native ID unobserved",
+      "pass": true
+    },
+    {
+      "name": "main next route unobserved",
+      "pass": true
+    },
+    {
+      "name": "closed scope original gates pass",
+      "pass": true
+    },
+    {
+      "name": "closed itinerary same observed returns",
+      "pass": true
+    },
+    {
+      "name": "closed moving false positive multiplier rejection",
+      "pass": true
+    },
+    {
+      "name": "source main open branch replay",
+      "pass": true
+    },
+    {
+      "name": "source closed rejection replay",
+      "pass": true
+    },
+    {
+      "name": "entry current context valid",
+      "pass": true
+    },
+    {
+      "name": "entry retained lower path",
+      "pass": true
+    },
+    {
+      "name": "scan retained owner but no candidates",
+      "pass": true
+    },
+    {
+      "name": "original current counts",
+      "pass": true
+    },
+    {
+      "name": "reconcile reconcile_owner_absent",
+      "pass": true
+    },
+    {
+      "name": "reconcile reconcile_context",
+      "pass": true
+    },
+    {
+      "name": "reconcile reconcile_scan_context",
+      "pass": true
+    },
+    {
+      "name": "reconcile reconcile_owner_changed",
+      "pass": true
+    },
+    {
+      "name": "reconcile reconcile_current_absent",
+      "pass": true
+    },
+    {
+      "name": "reconcile reconcile_no_open_same_door",
+      "pass": true
+    },
+    {
+      "name": "actual same-callback reset",
+      "pass": true
+    },
+    {
+      "name": "empty unrestricted open selections",
+      "pass": true
+    },
+    {
+      "name": "closed handler actual false reason",
+      "pass": true
+    },
+    {
+      "name": "current inner guide unobserved",
+      "pass": true
+    },
+    {
+      "name": "actual postreset state",
+      "pass": true
+    },
+    {
+      "name": "first guide prior preparation",
+      "pass": true
+    },
+    {
+      "name": "latest guide prior ordinary input",
+      "pass": true
+    },
+    {
+      "name": "summary fidelity 1995",
+      "pass": true
+    },
+    {
+      "name": "summary fidelity 2013",
+      "pass": true
+    },
+    {
+      "name": "summary fidelity 2014",
+      "pass": true
+    },
+    {
+      "name": "trigger exact height predicate",
+      "pass": true
+    },
+    {
+      "name": "trigger no forward jump after clear",
+      "pass": true
+    },
+    {
+      "name": "packet raw source slice",
+      "pass": true
+    },
+    {
+      "name": "packet raw identity",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 6719",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 6719",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 6794",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 6794",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 6869",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 6869",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 6944",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 6944",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 6717",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 6717",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 6998",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 6998",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 7075",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 7075",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 3817",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 3817",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 4942",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 4942",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 4990",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 4990",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 6550",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 6550",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 6600",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 6600",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 7076",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 7076",
+      "pass": true
+    },
+    {
+      "name": "literal exact slice 7256",
+      "pass": true
+    },
+    {
+      "name": "literal full identity 7256",
+      "pass": true
+    },
+    {
+      "name": "exact source span S1",
+      "pass": true
+    },
+    {
+      "name": "exact source span S2",
+      "pass": true
+    },
+    {
+      "name": "exact source span S3",
+      "pass": true
+    },
+    {
+      "name": "exact source span S4",
+      "pass": true
+    },
+    {
+      "name": "exact source span S5",
+      "pass": true
+    },
+    {
+      "name": "exact source span S6",
+      "pass": true
+    },
+    {
+      "name": "exact source span S7",
+      "pass": true
+    },
+    {
+      "name": "exact source span S8",
+      "pass": true
+    },
+    {
+      "name": "exact source span S9",
+      "pass": true
+    },
+    {
+      "name": "exact source span S10",
+      "pass": true
+    },
+    {
+      "name": "exact source span S11",
+      "pass": true
+    },
+    {
+      "name": "exact source span S12",
+      "pass": true
+    },
+    {
+      "name": "exact source span S13",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 110",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 111",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 112",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 113",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 114",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 115",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 116",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 117",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 118",
+      "pass": true
+    },
+    {
+      "name": "exact original source expression 119",
+      "pass": true
+    },
+    {
+      "name": "failure text not watchdog",
+      "pass": true
+    },
+    {
+      "name": "four supported original phases",
+      "pass": true
+    },
+    {
+      "name": "trigger exact copied downstream",
+      "pass": true
+    },
+    {
+      "name": "later independent clocks",
+      "pass": true
+    }
+  ],
+  "derived_decoding": "Consumes the already decoded packet/outer objects; does not reparse the packet, instantiate any report parser/factory, fetch originals, or execute native code.",
+  "limitations": [
+    "Current fleet ID/geometry equivalence is unobserved.",
+    "The cause and duration of the native permission false are unbound.",
+    "Prospective owner-current-only correction is not implemented or validated by this proof."
+  ],
+  "original_endpoints": 0,
+  "native_processes": 0,
+  "source_mutations": 0
+}

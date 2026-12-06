@@ -1,0 +1,36 @@
+{
+  "actual_original_source_commit": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "head_commit": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "read_only_git_object_check": true,
+  "files": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+      "git_blob_sha": "5604edc51cb8c88284a4fe013ff510f08da09fe7",
+      "sha256": "4250f11a08bae649641cb8bc5bf7c535c978a80a8c996a6cd2b5149531997a68",
+      "size": 11686,
+      "unchanged_from_6db": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/tournament/TournamentService.java",
+      "git_blob_sha": "fb059a033900815af2e840c31cce582f92faf576",
+      "sha256": "f993d562ca27d95d325b06097ee9db1fa6ec9947998953192eec824e48f47d16",
+      "size": 66933,
+      "unchanged_from_6db": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/EntityDepartureCleanup.java",
+      "git_blob_sha": "6fac6258331d6a768b2cd1adbe2effe68f266b73",
+      "sha256": "46ec96b1ff2a9d4cbd32ac1a58544c29cb4c2a54ea6908362f431638e3f5fe91",
+      "size": 4170,
+      "unchanged_from_6db": true
+    },
+    {
+      "path": "addon/src/main/java/com/huntersandgates/platform/PowerTargets.java",
+      "git_blob_sha": "476de68a0b597f9bfac6e6ef6e0145bb6f64f176",
+      "sha256": "65a3090cd48060426b0aa7b91d478505b445d3af155ef9f0f2fd507dc3440129",
+      "size": 10106,
+      "unchanged_from_6db": true
+    }
+  ]
+}

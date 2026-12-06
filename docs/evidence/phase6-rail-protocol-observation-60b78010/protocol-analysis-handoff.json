@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "Independent pinned native protocol review and unimplemented actual-call observation proposal",
+  "prefix": "docs/evidence/phase6-mtr-3f-protocol-review",
+  "source": "3f5b92c6edb185f0f3c509e474eacee8431b4dbf",
+  "files": [
+    {
+      "name": "independent-review.json",
+      "path": "/dev/shm/phase6-ci-mtr-3f-protocol-review/independent-review.json",
+      "size": 10850,
+      "sha256": "6322a4233fcfd2bf060557e2f643652db1349487e24022e59dcbbe5f908a7734",
+      "git_blob": "3567043666d86735ed7924c2d2b8622783e0857e",
+      "uploaded_blob": "3567043666d86735ed7924c2d2b8622783e0857e"
+    },
+    {
+      "name": "hook-proposal.json",
+      "path": "/dev/shm/phase6-ci-mtr-3f-protocol-review/hook-proposal.json",
+      "size": 6517,
+      "sha256": "4a102288c8b2bed654780b8f149aef0302e8bc3b4dc2c32f827bcf46c57686a8",
+      "git_blob": "31567ad92853cb5becd100719b5aba0ac86920e1",
+      "uploaded_blob": "31567ad92853cb5becd100719b5aba0ac86920e1"
+    },
+    {
+      "name": "source-binding.json",
+      "path": "/dev/shm/phase6-ci-mtr-3f-protocol-review/source-binding.json",
+      "size": 2967,
+      "sha256": "8b94e2531d61c9fc3fb3bdc5e454c183cd3deaa16f74b7ac097c2ecc1f975149",
+      "git_blob": "be033b2010521e4a4a8627deab0be33ae1ec7e62",
+      "uploaded_blob": "be033b2010521e4a4a8627deab0be33ae1ec7e62"
+    },
+    {
+      "name": "pinned-protocol-binding.json",
+      "path": "/dev/shm/phase6-ci-mtr-3f-protocol-review/pinned-protocol-binding.json",
+      "size": 24752,
+      "sha256": "17bb4cf4e9c67f3a0521b2d5ac8f75f68deeedcbdeef0f36d62d53610bd39270",
+      "git_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935",
+      "uploaded_blob": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+    },
+    {
+      "name": "selected-protocol-bytecode.txt",
+      "path": "/dev/shm/phase6-ci-mtr-3f-protocol-review/selected-protocol-bytecode.txt",
+      "size": 159786,
+      "sha256": "254b66a8e3fd6c2458b1397972d46610578ebfb3a860ad03235635496baf2460",
+      "git_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5",
+      "uploaded_blob": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-mtr-3f-protocol-review/independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3567043666d86735ed7924c2d2b8622783e0857e"
+    },
+    {
+      "path": "docs/evidence/phase6-mtr-3f-protocol-review/hook-proposal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31567ad92853cb5becd100719b5aba0ac86920e1"
+    },
+    {
+      "path": "docs/evidence/phase6-mtr-3f-protocol-review/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be033b2010521e4a4a8627deab0be33ae1ec7e62"
+    },
+    {
+      "path": "docs/evidence/phase6-mtr-3f-protocol-review/pinned-protocol-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a997bff08227a2f61d37b54ad8710eca0ba5a935"
+    },
+    {
+      "path": "docs/evidence/phase6-mtr-3f-protocol-review/selected-protocol-bytecode.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30b175b7ec5d26aaae7479177706d2f1bbaee8d5"
+    }
+  ],
+  "limits": [
+    "No source/refs/native/runtime/rerun changed.",
+    "No original packet emission, guard return or disembark event is inferred.",
+    "All original failures and current60b qualification remain separate."
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "source_mode": "exact_committed",
+  "prepared_manifest_sha256": "1845624837543075da67e32558874cd147b5581920f521eb88b616883791c653",
+  "selected_cuts": [
+    "furnishing_intent",
+    "fuel_witness",
+    "staged_witness",
+    "collecting_intent",
+    "capture_witness",
+    "released_markers"
+  ],
+  "started": "2026-12-04T05:46:50.078903+00:00",
+  "cases": [
+    {
+      "cut": "furnishing_intent",
+      "run": "099b3781-8997-49bf-afc2-fe3a2cc45270",
+      "fault_pid": 8860,
+      "fault_exit": 73,
+      "fault_timed_out": false,
+      "fault_wall_seconds": 33.485,
+      "before_resume_owner_sha256": {
+        "level.dat": "903806a5bc4393916dd847d07b1b4f735c1da343d167ade319bfcfde71e90e76",
+        "data/hunter_society.dat": "8591d59a81f492027f2da2aa9aa2bf9c5d1da49040329a68e86428896cbd2354",
+        "data/huntersgates_countries.dat": "8e2d12cc1eeab9333e8a518e75cdb177345556ab6ed04d5dee800694f0e715a1",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/a89875bd-af55-4795-ab19-5670545f7b4a.dat": "bb5f37d9548b30346df873534d85081f98a58bad7cf9dfee9c78ab036a57c2b4",
+        "region/r.1367.1367.mca": "3183be96e1cf52466d51411d87231d0808160a88dda2494cc5c47c3a5382b88d",
+        "entities/r.1367.1367.mca": "4056c93e05193d861f19c46d2bfdd3e8fd1a947aa74bf2abd9134c52ca1383d5"
+      },
+      "resume_pid": 8116,
+      "resume_exit": 0,
+      "resume_timed_out": false,
+      "resume_wall_seconds": 35.875,
+      "after_resume_owner_sha256": {
+        "level.dat": "47dcc3c739daaec2b8401999da2b6f9122ea6429d1a515a56a8acfaf09440f10",
+        "data/hunter_society.dat": "f6ef43e121b253605afb780526fb4b6a4fcff9ffa3986d006bf4f024e3b543df",
+        "data/huntersgates_countries.dat": "f442e7c0559ba0cdf21ab538fbea1113c0abbe76c0c0ef624cb44085fb312e8f",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/a89875bd-af55-4795-ab19-5670545f7b4a.dat": "bb5f37d9548b30346df873534d85081f98a58bad7cf9dfee9c78ab036a57c2b4",
+        "region/r.1367.1367.mca": "3e27b3fbd3949083baa4ffe2097b22c8980452319134be237f077fe7bd723401",
+        "entities/r.1367.1367.mca": "c53d4cbe3729c6931db00fee534bc2d77cd71b334934a3734a74affa8551531f"
+      },
+      "xml_sha256": "4fee0678dacc3d85e6309717d405c22a49861e60803af961167cde17f1edcfdb",
+      "verified": {
+        "cut": "furnishing_intent",
+        "run": "099b3781-8997-49bf-afc2-fe3a2cc45270",
+        "outcome": "protected_incomplete_furnishing",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 0,
+        "native_resume_ticks": 400,
+        "no_replay_ticks": 400
+      },
+      "status": "passed"
+    },
+    {
+      "cut": "fuel_witness",
+      "run": "01ccfd20-52b7-4e7c-b963-4079a438ef6f",
+      "fault_pid": 1320,
+      "fault_exit": 73,
+      "fault_timed_out": false,
+      "fault_wall_seconds": 33.781,
+      "before_resume_owner_sha256": {
+        "level.dat": "3d3de5da8fa590b1e4aeb73997a20425638f1614255ce34d31a8dc06fc36412b",
+        "data/hunter_society.dat": "7192a3acccf1947835662ca0f27671c34b7864965ff62806310f3a2a2b885385",
+        "data/huntersgates_countries.dat": "b936fd2d84a9ca3f1e456b6bb7fe4effe18a937aa44a7c9a6b0600c5b0da04d2",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/f5684d8c-707e-45c6-80d2-8b3d1c77572f.dat": "f78fdfe5fcbd4decdc0d9a1fae8a823ec4340ae0c8717212213bd8ded6e504a0",
+        "region/r.1367.1367.mca": "3fa2a59a37eb3a8abe0a6436f5858d3da38c1f9309dc909db3de2112a0f63cff",
+        "entities/r.1367.1367.mca": "4c3e289fdd295f103f03e354b2b9b93abb525431f0cf5ae538581e3a683d5377"
+      },
+      "resume_pid": 2684,
+      "resume_exit": 0,
+      "resume_timed_out": false,
+      "resume_wall_seconds": 52.031,
+      "after_resume_owner_sha256": {
+        "level.dat": "bda0454d0166ef1f2faff65ed90cf599fee1010e54848c542640c8cbba3d73c6",
+        "data/hunter_society.dat": "e77bff362f40901dcb99f35492ddf37673092e938c60a7bf9f362908d658f416",
+        "data/huntersgates_countries.dat": "d7167087f83c9ed4b80498953c68db4dcc6d8e2bbc6f63beabe15989d1c9c5c9",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/f5684d8c-707e-45c6-80d2-8b3d1c77572f.dat": "f78fdfe5fcbd4decdc0d9a1fae8a823ec4340ae0c8717212213bd8ded6e504a0",
+        "region/r.1367.1367.mca": "2b94d9e0f7f290d5caeec399689c48d638f118857d2cce0da1d20e513b2f53fb",
+        "entities/r.1367.1367.mca": "f09fd409969d6fbab22f4229eb709e7071889db363f0ff412d0be1aef34a707b"
+      },
+      "xml_sha256": "8842746d123accb55d1b63035dc27041cd9f0bcd27852c8e53ac6d319b12e293",
+      "verified": {
+        "cut": "fuel_witness",
+        "run": "01ccfd20-52b7-4e7c-b963-4079a438ef6f",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      "status": "passed"
+    },
+    {
+      "cut": "staged_witness",
+      "run": "63cc99ce-3a6f-4429-884f-8a54bba8b507",
+      "fault_pid": 8000,
+      "fault_exit": 73,
+      "fault_timed_out": false,
+      "fault_wall_seconds": 38.328,
+      "before_resume_owner_sha256": {
+        "level.dat": "659566cedb678ea31c6ee9a2936653abc8c1aa97d8fa1e1bc53c5c028fae0c73",
+        "data/hunter_society.dat": "b20c9b8b057cdc51854655ef0ecb68efece79de76c0435578ab0005765cac648",
+        "data/huntersgates_countries.dat": "c9a4dc05af4d7cd653d8751acc53359049549e0491dc8baa16d055e802fc4a42",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/3beaef0a-1423-4038-9449-116f0926841e.dat": "6187cde86d9d5f1878efe3c2fb83420fba8562d406cfe6242fa5319666bb7b06",
+        "region/r.1367.1367.mca": "183e267bfc7af0d3842dc73fdbe32056268c19c6d51b5b6ce48c9408b21281f4",
+        "entities/r.1367.1367.mca": "d6b45862f907a794a3786ea8a1235e1ed4210d2c105cc420a2d9c9f570ac2db8"
+      },
+      "resume_pid": 1428,
+      "resume_exit": 0,
+      "resume_timed_out": false,
+      "resume_wall_seconds": 48.75,
+      "after_resume_owner_sha256": {
+        "level.dat": "e26d1cf3388a135b53042d2a57eabd5d86c2f6181ce551bcd1e2465203963902",
+        "data/hunter_society.dat": "f1fb893bbdcfe48ffcd20dddd5121560e49b3556d5c6821ce042a7dbfe745d6d",
+        "data/huntersgates_countries.dat": "e137cb566e5faffc4a4cea113536b8941a910ad42e9397712df0d993b9b9b548",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/3beaef0a-1423-4038-9449-116f0926841e.dat": "6187cde86d9d5f1878efe3c2fb83420fba8562d406cfe6242fa5319666bb7b06",
+        "region/r.1367.1367.mca": "75aa656e72ad15b392fc5b2c469f8910682c7dae972a8c086734df05fbe31a38",
+        "entities/r.1367.1367.mca": "83d341d665e59da21068fa2283085a814b003dfcc7917316679a816e4ed19437"
+      },
+      "xml_sha256": "1a1771ba6f133c3c12509063caf976c37b001a89d00f1c05eb95fc2237767006",
+      "verified": {
+        "cut": "staged_witness",
+        "run": "63cc99ce-3a6f-4429-884f-8a54bba8b507",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      "status": "passed"
+    },
+    {
+      "cut": "collecting_intent",
+      "run": "a73ed894-86e4-4b72-953c-c4c67e629695",
+      "fault_pid": 3932,
+      "fault_exit": 73,
+      "fault_timed_out": false,
+      "fault_wall_seconds": 39.343,
+      "before_resume_owner_sha256": {
+        "level.dat": "c60b325b88fa82f742ff0bd0e7c50519ed5a4887376039145bf8fd40a8a11d39",
+        "data/hunter_society.dat": "0950df1a94301da1dbc097deaee1005f0e9896539e95d5bd93285c56f182cd6b",
+        "data/huntersgates_countries.dat": "42da2931cbb5418c6c8e880501e7f45551ad145ee6d4491dace240a882d4d26e",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/c054db70-c782-4468-b94d-6e5109aa723b.dat": "a3d4f119371879632d60d61fd0bb3d1dca9cf09d55df994c2515b2d9394d1cbe",
+        "region/r.1367.1367.mca": "b9e7d18c3d2c0beb8af917d60959defe3b50bca5903572867ee5e608e6fda4c7",
+        "entities/r.1367.1367.mca": "899eaf5477b89348ff3336f6363f743a018eddd55893ac72037edc191f0a2829"
+      },
+      "resume_pid": 3948,
+      "resume_exit": 0,
+      "resume_timed_out": false,
+      "resume_wall_seconds": 48.969,
+      "after_resume_owner_sha256": {
+        "level.dat": "1ca5d37c232033f55dd2e8a602f570828f1b8a454a0bad14ecc12453bb7ee3eb",
+        "data/hunter_society.dat": "0c276e35fdfb156b7a5a0b055e0c078e6ddd8257685d822b2073ede4a9eedd5c",
+        "data/huntersgates_countries.dat": "2e54a69eae8597d0bf62167f27733a1628812c63dc0e3b9e4192dbbce6b3cd93",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/c054db70-c782-4468-b94d-6e5109aa723b.dat": "a3d4f119371879632d60d61fd0bb3d1dca9cf09d55df994c2515b2d9394d1cbe",
+        "region/r.1367.1367.mca": "fb8220ec795b08584c22aa93c92bfa92b57ce089f4e8eb70c8fdfd514ed5ee5c",
+        "entities/r.1367.1367.mca": "50352c699529afed5324c2f29246885112b17ade42a2052889b2d03d8085467f"
+      },
+      "xml_sha256": "7f857bfe28991d0183ed06d615ba41f16e02be3dc4ce01459f6d2606481613fa",
+      "verified": {
+        "cut": "collecting_intent",
+        "run": "a73ed894-86e4-4b72-953c-c4c67e629695",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1522,
+        "no_replay_ticks": 300
+      },
+      "status": "passed"
+    },
+    {
+      "cut": "capture_witness",
+      "run": "3d385d8b-9c81-4ae2-9a9e-b180c0f97ffe",
+      "fault_pid": 6104,
+      "fault_exit": 73,
+      "fault_timed_out": false,
+      "fault_wall_seconds": 52.687,
+      "before_resume_owner_sha256": {
+        "level.dat": "4ddc918ebc047feb1a5721178c55dad9c1e71c12ed9bddfba4c89a990b21fc1c",
+        "data/hunter_society.dat": "7dbd3bfad1017fa3465c68e75ed0ae99d207601292a32552bfa54d3380c6e643",
+        "data/huntersgates_countries.dat": "a6aaf7da89deee79d34ed09acdabc77c471df95791d6b080429460175533eb10",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/90cf6e13-7603-47c9-b899-68b5337d1c0b.dat": "142cc6afaaf8450f8324ae72cd69da9ec7104095e2130802dda48c92347ad753",
+        "region/r.1367.1367.mca": "dc0bdc6ac74bf44870ef1c3e6f936c86649b729ce625328f772072ae1fa74ddc",
+        "entities/r.1367.1367.mca": "8fc19bbb0a402b63451ff2dfc16e86d33837ed9c11488c48cf2d20b21f765a98"
+      },
+      "resume_pid": 6232,
+      "resume_exit": 0,
+      "resume_timed_out": false,
+      "resume_wall_seconds": 48.047,
+      "after_resume_owner_sha256": {
+        "level.dat": "3ab4c2b14277c7d6874ec8fcefaad7c921ff976fb28217945e9d82b8d8e30c08",
+        "data/hunter_society.dat": "6976aeae37c2f557f68de3dffabc6fd5a92a7b1a2dced5e5e9f5ee1997c5d03f",
+        "data/huntersgates_countries.dat": "298b808f0a4f57fa178df1c579ad2e81f05a31ee6e9bb44b9d55771688fb1eb8",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/90cf6e13-7603-47c9-b899-68b5337d1c0b.dat": "142cc6afaaf8450f8324ae72cd69da9ec7104095e2130802dda48c92347ad753",
+        "region/r.1367.1367.mca": "dd0501b1b424c39d04e297ebb4ce97997b9f59c075a6868a3decfc3df89cd60b",
+        "entities/r.1367.1367.mca": "57f8520ea999b234e6c81c5a60d0820847f833b4a488046e39858fee01b252d0"
+      },
+      "xml_sha256": "103a705a5e14dec10dfb58d7131e20384722d6b79be802cf873dc3817dd8d223",
+      "verified": {
+        "cut": "capture_witness",
+        "run": "3d385d8b-9c81-4ae2-9a9e-b180c0f97ffe",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1701,
+        "no_replay_ticks": 300
+      },
+      "status": "passed"
+    },
+    {
+      "cut": "released_markers",
+      "run": "6c19e2e7-bc7d-4e8a-86ab-9c4bdefa0473",
+      "fault_pid": 7928,
+      "fault_exit": 73,
+      "fault_timed_out": false,
+      "fault_wall_seconds": 43.172,
+      "before_resume_owner_sha256": {
+        "level.dat": "ca464da2b9ea1951118bc4ac7caa5ae5a03505d656483784ce6cd264edb452cd",
+        "data/hunter_society.dat": "9663170efb25c59b7da66fd20d0195edae734705ab81d9a2e3eb9a86ee7f05d3",
+        "data/huntersgates_countries.dat": "890abcbbb466444a0521d54439c3d41ec981ac693658243a868df3bd70d22ac5",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/b7514ca7-90a1-483c-9f10-6ac825f86320.dat": "1cbecd30ca1a73ba2bbf5cbefca86e1e7e01738145253223fbc16a01b825de32",
+        "region/r.1367.1367.mca": "a4d3ad5b08999344987838bcf959869f7ccf6e5b95c2cae52901b8bbc8ff15bb",
+        "entities/r.1367.1367.mca": "f43addd8145a762c9936d326285dd695cf7b49f1a388e8de4ee5513f940c62dc"
+      },
+      "resume_pid": 2520,
+      "resume_exit": 0,
+      "resume_timed_out": false,
+      "resume_wall_seconds": 49.406,
+      "after_resume_owner_sha256": {
+        "level.dat": "c1cfa728aaed4209e31382b148dc77f22a03e2022d2f1372b077a664e944317a",
+        "data/hunter_society.dat": "9ed637fc9df5931f5c57faeaab110f07d166264b34f7ca833ba6957c5ce9c4cd",
+        "data/huntersgates_countries.dat": "d1d9b3254988c1d442d8ca64636714af4f592b1f4f726e7f9ed1f2a84e57b16e",
+        "data/huntersgates_infrastructure.dat": "fac6073b2997e4ed9944ad44b419ded6ae562e84291aaaadb72f19d469785e42",
+        "playerdata/b7514ca7-90a1-483c-9f10-6ac825f86320.dat": "1cbecd30ca1a73ba2bbf5cbefca86e1e7e01738145253223fbc16a01b825de32",
+        "region/r.1367.1367.mca": "cfce7f3db819b780222711fa2aa74f9f87ec6fda0f6946058bb146f7e62c2228",
+        "entities/r.1367.1367.mca": "3337af7d02744849f88558a71a782879505750794b702a611fa2e206b2ae5705"
+      },
+      "xml_sha256": "74a5fb69c273bf1de4bf5c05af315c7bd48897df4cda535e519effe96dacfe89",
+      "verified": {
+        "cut": "released_markers",
+        "run": "6c19e2e7-bc7d-4e8a-86ab-9c4bdefa0473",
+        "outcome": "completed_exactly_once",
+        "provider": "sun.nio.fs.WindowsFileSystemProvider",
+        "file_store": "NTFS",
+        "production_count": 1,
+        "native_resume_ticks": 1579,
+        "no_replay_ticks": 300
+      },
+      "status": "passed"
+    }
+  ],
+  "java": "C:\\hostedtoolcache\\windows\\Java_Temurin-Hotspot_jdk\\21.0.13-100000002.0\\x64\\bin\\java.exe",
+  "scope": "Actual native normal-server process recovery; controlled initial paid input fixture",
+  "finished": "2026-12-04T05:56:06.047508+00:00"
+}

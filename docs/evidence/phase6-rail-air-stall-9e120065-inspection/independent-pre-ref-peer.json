@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "kind": "independent_9e_terminal_original_reader_pre_ref_peer",
+  "verdict": "clear_within_fixed_original_spec_and_complete_tree_scope",
+  "candidate_commit": "a2b89e423588c1d901721e4e96583058c2978ddd",
+  "candidate_tree": "3afa372bc40e3445ed047cffcc762cc248ccf8fe",
+  "sole_parent": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "base_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+  "prepared_plan": {
+    "git_blob": "a728d6d62d8472731e21266c60529727f26ca7d4",
+    "size_bytes": 1237399,
+    "sha256": "d9dc2abdcfffb9e7a88d0472decab0f48665df4384526be9848a79855b3a212d"
+  },
+  "tree_checks": {
+    "fresh_complete_recursive_api_reads": true,
+    "base_leaves": 6050,
+    "candidate_leaves": 6051,
+    "preserved": 6050,
+    "replaced": 0,
+    "removed": 0,
+    "added": [
+      {
+        "path": ".github/workflows/phase6-rail-air-stall-evidence-reader.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f8a88758cb48981cd3ad7e6182cb91faf7be4c6"
+      }
+    ],
+    "all_expected_leaf_tuples_equal": true,
+    "independent_base_root": "a63480f356db4746d90423724b29e82e8c55391c",
+    "independent_candidate_root": "3afa372bc40e3445ed047cffcc762cc248ccf8fe",
+    "base_directory_objects_reencoded": 695,
+    "candidate_directory_objects_reencoded": 695,
+    "all_remote_directory_shas_equal": true,
+    "ordered_parent_exact": true
+  },
+  "workflow": {
+    "filled": {
+      "size_bytes": 28842,
+      "sha256": "01d84bc33e1028d37d3ada29f0e5ddea0e1c21037590de8112d94823cef10d2f",
+      "git_blob": "5f8a88758cb48981cd3ad7e6182cb91faf7be4c6"
+    },
+    "reviewed_retention_template": {
+      "size_bytes": 28770,
+      "sha256": "65a732e70ada759796c2edf76df697ded4da530fdad0ca0cb2273171d87acbbb",
+      "git_blob": "567681f42f2a3fe55699fd41f90b39c70ce0d311"
+    },
+    "retention_peer": "a6560837d9119839135dd6b82e29fa94e604064b",
+    "retention_derivation": "a55d0cc93aec82213e94dd722b27fa2c80359300",
+    "changed_lines": [
+      3,
+      20
+    ],
+    "complete_reversal_exact": true,
+    "spec_changes": [
+      {
+        "key": "ready",
+        "before": false,
+        "after": true
+      },
+      {
+        "key": "job_conclusion",
+        "before": null,
+        "after": "failure"
+      },
+      {
+        "key": "artifact_id",
+        "before": null,
+        "after": 15856377223
+      },
+      {
+        "key": "artifact_bytes",
+        "before": null,
+        "after": 11529122
+      },
+      {
+        "key": "artifact_sha256",
+        "before": null,
+        "after": "c695adbfe4af017b1343d1ad00d2e47765b955797af7b217b956b9838a35d0e8"
+      }
+    ],
+    "embedded_standalone_spec_equal": true,
+    "precision": "Four null fields are filled and ready changes false to true; artifact name was already fixed. Only the explanatory comment and embedded JSON line change. All other workflow/Python bytes remain exact."
+  },
+  "original_spec": {
+    "schema": 1,
+    "ready": true,
+    "repository": "anjo7778/Hunters-and-Gates",
+    "source_commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "source_tree": "a63480f356db4746d90423724b29e82e8c55391c",
+    "source_branch": "diagnostic/phase6-rail-air-stall-observation-20261204",
+    "source_workflow": ".github/workflows/phase6-rail-air-stall-observation.yml",
+    "run_id": 47351621447,
+    "run_attempt": 1,
+    "job_id": 145105267837,
+    "job_name": "rendered-journeys",
+    "job_conclusion": "failure",
+    "artifact_id": 15856377223,
+    "artifact_name": "huntersgates-modern-journeys-9e12006541ef97a888b330ed24735e2aef48b819",
+    "artifact_bytes": 11529122,
+    "artifact_sha256": "c695adbfe4af017b1343d1ad00d2e47765b955797af7b217b956b9838a35d0e8",
+    "expected_seed": 24,
+    "expected_country_size": 1024,
+    "git_blob": "b6cd9b926e895ba9ff5a8f02f2a6cb490bdcd54d"
+  },
+  "preserved_api_inputs": {
+    "run": "cf08e4074c0c4a16f6c478836596e448ed13f7ff",
+    "jobs": "ea8f0ad5903250a9cdf2921741943302e9dfabe5",
+    "artifacts": "6e887145764817890ef32a2328ebb3dd6749ee6c"
+  },
+  "original_api_match_checks": {
+    "ready": true,
+    "run_id": true,
+    "run_attempt": true,
+    "run_source": true,
+    "run_branch": true,
+    "run_workflow": true,
+    "run_event": true,
+    "run_terminal_failure": true,
+    "job_id": true,
+    "job_name": true,
+    "job_run": true,
+    "job_source": true,
+    "job_terminal": true,
+    "artifact_id": true,
+    "artifact_name": true,
+    "artifact_size": true,
+    "artifact_sha256": true,
+    "artifact_not_expired": true,
+    "artifact_run": true,
+    "artifact_source": true,
+    "source_tree": true,
+    "repository": true
+  },
+  "source_commit_tree": "Fresh original source commit API independently confirms9e12006541ef97a888b330ed24735e2aef48b819/treea63480f356db4746d90423724b29e82e8c55391c, sole parent6a64c571c609a5d9c7c17ddfe90481d7fe7f669d.",
+  "scope": [
+    "Exactly one isolated read-only evidence-reader workflow is added. Every6050 existing leaf, including native/production/test/verifier and existing workflow source, is preserved.",
+    "Original terminal failure is bound as failure. This helper reads/replays original evidence; it neither reruns the native test nor grants native acceptance.",
+    "Reviewed original ZIP retention remains OUT/original.zip with unchanged download/extraction/portable/report/verifier bounds and always-upload behavior.",
+    "No new original log, artifact or ZIP request, native/Python runtime, ref mutation or launch was performed by this peer.",
+    "Branch absence/CAS and actual launch remain root-owned. Static/V8 exact-byte and Git-object reconstruction do not claim Python/YAML runtime success."
+  ],
+  "native_acceptance_granted": false
+}

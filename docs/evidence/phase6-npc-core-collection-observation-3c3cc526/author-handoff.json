@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "status": "reviewed_observation_only_not_native_qualified",
+  "repository": "anjo7778/Hunters-and-Gates",
+  "base_commit": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+  "base_tree": "e53168253318057d0b6b1bf349194dc29e8b9cfb",
+  "proposed_branch": "diagnostic/phase6-npc-collection-observation-20261204",
+  "source_changes": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3930e3b19ee6dedc187b17809a4490cfa7ad3671",
+      "size": 11691,
+      "sha256": "8ce38cdd61d5604260c9d677c05d120b5dee699a8815ce8db947a3e2c6a146b5",
+      "original_blob": null,
+      "uploaded": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72762d42e0120b09d013023c5249879dd668b4c2",
+      "size": 85575,
+      "sha256": "13879efbcd8dd9d6b528b3e697a2f1d862b58aa54d664bf8ab684b10360e6664",
+      "original_blob": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+      "uploaded": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aa19c2e1b855a8458b435b41fd202e2f9333d56",
+      "size": 2391,
+      "sha256": "87c3b54a8c7f48fa913228b9d12fcc43e91772dc607bd849301a1bc6adad9e83",
+      "original_blob": null,
+      "uploaded": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f2254b408f835bf65c287b3cc448c08d25ad91",
+      "size": 8330,
+      "sha256": "528f9b332f6ea7e55022cec172e4c5bcb6ced74982a3b41515acc6b449311003",
+      "original_blob": null,
+      "uploaded": true
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cb61fa5596b4a5410efefd5b277a2dbce3882b4",
+      "size": 937,
+      "sha256": "d0348662c9a36c81cf865ab2cb3d9e0d61b5eb8443683a4ea9a2e170486ceb61",
+      "original_blob": null,
+      "uploaded": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/META-INF/neoforge.mods.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7493280884e7f75bbb4be304d01a7f8795372673",
+      "size": 908,
+      "sha256": "f581817585f9497411722bbcfc787f560d1e114779c735791a146e2cc35875f1",
+      "original_blob": "7534084bb8522e4c62baae45ae4e4ddaac99ca25",
+      "uploaded": true
+    },
+    {
+      "path": "addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "673b690ee1bdb02d38841e0441d2018bff1a0c00",
+      "size": 329,
+      "sha256": "66147c540dfe40dc6c3f12177f4fd21b88218a03addf453dc9d87d4044a01239",
+      "original_blob": null,
+      "uploaded": true
+    }
+  ],
+  "patch": {
+    "sha": "4f3b6855a8311a5ed73adf61dcc2b17367f401b0",
+    "sha256": "dfbd6f46aadc2092553af0e6a18b4b1e5c694f1076ed5ea98f38e9abb931a96b",
+    "uploaded": true
+  },
+  "evidence_prefix": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526",
+  "evidence_count": 13,
+  "evidence_bytes": 144141,
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "696a66c96fa2d2e1e2d8a8d76c7595f7ccfe4f51"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/candidate.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f3b6855a8311a5ed73adf61dcc2b17367f401b0"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bc5fffb8fa7d0011b1b4054b21eecfd7708f314"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/production-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f01614a9880a96bf652a119a8e2b418453d64ac"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/original-addon-release.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb7440bdfe16b5bed250acdcd43de8bb99513136"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/NpcAegisEscrow.class",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ff0b3ff46072f1d3da44110477a6153fe3f9aa"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/NativeAegisDiscovery.class",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "819cc2d25d02f0f85470e8501086e67d1e003670"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/pure_class_reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e394f0155976d5835fb99c32f4ada053394c399"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/verify_injection_targets.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e330243ca4c56c44edfc6306be5291d948c21d7"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/injection-target-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef00225935b7b6393fa9346e409605cc9757e63f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/client-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9357972e9a2f9451f40fcc181943036d6efe2a11"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/ci-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2285cc8ec2e7efec2c0c15b59bd440e280285b07"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-core-collection-observation-3c3cc526/compiled-artifact-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8acb5ca767c291694c02b815d021c186f8064c12"
+    }
+  ],
+  "evidence_files": [
+    {
+      "name": "README.md",
+      "sha": "696a66c96fa2d2e1e2d8a8d76c7595f7ccfe4f51",
+      "size": 6829,
+      "sha256": "a9af636fcb607c4620bf3a8199fb30c821570c157f918839de345e306bf03bd1",
+      "uploaded": true
+    },
+    {
+      "name": "candidate.patch",
+      "sha": "4f3b6855a8311a5ed73adf61dcc2b17367f401b0",
+      "size": 27997,
+      "sha256": "dfbd6f46aadc2092553af0e6a18b4b1e5c694f1076ed5ea98f38e9abb931a96b",
+      "uploaded": true
+    },
+    {
+      "name": "source-manifest.json",
+      "sha": "4bc5fffb8fa7d0011b1b4054b21eecfd7708f314",
+      "size": 2290,
+      "sha256": "602a3b312828e93b6fe6cb56a0f32eef167032725fd2692faa2f1a9afaa8735e",
+      "uploaded": true
+    },
+    {
+      "name": "production-source-binding.json",
+      "sha": "7f01614a9880a96bf652a119a8e2b418453d64ac",
+      "size": 4417,
+      "sha256": "708f44ef891ac41f03c7bcd9135ec8796850d3cbe126cd1099b5d55accfdddff",
+      "uploaded": true
+    },
+    {
+      "name": "original-addon-release.json",
+      "sha": "cb7440bdfe16b5bed250acdcd43de8bb99513136",
+      "size": 2570,
+      "sha256": "c8513891b299e67aa83c595b83dee1c81216fb5db05a1b8605e494a01e1532cb",
+      "uploaded": true
+    },
+    {
+      "name": "NpcAegisEscrow.class",
+      "sha": "b1ff0b3ff46072f1d3da44110477a6153fe3f9aa",
+      "size": 32626,
+      "sha256": "7fb3e05de1ecf9eea61bae36a80b9a57a3926cfc7e65578aa0f1b22c8021313e",
+      "uploaded": true
+    },
+    {
+      "name": "NativeAegisDiscovery.class",
+      "sha": "819cc2d25d02f0f85470e8501086e67d1e003670",
+      "size": 32514,
+      "sha256": "e10f560fbcad8e961e0877dbaca89650df667e12f514325d0e0d22ccfc93456b",
+      "uploaded": true
+    },
+    {
+      "name": "pure_class_reader.py",
+      "sha": "5e394f0155976d5835fb99c32f4ada053394c399",
+      "size": 2674,
+      "sha256": "fe413c1a06a996d8326c57cfd692a0fb71a9a764bd35178c4eac701ee90bac7b",
+      "uploaded": true
+    },
+    {
+      "name": "verify_injection_targets.py",
+      "sha": "6e330243ca4c56c44edfc6306be5291d948c21d7",
+      "size": 4446,
+      "sha256": "c7b375d8ec97077456640ec07dc4dde24e7d755d023cb456cb43c991ca9d3477",
+      "uploaded": true
+    },
+    {
+      "name": "injection-target-review.json",
+      "sha": "ef00225935b7b6393fa9346e409605cc9757e63f",
+      "size": 12639,
+      "sha256": "3ac9ce324f9df7bfa756cf16f9a06bea96af075d80efd2f0fd6a0d49620a81b1",
+      "uploaded": true
+    },
+    {
+      "name": "client-peer-review.json",
+      "sha": "9357972e9a2f9451f40fcc181943036d6efe2a11",
+      "size": 5871,
+      "sha256": "71d8d8c7a7c886788f90060fd4e7209bfd251e3a063d70962e5a8523dc90c414",
+      "uploaded": true
+    },
+    {
+      "name": "ci-peer-review.json",
+      "sha": "2285cc8ec2e7efec2c0c15b59bd440e280285b07",
+      "size": 7522,
+      "sha256": "e056ab7ba0e0ac63173c9d1c6107d3d5818e323126bbc9e53952cc52fb74ddce",
+      "uploaded": true
+    },
+    {
+      "name": "compiled-artifact-receipt.json",
+      "sha": "8acb5ca767c291694c02b815d021c186f8064c12",
+      "size": 1746,
+      "sha256": "3eae39926edb9b1f88a64a12bf4594404b4ac2b99bc1b71e82978f3580d0bcb9",
+      "uploaded": true
+    }
+  ],
+  "independent_reviews": {
+    "client": "9357972e9a2f9451f40fcc181943036d6efe2a11",
+    "ci": "2285cc8ec2e7efec2c0c15b59bd440e280285b07"
+  },
+  "verification": {
+    "five_fixture_lines_reverse_exactly_to": "6eee99cf19975263c312f864a4fc42140fe37fc0",
+    "operation_targets_verified_in_actual_compiled_class": 15,
+    "method_targets_verified": 5,
+    "all_seven_paths_game_test_only": true,
+    "production_build_workflows_verifiers_pins_unchanged": true,
+    "local_jvm_gradle_minecraft_javap": false,
+    "compiled_observer": false,
+    "native_observer_execution": false,
+    "actual_initial_failure_cause": "unresolved"
+  },
+  "source_authorization_scope": "Only proposed test-only observer and immutable blobs; parent owns integration, complete Windows wrapper, commits, branches and launch.",
+  "original_failure_handoff": "7333d47e75647d21f20fc6eae98e78fdb4b38359",
+  "no_source_index_or_ref_mutation": true
+}

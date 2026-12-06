@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "status": "CLEAR_CORE_INTERIOR_FIXTURE_SOURCE_ONLY",
+  "check_count": 65,
+  "checks": [
+    "whole_input_base",
+    "whole_input_candidate",
+    "whole_input_derivation",
+    "whole_input_author_map",
+    "whole_input_geometry_review",
+    "whole_input_geometry_proof",
+    "ascii_before",
+    "ascii_after",
+    "sequential_index_contract",
+    "base_identity",
+    "after_identity",
+    "one_file",
+    "path",
+    "source_parent",
+    "preparation_only",
+    "three_edits",
+    "edit_old_0",
+    "edit_new_0",
+    "edit_unique_0",
+    "edit_index_0",
+    "edit_old_1",
+    "edit_new_1",
+    "edit_unique_1",
+    "edit_index_1",
+    "edit_old_2",
+    "edit_new_2",
+    "edit_unique_2",
+    "edit_index_2",
+    "whole_forward",
+    "inverse_new_2",
+    "inverse_new_1",
+    "inverse_new_0",
+    "whole_reverse",
+    "normalization_unique_2",
+    "normalization_unique_1",
+    "normalization_unique_0",
+    "all_other_bytes_exact",
+    "map_single_source",
+    "map_path",
+    "map_tuple",
+    "map_candidate",
+    "geometry_review_pin",
+    "geometry_review_status",
+    "geometry_proof_pin",
+    "geometry_complete_model",
+    "geometry_mapping_limit",
+    "geometry_actual_collision_limit",
+    "anchor_references_only_three",
+    "retained_existing_absolute_position",
+    "existing_BlockPos_import",
+    "single_constructor",
+    "final_field_exact",
+    "unconditional_assignment_before_chunk_and_actor",
+    "no_initial_observer_added",
+    "protected_literal_0",
+    "protected_literal_1",
+    "protected_literal_2",
+    "protected_literal_3",
+    "protected_literal_4",
+    "protected_literal_5",
+    "protected_literal_6",
+    "protected_literal_7",
+    "protected_literal_8",
+    "complete_test_tail_exact",
+    "complete_cleanup_suffix_exact"
+  ],
+  "identities": {
+    "base": {
+      "size_bytes": 19255,
+      "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+      "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+    },
+    "candidate": {
+      "size_bytes": 19306,
+      "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+      "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+    },
+    "derivation": {
+      "size_bytes": 2568,
+      "sha256": "4cf6e464ea9a545d938728b69428825c88738fa853ebd5c49ef512d84e95742e",
+      "git_blob": "630015ecdcda1c0495a01e9adfbcffe4ed0ae22a"
+    },
+    "author_map": {
+      "size_bytes": 633,
+      "sha256": "5ed85e1f906a3ee45eef557be72ba7e9da31e8398eee9b2fa8b759b8cec08176",
+      "git_blob": "5cb2779d1001e972b41ab173bf1cf225fa52a9b4"
+    },
+    "geometry_review": {
+      "size_bytes": 6962,
+      "sha256": "af5f0018d18c43418fac3c5bd99b4c3dbd5d3fea32fe4bbf3b20c00784bb3347",
+      "git_blob": "d78e2833edff812d2d21571c893b6047a0f38b4b"
+    },
+    "geometry_proof": {
+      "size_bytes": 8492,
+      "sha256": "1819da009881cca2e84176048f297d78e3a6d86c6c3728b6475e50e686388658",
+      "git_blob": "9a92a5552321ae481e618b8a087b1702e58441bd"
+    }
+  },
+  "scope": "Exact three source edits and complete byte preservation outside them; syntax/source review, no Java/native execution.",
+  "geometry_gate": {
+    "review": "d78e2833edff812d2d21571c893b6047a0f38b4b",
+    "proof": "9a92a5552321ae481e618b8a087b1702e58441bd",
+    "placement_mapping_independently_proven": false,
+    "actual_failure_collider_identified": false
+  },
+  "conclusion": "The final BlockPos field is assigned from the one existing absolutePos result before any later field use. Only the sign predicate changes. Both branches retain magnitude10, Y/Z0; native standability, section traversal, assertions, delayed guards, cleanup and all other source bytes remain exact."
+}

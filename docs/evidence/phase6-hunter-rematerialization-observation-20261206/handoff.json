@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "kind": "hunter_rematerialization_failure_observation_final_handoff",
+  "status": "SOURCE_AND_INDEPENDENT_PEER_CLEAR_PENDING_ROOT_COMPOSITION_AND_CANONICAL21",
+  "ready": false,
+  "source_change": {
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportHunterCityTravelGameTests.java",
+    "before": {
+      "size_bytes": 15197,
+      "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+      "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+    },
+    "after": {
+      "size_bytes": 20560,
+      "sha256": "5baebbbcd846aa0c32698a2bc67164aa64450270970a16530779cdd5292d8da6",
+      "git_blob": "03ee59d339e19b9082534f41ebbad9678df16c59"
+    }
+  },
+  "actual_source": "df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+  "canonical_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "actual_summary": "BOAT1 has 1,111 XML testcase entries / 1,102 unique names, one failure and no errors/skips. BOAT passed. Its absent failure-only sidecar is consistent with that pass. The only failure is the Hunter five-term rematerialization guard; the failed term/wallet value is unobserved.",
+  "original_custody": "Root's separate 33-file map5d7ba3a2caafb187728922196b384c88dd89704c preserves the six complete BOAT1 original payloads and receipts. This package binds its actual analysis/literals without duplicating those raw payloads. Original log remains unavailable/spent, with no retry.",
+  "delta": {
+    "indexed": {
+      "size_bytes": 7421,
+      "sha256": "6c489a193ed171b1dbf3291df7f0ca050b2875e8ae61fe0d953baa181acc7978",
+      "git_blob": "fa97737000ed3030bd5efdaab42a06b26f26b84f"
+    },
+    "span_count": 2,
+    "unified": {
+      "size_bytes": 7919,
+      "sha256": "af819c431e69013187daba0755018673d55f588cbf5f42ec923d6679fb85e979",
+      "git_blob": "72a9eb1a39fa194852b3231e38d5889c3599b8ae"
+    },
+    "hunk_count": 2
+  },
+  "author": {
+    "proof": {
+      "size_bytes": 9883,
+      "sha256": "c9232153b7f2b16b19c912fc88117fbca684aee695c2a840f83bb79ebb630991",
+      "git_blob": "69ab3fbcbd503ab374952298d2c151ecc81317e7"
+    },
+    "checks": 232,
+    "checker": {
+      "size_bytes": 13615,
+      "sha256": "716394112ae1bbf72fc30d04701dd6226c3fa970d7f6466cbdf357ae10c27b87",
+      "git_blob": "01bcb2edca86cb98525c45f04b9b24975f27a860"
+    },
+    "inputs": {
+      "size_bytes": 2313,
+      "sha256": "a6ec86d16bd5854e0ffc3f595e45421fb23f62cc35feba0478c073f9800b110f",
+      "git_blob": "03380926ddbae8683641d032baf4a30b7d933c43"
+    },
+    "projection": {
+      "size_bytes": 6448,
+      "sha256": "d71c8ab7324b8c7b93093a1962aa92f41fbc17659d641a8c585b4d74eab6d8d6",
+      "git_blob": "f531c1c236f56b85c3b91efb5649b45658905b54"
+    }
+  },
+  "independent_peer": {
+    "status": "CLEAR_HUNTER_REMATERIALIZATION_OBSERVATION_SOURCE_ONLY",
+    "review": {
+      "size_bytes": 6695,
+      "sha256": "8e27ff16460b07ed6cb5cc4adef483657f38036aa1d8d5a69b9545c6faf7f52b",
+      "git_blob": "daf6b5b0ee4bd8a0cbc740dcf16ed36e62ec2e44"
+    },
+    "proof": {
+      "size_bytes": 9245,
+      "sha256": "f49e19ab016267177685ecffc1d95dd90fcb35957139ba9701157da0d7b33805",
+      "git_blob": "49c72f5b3bb930390371eafda2ee3a2abde7a0fd"
+    },
+    "checks": 125,
+    "map": {
+      "size_bytes": 1444,
+      "sha256": "5a4b10fc3b88ed75f333cb8dff378b8f66efe9fee678bad40a8e9b294b2b39c5",
+      "git_blob": "559d798b7d50982904ece4cdd7957a2effe0b486"
+    },
+    "payloads": [
+      {
+        "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/ci-source-review.json",
+        "mode": "100644",
+        "type": "blob",
+        "size_bytes": 6695,
+        "sha256": "8e27ff16460b07ed6cb5cc4adef483657f38036aa1d8d5a69b9545c6faf7f52b",
+        "git_blob": "daf6b5b0ee4bd8a0cbc740dcf16ed36e62ec2e44"
+      },
+      {
+        "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/ci-source-proof.json",
+        "mode": "100644",
+        "type": "blob",
+        "size_bytes": 9245,
+        "sha256": "f49e19ab016267177685ecffc1d95dd90fcb35957139ba9701157da0d7b33805",
+        "git_blob": "49c72f5b3bb930390371eafda2ee3a2abde7a0fd"
+      },
+      {
+        "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/ci-source-checker.js",
+        "mode": "100644",
+        "type": "blob",
+        "size_bytes": 13549,
+        "sha256": "0faf28094649802fe8736ce75af5640e8bc4f41572695881f4e1de2c4ddc1a3f",
+        "git_blob": "0d213ab06dc69e9e58e9f7ae2ef236d6167ac21c"
+      },
+      {
+        "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/ci-source-inputs.json",
+        "mode": "100644",
+        "type": "blob",
+        "size_bytes": 1856,
+        "sha256": "26f190e695aebad65ec3d5ea9ded692e2c21da77b72aa944d93ca8951cb9dffb",
+        "git_blob": "f0c96174b9633c088a8e025d9e6ac598469f6fa3"
+      }
+    ]
+  },
+  "bound_behavior": "Only original evaluated Boolean results and original integral wallet field are copied into primitive local state. Each lazy original operand remains once and ordered; original assertions/messages/native operations/cleanup/500 and480 tick bounds remain authoritative. Normal false only emits; original abrupt evaluation has its existing exception behavior. No production code, workflow or property change.",
+  "output": "Existing Modern artifact upload collects profile-specific CREATE_NEW sidecars. Runtime full-pretty limits2048 bytes/512 line units; source-derived normal maximum274 bytes/62 line units and299-byte console line with LF. CI's deliberately independent-field width model is277 bytes and303-byte console line with CRLF, also below limits. Missing/partial/unavailable/refused states remain distinct.",
+  "limitations": [
+    "No native Society implementation or specific field descriptor is supplied; int/long overloads both preserve exact primitive input.",
+    "No identity/wallet repair or future success is inferred.",
+    "No Java/native execution or new original endpoint was used by this proposal/peer."
+  ],
+  "validation": "Root will combine this observation with the reviewed Journey carry and Core fixture direction correction and run the required fresh mandatory21. No separate Hunter/BOAT diagnostic is requested.",
+  "author_files": [
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/actual-boat1-analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6422,
+      "sha256": "873c3f141cb7175a6eb006fbf9c8955c9add724b75e9ca41f78df2c7ae1df65c",
+      "git_blob": "51f2012a46c2333f1e66ce64de6f55f6fa637059"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/actual-boat1-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 51762,
+      "sha256": "7abab978684f271ec2f1a30b91f824a5fbb7e5fb9a6b9d70789f8f2e11b55c8f",
+      "git_blob": "38fe079ce0b07858745cf9d995faed0ab5050194"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/actual-source-read-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9282,
+      "sha256": "7b49b5874fffdfb49e63469ccb462f5376afc27a73d6bc24b2ccfe8ca0ca5655",
+      "git_blob": "370a6ba196224d6abfc178974e3a3f52c7276e6f"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/baseline-hunter-fixture.java",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 15197,
+      "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+      "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/source-delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7421,
+      "sha256": "6c489a193ed171b1dbf3291df7f0ca050b2875e8ae61fe0d953baa181acc7978",
+      "git_blob": "fa97737000ed3030bd5efdaab42a06b26f26b84f"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7919,
+      "sha256": "af819c431e69013187daba0755018673d55f588cbf5f42ec923d6679fb85e979",
+      "git_blob": "72a9eb1a39fa194852b3231e38d5889c3599b8ae"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/source-checker.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 13615,
+      "sha256": "716394112ae1bbf72fc30d04701dd6226c3fa970d7f6466cbdf357ae10c27b87",
+      "git_blob": "01bcb2edca86cb98525c45f04b9b24975f27a860"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/source-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2313,
+      "sha256": "a6ec86d16bd5854e0ffc3f595e45421fb23f62cc35feba0478c073f9800b110f",
+      "git_blob": "03380926ddbae8683641d032baf4a30b7d933c43"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/source-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9883,
+      "sha256": "c9232153b7f2b16b19c912fc88117fbca684aee695c2a840f83bb79ebb630991",
+      "git_blob": "69ab3fbcbd503ab374952298d2c151ecc81317e7"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/output-projection.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6448,
+      "sha256": "d71c8ab7324b8c7b93093a1962aa92f41fbc17659d641a8c585b4d74eab6d8d6",
+      "git_blob": "f531c1c236f56b85c3b91efb5649b45658905b54"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/packet-schema.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6284,
+      "sha256": "4f9c282ff69c417e3433542a1a12046589b045efdda6448cabb8de1f7f9a1d2a",
+      "git_blob": "15ce8a7bcffbdb2a1517aea1d5c2b469dbb66de8"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/rationale.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4559,
+      "sha256": "bfc58b66a09287631c55fcfc767bf248236893fb0c06af8572892b23f4ad5336",
+      "git_blob": "7c8cec1f157b972d07280fe2555d009dc7858bb1"
+    },
+    {
+      "path": "docs/evidence/phase6-hunter-rematerialization-observation-20261206/ci-source-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 1444,
+      "sha256": "5a4b10fc3b88ed75f333cb8dff378b8f66efe9fee678bad40a8e9b294b2b39c5",
+      "git_blob": "559d798b7d50982904ece4cdd7957a2effe0b486"
+    }
+  ],
+  "no_source_ref_native_original_actions": true
+}

@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "kind": "hunter_rematerialization_original_operand_packet_contract",
+  "source": {
+    "size_bytes": 20560,
+    "sha256": "5baebbbcd846aa0c32698a2bc67164aa64450270970a16530779cdd5292d8da6",
+    "git_blob": "03ee59d339e19b9082534f41ebbad9678df16c59"
+  },
+  "source_path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportHunterCityTravelGameTests.java",
+  "emitted_kind": "native_hunter_rematerialization_original_operands",
+  "emitted_schema": "1",
+  "publication": "One attempt at the original assertion-message evaluation point only when the complete original guard returned false normally. Successful guards and abrupt original evaluation do not emit.",
+  "retained_state": "One invocation-local holder containing primitives only. No native/entity/profile references, callback, thread local, history, timestamp or new native query.",
+  "fields": {
+    "state": "captured: holder available and no recorded capture error; partial: holder recorded a capture error; unavailable: holder allocation unavailable; refused: output bound prevented complete publication.",
+    "guard_result": "The original complete guard result, always false for this packet.",
+    "evaluated_mask": "Unsigned five-bit mask serialized as a decimal string, or null if the holder was unavailable. It records tap capture after the original Boolean argument returned normally. In a partial/error packet, mask/value writes may be incomplete; do not infer a false predicate solely from a missing true bit.",
+    "true_mask": "Decimal string containing captured true predicate bits; interpreted only with the corresponding evaluated bits and capture state. No later native operation is inferred from an absent bit.",
+    "wallet_observed": "Whether the identity tap copied the original integral wallet field value before its comparison. False means unavailable to this witness, not a zero wallet.",
+    "wallet_value": "Signed integral decimal string from the one original profile.marketGold read when captured; otherwise JSON null. The int/long identity overload returns exactly the original primitive. The installed native field descriptor is not bound by this source-only review.",
+    "observer_error": "A contained capture error on the available holder. An unavailable holder is separately named by state, so false alone does not establish complete observation."
+  },
+  "bits": [
+    {
+      "bit": 1,
+      "original": "rematerialized!=null",
+      "meaning": "The result of the already-assigned original level.getEntity(viewId) reference's null comparison."
+    },
+    {
+      "bit": 2,
+      "original": "rematerialized!=original",
+      "meaning": "Java object inequality with the original retired view, evaluated only after bit1 was true."
+    },
+    {
+      "bit": 4,
+      "original": "rematerialized.getVehicle()==bus",
+      "meaning": "The one original returned vehicle comparison, evaluated only after bits1/2 were true."
+    },
+    {
+      "bit": 8,
+      "original": "HunterPresenceManager.profileFor(fixture.data,rematerialized)==profile",
+      "meaning": "The one original returned profile reference identity comparison, evaluated only after the first three terms were true."
+    },
+    {
+      "bit": 16,
+      "original": "profile.marketGold==980",
+      "meaning": "The original wallet comparison, evaluated only after the first four terms were true."
+    }
+  ],
+  "normal_false_prefixes": [
+    {
+      "evaluated_mask": "1",
+      "true_mask": "0"
+    },
+    {
+      "evaluated_mask": "3",
+      "true_mask": "1"
+    },
+    {
+      "evaluated_mask": "7",
+      "true_mask": "3"
+    },
+    {
+      "evaluated_mask": "15",
+      "true_mask": "7"
+    },
+    {
+      "evaluated_mask": "31",
+      "true_mask": "15"
+    }
+  ],
+  "exception_scope": "Original arguments execute before observer taps. Any original getVehicle/profileFor/field-read exception follows the unchanged RuntimeException|Error cleanup/rethrow; no failure packet is promised on that abrupt path. Observer operations catch their own Throwable and return the original Boolean/value/message.",
+  "output": {
+    "encoded": "Fixed ASCII JSON literals plus primitive decimal strings/booleans/null; no arbitrary native text.",
+    "whole_pretty_utf8_limit": 2048,
+    "pretty_line_utf16_limit": 512,
+    "projected_complete_max_bytes": 274,
+    "projected_pretty_line_max": 62,
+    "projected_complete_log_line_max_bytes": 299,
+    "refusal": "Explicit fixed state=refused/reason=complete_component_bound; no silent truncation.",
+    "sidecars": [
+      "addon/build/modern-native-evidence/full-hunter-rematerialization-observation.json",
+      "addon/build/modern-native-evidence/without-society-hunter-rematerialization-observation.json"
+    ],
+    "directory_resolution": "Normalized current game-directory name selects full or without-society; its parent resolves modern-native-evidence. Other profiles skip file publication.",
+    "file_policy": "One CREATE_NEW attempt, no overwrite or retry; file failure does not prevent the separately contained log attempt.",
+    "log_marker": "HG_NATIVE_HUNTER_REMATERIALIZATION ",
+    "log_note": "Pretty newlines are removed for the compact log payload; the 512-unit bound belongs to each pretty JSON line, not the log line.",
+    "missing": "Absent sidecar/log is not a success claim: the guard may have passed, not been reached, completed abruptly, or observation/file/log publication may have failed."
+  },
+  "retention_binding": {
+    "build": {
+      "size_bytes": 72488,
+      "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+      "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+    },
+    "build_lines": [
+      [
+        99,
+        101
+      ],
+      [
+        245,
+        249
+      ]
+    ],
+    "workflow": {
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    "workflow_lines": [
+      [
+        40,
+        48
+      ],
+      [
+        120,
+        125
+      ]
+    ],
+    "collector_change": false
+  },
+  "validation": "Root-selected next mandatory21 on the combined canonical source, with Journey/Core fixes. No separate Hunter/BOAT diagnostic or workflow change."
+}

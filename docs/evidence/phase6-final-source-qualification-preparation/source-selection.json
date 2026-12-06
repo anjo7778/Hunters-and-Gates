@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "SOURCE_REVIEWED_AWAITING_COMPLETE_NATIVE_QUALIFICATION",
+  "base_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "deferred_selection_plan": "9b57f5c93885a3e651ef3a9d83dad86b83b9d06d",
+  "prior_selection_tree": "8cd86cb11fd147c238a9df4369a43af02678a583",
+  "evidence_checkpoint": {
+    "commit": "4ff5aa6272bdf494510c57d86bb2926c21dec2ae",
+    "tree": "710d61dbbeb20c528ca52c972c36dc8ef2992466",
+    "parent": "40269b0bc495097153ccbdf3a19a5235267fd663",
+    "full_plan": "54e5b3b93001db98b8c708fe720f9a3a298bec7a",
+    "root_recursive_proof": "9f297ded31ea225f866f10451d45b8de5e63516f",
+    "selection_rule": "Copy only docs/evidence leaves; preserve all existing identical evidence leaves."
+  },
+  "source_delta": {
+    "expected_files": 16,
+    "expected_replacements": 7,
+    "expected_additions": 9,
+    "source_selection": "Deferred16 sources, with only RenderedModernTransitJourneys updated69ee→11acf",
+    "journey": {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "before": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+      "after": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5",
+      "patch": "ae13b5cc8bd0ff5c2bf9c9f0c5fc328d0fe85e2a",
+      "source_peers": [
+        "51ac7facd2e57a0a5fe96efa9077316311916e45",
+        "20fcf8a8666e333a5850809c7c4b6f14606fa016"
+      ],
+      "root_review": "3a61b2bb5cb248f06356b4ca74a87a4eb9ea8701"
+    },
+    "accepted_s_site_sources": [
+      "6acf8c9fcae664b90078bcd3ff3923443964ae63",
+      "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+    ]
+  },
+  "preservation": {
+    "production_files": 2653,
+    "canonical_workflows": 19,
+    "diagnostic_wrappers_included": 0,
+    "no_deleted_paths": true,
+    "native_deadlines_and_authority_guards_unchanged": true
+  },
+  "observed_prior_result": {
+    "source": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "run_id": 47351621447,
+    "job_id": 145105267837,
+    "conclusion": "failure",
+    "reason": "native-schedule deadline at metro_transfer leg1 before AIR; original server admission first rejected closed doors",
+    "first_failing_predicate": "getDoorMultiplier() <= 0",
+    "door_multiplier": -1,
+    "source_runtime_correction_qualified": false,
+    "all_later_short_circuited_predicates_known": false
+  },
+  "future": {
+    "qualified_source": null,
+    "qualified_test_merge": null,
+    "complete21_result": null,
+    "main_merge": null,
+    "release13": null,
+    "public_alpha2": null,
+    "activation16_archives": null,
+    "windows_operations": null,
+    "final_status_documents": null
+  }
+}

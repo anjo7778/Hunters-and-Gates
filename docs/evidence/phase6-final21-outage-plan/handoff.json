@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "planning_only_final21_originals_outage_map",
+  "prefix": "docs/evidence/phase6-final21-outage-plan",
+  "files": 3,
+  "bytes": 42113,
+  "elements_blob": "0c9be769d0d53c6f7f126b63f9442e2771701d9b",
+  "readme_blob": "d95a07565cc20217057c3cbae186bcd21800743e",
+  "plan_blob": "b48c32eac7702a33cdcac20a265b3de493b3e1fb",
+  "rendered_peer_map": "414c968513f3e32259213933e94734b8484e4387",
+  "baseline_ledger": "e41117b5627659e35675708152010db3525d0fc5",
+  "all21_actual_baseline_names_mapped_once": true,
+  "root_workflows": 8,
+  "artifact_producing_leaves": 17,
+  "log_only_leaves": 4,
+  "no_future_metadata_filled": true,
+  "new_reader_code": false,
+  "original_requests": false,
+  "native_runs": false,
+  "refs": false,
+  "scope": "Concise retrieval/replay plan only. Current60b remains19/2; no original result promoted and no processing limits silently widened."
+}

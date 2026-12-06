@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "source_commit": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "scope": "Independently retrieved complete nontruncated immutable parent Git tree; exact relevant source leaf.",
+  "tree": "4353fbcf8ae7556c2738dd527bd769b3b775611a",
+  "leaf": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1803b3eab60035926d7ac1efe4fe60d1ec471ff9",
+    "size": 111735,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/1803b3eab60035926d7ac1efe4fe60d1ec471ff9"
+  },
+  "truncated": false
+}

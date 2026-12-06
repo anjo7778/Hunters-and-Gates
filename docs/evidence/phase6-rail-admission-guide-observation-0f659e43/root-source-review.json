@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "root_frozen_rail_admission_and_guide_source_review",
+  "base_source": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+  "base_tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+  "candidate_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "baseline": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d",
+      "candidate": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9",
+      "bytes": 27139,
+      "sha256": "8b405f526e1db0d5b3a356f32a39dec75d0be26dd1dafa0902460c001fabbdeb",
+      "hunks": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "baseline": "3a9b856e5686446ccd76e3495368a9a69157bb42",
+      "candidate": "69ee539cb66487dc453908b208e4a183b89d9d8b",
+      "bytes": 116878,
+      "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+      "hunks": 6,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "baseline": "ab752294ec08a8d9bc0911b9377f77267d2b4844",
+      "candidate": "72436487192a08f1359043fcc698c80a9c5258bf",
+      "bytes": 11429,
+      "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+      "hunks": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "patch": {
+    "blob": "a5ba5eeca5e95495a9d4261b1871a970b4220478",
+    "bytes": 31275,
+    "hunks": 13,
+    "all_three_forward_and_reverse_byte_exact": true
+  },
+  "compiled_target_review": "779777b8a7c8d859d0432ec2c2f60985dba2995e",
+  "independent_final_ci_review": "b55ba864103f13a992e3929bbfca9a3cc1df7d80",
+  "reviewed_semantics": {
+    "original_allow_packet_invocation_once": true,
+    "original_result_and_exception_flow_preserved": true,
+    "actual_evaluated_operation_wrappers": 18,
+    "optional_capture": "Presence of the actual original return only; no Optional getter or reconstructed authority query.",
+    "primitive_capture": "Exact original booleans/integers; signed long values recorded as strings; actual nonfinite distance is explicitly tagged.",
+    "short_circuit": "Original expressions and order unchanged. Missing keys remain unobserved; no skipped operand is re-evaluated.",
+    "thread_local": "A nested/unarmed capture masks the outer one; original finally restores the previous capture. The retained capture contains scalar observations only.",
+    "guide_sites": 11,
+    "guide_values": "Only the current original call's already-held path/index/from/waypoint/door/body/support values; no additional world/support/authority read.",
+    "original_movement": "Door selection, original support/waypoint checks, original input writes, native timer behavior, path decisions, final assertions and cleanup are unchanged."
+  },
+  "bounds": {
+    "original_protocol_contexts": 16,
+    "original_protocol_first": 16,
+    "original_protocol_last": 80,
+    "original_total_output_bytes": 131072,
+    "admission_fields": 24,
+    "guide_contexts": 3,
+    "guide_first_states": 2,
+    "guide_last_states": 6,
+    "guide_latest_row": 1,
+    "guide_latest_nonnull_body_row": 1,
+    "returned_plans": 2,
+    "first_nodes_per_returned_plan": 32,
+    "invalidation_keys": 16,
+    "repeated_same_waypoint_inputs": "Coalesced; retained limits and omissions explicit.",
+    "terminal_cleanup": "Original closure clears held actor references and protocol/context buffers; new guide buffers are also cleared."
+  },
+  "retention_gap_correction": {
+    "superseded_helper": "b191f904ae1cd7cef98085b05b5e98c8ac1cba63",
+    "final_helper": "c7ab111c9991d0fba4b77ae8e4510ba9b00b44f9",
+    "exact_substitutions": 4,
+    "change": "Keep an existing immutable body-bearing row when body!=null and expose it separately. A later bodyless invalidation retains its own distinct latest row; it does not relabel the earlier body's time or phase.",
+    "other_two_files_unchanged": true,
+    "no_additional_reads": true
+  },
+  "limits": [
+    "Static source/byte/operation-target review only; no local JVM, compilation, mixin execution or native acceptance.",
+    "Python representative output sizing is not an exact Gson/runtime guarantee. The original 128KiB terminal cap and failure/report behavior remain authoritative.",
+    "Observation overhead is unmeasured. The new source cannot retrospectively select the false operand or path cause in original0f.",
+    "Full candidate tree/ordered-parent verification, source-bound original native execution and unchanged strict acceptance remain separate."
+  ]
+}

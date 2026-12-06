@@ -60,7 +60,9 @@ public final class SansRemoteCueGameTests {
                 h.assertTrue(!SansRemoteCues.canAffect(source,viewer.player,0),"A newly arriving remote warning cannot authorize an immediate unseen hit");
             }catch(RuntimeException|Error error){close.run();throw error;}});
             h.runAfterDelay(7,()->{try{
-                h.assertTrue(SansRemoteCues.canAffect(source,viewer.player,0),"The still-live native paid source has a fresh warning older than four ticks");
+                boolean mayAffect=SansRemoteCues.canAffect(source,viewer.player,0);
+                try {if(!mayAffect)SansCueFailureObservation.failed(h,source,viewer.player,0);}
+                finally {h.assertTrue(mayAffect,"The still-live native paid source has a fresh warning older than four ticks");}
                 viewer.player.setPos(f.player.position().add(0,0,-240));receive(h,viewer,source.getUUID());
             }catch(RuntimeException|Error error){close.run();throw error;}});
             h.runAfterDelay(18,()->{try{

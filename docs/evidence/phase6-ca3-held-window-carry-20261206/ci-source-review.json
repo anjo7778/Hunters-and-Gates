@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "CLEAR_CA3_HELD_CLOSED_CARRY_SOURCE_ONLY",
+  "candidate": {
+    "size_bytes": 177429,
+    "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+    "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+  },
+  "baseline": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "derivation": {
+    "size_bytes": 5774,
+    "sha256": "9d2f4da7835db260d364c027e6cb6ee45ae3f9a51f22c4734cf5a79bedd03356",
+    "git_blob": "1264772d9fe7dcb22f3dfc1725bf8112383d0615"
+  },
+  "patch": {
+    "size_bytes": 5424,
+    "sha256": "a51179f4aa7cc26f2fa4b8dcc9d06065e941ebd8055e4f92c76b0c299f728116",
+    "git_blob": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec"
+  },
+  "actual_evidence": {
+    "size_bytes": 8959,
+    "sha256": "118b8fc1064cad9c42573cd0cde777895fab7b92dbdda544d4740493cf15fc03",
+    "git_blob": "5b98c5c1e17ff4c6a3604a662603fd4394a96a5e"
+  },
+  "decision": "CLEAR for this narrow source-only correction. No further source revision requested.",
+  "what_changes": "A completed held-and-closed platform preparation can outlive loss of its active closed visit. The live owner/path/input state is still reset; only its exact qualifying prepared reference is detached from the clear operation.",
+  "scope_and_guards": [
+    "The added prepared window pins player, ClientLevel, ticket, journey and leg at its one original creation point. A new pre-scan gate clears it on context mismatch or any screen, including after its live owner has retired.",
+    "The original controllerLocal/native-rider branch remains before the new gate. The existing current-player support/ground/goal/footprint validator remains before the existing fleet scan and reconcile.",
+    "Reconcile keeps the original context/scan/owner checks first and short-circuited. Only the context-valid no-current/no-original-open-same-door branch can consider a carry.",
+    "The detachment requires nonnull owner.prepared, reference equality with leg.railPreparedWindow, current held, positive closed, and matching prepared context. Invalid support has already cleared leg.railPreparedWindow in the original validator, so it cannot qualify.",
+    "The unchanged reset still retires railClosedApproach, invalidates path/release/entering state, clears approach actor/door/recovery, and stops forward/jump while requesting crouch. Nonqualifying preparations clear exactly as before.",
+    "An existing prepared window still blocks new closed owners. The original eligible-open list, exact vehicle/car/model/box/world-target equality and held-plus-closure fresh-release guard are unchanged. A different body or door cannot release a carried window.",
+    "Support/actor invalidation and failure cleanup still clear retained state. Original serialized preparation events, limits, native clock/deadline, admission calls, original physical input and fleet/resource scan bodies are unchanged."
+  ],
+  "actual_support": "The bound actual analysis independently verified first8 and final8 fresh-window witnesses, including held/closure3 followed directly by new preparation4, and held/closure7 followed directly by new preparation8. The source's unlogged owner clear is the supported normal-lifecycle explanation. Exact reset callback/tick and middle events9..14 remain unobserved; this review does not assert them.",
+  "verification": {
+    "checks": 130,
+    "indexed_spans": 5,
+    "unified_hunks": 5,
+    "complete_forward_and_reverse": true,
+    "whole_walk_restored_after_added_context_gate_inverse": true,
+    "whole_guide_restored_after_constructor_inverse": true,
+    "protected_complete_definitions": 15,
+    "checker": {
+      "size_bytes": 10187,
+      "sha256": "e35c556b403b08552905918888f5e35820d702a3df1cb23bc07fa757a8444d75",
+      "git_blob": "03be23b23d69aa9febfe865b9ebabb80303876a6"
+    },
+    "proof": {
+      "size_bytes": 18061,
+      "sha256": "af4cbc6fe40fc5365dc96660dc3c3d319222dce9fc957fb62f6df6f547b04bb1",
+      "git_blob": "c5a3040d8abb389da5e618dec50accec56c87a7c"
+    },
+    "inputs": {
+      "size_bytes": 1667,
+      "sha256": "d47b27c5d24eeae5abd18e93b706a6db8d93c64b3fb38cecc9c00066a945caed",
+      "git_blob": "ff324c829caa3bb496888650d685d850f1e34c82"
+    }
+  },
+  "limits": [
+    "No Java compiler, JVM, native test, original endpoint, tree/ref action or source edit by the reviewer.",
+    "Source clearance does not establish a future successful Journey episode or qualify the canonical source.",
+    "No native admission, doorway geometry, schedule/fleet, pose, timer, deadline or observation cap is relaxed."
+  ]
+}

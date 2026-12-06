@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "complete_original_BOAT1_artifact_inventory",
+  "archive": {
+    "bytes": 31771,
+    "sha256": "2e4f88920eff4886bdd5f1324bfadf7439960240ef8d7de4b1cb571ff4407742"
+  },
+  "entries": 6,
+  "all_names_valid_unique": true,
+  "all_payloads_fully_read_and_crc_verified": true,
+  "total_uncompressed_bytes": 201403,
+  "files": [
+    {
+      "path": "full-coarse-survey-cost.json",
+      "bytes": 1069,
+      "sha256": "8acaaadafa8d3c7df1f67151dfa50b26f16a88272d47245d2ea00610162dea8c",
+      "git_blob": "dcac4a515d32243fc45a305409c6c700278ac0c2",
+      "crc32": "647cf2c3",
+      "compression": 8,
+      "compressed_bytes": 435,
+      "full_read_crc_verified": true,
+      "local_path": "/workspace/scratch/0cdc2a3b60e1/boat1-original-files/full-coarse-survey-cost.json"
+    },
+    {
+      "path": "full-native.xml",
+      "bytes": 133341,
+      "sha256": "8cebe3f128bd11d2ed55da340f85e5c99187b0731c63f8879fe97565c7def4b9",
+      "git_blob": "72d37bbe5607f67c594b21ecb99f7ffb057319b7",
+      "crc32": "e45153df",
+      "compression": 8,
+      "compressed_bytes": 27749,
+      "full_read_crc_verified": true,
+      "local_path": "/workspace/scratch/0cdc2a3b60e1/boat1-original-files/full-native.xml"
+    },
+    {
+      "path": "full-terrain-cost.json",
+      "bytes": 301,
+      "sha256": "bdbf996a30aebfe6d5a22e26c32b1df4574c23303f3ce2dda7101301a8edf6b5",
+      "git_blob": "adec0196b8dac1eb7f7bdaa6fe2751432a82ce31",
+      "crc32": "c1fc47c0",
+      "compression": 8,
+      "compressed_bytes": 208,
+      "full_read_crc_verified": true,
+      "local_path": "/workspace/scratch/0cdc2a3b60e1/boat1-original-files/full-terrain-cost.json"
+    },
+    {
+      "path": "full-weapon-funds-observations.log",
+      "bytes": 65220,
+      "sha256": "b6d1ac02c14edb04eef7c8d837ea2ff561aedabc4fb429e22f7603ce3444c41b",
+      "git_blob": "0cebf64e41248c20ceedb6caa1a922ff2969d19e",
+      "crc32": "b15de37c",
+      "compression": 8,
+      "compressed_bytes": 2005,
+      "full_read_crc_verified": true,
+      "local_path": "/workspace/scratch/0cdc2a3b60e1/boat1-original-files/full-weapon-funds-observations.log"
+    },
+    {
+      "path": "source.json",
+      "bytes": 167,
+      "sha256": "f05a59b5b6c899582fc2cb8c8db345b63018d53b4f42d9b598e9960e3e1f9fa2",
+      "git_blob": "d5ee9cd8adade1b56b05427a007329e059a331ea",
+      "crc32": "10c88ce5",
+      "compression": 8,
+      "compressed_bytes": 133,
+      "full_read_crc_verified": true,
+      "local_path": "/workspace/scratch/0cdc2a3b60e1/boat1-original-files/source.json"
+    },
+    {
+      "path": "weapon-funds-retention.json",
+      "bytes": 1305,
+      "sha256": "7ab0093bcc7dd0724d54f3919657a1d8724b4850bb4ef107c499d40645beeccc",
+      "git_blob": "52cce8faf27ff6ef4b6605fb6c27459c927775f9",
+      "crc32": "7199fae9",
+      "compression": 8,
+      "compressed_bytes": 393,
+      "full_read_crc_verified": true,
+      "local_path": "/workspace/scratch/0cdc2a3b60e1/boat1-original-files/weapon-funds-retention.json"
+    }
+  ],
+  "original_files_unchanged": true,
+  "JSON_semantics_parsed": false,
+  "native_execution": false
+}

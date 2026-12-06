@@ -1,0 +1,96 @@
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportHunterCityTravelGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportHunterCityTravelGameTests.java
+@@ -120,9 +120,14 @@
+                     helper.assertTrue(original.isRemoved()&&profile.presenceEntityId==null,"Native retirement checkpoints the real Hunter before removing only its physical view");
+                     helper.assertTrue(TransportHunterBridge.materializePassenger(level,profile.hunterId,ticket,bus),"The native presence factory can rematerialize the same saved traveler into the same trip");
+                     HunterEntity rematerialized=(HunterEntity)level.getEntity(viewId);
+-                    helper.assertTrue(rematerialized!=null&&rematerialized!=original&&rematerialized.getVehicle()==bus
+-                            &&HunterPresenceManager.profileFor(fixture.data,rematerialized)==profile&&profile.marketGold==980,
+-                            "Rematerialization reuses the exact saved UUID, profile and native wallet without a duplicate fare or Hunter");
++                    var rematerializationObservation=RematerializationObservation.create();
++                    boolean rematerializationValid=RematerializationObservation.test(rematerializationObservation,1,rematerialized!=null)
++                            &&RematerializationObservation.test(rematerializationObservation,2,rematerialized!=original)
++                            &&RematerializationObservation.test(rematerializationObservation,4,rematerialized.getVehicle()==bus)
++                            &&RematerializationObservation.test(rematerializationObservation,8,HunterPresenceManager.profileFor(fixture.data,rematerialized)==profile)
++                            &&RematerializationObservation.test(rematerializationObservation,16,RematerializationObservation.wallet(rematerializationObservation,profile.marketGold)==980);
++                    helper.assertTrue(rematerializationValid,RematerializationObservation.message(rematerializationObservation,rematerializationValid,
++                            "Rematerialization reuses the exact saved UUID, profile and native wallet without a duplicate fare or Hunter"));
+                     TransportHunterBridge.retirePassenger(level,rematerialized,ticket,false);
+                     var activeTransport=SocietyServices.state(server).transport();helper.assertTrue(activeTransport.dematerialize(ticket,registration,com.huntersandgates.transport.service.TransportService.clock(server)),"Native vehicle retirement returns this ticket to the distant scheduler");
+                     bus.destroyAutomobile(false,Entity.RemovalReason.DISCARDED);
+@@ -154,6 +159,75 @@
+         armed[0]=true;
+         }finally{if(!armed[0])for(int i=setupCleanup.size()-1;i>=0;i--)setupCleanup.get(i).run();}
+     }
++    /** Failure-only scalar witness of the five original lazy assertion operands. No native references or queries. */
++    private static final class RematerializationObservation {
++        private int evaluatedMask,trueMask;
++        private long walletValue;
++        private boolean walletObserved,observerError,emitted;
++
++        private static RematerializationObservation create(){
++            try{return new RematerializationObservation();}catch(Throwable ignored){return null;}
++        }
++        private static boolean test(RematerializationObservation observation,int bit,boolean original){
++            try{if(observation!=null){observation.evaluatedMask|=bit;if(original)observation.trueMask|=bit;}}
++            catch(Throwable ignored){error(observation);}
++            return original;
++        }
++        private static int wallet(RematerializationObservation observation,int original){
++            rememberWallet(observation,original);return original;
++        }
++        private static long wallet(RematerializationObservation observation,long original){
++            rememberWallet(observation,original);return original;
++        }
++        private static void rememberWallet(RematerializationObservation observation,long original){
++            try{if(observation!=null){observation.walletValue=original;observation.walletObserved=true;}}
++            catch(Throwable ignored){error(observation);}
++        }
++        private static void error(RematerializationObservation observation){
++            try{if(observation!=null)observation.observerError=true;}catch(Throwable ignored){}
++        }
++        private static String message(RematerializationObservation observation,boolean valid,String original){
++            if(valid)return original;
++            try{
++                if(observation!=null){if(observation.emitted)return original;observation.emitted=true;}
++                String state=observation==null?"unavailable":observation.observerError?"partial":"captured";
++                String evaluated=observation==null?"null":"\""+Integer.toString(observation.evaluatedMask)+"\"";
++                String passed=observation==null?"null":"\""+Integer.toString(observation.trueMask)+"\"";
++                boolean walletObserved=observation!=null&&observation.walletObserved;
++                String wallet=walletObserved?"\""+Long.toString(observation.walletValue)+"\"":"null";
++                String pretty="{\n"
++                        +"  \"schema\": \"1\",\n"
++                        +"  \"kind\": \"native_hunter_rematerialization_original_operands\",\n"
++                        +"  \"state\": \""+state+"\",\n"
++                        +"  \"guard_result\": false,\n"
++                        +"  \"evaluated_mask\": "+evaluated+",\n"
++                        +"  \"true_mask\": "+passed+",\n"
++                        +"  \"wallet_observed\": "+walletObserved+",\n"
++                        +"  \"wallet_value\": "+wallet+",\n"
++                        +"  \"observer_error\": "+(observation!=null&&observation.observerError)+"\n"
++                        +"}\n";
++                int widest=0;for(String line:pretty.split("\n",-1))widest=Math.max(widest,line.length());
++                if(pretty.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>2048||widest>512)
++                    pretty="{\n  \"schema\": \"1\",\n  \"kind\": \"native_hunter_rematerialization_original_operands\",\n  \"state\": \"refused\",\n  \"reason\": \"complete_component_bound\"\n}\n";
++                try{
++                    var cwd=java.nio.file.Path.of("").toAbsolutePath().normalize();
++                    String profile=switch(cwd.getFileName().toString()){
++                        case "gametest-world" -> "full";
++                        case "gametest-without-society" -> "without-society";
++                        default -> null;
++                    };
++                    if(profile!=null){
++                        var directory=cwd.getParent().resolve("modern-native-evidence");
++                        java.nio.file.Files.createDirectories(directory);
++                        java.nio.file.Files.writeString(directory.resolve(profile+"-hunter-rematerialization-observation.json"),pretty,
++                                java.nio.charset.StandardCharsets.UTF_8,java.nio.file.StandardOpenOption.CREATE_NEW,java.nio.file.StandardOpenOption.WRITE);
++                    }
++                }catch(Throwable ignored){}
++                try{System.out.println("HG_NATIVE_HUNTER_REMATERIALIZATION "+pretty.replace("\n",""));}catch(Throwable ignored){}
++            }catch(Throwable ignored){}
++            return original;
++        }
++    }
+     private static void pad(ServerLevel level,BlockPos center,int radius,List<ChunkPos> forced){
+         for(int cx=(center.getX()-radius)>>4;cx<=(center.getX()+radius)>>4;cx++)for(int cz=(center.getZ()-radius)>>4;cz<=(center.getZ()+radius)>>4;cz++){
+             var chunk=new ChunkPos(cx,cz);if(!forced.contains(chunk)){forced.add(chunk);level.setChunkForced(cx,cz,true);}

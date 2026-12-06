@@ -1,0 +1,587 @@
+{
+  "journeys": {
+    "coastal_ferry_journey": {
+      "arrival_tick": 4923,
+      "destination": "f/5/1/port/0",
+      "gold_after": 999998,
+      "gold_before": 1000000,
+      "native_leg": {
+        "alighting": {
+          "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "client_position_after_exit": [
+            2960.5,
+            64.0,
+            -1572.5
+          ],
+          "client_tick_after_exit": 4865,
+          "destination_platform": "-2373339168408169441",
+          "distance_squared": 0.0,
+          "expected_platform_position": [
+            2960.5,
+            64.0,
+            -1572.5
+          ],
+          "journey": "coastal_ferry",
+          "leg": 1,
+          "native_vehicle": "4953889417906913406",
+          "server_on_ground": true,
+          "server_position": [
+            2960.5,
+            64.0,
+            -1572.5
+          ],
+          "server_tick": 4867,
+          "server_vertical_velocity": -0.0784000015258789
+        },
+        "arrival_tick": 4800,
+        "native_model": "oak_boat_medium_two_level",
+        "native_vehicle": "4953889417906913406",
+        "start_tick": 4311,
+        "travelled_metres": 130.6151100277745
+      },
+      "origin": "f/5/1/island_estate/0",
+      "paid": 2,
+      "start_tick": 492,
+      "ticket": "c83c5ef6-d3bd-4d32-b3cc-81a90d0bdcab"
+    },
+    "return_ferry_journey": {
+      "arrival_tick": 8914,
+      "destination": "f/5/1/island_estate/0",
+      "gold_after": 999996,
+      "gold_before": 999998,
+      "native_leg": {
+        "alighting": {
+          "below_destination": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "below_player": "Block{mtr:platform}[door_type=none,facing=north,side=0]",
+          "client_position_after_exit": [
+            2944.5,
+            64.0,
+            -1674.5
+          ],
+          "client_tick_after_exit": 8868,
+          "destination_platform": "7727793423799524841",
+          "distance_squared": 0.0,
+          "expected_platform_position": [
+            2944.5,
+            64.0,
+            -1674.5
+          ],
+          "journey": "return_ferry",
+          "leg": 1,
+          "native_vehicle": "-8503346419938729484",
+          "server_on_ground": true,
+          "server_position": [
+            2944.5,
+            64.0,
+            -1674.5
+          ],
+          "server_tick": 8870,
+          "server_vertical_velocity": -0.0784000015258789
+        },
+        "arrival_tick": 8801,
+        "native_model": "oak_boat_medium_two_level",
+        "native_vehicle": "-8503346419938729484",
+        "start_tick": 8306,
+        "travelled_metres": 128.32744009419696
+      },
+      "origin": "f/5/1/port/0",
+      "paid": 2,
+      "start_tick": 5042,
+      "ticket": "79c8f0fe-d002-4c9b-bb93-0513557dbf30"
+    }
+  },
+  "kind": "Derived original receipt and selected-image review; no extra ferry strict replay",
+  "limitations": [
+    "The pause and reopen are proved by original runtime receipts, with no dedicated pause or reopen still.",
+    "Initial client interpolation settles during the pause; server clock/head/passenger positions remain unchanged.",
+    "The selected ticket UI shows the paid reservation, while currently visible destination rows say no verified operational connection; this still alone does not prove route availability.",
+    "Timing and appearance describe this source and recorded run; no universal performance claim."
+  ],
+  "native_passenger_reload": {
+    "arrived_count": 2,
+    "duplicate_ticket_count": 0,
+    "route_preload_requests": 0,
+    "tickets": [
+      "c83c5ef6-d3bd-4d32-b3cc-81a90d0bdcab",
+      "79c8f0fe-d002-4c9b-bb93-0513557dbf30"
+    ]
+  },
+  "pause": {
+    "allowed_distance": 48.0,
+    "kind": "controlled_integrated_server_pause_v1",
+    "maximum_client_head_separation": 2.0826792974362895,
+    "maximum_client_passenger_separation": 6.529598804853159,
+    "native_head_after": [
+      2951.8131999418492,
+      63.0,
+      -1582.2503441038168
+    ],
+    "native_head_before": [
+      2951.8131999418492,
+      63.0,
+      -1582.2503441038168
+    ],
+    "native_millis_after": 1796342778739,
+    "native_millis_before": 1796342778739,
+    "native_vehicle": "-8503346419938729484",
+    "observations": [
+      {
+        "client_native_head": [
+          2953.3715160140946,
+          63.0,
+          -1580.8686045932898
+        ],
+        "client_native_millis": 1796342778689,
+        "client_position": [
+          2957.5286939952343,
+          63.5,
+          -1579.1328469862465
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778489,
+        "wall_elapsed_millis": 14,
+        "world_frames": 0
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 1072,
+        "world_frames": 12
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 2080,
+        "world_frames": 22
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 3151,
+        "world_frames": 30
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 4170,
+        "world_frames": 37
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 5178,
+        "world_frames": 43
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 6253,
+        "world_frames": 50
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 7291,
+        "world_frames": 59
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 8314,
+        "world_frames": 69
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 9421,
+        "world_frames": 78
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 10434,
+        "world_frames": 84
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 11503,
+        "world_frames": 94
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 12517,
+        "world_frames": 105
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 13525,
+        "world_frames": 116
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 14610,
+        "world_frames": 128
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 15659,
+        "world_frames": 140
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 16734,
+        "world_frames": 151
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 17747,
+        "world_frames": 171
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 18778,
+        "world_frames": 193
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 19835,
+        "world_frames": 215
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 20870,
+        "world_frames": 237
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 21872,
+        "world_frames": 258
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 22914,
+        "world_frames": 280
+      },
+      {
+        "client_native_head": [
+          2951.516256470836,
+          63.0,
+          -1582.5426304797018
+        ],
+        "client_native_millis": 1796342778739,
+        "client_position": [
+          2955.2719973142353,
+          63.5,
+          -1580.5207932954713
+        ],
+        "native_vehicle": "-8503346419938729484",
+        "rendered_native_millis": 1796342778789,
+        "wall_elapsed_millis": 23951,
+        "world_frames": 302
+      }
+    ],
+    "observed_wall_millis": 24000,
+    "requested_wall_millis": 24000,
+    "server_position_after": [
+      2957.5286939952343,
+      63.5,
+      -1579.1328469862465
+    ],
+    "server_position_before": [
+      2957.5286939952343,
+      63.5,
+      -1579.1328469862465
+    ],
+    "server_tick_after": 8487,
+    "server_tick_before": 8487,
+    "ticket": "79c8f0fe-d002-4c9b-bb93-0513557dbf30",
+    "world_frames": 304
+  },
+  "reload": {
+    "city_terrain_resampled": false,
+    "game_tick_delta": 63,
+    "identities": {
+      "cities": "f458821092d3af2d00e9a2791e5d10c7cd3d5b2331ce316d80abd76801a7a3c7",
+      "construction": "a12d9164c403d98439b4c827999180ea73ca33a1824bab0e90dae36958d3bca7",
+      "facilities": "dbeb68a1fc0118464ded9518e6ffbf603c7021fc26fad3fd8e50f6e07b775c56",
+      "rail": "57166cc51102433fcdd17c4464448530a53b2480dc35f545ca92f0d864bd39f3",
+      "roads": "245d475c42c5bed0eee61fac0d6451d90911f2d093a80dd0fafdf1917ecb36bf"
+    },
+    "native_fleet": [
+      "-8503346419938729484",
+      "4622458742542287721",
+      "4953889417906913406",
+      "5047739497124995651"
+    ],
+    "native_millis_delta": 3150,
+    "wallet": 999996
+  },
+  "saved_services": {
+    "game_time_saved": 8918,
+    "gold_saved": 999996,
+    "native_clock_saved": 1796342800289,
+    "native_fleet_saved": [
+      "-8503346419938729484",
+      "4622458742542287721",
+      "4953889417906913406",
+      "5047739497124995651"
+    ]
+  },
+  "schema": 1,
+  "source": "3726d7c709efcf73698f6be857a79bca257968d6"
+}

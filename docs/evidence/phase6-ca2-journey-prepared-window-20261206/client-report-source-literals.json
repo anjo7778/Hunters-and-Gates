@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "kind": "CA2_journey_native_schedule_report_and_context_literals",
+  "report": {
+    "size_bytes": 483703,
+    "sha256": "57a45f81905866dd99385997c6fd432cb9470dd62d8f82946c58fc60017d9311",
+    "git_blob": "52d1143b4969f58074c160207a68c93e8a194647"
+  },
+  "watchdog": {
+    "size_bytes": 16962,
+    "sha256": "b780bfc3e5cc4d56cdee44ad7fc999fa68b92d7a3807b2b195e6484e1bed3567",
+    "git_blob": "14a73a85603bc02cfbcc9c569e503d3bf9f437bd"
+  },
+  "log_packet": {
+    "size_bytes": 89412,
+    "sha256": "4ea382b2c1459cd811db48f98e64dcf06c5bfdbfcbf8cb5c4f6eec9554800f4a",
+    "git_blob": "6b31422fecc4aa14aa0dc4f001f83837f2113381"
+  },
+  "source": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "report_values": [
+    {
+      "path": [
+        "status"
+      ],
+      "utf16_start": 29,
+      "utf16_end_exclusive": 37,
+      "byte_start": 29,
+      "byte_end_exclusive": 37,
+      "identity": {
+        "size_bytes": 8,
+        "sha256": "33d04bd775e7b6c6436742508b41fa693a15bd2c902fcd994253392abd717740",
+        "git_blob": "8a904087700d38da425fc91f94be46d0383c40d1"
+      },
+      "raw": "\"failed\""
+    },
+    {
+      "path": [
+        "source_commit"
+      ],
+      "utf16_start": 58,
+      "utf16_end_exclusive": 100,
+      "byte_start": 58,
+      "byte_end_exclusive": 100,
+      "identity": {
+        "size_bytes": 42,
+        "sha256": "3440af9f758f9c0bd97b4da7b2898c7edb4a6817472d97a0dcc66a262367b8f5",
+        "git_blob": "cd52fcbeb83b841539a444291d6e6d4774b0092d"
+      },
+      "raw": "\"4249c1af89252c315faf63b328c1b3ab01365184\""
+    },
+    {
+      "path": [
+        "current_step"
+      ],
+      "utf16_start": 171,
+      "utf16_end_exclusive": 244,
+      "byte_start": 171,
+      "byte_end_exclusive": 244,
+      "identity": {
+        "size_bytes": 73,
+        "sha256": "d31dd4080ce66e8253321646a2d252a9b639dfe2ed659f916fc305a4b0848eee",
+        "git_blob": "f9618b5805ee63f79983fc3a67b160692560582f"
+      },
+      "raw": "\"walk through the actual native open doors for international_train leg 1\""
+    },
+    {
+      "path": [
+        "error"
+      ],
+      "utf16_start": 257,
+      "utf16_end_exclusive": 326,
+      "byte_start": 257,
+      "byte_end_exclusive": 326,
+      "identity": {
+        "size_bytes": 69,
+        "sha256": "dbe73559b83f9e1c7af8370d9f67e30b71e5fad77cf6e0947ca9e300144d01ed",
+        "git_blob": "5ac1cf8d27df8669fd01ae33b6f4c70d4531acaf"
+      },
+      "raw": "\"Disposable city fixture watchdog: native-schedule deadline exceeded\""
+    },
+    {
+      "path": [
+        "watchdog"
+      ],
+      "utf16_start": 483377,
+      "utf16_end_exclusive": 483701,
+      "byte_start": 483377,
+      "byte_end_exclusive": 483701,
+      "identity": {
+        "size_bytes": 324,
+        "sha256": "512c00f50d60d2a20a4e3213b7c3c1b1b965fc8f2c065bff13fa124a5a7d11b9",
+        "git_blob": "524cc47d43187a4fa7122e207332f91cefd6cdb4"
+      },
+      "raw": "{\n    \"reason\": \"native-schedule\",\n    \"step_sequence\": 648,\n    \"step_elapsed_ms\": 53,\n    \"total_elapsed_ms\": 3481375,\n    \"step_limit_ms\": 240000,\n    \"total_limit_ms\": 4500000,\n    \"diagnostic_file\": \"diagnostic-watchdog-modern-smoke.txt\",\n    \"evidence_scope\": \"last completed report; no post-timeout world queries\"\n  }"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "entry_native_millis"
+      ],
+      "utf16_start": 69751,
+      "utf16_end_exclusive": 69764,
+      "byte_start": 69751,
+      "byte_end_exclusive": 69764,
+      "identity": {
+        "size_bytes": 13,
+        "sha256": "b98a03f6f7feef2432c9dbae9244245c3f3ab8cb897a10887a3e99a90962b310",
+        "git_blob": "d11e7072179c980379137a3fd50411ea59f2f204"
+      },
+      "raw": "1796536177336"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "deadline_native_millis"
+      ],
+      "utf16_start": 265548,
+      "utf16_end_exclusive": 265561,
+      "byte_start": 265548,
+      "byte_end_exclusive": 265561,
+      "identity": {
+        "size_bytes": 13,
+        "sha256": "e8f6185133fd01b527c0845a098b04aa30b3552bcd56b7ef52690f957dfa49ce",
+        "git_blob": "8e8e4a556eeff1958b35afe8a2b8f76ed0326b0c"
+      },
+      "raw": "1796538384436"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "budget_millis"
+      ],
+      "utf16_start": 266629,
+      "utf16_end_exclusive": 266636,
+      "byte_start": 266629,
+      "byte_end_exclusive": 266636,
+      "identity": {
+        "size_bytes": 7,
+        "sha256": "56563918dad971d3dfdc8e14469bf0442dcc120f24207a7639f6a11186c8138e",
+        "git_blob": "caa91ace229fc92eb62b6d7c11a48cf13b9bc147"
+      },
+      "raw": "2207100"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "budget_ticks"
+      ],
+      "utf16_start": 267703,
+      "utf16_end_exclusive": 267708,
+      "byte_start": 267703,
+      "byte_end_exclusive": 267708,
+      "identity": {
+        "size_bytes": 5,
+        "sha256": "5ca7f9a31deb63c594577c8b563f705ee5110e3fb545c47b6063734ad98f58cc",
+        "git_blob": "2955a1b376d9a01ae8f9bad16d5617d3f5afdd3a"
+      },
+      "raw": "44142"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "entry_server_tick"
+      ],
+      "utf16_start": 267655,
+      "utf16_end_exclusive": 267660,
+      "byte_start": 267655,
+      "byte_end_exclusive": 267660,
+      "identity": {
+        "size_bytes": 5,
+        "sha256": "981daf8e8b09604c37178780356e862f24cf06f647f0f68d89162e4b20365724",
+        "git_blob": "3ebdff7d6b0a0c795181be1d3654de5f0fae7464"
+      },
+      "raw": "18357"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "residual_millis"
+      ],
+      "utf16_start": 265508,
+      "utf16_end_exclusive": 265514,
+      "byte_start": 265508,
+      "byte_end_exclusive": 265514,
+      "identity": {
+        "size_bytes": 6,
+        "sha256": "a817a301fb99cfc4741f9fc223ae68f51a92a4946047805bb38617d718c61f32",
+        "git_blob": "7edbc96c53f880e66dc2e42457d57e49062adad6"
+      },
+      "raw": "603634"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "rotation_millis"
+      ],
+      "utf16_start": 266597,
+      "utf16_end_exclusive": 266604,
+      "byte_start": 266597,
+      "byte_end_exclusive": 266604,
+      "identity": {
+        "size_bytes": 7,
+        "sha256": "f8ae74992205e7f7ab4989fd41988022f931c9981a4cf021d920de08de5d8bb5",
+        "git_blob": "ec3bee8b1df16a9a061b7fd2b36c12913035f0ab"
+      },
+      "raw": "1603464"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "schedules"
+      ],
+      "utf16_start": 69785,
+      "utf16_end_exclusive": 72897,
+      "byte_start": 69785,
+      "byte_end_exclusive": 72897,
+      "identity": {
+        "size_bytes": 3112,
+        "sha256": "ae73448699c80d5419a319fd1f80675c247f7839009867335f00a677599609ea",
+        "git_blob": "2b36d07c332a604361ff7dfed10b8ddc5e0be02c"
+      },
+      "raw": "[\n        {\n          \"siding\": \"-2461869248829385431\",\n          \"circuit_millis\": 593584,\n          \"repeat_millis\": 1200000,\n          \"manual\": false,\n          \"active_at_entry\": true,\n          \"serves_itinerary\": true,\n          \"max_vehicles\": 1,\n          \"maximum_gap_millis\": 600000,\n          \"use_real_time\": false,\n          \"departures\": [\n            0,\n            600000\n          ],\n          \"vehicle\": \"87296267509468984\",\n          \"depot\": \"3880334489139034694\",\n          \"repeat_infinitely\": false,\n          \"routes\": [\n            {\n              \"route\": \"9105535374381168281\",\n              \"platforms\": [\n                \"8891249074734530011\",\n                \"-8579330850785475988\"\n              ]\n            },\n            {\n              \"route\": \"1752635760023450680\",\n              \"platforms\": [\n                \"-8579330850785475988\",\n                \"8891249074734530011\",\n                \"-8579330850785475988\"\n              ]\n            },\n            {\n              \"route\": \"-6559616033806009160\",\n              \"platforms\": [\n                \"-8579330850785475988\",\n                \"8891249074734530011\",\n                \"-4640278452116587073\"\n              ]\n            },\n            {\n              \"route\": \"-198766831421999288\",\n              \"platforms\": [\n                \"-4640278452116587073\",\n                \"8891249074734530011\",\n                \"-4640278452116587073\"\n              ]\n            },\n            {\n              \"route\": \"-8190216567910285895\",\n              \"platforms\": [\n                \"-4640278452116587073\",\n                \"8891249074734530011\",\n                \"6665062257111860214\"\n              ]\n            },\n            {\n              \"route\": \"-6016711426091239933\",\n              \"platforms\": [\n                \"6665062257111860214\",\n                \"8891249074734530011\",\n                \"6665062257111860214\"\n              ]\n            },\n            {\n              \"route\": \"-3587424178615406583\",\n              \"platforms\": [\n                \"6665062257111860214\",\n                \"8891249074734530011\"\n              ]\n            }\n          ],\n          \"path_sections\": 108\n        },\n        {\n          \"siding\": \"4580695323119911841\",\n          \"circuit_millis\": 189780,\n          \"repeat_millis\": 1200000,\n          \"manual\": false,\n          \"active_at_entry\": false,\n          \"serves_itinerary\": true,\n          \"max_vehicles\": 1,\n          \"maximum_gap_millis\": 200000,\n          \"use_real_time\": false,\n          \"departures\": [\n            0,\n            200000,\n            400000,\n            600000,\n            800000,\n            1000000\n          ],\n          \"vehicle\": \"-4982992940804945966\",\n          \"depot\": \"-1114539464198311276\",\n          \"repeat_infinitely\": false,\n          \"routes\": [\n            {\n              \"route\": \"1752635760023450680\",\n              \"platforms\": [\n                \"-8579330850785475988\",\n                \"8891249074734530011\",\n                \"-8579330850785475988\"\n              ]\n            }\n          ],\n          \"path_sections\": 32\n        }\n      ]"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "schedule_revalidations"
+      ],
+      "utf16_start": 266710,
+      "utf16_end_exclusive": 266714,
+      "byte_start": 266710,
+      "byte_end_exclusive": 266714,
+      "identity": {
+        "size_bytes": 4,
+        "sha256": "0c0ad5934ba82dd287896d6406d1428b9e9669a995ce7964226aa47ede31d547",
+        "git_blob": "77bdd49b54fc4dab5d498705cf6d4df5982d6d55"
+      },
+      "raw": "1085"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "progress",
+        0
+      ],
+      "utf16_start": 76160,
+      "utf16_end_exclusive": 76319,
+      "byte_start": 76160,
+      "byte_end_exclusive": 76319,
+      "identity": {
+        "size_bytes": 159,
+        "sha256": "d99304af7b66961f2c66c7e51cdbff1652677d7a5c25853aca7a44dfe735dcc7",
+        "git_blob": "efab9054d551614b6cb871f93d407614d75554f9"
+      },
+      "raw": "{\n          \"native_millis\": 1796536177336,\n          \"server_tick\": 18357,\n          \"riding_native_vehicle\": \"\",\n          \"wall_elapsed_millis\": 0\n        }"
+    },
+    {
+      "path": [
+        "native_waits",
+        "international_train",
+        "progress",
+        1084
+      ],
+      "utf16_start": 265308,
+      "utf16_end_exclusive": 265473,
+      "byte_start": 265308,
+      "byte_end_exclusive": 265473,
+      "identity": {
+        "size_bytes": 165,
+        "sha256": "9d5f8d3a22d47f66063a942cf976aebf97360a876b27462af2d899edff338d09",
+        "git_blob": "c1f04717bfd4de675c78f3a28cf98238cefd1d6f"
+      },
+      "raw": "{\n          \"native_millis\": 1796538374286,\n          \"server_tick\": 62296,\n          \"riding_native_vehicle\": \"\",\n          \"wall_elapsed_millis\": 2196904\n        }"
+    },
+    {
+      "path": [
+        "native_journey_observations",
+        "international_train_leg1_fresh_rail_window"
+      ],
+      "utf16_start": 356436,
+      "utf16_end_exclusive": 372796,
+      "byte_start": 356436,
+      "byte_end_exclusive": 372796,
+      "identity": {
+        "size_bytes": 16360,
+        "sha256": "c36f97ca819d93b8d4716bf2b4ee215946f9e14df485f89bb611380458a7c24b",
+        "git_blob": "c2ab3477240f6a30abfa34759b8496a3aba7b3a2"
+      },
+      "raw": "{\n      \"schema\": 1,\n      \"events_omitted\": 14,\n      \"scope\": \"Last eight controller phase transitions; actual prepared support, crouch and same-body closure. No native clock, boarding guard or deadline is changed.\",\n      \"history_limit\": 8,\n      \"history\": [\n        {\n          \"native_model\": \"light_rail_3r_rht\",\n          \"actual_crouched_hold\": false,\n          \"supported_goal\": [\n            -773.5,\n            85.0,\n            -431.5\n          ],\n          \"native_vehicle\": \"-4982992940804945966\",\n          \"phase\": \"supported_goal_prepared\",\n          \"world_target\": [\n            -774.125,\n            85.05,\n            -433.0\n          ],\n          \"retained_collision_top\": [\n            -774.0,\n            84.0,\n            -432.0,\n            -773.0,\n            85.0,\n            -431.0\n          ],\n          \"retained_support_block\": [\n            -774,\n            84,\n            -432\n          ],\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"leg\": 1,\n          \"schema\": 1,\n          \"origin_platform\": \"-8579330850785475988\",\n          \"client_posture\": {\n            \"crouch_key\": true,\n            \"on_ground\": true,\n            \"client_tick\": 43230,\n            \"crouching\": false,\n            \"position\": [\n              -773.4989895694757,\n              85.0,\n              -431.49999799300275\n            ],\n            \"jump_key\": false,\n            \"shift_down\": false,\n            \"forward_key\": false,\n            \"velocity\": [\n              -0.009886162664192252,\n              -0.0784000015258789,\n              0.0\n            ]\n          },\n          \"car\": 0,\n          \"actual_body_box\": [\n            -773.7989895813967,\n            85.0,\n            -431.7999980049237,\n            -773.1989895575548,\n            86.79999995231628,\n            -431.1999979810818\n          ],\n          \"native_route\": \"1752635760023450680\",\n          \"journey\": \"international_train\",\n          \"ticket\": \"1578f5a9-c08e-4fcb-ac5d-7d3a09d972bc\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"positive_closure_observed\": false,\n          \"client_tick\": 43230,\n          \"preparation\": 7\n        },\n        {\n          \"native_model\": \"light_rail_3r_rht\",\n          \"actual_crouched_hold\": true,\n          \"supported_goal\": [\n            -773.5,\n            85.0,\n            -431.5\n          ],\n          \"native_vehicle\": \"-4982992940804945966\",\n          \"phase\": \"actual_crouched_hold\",\n          \"world_target\": [\n            -774.125,\n            85.05,\n            -433.0\n          ],\n          \"retained_collision_top\": [\n            -774.0,\n            84.0,\n            -432.0,\n            -773.0,\n            85.0,\n            -431.0\n          ],\n          \"retained_support_block\": [\n            -774,\n            84,\n            -432\n          ],\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"leg\": 1,\n          \"schema\": 1,\n          \"origin_platform\": \"-8579330850785475988\",\n          \"client_posture\": {\n            \"crouch_key\": true,\n            \"on_ground\": true,\n            \"client_tick\": 43232,\n            \"crouching\": true,\n            \"position\": [\n              -773.5142735775815,\n              85.0,\n              -431.49999799300275\n            ],\n            \"jump_key\": false,\n            \"shift_down\": true,\n            \"forward_key\": false,\n            \"velocity\": [\n              -0.00294722395345391,\n              -0.0784000015258789,\n              0.0\n            ]\n          },\n          \"car\": 0,\n          \"actual_body_box\": [\n            -773.8142735895025,\n            85.0,\n            -431.7999980049237,\n            -773.2142735656606,\n            86.5,\n            -431.1999979810818\n          ],\n          \"native_route\": \"1752635760023450680\",\n          \"journey\": \"international_train\",\n          \"ticket\": \"1578f5a9-c08e-4fcb-ac5d-7d3a09d972bc\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"positive_closure_observed\": false,\n          \"client_tick\": 43232,\n          \"preparation\": 7\n        },\n        {\n          \"client_tick\": 43283,\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"retained_collision_top\": [\n            -774.0,\n            84.0,\n            -432.0,\n            -773.0,\n            85.0,\n            -431.0\n          ],\n          \"retained_support_block\": [\n            -774,\n            84,\n            -432\n          ],\n          \"preparation\": 7,\n          \"client_posture\": {\n            \"crouch_key\": true,\n            \"on_ground\": true,\n            \"client_tick\": 43283,\n            \"crouching\": true,\n            \"position\": [\n              -773.5142735775815,\n              85.0,\n              -431.49999799300275\n            ],\n            \"jump_key\": false,\n            \"shift_down\": true,\n            \"forward_key\": false,\n            \"velocity\": [\n              0.0,\n              -0.0784000015258789,\n              0.0\n            ]\n          },\n          \"phase\": \"positive_same_vehicle_closure\",\n          \"leg\": 1,\n          \"world_target\": [\n            -774.125,\n            85.05,\n            -433.0\n          ],\n          \"ticket\": \"1578f5a9-c08e-4fcb-ac5d-7d3a09d972bc\",\n          \"supported_goal\": [\n            -773.5,\n            85.0,\n            -431.5\n          ],\n          \"positive_closure_observed\": true,\n          \"actual_crouched_hold\": true,\n          \"journey\": \"international_train\",\n          \"observed_door_multiplier\": -1.0,\n          \"native_model\": \"light_rail_3r_rht\",\n          \"schema\": 1,\n          \"actual_body_box\": [\n            -773.8142735895025,\n            85.0,\n            -431.7999980049237,\n            -773.2142735656606,\n            86.5,\n            -431.1999979810818\n          ],\n          \"origin_platform\": \"-8579330850785475988\",\n          \"car\": 0,\n          \"native_route\": \"1752635760023450680\",\n          \"native_vehicle\": \"-4982992940804945966\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\"\n        },\n        {\n          \"native_model\": \"light_rail_3r_rht\",\n          \"actual_crouched_hold\": false,\n          \"supported_goal\": [\n            -777.5,\n            85.0,\n            -431.5\n          ],\n          \"native_vehicle\": \"87296267509468984\",\n          \"phase\": \"supported_goal_prepared\",\n          \"world_target\": [\n            -776.875,\n            85.05,\n            -433.0\n          ],\n          \"retained_collision_top\": [\n            -778.0,\n            84.0,\n            -432.0,\n            -777.0,\n            85.0,\n            -431.0\n          ],\n          \"retained_support_block\": [\n            -778,\n            84,\n            -432\n          ],\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"leg\": 1,\n          \"schema\": 1,\n          \"origin_platform\": \"-8579330850785475988\",\n          \"client_posture\": {\n            \"crouch_key\": true,\n            \"on_ground\": true,\n            \"client_tick\": 56699,\n            \"crouching\": false,\n            \"position\": [\n              -777.5579283199534,\n              85.0,\n              -431.49999987212925\n            ],\n            \"jump_key\": false,\n            \"shift_down\": false,\n            \"forward_key\": false,\n            \"velocity\": [\n              -0.11127313611707278,\n              -0.0784000015258789,\n              6.552841365123628E-18\n            ]\n          },\n          \"car\": 0,\n          \"actual_body_box\": [\n            -777.8579283318743,\n            85.0,\n            -431.7999998840502,\n            -777.2579283080324,\n            86.79999995231628,\n            -431.1999998602083\n          ],\n          \"native_route\": \"1752635760023450680\",\n          \"journey\": \"international_train\",\n          \"ticket\": \"1578f5a9-c08e-4fcb-ac5d-7d3a09d972bc\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"positive_closure_observed\": false,\n          \"client_tick\": 56699,\n          \"preparation\": 8\n        },\n        {\n          \"native_model\": \"light_rail_3r_rht\",\n          \"actual_crouched_hold\": false,\n          \"supported_goal\": [\n            -777.5,\n            85.0,\n            -431.5\n          ],\n          \"native_vehicle\": \"87296267509468984\",\n          \"phase\": \"held_support_or_actor_invalidated\",\n          \"world_target\": [\n            -776.875,\n            85.05,\n            -433.0\n          ],\n          \"retained_collision_top\": [\n            -778.0,\n            84.0,\n            -432.0,\n            -777.0,\n            85.0,\n            -431.0\n          ],\n          \"retained_support_block\": [\n            -778,\n            84,\n            -432\n          ],\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"leg\": 1,\n          \"schema\": 1,\n          \"origin_platform\": \"-8579330850785475988\",\n          \"client_posture\": {\n            \"crouch_key\": true,\n            \"on_ground\": true,\n            \"client_tick\": 56700,\n            \"crouching\": false,\n            \"position\": [\n              -777.6692014560705,\n              85.0,\n              -431.49999987212925\n            ],\n            \"jump_key\": false,\n            \"shift_down\": true,\n            \"forward_key\": false,\n            \"velocity\": [\n              -0.060755139376790813,\n              -0.0784000015258789,\n              0.0\n            ]\n          },\n          \"car\": 0,\n          \"actual_body_box\": [\n            -777.9692014679914,\n            85.0,\n            -431.7999998840502,\n            -777.3692014441496,\n            86.5,\n            -431.1999998602083\n          ],\n          \"native_route\": \"1752635760023450680\",\n          \"journey\": \"international_train\",\n          \"ticket\": \"1578f5a9-c08e-4fcb-ac5d-7d3a09d972bc\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"positive_closure_observed\": false,\n          \"client_tick\": 56700,\n          \"preparation\": 8\n        },\n        {\n          \"native_model\": \"light_rail_3r_rht\",\n          \"actual_crouched_hold\": false,\n          \"supported_goal\": [\n            -777.5,\n            85.0,\n            -431.5\n          ],\n          \"native_vehicle\": \"87296267509468984\",\n          \"phase\": \"supported_goal_prepared\",\n          \"world_target\": [\n            -776.875,\n            85.05,\n            -433.0\n          ],\n          \"retained_collision_top\": [\n            -778.0,\n            84.0,\n            -432.0,\n            -777.0,\n            85.0,\n            -431.0\n          ],\n          \"retained_support_block\": [\n            -778,\n            84,\n            -432\n          ],\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"leg\": 1,\n          \"schema\": 1,\n          \"origin_platform\": \"-8579330850785475988\",\n          \"client_posture\": {\n            \"crouch_key\": true,\n            \"on_ground\": true,\n            \"client_tick\": 56709,\n            \"crouching\": false,\n            \"position\": [\n              -777.5010104305243,\n              85.0,\n              -431.49999987212925\n            ],\n            \"jump_key\": false,\n            \"shift_down\": false,\n            \"forward_key\": false,\n            \"velocity\": [\n              0.009886162664192252,\n              -0.0784000015258789,\n              0.0\n            ]\n          },\n          \"car\": 0,\n          \"actual_body_box\": [\n            -777.8010104424452,\n            85.0,\n            -431.7999998840502,\n            -777.2010104186033,\n            86.79999995231628,\n            -431.1999998602083\n          ],\n          \"native_route\": \"1752635760023450680\",\n          \"journey\": \"international_train\",\n          \"ticket\": \"1578f5a9-c08e-4fcb-ac5d-7d3a09d972bc\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"positive_closure_observed\": false,\n          \"client_tick\": 56709,\n          \"preparation\": 9\n        },\n        {\n          \"native_model\": \"light_rail_3r_rht\",\n          \"actual_crouched_hold\": true,\n          \"supported_goal\": [\n            -777.5,\n            85.0,\n            -431.5\n          ],\n          \"native_vehicle\": \"87296267509468984\",\n          \"phase\": \"actual_crouched_hold\",\n          \"world_target\": [\n            -776.875,\n            85.05,\n            -433.0\n          ],\n          \"retained_collision_top\": [\n            -778.0,\n            84.0,\n            -432.0,\n            -777.0,\n            85.0,\n            -431.0\n          ],\n          \"retained_support_block\": [\n            -778,\n            84,\n            -432\n          ],\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"leg\": 1,\n          \"schema\": 1,\n          \"origin_platform\": \"-8579330850785475988\",\n          \"client_posture\": {\n            \"crouch_key\": true,\n            \"on_ground\": true,\n            \"client_tick\": 56711,\n            \"crouching\": true,\n            \"position\": [\n              -777.4857264224185,\n              85.0,\n              -431.49999987212925\n            ],\n            \"jump_key\": false,\n            \"shift_down\": true,\n            \"forward_key\": false,\n            \"velocity\": [\n              0.00294722395345391,\n              -0.0784000015258789,\n              0.0\n            ]\n          },\n          \"car\": 0,\n          \"actual_body_box\": [\n            -777.7857264343394,\n            85.0,\n            -431.7999998840502,\n            -777.1857264104975,\n            86.5,\n            -431.1999998602083\n          ],\n          \"native_route\": \"1752635760023450680\",\n          \"journey\": \"international_train\",\n          \"ticket\": \"1578f5a9-c08e-4fcb-ac5d-7d3a09d972bc\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\",\n          \"positive_closure_observed\": false,\n          \"client_tick\": 56711,\n          \"preparation\": 9\n        },\n        {\n          \"client_tick\": 56756,\n          \"native_door_box\": [\n            1.25,\n            1.0,\n            -0.875,\n            1.5,\n            1.0,\n            0.875\n          ],\n          \"retained_collision_top\": [\n            -778.0,\n            84.0,\n            -432.0,\n            -777.0,\n            85.0,\n            -431.0\n          ],\n          \"retained_support_block\": [\n            -778,\n            84,\n            -432\n          ],\n          \"preparation\": 9,\n          \"client_posture\": {\n            \"crouch_key\": true,\n            \"on_ground\": true,\n            \"client_tick\": 56756,\n            \"crouching\": true,\n            \"position\": [\n              -777.4857264224185,\n              85.0,\n              -431.49999987212925\n            ],\n            \"jump_key\": false,\n            \"shift_down\": true,\n            \"forward_key\": false,\n            \"velocity\": [\n              0.0,\n              -0.0784000015258789,\n              0.0\n            ]\n          },\n          \"phase\": \"positive_same_vehicle_closure\",\n          \"leg\": 1,\n          \"world_target\": [\n            -776.875,\n            85.05,\n            -433.0\n          ],\n          \"ticket\": \"1578f5a9-c08e-4fcb-ac5d-7d3a09d972bc\",\n          \"supported_goal\": [\n            -777.5,\n            85.0,\n            -431.5\n          ],\n          \"positive_closure_observed\": true,\n          \"actual_crouched_hold\": true,\n          \"journey\": \"international_train\",\n          \"observed_door_multiplier\": -1.0,\n          \"native_model\": \"light_rail_3r_rht\",\n          \"schema\": 1,\n          \"actual_body_box\": [\n            -777.7857264343394,\n            85.0,\n            -431.7999998840502,\n            -777.1857264104975,\n            86.5,\n            -431.1999998602083\n          ],\n          \"origin_platform\": \"-8579330850785475988\",\n          \"car\": 0,\n          \"native_route\": \"1752635760023450680\",\n          \"native_vehicle\": \"87296267509468984\",\n          \"owner\": \"2c6c04d7-358b-3034-a651-77d6014b06da\"\n        }\n      ],\n      \"events_total\": 22\n    }"
+    },
+    {
+      "path": [
+        "native_journey_observations",
+        "international_train_leg1_boarding",
+        "entry",
+        "entry_native_millis"
+      ],
+      "utf16_start": 352276,
+      "utf16_end_exclusive": 352289,
+      "byte_start": 352276,
+      "byte_end_exclusive": 352289,
+      "identity": {
+        "size_bytes": 13,
+        "sha256": "97effefb84b048468231850895d125fb49a70032c26c27dd5d31ee5c21a856c8",
+        "git_blob": "cad02c20ff417a5795a668845ef1ab573ad548cf"
+      },
+      "raw": "1796536177286"
+    },
+    {
+      "path": [
+        "native_journey_observations",
+        "international_train_leg1_boarding",
+        "entry",
+        "deadline_native_millis"
+      ],
+      "utf16_start": 348677,
+      "utf16_end_exclusive": 348690,
+      "byte_start": 348677,
+      "byte_end_exclusive": 348690,
+      "identity": {
+        "size_bytes": 13,
+        "sha256": "5c37dad1ad4dee1466883e8cd443adbdae6dacbcf6d90309101454c638cb9d7b",
+        "git_blob": "123039997c3e77886128559fec68d69ee123501c"
+      },
+      "raw": "1796538384386"
+    },
+    {
+      "path": [
+        "native_journey_observations",
+        "international_train_leg1_boarding",
+        "computed_timetable_deadline_is_diagnostic_only"
+      ],
+      "utf16_start": 353752,
+      "utf16_end_exclusive": 353756,
+      "byte_start": 353752,
+      "byte_end_exclusive": 353756,
+      "identity": {
+        "size_bytes": 4,
+        "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+        "git_blob": "f32a5804e292d30bedf68f62d32fb75d87e99fd9"
+      },
+      "raw": "true"
+    }
+  ],
+  "source_spans": [
+    {
+      "role": "prepared_and_active_visit_context",
+      "source": {
+        "size_bytes": 176065,
+        "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+        "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+      },
+      "start_line": 188,
+      "end_line": 233,
+      "identity": {
+        "size_bytes": 2415,
+        "sha256": "9be1c44c1de3d5d5c0d74211543751faf3d23ac141f50e082741914b642663fb",
+        "git_blob": "2c926f32d2377a54f909b4e07cc75e65045352bb"
+      },
+      "raw": "    private record Door(long vehicle,String model,int car,AABB box,Vec3 target,double distance){}\n    private static final class RailPreparedWindow {\n        final int sequence;\n        final Door door;\n        final net.minecraft.client.player.LocalPlayer player;\n        final Vec3 goal;\n        final RailSupport support;\n        boolean held,heldRecorded,closed;\n        RailPreparedWindow(int sequence,Door door,net.minecraft.client.player.LocalPlayer player,Vec3 goal,RailSupport support){\n            this.sequence=sequence;this.door=door;this.player=player;this.goal=goal;this.support=support;\n        }\n    }\n    /** A closed/stopped approach owns one actual visit, never a boarding permission. */\n    private static final class RailClosedApproach {\n        final net.minecraft.client.player.LocalPlayer player;\n        final net.minecraft.client.multiplayer.ClientLevel level;\n        final UUID ticket;\n        final String journey;\n        final int leg;\n        final Door door;\n        RailPreparedWindow prepared;\n        RailClosedApproach(Ride ride,Leg leg,net.minecraft.client.player.LocalPlayer player,\n                net.minecraft.client.multiplayer.ClientLevel level,Door door){\n            this.player=player;this.level=level;this.ticket=ride.ticket;this.journey=ride.name;\n            this.leg=ride.legs.indexOf(leg)+1;this.door=door;\n        }\n    }\n    /** Only two scalar door candidates survive this synchronous resource scan. */\n    private static final class RailClosedVisitScan {\n        final net.minecraft.client.player.LocalPlayer player;\n        final net.minecraft.client.multiplayer.ClientLevel level;\n        final UUID ticket;\n        final String journey;\n        final int leg;\n        final RailClosedApproach owner;\n        final Thread thread=Thread.currentThread();\n        boolean collecting=true;\n        Door current,nearest;\n        RailClosedVisitScan(Ride ride,Leg leg,net.minecraft.client.player.LocalPlayer player,\n                net.minecraft.client.multiplayer.ClientLevel level){\n            this.player=player;this.level=level;this.ticket=ride.ticket;this.journey=ride.name;\n            this.leg=ride.legs.indexOf(leg)+1;this.owner=leg.railClosedApproach;\n        }\n        void accept(Door door,boolean closedVisit){\n            if(!collecting||Thread.currentThread()!=thread)return;\n            if(owner!=null&&sameRailDoor(owner.door,door))current=door;\n"
+    },
+    {
+      "role": "entry_context_and_hold_order",
+      "source": {
+        "size_bytes": 176065,
+        "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+        "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+      },
+      "start_line": 625,
+      "end_line": 641,
+      "identity": {
+        "size_bytes": 1195,
+        "sha256": "1b2dfaf0ec62487b29b400821216ed9f7b8b92cbd16adb58970518741df41863",
+        "git_blob": "3d98a48d7a21399b48ee0cdd28e0caf244272d9b"
+      },
+      "raw": "        if(rail&&leg.railClosedApproach!=null\n                &&(!railClosedContextMatches(ride,leg,leg.railClosedApproach)||mc.screen!=null))resetClosedRailApproach(leg);\n        if(mc.player==null||mc.level==null||mc.screen!=null){stopWalking();return false;}\n        if(rail&&leg.railPreparedWindow!=null)holdRailPreparedWindow(ride,leg);\n        boolean recenteringFerry=ferry&&holdFerryPreparation(ride,leg);\n        long now=System.nanoTime();\n        // Keep a bounded recent window throughout the existing finite wait.\n        // A one-time first-four-minutes sample misses later native door stops.\n        boolean diagnostic=leg.diagnosticAt==0||now-leg.diagnosticAt>=BOARDING_DECISION_NANOS;\n        List<Map<String,Object>> fleetFacts=new ArrayList<>(),doorFacts=new ArrayList<>();\n        int[] counts=new int[6];\n        List<Door> doors=new ArrayList<>();\n        FerryVisitScan ferryScan=ferry?new FerryVisitScan(ride,leg,mc.player,mc.level,leg.ferryPreparation):null;\n        if(ferry)leg.ferryVisitScan=ferryScan;\n        RailClosedVisitScan railScan=rail?new RailClosedVisitScan(ride,leg,mc.player,mc.level):null;\n        if(rail)leg.railClosedVisitScan=railScan;\n        try{\n"
+    },
+    {
+      "role": "current_only_open_selection_and_fresh_release",
+      "source": {
+        "size_bytes": 176065,
+        "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+        "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+      },
+      "start_line": 701,
+      "end_line": 816,
+      "identity": {
+        "size_bytes": 9074,
+        "sha256": "9be43892c552aa68f87e57b7b364e21d6abf10c506dfef9da807c07017d6c3f7",
+        "git_blob": "ae1d469c331232cb8783f75224faca438add9467"
+      },
+      "raw": "            ferryScan.collecting=false;leg.ferryVisitScan=null;\n            reconcileFerryVisit(ride,leg,doors,ferryScan);\n        }\n        if(rail){\n            reconcileClosedRailVisit(ride,leg,doors,railScan);\n        }\n        Door selected=doors.stream().min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);\n        if(rail&&leg.railClosedApproach!=null){\n            var owner=leg.railClosedApproach;\n            selected=doors.stream().filter(door->sameRailDoor(owner.door,door))\n                    .min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);\n        }\n        if(ferry){\n            var prepared=leg.ferryPreparation;\n            if(ferryContextMatches(ride,leg,prepared)&&prepared.support!=null&&!prepared.released)\n                selected=doors.stream().filter(door->sameRailDoor(prepared.door,door))\n                        .min(Comparator.comparingDouble(Door::distance).thenComparingLong(Door::vehicle)).orElse(null);\n        }\n        if(diagnostic){\n            leg.diagnosticAt=now;leg.diagnosticSamples++;\n            Map<String,Object> facts=new LinkedHashMap<>();facts.put(\"journey\",ride.name);facts.put(\"sample\",leg.diagnosticSamples);\n            facts.put(\"client_tick\",mc.level.getGameTime());facts.put(\"player\",point(mc.player.position()));\n            facts.put(\"origin_platform\",Long.toString(leg.originPlatform));facts.put(\"destination_platform\",Long.toString(leg.destinationPlatform));\n            facts.put(\"route\",Long.toString(leg.nativeRoute));facts.put(\"counts\",List.of(counts[0],counts[1],counts[2],counts[3],counts[4],counts[5]));\n            facts.put(\"counts_order\",List.of(\"visible_vehicles\",\"at_origin\",\"matching_itinerary\",\"open_stopped_fleet\",\"native_door_boxes\",\"platform_valid_boxes\"));\n            facts.put(\"fleet\",fleetFacts);facts.put(\"doors\",doorFacts);facts.put(\"selected\",selected==null?\"none\":Long.toString(selected.vehicle));\n            facts.put(\"on_ground\",mc.player.onGround());facts.put(\"horizontal_collision\",mc.player.horizontalCollision);\n            facts.put(\"below_player\",mc.level.getBlockState(mc.player.blockPosition().below()).toString());\n            if(rail)facts.put(\"actual_waiting_input\",railClientPosture());\n            if(bounded&&leg.nativeReading!=null){\n                facts.put(\"last_server_tick\",leg.nativeReading.serverTick());facts.put(\"last_native_millis\",leg.nativeReading.nativeMillis());\n                facts.put(\"last_native_fleet\",leg.nativeReading.fleet());\n            }\n            Map<String,Object> safe=Map.copyOf(facts);\n            if(leg.boardingDecisions.size()==MAX_BOARDING_DECISIONS)leg.boardingDecisions.removeFirst();\n            leg.boardingDecisions.addLast(safe);\n            h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_boarding_decisions\",Map.of(\n                    \"schema\",1,\"kind\",\"read_only_native_boarding_decisions_v1\",\"interval_millis\",BOARDING_DECISION_NANOS/1_000_000L,\n                    \"history_limit\",MAX_BOARDING_DECISIONS,\"observations_total\",leg.diagnosticSamples,\"history\",List.copyOf(leg.boardingDecisions),\n                    \"scope\",\"Existing client-native itinerary, doors and platform predicates; no native state mutations or chunk requests\"));\n            LOG.info(\"Native passenger boarding diagnostic {}\",new com.google.gson.Gson().toJson(facts));\n            if(bounded&&leg.nativeReading!=null)LOG.info(\"Native passenger timetable diagnostic {}\",new com.google.gson.Gson().toJson(Map.of(\n                    \"journey\",ride.name,\"server_tick\",leg.nativeReading.serverTick(),\"native_millis\",leg.nativeReading.nativeMillis(),\n                    \"deadline_native_millis\",leg.nativeReading.bound().deadlineMillis(),\"fleet\",leg.nativeReading.fleet())));\n        }\n        if(recenteringFerry)return false;\n        if(selected==null){\n            // A revalidated closed visit may guide only loaded support. It is\n            // distinct from waiting at the origin without any current visit.\n            if(rail&&guideClosedRailApproach(ride,leg,railScan))return false;\n            if(rail){\n                observeRailGuide(ride,leg,null,\"invalidate_no_current_eligible_door\",null,null,null);\n                observeRailController(ride,leg,\"selected_null_before_clear\",controllerEvaluated,controllerRequested,controllerLocal);\n                invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;\n                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                Vec3 anchor=Vec3.atBottomCenterOf(leg.origin.boarding());\n                boolean heightLost=mc.player.getY()<anchor.y-.65;\n                if(heightLost||!leg.railWaitDriftRecorded&&mc.player.position().distanceToSqr(anchor)>.25*.25){\n                    leg.railWaitDriftRecorded=true;leg.railWaitHeightLost=heightLost;\n                    leg.railForcedReason=heightLost?\"platform_height_lost\":\"first_wait_drift\";\n                    var trigger=new LinkedHashMap<>(railClientPosture());trigger.put(\"validated_platform\",point(anchor));\n                    leg.railForcedClient=Map.copyOf(trigger);\n                }else if(leg.railForcedReason==null&&!leg.railWaitPostureRecorded&&mc.player.isShiftKeyDown()&&mc.player.isCrouching()){\n                    leg.railWaitPostureRecorded=true;leg.railForcedReason=\"client_wait_crouch_observed\";\n                    leg.railForcedClient=railClientPosture();\n                }\n                return false;\n            }\n            if(ferry){\n                var prepared=leg.ferryPreparation;\n                FerryVisitCandidate approach=null;\n                if(ferryVisitScanMatches(ride,leg,ferryScan))\n                    approach=prepared==null?ferryScan.nearestClosed:\n                            ferryScan.preparation==prepared.sequence?ferryScan.current:null;\n                if(approach!=null){\n                    guideFerryPreparation(ride,leg,approach.door,false,approach.multiplier<=0?approach.multiplier:null);\n                    return false;\n                }\n                if(prepared!=null&&prepared.released)resetFerryPreparation(ride,leg,\"eligible_open_door_lost\");\n                else if(prepared!=null&&prepared.support==null){resetFerryPath(prepared);prepared.recovery=null;}\n                mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                return false;\n            }\n            if(!airMode(ride)||!guideAirApproach(ride,leg,null))stopWalking();\n            return false;\n        }\n        if(rail){\n            var prepared=leg.railPreparedWindow;\n            if(prepared!=null){\n                // A changed or merely absent candidate cannot authorize this\n                // held body to enter. The original selection above must freshly\n                // revalidate the same native door after its observed closure.\n                if(!prepared.held||!prepared.closed||!sameRailDoor(prepared.door,selected))return false;\n                recordRailPreparation(ride,leg,prepared,\"fresh_same_door_revalidated\",null);\n                leg.railPreparedWindow=null;leg.railHeightChangingApproach=false;\n                leg.railClosedApproach=null;\n            }\n            // Preserve the actual selected identity before any ordinary rail\n            // input can enter that body; native admission still decides boarding.\n            leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;\n            leg.door=Map.of(\"native_model\",selected.model,\"car\",selected.car,\"native_door_box\",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),\"world_target\",point(selected.target),\"native_platform_validation\",true);\n            if(RailPassengerProtocolObservation.enabled())RailPassengerProtocolObservation.select(true,mc.player,\n                    ride.ticket,ride.name,ride.legs.indexOf(leg)+1,selected.vehicle,selected.car,selected.model);\n            if(leg.railClosedApproach!=null){\n                // An opening which arrives before the closed approach has\n                // established its held goal cannot grant an early release.\n                guideRailApproach(ride,leg,selected,true);return false;\n            }\n            if(!guideRailApproach(ride,leg,selected))return false;\n            setRailWaitingCrouch(false);\n            // Let the genuine input/posture update release crouch before the\n            // ordinary forward key can intersect an actual native doorway.\n            if(mc.player.isShiftKeyDown()||mc.player.isCrouching()){stopWalking();return false;}\n        }\n        leg.vehicle=selected.vehicle;leg.nativeModel=selected.model;\n        leg.door=Map.of(\"native_model\",selected.model,\"car\",selected.car,\"native_door_box\",List.of(selected.box.minX,selected.box.minY,selected.box.minZ,selected.box.maxX,selected.box.maxY,selected.box.maxZ),\"world_target\",point(selected.target),\"native_platform_validation\",true);\n"
+    },
+    {
+      "role": "closed_visit_reset",
+      "source": {
+        "size_bytes": 176065,
+        "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+        "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+      },
+      "start_line": 1246,
+      "end_line": 1320,
+      "identity": {
+        "size_bytes": 5488,
+        "sha256": "59cd0dec05b3cd1a34fd151fc20a26ef589b688441c166909d5db74fa318e9f6",
+        "git_blob": "eaf70b00a64254aac7f4a49e102141f98c4ad1a3"
+      },
+      "raw": "    private boolean railClosedContextMatches(Ride ride,Leg leg,RailClosedApproach owner){\n        return owner!=null&&owner.player==mc.player&&owner.level==mc.level&&owner.ticket!=null&&owner.ticket.equals(ride.ticket)\n                &&owner.journey.equals(ride.name)&&owner.leg==ride.legs.indexOf(leg)+1;\n    }\n    private boolean railClosedScanMatches(Ride ride,Leg leg,RailClosedVisitScan scan){\n        return scan!=null&&scan.player==mc.player&&scan.level==mc.level&&scan.ticket!=null&&scan.ticket.equals(ride.ticket)\n                &&scan.journey.equals(ride.name)&&scan.leg==ride.legs.indexOf(leg)+1;\n    }\n    /** No candidate from this branch is appended to the original eligible-open list. */\n    private void observeClosedRailVisit(Ride ride,Leg leg,VehicleExtension vehicle,boolean doorPermissionDenied){\n        var scan=leg.railClosedVisitScan;\n        if(!railClosedScanMatches(ride,leg,scan)||!scan.collecting||Thread.currentThread()!=scan.thread)return;\n        var extra=vehicle.vehicleExtraData;\n        if(extra.getThisPlatformId()!=leg.originPlatform||extra.getNextPlatformId()!=leg.destinationPlatform\n                ||extra.getThisRouteId()!=leg.nativeRoute&&extra.getNextRouteId()!=leg.nativeRoute\n                ||vehicle.isMoving())return;\n        double multiplier=extra.getDoorMultiplier();\n        boolean closedVisit=multiplier<=0;\n        // Entry still requires the original open predicate. This branch only\n        // revalidates the same owned physical approach while permission is denied.\n        if(!closedVisit&&(!doorPermissionDenied||!(multiplier>0)||scan.owner==null\n                ||scan.owner!=leg.railClosedApproach||!railClosedContextMatches(ride,leg,scan.owner)))return;\n        var cars=vehicle.getVehicleCarsAndPositions();\n        for(int index=0;index<cars.size();index++){\n            var pair=cars.get(index);var poses=new ObjectArrayList<PositionAndRotation>();int sign=vehicle.getReversed()?-1:1;\n            for(var bogie:pair.right()){var a=bogie.positionAndTiltAngle1();var b=bogie.positionAndTiltAngle2();\n                poses.add(new PositionAndRotation(a.position(),b.position(),a.tiltAngle()*sign,b.tiltAngle()*sign,true));}\n            var pose=new PositionAndRotation(poses,pair.left(),vehicle.getTransportMode().hasPitchAscending||vehicle.getTransportMode().hasPitchDescending);\n            final int car=index;\n            CustomResourceLoader.getVehicleById(vehicle.getTransportMode(),pair.left().getVehicleId(),resource->{\n                if(!scan.collecting||Thread.currentThread()!=scan.thread||!railClosedScanMatches(ride,leg,scan))return;\n                var model=resource.left();if(!model.getId().equals(pair.left().getVehicleId()))return;\n                var cache=model.getCachedVehicleResource(car,cars.size());if(cache==null)return;\n                for(AABB box:cache.doorways){\n                    Vec3 local=new Vec3((box.minX+box.maxX)/2,box.minY+.05,(box.minZ+box.maxZ)/2);\n                    Vec3 target=pose.transformForwards(local,Vec3::xRot,Vec3::yRot,Vec3::zRot,Vec3::add);\n                    double distance=mc.player.position().distanceToSqr(target);\n                    if(distance<=64*64&&Math.abs(target.y-mc.player.getY())<=2\n                            &&RenderVehicleHelper.canOpenDoors(box,pose,ignored->{}))\n                        scan.accept(new Door(vehicle.getId(),model.getId(),car,box,target,distance),closedVisit);\n                }\n            });\n        }\n    }\n    private void resetClosedRailApproach(Leg leg){\n        var owner=leg.railClosedApproach;leg.railClosedApproach=null;if(owner==null)return;\n        if(owner.prepared!=null&&leg.railPreparedWindow==owner.prepared)leg.railPreparedWindow=null;\n        invalidateRailPath(leg);leg.railApproachDoor=null;leg.railApproachPlayer=null;leg.railRecovery=null;\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n    }\n    private void reconcileClosedRailVisit(Ride ride,Leg leg,List<Door> doors,RailClosedVisitScan scan){\n        var owner=leg.railClosedApproach;if(owner==null)return;\n        if(!railClosedContextMatches(ride,leg,owner)||!railClosedScanMatches(ride,leg,scan)||scan.owner!=owner\n                ||scan.current==null&&doors.stream().noneMatch(door->sameRailDoor(owner.door,door))){\n            resetClosedRailApproach(leg);return;\n        }\n        if(owner.prepared!=null&&leg.railPreparedWindow!=owner.prepared)owner.prepared=null;\n    }\n    /** Returns whether this callback has a current closed approach, never entry permission. */\n    private boolean guideClosedRailApproach(Ride ride,Leg leg,RailClosedVisitScan scan){\n        if(!railClosedScanMatches(ride,leg,scan))return false;\n        var owner=leg.railClosedApproach;\n        Door door=owner==null?scan.nearest:scan.owner==owner?scan.current:null;\n        if(door==null)return false;\n        if(owner==null){\n            // Do not replace a preparation obtained from the original open path.\n            if(leg.railPreparedWindow!=null)return false;\n            owner=new RailClosedApproach(ride,leg,mc.player,mc.level,door);leg.railClosedApproach=owner;\n        }\n        if(!railClosedContextMatches(ride,leg,owner)||!sameRailDoor(owner.door,door))return false;\n        if(leg.railPreparedWindow!=null){\n            mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n        }else guideRailApproach(ride,leg,door,true);\n        return true;\n    }\n"
+    },
+    {
+      "role": "prepared_creation_hold_closure_and_history",
+      "source": {
+        "size_bytes": 176065,
+        "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+        "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+      },
+      "start_line": 1412,
+      "end_line": 1511,
+      "identity": {
+        "size_bytes": 7812,
+        "sha256": "47be200b7f97dca6d286d5919016c7564af2bc4036aa9dcc8c6c823eb9c49cdf",
+        "git_blob": "73bf9c1c6f24e07b60e58840038d262482667b48"
+      },
+      "raw": "        if(supported&&atAirDoorPad(door.target)){\n            if(!preparationOnly&&!leg.railHeightChangingApproach){leg.railEnteringDoor=true;return true;}\n            // A cross-bed approach spends this opening reaching a real platform\n            // goal. It must not start the native one-second position handshake\n            // at the tail of that same window.\n            if(firm&&mc.player.onGround()&&goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01\n                    &&Math.abs(goal.y-mc.player.getY())<.02){\n                var support=supports.stream().filter(s->body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5).findFirst().orElse(null);\n                if(support!=null){\n                    var prepared=new RailPreparedWindow(++leg.railPreparationSequence,door,mc.player,goal,support);\n                    leg.railPreparedWindow=prepared;\n                    if(preparationOnly&&railClosedContextMatches(ride,leg,leg.railClosedApproach)\n                            &&sameRailDoor(leg.railClosedApproach.door,door))leg.railClosedApproach.prepared=prepared;\n                    mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n                    recordRailPreparation(ride,leg,prepared,\"supported_goal_prepared\",null);\n                    return false;\n                }\n            }\n        }\n        while(leg.railApproachPoint<leg.railApproachPath.size()){\n            point=leg.railApproachPath.get(leg.railApproachPoint);var delta=point.subtract(mc.player.position());\n            boolean last=leg.railApproachPoint==leg.railApproachPath.size()-1;\n            if(!last&&delta.horizontalDistanceSqr()<.01&&Math.abs(delta.y)<.02){\n                observeRailGuide(ride,leg,door,\"waypoint_consumed\",body,supported,firm);\n                leg.railApproachFrom=point;leg.railApproachPoint++;continue;\n            }\n            // Do not consume the final point by a tolerance before the actual\n            // native-pad predicate succeeds.\n            if(last&&delta.horizontalDistanceSqr()<1e-8&&Math.abs(delta.y)<.02\n                    ||!onRailApproachSegment(mc.player.position(),leg.railApproachFrom,point)\n                    ||!BoardingApproachPath.supported(mc.level,mc.level::hasChunkAt,point,mc.player.getBbWidth(),mc.player.getBbHeight())){\n                observeRailGuide(ride,leg,door,\"invalidate_final_point_or_segment_or_support\",body,supported,firm);\n                invalidateRailPath(leg);setRailWaitingCrouch(true);return false;\n            }\n            mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);\n            mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(delta.y>.45&&delta.horizontalDistanceSqr()<2.25);\n            recordRailApproach(ride,leg,door,\"ordinary_path_input_requested\",supports);\n            if(!mc.player.onGround())recordRailApproach(ride,leg,door,\"airborne_path_input_requested\",supports);\n            observeRailGuide(ride,leg,door,\"path_input\",body,supported,firm);\n            return false;\n        }\n        return false;\n    }\n    /** Only the actual current body on the retained collision top may wait for a\n     * fresh opening. No native riding, timer, platform or ticket state is changed. */\n    private void holdRailPreparedWindow(Ride ride,Leg leg){\n        var prepared=leg.railPreparedWindow;\n        var body=mc.player.getBoundingBox();\n        boolean sameSupport=prepared.player==mc.player&&mc.player.onGround()\n                &&prepared.goal.subtract(mc.player.position()).horizontalDistanceSqr()<.01\n                &&Math.abs(prepared.goal.y-mc.player.getY())<.02\n                &&railSupports().stream().anyMatch(s->s.block.equals(prepared.support.block)&&s.top.equals(prepared.support.top)\n                        &&body.minX>=s.top.minX+1e-5&&body.maxX<=s.top.maxX-1e-5\n                        &&body.minZ>=s.top.minZ+1e-5&&body.maxZ<=s.top.maxZ-1e-5);\n        if(!sameSupport){\n            recordRailPreparation(ride,leg,prepared,\"held_support_or_actor_invalidated\",null);\n            leg.railPreparedWindow=null;\n            return;\n        }\n        mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);\n        prepared.held=mc.player.isShiftKeyDown()&&mc.player.isCrouching()\n                &&!mc.options.keyUp.isDown()&&!mc.options.keyJump.isDown();\n        if(prepared.held&&!prepared.heldRecorded){\n            prepared.heldRecorded=true;recordRailPreparation(ride,leg,prepared,\"actual_crouched_hold\",null);\n        }\n    }\n    private void observePreparedRailClosure(Ride ride,Leg leg,VehicleExtension vehicle){\n        var prepared=leg.railPreparedWindow;\n        if(prepared==null||!prepared.held||prepared.closed||vehicle.getId()!=prepared.door.vehicle)return;\n        double multiplier=vehicle.vehicleExtraData.getDoorMultiplier();\n        if(multiplier<=0){\n            prepared.closed=true;\n            recordRailPreparation(ride,leg,prepared,\"positive_same_vehicle_closure\",multiplier);\n        }\n    }\n    /** Bounded controller receipts remain available with passive protocol hooks off. */\n    private void recordRailPreparation(Ride ride,Leg leg,RailPreparedWindow prepared,String phase,Double multiplier){\n        var body=mc.player.getBoundingBox();var facts=new LinkedHashMap<String,Object>();\n        facts.put(\"schema\",1);facts.put(\"phase\",phase);facts.put(\"preparation\",prepared.sequence);\n        facts.put(\"journey\",ride.name);facts.put(\"leg\",ride.legs.indexOf(leg)+1);facts.put(\"ticket\",ride.ticket.toString());\n        facts.put(\"owner\",prepared.player.getUUID().toString());facts.put(\"client_tick\",mc.level.getGameTime());\n        facts.put(\"native_vehicle\",Long.toString(prepared.door.vehicle));facts.put(\"native_model\",prepared.door.model);facts.put(\"car\",prepared.door.car);\n        facts.put(\"native_route\",Long.toString(leg.nativeRoute));facts.put(\"origin_platform\",Long.toString(leg.originPlatform));\n        facts.put(\"native_door_box\",List.of(prepared.door.box.minX,prepared.door.box.minY,prepared.door.box.minZ,prepared.door.box.maxX,prepared.door.box.maxY,prepared.door.box.maxZ));\n        facts.put(\"world_target\",point(prepared.door.target));facts.put(\"supported_goal\",point(prepared.goal));\n        facts.put(\"actual_body_box\",List.of(body.minX,body.minY,body.minZ,body.maxX,body.maxY,body.maxZ));\n        facts.put(\"client_posture\",railClientPosture());facts.put(\"actual_crouched_hold\",prepared.held);\n        facts.put(\"positive_closure_observed\",prepared.closed);if(multiplier!=null)facts.put(\"observed_door_multiplier\",multiplier);\n        facts.put(\"retained_support_block\",List.of(prepared.support.block.getX(),prepared.support.block.getY(),prepared.support.block.getZ()));\n        var top=prepared.support.top;facts.put(\"retained_collision_top\",List.of(top.minX,top.minY,top.minZ,top.maxX,top.maxY,top.maxZ));\n        var safe=Map.copyOf(facts);leg.railPreparationEvents++;\n        if(leg.railPreparationHistory.size()==8)leg.railPreparationHistory.removeFirst();\n        leg.railPreparationHistory.addLast(safe);\n        h.nativeJourneyEvidence(ride.name+\"_leg\"+(ride.legs.indexOf(leg)+1)+\"_fresh_rail_window\",Map.of(\n                \"schema\",1,\"history_limit\",8,\"events_total\",leg.railPreparationEvents,\"events_omitted\",Math.max(0,leg.railPreparationEvents-8),\n                \"history\",List.copyOf(leg.railPreparationHistory),\n                \"scope\",\"Last eight controller phase transitions; actual prepared support, crouch and same-body closure. No native clock, boarding guard or deadline is changed.\"));\n        if(leg.railPreparationEvents<=8)LOG.info(\"HG_RAIL_FRESH_OPENING {}\",new com.google.gson.Gson().toJson(safe));\n    }\n"
+    },
+    {
+      "role": "journey_failure_cleanup",
+      "source": {
+        "size_bytes": 176065,
+        "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+        "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+      },
+      "start_line": 581,
+      "end_line": 593,
+      "identity": {
+        "size_bytes": 889,
+        "sha256": "3e01a47fb380a7f994e3cdc7d93fe4e292125fe2268cf9cd5d2bf67aac3efd54",
+        "git_blob": "d07b6eed0436a252d55b6b0ab3c2de6a7bf220bb"
+      },
+      "raw": "    /** Failure cleanup is queued on the actual server; no shared native future is cancelled. */\n    void abandonEndpointExploration(){\n        stopWalking();\n        JourneyCharterAvailabilityObservation.close(charterObservation);charter.charterOfferObservation=null;\n        for(var ride:List.of(train,returnTrain,metro,flight,charter,ferry,returnFerry))\n            for(var leg:ride.legs){leg.nativeCallObservation=null;leg.railPreparedWindow=null;leg.ferryPreparation=null;\n                leg.railClosedApproach=null;\n                if(leg.railClosedVisitScan!=null)leg.railClosedVisitScan.collecting=false;leg.railClosedVisitScan=null;\n                if(leg.ferryVisitScan!=null)leg.ferryVisitScan.collecting=false;leg.ferryVisitScan=null;}\n        var server=mc.getSingleplayerServer();\n        if(server!=null)server.execute(()->{releaseEndpoint();exploration.clear();});\n    }\n\n"
+    }
+  ],
+  "watchdog_header": "Disposable city fixture watchdog\nfixture=modern-smoke\nrecorded_at=2026-12-06T06:29:53.884902273Z\nreason=native-schedule\nstep=walk through the actual native open doors for international_train leg 1\nstep_sequence=648\nstep_elapsed_ms=53\ntotal_elapsed_ms=3481375\nstep_limit_ms=240000\ntotal_limit_ms=4500000\nscope=platform thread states, lock identities and Java symbols only; unknown thread names redacted; no locals, objects, paths, arguments or environment\nlimits=candidates 512, threads 64, frames 48, characters 131072\nobserved_thread_count=24\nselected_thread_count=24\n"
+}

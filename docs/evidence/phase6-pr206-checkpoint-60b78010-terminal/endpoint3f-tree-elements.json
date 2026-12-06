@@ -1,0 +1,92 @@
+[
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/README.md",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "2bf31e92525cc4a25fe45629347a38a288fcbbd2"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/archive-member-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5d087a74f540c51f75e134af149959b1735c7493"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/bundle-manifest.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "07fca46cb3833af32c191266d71fd99b619f919a"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/capture-coverage.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9289272748741682dd410753a1d3a06d2e1f74c1"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/controller-events.derived.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "73d7af735856a32600ebfa0766011b312230eb86"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/diagnostic-latest.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "86957553a5e0c0f0fb20d1d95149a75f301e0d4c"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/hosted-job.original.log.txt.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "41d03c522dfab1c314714af4384932ecfbce65dd"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/independent-failure-review.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5589cccf792335a87eb53fde9415dc50f5e9f520"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/independent-strict-replay.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5f30183bfdad0e4a70b17715f749928251bf0797"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/lossless-originals.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "8ee5f59616bf742d3706dcac6d31cf40786ede03"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/result.original.json.gz",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "29d8e65bc5cdec566992fd32216bcb27fbac27d9"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/rider-events.original-excerpt.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "5d284ed269dde312917f2d8ae4e45df66e8cb913"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/terminal-job-api.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "9bae797a193a73c07184adcb006fffee34d975e7"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/terminal-posture.original-line.log.txt",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "597ac16566c2b6fed276418f6c38b213397d66bb"
+  },
+  {
+    "path": "docs/evidence/phase6-endpoint-3f5b92c6-failure/verified-source-closure.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "26989447ad3ed3137f2617f0d032707aa71cd6f8"
+  }
+]

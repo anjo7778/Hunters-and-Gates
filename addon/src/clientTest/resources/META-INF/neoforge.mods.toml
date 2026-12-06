@@ -29,3 +29,11 @@ config="huntersgates.client_test.sls.mixins.json"
 
 [[mixins]]
 config="huntersgates.client_test.sans.mixins.json"
+
+[[mixins]]
+config="huntersgates.client_test.rail_protocol_observation.mixins.json"
+requiredMods=["mtr"]
+
+[[mixins]]
+config="huntersgates.client_test.journey_movement_observation.mixins.json"
+requiredMods=["hunter_society"]

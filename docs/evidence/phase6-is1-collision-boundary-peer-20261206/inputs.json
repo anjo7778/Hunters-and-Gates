@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "IS1_collision_boundary_saved_inputs",
+  "inputs": [
+    {
+      "role": "full_snapshot",
+      "identity": {
+        "size_bytes": 3062,
+        "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+        "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0"
+      },
+      "full_readback": true
+    },
+    {
+      "role": "without_snapshot",
+      "identity": {
+        "size_bytes": 3070,
+        "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+        "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb"
+      },
+      "full_readback": true
+    },
+    {
+      "role": "helper",
+      "identity": {
+        "size_bytes": 14357,
+        "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+        "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+      },
+      "full_readback": true
+    },
+    {
+      "role": "targets",
+      "identity": {
+        "size_bytes": 11128,
+        "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+        "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+      },
+      "full_readback": true
+    },
+    {
+      "role": "combat",
+      "identity": {
+        "size_bytes": 43358,
+        "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+        "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+      },
+      "full_readback": true
+    },
+    {
+      "role": "fixture",
+      "identity": {
+        "size_bytes": 24654,
+        "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+        "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+      },
+      "full_readback": true
+    }
+  ],
+  "actual_source": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "scope": "Actual snapshot identities and exact reviewed source quartet supplied by root/Native; no new commit/tree or native acquisition."
+}

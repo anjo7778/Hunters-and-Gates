@@ -1,0 +1,624 @@
+net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/lang/Integer;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult; code_sha256=614c098ea1263baa9c53affbb6cae631bfd47299615470c229a870846db942a5 bytes=31
+   0 aload_0                       
+   1 ifnonnull        000c         target=13
+   4 getstatic        0007         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INVALID_ARGUMENT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+   7 ldc              0d           A generating player is required.
+   9 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+  12 areturn                       
+  13 aload_0                       
+  14 invokevirtual    0015         net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+  17 aload_1                       
+  18 aload_2                       
+  19 lload_3                       
+  20 aload_0                       
+  21 invokestatic     001b         java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+  24 aload            05           
+  26 aconst_null                   
+  27 invokestatic     0021         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/util/Collection;Ljava/lang/Integer;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutTopology;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+  30 areturn                       
+net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/lang/Integer;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutTopology;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult; code_sha256=349bdcd22871ea1e7e90a9075d2d989dd80af21a027757ac6301d0e8ab9d9b56 bytes=32
+   0 aload_0                       
+   1 ifnonnull        000c         target=13
+   4 getstatic        0007         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INVALID_ARGUMENT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+   7 ldc              0d           A generating player is required.
+   9 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+  12 areturn                       
+  13 aload_0                       
+  14 invokevirtual    0015         net/minecraft/server/level/ServerPlayer.serverLevel:()Lnet/minecraft/server/level/ServerLevel;
+  17 aload_1                       
+  18 aload_2                       
+  19 lload_3                       
+  20 aload_0                       
+  21 invokestatic     001b         java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+  24 aload            05           
+  26 aload            06           
+  28 invokestatic     0021         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/util/Collection;Ljava/lang/Integer;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutTopology;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+  31 areturn                       
+net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/util/Collection;Ljava/lang/Integer;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult; code_sha256=76dfc51a8e7b3df4c34110c0f991dde6821857bf205a6d4782dfbdcb526133eb bytes=13
+   0 aload_0                       
+   1 aload_1                       
+   2 aload_2                       
+   3 lload_3                       
+   4 aload            05           
+   6 aload            06           
+   8 aconst_null                   
+   9 invokestatic     0021         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate:(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/util/Collection;Ljava/lang/Integer;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutTopology;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+  12 areturn                       
+net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.generate(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/core/BlockPos;JLjava/util/Collection;Ljava/lang/Integer;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutTopology;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult; code_sha256=c38c0bff823988227c837d220ed97b625515dd179a4455620dfe5b1251a80fcc bytes=1083
+   0 aload_0                       
+   1 ifnull           000b         target=12
+   4 aload_1                       
+   5 ifnull           0007         target=12
+   8 aload_2                       
+   9 ifnonnull        000c         target=21
+  12 getstatic        0007         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INVALID_ARGUMENT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+  15 ldc              27           Level, dungeon id, and world position are required.
+  17 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+  20 areturn                       
+  21 invokestatic     0029         net/solocraft/dungeon/data/DungeonDataManager.snapshot:()Lnet/solocraft/dungeon/data/DungeonDataSnapshot;
+  24 astore           08           
+  26 aload            08           
+  28 aload_1                       
+  29 invokevirtual    002f         net/solocraft/dungeon/data/DungeonDataSnapshot.dungeon:(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;
+  32 astore           09           
+  34 aload            09           
+  36 invokevirtual    0035         java/util/Optional.isEmpty:()Z
+  39 ifeq             0013         target=58
+  42 getstatic        003b         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.UNKNOWN_DUNGEON:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+  45 aload_1                       
+  46 invokestatic     003e         java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+  49 invokedynamic    00440000     (18, 0, 69)
+  54 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+  57 areturn                       
+  58 aload            09           
+  60 invokevirtual    0048         java/util/Optional.get:()Ljava/lang/Object;
+  63 checkcast        004c         net/solocraft/dungeon/data/DungeonDefinition
+  66 astore           0a           
+  68 aload            07           
+  70 ifnonnull        000b         target=81
+  73 aload            0a           
+  75 invokestatic     004e         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.runtimeTopology:(Lnet/solocraft/dungeon/data/DungeonDefinition;)Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutTopology;
+  78 goto             0005         target=83
+  81 aload            07           
+  83 astore           0b           
+  85 aload            05           
+  87 ifnonnull        0009         target=96
+  90 invokestatic     0052         java/util/List.of:()Ljava/util/List;
+  93 goto             001f         target=124
+  96 aload            05           
+  98 invokeinterface  00550100     java/util/Collection.stream:()Ljava/util/stream/Stream;
+ 103 aload_0                       
+ 104 invokedynamic    005b0000     (18, 1, 92)
+ 109 invokeinterface  005f0200     java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+ 114 invokeinterface  00650100     java/util/stream/Stream.distinct:()Ljava/util/stream/Stream;
+ 119 invokeinterface  00680100     java/util/stream/Stream.toList:()Ljava/util/List;
+ 124 astore           0c           
+ 126 aload            0c           
+ 128 invokeinterface  006b0100     java/util/List.isEmpty:()Z
+ 133 ifeq             000c         target=145
+ 136 getstatic        0007         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INVALID_ARGUMENT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 139 ldc              6c           At least one server player participant is required for a dungeon instance.
+ 141 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 144 areturn                       
+ 145 aload            0c           
+ 147 invokeinterface  006e0100     java/util/List.size:()I
+ 152 bipush           40           
+ 154 0xa4             000c         target=166
+ 157 getstatic        0074         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.SAFETY_LIMIT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 160 ldc              77           A dungeon party is limited to 64 participants.
+ 162 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 165 areturn                       
+ 166 lload_3                       
+ 167 getstatic        0079         net/solocraft/dungeon/runtime/layout/DungeonRandomStreams$Stream.LEVEL:Lnet/solocraft/dungeon/runtime/layout/DungeonRandomStreams$Stream;
+ 170 invokestatic     007f         net/solocraft/dungeon/runtime/layout/DungeonRandomStreams.random:(JLnet/solocraft/dungeon/runtime/layout/DungeonRandomStreams$Stream;)Lnet/minecraft/util/RandomSource;
+ 173 astore           0d           
+ 175 lload_3                       
+ 176 getstatic        0085         net/solocraft/dungeon/runtime/layout/DungeonRandomStreams$Stream.ENCOUNTER:Lnet/solocraft/dungeon/runtime/layout/DungeonRandomStreams$Stream;
+ 179 invokestatic     007f         net/solocraft/dungeon/runtime/layout/DungeonRandomStreams.random:(JLnet/solocraft/dungeon/runtime/layout/DungeonRandomStreams$Stream;)Lnet/minecraft/util/RandomSource;
+ 182 astore           0e           
+ 184 aload            0a           
+ 186 invokevirtual    0088         net/solocraft/dungeon/data/DungeonDefinition.level:()Lnet/solocraft/dungeon/data/DungeonDataTypes$LevelRule;
+ 189 aload            0c           
+ 191 aload            0d           
+ 193 aload            06           
+ 195 invokestatic     008c         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.resolveEffectiveLevel:(Lnet/solocraft/dungeon/data/DungeonDataTypes$LevelRule;Ljava/util/List;Lnet/minecraft/util/RandomSource;Ljava/lang/Integer;)I
+ 198 istore           0f           
+ 200 aload_0                       
+ 201 aload            08           
+ 203 aload            0a           
+ 205 aload_2                       
+ 206 lload_3                       
+ 207 new              0090         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanOptions
+ 210 dup                           
+ 211 aload            0b           
+ 213 iconst_0                      
+ 214 iconst_0                      
+ 215 invokespecial    0092         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanOptions.<init>:(Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutTopology;II)V
+ 218 invokestatic     0095         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner.plan:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/data/DungeonDataSnapshot;Lnet/solocraft/dungeon/data/DungeonDefinition;Lnet/minecraft/core/BlockPos;JLnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanOptions;)Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanResult;
+ 221 astore           10           
+ 223 aload            10           
+ 225 invokevirtual    009b         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanResult.success:()Z
+ 228 ifne             0014         target=248
+ 231 aload            10           
+ 233 invokevirtual    00a0         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanResult.failure:()Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanFailure;
+ 236 invokestatic     00a3         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.mapFailure:(Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanFailure;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 239 aload            10           
+ 241 invokevirtual    00a7         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanResult.message:()Ljava/lang/String;
+ 244 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 247 areturn                       
+ 248 aload            10           
+ 250 invokevirtual    00ab         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlanner$PlanResult.layout:()Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan;
+ 253 astore           11           
+ 255 aload            11           
+ 257 ifnonnull        000c         target=269
+ 260 getstatic        00af         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INTERNAL_ERROR:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 263 ldc              b2           Layout planner returned no layout.
+ 265 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 268 areturn                       
+ 269 aload            11           
+ 271 invokevirtual    00b4         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.runtimePlaceable:()Z
+ 274 ifne             000c         target=286
+ 277 getstatic        00af         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INTERNAL_ERROR:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 280 ldc              b9           Layout contains metadata-only room geometry and cannot be committed to the world.
+ 282 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 285 areturn                       
+ 286 aload            0a           
+ 288 aload            11           
+ 290 invokestatic     00bb         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.runtimeMetadataProblem:(Lnet/solocraft/dungeon/data/DungeonDefinition;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan;)Ljava/lang/String;
+ 293 astore           12           
+ 295 aload            12           
+ 297 ifnull           000c         target=309
+ 300 getstatic        0074         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.SAFETY_LIMIT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 303 aload            12           
+ 305 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 308 areturn                       
+ 309 aload_0                       
+ 310 aload            11           
+ 312 invokestatic     00bf         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.connectionPreflightProblem:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan;)Ljava/lang/String;
+ 315 astore           13           
+ 317 aload            13           
+ 319 ifnull           000c         target=331
+ 322 getstatic        00c3         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.CARVING_FAILED:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 325 aload            13           
+ 327 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 330 areturn                       
+ 331 aload_0                       
+ 332 aload            0a           
+ 334 aload            11           
+ 336 invokestatic     00c6         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.placementAreaProblem:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/data/DungeonDefinition;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan;)Ljava/lang/String;
+ 339 astore           14           
+ 341 aload            14           
+ 343 ifnull           000c         target=355
+ 346 getstatic        00ca         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.OUT_OF_WORLD:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 349 aload            14           
+ 351 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 354 areturn                       
+ 355 aload_0                       
+ 356 aload            0a           
+ 358 aload            11           
+ 360 invokestatic     00cd         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.shellPreflightProblem:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/data/DungeonDefinition;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan;)Ljava/lang/String;
+ 363 astore           15           
+ 365 aload            15           
+ 367 ifnull           000c         target=379
+ 370 getstatic        00d0         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.SHELL_FAILED:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 373 aload            15           
+ 375 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 378 areturn                       
+ 379 aload_0                       
+ 380 invokestatic     00d3         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.get:(Lnet/minecraft/server/level/ServerLevel;)Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData;
+ 383 astore           16           
+ 385 aload            16           
+ 387 aload            0a           
+ 389 invokevirtual    00d6         net/solocraft/dungeon/data/DungeonDefinition.id:()Lnet/minecraft/resources/ResourceLocation;
+ 392 aload_0                       
+ 393 invokevirtual    00da         net/minecraft/server/level/ServerLevel.dimension:()Lnet/minecraft/resources/ResourceKey;
+ 396 lload_3                       
+ 397 iload            0f           
+ 399 aload_0                       
+ 400 invokevirtual    00e0         net/minecraft/server/level/ServerLevel.getGameTime:()J
+ 403 invokevirtual    00e4         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.create:(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/resources/ResourceKey;JIJ)Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$MutationResult;
+ 406 astore           17           
+ 408 aload            17           
+ 410 invokevirtual    00e8         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$MutationResult.success:()Z
+ 413 ifeq             000b         target=424
+ 416 aload            17           
+ 418 invokevirtual    00eb         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$MutationResult.value:()Ljava/lang/Object;
+ 421 ifnonnull        000f         target=436
+ 424 getstatic        00ee         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INSTANCE_LIMIT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 427 aload            17           
+ 429 invokevirtual    00f1         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$MutationResult.message:()Ljava/lang/String;
+ 432 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 435 areturn                       
+ 436 aload            17           
+ 438 invokevirtual    00eb         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$MutationResult.value:()Ljava/lang/Object;
+ 441 checkcast        00f2         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance
+ 444 astore           18           
+ 446 aload            0c           
+ 448 invokeinterface  00f40100     java/util/List.iterator:()Ljava/util/Iterator;
+ 453 astore           19           
+ 455 aload            19           
+ 457 invokeinterface  00f80100     java/util/Iterator.hasNext:()Z
+ 462 ifeq             003e         target=524
+ 465 aload            19           
+ 467 invokeinterface  00fd0100     java/util/Iterator.next:()Ljava/lang/Object;
+ 472 checkcast        0016         net/minecraft/server/level/ServerPlayer
+ 475 astore           1a           
+ 477 aload            18           
+ 479 aload            1a           
+ 481 invokevirtual    0100         net/minecraft/server/level/ServerPlayer.getUUID:()Ljava/util/UUID;
+ 484 invokevirtual    0104         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.addParticipant:(Ljava/util/UUID;)Z
+ 487 ifne             0022         target=521
+ 490 aload            16           
+ 492 aload            18           
+ 494 invokevirtual    0108         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;
+ 497 invokevirtual    010a         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.remove:(Ljava/util/UUID;)Ljava/util/Optional;
+ 500 pop                           
+ 501 getstatic        00ee         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INSTANCE_LIMIT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 504 aload            1a           
+ 506 invokevirtual    010e         net/minecraft/server/level/ServerPlayer.getGameProfile:()Lcom/mojang/authlib/GameProfile;
+ 509 invokevirtual    0112         com/mojang/authlib/GameProfile.getName:()Ljava/lang/String;
+ 512 invokedynamic    01170000     (18, 2, 69)
+ 517 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 520 areturn                       
+ 521 goto             ffbe         target=455
+ 524 aload            18           
+ 526 aload            0a           
+ 528 aload            11           
+ 530 iload            0f           
+ 532 aload            0e           
+ 534 invokestatic     0118         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.persistLayout:(Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance;Lnet/solocraft/dungeon/data/DungeonDefinition;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan;ILnet/minecraft/util/RandomSource;)Ljava/lang/String;
+ 537 astore           19           
+ 539 aload            19           
+ 541 ifnull           0017         target=564
+ 544 aload            16           
+ 546 aload            18           
+ 548 invokevirtual    0108         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;
+ 551 invokevirtual    010a         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.remove:(Ljava/util/UUID;)Ljava/util/Optional;
+ 554 pop                           
+ 555 getstatic        00ee         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INSTANCE_LIMIT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 558 aload            19           
+ 560 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 563 areturn                       
+ 564 aload            11           
+ 566 invokevirtual    011c         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.rooms:()Ljava/util/List;
+ 569 invokeinterface  00f40100     java/util/List.iterator:()Ljava/util/Iterator;
+ 574 astore           1a           
+ 576 aload            1a           
+ 578 invokeinterface  00f80100     java/util/Iterator.hasNext:()Z
+ 583 ifeq             0041         target=648
+ 586 aload            1a           
+ 588 invokeinterface  00fd0100     java/util/Iterator.next:()Ljava/lang/Object;
+ 593 checkcast        011f         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan$PlannedRoom
+ 596 astore           1b           
+ 598 aload_0                       
+ 599 aload            1b           
+ 601 invokevirtual    0121         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan$PlannedRoom.prepared:()Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;
+ 604 invokestatic     0125         net/solocraft/dungeon/runtime/DungeonTemplatePlacer.place:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;)Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult;
+ 607 astore           1c           
+ 609 aload            1c           
+ 611 invokevirtual    012b         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult.success:()Z
+ 614 ifne             001f         target=645
+ 617 aload            16           
+ 619 aload            18           
+ 621 invokevirtual    0108         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;
+ 624 invokevirtual    010a         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.remove:(Ljava/util/UUID;)Ljava/util/Optional;
+ 627 pop                           
+ 628 getstatic        012e         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.PLACEMENT_FAILED:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 631 aload            1c           
+ 633 invokevirtual    0131         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PlacementResult.message:()Ljava/lang/String;
+ 636 invokedynamic    01320000     (18, 3, 69)
+ 641 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 644 areturn                       
+ 645 goto             ffbb         target=576
+ 648 aload            11           
+ 650 invokevirtual    0133         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.connections:()Ljava/util/List;
+ 653 invokeinterface  00f40100     java/util/List.iterator:()Ljava/util/Iterator;
+ 658 astore           1a           
+ 660 aload            1a           
+ 662 invokeinterface  00f80100     java/util/Iterator.hasNext:()Z
+ 667 ifeq             0041         target=732
+ 670 aload            1a           
+ 672 invokeinterface  00fd0100     java/util/Iterator.next:()Ljava/lang/Object;
+ 677 checkcast        0136         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan$PlannedConnection
+ 680 astore           1b           
+ 682 aload_0                       
+ 683 aload            1b           
+ 685 invokevirtual    0138         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan$PlannedConnection.bounds:()Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$WorldBounds;
+ 688 invokestatic     013c         net/solocraft/dungeon/runtime/DungeonShellBuilder.carveConnection:(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$WorldBounds;)Lnet/solocraft/dungeon/runtime/DungeonShellBuilder$CarveResult;
+ 691 astore           1c           
+ 693 aload            1c           
+ 695 invokevirtual    0142         net/solocraft/dungeon/runtime/DungeonShellBuilder$CarveResult.success:()Z
+ 698 ifne             001f         target=729
+ 701 aload            16           
+ 703 aload            18           
+ 705 invokevirtual    0108         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;
+ 708 invokevirtual    010a         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.remove:(Ljava/util/UUID;)Ljava/util/Optional;
+ 711 pop                           
+ 712 getstatic        00c3         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.CARVING_FAILED:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 715 aload            1c           
+ 717 invokevirtual    0145         net/solocraft/dungeon/runtime/DungeonShellBuilder$CarveResult.message:()Ljava/lang/String;
+ 720 invokedynamic    01460000     (18, 4, 69)
+ 725 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 728 areturn                       
+ 729 goto             ffbb         target=660
+ 732 aload            0a           
+ 734 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+ 737 invokevirtual    014b         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.enabled:()Z
+ 740 ifeq             00b7         target=923
+ 743 aload            0a           
+ 745 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+ 748 invokevirtual    0150         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.thickness:()I
+ 751 ifle             00ac         target=923
+ 754 getstatic        0153         net/minecraft/core/registries/BuiltInRegistries.BLOCK:Lnet/minecraft/core/DefaultedRegistry;
+ 757 aload            0a           
+ 759 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+ 762 invokevirtual    0159         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.block:()Lnet/minecraft/resources/ResourceLocation;
+ 765 invokeinterface  015c0200     net/minecraft/core/DefaultedRegistry.get:(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/Object;
+ 770 checkcast        0161         net/minecraft/world/level/block/Block
+ 773 astore           1a           
+ 775 aload            1a           
+ 777 ifnonnull        0025         target=814
+ 780 aload            16           
+ 782 aload            18           
+ 784 invokevirtual    0108         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;
+ 787 invokevirtual    010a         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.remove:(Ljava/util/UUID;)Ljava/util/Optional;
+ 790 pop                           
+ 791 getstatic        00d0         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.SHELL_FAILED:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 794 aload            0a           
+ 796 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+ 799 invokevirtual    0159         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.block:()Lnet/minecraft/resources/ResourceLocation;
+ 802 invokestatic     003e         java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+ 805 invokedynamic    01630000     (18, 5, 69)
+ 810 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 813 areturn                       
+ 814 aload            1a           
+ 816 invokevirtual    0164         net/minecraft/world/level/block/Block.defaultBlockState:()Lnet/minecraft/world/level/block/state/BlockState;
+ 819 astore           1b           
+ 821 aload_0                       
+ 822 aload            11           
+ 824 invokevirtual    011c         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.rooms:()Ljava/util/List;
+ 827 invokeinterface  01680100     java/util/List.stream:()Ljava/util/stream/Stream;
+ 832 invokedynamic    01690000     (18, 6, 362)
+ 837 invokeinterface  016d0200     java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+ 842 invokeinterface  00680100     java/util/stream/Stream.toList:()Ljava/util/List;
+ 847 aload            11           
+ 849 invokevirtual    0133         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.connections:()Ljava/util/List;
+ 852 invokeinterface  01680100     java/util/List.stream:()Ljava/util/stream/Stream;
+ 857 invokedynamic    01710000     (18, 7, 362)
+ 862 invokeinterface  016d0200     java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+ 867 invokeinterface  00680100     java/util/stream/Stream.toList:()Ljava/util/List;
+ 872 aload            1b           
+ 874 aload            0a           
+ 876 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+ 879 invokevirtual    0150         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.thickness:()I
+ 882 invokestatic     0172         net/solocraft/dungeon/runtime/DungeonShellBuilder.buildShell:(Lnet/minecraft/server/level/ServerLevel;Ljava/util/Collection;Ljava/util/Collection;Lnet/minecraft/world/level/block/state/BlockState;I)Lnet/solocraft/dungeon/runtime/DungeonShellBuilder$ShellResult;
+ 885 astore           1c           
+ 887 aload            1c           
+ 889 invokevirtual    0176         net/solocraft/dungeon/runtime/DungeonShellBuilder$ShellResult.success:()Z
+ 892 ifne             001f         target=923
+ 895 aload            16           
+ 897 aload            18           
+ 899 invokevirtual    0108         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;
+ 902 invokevirtual    010a         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.remove:(Ljava/util/UUID;)Ljava/util/Optional;
+ 905 pop                           
+ 906 getstatic        00d0         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.SHELL_FAILED:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 909 aload            1c           
+ 911 invokevirtual    0179         net/solocraft/dungeon/runtime/DungeonShellBuilder$ShellResult.message:()Ljava/lang/String;
+ 914 invokedynamic    01460000     (18, 4, 69)
+ 919 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+ 922 areturn                       
+ 923 aload            18           
+ 925 invokevirtual    017a         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.playerStart:()Ljava/util/Optional;
+ 928 aload            11           
+ 930 invokevirtual    011c         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.rooms:()Ljava/util/List;
+ 933 iconst_0                      
+ 934 invokeinterface  017e0200     java/util/List.get:(I)Ljava/lang/Object;
+ 939 checkcast        011f         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan$PlannedRoom
+ 942 invokevirtual    0121         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan$PlannedRoom.prepared:()Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate;
+ 945 invokevirtual    0181         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$PreparedTemplate.worldBounds:()Lnet/solocraft/dungeon/runtime/DungeonTemplatePlacer$WorldBounds;
+ 948 invokevirtual    0186         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$WorldBounds.min:()Lnet/minecraft/core/BlockPos;
+ 951 invokevirtual    018c         net/minecraft/core/BlockPos.above:()Lnet/minecraft/core/BlockPos;
+ 954 invokevirtual    0191         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+ 957 checkcast        018d         net/minecraft/core/BlockPos
+ 960 astore           1a           
+ 962 aload            18           
+ 964 invokevirtual    017a         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.playerStart:()Ljava/util/Optional;
+ 967 invokevirtual    0035         java/util/Optional.isEmpty:()Z
+ 970 ifeq             0022         target=1004
+ 973 aload            18           
+ 975 aload            1a           
+ 977 invokevirtual    0195         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.setPlayerStart:(Lnet/minecraft/core/BlockPos;)Z
+ 980 ifne             0018         target=1004
+ 983 aload            16           
+ 985 aload            18           
+ 987 invokevirtual    0108         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;
+ 990 invokevirtual    010a         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.remove:(Ljava/util/UUID;)Ljava/util/Optional;
+ 993 pop                           
+ 994 getstatic        00ee         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure.INSTANCE_LIMIT:Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;
+ 997 ldc_w            0199         Could not persist the dungeon player-start position.
+1000 invokestatic     000f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.failure:(Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationFailure;Ljava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+1003 areturn                       
+1004 aload            18           
+1006 invokevirtual    0108         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;
+1009 aload            1a           
+1011 aload            18           
+1013 invokevirtual    019b         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.exit:()Ljava/util/Optional;
+1016 aconst_null                   
+1017 invokevirtual    0191         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+1020 checkcast        018d         net/minecraft/core/BlockPos
+1023 aload            18           
+1025 invokevirtual    019e         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.exitFacing:()Ljava/util/Optional;
+1028 aconst_null                   
+1029 invokevirtual    0191         java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+1032 checkcast        01a1         net/minecraft/core/Direction
+1035 iload            0f           
+1037 aload            11           
+1039 invokevirtual    011c         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.rooms:()Ljava/util/List;
+1042 invokeinterface  006e0100     java/util/List.size:()I
+1047 aload            11           
+1049 invokevirtual    0133         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.connections:()Ljava/util/List;
+1052 invokeinterface  006e0100     java/util/List.size:()I
+1057 lload_3                       
+1058 aload            0a           
+1060 invokevirtual    00d6         net/solocraft/dungeon/data/DungeonDefinition.id:()Lnet/minecraft/resources/ResourceLocation;
+1063 invokestatic     003e         java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+1066 aload            18           
+1068 invokevirtual    0108         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$Instance.id:()Ljava/util/UUID;
+1071 invokestatic     003e         java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+1074 invokedynamic    01a30000     (18, 8, 420)
+1079 invokestatic     01a6         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult.success:(Ljava/util/UUID;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;IIIJLjava/lang/String;)Lnet/solocraft/dungeon/runtime/DungeonRuntimeGenerator$GenerationResult;
+1082 areturn                       
+net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.placementAreaProblem(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/data/DungeonDefinition;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan;)Ljava/lang/String; code_sha256=44c04c190fa425b289e65fd86cf2920630b2be13b4a97bb10d7fca7d0bd9644d bytes=247
+   0 aload_1                       
+   1 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+   4 invokevirtual    014b         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.enabled:()Z
+   7 ifeq             000d         target=20
+  10 aload_1                       
+  11 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+  14 invokevirtual    0150         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.thickness:()I
+  17 goto             0004         target=21
+  20 iconst_0                      
+  21 istore_3                      
+  22 aload_2                       
+  23 iload_3                       
+  24 invokestatic     022f         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.plannedOccupiedVolumes:(Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan;I)Ljava/util/List;
+  27 astore           04           
+  29 aload            04           
+  31 invokeinterface  00f40100     java/util/List.iterator:()Ljava/util/Iterator;
+  36 astore           05           
+  38 aload            05           
+  40 invokeinterface  00f80100     java/util/Iterator.hasNext:()Z
+  45 ifeq             0064         target=145
+  48 aload            05           
+  50 invokeinterface  00fd0100     java/util/Iterator.next:()Ljava/lang/Object;
+  55 checkcast        0187         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$WorldBounds
+  58 astore           06           
+  60 aload            06           
+  62 invokevirtual    0186         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$WorldBounds.min:()Lnet/minecraft/core/BlockPos;
+  65 invokevirtual    0384         net/minecraft/core/BlockPos.getY:()I
+  68 0x85                          
+  69 lstore           07           
+  71 aload            06           
+  73 invokevirtual    0387         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$WorldBounds.max:()Lnet/minecraft/core/BlockPos;
+  76 invokevirtual    0384         net/minecraft/core/BlockPos.getY:()I
+  79 0x85                          
+  80 lstore           09           
+  82 lload            07           
+  84 aload_0                       
+  85 invokevirtual    0389         net/minecraft/server/level/ServerLevel.getMinBuildHeight:()I
+  88 0x85                          
+  89 lcmp                          
+  90 iflt             000e         target=104
+  93 lload            09           
+  95 aload_0                       
+  96 invokevirtual    038c         net/minecraft/server/level/ServerLevel.getMaxBuildHeight:()I
+  99 0x85                          
+ 100 lcmp                          
+ 101 iflt             0007         target=108
+ 104 ldc_w            038f         A room and its protective shell would extend outside build height.
+ 107 areturn                       
+ 108 aload_0                       
+ 109 invokevirtual    0391         net/minecraft/server/level/ServerLevel.getWorldBorder:()Lnet/minecraft/world/level/border/WorldBorder;
+ 112 aload            06           
+ 114 invokevirtual    0186         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$WorldBounds.min:()Lnet/minecraft/core/BlockPos;
+ 117 invokevirtual    0395         net/minecraft/world/level/border/WorldBorder.isWithinBounds:(Lnet/minecraft/core/BlockPos;)Z
+ 120 ifeq             0012         target=138
+ 123 aload_0                       
+ 124 invokevirtual    0391         net/minecraft/server/level/ServerLevel.getWorldBorder:()Lnet/minecraft/world/level/border/WorldBorder;
+ 127 aload            06           
+ 129 invokevirtual    0387         net/solocraft/dungeon/runtime/DungeonTemplatePlacer$WorldBounds.max:()Lnet/minecraft/core/BlockPos;
+ 132 invokevirtual    0395         net/minecraft/world/level/border/WorldBorder.isWithinBounds:(Lnet/minecraft/core/BlockPos;)Z
+ 135 ifne             0007         target=142
+ 138 ldc_w            039a         A room and its protective shell would extend outside the world border.
+ 141 areturn                       
+ 142 goto             ff98         target=38
+ 145 aload_0                       
+ 146 invokestatic     00d3         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.get:(Lnet/minecraft/server/level/ServerLevel;)Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData;
+ 149 invokevirtual    039c         net/solocraft/dungeon/runtime/DungeonInstanceSavedData.views:()Ljava/util/List;
+ 152 invokeinterface  00f40100     java/util/List.iterator:()Ljava/util/Iterator;
+ 157 astore           05           
+ 159 aload            05           
+ 161 invokeinterface  00f80100     java/util/Iterator.hasNext:()Z
+ 166 ifeq             004f         target=245
+ 169 aload            05           
+ 171 invokeinterface  00fd0100     java/util/Iterator.next:()Ljava/lang/Object;
+ 176 checkcast        039f         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$InstanceView
+ 179 astore           06           
+ 181 aload            06           
+ 183 invokevirtual    03a1         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$InstanceView.dimension:()Lnet/minecraft/resources/ResourceKey;
+ 186 aload_0                       
+ 187 invokevirtual    00da         net/minecraft/server/level/ServerLevel.dimension:()Lnet/minecraft/resources/ResourceKey;
+ 190 invokevirtual    03a2         java/lang/Object.equals:(Ljava/lang/Object;)Z
+ 193 ifne             0006         target=199
+ 196 goto             ffdb         target=159
+ 199 aload            06           
+ 201 invokestatic     03a3         net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.existingOccupiedVolumes:(Lnet/solocraft/dungeon/runtime/DungeonInstanceSavedData$InstanceView;)Ljava/util/List;
+ 204 astore           07           
+ 206 aload            04           
+ 208 invokeinterface  01680100     java/util/List.stream:()Ljava/util/stream/Stream;
+ 213 aload            07           
+ 215 invokedynamic    03a70000     (18, 34, 936)
+ 220 invokeinterface  03680200     java/util/stream/Stream.anyMatch:(Ljava/util/function/Predicate;)Z
+ 225 ifeq             0011         target=242
+ 228 aload            06           
+ 230 invokevirtual    03aa         net/solocraft/dungeon/runtime/DungeonInstanceSavedData$InstanceView.id:()Ljava/util/UUID;
+ 233 invokestatic     003e         java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+ 236 invokedynamic    03ab0000     (18, 35, 69)
+ 241 areturn                       
+ 242 goto             ffad         target=159
+ 245 aconst_null                   
+ 246 areturn                       
+net/solocraft/dungeon/runtime/DungeonRuntimeGenerator.shellPreflightProblem(Lnet/minecraft/server/level/ServerLevel;Lnet/solocraft/dungeon/data/DungeonDefinition;Lnet/solocraft/dungeon/runtime/layout/DungeonLayoutPlan;)Ljava/lang/String; code_sha256=f92580e2595caeec8bbe04977092b00a22aefd5c24ed9b1bfc2311b5a487495f bytes=144
+   0 aload_1                       
+   1 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+   4 invokevirtual    014b         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.enabled:()Z
+   7 ifeq             000d         target=20
+  10 aload_1                       
+  11 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+  14 invokevirtual    0150         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.thickness:()I
+  17 ifgt             0005         target=22
+  20 aconst_null                   
+  21 areturn                       
+  22 getstatic        0153         net/minecraft/core/registries/BuiltInRegistries.BLOCK:Lnet/minecraft/core/DefaultedRegistry;
+  25 aload_1                       
+  26 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+  29 invokevirtual    0159         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.block:()Lnet/minecraft/resources/ResourceLocation;
+  32 invokeinterface  015c0200     net/minecraft/core/DefaultedRegistry.get:(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/Object;
+  37 checkcast        0161         net/minecraft/world/level/block/Block
+  40 astore_3                      
+  41 aload_3                       
+  42 ifnonnull        0013         target=61
+  45 aload_1                       
+  46 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+  49 invokevirtual    0159         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.block:()Lnet/minecraft/resources/ResourceLocation;
+  52 invokestatic     003e         java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+  55 invokedynamic    01630000     (18, 5, 69)
+  60 areturn                       
+  61 aload_0                       
+  62 aload_2                       
+  63 invokevirtual    011c         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.rooms:()Ljava/util/List;
+  66 invokeinterface  01680100     java/util/List.stream:()Ljava/util/stream/Stream;
+  71 invokedynamic    03ee0000     (18, 37, 362)
+  76 invokeinterface  016d0200     java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+  81 invokeinterface  00680100     java/util/stream/Stream.toList:()Ljava/util/List;
+  86 aload_2                       
+  87 invokevirtual    0133         net/solocraft/dungeon/runtime/layout/DungeonLayoutPlan.connections:()Ljava/util/List;
+  90 invokeinterface  01680100     java/util/List.stream:()Ljava/util/stream/Stream;
+  95 invokedynamic    01710000     (18, 7, 362)
+ 100 invokeinterface  016d0200     java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+ 105 invokeinterface  00680100     java/util/stream/Stream.toList:()Ljava/util/List;
+ 110 aload_3                       
+ 111 invokevirtual    0164         net/minecraft/world/level/block/Block.defaultBlockState:()Lnet/minecraft/world/level/block/state/BlockState;
+ 114 aload_1                       
+ 115 invokevirtual    0147         net/solocraft/dungeon/data/DungeonDefinition.shell:()Lnet/solocraft/dungeon/data/DungeonDataTypes$ShellSettings;
+ 118 invokevirtual    0150         net/solocraft/dungeon/data/DungeonDataTypes$ShellSettings.thickness:()I
+ 121 invokestatic     03ef         net/solocraft/dungeon/runtime/DungeonShellBuilder.preflightShell:(Lnet/minecraft/server/level/ServerLevel;Ljava/util/Collection;Ljava/util/Collection;Lnet/minecraft/world/level/block/state/BlockState;I)Lnet/solocraft/dungeon/runtime/DungeonShellBuilder$ShellResult;
+ 124 astore           04           
+ 126 aload            04           
+ 128 invokevirtual    0176         net/solocraft/dungeon/runtime/DungeonShellBuilder$ShellResult.success:()Z
+ 131 ifeq             0007         target=138
+ 134 aconst_null                   
+ 135 goto             0008         target=143
+ 138 aload            04           
+ 140 invokevirtual    0179         net/solocraft/dungeon/runtime/DungeonShellBuilder$ShellResult.message:()Ljava/lang/String;
+ 143 areturn                       

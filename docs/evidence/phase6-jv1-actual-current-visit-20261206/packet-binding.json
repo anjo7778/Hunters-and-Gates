@@ -1,0 +1,32 @@
+{
+  "log": {
+    "size_bytes": 2735444,
+    "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+    "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+  },
+  "first_line": 6999,
+  "last_line": 7074,
+  "utf16_start": 2679156,
+  "utf16_end": 2691890,
+  "utf8_start": 2679278,
+  "utf8_end": 2692012,
+  "literal": {
+    "size_bytes": 12734,
+    "sha256": "1b1588be1ed915bdedd3fbae08a940942d26a209d3db090496cd01db5fb9108f",
+    "git_blob": "da13d1f06e04c2a76da8cb2dead6b64c70057ebd"
+  },
+  "outer": {
+    "size_bytes": 10421,
+    "sha256": "8fd9d891786ad556c0db82484641c3015ca9839f7a62fc11eb4313da5407ad29",
+    "git_blob": "9af32e3fff23b550615c310ce0b0998935e1ca40"
+  },
+  "joined": {
+    "size_bytes": 8332,
+    "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+    "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+  },
+  "fragments": 66,
+  "outer_parsed_once": true,
+  "joined_parsed_once": true,
+  "hosted_prefix_regex": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d+Z "
+}

@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "reviewer": "merge_native_systems",
+  "verdict": "No material static blocker found in the frozen concrete observer; native compilation and Mixin application remain pending.",
+  "base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "patch": {
+    "bytes": 38572,
+    "sha256": "56dd9516069edeb7e2e024886d0d0a5cd6ef0516ef335c2b6ade6a0f64092a33",
+    "sha": "a4a8fa5d262f9745875f96133fa37b05f7213c47"
+  },
+  "source_manifest": {
+    "bytes": 4500,
+    "sha256": "d662a6f9faa145b8642169149f3e6106a078d24d1e5ce0509c8630b7ba2a8058",
+    "sha": "77b555a9814b5f1abfc9485df3b2231eeb621dd8"
+  },
+  "exact_check": {
+    "bytes": 6573,
+    "sha256": "74e668bfc4d527ead3c8fac8df91f7c223646718131fbc243fdd10f28f82fe12",
+    "sha": "17e89c3df4fc4bb43493af60bfe6dd28172b0f09"
+  },
+  "reproducible_read_only_check": {
+    "bytes": 8319,
+    "sha256": "b6cdf953a299c8c26db92189d0a5e7eaa89e793f39025301e94fffcd78b9cec7",
+    "sha": "d8a0e92bc2c6838f05fc81ef99887ce5ff8ce301"
+  },
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "sha": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha": "3a9b856e5686446ccd76e3495368a9a69157bb42",
+      "before_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "sha": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "before_blob": "e91d25c24029fc5c7a2853e721e4ed93bdea73e8"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "sha": "862c667595f2e89c161df91696290dd648de69e0",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "sha": "ab752294ec08a8d9bc0911b9377f77267d2b4844",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+      "before_blob": "23f3fb950b737fb665c900f6e6dbb05aab091589"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "before_blob": null
+    }
+  ],
+  "composition": {
+    "all_paths_client_test_only": true,
+    "replacements": 3,
+    "additions": 8,
+    "strict_forward_reverse_hunks": 13,
+    "actual_git_base_verified": true
+  },
+  "pinned_actual_target_verification": {
+    "native_jar": {
+      "bytes": 110673298,
+      "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+    },
+    "compiled_addon_reference": {
+      "bytes": 20762813,
+      "sha256": "f049da19957ae748704af93fbbf941eeb451b0788cadccefb28ca88c9a5b3087"
+    },
+    "full_jar_sha256_rechecked": true,
+    "native_and_addon_class_sha256_rechecked": 5,
+    "method_descriptors_and_code_sha256_rechecked": 11,
+    "private_static_native_fields": 9,
+    "immutable_original_content_field_verified": true,
+    "exact_operation_counts": {
+      "timer_putstatic": 1,
+      "native_id_clear_putstatic": 2,
+      "sender_invoke": 1
+    },
+    "method_source_audit": {
+      "bytes": 6770,
+      "sha256": "4067894b0b8988c74f88885eb475a6e77d7f90672c66c1920cda1cf4889ad119",
+      "sha": "662f45c6f64b08af547e9f8a58ffef01afdb9e16"
+    },
+    "compiled_reference_source_scope": "The six listed production files are byte-identical between original compiled cb7 tree 3433c7a1 and current 60b tree c9b2092a; this is not a recompilation of the candidate."
+  },
+  "original_call_findings": [
+    "The sendUpdate, stopRiding, allowPacket, reject, disembark and actual Exit handler wrappers call each original once with identical arguments; return values are returned unchanged, and observer finalization cannot mask their original exception through ordinary observer failures.",
+    "The PacketBufferSender operation receives its original receiver and scheduler Consumer<Runnable>. Each actual transport Consumer<byte[]> callback invokes the original once with the same byte-array object. There is no extra callback, early invocation, deduplication, packet synthesis or scheduling mutation.",
+    "The delayed callback captures only the original consumer plus an immutable Call containing scalar call/context/session IDs and kind. Observer callback work performs no new player, world, native riding or authority read. Original callbacks still execute after observation closes.",
+    "Existing allow/reject decisions and already-selected reasons are observed without repeating admission, authority, riding, floor or geometry predicates. A disembark return or nonnull connection is not claimed to prove transport delivery.",
+    "The timer and clear hooks run only after exact original PUTSTATIC instructions. Static pinned decoding confirms one timer write and two native vehicle-ID clear writes; the observation never writes those fields.",
+    "The actual immutable packet JSON, native send scheduling, each segment callback, server allow result, chosen reject reason, disembark and client Exit handler remain distinct observation events. Call IDs are observer boundaries, not network correlation IDs."
+  ],
+  "resolved_scope_and_lifecycle_findings": [
+    "Only passed/failed reports call finishAndSnapshot. Periodic running reports do not serialize or disarm this observer, and existing report/fixture predicates remain unchanged.",
+    "Client observations require the armed actual LocalPlayer object. The first actual matching-UUID ServerPlayer argument binds by reference for that session; later object mismatches are counted and omitted. This is accurately labeled first-reference binding, not independently established authority.",
+    "Native vehicle 0 is the clear/no-op value. Negative signed vehicle IDs including -1 are not generically excluded. Actor-bound reject/disembark/Exit observations preserve their actual argument independently of the currently selected vehicle.",
+    "Already-zero native calls are counted only after exact active-client scope matching and do not consume retained event rows. Meaningful refusal/clear events therefore are not displaced merely by repeated idle native calls.",
+    "Terminal closure sets closed and clears the active context under the observer lock, copies bounded scalar output, then clears held actor references, session and retained buffers. Captures after closure are omitted while original delayed callbacks continue.",
+    "The observation keeps at most 16 contexts, first 16 and last 80 events, 160 characters per bounded text field, a 16,384-character payload parse limit and a 128 KiB pretty-JSON output cap. Omissions, errors and cap failure are explicit.",
+    "Native calls execute outside the observer lock. Native/player fields are scalar observations of concurrent execution, not a transactional native snapshot; same-session/context labels and original return status remain explicit.",
+    "The Mixin config is clientTest-only, requires MTR, and the plugin requires the explicit property, modernSmoke, exact MTR 4.1.0-beta.2 and five exact target pairs. Ferry and generation-order runs are excluded."
+  ],
+  "source_preservation": [
+    "Removing only observation insertions reproduces both original fixture callers byte-for-byte. All original controller geometry, input selection, server acknowledgement, native clocks, deadlines, checks and assertion messages remain unchanged.",
+    "No production, build, normal workflow, release pin, verifier or authority source appears among the 11 changed paths. No canonical checkout, index, ref or runtime was changed by this review."
+  ],
+  "limits": [
+    "This is independent static source, actual JAR/class/Code-byte and exact patch review using Python and read-only Git object access. No Java, Gradle, Minecraft, javap, Mixin application or hosted acceptance was performed.",
+    "Observation overhead is unmeasured. Lock-order event sequence, native field reads, terminal closure and deferred callback timing do not prove continuous or atomic native state.",
+    "Finite event/context retention can omit intermediate calls or context descriptions; returns after closure are not retained. Absence of a record is not proof that a native operation never occurred.",
+    "The current 60b and prior 3f positive-input height failures do not yet record actual packet/admission/clear causes. This observer changes no behavior or acceptance rule and is not a claimed repair.",
+    "The complete source/wrapper tree and launch remain root-owned. This receipt covers the frozen 11 source files and their native target bindings, not a new runtime result."
+  ]
+}

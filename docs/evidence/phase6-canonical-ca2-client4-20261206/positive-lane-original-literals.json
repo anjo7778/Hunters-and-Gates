@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "kind": "CA2_Client4_positive_lane_saved_original_literals",
+  "scope": "Rehashed previously preserved immutable Git blobs after runtime reset; no original endpoint, archive, native execution, retry or source action. Every original acquisition budget remains spent.",
+  "source_head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "actual_test_merge": "4249c1af89252c315faf63b328c1b3ab01365184",
+  "rows": [
+    {
+      "lane": "client",
+      "job_id": "145967599080",
+      "original": {
+        "size_bytes": 2343468,
+        "sha256": "d61be9e7af8b35ced0742e3d6e4d4b9e7e9c8eea28def8c45733279b95aeb719",
+        "git_blob": "54839edb575d82421b4bde695fb0bd08087a55dc"
+      },
+      "custody": {
+        "size_bytes": 2054,
+        "sha256": "9b69bf5f0be10f1ac7f285e3855618269d7a2144c5295ae90d7cef01586f7d91",
+        "git_blob": "7178b01000ab7988f3837006fb238a9f56210372"
+      },
+      "terminal": {
+        "size_bytes": 25688,
+        "sha256": "609002024b209eb9009b29fc5f41b779ad61a80da48672020ba4e0e6c682bebf",
+        "git_blob": "0a261af6290a4a976a0e54d912c05fdb62deeef2"
+      },
+      "literals": [
+        {
+          "line": 14763,
+          "utf16_start": 2316393,
+          "byte_start": 2316527,
+          "identity": {
+            "size_bytes": 160,
+            "sha256": "65f3a3264b11faa45e3acfc023b399cc89902d5605a53d3153e921a79654f54f",
+            "git_blob": "53669ab4593fac5fce8f0c6158f19cccfa7d8abc"
+          },
+          "raw": "2026-12-06T05:47:18.5812731Z [05:47:18] [Render thread/INFO] [co.hu.te.cl.RenderedClientSmoke/]: HUNTERS_GATES_CLIENT_SMOKE_PASSED: 5687 checks, 653 screenshots"
+        },
+        {
+          "line": 14774,
+          "utf16_start": 2317457,
+          "byte_start": 2317591,
+          "identity": {
+            "size_bytes": 56,
+            "sha256": "124dcdaaf85f197259f16870ce0d36bda0187d82310544091467c123e38e467e",
+            "git_blob": "a02f038491de534048181632e3eec8728ab54583"
+          },
+          "raw": "2026-12-06T05:47:19.0729598Z BUILD SUCCESSFUL in 17m 47s"
+        },
+        {
+          "line": 14792,
+          "utf16_start": 2318780,
+          "byte_start": 2318914,
+          "identity": {
+            "size_bytes": 170,
+            "sha256": "5e812d97e1c54840624347cf196ddcece30ff724f77e3f6d2aa877b6b413af69",
+            "git_blob": "b38ea2c5ad37a909c756b173d38766f2ab22a7ca"
+          },
+          "raw": "2026-12-06T05:47:19.6365942Z Rendered client passed 5687 steps; 322 abilities and every firing beam, native NPC casts, settings and reconnect have current frame evidence."
+        },
+        {
+          "line": 15012,
+          "utf16_start": 2336674,
+          "byte_start": 2336808,
+          "identity": {
+            "size_bytes": 124,
+            "sha256": "000c1d74b59799b6c752fe5107a664c1fb1c295d5b776000f790274e015a301a",
+            "git_blob": "96a0d428eca6582b89f4bc826ae17f44af442127"
+          },
+          "raw": "2026-12-06T05:47:30.8378692Z Phase 3.17 connected-client history, scout, native defense and save/rejoin verification passed."
+        }
+      ]
+    },
+    {
+      "lane": "ferry",
+      "job_id": "145967599204",
+      "original": {
+        "size_bytes": 1274189,
+        "sha256": "55b4f57f4855a036c9802d7ff41cb093e3154b4a4d4fc45692b6846ba61d1b25",
+        "git_blob": "ab6c9b7de8ab3edae286479a6fa40bfcd3a744be"
+      },
+      "custody": {
+        "size_bytes": 2053,
+        "sha256": "9e11fda778b5f7904f9aa3d93f250daae7c0b5a9dece7c96252be8996b2b3029",
+        "git_blob": "5b193b4bdde0d384d261cd8a3b8b3b6915306824"
+      },
+      "terminal": {
+        "size_bytes": 22898,
+        "sha256": "9ffbd8cb3d7e70255f1dea61ab963c71e7b85d3d13823d1aab21a2163e7ce679",
+        "git_blob": "d45f455205a192d239843312a8b1a3b934509581"
+      },
+      "literals": [
+        {
+          "line": 4935,
+          "utf16_start": 1265367,
+          "byte_start": 1265471,
+          "identity": {
+            "size_bytes": 162,
+            "sha256": "268e213576add604fb1365aeca4a1aeedadfc29b9710d03d4a61ecc43f50f721",
+            "git_blob": "de80d162f1402fc799ff21eabfe6001f2debb2f1"
+          },
+          "raw": "2026-12-06T05:46:09.2759736Z [05:46:09] [Render thread/INFO] [co.hu.te.cl.RenderedModernWorldSmoke/]: HUNTERS_GATES_MODERN_SMOKE_PASSED: 179 checks, 9 screenshots"
+        },
+        {
+          "line": 4946,
+          "utf16_start": 1266433,
+          "byte_start": 1266537,
+          "identity": {
+            "size_bytes": 56,
+            "sha256": "51fc24b66459778e07a9346ed85413d888e57f00f3a3e893b6bddc3431f850b1",
+            "git_blob": "167ce762c25f0e0107ee3de58ae8c6163855c9a4"
+          },
+          "raw": "2026-12-06T05:46:10.3377731Z BUILD SUCCESSFUL in 16m 42s"
+        },
+        {
+          "line": 4948,
+          "utf16_start": 1266552,
+          "byte_start": 1266656,
+          "identity": {
+            "size_bytes": 255,
+            "sha256": "fff5a27cb01c06f95ae2769f144206cba5862e687bf75f1c5a7d3709d0c0e4fe",
+            "git_blob": "30a01b6e1bc5c81ea3735bfd82dba868d43f2e98"
+          },
+          "raw": "2026-12-06T05:46:10.5176289Z ##[group]Run python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source \"$GITHUB_SHA\" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause"
+        },
+        {
+          "line": 4949,
+          "utf16_start": 1266808,
+          "byte_start": 1266912,
+          "identity": {
+            "size_bytes": 253,
+            "sha256": "d35e89d50f6e4bd82ebbaf05ff75a7a49bddd3ea146366aece971194cceba45d",
+            "git_blob": "bb32b0bddd8a5e5f17322e82c8861d08173b5c4e"
+          },
+          "raw": "2026-12-06T05:46:10.5177465Z \u001b[36;1mpython tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source \"$GITHUB_SHA\" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause\u001b[0m"
+        },
+        {
+          "line": 4964,
+          "utf16_start": 1268112,
+          "byte_start": 1268216,
+          "identity": {
+            "size_bytes": 116,
+            "sha256": "15642a8510a4c660d43486272c57dd87c97a02b2e866fb75bfce7f549a550089",
+            "git_blob": "d5b6f700bfeea46e9125727d71f7e434af42e81d"
+          },
+          "raw": "2026-12-06T05:46:21.6154978Z {\"ferry_journeys\": 2, \"seed\": 70, \"source\": \"4249c1af89252c315faf63b328c1b3ab01365184\"}"
+        }
+      ]
+    }
+  ]
+}

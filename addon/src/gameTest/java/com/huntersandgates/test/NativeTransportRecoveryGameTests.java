@@ -43,15 +43,35 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class NativeTransportRecoveryGameTests {
     @GameTest(template = "empty", timeoutTicks = 2200, batch = "huntersgates_native_transport_recovery")
     public static void nativeRoadsideRecoveryPreservesOneCargoBearingVehicleAcrossPaymentClosureReloadAndCollection(GameTestHelper helper) throws Exception {
-        var fixture = new Fixture(helper); boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};
+        NativeEntityPromotionObservation.Scope observedPromotion = null;
+        try { observedPromotion = NativeEntityPromotionObservation.arm(helper, "roadside-recovery"); } catch (Throwable ignored) {}
+        final NativeEntityPromotionObservation.Scope promotion = observedPromotion;
+        NativeEntityPromotionObservation.Construction construction = null;
+        try { construction = NativeEntityPromotionObservation.beginConstruction(promotion); } catch (Throwable ignored) {}
+        final Fixture fixture;
+        try { fixture = new Fixture(helper); }
+        catch (Exception | Error failure) {
+            try { NativeEntityPromotionObservation.finish(promotion, "fixture_construction_abrupt"); } catch (Throwable ignored) {}
+            throw failure;
+        } finally { try { NativeEntityPromotionObservation.endConstruction(construction); } catch (Throwable ignored) {} }
+        boolean[] finished = {false}, published = {false}; int[] ticks = {0}, readyTicks = {0}, acceptedAt = {-1}; long[] fare = {0};
         helper.onEachTick(() -> {
             if (finished[0]) return;
             try {
                 if (!published[0]) {
                     if (!fixture.entityChunksReady()) {
-                        if (++readyTicks[0] >= 180) helper.fail("Native recovery fixture entity chunks did not become ready");
+                        if (++readyTicks[0] >= 180) {
+                            try {
+                                NativeEntityReadinessFailureObservation.failed(helper, "roadside-recovery", fixture.chunks,
+                                        fixture.garage.groundY() + 1, readyTicks[0], 180, List.of(fixture.owner.player, fixture.intruder.player));
+                            } finally {
+                                try { NativeEntityPromotionObservation.finish(promotion, "original_readiness_bound_failed"); } catch (Throwable ignored) {}
+                                helper.fail("Native recovery fixture entity chunks did not become ready");
+                            }
+                        }
                         return;
                     }
+                    try { NativeEntityPromotionObservation.finish(promotion, "original_readiness_true"); } catch (Throwable ignored) {}
                     fixture.publish(helper); published[0] = true;
                 }
                 ticks[0]++;
@@ -149,6 +169,7 @@ public final class NativeTransportRecoveryGameTests {
         AutomobileEntity original; CompoundTag originalData; final Set<Long> chunks; final Map<ServerLevel, Object> roads; final Object previousRoads;
         final ItemStack cargo; final String closedCell; final AABB pickupBox, destinationBox; final Vec3 pickup;
         boolean closed;
+        final NativeEntityPromotionObservation.Scope promotion;
         @SuppressWarnings("unchecked") Fixture(GameTestHelper helper) throws Exception {
             society = new NativeSocietyCityLifeGameTests.Fixture(helper, false); level = society.level;
             owner = TestHunters.unawakened(helper); intruder = TestHunters.unawakened(helper); society.registerPlayer(owner.player); society.registerPlayer(intruder.player);
@@ -165,6 +186,9 @@ public final class NativeTransportRecoveryGameTests {
             var constructor = InfrastructurePlan.class.getDeclaredConstructor(long.class, String.class, String.class, List.class, List.class, List.class); constructor.setAccessible(true);
             var parkingOnly = (InfrastructurePlan) constructor.newInstance(23L, f.cities().fingerprint(), f.graph().fingerprint(), List.of(garage), List.of(), List.of());
             var infrastructure = InfrastructureSavedData.create(f.infrastructure()); var roadData = RoadConstructionSavedData.create(f.road());
+            NativeEntityPromotionObservation.Scope observedPromotion = null;
+            try { observedPromotion = NativeEntityPromotionObservation.constructionWatched(level, chunks); } catch (Throwable ignored) {}
+            promotion = observedPromotion;
             for (long key : chunks) {
                 var position = new ChunkPos(key); level.setChunkForced(position.x, position.z, true); var chunk = RoadFurnitureGameTests.chunk(level, position);
                 for (int x = position.getMinBlockX(); x <= position.getMaxBlockX(); x++) for (int z = position.getMinBlockZ(); z <= position.getMaxBlockZ(); z++)
@@ -190,8 +214,15 @@ public final class NativeTransportRecoveryGameTests {
             pickupBox = new AABB(pickup, pickup).inflate(24); destinationBox = new AABB(Vec3.atCenterOf(garage.entrance()), Vec3.atCenterOf(garage.entrance())).inflate(32);
         }
         boolean entityChunksReady() {
-            return chunks.stream().allMatch(key -> level.areEntitiesLoaded(key)
-                    && level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8)));
+            try { NativeEntityPromotionObservation.beginPredicate(promotion); } catch (Throwable ignored) {}
+            return chunks.stream().allMatch(key -> {
+                boolean loaded = level.areEntitiesLoaded(key);
+                try { NativeEntityPromotionObservation.loaded(promotion, key, loaded); } catch (Throwable ignored) {}
+                if (!loaded) return false;
+                boolean ticking = level.isPositionEntityTicking(new BlockPos(ChunkPos.getX(key) * 16 + 8, garage.groundY() + 1, ChunkPos.getZ(key) * 16 + 8));
+                try { NativeEntityPromotionObservation.ticking(promotion, key, ticking); } catch (Throwable ignored) {}
+                return ticking;
+            });
         }
         void publish(GameTestHelper helper) {
             publish(helper, "huntersgates:delivery_van", new Actor(ActorKind.PLAYER, owner.player.getUUID()));
@@ -227,6 +258,7 @@ public final class NativeTransportRecoveryGameTests {
                     "Managed retirement must not call the native attachment-removal path that drops another copy of cargo");
         }
         @Override public void close() {
+            try { NativeEntityPromotionObservation.finish(promotion, "fixture_cleanup"); } catch (Throwable ignored) {}
             if (closed) return; closed = true; var live = level.getEntity(entity);
             if (live instanceof AutomobileEntity auto) { auto.hitboxes.forEach(Entity::discard); auto.discard(); }
             if (previousRoads == null) roads.remove(level); else roads.put(level, previousRoads);

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "FROZEN_UNLAUNCHED_REVIEW_CANDIDATE",
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "base_source": {
+    "size_bytes": 116878,
+    "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+    "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+  },
+  "superseded_source": {
+    "size_bytes": 124482,
+    "sha256": "136c6955d3648f1b208236413469d2cb7b45a46e0548ade9ce01d7c540f7ee6c",
+    "git_blob": "c718cd2ddd148843574cf4533bfbf97d1835ca8d"
+  },
+  "final_source": {
+    "size_bytes": 124586,
+    "sha256": "0df2fe46d742350f17b74f93e9c9b0648cd2528a964bdcd0a5ee60b22a23dd8b",
+    "git_blob": "11acf67e99fc799ce3a67b1ddc10859eefd2dac5"
+  },
+  "full_patch": {
+    "size_bytes": 13733,
+    "sha256": "f0e0fd1cdea4170719e0d084ab9796f804e7089431978af270d48dec92ff6ab0",
+    "git_blob": "ae13b5cc8bd0ff5c2bf9c9f0c5fc328d0fe85e2a"
+  },
+  "scope": "Only the two new held-input sites changed from c718; all other source bytes are identical.",
+  "exact_delta": {
+    "occurrences": 2,
+    "before": "stopWalking();setRailWaitingCrouch(true);",
+    "after": "mc.options.keyUp.setDown(false);mc.options.keyJump.setDown(false);setRailWaitingCrouch(true);",
+    "reason": "Hold forward and jump off and crouch on directly, without a transient crouch release/reapply through stopWalking."
+  },
+  "proof": {
+    "two_site_reversal_to_c718_exact": true,
+    "strict_full_patch_forward_to_final_exact": true,
+    "strict_full_patch_reverse_to_69ee_exact": true,
+    "hunks": 9,
+    "original_no_door_branch_native_wait_native_rider_input_and_air_tail_unchanged": true
+  },
+  "prior_author_review": "e271677cefaa740632c62717b487c238e13d0a36",
+  "prior_native_review": "625ec4c567441ba64cba7fd4c4d6394c41002264",
+  "limits": "Source/byte checks only. Native compilation and original complete source gates remain pending. No ref, native execution, timer, geometry, guard or source acceptance change is claimed."
+}

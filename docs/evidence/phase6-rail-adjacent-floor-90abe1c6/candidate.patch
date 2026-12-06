@@ -1,0 +1,63 @@
+--- a/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
++++ b/addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java
+@@ -649,14 +649,15 @@
+             double half=mc.player.getBbWidth()/2.0+1e-4;
+             if(!Double.isFinite(half)||half<=0||half>1)return;
+             for(var floor:cache.floors){
+-                if(!RenderVehicleHelper.boxContains(floor,local.x,local.y,local.z))continue;
+                 double minX=floor.minX+half,maxX=floor.maxX-half,minZ=floor.minZ+half,maxZ=floor.maxZ-half;
+                 if(minX>=maxX||minZ>=maxZ)continue;
+                 var inside=new Vec3(Math.clamp(local.x,minX,maxX),local.y,Math.clamp(local.z,minZ,maxZ));
+                 if(inside.subtract(local).horizontalDistanceSqr()<1e-8){
+                     for(var candidate:List.of(inside.add(.25,0,0),inside.add(-.25,0,0),inside.add(0,0,.25),inside.add(0,0,-.25)))
+-                        if(candidate.x>=minX&&candidate.x<=maxX&&candidate.z>=minZ&&candidate.z<=maxZ)targets.add(candidate);
+-                }else if(inside.subtract(local).horizontalDistanceSqr()<=.5*.5)targets.add(inside);
++                        if(candidate.x>=minX&&candidate.x<=maxX&&candidate.z>=minZ&&candidate.z<=maxZ
++                                &&railFloorSegment(cache.floors,floor,local,candidate))targets.add(candidate);
++                }else if(inside.subtract(local).horizontalDistanceSqr()<=.5*.5
++                        &&railFloorSegment(cache.floors,floor,local,inside))targets.add(inside);
+             }
+         });
+         var target=targets.stream().min(Comparator.comparingDouble((Vec3 v)->v.distanceToSqr(local))
+@@ -671,6 +672,41 @@
+         mc.player.setYRot((float)Math.toDegrees(Math.atan2(-delta.x,delta.z)));mc.player.setXRot(0);
+         mc.options.keyUp.setDown(true);mc.options.keyJump.setDown(false);leg.railRiderInputRequests++;
+         recordRailRiderInput(ride,leg,"ordinary_native_rider_input_requested",local,target);
++    }
++    /** Native entry may leave the center on a narrow doorway floor. The goal
++     * keeps the original full-body inset, while the center must cross only the
++     * exact union of this car's existing floors at the same native top. This
++     * does not assert full-footprint support at the already-admitted start. */
++    private static boolean railFloorSegment(Iterable<AABB> floors,AABB goalFloor,Vec3 from,Vec3 to){
++        if(from.y!=to.y||!RenderVehicleHelper.boxContains(goalFloor,to.x,to.y,to.z))return false;
++        var intervals=new ArrayList<double[]>();boolean startSupported=false;int scanned=0;
++        double dx=to.x-from.x,dz=to.z-from.z;
++        for(var floor:floors){
++            if(++scanned>32)return false;
++            if(floor.maxY!=goalFloor.maxY||!Double.isFinite(floor.minX)||!Double.isFinite(floor.maxX)
++                    ||!Double.isFinite(floor.minZ)||!Double.isFinite(floor.maxZ)
++                    ||floor.minX>=floor.maxX||floor.minZ>=floor.maxZ
++                    ||!RenderVehicleHelper.boxContains(floor,(floor.minX+floor.maxX)/2,from.y,(floor.minZ+floor.maxZ)/2))continue;
++            if(RenderVehicleHelper.boxContains(floor,from.x,from.y,from.z))startSupported=true;
++            double enter=0,leave=1;
++            for(int axis=0;axis<2;axis++){
++                double start=axis==0?from.x:from.z,delta=axis==0?dx:dz;
++                double min=axis==0?floor.minX:floor.minZ,max=axis==0?floor.maxX:floor.maxZ;
++                if(delta==0){if(start<min||start>max){enter=1;leave=0;break;}}
++                else{
++                    double a=(min-start)/delta,b=(max-start)/delta;
++                    enter=Math.max(enter,Math.min(a,b));leave=Math.min(leave,Math.max(a,b));
++                }
++            }
++            if(enter<=leave)intervals.add(new double[]{enter,leave});
++        }
++        if(!startSupported)return false;
++        intervals.sort(Comparator.comparingDouble(value->value[0]));double covered=0;
++        for(var interval:intervals){
++            if(interval[0]>covered)return false; // Never bridge a gap or take a bounding hull.
++            covered=Math.max(covered,interval[1]);if(covered>=1)return true;
++        }
++        return false;
+     }
+     private void recordRailRiderInput(Ride ride,Leg leg,String phase,Vec3 local,Vec3 target){
+         if(leg.railRiderInputEvents.containsKey(phase))return;

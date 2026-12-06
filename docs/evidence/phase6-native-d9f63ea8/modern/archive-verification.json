@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "artifact_id": 15787353774,
+  "kind": "modern",
+  "archive_bytes": 47890,
+  "archive_sha256": "d841328ff334960818d1be20e3c5f39c27c2435bb09b3aafdf8459ef77299ce7",
+  "archive_git_blob": "7c0b6127bf1fdd16bc275fdc95e7c65113c68054",
+  "members": [
+    {
+      "path": "full-coarse-survey-cost.json",
+      "size": 1066,
+      "crc32": "b8809ae8",
+      "sha256": "6e8e1132c80157957bfe362df545d20a1fe628f3c044bf73bfcbca5c62d2e6ae",
+      "git_blob": "989e62a9ee21bc0b1eaf92ee6295c6167b465fec"
+    },
+    {
+      "path": "full-native.xml",
+      "size": 133167,
+      "crc32": "7ccb6e84",
+      "sha256": "f185646c34a2f562d2d55085dce523b3441be4791902abddd0b0785b70557762",
+      "git_blob": "4f678ec1fa44593adde7c1e1d5c6292c2f6ea5a7"
+    },
+    {
+      "path": "full-terrain-cost.json",
+      "size": 301,
+      "crc32": "ffa781aa",
+      "sha256": "47223d014ebabd73f80e9c3662b39485ca791da28e73afb33a9ab6bd83932a32",
+      "git_blob": "1cb20e985dd371a30eff3de6d741d6434e925270"
+    },
+    {
+      "path": "source.json",
+      "size": 167,
+      "crc32": "53f6c63f",
+      "sha256": "6e698622d6fe66b3bc973b8274c6fd07a9852395750b4dfc2df78ac12f773dc5",
+      "git_blob": "0114618271831c50fc73c1d642e680c7aec1eb26"
+    },
+    {
+      "path": "weapon-funds-retention.json",
+      "size": 1312,
+      "crc32": "f037740d",
+      "sha256": "07dfb6ac0cf5396ba63ce2f81a359d91fa7fe54171021d8bb78451f441a752cc",
+      "git_blob": "0964c6c65ac2d2a9a75f9bef1ab6724e315bba1f"
+    },
+    {
+      "path": "without-society-coarse-survey-cost.json",
+      "size": 1066,
+      "crc32": "372c639e",
+      "sha256": "8f9f0856222dc1bd83a2a07dbb33e72806ef08f41a6b9b6f197d7c8fd68f1cfe",
+      "git_blob": "6c1890772c446abff7dec19dc80c61e205b3b8c4"
+    },
+    {
+      "path": "without-society-terrain-cost.json",
+      "size": 301,
+      "crc32": "127a5f96",
+      "sha256": "dee325f831b38fc33122c648b4e0888026635deef33ab60fa41b61034f324309",
+      "git_blob": "4abdafd29efdec124cafcdda8e7ca89d6e926f43"
+    },
+    {
+      "path": "without-society.xml",
+      "size": 82574,
+      "crc32": "780dd7e2",
+      "sha256": "edd7fd8af3737caf344fb5d77b12a95b3cdf90cf78bc57561191fdb171cd0e43",
+      "git_blob": "e70cfa64a7724247e69a6e1c721607c1a16e5d2a"
+    }
+  ],
+  "all_crcs_verified": true
+}

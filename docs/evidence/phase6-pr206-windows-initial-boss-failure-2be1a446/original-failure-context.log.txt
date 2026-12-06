@@ -1,0 +1,52 @@
+2026-12-04T05:44:23.8534771Z [05:44:23] [Server thread/WARN] [ne.so.SololevelingMod/]: Dungeon encounter r5:arena_pack:arena_pack_wave could not spawn marker arena_1_1: The finalized mob does not fit at 4127, 97, 4180.
+2026-12-04T05:44:23.8537559Z [05:44:23] [Server thread/WARN] [ne.so.SololevelingMod/]: Dungeon encounter r5:arena_pack:arena_pack_wave could not spawn marker arena_4_4: The finalized mob does not fit at 4121, 97, 4168.
+2026-12-04T05:44:23.8539823Z [05:44:23] [Server thread/WARN] [ne.so.SololevelingMod/]: Dungeon encounter r6:hall_pack:hall_pack_wave could not spawn marker hall_0_0: The finalized mob does not fit at 4117, 97, 4189.
+2026-12-04T05:44:23.8543540Z [05:44:23] [Server thread/WARN] [ne.so.SololevelingMod/]: Dungeon encounter r6:hall_pack:hall_pack_wave could not spawn marker hall_2_2: The finalized mob does not fit at 4125, 97, 4189.
+2026-12-04T05:44:23.8574427Z [05:44:23] [Server thread/WARN] [ne.so.SololevelingMod/]: Dungeon encounter r7:bend_pack:bend_pack_wave could not spawn marker bend_0_0: The finalized mob does not fit at 4117, 97, 4214.
+2026-12-04T05:44:23.8576627Z [05:44:23] [Server thread/WARN] [ne.so.SololevelingMod/]: Dungeon encounter r7:bend_pack:bend_pack_wave could not spawn marker bend_1_1: The finalized mob does not fit at 4125, 97, 4206.
+2026-12-04T05:44:23.8584071Z [05:44:23] [Server thread/WARN] [ne.so.SololevelingMod/]: Dungeon encounter r10:lair_adds:lair_adds_wave could not spawn marker lair_1_1: The finalized mob does not fit at 4177, 97, 4218.
+2026-12-04T05:44:23.8586307Z [05:44:23] [Server thread/WARN] [ne.so.SololevelingMod/]: Dungeon encounter r11:shrine_guards:shrine_guards_wave could not spawn marker shrine_1_1: The finalized mob does not fit at 4134, 97, 4159.
+2026-12-04T05:44:24.2569728Z [05:44:24] [Server thread/INFO] [minecraft/GameTestServer]: [_]
+2026-12-04T05:44:24.5550031Z [05:44:24] [Server thread/INFO] [minecraft/MinecraftServer]: HG_Test has made the advancement [Best Friends Forever]
+2026-12-04T05:44:24.5553655Z [05:44:24] [Server thread/INFO] [co.ne.hu.HunterSociety/]: Hunter Society skin library loaded 423 skin(s): 414 active packaged Hunters (18 blacklisted), 9 vanilla fallbacks, 0 external.
+2026-12-04T05:44:24.9506961Z [05:44:24] [Server thread/INFO] [minecraft/GameTestServer]: [_]
+2026-12-04T05:44:25.4522233Z [05:44:25] [Server thread/INFO] [co.hu.te.NativeSocietyGodAcquisitionGameTests$Fixture/]: HG_GOD_ACQUISITION_PROGRESS stage=2 dimension=sololeveling:dungeon_dimension_s generated=true active=true instance=b4e6f969-90b5-4996-a248-63cca4ca75e4 boss=none attacks=0 hits=0 damage=0.0 attackEvents=0 canceledAttacks=0 incomingEvents=0 canceledIncoming=0 npcPhase=0 altarStrikes=0 helpers=8 altarGeometryUnavailable=0 altarGeometryRecoveries=0 raidBody=980dcd85-dd1b-46bd-a8fb-5d7ffab8ad8b health=615.3761 removed=null nativeBodyLoaded=true
+2026-12-04T05:44:25.5595016Z [05:44:25] [Server thread/INFO] [minecraft/GameTestServer]: [_]
+2026-12-04T05:44:25.8524944Z [05:44:25] [Server thread/INFO] [minecraft/GameTestServer]: [_]
+2026-12-04T05:44:26.3539626Z [05:44:26] [Server thread/INFO] [co.hu.te.NativeSocietyNpcAegisAcquisitionGameTests$Fixture/]: HG_NPC_UNLOADED_ADMISSION_CONTROLS_PASSED gate=b420f3bf-5923-485b-a135-bd531195375f body=980dcd85-dd1b-46bd-a8fb-5d7ffab8ad8b instance=b4e6f969-90b5-4996-a248-63cca4ca75e4 loaded=false forced=false removal=UNLOADED_TO_CHUNK negative_controls=passed
+2026-12-04T05:44:27.9518433Z [05:44:27] [Server thread/ERROR] [co.hu.te.HuntersGatesTestMod$1/]: HG_NATIVE_FAILURE huntersgates:npc_aegis_native_acquisition
+2026-12-04T05:44:27.9519620Z net.minecraft.gametest.framework.GameTestAssertException: The untouched native spawn carries its original instance/encounter/marker provenance and full health
+2026-12-04T05:44:27.9520914Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.assertTrue(GameTestHelper.java:909) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading,pl:accesstransformer:B}
+2026-12-04T05:44:27.9522343Z 	at TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyGodAcquisitionGameTests$Fixture.tick(NativeSocietyGodAcquisitionGameTests.java:447) ~[%23129!/:?] {re:classloading}
+2026-12-04T05:44:27.9523878Z 	at TRANSFORMER/huntersgates_test@0.6.0-alpha.2/com.huntersandgates.test.NativeSocietyNpcAegisAcquisitionGameTests.lambda$run$1(NativeSocietyNpcAegisAcquisitionGameTests.java:123) ~[%23129!/:?] {re:classloading}
+2026-12-04T05:44:27.9526179Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:133) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}
+2026-12-04T05:44:27.9528853Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.game_test.diagnostic.mixins.json:RetreatLanePreparationMixin from mod huntersgates_test,pl:mixin:A}
+2026-12-04T05:44:27.9530601Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+2026-12-04T05:44:27.9531556Z 	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891) ~[?:?] {}
+2026-12-04T05:44:27.9532485Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+2026-12-04T05:44:27.9534487Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}
+2026-12-04T05:44:27.9536776Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}
+2026-12-04T05:44:27.9538488Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168) ~[neoforge-21.1.259.jar%23126!/:?] {re:classloading}
+2026-12-04T05:44:27.9540196Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}
+2026-12-04T05:44:27.9544013Z 	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.259.jar%23126!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:huntersgates.lostcities.mixins.json:MinecraftServerCityCleanupMixin from mod huntersgates,pl:mixin:A}
+2026-12-04T05:44:27.9546276Z 	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+2026-12-04T05:44:28.1527132Z [05:44:28] [Server thread/INFO] [minecraft/GameTestServer]: [X]
+2026-12-04T05:44:28.1531344Z [05:44:28] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 9.651 s ======================
+2026-12-04T05:44:28.1532584Z [05:44:28] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+2026-12-04T05:44:28.1533693Z [05:44:28] [Server thread/INFO] [minecraft/GameTestServer]:    - huntersgates:npc_aegis_native_acquisition
+2026-12-04T05:44:28.1536394Z [05:44:28] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+2026-12-04T05:44:28.2512226Z [05:44:28] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+2026-12-04T05:44:28.2515920Z [05:44:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+2026-12-04T05:44:28.2518089Z [05:44:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+2026-12-04T05:44:29.3926782Z [05:44:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+2026-12-04T05:44:30.8509698Z [05:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+2026-12-04T05:44:30.8510969Z [05:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/huntersgates:judgment_hall
+2026-12-04T05:44:30.8511885Z [05:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+2026-12-04T05:44:30.8512726Z [05:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+2026-12-04T05:44:30.8513538Z [05:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+2026-12-04T05:44:30.8514355Z [05:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (judgment_hall): All chunks are saved
+2026-12-04T05:44:30.8515170Z [05:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+2026-12-04T05:44:30.8515934Z [05:44:30] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+2026-12-04T05:44:30.8516771Z [05:44:30] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+2026-12-04T05:44:31.2514571Z 
+2026-12-04T05:44:31.2516023Z > Task :runNpcAegisAcquisitionGameTest FAILED

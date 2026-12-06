@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "kind": "CA2_source_proof_inputs",
+  "baseline": {
+    "size_bytes": 175374,
+    "sha256": "18883fb2b24d0da1615eb06a005829ef4c3e0e671a7f814cb0d6f57c549d96a3",
+    "git_blob": "119961b5e91bf9f214569ef95bcdb0183ae30da0"
+  },
+  "candidate": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "derivation": {
+    "size_bytes": 4253,
+    "sha256": "9f2bcee377e4f65ee8f75ab0908e8967edb7efaef16147e7f51274811786b7dc",
+    "git_blob": "286a7b1763d35038b27d366d688209a288e988f1"
+  },
+  "patch": {
+    "size_bytes": 4109,
+    "sha256": "36dd0f953b02620f12793c1f033a2ec4869127d791eff0133ddd663b026faf95",
+    "git_blob": "e8b81417c38e10c946d782b4b2926450b7063d9a"
+  },
+  "checker": {
+    "size_bytes": 8578,
+    "sha256": "1f52b4a6fe56d4f2b9c1ba2a488ab8a67f1d432cdac1bbebfd9c99ef361f27dd",
+    "git_blob": "89a5035b4f8abdb4242335092b81675ed1e2067a"
+  },
+  "proof": {
+    "size_bytes": 37375,
+    "sha256": "559d288f32f0df7573ff9e4531fc1b86fd673e16fa5e5f26c191e3d790d138cb",
+    "git_blob": "acf5c353fabe2d42ecf696fb73903d010a157ab2"
+  },
+  "rationale": {
+    "size_bytes": 5716,
+    "sha256": "bd71798919f16ace4ff845071bc99229f20fc981555ee4662cc1a8fd9c5fe373",
+    "git_blob": "3b064464b510f13a7f0cf29e57f073913ffedc48"
+  },
+  "validation": {
+    "size_bytes": 1880,
+    "sha256": "80cf4bc4921633926a0cc3600dcb17e9fad7834bf0102156721173b99d0fba1c",
+    "git_blob": "e121d55088a5905a8be85c81f2cce0c59da2eb3f"
+  },
+  "actual_evidence": {
+    "actual_source": "91f54766fb9a1f56582fb7d42d179747603873be",
+    "actual_code": "2824b62d6e7771bae2fde96ce0e8d3b32f73e105",
+    "original_log": {
+      "size_bytes": 2735444,
+      "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+      "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+    },
+    "joined_packet": {
+      "size_bytes": 8332,
+      "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+      "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+    },
+    "author_analysis": {
+      "size_bytes": 8557,
+      "sha256": "8eb288bbd60f057cbe8c2998ed15a5efc0b60567ef3575e8e7029454ece2fb2e",
+      "git_blob": "36bfe2e68dc5c88bc4867b7779810fe735641f64"
+    },
+    "author_map": {
+      "size_bytes": 4441,
+      "sha256": "7ab96150ce9b5c1887df58db176d82272ac82d4d14466808789e5a4d9defc674",
+      "git_blob": "d8b27d2613e40f46c4456b86ebc1a2064996b228"
+    },
+    "independent_analysis": {
+      "size_bytes": 9990,
+      "sha256": "d7e2247119ee6cdaa3166353d8f6d7958fc372496a2b8a0451d96df019be02fe",
+      "git_blob": "c9c3b965dd7abbf71ef43b318aa23c76a0117acf"
+    },
+    "native_permission_boundary": {
+      "size_bytes": 4858,
+      "sha256": "b1547a2357f84d9d932d35c291bef1d8f35c894785082562f9f2b0edf6680678",
+      "git_blob": "3667a7928fe50e5613d510620926ff2a03d81a9e"
+    },
+    "conclusion": "In current packet sequence2014 the original main open test fails only at permission=false after multiplier1 and stationary; the separate preparation scan rejects multiplier1, leaving no current candidate and causing the recorded owner reset/height assertion on a stored lower approach segment.",
+    "limits": "Current loop identity/geometry is absent. This does not prove that a prospective exact same-door continuation would have succeeded, why native permission was false, or that the whole journey suite passes."
+  },
+  "replay": "Evaluate only the pure checkCA2Source({before,after,derivation,patch}, H) against exact saved text. It performs source/diff checks; no Java/native command, tool endpoint or factory is used.",
+  "no_runtime_result": true
+}

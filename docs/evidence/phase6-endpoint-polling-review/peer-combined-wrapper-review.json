@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "reviewer": "phase6_ci_audit",
+  "status": "STATIC_COMPOSITION_AND_WRAPPER_REVIEW_CLEAR",
+  "base_commit": "30de8150133501ccf37099611e6959dc0f5514a8",
+  "base_tree": "4353fbcf8ae7556c2738dd527bd769b3b775611a",
+  "candidate_source": {
+    "size_bytes": 112194,
+    "sha256": "f1901ecd929c1fd73eeeb7af28fc4e63ade4144d2b29dcab294a0f8be135e61a",
+    "git_blob": "65cacb985a37d502887307c7e602285544ca6899"
+  },
+  "incremental_patch": {
+    "size_bytes": 5855,
+    "sha256": "675e35e9173785fefc834b9ae8e8a4a95e4fc17153ee0048098b9b9d8fafb630",
+    "git_blob": "474d2d1b8ecb5eec7247e9752fe0ebcae443618e"
+  },
+  "previous_component_reviews": {
+    "ordinary_input_source_1803": "bc5f509eec6d294a4047f2e6e27eee920ba4427d",
+    "bounded_endpoint_proposal_14b": "4b6607d9856e84fb7dff9375b661b25ecf885d13"
+  },
+  "independent_composition_checks": {
+    "parent_bytes_match_exact_reviewed_1803": true,
+    "candidate_git_sha_sha256_size_match": true,
+    "incremental_patch_git_sha_sha256_size_match": true,
+    "every_byte_outside_explore_identical_to_1803": true,
+    "explore_method_exactly_matches_reviewed_14b": true,
+    "restoring_parent_method_recovers_exact_1803": true,
+    "no_edit_to_running_30de_checkout_or_ref": true
+  },
+  "control_flow_conclusion": "The four-iteration endpoint loop preserves original ordered FULL requests, all original assertions and exception cleanup, immediate return on incomplete futures, and one fixture-owned pending ticket. This exact method is independent of the previously reviewed ordinary rider-input hunk, which remains byte-identical. The complete component analysis and limits remain in the two named review blobs.",
+  "wrapper": {
+    "path": ".github/workflows/phase6-rail-rider-input.yml",
+    "parent_blob": "84c68d9121988abd4b7817f5796ffc8260d87304",
+    "candidate_blob": "210ead1822f92225a03503009d2103dfa20b3bb5",
+    "candidate_bytes": 2188,
+    "candidate_sha256": "eba6e5fa8b30fb311a10d24a67a2c09b30fa06a35049f354cbd7c7da8002c54a",
+    "branch": "diagnostic/phase6-endpoint-polling-20261204",
+    "exact_two_substitutions_reverse_to_parent": true,
+    "canonical_job_blob": "3e975d00ae16108c2b7aa7b76d79226f075a8766",
+    "canonical_job_bytes": 1936,
+    "canonical_job_sha256": "f4dda47d32d10f4ba20a77d46c4d5aa3ba0d5f1cce2d5658f203e8bdb3142ded",
+    "canonical_job_from_exact_2be_modern_world_workflow": true,
+    "yaml_parse_and_all_jobs_equal_parent": true,
+    "steps": 9,
+    "job_timeout_minutes": 90,
+    "command_timeout_minutes": 78,
+    "cancel_in_progress": false,
+    "permissions": {
+      "contents": "read"
+    },
+    "scope": "Only display name and exact push branch differ. Original setup, flags, full native journey command, strict original-frame/paid-leg/native-reload verifier and always collectors/artifact upload remain byte-identical. Concurrency retains the branch-specific github.ref group; it does not cancel the separate30de run."
+  },
+  "limits": [
+    "Static read-only review only. No native run, Java compilation, measured speedup or full-journey acceptance is claimed.",
+    "The original current2be global deadline failure and fa2 native-ack failure remain preserved. Partial arrivals are not passing full-gate evidence.",
+    "Normal native temporary UNKNOWN tickets may coexist after multiple completed requests in a poll; the single-ticket invariant is specifically the fixture-owned pending ENDPOINT_TICKET.",
+    "Root must still verify final full tree, source parent and exact branch before any diagnostic launch. No ref or run action by this reviewer."
+  ]
+}

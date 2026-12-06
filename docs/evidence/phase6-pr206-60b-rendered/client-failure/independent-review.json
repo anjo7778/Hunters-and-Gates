@@ -1,0 +1,62 @@
+{
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "executed_source": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "run_id": 47300429954,
+  "source_closure_rehashed_files": 32,
+  "scope": "Source-specific component evidence. This is not complete graph, release, or activation acceptance.",
+  "kind": "client",
+  "artifact_id": 15823889111,
+  "archive_bytes": 106683737,
+  "archive_sha256": "f3f26b046463f11947e057b53429710fa651eb1b36d3532919bca254b030f305",
+  "original_status": "failed",
+  "original_check_count": 5462,
+  "original_capture_key_count": 610,
+  "retained_selected_original_frames": [
+    "failure-frame.png"
+  ],
+  "all_other_frames": "Remain in the original Actions ZIP, with every member byte hash/CRC retained in the manifest.",
+  "human_visual_acceptance": false,
+  "job_id": 144930309767,
+  "hosted_command_process": "success",
+  "hosted_runtime": "failed",
+  "hosted_strict_step": "failure",
+  "hosted_appearance_and_history_steps": "skipped",
+  "local_replay": "All three unchanged verifiers independently refuse original failed status; later image/content gates do not run.",
+  "current_step": "ranked live S begin",
+  "error": "java.util.concurrent.CompletionException: java.lang.IllegalStateException: Fixture site contains no block entities",
+  "completed_ranked_live_trial_ranks": [
+    "D",
+    "C",
+    "B",
+    "A"
+  ],
+  "exact_failure_source": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "944440972b00657c7397815847ce51a516b1f6c0",
+    "size": 22092
+  },
+  "first_failure": {
+    "utc": "2026-12-04T09:05:00.0502333Z",
+    "original_log_line": 13560,
+    "guard": "NativeOreTrialLiveProbe.beginRank line126, before native generation at129",
+    "message": "Fixture site contains no block entities"
+  },
+  "excerpt": {
+    "original_lines_1_based_inclusive": [
+      13526,
+      13585
+    ],
+    "raw_lines_copied_without_reformatting": true
+  },
+  "manual_visual_review": {
+    "failure-frame.png": "Original frame shows the player on the existing stone gallery and recent C/B/A advancement chat. It does not identify the rejected S site or offending block entity."
+  },
+  "limitations": [
+    "Failure proves a nonnull block entity was found in the claimed site scan. Its type, position, and origin are not recorded.",
+    "D/C/B/A receipts are retained as earlier observations, not acceptance of the complete client or S rank.",
+    "No cause, source repair, rerun, or complete-frame visual acceptance is claimed."
+  ]
+}

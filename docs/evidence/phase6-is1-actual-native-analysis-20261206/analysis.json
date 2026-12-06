@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "kind": "IS1_actual_initial_standability_failure_analysis",
+  "status": "ACTUAL_ORIGINAL_NO_COLLISION_FALSE_BOUND_FIXTURE_OWNERSHIP_STILL_UNPROVED",
+  "source": {
+    "commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+    "tree": "4dce9249178b32010c0ea2117b10b4e50dde9817",
+    "sole_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+    "run_id": 47619282411,
+    "job_id": 145986451486,
+    "event": "push",
+    "attempt": 1,
+    "binding": {
+      "size_bytes": 7430,
+      "sha256": "041e813854b7153fad58917a306fdcdbcbffc04c50a53dd4ce2221e9a07e4d5c",
+      "git_blob": "8a9f0511c64f247726e5d0c44db27219834ffd1e"
+    },
+    "composition_peer": {
+      "size_bytes": 4232,
+      "sha256": "c7d578ab89a40cc8279e2e22edbe706e22f56deb84512c082ea25c587cd590a1",
+      "git_blob": "82006d21edb1b141038f4cbea14123b0c5da1990"
+    }
+  },
+  "preservation": {
+    "archive_id": 15974424761,
+    "archive_bytes": 3039465,
+    "archive_sha256": "3c6cd5081fbc25263ea6f3ef0d0537b9f2a151372e3a950ef8e1f3312750c426",
+    "root_archive_receipt": {
+      "size_bytes": 1425,
+      "sha256": "4878c27bb59c2c7de774a258144624bb9f0672656daff4820d9be3828888ee39",
+      "git_blob": "fed9e333ac6652e3d8382f1e36d425e9ef438028"
+    },
+    "root_all265_member_inventory": {
+      "size_bytes": 144484,
+      "sha256": "809834bd523d025b1ae4cf362f07c228896c3b0dd14e7f1922cc0ed7bb29951a",
+      "git_blob": "608aa44ad72ccb5ba32b48ce02ca0967c42e215f"
+    },
+    "complete_six_original_text_custody": {
+      "size_bytes": 3096,
+      "sha256": "20132d064646fccf2b90d1f7450eced43fcba3d00fefec042526aefd6f24bf3b",
+      "git_blob": "d4aa580c14b2f9d96af79d849cfe821c7fb7c350"
+    },
+    "independently_verified_original_text_members": 6,
+    "original_job_log": {
+      "status": "unavailable_spent_no_retry",
+      "failure": {
+        "size_bytes": 847,
+        "sha256": "40275dcd2ed57b9a020c573d664da4ae096513710f7fbc4bf730be9a18a84d8e",
+        "git_blob": "fb5beffaa7ef195f4aff13200bf2c31f98cced6c"
+      }
+    },
+    "this_review_new_original_or_archive_requests": 0
+  },
+  "evidence": {
+    "checker": {
+      "size_bytes": 15568,
+      "sha256": "2f30f1abe07e62e6f2526e747aae9ae782c900e452263118036a916b3363cae3",
+      "git_blob": "b428fa51b0f518c4e279170789d810d46954f2e8"
+    },
+    "proof": {
+      "size_bytes": 24736,
+      "sha256": "c834c000b28bfaff1496594fd0309c00af1127d5d28bcbd95af23a69b122aac0",
+      "git_blob": "5170e73ddb0400b1e66608a7d9d85d57b74391b0"
+    },
+    "literals": {
+      "size_bytes": 35509,
+      "sha256": "88bb811f16e52fa456cc35c9713998fc601473b496f6b86409b5535617d1fd5c",
+      "git_blob": "8e07f0624c287e383b72ffe7a8e048b41e7d86a4"
+    },
+    "inputs": {
+      "size_bytes": 6547,
+      "sha256": "0383957d15a9afdfe200d4732f359beaf2093ac4f1340fd814c7a815f6732012",
+      "git_blob": "da57e129ea0a88cf8da4460c1d1dadbe44653e4c"
+    },
+    "checks": 158,
+    "independent_collision_source_challenge": {
+      "size_bytes": 6799,
+      "sha256": "316adfef8b174c5a83c4f3e24891f42548ebd0a09e3ddf74b4a6cb2844a2c23d",
+      "git_blob": "9febaca3f0daf9757b5e66cf7c7cd57c2390c5ff"
+    },
+    "independent_ci_map": {
+      "size_bytes": 1680,
+      "sha256": "ee66f112b3c05f8867568aa746372ec4badbc730e1b95b3ee67e47bca60bec2a",
+      "git_blob": "be235977989c796db668d70bd5ecf986a402c4e5"
+    }
+  },
+  "actual_outcomes": {
+    "full_profile": {
+      "testcase_entries": 1011,
+      "distinct_class_name_pairs": 1002,
+      "failed": 0,
+      "skipped": 0,
+      "target_case_count": 1,
+      "target_result": "pass"
+    },
+    "without_optional_society": {
+      "testcase_entries": 595,
+      "distinct_class_name_pairs": 586,
+      "failed": 1,
+      "skipped": 0,
+      "target_case_count": 1,
+      "target_result": "initial standability assertion failed"
+    },
+    "unit_result_summary": {
+      "tests": 951,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "Reported by complete result.json; individual unit XML members were not reinterpreted here."
+    },
+    "exact_failing_case": "huntersgates:formation_arena / nativetournamentreturnmovesonlyaftersectiontraversal",
+    "exact_failure_message": "(-4974929, -60, -4127923) The saved native return destination is already loaded, unobstructed, dry and supported for the actual actor bounds",
+    "workflow": "Step15 full System integration succeeded; God16/17 and NPC18/19 succeeded by complete terminal metadata; step21 without optional Society failed; existing collection22, added sidecar collection23 and test-results upload26 succeeded. Packaging24 and addon upload25 were skipped. The overall job and run are failure.",
+    "chronology_limit": "The observer snapshots have no game-tick or wall-clock field. Profile ordering follows the exact workflow and full terminal step intervals; no atomic or per-invocation timestamp is invented."
+  },
+  "original_operand_comparison": {
+    "full": {
+      "normal_standable_result": true,
+      "support_setBlock_return": false,
+      "server_level": true,
+      "finite_destination": true,
+      "body_within_height_and_border": true,
+      "body_area_available": true,
+      "body_no_collision": true,
+      "body_loaded_and_unobstructed": true,
+      "floor_chunk_present": true,
+      "body_contains_liquid": false,
+      "floor_sturdy_up": true,
+      "body_chunk_returns": "1",
+      "missing_body_chunks": "0",
+      "collision_view_decisions": "37",
+      "unavailable_neighbor_fallbacks": "0",
+      "observer_error": false,
+      "counter_saturated": false
+    },
+    "without_society": {
+      "normal_standable_result": false,
+      "support_setBlock_return": true,
+      "server_level": true,
+      "finite_destination": true,
+      "body_within_height_and_border": true,
+      "body_area_available": true,
+      "body_no_collision": false,
+      "body_loaded_and_unobstructed": false,
+      "floor_chunk_present": "not reached; captured=false/value=null",
+      "body_contains_liquid": "not reached; captured=false/value=null",
+      "floor_sturdy_up": "not reached; captured=false/value=null",
+      "body_chunk_returns": "1",
+      "missing_body_chunks": "0",
+      "collision_view_decisions": "19",
+      "unavailable_neighbor_fallbacks": "0",
+      "observer_error": false,
+      "counter_saturated": false
+    },
+    "positions": {
+      "full_start": [
+        "6595304.5",
+        "-58.0",
+        "-9980791.5"
+      ],
+      "full_destination": [
+        "6595294.5",
+        "-58.0",
+        "-9980791.5"
+      ],
+      "without_start": [
+        "-4974919.5",
+        "-58.0",
+        "-4127911.5"
+      ],
+      "without_destination": [
+        "-4974929.5",
+        "-58.0",
+        "-4127911.5"
+      ],
+      "without_body": [
+        "-4974929.800000012",
+        "-58.0",
+        "-4127911.800000012",
+        "-4974929.199999988",
+        "-56.200000047683716",
+        "-4127911.199999988"
+      ]
+    },
+    "limits": "All saved numeric/coordinate/counter strings retain their original precision. These are two different profile invocations at different world positions. The support setter's Boolean is not a substitute for actual standability."
+  },
+  "findings": [
+    "This episode isolates the original normal false return from terrain.noCollision(context, box). All preceding server/finite/body-height/border/area checks succeeded and the complete body covered one available chunk.",
+    "None of the 19 observed collision-view getBlockState decisions chose the missing-neighbor BARRIER fallback. This excludes that recorded fallback on this invocation, not every possible block or entity collision.",
+    "LoadedTerrain delegates native entity-collision shapes to ServerLevel and also supplies native block-state/shape reads. The retained false Boolean does not identify the collision kind, block state, shape or entity.",
+    "The exact original short circuit stops after the false loaded/unobstructed body result. Floor-chunk, liquid and upward-sturdy calls are uninvoked in this normal source path; their absent captures are not false results.",
+    "The failure occurs before saved tournament-return state, witness creation, HIDDEN/TICKING traversal and the deferred one-tick return. It is not evidence of a deferred-return failure in the without-Society profile. The full-profile XML records a pass for the complete test.",
+    "The fixture snaps the admitted actor to chunk center plus 8.5, computes a ten-block X destination in the adjacent chunk, writes one STONE support cell and later restores that cell. It does not prepare or reserve the destination body volume before asserting standability.",
+    "Chunk crossing alone does not prove the destination is outside formation_arena. The exact saved template tuple is 81fb312678bac757e7593419905fa0c4538bb135 (46,968 bytes), but this packet does not establish its body, actual helper origin, rotation or the assertion-coordinate mapping.",
+    "The original CA2 failure was in the full profile with no captured constituent operands. The new IS1 observation narrows this new failure only; neither the old CA2 collision cause nor a causal dependency on Society absence is established."
+  ],
+  "next_step": {
+    "selected_repair": false,
+    "production_invariant": "Preserve loaded-body and native collision safety, original traversal actors, bounds, assertions and timing.",
+    "source_supported_domain": "Prove and use a fixture-owned return volume that crosses the required section boundary while satisfying the original actor-body safety premise. The current one-cell floor write alone does not establish that premise.",
+    "immediate_saved_source_work": "CI is checking the exact formation_arena template and helper-origin/rotation/assertion mapping. Bind that geometry before proposing an owned pad; do not infer the assertion coordinate is an origin without source proof.",
+    "fallback_only_if_ownership_cannot_be_proved": "A minimal further observation would retain the actual decisive collision kind/operand during the original noCollision traversal, with no second native scan. Its exact hook requires a bound native traversal contract; this packet does not invent one.",
+    "validation": "No extra isolated run is selected. If an owned-pad correction can be established and independently reviewed, root may use the next mandatory canonical suite to validate it."
+  },
+  "actions": {
+    "source_edits": 0,
+    "new_tree_endpoints": 0,
+    "original_endpoints": 0,
+    "archive_requests": 0,
+    "native_or_JVM_runs": 0,
+    "refs_or_launches": 0
+  }
+}

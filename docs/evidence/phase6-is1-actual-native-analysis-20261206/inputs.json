@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "kind": "IS1_actual_original_and_source_analysis_inputs",
+  "source_commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+  "source_tree": "4dce9249178b32010c0ea2117b10b4e50dde9817",
+  "sole_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "run_id": 47619282411,
+  "job_id": 145986451486,
+  "artifact_id": 15974424761,
+  "inputs": [
+    {
+      "name": "terminal",
+      "file": "inputs/terminal.json",
+      "size_bytes": 44882,
+      "sha256": "f49d12ca73c41baa71a0066dd171ebfe5a5490447f8eb607ff96d69e63737470",
+      "git_blob": "9f650c821cf03d71f7d3aac452457c43e15cbb9b",
+      "full_readback": true
+    },
+    {
+      "name": "source_binding",
+      "file": "inputs/source_binding.json",
+      "size_bytes": 7430,
+      "sha256": "041e813854b7153fad58917a306fdcdbcbffc04c50a53dd4ce2221e9a07e4d5c",
+      "git_blob": "8a9f0511c64f247726e5d0c44db27219834ffd1e",
+      "full_readback": true
+    },
+    {
+      "name": "custody",
+      "file": "inputs/custody.json",
+      "size_bytes": 3096,
+      "sha256": "20132d064646fccf2b90d1f7450eced43fcba3d00fefec042526aefd6f24bf3b",
+      "git_blob": "d4aa580c14b2f9d96af79d849cfe821c7fb7c350",
+      "full_readback": true
+    },
+    {
+      "name": "recovery",
+      "file": "inputs/recovery.json",
+      "size_bytes": 1425,
+      "sha256": "4878c27bb59c2c7de774a258144624bb9f0672656daff4820d9be3828888ee39",
+      "git_blob": "fed9e333ac6652e3d8382f1e36d425e9ef438028",
+      "full_readback": true
+    },
+    {
+      "name": "derivation",
+      "file": "inputs/derivation.json",
+      "size_bytes": 30382,
+      "sha256": "795997284e9f7616155c3cf08b1d14d9e1d46660494eff31e671a452bdc34ea4",
+      "git_blob": "b2418cb50963856c8a7c47a46bfa8448e7877f17",
+      "full_readback": true
+    },
+    {
+      "name": "prior_analysis",
+      "file": "inputs/prior_analysis.json",
+      "size_bytes": 6154,
+      "sha256": "4c02e2d1941054b608bb4b662249a5ed757884b2f2dbf7c22332a2ec2cb85667",
+      "git_blob": "a26a9ad1d7a65336d0d465ad8d3e70cd017eb965",
+      "full_readback": true
+    },
+    {
+      "name": "helper",
+      "file": "inputs/helper.java",
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402",
+      "full_readback": true
+    },
+    {
+      "name": "targets",
+      "file": "inputs/targets.java",
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26",
+      "full_readback": true
+    },
+    {
+      "name": "combat",
+      "file": "inputs/combat.java",
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed",
+      "full_readback": true
+    },
+    {
+      "name": "fixture",
+      "file": "inputs/fixture.java",
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8",
+      "full_readback": true
+    },
+    {
+      "name": "ci_review",
+      "file": "inputs/ci_review.json",
+      "size_bytes": 6799,
+      "sha256": "316adfef8b174c5a83c4f3e24891f42548ebd0a09e3ddf74b4a6cb2844a2c23d",
+      "git_blob": "9febaca3f0daf9757b5e66cf7c7cd57c2390c5ff",
+      "full_readback": true
+    },
+    {
+      "name": "log_failure",
+      "file": "inputs/log_failure.json",
+      "size_bytes": 847,
+      "sha256": "40275dcd2ed57b9a020c573d664da4ae096513710f7fbc4bf730be9a18a84d8e",
+      "git_blob": "fb5beffaa7ef195f4aff13200bf2c31f98cced6c",
+      "full_readback": true
+    },
+    {
+      "name": "composition_peer",
+      "file": "inputs/composition_peer.json",
+      "size_bytes": 4232,
+      "sha256": "c7d578ab89a40cc8279e2e22edbe706e22f56deb84512c082ea25c587cd590a1",
+      "git_blob": "82006d21edb1b141038f4cbea14123b0c5da1990",
+      "full_readback": true
+    },
+    {
+      "name": "full_xml",
+      "file": "inputs/full_xml.xml",
+      "original_member": "gametest-world/gametest-results.xml",
+      "size_bytes": 120433,
+      "sha256": "79049a55a0602d3594a49d604b49611b93688d786385038950f0726793fb8449",
+      "git_blob": "b2d71f0892a30cacd21515e89fdc7c3b0e14545c",
+      "full_readback": true
+    },
+    {
+      "name": "without_xml",
+      "file": "inputs/without_xml.xml",
+      "original_member": "gametest-without-society/gametest-results.xml",
+      "size_bytes": 72014,
+      "sha256": "1db01c64283eaf42d101d35d021753c0c1d2ab97dbb235efe32b6396bc78d9ff",
+      "git_blob": "6cd9618365d3bf228c97c025d43921ac4af1254b",
+      "full_readback": true
+    },
+    {
+      "name": "collection",
+      "file": "inputs/collection.json",
+      "original_member": "modern-native-evidence/initial-standability-collection.json",
+      "size_bytes": 1488,
+      "sha256": "fc337a42a88a0a9c1ee715b782f50ed2c6fc482c79bf6638248696b35ec0db54",
+      "git_blob": "02d8fa368458684be2538f2ec949a7d4cd506b85",
+      "full_readback": true
+    },
+    {
+      "name": "full_snapshot",
+      "file": "inputs/full_snapshot.json",
+      "original_member": "modern-native-evidence/full-tournament-initial-standability-observation.json",
+      "size_bytes": 3062,
+      "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+      "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0",
+      "full_readback": true
+    },
+    {
+      "name": "without_snapshot",
+      "file": "inputs/without_snapshot.json",
+      "original_member": "modern-native-evidence/without-society-tournament-initial-standability-observation.json",
+      "size_bytes": 3070,
+      "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+      "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb",
+      "full_readback": true
+    },
+    {
+      "name": "result",
+      "file": "inputs/result.json",
+      "original_member": "result.json",
+      "size_bytes": 16813,
+      "sha256": "4ce8bd5d38c2ad07e5e10c11541364d53524f32ef57ba9f259855b8cf51d8ec9",
+      "git_blob": "a0e58c866af7ff00eabcb3ef3bea5c2fbf1894e7",
+      "full_readback": true
+    }
+  ],
+  "scope": "Only six complete preserved original text members and exact saved source/metadata inputs. No artifact or job-log endpoint, native runtime or source edit.",
+  "replay": "Place each exact saved Git blob at its relative file path, then run python checker.py <bundle-directory>. This reads saved files only and writes proof.json and literals.json."
+}

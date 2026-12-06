@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "status": "SOURCE_PREPARATION_COMPLETE_CORE_FIXTURE_INTERIOR_DIRECTION",
+  "source_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+  "baseline": {
+    "size_bytes": 19255,
+    "sha256": "44017dfe79f41cbdb4096e85e51b5d326fb0067f215b18cbec8be2bab02ee029",
+    "git_blob": "20d185b9eb119f73d64054209d195798aa3f29c9"
+  },
+  "candidate": {
+    "size_bytes": 19306,
+    "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+    "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+  },
+  "problem": "The original fixture snaps its Hunter to chunkMinX+8.5. Its start.x-chunkMinX<8 condition is therefore always false, choosing a ten-block westward destination even when that lies beyond the authored arena. A single support-cell write does not prepare the destination body volume.",
+  "actual_evidence": {
+    "analysis": {
+      "size_bytes": 10498,
+      "sha256": "99f7f53905328cf6193398709f62d1cfd8dc1535a0951ced3fb9edf9b4b6eb29",
+      "git_blob": "e3fd9a96aa2f3681513c6b47aac4ab9b1d8b5f1c"
+    },
+    "collision_peer": {
+      "size_bytes": 6799,
+      "sha256": "316adfef8b174c5a83c4f3e24891f42548ebd0a09e3ddf74b4a6cb2844a2c23d",
+      "git_blob": "9febaca3f0daf9757b5e66cf7c7cd57c2390c5ff"
+    },
+    "scope": "The preserved IS1 without-Society episode returned false from the original noCollision call after areaAvailable=true, with zero missing body chunks and no observed unavailable-neighbor barrier fallback. The blocker kind, exact template membership in that episode and the earlier CA2 failed operand remain unknown."
+  },
+  "source_change": [
+    "Retain the existing h.absolutePos(new BlockPos(16,2,16)) return in final BlockPos arenaAnchor; no second helper or world query.",
+    "Choose +10 if the original start.x is less than that anchor's X, otherwise -10.",
+    "Keep every other source byte unchanged, including the actor/start/Y/Z, magnitude ten, native section-crossing assertion, support write/restore, actual standability guard, original saved return/traversal protocol, witnesses, delayed five-term assertion and cleanup."
+  ],
+  "geometry": {
+    "review": {
+      "size_bytes": 6962,
+      "sha256": "af5f0018d18c43418fac3c5bd99b4c3dbd5d3fea32fe4bbf3b20c00784bb3347",
+      "git_blob": "d78e2833edff812d2d21571c893b6047a0f38b4b"
+    },
+    "proof": {
+      "size_bytes": 8492,
+      "sha256": "1819da009881cca2e84176048f297d78e3a6d86c6c3728b6475e50e686388658",
+      "git_blob": "9a92a5552321ae481e618b8a087b1702e58441bd"
+    },
+    "full_package": {
+      "size_bytes": 4217,
+      "sha256": "4c3c1275fcf604cbfa650a17b5409d61b7e6145adcf6b64a46842fcff6b9a522",
+      "git_blob": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9"
+    },
+    "original_template": {
+      "size_bytes": 46968,
+      "sha256": "327cb0774aa61a7641bcfe6552f4fbe829eed71389d33a668e3e5d56b2c18e0e",
+      "git_blob": "81fb312678bac757e7593419905fa0c4538bb135",
+      "complete_local_body_verified": true,
+      "local_path": "/workspace/scratch/0cdc2a3b60e1/is1-fixture-space/formation_arena.nbt"
+    },
+    "static_template": "32x16x32 dense authored cells: 1,024 STONE at y0, 15,360 AIR at y1..15, no template entities.",
+    "conditional_result": "The independent 4x16x16 model covers 1,024 placements. The old direction leaves the authored footprint in 96 cases. The new sign keeps the observed conservative body inside authored air in every modeled placement and still crosses one X chunk.",
+    "ranges": {
+      "destination_center_x": [
+        "5.5",
+        "25.5"
+      ],
+      "destination_center_z": [
+        "8.5",
+        "24.5"
+      ],
+      "body_x": [
+        "5.199999988",
+        "25.800000012"
+      ],
+      "body_z": [
+        "8.199999988",
+        "24.800000012"
+      ],
+      "body_y": [
+        "2",
+        "3.8"
+      ],
+      "support_cell_y": "1"
+    },
+    "precision": "Direction is toward the anchor; the fixed ten-block displacement may pass the anchor and is not claimed to minimize distance to it.",
+    "model_limit": "The same integer quarter-turn-plus-translation template/absolutePos placement is the explicit model contract. The exact native transform implementation and XML assertion-coordinate mapping were not located and are not falsely treated as proven.",
+    "runtime_limit": "Authored air and zero template entities do not exclude live entities, later terrain changes or all native collision shapes. The original standable guard remains authoritative; no runtime success is claimed."
+  },
+  "preservation": {
+    "author_checker": {
+      "size_bytes": 8553,
+      "sha256": "542f93d8d509775fe3716cfb15af7528ae21237864dd1312b788c8a0c3b5a5ec",
+      "git_blob": "1d77a494ffebd7c59e65e5a63ecb7e7f8775a41c"
+    },
+    "author_proof": {
+      "size_bytes": 11216,
+      "sha256": "9623005adf8f68518046b22ded9a92cac47890134f7d48208de058192caa1d64",
+      "git_blob": "3a065cd9825e889f737faa6c7ffc3a24a4eedefb"
+    },
+    "author_inputs": {
+      "size_bytes": 2700,
+      "sha256": "46c788e44a148d4b42bfba3436ffa59c941df6a1e4bf35e6a7c718ed519d4530",
+      "git_blob": "2b3098ca6c3cd5809465ec8d89cde2b79a575801"
+    },
+    "exact_derivation": {
+      "size_bytes": 2568,
+      "sha256": "4cf6e464ea9a545d938728b69428825c88738fa853ebd5c49ef512d84e95742e",
+      "git_blob": "630015ecdcda1c0495a01e9adfbcffe4ed0ae22a"
+    },
+    "unified_patch": {
+      "size_bytes": 1713,
+      "sha256": "f0e6451887bc0fd46ebe0a30d39e2674ac86a0d8ebfe95942af8177835f5910d",
+      "git_blob": "aa84d6317bbb94737da68eb6a0c846befa0c1caa"
+    },
+    "checks": 86,
+    "sequential_spans": 3,
+    "unified_hunks": 2,
+    "protected_complete_methods": 11,
+    "original_target_method": {
+      "size_bytes": 4415,
+      "sha256": "106310d34337c98eb736a7cf6f12178c94af480563c631ff2f3c8c8ed45ea896",
+      "git_blob": "6058d4cb354035e5843f0851e86c4cb88dbbf821"
+    },
+    "original_constructor": {
+      "size_bytes": 1557,
+      "sha256": "8fcdcc0af8af85453158e106a5df2ccb84eb4ede08bb2b53aefabeaf3a9e765d",
+      "git_blob": "a4ae9bc0de55a10a265c032a3b359d6c864ccd77"
+    },
+    "note": "Whole forward/inverse and independent three-change erasure restore the exact canonical baseline. The entire 4,415-byte target method is identical after restoring only the direction expression; the entire 1,557-byte constructor is identical after removing only the retained-reference assignment."
+  },
+  "independent_source_peer": {
+    "size_bytes": 3922,
+    "sha256": "fd567dc9a315eaf68388460569069d8e1b0f266cc100100493bff6f74eb83a78",
+    "git_blob": "b81b9e9cc57261d75b89f13a17342d6f5513d042"
+  },
+  "selected_for_runtime": false,
+  "intended_validation": "Root's next mandatory canonical21 run after combined source, actual tree and registration gates. No additional isolated native rerun is selected.",
+  "exclusions": [
+    "No production PowerTargets/PowerCombat/StandableObservation instrumentation.",
+    "No new workflow or observation flag.",
+    "No new terrain clearing/loading, actor move, entity removal, collision bypass, bounds, thresholds, delay or deadline change.",
+    "No new native/JVM execution, original request, branch/ref or launch."
+  ],
+  "ownership": "Root owns combined source composition, future qualification and original budgets."
+}

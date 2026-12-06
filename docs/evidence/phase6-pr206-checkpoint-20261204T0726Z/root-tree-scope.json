@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "parent": {
+    "head": "7a620b6c3787fe64c33544ce21a42505f877b4e6",
+    "tree": "2f7b152e144e3a16931b865215dd05199de45c8b",
+    "leaves": 5965,
+    "parents": [
+      "f38d420a9ec1368282e171ac2336dfa7981bfb80"
+    ]
+  },
+  "scope": "Only additive docs/evidence; preserve every previous path/mode/type/SHA.",
+  "source_accepted": false,
+  "expected_mode_projection_correction": {
+    "initial_expected": "eee8f4d2a4f4653bb8af283e8e645d7071a556e4",
+    "actual_and_corrected": "45da969344a77d592dc4aa7b24c1726e135a4b91",
+    "explanation": "Root expected-tree helper initially projected base leaves to100644. Server create_tree correctly preserved base modes; corrected expected full leaves retain every original mode. No ref or source mutation occurred."
+  }
+}

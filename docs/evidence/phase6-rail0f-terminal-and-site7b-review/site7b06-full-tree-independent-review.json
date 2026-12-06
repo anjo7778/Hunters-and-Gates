@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "review_type": "Independent complete-tree and ordered-parent launch gate",
+  "verdict": "PASS: exact planned diagnostic tree, no material launch blocker.",
+  "candidate": "7b06c002d5c58b86a392e5690a9ce023ad25b698",
+  "tree": "75febf197d7a810dff502ba044a172e13a7b6c37",
+  "parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "base_tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "api_complete_recursive_trees": true,
+  "base_entries": 6490,
+  "candidate_entries": 6566,
+  "base_leaves": 5812,
+  "candidate_leaves": 5884,
+  "plan_elements": 74,
+  "preserved": 5810,
+  "replaced": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c691188913ee1886b67626a5e4284c365c93e4d1"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeExpansionOutcropClientProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6acf8c9fcae664b90078bcd3ff3923443964ae63"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+      "before": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "944440972b00657c7397815847ce51a516b1f6c0"
+      },
+      "after": {
+        "path": "addon/src/clientTest/java/com/huntersandgates/test/client/NativeOreTrialLiveProbe.java",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6ab5f854e035d941461ef1d13de0ca2071f497b2"
+      }
+    }
+  ],
+  "added": 72,
+  "removed": 0,
+  "unplanned_changes": 0,
+  "mode_changes": 0,
+  "original_workflows_preserved": 19,
+  "original_production_leaves_preserved": 2653,
+  "original_evidence_leaves_preserved": 1231,
+  "new_wrapper": {
+    "path": ".github/workflows/phase6-ranked-live-separation-diagnostic.yml",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "63e14384291034d31c32ae93919d8c47ebe9bdd6"
+  },
+  "new_evidence_by_prefix": {
+    "docs/evidence/phase6-live-site-observer-60b78010": 7,
+    "docs/evidence/phase6-ranked-live-site-separation-60b78010": 28,
+    "docs/evidence/phase6-ranked-s-overlap-c2783825": 15,
+    "docs/evidence/phase6-ranked-site-c2783825-failure": 21
+  },
+  "c278_original_bundle_files_exact": 21,
+  "source_review_exact": "d0413ef51bf27f7ceda3726c26d1a57e8f53eab0",
+  "wrapper_review_exact": "80dbc565349bb10e3cbc4d84bbcbbf5867b41b71",
+  "reencoded_tree": "75febf197d7a810dff502ba044a172e13a7b6c37",
+  "all_intermediate_tree_objects_checked": 683,
+  "complete_leaf_manifest_sha256": "2a7b263a4b43c7ba9eb1a5510663ca621b61537618f5dfb4308db24dbff8e776",
+  "plan_local_bytes_identity": {
+    "size_bytes": 1012318,
+    "sha256": "dc28d9e08a213b103d4a31f9868bd7bf313c746e4af959acfd6e6013c8c15286",
+    "git_blob": "9812cd72afc330f3f4d643f76ba35e0ae8abe71d"
+  },
+  "limits": [
+    "Complete path/mode/type/blob and Git-tree structure verification; this does not replace hosted compilation or native execution.",
+    "No branch creation, source/index/ref change, cancellation or retry by this review."
+  ],
+  "source_peer": "d0413ef51bf27f7ceda3726c26d1a57e8f53eab0",
+  "wrapper_peer": "80dbc565349bb10e3cbc4d84bbcbbf5867b41b71",
+  "candidate_branch": "diagnostic/phase6-ranked-live-separation-20261204",
+  "ownership_after_root_launch": "This agent owns the new full-client diagnostic terminal log/artifact originals; phase6_ci_audit retains rail0f659 originals.",
+  "local_plan": "/dev/shm/phase6-ranked-live-separation-launch-prepared.json",
+  "plan_identity_is_computed_not_uploaded": true
+}

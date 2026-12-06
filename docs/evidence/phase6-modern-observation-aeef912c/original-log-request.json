@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "run": 47288595100,
+  "job": 144891223135,
+  "attempts": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/github.fetch_workflow_job_logs`\n\nCaused by:\n    Transport closed"
+      }
+    ],
+    "isError": true
+  },
+  "meaning": "No decoded original job log returned; no inference from absence and no repeated request."
+}

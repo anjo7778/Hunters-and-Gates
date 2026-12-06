@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "JV1_actual_analysis_replay_inputs",
+  "source_only_checker": true,
+  "identities": {
+    "original_log": {
+      "size_bytes": 2735444,
+      "sha256": "4d6b8aa59cf883c6aecaf52144dd66acebdadb78c7c07f350c5f77d1feef3311",
+      "git_blob": "264b62a5b8a9fab83bd7bb32f6172ef0a8a972cb"
+    },
+    "terminal": {
+      "size_bytes": 20159,
+      "sha256": "c855e2f82124db64879bf9f796a63b30f8ae52039f27fba1e77743ec26227faa",
+      "git_blob": "72591af4b801858720b6806674109a50783302fb"
+    },
+    "source_binding": {
+      "size_bytes": 2260,
+      "sha256": "55310c99b4e6b2c2738880b69abc397113cbe178c64c9d2d22a8cb9fe1ba5457",
+      "git_blob": "288805f9518094905d9118ad2f29b7118353a3c6"
+    },
+    "custody": {
+      "size_bytes": 1435,
+      "sha256": "a4c2c60cbc441271557e694d5e074887b8fbe21afeea9a65c4df6df1b202c1ed",
+      "git_blob": "cc198703dd5554143377b7e7e05499f194a4eb4e"
+    },
+    "actual_java": {
+      "size_bytes": 203023,
+      "sha256": "919467cf7d97b36cec953456297432222c065b6a74449d565c1aa08396faa0bc",
+      "git_blob": "2824b62d6e7771bae2fde96ce0e8d3b32f73e105"
+    },
+    "packet_outer": {
+      "size_bytes": 10421,
+      "sha256": "8fd9d891786ad556c0db82484641c3015ca9839f7a62fc11eb4313da5407ad29",
+      "git_blob": "9af32e3fff23b550615c310ce0b0998935e1ca40"
+    },
+    "packet_joined": {
+      "size_bytes": 8332,
+      "sha256": "c27361c72a38bb155d3e6bdb79ef7f77da7d8965555b779e48ebd0b6b53e7532",
+      "git_blob": "5452d9d7cc03afb5dcabee80611544613bdf6520"
+    },
+    "packet_literal": {
+      "size_bytes": 12734,
+      "sha256": "1b1588be1ed915bdedd3fbae08a940942d26a209d3db090496cd01db5fb9108f",
+      "git_blob": "da13d1f06e04c2a76da8cb2dead6b64c70057ebd"
+    },
+    "packet_binding": {
+      "size_bytes": 1040,
+      "sha256": "f01d292a454a88a85d3e7c4c654cc09035e79f1b8db5acaa0cb721e392591c1c",
+      "git_blob": "77dcb46c310f6beb8d6f3e5c41ccb3e63289d38e"
+    },
+    "literal_packet": {
+      "size_bytes": 34922,
+      "sha256": "a3f23f5e9de42ba27630e852fe0dda130e1440658291e7fd35cb01ed53f730ce",
+      "git_blob": "2797dcbc4faa90bb1b26016b3c903b0e1e346533"
+    },
+    "facts": {
+      "size_bytes": 20105,
+      "sha256": "9add8ec679a2dd9901a756a4c7c6a42e86422bb0b45eae19f5bfc7a913d46e33",
+      "git_blob": "ca9930ee949a9f00e5c3ea72e67fe59f4af5dabd"
+    },
+    "source_span_binding": {
+      "size_bytes": 5374,
+      "sha256": "30a3f3db02507f738cf775956d2a78309375ac9dcb3b8b33dc261682df70dce2",
+      "git_blob": "5171e4c690ceb228d9ca469d028bb3ede5acd239"
+    },
+    "checker": {
+      "size_bytes": 9704,
+      "sha256": "d43ea7f7b7e519892ad46dd2a039733dd7c06744765c6aa7b4ee80a206413737",
+      "git_blob": "ed7da659f513b044a93dba75f9e70c998d3e1285"
+    },
+    "proof": {
+      "size_bytes": 10281,
+      "sha256": "2288f73625c4d2355bf490acbd5cabd5d057721dd0fe2def9da56356c634d742",
+      "git_blob": "14c83e3538a43c9cb5d3b3d5e08f2d5b043856e5"
+    }
+  },
+  "entry": "checkJV1ActualEvidence(H, i)",
+  "replay": "Use complete saved strings and the originally decoded packet/outer objects. Bind nearby values by decoding only the named exact log literals if reconstruction is required; do not instantiate a general report-parser/decoder factory or use an original endpoint. The checker consumes these objects without reparsing the current packet.",
+  "required_fields": [
+    "log",
+    "source",
+    "terminalRaw",
+    "sourceBindingRaw",
+    "custodyRaw",
+    "terminal",
+    "sourceBinding",
+    "custody",
+    "packet",
+    "outer",
+    "joined",
+    "packetBinding",
+    "packetLiteral",
+    "literals",
+    "sourceSpans",
+    "nearby"
+  ],
+  "author_execution": {
+    "check_count": 124,
+    "new_original_endpoints": 0,
+    "native_processes": 0,
+    "java_edits": 0,
+    "ref_or_launch": 0
+  }
+}

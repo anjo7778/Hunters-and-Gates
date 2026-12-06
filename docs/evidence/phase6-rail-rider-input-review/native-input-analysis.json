@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "review": "Original fa2 failure and pinned native input protocol",
+  "artifact": {
+    "schema": 1,
+    "artifact_id": 15816148701,
+    "run_id": 47267521775,
+    "job_id": 144821698281,
+    "source": "fa2d039415c3fe8a6037664b3ff2b7052ffbe1f7",
+    "tree": "a621372cc8cb033540ede2186a84996bc0b64ad2",
+    "archive_size_bytes": 10960695,
+    "archive_sha256": "7cef44a4b0a681ca98cb615a5b4f6d84d02ba0119549ce432275978f8f974a6f",
+    "all_member_crcs_pass": true,
+    "member_count": 39,
+    "expanded_bytes": 12681210
+  },
+  "originals": {
+    "result.json": {
+      "bytes": 920186,
+      "sha256": "c3a15091ea0f24b2b40de9a90e37289c62ee8ee1d57e1af594e5bd9b3f1086c1",
+      "git_blob": "8972bacf412bfaddff82f1c2e63ef118d2c46a2a"
+    },
+    "diagnostic-latest.log.txt": {
+      "bytes": 259832,
+      "sha256": "2f1eac23376bca6e0cbccb2f33e232d498951b034c21b2859fdd447cd6728d15",
+      "git_blob": "710c22be3663a0357632fabe76b7a13e358ca4e5"
+    },
+    "diagnostic-watchdog-modern-smoke.txt": {
+      "bytes": 22207,
+      "sha256": "486ee9f28583c3d314ed64fa09684b5b654f4613a26fb5e2a80664927d958c52",
+      "git_blob": "6a13579f3ac1828c370e4c4a53daaafe15add6df"
+    }
+  },
+  "job_log": {
+    "bytes": 4243863,
+    "sha256": "98265cbf1a48372d4f79a4c15d74407e339aafbc7a8a746d116dc2b421ba9ee8",
+    "git_blob": "4fe6e1b4f320e8137ae6cb011c0ff2acdb5bdea7"
+  },
+  "class_identities": {
+    "VehicleRidingMovement": {
+      "bytes": 19746,
+      "sha256": "9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73",
+      "git_blob": "b56c8eb4e85f62695e2d5189dea0bfb1787c338f"
+    },
+    "PacketUpdateVehicleRidingEntities": {
+      "bytes": 4005,
+      "sha256": "3aad808b0086a57c88e25d309cbaf29f836cd7130f0a466c5ac3cfc7b864fe23",
+      "git_blob": "97d66fb336b8a0a568308bec255d6ff88b15e457"
+    },
+    "UpdateVehicleRidingEntities": {
+      "bytes": 1922,
+      "sha256": "6227eabd48de9c9dec21f5bcf44596d3a234b81b8f86b6f1d9032f67a0c4df49",
+      "git_blob": "06a4389ef104432997b29f471cbaf1481802ea98"
+    },
+    "Simulator": {
+      "bytes": 28207,
+      "sha256": "a3127b0d381fcf059915914f6e77091e7cfbb13d4a57584492c92de82ee3464b",
+      "git_blob": "b2b6e2a8781f579f0966e1bf572643dd469cbfeb"
+    },
+    "Siding": {
+      "bytes": 53518,
+      "sha256": "0443a9917834201348583f5d8a25af1b6bb50d524d8d51d733c5bdb9c23c239f",
+      "git_blob": "9e239e384e6c9357ecd6805a21e5eb5bc12a62b3"
+    },
+    "Vehicle": {
+      "bytes": 33172,
+      "sha256": "73dfa3e7b6c12902d67c64def64187a27881cf941b6da4508a0e497f974254ea",
+      "git_blob": "75a40edf1d8919bbeb8ba90416f2f387036661a8"
+    },
+    "PacketRequestResponseBase": {
+      "bytes": 5940,
+      "sha256": "610f4c5dcd2c8fd55328b105a90eabae18712beacd1fbe3fd020f80d67b43838",
+      "git_blob": "9801a97dfcedaefb39cc75cb2d89ca330b025b7d"
+    },
+    "MTR": {
+      "bytes": 34603,
+      "sha256": "1b78405d7c6a3df1d2bdba78f8899d2716410bd3761534323685a25de31d49bd",
+      "git_blob": "4695e6f2361b47f23fc525d55c0daea234a44097"
+    },
+    "RenderVehicles": {
+      "bytes": 50297,
+      "sha256": "d3a1a94517c66d8c917247a4b0f439e1d59127431e333292c7ef2c221bcd50f5",
+      "git_blob": "a30fe6f3e90b969c0eddfc5bbe7c9e3dcf285ec5"
+    },
+    "RenderVehicleHelper": {
+      "bytes": 10417,
+      "sha256": "eb3988785ece4fe375ff75e2e9f510329d20cb08f929eec8c06d75693fa8b76b",
+      "git_blob": "6faf877a3d79086f2bd00abc9ddeae7e4c641ce2"
+    },
+    "VehicleResourceCache": {
+      "bytes": 4607,
+      "sha256": "59ed244baac1c4b1f8061286b3c3a4cc9a7952a9968fcb2365201456c6251ca2",
+      "git_blob": "23b2a78b08d304a0e5e67af522d988c7cb02dd64"
+    }
+  },
+  "actual_progress_rows": 1082,
+  "all_riding_empty": true,
+  "checks": 786,
+  "screenshots": 36,
+  "reload_empty": true,
+  "native_pin": {
+    "path": "addon/dependencies.lock.json",
+    "git_blob": "71de719ce7de35145f0f7fd5ba6851dca62ded3b",
+    "jar": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+    "bytes": 110673298,
+    "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa"
+  },
+  "terminal": {
+    "reason": "native-schedule",
+    "step": "walk through the actual native open doors for metro_transfer leg 1",
+    "hosted_log_line": 10209,
+    "total_elapsed_millis": 4404853,
+    "global_total_limit_millis": 4500000
+  },
+  "selected": {
+    "vehicle": "-1291628683408432231",
+    "car": 0,
+    "model": "light_rail_3r_rht",
+    "door": [
+      286.125,
+      85.05,
+      -193
+    ],
+    "last_boarding_decision_sample": 120,
+    "last_boarding_decision_client_tick": 38665,
+    "last_first_approach_phase": "crouched_support_recovery_requested",
+    "last_first_approach_client_tick": 38701
+  },
+  "native_facts": [
+    {
+      "method": "VehicleRidingMovement.startRiding",
+      "offsets": "50–83 and104–113",
+      "fact": "Stores the client vehicle/car/local position. The immediate sendUpdate branch executes only if the now-stored vehicle ID equals zero."
+    },
+    {
+      "method": "VehicleRidingMovement.canMountOn",
+      "offsets": "0–32",
+      "fact": "Checks no different client-ridden vehicle and no Minecraft passenger; no crouch predicate."
+    },
+    {
+      "method": "VehicleRidingMovement.movePlayer",
+      "offsets": "69–132 and179–208",
+      "fact": "Actual xxa/zza contributes motion only when its absolute magnitude exceeds0.5. A nonzero transformed motion arms an otherwise-zero position-update time for currentTimeMillis+1000."
+    },
+    {
+      "method": "VehicleRidingMovement.tick",
+      "offsets": "224–289",
+      "fact": "A due positive position-update time or driving-control change invokes native sendUpdate(false)."
+    },
+    {
+      "method": "VehicleRidingMovement.sendUpdate",
+      "offsets": "0–107",
+      "fact": "Uses native current siding/vehicle/car/relative position to create the ordinary rider packet and clears the pending time."
+    },
+    {
+      "method": "Vehicle.lambda$updateRidingEntities$1 and Simulator.ride",
+      "offsets": "Vehicle10–47; Simulator0–10",
+      "fact": "Native on-vehicle data writes the simulator UUID→vehicle map; off-vehicle data removes it."
+    },
+    {
+      "method": "NativeTimetableObservation.read",
+      "fact": "The fixture's authoritative check is simulator.isRiding(actual player UUID, selected vehicle); it has no extra platform/origin filter."
+    }
+  ],
+  "interpretation": "The fixture releases ordinary keys immediately on client riding, before authoritative acknowledgement. Entry while crouched can therefore leave the native position update unarmed. This is a source-supported mechanism consistent with the original observations, not proof of the original private timer or packet path.",
+  "limits": [
+    "No original packet send/receipt, private timer, native relative offset or actual input magnitude at entry was recorded.",
+    "Client-following positions and client isRiding are not authoritative admission.",
+    "No exact original collision or packet-loss event is attributed.",
+    "Original full gate remains FAILED; the two paid international train legs and prior road receipts are partial observations only.",
+    "No Java/native execution was performed for this review."
+  ]
+}

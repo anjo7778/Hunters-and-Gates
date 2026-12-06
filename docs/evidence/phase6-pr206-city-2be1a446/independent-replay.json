@@ -1,0 +1,15 @@
+{
+  "source": "cb7bf5cd543d3da0e149a0a61858338d87b807ba",
+  "head": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "tree": "3433c7a1faa079f1da73576db6866569741b94b0",
+  "verdict": "PASS",
+  "verifier": "tools/verify_city_smoke.py::verify",
+  "elapsed_seconds": 2.4546952119999332,
+  "original_status": "passed",
+  "original_checks": 58,
+  "original_screenshots": 5,
+  "native_testcases": 1052,
+  "native_bad_or_skipped": 0,
+  "verifier_return_status": "passed",
+  "verifier_returns_original_report": true
+}

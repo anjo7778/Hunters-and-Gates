@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kind": "CA2_Journey_original_saved_parts_reconstruction_inputs",
+  "manifest": {
+    "size_bytes": 7032,
+    "sha256": "b6d375d19c4488ff2bdbc948092ddef4619ac1b34726c05dcca0161212e9d151",
+    "git_blob": "7de3301f2629a930fdcd7a0d1bc26b888ef4b9f6"
+  },
+  "custody": {
+    "size_bytes": 2388,
+    "sha256": "db5364b7f44ca50a0f99b8c61e906646b0d1a56fc3c62c47ca97e33a449e98cc",
+    "git_blob": "4abe20f93061100a431bc2d4041e0475f6669a12"
+  },
+  "parts": [
+    {
+      "index": 0,
+      "size_bytes": 250104,
+      "sha256": "6dfbc2e4687cef576b5002c0b189c104b45b95e24558eaa5bbdbcc8edb32f55c",
+      "git_blob": "2f3d8fa57a7f42e90e7337d52e000a002c95186a"
+    },
+    {
+      "index": 1,
+      "size_bytes": 250000,
+      "sha256": "cec6161fbbe9b381c71c07a65fb2fa8f4f6623d50010e3fc53d4da08bb9125e6",
+      "git_blob": "6603634d9dd393cfd76dc07786217524a2068aed"
+    },
+    {
+      "index": 2,
+      "size_bytes": 250008,
+      "sha256": "44ac03c392dca74fba649873e000b8fa4e3783706ae296806864c720d9daa081",
+      "git_blob": "e54739587ba6cb56895e630df0fc4836b8a436c0"
+    },
+    {
+      "index": 3,
+      "size_bytes": 250000,
+      "sha256": "195c71e1e2e7b5db8289637233d7bc596f9e8b9721d80ef86b6897e25b01211f",
+      "git_blob": "427ea51912f0e0dcbfaf34b2f3ed3a0cfa664ffa"
+    },
+    {
+      "index": 4,
+      "size_bytes": 250000,
+      "sha256": "2b446c3d32953dfd04ec875e23dea612eb292f7e8cde8216a379ba67ad2206af",
+      "git_blob": "c0481630bb48de32f5500482adcbaf8af920ca55"
+    },
+    {
+      "index": 5,
+      "size_bytes": 250004,
+      "sha256": "ff489f342127c1a3093676c2592f0679bc6cc17a5afadbac9a0f78414717eea2",
+      "git_blob": "239eee0c18d2df7b166acf0ca5a288ca0a22d7b0"
+    },
+    {
+      "index": 6,
+      "size_bytes": 250000,
+      "sha256": "2fee2685bf80cfd0da4951ee4d4824aae86e966d8a3dd6dd465171f9909a6194",
+      "git_blob": "6c68fb869ebcef3e543a8a67672c7a149605a67e"
+    },
+    {
+      "index": 7,
+      "size_bytes": 250004,
+      "sha256": "a03f2b2a76e299268b7b1eed52f45217504dbf208fe83c23e695ae2a859ae24e",
+      "git_blob": "5b150a73601521aea0e8e1fb5493b27f2c99ddc2"
+    },
+    {
+      "index": 8,
+      "size_bytes": 250002,
+      "sha256": "73f148d8d81cba802147fed87550895cb01cb16838a6bf79b4829916bc8ea696",
+      "git_blob": "8958bf3d190cadea883f884915ad7e1dc496f416"
+    },
+    {
+      "index": 9,
+      "size_bytes": 250004,
+      "sha256": "0e44b7466dedfdb56bdb63978d4136e19e30b1c29a5baeae07614fe9639952cc",
+      "git_blob": "ee52557a8f6c914d8d3b649be6ab1400ec6d94bb"
+    },
+    {
+      "index": 10,
+      "size_bytes": 250000,
+      "sha256": "c65dd4b4f624f7213cc2f1dd67c8aa1a205ab70e22837ef891fe4f86b12f9293",
+      "git_blob": "968bf7224a13b59158633b07a6df3b578f3faab7"
+    },
+    {
+      "index": 11,
+      "size_bytes": 250000,
+      "sha256": "26c3d09a05bdc866e323d3c83c55aed60a5e8b7b38009966993864ec94dca482",
+      "git_blob": "42890d66583e8bb21322628aef9319d6be94cef0"
+    },
+    {
+      "index": 12,
+      "size_bytes": 250004,
+      "sha256": "3a808c58657dae854a5d4e2aef15842ac40bac924cb6eb201905a20f4ce1034b",
+      "git_blob": "7be6a5f5a9cdaba6d234855a367fad27b4b36650"
+    },
+    {
+      "index": 13,
+      "size_bytes": 250000,
+      "sha256": "8630fc7c3d2ae75c89b7256fd973e198fa44a4c414822594f2dc9dea7b27420d",
+      "git_blob": "3290c56de5ac47de60b04a59803f9311cf56c21d"
+    },
+    {
+      "index": 14,
+      "size_bytes": 250004,
+      "sha256": "dad9c5c6fdbb144ca2549685c6a29212d24b00ce01188a3a2e2b5d482aa02bbf",
+      "git_blob": "96d42955fac0383c0b4028df185c4b83ae0976b1"
+    },
+    {
+      "index": 15,
+      "size_bytes": 250000,
+      "sha256": "18d4e0b67f2cb5c5e8335823559760309a9596895d76863f3422a9b957389ebd",
+      "git_blob": "e264b1a35018adbe65b18829338a7799da45b8a7"
+    },
+    {
+      "index": 16,
+      "size_bytes": 57698,
+      "sha256": "8e1886aa7f1109ba9486899bd3b7de12a9ed68dcb599feb265988291f0e5cf12",
+      "git_blob": "a3fd5ae3afbd599a1d9569100d2da718b3acf21b"
+    }
+  ],
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "strict_utf8_utility": {
+    "size_bytes": 27400,
+    "sha256": "2d1cf4e02fd515b913891c6468e5e19646f54aba1c2d8d72b1bedfaf9c006caf",
+    "git_blob": "7852e040beff662ebf95dbcabb83d4003375c934"
+  },
+  "invocation": "verifyCA2JourneySavedParts(exact_manifest_text, exact_custody_text, ordered_17_complete_part_texts, G_from_exact_pinned_hash_helper, UTF8_utility_from_exact_pinned_source)",
+  "scope": "Only encodeUtf8Strict/decodeUtf8Strict/identityBytes were called on the strict utility. No log/report parser method or native executor was invoked. The original oversized whole blob was never requested."
+}

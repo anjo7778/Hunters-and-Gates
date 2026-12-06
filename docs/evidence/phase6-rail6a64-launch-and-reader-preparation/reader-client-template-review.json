@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "kind": "independent_unlaunched_modern_journey_reader_static_review",
+  "verdict": "CLEAR_WITHIN_ASSIGNED_SCOPE_UNFILLED_TEMPLATE_ONLY",
+  "workflow": {
+    "size_bytes": 28450,
+    "sha256": "d52077e1f920c8dde8727d59afa6f5d2f283868c117a0c4f96d214eadf01845a",
+    "git_blob": "6da24cc6f4c797a1bb6624317077a91f54900f9b"
+  },
+  "python": {
+    "size_bytes": 21957,
+    "sha256": "da826643b4622d0c25437d39df801c70290cc9b734a74afcf5360ae362f6d42a",
+    "git_blob": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2"
+  },
+  "spec": {
+    "size_bytes": 548,
+    "sha256": "c594df15b47af06f784c6d1a7f3d7d604ddf32c53c1b212b9e34542cdbe9255f",
+    "git_blob": "ac0be9131a0e3aae9d9fa31767d0f3d57c458846"
+  },
+  "supersedes": {
+    "workflow": "929e5e14e446ca0d87616183c314b9067242449c",
+    "python": "9ecf08b8b34ea876086190d0f391de976fd3c722",
+    "change": "Only31 bytes adding item.orig_filename == name to the existing ZIP-name guard; final full-script/workflow reversal and embedding checked."
+  },
+  "assigned_scope": [
+    "Exact original-source/verifier use",
+    "Failed-evidence semantics",
+    "Bounded portable export and omission handling",
+    "Workflow/Python/spec embedding"
+  ],
+  "findings": [
+    {
+      "area": "Source custody",
+      "result": "clear",
+      "detail": "Checkout uses fixed original source_commit. Before/after checks bind HEAD and tree, require a clean checkout, and rehash both pinned top-level canonical verifier files. Full exact checkout supplies their original imports/assets."
+    },
+    {
+      "area": "Verifier invocation",
+      "result": "clear",
+      "detail": "Original verify_modern_journeys CLI is invoked with explicit original source, seed 24 and country size 1024. It calls unchanged foundation.verify and all journey predicates. No collect flag, altered source receipt or native execution is used."
+    },
+    {
+      "area": "Pinned verifier ABI",
+      "result": "clear",
+      "detail": "Independently fetched and rehashed 1f477cf9b994b527462edb7785f4c31883420d8d and ae496a0200738c546a8c8483b4f865632c81ba1b; their actual CLI parameters match the reader."
+    },
+    {
+      "area": "Failure semantics",
+      "result": "clear",
+      "detail": "Original terminal job conclusion, steps, original report status/source-match field, and unchanged strict return code remain separate. A failed runtime/replay stays failed. inspection_complete is an inspection fact, and native_acceptance_granted is always false."
+    },
+    {
+      "area": "Frame/image claims",
+      "result": "clear",
+      "detail": "PNG bodies remain in the original archive; the receipt explicitly says the unchanged verifier checks their pixels only if it reaches that stage. No manual visual or all-frame pass is inferred from a failed early status guard."
+    },
+    {
+      "area": "Portable exact bytes",
+      "result": "clear",
+      "detail": "Original result/watchdog are raw, collector compression is lossless-checked, and exact UTF-8 collector line excerpts retain original byte offsets/hashes. Framed BEGIN/END metadata carries original/payload byte length, SHA256 and Git blob identities."
+    },
+    {
+      "area": "Omissions/truncation",
+      "result": "clear",
+      "detail": "Missing inputs and individual caps are explicit; aggregate 4MiB payload omissions have a separate OMISSION marker. A retained-in-artifact status does not claim portable completion: each selected original requires its matching END marker. Oversized/non-UTF8 excerpt rows and tail evictions are counted."
+    },
+    {
+      "area": "Output bound meaning",
+      "result": "clear_with_limit",
+      "detail": "4MiB is the aggregate payload budget, not the complete console-log size. Base64 plus 1024-column line endings can reach about 5.34MiB before metadata/framework log lines. No smaller complete-log cap or universal connector truncation guarantee is claimed."
+    },
+    {
+      "area": "Frozen embedding",
+      "result": "clear",
+      "detail": "Independent V8 extraction reproduces the exact 21,957-byte final Python from the workflow. Embedded spec parses identically to ac0b; ready=false and all ten actual source/terminal fields remain null."
+    },
+    {
+      "area": "Workflow scope",
+      "result": "clear",
+      "detail": "One exact diagnostic push branch, read-only contents/actions permissions, 15-minute inspection job, original-source checkout with persist-credentials:false, and always-run 90-day artifact retention. No workflow_dispatch, ref/release write or native command."
+    }
+  ],
+  "finite_limits": {
+    "zip_bytes": 134217728,
+    "member_bytes": 16777216,
+    "expanded_bytes": 536870912,
+    "members": 512,
+    "strict_processing_seconds": 240,
+    "strict_portable_stream_bytes": 262144,
+    "portable_payload_bytes": 4194304,
+    "summary_bytes": 1048576,
+    "collector_input_bytes": 8388608,
+    "collector_excerpt_json_bytes": 262144,
+    "excerpt_line_bytes": 8192,
+    "first_excerpt_lines": 8,
+    "last_excerpt_lines": 40
+  },
+  "launch_boundary": "This ready=false template is deliberately unlaunchable. Root must separately bind actual completed run/job/artifact metadata, review the filled exact workflow and single-parent helper tree, and own any branch creation. This review grants no original native acceptance.",
+  "archive_and_credentials_scope": "Native peer owns the independent archive/credential/custody audit. This review inspected the final orig_filename-only delta but does not replace that audit.",
+  "limits": [
+    "Remote immutable source review and V8 byte/JSON comparisons only.",
+    "No Python/YAML parser execution, fixture tests, native execution, original artifact download, full-job-log request, branch/ref mutation or launch.",
+    "Actual artifact/version outcomes remain null until observed; no future hashes, success states or native causes are invented."
+  ]
+}

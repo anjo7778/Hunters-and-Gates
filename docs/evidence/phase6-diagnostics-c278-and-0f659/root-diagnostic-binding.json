@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-04 10:17:02 UTC",
+  "rail": {
+    "head": "0f659e43d14039fa69ce98bfdcc2752faecd570e",
+    "tree": "e6fb5c083fe264e3ea1f6c6e157adfec3a6d5ce3",
+    "sole_parent": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+    "leaves": 5885,
+    "all_exact": true,
+    "branch": "diagnostic/phase6-rail-protocol-20261204",
+    "exact_ref_readback": true,
+    "run": 47310854524,
+    "job": 144965520608,
+    "allocation": "a81278129fa62139a45c74669c7d58022428617a",
+    "sole_terminal_original_owner": "/root/phase6_ci_audit",
+    "terminal_originals_not_yet_requested": true
+  },
+  "site": {
+    "head": "c2783825d644d3d75201b10a9beab3674e3159d4",
+    "run": 47307849860,
+    "job": 144955327238,
+    "actual_runtime": "failed",
+    "required_strict": "failed",
+    "failure_handoff": "3cdf203b3c45d9c8ffc990c00ff5b371b78a5fbe",
+    "root_bundle_byte_review": "e9f60a7fc97d624ba9c8973d0cf578e6ebb0f3e3"
+  },
+  "integration_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "qualification": "19 success / 2 failure; unqualified",
+  "scope": "Separate diagnostic evidence; no integration/main/release ref movement."
+}

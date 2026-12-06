@@ -1,0 +1,439 @@
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeCoreCollectionObservation.java
+@@ -0,0 +1,207 @@
++package com.huntersandgates.test;
++
++import com.google.gson.GsonBuilder;
++import com.huntersandgates.equipment.NativeAegisDiscovery;
++import com.huntersandgates.equipment.UniqueAegisLedger;
++import com.huntersandgates.society.commerce.CommerceState;
++import com.mojang.logging.LogUtils;
++import com.nexshey.huntersociety.data.SocietyHunterProfile;
++import java.nio.charset.StandardCharsets;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.UUID;
++import java.util.function.Consumer;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.LivingEntity;
++import net.minecraft.world.entity.item.ItemEntity;
++import net.minecraft.world.phys.AABB;
++import net.solocraft.entity.HunterEntity;
++
++/** Development-only actual-call observation; never a source of collection authority. */
++public final class NativeCoreCollectionObservation {
++    private static final int MAX_CALLS=256;
++    private static volatile Watch armed;
++    private static final ThreadLocal<Call> current=new ThreadLocal<>();
++
++    public static final class Watch {
++        final Thread thread=Thread.currentThread();
++        final HunterEntity body;
++        final ItemEntity drop;
++        final NativeAegisDiscovery.NpcParty party;
++        final CommerceState fixtureCommerce;
++        final long armedAtExistingFixtureTick;
++        long calls,otherObjectCalls,droppedCalls,errors,collectionReturns,collectionTrue;
++        Map<String,Object> first,last;
++        boolean closed,reported;
++        Watch(HunterEntity body,ItemEntity drop,NativeAegisDiscovery.NpcParty party,
++                CommerceState fixtureCommerce,long now){
++            this.body=body;this.drop=drop;this.party=party;
++            this.fixtureCommerce=fixtureCommerce;armedAtExistingFixtureTick=now;
++        }
++    }
++    public static final class Call {
++        final Watch watch;
++        final Map<String,Object> facts=new LinkedHashMap<>();
++        String phase="tick";
++        int ownerDepth;
++        boolean watchedOwner;
++        CommerceState actualCommerce;
++        Call(Watch watch){this.watch=watch;}
++    }
++    public record Scope(Call call,String phase,int ownerDepth,boolean watchedOwner){}
++
++    public static Watch arm(HunterEntity body,ItemEntity drop,NativeAegisDiscovery.NpcParty party,
++            CommerceState fixtureCommerce,long existingNow){
++        try{
++            if(!Boolean.getBoolean("huntersgates.npcAegisAcquisition")||armed!=null)return null;
++            var watch=new Watch(body,drop,party,fixtureCommerce,existingNow);armed=watch;return watch;
++        }catch(Throwable unavailable){return null;}
++    }
++    public static Call begin(HunterEntity body){
++        try{
++            var watch=armed;
++            if(watch==null||watch.closed||watch.thread!=Thread.currentThread()||current.get()!=null)return null;
++            if(body!=watch.body){
++                if(body!=null&&body.getUUID().equals(watch.body.getUUID()))watch.otherObjectCalls++;
++                return null; // Observe discontinuity; never follow a replacement body.
++            }
++            watch.calls++;
++            if(watch.calls>MAX_CALLS){watch.droppedCalls++;return null;}
++            var call=new Call(watch);current.set(call);
++            call.facts.put("body_tick",body.tickCount);
++            call.facts.put("body_position",position(body));
++            call.facts.put("body_removed",body.isRemoved());call.facts.put("body_no_ai",body.isNoAi());
++            call.facts.put("drop_tick",watch.drop.tickCount);
++            call.facts.put("drop_position",position(watch.drop));
++            call.facts.put("drop_removed",watch.drop.isRemoved());call.facts.put("drop_alive",watch.drop.isAlive());
++            return call;
++        }catch(Throwable unavailable){current.remove();return null;}
++    }
++    public static void end(Call call,boolean returnedNormally){
++        if(call==null)return;
++        try{
++            call.facts.put("native_tick_returned_normally",returnedNormally);
++            if(call.actualCommerce!=null){
++                // Pure map reads, explicitly after the original call; no service/authority lookup.
++                call.facts.put("actual_lot_after",call.actualCommerce.lot(call.watch.drop.getUUID())!=null);
++                call.facts.put("fixture_lot_after",call.watch.fixtureCommerce.lot(call.watch.drop.getUUID())!=null);
++            }
++            if(call.watch.first==null)call.watch.first=new LinkedHashMap<>(call.facts);
++            call.watch.last=new LinkedHashMap<>(call.facts);
++        }catch(Throwable unavailable){call.watch.errors++;}
++        finally{if(current.get()==call)current.remove();}
++    }
++    private static void observe(Consumer<Call> observation){
++        Call call=null;
++        try{call=current.get();if(call!=null)observation.accept(call);}
++        catch(Throwable unavailable){if(call!=null)call.watch.errors++;}
++    }
++    private static void fact(Call call,String key,Object value){
++        String prefix=call.phase+(call.ownerDepth>0?".owner.":".");
++        if(call.ownerDepth>0&&!call.watchedOwner)return;
++        call.facts.put(prefix+key,value);
++        call.facts.put("last_recorded_native_call",prefix+key);
++    }
++    public static void result(String key,Object value){observe(call->{
++        fact(call,key,value);
++        if(key.equals("returned")&&call.phase.equals("collect")){
++            call.watch.collectionReturns++;if(Boolean.TRUE.equals(value))call.watch.collectionTrue++;
++        }
++    });}
++    public static void discovery(UniqueAegisLedger.Discovery value){observe(call->{
++        fact(call,"discovery_present",value!=null);
++        if(value!=null)fact(call,"discovery_matches_expected",value.finder().equals(call.watch.party.finder())
++            &&value.instance().equals(call.watch.party.instance()));
++    });}
++    public static void profile(SocietyHunterProfile value){observe(call->{
++        fact(call,"profile_present",value!=null);
++        if(value!=null)fact(call,"profile",Map.of("finder_matches",value.hunterId.equals(call.watch.party.finder()),
++            "status",String.valueOf(value.status),"operation",String.valueOf(value.operationalState),
++            "retirement_requested",value.retirementRequested));
++    });}
++    public static void commerce(CommerceState value){observe(call->{
++        call.actualCommerce=value;
++        fact(call,"commerce_same_as_fixture",value==call.watch.fixtureCommerce);
++        fact(call,"actual_lot_at_commerce_return",value.lot(call.watch.drop.getUUID())!=null);
++        fact(call,"fixture_lot_at_commerce_return",call.watch.fixtureCommerce.lot(call.watch.drop.getUUID())!=null);
++    });}
++    public static void target(LivingEntity value){observe(call->{
++        fact(call,"target",value==null?"none":value.getUUID().toString());
++    });}
++    public static void query(AABB bounds,List<?> value){observe(call->{
++        fact(call,"query_bounds",List.of(bounds.minX,bounds.minY,bounds.minZ,bounds.maxX,bounds.maxY,bounds.maxZ));
++        fact(call,"filtered_drop_count",value.size());
++        if(value.size()==1){
++            Object selected=value.getFirst();
++            fact(call,"selected_drop_same_object",selected==call.watch.drop);
++            if(selected instanceof Entity entity)fact(call,"selected_drop_uuid",entity.getUUID().toString());
++        }
++    });}
++    public static Scope enterCollect(HunterEntity body,ItemEntity drop){
++        try{
++            var call=current.get();if(call==null||body!=call.watch.body)return null;
++            var saved=new Scope(call,call.phase,call.ownerDepth,call.watchedOwner);
++            call.phase="collect";fact(call,"entered",true);fact(call,"drop_same_object",drop==call.watch.drop);return saved;
++        }catch(Throwable unavailable){return null;}
++    }
++    public static Scope enterOwner(HunterEntity body,ItemEntity drop){
++        try{
++            var call=current.get();if(call==null||body!=call.watch.body)return null;
++            var saved=new Scope(call,call.phase,call.ownerDepth,call.watchedOwner);
++            call.ownerDepth++;call.watchedOwner=drop==call.watch.drop;
++            if(call.watchedOwner)fact(call,"entered",true);
++            return saved;
++        }catch(Throwable unavailable){return null;}
++    }
++    public static void leave(Scope saved){
++        if(saved==null)return;
++        try{saved.call.phase=saved.phase;saved.call.ownerDepth=saved.ownerDepth;saved.call.watchedOwner=saved.watchedOwner;}
++        catch(Throwable unavailable){saved.call.watch.errors++;}
++    }
++    public static void owner(UUID value){observe(call->fact(call,"owner",value==null?"none":value.toString()));}
++    public static void party(String site,NativeAegisDiscovery.NpcParty value){observe(call->{
++        fact(call,site+"_present",value!=null);
++        if(value!=null)fact(call,site+"_matches_expected",value.equals(call.watch.party));
++    });}
++    public static void loaded(UUID id,Entity value){observe(call->{
++        if(id.equals(call.watch.drop.getUUID())){
++            fact(call,"loaded_drop_same_object",value==call.watch.drop);
++            fact(call,"loaded_drop_present",value!=null);
++        }else if(id.equals(call.watch.body.getUUID())){
++            fact(call,"loaded_body_same_object",value==call.watch.body);
++            fact(call,"loaded_body_present",value!=null);
++        }
++    });}
++    public static void finish(Watch watch,String trigger){
++        if(watch==null)return;
++        try{
++            if(watch.reported)return;watch.reported=true;
++            var row=new LinkedHashMap<String,Object>();row.put("schema",1);row.put("status","diagnostic_only");
++            row.put("trigger",trigger);row.put("original_body",watch.body.getUUID().toString());
++            row.put("original_drop",watch.drop.getUUID().toString());row.put("expected_party",watch.party);
++            row.put("armed_at_existing_fixture_tick",watch.armedAtExistingFixtureTick);
++            row.put("native_tick_calls",watch.calls);row.put("same_uuid_other_body_calls",watch.otherObjectCalls);
++            row.put("observed_collection_returns",watch.collectionReturns);
++            row.put("observed_collection_true_returns",watch.collectionTrue);
++            row.put("capture_limit",MAX_CALLS);row.put("uncaptured_calls",watch.droppedCalls);
++            row.put("observation_errors",watch.errors);
++            row.put("semantics","First/last captured invocations among the first 256 calls; returned_normally distinguishes native throws. Last returned value per call site; absent keys were not observed. Poses are entry reads; lot-after is a pure post-call map read. Later uncaptured calls are counted only. No authority recheck.");
++            row.put("first",watch.first==null?Map.of():watch.first);row.put("last",watch.last==null?Map.of():watch.last);
++            String json=new GsonBuilder().setPrettyPrinting().create().toJson(row);
++            if(json.getBytes(StandardCharsets.UTF_8).length>8192||json.lines().anyMatch(line->line.length()>512)){
++                LogUtils.getLogger().warn("HG_NPC_CORE_COLLECTION_UNAVAILABLE payload_bound");return;
++            }
++            LogUtils.getLogger().info("HG_NPC_CORE_COLLECTION {}",json);
++        }catch(Throwable unavailable){
++            try{LogUtils.getLogger().warn("HG_NPC_CORE_COLLECTION_UNAVAILABLE observation_failed");}catch(Throwable ignored){}
++        }finally{close(watch);}
++    }
++    public static void close(Watch watch){
++        if(watch==null)return;
++        try{watch.closed=true;if(armed==watch)armed=null;if(current.get()!=null&&current.get().watch==watch)current.remove();}
++        catch(Throwable ignored){}
++    }
++    private static List<Double> position(Entity value){return List.of(value.getX(),value.getY(),value.getZ());}
++    private NativeCoreCollectionObservation(){}
++}
+--- a/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
++++ b/addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyNpcAegisAcquisitionGameTests.java
+@@ -168,6 +168,7 @@
+         NativeAegisDiscovery.NpcParty admittedParty;
+         Mob threat;
+         CommerceState commerce;
++        NativeCoreCollectionObservation.Watch coreCollectionWatch;
+         Lot frame,core,alternative;
+         UUID originalDrop;
+         long openingCycle,framePaid,npcGoldBeforeBid,usedAt,readyAt,uniqueRevision;
+@@ -624,6 +625,7 @@
+         void reportPhase0Terminal(String trigger,Long now){
+             if(phase0TerminalLogged)return;
+             phase0TerminalLogged=true;
++            NativeCoreCollectionObservation.finish(coreCollectionWatch,trigger);
+             try{
+                 var row=new LinkedHashMap<String,Object>();
+                 row.put("schema",1);row.put("status","diagnostic_only_original_guard_failed");
+@@ -685,6 +687,7 @@
+                     active.put("hs_active_gate_npcs",exact);
+                     helper.assertTrue(copiedDropDenied&&missingRosterDenied&&NativeAegisDiscovery.npcParty(raidBody,instance.id())!=null,
+                         "Copied drop identity and absent original body membership fail closed; restoring the exact native record restores only existing authority");
++                    coreCollectionWatch=NativeCoreCollectionObservation.arm(raidBody,drop,admittedParty,commerce,now);
+                 }
+                 raidBody.setTarget(null);raidBody.teleportTo(drop.getX(),drop.getY(),drop.getZ());
+                 core=commerce.lot(originalDrop);
+@@ -692,6 +695,7 @@
+                     observePhase0Wait(Phase0Wait.MISSING_CORE_LOT,now,drop,-1);
+                     return false; // The production native entity tick performs collection.
+                 }
++                NativeCoreCollectionObservation.finish(coreCollectionWatch,"fixture_core_lot_present");
+                 helper.assertTrue(drop.isRemoved()&&drop.getItem().isEmpty()&&core.owner.equals(Owner.hunter(finder()))
+                     &&ItemStack.matches(originalCore,read(core))&&hunter.player.getInventory().countItem(ArtifactContent.AEGIS_CORE.get())==0
+                     &&!UniqueAegisLedger.get(server).issued(),
+@@ -1014,6 +1018,7 @@
+             +" raidBody="+(raidBody==null?"none":raidBody.getStringUUID()+" health="+raidBody.getHealth()+" removed="+raidBody.getRemovalReason())
+             +" nativeBodyLoaded="+(raidBody!=null&&dungeon!=null&&dungeon.getEntity(raidBody.getUUID())==raidBody);}
+         @Override public void close(){
++            NativeCoreCollectionObservation.finish(coreCollectionWatch,"fixture_close");
+             if(helperObserver!=null)NeoForge.EVENT_BUS.unregister(helperObserver);
+             if(helperRemovalObserver!=null)NeoForge.EVENT_BUS.unregister(helperRemovalObserver);
+             if(helperSurvivalControl!=null)NeoForge.EVENT_BUS.unregister(helperSurvivalControl);
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreAuthorityObservationMixin.java
+@@ -0,0 +1,40 @@
++package com.huntersandgates.test.mixin;
++
++import com.huntersandgates.equipment.NativeAegisDiscovery;
++import com.huntersandgates.test.NativeCoreCollectionObservation;
++import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
++import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
++import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
++import java.util.UUID;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.item.ItemEntity;
++import net.solocraft.entity.HunterEntity;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.injection.At;
++
++/** Records actual authority returns; it never calls an authority check twice. */
++@Mixin(targets="com.huntersandgates.equipment.NativeAegisDiscovery",remap=false)
++public abstract class NativeCoreAuthorityObservationMixin {
++    @WrapMethod(method="npcParty",require=1)
++    private static NativeAegisDiscovery.NpcParty huntersgates$party(HunterEntity body,UUID instance,
++            Operation<NativeAegisDiscovery.NpcParty> original){
++        var value=original.call(body,instance);NativeCoreCollectionObservation.party("party",value);return value;
++    }
++    @WrapMethod(method="sessionParty",require=1)
++    private static NativeAegisDiscovery.NpcParty huntersgates$session(HunterEntity body,UUID instance,
++            Operation<NativeAegisDiscovery.NpcParty> original){
++        var value=original.call(body,instance);NativeCoreCollectionObservation.party("session_party",value);return value;
++    }
++    @WrapMethod(method="npcCoreOwner",require=1)
++    private static UUID huntersgates$owner(HunterEntity body,ItemEntity drop,Operation<UUID> original){
++        var scope=NativeCoreCollectionObservation.enterOwner(body,drop);
++        try{var value=original.call(body,drop);NativeCoreCollectionObservation.owner(value);return value;}
++        finally{NativeCoreCollectionObservation.leave(scope);}
++    }
++    @WrapOperation(method={"npcCoreOwner","sessionParty"},at=@At(value="INVOKE",
++        target="Lnet/minecraft/server/level/ServerLevel;getEntity(Ljava/util/UUID;)Lnet/minecraft/world/entity/Entity;"),require=2)
++    private static Entity huntersgates$loaded(ServerLevel level,UUID id,Operation<Entity> original){
++        var value=original.call(level,id);NativeCoreCollectionObservation.loaded(id,value);return value;
++    }
++}
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreEscrowObservationMixin.java
+@@ -0,0 +1,98 @@
++package com.huntersandgates.test.mixin;
++
++import com.huntersandgates.equipment.UniqueAegisLedger;
++import com.huntersandgates.society.SocietyServicesState;
++import com.huntersandgates.society.commerce.CommerceState;
++import com.huntersandgates.test.NativeCoreCollectionObservation;
++import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
++import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
++import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
++import com.nexshey.huntersociety.data.HunterSocietySavedData;
++import com.nexshey.huntersociety.data.SocietyHunterProfile;
++import java.util.List;
++import java.util.Optional;
++import java.util.function.Predicate;
++import java.util.stream.Stream;
++import net.minecraft.server.MinecraftServer;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.LivingEntity;
++import net.minecraft.world.entity.item.ItemEntity;
++import net.minecraft.world.phys.AABB;
++import net.solocraft.entity.HunterEntity;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.injection.At;
++
++/** Only the genuine NPC test enables this passive, exact original-call observer. */
++@Mixin(targets="com.huntersandgates.society.commerce.NpcAegisEscrow",remap=false)
++public abstract class NativeCoreEscrowObservationMixin {
++    @WrapMethod(method="tick",require=1)
++    private static void huntersgates$observeTick(HunterEntity hunter,Operation<Void> original){
++        var call=NativeCoreCollectionObservation.begin(hunter);boolean returned=false;
++        try{original.call(hunter);returned=true;}
++        finally{NativeCoreCollectionObservation.end(call,returned);}
++    }
++    @WrapMethod(method="collectCore",require=1)
++    private static boolean huntersgates$observeCollection(HunterEntity hunter,ItemEntity drop,Operation<Boolean> original){
++        var scope=NativeCoreCollectionObservation.enterCollect(hunter,drop);
++        try{boolean value=original.call(hunter,drop);NativeCoreCollectionObservation.result("returned",value);return value;}
++        finally{NativeCoreCollectionObservation.leave(scope);}
++    }
++    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lcom/huntersandgates/society/commerce/NpcArtifactUse;eligible(Lnet/solocraft/entity/HunterEntity;)Z"),require=1)
++    private static boolean huntersgates$eligible(HunterEntity hunter,Operation<Boolean> original){
++        boolean value=original.call(hunter);NativeCoreCollectionObservation.result("eligible",value);return value;
++    }
++    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lcom/huntersandgates/equipment/UniqueAegisLedger;discovery()Ljava/util/Optional;"),require=2)
++    private static Optional<UniqueAegisLedger.Discovery> huntersgates$discovery(UniqueAegisLedger ledger,
++            Operation<Optional<UniqueAegisLedger.Discovery>> original){
++        var value=original.call(ledger);NativeCoreCollectionObservation.discovery(value.orElse(null));return value;
++    }
++    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lcom/huntersandgates/equipment/UniqueAegisLedger;issued()Z"),require=2)
++    private static boolean huntersgates$issued(UniqueAegisLedger ledger,Operation<Boolean> original){
++        boolean value=original.call(ledger);NativeCoreCollectionObservation.result("issued",value);return value;
++    }
++    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lcom/huntersandgates/society/SocietyServices;state(Lnet/minecraft/server/MinecraftServer;)Lcom/huntersandgates/society/SocietyServicesState;"),require=2)
++    private static SocietyServicesState huntersgates$services(MinecraftServer server,Operation<SocietyServicesState> original){
++        var value=original.call(server);NativeCoreCollectionObservation.result("services_present",value!=null);return value;
++    }
++    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lcom/huntersandgates/society/SocietyServicesState;commerce()Lcom/huntersandgates/society/commerce/CommerceState;"),require=2)
++    private static CommerceState huntersgates$commerce(SocietyServicesState services,Operation<CommerceState> original){
++        var value=original.call(services);NativeCoreCollectionObservation.commerce(value);return value;
++    }
++    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lcom/nexshey/huntersociety/presence/HunterPresenceManager;profileFor(Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lnet/minecraft/world/entity/Entity;)Lcom/nexshey/huntersociety/data/SocietyHunterProfile;"),require=1)
++    private static SocietyHunterProfile huntersgates$profile(HunterSocietySavedData data,Entity entity,Operation<SocietyHunterProfile> original){
++        var value=original.call(data,entity);NativeCoreCollectionObservation.profile(value);return value;
++    }
++    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lcom/huntersandgates/society/commerce/NpcAegisEscrow;identity(Lnet/minecraft/server/MinecraftServer;Lcom/nexshey/huntersociety/data/HunterSocietySavedData;Lcom/huntersandgates/society/commerce/CommerceState$Owner;)Z"),require=2)
++    private static boolean huntersgates$identity(MinecraftServer server,HunterSocietySavedData data,CommerceState.Owner owner,Operation<Boolean> original){
++        boolean value=original.call(server,data,owner);NativeCoreCollectionObservation.result("identity",value);return value;
++    }
++    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Ljava/util/stream/Stream;toList()Ljava/util/List;",ordinal=0),require=1)
++    private static List<?> huntersgates$cores(Stream<?> stream,Operation<List<?>> original){
++        var value=original.call(stream);NativeCoreCollectionObservation.result("existing_authentic_cores",value.size());return value;
++    }
++    @WrapOperation(method="tick",at=@At(value="INVOKE",target="Lnet/minecraft/server/level/ServerLevel;getEntitiesOfClass(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;"),require=1)
++    private static List<Entity> huntersgates$query(ServerLevel level,Class<Entity> type,AABB bounds,Predicate<Entity> predicate,Operation<List<Entity>> original){
++        var value=original.call(level,type,bounds,predicate);NativeCoreCollectionObservation.query(bounds,value);return value;
++    }
++    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;getTarget()Lnet/minecraft/world/entity/LivingEntity;"),require=4)
++    private static LivingEntity huntersgates$target(HunterEntity hunter,Operation<LivingEntity> original){
++        var value=original.call(hunter);NativeCoreCollectionObservation.target(value);return value;
++    }
++    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/LivingEntity;isAlive()Z"),require=2)
++    private static boolean huntersgates$targetAlive(LivingEntity target,Operation<Boolean> original){
++        boolean value=original.call(target);NativeCoreCollectionObservation.result("target_alive",value);return value;
++    }
++    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;distanceToSqr(Lnet/minecraft/world/entity/Entity;)D"),require=2)
++    private static double huntersgates$distance(HunterEntity hunter,Entity drop,Operation<Double> original){
++        double value=original.call(hunter,drop);NativeCoreCollectionObservation.result("distance_squared",value);return value;
++    }
++    @WrapOperation(method={"tick","collectCore"},at=@At(value="INVOKE",target="Lnet/solocraft/entity/HunterEntity;hasLineOfSight(Lnet/minecraft/world/entity/Entity;)Z"),require=2)
++    private static boolean huntersgates$lineOfSight(HunterEntity hunter,Entity drop,Operation<Boolean> original){
++        boolean value=original.call(hunter,drop);NativeCoreCollectionObservation.result("line_of_sight",value);return value;
++    }
++    @WrapOperation(method="collectCore",at=@At(value="INVOKE",target="Lnet/minecraft/world/entity/item/ItemEntity;hasPickUpDelay()Z"),require=1)
++    private static boolean huntersgates$pickupDelay(ItemEntity drop,Operation<Boolean> original){
++        boolean value=original.call(drop);NativeCoreCollectionObservation.result("pickup_delay",value);return value;
++    }
++}
+--- /dev/null
++++ b/addon/src/gameTest/java/com/huntersandgates/test/mixin/NativeCoreObservationPlugin.java
+@@ -0,0 +1,18 @@
++package com.huntersandgates.test.mixin;
++
++import java.util.List;
++import java.util.Set;
++import org.objectweb.asm.tree.ClassNode;
++import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
++import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
++
++/** The existing genuine-NPC property selects this diagnostic; no runtime override. */
++public final class NativeCoreObservationPlugin implements IMixinConfigPlugin {
++    public void onLoad(String name){}
++    public boolean shouldApplyMixin(String target,String mixin){return Boolean.getBoolean("huntersgates.npcAegisAcquisition");}
++    public String getRefMapperConfig(){return null;}
++    public void acceptTargets(Set<String> mine,Set<String> others){}
++    public List<String> getMixins(){return null;}
++    public void preApply(String target,ClassNode node,String mixin,IMixinInfo info){}
++    public void postApply(String target,ClassNode node,String mixin,IMixinInfo info){}
++}
+--- a/addon/src/gameTest/resources/META-INF/neoforge.mods.toml
++++ b/addon/src/gameTest/resources/META-INF/neoforge.mods.toml
+@@ -31,3 +31,7 @@
+ 
+ [[mixins]]
+ config="huntersgates.judgment-tests.mixins.json"
++
++[[mixins]]
++config="huntersgates.game_test.npc_core_observation.mixins.json"
++requiredMods=["hunter_society"]
+--- /dev/null
++++ b/addon/src/gameTest/resources/huntersgates.game_test.npc_core_observation.mixins.json
+@@ -0,0 +1,9 @@
++{
++  "required": true,
++  "minVersion": "0.8",
++  "package": "com.huntersandgates.test.mixin",
++  "plugin": "com.huntersandgates.test.mixin.NativeCoreObservationPlugin",
++  "compatibilityLevel": "JAVA_21",
++  "mixins": ["NativeCoreEscrowObservationMixin", "NativeCoreAuthorityObservationMixin"],
++  "injectors": {"defaultRequire": 1}
++}

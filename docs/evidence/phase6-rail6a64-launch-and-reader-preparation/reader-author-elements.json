@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "additive_evidence_tree_elements",
+  "prefix": "docs/evidence/phase6-rail-terminal-reader-preparation",
+  "files": 9,
+  "bytes": 76154,
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-rail-terminal-reader-preparation/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "953f452bf2f1e2eda37f29b84e6de060feb17ba7",
+      "bytes": 3229
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-reader-preparation/reader.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2",
+      "bytes": 21957
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-reader-preparation/workflow.template.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6da24cc6f4c797a1bb6624317077a91f54900f9b",
+      "bytes": 28450
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-reader-preparation/terminal-spec.template.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac0be9131a0e3aae9d9fa31767d0f3d57c458846",
+      "bytes": 548
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-reader-preparation/author-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e35a2a1684405e216dbc95febce4797a4b960ae3",
+      "bytes": 5357
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-reader-preparation/zip-name-delta.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9747a89f6d6fe24345518ca87c5942ee537f2f2",
+      "bytes": 1002
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-reader-preparation/independent-archive-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18940be1283eedb3d0b87a4e7339ab67e5a43678",
+      "bytes": 7279
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-reader-preparation/independent-replay-export-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "075fdaca6c8fbb07df96de003887f7edc119823b",
+      "bytes": 5864
+    },
+    {
+      "path": "docs/evidence/phase6-rail-terminal-reader-preparation/independent-embedding-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "def19c291c1156d001fdadda3c757e88b39cc4fc",
+      "bytes": 2468
+    }
+  ]
+}

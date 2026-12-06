@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "root_complete_immutable_binary_template_verification",
+  "source_envelope": {
+    "size_bytes": 65187,
+    "sha256": "4a2e0841cd7c05dbc11ed4f663ff19827675408da8fb0436ce1e5241ca004827",
+    "git_blob": "07383c60a52e9005a7ca25e2420601cb16dc3dbe"
+  },
+  "source_commit": "3371ba1754a2d1dfe01f49381279204d39e3bffa",
+  "path": "addon/src/gameTest/resources/data/huntersgates/structure/formation_arena.nbt",
+  "original": {
+    "size_bytes": 46968,
+    "sha256": "327cb0774aa61a7641bcfe6552f4fbe829eed71389d33a668e3e5d56b2c18e0e",
+    "git_blob": "81fb312678bac757e7593419905fa0c4538bb135"
+  },
+  "encoding": "base64",
+  "source_line_wrap": {
+    "full_width": 60,
+    "lines": 1044,
+    "last_width": 44,
+    "only_LF_removed_for_standard_base64_decode": true
+  },
+  "all_binary_bytes_verified": true,
+  "binary_utf8_blob_fetches": 0,
+  "new_original_endpoints": 0,
+  "template_static_summary": {
+    "size_bytes": 1673,
+    "sha256": "4dedd3cf566147d85efdf67bc538ae7a2eb3a52564257028385f15037e09f376",
+    "git_blob": "952432b85fe3cd905c4d86a136f8f8c857cf95d8"
+  },
+  "native_runtime_execution": false
+}

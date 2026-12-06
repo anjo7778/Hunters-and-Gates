@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "source_files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "baseline": {
+        "bytes": 18830,
+        "sha256": "a64c14f90fce987377dae8403037bb9e4db6946a499c1f55164be7dcb5bd2656",
+        "git_blob": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d"
+      },
+      "candidate": {
+        "bytes": 26877,
+        "sha256": "0175d78a237721b0339109ed2e164c936bc632a483be1b5509580dc5089b1a5e",
+        "git_blob": "b191f904ae1cd7cef98085b05b5e98c8ac1cba63"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "baseline": {
+        "bytes": 115025,
+        "sha256": "6074abb716d17d98be077401f9436585b1662c7b90bd313f35ead26f89215a5d",
+        "git_blob": "3a9b856e5686446ccd76e3495368a9a69157bb42"
+      },
+      "candidate": {
+        "bytes": 116878,
+        "sha256": "17653547b24e4facc1e3ccc0cb8899cc9a39fea7ed8bf37d0fe77b8efb82777f",
+        "git_blob": "69ee539cb66487dc453908b208e4a183b89d9d8b"
+      }
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "baseline": {
+        "bytes": 1603,
+        "sha256": "84030d43faa2ebfd7f0d87f93dc08866f0be2e21e2bc9038fad8beb9575513c3",
+        "git_blob": "ab752294ec08a8d9bc0911b9377f77267d2b4844"
+      },
+      "candidate": {
+        "bytes": 11429,
+        "sha256": "6d1e30f816647cc2e6bed04b5cbf0d57a3c3e8f8142d60c68a90f99e356d7861",
+        "git_blob": "72436487192a08f1359043fcc698c80a9c5258bf"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 31011,
+    "sha256": "771ece020675ab38016a461690472170e5116c38477ef15a1a7a77967ffc2555",
+    "git_blob": "f90c764683dac9e016dd11b5a34074a5fa38726d"
+  },
+  "strict_forward_reverse_hunks": 13,
+  "journey_reconstruction": {
+    "observed_call_sites": 11,
+    "new_helper_count": 1,
+    "format_only_if_blocks": 2,
+    "all_original_bytes_exact_after_only_those_removals": true,
+    "observation_sites": [
+      "observeRailGuide(ride,leg,null,\"invalidate_no_current_eligible_door\",null,null,null);",
+      "observeRailGuide(ride,leg,door,\"invalidate_actor_or_door_changed\",body,supported,firm);",
+      "observeRailGuide(ride,leg,door,\"invalidate_native_pad_release_guard\",body,supported,firm);",
+      "observeRailGuide(ride,leg,door,\"invalidate_path_exhausted_or_segment_drift\",body,supported,firm);",
+      "observeRailGuide(ride,leg,door,\"invalidate_support_recovery\",body,supported,firm);",
+      "observeRailGuide(ride,leg,door,\"plan_return\",body,supported,firm);",
+      "observeRailGuide(ride,leg,door,\"invalidate_waypoint_or_goal_support\",body,supported,firm);",
+      "observeRailGuide(ride,leg,door,\"invalidate_release_support_or_ground\",body,supported,firm);",
+      "observeRailGuide(ride,leg,door,\"waypoint_consumed\",body,supported,firm);",
+      "observeRailGuide(ride,leg,door,\"invalidate_final_point_or_segment_or_support\",body,supported,firm);",
+      "observeRailGuide(ride,leg,door,\"path_input\",body,supported,firm);"
+    ]
+  },
+  "admission_wrapper_source": {
+    "operation_wrappers": 18,
+    "distinct_operand_labels": [
+      "origin_stop_present",
+      "origin_platform_present",
+      "destination_stop_present",
+      "destination_platform_present",
+      "server_cycle",
+      "route_available",
+      "departure_cycle",
+      "origin_ready",
+      "distance_squared",
+      "this_platform",
+      "next_platform",
+      "this_route",
+      "next_route",
+      "door_multiplier",
+      "required_origin_platform",
+      "required_destination_platform",
+      "expected_this_route",
+      "expected_next_route"
+    ],
+    "each_require_and_allow_exactly_one": true
+  },
+  "bounded_payload_control": {
+    "actual_original_trace_pretty_bytes": 42123,
+    "retained_actual_trace_plus_3_maximum_guide_buffers_and_all_18_operands_on_6_returns_pretty_bytes": 111130,
+    "cap": 131072,
+    "below_cap": true,
+    "limits": "Python JSON sizing/schema control, not actual Gson/Java execution or a proof for every possible16-context/96-event payload. The unchanged cap fallback remains explicit."
+  },
+  "limits": [
+    "No compilation, native run, extra original retrieval, source/ref or index mutation.",
+    "Operation target ABI/ordinal matching is independently owned by CI/native author; this source review verifies forwarding and order."
+  ]
+}

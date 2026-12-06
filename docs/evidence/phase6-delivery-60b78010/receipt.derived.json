@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "original_auxiliary_gate_receipt",
+  "gate": "delivery",
+  "source": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "run": 47300429836,
+  "job": 144930308367,
+  "status": "PASS",
+  "artifact_count": 0,
+  "log_retrieval_count": 1,
+  "original_log": {
+    "bytes": 50094,
+    "git_blob": "640c1996687abeb17a2193fee091852f55e9dc2b",
+    "sha256": "01d51ac135e429323da6784c26a7f61ea06cf383acb1fd9b0eefcd106b14c131"
+  },
+  "workflow": {
+    "bytes": 6967,
+    "git_blob": "124576414498e24cf13942f2387e35ca65e62f61",
+    "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b"
+  },
+  "all_original_steps_success": true,
+  "new_native_execution_by_reviewer": false,
+  "platform": "Windows",
+  "actual_operations": [
+    "2026-12-04T08:46:53.2223522Z PASS: Install exact previous published pack",
+    "2026-12-04T08:46:58.8241592Z PASS: Update to exact candidate; preserve world, controls, runtime settings and other instance",
+    "2026-12-04T08:47:03.9809100Z PASS: Rollback restores previous published JARs and ownership",
+    "2026-12-04T08:47:09.2286101Z PASS: Resync candidate after rollback",
+    "2026-12-04T08:47:14.4072073Z PASS: Missing addon blocks launch verification and is repaired"
+  ],
+  "published_first_party": {
+    "name": "Hunters & Gates powers",
+    "repository": "anjo7778/Hunters-and-Gates",
+    "modId": "huntersgates",
+    "version": "0.6.0-alpha.1",
+    "tag": "huntersgates-v0.6.0-alpha.1",
+    "filename": "huntersgates-0.6.0-alpha.1.jar",
+    "url": "https://github.com/anjo7778/Hunters-and-Gates/releases/download/huntersgates-v0.6.0-alpha.1/huntersgates-0.6.0-alpha.1.jar",
+    "size": 16887087,
+    "sha256": "1064e5b51f9d24802aff22de978d3caead88fbbd330b979e4e3a1012ca19ab02",
+    "side": "both"
+  },
+  "scope": "Five genuine Windows pack operations against the still-published alpha.1 definition; not alpha.2 released-pack qualification or manual Studio UI acceptance."
+}

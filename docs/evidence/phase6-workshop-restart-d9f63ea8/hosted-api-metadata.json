@@ -1,0 +1,236 @@
+{
+  "jobs": {
+    "jobs": [
+      {
+        "id": 144686737593,
+        "name": "native-process-restart (ubuntu-latest, Linux)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47227833503,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Verify exact source and negative evidence controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Fetch hash-verified original native runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Compile and prepare the normal dedicated native launcher",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Interrupt and reopen all six actual native custody boundaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Independently require every original process and provider receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          }
+        ]
+      },
+      {
+        "id": 144686737914,
+        "name": "native-process-restart (windows-latest, Windows)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47227833503,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Verify exact source and negative evidence controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Fetch hash-verified original native runtime",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Compile and prepare the normal dedicated native launcher",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Interrupt and reopen all six actual native custody boundaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Independently require every original process and provider receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Run actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Run actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 15786033255,
+        "name": "phase6-workshop-restart-Linux-d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "size_in_bytes": 6109708,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15786033255",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15786033255/zip",
+        "expired": false,
+        "created_at": "2026-12-03T23:41:12Z",
+        "expires_at": "2026-12-10T23:41:09Z",
+        "updated_at": "2026-12-03T23:41:12Z",
+        "digest": "sha256:01f51c633e825e3b0a3a51021159f235e5fd9f8b888487b71468f8000eee399e",
+        "workflow_run": {
+          "id": 47227833503,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-final-acceptance-20261203",
+          "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+        }
+      },
+      {
+        "id": 15784534909,
+        "name": "phase6-workshop-restart-Windows-d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36",
+        "size_in_bytes": 6100135,
+        "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15784534909",
+        "archive_download_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/actions/artifacts/15784534909/zip",
+        "expired": false,
+        "created_at": "2026-12-03T23:56:17Z",
+        "expires_at": "2026-12-10T23:56:14Z",
+        "updated_at": "2026-12-03T23:56:17Z",
+        "digest": "sha256:d6e8682078f741e3c89ed1c9ac692e2e29ffc5711e50d6fa469f750c517fb8d0",
+        "workflow_run": {
+          "id": 47227833503,
+          "repository_id": 1478437864,
+          "head_repository_id": 1478437864,
+          "head_branch": "integration/phase6-final-acceptance-20261203",
+          "head_sha": "d9f63ea8931cc8e4d7614caf3db3be11f8bd1c36"
+        }
+      }
+    ]
+  }
+}

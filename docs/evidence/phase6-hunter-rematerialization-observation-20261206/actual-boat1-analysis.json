@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "kind": "BOAT1_actual_native_modern_failure_analysis",
+  "status": "ANALYSIS_ONLY_NO_BEHAVIOR_REPAIR_ESTABLISHED",
+  "source_head": "df198afb89b8cbb4ee7ad396e175453dbaefc60d",
+  "source_tree": "dc0833d8bcdcdd5c755aca81808c57007f6df31f",
+  "sole_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "run_id": "47620154234",
+  "job_id": "145989183629",
+  "terminal": "bc757d6df648c4f38055ed02e3b1bb4a26d72adf",
+  "source_binding": {
+    "size_bytes": 6242,
+    "sha256": "14452d5f7397af8eb24d2cf20cc66b57cab7dbd10e45b88926c256996057a667",
+    "git_blob": "535224e79b5ac0db4999d320703674b431bcc605"
+  },
+  "original_job_log": {
+    "status": "unavailable_spent_no_retry",
+    "root_receipt": "e90738554ec8571e244086d9970556ffa3f0f67e"
+  },
+  "artifact": {
+    "id": "15975309724",
+    "bytes": 31771,
+    "sha256": "2e4f88920eff4886bdd5f1324bfadf7439960240ef8d7de4b1cb571ff4407742",
+    "members": 6,
+    "uncompressed_bytes": 201403,
+    "inventory": {
+      "size_bytes": 3093,
+      "sha256": "6561cc782badd89ab82b5558daaf845aa163a2fb75d2bb7a79b786573dbc74eb",
+      "git_blob": "c024f5e7a8279d8614df0cd2786f57662bf151f9"
+    },
+    "custody": {
+      "size_bytes": 2770,
+      "sha256": "761f472f28629fe6a3d6114d17e5e089e31f4ccb7e6613e52f7763b748007750",
+      "git_blob": "20cf0d88d341da24fd384f866c8d26d2a173fb37"
+    }
+  },
+  "xml": {
+    "identity": {
+      "size_bytes": 133341,
+      "sha256": "8cebe3f128bd11d2ed55da340f85e5c99187b0731c63f8879fe97565c7def4b9",
+      "git_blob": "72d37bbe5607f67c594b21ecb99f7ffb057319b7"
+    },
+    "testcase_entries": 1111,
+    "unique_names": 1102,
+    "failures": 1,
+    "errors": 0,
+    "skips": 0,
+    "duplicates_preserved": true
+  },
+  "boat": {
+    "test": "nativeboatfleetusesactualboatmodeandcompletesitsroute",
+    "outcome": "passed",
+    "xml_time_seconds": "10.149",
+    "native_tick_count_unrecorded": true,
+    "sidecar_in_complete_archive": false,
+    "interpretation": "The source's failure-only writer is reached at the original BOAT3900 failure call; normal success closes without emitting. Sidecar absence is consistent with this observed successful testcase and is not a blocked failure observation.",
+    "limits": "No previous CA2 return operand/cause is recovered. Reported XML time is not the 3900/4000 native tick bound; head-X range is not traveled distance. No dispatch/arrival/timetable repair is supported or selected."
+  },
+  "hunter": {
+    "test": "nativeguildhunterwalksboardsandkeepsidentityacrosscheckpointandfinalapproach",
+    "java_fixture": {
+      "size_bytes": 15197,
+      "sha256": "c1adfda85931db754a6ccfb9764fee5ca4009cfb6b80c2ff09f89c31119c790c",
+      "git_blob": "ae6e18364cf9ce523c79da08d8b42d5abd674c04"
+    },
+    "classname_in_xml": "huntersgates:empty",
+    "outcome": "failed",
+    "xml_time_seconds": "1.169",
+    "failure_message": "(13738383, -60, 12914368) Rematerialization reuses the exact saved UUID, profile and native wallet without a duplicate fare or Hunter",
+    "compound_guard": [
+      {
+        "bit": 1,
+        "expression": "rematerialized!=null"
+      },
+      {
+        "bit": 2,
+        "expression": "rematerialized!=original"
+      },
+      {
+        "bit": 4,
+        "expression": "rematerialized.getVehicle()==bus"
+      },
+      {
+        "bit": 8,
+        "expression": "HunterPresenceManager.profileFor(fixture.data,rematerialized)==profile"
+      },
+      {
+        "bit": 16,
+        "expression": "profile.marketGold==980"
+      }
+    ],
+    "observed_guard_result": false,
+    "evaluated_mask": null,
+    "individual_results": null,
+    "original_wallet_value": null,
+    "preceding_normal_assertions": [
+      "The exact original Hunter view was still level.getEntity(viewId), was mounted on the actual bus, and its squared position displacement from originalPoint exceeded4.",
+      "Repeated boarding recognized the same already-seated Hunter.",
+      "Real saved services checkpoint retained exact viewId and ticket.",
+      "Original native view was removed and profile.presenceEntityId was null.",
+      "materializePassenger returned true immediately before the failed compound guard."
+    ],
+    "successful_continuation_after_assertion_not_reached": [
+      "Second retirePassenger and transport.dematerialize calls",
+      "Observer relocation and offscreen completion",
+      "Final destination walk and combat-timer release"
+    ],
+    "failure_cleanup": "The existing RuntimeException|Error catch still marks finished, runs cleanup and rethrows. That cleanup can discard the view and destroy the bus; absence of successful continuation is not absence of cleanup."
+  },
+  "source_findings": [
+    "The test installs the restored addon services state onto the existing fixture carrier; it does not assign restored HunterSocietySavedData to fixture.data or the local profile variable.",
+    "materializePassenger may return true for an already-seated actual view or after its native spawn/mount path; its Boolean alone does not identify the level.getEntity(viewId) result used by the assertion.",
+    "retirePassenger uses native savePhysicalState and discardManaged invokers, clears profile.presenceEntityId, and retains the saved view UUID in the journey.",
+    "HunterCityTravel.createdNativeView reuses journey.view only when its original level.getEntity(journey.view) is null; the current XML does not capture that predicate.",
+    "Native factory/save/discard/profileFor and native wallet implementation are unbound in this review. Do not substitute the MTR/Automobility static evidence or an upstream version."
+  ],
+  "decision": {
+    "behavior_repair_supported": false,
+    "observation_selected_by_root": true,
+    "observation_scope": "Single fixture-local failure-only witness of the original five lazy terms, successful-evaluation mask and original scalar wallet value only when its field read occurs. No additional entity/profile/native query.",
+    "validation": "Next mandatory21 with reviewed Journey/Core fixes; no separate BOAT or Hunter diagnostic rerun."
+  },
+  "literals": {
+    "size_bytes": 51762,
+    "sha256": "7abab978684f271ec2f1a30b91f824a5fbb7e5fb9a6b9d70789f8f2e11b55c8f",
+    "git_blob": "38fe079ce0b07858745cf9d995faed0ab5050194"
+  },
+  "source_reads": {
+    "size_bytes": 9282,
+    "sha256": "7b49b5874fffdfb49e63469ccb462f5376afc27a73d6bc24b2ccfe8ca0ca5655",
+    "git_blob": "370a6ba196224d6abfc178974e3a3f52c7276e6f"
+  }
+}

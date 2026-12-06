@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "reviewer": "merge_client_acceptance",
+  "status": "No material static blocker in the exact final observer scope/composition; hosted compilation and actual observation remain pending.",
+  "base": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "patch": {
+    "bytes": 38572,
+    "sha256": "56dd9516069edeb7e2e024886d0d0a5cd6ef0516ef335c2b6ade6a0f64092a33",
+    "sha": "a4a8fa5d262f9745875f96133fa37b05f7213c47"
+  },
+  "manifest": {
+    "bytes": 4500,
+    "sha256": "d662a6f9faa145b8642169149f3e6106a078d24d1e5ce0509c8630b7ba2a8058",
+    "sha": "77b555a9814b5f1abfc9485df3b2231eeb621dd8"
+  },
+  "source_check": {
+    "size_bytes": 5476,
+    "sha256": "23fe8c3856a625934f2d09494eb5bb5c445e2fae7ab300d3893dabace8c29c3b",
+    "git_blob": "885034c73a2bafa02e27e2b6e8986684dc3a225d"
+  },
+  "supersedes": "Earlier reads of helper1ee452d5 and98be6167 were provisional. This receipt binds only final helperfaa905cf and patcha4a8fa5d.",
+  "files": [
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RailPassengerProtocolObservation.java",
+      "sha": "faa905cf5b0fe7ec075f94e0d2ebeabdf32b632d",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+      "sha": "3a9b856e5686446ccd76e3495368a9a69157bb42",
+      "before_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernWorldSmoke.java",
+      "sha": "96df6c910ff834e25d2aa9fded7acb37e9d28793",
+      "before_blob": "e91d25c24029fc5c7a2853e721e4ed93bdea73e8"
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailExitObservationMixin.java",
+      "sha": "8af282ed1d18c5363b22c8dab3ea23d6cf8f62b1",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailNativeProtocolObservationMixin.java",
+      "sha": "6eced26d2e6859f9eb5acd9192748a24b3a5d002",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketContentAccess.java",
+      "sha": "bd3868263c25d3692e9b3499da4ad77f2f6fd4bf",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailPacketDispatchObservationMixin.java",
+      "sha": "a5075be89d476b4875df0377739dc549cd2b0d1b",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailProtocolObservationPlugin.java",
+      "sha": "862c667595f2e89c161df91696290dd648de69e0",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/java/com/huntersandgates/test/client/mixin/RailTicketAdmissionObservationMixin.java",
+      "sha": "ab752294ec08a8d9bc0911b9377f77267d2b4844",
+      "before_blob": null
+    },
+    {
+      "path": "addon/src/clientTest/resources/META-INF/neoforge.mods.toml",
+      "sha": "d5e39f5fdeef0df9ae1e646befcfae3e33277abc",
+      "before_blob": "23f3fb950b737fb665c900f6e6dbb05aab091589"
+    },
+    {
+      "path": "addon/src/clientTest/resources/huntersgates.client_test.rail_protocol_observation.mixins.json",
+      "sha": "9154fd807b71c3fb7d40ed7ac3fefa9da4bfde90",
+      "before_blob": null
+    }
+  ],
+  "verified": [
+    "All11 candidate file byte lengths, SHA256 and Git blob IDs match the final manifest. Strict no-fuzz in-memory application of13 hunks reproduces every candidate byte from exact60b. Independent git reverse check/application in an isolated review directory restores all3 original files and removes all8 additions.",
+    "Every changed path is under addon/src/clientTest. Exact60b build.gradle keeps clientTest output in the separate client test mod, adds all transport dependencies to compileOnly, and does not add clientTest output to the production JAR. No Gradle, workflow, production, verifier or native source is changed by this patch.",
+    "Mixin declaration requires mtr. Plugin and helper both require the dedicated railProtocolObservation property plus modernSmoke, exclude modernFerrySmoke and nonempty modernOrder, and plugin requires exact MTR4.1.0-beta.2. Its five exact mixin-to-target mappings fail closed for unexpected enabled targets. Three common and two client mixins match the parsed config.",
+    "Controller insertions only arm observation from already-held actual LocalPlayer, ticket and selected original native Door facts. The original controller body, all predicates, movement/input choices, deadlines and riding acknowledgement are byte-identical after removing the inserted observation statements.",
+    "Client observations require the exact armed LocalPlayer reference. A UUID bridge binds the first actual matching ServerPlayer argument in that client session; subsequent server observations require that same object and count other objects as omitted. The receipt explicitly describes first-reference binding rather than another authority validation.",
+    "Ordinary signed native IDs remain exact. Only native ID0 is treated as cleared; active-client zero no-ops increment a scalar instead of evicting retained events. Server rejection/disembark and client Exit retain their actual argument independently of selected/current vehicle, so a cleared or differing argument does not erase the original event.",
+    "Deferred transport callbacks capture scalar-only Call tokens. Original byte array, scheduler and consumer invocation are forwarded unchanged once, and the original exception path is preserved. No client/world/player read occurs in the delayed consumer wrapper.",
+    "Original native calls run outside the observer lock. Event/context access is synchronized; immutable retained scalar maps and independent Call identifiers separate scheduling, native transport consumer, allow/reject, disembark and client Exit events. No packet, native timer, position, authority or riding-state write is introduced.",
+    "Terminal serialization occurs only for passed/failed reports, before the existing report publication. Periodic running reports do not serialize the observer. Finish marks closed, disarms the active context, copies retained facts, clears actor references/collections and leaves already-scheduled original callbacks operational.",
+    "Retention is bounded to16 contexts, first16 plus last80 events,160-character text fields,16384-character original packet parsing and128KiB pretty JSON. Cap/error fallbacks are explicit; no file or per-tick log output is added. Existing modern-evidence artifact retention preserves the terminal result field."
+  ],
+  "limitations": [
+    "This is static source, composition and byte-preservation review, using Python and git only. No Java compilation, Mixin application, native runtime, packet delivery or gameplay acceptance was performed.",
+    "Native method/field descriptors and exact injection-target counts have a separate native peer review; this receipt does not substitute for its pinned-bytecode audit.",
+    "Observed nanoseconds and thread names describe instrumented calls; overhead is unmeasured. Cross-thread scalar reads and terminal closure can omit later returns, which are labeled explicitly.",
+    "Finite retention can omit intermediate events and older context metadata. Context IDs on early events may outlive their retained context description; no completeness claim follows from absence.",
+    "Server first-reference binding uses the actual first argument with the armed UUID. It is not independently established player authority. Native server admission remains entirely the unchanged original code's decision.",
+    "Local Call IDs correlate observer method boundaries and scheduled consumer callbacks. They are not network packet IDs and do not establish a unique client-send to server-allow bijection across a reused vehicle/ticket context.",
+    "Current60b original evidence establishes inward target/input/motion followed by the original height refusal, but does not establish actual packet emission, rejection or clear cause. The observer is diagnostic and does not repair or waive that failure."
+  ],
+  "canonical_or_ref_changes": false,
+  "local_jvm_or_native_execution": false
+}

@@ -1,0 +1,1756 @@
+{
+  "schema": 1,
+  "source_head": "ad4ab888e5fb08c4b3e0f8b72ba7833dad6c59d0",
+  "executed_merge": "b28398bd03933aaa7d4a57c46d25062d0f810a8a",
+  "tree": "c28bf670c95e95d4a49fcb0a458d08ce9ae9f750",
+  "run_id": 47273057696,
+  "core_job_id": 144840087752,
+  "artifact_id": 15813485238,
+  "carrier": "canceled superseded run; never qualifies synchronized 2be head",
+  "zip": {
+    "size": 2500923,
+    "sha256": "8f9aa7ca27f9b28f3a47f85808aa3a048e3e4a7a4510ed4ebcc911d88fb5c91c",
+    "git_blob_sha": "637416a07fb28ad0b51f10aee9df3e6cb0076c4b"
+  },
+  "member_count": 248,
+  "uncompressed_bytes": 9949983,
+  "all_member_crcs_verified": true,
+  "members": [
+    {
+      "path": "gametest-world/logs/latest.log",
+      "size": 2744800,
+      "crc32": "77d90b8a",
+      "sha256": "3000c1c2bae3b22807de4f070dbadd7d922e6da9a6d1115deade287da57693c9",
+      "git_blob_sha": "f67a6360dc6d009e2aa6ab628ce569da85c8b141"
+    },
+    {
+      "path": "npc-aegis-acquisition/diagnostics.json",
+      "size": 1699,
+      "crc32": "1d3ee863",
+      "sha256": "865ef91108559f7241d8f68b1c68382a3b0d44e9733c2f48558418912edd3013",
+      "git_blob_sha": "656bf914315f4bffcd06509963d87f7a4ab5e786"
+    },
+    {
+      "path": "npc-aegis-acquisition/evidence.json",
+      "size": 5761,
+      "crc32": "f1180b8f",
+      "sha256": "28b5c053a905719e25467684e8395b5c4c8f90a4fce6be4f5909a94cbec11f61",
+      "git_blob_sha": "2a8f963b521c685ca7713560baea333cedc6256d"
+    },
+    {
+      "path": "gametest-world/logs/debug.log",
+      "size": 2719224,
+      "crc32": "b24c09b1",
+      "sha256": "84b7f393b2b1124fbaf890c3ff5fbb043b4fd0f9d1f5200054445d93ad1be632",
+      "git_blob_sha": "4e0730b330123d3de95eb081d592f8af78d13e13"
+    },
+    {
+      "path": "npc-aegis-acquisition/fresh-world.marker",
+      "size": 37,
+      "crc32": "b54b308c",
+      "sha256": "fab73d271670971f546557b33aada0124174bed4ec49ddad72a681f47649d9c9",
+      "git_blob_sha": "a5297a4ab2226fb31972b35a5fb2ba9470c53994"
+    },
+    {
+      "path": "npc-aegis-acquisition/latest.scrubbed.log",
+      "size": 107342,
+      "crc32": "d6f28e10",
+      "sha256": "d74480a358d70b10ad5f0157f9c7cc64505e6dab9bf72086002a34bccb749720",
+      "git_blob_sha": "2324951ce6ae2109d23617b88303b92eee8fc442"
+    },
+    {
+      "path": "npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "size": 323,
+      "crc32": "e7eff3af",
+      "sha256": "6a583c4601d015a96b530dcaae03204161953358530a367da0b79a3f783670f7",
+      "git_blob_sha": "b55dfbdc2f835f543e943e50931453537fa8dcb4"
+    },
+    {
+      "path": "npc-aegis-acquisition/native-data/npc-aegis-acquired-inventory.nbt",
+      "size": 294,
+      "crc32": "f9242c9b",
+      "sha256": "76f920b9b45eb051387d831e2cdebb3095b35599de4e8d3d393063234e1719fa",
+      "git_blob_sha": "8f37d1c2de9d0fa58a7edb7b3827fab282649670"
+    },
+    {
+      "path": "npc-aegis-acquisition/native-data/npc-aegis-funded-escrow.nbt",
+      "size": 962895,
+      "crc32": "c123b0e4",
+      "sha256": "f3ab6492ee8564c8b565b9d34b16b6cc0a5e8d82a98cb7e3da9cda2032b69d9a",
+      "git_blob_sha": "63bce19e0fc2f210466fc0065cedc928c31e627d"
+    },
+    {
+      "path": "npc-aegis-acquisition/native-data/npc-aegis-restored-escrow.nbt",
+      "size": 963136,
+      "crc32": "2a7f293f",
+      "sha256": "a2395e95fe6196d426b78494b5455e428546b3af9616972a51dafdb703f66c80",
+      "git_blob_sha": "0c7e7e2150c933a76d6ba3b3bd99ed3d640bf912"
+    },
+    {
+      "path": "npc-aegis-acquisition/native-data/npc-aegis-restored-ledger.dat",
+      "size": 302,
+      "crc32": "e9ab2684",
+      "sha256": "797d3e9a5c31198fbcd18b2c99daf4e8d6ea07d78e3038805f351a3bcd934e19",
+      "git_blob_sha": "0ae990da4af27b4a946978b9777acb8653714bfd"
+    },
+    {
+      "path": "npc-aegis-acquisition/native.xml",
+      "size": 262,
+      "crc32": "ecc18e7f",
+      "sha256": "0b7ec7f772a15f5e5d6ed04ae2b2a7a12c8eb37e81fe4c67bec24b38c9feff30",
+      "git_blob_sha": "c3270bdf34cd5fe458e5e81befb56dc7c959a5e0"
+    },
+    {
+      "path": "npc-aegis-acquisition/result.json",
+      "size": 1622,
+      "crc32": "87620105",
+      "sha256": "30d94d3c14e3c89cc61552a8321daa43ca7e85ffcf8f2d1ee3c0d8a8efbe4bed",
+      "git_blob_sha": "1d5cb6af8c884cc8769c0d84bd5408f9c30d4283"
+    },
+    {
+      "path": "npc-aegis-acquisition/source-manifest.json",
+      "size": 1034718,
+      "crc32": "585e3516",
+      "sha256": "4c76e6c6aa07f5cd76b5b1d41337951c1e5a41dd137444a6ecad8334e6670d41",
+      "git_blob_sha": "c0f1e7929275e00a43898123aa8c7bc907663090"
+    },
+    {
+      "path": "phase6-native-resource-audit.json",
+      "size": 1151943,
+      "crc32": "b667858b",
+      "sha256": "7c14f5f463bf468ba881646da4668976409f3473e7c32c9ac19529d823bb6fc2",
+      "git_blob_sha": "fe7addca9e5fb5cf59acd93501db665153292f1a"
+    },
+    {
+      "path": "result.json",
+      "size": 28441,
+      "crc32": "9b779d61",
+      "sha256": "fff9112e783307eac9aac0ce0e58cde181ef8cb8393fe4afea834a9b692a76e4",
+      "git_blob_sha": "b1a134ccdfa2ed91741a3108d0a2e348747e5b09"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.AnimatedEffectTest.xml",
+      "size": 1028,
+      "crc32": "29a73c43",
+      "sha256": "229d73338e0734281775c0ce9bea7716f77e8ea6195f5856daab337a46c49142",
+      "git_blob_sha": "78411d1a6bdd34664997d8439a5909edfa6a8a5f"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.AppearanceProjectTest.xml",
+      "size": 1090,
+      "crc32": "f64d5050",
+      "sha256": "6f815434bf251c347997efab4fadb54310fe2d43183c3459d7604940d6f93c1f",
+      "git_blob_sha": "8f287d997652d4f934476af34bf869bd34192143"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.CreatureMeshTest.xml",
+      "size": 667,
+      "crc32": "c1ebc90b",
+      "sha256": "c01342e9cf2f92270d4e3a48141658c3d0741af76b3a19ae5e829df91f1fa35c",
+      "git_blob_sha": "c788911ed513bc38b13e2511db79bce28b290f15"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.EquipmentAppearanceTest.xml",
+      "size": 771,
+      "crc32": "53e315bc",
+      "sha256": "28693ba7e7408a2336edaffbad2b46fb1dde0e193644c00b32e3badd3a5a9a1e",
+      "git_blob_sha": "5e9c698e3a5436f6e1a2b95e400a2a6fb81fa998"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.EquipmentLayersTest.xml",
+      "size": 761,
+      "crc32": "12a137c6",
+      "sha256": "7492f0dd40ea682970dc069f4efeb33df6cc419b10a839cfd12894583df26c26",
+      "git_blob_sha": "5c755ea975770384c6e6ebee97c2dc315954a21b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.FaceAnimationTest.xml",
+      "size": 739,
+      "crc32": "786e9858",
+      "sha256": "946527ea333ed88950903906ca4e5f9a665dd789d4af0cfcb3cd618f1e96caac",
+      "git_blob_sha": "96dd3745dd91c2eb504a0726df9ae651303034ca"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.EffectMeshTest.xml",
+      "size": 1038,
+      "crc32": "55465325",
+      "sha256": "2d113eeb39b58b59c24a7fbd2ef683bffabbb8d19a28ecdd8e99f2e17685c4b3",
+      "git_blob_sha": "c9b9d9ea403cdc487b2ffcaaea93b1800887d670"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.MeshPreparationCacheTest.xml",
+      "size": 688,
+      "crc32": "89d4fe07",
+      "sha256": "83f416a2348263b43fb59a1ce9f8870b813ef66a787fcc0d00717762f9a18173",
+      "git_blob_sha": "c4a55aebcb5b4f182f4defdf173e4558d61f047c"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.PaintedJudgmentMaskTest.xml",
+      "size": 634,
+      "crc32": "a673f194",
+      "sha256": "7029d258464006a23e4e392e08ba74b016f82bf4aaa16d81e0b7f7430028fc50",
+      "git_blob_sha": "51388a12459515198bc4486d951ded8b3895af8a"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.GateAppearanceTest.xml",
+      "size": 1029,
+      "crc32": "57eaeb9e",
+      "sha256": "99febe125834b1636ca00e2b8ce7155df1b3ff6a20ba519dbdb3b50206829ed2",
+      "git_blob_sha": "3300ecac25bbd9c8c9dc602bace9b4e09728cd7b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.GateInspectionTest.xml",
+      "size": 760,
+      "crc32": "87d31fd2",
+      "sha256": "b353b1e865dba04f0644ff1c471d769e8a2ffa9af1e92e9e4c47ff16fd24f579",
+      "git_blob_sha": "59c75f9f0b0b89d0ec607e264fc71dd7839dc80b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.PowerIconCatalogTest.xml",
+      "size": 749,
+      "crc32": "4422fa88",
+      "sha256": "0d6b603827292ec38900a8018dd4a1f8e801235581bce89d16136578819b8293",
+      "git_blob_sha": "6b91008b3fd361c985f32264cb4e9f9068e00423"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.SansAppearanceTest.xml",
+      "size": 914,
+      "crc32": "53ca154b",
+      "sha256": "8477cfd816ca2c75f731c1992f8f6afbbe6cec88d4c915b8fd207cee69f5e6f1",
+      "git_blob_sha": "268c6c278199be7ed93561f6e2876bd98ace175e"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.SansEyePulseTest.xml",
+      "size": 589,
+      "crc32": "16ccddf4",
+      "sha256": "fd980b91a6ca02ad1c00542776f38aa1b6fbaad8860ef5dfe61337230db79b0f",
+      "git_blob_sha": "94e485bc515cfdf50bf075b4c042f198722c4ace"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.SansEyeSettingsTest.xml",
+      "size": 1032,
+      "crc32": "dee46e98",
+      "sha256": "c19bae48334fe3aa072480428b3ae23b4f680d9a33960636bdecefa7e1869b30",
+      "git_blob_sha": "3e38c4bfb1cda02b58a488f73f5814291691dfd4"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.SkinPngRulesTest.xml",
+      "size": 861,
+      "crc32": "763bb645",
+      "sha256": "9a34ad27e773805b0f340f164a02997b87c87f5a487e0596d6e2e9c2716ba4b4",
+      "git_blob_sha": "a4a072c14499866838c48127b0cf6445be200980"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.SkinShellEdgesTest.xml",
+      "size": 1028,
+      "crc32": "65910f0d",
+      "sha256": "23de9ad4fbce5885e3a374a8c47bb4e92407df0a8cae4a831f8f7d7ac6cfeed4",
+      "git_blob_sha": "ef97b36c49253eedd1c9c0b23069f7ac95ddf97b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.appearance.SlsIconPinTest.xml",
+      "size": 465,
+      "crc32": "c7a44991",
+      "sha256": "67d86356bef695826f6db41336e0bd4ad905e5fde000818fdc803897280e7175",
+      "git_blob_sha": "cb0b21653493b7f8d7a867c0280603ee9f4d27d5"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.city.infrastructure.ModernFeatureOrderTest.xml",
+      "size": 1802,
+      "crc32": "13d0d149",
+      "sha256": "5f44e4b94218d3a7a4817598a0774a007aede766979a29dd5a6fda284536f9bd",
+      "git_blob_sha": "6fe417d74336b238ea79721d2c93fbf5ed973cdb"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.bestiary.LargeMonsterRigTest.xml",
+      "size": 622,
+      "crc32": "a0c3061b",
+      "sha256": "cfeebc2b82db709ade696e6d3a79cab0ca5530be11da5ca1271dea9b8c8a1a3a",
+      "git_blob_sha": "c99478c5e181876436443cc10b6596063ee0e948"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.bestiary.MonsterAttackCycleTest.xml",
+      "size": 928,
+      "crc32": "806a68b9",
+      "sha256": "6bf9dc4e1a474e38786c2086af1478848ebece574c2710524b17ceece27673cb",
+      "git_blob_sha": "c9ce6d95d228572c6642e1503c819433b9f88eb4"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.bestiary.SlimeRigTest.xml",
+      "size": 609,
+      "crc32": "7d67257e",
+      "sha256": "e0cc70de39b4d4333ba83fa8c1429da863da90deb20adebf27581a37b8d838f7",
+      "git_blob_sha": "2c5bfdfc230bb0facf0301085aabc19d853e8d95"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.controls.ControlPlanTest.xml",
+      "size": 2364,
+      "crc32": "6f3e8882",
+      "sha256": "3eb6cfb41550cb285aa87e55fcd75164a14ec72723a2bfeb0fa88cf859382c74",
+      "git_blob_sha": "a605fe21bc82c43df95fcee2f6e0a36d92d4fda9"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.controls.NativeOptionsFileTest.xml",
+      "size": 1489,
+      "crc32": "4ffce624",
+      "sha256": "6b74234e75554115988578961e9d121144d3244447bdbccc8d82df0aa43c2c12",
+      "git_blob_sha": "6d85268d2553f59baa5d868578f947fb796402ee"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.citylife.CityLifeStateTest.xml",
+      "size": 3459,
+      "crc32": "50920859",
+      "sha256": "9a93f13050e9beee28ed7267169ea97ffa9e114f211dee02b6bddd909e07576d",
+      "git_blob_sha": "fd2c1ee908a89ff4dc1d24fa42ad5ece690cc586"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.PhoneCivicLayoutTest.xml",
+      "size": 618,
+      "crc32": "c872c78a",
+      "sha256": "d11119e462439ec66c3bbe311f2248f4f057940be84ab99cdb29d5404943e275",
+      "git_blob_sha": "b4fb94b20a718ef4730d1003dc1de845bca02e8f"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.AcademyArchiveTest.xml",
+      "size": 1436,
+      "crc32": "d5a78050",
+      "sha256": "d212d3ecb7f8fd47498c89d610ba696a6d9cfa952acea7798140ce7fc25f13dd",
+      "git_blob_sha": "6897865b2d40b238c8ddca039005e5d014d55d50"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.AvailabilityPresentationTest.xml",
+      "size": 795,
+      "crc32": "1c35ca7c",
+      "sha256": "46b3b6d2e26874bc8d5b067c059fbc9f38d9fe4b36379b44ce6cbb3c8cd15877",
+      "git_blob_sha": "d19d1f92faec382eb34b90787d11b18d1c83d11c"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.AwakeningPresentationTest.xml",
+      "size": 645,
+      "crc32": "6d9842f9",
+      "sha256": "fa838791ddc3a3ed1b8c6c72b7386c01913c96a9b91cb846427bcb5523ce14e9",
+      "git_blob_sha": "3dd772bb15c88ac8428c57a6d4ea17634fdcc94e"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.ChoiceLayoutTest.xml",
+      "size": 475,
+      "crc32": "fc623ca7",
+      "sha256": "a159a30b01d88eec87da53fbdf89e67c56fe09f0a1d6091f238d645cd7a55bfd",
+      "git_blob_sha": "7b2369a98bd94a468bd0f3f326446b5df192a6ca"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.CivicInputStyleTest.xml",
+      "size": 621,
+      "crc32": "5f68a8aa",
+      "sha256": "cf6c8e72cbfcd6808b3dc98f062c1adfdf5edb7e808bdfa247fe0ed90eee15a4",
+      "git_blob_sha": "a1ada0d08bd61450141a11baa9f6851dfb208b3b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.CivicLayoutTest.xml",
+      "size": 1056,
+      "crc32": "db4d40d5",
+      "sha256": "4a3a12dccf17bc0aa99f29cfb17fe1ad2a4a4ca3f95f2ba5a717e09a93aaef6c",
+      "git_blob_sha": "ca57becc747563914b7ffc83b7a33f9334cf2c73"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.CivicStyleTest.xml",
+      "size": 752,
+      "crc32": "56e00a22",
+      "sha256": "8631a6f13602f9ddc381ecc35b8c59f87379b112964921de7a42575b8f861ea3",
+      "git_blob_sha": "badcddea6783f8be64865e31a544f69a30e2743b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.CivicTabsTest.xml",
+      "size": 621,
+      "crc32": "9ee318ac",
+      "sha256": "d052efee38e6ab7353dc072613fd8346d73b8a03b185c7e119f34d7462040507",
+      "git_blob_sha": "45a8e77ec35172979cdf7333ebf776b69cc02276"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.CountryPresentationTest.xml",
+      "size": 789,
+      "crc32": "f8b23b23",
+      "sha256": "aa00f8bbfab737fda7f55f1c3c7b3d88a99172d0a59d8c43ebf9356cf3379698",
+      "git_blob_sha": "f46eb2ba61c7ac806c4a7106c869d5892910d316"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.IncidentCommandFeedbackTest.xml",
+      "size": 659,
+      "crc32": "af71a4ce",
+      "sha256": "dcc28001513aacbacd5e90ad97b75623c5487a88f5f191fe921ba37ec82b3353",
+      "git_blob_sha": "bf85ebb45a564fbb3aebf632223f71dce94ee7c0"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.IncidentCommandTest.xml",
+      "size": 771,
+      "crc32": "7339fac5",
+      "sha256": "c0739344fc8509d0d2fb434bb5daa9173c8718e5859ef8adcd1d841523106800",
+      "git_blob_sha": "05f7c8792b99bdfde451593f8fe789590fa73509"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.IncidentPickerLayoutTest.xml",
+      "size": 658,
+      "crc32": "f9e00421",
+      "sha256": "094923d0e2cdf08473a45ab8a3ebc5fde1e80604833d0b0d4ead19cc4bb97078",
+      "git_blob_sha": "b17c67df53997ca9afd309d3557f73320f75d33a"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.ItemMetadataTest.xml",
+      "size": 629,
+      "crc32": "358960fc",
+      "sha256": "501c50e99ba7c2aaf2e9a83a356ac65d8bf3770d0fccf0d3f2472b9f650ff134",
+      "git_blob_sha": "137e6367d58151be2174b8971883955b819eed02"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.MarketInspectionTest.xml",
+      "size": 818,
+      "crc32": "8f0e034d",
+      "sha256": "7d01a7b7e424bb3344a5cac0ca538c78a9216c4fcec347d001fb04fc73a3ff10",
+      "git_blob_sha": "1b53d4c4c7768c9705296b22c0b0076af75c8145"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.MasteryPresentationTest.xml",
+      "size": 795,
+      "crc32": "2729a02d",
+      "sha256": "e900f7e74885afaa6d5f16b6d939ca475a88f137b03b156ee89d5982922f3bdf",
+      "git_blob_sha": "e2b3577ddbd1dbb3bd47d8678f87a2ed76897fa9"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.NativeCombatLayoutTest.xml",
+      "size": 782,
+      "crc32": "6dd84360",
+      "sha256": "1b0e8bf6a7552662900b8d0910d2f8f2f7c452d7f1827e0334b4e85e7ba18e44",
+      "git_blob_sha": "6f02987b0081b845b30f9dbd275fc2b281cdb8bb"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.NativeHubPaletteTest.xml",
+      "size": 967,
+      "crc32": "57433b5d",
+      "sha256": "dfe3dc346774193092bca9c5e2510e55bc869e2f507c0c0fcd90cfafc8e4ac2b",
+      "git_blob_sha": "14625466ebffa0c92424c2104d1d1ab62d196491"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.NativeHubViewportTest.xml",
+      "size": 644,
+      "crc32": "c7e41cf7",
+      "sha256": "cce4ff3b537629f46aa2ee0af6c946295a688573985b360cc0c61713479ed83e",
+      "git_blob_sha": "386956fe5454b1aa686ceae73718f1637a2e8a1d"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.ServiceRecordDataTest.xml",
+      "size": 679,
+      "crc32": "52c1e5f7",
+      "sha256": "cf395aa99fd4c6550facda34fc3cd4e74a00acf9adf1467c67859974c88dd5b0",
+      "git_blob_sha": "018aa0525a09c838041ebae5a7a767f1d51248fd"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.SettingsGlyphsTest.xml",
+      "size": 617,
+      "crc32": "24380592",
+      "sha256": "5083fdc024f5550bd1f89bf589c82215280b2878171eb23aa6c86dbd3e1d6428",
+      "git_blob_sha": "cb3e5a435a8cc2b7aa9442d64699885c46abf1c8"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.SettingsLayoutTest.xml",
+      "size": 639,
+      "crc32": "b15439ab",
+      "sha256": "69698d9e80d269119817ef820f1fe7a0dcaf67f0a51e8c2ab7027ff18a379b4a",
+      "git_blob_sha": "a0056ee1212e3728b17fe0855c44cbe97846ba7c"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.SocietyCardStyleTest.xml",
+      "size": 1085,
+      "crc32": "2248ea97",
+      "sha256": "22cb55c0cfe8324199893b577979cb121db0f68d01a3875ef4a96c636e537bcb",
+      "git_blob_sha": "2601b4735177a94a314127a44655faaa8bc699a6"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.SocietyDashboardTest.xml",
+      "size": 793,
+      "crc32": "d010cece",
+      "sha256": "b8bda463fe87355e69a2703252829cfb5b75e9d4e4f2bda88991bf32594f466b",
+      "git_blob_sha": "cb63af59718a93d4610ec3b5e5ae3009eb0092b1"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.SocietyDetailTest.xml",
+      "size": 781,
+      "crc32": "1fdbeb27",
+      "sha256": "0a3099b5449bf326dd553ecececcb496e58253b0f670cf283a9f36adfad44b2e",
+      "git_blob_sha": "775472bbb7ce1417b6a86efbbe54c33129d328f8"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.SocietyOverviewTest.xml",
+      "size": 796,
+      "crc32": "a7b3dbb0",
+      "sha256": "406b145d0b44f99dcee96483127b5f9caa0607866ea741f4034e551d6d61c72a",
+      "git_blob_sha": "3b99c6736e91e884588b3de725d6351f1c88f54c"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.SocietyPageLayoutTest.xml",
+      "size": 785,
+      "crc32": "a2ba25dc",
+      "sha256": "9579032c7b71acaae1a8a9dc2759a3e9322a463a7a2710bd33ae5b3687c71984",
+      "git_blob_sha": "ee34d4a4df7c892d47f6b5d38e20b772b1992a71"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.SocietyNetworkUxTest.xml",
+      "size": 908,
+      "crc32": "df394ab1",
+      "sha256": "3e107cdec94bd76c0c9a7f5cb87094213cf7c9640d49808a88fff1a7f477f2aa",
+      "git_blob_sha": "bb6b56faf08c80a4d4cd171feb792dd9784ed99a"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.SocietyTournamentGuildTest.xml",
+      "size": 993,
+      "crc32": "ef5d21ec",
+      "sha256": "66bc5697e7d16fba0ca857bbe583f6606db522e185b0447f189cd3f9965914bf",
+      "git_blob_sha": "6d97bbc5632fed2a8701a8153120d26c783c53db"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.TabletHomeDataTest.xml",
+      "size": 642,
+      "crc32": "d1ff3d5f",
+      "sha256": "72665f528620ae6771213c349153b5fb709af134c357fb581622328d02e94b21",
+      "git_blob_sha": "d21536a5df15c052c40345927630dd7339f161fd"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.client.settings.TabletResponsiveGridTest.xml",
+      "size": 806,
+      "crc32": "e39cf152",
+      "sha256": "2a172afcae8dfc1295b4625919603636bfdf13d597d61eca438e6eef9af43eb1",
+      "git_blob_sha": "2626d3564bda3172974c8331c9dd7530ca5e6450"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.country.CountryInitialCitySitesTest.xml",
+      "size": 1908,
+      "crc32": "9b41ecfa",
+      "sha256": "44728e669b820b54d7a0d4db66fcf250205c1336fde0abd22477097c6f737055",
+      "git_blob_sha": "c20034f0aeeb3672906e1caad8cd526febf41672"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.country.CountryStateTest.xml",
+      "size": 1893,
+      "crc32": "636093c3",
+      "sha256": "db9c8a0147e6822b7d7c5000d882469168cea1df96daacc22fe370e49f243e7a",
+      "git_blob_sha": "f744fb83e7a2e7614f3811635a32ec2ffea2fac0"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.country.NewWorldCountryHandoffTest.xml",
+      "size": 660,
+      "crc32": "4d6a0732",
+      "sha256": "29e5414123dda9375ee3e9beddf98772645f92430e0d678a8148409a7b39840a",
+      "git_blob_sha": "cc8eb150823902924e2b23532dc90892d8a1c877"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.endgame.SanctuaryPracticeTest.xml",
+      "size": 588,
+      "crc32": "2426d256",
+      "sha256": "fcf5b138d953359bae0dd8a338ad5bfcd252f4cac5cf552a2ec6f2592ea253d1",
+      "git_blob_sha": "18f3465229fa51aeed10716e76c15bd5ac56ec0d"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.equipment.EvolutionRulesTest.xml",
+      "size": 615,
+      "crc32": "76b70e05",
+      "sha256": "212256f34186487b2588d0be6a874bb7e50e2ccce553f27ff02343ca283611dd",
+      "git_blob_sha": "fa8c1cf91ed3fa67e2ae51762848bef40c6f00e2"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.equipment.EquipmentPriceRulesTest.xml",
+      "size": 788,
+      "crc32": "fb9da607",
+      "sha256": "8aa487d5572c3774e045ba171b6e098a29d0cdc884d691a91fc76ba61395e209",
+      "git_blob_sha": "712fed651157ebc394e0a448f768c3d8c1efdba5"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.equipment.ExceptionalCrystalRulesTest.xml",
+      "size": 628,
+      "crc32": "5f4d1593",
+      "sha256": "55ebebe1dd61977f04fe5b08ca04d1d1849885bd2e51eb167c0d64807c1e828e",
+      "git_blob_sha": "14d56089a7a3f529afd8e107c88478272bb2b841"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.equipment.ExceptionalTreasureRulesTest.xml",
+      "size": 497,
+      "crc32": "bcdeda95",
+      "sha256": "a2a602163439371f678c0695a03dcd0d39ff58754b0479176604bf718c73a623",
+      "git_blob_sha": "3d8e4c5e05d96b6ff552f937333aca37ef7f8d58"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.equipment.GateDepositPlanTest.xml",
+      "size": 774,
+      "crc32": "238d1233",
+      "sha256": "171ae1bccc70b7b821d161aeed018b7f7fd8bc812439a3d34902fb60ad665920",
+      "git_blob_sha": "df588ef0431b377f537240d156230f0734f349a8"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.equipment.MaterialAssayTest.xml",
+      "size": 935,
+      "crc32": "74ab4cc6",
+      "sha256": "8531ba3503b8666b7801a91031eede85e73c2ccd5f0a05ec27991118bcf1f34a",
+      "git_blob_sha": "2f3364ea65137e88a2a11efcacd889ae2b34d0ce"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.equipment.ReinforcementRulesTest.xml",
+      "size": 607,
+      "crc32": "4ae8aa67",
+      "sha256": "97d5c8011e79f74f22494ad5d5abf09ab58aa2bc1020ae19d4732c1ec9a1bbe8",
+      "git_blob_sha": "44ee263de797930e1857a89615ebf6af4c44e640"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.equipment.UpperOreFaceSurveyTest.xml",
+      "size": 950,
+      "crc32": "56612216",
+      "sha256": "3342cb34e6d7782c48adf533e86c82ff3ca893798f9cf68a6c1beb6edb473c50",
+      "git_blob_sha": "57f67e32262e341f229cda87a9d5106d1ae65035"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.equipment.UpperOreOutcropPlanTest.xml",
+      "size": 1113,
+      "crc32": "75303840",
+      "sha256": "124597f34efa7f6e275e08a2893ab06ca2d85713df00781b4e486664719558b7",
+      "git_blob_sha": "5e2a5050fbb238056a8f9751901f6f408abb0cd8"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.fire.FireMasteryJourneyTest.xml",
+      "size": 711,
+      "crc32": "28f6426b",
+      "sha256": "fa1ca6a7276d8be28892aaff5338660d822f73a6a67089cb975ab8181d2f354b",
+      "git_blob_sha": "9bc17103237308f05f18f28318038e8d68f8eb80"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.gate_of_babylon.TreasuryAllocationTest.xml",
+      "size": 1152,
+      "crc32": "d29a3c5d",
+      "sha256": "813bad0246d18e9f29e8b7d59bc5cef04be1d821c027103a97bf8d1aa14e5d60",
+      "git_blob_sha": "22d1e762eb0a69dbfc6bfe30319388bd39faa54f"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.BlasterminationTest.xml",
+      "size": 510,
+      "crc32": "2d182552",
+      "sha256": "63d9baa50ff27e8ec477ffa13d8cb20dcb532195d50de652aad0e86e48787b58",
+      "git_blob_sha": "b8782248dbd09a6340237ae506bf82115af1d9aa"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.ColossusBeamGeometryTest.xml",
+      "size": 523,
+      "crc32": "0557fcaf",
+      "sha256": "16005c44786081a6d98e1e4956205d4bad28b27455a5c62b7481c211940165ce",
+      "git_blob_sha": "31630116127ffcd6564f8cd3a08c7fbd93ccfde3"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.ColossusCombatControllerTest.xml",
+      "size": 535,
+      "crc32": "77e99f62",
+      "sha256": "feb04d59dee3f664d37ea09207ef7e4bb1f34cac2d881bd2da3b09185afb06f9",
+      "git_blob_sha": "e86646f91941f9838d62b9bdd4230ff039b83a68"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.ColossusMenuProtocolTest.xml",
+      "size": 539,
+      "crc32": "63335345",
+      "sha256": "9c0b22f3e9c152d5ee4613eddfd5cd614f616cd8fc48885dfcdcb42c733bdde2",
+      "git_blob_sha": "a3f8d6d22348552d18657ed5f9cdfa3df45119e2"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.ColossusLifecycleChecksTest.xml",
+      "size": 691,
+      "crc32": "f6261ee9",
+      "sha256": "13f0127694323f0773d5b59c1fb8a8ae18ccb49a273cbbafee0b2eb7b14cb56a",
+      "git_blob_sha": "bc8bfef951ee1165e2aa0bbc1250383917bedfb7"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.ColossusRosterTest.xml",
+      "size": 533,
+      "crc32": "5c9d384d",
+      "sha256": "3730130227560a14a9f0b4c47076c25abf6043f97460de257e4fc839dc1961a8",
+      "git_blob_sha": "19ef7bdeeed130276ffb0b7d91ef3a361df028ba"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.ColossusMotionTest.xml",
+      "size": 521,
+      "crc32": "2c8dc91b",
+      "sha256": "316c839be914a364576564b894953e75f216ed52372320e7ec107d70efe4cdfa",
+      "git_blob_sha": "bc147d2e1c58aa84812f8251f915e77ba957e03f"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.ColossusRigTest.xml",
+      "size": 534,
+      "crc32": "4d8c6e1b",
+      "sha256": "a0cd5a1af8e83d1e8a03b190d00380ddd8e1486c1636215dbd76fbb6d12c1c4d",
+      "git_blob_sha": "50aeee6de5d71c31f756af172be2596f507f3197"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.ColossusSkillRulesTest.xml",
+      "size": 541,
+      "crc32": "ea6791a6",
+      "sha256": "1dafeaf509a8f73ae7daa996fdb8c2bfddebe9c494582d5ef083638333f91eea",
+      "git_blob_sha": "1d8662ad2b3f2d87942f85fc24227b48c9202432"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.JudgmentArenaLayoutTest.xml",
+      "size": 805,
+      "crc32": "965b49b9",
+      "sha256": "168f2194bd7220e9e3018f1442cd055138f7f94ffe3fb2bbba9b083943a9ff3a",
+      "git_blob_sha": "ad6a61e5dc1e44652108570d2016ea01e6f9addf"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.JudgmentTrialProgressTest.xml",
+      "size": 553,
+      "crc32": "8bd395d5",
+      "sha256": "8a620a162c55cc67822573e335f0bdf29928da95894a6f552c8c39da37f719ac",
+      "git_blob_sha": "c46b9f26424038175e17df4c05bbdce1d1e4fa36"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeDormantRulesTest.xml",
+      "size": 544,
+      "crc32": "cd4336e5",
+      "sha256": "edc47b5b9730b906c618cbbb6dbb374d64ec4076ff49831de7d250f511c833b7",
+      "git_blob_sha": "2cf9c93d6a334152e17e1628c793af38dfd30955"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.JudgmentTrialRulesTest.xml",
+      "size": 668,
+      "crc32": "ec2df101",
+      "sha256": "2dc7ac197840effa9bffdd547938579098e250570cccf644c11c554ac1433b4e",
+      "git_blob_sha": "43d01ebaf08d085ba77f22012abbff23f4785add"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeEscrowRulesTest.xml",
+      "size": 551,
+      "crc32": "df1ed2f2",
+      "sha256": "e892f2ffcebe2087366a959233ae6a55cb00ca096756b7fb4dbf7ed647aa71aa",
+      "git_blob_sha": "02f69cbf1f5862440f6b10f955145ad27a0bd33e"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeSkillRulesTest.xml",
+      "size": 542,
+      "crc32": "3ce458ce",
+      "sha256": "1e79048b0b0728c22ddc5a90cf1e99f77e6a9dc7e4ee5ed0667892d50e0e0805",
+      "git_blob_sha": "d8f95ce059696450406f3f105b6e2cb36733c142"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeStateCodecTest.xml",
+      "size": 529,
+      "crc32": "94631891",
+      "sha256": "89986e7f94ad9c7c0b3d714fcbd065f00d93586a609f69f7af9df31210725e69",
+      "git_blob_sha": "3159036674d892de5787cced04e9b83c1f625837"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.OsteoforgeSwitchLedgerTest.xml",
+      "size": 536,
+      "crc32": "5ba13b3b",
+      "sha256": "1befd5ffda47767520935b1dfe592f8ec24bfc8ec483ff1ca8320e0c9f53dfea",
+      "git_blob_sha": "6364cf13ae332aa9098099d0360b58b75f9c9349"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.SansAdvancedTechniqueTest.xml",
+      "size": 543,
+      "crc32": "2c933e86",
+      "sha256": "ea265e89d9874d934dabaa3ed103416e8c63cec9506eb277017a5b9e412704b6",
+      "git_blob_sha": "25b6c44b5aebba141efd3596bb83dc99091f3986"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.SansAimTest.xml",
+      "size": 638,
+      "crc32": "d0ca5660",
+      "sha256": "e2b29c9f877e9b4361a963bd6f7518f4bfae94d87fd1ce073b002fc173c3d840",
+      "git_blob_sha": "facfc42bf052079c2b029cd1020be4d7bdaa53b3"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.SansBoneStructureLayoutTest.xml",
+      "size": 677,
+      "crc32": "6952c70c",
+      "sha256": "4d208392d276a94af5b934349e1da626407b1809ade8068451c53154560e54b1",
+      "git_blob_sha": "40588ea17985f91b92e82ee5cc30dcb51085bc71"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.SansBranchMasteryTest.xml",
+      "size": 707,
+      "crc32": "d33a082a",
+      "sha256": "310474e33243cb71398687660617bddff274644151f5efe95b38ce78e21941b4",
+      "git_blob_sha": "368542010ef8989e0c5d88b9ac0bf84f3f927880"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.SansCastGestureTest.xml",
+      "size": 814,
+      "crc32": "a5f9fee7",
+      "sha256": "1bcef3f17583f78f6b3700446d49b5a8069b35a5f124fbb4c6148773adb777ae",
+      "git_blob_sha": "34fc508307ab20cd7c6093042179d662edb6b9d0"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.SansSlowRulesTest.xml",
+      "size": 812,
+      "crc32": "98b51a75",
+      "sha256": "36899b8403ed0a655dacdfd0f9fab6e958ec8956c12e475c86933ba838683d68",
+      "git_blob_sha": "8ccd69bc708e04136a2d94453f4ff9b6c4eb19dc"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.SansTechniqueRulesTest.xml",
+      "size": 639,
+      "crc32": "7a2de682",
+      "sha256": "3f51f8e95f3c1bcd20c64144cced2c300e86db5f6d73b57a129755c1aee2d44a",
+      "git_blob_sha": "a31f3815ec3c6d6e11e20cfeb3c53b69b47a24ea"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.families.sans.SkeletalCataclysmRulesTest.xml",
+      "size": 639,
+      "crc32": "ab771d6f",
+      "sha256": "0938c6858fb05d7b32e1335f1d39789346449c29f23fc9fa4cea0ed93e63a1fc",
+      "git_blob_sha": "2c5bc48832190c7f97d9230ff6573cbe30005c44"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.formation.BoneLayoutTest.xml",
+      "size": 485,
+      "crc32": "6efed150",
+      "sha256": "aaaa5897fd179432ba488e4fab692925dd1be272bfb92f110224f957eb0ed8c4",
+      "git_blob_sha": "fc5d28e32b8cee63b07db93b425728c32c4f0299"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.formation.FormationLayoutTest.xml",
+      "size": 1121,
+      "crc32": "cc702869",
+      "sha256": "4c03d66154e09a82b38f42c0d85c0b55ba2172753e96ef8785a7199ee8d979e9",
+      "git_blob_sha": "42488ab83ad9b2155dfec967acce23291bd56d80"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.formation.FieldLayoutTest.xml",
+      "size": 661,
+      "crc32": "1bf2ce8b",
+      "sha256": "d8bb91a619ee205cf7184f21126821b6254dc10d81a56398b041ca459277f686",
+      "git_blob_sha": "8f3ade598b4eebfe20278f66c473f6e4a934eb51"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.history.ChronicleInboxTest.xml",
+      "size": 1777,
+      "crc32": "314dbc31",
+      "sha256": "b0cacf48202a662a82ff5d40c02a4a22650e5277addfc170f26f3c96973b3d1b",
+      "git_blob_sha": "4857dff9d7e8d659d85ebe8f2fbf28d65dcb2e97"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.history.CivicHistoryFactsTest.xml",
+      "size": 639,
+      "crc32": "e91f1c8e",
+      "sha256": "db7959120e99571fb5b509897b09cecda9a76f18c6dde99408f811b74ea75379",
+      "git_blob_sha": "3152c493061242207e8eedf1517c4ffcbc09973f"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.history.DiplomaticChronicleSourceTest.xml",
+      "size": 1005,
+      "crc32": "27fa5ff7",
+      "sha256": "2468e6f182687cfdeffcd95673e04eebd70e7cff28f7ed54b8fd3e3f9d4efb40",
+      "git_blob_sha": "eeff35b701c8ca284648fcbfc4aa9e64f44d2cae"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.history.HistoricalStoryTest.xml",
+      "size": 1228,
+      "crc32": "af97ba2c",
+      "sha256": "f811ce6e6df76624b1f1e5324f1f1fe5ede5c16b5d4aacaacb5434de0311b51c",
+      "git_blob_sha": "db15350d77ceb5ae5cb8933998cde53fe59a2b97"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.history.HistoryArchiveProjectionTest.xml",
+      "size": 698,
+      "crc32": "63ad2afe",
+      "sha256": "f066a723e1fd0d099c0c2cac5e376e638215821cf48d786aa4e9fdaa504bdbda",
+      "git_blob_sha": "08eb85d69eefb0ade45fb69daf898686cddf96be"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.history.HistoricalLegacyTest.xml",
+      "size": 973,
+      "crc32": "732f2d74",
+      "sha256": "2b7c05f96931910f95484b8ab756387010336467d6bbe6700f010afda12dbf11",
+      "git_blob_sha": "c55ebba6a5cc73dd5bdb9404e5326fd61dfff3da"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.formation.JudgmentAllocationTest.xml",
+      "size": 519,
+      "crc32": "fcbbfa31",
+      "sha256": "9c3fa2c8e820e78d88fc0f26d179a4cc52884059e912fe1e55c04cf1b4af1e8e",
+      "git_blob_sha": "0dc72261b69f8c5abab22f048215e15fb411cfb3"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.history.MonsterChronicleSourceTest.xml",
+      "size": 1334,
+      "crc32": "54c8ef1f",
+      "sha256": "d8720c31d5c551984340a4a19d34ef37aa059afbbab12701b06de6d202af0b21",
+      "git_blob_sha": "546fb90f40328d08a406a49fb18cb30565fdfc7c"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.history.WorldChronicleTest.xml",
+      "size": 1511,
+      "crc32": "d7f53dd3",
+      "sha256": "21b0ab4a003d77845e3c41992ee2578e746d41c696c84f5e2bd6777badd65b1b",
+      "git_blob_sha": "5022c37b195d34d0c57b9e5387270b9f84ddfbf4"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.CollectorMarketPolicyTest.xml",
+      "size": 637,
+      "crc32": "570a0729",
+      "sha256": "809c61a0167ddea87e3a9692b80f6204884a966535a91894ddf18a0b05e9f3ac",
+      "git_blob_sha": "e6c9685b26d92399b6ad3a2457f5a936b081b4b1"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.DungeonMaterialPolicyTest.xml",
+      "size": 952,
+      "crc32": "1b5c78bf",
+      "sha256": "4b37e805d3922a3e0fb7f4981b6fb76e8081c12b72e5700a79fbe4ea968873f3",
+      "git_blob_sha": "1dec8987c623ed1461620eb4b685b43627c5c7b0"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.DutyKitTest.xml",
+      "size": 583,
+      "crc32": "b774fafa",
+      "sha256": "fe397e2d0760c532ab27b0373f8f0936ac88372e1d3148af7a92acd48e85fa9d",
+      "git_blob_sha": "0772433d80263144dbd984a9204f84a5a7b482e8"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.FirstAidPolicyTest.xml",
+      "size": 607,
+      "crc32": "1dd00521",
+      "sha256": "9c64d333dd01257c7ea60c94af0fae2b5a685e9c9c8d243248897365435f062d",
+      "git_blob_sha": "8f520eca329fdde23af7f351af19129777523cc5"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.EmergencyStagingPolicyTest.xml",
+      "size": 823,
+      "crc32": "f44e2cba",
+      "sha256": "8d10e6a8315b7cc16aa1867ab0e4b6e54e6acd0f665ad0cb8f8349665b596e09",
+      "git_blob_sha": "9ef2cba89875a2ef4b5aadd527dfa413860f4457"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.GateScannerReadingTest.xml",
+      "size": 795,
+      "crc32": "c1a01bb9",
+      "sha256": "b81ac029b1d60413acb7e32d01026e0a1fa8fdbe866e51745b2d012de53c52f0",
+      "git_blob_sha": "9db03b4af5e015b61509a46d43a755d249167c8b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.GuildCrestTest.xml",
+      "size": 616,
+      "crc32": "f3bb9a6a",
+      "sha256": "7a0c9d3628253f427ff7b46a833693dccf5154f39d73df806d33d3a3e74e7fe8",
+      "git_blob_sha": "77862a42a90b62dbbf50a97322dfe152cfc33dc3"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.GuildNoticeArtTest.xml",
+      "size": 618,
+      "crc32": "22108e08",
+      "sha256": "117e1f5cd0c7c7db2d9ce94a0e417dfd3257116a5f4eeb5a668bdb1630b9ef1f",
+      "git_blob_sha": "6b02a730d91ed6a28a46eb8e7f17c62a31368a38"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.HumanAssessmentReadingTest.xml",
+      "size": 481,
+      "crc32": "10ea701e",
+      "sha256": "f55d233d5034f3fadd02cacb955390a65ba511604afd3a9ca3e7195435fa5dcc",
+      "git_blob_sha": "9d9543af47dbfa4780e88f0edb3822cb45b9d510"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.ImmersionCareersTest.xml",
+      "size": 645,
+      "crc32": "4978374d",
+      "sha256": "e1cfcb2fd6efce5a367dc7dd4bbb5e41edcaccc6ef6297b0570e2e0001c07fba",
+      "git_blob_sha": "ee4c8d9a47ffd5cd84fb69e677ae47926f62387f"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.LocalPatrolPolicyTest.xml",
+      "size": 637,
+      "crc32": "f19e4b8b",
+      "sha256": "fa075135939deb101386abad0b215b41a02a7e2c22dcd39e2c0d808b13017918",
+      "git_blob_sha": "1de3d1016ce87e8f308207efd38ebf0521f357f4"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.IndustrialMaterialPolicyTest.xml",
+      "size": 618,
+      "crc32": "0c934dfc",
+      "sha256": "69c206d4ad0339a7b46e4de492d8f54da252da8d3603ccae68c5dad8eb0e9530",
+      "git_blob_sha": "8786a1b57e4033e4dbda711f1572919dbd13bec4"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.ManaPerceptionPolicyTest.xml",
+      "size": 774,
+      "crc32": "88950f5b",
+      "sha256": "7364c9e5c4c7bb019f128d255803a868dea8d2f1115fdde6a9dc28186e705f29",
+      "git_blob_sha": "e46ffc28257213dab27f62e5e11165d7dd648a4f"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.MiningWorkPolicyTest.xml",
+      "size": 767,
+      "crc32": "b69e5a0a",
+      "sha256": "6f4f9891a74112c82d9bb8757d150b65fd1c3dd57037e09a834f30d18f264db6",
+      "git_blob_sha": "31aa619a688f097716bffb317012bee6a857a39b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.PublicityOrderTest.xml",
+      "size": 607,
+      "crc32": "9b2ecc31",
+      "sha256": "ffde2a238d0d40f294244f2d970b01c0200122ba9f80f219266407dd69e0d33b",
+      "git_blob_sha": "aed3e89c937fe1421394167e9e4f80ee00b38990"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.PublicityRulesTest.xml",
+      "size": 602,
+      "crc32": "b9b7445f",
+      "sha256": "6e0b15e8b8187ee943ca48a62224ed414375cc5917d6eb2b8f3e8d1d0b3eb684",
+      "git_blob_sha": "2a563c7b7b80786540fb676603d308e583fe29a6"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.SlumberPolicyTest.xml",
+      "size": 638,
+      "crc32": "09f36ddc",
+      "sha256": "5080dfcc489c3075c67d7c83a784c9bff04e6bc5f7d6ef114c4eeae7183d08cd",
+      "git_blob_sha": "9040a01a77e9883b78b81a5515991cb809558e48"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.SpotlightPosterArtTest.xml",
+      "size": 630,
+      "crc32": "6f0038b4",
+      "sha256": "9ca830f3988991d77f8834d75b7b16b18cd35c8416c7edc38405e467abfa7ce7",
+      "git_blob_sha": "356c2187b53b094fb3fb821910f7e5d307a9aaa2"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.immersion.WardrobeLookTest.xml",
+      "size": 628,
+      "crc32": "d4c46d43",
+      "sha256": "798c4cf0a3d65409b20d43409f09a9272908a2072c507307b46304ebb3b75565",
+      "git_blob_sha": "04630aa20d38c0d083f9f90867cb50ab04cf0753"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.integration.TraversalCastPolicyTest.xml",
+      "size": 635,
+      "crc32": "8f174bfd",
+      "sha256": "8053e0796f9172f31351a8f5b46b4690f47579e88603f478d0b6eb63293605fb",
+      "git_blob_sha": "9971e483e3666ebeca43b1957454f9c786102159"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.mesh.FamilyMeshDataTest.xml",
+      "size": 1771,
+      "crc32": "abbfc7d2",
+      "sha256": "b4a3519b3d93ef3b509ec48390203803e1c554163f8e26c94176c3f45b6412f0",
+      "git_blob_sha": "a967db44444490de7b58102483a6d680125ebb10"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.EliteObjectivesTest.xml",
+      "size": 1472,
+      "crc32": "11658d14",
+      "sha256": "93ded0d1e306643fec22fff4f32e57d4843c7996487aef1428d222e3a85f4895",
+      "git_blob_sha": "533073e19d71032cfc8f25f80835163023dc12c9"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.EmergencyOperationsTest.xml",
+      "size": 1549,
+      "crc32": "86ea5399",
+      "sha256": "5838194903b657a5b8f9d60bc3dcd09939af404b19f76858daaf658d2df316f4",
+      "git_blob_sha": "e1655903e78b66e7784f1ba905d6877646cb81ff"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.GateEmergencyAdvisoryTest.xml",
+      "size": 986,
+      "crc32": "e68fa4b8",
+      "sha256": "bd1cf299cdbeed2a46647a5c17db8f61cdca25e4ff75417c8df3f93de5d7f23d",
+      "git_blob_sha": "bee696a4695fbe232e13d43670f9fd388004a6e6"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.GateWarningAudioTest.xml",
+      "size": 634,
+      "crc32": "b4346254",
+      "sha256": "8e034c27702d563b13ae80e0007ffa0d982dadaacf8d991a78dfe7994d935945",
+      "git_blob_sha": "560da3f87b3d58e63f9a16f47a2ba5b2a2cf53e9"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.MonsterCampaignStateTest.xml",
+      "size": 1338,
+      "crc32": "0a6ab68e",
+      "sha256": "2173a31c595645f69b6d171c8eb9b6224611b4c45d51dfe5ff3247b5b39f03ef",
+      "git_blob_sha": "26be78b51c56980b0784227b53d2ead5a5580ccd"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.MonsterCapacityStateTest.xml",
+      "size": 658,
+      "crc32": "697fafc5",
+      "sha256": "1ba3bcfbf1e8a49463cf18d3869b209f7edc3f79cc89b95460f3fa6b02b3478b",
+      "git_blob_sha": "50f39b0885148731edf0eff5acfa251e58d25c9b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.MonsterCivilRelayTest.xml",
+      "size": 829,
+      "crc32": "b6bd6021",
+      "sha256": "bc74ba847d4ed6593e415149779a15d9a5afca8fc76a85f20ac5f0b46b9e1405",
+      "git_blob_sha": "e0251b0531ee46bf25848af3b9892f06deb468bb"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.MonsterDisastersTest.xml",
+      "size": 1696,
+      "crc32": "121d83ae",
+      "sha256": "a7e2ff0005d7991976140ecdbb0ce8198927897704bd4278b6238d7011b94194",
+      "git_blob_sha": "61d8ec49fa8b892ca3d4442b70b39bf5cce7687a"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.MonsterSocietyStateTest.xml",
+      "size": 1767,
+      "crc32": "fe0c47a8",
+      "sha256": "e8ead64df84ef42778a06989ce8790c21d5d6c0ea5510f60659e1a169de9c334",
+      "git_blob_sha": "35652699275d3920f4aa39d1d36819e34c01c8e5"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.monster.WorldClassThreatsTest.xml",
+      "size": 668,
+      "crc32": "7e57a77d",
+      "sha256": "537309c53ecbf871136df4391956148d2578785ad473c2588a56bcde878d2ca4",
+      "git_blob_sha": "b30f86b24bbb18d80e615ba1a693f80a848b8cc1"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.DeviceReadingsTest.xml",
+      "size": 1019,
+      "crc32": "7f4bdd7e",
+      "sha256": "a5dd01665f17a964c2648a105aebcd2459d6ec611a9fdd8a3bffaf2f9d2269d0",
+      "git_blob_sha": "3447a0101bbe72a1b112479096c347c015b3b2f2"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneChatTest.xml",
+      "size": 1171,
+      "crc32": "e583a5e7",
+      "sha256": "65ca24b61c71470529fdd7c7e5979a3856ea8cc66c734e6d86f7a14555ad79c9",
+      "git_blob_sha": "8639fcc5bcb7b2f155e9e66511f3fc9481edf4bb"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneCivicSourcesTest.xml",
+      "size": 774,
+      "crc32": "d76d309f",
+      "sha256": "2339583b8409cd08f42fd23a4a9ddefd203ccbdf79693042d5dc1afdffee33ba",
+      "git_blob_sha": "de542137ab0acb7ba6af56755018c915eb004c54"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneBankTest.xml",
+      "size": 779,
+      "crc32": "84ebb56a",
+      "sha256": "a87cd1582a0f66d539a12bc4fc4cee2dd69abc51dd0c494f5bfcad239b2c0223",
+      "git_blob_sha": "1bfe37ce7d6df3efca3051940735deef0f3e7485"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneConversationTest.xml",
+      "size": 497,
+      "crc32": "a3cedd93",
+      "sha256": "9fb625026a1830167aa8c71e6440199dc75f315ea503489ca4c356657cd12ec9",
+      "git_blob_sha": "8a34fb6dcf376a2a794d22d6de4448058e8e0feb"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneCredentialsTest.xml",
+      "size": 638,
+      "crc32": "d9d64061",
+      "sha256": "e6ce9fe65f90f87aa23ecc0ad8a8b52e8039daa767b611558deb76d9057e4a8c",
+      "git_blob_sha": "7d32d93508bf8e45fcb882381046227c56272068"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneEstateTest.xml",
+      "size": 738,
+      "crc32": "ae2a8715",
+      "sha256": "2de074bd35571756d5654e31f32aa72eeecb1797d53b75f95c605feb14c27d05",
+      "git_blob_sha": "2571e5958670c0bad106b8c38e0c6dc558b353ee"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneFeedTest.xml",
+      "size": 735,
+      "crc32": "1f170481",
+      "sha256": "687f88cf3c95e5292f09a01566769b7b589eda19af0148a3476367af09320069",
+      "git_blob_sha": "055412643e6691ab8b7b0f4166b5222f42681d24"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneFinanceTest.xml",
+      "size": 892,
+      "crc32": "5bc7fecf",
+      "sha256": "7112b118c8876b26488be8d2b26fd48a17b88861b580af18438c6a5304efa646",
+      "git_blob_sha": "ba142bf76468656d47f041b31147587959319318"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneInboxTest.xml",
+      "size": 717,
+      "crc32": "5f3993a9",
+      "sha256": "1a73e80336dd07263f13645b28c3e292ed5b35858e937322b3272d62ca673bc4",
+      "git_blob_sha": "061649749577a6f2401365bda6f7959a7fc61698"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneMapTest.xml",
+      "size": 722,
+      "crc32": "8c41afcd",
+      "sha256": "65ad0054cb9da25c62d4381425b128d9527697f0c6d75c5a8198eb75d055471c",
+      "git_blob_sha": "eb16a1a39c344c5caf75b07988c4e2bfabe56070"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneMarketTest.xml",
+      "size": 1429,
+      "crc32": "58a17847",
+      "sha256": "98faa8917a726e403ab719ff7bf810e54b31a77fc21ff5f3f1fb4ae0e41c4db1",
+      "git_blob_sha": "cec2c95c0345b7be62801df05dcc0d709043bd6c"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhonePreferencesTest.xml",
+      "size": 615,
+      "crc32": "9338bffe",
+      "sha256": "38a293d0cc753dfac5a9792c51318e091befc586d5c56494c734dd8e5274cb58",
+      "git_blob_sha": "2d15c1ae2819a984bab6710ea92764bc98536a16"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhonePublicTest.xml",
+      "size": 751,
+      "crc32": "6bf6c4c7",
+      "sha256": "c82029b8855332d5d1d946830a3cdc90d414b94ced00293a13a558cdea2ec2cd",
+      "git_blob_sha": "6e5993f5b7b00c647e274d5bb2ef64cf88475ea8"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneSafetyTest.xml",
+      "size": 1823,
+      "crc32": "5a3d5673",
+      "sha256": "26d6156fcef4f8ffe9c64b76e7e48939d03871ab70c42fabc71632618ed93ee6",
+      "git_blob_sha": "51be0865e717189c17f558b03ed876af936f66aa"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.phone.PhoneTravelTest.xml",
+      "size": 1296,
+      "crc32": "71c7169d",
+      "sha256": "4c9821b63a570167c67be675524e49680817eff097f28b4771330d843a501aec",
+      "git_blob_sha": "2a239fca3dcd31b5f878b04b7982287b6209f71f"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.platform.PowerCatalogTest.xml",
+      "size": 2311,
+      "crc32": "9680a2e7",
+      "sha256": "de4b2e1f06268b635cf4b3cd972b6744dfae861e9f27a0320bccd59b420ae944",
+      "git_blob_sha": "acf84d61801441923c4fea59577dc80b528e97b4"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.platform.extensions.ControlWindowTest.xml",
+      "size": 837,
+      "crc32": "8e2d7ddb",
+      "sha256": "09b4f447eeeda187e9b3ab018299b2ff2d58b58312e56d3383c145f726d8e150",
+      "git_blob_sha": "d772bb31348e2f38febae92da4393883005bcdf2"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.platform.extensions.FamilyModuleRegistryTest.xml",
+      "size": 846,
+      "crc32": "68bc0a87",
+      "sha256": "c6efa1db450d14ba25957d770e2bd21b9ed351d5d04a7a73a6b63959138922ed",
+      "git_blob_sha": "5ee849c5f90a94a3c04062cf4c85c4b7fc1f7c40"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.platform.extensions.NativePercentRulesTest.xml",
+      "size": 865,
+      "crc32": "8b380407",
+      "sha256": "13226b372fe61b1d6f3bce6c277f8f9d61b14bb71d192712d65c634d8ac2d060",
+      "git_blob_sha": "86aae3a8d198c7cb7190749894328015db37a6e1"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.platform.extensions.StatusRuleTest.xml",
+      "size": 1112,
+      "crc32": "308028ad",
+      "sha256": "d48ceb5089ce6bf15026ca278119960920c8b6265e201ea6c6b511405f18390b",
+      "git_blob_sha": "ebe5cff71f587cbde0573a8d4eb653631dc44694"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.policy.NewWorldPolicyHandoffTest.xml",
+      "size": 660,
+      "crc32": "03d68842",
+      "sha256": "8319ae4c61aa57b47a589572532133aba922c5d21c28d6be60fb7f862833ba42",
+      "git_blob_sha": "0db9f090779268c15f36ce9bd2af0962225feca0"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.policy.PowerOwnershipTest.xml",
+      "size": 1093,
+      "crc32": "4c3fe1d6",
+      "sha256": "a6b695bd83225c630740b748e5b778842b8b27678c1c9f4e4f9f11df94d1bd49",
+      "git_blob_sha": "640a6e2fa3f66010fd669a75afe4345290ec6c62"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.policy.PowerPolicyCodecTest.xml",
+      "size": 1419,
+      "crc32": "d277ac77",
+      "sha256": "bcf8deefb05f07cfc0aff185a0d2f89fe2e7b98d983e274fa0b60fdded4f75f2",
+      "git_blob_sha": "76945c1d3abfc351b6b5317ec302ede4833ed168"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.policy.PowerSelectionTest.xml",
+      "size": 1255,
+      "crc32": "0bbe1d22",
+      "sha256": "4783bf7b6d2fc6b2b9fb8fff27a1dd66a54dc52c06ad3207b2c54b26d66e4ecd",
+      "git_blob_sha": "4d70b373a934d98a4bf8c1183f069eb031a1bea5"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.power.AwakeningRulesTest.xml",
+      "size": 1340,
+      "crc32": "133f4130",
+      "sha256": "5eaf6b7a2c94bc51275998126f4c7ef0fcbfd781a576f399cea4ee9f5c84117d",
+      "git_blob_sha": "bb5489d5e34fde277968fa5961146fce0e426a5d"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.power.KineticChargeTest.xml",
+      "size": 1770,
+      "crc32": "a4970409",
+      "sha256": "71121858ca0ba966df09d57b03bd85cff4bf887cdd9ae6a487b474d1298bc0e6",
+      "git_blob_sha": "36a12a474afe2f057e3963969de42dab328d51f7"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.progression.AutomationControlsTest.xml",
+      "size": 678,
+      "crc32": "367fd08d",
+      "sha256": "6a72457b2152cdece7f3a6dddd8a2c4d80550384cf319d6e735048503dd8cb9e",
+      "git_blob_sha": "fb5998efcf5b93e7a385763143787e2e4e659738"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.progression.FamilyProgressTest.xml",
+      "size": 992,
+      "crc32": "9fb45170",
+      "sha256": "56e6823267469dcf5b62603501b921094a8fb6837abdd9e901c7a345368d7ffa",
+      "git_blob_sha": "84fd16284e4277dd12308fc253412c162708232d"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.progression.PowerMasteryCatalogTest.xml",
+      "size": 686,
+      "crc32": "c4ab5df0",
+      "sha256": "52705ee79f16217b04c504765c04436b5f8fe3b8e61f26476da95452e964acf6",
+      "git_blob_sha": "83094eac95449edd8b843ecbeb1b1d9d4f410143"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "size": 1545,
+      "crc32": "ed471794",
+      "sha256": "04867188d93efaae2f3a04ca5581538c9f703644122f71faec1c143c4b519f0b",
+      "git_blob_sha": "0f4c1dd236239f81d6a7f05ad1a74e7b2457d67b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.NativeGrowthStateTest.xml",
+      "size": 2718,
+      "crc32": "2bd1c8b7",
+      "sha256": "d81d00f192b9dbb3321b9caede1b73187e79168e8c9d520e55fe02f4ed7aa0dc",
+      "git_blob_sha": "6899fe5a645fc69532af420a7fab5cb7e4bf193c"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "size": 805,
+      "crc32": "165be71a",
+      "sha256": "5d2078be32e754d0b0d9d5265d05cba3ce144dbba32386cfe601cfd6fe44ecda",
+      "git_blob_sha": "0a74c22d7fe13160c9559311dd50eeb4a4a59746"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.NativePowerMigrationTest.xml",
+      "size": 964,
+      "crc32": "123aca63",
+      "sha256": "fb5d9274f8d8285473553abaf737f79000404d94444eac2faf792142b3e0f958",
+      "git_blob_sha": "7b6de5e1103569a14492a732938b688c6664803d"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.NativePowerStateTest.xml",
+      "size": 1567,
+      "crc32": "35e6d0c3",
+      "sha256": "2a4e81d888943b85fbbe190f15b81ff81ace6b4a69036e52a55506bd5af9ec0b",
+      "git_blob_sha": "85114ad0805085af3f6be92bdc392c4dd0adb388"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.NpcGrowthLedgerTest.xml",
+      "size": 1191,
+      "crc32": "76db1a84",
+      "sha256": "ba50541a1e5f54eb6902ff8754b1d1d6c596149001e1a9bfb8d5d31f06b352f2",
+      "git_blob_sha": "cd5932ae474b2b72eaa0e653082fe797e0313698"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.NpcGrowthProfileTest.xml",
+      "size": 1305,
+      "crc32": "e8514e21",
+      "sha256": "b93511dec38427e0da2811a4116f8295d31d60dcccdc42a66e5203c8ae02b7f2",
+      "git_blob_sha": "f44952cfa91cfc29d2a64fc04d16642633d9ff11"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.SocietyDirectoryTest.xml",
+      "size": 889,
+      "crc32": "4d3d32b6",
+      "sha256": "53183be44835d0bcbb383e831c7a1e7cc72d65c64b04ae2d67ae4c1c29c6000e",
+      "git_blob_sha": "36c6d9b6516a9d9b37c79e6b5cf47ded20003fd6"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.civic.CivicStateTest.xml",
+      "size": 4657,
+      "crc32": "e7751642",
+      "sha256": "98eb0c4a5e1b88e7bfd6a01589b4812a2968de30c07014403f05f457af6edc6a",
+      "git_blob_sha": "b37d539e8cde7b8c07475f5796c08bdbf6efcc6a"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.civic.GateRightsStateTest.xml",
+      "size": 2695,
+      "crc32": "16276756",
+      "sha256": "77b6ed016d068c4512401d9be291d6196ece6114bce23329144ba6cbe3adf023",
+      "git_blob_sha": "e0588b04f2fbe36ecc1c1fb6d84647e543d7767c"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.civic.NationalRecognitionRulesTest.xml",
+      "size": 667,
+      "crc32": "fd079377",
+      "sha256": "4f37a717a5930de9beaf5e3ccee4d8ad4e77030709378ba353ee2250a817fd66",
+      "git_blob_sha": "27e7ef15f2855ec628fbf80ae5d4341d545eb4d1"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.civic.RecognitionSummitRulesTest.xml",
+      "size": 641,
+      "crc32": "a54446df",
+      "sha256": "ce2df1dc3a2a9346fc71042f3758dfa213c9a63b43dcf1ffd4b126c7a8f1c8e8",
+      "git_blob_sha": "e33bfc3a243df827440d72b529d5c2594e9f64dd"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.AgentRecruitmentTermsTest.xml",
+      "size": 505,
+      "crc32": "73c2655d",
+      "sha256": "fbc8e5cbd9f01aef726129051a25e3ee1fc5ff5af08597ec47fa80b4f42fcf9c",
+      "git_blob_sha": "7b2c092f2ec91ec3730dea1c06203c414aa3ed02"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.CommerceRulesTest.xml",
+      "size": 811,
+      "crc32": "7158504b",
+      "sha256": "9a0857f0f402c5eaa797620fde834dd0483f85837f6d9284b3437bdfaebf4619",
+      "git_blob_sha": "edfba6ec879c4f1bb50786004e31f64375174e8e"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.DungeonMaterialEscrowTest.xml",
+      "size": 1169,
+      "crc32": "c46ed9d3",
+      "sha256": "4c151e64132808334d7de1be15b2795472347843f2c6c162fbe4f65a40557703",
+      "git_blob_sha": "415b4770cb13eabbb319796eb0fb24c4bee07549"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.DutyArmamentPolicyTest.xml",
+      "size": 660,
+      "crc32": "d21f9504",
+      "sha256": "38b459090b6034aa7aa75c39717ca635afd9f52e1cd09c5679d1f3bbf237a6fb",
+      "git_blob_sha": "ec925e3bf444957a23569aa412012625cb78edf1"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.GuildFiscalRecoveryTest.xml",
+      "size": 661,
+      "crc32": "e171d1b1",
+      "sha256": "0f48a5c92d5ab9e5dc47f1a87fc6d7a8ce51908596a8117a454f282f2dc1ca5b",
+      "git_blob_sha": "8f3cacf41ebb661984278722bbe4c8720613f11b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.IndustrialKnowledgeTest.xml",
+      "size": 805,
+      "crc32": "74d56eae",
+      "sha256": "e1545bd374895f08a521a3105f70df7af44e650b299e91f11e6bbfefcd6c09d5",
+      "git_blob_sha": "46ffaf9d9b5c078cc9f4f5c1442cf3585aad0e00"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.MarketListingDetailsTest.xml",
+      "size": 945,
+      "crc32": "3da27721",
+      "sha256": "c44049fd8bdd61fd046fb2bbf915a21f26692f35468d4ad852e0197b7b2e2d9f",
+      "git_blob_sha": "bbb234e86c56362801707d5726a025cb462e137a"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.RegionalFreightRoutingTest.xml",
+      "size": 684,
+      "crc32": "67374047",
+      "sha256": "1e8c1c99721ca320377a830c806deb8628f8a1d9d29e7d3867f264b408492451",
+      "git_blob_sha": "9a2bf297c109d57748209ba6f0b4e3b5e4fe07a0"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.RegionalPricePressureTest.xml",
+      "size": 509,
+      "crc32": "27f19e36",
+      "sha256": "ea18ca18098c6afbf7e0b850d9b95c77b9a0d4fbba4bb91405bc44275bfef286",
+      "git_blob_sha": "9543cdf02371e2e0ae35df765aeb71dbb17eeacb"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopAutonomyTest.xml",
+      "size": 683,
+      "crc32": "4cf10391",
+      "sha256": "c5464cc2b144b05420696654bec711cbe0c33fb23d6e2732c452e6fde0478b17",
+      "git_blob_sha": "2968b873e608439be7c51fa01b189e9aec7dc9a6"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopFuelTest.xml",
+      "size": 829,
+      "crc32": "f699915f",
+      "sha256": "e5723758a38229e927ca91c5e42daa80ff1e15624ab2df2581ddfbd60982e6c8",
+      "git_blob_sha": "c4645dd00ad21d237f008932cd3426301409a3bd"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopMotionPlanTest.xml",
+      "size": 817,
+      "crc32": "d1b677d8",
+      "sha256": "4f729968aefeb7453131aed837a06aaf30549acf77d0136b2213e39f5e64115f",
+      "git_blob_sha": "2b804344ba2e92c9d082e907b5c04ab5fb0d837e"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopProbeCursorTest.xml",
+      "size": 959,
+      "crc32": "f91c25f9",
+      "sha256": "254742628bac38101b0eae2c44562fb0f57602e6b7b1accb28df0d139b80c1b8",
+      "git_blob_sha": "11a4310a5d31bed573dac2fd78e5ec4a84f51501"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopReservationsTest.xml",
+      "size": 1335,
+      "crc32": "068939d0",
+      "sha256": "f894738d5790d6513162662ef57e8180cb07ecd5e323e3fae6b33f8cf260e3d6",
+      "git_blob_sha": "8188854784b440197e2accdf8d0f25139e02290c"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "size": 698,
+      "crc32": "d96f72de",
+      "sha256": "8c096649974512dcbd9086a180c6cd34690ee38db452ae0489ad8c9d765d0eec",
+      "git_blob_sha": "634915a5bcaf48ee0a8f4b10a944ffc1e4d50b35"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.FoundingEliteIdentityTest.xml",
+      "size": 712,
+      "crc32": "bc3099a9",
+      "sha256": "5feab196593891c9e3c7281dee89538db379a79d525a908ee9e304b5bb7b1fb9",
+      "git_blob_sha": "235bdf40d5d0fe9100e5de94c8a0447e7163bfc7"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.FoundingGuildManifestTest.xml",
+      "size": 683,
+      "crc32": "ec294752",
+      "sha256": "89d22433a65cf35933f7e9fe3daca20f81ca98fa44186c4782638914defd9751",
+      "git_blob_sha": "d4286bd5fd595d2144d85b843d8827c02a0cab44"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.FoundingGuildMemberIdentityTest.xml",
+      "size": 530,
+      "crc32": "a3aaebc1",
+      "sha256": "e486da9be00e6ddd0135767bd4e36e06075e4e9610e50c579b2d8f435929e2f7",
+      "git_blob_sha": "edccbed55bf7093c7f8fefe5768ee79ab4263a7a"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.commerce.WorkshopSupplySelectionTest.xml",
+      "size": 1199,
+      "crc32": "649965c6",
+      "sha256": "d33a6f8c09d706da579d2d64a3d7a96de9f23b04dbc3b77859d61c3709dbe40f",
+      "git_blob_sha": "0be7e2dad5b3a3943d9e1b733f18a2a1abc0ffcc"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.FoundingGuildMemberRosterTest.xml",
+      "size": 708,
+      "crc32": "fae65820",
+      "sha256": "f84e8f307326a714e1644cabb07d246519920e41e0ed66fcc3ffe7aa74a2d990",
+      "git_blob_sha": "fdded753ebbd9b24132d375fe2bd6e2848f55e03"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.FoundingGuildNamesTest.xml",
+      "size": 852,
+      "crc32": "5e8e30ba",
+      "sha256": "d7689959e6685c79298d51a52766ba5384c84eb316aee4fb7cb1b207458f041f",
+      "git_blob_sha": "ed31daecd9b8083b36cb23d7faedbfee3a46a951"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.FoundingIndependentRosterTest.xml",
+      "size": 680,
+      "crc32": "ecada32e",
+      "sha256": "347ca2b48cdc1754d0e66107809d22f7bb5b8c9f0c69c86ccb0d62bc37cef589",
+      "git_blob_sha": "a6953c63a16042939ff9e4c0d3bbd50cf6599be0"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.FoundingPopulationBudgetTest.xml",
+      "size": 525,
+      "crc32": "d4d7e057",
+      "sha256": "14b0a77c7554f76e5d4b0b9a3531893e78a0e154a872adc95030b1f62a485535",
+      "git_blob_sha": "fe3987d9e23b1493859a72017f0edaf4dbc1e4d9"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.FoundingQuotaAllocationTest.xml",
+      "size": 706,
+      "crc32": "c5f70757",
+      "sha256": "ca9252347cce6853acfb7620a4225f023df2e76e60cb59c9d119754f82132217",
+      "git_blob_sha": "7934cdb8ed404eb7bf0607ce32bbc0119cef4633"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.NewWorldSocietyHandoffTest.xml",
+      "size": 842,
+      "crc32": "682b8c00",
+      "sha256": "90f8688fea7a0fb4579ced3680d34890e55dad3d4c15511927c63b5aa9e469f0",
+      "git_blob_sha": "30fc55f6592a91085e1e0784ada268f7c770b01f"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.OriginalEliteCandidatesTest.xml",
+      "size": 853,
+      "crc32": "799ac741",
+      "sha256": "d47bd67a795c3c92d9473c8174a2342ee3ec628e8dfc9ef8b481b152ea6f7b7e",
+      "git_blob_sha": "6a34d287f01eab7958031dd665f527982961c3bd"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.SocietyGenerationPlanTest.xml",
+      "size": 1107,
+      "crc32": "58020af1",
+      "sha256": "e6cacedeab443298b0a5defdb87c34af6f4bc4031d02e9e8502d65e348c8d493",
+      "git_blob_sha": "52f7522dc0242947b10b1bb3ce79cd8a60ee0bb3"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.SocietyGenerationSettingsTest.xml",
+      "size": 823,
+      "crc32": "102bbba5",
+      "sha256": "13d8f9d380c026867995ec79e11362bacccf2e18308542c8dbecb46b5dcdcd8c",
+      "git_blob_sha": "99e85a850b117745733c950a75d0f195a37428ac"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.generation.OriginalSocietyCandidatesTest.xml",
+      "size": 837,
+      "crc32": "998678ef",
+      "sha256": "df3c1b741486a98fb2d01c0d01f704bcee55263fbab56e1ffd69f8fbef0c0920",
+      "git_blob_sha": "b4adba0f838c17a939e44a1bd3b42445ba1301ce"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.life.FamilyStateTest.xml",
+      "size": 1442,
+      "crc32": "81fac850",
+      "sha256": "9a9d037e7401b15cc43782722ec334dd81afd84f6685264bb7560652b5097fe4",
+      "git_blob_sha": "d757b982a83bda702628af60fff87b8f655907f1"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.life.AcademyQualificationsTest.xml",
+      "size": 499,
+      "crc32": "7f2cae34",
+      "sha256": "9f34f4c5e6e2d81571b8c62f379020ab184ff1e5538be24be4533139767b71ed",
+      "git_blob_sha": "b0df578c3dadce6092921e4362842586c4ac5a88"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.life.PlayerAcademyProgressTest.xml",
+      "size": 830,
+      "crc32": "cfd58400",
+      "sha256": "a4f28360ffbc061facf51d14702256abf4799932ab27dd435c4ca374bdb504a1",
+      "git_blob_sha": "0f5484a017b19ecd091401b7d4606cf9fee5111d"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.life.LifeStateTest.xml",
+      "size": 2533,
+      "crc32": "b35e574d",
+      "sha256": "d0a7ec0fb53fa48926e558f247910f3a34723ed2978c9d88afa2bebc82ba07be",
+      "git_blob_sha": "1876e95f11c38f523e9e706edbf12b4fc03d8fea"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.raid.RaidDebriefLedgerTest.xml",
+      "size": 639,
+      "crc32": "130086eb",
+      "sha256": "ed2533d762b70755929d30ca360a45ce87658b08be19a71222d5853e8ef1a948",
+      "git_blob_sha": "c932f59caf3a16d3ba60f14f64f31416ecac0a26"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.raid.EmergencyResponderPolicyTest.xml",
+      "size": 677,
+      "crc32": "313d98c6",
+      "sha256": "0af2c38abe915ceb5393b075e76118a6f4e25513a4459d0462b11964db58c7cd",
+      "git_blob_sha": "000fc251ebe5225f6d1ddd88a3aa206e6d393fb9"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.raid.TacticalRaidAssessmentTest.xml",
+      "size": 697,
+      "crc32": "c1c8d31c",
+      "sha256": "018d8a7c3e3ad7838151c58bb8058dc224b89f5e4af4b62e8d31ff7d7c011c7c",
+      "git_blob_sha": "9e93c0b4c2420d6cd28902cf3e3f06315d2f5bc0"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.society.raid.TacticalDecisionRulesTest.xml",
+      "size": 663,
+      "crc32": "80425e41",
+      "sha256": "149e737c6e3acc5a531d915866f59b61f553723c3f4ef6530b3508d46901b228",
+      "git_blob_sha": "caaf65a0d36dcbd74b8ad32e490a81e41a95b517"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.test.NativePassengerObservationTest.xml",
+      "size": 1444,
+      "crc32": "1d712caf",
+      "sha256": "6829f6c3ace7ba4520f2bbffefa8c90daba46ed59792c73fa93deac37f8aeae6",
+      "git_blob_sha": "0958f447f25343c5926703f2a163d2e98d42e581"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.test.NativeTimetableBoundTest.xml",
+      "size": 810,
+      "crc32": "cf244641",
+      "sha256": "e2df85f357b4d926e34b0f4813570447abc0b833e9f73e6ada2dd21eb845143e",
+      "git_blob_sha": "aade896907387c4962d0fe830d50a79e0308a207"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.tournament.TournamentStateTest.xml",
+      "size": 3567,
+      "crc32": "ac19fc94",
+      "sha256": "287857c48896edee62136b06d736541524f802e2046489d444e5c02bf5658bf4",
+      "git_blob_sha": "6f34cae9e66268504fb6d2415c0d29925bfd6fb8"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.transport.RoadNetworkPlanTest.xml",
+      "size": 2417,
+      "crc32": "c83f7300",
+      "sha256": "70d437faf57d722507a4c1d8e7d1bf1efa0ef31defc8563d3ddaad9834011413",
+      "git_blob_sha": "50c0cbcd253ae815d2690f3168731532a1b4d89b"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.transport.roads.RoadConstructionPlanTest.xml",
+      "size": 1575,
+      "crc32": "30230543",
+      "sha256": "c36822f5fbfd1aa960eb69c8abcea3920e0609b2e62be782eba5e07a1ce0e05b",
+      "git_blob_sha": "c00c971a1243419db2c523e5b414ff5a586a223a"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.transport.service.NativeTransportClockTest.xml",
+      "size": 1923,
+      "crc32": "5f749167",
+      "sha256": "21c675e8bf44a047334675b05f07a57c942cfc9a795d13a4f7f26b1ef5f62602",
+      "git_blob_sha": "ff93b845b1aed746b14eb7886745d54b635108ac"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.transport.service.RoadVehicleRouteTest.xml",
+      "size": 2093,
+      "crc32": "43fea004",
+      "sha256": "c44a2ba8a686819cc581f05c61c558c50ae55f5bdd521c75d2aaa7515ff2bf9a",
+      "git_blob_sha": "3d08dca6028e4f743c801134764f85e877a15279"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.transport.service.SingleTrackDispatchTest.xml",
+      "size": 1060,
+      "crc32": "6d2ff61c",
+      "sha256": "a40ae5f21c8a22d11b4ad692206ce71ed7c083faf6e9b91a1b7f94aa7333ae2a",
+      "git_blob_sha": "a3402f553d0a6a9642944332938d905fd34a4b1d"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.transport.service.TransportStateTest.xml",
+      "size": 5644,
+      "crc32": "91230761",
+      "sha256": "5a202f5ae59ec60a5f237924e7a17accfbb9dc1d7a881e86f74fd435db343672",
+      "git_blob_sha": "fafb5801c286fdbfcde5f82c3ed2b57d3c391e9d"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.worldgen.CityGenerationDomainsTest.xml",
+      "size": 1367,
+      "crc32": "98c04ab6",
+      "sha256": "43b767010d719e8183bca9365cfadd65ed184f393a1ec8a3abc8cd4e7083f3be",
+      "git_blob_sha": "3ff4d75d028bbe7869957c27277628a14432dc80"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.worldgen.CitySitePlanTest.xml",
+      "size": 1375,
+      "crc32": "3f06a833",
+      "sha256": "bb34130bcb5e46bd47b87b93370ed737eaea430e3b507ca8037a3973d2db2958",
+      "git_blob_sha": "ac6adfb63869fd4bf22a0feaf050be1b18f23f64"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.worldgen.CityStructureReferenceFactsTest.xml",
+      "size": 1401,
+      "crc32": "4f6a01eb",
+      "sha256": "d9919396e642a722ebda27873c170a31e5cb1dac8ef72f1287cf17c632cc8e58",
+      "git_blob_sha": "adba894c0dbd8fdc5446b1b9e80ee0664c1c7165"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.worldgen.CityTerrainSurveyTest.xml",
+      "size": 2747,
+      "crc32": "ddcbaaa0",
+      "sha256": "739bd738ac7f7c8415958ff28f90d71816d316b1e8f3138f8a087b78d32cb74c",
+      "git_blob_sha": "e268cad7423a365932fad9133e63b5d54c245fa6"
+    },
+    {
+      "path": "test-results/test/TEST-com.huntersandgates.worldgen.NewWorldCityHandoffTest.xml",
+      "size": 824,
+      "crc32": "e1ed105e",
+      "sha256": "8513bc80fd1b82b32f8046b210720bdd17a585ae5131559abe8a30bc1dff399a",
+      "git_blob_sha": "d4552590a4e5ca3b2adeaa1e71cf10b1eb6bdea5"
+    }
+  ]
+}

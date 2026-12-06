@@ -1,0 +1,19 @@
+{
+  "inspected": {
+    "passenger_flight_leg1_arrival.png": "Player stands on the marked destination platform beside the native A320.",
+    "private_charter_leg1_arrival.png": "Player stands on the marked opposite destination platform beside the native A320.",
+    "private_helicopter_airborne.png": "Occupied helicopter, rotor, native controls and fuel HUD are visible above surrounding terrain.",
+    "private_plane_airborne.png": "Occupied private utility plane, native aircraft controls and fuel HUD are visible above the runway.",
+    "reopened_private_helicopter.png": "One complete rendered helicopter is visible on the helipad after reopen.",
+    "reopened_property.png": "Readable penthouse interface shows Owner: player, Access: permitted and wallet769208."
+  },
+  "kind": "Independent manual visual review of selected unmodified original PNGs",
+  "limits": [
+    "Exact owner/body/registration identity and no-duplicate conservation come from strict native receipts, not from identifying pixels alone.",
+    "The property UI does not itself show an aircraft body; the separate reopened helicopter still is retained.",
+    "Only these six of58 original PNGs received manual visual inspection; the full strict verifier checked all58 originals.",
+    "No image was resized, cropped, regenerated or modified."
+  ],
+  "schema": 1,
+  "source": "3726d7c709efcf73698f6be857a79bca257968d6"
+}

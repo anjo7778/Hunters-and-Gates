@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "derived_source_review_bundle",
+  "source": {
+    "git_blob": "90abe1c61bc6486aa0676e028c58e7e11b5a1581",
+    "bytes": 114461,
+    "sha256": "a92e033581fdfd0fd769ae724df282897b576d3952e401e7abeaeab0ab7231cc"
+  },
+  "patch": {
+    "git_blob": "518e00b4aa587795733fdac3e1e329092f951ac7",
+    "bytes": 4422,
+    "sha256": "bf6266c85b1daf342b42ef6382064b952166e0fbaeeaa69e35238d26d0539970"
+  },
+  "files": [
+    {
+      "file": "README.md",
+      "repository_path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/README.md",
+      "size_bytes": 3107,
+      "sha256": "bbefeb3d04e682414a417d237e70c91719fd1cf3d797db9145298eed6a84a8ae",
+      "git_blob": "8c9005514b4e262daad237ff38bac921318ab0c1"
+    },
+    {
+      "file": "candidate.patch",
+      "repository_path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/candidate.patch",
+      "size_bytes": 4422,
+      "sha256": "bf6266c85b1daf342b42ef6382064b952166e0fbaeeaa69e35238d26d0539970",
+      "git_blob": "518e00b4aa587795733fdac3e1e329092f951ac7"
+    },
+    {
+      "file": "check_geometry.py",
+      "repository_path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/check_geometry.py",
+      "size_bytes": 5823,
+      "sha256": "566dbad2142bbf9707f1463d71e3f1033448438004e668cebeffb8877469b3d1",
+      "git_blob": "7ffd741c7b7ee1779fcda4a01aa0fe58ac71eca5"
+    },
+    {
+      "file": "composition-review-19.json",
+      "repository_path": "docs/evidence/phase6-native-closeout-source-review/adjacent-floor-composition-19.json",
+      "size_bytes": 14635,
+      "sha256": "644c8a2d3c9a8365880d5732db30639be0b41b183c1e97eb1e12fdd70fd51261",
+      "git_blob": "440203f2b260ee60553005b0624d66622f72eb28"
+    },
+    {
+      "file": "geometry-controls.json",
+      "repository_path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/geometry-controls.json",
+      "size_bytes": 2211,
+      "sha256": "5c3b5d5cbeb42126c6fae390bb218e51673c4655e25235eb18ce3ca2f290f6cd",
+      "git_blob": "d1be7a553d939344f022dfcf3bc5934d0aaaaee1"
+    },
+    {
+      "file": "peer-ci-review.json",
+      "repository_path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/peer-ci-review.json",
+      "size_bytes": 5970,
+      "sha256": "2d33b1fec0e9e0c5e085db991cfd7fb6c2502390e66109879a3781ac194cbe78",
+      "git_blob": "66e8bc8160439bb7e099b2d2444e6a7a57f3033f"
+    },
+    {
+      "file": "peer-source-and-original-binding.json",
+      "repository_path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/peer-source-and-original-binding.json",
+      "size_bytes": 6633,
+      "sha256": "8b4ebd8158c093b60e7c5889540c7ee82d45ed5cda60c5dc738c40c7bc37f254",
+      "git_blob": "dbae3686482bc85fbb0104fcd9fecca3660f2dba"
+    },
+    {
+      "file": "root-review.json",
+      "repository_path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/root-review.json",
+      "size_bytes": 4184,
+      "sha256": "7eb6d497196dcee13daaa3ca91cee261e9606b055624992969f3946c1d2c995e",
+      "git_blob": "928269448789a7f4fbaafaaab845a58f5ed12079"
+    },
+    {
+      "file": "source-proof.json",
+      "repository_path": "docs/evidence/phase6-rail-adjacent-floor-90abe1c6/source-proof.json",
+      "size_bytes": 4300,
+      "sha256": "51e204a17298a498b7d373e69bd85d932d00ee21c4a6505f035bcc19f6b85ea8",
+      "git_blob": "7236c350089f35efb170659f8cb30baa9cf41618"
+    }
+  ],
+  "limits": "Original runtime failure remains failed. Exact source and patch were actually uploaded; bundle upload identities are recorded by a separate handoff."
+}

@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "status": "COMPLETE_IS1_COLLISION_BOUNDARY_SOURCE_CHALLENGE",
+  "identities": {
+    "full_snapshot": {
+      "size_bytes": 3062,
+      "sha256": "593922f14790f46a01e508cb5b79ae213d9c4da7983c8b27462ed84a684170ae",
+      "git_blob": "f54676ab26ffdd3f33374b138eb62170040c78c0"
+    },
+    "without_snapshot": {
+      "size_bytes": 3070,
+      "sha256": "96cc110f64be986336019ca4af15b450f15be043350f735f8890c58bccd19d2f",
+      "git_blob": "94c7f08d94eae7b21d35f8ceef7bc8f5d16381fb"
+    },
+    "helper": {
+      "size_bytes": 14357,
+      "sha256": "c257929ab58aa7dde3fbfd115ba54086fdc299dab20409274e453cd5c2e35f33",
+      "git_blob": "9bf6133219bdb8044a6c9f190628159d2f5f7402"
+    },
+    "targets": {
+      "size_bytes": 11128,
+      "sha256": "e061e2dbae9b0d45caa2f98502f268cdb8f6b90e18cfcf5d650e7849d1ef83f1",
+      "git_blob": "8ccac72d09e8d8b6af553c6c09cb8ee7cd875f26"
+    },
+    "combat": {
+      "size_bytes": 43358,
+      "sha256": "8b517fe4cbba7d76ddca1f894eee0334731492f79bb61edf672bc86002fade9b",
+      "git_blob": "73b5a1c5ae48d19b78341c3050224072942b96ed"
+    },
+    "fixture": {
+      "size_bytes": 24654,
+      "sha256": "eb7ea24e293a676cc3009feb19f2adfd83dd43d1636caea6f0ffcac6a4630f12",
+      "git_blob": "fb65378beee2e70a28e8936377d95d7a509f30c8"
+    }
+  },
+  "check_count": 66,
+  "checks": [
+    {
+      "label": "full_snapshot complete text",
+      "pass": true
+    },
+    {
+      "label": "full_snapshot exact identity",
+      "pass": true
+    },
+    {
+      "label": "without_snapshot complete text",
+      "pass": true
+    },
+    {
+      "label": "without_snapshot exact identity",
+      "pass": true
+    },
+    {
+      "label": "helper complete text",
+      "pass": true
+    },
+    {
+      "label": "helper exact identity",
+      "pass": true
+    },
+    {
+      "label": "targets complete text",
+      "pass": true
+    },
+    {
+      "label": "targets exact identity",
+      "pass": true
+    },
+    {
+      "label": "combat complete text",
+      "pass": true
+    },
+    {
+      "label": "combat exact identity",
+      "pass": true
+    },
+    {
+      "label": "fixture complete text",
+      "pass": true
+    },
+    {
+      "label": "fixture exact identity",
+      "pass": true
+    },
+    {
+      "label": "full source",
+      "pass": true
+    },
+    {
+      "label": "full timeout100",
+      "pass": true
+    },
+    {
+      "label": "full original normal call",
+      "pass": true
+    },
+    {
+      "label": "full error-free capture",
+      "pass": true
+    },
+    {
+      "label": "full one available body chunk",
+      "pass": true
+    },
+    {
+      "label": "full no observed fallback",
+      "pass": true
+    },
+    {
+      "label": "full translated body captured",
+      "pass": true
+    },
+    {
+      "label": "without source",
+      "pass": true
+    },
+    {
+      "label": "without timeout100",
+      "pass": true
+    },
+    {
+      "label": "without original normal call",
+      "pass": true
+    },
+    {
+      "label": "without error-free capture",
+      "pass": true
+    },
+    {
+      "label": "without one available body chunk",
+      "pass": true
+    },
+    {
+      "label": "without no observed fallback",
+      "pass": true
+    },
+    {
+      "label": "without translated body captured",
+      "pass": true
+    },
+    {
+      "label": "without passes server_level",
+      "pass": true
+    },
+    {
+      "label": "without passes finite_destination",
+      "pass": true
+    },
+    {
+      "label": "without passes body_area_available",
+      "pass": true
+    },
+    {
+      "label": "without passes negative guard body_below_min_height",
+      "pass": true
+    },
+    {
+      "label": "without passes negative guard body_above_max_height",
+      "pass": true
+    },
+    {
+      "label": "without passes negative guard body_outside_world_border",
+      "pass": true
+    },
+    {
+      "label": "without native noCollision false",
+      "pass": true
+    },
+    {
+      "label": "without complete body helper false",
+      "pass": true
+    },
+    {
+      "label": "without original standable false",
+      "pass": true
+    },
+    {
+      "label": "without later capture absent floor_chunk_present",
+      "pass": true
+    },
+    {
+      "label": "without later capture absent body_contains_liquid",
+      "pass": true
+    },
+    {
+      "label": "without later capture absent floor_sturdy_up",
+      "pass": true
+    },
+    {
+      "label": "without19 collision-view block-state decisions",
+      "pass": true
+    },
+    {
+      "label": "without original support write true",
+      "pass": true
+    },
+    {
+      "label": "full native noCollision true",
+      "pass": true
+    },
+    {
+      "label": "full later stages returned",
+      "pass": true
+    },
+    {
+      "label": "full37 collision-view block-state decisions",
+      "pass": true
+    },
+    {
+      "label": "full original support write false",
+      "pass": true
+    },
+    {
+      "label": "fixture chunk-snaps actor",
+      "pass": true
+    },
+    {
+      "label": "fixture original cross-chunk destination",
+      "pass": true
+    },
+    {
+      "label": "fixture saves and changes one support cell",
+      "pass": true
+    },
+    {
+      "label": "fixture restores original support",
+      "pass": true
+    },
+    {
+      "label": "initial standable before saved return/witnesses",
+      "pass": true
+    },
+    {
+      "label": "terrain original lazy availability then noCollision",
+      "pass": true
+    },
+    {
+      "label": "native entity collisions delegated",
+      "pass": true
+    },
+    {
+      "label": "actual guarded block view and fallback",
+      "pass": true
+    },
+    {
+      "label": "collision view returns itself",
+      "pass": true
+    },
+    {
+      "label": "standable original lazy body before floor and liquid",
+      "pass": true
+    },
+    {
+      "label": "standable sturdy after failed-body return",
+      "pass": true
+    },
+    {
+      "label": "full actual translated destination minus10x",
+      "pass": true
+    },
+    {
+      "label": "full actual distinct native X chunks",
+      "pass": true
+    },
+    {
+      "label": "full original snapshot lacks arena origin or rotation",
+      "pass": true
+    },
+    {
+      "label": "without actual translated destination minus10x",
+      "pass": true
+    },
+    {
+      "label": "without actual distinct native X chunks",
+      "pass": true
+    },
+    {
+      "label": "without original snapshot lacks arena origin or rotation",
+      "pass": true
+    },
+    {
+      "label": "exact source span fixture:81",
+      "pass": true
+    },
+    {
+      "label": "exact source span fixture:311",
+      "pass": true
+    },
+    {
+      "label": "exact source span targets:63",
+      "pass": true
+    },
+    {
+      "label": "exact source span combat:398",
+      "pass": true
+    },
+    {
+      "label": "exact source span combat:581",
+      "pass": true
+    }
+  ],
+  "findings": {
+    "without": {
+      "normal_standable_result": false,
+      "body_area_available": true,
+      "body_no_collision": false,
+      "body_loaded_and_unobstructed": false,
+      "body_chunk_returns": 1,
+      "missing_body_chunks": 0,
+      "block_view_decisions": 19,
+      "unavailable_neighbour_fallbacks": 0,
+      "support_setBlock_result": true,
+      "later_floor_liquid_sturdy": "unreached by the preserved false-body short-circuit; snapshot has no successful capture"
+    },
+    "full": {
+      "normal_standable_result": true,
+      "body_area_available": true,
+      "body_no_collision": true,
+      "block_view_decisions": 37,
+      "unavailable_neighbour_fallbacks": 0,
+      "support_setBlock_result": false
+    },
+    "collision_kind": "Unresolved block-shape versus delegated native entity collision; no blocker or shape is retained.",
+    "fixture_setup": "Only one support cell is changed/restored. This fixture does not prepare or clear the translated body volume.",
+    "arena_scope": "Chunk crossing does not establish template-boundary crossing. The provided snapshots/source do not bind actual helper origin, rotation or template extent.",
+    "next_boundary": "No production safety relaxation follows. Before choosing a fixture-body preparation change, establish ownership of the exact destination volume from saved template/origin evidence. Otherwise the narrow next measurement is the original collision decision kind/operand at its original traversal, not a second rescan."
+  },
+  "scope": "Saved snapshot/source only. No XML/run reinterpretation beyond Native's separate owner analysis, new template acquisition, JVM/native call, original/ZIP endpoint, source edit, tree or ref."
+}

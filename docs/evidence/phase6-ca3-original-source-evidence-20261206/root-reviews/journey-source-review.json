@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "CLEAR_HELD_CLOSED_WAIT_CORRECTION_FOR_NEXT_COMBINED_SOURCE_REVIEW",
+  "baseline": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "candidate": {
+    "size_bytes": 177429,
+    "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+    "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+  },
+  "derivation": {
+    "size_bytes": 5774,
+    "sha256": "9d2f4da7835db260d364c027e6cb6ee45ae3f9a51f22c4734cf5a79bedd03356",
+    "git_blob": "1264772d9fe7dcb22f3dfc1725bf8112383d0615"
+  },
+  "patch": {
+    "size_bytes": 5424,
+    "sha256": "a51179f4aa7cc26f2fa4b8dcc9d06065e941ebd8055e4f92c76b0c299f728116",
+    "git_blob": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec"
+  },
+  "complete_forward_reverse_exact": true,
+  "spans": 5,
+  "independent_actual_diagnosis": {
+    "size_bytes": 8959,
+    "sha256": "118b8fc1064cad9c42573cd0cde777895fab7b92dbdda544d4740493cf15fc03",
+    "git_blob": "5b98c5c1e17ff4c6a3604a662603fd4394a96a5e"
+  },
+  "independent_source_peers": {
+    "ci": {
+      "size_bytes": 4677,
+      "sha256": "0a3976ea80c75801d6306428d8d1cad66315c78d293bd2e1c37df4d985f19beb",
+      "git_blob": "341aff2990da37e621e933cf66d72081e8e2cd3b"
+    },
+    "native": {
+      "size_bytes": 3914,
+      "sha256": "dd337e011b815cd04d9df6da13e9ad7bb82e3a1b102d14ec7811c51d1a8aeecb",
+      "git_blob": "7b9609562d794d317742ad1b7d2dcf2f9167113a"
+    }
+  },
+  "author_source_map": {
+    "size_bytes": 11035,
+    "sha256": "c0d7c9b864ea88ce2fd1b2f44a3bd1d1209bc8af38dd14feab76fabc03e7053e",
+    "git_blob": "055286eff49ac559d08fa0f415e82622467967d9"
+  },
+  "findings": [
+    "The existing support validator runs before the original client-native scan and reconciliation. A carry can detach only owner.prepared identical to the current leg window, still held and positively closed after that validation, under valid same player/level/ticket/journey/leg context.",
+    "Visit loss is separated from invalid owner/scan context. Invalid context retains the original reset; carried windows add their own original context pins plus screen invalidation before hold processing.",
+    "The existing reset still retires current-visit owner, path, recovery, input and released-path state. It cannot delete the detached completed wait, and no new approach owner can replace that retained window.",
+    "The existing no-candidate path retains ordinary crouched waiting, while actual support/actor loss clears the window. Exact same vehicle/car/model/box/transformed-target equality from the original eligible-open list remains required before fresh release and native admission.",
+    "The 5-span entire-source inverse proves all other bytes unchanged; source peers independently bind complete native/clock/input definitions. No native query, forced boarding, actor/pose mutation, timetable change or deadline widening is added."
+  ],
+  "inference_limit": "Actual events and tested source support the lifecycle explanation, but no exact reset invocation/tick is captured; future valid opening or runtime success is not assumed.",
+  "validation_route": "Use the next mandatory21-job qualification on one complete reviewed combined source after resolving Core and BOAT observations. The separately prepared disabled JH1 wrapper remains unselected; no isolated Journey run is selected at this stage.",
+  "source_selected_for_canonical_ref": false,
+  "canonical_ref_actions": 0,
+  "native_runs": 0,
+  "original_requests": 0
+}

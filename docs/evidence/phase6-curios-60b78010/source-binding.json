@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "tree": "c9b2092aae05b4c22f5d0caa22320a3fa021fbbb",
+  "actual_PR_test_merge": "d5e3c1599f2d6d5d3c1c8e340e06a776617d5acc",
+  "workflow": {
+    "path": ".github/workflows/curios-dependency-audit.yml",
+    "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+  },
+  "run": 47300429965,
+  "job": 144930308363,
+  "attempt": 1,
+  "actual_original_checkout_hash_output": [],
+  "selected_source_inputs": [],
+  "scope": "Original terminal hosted execution plus exact workflow/checkout binding; no local Java/native execution or reconstructed test output.",
+  "source_scope": "This workflow has no repository checkout. Run head and exact workflow content bind its inline dependency audit; no checkout hash is invented."
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "deferred_phase6_composition_handoff",
+  "ready": false,
+  "status": "UNPUBLISHED_KNOWN_SELECTION_ONLY",
+  "base_commit": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "evidence_commit": "8ae98e6465026fe1d833d483264914bc3ba11687",
+  "diagnostic_source": "9e12006541ef97a888b330ed24735e2aef48b819",
+  "known_selection_tree_hash": "8cd86cb11fd147c238a9df4369a43af02678a583",
+  "objects_created": "Only these unreferenced immutable blobs; no Git tree/commit/ref",
+  "files": {
+    "complete_plan": {
+      "size_bytes": 1840464,
+      "sha256": "0d5d5f0285533b835de20d6bd70e22f3ea02cf68be8ad738cdec46ebed396d0b",
+      "git_blob": "9b57f5c93885a3e651ef3a9d83dad86b83b9d06d"
+    },
+    "README": {
+      "size_bytes": 3706,
+      "sha256": "28d102408f455c680356aa82b58df7979cd73e22c6ee97c6e6221e876a78d278",
+      "git_blob": "8d7f2f3ee4534bb9009d5bb731802aee3e238c10"
+    },
+    "inventory": {
+      "size_bytes": 17283,
+      "sha256": "bcc518da56d8fe332c4704e984fdfd97f8f86a772a7bf35d0d6f44ff49948d10",
+      "git_blob": "5a1d7dc882b4ad1bb8d214763b9f231ab8229d67"
+    },
+    "tree-hasher": {
+      "size_bytes": 1564,
+      "sha256": "59daad6b1c33fb7da5bd635b3c9164875f5259fe1c82b1d0853f14d66a4d152b",
+      "git_blob": "8c86df6b5d6e8011f45aa42553b5dc637c0d1539"
+    },
+    "preservation-proof": {
+      "size_bytes": 1208,
+      "sha256": "6f6e3a8611cf4b75e809af9cdd204a7f8487353ae41213bc304ece2bfc6a13f2",
+      "git_blob": "72b0accb0a515f021b6993f1c27f1a7d5ad89767"
+    }
+  },
+  "counts": {
+    "leaves": 7364,
+    "source_replacements": 7,
+    "source_additions": 9,
+    "evidence_additions": 1543,
+    "delta_elements": 1559,
+    "conflicts": 0
+  },
+  "future_correction": null,
+  "future_result": null,
+  "future_source_qualification": null,
+  "finalization_owner": "root"
+}

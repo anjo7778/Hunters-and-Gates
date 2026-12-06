@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "unfilled_next_original_reader_derivation",
+  "baseline_workflow": "5de5785583bdd037352bcf8bf525f314cd5f8437",
+  "candidate_path": ".github/workflows/phase6-rail-air-stall-evidence-reader.yml",
+  "reader_branch": "diagnostic/phase6-rail-air-stall-evidence-reader-20261204",
+  "changed_lines": [
+    1,
+    3,
+    6,
+    20
+  ],
+  "exact_reversal": true,
+  "embedded_python_unchanged": true,
+  "python_blob": "aadfd6bdada2e705376ca3ccf1eb216ee4a155d2",
+  "current_original": {
+    "commit": "9e12006541ef97a888b330ed24735e2aef48b819",
+    "run": 47351621447,
+    "job": 145105267837,
+    "status": "in_progress_at_last_original_allocation_snapshot"
+  },
+  "ready": false,
+  "actual_terminal_fields": [
+    "job_conclusion",
+    "artifact_id",
+    "artifact_bytes",
+    "artifact_sha256"
+  ],
+  "no_branch_or_run_created": true,
+  "native_acceptance_granted": false,
+  "scope": "Only reader name/comment/branch/fixed spec differ. Source checkout remains dynamic from spec; all permissions, download policy, caps, unchanged verifier, transport frames, retention and source-parent checks stay byte-exact."
+}

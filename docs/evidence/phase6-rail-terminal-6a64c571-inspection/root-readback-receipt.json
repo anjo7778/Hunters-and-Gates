@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "root_original_evidence_readback",
+  "source": "6a64c571c609a5d9c7c17ddfe90481d7fe7f669d",
+  "source_tree": "0cedcdf4c9ab3ebf23e0984ba834586d1c69733f",
+  "original_run": 47331688003,
+  "original_job": 145036654707,
+  "original_run_attempt": 1,
+  "original_conclusion": "failure",
+  "native_command_exit_code": 124,
+  "native_command_limit_minutes": 78,
+  "original_hosted_strict": "skipped",
+  "original_artifact": {
+    "bytes": 13023134,
+    "git_blob": "e12cb689a02a51c0db7933c4c034285a0df21d7c",
+    "sha256": "30285d60ceb4fbcc22c62da848ab05cd0df54c37f11b11cdaeae56ced9458242"
+  },
+  "original_artifact_id": 15845802500,
+  "inspection_commit": "3cea3e58ac88a1d7fb137f85c657a4258fd7060a",
+  "inspection_tree": "bc2f06fa2c876ca36b3ebdbe4b79de22a7a675d8",
+  "inspection_run": 47345835277,
+  "inspection_job": 145085167208,
+  "inspection_conclusion": "success",
+  "reader_job_log": {
+    "git_blob": "3d6e003a4ceda0a1ecfc0659e257b6ee632613de",
+    "bytes": 1926609,
+    "sha256": "e65fb020939a27367e887ffe49bd1a996e617e871087c3af3377850456664bc9"
+  },
+  "reader_log_requests_by_root": 1,
+  "original_native_log_requests_by_root": 0,
+  "original_zip_requests_by_root": 0,
+  "original_zip_requests_by_reviewed_reader": 1,
+  "framing_parser": "7852e040beff662ebf95dbcabb83d4003375c934",
+  "gzip_wrapper": "efdcf9067d386f87d95fd6b7ca294607a036dcf8",
+  "gzip_implementation": "1a98d5055b5c8a0c21914c063dfada51e235115f",
+  "member_count": 47,
+  "png_count": 45,
+  "all_member_crcs_and_hashes_verified_by_reader": true,
+  "clean_source_and_original_members_unchanged_after_strict_replay": true,
+  "root_framing_and_payload_hashes_verified": true,
+  "root_gzip_original": {
+    "schema": 1,
+    "name": "original-collector.log.txt.gz",
+    "original_identity": {
+      "bytes": 259368,
+      "sha256": "2118d195b8d0558482919a6d3389567d43918a9a414d7ffd2eedff97b2d9102d",
+      "git_blob": "d6bf1f6f9f79118780bb2e99d690c9434962895b"
+    },
+    "original_bytes_verified": true,
+    "scope": "Caller supplied independently decompressed bytes; this function does not implement or claim a gzip decoder."
+  },
+  "root_collector_excerpt_slices": {
+    "schema": 1,
+    "verified_original_byte_slices": 34,
+    "original_identity": {
+      "bytes": 259368,
+      "sha256": "2118d195b8d0558482919a6d3389567d43918a9a414d7ffd2eedff97b2d9102d",
+      "git_blob": "d6bf1f6f9f79118780bb2e99d690c9434962895b"
+    },
+    "scope": "Exact byte offsets/content checked; no new native observation or causal attribution."
+  },
+  "portable_omissions": [],
+  "original_result": {
+    "sha": "ff22eda561861e46d97062f4cc4788d52ce4aabc",
+    "bytes": 1246627,
+    "sha256": "2d638f33f7a5941d0faf0ed90a400d78af0de63be6f1bdc4dbe7fe271b0a4958",
+    "status": "running",
+    "recorded_at": "2026-12-04T13:28:22.528921746Z",
+    "current_step": "passenger_flight leg 1 native movement checkpoint 2560m",
+    "error": null,
+    "watchdog_present": false,
+    "checks": 927,
+    "capture_keys": 45
+  },
+  "strict_replay": {
+    "status": "failed",
+    "returncode": 1,
+    "reason": "The modern-world run did not finish successfully."
+  },
+  "unsafe_numeric_integer_literals_observed": 0,
+  "native_acceptance_granted": false,
+  "limits": [
+    "The original runtime failed and its original strict step was skipped.",
+    "The read-only inspector succeeded in preserving and checking evidence; unchanged strict replay failed on original running status.",
+    "Root verified the four transported payload identities and decompressed collector identity, not a second original ZIP download.",
+    "PNG bodies remain in the original artifact; no manual visual review or pixel-stage verifier completion is claimed.",
+    "Running reports intentionally omit the terminal rail protocol/guide buffer; absence is not proof of zero events.",
+    "The server slowdown is observed; no causal source attribution or behavior correction is established by this receipt."
+  ]
+}

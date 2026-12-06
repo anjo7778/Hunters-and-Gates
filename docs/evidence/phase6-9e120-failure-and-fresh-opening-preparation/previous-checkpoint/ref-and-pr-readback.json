@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "root_evidence_checkpoint_and_pr_readback",
+  "checkpoint": "40269b0bc495097153ccbdf3a19a5235267fd663",
+  "tree": "63d44ccb5fb0a0823747740b01db22f2dca70232",
+  "parent": "8ae98e6465026fe1d833d483264914bc3ba11687",
+  "branch": "diagnostic/phase6-source-evidence-20261204",
+  "cas_readback_utc": "2026-12-04 14:34:00 UTC",
+  "preserved": 7296,
+  "added_evidence_files": 80,
+  "leaves": 7376,
+  "root_tree_proof": {
+    "commit": "40269b0bc495097153ccbdf3a19a5235267fd663",
+    "tree": "63d44ccb5fb0a0823747740b01db22f2dca70232",
+    "ordered_parents": [
+      "8ae98e6465026fe1d833d483264914bc3ba11687"
+    ],
+    "candidate_leaves": 7376,
+    "preserved": 7296,
+    "added": 80,
+    "replacements": 0,
+    "removed": 0,
+    "all_planned_tuples_exact": true,
+    "all_candidate_directories_reencoded": true,
+    "directories": 924,
+    "only_docs_evidence_additions": true
+  },
+  "independent_peer": "3e9f568c92c345409dc87ea00760865d4ac7c559",
+  "pr": 206,
+  "pr_head": "60b78010071ae6f75c6512a1f1bd585a65ec01c9",
+  "pr_base": "86bfb6838065cc5703cf5fb989d1bc70b76e7c15",
+  "pr_body_bytes": 22690,
+  "pr_body_git_blob": "8493181c82a5c295e5ad7112f128ad99f05348ac",
+  "protected_historical_tail_characters": 5988,
+  "protected_tail_unchanged": true,
+  "body_readback_exact": true,
+  "terminal_native_outcome": null
+}

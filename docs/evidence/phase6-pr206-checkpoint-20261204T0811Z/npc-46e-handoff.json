@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "kind": "original_diagnostic_evidence_handoff",
+  "prefix": "docs/evidence/phase6-npc-collection-46e1c7ff",
+  "file_count": 25,
+  "total_bytes": 3022310,
+  "mapping_blob": "e572086230a072ffddee01fb0cf35e6f5fcae9da",
+  "all_25_blobs_acknowledged_by_GitHub": true,
+  "no_refs_or_canonical_source_changed": true,
+  "source": {
+    "commit": "46e1c7ffaa3bfdb93e5867f226d419efffd9f54e",
+    "tree": "e367400d2bc9f349d5d62cb40cdbd37b1be8b8d1",
+    "parent": "3c3cc526987928f91d5f0ee443d50fdf4e868ad8",
+    "branch": "diagnostic/phase6-npc-collection-observation-20261204"
+  },
+  "original": {
+    "run": 47290761703,
+    "job": 144898328843,
+    "conclusion": "success",
+    "terminal_log_retrievals": 1,
+    "artifact": 15819434956,
+    "size": 2236628,
+    "sha256": "f7344f3c49d0bb0c30f869649c159e66364e7a11e3039280ead61633707caf77",
+    "zip_blob": "c9c5f73fb597a9a32d8e57005ebd49589677271d",
+    "full_log_blob": "419e882d2991b5dde3c0f34bc77f63efe4310cc3",
+    "all_17_member_CRCs_verified": true
+  },
+  "independent_replay": {
+    "npc_strict": "pass",
+    "all_recorded_source_files": 2965,
+    "workspace_bytes_verified": false,
+    "hosted_compiled_entries": 3246,
+    "hosted_workspace_bytes_verified": true,
+    "original_XML_counts": {
+      "workshop": 55,
+      "NPC": 1,
+      "Windows_provider_units": 9
+    },
+    "XML_failures": 0,
+    "XML_errors": 0,
+    "XML_skips": 0,
+    "unchanged_windows_qualification_functions": "pass"
+  },
+  "actual_collection": {
+    "captured_native_tick_calls": 1,
+    "original_native_collection_returns": 1,
+    "original_native_collection_true_returns": 1,
+    "exact_original_body_drop_session_identity": true,
+    "actual_native_target": "none",
+    "actual_pickup_delay": false,
+    "actual_LOS": true,
+    "actual_distance_squared": 0.020250090699044414,
+    "canonical_and_cached_commerce_same_object": true,
+    "original_core_lot_absent_before_present_after": true,
+    "observer_errors": 0,
+    "uncaptured_calls": 0,
+    "original_payload_blob": "913b7c2377b3cea29d54fa6ab37edd4e6a7e5481",
+    "exact_selected_original_lines_blob": "2a885adee4d226b15b61eb9a5043a24b4c72771a"
+  },
+  "limits": [
+    "Successful component diagnostic on its exact source; no whole-PR or release acceptance.",
+    "The single successful collection does not identify the cause of 3c3c's earlier missing-core waits.",
+    "No initial-boss failure snapshot was emitted, so earlier identity-membership failure remains unexplained.",
+    "Melee and altar unavailability/recovery counts were zero; no retry-branch coverage.",
+    "Society-absence and separate God acquisition are outside this original Windows diagnostic profile.",
+    "Local replay verifies original source/receipts; compiled bytes were only validated by the original hosted job.",
+    "Complete original archive retains all recorded native-world/NBT evidence; compact selected originals are not substituted for that ZIP."
+  ],
+  "local_bundle": "/dev/shm/phase6-npc-collection-46e1-bundle",
+  "tree_elements": [
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed4bc0cc96a238ae88f74dbdc4c6ab0135ffd9b0"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9c5f73fb597a9a32d8e57005ebd49589677271d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/original-job.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "419e882d2991b5dde3c0f34bc77f63efe4310cc3"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/original-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7ed7d916ef0c138c0ce58a7dee677057b080adf"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/artifact-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d71291c094c3a5f14fbc1fe72a8f74f4a2d7db1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/terminal-job-api.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3c301336ca31963eb38ea130b6adb1f625d3b7a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/archive-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35edc308a62959f3e66ddb827f09b4829532eec9"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/pre-run-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88d3eb816f7bf766458bf94aaec14fc18427aceb"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/strict-original-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8b94847b94b5c8949fd65cc2c16b0dcb5dc9e5e"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/strict-windows-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c316f6d0c7ffc887269a2cfcb7ce96c10a1305d"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4958b51fedaa4754e7a1e87475e9c2ff1589d74"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/collection-original-job-lines.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a885adee4d226b15b61eb9a5043a24b4c72771a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/collection-original-payload.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "913b7c2377b3cea29d54fa6ab37edd4e6a7e5481"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/qualification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7c32b3f10cbc5161d04cb0aad9a307a7f0fe54a"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/gametest-results.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d3e9f5d049f3c3532268e44b278c905b936f1de"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/TEST-com.huntersandgates.society.AtomicSocietySaveProviderTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85c12caedb78a1ed3ab9875b8cd9160f5249f0b1"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/TEST-com.huntersandgates.society.AtomicSocietySaveTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2861b932ebce3c144425359640996bdefcfdd029"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/TEST-com.huntersandgates.society.commerce.WorkshopSaveCheckpointTest.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3ad34f3859d5f6c3eb0967c0c27d1259e1f84a2"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f36b07afa543b4e01f59c97142fe4430c20545f"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "677cb7a9354d201cc5060f1eae339cb75c036576"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f68ee5061e6448c618b949752143ccda45a1d94"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd6c78fcb7446742ee3ba5f25c5fc8e17a1bd6e9"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/fresh-world.marker",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e97523d4cd88e5d6c32a45bd49bb6a040ac9bd2b"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/originals/npc-aegis-acquisition/latest.scrubbed.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "723cac6fcfab0464fe4f9e90a8eafd90efa13392"
+    },
+    {
+      "path": "docs/evidence/phase6-npc-collection-46e1c7ff/audit_native_receipts.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bae8c95ceac7532b4d537bf2bbd020455be75f0"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "root_independent_native_readiness_observer_review",
+  "reviewed_at_utc": "2026-12-04T08:18:25Z",
+  "verdict": "Source review clear for inclusion in the new final-source qualification candidate; not a runtime result or prior failure correction",
+  "baseline": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "baseline_also_equal_aeef": true,
+  "patch": {
+    "sha": "ebce8652750511a2e5a6cbeaabee1ed0e524d56b",
+    "bytes": 19093,
+    "sha256": "fbbed2a2a651dd23680fcc22065748a86695944f2c973a42be27c8c5d36cb01c"
+  },
+  "sources": [
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeEntityReadinessFailureObservation.java",
+      "sha": "367b3b8e0e3cad05ef0c0b2660b44ba247c30d44",
+      "bytes": 16009,
+      "sha256": "8bee42fdc386ac905d6a366bd17703639fd94a5f6f5604a92c416d75dcdd478f"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeSocietyCityLifeGameTests.java",
+      "sha": "3fd349284d7d029f160065590dbb7ba5bca97f54",
+      "bytes": 122134,
+      "sha256": "5526e36b283c96b68fe099d1b9eba23c6c3261dc06f8eed3267ae83dada7426d"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportRecoveryGameTests.java",
+      "sha": "68c6db612ee2082bc1242583c0fa08c8d2f5f9d6",
+      "bytes": 22079,
+      "sha256": "63942fd7de9855790fe440eef42ff9ce8380350d8c01fdcb98b2f541bf5ab948"
+    }
+  ],
+  "independent_checks": [
+    "Read the full249-line helper and both complete incremental fixture changes.",
+    "Strictly reconstructed all3 candidates from the patch, including /dev/null new-file hunk; all candidate Git hashes, SHA256 values and sizes match.",
+    "Both existing baseline files are byte-identical to actual2be and aeef Git objects.",
+    "All16 supplied pinned native Java members are byte-identical to the independently SHA256-verified cc2300ea4d01485f6cbb0de30a71274a7804477c4cd6470543450ea2a7dd83f3 source ZIP.",
+    "Native public method visibility and inherited holder APIs match; reflected field names and protected updating-holder method match pinned native sources.",
+    "Existing original short-circuit readiness checks remain at the original positions. Counters increment once with original180 and240 comparisons.",
+    "Both original failure operations and original messages are retained in finally; cleanup remains on the same original exception path.",
+    "The observer does not getChunk/getChunkNow, request work, mutate tickets, drain queues, poll/advance tasks, wait/sleep/join, create actors or alter clocks/bounds.",
+    "Only isDone-gated getNow observes existing futures; original native entity load/visibility/ticket/queue maps are read without changing them.",
+    "Explicit caps:64 watched chunks,256 scanned queue entries,8 tickets per chunk,4 held actors,128KiB serialized output; omission and non-atomic-read limits are recorded.",
+    "All3 paths are GameTest-only and disjoint from the other12 selected final-source files."
+  ],
+  "limits": [
+    "Readiness constituent values are later failure-time reads, not recorded original short-circuit operands.",
+    "Shared IO queue metadata does not establish per-chunk IO ownership, execution or progress.",
+    "Failure capture timing excludes serialization/output and is not admission/wait duration.",
+    "No source repair or explanation of the prior180/240 readiness failures is established.",
+    "No JVM/Gradle/native run was performed locally."
+  ]
+}

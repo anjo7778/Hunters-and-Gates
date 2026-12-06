@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "IS1_actual_native_analysis_map",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/analysis.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10498,
+      "sha256": "99f7f53905328cf6193398709f62d1cfd8dc1535a0951ced3fb9edf9b4b6eb29",
+      "git_blob": "e3fd9a96aa2f3681513c6b47aac4ab9b1d8b5f1c",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 24736,
+      "sha256": "c834c000b28bfaff1496594fd0309c00af1127d5d28bcbd95af23a69b122aac0",
+      "git_blob": "5170e73ddb0400b1e66608a7d9d85d57b74391b0",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 35509,
+      "sha256": "88bb811f16e52fa456cc35c9713998fc601473b496f6b86409b5535617d1fd5c",
+      "git_blob": "8e07f0624c287e383b72ffe7a8e048b41e7d86a4",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/checker.py",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 15568,
+      "sha256": "2f30f1abe07e62e6f2526e747aae9ae782c900e452263118036a916b3363cae3",
+      "git_blob": "b428fa51b0f518c4e279170789d810d46954f2e8",
+      "full_readback": true
+    },
+    {
+      "path": "docs/evidence/phase6-is1-actual-native-analysis-20261206/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6547,
+      "sha256": "0383957d15a9afdfe200d4732f359beaf2093ac4f1340fd814c7a815f6732012",
+      "git_blob": "da57e129ea0a88cf8da4460c1d1dadbe44653e4c",
+      "full_readback": true
+    }
+  ],
+  "complementary_ci_map": {
+    "size_bytes": 1680,
+    "sha256": "ee66f112b3c05f8867568aa746372ec4badbc730e1b95b3ee67e47bca60bec2a",
+    "git_blob": "be235977989c796db668d70bd5ecf986a402c4e5"
+  }
+}

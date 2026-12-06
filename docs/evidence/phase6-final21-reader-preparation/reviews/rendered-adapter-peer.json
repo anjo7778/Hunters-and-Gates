@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "kind": "Independent scoped final21 rendered/generation adapter and exact PNG binding review",
+  "state": "CLEAR_WITHIN_STATED_STATIC_SCOPE_UNLAUNCHED",
+  "reviewer": "merge_client_acceptance",
+  "inputs": {
+    "parent": {
+      "size_bytes": 29553,
+      "sha256": "aceade6ab984f9b1f3c3bc07e09c6fabc230afec7b2ffa9c52dba7e34756bfcf",
+      "git_blob": "1352beef53e44eabf2fe1a13be470748fa200cd6"
+    },
+    "worker": {
+      "size_bytes": 17697,
+      "sha256": "be8c0910acb64b2959c966d53261750714f495e7afc78e9f3143ed09ecdce61b",
+      "git_blob": "cb661aa8b6bb2f821f28b3819ffd02874aea45da"
+    },
+    "assembled_script": {
+      "size_bytes": 78345,
+      "sha256": "d92865651a6352bc6e127706fd828a30bf85bb314ef635d80640cbf10cac10d1",
+      "git_blob": "53ef32c7970935f61ba3c0b71697ea635f10a68d"
+    },
+    "assembled_workflow": {
+      "size_bytes": 105013,
+      "sha256": "f16cb045ac5b9717ec62e78e97433c420ce5fd2d96d48a75d184b9efaf8d66c9",
+      "git_blob": "fcef14b10ffd37c9a932eeccd60b79545094c9c4"
+    },
+    "unfilled_spec": {
+      "size_bytes": 16396,
+      "sha256": "82182a75741cab2940701deb5da37db1f959f09d511f9c0158519bc2ff8e5314",
+      "git_blob": "3bdfbdcd399e3b264ca42b366390713df4040270"
+    },
+    "prior_interface": {
+      "size_bytes": 32312,
+      "sha256": "88599eec4fdb898f938a248465c0723616fad1f16591c7ce11917d40146bd691",
+      "git_blob": "b92c1e867c1f3ca6945d6329c0cafa903269857b"
+    },
+    "accepted_contract_git_blob": "bb5cd3a013d10e6cd47f30632291559c1a4dcff5"
+  },
+  "scope": [
+    "client three read-only verifiers",
+    "city and original native-city XML location",
+    "city-order seeds 3 and 23",
+    "modern-order seeds 24 and 29",
+    "city-disabled diagnostic",
+    "full modern journeys",
+    "coastal ferry",
+    "staff PNG schema and verifier invocation"
+  ],
+  "verified_sources": [
+    {
+      "path": "tools/verify_client_smoke.py",
+      "size_bytes": 154563,
+      "sha256": "7b328680118caac573113de6127cfd2e3960e548da0ee61b1142f417548e32f3",
+      "git_blob": "bed659d55236c1bc7afaf86a434a92ac7ca7a156",
+      "declared": "bed659d55236c1bc7afaf86a434a92ac7ca7a156"
+    },
+    {
+      "path": "tools/verify_phase2_appearance.py",
+      "size_bytes": 24705,
+      "sha256": "e2bc1245c75c6cdd36f4f7be60414ece6f9db1f19568149d8e7d560e2d089c29",
+      "git_blob": "824b3582ca784a42cccb338f97566e90632f6764",
+      "declared": "824b3582ca784a42cccb338f97566e90632f6764"
+    },
+    {
+      "path": "tools/verify_history_client.py",
+      "size_bytes": 5336,
+      "sha256": "f302123afa8dcafacaef6a2a24ea6c633453ef7939d2c179e4e00ec1258ab580",
+      "git_blob": "d61809042fc5c2762b2742131d8af5ed7139bae0",
+      "declared": "d61809042fc5c2762b2742131d8af5ed7139bae0"
+    },
+    {
+      "path": "tools/verify_city_smoke.py",
+      "size_bytes": 34130,
+      "sha256": "a9c977300d91224eadd22d4877fb68c49b39a3121145dd438ef7510d8615ee8f",
+      "git_blob": "e0b3715879bf326f377bde75b0dad79c2fba9f87",
+      "declared": "e0b3715879bf326f377bde75b0dad79c2fba9f87"
+    },
+    {
+      "path": "tools/verify_city_terrain_audit.py",
+      "size_bytes": 38694,
+      "sha256": "30ea3083da610fc43daec2a3b198d0d3c22144932f2df3fb13a6da0382b617b2",
+      "git_blob": "92dce9695a6922b485e1f6c3bf85564d82776fcf",
+      "declared": "92dce9695a6922b485e1f6c3bf85564d82776fcf"
+    },
+    {
+      "path": "tools/verify_modern_journeys.py",
+      "size_bytes": 42972,
+      "sha256": "59b0895b51af001d993a3b394a23487775798a43211e72838571a4b7bdf92840",
+      "git_blob": "1f477cf9b994b527462edb7785f4c31883420d8d",
+      "declared": "1f477cf9b994b527462edb7785f4c31883420d8d"
+    },
+    {
+      "path": "tools/verify_modern_ferry.py",
+      "size_bytes": 11589,
+      "sha256": "9ae18154eba05dc381164fd3dfb641861215fe4c4a090ac37a7bf66a7d80ae6d",
+      "git_blob": "a75ed2c14028cc387798c2728211822ee15dbff2",
+      "declared": "a75ed2c14028cc387798c2728211822ee15dbff2"
+    },
+    {
+      "path": "tools/compare_city_order_control.py",
+      "size_bytes": 17165,
+      "sha256": "cb8970b23b8a6f1bef11076a80cf1b50260e37a26d5039c6c4d99f544e57a00c",
+      "git_blob": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9",
+      "declared": "bd8b7bef8eab57bb1d923ca72306aaaeeda138b9"
+    },
+    {
+      "path": "tools/compare_modern_generation_order.py",
+      "size_bytes": 18892,
+      "sha256": "3e9f64cb12fd9b81114f8bc643dff4452201de000bb24c3aafb4b663a9d607a5",
+      "git_blob": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419",
+      "declared": "d5244fb0b1ea982b767b2ea63f6dd5dd7b958419"
+    },
+    {
+      "path": "tools/verify_modern_smoke.py",
+      "size_bytes": 15951,
+      "sha256": "5e12129544e918e7f4f662e83b0d627309962f9ae530c4aafddded8491b47a04",
+      "git_blob": "ae496a0200738c546a8c8483b4f865632c81ba1b",
+      "declared": "ae496a0200738c546a8c8483b4f865632c81ba1b"
+    },
+    {
+      "path": "tools/verify_wukong_staff_client.py",
+      "size_bytes": 9674,
+      "sha256": "2c77e28161dc427a0e022b68320bcb4f50e48da228ffe9c5c54920754ee9ead5",
+      "git_blob": "97dcd7033cb3a204ab54d03a7cf81399a55648a1",
+      "declared": "97dcd7033cb3a204ab54d03a7cf81399a55648a1"
+    }
+  ],
+  "conclusions": {
+    "no_recollection": "Only verify/read/compare APIs are invoked for these lanes; collecting client/city/terrain main functions are not called.",
+    "exact_arguments": "Client baseline/no required shader toggle; appearance local_profile=None; modern journey seed24/size1024; ferry seed70/countries8/size4096/regionals3/clock pause required; order seeds taken from fixed lane keys.",
+    "return_types": "Client/city/terrain return report dicts; appearance returns phase dict; history returns history dict; journey/ferry/staff return facts dicts. Failed evidence raises and is retained per call.",
+    "modern_comparison": "Original forward/reverse directories and source/seed/direction checks; assign source_commit; json.dumps(indent=2)+newline without sort_keys; compare every byte with original comparison; explicitly require status=passed.",
+    "disabled_comparison": "Original forward/reverse result paths; json.dumps(indent=2,sort_keys=True)+newline; compare every byte with original comparison; require diagnostic_completed and city_audit_acceptance=false.",
+    "source_and_acceptance": "Original job conclusion is retained independently. The helper labels its outcome read-only replay, native_acceptance_granted=false, and selected PNGs manual_visual_acceptance=false.",
+    "png_candidates": "Every fixed candidate name is required by the exact verifier source; staff and modern-order candidates use their original nested result directories. reopened_property is property UI, not a full private-aircraft image.",
+    "native_xml_delta": "The rendered/staff block differs from 5ac only by two derived XML-facts output path arguments. Exact rendered API calls, order, comparator serialization and replay result semantics are unchanged. Native XML implementation changes are outside this scoped clearance."
+  },
+  "limitations": [
+    "Clearance covers rendered/generation/staff invocations, selected PNG binding and exact embedding only. Shared authenticated acquisition, full ZIP custody, native adapters, export packing/budgets and the complete helper launch remain separately reviewed.",
+    "Only pure V8 string/JSON/hash comparisons and static source reading were performed. No new Python/YAML runtime, original artifact/log retrieval, native execution, image inspection or acceptance result.",
+    "Spec is explicitly ready=false and actual source/run/job/artifact identities remain null; this receipt does not authorize launch.",
+    "PNG selections are bounded manual candidates. Missing images/export omissions never replace unchanged strict verification of all original required captures.",
+    "reopened_property is property UI only; it does not claim a full private-aircraft screenshot.",
+    "No source/ref/index or original evidence mutation."
+  ],
+  "resolved_finding": {
+    "earlier_parent_git_blob": "40333edd26653cbe2ccd94e068530ddc7500078d",
+    "corrected_parent_git_blob": "1352beef53e44eabf2fe1a13be470748fa200cd6",
+    "finding": "PNG report binding previously accepted guessed container/filename aliases and ancestor reports.",
+    "exact_resolution": "Direct sibling result.json; screenshots is a nonempty bounded dict; select screenshots[PNG stem]; require exact stem+'.png' filename and original-member SHA256; retain exact report identity, screenshot key, filename and hash. No ancestor, list, alias or different-key fallback remains.",
+    "scope": "Selected paths remain fixed original PNG names. Successful export is an original manual-review candidate, not visual acceptance."
+  },
+  "mechanical_preservation": {
+    "assembled_parent_exact": true,
+    "assembled_worker_exact": true,
+    "workflow_literal_body_after_yaml_clip_exact": true,
+    "workflow_spec_semantics_exact": true,
+    "reviewed_rendered_block_exact_except_two_native_xml_facts_paths": true,
+    "native_xml_only_added_arguments": [
+      "derived / \"native-city-xml-facts.json\"",
+      "derived / \"staff-native-xml-facts.json\""
+    ],
+    "unchanged_png_selection": [
+      {
+        "key": "staff",
+        "equal": true
+      },
+      {
+        "key": "client",
+        "equal": true
+      },
+      {
+        "key": "city",
+        "equal": true
+      },
+      {
+        "key": "journey",
+        "equal": true
+      },
+      {
+        "key": "ferry",
+        "equal": true
+      },
+      {
+        "key": "city-order-3",
+        "equal": true
+      },
+      {
+        "key": "city-order-23",
+        "equal": true
+      },
+      {
+        "key": "modern-order-24",
+        "equal": true
+      },
+      {
+        "key": "modern-order-29",
+        "equal": true
+      },
+      {
+        "key": "city-disabled",
+        "equal": true
+      }
+    ],
+    "ready": false,
+    "all_actual_ids_unfilled": true,
+    "final_script_canonical_11_source_ids_match": true
+  }
+}

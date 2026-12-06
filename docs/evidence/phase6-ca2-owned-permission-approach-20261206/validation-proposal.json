@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "CA2_single_validation_candidate_proposal",
+  "status": "READY_FALSE_SOURCE_ONLY_NO_CONCRETE_CANDIDATE",
+  "ready": false,
+  "canonical_parent_source": "71dfc30da754e0d01956d42e02e4417acc7a2ac3",
+  "proposed_source_change": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "beforeSha": "119961b5e91bf9f214569ef95bcdb0183ae30da0",
+    "sha": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b",
+    "mode": "100644",
+    "type": "blob"
+  },
+  "resulting_commit": null,
+  "resulting_tree": null,
+  "run_registration": null,
+  "qualification_result": null,
+  "root_gates": [
+    "Both independent exact-source peers clear.",
+    "Root composes the canonical candidate, preserving every other source/workflow requirement and all canonical before tuples.",
+    "Independent actual complete tree/ordered-parent/source closure review clears.",
+    "Root separately selects the canonical update and fresh required21-job qualification; exact source/run/attempt/job ownership are then registered."
+  ],
+  "validation": "Run the complete required21-job set on the changed canonical source. Earlier OE1/CT1 scoped passes and JV1 diagnostic observations do not replace any new Linux, City, Client, Journey, Ferry, native or other required job.",
+  "workload_constraints": "No extra diagnostic workflow, observation flag, timer, rerun, forced boarding, repositioning, timetable change, capacity/currency change, deadline increase or arbitrary pacing is proposed.",
+  "original_custody": "Root assigns new exact original owners/budgets only after actual registration; this proposal allocates or consumes none.",
+  "pass_claims": "Static source preservation proves only the stated code boundaries. Hosted compilation, actual same-door continuity, workload success and fresh full qualification remain unproved."
+}

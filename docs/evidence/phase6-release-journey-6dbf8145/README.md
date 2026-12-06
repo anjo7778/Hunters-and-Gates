@@ -1,0 +1,9 @@
+# Release-source full journey failed during native train boarding
+
+This bundle preserves the original failed journey on release source `6dbf81451f1718f97d61b16cbbeba03a386e5f7d` (tree `6c37101c5bfc0e960ba60a69738298e091f5aa47`), run **47242255457**, job **144786832317**. The Gradle command completed successfully, but the actual rendered runtime emitted **HUNTERS_GATES_MODERN_SMOKE_FAILED** and its unchanged independent verifier failed. This is not a completed journey or release qualification.
+
+The first failure is the existing validated-platform-height assertion during international train leg1. Two retained client samples identify the actual stopped/open train and opposite-side native door while ordinary forward input is held. The subsequent trigger is falling below the original platform height; the server then observes the same body at Y84 with the native doors closed. The precise first input and native opening/closing event times were not recorded. These observations do not establish a deadline failure, a particular collision callback, or how much open time remained when approach began.
+
+The complete connector-decoded original job log, exact selected original lines and complete terminal posture are retained without editing their contents. The artifact API reports **15809050213**, **10,919,439 bytes**, SHA256 **29d9191b14267388381a0ffdb559a7b898ddb96ce2df7978d1854490e7acbd87**. Those are API metadata: no independent ZIP download, CRC/member inspection or image replay was possible while the executor was unavailable. No PNGs or reconstructed runtime receipts are included here.
+
+The separately reviewed rail controller candidate **06a1c43a** retains the original no-door height rejection, native admission and time limits. It must still qualify on actual originals; this bundle does not claim that its corrected route fits the observed closing window. The passing release86 journey and failed main86 journey remain distinct evidence.

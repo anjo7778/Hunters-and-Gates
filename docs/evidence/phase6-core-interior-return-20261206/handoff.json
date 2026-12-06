@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "CORE_INTERIOR_FIXTURE_CORRECTION_PEER_BOUND_SOURCE_ONLY",
+  "source_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "path": "addon/src/gameTest/java/com/huntersandgates/test/EntityDepartureGameTests.java",
+  "source": {
+    "size_bytes": 19306,
+    "sha256": "d2c9ff84b65eefda69a3914ad0d68f998ff09c4b2fa047dc3e8d25202131962f",
+    "git_blob": "007a1a1863dee556b4691a09d5acbe7b637da7e1"
+  },
+  "source_map": {
+    "size_bytes": 633,
+    "sha256": "5ed85e1f906a3ee45eef557be72ba7e9da31e8398eee9b2fa8b759b8cec08176",
+    "git_blob": "5cb2779d1001e972b41ab173bf1cf225fa52a9b4"
+  },
+  "rationale": {
+    "size_bytes": 7314,
+    "sha256": "b7e91c7a9f4e45d844493d749572814638e75d83e397c1fc98d432029c4f0da5",
+    "git_blob": "0764087f1704eb14d5c30061ae313b81a05f9706"
+  },
+  "exact_derivation": {
+    "size_bytes": 2568,
+    "sha256": "4cf6e464ea9a545d938728b69428825c88738fa853ebd5c49ef512d84e95742e",
+    "git_blob": "630015ecdcda1c0495a01e9adfbcffe4ed0ae22a"
+  },
+  "patch": {
+    "size_bytes": 1713,
+    "sha256": "f0e6451887bc0fd46ebe0a30d39e2674ac86a0d8ebfe95942af8177835f5910d",
+    "git_blob": "aa84d6317bbb94737da68eb6a0c846befa0c1caa"
+  },
+  "author_proof": {
+    "size_bytes": 11216,
+    "sha256": "9623005adf8f68518046b22ded9a92cac47890134f7d48208de058192caa1d64",
+    "git_blob": "3a065cd9825e889f737faa6c7ffc3a24a4eedefb"
+  },
+  "independent_source_peer": {
+    "size_bytes": 3922,
+    "sha256": "fd567dc9a315eaf68388460569069d8e1b0f266cc100100493bff6f74eb83a78",
+    "git_blob": "b81b9e9cc57261d75b89f13a17342d6f5513d042"
+  },
+  "component_maps": [
+    {
+      "component": "geometry",
+      "size_bytes": 4217,
+      "sha256": "4c3c1275fcf604cbfa650a17b5409d61b7e6145adcf6b64a46842fcff6b9a522",
+      "git_blob": "beb7acb657d4ba6648e3a7e93f8b7d15958601b9"
+    },
+    {
+      "component": "source_peer",
+      "size_bytes": 1376,
+      "sha256": "c697517c33b2bb4e35c0c061a80ff4d6c68eeadc78163480262bd551162a3986",
+      "git_blob": "d6db5ae003f0f867909cc3867c25c7e73602a6e4"
+    },
+    {
+      "component": "actual_analysis",
+      "size_bytes": 2008,
+      "sha256": "011f8b29fd23eafb6799c8d37129b0166bbbf102d46da661e1a67da24c5f5038",
+      "git_blob": "c104018da68af405c2aba92a6c8be6d0ab1e6bf3"
+    },
+    {
+      "component": "collision_peer",
+      "size_bytes": 1680,
+      "sha256": "ee66f112b3c05f8867568aa746372ec4badbc730e1b95b3ee67e47bca60bec2a",
+      "git_blob": "be235977989c796db668d70bd5ecf986a402c4e5"
+    }
+  ],
+  "complete_package_counts": {
+    "source_replacements": 1,
+    "author_source_and_evidence": 9,
+    "unchanged_imported_payload_paths": 27,
+    "unchanged_component_maps_at_new_index_paths": 4,
+    "total_paths": 40
+  },
+  "preserved_import_scope": "All 13 CI geometry paths, four CI source-peer paths, five actual IS1 analysis paths and five independent collision-analysis paths retain their original paths, mode, type and full content identities. The one binary template was verified from the existing complete local copy; no binary Git text fetch was attempted.",
+  "validation_scope": "86 author source checks and 65 independent source-peer checks pass. The separate conditional geometry proof has 54,639 checks across 1,024 modeled placements. These are source/evidence proofs, not native qualification.",
+  "runtime_selection": false,
+  "isolated_rerun_selected": false,
+  "remaining": "Root combines this exact one-file correction with the separately reviewed Journey carry and passive Hunter observation, proves the actual candidate, and selects the next mandatory canonical suite."
+}

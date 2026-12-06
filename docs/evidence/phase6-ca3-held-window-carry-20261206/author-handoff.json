@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kind": "CA3_held_closed_support_carry_final_source_handoff",
+  "status": "BOTH_INDEPENDENT_SOURCE_PEERS_CLEAR_ROOT_SELECTION_AND_VALIDATION_PENDING",
+  "ready": false,
+  "selected": false,
+  "source_path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+  "baseline": {
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "candidate": {
+    "size_bytes": 177429,
+    "sha256": "ae090218cba3e054283788be8d7e1e1445e98b72ed9d96f2fcba82f299828816",
+    "git_blob": "e0e36c89af8370fc8d3bc1a213bb8d67c241daaf"
+  },
+  "derivation": {
+    "size_bytes": 5774,
+    "sha256": "9d2f4da7835db260d364c027e6cb6ee45ae3f9a51f22c4734cf5a79bedd03356",
+    "git_blob": "1264772d9fe7dcb22f3dfc1725bf8112383d0615"
+  },
+  "unified_patch": {
+    "size_bytes": 5424,
+    "sha256": "a51179f4aa7cc26f2fa4b8dcc9d06065e941ebd8055e4f92c76b0c299f728116",
+    "git_blob": "5f738c91838c8adddb1a0c54e0d5c101fbad26ec"
+  },
+  "source_inputs": {
+    "size_bytes": 1714,
+    "sha256": "ebf39b3f952b73363cfe4476233a407dfea4c136201fb0551a353606f8307e1c",
+    "git_blob": "75b361cd77aac48f2631c16aa5f24352e32dffcb"
+  },
+  "source_checker": {
+    "size_bytes": 6767,
+    "sha256": "569ed5950cc352eb33e49a62f73596ad0e17e3f1927485c43c9c459dc57a684a",
+    "git_blob": "eec5f4d3dbeda530d02b414123811136c4968aea"
+  },
+  "source_proof": {
+    "size_bytes": 3284,
+    "sha256": "aaec61000e6f28ee208d7c9be8ee72b43d3506c2bb245bf54f21283f228c5c2a",
+    "git_blob": "3f54ac8da9acc9c1afb8cda0fd6f65e1d93bad26"
+  },
+  "rationale": {
+    "size_bytes": 5093,
+    "sha256": "f86b82638f6bc42eb437c56c0868d9b01dde0e0bfb17fcf60e2e0e38028e2fb1",
+    "git_blob": "fdeef0ca9dbd0ed9bafee9fb306261b437adda13"
+  },
+  "actual_diagnosis": {
+    "analysis": {
+      "size_bytes": 8367,
+      "sha256": "549d4321250cbc02ef5da95ffb4723e82235a6cc93486832baa80a17c137fc76",
+      "git_blob": "0d431f29c2565cd924aa39a8467a16862dd8b368"
+    },
+    "facts": {
+      "size_bytes": 11078,
+      "sha256": "5238a2e082c759ff52260321be3a046ab4916d4fa8958a34cc60532624bec668",
+      "git_blob": "51c4f9b9c1388f036414c1890fe42411fed65008"
+    },
+    "literals": {
+      "size_bytes": 63372,
+      "sha256": "77b0b149fd0309f6e297ed6ea1b65cd7becbde9403c4a2ff984fa1b81e8075f3",
+      "git_blob": "938eea543183794a106ef57447586d093bb737ca"
+    },
+    "inputs": {
+      "size_bytes": 1977,
+      "sha256": "4f0461c362228ffec9f2792f1ec033b66fc20259bf7a7f4bc84a73d3f52b2407",
+      "git_blob": "71d8f5a368422ebdaca9df46745f5449407b20d2"
+    },
+    "checker": {
+      "size_bytes": 13750,
+      "sha256": "3f845a73db8b5d924a852d5fbfa941ffd1bb268276792a9bd0694dda7e7193c0",
+      "git_blob": "a6a2cfd96a682c6c176000ae50fdfcdc21b9b97a"
+    },
+    "proof": {
+      "size_bytes": 3821,
+      "sha256": "5e7617a6d246b2a4428771bf4c01aa435da9083c858b8a533db0f55a29087fa2",
+      "git_blob": "1a2b9b813e69a9e0e25f6f02cfd31603a26a6ba1"
+    },
+    "independent_ci_review": "5b98c5c1e17ff4c6a3604a662603fd4394a96a5e",
+    "independent_ci_map": "6dcd1f1effe72fd6cb677feafb6b809b2c04f6cc"
+  },
+  "source_peers": {
+    "ci": {
+      "review": "341aff2990da37e621e933cf66d72081e8e2cd3b",
+      "proof": "c5a3040d8abb389da5e618dec50accec56c87a7c",
+      "map": "70a9e33289c2e45872e59b55cdf47de3c0931f7c",
+      "checks": 130
+    },
+    "native": {
+      "review": "7b9609562d794d317742ad1b7d2dcf2f9167113a",
+      "proof": "fae5c93793c6eb94bfdc270b2c280021cb3d3bfd",
+      "map": "4bdc7ec3feeed60177ba182a0e8d6e049c9f46ba",
+      "checks": 383
+    }
+  },
+  "scope": {
+    "code_files": 1,
+    "spans": 5,
+    "unified_hunks": 5,
+    "workflows": 0,
+    "changed_native_methods": 0,
+    "changed_clocks_or_limits": 0,
+    "qualification": false
+  },
+  "decision": "Retire a lost current visit/path while preserving only its exact context-valid, already held-and-closed support window after the unchanged current-callback support validator. The prepared context survives separately; all entry, support, same-door, boundary cleanup and native acceptance checks remain.",
+  "limits": [
+    "Actual silent reset invocation/tick remains a source-supported inference; two contiguous observed phase pairs demonstrate the lost prepared-window boundary without inventing absent events9–14.",
+    "No future same-body opening duration, native admission or qualification success is claimed.",
+    "The source gate is static only; root owns source selection, exact full-tree/ref gates and a fresh mandatory21 qualification.",
+    "No separate isolated Journey diagnostic, workflow change, original request or ZIP allocation is selected here."
+  ],
+  "preservation": "All13 independent peer payloads were freshly read/rehashed and retained at their original mapped paths, without editorial changes.",
+  "client4": {
+    "outcomes": {
+      "size_bytes": 3075,
+      "sha256": "d1dbff7e1941b9fe74235b5e8eb91779fd2caaaad5b0c1f1bd1d15642e5afdfe",
+      "git_blob": "551b0e854705feb2163dc7cc3c37795c3253c03b"
+    },
+    "latest_ledger": {
+      "size_bytes": 15591,
+      "sha256": "179e41eae5c482ac6079aa56bc451df4dc23dd1298b6768e093eaa803382c417",
+      "git_blob": "e017a3234cea7038583b9dc6472a90d49126b5b4"
+    },
+    "positive_literals": {
+      "size_bytes": 6454,
+      "sha256": "c141a6ea62c998baeaeee7cb5c567513f011f4d748b2101f2ffd7c5554e73b0e",
+      "git_blob": "527df0e0c7b673ad1d5b44c917ea851d0278ac83"
+    },
+    "originals_consumed": 4,
+    "preserved": 3,
+    "unavailable": 1,
+    "retries": 0,
+    "native_acceptance": false
+  }
+}

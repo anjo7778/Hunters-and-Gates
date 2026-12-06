@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/original-artifact-15792451682.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67ea025989566077146c27766f0e15573b2020cb"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f08d77d517dfcee2b66060d63348f1fbeb7f6f2"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "482e8ecee11412fcc11f127cc8dc36254d569386"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07541984fa9857ac0da06b46e7728fcc0d8f000c"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47a510d606c1689fab11fda58f96fc18e17ecb6d"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75a6654be0fbbd0f8b410f7b4cdbb4265ab3c293"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/original-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83deb9b81555424f2005f85562fc296f5136c375"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/archive-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c09707f4573617e8361e121c221874621d36057f"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/originals/npc-aegis-acquisition/fresh-world.marker",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8200799b555d92db5914e60bd4bedfa0a5150a90"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/originals/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58e52add52d655c865cc0717ab5febc0f9db6223"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/api-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d0efd02648c9cfdf56ca44b1d89077a64c158d1"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e4c18ae0bd1dfc1107376afa0a10f26e8c11a90"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/replay-original-review.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c49ff61953067633c6645f30cf8904ca6b06d9a1"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/job-status.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a4fcb107567d4cb9490312fc1635ea63ea01d5d"
+    },
+    {
+      "path": "docs/evidence/phase6-main-core-86bfb683/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca87b7d3857b3a529516d3f3067b4a5978cfa07a"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/original-artifact-15793796731.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45529e8772e344916573312bd2a5b07901753329"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e356fc8e39890ad4d231b8d8f99b37d3cf6fed63"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/latest.scrubbed.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d752b0975b773c675c7aa6855d3b2105e9b30e9c"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/diagnostics.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb046c922ebbee40d631a79b7bdac5be516ded71"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/fresh-world.marker",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0c10285fba24016019eb9d2611e25d508cf116b"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "042019329c703bfe93870803d3ef52000eb31d1e"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/originals/npc-aegis-acquisition/native-data/huntersgates_unique_aegis.dat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "599f99194fad76b69af95ed410ca88fc8d91e52a"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/originals/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58e52add52d655c865cc0717ab5febc0f9db6223"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/original-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee1841c70752dbfe25818613f819682a0a91383d"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/archive-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "446a277205c78ec32c44e2de57fade7bb28008b4"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/api-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa9a4ef91a0bbb016732a45d1161c70bd6c46566"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/replay-original-review.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "028189b622952e5d15a0775dafc711cfd2c51867"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bfa13c09aa68a3a3c6566e8920595159bf85ab9"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/core-failure/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd5c594137f8039ee3444f7e3f54d58a09db5d69"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/original-artifact-15793112251.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f80ae1aa85c73b2272589aa4b2caa63a4bdc9a7e"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/archive-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92888588092128c0aa9820bda85c02d04f72fcc1"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-coarse-survey-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94d626af7c619a774ebe7070432107ad5e99802a"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-landmark-failure-observation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa7f29bdcfa8fd67b602d0cf926886e0efc8eea2"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-native.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a827ea6799be67989b4328af2353dd679ecb70d"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-terrain-cost.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38309c98b5c9c8e7dbd7b762958941a2f8dd837b"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/full-weapon-funds-observations.log.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa593fb2c24971c6d3c58c7ea0ee5a4963bd130c"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/source.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e86c9ec5425876268516519252b15c191bc8380"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/originals/weapon-funds-retention.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40efe660d15489b42656c4f58b1c4445ad0d4596"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/original-failure-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acb5f95641e5f6a7e48ece6a8d65c5e15cb68fa5"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/replay-original-review.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24ef29c870bd5dcec30aad454f9c6a69f8f85206"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/api-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85879913fac82cfb8c2f2cc67c85cc131c6cd6ab"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0f41b770787124c86b994f24660d6f9a4dd14c7"
+    },
+    {
+      "path": "docs/evidence/phase6-release-86bfb683/modern-native-failure/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c9949d1846f469a620133f65bd510d669d5fa01"
+    },
+    {
+      "path": "docs/evidence/phase6-release-city-86bfb683/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0e1c8dfe9c8f666c0ae6d92dcb9cb563fdba663"
+    },
+    {
+      "path": "docs/evidence/phase6-release-city-86bfb683/api-and-log-provenance.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b465c065fa95bb92a20e52f01070882e457f7b15"
+    },
+    {
+      "path": "docs/evidence/phase6-release-city-86bfb683/bundle-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "633e6a9d227fa24e6bd80cfba09f3096e40ac733"
+    },
+    {
+      "path": "docs/evidence/phase6-release-city-86bfb683/original-member-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a234f66bf019e45bbdd34d9100c3e06de891702"
+    },
+    {
+      "path": "docs/evidence/phase6-release-city-86bfb683/original.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad37896c6e0c20dbf653f2a58075a3bffabd3c2e"
+    },
+    {
+      "path": "docs/evidence/phase6-release-city-86bfb683/originals/native-city-tests.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9e01da2b8d7b485a210f3622cd42f4d752bfaca"
+    },
+    {
+      "path": "docs/evidence/phase6-release-city-86bfb683/originals/terrain-calibration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0ae75d0d793f7105b6fb87f4975eab93a6069d8"
+    },
+    {
+      "path": "docs/evidence/phase6-release-city-86bfb683/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c262c83122fe9fe908419900c6c5acca1bb686db"
+    },
+    {
+      "path": "docs/evidence/phase6-release-city-86bfb683/source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "777b26a66787d17495bad4907827b55385d95e37"
+    }
+  ]
+}

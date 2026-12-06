@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "root_CA2_source_composition_selection",
+  "at_utc": "2026-12-06 05:20:25 UTC",
+  "status": "SELECT_EXACT_SOURCE_AND_SUPPORTING_EVIDENCE_COMPOSITION_ONLY",
+  "base_commit": "71dfc30da754e0d01956d42e02e4417acc7a2ac3",
+  "base_tree": "1cc845561ed9754b5bc19213c3458c805b6e55d7",
+  "expected_base_sole_parent": "157af49f3f8073843c6bb5a89d70df3dc34ec2a5",
+  "source_change": {
+    "path": "addon/src/clientTest/java/com/huntersandgates/test/client/RenderedModernTransitJourneys.java",
+    "mode": "100644",
+    "type": "blob",
+    "beforeSha": "119961b5e91bf9f214569ef95bcdb0183ae30da0",
+    "sha": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b",
+    "size_bytes": 176065,
+    "sha256": "1e366774a147760ff13ae599b3a700c591147c0890689dfc73993205769fdc90",
+    "git_blob": "09240dc4eed5e9c862ffe8adacd934ecbe4aa81b"
+  },
+  "root_review": {
+    "size_bytes": 3289,
+    "sha256": "dfbbe1fb9f784f4c04b736dc63cff6151796397275d155b3c7aa556073e5f4e3",
+    "git_blob": "5bd71900363c86c41d3f643f81937a8a783578da"
+  },
+  "peers": [
+    {
+      "size_bytes": 4501,
+      "sha256": "cd63f544da22b6f2192544cc8efaaae3a134a9f3ad47853676334135ea8ac2ac",
+      "git_blob": "247dc4e1a205fcde4f29af82e1a6f091c3d632ce"
+    },
+    {
+      "size_bytes": 5863,
+      "sha256": "bf26204208620984d7328537caca4768f785e752273f5e4edd2672280c2f1098",
+      "git_blob": "cd4c29f018bc751988c72a35a1200c14c7a8932b"
+    }
+  ],
+  "actual_diagnostic_review": {
+    "size_bytes": 3890,
+    "sha256": "9837a1d80c999b64a713fd96fe85917ae04a661c2c7fa8a4c8618f62a586d32f",
+    "git_blob": "000248aef97387a65b381b88c92d94fc9b7be9fe"
+  },
+  "prior_canonical_qualification": {
+    "size_bytes": 21962,
+    "sha256": "d4d3d2c6b7c1413f6267a81597aa6e254e669abcd84174466bb5e4b61b5ddb22",
+    "git_blob": "d0f7b854ff4a644a72b18a0601d03780d4bf6350"
+  },
+  "source_workflow_changes": 0,
+  "actual_combined_tree_review_required": true,
+  "canonical_ref_update_selected": false,
+  "original_budgets_allocated": false,
+  "native_launch_selected": false
+}

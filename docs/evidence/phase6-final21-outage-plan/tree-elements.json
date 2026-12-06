@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "prefix": "docs/evidence/phase6-final21-outage-plan",
+  "files": 3,
+  "bytes": 42113,
+  "elements": [
+    {
+      "path": "docs/evidence/phase6-final21-outage-plan/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d95a07565cc20217057c3cbae186bcd21800743e",
+      "bytes": 8976,
+      "sha256": "bbe5ac1fc03a17322b633e0bc6db38b3952eabf36624af750754d97d55d0882a"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-outage-plan/plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b48c32eac7702a33cdcac20a265b3de493b3e1fb",
+      "bytes": 22854,
+      "sha256": "c6213cd274c170a3d314f0d389cd02ab143341e44f8ff63cdf536bb95bf5cf01"
+    },
+    {
+      "path": "docs/evidence/phase6-final21-outage-plan/rendered-lane-reference.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "414c968513f3e32259213933e94734b8484e4387",
+      "bytes": 10283,
+      "sha256": "c6846b7930e79be0954aea49b342c53e878ae35ed102588af4d61ba8736511b4"
+    }
+  ]
+}

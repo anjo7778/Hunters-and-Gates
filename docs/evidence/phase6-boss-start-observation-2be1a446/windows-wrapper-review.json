@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "windows_initial_boss_complete_original_job_diagnostic_proposal",
+  "base_source": "2be1a446c9cba652d411e6a87cf6c07633cb7bcd",
+  "canonical_workflow": ".github/workflows/phase6-workshop-preflight.yml",
+  "canonical": {
+    "bytes": 17435,
+    "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+    "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+  },
+  "original_windows_job": {
+    "bytes": 8632,
+    "sha256": "e063817ba37c6d0c558e9d7de67474a709d3f825925d20a5e885278c005f4b28",
+    "git_blob": "5b00a8765fcf172a32191b15968c8cba372019c3"
+  },
+  "candidate": {
+    "bytes": 8856,
+    "sha256": "25494fc3250b665f2cc6c86e303cf8816f88f520dc56b3f0407b904ca7f9b50c",
+    "git_blob": "992b03996234369f56ff976d98561d0b62ebd9ee"
+  },
+  "branch": "diagnostic/phase6-windows-initial-boss-20261204",
+  "repository_permissions": {
+    "contents": "read"
+  },
+  "complete_original_steps": 13,
+  "timeout_minutes": 40,
+  "preserved": {
+    "all_step_bodies_except_checkout_ref": true,
+    "all_run_commands": true,
+    "all_step_conditions": true,
+    "all_action_pins": true,
+    "all_collector_and_artifact_settings": true,
+    "original_job_byte_equal_after_three_plumbing_reversals": true
+  },
+  "only_job_changes": [
+    "PR-only condition becomes exact diagnostic push/ref condition",
+    "EXACT_SOURCE uses the actual diagnostic push SHA",
+    "checkout uses the same actual diagnostic push SHA"
+  ],
+  "validation_executed": [
+    "PyYAML parse of original and candidate",
+    "Complete semantic job equality after three explicit plumbing substitutions",
+    "Byte-for-byte original job reproduction after reversing those three substitutions",
+    "Embedded unchanged Python collector AST parse"
+  ],
+  "limits": [
+    "No PowerShell/Gradle/JVM/native execution performed.",
+    "No ref created or diagnostic launched.",
+    "Root must bind the eventual one-parent diagnostic tree to the reviewed failure-only observation source.",
+    "This diagnostic is component evidence and does not replace current PR qualification."
+  ]
+}

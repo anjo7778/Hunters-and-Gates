@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "kind": "exact_static_formation_arena_template_decode",
+  "compressed_identity": {
+    "size_bytes": 46968,
+    "sha256": "327cb0774aa61a7641bcfe6552f4fbe829eed71389d33a668e3e5d56b2c18e0e",
+    "git_blob": "81fb312678bac757e7593419905fa0c4538bb135"
+  },
+  "uncompressed_identity": {
+    "size_bytes": 589963,
+    "sha256": "8900a2d68c9a0a934e7846a5588552db7932605f8a4137d31952ba91929389e4",
+    "git_blob": "9400d4d092e2505b60755fb77e84914c83e97b99"
+  },
+  "root_name": "",
+  "root_keys": [
+    "DataVersion",
+    "size",
+    "palette",
+    "blocks",
+    "entities"
+  ],
+  "data_version": 3955,
+  "size": [
+    32,
+    16,
+    32
+  ],
+  "block_count": 16384,
+  "entity_count": 0,
+  "palette": [
+    {
+      "Name": "minecraft:stone"
+    },
+    {
+      "Name": "minecraft:air"
+    }
+  ],
+  "counts": {
+    "minecraft:stone": 1024,
+    "minecraft:air": 15360
+  },
+  "layers": {
+    "0": {
+      "minecraft:stone": 1024
+    },
+    "1": {
+      "minecraft:air": 1024
+    },
+    "2": {
+      "minecraft:air": 1024
+    },
+    "3": {
+      "minecraft:air": 1024
+    },
+    "4": {
+      "minecraft:air": 1024
+    },
+    "5": {
+      "minecraft:air": 1024
+    },
+    "6": {
+      "minecraft:air": 1024
+    },
+    "7": {
+      "minecraft:air": 1024
+    },
+    "8": {
+      "minecraft:air": 1024
+    },
+    "9": {
+      "minecraft:air": 1024
+    },
+    "10": {
+      "minecraft:air": 1024
+    },
+    "11": {
+      "minecraft:air": 1024
+    },
+    "12": {
+      "minecraft:air": 1024
+    },
+    "13": {
+      "minecraft:air": 1024
+    },
+    "14": {
+      "minecraft:air": 1024
+    },
+    "15": {
+      "minecraft:air": 1024
+    }
+  },
+  "full_nbt_consumed": true
+}

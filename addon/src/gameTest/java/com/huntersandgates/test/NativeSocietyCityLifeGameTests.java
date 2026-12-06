@@ -660,6 +660,56 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    /** Physical component control: explicit body placement is not a natural commute receipt. */
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void visibleShopperSettlesOriginalNecessitiesOnlyAfterCounterArrival(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true)){
+            var level=fixture.level;var shop=fixture.shop;var state=fixture.state;
+            var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var counter=com.huntersandgates.city.ui.CityTerminalAccess.interiorPosition(shop).orElseThrow();
+            level.setBlock(counter.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+            level.setBlock(counter,com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(shop,counter.getX(),counter.getY(),counter.getZ()),3);
+            for(int dx=-2;dx<=2;dx++)for(int dz=-1;dz<=1;dz++){
+                if(dx==0&&dz==0)continue;
+                var pos=counter.offset(dx,0,dz);
+                level.setBlock(pos.below(),Blocks.SMOOTH_STONE.defaultBlockState(),3);
+                level.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+                level.setBlock(pos.above(),Blocks.AIR.defaultBlockState(),3);
+            }
+            var shopper=state.civilians().stream().findFirst().orElseThrow();
+            setCityField(shopper,"location",shop.id());
+            setCityField(shopper,"routine",CityLifeState.Routine.SHOPPING);
+            setCityField(shopper,"gold",100L);
+            long cycle=CityLifeService.cycle(level.getServer());
+            var method=com.huntersandgates.citylife.CityCounterActivity.class.getDeclaredMethod("settleNecessities",
+                    ServerLevel.class,CityLifeState.class,CityLifeState.Civilian.class,InfrastructurePlan.class,long.class);
+            method.setAccessible(true);
+            var body=EntityType.VILLAGER.create(level);
+            body.setUUID(shopper.id());body.setNoAi(true);
+            body.getPersistentData().putBoolean(CityLifeService.CIVILIAN_TAG,true);
+            body.setPos(Vec3.atBottomCenterOf(counter.offset(-2,0,0)));
+            helper.assertTrue(level.addFreshEntity(body),"The shopper has its actual native body");
+            try{
+                var business=state.business(shop.id());
+                long cash=business.cash(),sales=business.totalSales(),total=state.totalGold();
+                helper.assertTrue(!(Boolean)method.invoke(null,level,state,shopper,plan,cycle)
+                        &&shopper.gold()==100&&business.cash()==cash,"Staff-side presence cannot settle shopping");
+                body.setPos(Vec3.atBottomCenterOf(counter.offset(1,0,0)));
+                setCityField(shopper,"destination",fixture.home.id());
+                helper.assertTrue(!(Boolean)method.invoke(null,level,state,shopper,plan,cycle),"Pending travel cannot settle a purchase");
+                setCityField(shopper,"destination","");
+                level.setBlock(counter,Blocks.AIR.defaultBlockState(),3);
+                helper.assertTrue(!(Boolean)method.invoke(null,level,state,shopper,plan,cycle),"A destroyed counter cannot settle visible shopping");
+                level.setBlock(counter,Blocks.LECTERN.defaultBlockState(),3);
+                helper.assertTrue((Boolean)method.invoke(null,level,state,shopper,plan,cycle)
+                        &&shopper.gold()==92&&business.cash()==cash+8&&business.totalSales()==sales+8
+                        &&state.totalGold()==total,"Authentic public-side arrival settles the original conserved daily payment");
+                helper.assertTrue(!(Boolean)method.invoke(null,level,state,shopper,plan,cycle)
+                        &&shopper.gold()==92&&business.cash()==cash+8,"Repeated arrival cannot duplicate the original daily payment");
+            }finally{body.discard();}
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void physicalPressCounterSellsExactExistingConsignmentOnce(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

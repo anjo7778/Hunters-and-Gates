@@ -51,7 +51,7 @@ public final class CityLifeService {
         return !sections.isLoaded(identity)&&sections.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(position).toLong())
                 &&level.isPositionEntityTicking(position);
     }
-    private static boolean knownView(ServerLevel level,UUID identity){
+    static boolean knownView(ServerLevel level,UUID identity){
         return ((com.huntersandgates.society.mixin.CityEntitySectionsAccessor)(Object)level).hg$entitySections().isLoaded(identity);
     }
     /** Native transit asks for the existing person, then supplies its own real seat and boarding check. */
@@ -263,12 +263,20 @@ public final class CityLifeService {
                 }
             }
         }
+        boolean shoppingViewPrepared=false;
         if(person.trip==null&&person.routine==Routine.SHOPPING){
-            state.purchaseNecessities(person.id,person.location,cycle);
+            // Give the existing bounded local view owner its normal opportunity
+            // before settling a retail purchase, not afterwards.
+            if(person.destination.isEmpty()&&plan.facility(person.location)
+                    .filter(f->CityCounterActivity.retail(f.kind())).isPresent()){
+                materialize(server,state,person,plan);
+                shoppingViewPrepared=true;
+            }
+            CityCounterActivity.settleNecessities(server.overworld(),state,person,plan,cycle);
             if(CityVehicleDemand.purchaseAtDealer(server,state,person,plan)){person.routine=Routine.HOME;travel(server,state,person,person.home);}
             else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
         }
-        materialize(server, state, person, plan);
+        if(!shoppingViewPrepared||person.trip!=null||!person.destination.isEmpty())materialize(server, state, person, plan);
     }
 
     private static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {

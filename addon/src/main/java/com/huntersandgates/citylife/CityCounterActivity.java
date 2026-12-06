@@ -23,7 +23,7 @@ public final class CityCounterActivity {
     private enum Role { NONE, STAFF, CUSTOMER }
     private CityCounterActivity(){}
 
-    private static boolean retail(FacilityKind kind){
+    static boolean retail(FacilityKind kind){
         return kind==FacilityKind.SHOP||kind==FacilityKind.SUPERMARKET||kind==FacilityKind.RESTAURANT;
     }
     private static Role role(ServerLevel level,CityLifeState state,InfrastructurePlan.Facility facility,Civilian person){
@@ -60,6 +60,47 @@ public final class CityCounterActivity {
             if(facility.usableBounds().contains(Vec3.atBottomCenterOf(pos))&&CityLifeService.safeSpawn(level,pos,body))return pos;
         }
         return null;
+    }
+    /**
+     * Local physical arrival gates the original daily necessities payment.
+     * No new wallet, food stock, schedule, or transaction is introduced.
+     * Civilians without a native view retain bounded abstract settlement.
+     */
+    static boolean settleNecessities(ServerLevel level,CityLifeState state,Civilian person,
+                                     InfrastructurePlan plan,long cycle){
+        if(state==null||person==null||plan==null||state.civilian(person.id())!=person
+                ||person.health()<=0||person.routine()!=Routine.SHOPPING||person.trip()!=null
+                ||!person.destination().isEmpty())return false;
+        var facility=plan.facility(person.location()).orElse(null);
+        if(facility==null||!retail(facility.kind()))return false;
+        var property=state.property(facility.id());
+        if(property==null||!property.mayEnter(person.id(),cycle))return false;
+        Entity actual=level.getEntity(person.id());
+        if(actual==null){
+            // A hidden native entity is still owned by its original section.
+            // It cannot be treated as an off-screen simulated arrival.
+            if(CityLifeService.knownView(level,person.id()))return false;
+        }else{
+            if(!(actual instanceof Villager shopper)||!shopper.isAlive()||shopper.isRemoved()
+                    ||shopper.isPassenger()||shopper.level()!=level
+                    ||!shopper.getPersistentData().getBoolean(CityLifeService.CIVILIAN_TAG)
+                    ||!level.hasChunkAt(shopper.blockPosition())
+                    ||!facility.usableBounds().contains(shopper.position())
+                    ||role(level,state,facility,person)!=Role.CUSTOMER)return false;
+            BlockPos counter=counter(level,facility);
+            if(counter==null||shopper.getX()<=counter.getX()+.5)return false;
+            boolean arrived=false;
+            for(int[] offset:CUSTOMER){
+                BlockPos point=counter.offset(offset[0],0,offset[1]);
+                if(facility.usableBounds().contains(Vec3.atBottomCenterOf(point))
+                        &&shopper.distanceToSqr(Vec3.atBottomCenterOf(point))<=1
+                        &&CityLifeService.safeSpawn(level,point,shopper)){
+                    arrived=true;break;
+                }
+            }
+            if(!arrived)return false;
+        }
+        return state.purchaseNecessities(person.id(),facility.id(),cycle);
     }
     /** A real present employee may open its own original facility's service menu.
      * A name, vanilla profession, copied tag, remote assignment or saved location

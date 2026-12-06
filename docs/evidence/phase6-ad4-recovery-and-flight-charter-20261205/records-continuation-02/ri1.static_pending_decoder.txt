@@ -1,0 +1,267 @@
+/* Conditional pinned installed-MTR static-disassembly decoder. Pure V8; no I/O.
+ * Derives framing from reviewed d715c89627b60b4e6d380bc906836080c3f60518.
+ * Uses exact strict utilities7852e040beff662ebf95dbcabb83d4003375c934 and Git helper28038afa3843be48e4a18ebed257a9790242d5a4.
+ * No factory/report invocation is authorized by this source-only pending package.
+ */
+(function createPinnedOffsetGetterParser(U,G) {
+"use strict";
+const PENDING_SPEC = {"schema":1,"repository":"anjo7778/Hunters-and-Gates","source_commit":"ad4e80d58376cf4ca5306a96729d7fa7132cdb66","source_tree":"15c459566f0d7ca062353745132aa289043fa442","source_parents":["c5526fa75a0f7e34846b0f512a47be13b93b1da6"],"helper_branch":"diagnostic/phase6-pinned-offset-getter-static-20261205","helper_parent":"ad4e80d58376cf4ca5306a96729d7fa7132cdb66","job":"inspect-static-offset-getter","source_pins":[{"path":"addon/dependencies.lock.json","bytes":5113,"sha256":"7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2","git_blob":"71de719ce7de35145f0f7fd5ba6851dca62ded3b"},{"path":"tools/packlib.py","bytes":36561,"sha256":"d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56","git_blob":"30975695503c6c91a8e39ff98be6fd88c225478c"}],"dependency":{"name":"Minecraft Transit Railway","projectID":266707,"fileID":8371973,"filename":"MTR-neoforge-4.1.0-beta.2+1.21.1.jar","url":"https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar","sha256":"ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa","size":110673298,"side":"both","runtimeGroup":"transport","source":"https://www.curseforge.com/minecraft/mc-mods/minecraft-transit-railway/files/8371973"},"target":{"member":"org/mtr/client/VehicleRidingMovement.class","bytes":19746,"sha256":"9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73","class_name":"org.mtr.client.VehicleRidingMovement","method_name":"getRidingVehicleCarNumberAndOffset","parameter_text":"long"},"host":"ubuntu","java_major":21,"javap_options":["-p","-s","-c","-v"],"limits":{"archive_bytes":134217728,"central_entries":32768,"class_bytes":2097152,"process_output_bytes":2097152,"portable_total_bytes":4194304,"receipt_bytes":262144,"process_seconds":1200,"shutdown_seconds":10,"source_path_chars":512},"scope":"Hosted-only static disassembly of one exact pinned installed class. No game, addon compilation, acceptance run, original log/archive request, upstream equivalence or inferred getter result.","ready":false,"selected":false,"selection_evidence":null};
+const SPEC = PENDING_SPEC;
+const ORDER=["inspection.json","class-disassembly.txt"];
+const KINDS=["derived_receipt","original_static_process_output"];
+const LIMITS=Object.freeze({logBytes:16*1024*1024,logLines:150000,jsonHeaderChars:16384,
+  payloadTotal:SPEC.limits.portable_total_bytes,receiptBytes:SPEC.limits.receipt_bytes,
+  sourceBytes:SPEC.limits.process_output_bytes,processLogBytes:SPEC.limits.process_output_bytes,chunkChars:768});
+const STAMP=/^\uFEFF?\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,9})?Z /;
+const SHA1=/^[0-9a-f]{40}$/, SHA256=/^[0-9a-f]{64}$/;
+function need(v,code){if(!v)throw new Error("IO_SOURCE_"+code);}
+function obj(v){return v!==null&&typeof v==="object"&&!Array.isArray(v);}
+function same(a,b){
+  if(a===b)return true;
+  if(Array.isArray(a)||Array.isArray(b))return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>same(v,b[i]));
+  if(!obj(a)||!obj(b))return false;
+  const ka=Object.keys(a).sort(),kb=Object.keys(b).sort();
+  return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&same(a[k],b[k]));
+}
+function keys(v,wanted,code){need(obj(v)&&same(Object.keys(v).sort(),wanted.slice().sort()),code);}
+function integer(v,min,max,code){need(Number.isSafeInteger(v)&&v>=min&&v<=max,code);}
+function digest(v,max,code){
+  keys(v,["bytes","sha256","git_blob"],code+"_KEYS");
+  integer(v.bytes,0,max,code+"_BYTES");
+  need(typeof v.sha256==="string"&&typeof v.git_blob==="string"&&SHA256.test(v.sha256)&&SHA1.test(v.git_blob),code+"_HASHES");
+}
+function triplet(v){return {bytes:v.bytes,sha256:v.sha256,git_blob:v.git_blob};}
+function parseJson(text,max){return U.strictJson(text,max);}
+
+function bindHeader(h,index,binding){
+  keys(h,["path","kind","bytes","sha256","git_blob","complete","state","source_commit","helper_commit","archive_sha256","base64_bytes","chunk_count"],"HEADER_KEYS");
+  need(h.path===ORDER[index]&&h.kind===KINDS[index]&&h.state==="emitted"&&typeof h.complete==="boolean","HEADER_SCOPE");
+  need(h.source_commit===SPEC.source_commit&&h.helper_commit===binding.helper_commit&&h.archive_sha256===SPEC.dependency.sha256,"HEADER_BINDING");
+  digest(triplet(h),index===0?LIMITS.receiptBytes:index===1?LIMITS.processLogBytes:LIMITS.sourceBytes,"HEADER_IDENTITY");
+  need(index!==0||h.bytes>0&&h.complete,"HEADER_RECEIPT_BYTES");
+  integer(h.base64_bytes,0,4*Math.ceil(LIMITS.payloadTotal/3),"HEADER_BASE64_BOUND");
+  need(h.base64_bytes===4*Math.ceil(h.bytes/3)&&h.chunk_count===Math.ceil(h.base64_bytes/LIMITS.chunkChars),"HEADER_CHUNK_COUNT");
+}
+function methodSpan(text){
+  need(typeof text==="string"&&text.length>0&&text.endsWith("\n")&&!text.includes("\0"),"DISASSEMBLY_TEXT");
+  const lines=text.split("\n").slice(0,-1).map(line=>line+"\n"),name=SPEC.target.method_name;
+  const declaration=new RegExp("^  \\S[^\\r\\n]*\\b"+name+"\\([^()\\r\\n]*\\);(?:\\r?\\n)?$");
+  const starts=[];for(let i=0;i<lines.length;i++)if(declaration.test(lines[i]))starts.push(i);
+  need(starts.length===1,"GETTER_DECLARATION_UNIQUE");
+  const start=starts[0];need(new RegExp("\\("+SPEC.target.parameter_text+"\\);").test(lines[start]),"GETTER_PARAMETER");
+  let end=start+1;while(end<lines.length&&!/^  \S/.test(lines[end])&&lines[end].replace(/[\r\n]+$/,"")!=="}")end++;
+  need(end<lines.length&&end>start+1,"GETTER_COMPLETE_BOUNDARY");
+  const block=lines.slice(start,end).join(""),descriptors=[...block.matchAll(/^    descriptor: (\S+)\r?$/gm)].map(x=>x[1]);
+  need(descriptors.length===1&&descriptors[0].startsWith("(J)")&&descriptors[0].length>3,"GETTER_ACTUAL_DESCRIPTOR");
+  need([...block.matchAll(/^    Code:\r?$/gm)].length===1&&/^ +0:\s+\S/m.test(block),"GETTER_COMPLETE_CODE");
+  need([...text.matchAll(/^\s*this_class:\s+#[0-9]+\s+\/\/ org\/mtr\/client\/VehicleRidingMovement\r?$/gm)].length===1,"GETTER_CLASS_OWNER");
+  const startByte=U.encodeUtf8Strict(lines.slice(0,start).join("")).length,bytes=U.encodeUtf8Strict(block);
+  return {actual_declaration:lines[start].replace(/[\r\n]+$/,""),actual_descriptor:descriptors[0],
+    method_start_line:start+1,method_end_line_exclusive:end+1,method_start_utf8_byte:startByte,
+    method_end_utf8_byte:startByte+bytes.length,method_identity:U.identityBytes(bytes),
+    exception_table_heading_observed:/^      Exception table:\r?$/m.test(block)};
+}
+function activeSpec(binding){
+  return binding.selection_evidence===null?PENDING_SPEC:{...PENDING_SPEC,ready:true,selected:true,selection_evidence:binding.selection_evidence};
+}
+function validateReport(report,frames,complete,binding){
+  need(obj(report)&&report.schema===1&&report.kind==="pinned_installed_mtr_static_disassembly","REPORT_KIND");
+  need(["static_disassembly_complete","inspection_error"].includes(report.status),"REPORT_STATUS");
+  need(report.source_commit===SPEC.source_commit&&report.source_tree===SPEC.source_tree&&report.helper_commit===binding.helper_commit,"REPORT_SOURCE");
+  need(report.run_id===String(binding.run_id)&&report.run_attempt===String(binding.attempt)&&report.job===SPEC.job,"REPORT_RUN");
+  need(same(report.fixed_spec,activeSpec(binding))&&report.scope===SPEC.scope,"REPORT_SPEC");
+  need(["native_acceptance_granted","native_gameplay_run","addon_compilation_or_tests_run","original_actions_log_or_artifact_requested"].every(k=>report[k]===false),"REPORT_NATIVE_SCOPE");
+  need(typeof report.javap_started==="boolean"&&Array.isArray(report.source_files)&&report.source_files.length<=SPEC.source_pins.length,"REPORT_SOURCE_ARRAY");
+  for(let i=0;i<report.source_files.length;i++)need(same(report.source_files[i],SPEC.source_pins[i]),"SOURCE_PIN_"+i);
+  const a=report.dependency_acquisition,c=report.class_member,m=report.static_process,d=report.disassembly;
+  if(a!==undefined){
+    need(obj(a)&&a.cache_scope==="new isolated work directory"&&a.original_actions_endpoint_requested===false&&typeof a.complete_verified==="boolean","ACQUISITION_SCOPE");
+    integer(a.download_function_calls,0,1,"SINGLE_ACQUISITION");
+    if(a.complete_verified){
+      digest(a.identity,SPEC.limits.archive_bytes,"JAR_IDENTITY");
+      need(a.identity.bytes===SPEC.dependency.size&&a.identity.sha256===SPEC.dependency.sha256,"JAR_FIXED");
+    }
+  }
+  if(c!==undefined){
+    need(obj(c)&&c.member===SPEC.target.member&&c.crc_verified===true&&c.all_members_crc_verified===false&&c.all_members_hash_verified===false,"CLASS_SCOPE");
+    digest(c.identity,SPEC.limits.class_bytes,"CLASS_IDENTITY");
+    need(c.identity.bytes===SPEC.target.bytes&&c.identity.sha256===SPEC.target.sha256,"CLASS_FIXED");
+    integer(c.crc32,0,4294967295,"CLASS_CRC");
+    integer(c.compressed_bytes,0,SPEC.limits.archive_bytes,"CLASS_COMPRESSED_BYTES");
+    integer(c.zip_method,0,65535,"CLASS_ZIP_METHOD");
+    integer(c.central_entries,1,SPEC.limits.central_entries,"JAR_CENTRAL_ENTRIES");
+    if(c.retained_path!==undefined)need(c.retained_path==="inputs/"+SPEC.target.member&&c.class_bytes_exported===false&&c.whole_jar_retained===false,"CLASS_RETENTION");
+  }
+  if(report.isolated_class!==undefined){
+    need(obj(c)&&obj(report.isolated_class)&&report.isolated_class.relative_path==="classes/"+SPEC.target.member&&report.isolated_class.complete===true,"ISOLATED_CLASS_SCOPE");
+    need(same(triplet(report.isolated_class),c.identity),"ISOLATED_CLASS_IDENTITY");
+  }
+  if(m!==undefined){
+    need(obj(m)&&Array.isArray(m.command)&&m.command.length===8&&m.working_directory_scope==="isolated work directory outside tested-source","PROCESS_SCOPE");
+    need(typeof m.command[0]==="string"&&m.command[0].startsWith("/")&&m.command[0].endsWith("/bin/javap")&&m.command[0].length<=1024,"PROCESS_EXECUTABLE");
+    need(same(m.command.slice(1,5),SPEC.javap_options)&&m.command[5]==="-classpath"&&typeof m.command[6]==="string"&&m.command[6].startsWith("/")&&m.command[6].endsWith("/pinned-offset-getter-work/classes")&&m.command[6].length<=2048&&m.command[7]===SPEC.target.class_name,"PROCESS_COMMAND");
+    need(m.timeout_seconds===SPEC.limits.process_seconds&&m.output_cap_bytes===SPEC.limits.process_output_bytes&&m.target_game_or_test_executed===false,"PROCESS_BOUNDS");
+    need(["timed_out","overflow","eof","process_stopped","reader_stopped"].every(k=>typeof m[k]==="boolean"),"PROCESS_FLAGS");
+    need(m.reader_error===null||typeof m.reader_error==="string"&&m.reader_error.length<=128,"PROCESS_READER_ERROR");
+    integer(m.bytes_retained,0,SPEC.limits.process_output_bytes,"PROCESS_RETAINED_BYTES");
+    if(m.return_code!==null)integer(m.return_code,-1000000,1000000,"PROCESS_RETURN");
+    if(m.duration_nanos!==null)integer(m.duration_nanos,0,Number.MAX_SAFE_INTEGER,"PROCESS_DURATION");
+    need(typeof m.java_version==="string"&&/^21(?:[.+-]|$)/.test(m.java_version)&&m.java_version.length<=128,"JDK21_VERSION");
+    digest(m.java_release_identity,64*1024,"JDK_RELEASE_IDENTITY");
+    digest(m.javap_identity,128*1024*1024,"JAVAP_TOOL_IDENTITY");
+    need(obj(c)&&same(m.class_identity_before,c.identity),"PROCESS_CLASS_BEFORE");
+    if(m.class_unchanged!==undefined)need(m.class_unchanged===true&&same(m.class_identity_after,c.identity),"PROCESS_CLASS_AFTER");
+    if(m.output!==undefined){
+      need(obj(m.output)&&m.output.retained_path===ORDER[1]&&m.process_stopped&&m.reader_stopped,"STOPPED_OUTPUT_SCOPE");
+      digest(triplet(m.output),SPEC.limits.process_output_bytes,"OUTPUT_IDENTITY");
+      need(m.output.bytes===m.bytes_retained,"OUTPUT_RETAINED_COUNT");
+    }
+  }
+  need(Array.isArray(report.portable_files)&&report.portable_files.length<=1,"PORTABLE_ARRAY");
+  const expected=[];
+  let used=SPEC.limits.receipt_bytes;
+  if(m?.output){
+    const entry={path:ORDER[1],kind:KINDS[1],...triplet(m.output),complete:true};
+    if(used+entry.bytes<=LIMITS.payloadTotal){entry.state="emitted";used+=entry.bytes;}
+    else entry.state="omitted_aggregate_portable_bound";
+    expected.push(entry);
+  }
+  need(same(report.portable_files,expected),"PORTABLE_EXACT_DECISION");
+  const emitted=[ORDER[0],...expected.filter(e=>e.state==="emitted").map(e=>e.path)];
+  const omitted=expected.filter(e=>e.state!=="emitted");
+  need(same(complete.emitted,emitted)&&same(complete.omitted,omitted)&&same([...frames.keys()],emitted),"EXPORT_FOOTER_EXACT");
+  for(const entry of expected.filter(e=>e.state==="emitted")){
+    const frame=frames.get(entry.path);need(frame&&same(triplet(frame.header),triplet(entry))&&frame.header.kind===entry.kind&&frame.header.complete===entry.complete,"OUTPUT_FRAME_MATCH");
+  }
+  if(d!==undefined){
+    need(obj(d)&&d.complete_process_output===true&&d.encoding==="utf-8"&&d.method_declarations===1&&d.control_flow_interpreted===false&&d.exception_table_absence_means_zero_claimed===false,"DISASSEMBLY_SCOPE");
+    need(d.tool_output_scope==="Complete javap -p -s -c -v output; stdout and stderr combined without byte rewriting.","DISASSEMBLY_TOOL_SCOPE");
+    digest(d.identity,LIMITS.processLogBytes,"DISASSEMBLY_IDENTITY");
+    need(m?.output&&same(d.identity,triplet(m.output)),"DISASSEMBLY_OUTPUT_BINDING");
+    const frame=frames.get(ORDER[1]);if(frame){
+      need(frame.utf8_validation.state==="valid"&&same(d.identity,triplet(frame.header)),"DISASSEMBLY_UTF8");
+      const actual=methodSpan(frame.text);
+      for(const key of Object.keys(actual))need(same(d[key],actual[key]),"METHOD_SPAN_"+key);
+    }
+  }
+  const hostedComplete=report.status==="static_disassembly_complete";
+  if(hostedComplete){
+    need(binding.selection_evidence!==null&&report.fixed_spec.ready===true&&report.fixed_spec.selected===true,"COMPLETE_SELECTION");
+    need(report.source_binding_verified===true&&report.source_checkout_unchanged===true&&report.source_files.length===SPEC.source_pins.length,"COMPLETE_SOURCE_BINDING");
+    need(a?.complete_verified===true&&a.download_function_calls===1&&c&&c.retained_path==="inputs/"+SPEC.target.member&&report.isolated_class,"COMPLETE_PINNED_CLASS");
+    need(report.javap_started===true&&m&&m.process_stopped&&m.reader_stopped&&!m.timed_out&&!m.overflow&&m.reader_error===null&&m.eof&&m.return_code===0&&m.class_unchanged===true&&d,"COMPLETE_STATIC_CAPTURE");
+  }else need(typeof report.error_type==="string"&&typeof report.error_message==="string"&&report.error_message.length<=512,"ERROR_RECEIPT");
+  const output=frames.get(ORDER[1]);
+  return {hosted_complete:hostedComplete,
+    complete_recovery:hostedComplete&&same(emitted,ORDER)&&omitted.length===0&&output?.utf8_validation.state==="valid",
+    expected_exports:emitted,omitted,portable_reserved_and_payload_bytes:used,
+    process_log_transport:{state:expected.length?expected[0].state:"unavailable_no_retained_identity",
+      whole_retained_file_verified:!!output,hosted_capture_complete:m?m.process_stopped&&m.reader_stopped&&m.eof&&!m.overflow&&!m.timed_out&&m.reader_error===null&&m.return_code===0:null,
+      capture_flags:m?{timed_out:m.timed_out,overflow:m.overflow,eof:m.eof,process_stopped:m.process_stopped,reader_stopped:m.reader_stopped,reader_error:m.reader_error,return_code:m.return_code}:null,
+      utf8_state:output?.utf8_validation.state||"unavailable"}};
+}
+function parseHostedLog(log,binding){
+  need(obj(U)&&obj(G)&&["encodeUtf8Strict","decodeUtf8Strict","decodeBase64Strict","identityBytes","strictJson"].every(k=>typeof U[k]==="function")&&typeof G.identity==="function","VERIFIED_DEPENDENCIES_REQUIRED");
+  keys(binding,["helper_commit","run_id","job_id","attempt","log_identity","selection_evidence"],"CALLER_BINDING_KEYS");
+  need(typeof binding.helper_commit==="string"&&SHA1.test(binding.helper_commit)&&binding.helper_commit!==SPEC.source_commit,"CALLER_HELPER_BINDING");
+  integer(binding.run_id,1,Number.MAX_SAFE_INTEGER,"CALLER_RUN");
+  integer(binding.job_id,1,Number.MAX_SAFE_INTEGER,"CALLER_JOB");
+  integer(binding.attempt,1,1000000,"CALLER_ATTEMPT");
+  need(binding.selection_evidence===null||typeof binding.selection_evidence==="string"&&SHA1.test(binding.selection_evidence),"CALLER_SELECTION_EVIDENCE");
+  digest(binding.log_identity,LIMITS.logBytes,"EXPECTED_LOG");
+  need(typeof log==="string"&&log.length<=LIMITS.logBytes,"LOG_BOUND");
+  const logBytes=U.encodeUtf8Strict(log);need(logBytes.length<=LIMITS.logBytes,"LOG_UTF8_BOUND");
+  const logIdentity=U.identityBytes(logBytes),gi=G.identity(log);
+  need(same(logIdentity,binding.log_identity)&&same(logIdentity,{bytes:gi.size_bytes,sha256:gi.sha256,git_blob:gi.git_blob}),"ORIGINAL_LOG_IDENTITY");
+  const lines=log.split("\n");need(lines.length<=LIMITS.logLines,"LOG_LINE_BOUND");
+  const frames=new Map();let current=null,completion=null,total=0,lastIndex=-1,completionLine=null;
+  function finishFrame(lineNo){
+    const h=current.header,encoded=current.chunks.join("");
+    const raw=U.decodeBase64Strict(encoded,h.bytes,LIMITS.payloadTotal);
+    need(same(U.identityBytes(raw),triplet(h)),"PAYLOAD_HASH");
+    let text=null,utf8Validation={state:"unavailable"};
+    try{text=U.decodeUtf8Strict(raw,h.path===ORDER[0]?LIMITS.receiptBytes:h.path===ORDER[1]?LIMITS.processLogBytes:LIMITS.sourceBytes);utf8Validation={state:"valid"};}
+    catch(error){
+      need(h.path!==ORDER[0]&&(h.path===ORDER[1]||!h.complete)&&["RAIL_READER_INVALID_UTF8_LEAD","RAIL_READER_INVALID_UTF8_CONTINUATION","RAIL_READER_TRUNCATED_UTF8","RAIL_READER_NONCANONICAL_UTF8"].includes(error.message),"UNEXPECTED_UTF8_FAILURE");
+      utf8Validation={state:"invalid",error:error.message,charset_inferred:false};
+    }
+    frames.set(h.path,{header:h,payload_base64:encoded,decoded:raw,text,utf8_validation:utf8Validation,start_line:current.line,end_line:lineNo,bytes_verified:true});
+    current=null;
+  }
+  for(let i=0;i<lines.length;i++){
+    let line=lines[i];if(line.endsWith("\r"))line=line.slice(0,-1);
+    const stamp=STAMP.exec(line),body=stamp?line.slice(stamp[0].length):line;
+    need(!/^\uFEFFHG_PHASE6_IO_SOURCE_/.test(body),"BOM_INSIDE_MARKER");
+    if(body.startsWith("HG_PHASE6_IO_SOURCE_FILE ")){
+      need(stamp&&!current&&!completion,"HEADER_ORDER_OR_TIMESTAMP");
+      const h=parseJson(body.slice("HG_PHASE6_IO_SOURCE_FILE ".length),LIMITS.jsonHeaderChars);
+      need(obj(h),"HEADER_OBJECT");const index=ORDER.indexOf(h.path);
+      need(index>=0&&index>lastIndex&&!frames.has(h.path)&&(lastIndex>=0||index===0),"FIXED_FILE_ORDER");
+      bindHeader(h,index,binding);total+=h.bytes;need(total<=LIMITS.payloadTotal,"AGGREGATE_PAYLOAD_BOUND");
+      current={header:h,chunks:[],line:i+1};lastIndex=index;if(h.chunk_count===0)finishFrame(i+1);continue;
+    }
+    if(body.startsWith("HG_PHASE6_IO_SOURCE_BASE64 ")){
+      need(stamp&&current&&!completion,"CHUNK_WITHOUT_FRAME_OR_TIMESTAMP");
+      const q=parseJson(body.slice("HG_PHASE6_IO_SOURCE_BASE64 ".length),LIMITS.jsonHeaderChars);
+      keys(q,["path","index","total","data"],"CHUNK_KEYS");
+      const h=current.header,index=current.chunks.length;
+      need(q.path===h.path&&q.index===index&&q.total===h.chunk_count&&typeof q.data==="string","CHUNK_IDENTITY_OR_INDEX");
+      const expected=index===h.chunk_count-1?h.base64_bytes-LIMITS.chunkChars*index:LIMITS.chunkChars;
+      need(q.data.length===expected&&/^[A-Za-z0-9+/]+={0,2}$/.test(q.data),"CHUNK_WIDTH_OR_ALPHABET");
+      current.chunks.push(q.data);if(current.chunks.length===h.chunk_count)finishFrame(i+1);continue;
+    }
+    if(body.startsWith("HG_PHASE6_IO_SOURCE_COMPLETE ")){
+      need(stamp&&!current&&!completion&&frames.has(ORDER[0]),"COMPLETE_ORDER_OR_TIMESTAMP");
+      const q=parseJson(body.slice("HG_PHASE6_IO_SOURCE_COMPLETE ".length),LIMITS.jsonHeaderChars);
+      keys(q,["source_commit","helper_commit","receipt","emitted","omitted","native_acceptance_granted"],"COMPLETE_KEYS");
+      need(q.source_commit===SPEC.source_commit&&q.helper_commit===binding.helper_commit&&q.native_acceptance_granted===false,"COMPLETE_BINDING");
+      digest(q.receipt,LIMITS.receiptBytes,"COMPLETE_RECEIPT");
+      need(same(q.receipt,triplet(frames.get(ORDER[0]).header)),"COMPLETE_RECEIPT_IDENTITY");
+      need(Array.isArray(q.emitted)&&Array.isArray(q.omitted),"COMPLETE_ARRAYS");completion=q;completionLine=i+1;continue;
+    }
+    need(!body.startsWith("HG_PHASE6_IO_SOURCE_"),"UNKNOWN_OR_MALFORMED_MARKER");
+    need(!current,"NONFRAME_LINE_INSIDE_PAYLOAD");
+  }
+  need(!current&&completion&&frames.has(ORDER[0]),"TRUNCATED_OR_MISSING_COMPLETION");
+  const report=parseJson(frames.get(ORDER[0]).text,LIMITS.receiptBytes),facts=validateReport(report,frames,completion,binding);
+  return {
+    schema:1,kind:"verified_fixed_installed_class_static_transport",
+    source_commit:SPEC.source_commit,source_tree:SPEC.source_tree,helper_commit:binding.helper_commit,
+    helper_run:binding.run_id,helper_job:binding.job_id,attempt:binding.attempt,original_log:logIdentity,
+    selection_evidence:binding.selection_evidence,framing_and_payload_hashes_verified:true,
+    hosted_static_disassembly_complete:facts.hosted_complete,complete_static_recovery_verified:facts.complete_recovery,
+    native_acceptance_granted:false,getter_control_flow_interpreted:false,
+    inspection:report,files:[...frames.values()].map(({decoded,...f})=>f),process_log_transport:facts.process_log_transport,
+    completion,completion_line:completionLine,expected_export_paths:facts.expected_exports,omissions:facts.omitted,
+    decoded_payload_bytes:total,portable_reserved_and_payload_bytes:facts.portable_reserved_and_payload_bytes,
+    original_jar_and_class_bytes_independently_verified_by_this_decoder:false,
+    limitations:[
+      "Caller separately authenticates selection evidence, actual helper tree/sole parent, run/job/attempt and whole original log custody. Numeric job identity is external, not invented in the receipt.",
+      "Existing anchored timestamp/BOM/line-CR handling and exact base64 framing are preserved; decoded payload bytes are unchanged.",
+      "Complete static output is the entire stopped javap process capture, combining stdout and stderr. Partial, timed-out, overflowing or invalid-UTF8 capture never verifies complete static recovery.",
+      "The exact JAR/class identities, selected-member CRC, source API/checkout provenance and JDK/process facts are hosted claims. This decoder verifies their fixed binding, not another archive or class download.",
+      "The unique getter declaration/descriptor and complete method block are re-derived from the preserved full class text. No normal null/offset condition, exception-table absence or behavior cause is inferred automatically.",
+      "The class bytes are retained by the hosted artifact but are not exported in this two-text-frame protocol; the whole JAR is not retained in that artifact.",
+      "This is a separately reviewed static-disassembly schema, not acceptance by the old Java-source decoder. It confers no native qualification, fix, merge or release approval."
+    ]
+  };
+}
+function frameBytes(frame){
+  need(obj(frame)&&obj(frame.header)&&ORDER.includes(frame.header.path)&&typeof frame.payload_base64==="string","FRAME_ACCESSOR_INPUT");
+  const index=ORDER.indexOf(frame.header.path),h=frame.header;
+  digest(triplet(h),index===0?LIMITS.receiptBytes:index===1?LIMITS.processLogBytes:LIMITS.sourceBytes,"FRAME_ACCESSOR_IDENTITY");
+  const raw=U.decodeBase64Strict(frame.payload_base64,h.bytes,LIMITS.payloadTotal);
+  need(same(U.identityBytes(raw),triplet(h)),"FRAME_ACCESSOR_HASH");
+  return raw;
+}
+function disassemblyText(frame){
+  need(obj(frame)&&obj(frame.header)&&KINDS[ORDER.indexOf(frame.header.path)]==="original_static_process_output","DISASSEMBLY_TEXT_ROLE");
+  return U.decodeUtf8Strict(frameBytes(frame),LIMITS.processLogBytes);
+}
+return Object.freeze({parseHostedLog,frameBytes,disassemblyText,limits:LIMITS,
+  fixed_binding:Object.freeze({source_commit:SPEC.source_commit,source_tree:SPEC.source_tree,
+    ordered_source_parents:Object.freeze(SPEC.source_parents.slice()),helper_parent:SPEC.helper_parent,
+    helper_branch:SPEC.helper_branch,ready:false,selected:false,selection_evidence:null,
+    helper_commit:null,run_id:null,job_id:null,attempt:null}),
+  dependencies:Object.freeze({utilities:"7852e040beff662ebf95dbcabb83d4003375c934",git_helper:"28038afa3843be48e4a18ebed257a9790242d5a4"})});
+})

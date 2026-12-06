@@ -1,6 +1,7 @@
 package com.huntersandgates.citylife;
 
 import com.huntersandgates.HuntersGates;
+import com.huntersandgates.city.ui.CityServiceDiscovery;
 import com.huntersandgates.citylife.CityLifeState.*;
 import com.huntersandgates.country.CountryServer;
 import com.huntersandgates.society.SocietyServices;
@@ -32,6 +33,7 @@ public final class CityLifeCommands {
                 .executes(ctx->status(ctx.getSource().getPlayerOrException()));
         root.then(Commands.literal("status").executes(ctx->status(ctx.getSource().getPlayerOrException())));
         root.then(Commands.literal("properties").executes(ctx->list(ctx.getSource().getPlayerOrException())));
+        root.then(Commands.literal("services").executes(ctx->CityServiceDiscovery.show(ctx.getSource().getPlayerOrException())));
         root.then(Commands.literal("property").then(facility().executes(ctx->describe(ctx.getSource().getPlayerOrException(),id(ctx)))));
         root.then(Commands.literal("buy").then(facility().then(Commands.argument("version",LongArgumentType.longArg(0)).executes(ctx->result(ctx.getSource(),CityLifeService.purchase(ctx.getSource().getPlayerOrException(),id(ctx),LongArgumentType.getLong(ctx,"version")))))));
         root.then(Commands.literal("sell").then(facility().then(Commands.argument("version",LongArgumentType.longArg(0)).executes(ctx->result(ctx.getSource(),CityLifeService.sell(ctx.getSource().getPlayerOrException(),id(ctx),LongArgumentType.getLong(ctx,"version")))))));
@@ -112,7 +114,7 @@ public final class CityLifeCommands {
         }
         return view.open()?1:0;
     }
-    private static int status(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null){player.sendSystemMessage(Component.literal("Civilian services paused: original unreadable society data is preserved."));return 0;}player.sendSystemMessage(Component.literal("City services: "+state.properties().size()+" commissioned facilities, "+state.civilians().size()+" civilians, "+state.households().size()+" households, "+state.businesses().size()+" businesses. Physical density "+state.density()+"."));player.sendSystemMessage(button("[Properties and services]","/huntercity properties"));player.sendSystemMessage(button("[Training reports]","/huntercity train reports"));return 1;}
+    private static int status(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null){player.sendSystemMessage(Component.literal("Civilian services paused: original unreadable society data is preserved."));return 0;}player.sendSystemMessage(Component.literal("City services: "+state.properties().size()+" commissioned facilities, "+state.civilians().size()+" civilians, "+state.households().size()+" households, "+state.businesses().size()+" businesses. Physical density "+state.density()+"."));player.sendSystemMessage(button("[Properties]","/huntercity properties"));player.sendSystemMessage(button("[Find local services]","/huntercity services"));player.sendSystemMessage(button("[Training reports]","/huntercity train reports"));return 1;}
     private static int list(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.properties().stream().filter(p->p.listed()||p.mayManage(player.getUUID())||p.kind().equals("HOTEL")||!p.equipment().isEmpty()).limit(30).forEach(p->player.sendSystemMessage(button(p.address()+" · "+(p.mayManage(player.getUUID())?"owned":p.price()+" gold"),"/huntercity property "+quote(p.id()))));return 1;}
     private static int reports(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.reports().stream().filter(r->r.actor().equals(player.getUUID())).sorted(java.util.Comparator.comparingLong(TrainingReport::endedTick).reversed()).limit(8).forEach(r->player.sendSystemMessage(Component.literal(r.scenario()+" "+r.grade()+" · "+r.hits()+" hits / "+Math.round(r.damage())+" actual damage / "+r.successes()+" successes · "+r.reason())));return 1;}
     private static int parcels(ServerPlayer player){var state=CityLifeService.state(player.server);if(state==null)return 0;state.parcels().stream().filter(p->p.sender().equals(player.getUUID())||p.recipient().equals(player.getUUID())).limit(24).forEach(p->{

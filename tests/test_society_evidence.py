@@ -91,6 +91,27 @@ class SocietyEvidenceTests(unittest.TestCase):
                 with self.assertRaises(release.ReleaseError):
                     release.verified_society_results(self.root)
 
+    def test_city_service_discovery_requires_each_actual_annotated_native_case(self):
+        name = evidence.SOCIETY_TESTS["city_service_discovery"] + ".java"
+        original = Path(__file__).resolve().parents[1] / "addon/src/gameTest/java/com/huntersandgates/test" / name
+        shutil.copyfile(original, self.sources / name)
+        required = evidence.society_methods(self.root)["city_service_discovery"]
+        other = [name for name in self.native_names if name not in self.methods["city_service_discovery"]]
+        unrelated = ["unrelated_native_case_" + str(i) for i in range(100)]
+        for missing in required:
+            with self.subTest(missing=missing):
+                self.report(self.native, other + [name for name in required if name != missing] + unrelated)
+                result = self.coverage()
+                self.assertEqual(result["status"], "fail")
+                self.assertEqual(result["domains"]["city_service_discovery"]["missing"], [missing])
+                with self.assertRaises(release.ReleaseError):
+                    release.verified_society_results(self.root)
+        self.report(self.native, other + required)
+        result = self.coverage()
+        self.assertEqual(result["status"], "pass")
+        self.result.write_text(json.dumps({"society_coverage": result}), encoding="utf-8")
+        self.assertEqual(release.verified_society_results(self.root)["city_service_discovery"], len(required))
+
     def test_duplicate_passing_case_cannot_substitute_for_exact_coverage(self):
         name = self.methods["commerce"][0]
         self.report(self.native, self.native_names + [name])

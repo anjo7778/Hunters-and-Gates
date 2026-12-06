@@ -513,6 +513,15 @@ public final class NativeSocietyGateLifecycleGameTests {
                         gateData.getBoolean("slr_datapack_gate_generating"),
                         DatapackDungeonGateHandler.isGenerated((DatapackGateEntity) gate),
                         gateData.getString("slr_datapack_gate_instance"));
+                if (stage == 3) {
+                    var session = hunter.player.getPersistentData();
+                    log.info("HG_HIDDEN_RETURN_SESSION reason={} activeGate={} entered={} occupied={} marks={} publications={} consumptions={} profileClearsBefore={} profileClearsNow={} queuedOriginal={}",
+                            reason, session.hasUUID("hs_active_gate") ? session.getUUID("hs_active_gate") : null,
+                            session.getBoolean("hs_active_gate_entered"), GateEntryManager.isOccupied(gate),
+                            nativeMarkCalls, nativePublications, nativeConsumptions, nativeProfileClearsBefore,
+                            nativeProfileClears(), net.solocraft.util.GateCompletionTokens.contains(
+                                    SololevelingModVariables.MapVariables.get(overworld).GatesCleared, gate.getStringUUID()));
+                }
                 var registry = DungeonInstanceSavedData.get(dungeon);
                 var newInstances = registry.listInstances().stream()
                         .filter(value -> !previousInstances.contains(value.id())).limit(4).toList();

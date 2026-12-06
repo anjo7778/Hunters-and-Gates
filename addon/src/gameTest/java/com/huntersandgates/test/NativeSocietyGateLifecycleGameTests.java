@@ -593,7 +593,11 @@ public final class NativeSocietyGateLifecycleGameTests {
             var instance = observedInstance;
             if (stage < 3) helper.assertTrue(DungeonInstanceSavedData.get(dungeon).getInstance(instanceId).orElse(null) == instance,
                     "The native entry retains the same authoritative instance until its return");
-            if (dungeonTickets.keySet().stream().anyMatch(key -> !dungeon.areEntitiesLoaded(key)
+            // The real return retires the instance and may stop its chunks ticking.
+            // Keep the original readiness guard until the actual overworld return;
+            // afterward verify the original session, token and stability assertions.
+            if ((stage < 3 || hunter.player.serverLevel() != overworld)
+                    && dungeonTickets.keySet().stream().anyMatch(key -> !dungeon.areEntitiesLoaded(key)
                     || !dungeon.isPositionEntityTicking(new ChunkPos(key).getMiddleBlockPosition(80)))) return false;
             if(stage==1&&hidden){
                 var origin=instance.rooms().getFirst().bounds().min();

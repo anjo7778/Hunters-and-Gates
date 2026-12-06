@@ -47,6 +47,7 @@ class AuditTests(unittest.TestCase):
         for role in audit.CANDIDATES:
             audit.check_url(role, audit.official_url(role))
             audit.check_url(role, audit.official_url(role).replace("edge.", "media."))
+            audit.check_url(role, audit.official_url(role).replace("edge.", "mediafilez."))
 
     def test_wrong_url_rejected(self):
         url = audit.official_url("auras")

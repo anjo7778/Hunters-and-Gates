@@ -33,10 +33,13 @@ def official_url(role: str) -> str:
 def check_url(role: str, url: str) -> None:
     parsed = urlsplit(url)
     if (parsed.scheme != "https"
-            or parsed.netloc not in {"edge.forgecdn.net", "media.forgecdn.net"}
+            or parsed.netloc not in {"edge.forgecdn.net", "media.forgecdn.net", "mediafilez.forgecdn.net"}
             or unquote(parsed.path) != artifact_path(role)
             or parsed.query or parsed.fragment):
-        raise ValueError("Artifact URL does not match the official file identity")
+        raise ValueError(f"Artifact URL does not match the official file identity: role={role}, "
+                         f"scheme={parsed.scheme!r}, host={parsed.hostname!r}, "
+                         f"same_path={unquote(parsed.path) == artifact_path(role)}, "
+                         f"query_present={bool(parsed.query)}")
 
 
 class ArtifactRedirects(HTTPRedirectHandler):

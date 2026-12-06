@@ -26,6 +26,12 @@ the archive bytes and dependency metadata could not be accessed directly. The br
 controls and inspects both exact official CDN archives without executing them or
 publishing their binaries. Review its JSON hashes, native IDs, dependency ranges and
 mixin targets before the first runtime trial. Observed CDN hashes alone are not approval.
+The first hosted audit (run 47690330160) passed all six offline controls but rejected
+an HTTP 302 redirect before inspecting the first archive. The follow-up aligns its
+host allowlist with tools/packlib.py (including mediafilez.forgecdn.net) while still
+requiring HTTPS and the exact candidate path. The redirect destination was not
+reported in the original log; the cause is not yet confirmed. Diagnostic output now
+records host/path-match/query-presence without exposing query values.
 
 ## Implemented runtime qualification profile
 

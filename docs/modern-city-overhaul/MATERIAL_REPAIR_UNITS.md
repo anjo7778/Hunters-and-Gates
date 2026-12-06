@@ -58,7 +58,7 @@ worker attendance, original transport, delivery funding and once-daily wage
 ownership are unchanged. Sponsored on-site reconstruction consumes the same
 finite material and retains its existing native wallet contract.
 
-## Verification prepared, not executed
+## Component verification
 
 New pure tests cover explicit quotes, unsupported-price rejection, the unchanged
 single-item cargo codec for new materials, retained unpaid return custody and
@@ -70,15 +70,23 @@ two funded slab deliveries and multi-slot consumption, unordered paired doors,
 foreign counterparts, missing support, an occupied upper cell, and conditional
 rollback after a real native neighbor callback changes the lower door's open
 state and removes its upper half. A separate callback rotates the lower half's
-facing and removes the upper: the prepared regression checks retained material,
+facing and removes the upper: the regression checks retained material,
 preserved fragment, no work fee or cursor credit, no fresh supplier demand and
 the same inspection hold after repeated attempts and codec reload. Original
 tests and their budgets are unchanged.
 
+All three new JVM cases and all six native cases passed on candidate
+`50f45f3a5917ad9ecf18230307d409961ad280c1`, whose full build passed 1,028 JVM
+cases. The enclosing native run passed 39 of 40 cases; its remaining failure is
+the separate development stance regression. Native XML SHA-256:
+`ed9b2e382a8169174ece2f752fba6e4cf65bce1decd4314071b417916cbec286`.
+Candidate 8's earlier populated-house setup failure remains preserved and is
+not counted as a pass.
+
 These are component fixtures with explicitly authored inventory and body
-positions. They do not claim a traveled journey, naturally generated cohort,
-whole-building reconstruction, new-JVM restart or a passing build. All exact-source
-compile, native and combined gates remain required after review and application.
+positions. They do not claim a traveled reconstruction journey, naturally
+generated cohort, whole-building reconstruction or new-JVM restart. Combined
+acceptance remains open.
 
 ## Remaining implementation boundaries
 

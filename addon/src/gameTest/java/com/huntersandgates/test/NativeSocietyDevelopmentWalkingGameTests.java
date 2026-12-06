@@ -1,5 +1,7 @@
 package com.huntersandgates.test;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.huntersandgates.city.infrastructure.*;
 import com.huntersandgates.citylife.*;
 import com.huntersandgates.transport.RoadNetworkPlan.SiteKey;
@@ -167,23 +169,80 @@ public final class NativeSocietyDevelopmentWalkingGameTests {
                         "Both candidate stances retain original native reach and line of sight");
             }
             long funds=fixture.state.totalGold(),reserved=project.escrow();
+            stanceSnapshot("before_wall_query",safe,point,wall,floor,null,null);
             var wallPath=body.getNavigation().createPath(wall,0);
+            stanceSnapshot("after_wall_query",safe,point,wall,floor,null,wallPath);
             helper.assertTrue(wallPath!=null&&!exactPath(wallPath,wall),"The original native solver can only approach the unreachable wall-top stance");
             helper.assertTrue(exactPath(body.getNavigation().createPath(floor,0),floor),"The existing native navigator reaches the original floor without adding stairs or scaffolding");
+            stanceSnapshot("before_work_stance",safe,point,wall,floor,null,wallPath);
             var selected=(BlockPos)stance.invoke(null,level,body,target,point);
+            stanceSnapshot("after_work_stance",safe,point,wall,floor,selected,wallPath);
             helper.assertTrue(selected!=null&&selected.getY()==target.groundY()+1&&!selected.equals(wall)
                     &&exactPath(body.getNavigation().createPath(selected,0),selected),
                     "Production work selection rejects the partial wall-top route and selects a reachable original floor stance");
             // Retain the actual failed native route to exercise replacement
             // of an old active path after reachability queries change its cache.
+            stanceSnapshot("after_selected_path_query",safe,point,wall,floor,selected,wallPath);
             body.getNavigation().moveTo(wallPath,1.05);
+            stanceSnapshot("after_wall_path_install",safe,point,wall,floor,selected,wallPath);
             var navigate=CityDevelopment.class.getDeclaredMethod("navigate",ServerLevel.class,Villager.class,InfrastructurePlan.Facility.class,BlockPos.class);navigate.setAccessible(true);
+            stanceSnapshot("before_navigate",safe,point,wall,floor,selected,wallPath);
             navigate.invoke(null,level,body,target,point);
+            stanceSnapshot("after_navigate",safe,point,wall,floor,selected,wallPath);
             helper.assertTrue(exactPath(body.getNavigation().getPath(),selected),"The original movement owner receives the selected reachable path rather than its stale partial route");
             helper.assertTrue(body.position().equals(queryPosition)&&project.cursor()==first&&project.escrow()==reserved
                     &&fixture.state.totalGold()==funds&&level.getBlockState(point).isAir(),
                     "Path selection neither relocates the native body nor places, consumes or pays for a construction step");
             close();helper.succeed();
+        }
+        /** Read-only snapshots around the original queries. Never asks for a
+         * path, selects another stance, changes movement or extends a budget. */
+        private void stanceSnapshot(String phase,Method safe,BlockPos point,BlockPos wall,BlockPos floor,
+                                    BlockPos selected,net.minecraft.world.level.pathfinder.Path wallPath)throws ReflectiveOperationException{
+            var navigation=body.getNavigation();var active=navigation.getPath();
+            var row=new JsonObject();row.addProperty("phase",phase);row.addProperty("tick",level.getGameTime());
+            var position=new JsonArray();position.add(body.getX());position.add(body.getY());position.add(body.getZ());row.add("body",position);
+            row.addProperty("on_ground",body.onGround());row.addProperty("native_navigation_done",navigation.isDone());
+            row.addProperty("native_cache_target",String.valueOf(navigation.getTargetPos()));
+            row.addProperty("preselected_floor",String.valueOf(selected));
+            row.addProperty("actual_path_same_object_as_wall_query",active==wallPath&&active!=null);
+            row.add("active_path",pathSnapshot(active));row.add("original_wall_query_path",pathSnapshot(wallPath));
+            var movement=body.getMoveControl();row.addProperty("move_control_has_wanted",movement.hasWanted());
+            var wanted=new JsonArray();wanted.add(movement.getWantedX());wanted.add(movement.getWantedY());wanted.add(movement.getWantedZ());row.add("move_control_wanted",wanted);
+            row.add("wall",stancePointSnapshot(safe,wall,point));row.add("known_floor",stancePointSnapshot(safe,floor,point));
+            row.add("preselected",stancePointSnapshot(safe,selected,point));
+            row.add("current_path_target",stancePointSnapshot(safe,active==null?null:active.getTarget(),point));
+            com.mojang.logging.LogUtils.getLogger().info("HG_NATIVE_STANCE_PROBE {}",row);
+        }
+        private static JsonObject pathSnapshot(net.minecraft.world.level.pathfinder.Path path){
+            var row=new JsonObject();row.addProperty("present",path!=null);if(path==null)return row;
+            row.addProperty("identity",System.identityHashCode(path));row.addProperty("target",String.valueOf(path.getTarget()));
+            row.addProperty("can_reach",path.canReach());row.addProperty("done",path.isDone());
+            row.addProperty("node_count",path.getNodeCount());row.addProperty("next_node_index",path.getNextNodeIndex());
+            row.addProperty("end",path.getEndNode()==null?"none":path.getEndNode().asBlockPos().toString());
+            var nodes=new JsonArray();for(int i=0;i<Math.min(64,path.getNodeCount());i++)nodes.add(path.getNode(i).asBlockPos().toString());
+            row.add("nodes",nodes);row.addProperty("all_nodes_recorded",path.getNodeCount()<=64);return row;
+        }
+        private JsonObject stancePointSnapshot(Method safe,BlockPos position,BlockPos point)throws ReflectiveOperationException{
+            var row=new JsonObject();row.addProperty("position",String.valueOf(position));if(position==null)return row;
+            row.addProperty("inside_original_footprint",target.footprint().contains(position.getX(),position.getZ()));
+            row.addProperty("body_distance_squared",body.distanceToSqr(Vec3.atBottomCenterOf(position)));
+            row.addProperty("work_distance_squared",Vec3.atBottomCenterOf(position).distanceToSqr(Vec3.atCenterOf(point)));
+            boolean loaded=level.hasChunkAt(position)&&level.hasChunkAt(position.above())&&level.hasChunkAt(position.below());
+            row.addProperty("loaded",loaded);if(!loaded)return row;
+            row.addProperty("safe_spawn",(Boolean)safe.invoke(null,level,position,body));
+            row.addProperty("support",level.getBlockState(position.below()).toString());
+            row.addProperty("feet",level.getBlockState(position).toString());row.addProperty("head",level.getBlockState(position.above()).toString());
+            boolean rayLoaded=Math.abs(position.getX()-point.getX())<=16&&Math.abs(position.getZ()-point.getZ())<=16;
+            for(int x=Math.floorDiv(Math.min(position.getX(),point.getX()),16);rayLoaded&&x<=Math.floorDiv(Math.max(position.getX(),point.getX()),16);x++)
+                for(int z=Math.floorDiv(Math.min(position.getZ(),point.getZ()),16);z<=Math.floorDiv(Math.max(position.getZ(),point.getZ()),16);z++)if(!level.hasChunk(x,z)){rayLoaded=false;break;}
+            row.addProperty("bounded_ray_chunks_loaded",rayLoaded);
+            if(rayLoaded){
+                var hit=level.clip(new ClipContext(Vec3.atBottomCenterOf(position).add(0,body.getEyeHeight(),0),Vec3.atCenterOf(point),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,body));
+                row.addProperty("work_clip_type",hit.getType().name());row.addProperty("work_clip_block",hit.getBlockPos().toString());
+                row.addProperty("work_line_of_sight",hit.getType()==HitResult.Type.MISS||hit.getBlockPos().equals(point));
+            }
+            return row;
         }
         private static boolean exactPath(net.minecraft.world.level.pathfinder.Path path,BlockPos destination){
             return path!=null&&path.canReach()&&path.getTarget().equals(destination)&&path.getEndNode()!=null

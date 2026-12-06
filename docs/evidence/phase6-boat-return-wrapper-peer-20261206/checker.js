@@ -1,0 +1,64 @@
+function verifyBoatDisabledWrapperPeer(input,H){
+ "use strict";
+ const pins={baseline:"84b0c23d80a6663a253d389ebda7ca4f2ba0026d",workflow:"93635ba30d961f527a207efb49cea989734869b6",derivation:"8191f59ef12789954783cd7358b2846fd7d77264",writer:"0765d76ab64dfa0c869bab118c5cde9c100f6b4b",build:"51cb07182a024ed56f8449ed9229aa0b5984a21e",author_review:"be39428d0040dd5f6aced5c8f6ba7f9c3c87e7d9",author_proof:"a6847210fb3066ea9fe53bade84df817c9e6fc48"};
+ let checks=0;const names=[];
+ const check=(v,n)=>{checks++;names.push(n);if(!v)throw Error(n);};
+ const equal=(a,b,n)=>check(JSON.stringify(a)===JSON.stringify(b),n);
+ const ident=(a,b,n)=>equal([a.git_blob,a.size_bytes,a.sha256],[b.git_blob,b.size_bytes,b.sha256],n);
+ equal(Object.keys(input).sort(),[...Object.keys(pins),"parent_binding"].sort(),"exact eight inputs");
+ for(const [name,sha]of Object.entries(pins)){const r=input[name];check(r&&typeof r.raw==="string"&&r.full_readback===true,name+" complete readback");ident(H.identity(r.raw),r.identity,name+" complete identity");check(r.identity.git_blob===sha,name+" fixed pin");}
+ const br=input.parent_binding;check(br&&br.full_readback===true&&typeof br.raw==="string","parent projection readback");ident(H.identity(br.raw),br.identity,"parent projection complete identity");
+ const binding=JSON.parse(br.raw);
+ equal([binding.base_commit,binding.base_tree],["e210d901071405b682af9888d9efe6c5acc4f430","024cc1c408a84c9e4eb314672f0f2016347900e7"],"current exact parent");
+ check(binding.complete_actual_tree_body.git_blob==="648a672dd8359c23a26677f54cc59f8f446e4e83"&&binding.independent_complete_actual_proof.git_blob==="4b9e17df01b55a884d1b56646c098d7e0968764f","previous complete actual source authority");
+ equal(binding.tuples,[{path:".github/workflows/modern-world.yml",mode:"100644",type:"blob",sha:pins.baseline},{path:"addon/build.gradle",mode:"100644",type:"blob",sha:pins.build}],"exact current workflow and build tuples");
+ const base=input.baseline.raw,src=input.workflow.raw,d=JSON.parse(input.derivation.raw),a=JSON.parse(input.author_review.raw),ap=JSON.parse(input.author_proof.raw),writer=input.writer.raw,build=input.build.raw;
+ ident(d.baseline,input.baseline.identity,"derivation baseline");ident(d.after,input.workflow.identity,"derivation final");
+ check(d.ready===false&&d.selected===false&&d.sequential_utf16_indices===true&&d.edits.length===6,"six sequential pending spans");
+ let cur=base;
+ for(let i=0;i<d.edits.length;i++){const e=d.edits[i];check(Number.isSafeInteger(e.index)&&e.index>=0&&cur.slice(e.index,e.index+e.old.length)===e.old,"forward span "+i);cur=cur.slice(0,e.index)+e.new+cur.slice(e.index+e.old.length);}
+ check(cur===src,"whole source forward");
+ for(let i=d.edits.length-1;i>=0;i--){const e=d.edits[i];check(cur.slice(e.index,e.index+e.new.length)===e.new,"inverse span "+i);cur=cur.slice(0,e.index)+e.old+cur.slice(e.index+e.new.length);}
+ check(cur===base,"whole source inverse");
+ const start="  native-modern:\n",end="  rendered-journeys:\n";
+ check(base.indexOf(start)>0&&base.indexOf(end)>base.indexOf(start),"original job exact boundaries");
+ const oldJob=base.slice(base.indexOf(start),base.indexOf(end));
+ const newJob=src.slice(src.indexOf(start));
+ check(newJob.split("    if: false\n").length===2,"one new disabled gate");
+ check(newJob.split("          ref: ${{ github.sha }}\n").length===2,"one exact checkout scalar");
+ const erased=newJob.replace("    if: false\n","").replace("          ref: ${{ github.sha }}\n","");
+ check(erased===oldJob,"complete 7059-byte original job restored");
+ ident(H.identity(oldJob),a.preservation.entire_original_job,"author original full job identity");
+ ident(H.identity(oldJob),ap.original_job_identity,"author proof original full job identity");
+ const lines=s=>s.split("\n");
+ const steps=s=>lines(s).filter(x=>/^      - (?:uses|name):/.test(x));
+ const commands=s=>lines(s).filter(x=>/^        run: \.\/gradlew /.test(x));
+ const actions=s=>lines(s).filter(x=>/^      - uses:/.test(x));
+ check(steps(oldJob).length===10&&steps(newJob).length===10,"ten original steps");equal(steps(oldJob),steps(newJob),"exact step order");
+ check(commands(oldJob).length===4,"four original native commands");equal(commands(oldJob),commands(newJob),"all original Gradle flags and command bytes");
+ check(actions(oldJob).length===4,"four pinned original actions");equal(actions(oldJob),actions(newJob),"all original action pins");
+ check(src.includes("    timeout-minutes: 35\n")&&src.includes("    runs-on: ubuntu-latest\n"),"original runner and35minute bound");
+ equal([...newJob.matchAll(/^  ([a-z0-9-]+):$/gm)].map(x=>x[1]),["native-modern"],"only native-modern job");
+ const expectedHeader="# Source preparation only; disabled until root binds reviewed Java and actual source.\n# This isolated diagnostic does not qualify the canonical acceptance lanes.\nname: Phase 6 BOAT return observation\n\non:\n  push:\n    branches:\n      - diagnostic/phase6-boat-return-observation-20261206\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: phase6-boat-return-observation-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n";
+ check(src.slice(0,src.indexOf(start))===expectedHeader,"exact isolated push-only header and read permission");
+ check(!src.includes("workflow_dispatch")&&!src.includes("workflow_call")&&!src.includes("continue-on-error")&&!src.includes("gameTestFilter"),"no extra triggers filters or continuation");
+ check(commands(src).filter(x=>x.includes(":runGameTestServer")).length===2&&commands(src).filter(x=>x.includes(":verifyGameTestRuntimeIsolation")).length===2,"original full and optional-absence profiles");
+ const collect="      - name: Preserve exact-source native acceptance records\n",upload="      - uses: actions/upload-artifact@";
+ const collectorBefore=oldJob.slice(oldJob.indexOf(collect),oldJob.indexOf(upload));
+ const collectorAfter=newJob.slice(newJob.indexOf(collect),newJob.indexOf(upload));
+ check(collectorBefore===collectorAfter,"entire existing collector unchanged");
+ check(newJob.slice(newJob.indexOf(upload))===oldJob.slice(oldJob.indexOf(upload)),"entire existing upload unchanged");
+ check(newJob.includes("          path: addon/build/modern-native-evidence/\n")&&newJob.includes("          name: huntersgates-modern-native-${{ github.sha }}\n"),"exact artifact identity and sidecar parent upload");
+ check(collectorAfter.startsWith(collect+"        if: always()\n"),"collector always unchanged");
+ check(newJob.slice(newJob.indexOf(upload)).includes("        if: always()\n"),"upload always unchanged");
+ check(build.includes("def currencyCandidate = providers.gradleProperty('currencyCandidate').map { it.toBoolean() }.getOrElse(false)")&&build.includes("def taczCandidatePath = providers.gradleProperty('taczRuntimeJar').getOrNull()"),"unrequested alternate profiles remain default off");
+ check(!commands(src).some(x=>/currencyCandidate|taczRuntime/.test(x)),"wrapper selects no alternate profile");
+ check(build.includes("(withoutSociety ? 'gametest-without-society' : 'gametest-world')"),"exact original profile directory expression");
+ check(build.includes("gameDirectory = layout.buildDirectory.dir(gameTestDirectoryName).get().asFile"),"original GameTest working directory uses profile expression");
+ for(const literal of ['case "gametest-world" -> "full";','case "gametest-without-society" -> "without-society";','default -> null;','Path folder=cwd.getParent().resolve("modern-native-evidence");Files.createDirectories(folder);','Files.writeString(folder.resolve(profile+"-boat-return-observation.json"),pretty,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);'])check(writer.includes(literal),"writer/upload boundary "+literal);
+ check(writer.includes('System.out.println("HG_NATIVE_BOAT_RETURN "+compact)'),"bounded log fallback independent of file path");
+ ident(a.source,input.workflow.identity,"author frozen source");ident(a.sidecar_collection.writer,input.writer.identity,"author corrected writer");
+ ident(ap.source,input.workflow.identity,"author proof frozen source");ident(ap.sidecar_writer,input.writer.identity,"author proof corrected writer");
+ check(a.ready===false&&a.selected===false&&ap.ready===false&&ap.selected===false,"pending source state unchanged");
+ return {schema:1,status:"CLEAR_DISABLED_BOAT_WRAPPER_SOURCE_ONLY",checks,check_names:names,source:input.workflow.identity,baseline:input.baseline.identity,derivation:input.derivation.identity,sidecar_writer:input.writer.identity,current_build:input.build.identity,parent_source_binding:input.parent_binding.identity,original_job_identity:H.identity(oldJob),original_steps:steps(oldJob),original_Gradle_commands:commands(oldJob),existing_collector_identity:H.identity(collectorBefore),ready:false,selected:false,runtime_invoked:false,limits:["The full original Native Modern workload is retained. A skipped or successful profile may produce no failure-only BOAT sidecar.","The corrected writer is bound only for its profile/output directory contract here; CI owns its full Java native-call/lifecycle semantic peer.","The new wrapper remains disabled. Root must separately select readiness, exact reviewed source, actual commit/tree/parent, trigger isolation and original custody.","No native outcome or qualification is implied."]};
+}

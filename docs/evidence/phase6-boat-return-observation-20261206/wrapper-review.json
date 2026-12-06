@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "status": "PREPARED_DISABLED_FULL_NATIVE_MODERN_BOAT_WRAPPER",
+  "ready": false,
+  "selected": false,
+  "source": {
+    "size_bytes": 7530,
+    "sha256": "113859cbe5ea295004722b9dd5b7942ff58369489c6ba6093c69e6d59edde8ec",
+    "git_blob": "93635ba30d961f527a207efb49cea989734869b6"
+  },
+  "path": ".github/workflows/phase6-boat-return-observation.yml",
+  "branch": "diagnostic/phase6-boat-return-observation-20261206",
+  "baseline_workflow": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "baseline_file_response": {
+    "size_bytes": 15012,
+    "sha256": "945f9f7d37bfc5a8bc9993de41e907ec5d5a836a2ea4a2418e5b88fc27d40389",
+    "git_blob": "a5bc20e3ee0fd897429a04d5f8393ec3f8356c30"
+  },
+  "source_ref": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "derivation": {
+    "size_bytes": 9618,
+    "sha256": "f76e30fbb5c614e014b21b149abf05b0f3b0443e03fe67acdb5c7e011c2ed0a7",
+    "git_blob": "8191f59ef12789954783cd7358b2846fd7d77264"
+  },
+  "changes": [
+    "Dedicated diagnostic name and exact push-only branch; workflow_call/workflow_dispatch are removed.",
+    "Distinct noncancelling concurrency; original read-only contents permission retained.",
+    "Only native-modern remains; job is disabled with if:false and checkout explicitly uses github.sha.",
+    "No original Native Modern step, command, conditional profile, bound, action pin, collector body or artifact setting changes."
+  ],
+  "preservation": {
+    "entire_original_job": {
+      "size_bytes": 7059,
+      "sha256": "99cdfdd63dd0a8ffe26d5103cc86eaf72f5c8fd6384571446116dd079360674c",
+      "git_blob": "5576687b043138cd9c213d9ab2c78050632b6403"
+    },
+    "original_steps": 10,
+    "original_Gradle_commands": 4,
+    "action_pins": 4,
+    "job_timeout_minutes": 35,
+    "runner": "ubuntu-latest",
+    "new_filters": 0,
+    "new_properties": 0,
+    "new_retries": 0,
+    "new_collectors": 0
+  },
+  "sidecar_collection": {
+    "writer": {
+      "size_bytes": 15445,
+      "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+      "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+    },
+    "directory": "addon/build/modern-native-evidence",
+    "files": [
+      "full-boat-return-observation.json",
+      "without-society-boat-return-observation.json"
+    ],
+    "existing_upload_includes_directory": true,
+    "profile_boundary": "The recognized original GameTest working directory maps to its parent. CREATE_NEW prevents overwriting a prior same-profile file; the compact log is the independent bounded fallback.",
+    "limits": "A skipped original without-Society profile may have no file. No sidecar existence or runtime capture is asserted by this source-only preparation."
+  },
+  "validation": {
+    "checks": 49,
+    "checker": {
+      "size_bytes": 5572,
+      "sha256": "4586d45c4d54fe4ec16374d77b3a9fb5fce3e5a171c6aac6e66eac30a8ee8ec9",
+      "git_blob": "2362546a8060a58822c7d95249dab1f568657548"
+    },
+    "proof": {
+      "size_bytes": 4115,
+      "sha256": "471b90d9a0b687e9a93dd8165562b7915c682dbc483ff194ee199581713aa382",
+      "git_blob": "a6847210fb3066ea9fe53bade84df817c9e6fc48"
+    },
+    "inputs": {
+      "size_bytes": 2075,
+      "sha256": "bfed6be1ccf790ced7193b60dc581ec7a18462d4bdeffb13de3147dbf2ad17e2",
+      "git_blob": "43770b3c2d2200e334bafc78bbcc7b7ae3b57206"
+    },
+    "syntax": {
+      "size_bytes": 414,
+      "sha256": "2312f52cc5c5c061b4223822e41a30d0b77a60f2220eedf314016b9dc1b2d9b3",
+      "git_blob": "2d0b2de218cb5baf137cda84c94f96d1f54ed17f"
+    }
+  },
+  "remaining": [
+    "Independent/root wrapper source review.",
+    "Root separately selected readiness Boolean and exact reviewed Java source, actual commit/tree/parent proof, source registration and original custody.",
+    "No diagnostic qualification substitution for the required canonical lanes."
+  ],
+  "actions": {
+    "Java_or_native_execution": false,
+    "workflow_invoked": false,
+    "branch_ref_mutation": false,
+    "original_or_archive_request": false
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "kind": "root_BOAT_parent19_actual_source_trigger_review",
+  "source": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+  "actual_parent_tree_plan": {
+    "size_bytes": 3323360,
+    "sha256": "3be5a01b47226e195462056a7e1c230b1a05310e4320ff49ba43b5554a3375ee",
+    "git_blob": "6f1967863b70e0bd42981d6fa5a2ed0fc57304cf"
+  },
+  "diagnostic_branch": "diagnostic/phase6-boat-return-observation-20261206",
+  "exact_cached_complete_parent_workflows": true,
+  "prior_trigger_bodies_reused_only_after_exact_current_leaf_identity_checks": {
+    "size_bytes": 21033,
+    "sha256": "d02e12ad66c79d6edae5573a80211c961b2b01a878597a82b81bb6494cd4abfb",
+    "git_blob": "70bd8bf48135abfea7a4e42305e8968d96e7febe"
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/city-client.yml",
+      "identity": {
+        "size_bytes": 7185,
+        "sha256": "6e56929601066e01400bd546358246094ef1c561caab52f1545ee6803a775bd9",
+        "git_blob": "0d11aae8b130c738f8f7e7be05b606ae4f5ff12a"
+      },
+      "trigger": "on:\n  workflow_call:\n  workflow_dispatch:\n",
+      "trigger_identity": {
+        "size_bytes": 42,
+        "sha256": "c0a591e5f26585729b6676077339b0e45701b3ef148038121fb92acedac6d134",
+        "git_blob": "ff07a7220fd8c64ed8b79c23817ca027cc7edb33"
+      },
+      "has_push": false,
+      "push_branch_patterns": [],
+      "matches_proposed_push_branch": false,
+      "reason": "No push event."
+    },
+    {
+      "path": ".github/workflows/client.yml",
+      "identity": {
+        "size_bytes": 4561,
+        "sha256": "31e902f033f51b86a31d32f7a0753920923137fa468e42fda3c34a9a4f68c0b2",
+        "git_blob": "4008ed238e8c46c01826d52243b318f09c5c1ed2"
+      },
+      "trigger": "on:\n  workflow_call:\n  workflow_dispatch:\n",
+      "trigger_identity": {
+        "size_bytes": 42,
+        "sha256": "c0a591e5f26585729b6676077339b0e45701b3ef148038121fb92acedac6d134",
+        "git_blob": "ff07a7220fd8c64ed8b79c23817ca027cc7edb33"
+      },
+      "has_push": false,
+      "push_branch_patterns": [],
+      "matches_proposed_push_branch": false,
+      "reason": "No push event."
+    },
+    {
+      "path": ".github/workflows/compatibility.yml",
+      "identity": {
+        "size_bytes": 2311,
+        "sha256": "50d92c98a441e9418e9567a4221d78320f28918e000fe357965ad8f516a6304e",
+        "git_blob": "d60ee61124a1914326b87b836acc55a21f88d374"
+      },
+      "trigger": "on:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\n  schedule:\n    - cron: '35 10 * * 1'",
+      "trigger_identity": {
+        "size_bytes": 107,
+        "sha256": "2a7d903b07bc8d0e53c79da1926e7d81b2d1f10225fe996af4e723eb64feefdd",
+        "git_blob": "4f271b7d4742e9a8bd5bfd74ec1e13d5b51ebe7c"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "main"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    },
+    {
+      "path": ".github/workflows/curios-dependency-audit.yml",
+      "identity": {
+        "size_bytes": 2769,
+        "sha256": "78c72e2a6502641366b5546ad00084f39fca1054ea5938e5a9926d59813fb239",
+        "git_blob": "5149d17d35b7cc2dbe60950180ca49d788f6694d"
+      },
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'docs/evidence/phase6-native-closeout-source-review/**'\n      - '.github/workflows/curios-dependency-audit.yml'\n  workflow_dispatch:\n",
+      "trigger_identity": {
+        "size_bytes": 172,
+        "sha256": "6cbcbeb5621c487e055e78c5462b09ce605717fc58e5e4b19bf39efa6156787d",
+        "git_blob": "dde4ed6e7869a68dbabc08e568e26f90b90af9bc"
+      },
+      "has_push": false,
+      "push_branch_patterns": [],
+      "matches_proposed_push_branch": false,
+      "reason": "No push event."
+    },
+    {
+      "path": ".github/workflows/currency-candidate.yml",
+      "identity": {
+        "size_bytes": 1592,
+        "sha256": "c03187b6b1dd9877862211da5c5ca38d19ac4ccfffe9c4300b0bf71f62219f3c",
+        "git_blob": "0aefaf8db0f41e0ff5be09a2e198a9527a5cbf77"
+      },
+      "trigger": "on:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - 'docs/evidence/phase6-native-closeout-source-review/**'\n      - 'addon/src/main/java/com/huntersandgates/phone/PhoneCurrency*.java'\n      - 'tools/prepare_currency_candidate.py'\n      - '.github/workflows/currency-candidate.yml'",
+      "trigger_identity": {
+        "size_bytes": 288,
+        "sha256": "ade6b27ed39d424e8a08a86108ac3a2f89d493bd507769e4e2fad9654e457054",
+        "git_blob": "2961b8b81efa6cebc8cf0470c750d4e12fcfba30"
+      },
+      "has_push": false,
+      "push_branch_patterns": [],
+      "matches_proposed_push_branch": false,
+      "reason": "No push event."
+    },
+    {
+      "path": ".github/workflows/delivery-smoke.yml",
+      "identity": {
+        "size_bytes": 6967,
+        "sha256": "b1750303940d4b2c66500e433fc26e9307736d1bf8693a72e94088841004e97b",
+        "git_blob": "124576414498e24cf13942f2387e35ca65e62f61"
+      },
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'docs/evidence/phase6-native-closeout-source-review/**'\n      - 'manifest.json'\n      - 'pack.lock.json'\n      - 'overrides/**'\n      - 'tools/packlib.py'\n      - 'tools/patch_automobility.py'\n      - 'tests/test_pack_runtime.py'\n      - '.github/workflows/delivery-smoke.yml'",
+      "trigger_identity": {
+        "size_bytes": 315,
+        "sha256": "9ab04b2162245def5b90730aee7a40d767fc7be27e7fea52c1540fc63edfe524",
+        "git_blob": "9c3819201aeb6d6f1c1981b7a09506f782d2661c"
+      },
+      "has_push": false,
+      "push_branch_patterns": [],
+      "matches_proposed_push_branch": false,
+      "reason": "No push event."
+    },
+    {
+      "path": ".github/workflows/history-rules.yml",
+      "identity": {
+        "size_bytes": 3293,
+        "sha256": "a431e61fae67c938c15b41f65a8000ed62c66fa81d390251da7efb28c580821f",
+        "git_blob": "3d11f0bed71cdadfeb64dbbb4c446e576aa5c907"
+      },
+      "trigger": "on:\n  push:\n    branches: ['development/phase-3.17-world-history']\n  pull_request:\n    paths:\n      - 'docs/evidence/phase6-native-closeout-source-review/**'\n      - 'addon/src/main/java/com/huntersandgates/history/**'\n      - 'tools/history-smoke/**'\n      - '.github/workflows/history-rules.yml'\n  workflow_dispatch:",
+      "trigger_identity": {
+        "size_bytes": 318,
+        "sha256": "60d4b69654a804eef29e3760618087c88322b5209305b576391d7fca70bef463",
+        "git_blob": "c08f0eae46a9cc7c80378234ec68e2401388498c"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "development/phase-3.17-world-history"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    },
+    {
+      "path": ".github/workflows/manhwa-native-trial.yml",
+      "identity": {
+        "size_bytes": 4964,
+        "sha256": "ab8111c29deb2a5d3d7130f2e6fcecdec90563649b7b591ae053efe19f751bd4",
+        "git_blob": "e8839442935bb27c4f5cfeed859b8ea0d1a7102c"
+      },
+      "trigger": "on:\n  push:\n    branches: ['integration/manhwa-city-completion', 'integration/manhwa-main-reconciliation']\n  workflow_dispatch:\n",
+      "trigger_identity": {
+        "size_bytes": 128,
+        "sha256": "5e1ab6ccd8afdfdb2aca35e1e2870cea317c3edaf0b3047e5449b745cd599ab0",
+        "git_blob": "4bff0e410e92c85162ce2e838eceac711d1c37a8"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "integration/manhwa-city-completion",
+        "integration/manhwa-main-reconciliation"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    },
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "identity": {
+        "size_bytes": 14277,
+        "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+        "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+      },
+      "trigger": "on:\n  workflow_call:\n  workflow_dispatch:\n",
+      "trigger_identity": {
+        "size_bytes": 42,
+        "sha256": "c0a591e5f26585729b6676077339b0e45701b3ef148038121fb92acedac6d134",
+        "git_blob": "ff07a7220fd8c64ed8b79c23817ca027cc7edb33"
+      },
+      "has_push": false,
+      "push_branch_patterns": [],
+      "matches_proposed_push_branch": false,
+      "reason": "No push event."
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-preflight.yml",
+      "identity": {
+        "size_bytes": 17435,
+        "sha256": "962b89f1fbaa0417928bf0258f96d1857850eb5b78ca54f9ee53790f1d05f0a4",
+        "git_blob": "b4e9bcbb5c2d70f9cb7c27092adfc56529ff8530"
+      },
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'addon/**'\n      - 'tools/audit_phase6_callback.py'\n      - 'tools/verify_phase6_workshop_preflight.py'\n      - 'tools/verify_phase6_workshop_windows.py'\n      - 'tools/verify_god_acquisition.py'\n      - 'tools/verify_npc_aegis_acquisition.py'\n      - 'tests/test_phase6_workshop_preflight.py'\n      - 'tests/test_phase6_workshop_windows.py'\n      - 'tests/test_god_acquisition.py'\n      - 'tests/test_npc_aegis_evidence.py'\n      - '.github/workflows/phase6-workshop-preflight.yml'\n",
+      "trigger_identity": {
+        "size_bytes": 522,
+        "sha256": "5007ebb67fd05564151ef6f8ef66e5deb4ccc3e9d74cf536e458b101b72b52f6",
+        "git_blob": "7767f71fa7be98a5fc42ddaf974e3523992b1c86"
+      },
+      "has_push": false,
+      "push_branch_patterns": [],
+      "matches_proposed_push_branch": false,
+      "reason": "No push event."
+    },
+    {
+      "path": ".github/workflows/phase6-workshop-restart.yml",
+      "identity": {
+        "size_bytes": 3442,
+        "sha256": "4258cb4eec94423a06e23d06f2769d4bda19d9ce07b8be7322dafc23658a30db",
+        "git_blob": "25074473744e00f55d64fafc54136238db8408f6"
+      },
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'addon/**'\n      - 'tools/run_workshop_restart.py'\n      - 'tools/verify_workshop_restart.py'\n      - 'tests/test_workshop_restart.py'\n      - '.github/workflows/phase6-workshop-restart.yml'\n",
+      "trigger_identity": {
+        "size_bytes": 230,
+        "sha256": "4ed4f362e2e426d2e91f390d0a38d72a3c342d2ee74c4a0ed56c5d4eda5af74c",
+        "git_blob": "b7eedd69b13e80953220c41920ff80be664137d9"
+      },
+      "has_push": false,
+      "push_branch_patterns": [],
+      "matches_proposed_push_branch": false,
+      "reason": "No push event."
+    },
+    {
+      "path": ".github/workflows/powers.yml",
+      "identity": {
+        "size_bytes": 12714,
+        "sha256": "b713f1867825c19b840d1bcbaff1a2389c2325f5a5c41100946c41b98aa3d7eb",
+        "git_blob": "f66285dab3a0d8aa2d68dff32a2492df31d11fdb"
+      },
+      "trigger": "on:\n  push:\n    branches: [main, 'feature/**', 'release/huntersgates-v*']\n  pull_request:\n    paths:\n      - 'addon/**'\n      - 'powers/**'\n      - 'tools/family_content.py'\n      - 'tools/family_research.py'\n      - 'tools/fetch_addon_dependencies.py'\n      - 'tools/audit_phase6_native_resources.py'\n      - 'tools/verify_god_acquisition.py'\n      - 'tools/verify_npc_aegis_acquisition.py'\n      - 'tools/verify_city_smoke.py'\n      - 'tools/verify_city_terrain_audit.py'\n      - 'tools/summarize_city_generation_failures.py'\n      - 'tools/city_terrain_evidence.py'\n      - 'tools/city_physical_evidence.py'\n      - '.github/workflows/city-client.yml'\n      - '.github/workflows/modern-world.yml'\n      - 'tools/verify_modern_smoke.py'\n      - 'tools/verify_modern_journeys.py'\n      - 'tools/verify_modern_ferry.py'\n      - 'tools/compare_modern_generation_order.py'\n      - 'tools/collect_addon_results.py'\n      - 'tools/publish_power_release.py'\n      - 'tools/wukong_provider.py'\n      - 'tools/prepare_wukong_provider.py'\n      - 'tools/prepare_wukong_staff*.mjs'\n      - 'tools/migrate_wukong_staff_runtime.mjs'\n      - 'tools/verify_wukong_staff_client.py'\n      - 'wukong-port-compile/**'\n      - '.github/workflows/wukong-staff-port.yml'\n      - 'tools/packlib.py'\n      - 'tools/patch_automobility.py'\n      - 'tests/**'\n      - 'manifest.json'\n      - 'pack.lock.json'\n      - 'overrides/**'\n      - '.github/workflows/powers.yml'\n      - '.github/workflows/client.yml'\n      - 'tools/verify_client_smoke.py'\n      - 'tools/verify_interface_journeys.py'\n      - 'tools/verify_tournament_enrollment.py'\n      - 'tools/verify_asset_library.py'\n      - 'tools/convert_spirit_mesh.py'\n      - 'asset-library/**'\n      - 'visuals/generate_city_packs.py'\n      - 'visuals/generate_dungeon_pack.py'\n      - 'visuals/generate_slr_compat_pack.py'\n      - 'visuals/generate_forgeworks_pack.py'\n      - 'visuals/generate_combat_compat_packs.py'\n      - 'visuals/generate_hunter_society_pack.py'\n      - 'tools/inspect_sls_icons.py'\n  workflow_dispatch:\n",
+      "trigger_identity": {
+        "size_bytes": 2057,
+        "sha256": "5c619aa9eb8b9c82021e632eb3234aead00831a99c715f14ac2031b2498ae99d",
+        "git_blob": "833dad589f83467cc524838915a00686a4b58799"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "main",
+        "feature/**",
+        "release/huntersgates-v*"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    },
+    {
+      "path": ".github/workflows/shader-audit.yml",
+      "identity": {
+        "size_bytes": 1585,
+        "sha256": "e56381bdf19dcd217abbdbd0dbd3d847093adb85906343b5613f2e30403d743d",
+        "git_blob": "0b643f43b6f25e940d708de1c1e4e1803928c431"
+      },
+      "trigger": "on:\n  push:\n    branches: [development/visuals]\n    paths:\n      - 'addon/shader-test-candidates.json'\n      - 'tools/audit_shader_candidates.py'\n      - 'tools/audit_iris_fallbacks.py'\n      - 'tests/test_shader_audit.py'\n      - '.github/workflows/shader-audit.yml'\n  workflow_dispatch:",
+      "trigger_identity": {
+        "size_bytes": 288,
+        "sha256": "c17e84197ad1ddda2c4fed2d6740f7a55389160e8af03c642167f121509ca3a8",
+        "git_blob": "942883c0b3b18c26e16acc589cb93d6e68b60254"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "development/visuals"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    },
+    {
+      "path": ".github/workflows/shader-client.yml",
+      "identity": {
+        "size_bytes": 3276,
+        "sha256": "8fdf64427c2908fa55ea9f02288c515e23758ec19c168dfee1d5df83eba8096b",
+        "git_blob": "f5963808c0cf08c84e90f715d5e028906b321b2c"
+      },
+      "trigger": "on:\n  push:\n    branches: [development/visuals]\n    paths:\n      - 'addon/shader-test.lock.json'\n      - 'addon/build.gradle'\n      - 'addon/src/clientTest/**'\n      - 'addon/src/main/java/com/huntersandgates/client/**'\n      - 'tools/prepare_shader_test.py'\n      - 'tools/verify_client_smoke.py'\n      - 'tests/test_shader_test_lock.py'\n      - 'tests/test_client_evidence.py'\n      - '.github/workflows/shader-client.yml'\n  workflow_dispatch:\n",
+      "trigger_identity": {
+        "size_bytes": 446,
+        "sha256": "408460fbd104688d9d1ba878128d5d17b32c420e817d16104d48afecbf8a7f57",
+        "git_blob": "0dced76926337fd41c32a300e64ec4d782931c34"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "development/visuals"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    },
+    {
+      "path": ".github/workflows/shader-toggle-preflight.yml",
+      "identity": {
+        "size_bytes": 734,
+        "sha256": "cbe4f5f9575cd3a5111f4fbf239b95a419b91d7f768af1d380c1817f7df51603",
+        "git_blob": "ea52ff7fd0f0073475257049162716aa0bbb1286"
+      },
+      "trigger": "on:\n  push:\n    branches: [development/visual-shader-toggle]\n  workflow_dispatch:",
+      "trigger_identity": {
+        "size_bytes": 81,
+        "sha256": "01f05088eb911da45f36f9476d5d7b677d47177f2519c964479560d41c35d21d",
+        "git_blob": "f9435f20ee9bc3a50a3a3b76cf42ad638f602136"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "development/visual-shader-toggle"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    },
+    {
+      "path": ".github/workflows/society-bootstrap-audit.yml",
+      "identity": {
+        "size_bytes": 1408,
+        "sha256": "25e69a0d6460a2b77e0f6478fe38396b63fa7c3df3b14de897eed83771629158",
+        "git_blob": "109fe2fe762297703c65ba68ae934353f3213581"
+      },
+      "trigger": "on:\n  push:\n    branches: ['feature/phase3.16-advanced-society']\n    paths:\n      - 'tools/audit_society_bootstrap.py'\n      - 'tools/fetch_addon_dependencies.py'\n      - 'pack.lock.json'\n      - '.github/workflows/society-bootstrap-audit.yml'\n  workflow_dispatch:\n",
+      "trigger_identity": {
+        "size_bytes": 265,
+        "sha256": "42851bc891fbbb8f7b32726e497b2d6c9cc4de568403fcfb687d6ebfd55ccb80",
+        "git_blob": "04c721d2c1d77fa8d965773efb9a551ba079532d"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "feature/phase3.16-advanced-society"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    },
+    {
+      "path": ".github/workflows/standalone-environment-visuals.yml",
+      "identity": {
+        "size_bytes": 1826,
+        "sha256": "b0ac8520ea3b3cd39980037fa1d509c8132c3182d7a62b104b9528c25acb748b",
+        "git_blob": "3201e755be858279aa3dc1e9c5f984b0007660d9"
+      },
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'visuals/generate_city_packs.py'\n      - 'visuals/generate_dungeon_pack.py'\n      - 'visuals/test_city_packs.py'\n      - 'visuals/test_dungeon_pack.py'\n      - '.github/workflows/standalone-environment-visuals.yml'\n  workflow_dispatch:",
+      "trigger_identity": {
+        "size_bytes": 274,
+        "sha256": "283f891e0ef283e41144a906fffbb2e90940fe55b851c8c87957415705bb3e07",
+        "git_blob": "13ffdfea7f140220e6b1ea984062bbe8ba6ef8c7"
+      },
+      "has_push": false,
+      "push_branch_patterns": [],
+      "matches_proposed_push_branch": false,
+      "reason": "No push event."
+    },
+    {
+      "path": ".github/workflows/visuals.yml",
+      "identity": {
+        "size_bytes": 3546,
+        "sha256": "7b38f68611f8bcb54a31f1f2103781f8ee94589edf28e37dd3a6a72bfe8448b3",
+        "git_blob": "1c6c4e77a2780c613d56716a4fec2e22631a40b4"
+      },
+      "trigger": "on:\n  push:\n    branches: [development/visuals]\n    paths: ['visuals/**', '.github/workflows/visuals.yml']\n  pull_request:\n    paths: ['visuals/**', '.github/workflows/visuals.yml']\n  workflow_dispatch:",
+      "trigger_identity": {
+        "size_bytes": 202,
+        "sha256": "03f5738388c99b7274cf46c26dc2fd000cf998aa7c3a3540e58489c437192da3",
+        "git_blob": "dd8946e7e2b7f671ad94f0f1504453f5b88c103c"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "development/visuals"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    },
+    {
+      "path": ".github/workflows/wukong-staff-port.yml",
+      "identity": {
+        "size_bytes": 7715,
+        "sha256": "461937b66b1dac0780e3efd754816191bc8d9625cdb5837ee1791565d18b12e8",
+        "git_blob": "7c92b9fe9ff7a92bdbb4b6db719410514a6b7606"
+      },
+      "trigger": "on:\n  push:\n    branches: [feature/wukong-staff-neoforge-port]\n    paths:\n      - 'tools/prepare_wukong_staff*.mjs'\n      - 'tools/migrate_wukong_staff_runtime.mjs'\n      - 'tools/verify_wukong_staff_client.py'\n      - 'wukong-port-compile/**'\n      - 'addon/src/main/java/com/huntersandgates/families/sans/OsteoforgeWukong*.java'\n      - '.github/workflows/wukong-staff-port.yml'\n  workflow_call:\n  workflow_dispatch:",
+      "trigger_identity": {
+        "size_bytes": 418,
+        "sha256": "7ec3150589c1e0eaac5312e7069a92ef03259dcd98b501771a4a8eb7324c74a1",
+        "git_blob": "cc0ca9a1df7f6868f5fa690d4c4785c7ee46fd91"
+      },
+      "has_push": true,
+      "push_branch_patterns": [
+        "feature/wukong-staff-neoforge-port"
+      ],
+      "matches_proposed_push_branch": false,
+      "reason": "All positive push selectors have fixed literal prefixes incompatible with the exact BOAT diagnostic branch."
+    }
+  ],
+  "only_new_wrapper_can_match_selected_push": true,
+  "other_event_types_not_requested": true,
+  "no_existing_workflow_mutated": true,
+  "launched": false,
+  "native_acceptance": false
+}

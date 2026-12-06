@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "kind": "source_only_boat_observation_static_proof",
+  "runtime_invoked": false,
+  "source_selected": false,
+  "passed": 84,
+  "spans": 9,
+  "erased_calls": {
+    "arrival_operand_taps": 31,
+    "arrival_returns": 7,
+    "bool": 5,
+    "number": 3,
+    "arrival": 2,
+    "failure": 1
+  },
+  "checks": [
+    {
+      "name": "three changed source paths",
+      "pass": true
+    },
+    {
+      "name": "target identity addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "pass": true
+    },
+    {
+      "name": "baseline identity addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "pass": true
+    },
+    {
+      "name": "forward old span 1",
+      "pass": true
+    },
+    {
+      "name": "complete forward addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "pass": true
+    },
+    {
+      "name": "reverse new span addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java@468",
+      "pass": true
+    },
+    {
+      "name": "complete reverse addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "pass": true
+    },
+    {
+      "name": "target identity addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "baseline identity addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "forward old span 2",
+      "pass": true
+    },
+    {
+      "name": "forward old span 3",
+      "pass": true
+    },
+    {
+      "name": "forward old span 4",
+      "pass": true
+    },
+    {
+      "name": "forward old span 5",
+      "pass": true
+    },
+    {
+      "name": "forward old span 6",
+      "pass": true
+    },
+    {
+      "name": "forward old span 7",
+      "pass": true
+    },
+    {
+      "name": "forward old span 8",
+      "pass": true
+    },
+    {
+      "name": "complete forward addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "reverse new span addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java@11391",
+      "pass": true
+    },
+    {
+      "name": "reverse new span addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java@11051",
+      "pass": true
+    },
+    {
+      "name": "reverse new span addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java@9279",
+      "pass": true
+    },
+    {
+      "name": "reverse new span addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java@8800",
+      "pass": true
+    },
+    {
+      "name": "reverse new span addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java@8468",
+      "pass": true
+    },
+    {
+      "name": "reverse new span addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java@7954",
+      "pass": true
+    },
+    {
+      "name": "reverse new span addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java@5603",
+      "pass": true
+    },
+    {
+      "name": "complete reverse addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "pass": true
+    },
+    {
+      "name": "target identity addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java",
+      "pass": true
+    },
+    {
+      "name": "baseline identity addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java",
+      "pass": true
+    },
+    {
+      "name": "forward old span 9",
+      "pass": true
+    },
+    {
+      "name": "complete forward addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java",
+      "pass": true
+    },
+    {
+      "name": "reverse new span addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java@0",
+      "pass": true
+    },
+    {
+      "name": "complete reverse addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java",
+      "pass": true
+    },
+    {
+      "name": "nine exact indexed spans",
+      "pass": true
+    },
+    {
+      "name": "unique method public static boolean matches(Vehicle vehicle, Platform platform)",
+      "pass": true
+    },
+    {
+      "name": "unique method public static boolean matches(Vehicle vehicle, Platform platform, Observation observation)",
+      "pass": true
+    },
+    {
+      "name": "whole original arrival body restored by primitive identity erasure",
+      "pass": true
+    },
+    {
+      "name": "arrival ordinary public API remains null-witness",
+      "pass": true
+    },
+    {
+      "name": "no native object passed to witness",
+      "pass": true
+    },
+    {
+      "name": "observer exceptions contained",
+      "pass": true
+    },
+    {
+      "name": "unique method private static boolean observed(Observation observation,String field,boolean value)",
+      "pass": true
+    },
+    {
+      "name": "typed primitive returned unchanged boolean",
+      "pass": true
+    },
+    {
+      "name": "unique method private static long observed(Observation observation,String field,long value)",
+      "pass": true
+    },
+    {
+      "name": "typed primitive returned unchanged long",
+      "pass": true
+    },
+    {
+      "name": "unique method private static int observed(Observation observation,String field,int value)",
+      "pass": true
+    },
+    {
+      "name": "typed primitive returned unchanged int",
+      "pass": true
+    },
+    {
+      "name": "unique method private static float observed(Observation observation,String field,float value)",
+      "pass": true
+    },
+    {
+      "name": "typed primitive returned unchanged float",
+      "pass": true
+    },
+    {
+      "name": "unique method private static double observed(Observation observation,String field,double value)",
+      "pass": true
+    },
+    {
+      "name": "typed primitive returned unchanged double",
+      "pass": true
+    },
+    {
+      "name": "unique method private static void run(GameTestHelper helper,TransportMode mode,int x)",
+      "pass": true
+    },
+    {
+      "name": "unique method private static void run(GameTestHelper helper,TransportMode mode,int x)",
+      "pass": true
+    },
+    {
+      "name": "fixture prefix before run exact",
+      "pass": true
+    },
+    {
+      "name": "fixture suffix after run exact",
+      "pass": true
+    },
+    {
+      "name": "unique scalar-only scaffold 0",
+      "pass": true
+    },
+    {
+      "name": "unique scalar-only scaffold 1",
+      "pass": true
+    },
+    {
+      "name": "unique scalar-only scaffold 2",
+      "pass": true
+    },
+    {
+      "name": "unique scalar-only scaffold 3",
+      "pass": true
+    },
+    {
+      "name": "unique scalar-only scaffold 4",
+      "pass": true
+    },
+    {
+      "name": "unique scalar-only scaffold 5",
+      "pass": true
+    },
+    {
+      "name": "unique scalar-only scaffold 6",
+      "pass": true
+    },
+    {
+      "name": "whole original fixture run body restored by observation erasure",
+      "pass": true
+    },
+    {
+      "name": "only two original arrival invocations",
+      "pass": true
+    },
+    {
+      "name": "one original failure string identity wrapper",
+      "pass": true
+    },
+    {
+      "name": "preserved bound or setup timeoutTicks=4000",
+      "pass": true
+    },
+    {
+      "name": "preserved bound or setup stage[0]=2",
+      "pass": true
+    },
+    {
+      "name": "preserved bound or setup setMaxVehicles(1)",
+      "pass": true
+    },
+    {
+      "name": "preserved bound or setup setIsManual(false)",
+      "pass": true
+    },
+    {
+      "name": "preserved bound or setup setDwellTime(10000)",
+      "pass": true
+    },
+    {
+      "name": "preserved bound or setup setFrequency(h,48)",
+      "pass": true
+    },
+    {
+      "name": "preserved bound or setup mode==TransportMode.AIRPLANE?6900:3900",
+      "pass": true
+    },
+    {
+      "name": "no native clock or world/entity query in witness",
+      "pass": true
+    },
+    {
+      "name": "four bounded weak identity slots",
+      "pass": true
+    },
+    {
+      "name": "null frame ordinary API exact",
+      "pass": true
+    },
+    {
+      "name": "original arrival invocation guarded by normal/finally bookkeeping",
+      "pass": true
+    },
+    {
+      "name": "permanent close releases identities and active frame",
+      "pass": true
+    },
+    {
+      "name": "one failure attempt latch",
+      "pass": true
+    },
+    {
+      "name": "all witness failures retain original message",
+      "pass": true
+    },
+    {
+      "name": "four retained roles",
+      "pass": true
+    },
+    {
+      "name": "original callback thread gate",
+      "pass": true
+    },
+    {
+      "name": "scalar fields fixed bound",
+      "pass": true
+    },
+    {
+      "name": "ASCII escapes every non-ASCII UTF16 unit",
+      "pass": true
+    },
+    {
+      "name": "nulls explicitly serialized",
+      "pass": true
+    },
+    {
+      "name": "full component refuses over existing proposal bound",
+      "pass": true
+    },
+    {
+      "name": "new file never overwrites prior sidecar",
+      "pass": true
+    },
+    {
+      "name": "failure-only existing upload path",
+      "pass": true
+    }
+  ]
+}

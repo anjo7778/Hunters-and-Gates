@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "kind": "native_boat_return_original_operands_source_contract",
+  "selected": false,
+  "ready": false,
+  "native_acceptance": false,
+  "sources": {
+    "arrival": {
+      "size_bytes": 6025,
+      "sha256": "b721a4cac4777325581b754d2fb4b99019f514adea61d59c55ef23d456a5905f",
+      "git_blob": "490822cd48c1c8d0e9a4d86aea43fbe6093dbc63"
+    },
+    "fixture": {
+      "size_bytes": 17655,
+      "sha256": "d93029ad6b385117512d1bd324a7d91ae4ba8d40658e3a5c85a7fbced2241101",
+      "git_blob": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19"
+    },
+    "helper": {
+      "size_bytes": 15445,
+      "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+      "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+    }
+  },
+  "derivation": {
+    "size_bytes": 30071,
+    "sha256": "ee572a986deaf66c2f1d64ac1d52facd819e1626519bbed4178a43489ce40dae",
+    "git_blob": "36f0fdaa6247e5c4dbaf7e09f4de560311667985"
+  },
+  "activation": "Only the existing BOAT fixture creates a caller-owned witness. The ordinary two-argument NativePlatformArrival.matches API supplies null. TRAIN and AIRPLANE fixture calls attach no witness.",
+  "publication": {
+    "trigger": "Existing BOAT tick3900 helper.fail argument, after the complete original failure string is evaluated.",
+    "files": [
+      "addon/build/modern-native-evidence/full-boat-return-observation.json",
+      "addon/build/modern-native-evidence/without-society-boat-return-observation.json"
+    ],
+    "path_mapping": "Normalized process cwd named gametest-world or gametest-without-society maps to its parent modern-native-evidence. An unknown profile writes no sidecar.",
+    "existing_collector": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d uploads the entire parent modern-native-evidence directory.",
+    "file_policy": "CREATE_NEW plus WRITE; never overwrite. File errors are contained; one compact log attempt remains independent.",
+    "log_prefix": "HG_NATIVE_BOAT_RETURN ",
+    "success": "Close and release; no BOAT evidence emission.",
+    "abrupt": "Close and release; original exception propagates. This proposal does not promise a packet if the original failure string or an earlier native operation itself throws."
+  },
+  "limits": {
+    "retained_row_roles": 4,
+    "weak_reference_tokens": 4,
+    "vehicle_scalar_fields": 16,
+    "arrival_scalar_fields": 48,
+    "origin_return_reason_keys": 9,
+    "pretty_utf8_bytes": 16384,
+    "pretty_line_characters": 512,
+    "log_payload_utf8_bytes": 16384,
+    "log_line_note": "The compact log payload is no larger than the admitted pretty payload;512 is not a compact-log-line bound.",
+    "overflow": "Whole component becomes a small explicit refused object with measured bytes and width. No row deletion or truncation claims completeness.",
+    "utf16": "Every non-ASCII UTF16 unit is ASCII JSON-escaped after Gson serialization. Surrogate pairs and lone units remain reversible JSON text. Null map values are serialized explicitly."
+  },
+  "top_level": {
+    "schema": "string1",
+    "kind": "fixed string",
+    "state": "captured | unavailable | refused",
+    "scope": "fixed interpretation text",
+    "original_failure": "Complete unchanged original helper.fail string; not a boat position.",
+    "failure_tick": "decimal int string from existing ticks[0]",
+    "failure_stage": "decimal int string from existing stage[0]",
+    "minimum_on_route_head_x": "Double.toString of existing min latch",
+    "maximum_on_route_head_x": "Double.toString of existing max latch",
+    "departed_latch": "existing boolean latch",
+    "destination_latch": "existing boolean latch",
+    "returned_latch": "existing boolean latch",
+    "airborne_latch": "existing boolean latch",
+    "capture_tick": "last accepted original fixture callback tick",
+    "capture_stage": "copied stage at that point",
+    "observed_vehicle_callback_entries": "saturating decimal long; accepted owner-thread entries, including nested-frame decline",
+    "observed_vehicle_entries_this_tick": "same scope, reset by the last accepted tick tap",
+    "observed_arrival_entries": "saturating decimal long increment before creating a Call; allocation failure may leave no retained Call",
+    "observer_errors": "saturating decimal long, no guarantee an allocation failure can itself be recorded",
+    "wrong_thread": "capture rejects, never suppress original work",
+    "nested_frames": "nested begin declines capture without borrowing the outer token",
+    "identity_untracked": "new non-null references beyond four token slots",
+    "counter_saturated": "explicit counter saturation",
+    "closed_before_failure": "owner latch before this first failure attempt",
+    "prior_close_reason": "copied close reason",
+    "origin_retention_rank": "-1 until a normal classified origin return; fixed ranks below, not native state or time",
+    "origin_return_reasons": "Only fixed reason keys, decimal long counts; absent keys mean zero counted finishes, not no native invocation globally"
+  },
+  "row_roles": {
+    "first_destination": "First captured callback whose destination arrival returned true; retained alongside any origin call from that same callback.",
+    "first_retained_origin": "First callback at the highest retention rank reached so far. Replaced if a higher rank is later observed.",
+    "latest_retained_origin": "Latest callback at the current highest retention rank. Lower-rank later results do not overwrite it.",
+    "latest_vehicle": "Latest completed captured callback, normal or abrupt, including its destination and conditional origin Call."
+  },
+  "origin_retention_rank": {
+    "initial_guard": 0,
+    "doors_nonpositive": 1,
+    "final_display_metadata": 2,
+    "stopping_point_or_path": 3,
+    "path_index": 4,
+    "final_stop": 5,
+    "direct_platform": 6
+  },
+  "rank_scope": "Ranks0–5 follow source rejection depth; direct_platform is a successful early return assigned highest retention priority6, not a claim that it evaluated the final-path operands. Abrupt or missing/unrecognized captured reason has no rank and is counted separately.",
+  "row_contract": {
+    "tick": "decimal int; original callback tick",
+    "stage": "decimal int",
+    "ordinal_this_tick": "decimal long; separate from token/native identity",
+    "vehicle_reference_token": "1..4 for a bounded weak Java reference identity, or empty if untracked/null; never a native vehicle ID, never reused after weak referent collection",
+    "native_vehicle_id_observed": false,
+    "vehicle_callback_normal_return_observed": "false includes original callback abrupt completion; not proof of any particular throw site",
+    "capture_partial": "local scalar capture failure/cap",
+    "head_z_observed": false,
+    "vehicle": "at most16 already-evaluated scalar copies",
+    "destination": "Call object or observed absence",
+    "origin": "Call object or observed absence; original reached latch remains lazy"
+  },
+  "vehicle_fields": [
+    "on_route_departure",
+    "destination_latch_before_origin",
+    "head_present_for_y",
+    "head_y_read",
+    "head_present_for_x",
+    "on_route_extrema",
+    "head_x_minimum_read",
+    "head_x_maximum_read"
+  ],
+  "call_contract": {
+    "role": "destination | origin",
+    "normal_return_observed": "whether the original arrival call normally returned",
+    "result": "Boolean only on normal return, null otherwise",
+    "completion": "normal | abrupt | unobserved",
+    "capture_partial": "local witness storage failure/cap",
+    "operands": "fixed names, canonical primitive strings; absent means unobserved, never guessed"
+  },
+  "operand_names": [
+    "vehicle_null",
+    "platform_null",
+    "platform_id_guard",
+    "moving",
+    "on_route",
+    "door_multiplier",
+    "this_platform_direct",
+    "platform_id_direct",
+    "this_platform_final",
+    "next_platform_final",
+    "this_route_final",
+    "next_route_final",
+    "previous_platform_final",
+    "platform_id_previous",
+    "stopping_point",
+    "stopping_point_finite",
+    "path_empty",
+    "path_index",
+    "path_size",
+    "completed_platform",
+    "platform_id_completed",
+    "completed_dwell",
+    "completed_end",
+    "outgoing_start",
+    "completed_stop_nonnegative_read",
+    "outgoing_stop_sequence_read",
+    "completed_stop_sequence_read",
+    "vehicle_stop_index",
+    "outgoing_stop_current_read",
+    "contains_completed_position1",
+    "contains_completed_position2",
+    "returned",
+    "return_reason"
+  ],
+  "interpretation": [
+    "A normally captured initial_guard reason does not identify an unevaluated later term. Read the ordered present operands.",
+    "Repeated original platform IDs, this-platform IDs and stop-index getters have separate names; they are never replaced by one cached read.",
+    "A returned false with final_stop exposes only its evaluated lazy suffix. Missing contains position2 may mean the earlier contains position1 was false, or capture unavailable if errors/partial state exists.",
+    "Unknown operand keys are not permitted by the fixed source; no native entity, platform, path, pose or head object is retained in a row.",
+    "Head X reads are the original two on-route extrema inputs. They are not travelled distance; missing X does not prove the body never reached a position.",
+    "Destination and origin may occur for different native references across callbacks. Compare reference token and callback provenance; do not infer same-body continuity from the global destination latch.",
+    "The four retained rows can duplicate one callback and are not four native invocations. Per-tick ordinal/tick/token and copied content identify overlap.",
+    "The packet may discriminate an original final-stop rejection; it cannot prove unqueried physical geometry, native route progress or why an unevaluated term would have failed.",
+    "A missing sidecar is not a native success or failure cause. It can reflect no3900failure, unsupported output profile, observer/file failure or original abrupt completion; use original XML/log and collector custody."
+  ],
+  "validation": {
+    "source_proof": {
+      "size_bytes": 9328,
+      "sha256": "0d49ea6095222be7b2fd64fa8ffe5c8d26afe006bf82859d46c0cf8981fbbaae",
+      "git_blob": "92a86e2b69983c001be944e13950ca9d34e1c755"
+    },
+    "source_checks": 84,
+    "projection": {
+      "size_bytes": 95272,
+      "sha256": "a45697fde2372249678be3654c0496fc1bb96eecfd69f8c199a6233c0d94a97f",
+      "git_blob": "3e6dc318755c3a380b1c50c76961397591c91f4f"
+    },
+    "projection_checks": 36,
+    "representative_bytes": 10466,
+    "representative_max_pretty_line": 206,
+    "complete_union_bytes": 18909,
+    "complete_union_refuses": true,
+    "refusal_bytes": 248,
+    "java_or_native_execution": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "BOAT_independent_disabled_wrapper_peer",
+  "files": [
+    {
+      "path": "docs/evidence/phase6-boat-return-wrapper-peer-20261206/review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3619,
+      "sha256": "0f9b3a4ac04edecb1a52fde966c27c6aed76cb71a7a617637864a66c41a310c0",
+      "git_blob": "753044c04d481f237ac06f6a3334e026875df49e"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-wrapper-peer-20261206/proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6885,
+      "sha256": "5320ea5ddafa77965b80d34ead237269c24fa2357734b5755d4570937f6721a4",
+      "git_blob": "62b17b50bd1248f622daeb574d869111b21b09b2"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-wrapper-peer-20261206/checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9306,
+      "sha256": "bf2b429a0ed65a4a74195f82d139b76480b0b226831c2920562cf3e3076f3017",
+      "git_blob": "eaabb85b1d23b2443baafa14934b62e8156a14af"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-wrapper-peer-20261206/inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2730,
+      "sha256": "cf66e801b96667571c83febf372e3f956b8b394c33fca7ee845607eaa6a2826e",
+      "git_blob": "5b33eecf9e281110f0330a8bc79c015ebf2b6ede"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-wrapper-peer-20261206/parent-source-binding.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 986,
+      "sha256": "154805f97e3158c58c2584515b80961db6c38b014b0932c0abbf6ae69ed6ef4d",
+      "git_blob": "c4bdafd9703505205831f166c191ae4756ab2f57"
+    }
+  ],
+  "ready": false,
+  "selected": false
+}

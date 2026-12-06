@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "CLEAR_DISABLED_BOAT_WRAPPER_SOURCE_ONLY",
+  "reviewer": "merge_native_systems",
+  "workflow": {
+    "size_bytes": 7530,
+    "sha256": "113859cbe5ea295004722b9dd5b7942ff58369489c6ba6093c69e6d59edde8ec",
+    "git_blob": "93635ba30d961f527a207efb49cea989734869b6"
+  },
+  "baseline": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "derivation": {
+    "size_bytes": 9618,
+    "sha256": "f76e30fbb5c614e014b21b149abf05b0f3b0443e03fe67acdb5c7e011c2ed0a7",
+    "git_blob": "8191f59ef12789954783cd7358b2846fd7d77264"
+  },
+  "actual_parent": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "actual_parent_tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+  "path": ".github/workflows/phase6-boat-return-observation.yml",
+  "branch": "diagnostic/phase6-boat-return-observation-20261206",
+  "ready": false,
+  "selected": false,
+  "checks": 81,
+  "proof": {
+    "size_bytes": 6885,
+    "sha256": "5320ea5ddafa77965b80d34ead237269c24fa2357734b5755d4570937f6721a4",
+    "git_blob": "62b17b50bd1248f622daeb574d869111b21b09b2"
+  },
+  "checker": {
+    "size_bytes": 9306,
+    "sha256": "bf2b429a0ed65a4a74195f82d139b76480b0b226831c2920562cf3e3076f3017",
+    "git_blob": "eaabb85b1d23b2443baafa14934b62e8156a14af"
+  },
+  "inputs": {
+    "size_bytes": 2730,
+    "sha256": "cf66e801b96667571c83febf372e3f956b8b394c33fca7ee845607eaa6a2826e",
+    "git_blob": "5b33eecf9e281110f0330a8bc79c015ebf2b6ede"
+  },
+  "parent_source_binding": {
+    "size_bytes": 986,
+    "sha256": "154805f97e3158c58c2584515b80961db6c38b014b0932c0abbf6ae69ed6ef4d",
+    "git_blob": "c4bdafd9703505205831f166c191ae4756ab2f57"
+  },
+  "findings": [
+    "Complete six-span sequential forward and inverse reconstruction matches both full workflow bodies.",
+    "Removing only the added disabled job gate and github.sha checkout restores the complete 7,059-byte original Native Modern job, including all ten steps, four original Gradle commands, all action pins, runner, 35-minute bound, original conditional profiles and cleanup order.",
+    "The 5,133-byte original always collector and whole original upload are unchanged. No collector, native flag, workload filter, retry or tolerance was added.",
+    "The sole diagnostic job remains disabled, with one exact push branch, read-only contents permission and noncancelling isolated concurrency. No workflow_dispatch, workflow_call or other job remains.",
+    "Actual current parent tuples bind modern-world.yml to 84b0c23d and addon/build.gradle to 51cb0718. The unchanged original profile-directory expression and corrected writer 0765d76 place full/without-society sidecars in addon/build/modern-native-evidence, already covered by the original upload.",
+    "The writer uses CREATE_NEW per profile and an independent bounded compact log fallback; no emitted sidecar or runtime success is asserted."
+  ],
+  "scope": "Independent workflow and output-path integration review only. CI's separate Java peer owns native operation/lifetime/output semantics. This disabled preparation is not canonical acceptance.",
+  "remaining": [
+    "Root readiness selection and exact source pairing",
+    "Actual complete candidate tree and ordered parent review",
+    "Fresh branch-trigger/source/absence gates",
+    "Root-owned launch and complete original preservation"
+  ],
+  "actions": {
+    "workflow_execution": false,
+    "Java_or_native_execution": false,
+    "original_requests": 0,
+    "archive_requests": 0,
+    "branch_or_ref_mutation": false
+  },
+  "blockers": []
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "CLEAR_BOAT_RETURN_OBSERVATION_SOURCE_ONLY",
+  "reviewer": "/root/phase6_ci_audit",
+  "selected": false,
+  "ready": false,
+  "source": {
+    "arrival": {
+      "size_bytes": 6025,
+      "sha256": "b721a4cac4777325581b754d2fb4b99019f514adea61d59c55ef23d456a5905f",
+      "git_blob": "490822cd48c1c8d0e9a4d86aea43fbe6093dbc63"
+    },
+    "fixture": {
+      "size_bytes": 17655,
+      "sha256": "d93029ad6b385117512d1bd324a7d91ae4ba8d40658e3a5c85a7fbced2241101",
+      "git_blob": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19"
+    },
+    "helper": {
+      "size_bytes": 15445,
+      "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+      "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+    }
+  },
+  "base": {
+    "arrival": {
+      "size_bytes": 2329,
+      "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8",
+      "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+    },
+    "fixture": {
+      "size_bytes": 16161,
+      "sha256": "3b234771a482e2626ef2c5ef3d5cc3a2121c2285ebd096022af69debe85c297c",
+      "git_blob": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8"
+    }
+  },
+  "derivation": {
+    "size_bytes": 30071,
+    "sha256": "ee572a986deaf66c2f1d64ac1d52facd819e1626519bbed4178a43489ce40dae",
+    "git_blob": "36f0fdaa6247e5c4dbaf7e09f4de560311667985"
+  },
+  "path_correction": {
+    "size_bytes": 1852,
+    "sha256": "1465668166bb15854b011370e4ea62350ad76de2bcead5e53836fdb0c1f2fbda",
+    "git_blob": "d7018c0bdbcaa0f88151a093a293fcb752ccbd2f"
+  },
+  "source_binding": {
+    "canonical": "e210d901071405b682af9888d9efe6c5acc4f430",
+    "test_merge": "4249c1af89252c315faf63b328c1b3ab01365184"
+  },
+  "findings": [
+    "All three complete files and nine sequential edits replay in both directions. Erasing only the identity taps and observation-only scaffolding reconstructs the complete original arrival predicate and fixture run method, including all lazy branches, repeated getter calls, setup, failure string, native profiles and original bounds.",
+    "The ordinary two-argument arrival API delegates with a null witness. Only the BOAT fixture creates the caller-owned observer; no extra native getter, vehicle ID lookup, clock query or gameplay mutation is introduced.",
+    "Primitive boolean/int/long/float/double taps return their exact arguments, preserving comparisons and overflow/NaN behavior. Original native exceptions still propagate; no-throw finally blocks distinguish normal/abrupt call completion without converting observer failure into a native result.",
+    "Explicit Frame and Call references bind the current callback and thread. Nested frames decline without borrowing the outer token. Completed rows copy scalar maps, and close clears active frame/weak identities. There are four weak-reference token slots, four retained row roles, bounded fields and saturated reason counters.",
+    "The independent collection-path challenge is resolved by helper 0765d76: recognized GameTest directories select their parent modern-native-evidence with separate full/without-society filenames, matching the unchanged uploaded directory. Unknown profiles skip file placement and retain the bounded log attempt. CREATE_NEW does not overwrite an existing sidecar.",
+    "The source-derived representative four-role model is 10466 UTF-8 bytes, maximum pretty line 206 units. The 18909-byte complete all-field union is explicitly refused to 248 bytes. Unicode units round-trip through ASCII escaping; the line-overflow model also refuses. Runtime 16384-byte/512-pretty-line guard remains authoritative.",
+    "Missing operand keys mean unobserved, not false or necessarily uninvoked; normal return, abrupt completion, partial capture and observer errors stay distinct. Weak reference tokens are not native vehicle IDs, and rank retention is a fixed source policy rather than a chronological guarantee."
+  ],
+  "validation": {
+    "independent_checks": 104,
+    "author_source_checks_replayed": 84,
+    "author_output_checks_replayed": 36,
+    "checker": {
+      "size_bytes": 10682,
+      "sha256": "6473b5c75708bb7bb6d465afa66864a465087d2727e227101aa09dbf0aa0dd25",
+      "git_blob": "ac5dcd6d077215732d4aea679d2aade6941d5d59"
+    },
+    "proof": {
+      "size_bytes": 8442,
+      "sha256": "dd0bdabb8a93424563d129298bc299aa2136d2f8790f32dc68cbe2e148e5ffea",
+      "git_blob": "03574cecafc17adc791ba3cf7f0e21d379f7f3e8"
+    },
+    "inputs": {
+      "size_bytes": 3915,
+      "sha256": "ee973bd7efef01bf829cc3f8344b61f06d85055eb74072d77931c3b63acb9f7f",
+      "git_blob": "139c0fee0c021f4a0c35e7098816128b14bedcb7"
+    },
+    "output_model": {
+      "size_bytes": 95272,
+      "sha256": "a45697fde2372249678be3654c0496fc1bb96eecfd69f8c199a6233c0d94a97f",
+      "git_blob": "3e6dc318755c3a380b1c50c76961397591c91f4f"
+    }
+  },
+  "limits": [
+    "No Java/native/parser/original/ref action; only complete saved source and pure source-shape model replay.",
+    "The 84/36 author checker gates are exact replays, distinguished from the independent checks above.",
+    "Missing operands are unobserved; normal versus abrupt and observer errors remain explicit. A local weak-reference token is not a native ID.",
+    "The complete four-row all-field union can refuse. The 512 limit covers pretty JSON lines; the compact log payload is bounded separately by the emitted complete pretty payload size, before log prefix.",
+    "Fixed per-profile CREATE_NEW output can be missing or already present; no absence or episode identity is inferred from the pathname alone."
+  ],
+  "tooling_precision": "A prior exact output proof replay passed before storage of its decoded lone-surrogate model object was rejected by the host transport. The final corrected-helper replay compares the complete escaped proof text and retains only a scalar summary; Java source and logical output are unchanged by that storage handling.",
+  "remaining": "Separate disabled full-workload wrapper/root readiness, actual source/tree/parent gate and selected native observation. No diagnostic run or canonical qualification is selected by this peer."
+}

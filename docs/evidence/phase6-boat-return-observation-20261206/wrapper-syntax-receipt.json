@@ -1,0 +1,7 @@
+{
+  "chunk_id": "973757",
+  "wall_time_seconds": 0.000038029,
+  "exit_code": 0,
+  "original_token_count": 64,
+  "output": "{\"bytes\": 7530, \"git_blob\": \"93635ba30d961f527a207efb49cea989734869b6\", \"jobs\": [\"native-modern\"], \"trigger\": {\"push\": {\"branches\": [\"diagnostic/phase6-boat-return-observation-20261206\"]}}, \"if\": \"false\", \"steps\": 10, \"timeout\": \"35\", \"syntax_only\": true}\n"
+}

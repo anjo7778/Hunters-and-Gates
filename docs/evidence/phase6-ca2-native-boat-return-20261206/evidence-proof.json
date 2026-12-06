@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "CA2_Native_Modern_actual_source_evidence_check",
+  "status": "PASS_BOUNDED_EVIDENCE_CHECK_NOT_NATIVE_ACCEPTANCE",
+  "checks": 24,
+  "passed": [
+    "complete immutable xml",
+    "complete immutable source",
+    "complete immutable fixture",
+    "complete immutable arrival",
+    "complete immutable adapter",
+    "actual test-merge source",
+    "1111 testcase entries",
+    "1102 distinct names",
+    "exactly one failure",
+    "zero errors or skips",
+    "complete exact failing-case literal",
+    "boat 4000 harness bound",
+    "original 3900 callback failure",
+    "destination latch uses original destination arrival",
+    "origin check follows destination latch",
+    "reported progress is head X extrema",
+    "returned required and airborne conditional",
+    "positive geometry span alone not success",
+    "route A B A intact",
+    "original max-one nonmanual siding and ten-second dwells",
+    "finite non-repeating timetable untouched",
+    "arrival requires nonnull current stopped on-route",
+    "arrival door/direct-platform boundary",
+    "arrival finite final-stop fallback is exact"
+  ],
+  "inputs": {
+    "xml": "1d9effe3f3fa64e34ee06f46ac2837a28dcd3b75",
+    "source": "295fca0db22badc215732179236901419cd39d85",
+    "fixture": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8",
+    "arrival": "e181532bbf909b08ba305702571b2380f7ebc0ed",
+    "adapter": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c"
+  },
+  "derived": {
+    "testcase_entries": 1111,
+    "distinct_names": 1102,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "head_x_span": 274.5
+  },
+  "scope": "Exact original XML and current source only. No native arrival operands, final vehicle state, original job log, runtime repair or outcome beyond the reported failure is inferred."
+}

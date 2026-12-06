@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kind": "CA2_Native_Modern_bounded_literal_and_source_binding",
+  "facts": {
+    "size_bytes": 2123,
+    "sha256": "243c8a913c3a716b7c981441260211d52f3434f6d1b70ded48237a39a73a4623",
+    "git_blob": "b2595b58bac30f224b465ef2998e8f70cf02aea9"
+  },
+  "originals": {
+    "xml": {
+      "size_bytes": 133363,
+      "sha256": "9517ab0465f47f64a28715df007c028cae714fe29a36f13336b2cdf429762079",
+      "git_blob": "1d9effe3f3fa64e34ee06f46ac2837a28dcd3b75"
+    },
+    "source": {
+      "size_bytes": 167,
+      "sha256": "ba30cfd3f90972a4fbdbdff117e14c99d237c2ae1ab22aa0f2dd0b4036b7aa5f",
+      "git_blob": "295fca0db22badc215732179236901419cd39d85"
+    },
+    "custody": {
+      "size_bytes": 3268,
+      "sha256": "83f501825d2dc3987d82b4538809613a759ab0b7fbf45c719ce371151442e223",
+      "git_blob": "d46644b0f754c0fd3f691ea0662d9f5ef2f3b380"
+    },
+    "inventory": {
+      "size_bytes": 3128,
+      "sha256": "ca32ca8d6ba9d1c52be6e0831bc3274d3048613aa036f1be30df49088a0dec48",
+      "git_blob": "7fb6576630d04028c24e9e805c1d7c4f9c929770"
+    }
+  },
+  "source_request_commit": "4249c1af89252c315faf63b328c1b3ab01365184",
+  "fixture_directory": {
+    "size_bytes": 348911,
+    "sha256": "b2c1d4022b634ded516bacb6385d43715c43a0902f27aca9fb2c819c22e453a7",
+    "git_blob": "8ebb69b5bc1dfbef173e88f065f69c117970a22e"
+  },
+  "fixture_tuple": {
+    "name": "NativeTransportMtrGameTests.java",
+    "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+    "sha": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8",
+    "size": 16161,
+    "url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java?ref=4249c1af89252c315faf63b328c1b3ab01365184",
+    "html_url": "https://github.com/anjo7778/Hunters-and-Gates/blob/4249c1af89252c315faf63b328c1b3ab01365184/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+    "git_url": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8",
+    "download_url": "https://raw.githubusercontent.com/anjo7778/Hunters-and-Gates/4249c1af89252c315faf63b328c1b3ab01365184/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/contents/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java?ref=4249c1af89252c315faf63b328c1b3ab01365184",
+      "git": "https://api.github.com/repos/anjo7778/Hunters-and-Gates/git/blobs/1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8",
+      "html": "https://github.com/anjo7778/Hunters-and-Gates/blob/4249c1af89252c315faf63b328c1b3ab01365184/addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java"
+    }
+  },
+  "root_actual_tree_proof": "1dc4ca29ae8eb6f64adddbe6ac901be83872a71a",
+  "root_plan": "6f1967863b70e0bd42981d6fa5a2ed0fc57304cf",
+  "spans": [
+    {
+      "file": "NativeTransportMtrGameTests.java",
+      "source": {
+        "size_bytes": 16161,
+        "sha256": "3b234771a482e2626ef2c5ef3d5cc3a2121c2285ebd096022af69debe85c297c",
+        "git_blob": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8"
+      },
+      "first_line": 19,
+      "last_line": 30,
+      "content": "/** Real pinned simulator registration, pathfinding, timetable and vehicle travel; no handcrafted substitute physics. */\n@GameTestHolder(\"huntersgates\")\n@PrefixGameTestTemplate(false)\npublic final class NativeTransportMtrGameTests {\n    private static final String BATCH=\"huntersgates_native_mtr\";\n    @GameTest(template=\"empty\",batch=BATCH,timeoutTicks=80)\n    public static void nativeClockAdvancesOnlyOneMinecraftQuantumAndOpensNoWebserver(GameTestHelper helper){\n        var simulator=MtrNativeAdapter.simulator(helper.getLevel()).orElseThrow();\n        helper.assertFalse(Config.getServer().getUseThreadedSimulation(),\"No duplicate native background scheduler\");\n        helper.assertTrue(MTR.getServerPort()==-1,\"No unrequested native web listener\");\n        long before=simulator.getCurrentMillis();int[] ticks={0};\n        helper.onEachTick(()->{if(++ticks[0]==10){long elapsed=simulator.getCurrentMillis()-before;helper.assertTrue(elapsed>=450&&elapsed<=550,\"Native simulation follows ten 50ms game ticks: \"+elapsed);helper.succeed();}});",
+      "identity": {
+        "size_bytes": 1047,
+        "sha256": "55d8175eb920ed323cfc7ec04d10be2d0e059c23cb8a1cd4e12d57866b55c191",
+        "git_blob": "361ffbc956713ac5f439fda1881e35d38cb53ba3"
+      }
+    },
+    {
+      "file": "NativeTransportMtrGameTests.java",
+      "source": {
+        "size_bytes": 16161,
+        "sha256": "3b234771a482e2626ef2c5ef3d5cc3a2121c2285ebd096022af69debe85c297c",
+        "git_blob": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8"
+      },
+      "first_line": 50,
+      "last_line": 109,
+      "content": "    @GameTest(template=\"empty\",batch=BATCH,timeoutTicks=4000)\n    public static void nativeBoatFleetUsesActualBoatModeAndCompletesItsRoute(GameTestHelper helper){run(helper,TransportMode.BOAT,1_211_000);}\n    @GameTest(template=\"empty\",batch=BATCH,timeoutTicks=7000)\n    public static void nativeAirplaneTakesOffFliesBetweenRunwaysAndReturnsToItsOrigin(GameTestHelper helper){run(helper,TransportMode.AIRPLANE,1_212_000);}\n    private static void run(GameTestHelper helper,TransportMode mode,int x){\n        var level=helper.getLevel();var simulator=MtrNativeAdapter.simulator(level).orElseThrow();int z=1_210_000,y=160;\n        Position s1=new Position(x,y,z),s2=new Position(x+32,y,z),a1=new Position(x+64,y,z),a2=new Position(x+96,y,z),b1=new Position(x+(mode==TransportMode.AIRPLANE?1200:256),y,z+(mode==TransportMode.AIRPLANE?512:0)),b2=b1.offset(32,0,0);\n        ClientData data=new ClientData();UpdateDataRequest tracks=new UpdateDataRequest(data);\n        tracks.addRail(MtrNativeAdapter.straight(s1,s2,mode,false,true));tracks.addRail(MtrNativeAdapter.straight(s2,a1,mode,false,false));\n        tracks.addRail(MtrNativeAdapter.straight(a1,a2,mode,true,false));tracks.addRail(MtrNativeAdapter.straight(b1,b2,mode,true,false));\n        if(mode==TransportMode.AIRPLANE){\n            tracks.addRail(MtrNativeAdapter.rail(a2,org.mtr.core.tool.Angle.E,a2.offset(160,0,0),org.mtr.core.tool.Angle.W,mode,false,false,true));\n            tracks.addRail(MtrNativeAdapter.rail(b2,org.mtr.core.tool.Angle.E,b2.offset(160,0,0),org.mtr.core.tool.Angle.W,mode,false,false,true));\n        }else tracks.addRail(MtrNativeAdapter.straight(a2,b1,mode,false,false));\n        String key=\"proof/\"+mode;long depotId=MtrNativeAdapter.stableId(\"depot/\"+key);int[] stage={0},ticks={0};double[] min={Double.POSITIVE_INFINITY},max={Double.NEGATIVE_INFINITY};boolean[] departed={false},reached={false},returned={false},airborne={false};long[] firstPlatform={0},lastPlatform={0};\n        MTR.sendMessageC2S(OperationProcessor.UPDATE_DATA,level.getServer(),level,tracks,response->{\n            var pa=simulator.platforms.stream().filter(p->p.containsPos(a1)&&p.containsPos(a2)).findFirst().orElseThrow();\n            var pb=simulator.platforms.stream().filter(p->p.containsPos(b1)&&p.containsPos(b2)).findFirst().orElseThrow();\n            firstPlatform[0]=pa.getId();lastPlatform[0]=pb.getId();\n            var existing=simulator.sidings.stream().filter(s->s.containsPos(s1)&&s.containsPos(s2)).findFirst().orElseThrow();\n            var siding=new Siding(new JsonReader(Utilities.getJsonObjectFromData(existing)),data);siding.setVehicleCars(ObjectArrayList.of(MtrNativeAdapter.car(mode)));siding.setMaxVehicles(1);siding.setUnlimitedVehicles(false);siding.setIsManual(false);\n            var a=new Platform(new JsonReader(Utilities.getJsonObjectFromData(pa)),data);var b=new Platform(new JsonReader(Utilities.getJsonObjectFromData(pb)),data);a.setDwellTime(10000);b.setDwellTime(10000);\n            var route=new Route(MtrNativeAdapter.identity(key+\"/route\",mode),data);route.setName(\"Native transport proof \"+mode);\n            route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));route.getRoutePlatforms().add(new RoutePlatformData(b.getId()));route.getRoutePlatforms().add(new RoutePlatformData(a.getId()));\n            var depot=new Depot(MtrNativeAdapter.identity(\"depot/\"+key,mode),data);depot.setName(\"Native proof depot \"+mode);depot.setCorners(s1.offset(-3,-3,-3),s2.offset(3,3,3));depot.getRouteIds().add(route.getId());depot.setUseRealTime(false);depot.setRepeatInfinitely(false);depot.setCruisingAltitude(384);for(int h=0;h<24;h++)depot.setFrequency(h,48);\n            var config=new UpdateDataRequest(data).addPlatform(a).addPlatform(b).addSiding(siding).addRoute(route).addDepot(depot);\n            MTR.sendMessageC2S(OperationProcessor.UPDATE_DATA,level.getServer(),level,config,configured->{\n                var generate=new DepotOperationByIds();generate.addDepotId(depotId);MTR.sendMessageC2S(OperationProcessor.GENERATE_BY_DEPOT_IDS,level.getServer(),level,generate,null,null);stage[0]=1;\n            },UpdateDataResponse.class);\n        },UpdateDataResponse.class);\n        helper.onEachTick(()->{\n            ticks[0]++;var depot=simulator.depotIdMap.get(depotId);\n            if(stage[0]==1&&depot!=null&&depot.getLastGeneratedStatus().toString().equals(\"SUCCESSFUL\")&&!depot.getPath().isEmpty()){\n                var deploy=new DepotOperationByIds();deploy.addDepotId(depotId);MTR.sendMessageC2S(OperationProcessor.INSTANT_DEPLOY_BY_DEPOT_IDS,level.getServer(),level,deploy,null,null);stage[0]=2;\n            }\n            if(stage[0]>=2&&depot!=null)for(var siding:depot.savedRails)siding.iterateVehicles(vehicle->{\n                if(vehicle.getIsOnRoute())departed[0]=true;var head=vehicle.getHeadPositionAndTiltAngle();\n                // Finite native routes may clear display IDs while opening\n                // the actual final platform. Use the existing production\n                // arrival observer, which also requires stopped motion and\n                // the exact completed path, stop index and platform geometry.\n                if(NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(lastPlatform[0])))reached[0]=true;\n                if(reached[0]&&NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(firstPlatform[0])))returned[0]=true;\n                if(head!=null&&head.position().y()>380)airborne[0]=true;\n                if(head!=null&&vehicle.getIsOnRoute()){min[0]=Math.min(min[0],head.position().x());max[0]=Math.max(max[0],head.position().x());}\n            });\n            if(departed[0]&&returned[0]&&max[0]-min[0]>180&&(mode!=TransportMode.AIRPLANE||airborne[0])){\n                helper.assertTrue(depot.getPath().size()>=3,\"Native generated path includes both real platforms\");\n                helper.assertTrue(level.getChunkSource().getChunkNow(x>>4,z>>4)==null,\"Unobserved native fleet does not load world chunks\");\n                if(mode==TransportMode.TRAIN){\n                    try{verifyPacketAuthorityAndNativeDiskReopen(helper,simulator,depot,key,s1,s2);}\n                    catch(Exception failure){throw new RuntimeException(failure);}\n                }\n                helper.succeed();\n            }\n            // The boat's 576m native path at 30km/h plus three ten-second\n            // platform dwells already exceeds the former 87.5-second window.\n            // Preserve the actual timetable and observe the complete return.\n            if(ticks[0]==(mode==TransportMode.AIRPLANE?6900:3900))helper.fail(\"Native \"+mode+\" did not traverse path: stage=\"+stage[0]+\", depot=\"+(depot==null?\"absent\":depot.getLastGeneratedStatus()+\"/\"+depot.getPath().size()+\"/sidings\"+depot.savedRails.size())+\", progress=\"+min[0]+\"..\"+max[0]+\", destination=\"+reached[0]+\", returned=\"+returned[0]+\", airborne=\"+airborne[0]);\n        });",
+      "identity": {
+        "size_bytes": 6907,
+        "sha256": "3d49b614027c4d0d9466d21e3cfce4149a7faddde41bdaf8df9e3d8f3c73d52f",
+        "git_blob": "70874e98896458c67ac41d43b56e3a7f7d45e451"
+      }
+    },
+    {
+      "file": "NativePlatformArrival.java",
+      "source": {
+        "size_bytes": 2329,
+        "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8",
+        "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+      },
+      "first_line": 1,
+      "last_line": 37,
+      "content": "package com.huntersandgates.transport.service;\n\nimport org.mtr.core.data.Platform;\nimport org.mtr.core.data.Vehicle;\nimport org.mtr.core.tool.Utilities;\n\n/** Read-only native platform observation shared by paid player and NPC owners.\n * Ticket identity, destination readiness, passenger proximity and safe exit\n * remain the caller's responsibility. This never authorizes boarding. */\npublic final class NativePlatformArrival {\n    private NativePlatformArrival() {}\n\n    public static boolean matches(Vehicle vehicle, Platform platform) {\n        if(vehicle==null||platform==null||platform.getId()==0||vehicle.isMoving()||!vehicle.getIsOnRoute())return false;\n        var extra=vehicle.vehicleExtraData;\n        if(extra.getDoorMultiplier()<=0)return false;\n        if(extra.getThisPlatformId()==platform.getId())return true;\n\n        // Pinned MTR finite routes advance display metadata to the outgoing\n        // final-platform-to-siding section while opening the completed platform\n        // section's doors. There is no next route platform, so this/next IDs are\n        // zero. Recover only that exact completed native stop, never a nearby\n        // platform or a stale previous-platform ID by itself.\n        if(extra.getThisPlatformId()!=0||extra.getNextPlatformId()!=0\n                ||extra.getThisRouteId()!=0||extra.getNextRouteId()!=0\n                ||extra.getPreviousPlatformId()!=platform.getId())return false;\n        double stoppingPoint=extra.getStoppingPoint();\n        if(!Double.isFinite(stoppingPoint)||extra.immutablePath.isEmpty())return false;\n        int index=Utilities.getIndexFromConditionalList(extra.immutablePath,stoppingPoint);\n        if(index<1||index>=extra.immutablePath.size())return false;\n        var completed=extra.immutablePath.get(index-1);var outgoing=extra.immutablePath.get(index);\n        return completed.getSavedRailBaseId()==platform.getId()&&completed.getDwellTime()>0\n                &&completed.getEndDistance()==stoppingPoint&&outgoing.getStartDistance()==stoppingPoint\n                &&completed.getStopIndex()>=0&&outgoing.getStopIndex()==completed.getStopIndex()+1\n                &&extra.getStopIndex()==outgoing.getStopIndex()\n                &&platform.containsPos(completed.getOrderedPosition1())&&platform.containsPos(completed.getOrderedPosition2());\n    }",
+      "identity": {
+        "size_bytes": 2326,
+        "sha256": "c974c2c9921fb23aa4e7fc9d29764f9cd10c6aa214025c418e34130c3a0059f0",
+        "git_blob": "a0904a0fc566ea099a5386cdd8a144e74db07fa1"
+      }
+    },
+    {
+      "file": "MtrNativeAdapter.java",
+      "source": {
+        "size_bytes": 4301,
+        "sha256": "b6100ba73f1230e929663a551e9f2858e006c0f3909aa680bb230d03a587dd24",
+        "git_blob": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c"
+      },
+      "first_line": 19,
+      "last_line": 63,
+      "content": "/** Exact MTR 4.1.0-beta.2 API boundary. Uses its existing simulator, never creates another scheduler. */\npublic final class MtrNativeAdapter {\n    private MtrNativeAdapter() {}\n    public static void configure(net.minecraft.server.MinecraftServer server) {\n        Config.init(server.getServerDirectory());\n        JsonObject values = new JsonObject(); values.addProperty(\"webserverPort\", -1);\n        values.addProperty(\"useThreadedSimulation\", false); values.addProperty(\"useThreadedFileLoading\", false);\n        Config.getServer().updateData(new JsonReader(values));\n        Config.save();\n        if (Config.getServer().getUseThreadedSimulation() || Config.getServer().getWebserverPort() > 0)\n            throw new IllegalStateException(\"Transport requires the Minecraft-owned native clock and no network listener\");\n    }\n    public static Optional<Simulator> simulator(ServerLevel level) {\n        CountryServer.requireThread(level.getServer());\n        if (Config.getServer().getUseThreadedSimulation()) throw new IllegalStateException(\"A threaded simulator cannot be observed from the Minecraft thread\");\n        var main = MtrMainAccessor.huntersgates$main(); if (main == null) return Optional.empty();\n        return ((MtrSimulatorsAccessor) main).huntersgates$simulators().stream()\n                .filter(s -> s.dimension.equals(MTR.getWorldId(level))).findFirst();\n    }\n    public static long stableId(String key) { return UUID.nameUUIDFromBytes((\"huntersgates:mtr:\" + key).getBytes(StandardCharsets.UTF_8)).getMostSignificantBits(); }\n    public static JsonReader identity(String key, TransportMode mode) {\n        JsonObject value = new JsonObject(); value.addProperty(\"id\", stableId(key)); value.addProperty(\"transportMode\", mode.toString());\n        return new JsonReader(value);\n    }\n    public static Angle heading(Position a, Position b) { return Angle.fromAngle((float) Math.toDegrees(Math.atan2(b.getZ() - a.getZ(), b.getX() - a.getX()))); }\n    public static Rail rail(Position a, Angle angleA, Position b, Angle angleB, TransportMode mode, boolean platform, boolean siding, boolean runway) {\n        var styles = mode == TransportMode.TRAIN ? ObjectArrayList.of(siding ? \"default_3d_siding\" : \"default_3d\") : new ObjectArrayList<String>();\n        Rail rail = Rail.newRail(a, angleA, b, angleB, Rail.Shape.QUADRATIC, 0, 0,\n                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, styles,\n                platform ? 40 : siding ? 30 : mode == TransportMode.AIRPLANE ? 180 : mode == TransportMode.BOAT ? 30 : 100,\n                platform ? 40 : siding ? 30 : mode == TransportMode.AIRPLANE ? 180 : mode == TransportMode.BOAT ? 30 : 100,\n                platform, siding, !platform && !siding, runway, true, mode);\n        if (!rail.isValid()) throw new IllegalArgumentException(\"Native MTR rejects rail \" + a + \" to \" + b + \" (\" + angleA + \",\" + angleB + \")\");\n        return rail;\n    }\n    public static Rail straight(Position a, Position b, TransportMode mode, boolean platform, boolean siding) {\n        Angle angle = heading(a, b); return rail(a, angle, b, angle.getOpposite(), mode, platform, siding, false);\n    }\n    public static VehicleCar car(TransportMode mode) {\n        return switch (mode) {\n            case TRAIN -> new VehicleCar(\"light_rail_3r_rht\", 23, 2, 36, -7.5, 7.5, 0, 0);\n            case BOAT -> new VehicleCar(\"oak_boat_medium_two_level\", 5, 2, 12, -1, 1, 0, 0);\n            case AIRPLANE -> new VehicleCar(\"a320\", 30, 2, 48, -14.25, -2, 0, 0);\n            default -> throw new IllegalArgumentException(\"No reviewed vehicle for mode\");\n        };",
+      "identity": {
+        "size_bytes": 3592,
+        "sha256": "260e37eb2434a3bd889268924a862151adc8d00073984ef587934cc842ae76bb",
+        "git_blob": "37fdc5b5512cd39da2fbf1a1e547442ec3a4799a"
+      }
+    }
+  ]
+}

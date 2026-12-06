@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "checker": {
+    "size_bytes": 4763,
+    "sha256": "65165b37c2df9fbcd38e800e4cde0a8fbd30a500f19b929b11a023717ce5aa12",
+    "git_blob": "5e27205384f927310eda02c0827885d805ca9f4a"
+  },
+  "argument_names": [
+    "xml",
+    "source",
+    "fixture",
+    "arrival",
+    "adapter"
+  ],
+  "inputs": {
+    "xml": {
+      "size_bytes": 133363,
+      "sha256": "9517ab0465f47f64a28715df007c028cae714fe29a36f13336b2cdf429762079",
+      "git_blob": "1d9effe3f3fa64e34ee06f46ac2837a28dcd3b75"
+    },
+    "source": {
+      "size_bytes": 167,
+      "sha256": "ba30cfd3f90972a4fbdbdff117e14c99d237c2ae1ab22aa0f2dd0b4036b7aa5f",
+      "git_blob": "295fca0db22badc215732179236901419cd39d85"
+    },
+    "fixture": {
+      "size_bytes": 16161,
+      "sha256": "3b234771a482e2626ef2c5ef3d5cc3a2121c2285ebd096022af69debe85c297c",
+      "git_blob": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8"
+    },
+    "arrival": {
+      "size_bytes": 2329,
+      "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8",
+      "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+    },
+    "adapter": {
+      "size_bytes": 4301,
+      "sha256": "b6100ba73f1230e929663a551e9f2858e006c0f3909aa680bb230d03a587dd24",
+      "git_blob": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c"
+    }
+  },
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "invocation": "checkCA2ModernBoatEvidence(completeExactRawInputs,G)",
+  "scope": "Pure exact-source/evidence validation. No native or original endpoint."
+}

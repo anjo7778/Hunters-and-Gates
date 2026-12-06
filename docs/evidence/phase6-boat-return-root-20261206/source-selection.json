@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "kind": "root_BOAT1_original_operand_observer_source_selection",
+  "status": "SOURCE_SELECTED_ACTUAL_COMPOSITION_AND_PEER_REQUIRED",
+  "base_commit": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "base_tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+  "base_ordered_parents": [
+    "71dfc30da754e0d01956d42e02e4417acc7a2ac3"
+  ],
+  "actual_failure": {
+    "analysis": {
+      "size_bytes": 7295,
+      "sha256": "4b482e984d9d41b7d9969a698389b9adc3c05fefb1caeb0b3c56c5e6012fd1e0",
+      "git_blob": "80e75789f1327b7f66db45d112dd944486435557"
+    },
+    "archive_inventory": {
+      "size_bytes": 3128,
+      "sha256": "ca32ca8d6ba9d1c52be6e0831bc3274d3048613aa036f1be30df49088a0dec48",
+      "git_blob": "7fb6576630d04028c24e9e805c1d7c4f9c929770"
+    },
+    "archive_receipt": {
+      "size_bytes": 1446,
+      "sha256": "049986430c661a6cb2fa78f30c5109a77afebb8f812097441e853af866825535",
+      "git_blob": "46696560a35b7915e1f0f0377db30259757c4a3d"
+    },
+    "complete_original_members": [
+      {
+        "cache_key": "qualification_ca2.modern_zip.member.full_coarse_survey_cost_json",
+        "size_bytes": 1069,
+        "sha256": "c0852ec7ac55d962efdfcff8dada963c49e90f350bd95f1ec6cfae08902413b9",
+        "git_blob": "9d91bf5aca7ab369eb4f23cf30ac6f0ce282ba98"
+      },
+      {
+        "cache_key": "qualification_ca2.modern_zip.member.full_native_xml",
+        "size_bytes": 133363,
+        "sha256": "9517ab0465f47f64a28715df007c028cae714fe29a36f13336b2cdf429762079",
+        "git_blob": "1d9effe3f3fa64e34ee06f46ac2837a28dcd3b75"
+      },
+      {
+        "cache_key": "qualification_ca2.modern_zip.member.full_terrain_cost_json",
+        "size_bytes": 301,
+        "sha256": "23d98e4eec2ef23fb397a290e9a46869587cb64d952e8375528507728ea10a88",
+        "git_blob": "16154eb659290da02e2f91cbbff58bae7afd687a"
+      },
+      {
+        "cache_key": "qualification_ca2.modern_zip.member.full_weapon_funds_observations_log",
+        "size_bytes": 65119,
+        "sha256": "18540d4b3d3cea551ca2f4a0b9f877019ae4e9cac6130d88e0c75d9cd58394bf",
+        "git_blob": "079de51faad2784aac9f5ed2cfe8aad0c6009710"
+      },
+      {
+        "cache_key": "qualification_ca2.modern_zip.member.source_json",
+        "size_bytes": 167,
+        "sha256": "ba30cfd3f90972a4fbdbdff117e14c99d237c2ae1ab22aa0f2dd0b4036b7aa5f",
+        "git_blob": "295fca0db22badc215732179236901419cd39d85"
+      },
+      {
+        "cache_key": "qualification_ca2.modern_zip.member.weapon_funds_retention_json",
+        "size_bytes": 1305,
+        "sha256": "caff2fc8880cbc812d0349d8a0fc94a44823c6fa0deca615318ee0effd9d7c16",
+        "git_blob": "637f4273b3d991c5b89a0b6303e55bbc892e10fe"
+      }
+    ],
+    "original_log_unavailable": {
+      "size_bytes": 861,
+      "sha256": "a20443e30fa1e754857832c28944689b2001d039c9a581fd037b46cba188b621",
+      "git_blob": "cdf21945ae335fc33b312569094f6364c9b04478"
+    }
+  },
+  "evidence_gap": "Original BOAT fixture reached its historical destination latch but not its return latch at tick3900, under outer timeout4000. The retained XML does not observe the original return predicate operands or identify whether physical return occurred.",
+  "source_changes": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "before": {
+        "size_bytes": 2329,
+        "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8",
+        "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+      },
+      "after": {
+        "size_bytes": 6025,
+        "sha256": "b721a4cac4777325581b754d2fb4b99019f514adea61d59c55ef23d456a5905f",
+        "git_blob": "490822cd48c1c8d0e9a4d86aea43fbe6093dbc63"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "before": {
+        "size_bytes": 16161,
+        "sha256": "3b234771a482e2626ef2c5ef3d5cc3a2121c2285ebd096022af69debe85c297c",
+        "git_blob": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8"
+      },
+      "after": {
+        "size_bytes": 17655,
+        "sha256": "d93029ad6b385117512d1bd324a7d91ae4ba8d40658e3a5c85a7fbced2241101",
+        "git_blob": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java",
+      "before": null,
+      "after": {
+        "size_bytes": 15445,
+        "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+        "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+      }
+    }
+  ],
+  "source_map": {
+    "size_bytes": 10546,
+    "sha256": "a34d1591b101ebc70cfff005fd20b4b8b962f7e219cbcbd99a4e18c267ea877e",
+    "git_blob": "6c9caf153565b63e9ce84b0739026b729d7ff097"
+  },
+  "source_handoff": {
+    "size_bytes": 5003,
+    "sha256": "c50ec91603beb5d28a7d80322083cd32f538dec8d0aff8c6b04358cbd0080c29",
+    "git_blob": "5eb33a4259b94bd7f2e1d253f16c211268fbdc6b"
+  },
+  "exact_source_derivation": {
+    "size_bytes": 30071,
+    "sha256": "ee572a986deaf66c2f1d64ac1d52facd819e1626519bbed4178a43489ce40dae",
+    "git_blob": "36f0fdaa6247e5c4dbaf7e09f4de560311667985"
+  },
+  "independent_source_peer": {
+    "size_bytes": 6119,
+    "sha256": "200ad15606d2e27574824218a765695e0da7969690173012b6d3b86ef7f07101",
+    "git_blob": "75d2039e6c97f97da86195bbc1bca4b0b30ffaae"
+  },
+  "independent_wrapper_peer": {
+    "size_bytes": 3619,
+    "sha256": "0f9b3a4ac04edecb1a52fde966c27c6aed76cb71a7a617637864a66c41a310c0",
+    "git_blob": "753044c04d481f237ac06f6a3334e026875df49e"
+  },
+  "root_source_review": {
+    "size_bytes": 1956,
+    "sha256": "585edb9868317231d9a18ce17ea139faf11eb38d127a000f4ebe3fdb2da6e7ec",
+    "git_blob": "3076f39e650ebc5e7f2d9bfa2f8cfa3e2bc144a6"
+  },
+  "root_exact_source_replay": {
+    "size_bytes": 9328,
+    "sha256": "0d49ea6095222be7b2fd64fa8ffe5c8d26afe006bf82859d46c0cf8981fbbaae",
+    "git_blob": "92a86e2b69983c001be944e13950ca9d34e1c755"
+  },
+  "root_exact_projection_replay": {
+    "size_bytes": 95272,
+    "sha256": "a45697fde2372249678be3654c0496fc1bb96eecfd69f8c199a6233c0d94a97f",
+    "git_blob": "3e6dc318755c3a380b1c50c76961397591c91f4f"
+  },
+  "workflow": {
+    "disabled": {
+      "size_bytes": 7530,
+      "sha256": "113859cbe5ea295004722b9dd5b7942ff58369489c6ba6093c69e6d59edde8ec",
+      "git_blob": "93635ba30d961f527a207efb49cea989734869b6"
+    },
+    "enabled": {
+      "size_bytes": 7529,
+      "sha256": "bfac165e04c85554293e7ad5198c517a1f718f7fbb50ea45886c023e952e1a3b",
+      "git_blob": "3e084827c9300a6ec9d609c257c8943339460aa9"
+    },
+    "readiness": {
+      "size_bytes": 1374,
+      "sha256": "d38f2094eba8199b6af69c8dafe4102d4612be5b9689e53ecb0ed8080e3a646f",
+      "git_blob": "ab18fdcec42e873c4791a54d9b5cc29910e875f5"
+    },
+    "map": {
+      "size_bytes": 2746,
+      "sha256": "ab0974e79a639993ddc68155673dcfe3e8b59cd7ff1b88f7e70f4946eb36a028",
+      "git_blob": "91d0435ceea731c1c8a378f094bd2f898968ba7d"
+    }
+  },
+  "trigger_isolation": {
+    "size_bytes": 21123,
+    "sha256": "72cf4464dcedd47b99a90f3e3754524fc4d5c859c35ee2009b27f97e70e7a0eb",
+    "git_blob": "f40ebcedacd429c5e0696525df2cb90f26f6a825"
+  },
+  "branch": "diagnostic/phase6-boat-return-observation-20261206",
+  "workflow_path": ".github/workflows/phase6-boat-return-observation.yml",
+  "job": "native-modern",
+  "scope": "One full original Native Modern workload, all ten steps/four Gradle commands/full and without-Society profiles,35-minute workflow bound,3900/4000 fixture bounds,original actors/routes/timetables/assertions/cleanup. A caller-owned scalar observer records only the original getter return values and original lazy branches; no native query or behavior mutation is added. Failure-only profile sidecars use existing upload coverage and bounded complete output/refusal.",
+  "cause_limit": "No dispatch, native-arrival, timetable, physical placement or deadline repair is selected; neither source proof nor an isolated observation qualifies canonical acceptance.",
+  "original_log_owner": "/root",
+  "original_log_budget_allocated": 0,
+  "archive_budget_allocated": 0,
+  "ref_actions": 0,
+  "remaining_gates": [
+    "Actual complete commit/tree and sole-parent proof",
+    "Independent saved-only actual composition peer",
+    "Fresh canonical and absent diagnostic branch leases",
+    "One branch launch with exact emitted run/job registration",
+    "Both run and job terminal before allocated original log preservation"
+  ]
+}

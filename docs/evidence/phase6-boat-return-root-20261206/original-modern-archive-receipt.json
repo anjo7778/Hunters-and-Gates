@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "CA2_Native_Modern_original_artifact_download_and_verified_host_copy",
+  "owner": "/root",
+  "artifact_id": 15972409264,
+  "run_id": 47613277149,
+  "job_id": 145967599233,
+  "head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "test_merge": "4249c1af89252c315faf63b328c1b3ab01365184",
+  "intent": {
+    "size_bytes": 3358,
+    "sha256": "3fe61664563391a41e0e504e022271caca3dce88a1d45ea154a9d325714aaded",
+    "git_blob": "be9248f36bb665abd0e3412c089a58715fac7462"
+  },
+  "consumed": {
+    "size_bytes": 386,
+    "sha256": "b65a53073ebd7e73bcab5ec87936ccdcb5a7ea758844171d0079516679fa3bd8",
+    "git_blob": "1de10a4955490dc78a33728acd86d2f26b6d5926"
+  },
+  "host_file_reference": {
+    "file_id": "file_000000004dd881f99bdd167348bb07b2",
+    "file_name": "phase6-ca2-modern-original.zip",
+    "mime_type": "application/zip"
+  },
+  "archive": {
+    "path": "/workspace/scratch/0cdc2a3b60e1/phase6-ca2-modern-original.zip",
+    "size_bytes": 31822,
+    "sha256": "0e9544142bd81a4e38e72bd915da726e7fd57587e9b26441fa54a82366104dbe"
+  },
+  "inventory": {
+    "size_bytes": 3128,
+    "sha256": "ca32ca8d6ba9d1c52be6e0831bc3274d3048613aa036f1be30df49088a0dec48",
+    "git_blob": "7fb6576630d04028c24e9e805c1d7c4f9c929770"
+  },
+  "all_member_CRCs_before_extraction": true,
+  "original_GitHub_endpoint_calls": 1,
+  "temporary_signed_URL_not_persisted": true,
+  "native_analysis_started": false,
+  "parent_run_terminal": false
+}

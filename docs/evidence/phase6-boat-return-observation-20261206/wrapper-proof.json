@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "status": "PASS_DISABLED_FULL_NATIVE_MODERN_WRAPPER_SOURCE_ONLY",
+  "checks": 49,
+  "check_names": [
+    "base:complete_readback",
+    "base:all_identity_fields",
+    "source:complete_readback",
+    "source:all_identity_fields",
+    "derivation:complete_readback",
+    "derivation:all_identity_fields",
+    "base_response:complete_readback",
+    "base_response:all_identity_fields",
+    "helper:complete_readback",
+    "helper:all_identity_fields",
+    "build:complete_readback",
+    "build:all_identity_fields",
+    "exact_current_workflow_file",
+    "unselected_disabled_plan",
+    "forward:0",
+    "forward:1",
+    "forward:2",
+    "forward:3",
+    "forward:4",
+    "forward:5",
+    "complete_forward",
+    "inverse:0",
+    "inverse:1",
+    "inverse:2",
+    "inverse:3",
+    "inverse:4",
+    "inverse:5",
+    "complete_inverse",
+    "unique_added_job_scalar:if: false",
+    "unique_added_job_scalar:ref: ${{ github.sha }}",
+    "entire_original_native_job_exact",
+    "all_ten_original_steps_order",
+    "all_four_original_Gradle_commands",
+    "all_four_action_pins_exact",
+    "original_timeout35",
+    "original_runner_and_native_flags",
+    "original_absence_and_isolation_profiles",
+    "no_new_filter_or_property",
+    "original_always_collection_upload",
+    "original_artifact_exact",
+    "only_one_job",
+    "exact_push_branch",
+    "no_extra_trigger",
+    "isolated_noncancelling_concurrency",
+    "explicit_current_source_checkout",
+    "permissions_unchanged",
+    "sidecar_parent_directory_uploaded",
+    "both_actual_build_profile_names",
+    "YAML_parse_only_receipt"
+  ],
+  "source": {
+    "size_bytes": 7530,
+    "sha256": "113859cbe5ea295004722b9dd5b7942ff58369489c6ba6093c69e6d59edde8ec",
+    "git_blob": "93635ba30d961f527a207efb49cea989734869b6"
+  },
+  "baseline": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "derivation": {
+    "size_bytes": 9618,
+    "sha256": "f76e30fbb5c614e014b21b149abf05b0f3b0443e03fe67acdb5c7e011c2ed0a7",
+    "git_blob": "8191f59ef12789954783cd7358b2846fd7d77264"
+  },
+  "original_job_identity": {
+    "size_bytes": 7059,
+    "sha256": "99cdfdd63dd0a8ffe26d5103cc86eaf72f5c8fd6384571446116dd079360674c",
+    "git_blob": "5576687b043138cd9c213d9ab2c78050632b6403"
+  },
+  "original_steps": [
+    "      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6",
+    "      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6",
+    "      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5",
+    "      - name: Verify pinned complete native city and transport dependencies",
+    "      - name: Test physical roads, native engines, aircraft, ownership and civilian integration",
+    "      - name: Reject stale transport test holders when switching to the city-only runtime",
+    "      - name: Verify optional Society absence with city and transport engines installed",
+    "      - name: Restore the full test profile without inheriting absence-run outputs",
+    "      - name: Preserve exact-source native acceptance records",
+    "      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6"
+  ],
+  "original_Gradle_commands": [
+    "        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer",
+    "        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation",
+    "        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer",
+    "        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation"
+  ],
+  "sidecar_writer": {
+    "size_bytes": 15445,
+    "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+    "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+  },
+  "ready": false,
+  "selected": false,
+  "runtime_invoked": false
+}

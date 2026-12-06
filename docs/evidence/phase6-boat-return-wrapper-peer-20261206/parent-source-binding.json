@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "BOAT_wrapper_existing_complete_parent_proof_projection",
+  "base_commit": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "base_tree": "024cc1c408a84c9e4eb314672f0f2016347900e7",
+  "complete_actual_tree_body": {
+    "size_bytes": 2451805,
+    "sha256": "d11657683a2b2a1e9cefb7e394339bfbde6e1235bbc8b45559ab2f5b5bc9f1be",
+    "git_blob": "648a672dd8359c23a26677f54cc59f8f446e4e83"
+  },
+  "independent_complete_actual_proof": {
+    "size_bytes": 11074,
+    "sha256": "72fe73b71bb3027bec5c7f0e3bbf03f9fffef6af1c634b467d82a02017cb2a52",
+    "git_blob": "4b9e17df01b55a884d1b56646c098d7e0968764f"
+  },
+  "tuples": [
+    {
+      "path": ".github/workflows/modern-world.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+    },
+    {
+      "path": "addon/build.gradle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51cb07182a024ed56f8449ed9229aa0b5984a21e"
+    }
+  ],
+  "new_tree_requests": 0
+}

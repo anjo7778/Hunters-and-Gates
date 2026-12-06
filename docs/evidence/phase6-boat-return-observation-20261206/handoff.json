@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "kind": "source_only_BOAT_return_observation_final_handoff",
+  "status": "SOURCE_PEER_CLEAR_READY_FALSE",
+  "ready": false,
+  "selected": false,
+  "native_acceptance": false,
+  "source_head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "source_changes": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "before": {
+        "size_bytes": 2329,
+        "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8",
+        "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+      },
+      "after": {
+        "size_bytes": 6025,
+        "sha256": "b721a4cac4777325581b754d2fb4b99019f514adea61d59c55ef23d456a5905f",
+        "git_blob": "490822cd48c1c8d0e9a4d86aea43fbe6093dbc63"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "before": {
+        "size_bytes": 16161,
+        "sha256": "3b234771a482e2626ef2c5ef3d5cc3a2121c2285ebd096022af69debe85c297c",
+        "git_blob": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8"
+      },
+      "after": {
+        "size_bytes": 17655,
+        "sha256": "d93029ad6b385117512d1bd324a7d91ae4ba8d40658e3a5c85a7fbced2241101",
+        "git_blob": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java",
+      "before": null,
+      "after": {
+        "size_bytes": 15445,
+        "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+        "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+      }
+    }
+  ],
+  "exact_derivation": {
+    "size_bytes": 30071,
+    "sha256": "ee572a986deaf66c2f1d64ac1d52facd819e1626519bbed4178a43489ce40dae",
+    "git_blob": "36f0fdaa6247e5c4dbaf7e09f4de560311667985"
+  },
+  "path_only_correction": {
+    "size_bytes": 1852,
+    "sha256": "1465668166bb15854b011370e4ea62350ad76de2bcead5e53836fdb0c1f2fbda",
+    "git_blob": "d7018c0bdbcaa0f88151a093a293fcb752ccbd2f"
+  },
+  "source_checker": {
+    "size_bytes": 9534,
+    "sha256": "ee1bdbff9defb2b91d09b9a2ca7d7197e5777d272bc56cc7c5cb53c74cedd5e7",
+    "git_blob": "afde5d93bca54525ea0aad81bc0abac6475f9bfa"
+  },
+  "source_inputs": {
+    "size_bytes": 3443,
+    "sha256": "1fe27f69086ecc5fdcb4a11e541e5241e39619a086768512b6ec78e2c18204bc",
+    "git_blob": "aab87fdb25bbbff3f17502530d3a2d7af36bf417"
+  },
+  "source_proof": {
+    "size_bytes": 9328,
+    "sha256": "0d49ea6095222be7b2fd64fa8ffe5c8d26afe006bf82859d46c0cf8981fbbaae",
+    "git_blob": "92a86e2b69983c001be944e13950ca9d34e1c755"
+  },
+  "rationale": {
+    "size_bytes": 6357,
+    "sha256": "f44860449fed71a49f217724ce7ad8cb58d7d5abdc40c5b715ad03fd98ea9928",
+    "git_blob": "92df2a585747b0d9d3f842684ab007cc19828578"
+  },
+  "projection_function": {
+    "size_bytes": 8776,
+    "sha256": "b30e3259cff404bb162de2e6d60702a049ff3a3d27a3893b08fcb9bd23af6e33",
+    "git_blob": "a2f681f939b3baee91ef4f622aef01fbfa2a7da9"
+  },
+  "complete_projection": {
+    "size_bytes": 95272,
+    "sha256": "a45697fde2372249678be3654c0496fc1bb96eecfd69f8c199a6233c0d94a97f",
+    "git_blob": "3e6dc318755c3a380b1c50c76961397591c91f4f"
+  },
+  "projection_proof": {
+    "size_bytes": 5401,
+    "sha256": "580207eb14ef2e5db6edd6f2681e38c0e97f08cf6aa9fc586dd726e421384b69",
+    "git_blob": "eb5c39fdf1cecb4167f4637a523bc4738797ae02"
+  },
+  "actual_failure_analysis_map": {
+    "size_bytes": 2417,
+    "sha256": "6fb706ebdbf2b0e2c27526e1ad7ce0089b0e5408c7842325f9c484613cdfbb37",
+    "git_blob": "b03d1ddd0112554556c5396a366a8dd3854e1537"
+  },
+  "independent_CI_peer": {
+    "review": "75d2039e6c97f97da86195bbc1bca4b0b30ffaae",
+    "map": {
+      "size_bytes": 1459,
+      "sha256": "684882b1ac80302f731ca4d4fbdfe1b07b984012025befbbf85308dfa4bd82c3",
+      "git_blob": "bb273c592b292db402bb44b0d799bd310ac676b8"
+    },
+    "unchanged_paths": true
+  },
+  "source_checks": 84,
+  "projection_checks": 36,
+  "CI_checks": 104,
+  "executable_or_native_invocation": false,
+  "original_requests": 0,
+  "ref_or_tree_action": false,
+  "original_log_limit": "Native's separate once-only Modern log request was unavailable/spent, failure cdf21945ae335fc33b312569094f6364c9b04478. No new BOAT log facts are claimed.",
+  "validation_proposal": "Root may separately select the exact original full Native Modern workload with this three-file witness; source/step/collector/root gates and launch remain external. No optional outcome or timing repair is selected.",
+  "unchanged": [
+    "Native3900 failure/4000 timeout",
+    "original simulator mode, clock, actors, route and timetable",
+    "every existing native getter/order/short circuit/return/exception",
+    "original XML failure string",
+    "original full workflow until separately reviewed wrapper"
+  ],
+  "packet_schema": {
+    "size_bytes": 10710,
+    "sha256": "e9f520e89f199db5ac0aba46b3ffe64e319ee7429936e0bbf8ca6539717353d6",
+    "git_blob": "f3060193d3eb919c9094db7b97380076b4014938"
+  }
+}

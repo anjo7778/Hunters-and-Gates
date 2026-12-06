@@ -1,0 +1,1683 @@
+{
+  "schema": 1,
+  "kind": "source_only_complete_boat_observation_projection",
+  "source": {
+    "size_bytes": 15445,
+    "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+    "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+  },
+  "runtime_invoked": false,
+  "native_data_generated": false,
+  "serialization_qualification": "Models exact Gson serializeNulls/disableHtmlEscaping/two-space pretty structure then the source ASCII UTF16 pass. No Java serializer or native process was executed; runtime full-component guard remains authoritative.",
+  "field_count": 33,
+  "checks": 36,
+  "results": {
+    "representative_four_roles_max_counters": {
+      "bytes_before": 10466,
+      "line_before": 206,
+      "bytes_emitted": 10466,
+      "line_emitted": 206,
+      "refused": false
+    },
+    "complete_max_field_union": {
+      "bytes_before": 18909,
+      "line_before": 206,
+      "bytes_emitted": 248,
+      "line_emitted": 49,
+      "refused": true
+    },
+    "no_captured_rows": {
+      "bytes_before": 1827,
+      "line_before": 206,
+      "bytes_emitted": 1827,
+      "line_emitted": 206,
+      "refused": false
+    },
+    "outer_unicode": {
+      "bytes_before": 10377,
+      "line_before": 206,
+      "bytes_emitted": 10377,
+      "line_emitted": 206,
+      "refused": false
+    },
+    "long_original_failure": {
+      "bytes_before": 10827,
+      "line_before": 538,
+      "bytes_emitted": 248,
+      "line_emitted": 49,
+      "refused": true
+    }
+  },
+  "payloads": {
+    "representative_four_roles_max_counters": {
+      "model_scope": "SOURCE_ONLY_SERIALIZATION_MODEL_NOT_NATIVE_DATA",
+      "input": {
+        "schema": "1",
+        "kind": "native_boat_return_original_operands",
+        "state": "captured",
+        "scope": "Original evaluated scalar values only; missing operand keys mean unobserved. Identity tokens are fixture-local Java reference identities, not native vehicle IDs. Row ticks may precede failure.",
+        "original_failure": "Native BOAT did not traverse path: stage=2, depot=SUCCESSFUL/6/sidings1, progress=1211014.0..1211288.5, destination=true, returned=false, airborne=false",
+        "failure_tick": "3900",
+        "failure_stage": "2",
+        "minimum_on_route_head_x": "1211014.0",
+        "maximum_on_route_head_x": "1211288.5",
+        "departed_latch": false,
+        "destination_latch": true,
+        "returned_latch": false,
+        "airborne_latch": false,
+        "capture_tick": "3900",
+        "capture_stage": "2",
+        "observed_vehicle_callback_entries": "9223372036854775807",
+        "observed_vehicle_entries_this_tick": "9223372036854775807",
+        "observed_arrival_entries": "9223372036854775807",
+        "observer_errors": "9223372036854775807",
+        "wrong_thread": "9223372036854775807",
+        "nested_frames": "9223372036854775807",
+        "identity_untracked": "9223372036854775807",
+        "counter_saturated": false,
+        "closed_before_failure": false,
+        "prior_close_reason": "abrupt_tick",
+        "origin_retention_rank": "5",
+        "origin_return_reasons": {
+          "initial_guard": "9223372036854775807",
+          "doors_nonpositive": "9223372036854775807",
+          "final_display_metadata": "9223372036854775807",
+          "stopping_point_or_path": "9223372036854775807",
+          "path_index": "9223372036854775807",
+          "final_stop": "9223372036854775807",
+          "direct_platform": "9223372036854775807",
+          "abrupt": "9223372036854775807",
+          "capture_unavailable": "9223372036854775807"
+        },
+        "first_destination": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": true,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "false",
+              "on_route": "true",
+              "door_multiplier": "1.0",
+              "this_platform_direct": "9223372036854775807",
+              "platform_id_direct": "9223372036854775807",
+              "return_reason": "direct_platform",
+              "returned": "true"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          }
+        },
+        "first_retained_origin": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_stop",
+              "returned": "false"
+            }
+          }
+        },
+        "latest_retained_origin": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_stop",
+              "returned": "false"
+            }
+          }
+        },
+        "latest_vehicle": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          }
+        }
+      },
+      "unbounded": {
+        "size_bytes": 10466,
+        "sha256": "63a6e4fc52b2d16b8e22bd632074b8a8410dfcb61855aabd9bc8b969abee9cd5",
+        "git_blob": "872e4c2d3f59b25596ca105ad377c355a0212f2a"
+      },
+      "emitted": {
+        "size_bytes": 10466,
+        "sha256": "63a6e4fc52b2d16b8e22bd632074b8a8410dfcb61855aabd9bc8b969abee9cd5",
+        "git_blob": "872e4c2d3f59b25596ca105ad377c355a0212f2a"
+      },
+      "bytes_before": 10466,
+      "line_before": 206,
+      "bytes_emitted": 10466,
+      "line_emitted": 206,
+      "refused": false,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_boat_return_original_operands\",\n  \"state\": \"captured\",\n  \"scope\": \"Original evaluated scalar values only; missing operand keys mean unobserved. Identity tokens are fixture-local Java reference identities, not native vehicle IDs. Row ticks may precede failure.\",\n  \"original_failure\": \"Native BOAT did not traverse path: stage=2, depot=SUCCESSFUL/6/sidings1, progress=1211014.0..1211288.5, destination=true, returned=false, airborne=false\",\n  \"failure_tick\": \"3900\",\n  \"failure_stage\": \"2\",\n  \"minimum_on_route_head_x\": \"1211014.0\",\n  \"maximum_on_route_head_x\": \"1211288.5\",\n  \"departed_latch\": false,\n  \"destination_latch\": true,\n  \"returned_latch\": false,\n  \"airborne_latch\": false,\n  \"capture_tick\": \"3900\",\n  \"capture_stage\": \"2\",\n  \"observed_vehicle_callback_entries\": \"9223372036854775807\",\n  \"observed_vehicle_entries_this_tick\": \"9223372036854775807\",\n  \"observed_arrival_entries\": \"9223372036854775807\",\n  \"observer_errors\": \"9223372036854775807\",\n  \"wrong_thread\": \"9223372036854775807\",\n  \"nested_frames\": \"9223372036854775807\",\n  \"identity_untracked\": \"9223372036854775807\",\n  \"counter_saturated\": false,\n  \"closed_before_failure\": false,\n  \"prior_close_reason\": \"abrupt_tick\",\n  \"origin_retention_rank\": \"5\",\n  \"origin_return_reasons\": {\n    \"initial_guard\": \"9223372036854775807\",\n    \"doors_nonpositive\": \"9223372036854775807\",\n    \"final_display_metadata\": \"9223372036854775807\",\n    \"stopping_point_or_path\": \"9223372036854775807\",\n    \"path_index\": \"9223372036854775807\",\n    \"final_stop\": \"9223372036854775807\",\n    \"direct_platform\": \"9223372036854775807\",\n    \"abrupt\": \"9223372036854775807\",\n    \"capture_unavailable\": \"9223372036854775807\"\n  },\n  \"first_destination\": {\n    \"tick\": \"3900\",\n    \"stage\": \"2\",\n    \"ordinal_this_tick\": \"9223372036854775807\",\n    \"vehicle_reference_token\": \"4\",\n    \"native_vehicle_id_observed\": false,\n    \"vehicle_callback_normal_return_observed\": true,\n    \"capture_partial\": false,\n    \"head_z_observed\": false,\n    \"vehicle\": {\n      \"on_route_departure\": \"true\",\n      \"destination_latch_before_origin\": \"true\",\n      \"head_present_for_y\": \"true\",\n      \"head_y_read\": \"160.0\",\n      \"head_present_for_x\": \"true\",\n      \"on_route_extrema\": \"true\",\n      \"head_x_minimum_read\": \"1211014.0\",\n      \"head_x_maximum_read\": \"1211288.5\"\n    },\n    \"destination\": {\n      \"role\": \"destination\",\n      \"normal_return_observed\": true,\n      \"result\": true,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"false\",\n        \"on_route\": \"true\",\n        \"door_multiplier\": \"1.0\",\n        \"this_platform_direct\": \"9223372036854775807\",\n        \"platform_id_direct\": \"9223372036854775807\",\n        \"return_reason\": \"direct_platform\",\n        \"returned\": \"true\"\n      }\n    },\n    \"origin\": {\n      \"role\": \"origin\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    }\n  },\n  \"first_retained_origin\": {\n    \"tick\": \"3900\",\n    \"stage\": \"2\",\n    \"ordinal_this_tick\": \"9223372036854775807\",\n    \"vehicle_reference_token\": \"4\",\n    \"native_vehicle_id_observed\": false,\n    \"vehicle_callback_normal_return_observed\": true,\n    \"capture_partial\": false,\n    \"head_z_observed\": false,\n    \"vehicle\": {\n      \"on_route_departure\": \"true\",\n      \"destination_latch_before_origin\": \"true\",\n      \"head_present_for_y\": \"true\",\n      \"head_y_read\": \"160.0\",\n      \"head_present_for_x\": \"true\",\n      \"on_route_extrema\": \"true\",\n      \"head_x_minimum_read\": \"1211014.0\",\n      \"head_x_maximum_read\": \"1211288.5\"\n    },\n    \"destination\": {\n      \"role\": \"destination\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    },\n    \"origin\": {\n      \"role\": \"origin\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"-9223372036854775808\",\n        \"moving\": \"false\",\n        \"on_route\": \"false\",\n        \"door_multiplier\": \"-2.2250738585072014E-308\",\n        \"this_platform_direct\": \"-9223372036854775808\",\n        \"platform_id_direct\": \"-9223372036854775808\",\n        \"this_platform_final\": \"-9223372036854775808\",\n        \"next_platform_final\": \"-9223372036854775808\",\n        \"this_route_final\": \"-9223372036854775808\",\n        \"next_route_final\": \"-9223372036854775808\",\n        \"previous_platform_final\": \"-9223372036854775808\",\n        \"platform_id_previous\": \"-9223372036854775808\",\n        \"stopping_point\": \"-2.2250738585072014E-308\",\n        \"stopping_point_finite\": \"false\",\n        \"path_empty\": \"false\",\n        \"path_index\": \"-2147483648\",\n        \"path_size\": \"-2147483648\",\n        \"completed_platform\": \"-9223372036854775808\",\n        \"platform_id_completed\": \"-9223372036854775808\",\n        \"completed_dwell\": \"-9223372036854775808\",\n        \"completed_end\": \"-2.2250738585072014E-308\",\n        \"outgoing_start\": \"-2.2250738585072014E-308\",\n        \"completed_stop_nonnegative_read\": \"-2147483648\",\n        \"outgoing_stop_sequence_read\": \"-2147483648\",\n        \"completed_stop_sequence_read\": \"-2147483648\",\n        \"vehicle_stop_index\": \"-2147483648\",\n        \"outgoing_stop_current_read\": \"-2147483648\",\n        \"contains_completed_position1\": \"false\",\n        \"contains_completed_position2\": \"false\",\n        \"return_reason\": \"final_stop\",\n        \"returned\": \"false\"\n      }\n    }\n  },\n  \"latest_retained_origin\": {\n    \"tick\": \"3900\",\n    \"stage\": \"2\",\n    \"ordinal_this_tick\": \"9223372036854775807\",\n    \"vehicle_reference_token\": \"4\",\n    \"native_vehicle_id_observed\": false,\n    \"vehicle_callback_normal_return_observed\": true,\n    \"capture_partial\": false,\n    \"head_z_observed\": false,\n    \"vehicle\": {\n      \"on_route_departure\": \"true\",\n      \"destination_latch_before_origin\": \"true\",\n      \"head_present_for_y\": \"true\",\n      \"head_y_read\": \"160.0\",\n      \"head_present_for_x\": \"true\",\n      \"on_route_extrema\": \"true\",\n      \"head_x_minimum_read\": \"1211014.0\",\n      \"head_x_maximum_read\": \"1211288.5\"\n    },\n    \"destination\": {\n      \"role\": \"destination\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    },\n    \"origin\": {\n      \"role\": \"origin\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"-9223372036854775808\",\n        \"moving\": \"false\",\n        \"on_route\": \"false\",\n        \"door_multiplier\": \"-2.2250738585072014E-308\",\n        \"this_platform_direct\": \"-9223372036854775808\",\n        \"platform_id_direct\": \"-9223372036854775808\",\n        \"this_platform_final\": \"-9223372036854775808\",\n        \"next_platform_final\": \"-9223372036854775808\",\n        \"this_route_final\": \"-9223372036854775808\",\n        \"next_route_final\": \"-9223372036854775808\",\n        \"previous_platform_final\": \"-9223372036854775808\",\n        \"platform_id_previous\": \"-9223372036854775808\",\n        \"stopping_point\": \"-2.2250738585072014E-308\",\n        \"stopping_point_finite\": \"false\",\n        \"path_empty\": \"false\",\n        \"path_index\": \"-2147483648\",\n        \"path_size\": \"-2147483648\",\n        \"completed_platform\": \"-9223372036854775808\",\n        \"platform_id_completed\": \"-9223372036854775808\",\n        \"completed_dwell\": \"-9223372036854775808\",\n        \"completed_end\": \"-2.2250738585072014E-308\",\n        \"outgoing_start\": \"-2.2250738585072014E-308\",\n        \"completed_stop_nonnegative_read\": \"-2147483648\",\n        \"outgoing_stop_sequence_read\": \"-2147483648\",\n        \"completed_stop_sequence_read\": \"-2147483648\",\n        \"vehicle_stop_index\": \"-2147483648\",\n        \"outgoing_stop_current_read\": \"-2147483648\",\n        \"contains_completed_position1\": \"false\",\n        \"contains_completed_position2\": \"false\",\n        \"return_reason\": \"final_stop\",\n        \"returned\": \"false\"\n      }\n    }\n  },\n  \"latest_vehicle\": {\n    \"tick\": \"3900\",\n    \"stage\": \"2\",\n    \"ordinal_this_tick\": \"9223372036854775807\",\n    \"vehicle_reference_token\": \"4\",\n    \"native_vehicle_id_observed\": false,\n    \"vehicle_callback_normal_return_observed\": true,\n    \"capture_partial\": false,\n    \"head_z_observed\": false,\n    \"vehicle\": {\n      \"on_route_departure\": \"true\",\n      \"destination_latch_before_origin\": \"true\",\n      \"head_present_for_y\": \"true\",\n      \"head_y_read\": \"160.0\",\n      \"head_present_for_x\": \"true\",\n      \"on_route_extrema\": \"true\",\n      \"head_x_minimum_read\": \"1211014.0\",\n      \"head_x_maximum_read\": \"1211288.5\"\n    },\n    \"destination\": {\n      \"role\": \"destination\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    },\n    \"origin\": {\n      \"role\": \"origin\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    }\n  }\n}\n"
+    },
+    "complete_max_field_union": {
+      "model_scope": "SOURCE_ONLY_SERIALIZATION_MODEL_NOT_NATIVE_DATA",
+      "input": {
+        "schema": "1",
+        "kind": "native_boat_return_original_operands",
+        "state": "captured",
+        "scope": "Original evaluated scalar values only; missing operand keys mean unobserved. Identity tokens are fixture-local Java reference identities, not native vehicle IDs. Row ticks may precede failure.",
+        "original_failure": "Native BOAT did not traverse path: stage=2, depot=SUCCESSFUL/6/sidings1, progress=1211014.0..1211288.5, destination=true, returned=false, airborne=false",
+        "failure_tick": "-2147483648",
+        "failure_stage": "-2147483648",
+        "minimum_on_route_head_x": "-2.2250738585072014E-308",
+        "maximum_on_route_head_x": "-2.2250738585072014E-308",
+        "departed_latch": false,
+        "destination_latch": false,
+        "returned_latch": false,
+        "airborne_latch": false,
+        "capture_tick": "-2147483648",
+        "capture_stage": "-2147483648",
+        "observed_vehicle_callback_entries": "9223372036854775807",
+        "observed_vehicle_entries_this_tick": "9223372036854775807",
+        "observed_arrival_entries": "9223372036854775807",
+        "observer_errors": "9223372036854775807",
+        "wrong_thread": "9223372036854775807",
+        "nested_frames": "9223372036854775807",
+        "identity_untracked": "9223372036854775807",
+        "counter_saturated": false,
+        "closed_before_failure": false,
+        "prior_close_reason": "abrupt_tick",
+        "origin_retention_rank": "-1",
+        "origin_return_reasons": {
+          "initial_guard": "9223372036854775807",
+          "doors_nonpositive": "9223372036854775807",
+          "final_display_metadata": "9223372036854775807",
+          "stopping_point_or_path": "9223372036854775807",
+          "path_index": "9223372036854775807",
+          "final_stop": "9223372036854775807",
+          "direct_platform": "9223372036854775807",
+          "abrupt": "9223372036854775807",
+          "capture_unavailable": "9223372036854775807"
+        },
+        "first_destination": {
+          "tick": "-2147483648",
+          "stage": "-2147483648",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": false,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "false",
+            "destination_latch_before_origin": "false",
+            "head_present_for_y": "false",
+            "head_y_read": "-2.2250738585072014E-308",
+            "head_present_for_x": "false",
+            "on_route_extrema": "false",
+            "head_x_minimum_read": "-2.2250738585072014E-308",
+            "head_x_maximum_read": "-2.2250738585072014E-308"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": false,
+            "result": false,
+            "completion": "unobserved",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_display_metadata",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": false,
+            "result": false,
+            "completion": "unobserved",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_display_metadata",
+              "returned": "false"
+            }
+          }
+        },
+        "first_retained_origin": {
+          "tick": "-2147483648",
+          "stage": "-2147483648",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": false,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "false",
+            "destination_latch_before_origin": "false",
+            "head_present_for_y": "false",
+            "head_y_read": "-2.2250738585072014E-308",
+            "head_present_for_x": "false",
+            "on_route_extrema": "false",
+            "head_x_minimum_read": "-2.2250738585072014E-308",
+            "head_x_maximum_read": "-2.2250738585072014E-308"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": false,
+            "result": false,
+            "completion": "unobserved",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_display_metadata",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": false,
+            "result": false,
+            "completion": "unobserved",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_display_metadata",
+              "returned": "false"
+            }
+          }
+        },
+        "latest_retained_origin": {
+          "tick": "-2147483648",
+          "stage": "-2147483648",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": false,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "false",
+            "destination_latch_before_origin": "false",
+            "head_present_for_y": "false",
+            "head_y_read": "-2.2250738585072014E-308",
+            "head_present_for_x": "false",
+            "on_route_extrema": "false",
+            "head_x_minimum_read": "-2.2250738585072014E-308",
+            "head_x_maximum_read": "-2.2250738585072014E-308"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": false,
+            "result": false,
+            "completion": "unobserved",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_display_metadata",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": false,
+            "result": false,
+            "completion": "unobserved",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_display_metadata",
+              "returned": "false"
+            }
+          }
+        },
+        "latest_vehicle": {
+          "tick": "-2147483648",
+          "stage": "-2147483648",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": false,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "false",
+            "destination_latch_before_origin": "false",
+            "head_present_for_y": "false",
+            "head_y_read": "-2.2250738585072014E-308",
+            "head_present_for_x": "false",
+            "on_route_extrema": "false",
+            "head_x_minimum_read": "-2.2250738585072014E-308",
+            "head_x_maximum_read": "-2.2250738585072014E-308"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": false,
+            "result": false,
+            "completion": "unobserved",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_display_metadata",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": false,
+            "result": false,
+            "completion": "unobserved",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_display_metadata",
+              "returned": "false"
+            }
+          }
+        }
+      },
+      "unbounded": {
+        "size_bytes": 18909,
+        "sha256": "a2499914258a2f3356252265d4e0cad42dcbb6dfeecdb2f6c890b5480b91c063",
+        "git_blob": "f260280828aedde51765baf81a8371ee0f9d3952"
+      },
+      "emitted": {
+        "size_bytes": 248,
+        "sha256": "159c3341f48fd68c23e3daaff0e6408b59958e920a3fbdc6bda9d48ddefa38a1",
+        "git_blob": "5ca3172a1ef69d7cc41d64ea1fcbb47c176fed3f"
+      },
+      "bytes_before": 18909,
+      "line_before": 206,
+      "bytes_emitted": 248,
+      "line_emitted": 49,
+      "refused": true,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_boat_return_original_operands\",\n  \"state\": \"refused\",\n  \"reason\": \"complete_component_bound\",\n  \"observed_bytes\": \"18909\",\n  \"observed_line_chars\": \"206\",\n  \"byte_limit\": \"16384\",\n  \"pretty_line_limit\": \"512\"\n}\n"
+    },
+    "no_captured_rows": {
+      "model_scope": "SOURCE_ONLY_SERIALIZATION_MODEL_NOT_NATIVE_DATA",
+      "input": {
+        "schema": "1",
+        "kind": "native_boat_return_original_operands",
+        "state": "captured",
+        "scope": "Original evaluated scalar values only; missing operand keys mean unobserved. Identity tokens are fixture-local Java reference identities, not native vehicle IDs. Row ticks may precede failure.",
+        "original_failure": "Native BOAT did not traverse path: stage=2, depot=SUCCESSFUL/6/sidings1, progress=1211014.0..1211288.5, destination=true, returned=false, airborne=false",
+        "failure_tick": "3900",
+        "failure_stage": "2",
+        "minimum_on_route_head_x": "1211014.0",
+        "maximum_on_route_head_x": "1211288.5",
+        "departed_latch": false,
+        "destination_latch": true,
+        "returned_latch": false,
+        "airborne_latch": false,
+        "capture_tick": "3900",
+        "capture_stage": "2",
+        "observed_vehicle_callback_entries": "9223372036854775807",
+        "observed_vehicle_entries_this_tick": "9223372036854775807",
+        "observed_arrival_entries": "9223372036854775807",
+        "observer_errors": "9223372036854775807",
+        "wrong_thread": "9223372036854775807",
+        "nested_frames": "9223372036854775807",
+        "identity_untracked": "9223372036854775807",
+        "counter_saturated": false,
+        "closed_before_failure": false,
+        "prior_close_reason": "abrupt_tick",
+        "origin_retention_rank": "5",
+        "origin_return_reasons": {
+          "initial_guard": "9223372036854775807",
+          "doors_nonpositive": "9223372036854775807",
+          "final_display_metadata": "9223372036854775807",
+          "stopping_point_or_path": "9223372036854775807",
+          "path_index": "9223372036854775807",
+          "final_stop": "9223372036854775807",
+          "direct_platform": "9223372036854775807",
+          "abrupt": "9223372036854775807",
+          "capture_unavailable": "9223372036854775807"
+        },
+        "first_destination": null,
+        "first_retained_origin": null,
+        "latest_retained_origin": null,
+        "latest_vehicle": null
+      },
+      "unbounded": {
+        "size_bytes": 1827,
+        "sha256": "b189d365f8fb971348b7d1363fcf4b9fd6b950c59810984a24d3a3a6d76444de",
+        "git_blob": "bbe72b196c70415cfb5762c818d61fadd446b471"
+      },
+      "emitted": {
+        "size_bytes": 1827,
+        "sha256": "b189d365f8fb971348b7d1363fcf4b9fd6b950c59810984a24d3a3a6d76444de",
+        "git_blob": "bbe72b196c70415cfb5762c818d61fadd446b471"
+      },
+      "bytes_before": 1827,
+      "line_before": 206,
+      "bytes_emitted": 1827,
+      "line_emitted": 206,
+      "refused": false,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_boat_return_original_operands\",\n  \"state\": \"captured\",\n  \"scope\": \"Original evaluated scalar values only; missing operand keys mean unobserved. Identity tokens are fixture-local Java reference identities, not native vehicle IDs. Row ticks may precede failure.\",\n  \"original_failure\": \"Native BOAT did not traverse path: stage=2, depot=SUCCESSFUL/6/sidings1, progress=1211014.0..1211288.5, destination=true, returned=false, airborne=false\",\n  \"failure_tick\": \"3900\",\n  \"failure_stage\": \"2\",\n  \"minimum_on_route_head_x\": \"1211014.0\",\n  \"maximum_on_route_head_x\": \"1211288.5\",\n  \"departed_latch\": false,\n  \"destination_latch\": true,\n  \"returned_latch\": false,\n  \"airborne_latch\": false,\n  \"capture_tick\": \"3900\",\n  \"capture_stage\": \"2\",\n  \"observed_vehicle_callback_entries\": \"9223372036854775807\",\n  \"observed_vehicle_entries_this_tick\": \"9223372036854775807\",\n  \"observed_arrival_entries\": \"9223372036854775807\",\n  \"observer_errors\": \"9223372036854775807\",\n  \"wrong_thread\": \"9223372036854775807\",\n  \"nested_frames\": \"9223372036854775807\",\n  \"identity_untracked\": \"9223372036854775807\",\n  \"counter_saturated\": false,\n  \"closed_before_failure\": false,\n  \"prior_close_reason\": \"abrupt_tick\",\n  \"origin_retention_rank\": \"5\",\n  \"origin_return_reasons\": {\n    \"initial_guard\": \"9223372036854775807\",\n    \"doors_nonpositive\": \"9223372036854775807\",\n    \"final_display_metadata\": \"9223372036854775807\",\n    \"stopping_point_or_path\": \"9223372036854775807\",\n    \"path_index\": \"9223372036854775807\",\n    \"final_stop\": \"9223372036854775807\",\n    \"direct_platform\": \"9223372036854775807\",\n    \"abrupt\": \"9223372036854775807\",\n    \"capture_unavailable\": \"9223372036854775807\"\n  },\n  \"first_destination\": null,\n  \"first_retained_origin\": null,\n  \"latest_retained_origin\": null,\n  \"latest_vehicle\": null\n}\n"
+    },
+    "outer_unicode": {
+      "model_scope": "SOURCE_ONLY_SERIALIZATION_MODEL_NOT_NATIVE_DATA",
+      "input": {
+        "schema": "1",
+        "kind": "native_boat_return_original_operands",
+        "state": "captured",
+        "scope": "Original evaluated scalar values only; missing operand keys mean unobserved. Identity tokens are fixture-local Java reference identities, not native vehicle IDs. Row ticks may precede failure.",
+        "original_failure": "source-only UTF16: \u0000   🚀 \ud800 \udfff <>&",
+        "failure_tick": "3900",
+        "failure_stage": "2",
+        "minimum_on_route_head_x": "1211014.0",
+        "maximum_on_route_head_x": "1211288.5",
+        "departed_latch": false,
+        "destination_latch": true,
+        "returned_latch": false,
+        "airborne_latch": false,
+        "capture_tick": "3900",
+        "capture_stage": "2",
+        "observed_vehicle_callback_entries": "9223372036854775807",
+        "observed_vehicle_entries_this_tick": "9223372036854775807",
+        "observed_arrival_entries": "9223372036854775807",
+        "observer_errors": "9223372036854775807",
+        "wrong_thread": "9223372036854775807",
+        "nested_frames": "9223372036854775807",
+        "identity_untracked": "9223372036854775807",
+        "counter_saturated": false,
+        "closed_before_failure": false,
+        "prior_close_reason": "abrupt_tick",
+        "origin_retention_rank": "5",
+        "origin_return_reasons": {
+          "initial_guard": "9223372036854775807",
+          "doors_nonpositive": "9223372036854775807",
+          "final_display_metadata": "9223372036854775807",
+          "stopping_point_or_path": "9223372036854775807",
+          "path_index": "9223372036854775807",
+          "final_stop": "9223372036854775807",
+          "direct_platform": "9223372036854775807",
+          "abrupt": "9223372036854775807",
+          "capture_unavailable": "9223372036854775807"
+        },
+        "first_destination": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": true,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "false",
+              "on_route": "true",
+              "door_multiplier": "1.0",
+              "this_platform_direct": "9223372036854775807",
+              "platform_id_direct": "9223372036854775807",
+              "return_reason": "direct_platform",
+              "returned": "true"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          }
+        },
+        "first_retained_origin": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_stop",
+              "returned": "false"
+            }
+          }
+        },
+        "latest_retained_origin": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_stop",
+              "returned": "false"
+            }
+          }
+        },
+        "latest_vehicle": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          }
+        }
+      },
+      "unbounded": {
+        "size_bytes": 10377,
+        "sha256": "4d32b1c0662055c003aa316f2ec41d0a286717c59c25289c21fe04a6a31a7f2c",
+        "git_blob": "7c1014df3136757227e3613e0ff2d006f3e11109"
+      },
+      "emitted": {
+        "size_bytes": 10377,
+        "sha256": "4d32b1c0662055c003aa316f2ec41d0a286717c59c25289c21fe04a6a31a7f2c",
+        "git_blob": "7c1014df3136757227e3613e0ff2d006f3e11109"
+      },
+      "bytes_before": 10377,
+      "line_before": 206,
+      "bytes_emitted": 10377,
+      "line_emitted": 206,
+      "refused": false,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_boat_return_original_operands\",\n  \"state\": \"captured\",\n  \"scope\": \"Original evaluated scalar values only; missing operand keys mean unobserved. Identity tokens are fixture-local Java reference identities, not native vehicle IDs. Row ticks may precede failure.\",\n  \"original_failure\": \"source-only UTF16: \\u0000 \\u2028 \\ud83d\\ude80 \\ud800 \\udfff <>&\",\n  \"failure_tick\": \"3900\",\n  \"failure_stage\": \"2\",\n  \"minimum_on_route_head_x\": \"1211014.0\",\n  \"maximum_on_route_head_x\": \"1211288.5\",\n  \"departed_latch\": false,\n  \"destination_latch\": true,\n  \"returned_latch\": false,\n  \"airborne_latch\": false,\n  \"capture_tick\": \"3900\",\n  \"capture_stage\": \"2\",\n  \"observed_vehicle_callback_entries\": \"9223372036854775807\",\n  \"observed_vehicle_entries_this_tick\": \"9223372036854775807\",\n  \"observed_arrival_entries\": \"9223372036854775807\",\n  \"observer_errors\": \"9223372036854775807\",\n  \"wrong_thread\": \"9223372036854775807\",\n  \"nested_frames\": \"9223372036854775807\",\n  \"identity_untracked\": \"9223372036854775807\",\n  \"counter_saturated\": false,\n  \"closed_before_failure\": false,\n  \"prior_close_reason\": \"abrupt_tick\",\n  \"origin_retention_rank\": \"5\",\n  \"origin_return_reasons\": {\n    \"initial_guard\": \"9223372036854775807\",\n    \"doors_nonpositive\": \"9223372036854775807\",\n    \"final_display_metadata\": \"9223372036854775807\",\n    \"stopping_point_or_path\": \"9223372036854775807\",\n    \"path_index\": \"9223372036854775807\",\n    \"final_stop\": \"9223372036854775807\",\n    \"direct_platform\": \"9223372036854775807\",\n    \"abrupt\": \"9223372036854775807\",\n    \"capture_unavailable\": \"9223372036854775807\"\n  },\n  \"first_destination\": {\n    \"tick\": \"3900\",\n    \"stage\": \"2\",\n    \"ordinal_this_tick\": \"9223372036854775807\",\n    \"vehicle_reference_token\": \"4\",\n    \"native_vehicle_id_observed\": false,\n    \"vehicle_callback_normal_return_observed\": true,\n    \"capture_partial\": false,\n    \"head_z_observed\": false,\n    \"vehicle\": {\n      \"on_route_departure\": \"true\",\n      \"destination_latch_before_origin\": \"true\",\n      \"head_present_for_y\": \"true\",\n      \"head_y_read\": \"160.0\",\n      \"head_present_for_x\": \"true\",\n      \"on_route_extrema\": \"true\",\n      \"head_x_minimum_read\": \"1211014.0\",\n      \"head_x_maximum_read\": \"1211288.5\"\n    },\n    \"destination\": {\n      \"role\": \"destination\",\n      \"normal_return_observed\": true,\n      \"result\": true,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"false\",\n        \"on_route\": \"true\",\n        \"door_multiplier\": \"1.0\",\n        \"this_platform_direct\": \"9223372036854775807\",\n        \"platform_id_direct\": \"9223372036854775807\",\n        \"return_reason\": \"direct_platform\",\n        \"returned\": \"true\"\n      }\n    },\n    \"origin\": {\n      \"role\": \"origin\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    }\n  },\n  \"first_retained_origin\": {\n    \"tick\": \"3900\",\n    \"stage\": \"2\",\n    \"ordinal_this_tick\": \"9223372036854775807\",\n    \"vehicle_reference_token\": \"4\",\n    \"native_vehicle_id_observed\": false,\n    \"vehicle_callback_normal_return_observed\": true,\n    \"capture_partial\": false,\n    \"head_z_observed\": false,\n    \"vehicle\": {\n      \"on_route_departure\": \"true\",\n      \"destination_latch_before_origin\": \"true\",\n      \"head_present_for_y\": \"true\",\n      \"head_y_read\": \"160.0\",\n      \"head_present_for_x\": \"true\",\n      \"on_route_extrema\": \"true\",\n      \"head_x_minimum_read\": \"1211014.0\",\n      \"head_x_maximum_read\": \"1211288.5\"\n    },\n    \"destination\": {\n      \"role\": \"destination\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    },\n    \"origin\": {\n      \"role\": \"origin\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"-9223372036854775808\",\n        \"moving\": \"false\",\n        \"on_route\": \"false\",\n        \"door_multiplier\": \"-2.2250738585072014E-308\",\n        \"this_platform_direct\": \"-9223372036854775808\",\n        \"platform_id_direct\": \"-9223372036854775808\",\n        \"this_platform_final\": \"-9223372036854775808\",\n        \"next_platform_final\": \"-9223372036854775808\",\n        \"this_route_final\": \"-9223372036854775808\",\n        \"next_route_final\": \"-9223372036854775808\",\n        \"previous_platform_final\": \"-9223372036854775808\",\n        \"platform_id_previous\": \"-9223372036854775808\",\n        \"stopping_point\": \"-2.2250738585072014E-308\",\n        \"stopping_point_finite\": \"false\",\n        \"path_empty\": \"false\",\n        \"path_index\": \"-2147483648\",\n        \"path_size\": \"-2147483648\",\n        \"completed_platform\": \"-9223372036854775808\",\n        \"platform_id_completed\": \"-9223372036854775808\",\n        \"completed_dwell\": \"-9223372036854775808\",\n        \"completed_end\": \"-2.2250738585072014E-308\",\n        \"outgoing_start\": \"-2.2250738585072014E-308\",\n        \"completed_stop_nonnegative_read\": \"-2147483648\",\n        \"outgoing_stop_sequence_read\": \"-2147483648\",\n        \"completed_stop_sequence_read\": \"-2147483648\",\n        \"vehicle_stop_index\": \"-2147483648\",\n        \"outgoing_stop_current_read\": \"-2147483648\",\n        \"contains_completed_position1\": \"false\",\n        \"contains_completed_position2\": \"false\",\n        \"return_reason\": \"final_stop\",\n        \"returned\": \"false\"\n      }\n    }\n  },\n  \"latest_retained_origin\": {\n    \"tick\": \"3900\",\n    \"stage\": \"2\",\n    \"ordinal_this_tick\": \"9223372036854775807\",\n    \"vehicle_reference_token\": \"4\",\n    \"native_vehicle_id_observed\": false,\n    \"vehicle_callback_normal_return_observed\": true,\n    \"capture_partial\": false,\n    \"head_z_observed\": false,\n    \"vehicle\": {\n      \"on_route_departure\": \"true\",\n      \"destination_latch_before_origin\": \"true\",\n      \"head_present_for_y\": \"true\",\n      \"head_y_read\": \"160.0\",\n      \"head_present_for_x\": \"true\",\n      \"on_route_extrema\": \"true\",\n      \"head_x_minimum_read\": \"1211014.0\",\n      \"head_x_maximum_read\": \"1211288.5\"\n    },\n    \"destination\": {\n      \"role\": \"destination\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    },\n    \"origin\": {\n      \"role\": \"origin\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"-9223372036854775808\",\n        \"moving\": \"false\",\n        \"on_route\": \"false\",\n        \"door_multiplier\": \"-2.2250738585072014E-308\",\n        \"this_platform_direct\": \"-9223372036854775808\",\n        \"platform_id_direct\": \"-9223372036854775808\",\n        \"this_platform_final\": \"-9223372036854775808\",\n        \"next_platform_final\": \"-9223372036854775808\",\n        \"this_route_final\": \"-9223372036854775808\",\n        \"next_route_final\": \"-9223372036854775808\",\n        \"previous_platform_final\": \"-9223372036854775808\",\n        \"platform_id_previous\": \"-9223372036854775808\",\n        \"stopping_point\": \"-2.2250738585072014E-308\",\n        \"stopping_point_finite\": \"false\",\n        \"path_empty\": \"false\",\n        \"path_index\": \"-2147483648\",\n        \"path_size\": \"-2147483648\",\n        \"completed_platform\": \"-9223372036854775808\",\n        \"platform_id_completed\": \"-9223372036854775808\",\n        \"completed_dwell\": \"-9223372036854775808\",\n        \"completed_end\": \"-2.2250738585072014E-308\",\n        \"outgoing_start\": \"-2.2250738585072014E-308\",\n        \"completed_stop_nonnegative_read\": \"-2147483648\",\n        \"outgoing_stop_sequence_read\": \"-2147483648\",\n        \"completed_stop_sequence_read\": \"-2147483648\",\n        \"vehicle_stop_index\": \"-2147483648\",\n        \"outgoing_stop_current_read\": \"-2147483648\",\n        \"contains_completed_position1\": \"false\",\n        \"contains_completed_position2\": \"false\",\n        \"return_reason\": \"final_stop\",\n        \"returned\": \"false\"\n      }\n    }\n  },\n  \"latest_vehicle\": {\n    \"tick\": \"3900\",\n    \"stage\": \"2\",\n    \"ordinal_this_tick\": \"9223372036854775807\",\n    \"vehicle_reference_token\": \"4\",\n    \"native_vehicle_id_observed\": false,\n    \"vehicle_callback_normal_return_observed\": true,\n    \"capture_partial\": false,\n    \"head_z_observed\": false,\n    \"vehicle\": {\n      \"on_route_departure\": \"true\",\n      \"destination_latch_before_origin\": \"true\",\n      \"head_present_for_y\": \"true\",\n      \"head_y_read\": \"160.0\",\n      \"head_present_for_x\": \"true\",\n      \"on_route_extrema\": \"true\",\n      \"head_x_minimum_read\": \"1211014.0\",\n      \"head_x_maximum_read\": \"1211288.5\"\n    },\n    \"destination\": {\n      \"role\": \"destination\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    },\n    \"origin\": {\n      \"role\": \"origin\",\n      \"normal_return_observed\": true,\n      \"result\": false,\n      \"completion\": \"normal\",\n      \"capture_partial\": false,\n      \"operands\": {\n        \"vehicle_null\": \"false\",\n        \"platform_null\": \"false\",\n        \"platform_id_guard\": \"9223372036854775807\",\n        \"moving\": \"true\",\n        \"return_reason\": \"initial_guard\",\n        \"returned\": \"false\"\n      }\n    }\n  }\n}\n"
+    },
+    "long_original_failure": {
+      "model_scope": "SOURCE_ONLY_SERIALIZATION_MODEL_NOT_NATIVE_DATA",
+      "input": {
+        "schema": "1",
+        "kind": "native_boat_return_original_operands",
+        "state": "captured",
+        "scope": "Original evaluated scalar values only; missing operand keys mean unobserved. Identity tokens are fixture-local Java reference identities, not native vehicle IDs. Row ticks may precede failure.",
+        "original_failure": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "failure_tick": "3900",
+        "failure_stage": "2",
+        "minimum_on_route_head_x": "1211014.0",
+        "maximum_on_route_head_x": "1211288.5",
+        "departed_latch": false,
+        "destination_latch": true,
+        "returned_latch": false,
+        "airborne_latch": false,
+        "capture_tick": "3900",
+        "capture_stage": "2",
+        "observed_vehicle_callback_entries": "9223372036854775807",
+        "observed_vehicle_entries_this_tick": "9223372036854775807",
+        "observed_arrival_entries": "9223372036854775807",
+        "observer_errors": "9223372036854775807",
+        "wrong_thread": "9223372036854775807",
+        "nested_frames": "9223372036854775807",
+        "identity_untracked": "9223372036854775807",
+        "counter_saturated": false,
+        "closed_before_failure": false,
+        "prior_close_reason": "abrupt_tick",
+        "origin_retention_rank": "5",
+        "origin_return_reasons": {
+          "initial_guard": "9223372036854775807",
+          "doors_nonpositive": "9223372036854775807",
+          "final_display_metadata": "9223372036854775807",
+          "stopping_point_or_path": "9223372036854775807",
+          "path_index": "9223372036854775807",
+          "final_stop": "9223372036854775807",
+          "direct_platform": "9223372036854775807",
+          "abrupt": "9223372036854775807",
+          "capture_unavailable": "9223372036854775807"
+        },
+        "first_destination": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": true,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "false",
+              "on_route": "true",
+              "door_multiplier": "1.0",
+              "this_platform_direct": "9223372036854775807",
+              "platform_id_direct": "9223372036854775807",
+              "return_reason": "direct_platform",
+              "returned": "true"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          }
+        },
+        "first_retained_origin": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_stop",
+              "returned": "false"
+            }
+          }
+        },
+        "latest_retained_origin": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "-9223372036854775808",
+              "moving": "false",
+              "on_route": "false",
+              "door_multiplier": "-2.2250738585072014E-308",
+              "this_platform_direct": "-9223372036854775808",
+              "platform_id_direct": "-9223372036854775808",
+              "this_platform_final": "-9223372036854775808",
+              "next_platform_final": "-9223372036854775808",
+              "this_route_final": "-9223372036854775808",
+              "next_route_final": "-9223372036854775808",
+              "previous_platform_final": "-9223372036854775808",
+              "platform_id_previous": "-9223372036854775808",
+              "stopping_point": "-2.2250738585072014E-308",
+              "stopping_point_finite": "false",
+              "path_empty": "false",
+              "path_index": "-2147483648",
+              "path_size": "-2147483648",
+              "completed_platform": "-9223372036854775808",
+              "platform_id_completed": "-9223372036854775808",
+              "completed_dwell": "-9223372036854775808",
+              "completed_end": "-2.2250738585072014E-308",
+              "outgoing_start": "-2.2250738585072014E-308",
+              "completed_stop_nonnegative_read": "-2147483648",
+              "outgoing_stop_sequence_read": "-2147483648",
+              "completed_stop_sequence_read": "-2147483648",
+              "vehicle_stop_index": "-2147483648",
+              "outgoing_stop_current_read": "-2147483648",
+              "contains_completed_position1": "false",
+              "contains_completed_position2": "false",
+              "return_reason": "final_stop",
+              "returned": "false"
+            }
+          }
+        },
+        "latest_vehicle": {
+          "tick": "3900",
+          "stage": "2",
+          "ordinal_this_tick": "9223372036854775807",
+          "vehicle_reference_token": "4",
+          "native_vehicle_id_observed": false,
+          "vehicle_callback_normal_return_observed": true,
+          "capture_partial": false,
+          "head_z_observed": false,
+          "vehicle": {
+            "on_route_departure": "true",
+            "destination_latch_before_origin": "true",
+            "head_present_for_y": "true",
+            "head_y_read": "160.0",
+            "head_present_for_x": "true",
+            "on_route_extrema": "true",
+            "head_x_minimum_read": "1211014.0",
+            "head_x_maximum_read": "1211288.5"
+          },
+          "destination": {
+            "role": "destination",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          },
+          "origin": {
+            "role": "origin",
+            "normal_return_observed": true,
+            "result": false,
+            "completion": "normal",
+            "capture_partial": false,
+            "operands": {
+              "vehicle_null": "false",
+              "platform_null": "false",
+              "platform_id_guard": "9223372036854775807",
+              "moving": "true",
+              "return_reason": "initial_guard",
+              "returned": "false"
+            }
+          }
+        }
+      },
+      "unbounded": {
+        "size_bytes": 10827,
+        "sha256": "5b9199ccfa38435323dbd1c66e4ae50c7252b5b6394eef36adfb3144893672ff",
+        "git_blob": "09924076997005fef267ad9144fdceecbda095f1"
+      },
+      "emitted": {
+        "size_bytes": 248,
+        "sha256": "f63dc84f6c0151ef00b1fa4675005ccf62d70b048ba8ad189e469742be90aa5e",
+        "git_blob": "e60fe526d16abc9ad240f150416026e81136b8ec"
+      },
+      "bytes_before": 10827,
+      "line_before": 538,
+      "bytes_emitted": 248,
+      "line_emitted": 49,
+      "refused": true,
+      "raw": "{\n  \"schema\": \"1\",\n  \"kind\": \"native_boat_return_original_operands\",\n  \"state\": \"refused\",\n  \"reason\": \"complete_component_bound\",\n  \"observed_bytes\": \"10827\",\n  \"observed_line_chars\": \"538\",\n  \"byte_limit\": \"16384\",\n  \"pretty_line_limit\": \"512\"\n}\n"
+    }
+  },
+  "check_results": [
+    {
+      "name": "representative_four_roles_max_counters preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "representative with both deep origin witnesses fits",
+      "pass": true
+    },
+    {
+      "name": "original-operand column list below48",
+      "pass": true
+    },
+    {
+      "name": "source bounded weak identity count",
+      "pass": true
+    },
+    {
+      "name": "source exact ASCII operation",
+      "pass": true
+    },
+    {
+      "name": "all modeled arrival operand keys originate in exact arrival source",
+      "pass": true
+    },
+    {
+      "name": "long original message explicitly refused",
+      "pass": true
+    }
+  ]
+}

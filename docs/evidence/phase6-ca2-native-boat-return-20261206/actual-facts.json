@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "CA2_Native_Modern_XML_exact_failure_facts",
+  "source": {
+    "source_commit": "4249c1af89252c315faf63b328c1b3ab01365184",
+    "scope": "Native tests only; rendered passenger and independent generation gates remain separate"
+  },
+  "xml": {
+    "size_bytes": 133363,
+    "sha256": "9517ab0465f47f64a28715df007c028cae714fe29a36f13336b2cdf429762079",
+    "git_blob": "1d9effe3f3fa64e34ee06f46ac2837a28dcd3b75"
+  },
+  "custody": {
+    "size_bytes": 3268,
+    "sha256": "83f501825d2dc3987d82b4538809613a759ab0b7fbf45c719ce371151442e223",
+    "git_blob": "d46644b0f754c0fd3f691ea0662d9f5ef2f3b380"
+  },
+  "testcase_entries": 1111,
+  "distinct_names": 1102,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failure": {
+    "name": "nativeboatfleetusesactualboatmodeandcompletesitsroute",
+    "classname": "huntersgates:empty",
+    "xml_elapsed_seconds": "13.251",
+    "raw": "<testcase classname=\"huntersgates:empty\" name=\"nativeboatfleetusesactualboatmodeandcompletesitsroute\" time=\"13.251\"><failure message=\"(-5016347, -60, -4453915) Native BOAT did not traverse path: stage=2, depot=SUCCESSFUL/6/sidings1, progress=1211014.0..1211288.5, destination=true, returned=false, airborne=false\"/></testcase>",
+    "utf16_start": 13957,
+    "utf16_end_exclusive": 14283,
+    "utf8_start": 13957,
+    "utf8_end_exclusive": 14283,
+    "identity": {
+      "size_bytes": 326,
+      "sha256": "a7ec2532b440057b771482f26633b1b5a724c05b6e25ae8355d7ea63d15d1106",
+      "git_blob": "6ca079526e603de90e4be2f2e58075af5ce9f694"
+    },
+    "reported": {
+      "stage": "2",
+      "depot_status": "SUCCESSFUL",
+      "depot_path_count": "6",
+      "depot_saved_sidings": "1",
+      "minimum_on_route_head_x": "1211014.0",
+      "maximum_on_route_head_x": "1211288.5",
+      "destination": true,
+      "returned": false,
+      "airborne": false
+    }
+  },
+  "literal_source_pins": {
+    "fixture": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8",
+    "arrival": "e181532bbf909b08ba305702571b2380f7ebc0ed",
+    "adapter": "828c0f6a0eb7d7a27bd26f2527801b14434ed00c"
+  },
+  "native_owned_job_log_not_requested": true
+}

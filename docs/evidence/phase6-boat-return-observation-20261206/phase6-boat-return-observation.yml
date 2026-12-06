@@ -1,0 +1,136 @@
+# Source preparation only; disabled until root binds reviewed Java and actual source.
+# This isolated diagnostic does not qualify the canonical acceptance lanes.
+name: Phase 6 BOAT return observation
+
+on:
+  push:
+    branches:
+      - diagnostic/phase6-boat-return-observation-20261206
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase6-boat-return-observation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-modern:
+    if: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify pinned complete native city and transport dependencies
+        run: python tools/fetch_addon_dependencies.py --full-pack
+      - name: Test physical roads, native engines, aircraft, ownership and civilian integration
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :test :runGameTestServer
+      - name: Reject stale transport test holders when switching to the city-only runtime
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true :verifyGameTestRuntimeIsolation
+      - name: Verify optional Society absence with city and transport engines installed
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PwithoutSociety=true :runGameTestServer
+      - name: Restore the full test profile without inheriting absence-run outputs
+        working-directory: addon
+        run: ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true :verifyGameTestRuntimeIsolation
+      - name: Preserve exact-source native acceptance records
+        if: always()
+        run: |
+          mkdir -p addon/build/modern-native-evidence
+          python -c 'import json,os,pathlib; pathlib.Path("addon/build/modern-native-evidence/source.json").write_text(json.dumps({"source_commit":os.environ["GITHUB_SHA"],"scope":"Native tests only; rendered passenger and independent generation gates remain separate"},indent=2)+"\n")'
+          if test -f addon/build/gametest-world/gametest-results.xml; then
+            cp addon/build/gametest-world/gametest-results.xml addon/build/modern-native-evidence/full-native.xml
+          fi
+          if test -f addon/build/gametest-without-society/gametest-results.xml; then
+            cp addon/build/gametest-without-society/gametest-results.xml addon/build/modern-native-evidence/without-society.xml
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          import json
+          def retain_weapon_funds(source, destination):
+              limits = {"scan_bytes": 128 * 1024 * 1024, "line_bytes": 32768,
+                        "retained_bytes": 256 * 1024, "retained_lines": 64}
+              report = {"source": str(source), "source_present": source.is_file(),
+                        "limits": limits, "source_bytes": 0, "scanned_bytes": 0,
+                        "matched_lines": 0, "retained_lines": 0, "retained_bytes": 0,
+                        "oversized_matches_dropped": 0, "capacity_matches_dropped": 0,
+                        "partial_line_dropped": False, "scan_limit_reached": False}
+              if not source.is_file():
+                  return report
+              report["source_bytes"] = source.stat().st_size
+              retained = []
+              with source.open("rb") as stream:
+                  while report["scanned_bytes"] < min(report["source_bytes"], limits["scan_bytes"]):
+                      size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                      line = stream.readline(size)
+                      if not line:
+                          break
+                      report["scanned_bytes"] += len(line)
+                      matched = b"HG_NATIVE_WEAPON_FUNDS " in line or b"HG_NATIVE_WEAPON_FUNDS_UNAVAILABLE " in line
+                      oversized = len(line) > limits["line_bytes"]
+                      complete = line.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      while not complete and report["scanned_bytes"] < limits["scan_bytes"]:
+                          size = min(limits["line_bytes"] + 1, limits["scan_bytes"] - report["scanned_bytes"])
+                          rest = stream.readline(size)
+                          if not rest:
+                              complete = True
+                              break
+                          oversized = True
+                          report["scanned_bytes"] += len(rest)
+                          complete = rest.endswith(b"\n") or report["scanned_bytes"] >= report["source_bytes"]
+                      if not complete:
+                          report["partial_line_dropped"] = True
+                          break
+                      if not matched:
+                          continue
+                      report["matched_lines"] += 1
+                      if oversized:
+                          report["oversized_matches_dropped"] += 1
+                      elif (report["retained_lines"] >= limits["retained_lines"]
+                            or report["retained_bytes"] + len(line) > limits["retained_bytes"]):
+                          report["capacity_matches_dropped"] += 1
+                      else:
+                          retained.append(line)
+                          report["retained_lines"] += 1
+                          report["retained_bytes"] += len(line)
+              report["scan_limit_reached"] = report["scanned_bytes"] < report["source_bytes"]
+              if retained:
+                  destination.write_bytes(b"".join(retained))
+              return report
+
+          destination = Path('addon/build/modern-native-evidence')
+          funds_retention = {}
+          for profile, folder in (('full', 'gametest-world'), ('without-society', 'gametest-without-society')):
+              for name in ('terrain-cost.json', 'coarse-survey-cost.json'):
+                  source = Path('addon/build') / folder / 'road-evidence' / name
+                  if source.is_file():
+                      shutil.copyfile(source, destination / (profile + '-' + name))
+              funds_retention[profile] = retain_weapon_funds(
+                  Path('addon/build') / folder / 'logs/latest.log',
+                  destination / (profile + '-weapon-funds-observations.log'))
+          (destination / 'weapon-funds-retention.json').write_text(json.dumps({
+              'kind': 'bounded_native_weapon_funds_log_retention_v1',
+              'scope': 'Observability only; native test, ownership and gold assertions remain authoritative',
+              'profiles': funds_retention}, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: huntersgates-modern-native-${{ github.sha }}
+          path: addon/build/modern-native-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+

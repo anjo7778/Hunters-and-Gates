@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "BOAT_disabled_wrapper_independent_replay_inputs",
+  "hash_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "checker": {
+    "size_bytes": 9306,
+    "sha256": "bf2b429a0ed65a4a74195f82d139b76480b0b226831c2920562cf3e3076f3017",
+    "git_blob": "eaabb85b1d23b2443baafa14934b62e8156a14af"
+  },
+  "records": [
+    {
+      "name": "baseline",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "full_readback": true
+    },
+    {
+      "name": "workflow",
+      "size_bytes": 7530,
+      "sha256": "113859cbe5ea295004722b9dd5b7942ff58369489c6ba6093c69e6d59edde8ec",
+      "git_blob": "93635ba30d961f527a207efb49cea989734869b6",
+      "full_readback": true
+    },
+    {
+      "name": "derivation",
+      "size_bytes": 9618,
+      "sha256": "f76e30fbb5c614e014b21b149abf05b0f3b0443e03fe67acdb5c7e011c2ed0a7",
+      "git_blob": "8191f59ef12789954783cd7358b2846fd7d77264",
+      "full_readback": true
+    },
+    {
+      "name": "writer",
+      "size_bytes": 15445,
+      "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+      "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b",
+      "full_readback": true
+    },
+    {
+      "name": "build",
+      "size_bytes": 72488,
+      "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+      "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e",
+      "full_readback": true
+    },
+    {
+      "name": "author_review",
+      "size_bytes": 4114,
+      "sha256": "e93f4cc368c4309ed07dd98f95a8722331d941fbb38f54555bea1fc09b6a01f6",
+      "git_blob": "be39428d0040dd5f6aced5c8f6ba7f9c3c87e7d9",
+      "full_readback": true
+    },
+    {
+      "name": "author_proof",
+      "size_bytes": 4115,
+      "sha256": "471b90d9a0b687e9a93dd8165562b7915c682dbc483ff194ee199581713aa382",
+      "git_blob": "a6847210fb3066ea9fe53bade84df817c9e6fc48",
+      "full_readback": true
+    },
+    {
+      "name": "parent_binding",
+      "size_bytes": 986,
+      "sha256": "154805f97e3158c58c2584515b80961db6c38b014b0932c0abbf6ae69ed6ef4d",
+      "git_blob": "c4bdafd9703505205831f166c191ae4756ab2f57",
+      "full_readback": true
+    }
+  ],
+  "call": "verifyBoatDisabledWrapperPeer(input,H), using exact pinned hash-helper implementation and every full immutable input body; source-only.",
+  "proof": {
+    "size_bytes": 6885,
+    "sha256": "5320ea5ddafa77965b80d34ead237269c24fa2357734b5755d4570937f6721a4",
+    "git_blob": "62b17b50bd1248f622daeb574d869111b21b09b2"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "BOAT_disabled_full_native_workload_wrapper_inputs",
+  "hash_helper": {
+    "size_bytes": 4917,
+    "sha256": "c7aae0dbca9a5eec876f82ceb8e94e7e8ee71944fe0cc61242c5b9263af55256",
+    "git_blob": "28038afa3843be48e4a18ebed257a9790242d5a4"
+  },
+  "inputs": [
+    {
+      "role": "base",
+      "size_bytes": 14277,
+      "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+      "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d",
+      "full_readback": true
+    },
+    {
+      "role": "source",
+      "size_bytes": 7530,
+      "sha256": "113859cbe5ea295004722b9dd5b7942ff58369489c6ba6093c69e6d59edde8ec",
+      "git_blob": "93635ba30d961f527a207efb49cea989734869b6",
+      "full_readback": true
+    },
+    {
+      "role": "derivation",
+      "size_bytes": 9618,
+      "sha256": "f76e30fbb5c614e014b21b149abf05b0f3b0443e03fe67acdb5c7e011c2ed0a7",
+      "git_blob": "8191f59ef12789954783cd7358b2846fd7d77264",
+      "full_readback": true
+    },
+    {
+      "role": "base_response",
+      "size_bytes": 15012,
+      "sha256": "945f9f7d37bfc5a8bc9993de41e907ec5d5a836a2ea4a2418e5b88fc27d40389",
+      "git_blob": "a5bc20e3ee0fd897429a04d5f8393ec3f8356c30",
+      "full_readback": true
+    },
+    {
+      "role": "helper",
+      "size_bytes": 15445,
+      "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+      "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b",
+      "full_readback": true
+    },
+    {
+      "role": "build",
+      "size_bytes": 72488,
+      "sha256": "c90dd7c8a2bf07670b88dddc0ea73be0bc7cb2f435e6ef99e12282081f287420",
+      "git_blob": "51cb07182a024ed56f8449ed9229aa0b5984a21e",
+      "full_readback": true
+    }
+  ],
+  "syntax_receipt": {
+    "size_bytes": 414,
+    "sha256": "2312f52cc5c5c061b4223822e41a30d0b77a60f2220eedf314016b9dc1b2d9b3",
+    "git_blob": "2d0b2de218cb5baf137cda84c94f96d1f54ed17f"
+  },
+  "invocation": "Pure verifyBoatFullNativeWrapper(inputs,H); syntax_result is the complete saved exec receipt. Workflow was YAML-parsed only and never invoked."
+}

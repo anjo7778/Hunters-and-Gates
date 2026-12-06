@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "BOAT_disabled_full_Native_Modern_wrapper_package",
+  "ready": false,
+  "selected": false,
+  "files": [
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/phase6-boat-return-observation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 7530,
+      "sha256": "113859cbe5ea295004722b9dd5b7942ff58369489c6ba6093c69e6d59edde8ec",
+      "git_blob": "93635ba30d961f527a207efb49cea989734869b6"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/wrapper-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 9618,
+      "sha256": "f76e30fbb5c614e014b21b149abf05b0f3b0443e03fe67acdb5c7e011c2ed0a7",
+      "git_blob": "8191f59ef12789954783cd7358b2846fd7d77264"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/wrapper-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4114,
+      "sha256": "e93f4cc368c4309ed07dd98f95a8722331d941fbb38f54555bea1fc09b6a01f6",
+      "git_blob": "be39428d0040dd5f6aced5c8f6ba7f9c3c87e7d9"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/wrapper-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 4115,
+      "sha256": "471b90d9a0b687e9a93dd8165562b7915c682dbc483ff194ee199581713aa382",
+      "git_blob": "a6847210fb3066ea9fe53bade84df817c9e6fc48"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/wrapper-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 5572,
+      "sha256": "4586d45c4d54fe4ec16374d77b3a9fb5fce3e5a171c6aac6e66eac30a8ee8ec9",
+      "git_blob": "2362546a8060a58822c7d95249dab1f568657548"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/wrapper-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 2075,
+      "sha256": "bfed6be1ccf790ced7193b60dc581ec7a18462d4bdeffb13de3147dbf2ad17e2",
+      "git_blob": "43770b3c2d2200e334bafc78bbcc7b7ae3b57206"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/wrapper-syntax-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 414,
+      "sha256": "2312f52cc5c5c061b4223822e41a30d0b77a60f2220eedf314016b9dc1b2d9b3",
+      "git_blob": "2d0b2de218cb5baf137cda84c94f96d1f54ed17f"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/original-workflow-file-response.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 15012,
+      "sha256": "945f9f7d37bfc5a8bc9993de41e907ec5d5a836a2ea4a2418e5b88fc27d40389",
+      "git_blob": "a5bc20e3ee0fd897429a04d5f8393ec3f8356c30"
+    }
+  ]
+}

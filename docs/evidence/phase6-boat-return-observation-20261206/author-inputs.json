@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "kind": "source_only_BOAT_witness_author_inputs",
+  "status": "READY_FALSE_SOURCE_ONLY",
+  "source_selected": false,
+  "runtime_invoked": false,
+  "source_head": "e210d901071405b682af9888d9efe6c5acc4f430",
+  "checkout": "4249c1af89252c315faf63b328c1b3ab01365184",
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "before": {
+        "size_bytes": 2329,
+        "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8",
+        "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+      },
+      "after": {
+        "size_bytes": 6025,
+        "sha256": "b721a4cac4777325581b754d2fb4b99019f514adea61d59c55ef23d456a5905f",
+        "git_blob": "490822cd48c1c8d0e9a4d86aea43fbe6093dbc63"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "before": {
+        "size_bytes": 16161,
+        "sha256": "3b234771a482e2626ef2c5ef3d5cc3a2121c2285ebd096022af69debe85c297c",
+        "git_blob": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8"
+      },
+      "after": {
+        "size_bytes": 17655,
+        "sha256": "d93029ad6b385117512d1bd324a7d91ae4ba8d40658e3a5c85a7fbced2241101",
+        "git_blob": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java",
+      "before": null,
+      "after": {
+        "size_bytes": 15445,
+        "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+        "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+      }
+    }
+  ],
+  "derivation": {
+    "size_bytes": 30071,
+    "sha256": "ee572a986deaf66c2f1d64ac1d52facd819e1626519bbed4178a43489ce40dae",
+    "git_blob": "36f0fdaa6247e5c4dbaf7e09f4de560311667985"
+  },
+  "path_correction": {
+    "size_bytes": 1852,
+    "sha256": "1465668166bb15854b011370e4ea62350ad76de2bcead5e53836fdb0c1f2fbda",
+    "git_blob": "d7018c0bdbcaa0f88151a093a293fcb752ccbd2f"
+  },
+  "checker": {
+    "size_bytes": 9534,
+    "sha256": "ee1bdbff9defb2b91d09b9a2ca7d7197e5777d272bc56cc7c5cb53c74cedd5e7",
+    "git_blob": "afde5d93bca54525ea0aad81bc0abac6475f9bfa"
+  },
+  "proof": {
+    "size_bytes": 9328,
+    "sha256": "0d49ea6095222be7b2fd64fa8ffe5c8d26afe006bf82859d46c0cf8981fbbaae",
+    "git_blob": "92a86e2b69983c001be944e13950ca9d34e1c755"
+  },
+  "projection_function": {
+    "size_bytes": 8776,
+    "sha256": "b30e3259cff404bb162de2e6d60702a049ff3a3d27a3893b08fcb9bd23af6e33",
+    "git_blob": "a2f681f939b3baee91ef4f622aef01fbfa2a7da9"
+  },
+  "projection": {
+    "size_bytes": 95272,
+    "sha256": "a45697fde2372249678be3654c0496fc1bb96eecfd69f8c199a6233c0d94a97f",
+    "git_blob": "3e6dc318755c3a380b1c50c76961397591c91f4f"
+  },
+  "hash_helper": "28038afa3843be48e4a18ebed257a9790242d5a4",
+  "source_invocation": "checkBoatObservationSources({delta,before:{path:raw},after:{path:raw}},G)",
+  "projection_invocation": "projectBoatObservation(exactHelper,exactArrival,G)",
+  "actual_analysis_map": {
+    "size_bytes": 2417,
+    "sha256": "6fb706ebdbf2b0e2c27526e1ad7ce0089b0e5408c7842325f9c484613cdfbb37",
+    "git_blob": "b03d1ddd0112554556c5396a366a8dd3854e1537"
+  },
+  "CI_peer_map": {
+    "size_bytes": 1459,
+    "sha256": "684882b1ac80302f731ca4d4fbdfe1b07b984012025befbbf85308dfa4bd82c3",
+    "git_blob": "bb273c592b292db402bb44b0d799bd310ac676b8"
+  }
+}

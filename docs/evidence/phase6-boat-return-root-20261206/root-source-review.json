@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "CLEAR_BOAT_PASSIVE_SOURCE_AND_READY_ONLY_FULL_WRAPPER",
+  "source_proof_replay": {
+    "size_bytes": 9328,
+    "sha256": "0d49ea6095222be7b2fd64fa8ffe5c8d26afe006bf82859d46c0cf8981fbbaae",
+    "git_blob": "92a86e2b69983c001be944e13950ca9d34e1c755"
+  },
+  "source_checks": 84,
+  "complete_projection_replay": {
+    "size_bytes": 95272,
+    "sha256": "a45697fde2372249678be3654c0496fc1bb96eecfd69f8c199a6233c0d94a97f",
+    "git_blob": "3e6dc318755c3a380b1c50c76961397591c91f4f"
+  },
+  "projection_checks": 36,
+  "independent_source_peer": {
+    "size_bytes": 6119,
+    "sha256": "200ad15606d2e27574824218a765695e0da7969690173012b6d3b86ef7f07101",
+    "git_blob": "75d2039e6c97f97da86195bbc1bca4b0b30ffaae"
+  },
+  "independent_wrapper_peer": {
+    "size_bytes": 3619,
+    "sha256": "0f9b3a4ac04edecb1a52fde966c27c6aed76cb71a7a617637864a66c41a310c0",
+    "git_blob": "753044c04d481f237ac06f6a3334e026875df49e"
+  },
+  "exact_six_span_wrapper_forward_inverse": true,
+  "entire_original_native_modern_job_restored": true,
+  "steps": 10,
+  "Gradle_commands": 4,
+  "timeout_minutes": 35,
+  "ready_derivation": {
+    "size_bytes": 1374,
+    "sha256": "d38f2094eba8199b6af69c8dafe4102d4612be5b9689e53ecb0ed8080e3a646f",
+    "git_blob": "ab18fdcec42e873c4791a54d9b5cc29910e875f5"
+  },
+  "trigger_isolation": {
+    "size_bytes": 21123,
+    "sha256": "72cf4464dcedd47b99a90f3e3754524fc4d5c859c35ee2009b27f97e70e7a0eb",
+    "git_blob": "f40ebcedacd429c5e0696525df2cb90f26f6a825"
+  },
+  "scope": "Only three passive observer files and one isolated full original Native Modern wrapper may change executable source. Every original native query/order/lazy branch/exception, actor, route,3900/4000 fixture bound,35-minute workflow bound and cleanup remains authoritative. Per-profile CREATE_NEW sidecar is covered by the unchanged directory upload; a complete over-cap packet refuses explicitly. No native repair or qualification is selected."
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "BOAT_full_Native_Modern_disabled_workflow_derivation",
+  "ready": false,
+  "selected": false,
+  "sequential_utf16_indices": true,
+  "baseline": {
+    "size_bytes": 14277,
+    "sha256": "461069ac83459ad3378db3846ccf2e9f6531428b5bfe6e1ab0fe608d09f23f4f",
+    "git_blob": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+  },
+  "after": {
+    "size_bytes": 7530,
+    "sha256": "113859cbe5ea295004722b9dd5b7942ff58369489c6ba6093c69e6d59edde8ec",
+    "git_blob": "93635ba30d961f527a207efb49cea989734869b6"
+  },
+  "path": ".github/workflows/phase6-boat-return-observation.yml",
+  "branch": "diagnostic/phase6-boat-return-observation-20261206",
+  "edits": [
+    {
+      "label": "dedicated_nonqualifying_workflow_name",
+      "index": 0,
+      "old": "name: Modern world acceptance\n",
+      "new": "# Source preparation only; disabled until root binds reviewed Java and actual source.\n# This isolated diagnostic does not qualify the canonical acceptance lanes.\nname: Phase 6 BOAT return observation\n"
+    },
+    {
+      "label": "exact_diagnostic_push_branch",
+      "index": 201,
+      "old": "on:\n  workflow_call:\n  workflow_dispatch:\n",
+      "new": "on:\n  push:\n    branches:\n      - diagnostic/phase6-boat-return-observation-20261206\n"
+    },
+    {
+      "label": "isolated_noncancelling_concurrency",
+      "index": 287,
+      "old": "permissions:\n  contents: read\n\njobs:\n",
+      "new": "permissions:\n  contents: read\n\nconcurrency:\n  group: phase6-boat-return-observation-${{ github.ref }}\n  cancel-in-progress: false\n\njobs:\n"
+    },
+    {
+      "label": "disabled_job_preparation",
+      "index": 424,
+      "old": "  native-modern:\n    runs-on: ubuntu-latest\n",
+      "new": "  native-modern:\n    if: false\n    runs-on: ubuntu-latest\n"
+    },
+    {
+      "label": "exact_source_checkout",
+      "index": 594,
+      "old": "        with:\n          persist-credentials: false\n",
+      "new": "        with:\n          ref: ${{ github.sha }}\n          persist-credentials: false\n"
+    },
+    {
+      "label": "retain_only_full_native_modern_job",
+      "index": 7530,
+      "old": "  rendered-journeys:\n    runs-on: ubuntu-latest\n    timeout-minutes: 90\n    env:\n      LIBGL_ALWAYS_SOFTWARE: 'true'\n      ALSOFT_DRIVERS: 'null'\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Install native display and software OpenGL\n        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1\n      - name: Prepare verified complete runtime\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Exercise actual modern creation, paid journeys and same-world save/reopen\n        working-directory: addon\n        run: timeout --signal=TERM --kill-after=30s 78m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=24 :runModernClientSmoke\n      - name: Independently verify original frames, every paid leg and native reload evidence\n        run: python tools/verify_modern_journeys.py --expected-source \"$GITHUB_SHA\" --expected-seed 24\n      - name: Collect bounded scrubbed client diagnostics\n        if: always()\n        run: python tools/verify_modern_smoke.py --collect-only\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-journeys-${{ github.sha }}\n          path: addon/build/modern-test-world/modern-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n\n  rendered-coastal-ferry:\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    env:\n      LIBGL_ALWAYS_SOFTWARE: 'true'\n      ALSOFT_DRIVERS: 'null'\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Install native display and software OpenGL\n        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1\n      - name: Prepare verified complete runtime\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      # Native normal-noise calibration admits a real port/island water link\n      # here. The client must independently generate and operate it.\n      - name: Exercise generated coastal docks, paid return ferry, 24-second server pause and native reopen\n        working-directory: addon\n        run: timeout --signal=TERM --kill-after=30s 35m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.parallel=false -PmodernClientHeapMiB=8192 -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=70 -PmodernCountries=8 -PmodernCountrySize=4096 -PmodernRegionals=3 -PmodernFerrySmoke=true -PnativeClockPauseProbe=true :runModernClientSmoke\n      - name: Require actual paid ferry motion, native pause continuity, original frames and same-world reload\n        run: python tools/verify_modern_ferry.py --evidence addon/build/modern-test-world/modern-evidence --expected-source \"$GITHUB_SHA\" --expected-seed 70 --countries 8 --country-size 4096 --regionals 3 --require-clock-pause\n      - name: Collect bounded scrubbed client diagnostics\n        if: always()\n        run: python tools/verify_modern_smoke.py --collect-only\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-coastal-ferry-${{ github.sha }}\n          path: addon/build/modern-test-world/modern-evidence/\n          if-no-files-found: warn\n          retention-days: 14\n\n  independent-modern-orders:\n    runs-on: ubuntu-latest\n    timeout-minutes: 60\n    strategy:\n      fail-fast: false\n      matrix:\n        seed: [24, 29]\n    env:\n      LIBGL_ALWAYS_SOFTWARE: 'true'\n      ALSOFT_DRIVERS: 'null'\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6\n        with:\n          persist-credentials: false\n      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6\n        with:\n          python-version: '3.12'\n      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5\n        with:\n          distribution: temurin\n          java-version: '21'\n      - name: Install native display and software OpenGL\n        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libopenal1\n      - name: Prepare verified complete runtime\n        run: python tools/fetch_addon_dependencies.py --full-pack\n      - name: Generate the forward manifest in a fresh normal-noise modern world\n        working-directory: addon\n        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} :runModernOrderForward\n      - name: Generate the opposite order in a separate fresh process and world\n        working-directory: addon\n        run: timeout --signal=TERM --kill-after=30s 24m xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -PfullPackRuntime=true -PcityRuntime=true -PtransportRuntime=true -PmodernSeed=${{ matrix.seed }} :runModernOrderReverse\n      - name: Compare all actual block IDs and independent physical plan identities\n        run: python tools/compare_modern_generation_order.py --expected-source \"$GITHUB_SHA\" --expected-seed ${{ matrix.seed }} --output addon/build/modern-order-${{ matrix.seed }}-comparison.json\n      - name: Collect bounded scrubbed generation diagnostics\n        if: always()\n        run: |\n          python tools/verify_modern_smoke.py --collect-only --evidence addon/build/modern-order-${{ matrix.seed }}-forward/modern-evidence\n          python tools/verify_modern_smoke.py --collect-only --evidence addon/build/modern-order-${{ matrix.seed }}-reverse/modern-evidence\n      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6\n        if: always()\n        with:\n          name: huntersgates-modern-order-${{ matrix.seed }}-${{ github.sha }}\n          path: |\n            addon/build/modern-order-${{ matrix.seed }}-forward/modern-evidence/\n            addon/build/modern-order-${{ matrix.seed }}-reverse/modern-evidence/\n            addon/build/modern-order-${{ matrix.seed }}-comparison.json\n          if-no-files-found: warn\n          retention-days: 14\n",
+      "new": ""
+    }
+  ],
+  "scope": "Only dedicated name/trigger/concurrency, disabled job, exact github.sha checkout, and removal of the other jobs. All original native-modern steps, commands, profiles, bounds and artifact remain exact."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "source_only_boat_sidecar_profile_path_correction",
+  "before": {
+    "size_bytes": 15049,
+    "sha256": "42f1251c9c90be86eb60b6db81d46545118194f35d6c95dfd1f3ce138e2827fe",
+    "git_blob": "d2e50fe8954d31f747be954208a15ca7aafd833d"
+  },
+  "after": {
+    "size_bytes": 15445,
+    "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+    "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+  },
+  "sequential_utf16_indices": true,
+  "edits": [
+    {
+      "at": 11218,
+      "old": "                Path folder=Path.of(\"build\",\"modern-native-evidence\");Files.createDirectories(folder);\n                Files.writeString(folder.resolve(\"boat-return-observation.json\"),pretty,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);",
+      "new": "                var cwd=Path.of(\"\").toAbsolutePath().normalize();\n                String profile=switch(cwd.getFileName().toString()){\n                    case \"gametest-world\" -> \"full\";\n                    case \"gametest-without-society\" -> \"without-society\";\n                    default -> null;\n                };\n                if(profile!=null){\n                    Path folder=cwd.getParent().resolve(\"modern-native-evidence\");Files.createDirectories(folder);\n                    Files.writeString(folder.resolve(profile+\"-boat-return-observation.json\"),pretty,StandardCharsets.UTF_8,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);\n                }"
+    }
+  ],
+  "scope": "Reuse reviewed IS1 cwd profile mapping; only recognized actual GameTest profile parent output. Original native operations, packet serialization/caps and single log attempt unchanged.",
+  "pattern_source": "fb65378beee2e70a28e8936377d95d7a509f30c8",
+  "workflow": "84b0c23d80a6663a253d389ebda7ca4f2ba0026d"
+}

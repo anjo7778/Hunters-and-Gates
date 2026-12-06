@@ -62,6 +62,7 @@ public final class NativeTransportMtrGameTests {
             tracks.addRail(MtrNativeAdapter.rail(b2,org.mtr.core.tool.Angle.E,b2.offset(160,0,0),org.mtr.core.tool.Angle.W,mode,false,false,true));
         }else tracks.addRail(MtrNativeAdapter.straight(a2,b1,mode,false,false));
         String key="proof/"+mode;long depotId=MtrNativeAdapter.stableId("depot/"+key);int[] stage={0},ticks={0};double[] min={Double.POSITIVE_INFINITY},max={Double.NEGATIVE_INFINITY};boolean[] departed={false},reached={false},returned={false},airborne={false};long[] firstPlatform={0},lastPlatform={0};
+        var boatObservation=NativeBoatReturnObservation.create(mode==TransportMode.BOAT);
         MTR.sendMessageC2S(OperationProcessor.UPDATE_DATA,level.getServer(),level,tracks,response->{
             var pa=simulator.platforms.stream().filter(p->p.containsPos(a1)&&p.containsPos(a2)).findFirst().orElseThrow();
             var pb=simulator.platforms.stream().filter(p->p.containsPos(b1)&&p.containsPos(b2)).findFirst().orElseThrow();
@@ -78,20 +79,27 @@ public final class NativeTransportMtrGameTests {
             },UpdateDataResponse.class);
         },UpdateDataResponse.class);
         helper.onEachTick(()->{
+            boolean observationTickNormal=false;
+            try{
             ticks[0]++;var depot=simulator.depotIdMap.get(depotId);
             if(stage[0]==1&&depot!=null&&depot.getLastGeneratedStatus().toString().equals("SUCCESSFUL")&&!depot.getPath().isEmpty()){
                 var deploy=new DepotOperationByIds();deploy.addDepotId(depotId);MTR.sendMessageC2S(OperationProcessor.INSTANT_DEPLOY_BY_DEPOT_IDS,level.getServer(),level,deploy,null,null);stage[0]=2;
             }
+            NativeBoatReturnObservation.tick(boatObservation,ticks[0],stage[0]);
             if(stage[0]>=2&&depot!=null)for(var siding:depot.savedRails)siding.iterateVehicles(vehicle->{
-                if(vehicle.getIsOnRoute())departed[0]=true;var head=vehicle.getHeadPositionAndTiltAngle();
+                var observation=NativeBoatReturnObservation.begin(boatObservation,vehicle);boolean observationNormal=false;
+                try{
+                if(NativeBoatReturnObservation.bool(observation,"on_route_departure",vehicle.getIsOnRoute()))departed[0]=true;var head=vehicle.getHeadPositionAndTiltAngle();
                 // Finite native routes may clear display IDs while opening
                 // the actual final platform. Use the existing production
                 // arrival observer, which also requires stopped motion and
                 // the exact completed path, stop index and platform geometry.
-                if(NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(lastPlatform[0])))reached[0]=true;
-                if(reached[0]&&NativePlatformArrival.matches(vehicle,simulator.platformIdMap.get(firstPlatform[0])))returned[0]=true;
-                if(head!=null&&head.position().y()>380)airborne[0]=true;
-                if(head!=null&&vehicle.getIsOnRoute()){min[0]=Math.min(min[0],head.position().x());max[0]=Math.max(max[0],head.position().x());}
+                if(NativeBoatReturnObservation.arrival(observation,"destination",vehicle,simulator.platformIdMap.get(lastPlatform[0])))reached[0]=true;
+                if(NativeBoatReturnObservation.bool(observation,"destination_latch_before_origin",reached[0])&&NativeBoatReturnObservation.arrival(observation,"origin",vehicle,simulator.platformIdMap.get(firstPlatform[0])))returned[0]=true;
+                if(NativeBoatReturnObservation.bool(observation,"head_present_for_y",head!=null)&&NativeBoatReturnObservation.number(observation,"head_y_read",head.position().y())>380)airborne[0]=true;
+                if(NativeBoatReturnObservation.bool(observation,"head_present_for_x",head!=null)&&NativeBoatReturnObservation.bool(observation,"on_route_extrema",vehicle.getIsOnRoute())){min[0]=Math.min(min[0],NativeBoatReturnObservation.number(observation,"head_x_minimum_read",head.position().x()));max[0]=Math.max(max[0],NativeBoatReturnObservation.number(observation,"head_x_maximum_read",head.position().x()));}
+                observationNormal=true;
+                }finally{NativeBoatReturnObservation.finish(observation,observationNormal);}
             });
             if(departed[0]&&returned[0]&&max[0]-min[0]>180&&(mode!=TransportMode.AIRPLANE||airborne[0])){
                 helper.assertTrue(depot.getPath().size()>=3,"Native generated path includes both real platforms");
@@ -100,12 +108,14 @@ public final class NativeTransportMtrGameTests {
                     try{verifyPacketAuthorityAndNativeDiskReopen(helper,simulator,depot,key,s1,s2);}
                     catch(Exception failure){throw new RuntimeException(failure);}
                 }
-                helper.succeed();
+                helper.succeed();NativeBoatReturnObservation.close(boatObservation,"success");
             }
             // The boat's 576m native path at 30km/h plus three ten-second
             // platform dwells already exceeds the former 87.5-second window.
             // Preserve the actual timetable and observe the complete return.
-            if(ticks[0]==(mode==TransportMode.AIRPLANE?6900:3900))helper.fail("Native "+mode+" did not traverse path: stage="+stage[0]+", depot="+(depot==null?"absent":depot.getLastGeneratedStatus()+"/"+depot.getPath().size()+"/sidings"+depot.savedRails.size())+", progress="+min[0]+".."+max[0]+", destination="+reached[0]+", returned="+returned[0]+", airborne="+airborne[0]);
+            if(ticks[0]==(mode==TransportMode.AIRPLANE?6900:3900))helper.fail(NativeBoatReturnObservation.failure(boatObservation,mode==TransportMode.BOAT,"Native "+mode+" did not traverse path: stage="+stage[0]+", depot="+(depot==null?"absent":depot.getLastGeneratedStatus()+"/"+depot.getPath().size()+"/sidings"+depot.savedRails.size())+", progress="+min[0]+".."+max[0]+", destination="+reached[0]+", returned="+returned[0]+", airborne="+airborne[0],ticks[0],stage[0],min[0],max[0],departed[0],reached[0],returned[0],airborne[0]));
+            observationTickNormal=true;
+            }finally{if(!observationTickNormal)NativeBoatReturnObservation.close(boatObservation,"abrupt_tick");}
         });
     }
     @SuppressWarnings("unchecked")

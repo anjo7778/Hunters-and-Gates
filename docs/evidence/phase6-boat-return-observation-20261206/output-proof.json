@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "kind": "source_only_complete_boat_observation_projection",
+  "source": {
+    "size_bytes": 15445,
+    "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+    "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+  },
+  "runtime_invoked": false,
+  "native_data_generated": false,
+  "serialization_qualification": "Models exact Gson serializeNulls/disableHtmlEscaping/two-space pretty structure then the source ASCII UTF16 pass. No Java serializer or native process was executed; runtime full-component guard remains authoritative.",
+  "field_count": 33,
+  "checks": 36,
+  "results": {
+    "representative_four_roles_max_counters": {
+      "bytes_before": 10466,
+      "line_before": 206,
+      "bytes_emitted": 10466,
+      "line_emitted": 206,
+      "refused": false
+    },
+    "complete_max_field_union": {
+      "bytes_before": 18909,
+      "line_before": 206,
+      "bytes_emitted": 248,
+      "line_emitted": 49,
+      "refused": true
+    },
+    "no_captured_rows": {
+      "bytes_before": 1827,
+      "line_before": 206,
+      "bytes_emitted": 1827,
+      "line_emitted": 206,
+      "refused": false
+    },
+    "outer_unicode": {
+      "bytes_before": 10377,
+      "line_before": 206,
+      "bytes_emitted": 10377,
+      "line_emitted": 206,
+      "refused": false
+    },
+    "long_original_failure": {
+      "bytes_before": 10827,
+      "line_before": 538,
+      "bytes_emitted": 248,
+      "line_emitted": 49,
+      "refused": true
+    }
+  },
+  "check_results": [
+    {
+      "name": "representative_four_roles_max_counters preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "representative_four_roles_max_counters explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "complete_max_field_union explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "no_captured_rows explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "outer_unicode explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure preserves exact logical JSON before bound",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure complete ASCII emitted",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure emitted byte bound",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure emitted pretty-line bound",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure compact log no larger than complete pretty",
+      "pass": true
+    },
+    {
+      "name": "long_original_failure explicit refusal iff bound exceeded",
+      "pass": true
+    },
+    {
+      "name": "representative with both deep origin witnesses fits",
+      "pass": true
+    },
+    {
+      "name": "original-operand column list below48",
+      "pass": true
+    },
+    {
+      "name": "source bounded weak identity count",
+      "pass": true
+    },
+    {
+      "name": "source exact ASCII operation",
+      "pass": true
+    },
+    {
+      "name": "all modeled arrival operand keys originate in exact arrival source",
+      "pass": true
+    },
+    {
+      "name": "long original message explicitly refused",
+      "pass": true
+    }
+  ],
+  "complete_payload_projection": {
+    "size_bytes": 95272,
+    "sha256": "a45697fde2372249678be3654c0496fc1bb96eecfd69f8c199a6233c0d94a97f",
+    "git_blob": "3e6dc318755c3a380b1c50c76961397591c91f4f"
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "kind": "source_only_BOAT_return_observation_complete_map",
+  "status": "SOURCE_PEER_CLEAR_READY_FALSE",
+  "ready": false,
+  "selected": false,
+  "native_acceptance": false,
+  "source_changes": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "before": {
+        "size_bytes": 2329,
+        "sha256": "6affe373778e69eec392f85958f582f39d08d296ffdb6f60ac37cc393668fda8",
+        "git_blob": "e181532bbf909b08ba305702571b2380f7ebc0ed"
+      },
+      "after": {
+        "size_bytes": 6025,
+        "sha256": "b721a4cac4777325581b754d2fb4b99019f514adea61d59c55ef23d456a5905f",
+        "git_blob": "490822cd48c1c8d0e9a4d86aea43fbe6093dbc63"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "before": {
+        "size_bytes": 16161,
+        "sha256": "3b234771a482e2626ef2c5ef3d5cc3a2121c2285ebd096022af69debe85c297c",
+        "git_blob": "1e5ccdb2715f6789aa63f5625775cd6d85a1dfc8"
+      },
+      "after": {
+        "size_bytes": 17655,
+        "sha256": "d93029ad6b385117512d1bd324a7d91ae4ba8d40658e3a5c85a7fbced2241101",
+        "git_blob": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19"
+      }
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java",
+      "before": null,
+      "after": {
+        "size_bytes": 15445,
+        "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+        "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+      }
+    }
+  ],
+  "frozen_source_count": 3,
+  "workflow_changes": 0,
+  "files": [
+    {
+      "path": "addon/src/main/java/com/huntersandgates/transport/service/NativePlatformArrival.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "490822cd48c1c8d0e9a4d86aea43fbe6093dbc63",
+      "size_bytes": 6025,
+      "sha256": "b721a4cac4777325581b754d2fb4b99019f514adea61d59c55ef23d456a5905f",
+      "git_blob": "490822cd48c1c8d0e9a4d86aea43fbe6093dbc63"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeTransportMtrGameTests.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19",
+      "size_bytes": 17655,
+      "sha256": "d93029ad6b385117512d1bd324a7d91ae4ba8d40658e3a5c85a7fbced2241101",
+      "git_blob": "d84ff6c4fb7d52f6ea4b0ce836a6bfafa0544b19"
+    },
+    {
+      "path": "addon/src/gameTest/java/com/huntersandgates/test/NativeBoatReturnObservation.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b",
+      "size_bytes": 15445,
+      "sha256": "c8053b7f4eb2685e877fd9db9a002190179ee34e8249dd3cf9022fab3adda994",
+      "git_blob": "0765d76ab64dfa0c869bab118c5cde9c100f6b4b"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/source-derivation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36f0fdaa6247e5c4dbaf7e09f4de560311667985",
+      "size_bytes": 30071,
+      "sha256": "ee572a986deaf66c2f1d64ac1d52facd819e1626519bbed4178a43489ce40dae",
+      "git_blob": "36f0fdaa6247e5c4dbaf7e09f4de560311667985"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/path-correction.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7018c0bdbcaa0f88151a093a293fcb752ccbd2f",
+      "size_bytes": 1852,
+      "sha256": "1465668166bb15854b011370e4ea62350ad76de2bcead5e53836fdb0c1f2fbda",
+      "git_blob": "d7018c0bdbcaa0f88151a093a293fcb752ccbd2f"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/author-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afde5d93bca54525ea0aad81bc0abac6475f9bfa",
+      "size_bytes": 9534,
+      "sha256": "ee1bdbff9defb2b91d09b9a2ca7d7197e5777d272bc56cc7c5cb53c74cedd5e7",
+      "git_blob": "afde5d93bca54525ea0aad81bc0abac6475f9bfa"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/author-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aab87fdb25bbbff3f17502530d3a2d7af36bf417",
+      "size_bytes": 3443,
+      "sha256": "1fe27f69086ecc5fdcb4a11e541e5241e39619a086768512b6ec78e2c18204bc",
+      "git_blob": "aab87fdb25bbbff3f17502530d3a2d7af36bf417"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/author-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92a86e2b69983c001be944e13950ca9d34e1c755",
+      "size_bytes": 9328,
+      "sha256": "0d49ea6095222be7b2fd64fa8ffe5c8d26afe006bf82859d46c0cf8981fbbaae",
+      "git_blob": "92a86e2b69983c001be944e13950ca9d34e1c755"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/output-projection.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2f681f939b3baee91ef4f622aef01fbfa2a7da9",
+      "size_bytes": 8776,
+      "sha256": "b30e3259cff404bb162de2e6d60702a049ff3a3d27a3893b08fcb9bd23af6e33",
+      "git_blob": "a2f681f939b3baee91ef4f622aef01fbfa2a7da9"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/output-projection-complete.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6dc318755c3a380b1c50c76961397591c91f4f",
+      "size_bytes": 95272,
+      "sha256": "a45697fde2372249678be3654c0496fc1bb96eecfd69f8c199a6233c0d94a97f",
+      "git_blob": "3e6dc318755c3a380b1c50c76961397591c91f4f"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/output-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb5c39fdf1cecb4167f4637a523bc4738797ae02",
+      "size_bytes": 5401,
+      "sha256": "580207eb14ef2e5db6edd6f2681e38c0e97f08cf6aa9fc586dd726e421384b69",
+      "git_blob": "eb5c39fdf1cecb4167f4637a523bc4738797ae02"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/schema.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3060193d3eb919c9094db7b97380076b4014938",
+      "size_bytes": 10710,
+      "sha256": "e9f520e89f199db5ac0aba46b3ffe64e319ee7429936e0bbf8ca6539717353d6",
+      "git_blob": "f3060193d3eb919c9094db7b97380076b4014938"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/rationale.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92df2a585747b0d9d3f842684ab007cc19828578",
+      "size_bytes": 6357,
+      "sha256": "f44860449fed71a49f217724ce7ad8cb58d7d5abdc40c5b715ad03fd98ea9928",
+      "git_blob": "92df2a585747b0d9d3f842684ab007cc19828578"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/handoff.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5eb33a4259b94bd7f2e1d253f16c211268fbdc6b",
+      "size_bytes": 5003,
+      "sha256": "c50ec91603beb5d28a7d80322083cd32f538dec8d0aff8c6b04358cbd0080c29",
+      "git_blob": "5eb33a4259b94bd7f2e1d253f16c211268fbdc6b"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-native-boat-return-20261206/analysis.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80e75789f1327b7f66db45d112dd944486435557",
+      "size_bytes": 7295,
+      "sha256": "4b482e984d9d41b7d9969a698389b9adc3c05fefb1caeb0b3c56c5e6012fd1e0",
+      "git_blob": "80e75789f1327b7f66db45d112dd944486435557"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-native-boat-return-20261206/actual-facts.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2595b58bac30f224b465ef2998e8f70cf02aea9",
+      "size_bytes": 2123,
+      "sha256": "243c8a913c3a716b7c981441260211d52f3434f6d1b70ded48237a39a73a4623",
+      "git_blob": "b2595b58bac30f224b465ef2998e8f70cf02aea9"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-native-boat-return-20261206/source-literals.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "937135a4169d625ea969ec18e81ad7dfb6bc0018",
+      "size_bytes": 19283,
+      "sha256": "44eb5e776679a875d7d51cad266837daa24a770eec825a9d33673c1e21656219",
+      "git_blob": "937135a4169d625ea969ec18e81ad7dfb6bc0018"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-native-boat-return-20261206/evidence-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e27205384f927310eda02c0827885d805ca9f4a",
+      "size_bytes": 4763,
+      "sha256": "65165b37c2df9fbcd38e800e4cde0a8fbd30a500f19b929b11a023717ce5aa12",
+      "git_blob": "5e27205384f927310eda02c0827885d805ca9f4a"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-native-boat-return-20261206/evidence-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68b50b2badf2205016532517f444d709f1660729",
+      "size_bytes": 1790,
+      "sha256": "6f8e1d553b7827f0e946d3d22cba53e328c06b0134473d2c329d848979defb5f",
+      "git_blob": "68b50b2badf2205016532517f444d709f1660729"
+    },
+    {
+      "path": "docs/evidence/phase6-ca2-native-boat-return-20261206/evidence-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96ec2329d6fb84ac84a0380f57ab91b99b60c6c3",
+      "size_bytes": 1507,
+      "sha256": "28b5cc8e7c6226390646d51906a26bb4f1de33a0f39534b391258df3ab1b0954",
+      "git_blob": "96ec2329d6fb84ac84a0380f57ab91b99b60c6c3"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/ci-source-peer-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 6119,
+      "sha256": "200ad15606d2e27574824218a765695e0da7969690173012b6d3b86ef7f07101",
+      "git_blob": "75d2039e6c97f97da86195bbc1bca4b0b30ffaae"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/ci-source-peer-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 8442,
+      "sha256": "dd0bdabb8a93424563d129298bc299aa2136d2f8790f32dc68cbe2e148e5ffea",
+      "git_blob": "03574cecafc17adc791ba3cf7f0e21d379f7f3e8"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/ci-source-peer-checker.js",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 10682,
+      "sha256": "6473b5c75708bb7bb6d465afa66864a465087d2727e227101aa09dbf0aa0dd25",
+      "git_blob": "ac5dcd6d077215732d4aea679d2aade6941d5d59"
+    },
+    {
+      "path": "docs/evidence/phase6-boat-return-observation-20261206/ci-source-peer-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "size_bytes": 3915,
+      "sha256": "ee973bd7efef01bf829cc3f8344b61f06d85055eb74072d77931c3b63acb9f7f",
+      "git_blob": "139c0fee0c021f4a0c35e7098816128b14bedcb7"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "root_BOAT_selected_workflow_readiness_only_derivation",
+  "before": {
+    "size_bytes": 7530,
+    "sha256": "113859cbe5ea295004722b9dd5b7942ff58369489c6ba6093c69e6d59edde8ec",
+    "git_blob": "93635ba30d961f527a207efb49cea989734869b6"
+  },
+  "after": {
+    "size_bytes": 7529,
+    "sha256": "bfac165e04c85554293e7ad5198c517a1f718f7fbb50ea45886c023e952e1a3b",
+    "git_blob": "3e084827c9300a6ec9d609c257c8943339460aa9"
+  },
+  "span": {
+    "index": 424,
+    "before": "  native-modern:\n    if: false\n",
+    "after": "  native-modern:\n    if: true\n"
+  },
+  "one_changed_readiness_Boolean": true,
+  "all_other_wrapper_bytes_exact": true,
+  "independent_wrapper_peer": {
+    "size_bytes": 3619,
+    "sha256": "0f9b3a4ac04edecb1a52fde966c27c6aed76cb71a7a617637864a66c41a310c0",
+    "git_blob": "753044c04d481f237ac06f6a3334e026875df49e"
+  },
+  "independent_Java_peer": {
+    "size_bytes": 6119,
+    "sha256": "200ad15606d2e27574824218a765695e0da7969690173012b6d3b86ef7f07101",
+    "git_blob": "75d2039e6c97f97da86195bbc1bca4b0b30ffaae"
+  },
+  "parent_workflow_isolation": {
+    "size_bytes": 21123,
+    "sha256": "72cf4464dcedd47b99a90f3e3754524fc4d5c859c35ee2009b27f97e70e7a0eb",
+    "git_blob": "f40ebcedacd429c5e0696525df2cb90f26f6a825"
+  },
+  "no_new_property_filter_native_setting_or_deadline": true,
+  "branch_or_workflow_launched": false
+}

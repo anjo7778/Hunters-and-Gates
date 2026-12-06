@@ -192,6 +192,55 @@ route/payment/reopen assertions remain. This prepared source needs independent
 review, client-test compilation and its own original complete native journey;
 the earlier failed receipt remains unchanged.
 
+## Bounded filter observations retained with the result
+
+Executed head `195ba56b087acba56025dc1e171a0b88df1b4315` logs filter
+confirmation, reselection and accepted pending replies, but retains no structured
+per-filter receipt. Its `checks` list holds completed step names, and
+`terminal_snapshot` holds only the current page. The unchanged diagnostic
+collector keeps the last 256 KiB of the client log. A completed step can establish
+that its exact-selected guard returned true; it cannot establish that recovery
+was exercised, and an absent log-tail event cannot establish that it was not.
+
+The prepared observation-only follow-up uses the existing replaceable
+`native_journey_observations.terminal_filter_observations` receipt. It retains up
+to 16 actual bound filter selectors, each with its first 32 events, the latest
+event for each fixed event/pending-kind pair, and event counts. Omitted filters
+and omitted prefix events have explicit counts and truncation flags. Latest
+events supplement the ordered prefix; they are not represented as a complete
+history. The existing complete fixture binds seven filters, and the isolated
+ferry binds two. This aggregate occupies one existing diagnostic-map key; it
+does not change that map's 32-key limit.
+
+Each filter identifies its logical step, exact bound verb/target/value and
+facility. Observation begins when that real `travel_mode` widget is bound;
+already-consumed page and recovery counts are recorded separately. Subsequent
+events distinguish an actual widget click, a newly accepted same-screen/facility
+snapshot, a queued server-progress task, its observed tick, visible exact
+selection confirmation, and an actual same-value reselection click. In
+particular, a progress observation before Refresh is not labelled a click or
+acknowledgement. A recovery click and its accepted response carry the same
+fixture-local click index and `READ_REFRESH` kind. The stored snapshot revision
+is the native snapshot's revision, not a network request ID; the held snapshot
+does not expose that ID. No packet ID, arrival time or server state is invented.
+
+The receipt copies only already-held values into immutable snapshots. It adds
+no UI/server reads, input, retries, new report cadence, deadline resets or success
+conditions. All original logs, first clicks, acknowledgement checks, original
+300 ms UI interval, cumulative 256-next-page limit, two recovery Refresh clicks,
+240-second step limit and 75-minute total limit remain. Paid and unreviewed
+actions retain their existing ambiguity failure. Ordinary report writes retain
+the aggregate across later steps and failures; abrupt process death before the
+next existing report write can still omit the newest observations.
+
+This change is based on separately published admission correction
+`6b96c47dd0ef35f5136a7851700cdc97c895aa61`. It does not modify or replay the
+executing `195ba56` run or reinterpret its original evidence. The new receipt
+format still needs exact-source client compilation and native execution. Its
+presence, a completed filter, or a successful later journey is not itself a
+claim that an expired-read recovery or reselection occurred; those claims require
+the corresponding actual retained events and accepted-response sequence.
+
 ## Boundaries and remaining city failures
 
 PR218 integration, PR234 shopping arrival, the food/Credits lane, other power

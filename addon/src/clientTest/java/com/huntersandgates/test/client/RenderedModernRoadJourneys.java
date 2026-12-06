@@ -79,6 +79,7 @@ public final class RenderedModernRoadJourneys {
         void ticketTransaction(String name,Map<String,Object> value);
     }
     private static final int CHECKPOINT_METRES=256,MAX_CHECKPOINTS=64,MAX_REQUESTS=1024;
+    private static final int MAX_FILTER_OBSERVATIONS=16,MAX_FILTER_EVENTS=32;
     private static final long UI_INTERVAL=300_000_000L;
     private final Harness h;
     private final Minecraft mc;
@@ -87,6 +88,8 @@ public final class RenderedModernRoadJourneys {
     private final Map<String,TransportState.Vehicle> savedVehicles=new LinkedHashMap<>();
     private final Map<String,UUID> acquired=new LinkedHashMap<>();
     private final List<Map<String,Object>> modelEvidence=new ArrayList<>();
+    private final List<FilterObservation> filterObservations=new ArrayList<>();
+    private int observedFilters;
     private final Ride bus=new Ride("bus",TransportState.Mode.BUS),taxi=new Ride("border_taxi",TransportState.Mode.TAXI);
     private volatile InfrastructurePlan.Facility dealership,garage;
     private volatile Vec3 viewpoint;
@@ -563,6 +566,52 @@ public final class RenderedModernRoadJourneys {
         h.waitFor(description,new NativeActionSearch(description,wanted,received));
     }
     private enum PendingClick { SECTION_READ, PREVIOUS_PAGE, NEXT_PAGE, READ_REFRESH, TRAVEL_SELECTION, WANTED_ACTION }
+    private enum FilterEvent { WIDGET_CLICKED, ACCEPTED_RESPONSE, PROGRESS_QUEUED, PROGRESS_OBSERVED, SELECTION_CONFIRMED, SELECTION_RESELECTED }
+    /** Immutable receipt snapshots retain an ordered prefix plus the latest event of each kind.
+     * The counters describe omitted history explicitly; none of this state controls a native action. */
+    private static final class FilterObservation {
+        final Map<String,Object> identity;
+        final List<Map<String,Object>> events=new ArrayList<>();
+        final Map<String,Map<String,Object>> latest=new LinkedHashMap<>();
+        final Map<String,Integer> counts=new LinkedHashMap<>();
+        int observedEvents,clicks;
+        FilterObservation(Map<String,Object> identity){this.identity=Map.copyOf(identity);}
+        void add(String kind,Map<String,Object> values){
+            var event=new LinkedHashMap<String,Object>(values);event.put("event_index",++observedEvents);
+            var frozen=Map.copyOf(event);if(events.size()<MAX_FILTER_EVENTS)events.add(frozen);
+            latest.put(kind,frozen);counts.merge(kind,1,Integer::sum);
+        }
+        Map<String,Object> snapshot(){
+            var result=new LinkedHashMap<String,Object>(identity);
+            result.put("events_observed",observedEvents);result.put("events_retained",events.size());
+            result.put("events_omitted_from_prefix",observedEvents-events.size());result.put("history_truncated",observedEvents>events.size());
+            result.put("events",List.copyOf(events));result.put("latest_events",Map.copyOf(latest));result.put("event_counts",Map.copyOf(counts));
+            return Map.copyOf(result);
+        }
+    }
+    private FilterObservation bindFilterObservation(String description,CityTerminalNetwork.Action selector,CityTerminalNetwork.Snapshot snapshot,int pages,int recoveries){
+        observedFilters++;
+        FilterObservation observation=null;
+        if(filterObservations.size()<MAX_FILTER_OBSERVATIONS){
+            observation=new FilterObservation(Map.of("filter_index",observedFilters,"step",description,"facility",snapshot.facility(),
+                    "selector",Map.of("verb",selector.verb(),"target",selector.target(),"value",selector.value(),"initial_label",selector.label()),
+                    "next_pages_before_binding",pages,"read_recoveries_before_binding",recoveries));
+            filterObservations.add(observation);
+        }
+        publishFilterObservations();return observation;
+    }
+    private void publishFilterObservations(){
+        h.nativeJourneyEvidence("terminal_filter_observations",Map.of("schema",1,"kind","bound_native_travel_filter_observations_v1",
+                "filters_observed",observedFilters,"filters_omitted",observedFilters-filterObservations.size(),
+                "filters_retained",filterObservations.size(),"filters_truncated",observedFilters>filterObservations.size(),
+                "filter_limit",MAX_FILTER_OBSERVATIONS,"event_prefix_limit",MAX_FILTER_EVENTS,
+                "retention","ordered_prefix_and_latest_per_event_kind",
+                "filters",filterObservations.stream().map(FilterObservation::snapshot).toList()));
+    }
+    private static Map<String,Object> filterSnapshot(CityTerminalNetwork.Snapshot snapshot){
+        return Map.of("facility",snapshot.facility(),"section",snapshot.section().name(),"offset",snapshot.offset(),
+                "total",snapshot.total(),"snapshot_revision",snapshot.revision());
+    }
     /** Owns only fixture observations and actual widget clicks. A server progress
      * observation consumes the enclosing step's original deadline; it never
      * substitutes for an accepted packet response or changes native time. */
@@ -574,6 +623,7 @@ public final class RenderedModernRoadJourneys {
         PendingClick kind;
         long started;
         int readRecoveries;
+        FilterObservation observation;
         CompletableFuture<Integer> progress;
         net.minecraft.server.MinecraftServer progressServer;
         NativePendingRequest(String description){this.description=description;}
@@ -586,6 +636,7 @@ public final class RenderedModernRoadJourneys {
             require(snapshot.facility().equals(pending.facility()),"Native terminal reply changed the pending facility during "+description);
             if(snapshot!=pending){
                 LOG.info("HG_MODERN_TERMINAL_PENDING_REPLY name={} {} reply_section={} reply_offset={} reply={}",description,diagnostic(screen),snapshot.section(),snapshot.offset(),snapshot.message());
+                observe(FilterEvent.ACCEPTED_RESPONSE,snapshot,"accepted_response",Map.of("previous_snapshot",filterSnapshot(pending)));
                 pending=null;progress=null;progressServer=null;return true;
             }
             var refresh=button(screen,"Refresh");if(!refresh.active)return false;
@@ -601,20 +652,31 @@ public final class RenderedModernRoadJourneys {
             if(progress==null){
                 progressServer=mc.getSingleplayerServer();require(progressServer!=null,"Native server absent during terminal read recovery: "+description);
                 var observedServer=progressServer;progress=observedServer.submit(observedServer::getTickCount);
-                LOG.info("HG_MODERN_TERMINAL_READ_PROGRESS_QUEUED name={} {}",description,diagnostic);return false;
+                LOG.info("HG_MODERN_TERMINAL_READ_PROGRESS_QUEUED name={} {}",description,diagnostic);
+                observe(FilterEvent.PROGRESS_QUEUED,pending,"pending_snapshot",Map.of());return false;
             }
             if(!progress.isDone()||System.nanoTime()<nextUiClick)return false;
             int serverTick=progress.join();
             readRecoveries++;
             LOG.info("HG_MODERN_TERMINAL_READ_RECOVERY name={} recovery={} observed_server_tick={} expired={}",description,readRecoveries,serverTick,diagnostic);
+            observe(FilterEvent.PROGRESS_OBSERVED,pending,"pending_snapshot",Map.of("observed_server_tick",serverTick));
             begin(screen,PendingClick.READ_REFRESH,refresh,null);return false;
         }
         void begin(CityTerminalScreen screen,PendingClick nextKind,Button widget,CityTerminalNetwork.Action nextAction){
             pending=screen.snapshot();pendingScreen=screen;kind=nextKind;action=nextAction;started=System.nanoTime();progress=null;progressServer=null;
             clickButton(widget);
             LOG.info("HG_MODERN_TERMINAL_PENDING_CLICK name={} {}",description,diagnostic(screen));
+            if(observation!=null)observation.clicks++;
+            observe(FilterEvent.WIDGET_CLICKED,pending,"before_click",Map.of());
             if(mc.screen==screen&&screen.snapshot()==pending)
                 require(!button(screen,"Refresh").active,"Native click did not enter pending: "+description+"; "+diagnostic(screen));
+        }
+        void observe(FilterEvent event,CityTerminalNetwork.Snapshot snapshot,String role,Map<String,Object> details){
+            if(observation==null)return;
+            var values=new LinkedHashMap<String,Object>(details);
+            values.put("event",event.name());values.put("pending_kind",kind.name());values.put("click_index",observation.clicks);
+            values.put("read_recoveries",readRecoveries);values.put("snapshot_role",role);values.put("snapshot",filterSnapshot(snapshot));
+            observation.add(event.name()+"/"+kind.name(),values);publishFilterObservations();
         }
         private String diagnostic(CityTerminalScreen screen){
             return "kind="+kind+"/verb="+(action==null?"read":action.verb())+"/target="+(action==null?"":action.target())+"/value="+(action==null?"":action.value())
@@ -677,6 +739,7 @@ public final class RenderedModernRoadJourneys {
                 travelSelection=clickedAction.verb().equals("travel_mode")&&snapshot.section()==CityTerminalNetwork.Section.TRAVEL;
                 if(travelSelection){
                     selectionScreen=screen;selectionLabel=clickedAction.label().startsWith("Selected: ")?clickedAction.label().substring("Selected: ".length()):clickedAction.label();
+                    pending.observation=bindFilterObservation(description,clickedAction,snapshot,pages,pending.readRecoveries);
                     beginSelection(screen,snapshot,bound);
                 }else pending.begin(screen,PendingClick.WANTED_ACTION,bound.widget(),clickedAction);
                 return false;
@@ -699,14 +762,17 @@ public final class RenderedModernRoadJourneys {
                         "Native travel filter confirmation is not visibly available: "+description);
                 if(bound.action().label().equals("Selected: "+selectionLabel)){
                     LOG.info("HG_MODERN_TERMINAL_FILTER_CONFIRMED name={} verb={} target={} value={} offset={} retries={} read_recoveries={}",description,clickedAction.verb(),clickedAction.target(),clickedAction.value(),snapshot.offset(),selectionRetries,pending.readRecoveries);
+                    pending.observe(FilterEvent.SELECTION_CONFIRMED,snapshot,"visible_exact_selection",Map.of("selected_label",bound.action().label(),"selection_retries",selectionRetries,"next_pages",pages,"refresh_accepted_since_selection",selectionRefreshAccepted));
                     return true;
                 }
                 require(bound.action().label().equals(selectionLabel)&&selectionRefreshAccepted,
                         "Native travel filter reply did not confirm the requested selection: "+description);
                 if(System.nanoTime()<nextUiClick)return false;
                 selectionRetries++;
+                boolean refreshAccepted=selectionRefreshAccepted;
                 beginSelection(screen,snapshot,bound);
                 LOG.info("HG_MODERN_TERMINAL_FILTER_RESELECT name={} verb={} target={} value={} offset={} retry={} read_recoveries={}",description,clickedAction.verb(),clickedAction.target(),clickedAction.value(),snapshot.offset(),selectionRetries,pending.readRecoveries);
+                pending.observe(FilterEvent.SELECTION_RESELECTED,snapshot,"before_reselection_click",Map.of("selection_retries",selectionRetries,"next_pages",pages,"refresh_accepted_before_click",refreshAccepted));
                 return false;
             }
             // An off-page filter is not evidence of a different selection.

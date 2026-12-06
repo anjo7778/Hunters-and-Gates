@@ -491,6 +491,58 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=200)
+    public static void municipalPowerFeedCapacityControlsRealRetailAndRecovers(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true,true,FacilityKind.GOVERNMENT,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT);
+                var customer=TestHunters.unawakened(helper)){
+            var level=fixture.level;var server=level.getServer();var plan=InfrastructureServer.planFor(level).orElseThrow();
+            var source=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).findFirst().orElseThrow();
+            var shop=fixture.shop.id();var supermarket=plan.powerFacilities().stream().filter(f->f.kind()==FacilityKind.SUPERMARKET).findFirst().orElseThrow();
+            for(var f:plan.powerFacilities())for(var cell:com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(f))
+                level.setBlock(cell.position(),Blocks.AIR.defaultBlockState(),3);
+            customer.state().golds=1_000;customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));
+            long wallet=PlayerGuildFunds.balance(customer.player);
+            int bread=fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD);
+            helper.assertTrue(!com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop).available()
+                    &&!CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet,"Commissioned metadata alone does not produce electricity or settle purchases");
+            for(var f:plan.powerFacilities())for(var cell:com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(f)){
+                var point=cell.position();var expected=com.huntersandgates.city.infrastructure.ModernFacilityTemplates.block(f,point.getX(),point.getY(),point.getZ());
+                helper.assertTrue(expected!=null&&expected.is(cell.block()),"The exact saved template authors the real feeder or meter cell");
+                level.setBlock(point,expected,3);
+            }
+            var full=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(full.available()&&full.capacity()==6&&full.allocated()==5,"Three intact feeds cover the finite demand of the three commissioned connections");
+            var damaged=com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.cells(source).stream()
+                    .filter(c->c.block()==Blocks.REDSTONE_BLOCK&&c.bit()<2).map(c->c.position()).toList();
+            // The original native explosion test remains separate. This deterministic
+            // fixture records exact original cells then removes the real blocks.
+            CityReconstruction.observe(level,damaged);
+            for(var point:damaged)level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            var shortage=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(!shortage.available()&&shortage.capacity()==2&&shortage.allocated()==2
+                    &&com.huntersandgates.citylife.MunicipalPowerService.reading(server,supermarket.id()).available(),
+                    "Partial physical failure supplies priority demand without oversubscribing the remaining feed");
+            helper.assertTrue(CityLifeService.shopOffers(server,shop).isEmpty()
+                    &&!CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet
+                    &&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==bread,"A real utility shortage blocks ordinary retail without financial settlement");
+            var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            helper.assertTrue(restored.hg$getServices().cityLife().municipalPowerObservation(source.id())==4,
+                    "The existing Society save retains the partial physical observation");
+            long cycle=CityLifeService.cycle(server),cityGold=fixture.state.totalGold(),treasury=fixture.state.publicBalance(0);
+            CityReconstruction.advance(level,fixture.state,cycle+1,8);
+            var recovered=com.huntersandgates.citylife.MunicipalPowerService.reading(server,shop);
+            helper.assertTrue(damaged.stream().allMatch(p->level.getBlockState(p).is(Blocks.REDSTONE_BLOCK))
+                    &&recovered.available()&&recovered.capacity()==6
+                    &&fixture.state.publicBalance(0)==treasury-2&&fixture.state.totalGold()==cityGold,
+                    "The existing funded original-block repairs restore the feed and conserve city money");
+            helper.assertTrue(CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-4
+                    &&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==bread-1,"Ordinary native retail resumes with its original stock and wallet");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
     public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
@@ -1426,9 +1478,12 @@ public final class NativeSocietyCityLifeGameTests {
         final ServerLevel level;final HunterSocietySavedData data;final SocietyServicesCarrier carrier;final SocietyServicesState previous;final Tag quarantine;
         final CityLifeState state;final Map<ServerLevel,InfrastructureSavedData> active;final InfrastructureSavedData oldInfrastructure;
         final List<net.minecraft.server.level.ServerPlayer> registered=new ArrayList<>();
+        final boolean municipalPowerPilot;
         InfrastructurePlan.Facility home,training,workshop,hotel,shop,hospital,apartment,police,school;
         Fixture(GameTestHelper helper,boolean facilities)throws Exception{this(helper,facilities,new FacilityKind[0]);}
-        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{
+        Fixture(GameTestHelper helper,boolean facilities,FacilityKind...additional)throws Exception{this(helper,facilities,false,additional);}
+        @SuppressWarnings("unchecked") Fixture(GameTestHelper helper,boolean facilities,boolean municipalPowerPilot,FacilityKind...additional)throws Exception{
+            this.municipalPowerPilot=municipalPowerPilot;
             level=helper.getLevel();data=HunterSocietySavedData.get(level);carrier=(SocietyServicesCarrier)(Object)data;
             previous=carrier.hg$getServices();quarantine=carrier.hg$getQuarantinedServices();carrier.hg$setServices(new SocietyServicesState());carrier.hg$setQuarantinedServices(null);
             state=SocietyServices.state(level.getServer()).cityLife();
@@ -1456,7 +1511,7 @@ public final class NativeSocietyCityLifeGameTests {
             active.put(level,checkpoint);
         }
         private InfrastructurePlan.Facility facility(FacilityKind kind,int x,int z){var footprint=new InfrastructurePlan.Footprint(x,z,x+kind.width()-1,z+kind.depth()-1);
-            return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
+            return new InfrastructurePlan.Facility("f/0/0/"+kind.name().toLowerCase(java.util.Locale.ROOT)+"/0",new SiteKey(0,0),kind,footprint,80,Direction.NORTH,municipalPowerPilot&&com.huntersandgates.city.infrastructure.MunicipalPowerFixtures.supported(kind)?InfrastructurePlan.POWER_TEMPLATE_POLICY:InfrastructurePlan.TEMPLATE_POLICY,InfrastructurePlan.rooms(kind,footprint,80));}
         void buildArena(){var arena=training.rooms().stream().filter(r->r.kind().equals("combat_arena")).findFirst().orElseThrow();
             for(int x=arena.minX();x<=arena.maxX();x++)for(int z=arena.minZ();z<=arena.maxZ();z++){
                 level.setBlock(new BlockPos(x,arena.minY()-1,z),Blocks.SMOOTH_STONE.defaultBlockState(),3);

@@ -96,6 +96,32 @@ final class CityLifeStateTest {
         assertFalse(restored.purchaseNecessities(person.id(),shop,2));
         assertEquals(total,restored.totalGold());
     }
+    @Test void municipalPowerObservationsAreBoundedAndRetainLegacySaveCompatibility(){
+        var state=populated();String shop="f/0/0/shop/0",source="f/0/0/government/0";
+        String original=CityLifeCodec.encode(state);
+        assertEquals(-1,state.municipalPowerObservation(shop));
+        assertEquals(original,CityLifeCodec.encode(CityLifeCodec.decode(original)));
+        state.registerFacility(source,"GOVERNMENT",0,0,"Civic service");
+        assertTrue(state.recordPowerObservation(source,7));
+        assertFalse(state.recordPowerObservation(source,7));
+        assertTrue(state.recordPowerObservation(shop,1));
+        assertEquals(6,MunicipalPowerService.capacity(7));
+        assertEquals(2,MunicipalPowerService.capacity(4));
+        assertEquals(0,MunicipalPowerService.capacity(0));
+        assertEquals(-1,MunicipalPowerService.capacity(-1));
+        assertThrows(IllegalArgumentException.class,()->state.recordPowerObservation(shop,2));
+        assertThrows(IllegalArgumentException.class,()->state.recordPowerObservation("missing",1));
+        String saved=CityLifeCodec.encode(state);
+        var restored=CityLifeCodec.decode(saved);
+        assertEquals(7,restored.municipalPowerObservation(source));
+        assertEquals(1,restored.municipalPowerObservation(shop));
+        assertEquals(saved,CityLifeCodec.encode(restored));
+        assertTrue(restored.forgetPowerObservation(source));
+        assertEquals(-1,CityLifeCodec.decode(CityLifeCodec.encode(restored)).municipalPowerObservation(source));
+        var invalid=JsonParser.parseString(saved).getAsJsonObject();
+        invalid.getAsJsonArray("powerObservations").get(1).getAsJsonObject().addProperty("mask",2);
+        assertThrows(RuntimeException.class,()->CityLifeCodec.decode(invalid.toString()));
+    }
     @Test void workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock(){
         var state=populated();String workshop="f/0/0/workshop/0",shop="f/0/0/shop/0";
         assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));

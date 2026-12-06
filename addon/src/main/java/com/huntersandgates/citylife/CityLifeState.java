@@ -321,6 +321,8 @@ public final class CityLifeState {
     final Map<UUID, TrainingReport> reports = new LinkedHashMap<>();
     final Map<UUID, TrainingReservation> trainingSessions = new LinkedHashMap<>();
     final Map<UUID,RepairJob> repairs=new LinkedHashMap<>();
+    // Physical observations only; immutable source/consumer links come from the saved plan.
+    final Map<String,Integer> powerObservations=new LinkedHashMap<>();
     final Map<UUID,Parcel> parcels=new LinkedHashMap<>();
     final Map<UUID,HunterJourney> hunterJourneys=new LinkedHashMap<>();
     final Map<UUID, Long> recoveryUsedCycle = new LinkedHashMap<>();
@@ -345,6 +347,23 @@ public final class CityLifeState {
     public Collection<TrainingReport> reports() { return List.copyOf(reports.values()); }
     public Collection<TrainingReservation> trainingSessions() { return List.copyOf(trainingSessions.values()); }
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
+    /** -1 means no retained physical observation, not an intact connection. */
+    public int municipalPowerObservation(String facility){return powerObservations.getOrDefault(facility,-1);}
+    static boolean validPowerObservation(Property p,int mask){
+        return p!=null&&mask>=0&&(p.kind.equals("GOVERNMENT")?mask<=7:
+                Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)&&mask<=1);
+    }
+    boolean recordPowerObservation(String facility,int mask){
+        if(!validPowerObservation(properties.get(facility),mask))throw new IllegalArgumentException("Invalid municipal power observation");
+        if(!powerObservations.containsKey(facility)&&powerObservations.size()>=4)throw new IllegalStateException("Municipal pilot observation bound exceeded");
+        Integer old=powerObservations.put(facility,mask);
+        if(old!=null&&old==mask)return false;
+        changed();return true;
+    }
+    boolean forgetPowerObservation(String facility){
+        if(powerObservations.remove(facility)==null)return false;
+        changed();return true;
+    }
     /** Ordinary public retail is held while its existing original-block repair
      * records await inspection or restoration. A threatened block is not proof
      * of actual damage. The repair owner advances the saved cursor; no second

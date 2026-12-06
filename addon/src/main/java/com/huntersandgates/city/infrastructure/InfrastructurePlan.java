@@ -18,6 +18,7 @@ import net.minecraft.world.phys.AABB;
 public final class InfrastructurePlan {
     public static final int POLICY=1, MAX_FACILITIES=288*48, MAX_CANDIDATES=2048;
     public static final String TEMPLATE_POLICY="modern_furnished_v4";
+    public static final String POWER_TEMPLATE_POLICY="modern_furnished_v4_power_pilot";
     public record Footprint(int minX,int minZ,int maxX,int maxZ) {
         public Footprint {
             if(minX>maxX||minZ>maxZ||Math.abs((long)minX)>2_000_000||Math.abs((long)maxX)>2_000_000
@@ -45,12 +46,15 @@ public final class InfrastructurePlan {
             Objects.requireNonNull(site);Objects.requireNonNull(kind);Objects.requireNonNull(footprint);Objects.requireNonNull(facing);
             if(id==null||!id.matches("f/[0-9]{1,2}/[0-9]/[a-z_]{1,32}/[0-9]{1,2}")
                     ||groundY<0||groundY>255||!facing.getAxis().isHorizontal()
-                    ||!TEMPLATE_POLICY.equals(templateId)||rooms==null||rooms.size()>32)
+                    ||!(TEMPLATE_POLICY.equals(templateId)||POWER_TEMPLATE_POLICY.equals(templateId)
+                        &&MunicipalPowerFixtures.supported(kind)&&footprint.width()==kind.width()&&footprint.depth()==kind.depth())
+                    ||rooms==null||rooms.size()>32)
                 throw new IllegalArgumentException("Invalid facility identity or template");
             rooms=List.copyOf(rooms);
             for(Room room:rooms)if(!footprint.contains(room.minX,room.minZ)||!footprint.contains(room.maxX,room.maxZ)
                     ||room.minY<groundY-16||room.maxY>groundY+64)throw new IllegalArgumentException("Room escapes facility reservation");
         }
+        public boolean municipalPowerPilot(){return POWER_TEMPLATE_POLICY.equals(templateId);}
         public int countryId(){return site.countryId();}
         public int cityId(){return site.cityId();}
         public BlockPos entrance(){
@@ -91,6 +95,7 @@ public final class InfrastructurePlan {
     private final long seed;
     private final String geometryFingerprint,roadFingerprint,fingerprint;
     private final List<Facility> facilities;
+    private final List<Facility> powerFacilities;
     private final List<Omission> omissions;
     private final List<CoastalSurvey.Site> coasts;
     private final List<IslandSurvey.Site> islands;
@@ -116,6 +121,14 @@ public final class InfrastructurePlan {
                 list.add(facility);
             }
         }
+        powerFacilities=this.facilities.stream().filter(Facility::municipalPowerPilot).toList();
+        if(!powerFacilities.isEmpty()){
+            if(powerFacilities.size()<2||powerFacilities.size()>4
+                    ||powerFacilities.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT).count()!=1
+                    ||powerFacilities.stream().map(Facility::kind).distinct().count()!=powerFacilities.size()
+                    ||powerFacilities.stream().map(Facility::site).distinct().count()!=1)
+                throw new IllegalArgumentException("Invalid municipal power pilot group");
+        }
         byId=Map.copyOf(ids);var frozen=new HashMap<Long,List<Facility>>();chunks.forEach((k,v)->frozen.put(k,List.copyOf(v)));byChunk=Map.copyOf(frozen);
         fingerprint=hash(canonical());
     }
@@ -124,6 +137,8 @@ public final class InfrastructurePlan {
     public String geometryFingerprint(){return geometryFingerprint;}
     public String roadFingerprint(){return roadFingerprint;}
     public List<Facility> facilities(){return facilities;}
+    /** At most one explicitly versioned group in a new saved plan. */
+    public List<Facility> powerFacilities(){return powerFacilities;}
     public List<Omission> omissions(){return omissions;}
     public List<CoastalSurvey.Site> coasts(){return coasts;}
     public List<IslandSurvey.Site> islands(){return islands;}
@@ -233,7 +248,18 @@ public final class InfrastructurePlan {
             }
         }
         placed.sort(Comparator.comparing(Facility::id));
-        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),placed,omitted,coasts);
+        return new InfrastructurePlan(seed,cities.fingerprint(),roads.fingerprint(),enrollPowerPilot(placed),omitted,coasts);
+    }
+    /** Enroll only an existing, completely reserved civic/retail group. No
+     * additional footprints, road claims or retrofit of restored plans. */
+    static List<Facility> enrollPowerPilot(List<Facility> placed){
+        Set<SiteKey> retailSites=new HashSet<>();
+        for(var f:placed)if(MunicipalPowerFixtures.consumer(f.kind()))retailSites.add(f.site());
+        var source=placed.stream().filter(f->f.kind()==FacilityKind.GOVERNMENT&&retailSites.contains(f.site()))
+                .min(Comparator.comparingInt(Facility::countryId).thenComparingInt(Facility::cityId).thenComparing(Facility::id)).orElse(null);
+        if(source==null)return List.copyOf(placed);
+        return placed.stream().map(f->f.site().equals(source.site())&&MunicipalPowerFixtures.supported(f.kind())
+                ?new Facility(f.id(),f.site(),f.kind(),f.footprint(),f.groundY(),f.facing(),POWER_TEMPLATE_POLICY,f.rooms()):f).toList();
     }
     public static InfrastructurePlan restore(long seed,String geometry,String road,List<Facility> facilities,List<Omission> omissions,String expectedFingerprint) {
         return restore(seed,geometry,road,facilities,omissions,List.of(),expectedFingerprint);

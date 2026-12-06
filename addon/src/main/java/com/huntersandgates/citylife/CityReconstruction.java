@@ -23,7 +23,9 @@ public final class CityReconstruction {
     private CityReconstruction() {}
     public static void observe(ServerLevel level,List<BlockPos> threatened){
         var state=CityLifeService.state(level.getServer());var plan=InfrastructureServer.planFor(level).orElse(null);
-        if(state==null||plan==null||state.repairs.size()>=256)return;
+        if(state==null||plan==null)return;
+        MunicipalPowerService.invalidateThreatened(level,state,plan,threatened);
+        if(state.repairs.size()>=256)return;
         Map<String,List<RepairBlock>> groups=new LinkedHashMap<>();int inspected=0;
         for(BlockPos pos:threatened){
             if(++inspected>512)break;if(!level.hasChunkAt(pos))continue;

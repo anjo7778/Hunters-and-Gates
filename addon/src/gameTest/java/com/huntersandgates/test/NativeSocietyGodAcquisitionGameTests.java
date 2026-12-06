@@ -446,7 +446,19 @@ public final class NativeSocietyGodAcquisitionGameTests {
                                 && tag.getString(DungeonMobLevelAdapter.MARKER_TAG).equals(marker.id())
                                 && lair.bounds().contains(boss.blockPosition()) && boss.isAlive()
                                 && boss.getHealth() == boss.getMaxHealth(),
-                        "The untouched native spawn carries its original instance/encounter/marker provenance and full health");
+                        "The untouched native spawn carries its original instance/encounter/marker provenance and full health"
+                                + ": originalJoinObserved=" + originalNativeBosses.contains(boss)
+                                + ", runtimeSpawn=" + tag.getBoolean(DungeonMobLevelAdapter.RUNTIME_SPAWN_TAG)
+                                + ", instance=" + tag.getString(DungeonMobLevelAdapter.INSTANCE_TAG)
+                                + ", expectedInstance=" + instance.id()
+                                + ", encounter=" + tag.getString(DungeonMobLevelAdapter.ENCOUNTER_TAG)
+                                + ", expectedEncounter=" + encounter.key()
+                                + ", marker=" + tag.getString(DungeonMobLevelAdapter.MARKER_TAG)
+                                + ", expectedMarker=" + marker.id()
+                                + ", inLair=" + lair.bounds().contains(boss.blockPosition())
+                                + ", position=" + boss.blockPosition()
+                                + ", alive=" + boss.isAlive()
+                                + ", health=" + boss.getHealth() + ", maxHealth=" + boss.getMaxHealth());
                 initialBossHealth = boss.getHealth(); initialBossMaxHealth = boss.getMaxHealth();
                 helper.assertTrue(initialBossHealth > 20 && !UniqueAegisLedger.get(server).discovered()
                                 && ExceptionalCrystalLedger.get(server).available(instance.id())

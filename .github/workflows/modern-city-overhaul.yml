@@ -4,6 +4,13 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/modern-city-overhaul]
+  pull_request:
+    branches: [feature/modern-city-overhaul]
+    paths:
+      - 'addon/**'
+      - 'tools/**'
+      - 'tests/**'
+      - '.github/workflows/modern-city-overhaul.yml'
 
 permissions:
   contents: read

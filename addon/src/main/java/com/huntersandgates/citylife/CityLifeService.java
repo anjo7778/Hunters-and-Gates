@@ -250,9 +250,7 @@ public final class CityLifeService {
         }
         if(person.trip==null&&!person.destination.isEmpty())travel(server,state,person,person.destination);
         if (person.trip != null) updateTrip(server, state, person);
-        if (person.trip == null && person.location.equals(person.workplace) && !person.workplace.isEmpty()
-                && person.routine != Routine.EVACUATING && person.routine != Routine.SHELTERED&&person.routine!=Routine.RESPONDING && person.recoveryUntil < 0) {
-            person.routine = Routine.WORKING;
+        if (beginWorkAtDestination(state,person)) {
             if(state.payWork(person.id, cycle)){
                 com.huntersandgates.society.commerce.DutyArmamentService.procureCivilian(server,person.id,cycle);
                 if(InfrastructureServer.isReady(server.overworld(),person.workplace)){
@@ -277,6 +275,20 @@ public final class CityLifeService {
             else {String dealer=CityVehicleDemand.shoppingDestination(server,state,person,plan);if(!dealer.isEmpty()&&!dealer.equals(person.location))travel(server,state,person,dealer);}
         }
         if(!shoppingViewPrepared||person.trip!=null||!person.destination.isEmpty())materialize(server, state, person, plan);
+    }
+
+    /** A saved workplace is not permission to replace a different active routine.
+     * Only the existing commute/working intent can become a working arrival.
+     * Pay, procurement and ownership remain in their original owners. */
+    static boolean beginWorkAtDestination(CityLifeState state,Civilian person){
+        if(person==null||state.civilian(person.id)!=person||person.health<=0
+                ||person.trip!=null||!person.destination.isEmpty()||person.recoveryUntil>=0
+                ||person.workplace.isEmpty()||!person.location.equals(person.workplace)
+                ||(person.routine!=Routine.COMMUTING&&person.routine!=Routine.WORKING))return false;
+        var business=state.business(person.workplace);
+        if(business==null||!business.employees.contains(person.id))return false;
+        person.routine=Routine.WORKING;
+        return true;
     }
 
     private static void travel(MinecraftServer server, CityLifeState state, Civilian person, String destination) {

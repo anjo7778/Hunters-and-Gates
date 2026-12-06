@@ -37,6 +37,45 @@ final class CityLifeStateTest {
         assertFalse(state.payWork(person.id(),5));assertFalse(state.payWork(person.id(),4));assertEquals(total,state.totalGold());
         var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));assertFalse(restored.payWork(person.id(),5));assertEquals(total,restored.totalGold());
     }
+    @Test void onlyArrivedWorkIntentCanEnterWorkingRoutine(){
+        var state=populated();String shop="f/0/0/shop/0";
+        var person=state.civilians().stream().filter(c->c.job()!=Job.STUDENT&&c.job()!=Job.RETIRED).findFirst().orElseThrow();
+        assertTrue(state.employ(person.id(),shop));
+        var business=state.business(shop);long total=state.totalGold(),wallet=person.gold(),cash=business.cash();
+        person.location=shop;
+        for(var routine:List.of(Routine.HOME,Routine.SHOPPING,Routine.LEISURE,Routine.STUDYING,
+                Routine.RECOVERING,Routine.EVACUATING,Routine.SHELTERED,Routine.RESPONDING,Routine.DECEASED)){
+            person.routine=routine;
+            assertFalse(CityLifeService.beginWorkAtDestination(state,person));
+            assertEquals(routine,person.routine);
+        }
+        person.routine=Routine.COMMUTING;person.destination=person.home;
+        assertFalse(CityLifeService.beginWorkAtDestination(state,person));
+        person.destination="";person.trip=UUID.randomUUID();
+        assertFalse(CityLifeService.beginWorkAtDestination(state,person));
+        person.trip=null;person.location=person.home;
+        assertFalse(CityLifeService.beginWorkAtDestination(state,person));
+        person.location=shop;person.recoveryUntil=5;
+        assertFalse(CityLifeService.beginWorkAtDestination(state,person));
+        person.recoveryUntil=-1;person.health=0;
+        assertFalse(CityLifeService.beginWorkAtDestination(state,person));
+        person.health=20;business.employees.remove(person.id());
+        assertFalse(CityLifeService.beginWorkAtDestination(state,person));
+        business.employees.add(person.id());
+        assertEquals(wallet,person.gold());assertEquals(cash,business.cash());
+        assertTrue(CityLifeService.beginWorkAtDestination(state,person));
+        assertEquals(Routine.WORKING,person.routine);
+        assertTrue(state.payWork(person.id(),5));
+        assertTrue(CityLifeService.beginWorkAtDestination(state,person));
+        assertFalse(state.payWork(person.id(),5));
+        assertEquals(total,state.totalGold());
+        person.routine=Routine.SHOPPING;
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        var recovered=restored.civilian(person.id());
+        assertFalse(CityLifeService.beginWorkAtDestination(restored,recovered));
+        assertEquals(Routine.SHOPPING,recovered.routine);
+        assertEquals(total,restored.totalGold());
+    }
     @Test void printSuppliesUseOnlyFundedShopStockAndConserveBothWalletPaths(){
         var state=populated();String shop="f/0/0/shop/0",restaurant="f/0/0/restaurant/0";
         state.registerFacility(restaurant,"RESTAURANT",0,0,"Dining hall");

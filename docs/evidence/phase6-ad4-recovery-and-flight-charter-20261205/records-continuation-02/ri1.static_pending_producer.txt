@@ -1,0 +1,382 @@
+"""Conditional hosted-only static extraction of one exact installed MTR class.
+Preparation is unselected. No native application, compilation or acceptance replay.
+"""
+import base64, hashlib, importlib.util, io, json, os, re, signal, stat, subprocess, sys, threading, time
+from pathlib import Path, PurePosixPath
+import urllib.error, urllib.parse, urllib.request
+import zipfile
+
+SPEC = json.loads(os.environ["STATIC_MTR_INSPECTION_SPEC_JSON"])
+FIXED = json.loads(r'''{"schema":1,"repository":"anjo7778/Hunters-and-Gates","source_commit":"ad4e80d58376cf4ca5306a96729d7fa7132cdb66","source_tree":"15c459566f0d7ca062353745132aa289043fa442","source_parents":["c5526fa75a0f7e34846b0f512a47be13b93b1da6"],"helper_branch":"diagnostic/phase6-pinned-offset-getter-static-20261205","helper_parent":"ad4e80d58376cf4ca5306a96729d7fa7132cdb66","job":"inspect-static-offset-getter","source_pins":[{"path":"addon/dependencies.lock.json","bytes":5113,"sha256":"7f9f18f739cc6b02709729c8fb3896737e0975a757123a2dcc8c3cfee23168d2","git_blob":"71de719ce7de35145f0f7fd5ba6851dca62ded3b"},{"path":"tools/packlib.py","bytes":36561,"sha256":"d54d8d67861de82d2fadca74d53e13c55a680bec3601104cb5a6ecaf615eee56","git_blob":"30975695503c6c91a8e39ff98be6fd88c225478c"}],"dependency":{"name":"Minecraft Transit Railway","projectID":266707,"fileID":8371973,"filename":"MTR-neoforge-4.1.0-beta.2+1.21.1.jar","url":"https://mediafilez.forgecdn.net/files/8371/973/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar","sha256":"ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa","size":110673298,"side":"both","runtimeGroup":"transport","source":"https://www.curseforge.com/minecraft/mc-mods/minecraft-transit-railway/files/8371973"},"target":{"member":"org/mtr/client/VehicleRidingMovement.class","bytes":19746,"sha256":"9e83fc5766272e120b79798bcbcfdc7847db4c7441c686803696803c3de1cd73","class_name":"org.mtr.client.VehicleRidingMovement","method_name":"getRidingVehicleCarNumberAndOffset","parameter_text":"long"},"host":"ubuntu","java_major":21,"javap_options":["-p","-s","-c","-v"],"limits":{"archive_bytes":134217728,"central_entries":32768,"class_bytes":2097152,"process_output_bytes":2097152,"portable_total_bytes":4194304,"receipt_bytes":262144,"process_seconds":1200,"shutdown_seconds":10,"source_path_chars":512},"scope":"Hosted-only static disassembly of one exact pinned installed class. No game, addon compilation, acceptance run, original log/archive request, upstream equivalence or inferred getter result."}''')
+ROOT = Path("tested-source").resolve()
+OUT = Path("pinned-offset-getter-inspection").resolve()
+WORK = Path("pinned-offset-getter-work").resolve()
+REPO = "anjo7778/Hunters-and-Gates"
+API = "https://api.github.com/repos/" + REPO
+TOKEN = os.environ["GH_TOKEN"]
+OUT.mkdir(parents=True, exist_ok=True)
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+def identity(data):
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+            "git_blob": hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()}
+
+def bounded(path, limit):
+    require(path.is_file() and not path.is_symlink(), "Missing or linked fixed input")
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    require(len(data) <= limit, "Fixed input exceeds bound")
+    return data
+
+def file_identity(path):
+    size = path.stat().st_size
+    digest = hashlib.sha256()
+    git = hashlib.sha1(b"blob " + str(size).encode("ascii") + b"\0")
+    seen = 0
+    with path.open("rb") as stream:
+        while chunk := stream.read(1 << 20):
+            seen += len(chunk)
+            digest.update(chunk)
+            git.update(chunk)
+    require(seen == size, "Input changed while hashing")
+    return {"bytes": size, "sha256": digest.hexdigest(), "git_blob": git.hexdigest()}
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+OPENER = urllib.request.build_opener(NoRedirect())
+
+def api(path):
+    request = urllib.request.Request(API + path, headers={
+        "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "phase6-read-only-class-inspection"})
+    with OPENER.open(request, timeout=60) as response:
+        raw = response.read((4 << 20) + 1)
+    require(len(raw) <= 4 << 20, "API response exceeds bound")
+    return json.loads(raw)
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+def safe_relative(name):
+    p = PurePosixPath(name)
+    require(isinstance(name, str) and name and not p.is_absolute()
+            and ".." not in p.parts and "\\" not in name and ":" not in name
+            and not any(ord(c) < 32 or ord(c) == 127 for c in name)
+            and p.as_posix() == name and len(name) <= SPEC["limits"]["source_path_chars"],
+            "Unsafe fixed relative path")
+    return p
+
+def verify_source(report):
+    require(type(SPEC) is dict and type(SPEC.get("ready")) is bool and type(SPEC.get("selected")) is bool,
+            "Missing strict readiness/selection flags")
+    selection = SPEC.get("selection_evidence")
+    require(selection is None or type(selection) is str and re.fullmatch(r"[0-9a-f]{40}", selection),
+            "Invalid separately reviewed selection evidence")
+    expected = dict(FIXED, ready=SPEC["ready"], selected=SPEC["selected"], selection_evidence=selection)
+    require(json.dumps(SPEC, sort_keys=True, separators=(",", ":"), allow_nan=False)
+            == json.dumps(expected, sort_keys=True, separators=(",", ":"), allow_nan=False),
+            "Fixed specification or scalar types differ")
+    require(SPEC["ready"] is True and SPEC["selected"] is True and selection is not None,
+            "Static extraction is unselected or not ready")
+    require(SPEC["repository"] == REPO and os.environ["GITHUB_REPOSITORY"] == REPO
+            and os.environ["GITHUB_EVENT_NAME"] == "push"
+            and os.environ["GITHUB_REF"] == "refs/heads/" + SPEC["helper_branch"]
+            and os.environ["GITHUB_JOB"] == SPEC["job"], "Wrong isolated invocation")
+    require(SPEC["helper_parent"] == SPEC["source_commit"], "Unexpected helper parent")
+    source = api("/git/commits/" + SPEC["source_commit"])
+    helper = api("/git/commits/" + os.environ["GITHUB_SHA"])
+    require(source["tree"]["sha"] == SPEC["source_tree"]
+            and [p["sha"] for p in source["parents"]] == SPEC["source_parents"]
+            and [p["sha"] for p in helper["parents"]] == [SPEC["helper_parent"]],
+            "Wrong actual source tree or ordered parents")
+    require(git("rev-parse", "HEAD") == SPEC["source_commit"]
+            and git("rev-parse", "HEAD^{tree}") == SPEC["source_tree"]
+            and git("status", "--porcelain", "--untracked-files=all") == "", "Source checkout differs or is dirty")
+    for pin in SPEC["source_pins"]:
+        data = bounded(ROOT / str(safe_relative(pin["path"])), 2 << 20)
+        require(identity(data) == {key: pin[key] for key in ("bytes", "sha256", "git_blob")}, "Fixed source pin differs")
+        report["source_files"].append({"path": pin["path"], **identity(data)})
+    report["source_binding_verified"] = True
+
+
+def acquire_class(report):
+    require(not WORK.exists() and not WORK.is_symlink(), "Isolated work path already exists")
+    WORK.mkdir()
+    lock = json.loads(bounded(ROOT / "addon/dependencies.lock.json", 2 << 20).decode("utf-8", "strict"))
+    require(type(lock.get("schema")) is int and lock["schema"] == 1 and lock.get("minecraft") == "1.21.1",
+            "Unexpected dependency-lock format")
+    matches = [row for row in lock["mods"] if type(row) is dict and row.get("projectID") == SPEC["dependency"]["projectID"]]
+    require(len(matches) == 1 and matches[0] == SPEC["dependency"], "Unique exact pinned MTR row not found")
+    module_spec = importlib.util.spec_from_file_location("phase6_pinned_packlib", ROOT / "tools/packlib.py")
+    require(module_spec is not None and module_spec.loader is not None, "Pinned acquisition module unavailable")
+    module = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(module)
+    require(module.MAX_FILE == SPEC["limits"]["archive_bytes"], "Existing acquisition bound differs")
+    module._curseforge(matches[0])
+    acquisition = {"download_function_calls": 0, "cache_scope": "new isolated work directory",
+                   "original_actions_endpoint_requested": False, "complete_verified": False}
+    report["dependency_acquisition"] = acquisition
+    def once(url):
+        require(acquisition["download_function_calls"] == 0 and url == SPEC["dependency"]["url"],
+                "Unexpected or repeated dependency acquisition")
+        acquisition["download_function_calls"] += 1
+        return module.download(url)
+    raw = module.mod_bytes(matches[0], WORK / "cache", fetch=once)
+    facts = identity(raw)
+    require(facts["bytes"] == SPEC["dependency"]["size"] and facts["sha256"] == SPEC["dependency"]["sha256"],
+            "Pinned JAR identity differs after existing acquisition guard")
+    acquisition.update(identity=facts, complete_verified=True)
+    target = SPEC["target"]
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        members = archive.infolist()
+        require(0 < len(members) <= SPEC["limits"]["central_entries"], "JAR central-directory count exceeds bound")
+        chosen = [member for member in members if member.filename == target["member"]]
+        require(len(chosen) == 1, "Missing or duplicate exact installed class member")
+        member = chosen[0]
+        require(not member.is_dir() and not member.flag_bits & 1
+                and member.file_size == target["bytes"] <= SPEC["limits"]["class_bytes"],
+                "Invalid fixed installed class member")
+        with archive.open(member, "r") as stream:
+            data = stream.read(target["bytes"] + 1)
+            require(stream.read(1) == b"", "Class member exceeds fixed size")
+        class_identity = identity(data)
+        require(class_identity["bytes"] == target["bytes"] and class_identity["sha256"] == target["sha256"],
+                "Exact installed class identity differs")
+        report["class_member"] = {"member": member.filename, "identity": class_identity,
+                                  "crc32": member.CRC, "compressed_bytes": member.compress_size,
+                                  "zip_method": member.compress_type, "crc_verified": True,
+                                  "central_entries": len(members), "all_members_crc_verified": False,
+                                  "all_members_hash_verified": False}
+    retained = OUT / "inputs" / str(safe_relative(target["member"]))
+    retained.parent.mkdir(parents=True)
+    retained.write_bytes(data)
+    require(file_identity(retained) == class_identity, "Retained installed class changed")
+    report["class_member"]["retained_path"] = retained.relative_to(OUT).as_posix()
+    report["class_member"]["class_bytes_exported"] = False
+    report["class_member"]["whole_jar_retained"] = False
+    del raw
+    class_path = WORK / "classes" / str(safe_relative(target["member"]))
+    class_path.parent.mkdir(parents=True)
+    class_path.write_bytes(data)
+    require(file_identity(class_path) == class_identity, "Extracted class changed")
+    report["isolated_class"] = {"relative_path": class_path.relative_to(WORK).as_posix(),
+                                **class_identity, "complete": True}
+    return class_path
+
+
+def disassemble(class_path, report):
+    java_home = Path(os.environ["JAVA_HOME"]).resolve()
+    release = bounded(java_home / "release", 64 << 10)
+    release_text = release.decode("utf-8", "strict")
+    versions = re.findall(r'^JAVA_VERSION="([^"]+)"$', release_text, flags=re.MULTILINE)
+    require(len(versions) == 1 and re.match(r"^21(?:[.+-]|$)", versions[0]), "Static disassembler requires JDK 21")
+    executable = java_home / "bin/javap"
+    require(executable.is_file() and not executable.is_symlink(), "JDK javap executable is unavailable or linked")
+    require(file_identity(class_path) == report["class_member"]["identity"], "Installed class changed before javap")
+    command = [str(executable), *SPEC["javap_options"], "-classpath", str(WORK / "classes"), SPEC["target"]["class_name"]]
+    environment = {key: os.environ[key] for key in
+                   ("PATH", "JAVA_HOME", "HOME", "LANG", "LC_ALL", "TMPDIR", "USER", "LOGNAME", "SHELL", "TZ", "CI")
+                   if key in os.environ}
+    environment["LANG"] = "C.UTF-8"
+    environment["LC_ALL"] = "C.UTF-8"
+    # No GitHub/Actions token, JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, GRADLE_OPTS or CLASSPATH reaches the child.
+    target = OUT / "class-disassembly.txt"
+    cap = SPEC["limits"]["process_output_bytes"]
+    row = {"command": command, "working_directory_scope": "isolated work directory outside tested-source",
+           "timeout_seconds": SPEC["limits"]["process_seconds"], "output_cap_bytes": cap,
+           "target_game_or_test_executed": False, "timed_out": False, "overflow": False,
+           "reader_error": None, "eof": False, "bytes_retained": 0, "return_code": None,
+           "process_stopped": False, "reader_stopped": False, "duration_nanos": None,
+           "java_version": versions[0], "java_release_identity": identity(release),
+           "javap_identity": file_identity(executable), "class_identity_before": file_identity(class_path)}
+    report["static_process"] = row
+    process = None
+    reader = None
+    began = time.monotonic_ns()
+    def stop_group():
+        if process is not None:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+    try:
+        process = subprocess.Popen(command, cwd=WORK, env=environment, stdin=subprocess.DEVNULL,
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+        report["javap_started"] = True
+        def drain():
+            try:
+                with target.open("wb") as output:
+                    while True:
+                        chunk = process.stdout.read(65536)
+                        if not chunk:
+                            row["eof"] = True
+                            break
+                        remaining = cap - row["bytes_retained"]
+                        keep = chunk[:max(0, remaining)]
+                        output.write(keep)
+                        row["bytes_retained"] += len(keep)
+                        if len(chunk) > remaining:
+                            row["overflow"] = True
+                            stop_group()
+                            break
+            except Exception as error:
+                row["reader_error"] = type(error).__name__
+                stop_group()
+            finally:
+                process.stdout.close()
+        reader = threading.Thread(target=drain, daemon=True)
+        reader.start()
+        try:
+            row["return_code"] = process.wait(timeout=SPEC["limits"]["process_seconds"])
+        except subprocess.TimeoutExpired:
+            row["timed_out"] = True
+            stop_group()
+            row["return_code"] = process.wait(timeout=SPEC["limits"]["shutdown_seconds"])
+        reader.join(timeout=SPEC["limits"]["shutdown_seconds"])
+        if reader.is_alive():
+            stop_group()
+            reader.join(timeout=SPEC["limits"]["shutdown_seconds"])
+    finally:
+        if process is not None and process.poll() is None:
+            stop_group()
+            try:
+                process.wait(timeout=SPEC["limits"]["shutdown_seconds"])
+            except subprocess.TimeoutExpired:
+                pass
+        if reader is not None and reader.is_alive():
+            reader.join(timeout=SPEC["limits"]["shutdown_seconds"])
+        row["process_stopped"] = process is not None and process.poll() is not None
+        row["reader_stopped"] = reader is not None and not reader.is_alive()
+        row["duration_nanos"] = time.monotonic_ns() - began
+    require(row["process_stopped"] and row["reader_stopped"], "Static process/output reader did not stop")
+    if target.is_file():
+        row["output"] = {**file_identity(target), "retained_path": target.relative_to(OUT).as_posix()}
+    require(not row["timed_out"] and not row["overflow"] and row["reader_error"] is None
+            and row["eof"] and row["return_code"] == 0, "Complete static disassembly was not produced")
+    after = file_identity(class_path)
+    require(after == report["class_member"]["identity"], "Installed class changed during javap")
+    row["class_identity_after"] = after
+    row["class_unchanged"] = True
+    return target
+
+
+def inspect_disassembly(path, report):
+    raw = bounded(path, SPEC["limits"]["process_output_bytes"])
+    text = raw.decode("utf-8", "strict")
+    require(raw and text.endswith("\n") and "\x00" not in text, "Incomplete or invalid disassembly text")
+    lines = [line + "\n" for line in text.split("\n")[:-1]]
+    name = SPEC["target"]["method_name"]
+    declarations = [index for index, line in enumerate(lines)
+                    if re.fullmatch(r"  \S[^\r\n]*\b" + re.escape(name) + r"\([^()\r\n]*\);(?:\r?\n)?", line)]
+    require(len(declarations) == 1, "Getter declaration is missing or ambiguous")
+    start = declarations[0]
+    require(re.search(r"\(" + re.escape(SPEC["target"]["parameter_text"]) + r"\);", lines[start]),
+            "Getter's displayed original parameter differs")
+    end = next((index for index in range(start + 1, len(lines))
+                if re.match(r"  \S", lines[index]) or lines[index].rstrip("\r\n") == "}"), len(lines))
+    require(end < len(lines) and end > start + 1, "Getter's complete block boundary is unavailable")
+    block = "".join(lines[start:end])
+    descriptors = re.findall(r"^    descriptor: (\S+)\r?$", block, flags=re.MULTILINE)
+    require(len(descriptors) == 1 and descriptors[0].startswith("(J)") and len(descriptors[0]) > 3,
+            "Actual getter descriptor is missing, ambiguous or has different parameters")
+    require(len(re.findall(r"^    Code:\r?$", block, flags=re.MULTILINE)) == 1
+            and re.search(r"^ +0:\s+\S", block, flags=re.MULTILINE),
+            "Getter's original Code block is unavailable")
+    require(len(re.findall(r"^\s*this_class:\s+#[0-9]+\s+// org/mtr/client/VehicleRidingMovement\r?$", text,
+                           flags=re.MULTILINE)) == 1, "Disassembled class owner differs or is ambiguous")
+    start_byte = len("".join(lines[:start]).encode("utf-8"))
+    block_bytes = block.encode("utf-8")
+    report["disassembly"] = {"identity": identity(raw), "complete_process_output": True,
+                             "encoding": "utf-8", "method_declarations": 1,
+                             "actual_declaration": lines[start].rstrip("\r\n"),
+                             "actual_descriptor": descriptors[0],
+                             "method_start_line": start + 1, "method_end_line_exclusive": end + 1,
+                             "method_start_utf8_byte": start_byte, "method_end_utf8_byte": start_byte + len(block_bytes),
+                             "method_identity": identity(block_bytes),
+                             "exception_table_heading_observed": bool(re.search(r"^      Exception table:\r?$", block, flags=re.MULTILINE)),
+                             "control_flow_interpreted": False,
+                             "exception_table_absence_means_zero_claimed": False,
+                             "tool_output_scope": "Complete javap -p -s -c -v output; stdout and stderr combined without byte rewriting."}
+
+
+def portable(report):
+    candidates = []
+    used = SPEC["limits"]["receipt_bytes"]
+    process = report.get("static_process", {})
+    output = process.get("output")
+    if output is not None:
+        require(process.get("process_stopped") is True and process.get("reader_stopped") is True,
+                "Cannot export a live static-process output")
+        require(output.get("retained_path") == "class-disassembly.txt", "Unexpected static output path")
+        path = OUT / output["retained_path"]
+        facts = file_identity(path)
+        require(facts == {key: output[key] for key in ("bytes", "sha256", "git_blob")}
+                and facts["bytes"] <= SPEC["limits"]["process_output_bytes"],
+                "Retained static output changed or exceeds bound")
+        # complete means the whole retained file; capture flags separately disclose a refused incomplete process output.
+        entry = {"path": output["retained_path"], "kind": "original_static_process_output", **facts, "complete": True}
+        if used + facts["bytes"] <= SPEC["limits"]["portable_total_bytes"]:
+            entry["state"] = "emitted"
+            used += facts["bytes"]
+            candidates.append((entry, path))
+        else:
+            entry["state"] = "omitted_aggregate_portable_bound"
+        report["portable_files"].append(entry)
+    data = (json.dumps(report, indent=2) + "\n").encode("utf-8")
+    (OUT / "inspection.json").write_bytes(data)
+    require(len(data) <= SPEC["limits"]["receipt_bytes"], "Inspection receipt exceeds portable bound")
+    receipt = {"path": "inspection.json", "kind": "derived_receipt", **identity(data), "complete": True, "state": "emitted"}
+    candidates.insert(0, (receipt, OUT / "inspection.json"))
+    for entry, path in candidates:
+        raw = bounded(path, SPEC["limits"]["portable_total_bytes"])
+        require(identity(raw) == {key: entry[key] for key in ("bytes", "sha256", "git_blob")},
+                "Portable bytes changed after inspection")
+        encoded = base64.b64encode(raw).decode("ascii")
+        count = (len(encoded) + 767) // 768
+        header = {**entry, "source_commit": SPEC["source_commit"], "helper_commit": os.environ["GITHUB_SHA"],
+                  "archive_sha256": SPEC["dependency"]["sha256"], "base64_bytes": len(encoded), "chunk_count": count}
+        print("HG_PHASE6_IO_SOURCE_FILE " + json.dumps(header, sort_keys=True))
+        for index in range(count):
+            print("HG_PHASE6_IO_SOURCE_BASE64 " + json.dumps({
+                "path": entry["path"], "index": index, "total": count,
+                "data": encoded[index * 768:(index + 1) * 768]}, sort_keys=True))
+    print("HG_PHASE6_IO_SOURCE_COMPLETE " + json.dumps({
+        "source_commit": SPEC["source_commit"], "helper_commit": os.environ["GITHUB_SHA"],
+        "receipt": identity(data), "emitted": [entry["path"] for entry, _ in candidates],
+        "omitted": [row for row in report["portable_files"] if row["state"] != "emitted"],
+        "native_acceptance_granted": False}, sort_keys=True))
+
+
+def main(report):
+    verify_source(report)
+    class_path = acquire_class(report)
+    path = disassemble(class_path, report)
+    inspect_disassembly(path, report)
+    require(git("status", "--porcelain", "--untracked-files=all") == "", "Source checkout changed during static inspection")
+    report["source_checkout_unchanged"] = True
+    report["status"] = "static_disassembly_complete"
+
+
+if __name__ == "__main__":
+    report = {"schema": 1, "kind": "pinned_installed_mtr_static_disassembly", "status": "started",
+              "fixed_spec": SPEC, "source_commit": SPEC["source_commit"], "source_tree": SPEC["source_tree"],
+              "helper_commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "job": os.environ["GITHUB_JOB"],
+              "source_files": [], "portable_files": [], "javap_started": False,
+              "native_acceptance_granted": False, "native_gameplay_run": False,
+              "addon_compilation_or_tests_run": False, "original_actions_log_or_artifact_requested": False,
+              "scope": SPEC["scope"]}
+    try:
+        main(report)
+    except Exception as error:
+        report.update(status="inspection_error", error_type=type(error).__name__,
+                      error_message=str(error)[:512], http_status=getattr(error, "code", None))
+    finally:
+        portable(report)
+    if report["status"] != "static_disassembly_complete":
+        raise SystemExit(1)

@@ -40,7 +40,7 @@ public final class CityNavigationService {
         var transport=TransportService.state(player.server);
         if(plan==null||roads==null||transport==null||!ModernWorldServer.enabled(player.serverLevel()))return "Road navigation is unavailable in this world.";
         var from=plan.facility(origin).orElse(null);var to=plan.facility(destination).orElse(null);
-        if(from==null||to==null||from.id().equals(to.id())||player.distanceToSqr(Vec3.atCenterOf(from.terminal()))>24*24)
+        if(from==null||to==null||from.id().equals(to.id())||!CityTerminalAccess.permitted(player,from.id()))
             return "Choose another destination at a nearby city terminal.";
         var router=new RoadVehicleRoute(roads);var target=new Point(to.entrance().getX(),to.entrance().getZ());var closures=transport.closedRoadEdges();
         ACTIVE.remove(player);

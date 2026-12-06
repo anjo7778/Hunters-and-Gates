@@ -9,6 +9,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import com.huntersandgates.worldgen.provider.CityGenerationProviders;
 import com.huntersandgates.worldgen.provider.CityProviderBinding;
 import com.huntersandgates.worldgen.provider.CityProviderServer;
+import com.huntersandgates.cityprovider.CityMarketFrontagePolicy;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import java.nio.file.Files;
@@ -24,6 +25,10 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.BooleanSupplier;
 import me.daddychurchill.CityWorld.api.CityWorldAPI;
 import me.daddychurchill.CityWorld.api.LotInfo;
+import me.daddychurchill.CityWorld.Clipboard.ClipboardLot;
+import me.daddychurchill.CityWorld.Plats.RoadLot;
+import me.daddychurchill.CityWorld.compat.BlockFace;
+import me.daddychurchill.CityWorld.worldgen.CityWorldChunkGenerator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -42,6 +47,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.HitResult;
@@ -69,6 +75,7 @@ public final class CityProviderPreview {
     private final String requestedBuilding=System.getProperty("huntersgates.cityPreviewSchematic","");
     private final boolean tellus=Boolean.getBoolean("huntersgates.cityPreviewTerrain");
     private final boolean civilization=Boolean.getBoolean("huntersgates.cityPreviewCivilization");
+    private final boolean marketFrontageWalk=Boolean.getBoolean("huntersgates.cityPreviewMarketFrontage");
     private final String diagnosticWorld=System.getProperty("huntersgates.cityPreviewExistingWorld","");
     private int creationStage,guiFrames,creationCaptureAfter;
     private boolean creationCaptured;
@@ -82,6 +89,8 @@ public final class CityProviderPreview {
     private int stage, worldFrames, captureAfter;
     private int marketCloseIndex;
     private boolean marketClosePreparing;
+    private CompletableFuture<Map<String,Object>> marketWalkOperation;
+    private volatile Map<String,Object> marketWalkProof,marketReopenFrontage;
     private long stepStart=started;
     private long betaWarningSeen,lastCaptureReport;
     private String phase="native title screen", capture;
@@ -115,6 +124,8 @@ public final class CityProviderPreview {
         if(furnishings&&(!architecture||!net.neoforged.fml.ModList.get().isLoaded("mcwfurnitures")||!requestedBuilding.isEmpty()))throw new IllegalStateException("Native furniture preview requires its explicit original binary profile and native house selection");
         if(!requestedBuilding.isEmpty()&&(!architecture||!ORIGINAL_BUILDINGS.contains(requestedBuilding)))throw new IllegalStateException("Requested original building is not in the native preview library");
         if(civilization&&!tellus)throw new IllegalStateException("Native infrastructure preview requires its exact Tellus construction profile");
+        if(marketFrontageWalk&&(!originalResidence||tellus||civilization||!"hg_market_lane_homes_01".equals(requestedBuilding)))
+            throw new IllegalStateException("Three-shop walking requires the exact original market in the normal vanilla preview");
         if(!diagnosticWorld.isEmpty()&&(!civilization||!diagnosticWorld.matches("[A-Za-z0-9_-]{1,80}")))throw new IllegalStateException("Invalid isolated diagnostic world");
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::render);
@@ -247,7 +258,7 @@ public final class CityProviderPreview {
                         if(civilization)checks.add(ConstructionSpaceDiagnostics.observe(level,city));
                         throw new IllegalStateException("No actual residence within the bounded preview area");
                     }
-                    var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),this::previewRoad,128,8,30_000L);
+                    var house=homes.getFirst();var roads=CityWorldAPI.findLots(level,house.chunk().getMiddleBlockPosition(house.streetLevel()),this::residentialRoad,128,8,30_000L);
                     if(roads.isEmpty())throw new IllegalStateException("No native residential road for a clear street view");
                     return new ResidenceView(house,List.copyOf(roads));
                 });
@@ -271,6 +282,23 @@ public final class CityProviderPreview {
                 if(isMarketResidence()&&marketCloseIndex<3){
                     prepareClientFlight();final int index=marketCloseIndex;operation=onServer(()->positionMarketShop(index));marketClosePreparing=true;
                     phase("prepare actual individual shop front "+(index+1));return;
+                }
+                if(marketFrontageWalk&&marketWalkOperation==null){
+                    marketWalkOperation=new CompletableFuture<>();
+                    operation=onServer(()->{
+                        var level=player().serverLevel();
+                        var doors=nativeMarketStorefronts(level).stream().map(front->new CityMarketFrontageWalk.Door(front.block(),front.door(),front.facing())).toList();
+                        var nativeWalk=CityMarketFrontageWalk.begin(level,residenceFootprint,doors);
+                        nativeWalk.whenComplete((proof,error)->{if(error==null)marketWalkOperation.complete(proof);else marketWalkOperation.completeExceptionally(error);});
+                        marketWalkOperation.whenComplete((proof,error)->{if(marketWalkOperation.isCancelled())nativeWalk.cancel(false);});
+                    });
+                    phase("native visitors walk from roads into all three actual shops");return;
+                }
+                if(marketFrontageWalk&&marketWalkProof==null){
+                    if(!operation.isDone())return;
+                    operation.join();
+                    if(!marketWalkOperation.isDone())return;
+                    marketWalkProof=marketWalkOperation.join();
                 }
                 if(tellus&&!ruralCaptured){advanceRuralPreview();return;}
                 operation=onServer(()->{
@@ -303,6 +331,11 @@ public final class CityProviderPreview {
                     var nativeLot=CityGenerationProviders.forWorld(level).orElseThrow().peekLot(level,lots.getFirst().chunk());
                     if(nativeLot.isEmpty())throw new IllegalStateException("Rejoined generated lot lost planned metadata");
                     positionAtResidence(lots.getFirst());
+                    if(marketFrontageWalk){
+                        marketReopenFrontage=CityMarketFrontageWalk.observeFrontage(level,residenceFootprint);
+                        if(!marketReopenFrontage.equals(marketWalkProof.get("frontage")))
+                            throw new IllegalStateException("Actual market footprint or native frontage changed across fresh-server reopen");
+                    }
                     checks.add(Map.of("step","same-provider real disk-save and fresh native server rejoin","binding",initialBinding.toString(),"lot",nativeLot.orElseThrow().id(),"checkpoint",file.getFileName().toString()));
                 });next("verify actual reopened provider and furniture");
             }else if(stage==15&&operation.isDone()){
@@ -314,6 +347,7 @@ public final class CityProviderPreview {
             }
         }catch(Throwable error){
             finished=true;
+            if(marketWalkOperation!=null&&!marketWalkOperation.isDone())marketWalkOperation.cancel(false);
             try(NativeImage failure=Screenshot.takeScreenshot(mc.getMainRenderTarget())){
                 Files.createDirectories(output);failure.writeToFile(output.resolve("failure.png"));
             }catch(Exception captureFailure){error.addSuppressed(captureFailure);}
@@ -393,6 +427,12 @@ public final class CityProviderPreview {
         // country-aligned site can share that map with wilderness; its actual
         // HG road reservation and later real asphalt columns decide this view.
         return lot.isRoad()&&(civilization?constructionRoads!=null&&constructionRoads.reservesChunk(lot.chunk().x,lot.chunk().z):lot.naturePercent()<.6);
+    }
+    private boolean residentialRoad(LotInfo lot){
+        // A residence's real road can share its platmap with wilderness. Downtown
+        // density is not a residential view condition; actual asphalt, clearance,
+        // distance and first facade contact still decide whether the view exists.
+        return lot.isRoad()&&(!civilization||constructionRoads!=null&&constructionRoads.reservesChunk(lot.chunk().x,lot.chunk().z));
     }
     /** Optional transport-bearing types load only in the admitted full construction diagnostic. */
     private static final class ConstructionSpaceDiagnostics {
@@ -662,7 +702,7 @@ public final class CityProviderPreview {
         if(firstObservation&&originalResidence){
             if(!ORIGINAL_BUILDINGS.contains(lot.schematicName())||furniture.getOrDefault("minecraft:light_blue_bed",0)<12)
                 throw new IllegalStateException("The architecture preview requires the actual original furnished building");
-            checks.add(Map.of("step","observed original HG architecture","schematic",lot.schematicName(),"blocks",furniture,"provider",initialBinding.version(),"configuration",initialBinding.configurationHash()));
+            checks.add(Map.of("step","observed original HG architecture","schematic",lot.schematicName(),"blocks",furniture,"provider",initialBinding.version(),"configuration",initialBinding.configurationHash(),"frontage_policy",CityMarketFrontagePolicy.POLICY));
         }
         setView(chosen,look);
     }
@@ -791,6 +831,139 @@ public final class CityProviderPreview {
         row.put("door",List.of(front.door().getX(),front.door().getY(),front.door().getZ()));row.put("native_door_hit",List.of(doorHit.getX(),doorHit.getY(),doorHit.getZ()));row.put("native_door_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(doorHit).getBlock()).toString());row.put("door_contact",List.of(doorContact.x,doorContact.y,doorContact.z));row.put("facing",front.facing().toString());
         row.put("camera_foot",List.of(chosen.x,chosen.y,chosen.z));row.put("look",List.of(look.x,look.y,look.z));row.put("native_support",support);row.put("native_sky_visible",true);row.put("native_body_collision_free",true);row.put("camera_surface","actual_original_paved_forecourt");checks.add(row);setView(chosen,look);
     }
+    private record RejectedStreetRay(LotInfo road,Vec3 foot,Vec3 target,BlockPos contact,String block,String reason){}
+    private static final class StreetViewDiagnostics {
+        private static final int PER_ROAD_LIMIT=16,TOTAL_LIMIT=128;
+        private final List<RejectedStreetRay> samples=new ArrayList<>();
+        private final Map<Long,Integer> perRoad=new LinkedHashMap<>();
+        private final Map<String,Integer> reasons=new LinkedHashMap<>();
+        private int rejected;
+        private String collectionFault="";
+        private void reject(LotInfo road,Vec3 foot,Vec3 target,BlockPos contact,String block,String reason){
+            // Retain only already observed ray facts. Optional diagnostics cannot
+            // change a decision, query another chunk, or mask the original failure.
+            if(!collectionFault.isEmpty())return;
+            try{
+                rejected++;reasons.merge(reason,1,Integer::sum);
+                if(samples.size()>=TOTAL_LIMIT)return;
+                long key=road.chunk().toLong();int count=perRoad.getOrDefault(key,0);
+                if(count>=PER_ROAD_LIMIT)return;
+                samples.add(new RejectedStreetRay(road,foot,target,contact==null?null:contact.immutable(),block,reason));
+                perRoad.put(key,count+1);
+            }catch(RuntimeException|LinkageError error){collectionFault=error.getClass().getName();}
+        }
+    }
+    private String residentialStreetRejection(ServerLevel level,LotInfo house,BlockPos contact){
+        // Preserve the original predicates and their short-circuit order.
+        if(architecture){
+            if(!residenceFootprint.contains(net.minecraft.world.level.ChunkPos.asLong(contact.getX()>>4,contact.getZ()>>4)))return "outside_residence_footprint";
+            if(contact.getY()<residenceFloorY)return "below_residence_floor";
+            if(originalResidence&&!CityWorldAPI.lotAtIfPlanned(level,contact).map(value->house.schematicName().equals(value.schematicName())).orElse(false))return "schematic_mismatch_or_unplanned";
+            if(level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LEAVES))return "leaves";
+            if(level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LOGS))return "logs";
+        }else if(contact.getX()<house.chunk().getMinBlockX()-2||contact.getX()>house.chunk().getMaxBlockX()+2
+                ||contact.getZ()<house.chunk().getMinBlockZ()-2||contact.getZ()>house.chunk().getMaxBlockZ()+2)return "outside_native_lot_bounds";
+        return null;
+    }
+    private Map<String,Object> plannedResidentialLot(ServerLevel level,ChunkPos chunk){
+        var row=new LinkedHashMap<String,Object>();row.put("chunk",List.of(chunk.x,chunk.z));
+        try{
+            var planned=CityWorldAPI.lotAtIfPlanned(level,chunk.getMiddleBlockPosition(64));
+            row.put("metadata_state",planned.isPresent()?"planned":"unavailable_or_unplanned");
+            if(planned.isPresent()){
+                var lot=planned.orElseThrow();row.put("native_lot",lot.toString());row.put("native_road",lot.isRoad());
+                row.put("lot_style",lot.lotStyle().name());row.put("lot_class",lot.lotClass());row.put("nature_percent",lot.naturePercent());
+                row.put("downtown_eligible",previewRoad(lot));row.put("residential_eligible",residentialRoad(lot));
+            }
+        }catch(RuntimeException|LinkageError error){row.put("metadata_state","unavailable");row.put("metadata_fault",error.getClass().getName());}
+        return row;
+    }
+    /** Already-planned metadata only; no chunk loads, new plans or claim of physical street access. */
+    private Map<String,Object> observeResidentialRoadSelection(ServerLevel level,LotInfo house,boolean captureObservation){
+        var row=new LinkedHashMap<String,Object>();row.put("step","observed native residential road selection");
+        row.put("scope","PLANNED_METADATA_ONLY_NOT_PHYSICAL_ACCESS");row.put("capture_observation",captureObservation);
+        row.put("house",house.toString());row.put("search_max_blocks",128);row.put("search_limit",8);row.put("search_budget_ms",30_000);
+        var selected=new ArrayList<Map<String,Object>>();var perimeter=new ArrayList<Map<String,Object>>();
+        row.put("selected_roads",selected);row.put("perimeter_edges",perimeter);row.put("collection_complete",false);
+        try{
+            if(residentialRoads.size()>8||residenceFootprint.isEmpty()||residenceFootprint.size()>9)
+                throw new IllegalStateException("Residential metadata exceeds the existing observation bounds");
+            for(var road:residentialRoads){
+                var observed=plannedResidentialLot(level,road.chunk());observed.put("discovery_snapshot",road.toString());selected.add(observed);
+            }
+            if(!(level.getChunkSource().getGenerator() instanceof CityWorldChunkGenerator nativeGenerator))
+                throw new IllegalStateException("Native residential context is unavailable");
+            var context=nativeGenerator.getContext(level);
+            BlockFace[] sides={BlockFace.NORTH,BlockFace.SOUTH,BlockFace.EAST,BlockFace.WEST};
+            int[][] offsets={{0,-1},{0,1},{1,0},{-1,0}};
+            for(long key:residenceFootprint.stream().sorted().toList()){
+                var chunk=new ChunkPos(key);var map=context.peekPlatMap(chunk.x,chunk.z);
+                var nativeLot=map==null?null:map.getLot(chunk.x-map.originX,chunk.z-map.originZ);
+                for(int side=0;side<4;side++){
+                    var adjacent=new ChunkPos(chunk.x+offsets[side][0],chunk.z+offsets[side][1]);
+                    if(residenceFootprint.contains(adjacent.toLong()))continue;
+                    var edge=plannedResidentialLot(level,adjacent);perimeter.add(edge);
+                    edge.put("footprint_chunk",List.of(chunk.x,chunk.z));edge.put("side",sides[side].name());
+                    var adjacentMap=context.peekPlatMap(adjacent.x,adjacent.z);
+                    var adjacentLot=adjacentMap==null?null:adjacentMap.getLot(adjacent.x-adjacentMap.originX,adjacent.z-adjacentMap.originZ);
+                    edge.put("native_road_lot_state",adjacentLot==null?"unavailable_or_unplanned":adjacentLot instanceof RoadLot?"road_lot":"other_lot");
+                    edge.put("platmap_relation",map==null||adjacentMap==null?"unavailable_or_unplanned":adjacentMap==map?"same":"different");
+                    edge.put("opening_state",nativeLot==null?"unavailable_or_unplanned":"not_clipboard");
+                    if(nativeLot instanceof ClipboardLot clip){
+                        var mask=clip.roadOpening(context,sides[side]);var columns=new ArrayList<Integer>();
+                        if(mask!=null){
+                            if(mask.length!=16)throw new IllegalStateException("Unexpected native road opening width");
+                            for(int column=0;column<mask.length;column++)if(mask[column])columns.add(column);
+                        }
+                        edge.put("opening_state",columns.isEmpty()?"no_opening":"observed");edge.put("native_opening_columns",columns);
+                    }
+                }
+            }
+            row.put("collection_complete",selected.stream().noneMatch(value->value.containsKey("metadata_fault"))&&perimeter.stream().noneMatch(value->value.containsKey("metadata_fault")));
+        }catch(RuntimeException|LinkageError error){row.put("collection_fault",error.getClass().getName()+": "+error.getMessage());}
+        return row;
+    }
+    private void diagnoseResidentialStreet(ServerLevel level,LotInfo house,int candidates,Map<String,Integer> firstHits,StreetViewDiagnostics diagnostic,boolean captureObservation,Map<String,Object> roadSelection){
+        try{
+            var rows=new ArrayList<Map<String,Object>>();
+            for(var sample:diagnostic.samples){
+                var row=new LinkedHashMap<String,Object>();
+                row.put("road_chunk",List.of(sample.road().chunk().x,sample.road().chunk().z));
+                row.put("camera_foot",List.of(sample.foot().x,sample.foot().y,sample.foot().z));
+                row.put("target",List.of(sample.target().x,sample.target().y,sample.target().z));
+                row.put("rejection",sample.reason());row.put("hit_block",sample.block());
+                row.put("hit_position",sample.contact()==null?List.of():List.of(sample.contact().getX(),sample.contact().getY(),sample.contact().getZ()));
+                row.put("hit_native_lot_state","no_block_contact");row.put("hit_native_schematic","");
+                if(sample.contact()!=null){
+                    try{
+                        // This nonblocking metadata query never plans or loads chunks.
+                        // It is performed only after the original search has failed.
+                        var lot=CityWorldAPI.lotAtIfPlanned(level,sample.contact());
+                        row.put("hit_native_lot_state",lot.isPresent()?"planned":"unplanned");
+                        row.put("hit_native_schematic",lot.map(LotInfo::schematicName).orElse(""));
+                        row.put("hit_native_lot_class",lot.map(LotInfo::lotClass).orElse(""));
+                    }catch(RuntimeException|LinkageError error){row.put("hit_native_lot_state","unavailable");row.put("metadata_fault",error.getClass().getName());}
+                }
+                rows.add(row);
+            }
+            var facts=new LinkedHashMap<String,Object>();facts.put("schema",1);facts.put("scope","READ_ONLY_FAILED_RESIDENTIAL_VIEW_NO_ACCEPTANCE");
+            facts.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));facts.put("seed",seed);facts.put("world",folder);
+            facts.put("provider_version",initialBinding==null?"":initialBinding.version());facts.put("configuration",initialBinding==null?"":initialBinding.configurationHash());
+            facts.put("terrain_mode",tellus?"tellus":"vanilla");facts.put("architecture_mode",furnishings?"native_furnishings_1":architecture?"original_3":"legacy");facts.put("civilization_mode",civilization?"native_construction_2":"none");
+            facts.put("requested_architecture_building",requestedBuilding);facts.put("capture_observation",captureObservation);facts.put("house",house.toString());
+            facts.put("road_selection",roadSelection);
+            facts.put("residence_floor_y",residenceFloorY);facts.put("eye_height",player().getEyeHeight());
+            facts.put("footprint_chunks",residenceFootprint.stream().sorted().map(key->{var chunk=new net.minecraft.world.level.ChunkPos(key);return List.of(chunk.x,chunk.z);}).toList());
+            facts.put("candidates",candidates);facts.put("first_hits",firstHits);facts.put("rejection_counts",diagnostic.reasons);
+            facts.put("recorded_rejection_count",diagnostic.rejected);facts.put("retained_ray_count",rows.size());facts.put("omitted_ray_count",Math.max(0,diagnostic.rejected-rows.size()));
+            facts.put("samples_per_road_limit",StreetViewDiagnostics.PER_ROAD_LIMIT);facts.put("total_sample_limit",StreetViewDiagnostics.TOTAL_LIMIT);
+            facts.put("sampling","first_rejected_rays_per_road_chunk_in_original_search_order");
+            facts.put("collection_complete",diagnostic.collectionFault.isEmpty());facts.put("collection_fault",diagnostic.collectionFault);facts.put("rays",rows);
+            byte[] data=new GsonBuilder().create().toJson(facts).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            if(data.length>262_144)throw new IllegalStateException("Read-only native street diagnostic exceeds its byte bound");
+            Files.createDirectories(output);Files.write(output.resolve("native-residential-view-diagnostic.json"),data);
+        }catch(Exception|LinkageError error){LogUtils.getLogger().warn("Cannot retain optional failed native residential view diagnostic",error);}
+    }
     private void positionResidentialStreet(boolean captureObservation){
         var house=lots.getFirst();var level=player().serverLevel();
         if(!captureObservation&&isMarketResidence()){
@@ -798,9 +971,11 @@ public final class CityProviderPreview {
             for(long cell:residenceFootprint){var at=new net.minecraft.world.level.ChunkPos(cell);level.getChunk(at.x,at.z,net.minecraft.world.level.chunk.status.ChunkStatus.FULL,true);}
             checks.add(Map.of("step","restored original residence chunks before saved parking","actual_chunk_count",residenceFootprint.size()));
         }
+        var roadSelection=observeResidentialRoadSelection(level,house,captureObservation);checks.add(roadSelection);
         Vec3 chosen=null,look=null;BlockPos observedHit=null;double best=Double.MAX_VALUE;int candidates=0;
         int[] targetOffsets=architecture?new int[]{0,-4,4}:new int[]{0};
         var firstHits=new java.util.TreeMap<String,Integer>();
+        var diagnostic=new StreetViewDiagnostics();
         for(var road:residentialRoads)for(var foot:clearRoadPositions(road)){
             double centerX=house.chunk().getMinBlockX()+8,centerZ=house.chunk().getMinBlockZ()+8;
             double distance=Math.hypot(foot.x-centerX,foot.z-centerZ);if(distance<(civilization?20:8)||distance>60)continue;
@@ -811,20 +986,20 @@ public final class CityProviderPreview {
             for(int rise:new int[]{3,6,10})for(int offsetX:targetOffsets)for(int offsetZ:targetOffsets){
                 var target=new Vec3(centerX+offsetX,architecture?Math.max(residenceFloorY+rise,foot.y+rise):Math.max(streetLevel(house)+4,foot.y+rise),centerZ+offsetZ);
                 var hit=level.clip(new ClipContext(foot.add(0,player().getEyeHeight(),0),target,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,player()));
-                if(hit.getType()!=HitResult.Type.BLOCK){firstHits.merge("miss",1,Integer::sum);continue;}
+                if(hit.getType()!=HitResult.Type.BLOCK){firstHits.merge("miss",1,Integer::sum);diagnostic.reject(road,foot,target,null,"miss","no_block_hit");continue;}
                 var contact=hit.getBlockPos();
-                firstHits.merge(BuiltInRegistries.BLOCK.getKey(level.getBlockState(contact).getBlock()).toString(),1,Integer::sum);
-                if(architecture){
-                    if(!residenceFootprint.contains(net.minecraft.world.level.ChunkPos.asLong(contact.getX()>>4,contact.getZ()>>4))||contact.getY()<residenceFloorY
-                            ||(originalResidence&&!CityWorldAPI.lotAtIfPlanned(level,contact).map(value->house.schematicName().equals(value.schematicName())).orElse(false))
-                            ||level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LEAVES)||level.getBlockState(contact).is(net.minecraft.tags.BlockTags.LOGS))continue;
-                }else if(contact.getX()<house.chunk().getMinBlockX()-2||contact.getX()>house.chunk().getMaxBlockX()+2
-                        ||contact.getZ()<house.chunk().getMinBlockZ()-2||contact.getZ()>house.chunk().getMaxBlockZ()+2)continue;
+                String hitBlock=BuiltInRegistries.BLOCK.getKey(level.getBlockState(contact).getBlock()).toString();
+                firstHits.merge(hitBlock,1,Integer::sum);
+                String rejection=residentialStreetRejection(level,house,contact);
+                if(rejection!=null){diagnostic.reject(road,foot,target,contact,hitBlock,rejection);continue;}
                 double score=(civilization?Math.abs(distance-32):distance)+rise*.15+(Math.abs(offsetX)+Math.abs(offsetZ))*.02;
                 if(score<best){best=score;chosen=foot;look=target;observedHit=contact.immutable();}
             }
         }
-        if(chosen==null)throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", first_hits="+firstHits+", lot="+house);
+        if(chosen==null){
+            diagnoseResidentialStreet(level,house,candidates,firstHits,diagnostic,captureObservation,roadSelection);
+            throw new IllegalStateException("No actual residential road view clear of unrelated foreground blocks; candidates="+candidates+", first_hits="+firstHits+", lot="+house);
+        }
         if(architecture)checks.add(Map.of("step",captureObservation?"observed native residential facade":"observed reopened native residence parking","schematic",house.schematicName()==null?"":house.schematicName(),"native_hit",List.of(observedHit.getX(),observedHit.getY(),observedHit.getZ()),"hit_block",BuiltInRegistries.BLOCK.getKey(level.getBlockState(observedHit).getBlock()).toString(),"camera_foot",List.of(chosen.x,chosen.y,chosen.z),"look",List.of(look.x,look.y,look.z)));
         setView(chosen,look);
     }
@@ -954,6 +1129,17 @@ public final class CityProviderPreview {
             data.put("schema",2);data.put("status",status);data.put("execution",Boolean.getBoolean("huntersgates.cityPreviewOffscreen")?"local isolated off-screen desktop":"ordinary native preview");data.put("scope","GENERATOR AND PROVIDER SAVE/REJOIN PREVIEW ONLY; no full Tellus/country/transport/growth acceptance");
             data.put("requested_architecture_building",requestedBuilding);data.put("market_front_mode",isMarketResidence()?"native_three_close_fronts_v3":"none");data.put("terrain_mode",tellus?"tellus":"vanilla");data.put("architecture_mode",furnishings?"native_furnishings_1":architecture?"original_3":"legacy");data.put("source",System.getProperty("huntersgates.cityPreviewSource","local"));data.put("seed",seed);data.put("world",folder);data.put("phase",phase);data.put("elapsed_ms",(System.nanoTime()-started)/1_000_000);
             data.put("civilization_mode",civilization?"native_construction_2":"none");
+            data.put("market_frontage_policy",architecture?CityMarketFrontagePolicy.POLICY:"none");
+            data.put("market_frontage_walk_mode",marketFrontageWalk?"native_three_shop_walks_v1":"none");
+            if(initialBinding!=null)data.put("provider_binding",Map.of("provider",initialBinding.provider(),"version",initialBinding.version(),"configuration",initialBinding.configurationHash()));
+            if(marketWalkProof!=null)data.put("market_frontage_walk",marketWalkProof);
+            if(marketReopenFrontage!=null)data.put("market_frontage_reopen",marketReopenFrontage);
+            if("FAILED".equals(status)){
+                Throwable cause=error;
+                for(int depth=0;cause!=null&&depth<16;depth++,cause=cause.getCause()){
+                    if(cause instanceof CityMarketFrontageWalk.FailedWalk failedWalk){data.put("market_frontage_walk_failure",failedWalk.diagnostics());break;}
+                }
+            }
             data.put("diagnostic_reopen",!diagnosticWorld.isEmpty());
             data.put("native_view_chunks_ready",viewChunksReady());data.put("world_frames",worldFrames);data.put("capture_after",captureAfter);
             var runtime=Runtime.getRuntime();data.put("java_heap",Map.of("used_bytes",runtime.totalMemory()-runtime.freeMemory(),"committed_bytes",runtime.totalMemory(),"maximum_bytes",runtime.maxMemory()));

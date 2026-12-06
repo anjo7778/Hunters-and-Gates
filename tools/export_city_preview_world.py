@@ -31,10 +31,11 @@ def component(value):
     return isinstance(value, str) and value not in ('.', '..') and re.fullmatch(r'[A-Za-z0-9_.-]{1,128}', value)
 
 
-def export(game, output, source, seed):
+def export(game, output, source, seed, market_frontage=False):
     game = Path(game).resolve()
     evidence = game / 'provider-evidence'
-    result = verify(evidence, source, seed)
+    result = (verify(evidence, source, seed, architecture=True, market_frontage=True)
+              if market_frontage else verify(evidence, source, seed))
     for frame in result.get('frames', []):
         if result.get('civilization_mode') == 'native_construction_2' and frame.get('name') == 'creation-settings':
             continue  # Verified creation GUI is photographed before a world/player exists.
@@ -125,8 +126,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--source', required=True)
     parser.add_argument('--seed', type=int, required=True)
+    parser.add_argument('--market-frontage', action='store_true')
     args = parser.parse_args()
-    result = export(args.game, args.output, args.source, args.seed)
+    result = export(args.game, args.output, args.source, args.seed, args.market_frontage)
     print('Exported verified development preview:', result['file_count'], 'files /', result['uncompressed_bytes'], 'bytes; full acceptance remains separate')
 
 

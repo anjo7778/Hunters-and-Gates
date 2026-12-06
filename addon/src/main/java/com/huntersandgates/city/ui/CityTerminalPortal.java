@@ -306,6 +306,7 @@ public final class CityTerminalPortal {
     private static List<Row> services(ServerPlayer player,InfrastructurePlan.Facility f,CityLifeState state){
         List<Row> rows=new ArrayList<>(institutions(f));var business=state.businesses().stream().filter(b->b.facility().equals(f.id())).findFirst();
         if(f.kind()==FacilityKind.HOSPITAL||f.kind()==FacilityKind.CLINIC)rows.add(new Row("Medical care",List.of("40 gold · professional recovery of up to 8 health points","One funded treatment per society day; emergency and training limits apply."),List.of(new Action("Request treatment","medical_care","",""))));
+        if(state.ordinaryRetailRepairPending(f.id()))rows.add(row("Ordinary retail temporarily paused",List.of("Public repair records await inspection or restoration.","Ordinary purchases resume when the existing reconstruction queue clears this facility.")));
         for(var offer:CityLifeService.shopOffers(player.server,f.id())){
             boolean retail=Set.of(FacilityKind.SHOP,FacilityKind.SUPERMARKET,FacilityKind.RESTAURANT).contains(f.kind())
                     &&Good.valueOf(offer.id().toUpperCase(Locale.ROOT)).admitted(f.kind().name());

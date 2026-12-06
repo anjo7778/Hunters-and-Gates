@@ -40,7 +40,7 @@ public final class CityCounterActivity {
                 ||!property.mayEnter(person.id(),CityLifeService.cycle(level.getServer())))return Role.NONE;
         if(person.routine()==Routine.WORKING&&person.workplace().equals(facility.id())
                 &&business.employees.contains(person.id()))return Role.STAFF;
-        return person.routine()==Routine.SHOPPING&&retail(facility.kind())?Role.CUSTOMER:Role.NONE;
+        return person.routine()==Routine.SHOPPING&&retail(facility.kind())&&!state.ordinaryRetailRepairPending(facility.id())?Role.CUSTOMER:Role.NONE;
     }
     private static BlockPos counter(ServerLevel level,InfrastructurePlan.Facility facility){
         var pos=CityTerminalAccess.interiorPosition(facility).orElse(null);

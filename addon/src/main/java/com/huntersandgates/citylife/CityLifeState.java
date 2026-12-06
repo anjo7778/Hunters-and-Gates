@@ -345,6 +345,16 @@ public final class CityLifeState {
     public Collection<TrainingReport> reports() { return List.copyOf(reports.values()); }
     public Collection<TrainingReservation> trainingSessions() { return List.copyOf(trainingSessions.values()); }
     public Collection<RepairJob> repairs(){return List.copyOf(repairs.values());}
+    /** Ordinary public retail is held while its existing original-block repair
+     * records await inspection or restoration. A threatened block is not proof
+     * of actual damage. The repair owner advances the saved cursor; no second
+     * closure ledger, timer, or authority is introduced. */
+    public boolean ordinaryRetailRepairPending(String facility){
+        Property p=properties.get(facility);
+        return p!=null&&p.owner.kind()==OwnerKind.PUBLIC&&p.renter==null
+                &&Set.of("SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
+                &&repairs.values().stream().anyMatch(job->job.facility.equals(facility)&&!job.complete());
+    }
     public Collection<Parcel> parcels(){return List.copyOf(parcels.values());}
     public Parcel parcel(UUID id){return parcels.get(id);}
     public Collection<HunterJourney> hunterJourneys(){return List.copyOf(hunterJourneys.values());}
@@ -442,7 +452,8 @@ public final class CityLifeState {
     public boolean purchaseNecessities(UUID id, String facility, long cycle) {
         Civilian c = civilians.get(id); Business b = businesses.get(facility); Property p = properties.get(facility);
         if (c == null || b == null || p == null || c.lastNeedsCycle >= cycle || c.gold < 8
-                || b.cash > MAX_MONEY - 8 || !Set.of("SHOP", "SUPERMARKET", "RESTAURANT").contains(p.kind)) return false;
+                || b.cash > MAX_MONEY - 8 || !Set.of("SHOP", "SUPERMARKET", "RESTAURANT").contains(p.kind)
+                || ordinaryRetailRepairPending(facility)) return false;
         c.gold -= 8; b.cash += 8; b.totalSales += 8; c.lastNeedsCycle = cycle; changed(); return true;
     }
     public boolean employ(UUID id, String business) {
@@ -495,6 +506,7 @@ public final class CityLifeState {
         Civilian c=civilians.get(actor);Business b=businesses.get(facility);Property p=properties.get(facility);
         if(c==null||b==null||p==null||!Set.of("WORKSHOP","SHOP","SUPERMARKET","RESTAURANT").contains(p.kind)
                 ||p.owner.kind()!=OwnerKind.PUBLIC||p.locked||p.listed||p.renter!=null||p.version==Long.MAX_VALUE
+                ||ordinaryRetailRepairPending(facility)
                 ||c.health<=0||c.routine!=Routine.WORKING||c.trip!=null||!facility.equals(c.workplace)||!facility.equals(c.location)
                 ||c.country!=p.country||c.city!=p.city||!b.employees.contains(actor)
                 ||properties.values().stream().anyMatch(other->other.owner.kind()==OwnerKind.CIVILIAN

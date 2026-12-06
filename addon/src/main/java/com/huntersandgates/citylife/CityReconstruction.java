@@ -55,12 +55,16 @@ public final class CityReconstruction {
                 CityHistoryRuntime.repair(level,property,job,cycle);
                 continue;
             }
+            // Match the existing sponsored path: temporarily unavailable construction
+            // or locked public property must not be modified or declared restored.
+            if(property.locked||!InfrastructureServer.isReady(level,job.facility))continue;
             while(job.cursor<job.blocks.size()&&inspected<budget){
                 RepairBlock repair=job.blocks.get(job.cursor);Position point=repair.position();BlockPos pos=new BlockPos(point.x(),point.y(),point.z());
                 if(!level.hasChunkAt(pos))break;
                 inspected++;
-                if(!facility.footprint().contains(point.x(),point.z())||!level.getBlockState(pos).isAir()
-                        ||level.getBlockEntity(pos)!=null){
+                if(!facility.footprint().contains(point.x(),point.z())||point.y()<facility.minimumY()
+                        ||point.y()>facility.maximumY()||!level.getWorldBorder().isWithinBounds(pos)
+                        ||!level.getBlockState(pos).isAir()||level.getBlockEntity(pos)!=null){
                     job.cursor++;state.changed();continue;
                 }
                 // People and native vehicle collision bodies may move away later. Do not
@@ -73,9 +77,10 @@ public final class CityReconstruction {
                 var company=state.business(workshop);
                 if(company==null||state.publicBalance(property.country)<1||company.cash>=CityLifeState.MAX_MONEY)break;
                 // Reserve no route chunks and overwrite no replacement block or inventory.
-                if(writeOriginal(level,pos,previous)){
-                    state.publicFunds.put(property.country,state.publicBalance(property.country)-1);company.cash++;job.restored++;written++;
-                }
+                // Failed native writes are retryable, not completed work. Keep the
+                // same original block and payment until the world actually changes.
+                if(!writeOriginal(level,pos,previous))break;
+                state.publicFunds.put(property.country,state.publicBalance(property.country)-1);company.cash++;job.restored++;written++;
                 job.cursor++;state.changed();
             }
             if(job.restored>restoredBefore||job.complete())

@@ -491,6 +491,51 @@ public final class NativeSocietyCityLifeGameTests {
         }helper.succeed();
     }
 
+    @GameTest(template="empty",batch=BATCH,timeoutTicks=160)
+    public static void publicRetailResumesAfterRecordedPhysicalRepair(GameTestHelper helper)throws Exception{
+        try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){
+            customer.state().golds=1_000;
+            var level=fixture.level;String shop=fixture.shop.id();
+            var point=fixture.shop.entrance().relative(Direction.SOUTH,4);
+            level.setBlock(point,Blocks.BRICKS.defaultBlockState(),3);
+            // Deliberate original-block fixture; the separate explosion test retains
+            // genuine native explosion and protection coverage.
+            CityReconstruction.observe(level,List.of(point));
+            level.setBlock(point,Blocks.AIR.defaultBlockState(),3);
+            customer.player.setPos(Vec3.atCenterOf(fixture.shop.entrance()));
+            long cycle=CityLifeService.cycle(level.getServer());
+            long wallet=PlayerGuildFunds.balance(customer.player),total=fixture.state.totalGold();
+            int stock=fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD);
+            helper.assertTrue(fixture.state.ordinaryRetailRepairPending(shop)
+                    &&CityLifeService.shopOffers(level.getServer(),shop).isEmpty()
+                    &&!CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet
+                    &&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==stock,
+                    "A recorded public repair holds ordinary purchases without moving stock or gold");
+            var restored=(SocietyServicesCarrier)(Object)load(fixture.data.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
+            helper.assertTrue(restored.hg$getServices().cityLife().ordinaryRetailRepairPending(shop),
+                    "The hold survives the original Society save decoder");
+            var occupant=EntityType.HUSK.create(level);occupant.setNoAi(true);occupant.setNoGravity(true);
+            occupant.setPos(Vec3.atBottomCenterOf(point));level.addFreshEntity(occupant);
+            try{
+                CityReconstruction.advance(level,fixture.state,cycle+1,8);
+                helper.assertTrue(fixture.state.ordinaryRetailRepairPending(shop)&&level.getBlockState(point).isAir()
+                        &&fixture.state.totalGold()==total,"An occupied repair remains pending without a charge");
+            }finally{occupant.discard();}
+            long treasury=fixture.state.publicBalance(0),company=fixture.state.business(fixture.workshop.id()).cash();
+            CityReconstruction.advance(level,fixture.state,cycle+1,8);
+            helper.assertTrue(level.getBlockState(point).is(Blocks.BRICKS)&&!fixture.state.ordinaryRetailRepairPending(shop)
+                    &&fixture.state.publicBalance(0)==treasury-1&&fixture.state.business(fixture.workshop.id()).cash()==company+1
+                    &&fixture.state.totalGold()==total,"The native repair reopens ordinary retail and transfers one existing funded payment");
+            CityReconstruction.advance(level,fixture.state,cycle+1,8);
+            helper.assertTrue(fixture.state.publicBalance(0)==treasury-1,"Repeated processing cannot pay again");
+            helper.assertTrue(CityLifeService.buyGoods(customer.player,shop,"bread",1).ok()
+                    &&PlayerGuildFunds.balance(customer.player)==wallet-4
+                    &&fixture.state.business(shop).stock().get(CityLifeState.Good.BREAD)==stock-1,
+                    "The original purchase path resumes with finite stock and exact native payment");
+        }helper.succeed();
+    }
+
     @GameTest(template="empty",batch=BATCH,timeoutTicks=120)
     public static void playerGroceriesUseNativeInventoryStockAndOnceDailyPaidMedicalCare(GameTestHelper helper)throws Exception{
         try(var fixture=new Fixture(helper,true);var customer=TestHunters.unawakened(helper)){

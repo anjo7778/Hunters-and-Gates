@@ -72,6 +72,30 @@ final class CityLifeStateTest {
         assertFalse(state.purchaseNecessities(person.id(),"f/0/0/hospital/0",11));
         assertEquals(buyer-8,person.gold());assertEquals(business+8,state.business("f/0/0/shop/0").cash());assertEquals(total,state.totalGold());
     }
+    @Test void pendingPublicRetailRepairSurvivesSaveAndDeniesOrdinaryPurchaseUntilInspected(){
+        var state=populated();String shop="f/0/0/shop/0";
+        var person=state.civilians().iterator().next();
+        var job=new RepairJob(UUID.randomUUID(),shop,List.of(new RepairBlock(new Position(5,80,9),"minecraft:bricks",java.util.Map.of())),1);
+        state.repairs.put(job.id,job);
+        assertTrue(state.ordinaryRetailRepairPending(shop));
+        assertFalse(state.ordinaryRetailRepairPending("f/0/0/hospital/0"));
+        long gold=person.gold(),total=state.totalGold(),cash=state.business(shop).cash();
+        var stock=state.business(shop).stock();
+        assertFalse(state.purchaseNecessities(person.id(),shop,2));
+        var restored=CityLifeCodec.decode(CityLifeCodec.encode(state));
+        assertTrue(restored.ordinaryRetailRepairPending(shop));
+        assertFalse(restored.purchaseNecessities(person.id(),shop,2));
+        assertEquals(gold,restored.civilian(person.id()).gold());
+        assertEquals(cash,restored.business(shop).cash());
+        assertEquals(stock,restored.business(shop).stock());
+        assertEquals(total,restored.totalGold());
+        // Completion of inspection does not fabricate a restored block count.
+        restored.repairs.get(job.id).cursor=1;
+        assertFalse(restored.ordinaryRetailRepairPending(shop));
+        assertTrue(restored.purchaseNecessities(person.id(),shop,2));
+        assertFalse(restored.purchaseNecessities(person.id(),shop,2));
+        assertEquals(total,restored.totalGold());
+    }
     @Test void workshopsReceiveFinitePaidSupplyWithoutPollutingFoodStock(){
         var state=populated();String workshop="f/0/0/workshop/0",shop="f/0/0/shop/0";
         assertTrue(state.registerFacility(workshop,"WORKSHOP",0,0,"26 Cedar Avenue"));

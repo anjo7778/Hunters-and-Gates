@@ -140,6 +140,74 @@ jobs:
       - name: Require exactly one genuine God acquisition and original saved receipts
         if: always()
         run: python tools/verify_god_acquisition.py --source "${{ github.sha }}" --output test-results/powers/god-acquisition
+      - name: Retain bounded original God acquisition receipts and scrubbed failure log
+        if: always()
+        shell: python {0}
+        env:
+          GOD_EVIDENCE_OUTPUT: test-results/powers/god-acquisition-diagnostics
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'tools')
+          from compatibility import scrub
+
+          run = Path('addon/build/gametest-god-acquisition')
+          output = Path(os.environ['GOD_EVIDENCE_OUTPUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          files = {
+              'native.xml': 'gametest-results.xml',
+              'evidence.json': 'god-acquisition-evidence.json',
+              'fresh-world.marker': 'fresh-world.marker',
+              'source-manifest.json': 'god-acquisition-source.json',
+              'native-data/god-acquired-inventory.nbt': 'god-acquired-inventory.nbt',
+              'native-data/huntersgates_unique_aegis.dat': 'world/data/huntersgates_unique_aegis.dat',
+              'native-data/huntersgates_exceptional_crystals.dat': 'world/data/huntersgates_exceptional_crystals.dat',
+              'native-data/huntersgates_exceptional_treasure.dat': 'world/data/huntersgates_exceptional_treasure.dat',
+              'native-data/huntersgates_gate_deposits.dat': 'world/data/huntersgates_gate_deposits.dat',
+          }
+          retained, unavailable = {}, {}
+          for name, relative in files.items():
+              path = run / relative
+              if not path.is_file() or path.is_symlink():
+                  unavailable[name] = 'missing_or_linked'
+                  continue
+              with path.open('rb') as stream:
+                  data = stream.read(8 * 1024 * 1024 + 1)
+              if len(data) > 8 * 1024 * 1024:
+                  unavailable[name] = 'exceeds_8_MiB_diagnostic_bound'
+                  continue
+              target = output / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              retained[name] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+          log = run / 'logs/latest.log'
+          log_info = {'status': 'missing_or_linked', 'omitted_overlong_lines': 0}
+          if log.is_file() and not log.is_symlink():
+              size = log.stat().st_size
+              with log.open('rb') as stream:
+                  stream.seek(max(0, size - 2 * 1024 * 1024))
+                  tail = stream.read(2 * 1024 * 1024)
+              lines, omitted_overlong_lines = [], 0
+              for line in tail.decode('utf-8', errors='replace').splitlines(keepends=True):
+                  length = len(line.rstrip('\r\n'))
+                  if length > 1024:
+                      lines.append(f'[omitted diagnostic log line: {length} retained characters; limit 1024]\n')
+                      omitted_overlong_lines += 1
+                  else:
+                      lines.append(line)
+              clean = scrub(''.join(lines)).encode('utf-8')[-2 * 1024 * 1024:].decode('utf-8', errors='ignore')
+              (output / 'latest.scrubbed.log').write_text(clean, encoding='utf-8')
+              log_info = {'status': 'scrubbed_diagnostic', 'original_bytes': size,
+                          'retained_tail_bytes': len(tail), 'scrubbed_bytes': len(clean.encode('utf-8')),
+                          'omitted_overlong_lines': omitted_overlong_lines}
+          (output / 'diagnostics.json').write_text(json.dumps({
+              'schema': 1, 'status': 'diagnostic_only',
+              'source_commit': os.environ.get('EXACT_SOURCE') or os.environ['GITHUB_SHA'],
+              'original_receipts': retained, 'unavailable': unavailable, 'log': log_info,
+          }, indent=2) + '\n', encoding='utf-8')
       - name: Acquire the NPC-first Aegis through its separate always-fresh native world
         if: always() && steps.build.outcome == 'success'
         working-directory: addon

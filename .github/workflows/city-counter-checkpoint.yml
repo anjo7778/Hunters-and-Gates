@@ -1,0 +1,75 @@
+name: City counter checkpoint diagnostics (not acceptance)
+
+on:
+  push:
+    branches: ['checkpoint/city-counter-paths-20261205']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: city-counter-checkpoint-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  counter-component:
+    strategy:
+      fail-fast: false
+      matrix:
+        society: [present, absent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact checkpoint and pinned runtime
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p counter-diagnostics
+          git rev-parse HEAD > counter-diagnostics/source.txt
+          git rev-parse 'HEAD^{tree}' > counter-diagnostics/tree.txt
+          python tools/fetch_addon_dependencies.py --full-pack
+          python tools/fetch_city_provider_dependencies.py
+          python tools/build_city_architecture.py --check
+          python -m unittest discover -s tests -p test_city_counter_diagnostic.py -v
+      - name: Compile and execute only the new JVM regressions and original optional-runtime link check
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          ABSENT=false
+          if [ "${{ matrix.society }}" = absent ]; then ABSENT=true; fi
+          ./gradlew --no-daemon --max-workers=2 -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true -PwithoutSociety=$ABSENT :test --tests 'com.huntersandgates.citylife.CityCounterActivityTest' --tests 'com.huntersandgates.city.ui.CityServiceDirectoryTest' :verifyGameTestRuntimeIsolation 2>&1 | tee ../counter-diagnostics/jvm.log
+      - name: Require every focused JVM case exactly once
+        run: python tools/verify_city_counter_diagnostic.py --profile "${{ matrix.society }}" --jvm-only
+      - name: Execute the original paid service and indoor counter native component cases
+        if: matrix.society == 'present'
+        working-directory: addon
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --max-workers=2 -PcityProviderPreview=true -PfullPackRuntime=true -PtransportRuntime=true '-PgameTestFilter=^(playergroceriesusenativeinventorystockandoncedailypaidmedicalcare|indoorcountersuseoriginalfacilityandconservebulkretailandcare|originalcounterrolesadmitonlypresentassignedemployees)$' :runGameTestServer 2>&1 | tee ../counter-diagnostics/native.log
+      - name: Independently require the three native cases without failures or skips
+        if: matrix.society == 'present'
+        run: python tools/verify_city_counter_diagnostic.py --profile present
+      - name: Retain focused source identities and actual reports including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: city-counter-diagnostic-${{ matrix.society }}-${{ github.sha }}
+          path: |
+            counter-diagnostics/
+            addon/build/test-results/test/TEST-com.huntersandgates.citylife.CityCounterActivityTest.xml
+            addon/build/test-results/test/TEST-com.huntersandgates.city.ui.CityServiceDirectoryTest.xml
+            addon/build/gametest-world/gametest-results.xml
+            addon/build/gametest-world/gametest-results.partial.xml
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,9 @@
+# Focused counter checkpoint diagnostics
+
+This branch-only diagnostic is separate from all mandatory qualification workflows. It preserves the active feature-branch head and its runs, including failures. No normal CI workflow, test assertion, world clock, package, or production pin is modified.
+
+The diagnostic runs the nine exact current counter/directory JVM tests on both native dependency profiles, retains the original optional-runtime holder-link check, and executes three existing native Society component cases only on the present profile. The independent reader requires exactly the original names and classes, no failures, skips or duplicates, and the executing source/tree identity. Native fixture evidence includes explicit positioning and is not a normal NPC walking, rendered, disk-reopen or final integration receipt. Artifacts are bounded to logs and original XML/identity reports, with no worlds, JARs or publication.
+
+The existing full-addon run [47596968431](https://github.com/anjo7778/Hunters-and-Gates/actions/runs/47596968431) at 397b8b46 reports successful build and 1,019 required ordinary native tests. The two dedicated acquisition processes each report one native pass, but their independent verifiers reject the pinned runtime-profile identity. Those qualification failures remain failures. No God/NPC verifier, integration-owned branch or runtime profile is changed here. The earlier market visibility and Society-absent upstairs-walking failures remain unresolved.
+
+The focused checkpoint must compile and pass its own original reports before moving the feature branch. It cannot substitute for the original full native, rendered, journey, restart, compatibility, Windows and combined acceptance gates. No main merge, release, Dev006 modification or player-save activation.
